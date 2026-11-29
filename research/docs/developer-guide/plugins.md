@@ -1043,6 +1043,20 @@ State is profile-scoped, atomically replaced, safe across concurrent writers, an
 
 Config and state have different owners: settings are user-visible behavior in `config.yaml`, while state is plugin-owned runtime data under `<HERMES_HOME>/plugin-data/`. Neither API exposes another plugin's namespace.
 
+### Process-local expiry deadlines
+
+Use `hermes_time.deadline_clock()` for temporary token and cache lifetimes that must expire while the computer is asleep. It advances through system suspend on Linux, macOS and Windows. Where no supported native clock is available, it uses Python's monotonic clock. For example:
+
+```
+from hermes_time import deadline_clock
+
+expires_at = deadline_clock() + ttl_seconds
+# On later cache reads:
+expired = deadline_clock() >= expires_at
+```
+
+Create and check each deadline with this same clock. Its epoch is unspecified: do not persist these values in `ctx.state` or compare them with `time.time()` or `time.monotonic()`. Existing execution-duration and watchdog clocks keep their own semantics.
+
 ### Settings form in the Desktop
 
 The same declaration also gives your plugin a terminal editor: `hermes plugins config <name>` lists every `config_schema` key and every `requires_env` variable with its current value and edits them one at a time (choices and `bool` as pickers, `secret` and `secret: true` env entries masked). It saves through the same writers as the form below, so no CLI code is needed either. Give each key a `label` and `description`: they are all the user sees.

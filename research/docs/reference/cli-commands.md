@@ -156,7 +156,7 @@ Move over from another agent (`migrate grok-bot`, `migrate claude-code`, ... or 
 
 `hermes codex-runtime`
 
-Noninteractive counterpart of `/codex-runtime`: `migrate [--dry-run] [--json]` regenerates the Hermes-managed block in `~/.codex/config.toml` for the selected profile. See [Codex app-server runtime](/docs/user-guide/features/codex-app-server-runtime#running-the-migration-from-a-script).
+Noninteractive counterpart of `/model --runtime`: `migrate [--dry-run] [--json]` regenerates the Hermes-managed block in `~/.codex/config.toml` for the selected profile. See [Codex app-server runtime](/docs/user-guide/features/codex-app-server-runtime#running-the-migration-from-a-script).
 
 `hermes status`
 
@@ -1137,7 +1137,7 @@ Skip the timestamped backup of `config.yaml` when applying.
 hermes codex-runtime migrate [--dry-run] [--json]
 ```
 
-Runs the `~/.codex/config.toml` migration that `/codex-runtime codex_app_server` triggers, without a chat session: Hermes' `mcp_servers` (plus installed codex plugins and the `default_permissions` default) are projected into the managed block for the selected profile (`hermes -p <name> codex-runtime migrate`). User text outside the block is kept verbatim; a user-owned `[mcp_servers.<name>]` with the same name as a Hermes server is preserved and the Hermes projection for that name skipped (reported as `preserved_user_servers`). The result is validated as TOML before an atomic write; exit code is 1 when the report contains errors.
+Runs the `~/.codex/config.toml` migration that `/model --runtime codex_app_server` triggers, without a chat session: Hermes' `mcp_servers` (plus installed codex plugins and the `default_permissions` default) are projected into the managed block for the selected profile (`hermes -p <name> codex-runtime migrate`). User text outside the block is kept verbatim; a user-owned `[mcp_servers.<name>]` with the same name as a Hermes server is preserved and the Hermes projection for that name skipped (reported as `preserved_user_servers`). The result is validated as TOML before an atomic write; exit code is 1 when the report contains errors.
 
 Flag
 
@@ -3102,7 +3102,7 @@ Delete an installed pet.
 
 Check pet setup + terminal graphics support.
 
-You can also generate a brand-new pet from a text description with the `/hatch` slash command. See [Pets](/docs/user-guide/features/pets).
+You can also generate a brand-new pet from a text description with the `/pet hatch` slash command. See [Pets](/docs/user-guide/features/pets).
 
 ## `hermes sessions`
 

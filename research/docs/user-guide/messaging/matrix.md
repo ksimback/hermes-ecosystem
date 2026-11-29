@@ -34,7 +34,7 @@ By default, Hermes auto-creates a thread for each message it responds to in a ro
 
 **Commands**
 
-Hermes accepts normal `/commands` when your Matrix client sends them. If your client reserves `/` for local commands, use `!commands` instead; Hermes normalizes known `!command` aliases to `/command`.
+Hermes accepts normal `/commands` when your Matrix client sends them. If your client reserves `/` for local commands, use `!help` instead; Hermes normalizes known `!command` aliases to `/command`.
 
 **Interactive controls**
 
@@ -604,12 +604,12 @@ To find a Room ID: in Element, go to the room → **Settings** → **Advanced** 
 
 ## Commands in Matrix
 
-Hermes supports the same gateway commands in Matrix that it supports on other messaging platforms, including `/commands`, `/model`, `/stop`, `/queue`, `/steer`, `/goal`, `/subgoal`, `/bg`, `/btw`, `/tasks`, and `/yolo`.
+Hermes supports the same gateway commands in Matrix that it supports on other messaging platforms, including `/help`, `/model`, `/stop`, `/queue`, `/steer`, `/goal`, `/bg`, `/btw`, `/tasks`, and `/yolo`.
 
 Some Matrix clients reserve leading `/` for local client commands and may not send unknown slash commands to the room. In that case, use `!` as a Matrix-safe alias:
 
 ```
-!commands
+!help
 !model
 !model gpt-5.5 --provider openrouter
 !queue continue with the next task

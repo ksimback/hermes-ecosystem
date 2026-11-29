@@ -282,7 +282,7 @@ The archive must have no expiration lifecycle rule. Release pruning does not cov
 
 The checks below distinguish product tests from distribution acceptance. Signed installers and Android device execution require their native runners.
 
-The macOS dmgbuild acquisition owner is part of packaging preparation, not the strict build. Native DMG creation, detach diagnostics, signing and notarization must be exercised after tool-provider changes. Windows x64/ARM64 and macOS x64/ARM64 cold/warm and signed-artifact acceptance remain separate from Linux helper tests. Linux desktop AppImages build on canary tags as diagnostic artifacts with a non-gating install-and-chat smoke; their canary feed publishes only when both arches pass it.
+The macOS dmgbuild acquisition owner is part of packaging preparation, not the strict build. Native DMG creation, detach diagnostics, signing and notarization must be exercised after tool-provider changes. Windows x64/ARM64 and macOS x64/ARM64 cold/warm and signed-artifact acceptance remain separate from Linux helper tests. Linux desktop AppImages build on canary tags and opt-in `--with linux` stable claims as diagnostic artifacts with a non-gating install-and-chat smoke; canary feeds publish via `publish-linux-updater` only when both arches pass smoke, and opt-in stable claims persist `linux-evidence.json` under the same condition for post-publication feed reconciliation in `scripts/releases/sequencer.py`.
 
 Focused helper tests cannot establish all of these requirements:
 

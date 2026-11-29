@@ -6,7 +6,7 @@ Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gate
 
 **Gateway (`slash.exec`)**: `read` = the real handler runs for a local session (proved by `tests/gateway/test_session_read_commands.py`); `control` = admission-fenced write (`/approve` `/deny` resolve this session's waiting approval, `tests/gateway/test_session_approval_commands.py`); `refused`. **Notes**: `per-session setting (gateway handler)` = the messaging handler runs and applies the setting to this local session (its next turn and `config.get`), saving config.yaml only where the handler does; `client-local (cli_only)` commands are terminal/UI features of a client.
 
-101 registry commands: 30 control, 20 read, 51 refused.
+90 registry commands: 26 control, 18 read, 46 refused.
 
 Command
 
@@ -85,20 +85,6 @@ HermesCLI.\_cmd\_backup
 slash.exec: refused
 
 action: backup
-
-slash.exec: refused
-
-client-local (cli\_only)
-
-`/battery`
-
-refused
-
-HermesCLI.\_handle\_battery\_command
-
-sidecar: system.battery (preference not saved)
-
-unavailable: terminal
 
 slash.exec: refused
 
@@ -217,34 +203,6 @@ action: new
 session.mutate reset
 
 client-local (cli\_only)
-
-`/codex-runtime`
-
-control
-
-HermesCLI.\_handle\_codex\_runtime
-
-slash.exec
-
-slash.exec
-
-slash.exec
-
-per-session setting (gateway handler)
-
-`/commands`
-
-read
-
-messaging-only: unknown command
-
-slash.exec
-
-action: help
-
-slash.exec
-
-messaging-only
 
 `/compress` (/compact)
 
@@ -378,18 +336,6 @@ unavailable: terminal
 
 prompt.resolve\_unknown
 
-`/egress`
-
-control
-
-HermesCLI.\_cmd\_egress
-
-slash.exec
-
-slash.exec
-
-slash.exec
-
 `/fast`
 
 control
@@ -403,20 +349,6 @@ unavailable: advanced
 slash.exec
 
 per-session setting (gateway handler)
-
-`/focus`
-
-refused
-
-HermesCLI.\_handle\_focus\_command
-
-local (preference not saved)
-
-unavailable: terminal
-
-slash.exec: refused
-
-client-local (cli\_only)
 
 `/footer`
 
@@ -458,32 +390,6 @@ slash.exec: refused
 
 client-local (cli\_only)
 
-`/hatch` (/generate-pet)
-
-refused
-
-HermesCLI.\_handle\_hatch\_command
-
-slash.exec: refused
-
-action: hatch
-
-slash.exec: refused
-
-client-local (cli\_only)
-
-`/heartbeat` (/hb)
-
-control
-
-HermesCLI.\_handle\_heartbeat\_command
-
-slash.exec
-
-slash.exec
-
-slash.exec
-
 `/help`
 
 read
@@ -517,20 +423,6 @@ refused
 HermesCLI.\_handle\_image\_command
 
 local
-
-unavailable: terminal
-
-slash.exec: refused
-
-client-local (cli\_only)
-
-`/indicator`
-
-refused
-
-HermesCLI.\_handle\_indicator\_command
-
-config.get, config.set
 
 unavailable: terminal
 
@@ -612,7 +504,7 @@ unavailable: settings
 
 slash.exec
 
-`/loop` (/proactive)
+`/loop`
 
 control
 
@@ -1098,32 +990,6 @@ action: stop
 
 slash.exec: refused
 
-`/subgoal`
-
-control
-
-HermesCLI.\_handle\_subgoal\_command
-
-slash.exec
-
-slash.exec
-
-slash.exec
-
-`/subscription` (/upgrade)
-
-refused
-
-HermesCLI.\_show\_subscription
-
-sidecar: subscription.state
-
-unavailable: settings
-
-slash.exec: refused
-
-client-local (cli\_only)
-
 `/suggestions` (/suggest)
 
 read (bare only)
@@ -1203,18 +1069,6 @@ unavailable: messaging
 slash.exec: refused
 
 messaging-only
-
-`/topup`
-
-read
-
-HermesCLI.\_show\_billing
-
-sidecar: billing.state
-
-slash.exec
-
-slash.exec
 
 `/undo`
 

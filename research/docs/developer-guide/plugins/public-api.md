@@ -450,6 +450,12 @@ developer-guide / plugins docs
 
 developer-guide / plugins docs
 
+`hermes_time`
+
+`deadline_clock`
+
+developer-guide / plugins docs
+
 `plugins.plugin_storage`
 
 whole module

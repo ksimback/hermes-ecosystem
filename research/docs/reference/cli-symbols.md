@@ -78,7 +78,7 @@ Busy spinner. Thinking and tool phases use different braille animation sets.
 
 `☤ 🌀 🤔 ✨ 🍵 🔮`
 
-Frames of the `emoji` busy-indicator style (`/indicator emoji`). The default style rotates kaomoji faces instead.
+Frames of the `emoji` busy-indicator style (`/statusbar indicator emoji`). The default style rotates kaomoji faces instead.
 
 `| / - \`
 

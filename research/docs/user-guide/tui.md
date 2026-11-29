@@ -155,7 +155,7 @@ Modal model picker grouped by provider, with cost hints
 
 Live preview — theme change applies as you browse
 
-`/details`
+`/verbose details`
 
 Toggle verbose tool-call details (global or per-section)
 
@@ -226,14 +226,14 @@ export HERMES_TUI_THEME=light
 
 ## Busy indicator styles
 
-The status-bar busy indicator is pluggable — the default rotates Hermes' kawaii face palette every 2.5 seconds during agent work. Pick a different style via config or the `/indicator` slash command:
+The status-bar busy indicator is pluggable — the default rotates Hermes' kawaii face palette every 2.5 seconds during agent work. Pick a different style via config or the `/statusbar indicator` slash command:
 
 ```
 display:
   tui_status_indicator: kaomoji   # kaomoji | emoji | unicode | ascii
 ```
 
-Or in-session: `/indicator emoji` (etc.). Styles ship with matched glyph widths so the rest of the status bar doesn't jitter on rotation.
+Or in-session: `/statusbar indicator emoji` (etc.). Styles ship with matched glyph widths so the rest of the status bar doesn't jitter on rotation.
 
 ## Auto-resume
 
@@ -314,9 +314,9 @@ display:
 
 Runtime toggles:
 
--   `/details [hidden|collapsed|expanded|cycle]` — set the global mode
--   `/details <section> [hidden|collapsed|expanded|reset]` — override one section (sections: `thinking`, `tools`, `subagents`, `activity`)
--   `/verbose details [...]` takes the same arguments as `/details`, and `/verbose density [on|off|toggle]` and `/verbose focus [on|off|status]` are `/density` and `/focus`: `/verbose` is the one "how much detail do I see" command
+-   `/verbose details [hidden|collapsed|expanded|cycle]` — set the global mode
+-   `/verbose details <section> [hidden|collapsed|expanded|reset]` — override one section (sections: `thinking`, `tools`, `subagents`, `activity`)
+-   `/verbose density [on|off|toggle]` and `/verbose focus [on|off|status]` set density and focus view: `/verbose` is the one "how much detail do I see" command
 
 **Default visibility**
 
@@ -332,7 +332,7 @@ Per-section overrides take precedence over both the section default and the glob
 -   `display.sections.thinking: collapsed` — put thinking back under a chevron
 -   `display.sections.tools: collapsed` — put tool calls back under a chevron
 -   `display.sections.activity: collapsed` — opt the activity panel back in
--   `/details <section> <mode>` at runtime
+-   `/verbose details <section> <mode>` at runtime
 
 Anything set explicitly in `display.sections` wins over the defaults, so existing configs keep working unchanged.
 
