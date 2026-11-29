@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/avoid-ai-writing — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI-generated prose. It…">
+<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta property="og:description" content="avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI-generated prose. It…">
+<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta name="twitter:description" content="avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI-generated prose. It…">
+<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=avoid-ai-writing&amp;subtitle=Skill+that+audits+and+rewrites+content+to+remove+AI+writing+patterns.+Use+it+with+your+favorite+agents+including+Claude+Code%2C+OpenClaw%2C+Codex%2C+and+Hermes.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing#software",
   "name": "avoid-ai-writing",
-  "description": "avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI-generated prose. It offers rewrite, detect-only, in-place editing, and structure-audit modes, with optional voice profiles; the README cautions that its findings are signals, not proof of authorship.",
+  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated writing. It offers rewrite, detect-only, in-place edit, and structure-audit modes, with optional voice profiles.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-11-29T12:21:35.000Z",
+  "dateModified": "2026-11-29T20:28:16.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6418
+    "userInteractionCount": 6423
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI-generated prose. It offers rewrite, detect-only, in-place editing, and structure-audit modes, with optional voice profiles; the README cautions that its findings are signals, not proof of authorship.</p>
+    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated writing. It offers rewrite, detect-only, in-place edit, and structure-audit modes, with optional voice profiles.</p>
     <ul class="summary-highlights">
-      <li>Supports four modes: rewrite, detect, edit, and structure.</li>
-      <li>Includes an optional voice profile.</li>
-      <li>Rules and bundled detector are calibrated for English.</li>
+      <li>Supports Claude Code, Codex, OpenClaw, Hermes, and compatible agents.</li>
+      <li>Includes a bundled detector and command-line usage.</li>
+      <li>Warns that findings are signals, not proof of authorship.</li>
     </ul>
   </div>
 </section>
@@ -852,6 +852,7 @@ CI fails when a document drifts past its budget.</p>
 /plugin install fact-check@conorbronsdon-skills
 </code></pre>
 <p>For other agents, clone each repo into your skills directory, as in <a href="#installation--usage">Installation &amp; Usage</a>.</p>
+<p>For a second opinion, draft with one model family and audit with another: <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/cross-model-workflow.md"><code>docs/cross-model-workflow.md</code></a> explains why and how.</p>
 <h3>House style is a different job</h3>
 <p>This skill removes AI-writing tells. It doesn't enforce a published style guide and ships none; the optional <code>--style</code> input takes a house-style config you supply. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/house-style.md"><code>docs/house-style.md</code></a> covers that config, the quote normalizer, and why paywalled guides get no implementation here. For Google, Microsoft, Red Hat, or Salesforce style in CI, use <a href="https://github.com/vale-cli/vale">Vale</a>. This repository also generates a Vale style from the detector's pattern tables; <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/vale/README.md"><code>vale/README.md</code></a> covers it.</p>
 <h3>More from me</h3>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and leaves a handoff note when a session with a goal closes. Add `lit` to a…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and leaves a handoff note when a session with a goal closes. Add `lit` to a…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and leaves a handoff note when a session with a goal closes. Add `lit` to a…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that checks work against a stated goal and leaves a handoff note when a session with a goal closes. Add `lit` to a request to start the workflow, which can include writing a failing test, making it pass, and reporting what was checked; it also offers a goal and timeline pane in Hermes Desktop 0.23 or later.",
+  "description": "LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and includes a goal and workflow pane for Hermes Desktop 0.23 or later.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-11-27T06:39:18.000Z",
+  "dateModified": "2026-11-29T15:59:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-27</span>
+    <span><span class="meta-label">updated</span>2026-11-29</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that checks work against a stated goal and leaves a handoff note when a session with a goal closes. Add `lit` to a request to start the workflow, which can include writing a failing test, making it pass, and reporting what was checked; it also offers a goal and timeline pane in Hermes Desktop 0.23 or later.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and includes a goal and workflow pane for Hermes Desktop 0.23 or later.</p>
     <ul class="summary-highlights">
-      <li>Checks that goal criteria and test evidence are satisfied before marking work done.</li>
-      <li>Writes handoff cards under `.hermes/lithermes/handoff/` for later sessions.</li>
-      <li>Offers planning, build, and review commands for a step-by-step workflow.</li>
+      <li>Requires watched test commands to finish with exit 0 for signed receipts.</li>
+      <li>Offers a six-step workflow from exploration through handoff.</li>
+      <li>Stores session handoff cards under `.hermes/lithermes/handoff/`.</li>
     </ul>
   </div>
 </section>
@@ -203,8 +203,8 @@
 </tr>
 <tr>
 <td>3. Plan</td>
-<td><code>lit-crucible &lt;approach&gt;</code> or <code>lit plan &lt;task&gt;</code></td>
-<td>Crucible attacks the approach first and hands what survives to a plan; <code>lit plan</code> writes the plan file and changes no code</td>
+<td><code>lit-crucible &lt;approach&gt;</code> or <code>lit plan &lt;task&gt;</code>, then <code>/review-plan &lt;plan file&gt;</code></td>
+<td>Crucible attacks the approach first and hands what survives to a plan; <code>lit plan</code> writes the plan file and changes no code; <code>/review-plan</code> checks it before you build</td>
 </tr>
 <tr>
 <td>4. Build</td>
@@ -238,7 +238,7 @@
 <p>LitHermes gives each session a routine and keeps a record of it; for a bigger change, <code>lit plan</code> writes a plan you approve before anything is edited. Goals, plans and evidence stay on disk, so a fresh session reads them and carries on. Hermes still runs the model, the tools and your sign-in; LitHermes adds the way of working on top.</p>
 <p>It suits people who already use Hermes on work that has to hold up: code that must keep passing its tests, reports and decks that go to other people, research you want sources for. It helps most when the work outlasts one sitting, or when you start it at your desk and check on it later from a phone through a gateway.</p>
 <h3>Install</h3>
-<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.0.51</code>. Run this in any terminal:</p>
+<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.0.52</code>. Run this in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <table>
@@ -365,7 +365,7 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 </tr>
 </tbody></table>
 <p>LitHermes builds the row from the plan, the run and the litgoal criteria saved in your project, so it keeps up without the model reporting each step. A stage with nothing saved is left out, and file names and commands never appear.</p>
-<p><strong>The Ignition skin.</strong> The Hermes CLI gets a look of its own: the skin greets you with the small LIT mark and <code>LIT ready</code>, says <code>stay lit</code> when you leave, and draws the banner in orange, lime, ivory and navy.</p>
+<p><strong>The Ignition skin.</strong> The Hermes CLI gets a look of its own: the skin greets you with the small sunset mark, the <code>LitHermes</code> version and <code>LIT ready</code>, says <code>stay lit</code> when you leave, and draws the banner in orange, lime, ivory and navy.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/screens/welcome-dark.webp"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/screens/welcome-light.webp" width="960" alt="Terminal card titled demo — hermes. After ~/demo $ hermes and a line of dots for the cut Hermes banner, the small LIT mark in orange, ivory and lime, then the lines &quot;LitHermes&quot; and &quot;LIT ready&quot;, and another line of dots. Below, the typed &quot;/exit&quot; is followed by &quot;Shutting down… (finalizing session)&quot; and then &quot;stay lit&quot;."></picture></p>
 
 <p><em>Captured from a real Hermes session with the Ignition skin selected. The Hermes banner, tip and warnings between the pictured lines are cut.</em></p>
@@ -411,7 +411,7 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/automatic-handoff.md">Automatic handoff</a> goes through each step and says who does it.</p>
 <h4>While you are away</h4>
-<p>Two helpers tell you when a long run needs you. Both stay off until you turn them on.</p>
+<p>A <code>/start-work</code> run names each parked step in one line under the reply; that is on by default, and <code>LITHERMES_PARK_PING=0</code> turns it off. Two more helpers tell you when a long run needs you. Both stay off until you turn them on.</p>
 <ul>
 <li><strong>A message when a step parks.</strong> Type <code>/lit-loop ping on</code> (or set <code>LITHERMES_PARK_PING=1</code>). When a bounded run parks a step, Hermes posts one line: the run, the step, and that <code>lit approve</code> allows it and <code>lit deny</code> refuses it. On a messaging gateway it lands in the chat; in the TUI or Desktop it is a notification. Approving stays with you. <code>/lit-loop ping off</code> turns it off.</li>
 <li><strong>A follow-up report.</strong> <code>hermes lithermes followup --every "every 2h"</code> prints a job for Hermes' cron scheduler and creates nothing itself; add it with the <code>hermes cron create</code> line it shows. Each time the job fires, LitHermes reads the plan rows, bounded runs and parked steps, and sends one report only when something changed. That cron session can only read.</li>
@@ -431,11 +431,11 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 </tr>
 <tr>
 <td><code>lit plan add CSV export to the reports page</code></td>
-<td>A plan file and no code change, ending in one test command that decides when it is done; answer <code>yes</code> and you get the <code>/goal</code> lines to paste. <code>/start-work &lt;the plan file it wrote&gt;</code> then runs it row by row and closes itself when the check passes. A step that needs you, such as a push, waits in one list you answer once: <code>lit approve</code> runs the local, undoable steps and only <code>lit approve x</code> runs the rest (<a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/guide.md#start-work-autopilot">autopilot</a>; BLOCKED: Hermes has no turn-end hook that can continue a turn without a code edit, so an open run goes on with your next message)</td>
+<td>A plan file and no code change, ending in one test command that decides when it is done; answer <code>yes</code> to start the work, or <code>yes goal</code> to start it and get the <code>/goal</code> lines to paste. Typing <code>/start-work &lt;the plan file it wrote&gt;</code> starts the same run. It goes row by row and closes itself when the check passes. A step that needs you, such as a push, waits in one list you answer once: <code>lit approve</code> runs the local, undoable steps and only <code>lit approve x</code> runs the rest (<a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/guide.md#start-work-autopilot">autopilot</a>; BLOCKED: Hermes has no turn-end hook that can continue a turn without a code edit, so an open run goes on with your next message)</td>
 </tr>
 <tr>
 <td><code>lit review the changes on this branch</code></td>
-<td>A plan review, or five reviewers who read the finished change separately and lead with what they found</td>
+<td>A plan review, or five reviewers who read the finished change separately and lead with what they found; <code>/review-plan plans/&lt;file&gt;.md</code> asks for the read-only plan review, which ends in <code>PASS</code>, <code>ITERATE</code> or <code>NEEDS-CONTEXT</code></td>
 </tr>
 <tr>
 <td><code>lit research how do popular CLIs migrate old config files?</code></td>
