@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>praveen-ks-2001/hermes-agent-template — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway and user…">
+<meta name="description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
 <link rel="canonical" href="https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template">
 <meta property="og:title" content="praveen-ks-2001/hermes-agent-template — Hermes Atlas">
-<meta property="og:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway and user…">
+<meta property="og:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="praveen-ks-2001/hermes-agent-template — Hermes Atlas">
-<meta name="twitter:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway and user…">
+<meta name="twitter:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-template&amp;subtitle=One-click+Railway+template+for+Hermes+Agent.+A+web+admin+dashboard+for+provider%2Fchannel+setup%2C+gateway+supervision%2C+user+pairing%2C+and+backup%2Frestore%2C+with+the+native+Hermes+UI+prox&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template#software",
   "name": "hermes-agent-template",
-  "description": "This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway and user pairing. It also provides the Hermes web UI behind the same login, plus backup and restore for Hermes-home data.",
+  "description": "This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also provides user pairing, live status and logs, and backup and restore for Hermes-home data.",
   "url": "https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template",
   "codeRepository": "https://github.com/praveen-ks-2001/hermes-agent-template",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "praveen-ks-2001",
     "url": "https://github.com/praveen-ks-2001"
   },
-  "dateModified": "2026-11-28T07:00:42.000Z",
+  "dateModified": "2026-11-28T20:27:21.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway and user pairing. It also provides the Hermes web UI behind the same login, plus backup and restore for Hermes-home data.</p>
+    <p class="summary-text">This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also provides user pairing, live status and logs, and backup and restore for Hermes-home data.</p>
     <ul class="summary-highlights">
-      <li>Configure providers, channels, and tools in a setup wizard</li>
-      <li>Manage gateway status, logs, and user pairing in the browser</li>
-      <li>Create and restore backups of Hermes-home data</li>
+      <li>Password-protected setup and Hermes dashboards</li>
+      <li>Start, stop, or restart the gateway from a browser</li>
+      <li>Approve or deny user pairing requests</li>
     </ul>
   </div>
 </section>
@@ -243,7 +243,7 @@
 <p>All other configuration (LLM provider, model, channels, tools) is managed through the admin dashboard.</p>
 <h3>Supported Providers</h3>
 <p>Selectable from the setup wizard's dropdown:</p>
-<p>ChatGPT (OAuth), OpenRouter, Anthropic (Claude), Google AI Studio, xAI (API key <strong>or</strong> SuperGrok OAuth), DeepSeek, Qwen Cloud (DashScope), GLM / Z.AI, Kimi, MiniMax (global <strong>and</strong> China), NVIDIA NIM, Fireworks AI, NovitaAI, Atlas Cloud, Arcee AI, Step Plan, GMI Cloud, Hugging Face, GitHub Copilot, OpenCode Zen, OpenCode Go, Kilo Code, Ollama Cloud, Actual Computer, AWS Bedrock, Azure Foundry, <strong>9Router</strong>, <strong>OmniRoute</strong>, and any OpenAI-compatible <strong>Custom Endpoint</strong>.</p>
+<p>ChatGPT (OAuth), OpenRouter, Anthropic (Claude), Google AI Studio, xAI (API key <strong>or</strong> SuperGrok OAuth), DeepSeek, Qwen Cloud (DashScope), GLM / Z.AI, Kimi, MiniMax (global <strong>and</strong> China), NVIDIA NIM, Fireworks AI, NovitaAI, Atlas Cloud, Arcee AI, Step Plan, GMI Cloud, Hugging Face, OpenCode Zen, OpenCode Go, Kilo Code, Ollama Cloud, Actual Computer, AWS Bedrock, Azure Foundry, <strong>9Router</strong>, <strong>OmniRoute</strong>, and any OpenAI-compatible <strong>Custom Endpoint</strong>.</p>
 <p>9Router and OmniRoute are separately deployed routing gateways, not services bundled into this image. Select either one in the setup wizard and enter the gateway's reachable OpenAI-compatible <code>/v1</code> URL, its endpoint API key, and a model or combo name. Both can remain configured at the same time; OmniRoute defaults the model field to its <code>auto</code> smart-routing alias.</p>
 <p>Every other provider Hermes supports can still be configured from the Hermes Dashboard → <strong>Keys</strong> tab — the wizard covers the common ones, not the limit.</p>
 <blockquote>
@@ -257,7 +257,7 @@
 <h3>Supported Channels</h3>
 <p>Telegram, Discord, Slack, WhatsApp, Email, Mattermost, Matrix</p>
 <h3>Supported Tool Integrations</h3>
-<p>Parallel (search), Firecrawl (scraping), Keenable (search), Tavily (search), Perplexity (search), FAL (image gen), Browserbase, GitHub, OpenAI Voice (Whisper/TTS), Honcho (memory)</p>
+<p>Parallel (search), Firecrawl (scraping), Keenable (search), Tavily (search), Perplexity (search), FAL (image gen), Browserbase and Browser Use (cloud browsers — web browsing is off until one is set, since the image has no local browser), GitHub, OpenAI Voice (Whisper/TTS), Honcho (memory)</p>
 <h3>Architecture</h3>
 <p>Build and startup utilities live in <code>template_helpers/</code>; <code>server.py</code> and <code>start.sh</code> are the application and entrypoint.</p>
 <p>One container runs a single public process that fronts two managed Hermes subprocesses:</p>
@@ -293,7 +293,7 @@ docker run --rm -it -p 8080:8080 -e PORT=8080 -e ADMIN_PASSWORD=changeme -v herm
 <p>If a hand-edited or restored <code>.env</code> pins a different <code>HERMES_PYTHON</code>, <code>HERMES_RUNTIME_DIR</code>, <code>PYTHONPATH</code>, <code>PYTHONHOME</code> or <code>VIRTUAL_ENV</code>, preparation stops with the conflicting key names. The file and its credentials are preserved. Remove or update those runtime overrides through an operator volume edit to match the image, then retry preparation; normal provider and channel settings are unaffected.</p>
 <p>After an optional integration asks for a restart, use <strong>Status → Apply dependencies</strong> to reload the dashboard and a running gateway without rewriting config. A deliberately stopped gateway stays stopped; an existing pause remains engaged. Restore also prepares and migrates imported settings before chat starts, even when the backup has an older schema than the currently deployed image.</p>
 <p>For Email with authenticated senders, open <strong>Hermes Dashboard → Channels → Email → Receiving MTA authserv-id</strong> and enter the exact identifier from your receiving server’s topmost <code>Authentication-Results</code> header. Setup flags profiles missing this pin. An account can connect while rejecting incoming messages without it; send a new test email after saving. Do not infer the identifier from the IMAP hostname.</p>
-<p>Changing the release branch later changes the image, not the <code>/data</code> volume. Keep a pre-upgrade full-volume backup and the matching old image for rollback: an older image can refuse a newer config schema, and changing the image does not reverse database migrations.</p>
+<p>Changing the release branch later changes the image, not the <code>/data</code> volume: an older image refuses a newer config schema, and changing the image does not reverse database migrations. So the first time a new Hermes release starts on a volume that already has data, the template saves an <strong>automatic pre-upgrade backup</strong> before any Hermes code runs. It is a standard Hermes backup ZIP, kept in <code>/data/.hermes/backups/</code> and shown in <strong>Setup → Backup &amp; Restore</strong> with a Download button. To go back: download it, point the service at the previous release branch, and restore it from that release's Setup (which also lists it under Safety Snapshots). It holds the data as it was before the upgrade, so later changes are not in it; ChatGPT/xAI may need signing in again. If the volume lacks space for a second copy, the backup is skipped and Setup says so — download a backup yourself before upgrading a nearly full volume.</p>
 <p>If you use named profiles, check each profile's <code>state.db</code> for outgoing final replies still marked <code>pending</code>, <code>attempting</code>, or <code>failed</code> before upgrading from v2026.9.21. v2026.9.21 could write these replies to a named profile's ledger even though boot recovery already checked the root ledger; v2026.9.24 fixes new writes but does not move old rows. The new image logs an advisory and continues when it finds such rows. A sender can make a new request, but that starts a new agent turn and may repeat tool calls or actions; a reply marked <code>attempting</code> may already have been delivered. Resolve important outstanding replies before redeploying, and do not copy rows between databases without a tested recovery plan.</p>
 <p>Run <code>python3 template_helpers/check_pending_deliveries.py --hermes-home /path/to/stopped-volume-copy</code> on a consistent copy of the old volume. It prints counts without message contents and exits <code>0</code> when clear, <code>2</code> for advisory outstanding replies, or <code>3</code> when a profile could not be checked. Startup continues on <code>2</code> and stops on <code>3</code>; an unreadable ledger has an unknown impact. Do not treat a live file copy without its SQLite WAL files as a reliable clear result.</p>
 <p>Hermes v2026.9.24 distributes Hindsight as a catalog plugin instead of bundling it. Removing the old package from this image does not delete your memory bank or saved Hindsight settings. If any profile selects <code>memory.provider: hindsight</code>, Setup shows a notice to check that profile's Memory status and test real recall and retention after the first turn and after a redeploy. Startup checks selected catalog integrations and shows recovery commands. Installation needs lazy installs and network access; if either is unavailable, install Hindsight from the Hermes plugin catalog for each affected profile. Older Hindsight source can still use dependency helpers removed in v0.22.2; review its native plugin update before setup or repair, preserving any custom changes. Source presence alone does not verify recall or external backup coverage. This image runs as root by default, and Hindsight's <code>local_embedded</code> mode refuses root; use a supported external or cloud mode unless you have customized the runtime user.</p>

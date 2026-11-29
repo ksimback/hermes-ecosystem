@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReinaMacCredy/maestro — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Maestro is a local work record for people and coding agents, storing work items, decisions, sessions, and proof in SQLite within each repository. It provides…">
+<meta name="description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under each repository’s shared Git root. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta property="og:description" content="Maestro is a local work record for people and coding agents, storing work items, decisions, sessions, and proof in SQLite within each repository. It provides…">
+<meta property="og:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under each repository’s shared Git root. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta name="twitter:description" content="Maestro is a local work record for people and coding agents, storing work items, decisions, sessions, and proof in SQLite within each repository. It provides…">
+<meta name="twitter:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under each repository’s shared Git root. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=maestro&amp;subtitle=Local-first+coordination+for+human+and+agent+work%3A+durable+work%2C+decisions%2C+dispatches%2C+evidence%2C+and+prompt-first+methods%2C+powered+by+TypeScript+and+Bun.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ReinaMacCredy/maestro#software",
   "name": "maestro",
-  "description": "Maestro is a local work record for people and coding agents, storing work items, decisions, sessions, and proof in SQLite within each repository. It provides commands, plugins, recipes, and skills for tracking work and decisions, checking evidence, and coordinating agent sessions; it runs on Bun and needs no background service.",
+  "description": "Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under each repository’s shared Git root. It provides commands, plugins, recipes, and skills for managing work, while hooks for Claude Code and Codex can print a brief at session start and when a prompt is submitted.",
   "url": "https://hermesatlas.com/projects/ReinaMacCredy/maestro",
   "codeRepository": "https://github.com/ReinaMacCredy/maestro",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "ReinaMacCredy",
     "url": "https://github.com/ReinaMacCredy"
   },
-  "dateModified": "2026-11-25T00:31:32.000Z",
+  "dateModified": "2026-11-29T00:06:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-25</span>
+    <span><span class="meta-label">updated</span>2026-11-29</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Maestro is a local work record for people and coding agents, storing work items, decisions, sessions, and proof in SQLite within each repository. It provides commands, plugins, recipes, and skills for tracking work and decisions, checking evidence, and coordinating agent sessions; it runs on Bun and needs no background service.</p>
+    <p class="summary-text">Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under each repository’s shared Git root. It provides commands, plugins, recipes, and skills for managing work, while hooks for Claude Code and Codex can print a brief at session start and when a prompt is submitted.</p>
     <ul class="summary-highlights">
-      <li>Stores work, decisions, sessions, and proof in SQLite.</li>
-      <li>Includes recipes, skills, plugins, and repository-level policy gates.</li>
-      <li>Optional team layer records agent hand-offs.</li>
+      <li>Runs on Bun and requires no background service.</li>
+      <li>Tracks work items, decisions, blockers, and proof.</li>
+      <li>Supports read-only inspection with MAESTRO_READ_ONLY=1.</li>
     </ul>
   </div>
 </section>
@@ -157,13 +157,13 @@
   <section class="readme" data-nosnippet>
     <h2>maestro</h2>
 <p>Maestro is a local record of work for people and coding agents. It keeps work
-items, decisions, sessions, and proof in a SQLite store under <code>.maestro/</code> in
+items, decisions, and proof in a SQLite store under <code>.maestro/</code> in
 each repository's shared Git root. It is written in TypeScript, runs on Bun,
 and needs no background service.</p>
 <p>Documentation: <a href="https://maestro.maccredyreina.me/">maestro.maccredyreina.me</a></p>
 <h3>Three layers</h3>
 <ul>
-<li>The <strong>kernel</strong> owns the store, the event log, sessions, command routing, and
+<li>The <strong>kernel</strong> owns the store, the event log, command routing, and
 plugin loading. It holds mechanism only, not workflow rules.</li>
 <li><strong>Plugins</strong> add verbs and optional gates. A repository turns gates on or off
 in <code>.maestro/config</code>.</li>
@@ -209,14 +209,15 @@ maestro work done w1 --check "bun test tests/csv.test.ts"
 maestro work list
 </code></pre>
 <ul>
-<li><code>work add "&lt;title&gt;" --start</code> creates the card and claims it for your session
-in one command. Without <code>--start</code> the card is created open, with no holder.</li>
+<li><code>work add "&lt;title&gt;" --start</code> creates the card and marks it active in one
+command. Without <code>--start</code> the card is created open.</li>
 <li><code>work done &lt;id&gt; --check "&lt;command&gt;"</code> runs the command in the repository root
 and records its exit code, duration, commit, and whether the tree was clean.
 A failing check is recorded and the card still closes. <code>--evidence "&lt;text&gt;"</code>
 records plain text instead and is shown as <code>proof kind: text</code>.</li>
-<li><code>work list</code> prints open and active cards with their holder (<code>held by &lt;session&gt; (live|dead)</code>), blockers, and gates, then one line that counts done
-and cancelled cards. <code>--all</code> lists every card; <code>--parent &lt;id&gt;</code> lists one
+<li><code>work list</code> prints open and active cards with their blockers, gates, and the
+age of each active card's last event, then one line that counts done and
+cancelled cards. <code>--all</code> lists every card; <code>--parent &lt;id&gt;</code> lists one
 card's children.</li>
 </ul>
 <p>A decision records a choice and why it was made:</p>
@@ -225,7 +226,8 @@ card's children.</li>
 <p><code>decision add</code> records and locks the choice in one command. When a choice
 must wait for the owner, write it with <code>decision draft --needs-owner</code> and lock
 it later with <code>decision lock</code>.</p>
-<p>Large or risky work gets a bundle: a folder with <code>SPEC.md</code>, <code>NOTES.md</code>, and
+<p>A bundle is for high-risk scope, coordinated writers, or a user's request, never
+for a session change alone: a folder with <code>SPEC.md</code>, <code>NOTES.md</code>, and
 <code>VERIFY.md</code> under <code>.maestro/bundle/&lt;id&gt;</code>. Open it with
 <code>maestro bundle open &lt;id&gt; --work &lt;work-id&gt;</code>. When <code>work done</code> closes the last
 open card linked to the bundle, the bundle archives itself and reports any
@@ -239,10 +241,11 @@ Empty required arguments are refused.</p>
 <h3>Verb tour</h3>
 <ul>
 <li><code>maestro work add|start|note|done|show|list|cancel</code> runs the work lifecycle;
-<code>maestro work block|unblock|release|reclaim</code> manage blockers and leases.</li>
+<code>maestro work block|unblock</code> manage blockers.</li>
 <li><code>maestro decision add|draft|lock|withdraw|show|list</code> records choices.</li>
 <li><code>maestro bundle open|close|list|show|check</code> runs design bundles;
-<code>maestro handoff</code> seeds a bundle's NOTES.md from the store and Git.</li>
+<code>maestro handoff</code> renders a bundle's NOTES.md from the store and Git,
+refreshes what it rendered and keeps hand-edited sections.</li>
 <li><code>maestro attention</code> lists what needs a person in this repository, and
 <code>maestro brief</code> summarizes every registered repository.</li>
 <li><code>maestro search</code> finds work, decisions, notes, terms, bundles, and memory
@@ -270,14 +273,14 @@ so in one line.</p>
 <h3>Read-only mode</h3>
 <p>Set <code>MAESTRO_READ_ONLY=1</code> to inspect a store without changing it. Read
 commands such as <code>work list</code>, <code>search</code>, and <code>recipe show</code> still run. Commands
-that write fail with <code>READ_ONLY</code>, and no session, lease, or liveness update is
-saved. <code>maestro help</code> marks each verb that runs in this mode with <code>*</code>.</p>
+that write fail with <code>READ_ONLY</code>. <code>maestro help</code> marks each verb that runs in
+this mode with <code>*</code>.</p>
 <h3>Harness integration</h3>
 <p><code>maestro install</code> writes hooks for Claude Code and Codex and merges only
 Maestro's own entries. On <code>SessionStart</code> and <code>UserPromptSubmit</code> the hook
-records the session and prints a short brief: how to add and close tracked
-work, the work this session holds, and where the playbooks are. Install adds
-nothing to <code>CLAUDE.md</code> or <code>AGENTS.md</code>. <code>maestro mcp serve</code> delivers the
+prints a short brief: how to add and close tracked work, the next step of the
+active cards checkpointed most recently, and where the playbooks are. Install
+adds nothing to <code>CLAUDE.md</code> or <code>AGENTS.md</code>. <code>maestro mcp serve</code> delivers the
 same brief through MCP and offers no tools.</p>
 <h3>Recipes, skills, and plugins</h3>
 <p><code>maestro recipe list</code> names every shipped recipe. Most are playbooks: the
@@ -288,33 +291,6 @@ default: <code>policy-proof</code> (<code>work done</code> needs a check, eviden
 proof) and <code>policy-breakdown</code> (a card whose write-like children are still
 open cannot be started or finished). <code>policy-card-budget</code> and <code>policy-auto-pr</code> are off until you enable
 them.</p>
-<h3>Teams (SLP)</h3>
-<p>SLP is Maestro's team layer. It runs several agents on one project, each in
-its own pane of <a href="https://herdr.dev">Herdr</a>, a terminal workspace for agents,
-and records every hand-off in the store. It is a built-in plugin named <code>slp</code> and is off by default. Turn it on
-with <code>maestro plugin enable slp</code> in the Hub room and in the project.
-<code>maestro team start</code> also turns it on in the project it starts a team for.</p>
-<p>A team has one shape. Your Hub agent in <code>~/maestro</code> starts the team and
-reviews the Lead. The Lead does the work itself or hands bounded pieces to
-Peers, and reviews what each Peer returns. Each of these roles is a seat: one
-agent session with its own mandate. The contract every seat follows is
-<code>~/maestro/SLP.md</code>, which <code>team start</code> pins into the project. <code>--lead-model</code>
-and <code>--peer-model</code> choose the model each seat launches with. The team uses
-nine operations:</p>
-<pre><code class="language-text">maestro team start
-maestro team stop
-maestro status [work-id]
-maestro work add
-maestro work take
-maestro work note
-maestro work return
-maestro work accept
-maestro decide
-</code></pre>
-<p>SLP is a cooperative-agent protocol, not a shell security sandbox. It checks
-its own operations, but it does not block native commands or direct Herdr
-calls. Read <a href="https://maestro.maccredyreina.me/getting-started/slp-setup/">SLP setup and storage</a>
-before starting a team.</p>
 <h3>Rust-era data</h3>
 <p>The last Rust stores are kept under <code>legacy/rust/</code>; see
 <a href="https://github.com/ReinaMacCredy/maestro/blob/main/legacy/rust/README.md"><code>legacy/rust/README.md</code></a>. A store that holds imported

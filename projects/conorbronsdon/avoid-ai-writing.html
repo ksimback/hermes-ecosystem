@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/avoid-ai-writing — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English prose to address AI-writing patterns. It offers rewrite,…">
+<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content to address patterns commonly associated with…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English prose to address AI-writing patterns. It offers rewrite,…">
+<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content to address patterns commonly associated with…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English prose to address AI-writing patterns. It offers rewrite,…">
+<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content to address patterns commonly associated with…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=avoid-ai-writing&amp;subtitle=Skill+that+audits+and+rewrites+content+to+remove+AI+writing+patterns.+Use+it+with+your+favorite+agents+including+Claude+Code%2C+OpenClaw%2C+Codex%2C+and+Hermes.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing#software",
   "name": "avoid-ai-writing",
-  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English prose to address AI-writing patterns. It offers rewrite, detect-only, and in-place editing modes, with optional voice profiles and configurable editing passes.",
+  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content to address patterns commonly associated with AI-generated text. It offers rewrite, detect-only, in-place editing, and structure-audit modes, along with optional voice profiles.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-11-24T23:58:06.000Z",
+  "dateModified": "2026-11-29T07:46:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6404
+    "userInteractionCount": 6409
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-24</span>
+    <span><span class="meta-label">updated</span>2026-11-29</span>
   </div>
 
   <div class="actions">
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English prose to address AI-writing patterns. It offers rewrite, detect-only, and in-place editing modes, with optional voice profiles and configurable editing passes.</p>
+    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content to address patterns commonly associated with AI-generated text. It offers rewrite, detect-only, in-place editing, and structure-audit modes, along with optional voice profiles.</p>
     <ul class="summary-highlights">
-      <li>Flags patterns across content, language, structure, and communication.</li>
-      <li>Includes a bundled detector for scoring text.</li>
-      <li>Refuses in-place edits to source code and structured data.</li>
+      <li>Rewrite mode applies up to two editing passes.</li>
+      <li>Detect mode flags patterns without rewriting.</li>
+      <li>In-place editing refuses source code and structured files.</li>
     </ul>
   </div>
 </section>
@@ -178,11 +178,15 @@
 <hr>
 <p>A portable writing skill for <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>, Codex,  <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>, and any other <a href="https://agentskills.io">agentskills.io</a>-compatible agent. Audits and rewrites content to remove AI writing patterns ("AI-isms").</p>
 <p>The rules and bundled detector are calibrated for English. See <a href="#community--multilingual">community language adaptations</a> for independently maintained versions in other languages.</p>
-<p><strong>Three modes:</strong></p>
+<blockquote>
+<p><strong>Signals, not proof.</strong> This is a writing-quality tool, not a verdict on who wrote something. The patterns it flags are more common in AI output, but people produce them too, especially under deadline, in an unfamiliar genre, or in a second language. Don't use its findings or score as the sole basis for a decision about a person: grading, academic integrity, hiring, publication, or attribution. See <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/SKILL.md#what-this-skill-is-and-isnt">What this skill is and isn't</a>.</p>
+</blockquote>
+<p><strong>Four modes:</strong></p>
 <ul>
 <li><strong>Rewrite</strong> (default) — flags AI patterns, applies up to two editing passes, verifies the result when possible, and returns one final version.</li>
 <li><strong>Detect</strong> — flags AI patterns without rewriting. Shows which flags are real problems vs. judgment calls. Useful when patterns might be intentional, when auditing content you don't want altered, or when you just want a quick scan.</li>
 <li><strong>Edit</strong> — edits a prose file in place (via the Edit tool) with minimal, targeted changes, preserving passages that are already human. Source code, configuration, and generated data are refused because prose rewrites can corrupt structured content. Returns an edits-made + verification report, not the full file.</li>
+<li><strong>Structure</strong> — audits a piece's order and development: beat order, where and how often the thesis is stated, which threads resolve, the tangent count, and named versus vague references. Reports findings only, with no score and no rewrite. Skips docs and release notes, where a fixed skeleton is the format.</li>
 </ul>
 <p>Use <code>--iterate 1|2</code> to set the editing-pass ceiling. <code>--iterate 1</code> allows the initial rewrite only. <code>--iterate 2</code> uses the default maximum of an initial rewrite plus one correction or preservation repair, and stops early when no justified in-scope edit remains. Checks do not consume a pass, but any change they prompt does. The skill reports how many editing passes it used and any intentional, protected, or unresolved finding.</p>
 <p>An optional <strong>voice profile</strong> (casual / professional / technical / warm / blunt) sets how the prose should sound, independent of the audience context profile.</p>
@@ -289,6 +293,7 @@ Read and follow the instructions in ~/.claude/skills/avoid-ai-writing/SKILL.md
 </code></pre>
 <p>In the Cowork desktop app, do the same from <strong>Customize → Plugins → Add marketplace from GitHub</strong> (<code>conorbronsdon/avoid-ai-writing</code>), then install <strong>avoid-ai-writing</strong>. The skill auto-triggers from phrases like "remove AI-isms." New releases arrive when the plugin's version is bumped — run <code>/plugin marketplace update</code> to pull them.</p>
 <p>The same plugin install works in Claude Code if you'd rather have a versioned, updatable plugin than the file clone above.</p>
+<p>The plugin has been submitted to Anthropic's plugin directory and is waiting for review. Until it's listed there, install it from this repository's marketplace as shown above. The directory version comes from <code>plugins/avoid-ai-writing-directory/</code>. It has the same skill, catalog and examples but leaves out the bundled Node commands, because the directory accepts only Markdown, text, JSON, YAML and images. Install from the marketplace if you want the deterministic quote, house-style, and preservation checks.</p>
 <blockquote>
 <p>Prefer not to install a plugin? Copy <code>dist/avoid-ai-writing.md</code> into a folder connected to your Cowork session and tell the agent to follow <code>./avoid-ai-writing.md</code> — works as a one-off, no auto-trigger.</p>
 </blockquote>
@@ -411,6 +416,7 @@ python3 scripts/validate-openai-plugin.py . --json
 <li><strong>Assessment</strong> — which flags are clear problems vs. patterns that may be intentional or effective in context</li>
 </ol>
 <p>Trigger detect mode with: "detect," "flag only," "audit only," "just flag," "scan," or similar.</p>
+<p>In <strong>structure mode</strong> (<code>--mode structure</code>), the skill returns the numbered <strong>Skeleton</strong>, <strong>Findings</strong> from five checks (beat order, thesis statements, threads, tangents, named versus vague references), and an <strong>Assessment</strong>. A check with no problem says so. It never edits the text. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md#tolerance-matrix">tolerance matrix</a> sets which context profiles it applies to.</p>
 <h3>Pattern reference</h3>
 <blockquote>
 <p>Representative examples from the catalog — not the exhaustive list (that's <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"><code>references/patterns.md</code></a>). The skill's human-facing prose catalog and the <a href="./detector/">detector engine</a> use <strong>different counts on purpose</strong>: the engine implements 54 <code>type</code> categories because it splits the vocabulary tiers and adds stylometric/fingerprint signals (punctuation distribution, function-word entropy, bypass-trick detection) that work as math over a document rather than as a rule you'd look up. The two are mapped in <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/detector/CATEGORIES.md"><code>detector/CATEGORIES.md</code></a>; don't "fix" one count to match the other.</p>
@@ -1042,14 +1048,13 @@ scores can differ from the current CLI. For the current
 rules, use the CLI or the GitHub Action; the MCP server picks up detector
 changes only when it publishes a new release. It exposes two
 read-only tools: <code>score_text</code> for a compact result and <code>audit_text</code> for the full
-list of findings, suggestions, statistics, and highlighted sentence regions.</p>
-<pre><code class="language-bash">claude mcp add avoid-ai-writing -- npx -y avoid-ai-writing-mcp@0.1.0
-</code></pre>
-<p>The server calls no model and sends no text to a network service. It
+list of findings, suggestions, statistics, and highlighted sentence regions.
+The server calls no model and sends no text to a network service. It
 intentionally has no rewrite tool; rewriting stays in the skill, where the
-agent can apply the full editorial rules and preservation guardrails. See the
-<a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp">MCP repository</a> for
-configuration examples for other MCP hosts.</p>
+agent can apply the full editorial rules and preservation guardrails. The
+<a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp">MCP repository</a> owns
+the install steps for Claude Code and configuration examples for other MCP
+hosts. The Claude plugin does not include or install the server.</p>
 <p>The engine also ships a preservation validator. <code>detector/validate.js</code> checks
 protected content and structure, including code, frontmatter, blockquotes,
 tables, inline code, URLs, paths, and headings. The default gate also blocks
@@ -1102,7 +1107,9 @@ Vale-compatible implementations of those four, alongside ports of <code>proselin
 the guides they implement are not always (see the audit below); the linter ports
 vary, and proselint's is BSD-3-Clause. The two tools do different jobs and
 compose: Vale gates a document against a rule set, applying fixes one alert at a
-time, while this skill rewrites whole passages as you draft.</p>
+time, while this skill rewrites whole passages as you draft. This repository also
+generates a Vale style from the detector's pattern tables;
+<a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/vale/README.md"><code>vale/README.md</code></a> covers what it ports and how to install it.</p>
 <p>Paywalled guides (Chicago, APA, MLA, AP) have no machine-readable
 implementation here or in Vale, and won't get one here. Nothing in this repo
 could verify that a rewrite is Chicago-compliant, so claiming it would fail the
@@ -1116,23 +1123,7 @@ behind that line is public.</p>
 <h3>More from me</h3>
 <p>I run agents against my own email, money, and publishing, so I build the
 guardrails first.</p>
-<p><a href="https://github.com/conorbronsdon">Follow me on GitHub</a> for new tools and practical examples from maintaining them.</p>
-<ul>
-<li><a href="https://conorbronsdon.com/builds/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">What I'm building</a> — public projects across agent skills, MCP servers, creator tools, and Mojo.</li>
-<li><a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Chain of Thought</a> — conversations with the people shipping AI systems.</li>
-<li><a href="https://github.com/conorbronsdon/repo-audit">repo-audit</a> — checks whether repository claims are enforced, advisory, or guidance.</li>
-</ul>
-<h3>Credits</h3>
-<p>Pattern research informed by:</p>
-<ul>
-<li><a href="https://www.pangram.com/">Pangram Labs</a> AI detection research — structural regularity insights, vocabulary flags from a decoder-only classifier trained on 28M human documents</li>
-<li>Wikipedia's <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI-generated text</a> documentation — the canonical reference for AI writing tells, maintained by Wikipedia editors</li>
-<li><a href="https://github.com/blader/humanizer">blader/humanizer</a> Claude Code skill</li>
-<li><a href="https://github.com/brandonwise/humanizer">brandonwise/humanizer</a> — tiered vocabulary system, statistical analysis research (burstiness, sentence length variation, trigram repetition), and rewrite philosophy</li>
-<li><a href="https://github.com/openclaw/openclaw">OpenClaw</a> humanizer skill ecosystem — community patterns and vocabulary research</li>
-</ul>
-<p>Pull requests get an automated first-pass review from <a href="https://github.com/marketplace/qodo-merge-pro-for-open-source">Qodo Merge</a>, free through Qodo's open source program. Thanks to the Qodo team for supporting OSS maintainers.</p>
-<p>Authored by <a href="https://github.com/conorbronsdon">Conor Bronsdon</a> · <a href="https://www.linkedin.com/in/conorbronsdon/">LinkedIn</a> · [Chain of Thought podcast](<a href="https://chainofthought.sho">https://chainofthought.sho</a></p>
+<p>[Follow me on GitHub](<a href="https://github.com/c">https://github.com/c</a></p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/conorbronsdon/avoid-ai-writing#readme">Continue reading on GitHub</a></em></p>
 
