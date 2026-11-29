@@ -544,7 +544,7 @@ Notes:
 After changing MCP config, reload servers with:
 
 ```
-/reload-mcp
+/reload mcp
 ```
 
 ## Tool naming

@@ -604,7 +604,9 @@ BlueBubbles (iMessage)
 
 `"qqbot"`
 
-QQ Bot (Tencent QQ)
+QQ Bot (Tencent QQ) (plugin)
+
+Uses `QQBOT_HOME_CHANNEL`; requires the [`qqbot` plugin](/docs/user-guide/messaging/qqbot)
 
 `"bot-chat"`
 

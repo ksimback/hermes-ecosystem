@@ -238,7 +238,7 @@ Clicking a button resolves the approval inline and replaces the card with the de
 
 ### Meeting Summary Delivery (Teams Meeting Pipeline)
 
-When the [Teams meeting pipeline plugin](/docs/user-guide/messaging/msgraph-webhook) is enabled, this adapter also handles outbound delivery of meeting summaries — one Teams integration surface, not two. After a meeting's transcript is summarized, the writer posts the summary into your chosen Teams target.
+When the [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin is installed (`hermes plugins install teams-pipeline --enable`; see [Teams Meetings](/docs/user-guide/messaging/teams-meetings)), this adapter also handles outbound delivery of meeting summaries — one Teams integration surface, not two. After a meeting's transcript is summarized, the writer posts the summary into your chosen Teams target.
 
 Pipeline summary delivery is configured under the `teams` platform entry alongside the bot config:
 
@@ -249,7 +249,7 @@ platforms:
     extra:
       # existing bot config (client_id, client_secret, tenant_id, port) ...
 
-      # Meeting summary delivery (only used when the teams_pipeline plugin is enabled)
+      # Meeting summary delivery (only used when the teams-pipeline plugin is installed)
       delivery_mode: "graph"       # or "incoming_webhook"
       # For delivery_mode: graph — pick ONE of:
       chat_id: "19:meeting_..."    # post into a Teams chat
@@ -278,7 +278,7 @@ Threaded channel posts or 1:1/group chat posts under the bot's identity via Micr
 
 Requires the [Graph app registration](/docs/guides/microsoft-graph-app-registration) with `ChannelMessage.Send` (channel) or `Chat.ReadWrite.All` (chat) application permissions.
 
-If the `teams_pipeline` plugin is **not** enabled, these settings are inert — they only wire up when the pipeline runtime binds to the Graph webhook ingress.
+If the `teams-pipeline` plugin is **not** installed and enabled, these settings are inert — they only take effect once the plugin binds itself to the `msgraph_webhook` ingress.
 
 * * *
 

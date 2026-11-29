@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline
 
-Use this guide after you have already enabled the feature from [Teams Meetings](/docs/user-guide/messaging/teams-meetings).
+Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [Teams Meetings](/docs/user-guide/messaging/teams-meetings).
 
 This page covers:
 
@@ -151,6 +151,8 @@ hermes teams-pipeline show <job-id>
 ```
 hermes teams-pipeline run <job-id>
 ```
+
+`run` re-fetches the meeting artifacts and re-summarizes the stored job into the job store, with an empty pipeline config and no sinks: it does not deliver the summary anywhere. It has no automated test and has not been run against a real tenant.
 
 ### Dry-run meeting artifact fetches
 

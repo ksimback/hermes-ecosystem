@@ -14,7 +14,7 @@ Render
 
 Logged out (`s.logged_in === false`)
 
-Overlay never opens. `sys`: `💳 Not logged into Nous Portal — run /portal to log in, then /topup.`
+Overlay never opens. `sys`: `💳 Not logged into Nous Portal — run /portal to log in, then /billing topup.`
 
 `billing.state` RPC fetch fails (transport/timeout)
 
@@ -144,7 +144,7 @@ if present
 
 `auto_top_up_disabled_failures`
 
-`Auto-reload was turned off after repeated charge failures. Fix the card issue, then re-enable it from /topup → Auto-reload.`
+`Auto-reload was turned off after repeated charge failures. Fix the card issue, then re-enable it from /billing topup → Auto-reload.`
 
 if present
 
@@ -246,7 +246,7 @@ Same portal funnel — parity with `cli.py`'s `_billing_portal_hint`.
 
 Poll timeout (still `pending` past the 5-min cap)
 
-`🟡 Still processing after 5 minutes — this is a timeout, not a failure. Check /topup or the portal shortly.`
+`🟡 Still processing after 5 minutes — this is a timeout, not a failure. Check /billing topup or the portal shortly.`
 
 \+ `Portal:` line if `portalUrl`. Explicitly NOT called a failure.
 
@@ -356,7 +356,7 @@ Result
 
 `r === null` (transport failure on the charging route)
 
-`Couldn't confirm the upgrade — your card may or may not have been charged. Re-run /subscription to check your plan before trying again.` — ambiguous, never a blind retry.
+`Couldn't confirm the upgrade — your card may or may not have been charged. Re-run /billing upgrade to check your plan before trying again.` — ambiguous, never a blind retry.
 
 `reason: 'authentication_required'` **or** `reason: 'subscription_payment_intent_requires_action'`
 

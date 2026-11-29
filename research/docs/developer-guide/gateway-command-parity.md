@@ -6,7 +6,7 @@ Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gate
 
 **Gateway (`slash.exec`)**: `read` = the real handler runs for a local session (proved by `tests/gateway/test_session_read_commands.py`); `control` = admission-fenced write (`/approve` `/deny` resolve this session's waiting approval, `tests/gateway/test_session_approval_commands.py`); `refused`. **Notes**: `per-session setting (gateway handler)` = the messaging handler runs and applies the setting to this local session (its next turn and `config.get`), saving config.yaml only where the handler does; `client-local (cli_only)` commands are terminal/UI features of a client.
 
-105 registry commands: 29 control, 19 read, 57 refused.
+101 registry commands: 30 control, 20 read, 51 refused.
 
 Command
 
@@ -76,6 +76,20 @@ slash.exec
 
 slash.exec
 
+`/backup`
+
+refused
+
+HermesCLI.\_cmd\_backup
+
+slash.exec: refused
+
+action: backup
+
+slash.exec: refused
+
+client-local (cli\_only)
+
 `/battery`
 
 refused
@@ -84,7 +98,7 @@ HermesCLI.\_handle\_battery\_command
 
 sidecar: system.battery (preference not saved)
 
-slash.exec: refused
+unavailable: terminal
 
 slash.exec: refused
 
@@ -101,6 +115,18 @@ prompt.background
 action: background
 
 slash.exec: refused
+
+`/billing`
+
+read
+
+HermesCLI.\_handle\_billing\_command
+
+local
+
+slash.exec
+
+slash.exec
 
 `/blueprint` (/bp)
 
@@ -192,7 +218,7 @@ session.mutate reset
 
 client-local (cli\_only)
 
-`/codex-runtime` (/codex\_runtime)
+`/codex-runtime`
 
 control
 
@@ -348,7 +374,7 @@ HermesCLI.\_handle\_discard\_command
 
 slash.exec: refused
 
-slash.exec: refused
+unavailable: terminal
 
 prompt.resolve\_unknown
 
@@ -363,20 +389,6 @@ slash.exec
 slash.exec
 
 slash.exec
-
-`/export`
-
-refused
-
-HermesCLI.\_handle\_export\_command
-
-slash.exec: refused
-
-action: export
-
-slash.exec: refused
-
-client-local (cli\_only)
 
 `/fast`
 
@@ -400,7 +412,7 @@ HermesCLI.\_handle\_focus\_command
 
 local (preference not saved)
 
-slash.exec: refused
+unavailable: terminal
 
 slash.exec: refused
 
@@ -507,20 +519,6 @@ HermesCLI.\_handle\_image\_command
 local
 
 unavailable: terminal
-
-slash.exec: refused
-
-client-local (cli\_only)
-
-`/import`
-
-refused
-
-HermesCLI.\_handle\_import\_command
-
-slash.exec: refused
-
-action: import
 
 slash.exec: refused
 
@@ -662,6 +660,20 @@ picker: model
 
 session.mutate model
 
+`/mute`
+
+refused
+
+messaging-only: unknown command
+
+slash.exec: refused
+
+unavailable: messaging
+
+slash.exec: refused
+
+messaging-only
+
 `/new` (/reset)
 
 refused
@@ -704,17 +716,15 @@ client-local (cli\_only)
 
 `/pause`
 
-refused
+control
 
-messaging-only: unknown command
+HermesCLI.\_handle\_pause\_command
 
-slash.exec: refused
+slash.exec
 
-slash.exec: refused
+slash.exec
 
-slash.exec: refused
-
-messaging-only
+slash.exec
 
 `/personality`
 
@@ -756,33 +766,17 @@ slash.exec
 
 slash.exec
 
-`/platform`
-
-refused
-
-messaging-only: unknown command
-
-slash.exec: refused
-
-slash.exec: refused
-
-slash.exec: refused
-
-messaging adapters; `pause`/`resume` mutate them
-
-`/platforms` (/gateway)
+`/platforms`
 
 read
 
-HermesCLI.\_show\_gateway\_status
+HermesCLI.\_cmd\_platforms
 
 slash.exec
 
 unavailable: terminal
 
 slash.exec
-
-client-local (cli\_only)
 
 `/plugins`
 
@@ -818,7 +812,7 @@ HermesCLI.\_handle\_prompt\_compose\_command
 
 local
 
-slash.exec: refused
+unavailable: terminal
 
 slash.exec: refused
 
@@ -898,32 +892,6 @@ HermesCLI.\_cmd\_reload
 
 canonical route
 
-unavailable: terminal
-
-slash.exec: refused
-
-client-local (cli\_only)
-
-`/reload-mcp` (/reload\_mcp)
-
-refused
-
-HermesCLI.\_confirm\_and\_reload\_mcp
-
-canonical route
-
-unavailable: advanced
-
-slash.exec: refused
-
-`/reload-skills` (/reload\_skills)
-
-refused
-
-HermesCLI.\_cmd\_reload\_skills
-
-commands.catalog, skills.reload
-
 unavailable: advanced
 
 slash.exec: refused
@@ -936,7 +904,7 @@ messaging-only: unknown command
 
 slash.exec: refused
 
-unavailable: terminal
+unavailable: messaging
 
 slash.exec: refused
 
@@ -954,7 +922,7 @@ picker: session
 
 slash.exec: refused
 
-switches the messaging chat's session; local clients resume by id
+switches the messaging chat's session; local clients resume by id; bare lists origin-scoped (`/resume all` needs a messaging admin)
 
 `/retry`
 
@@ -1022,21 +990,7 @@ slash.exec: refused
 
 the gateway handler writes its file on the gateway host; Desktop saves `session.export` text through its own dialog
 
-`/sessions`
-
-refused
-
-HermesCLI.\_handle\_sessions\_command
-
-local
-
-picker: session
-
-slash.exec: refused
-
-messaging origin-scoped listing (`/sessions all` needs a messaging admin)
-
-`/sethome` (/set-home)
+`/sethome`
 
 refused
 
@@ -1044,7 +998,7 @@ messaging-only: unknown command
 
 slash.exec: refused
 
-unavailable: terminal
+unavailable: messaging
 
 slash.exec: refused
 
@@ -1078,20 +1032,6 @@ slash.exec: refused
 
 client-local (cli\_only)
 
-`/snapshot` (/snap)
-
-refused
-
-HermesCLI.\_handle\_snapshot\_command
-
-slash.exec: refused
-
-unavailable: terminal
-
-slash.exec: refused
-
-client-local (cli\_only)
-
 `/start`
 
 refused
@@ -1100,7 +1040,7 @@ messaging-only: unknown command
 
 slash.exec: refused
 
-slash.exec: refused
+unavailable: messaging
 
 slash.exec: refused
 
@@ -1178,7 +1118,7 @@ HermesCLI.\_show\_subscription
 
 sidecar: subscription.state
 
-slash.exec: refused
+unavailable: settings
 
 slash.exec: refused
 
@@ -1230,7 +1170,7 @@ HermesCLI.\_handle\_tools\_command
 
 refused: not available yet
 
-slash.exec: refused
+unavailable: terminal
 
 session.info
 
@@ -1258,7 +1198,7 @@ messaging-only: unknown command
 
 slash.exec: refused
 
-slash.exec: refused
+unavailable: messaging
 
 slash.exec: refused
 
@@ -1316,7 +1256,7 @@ slash.exec
 
 control
 
-HermesCLI.\_toggle\_verbose
+HermesCLI.\_handle\_verbose\_command
 
 config.set
 

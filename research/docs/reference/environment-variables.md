@@ -1602,7 +1602,7 @@ Comma-separated Feishu user IDs allowed to message the bot
 
 `FEISHU_ALLOW_BOTS`
 
-`none` (default) / `mentions` / `all` — accept inbound messages from other bots. See [bot-to-bot messaging](/docs/user-guide/messaging/feishu#bot-to-bot-messaging)
+`none` (default) / `mentions` / `all` — accept inbound messages from other bots. See [bot-to-bot messaging](https://github.com/NousResearch/hermes-official-plugins/tree/main/feishu#bot-to-bot-messaging) in the `feishu` plugin guide
 
 `FEISHU_REQUIRE_MENTION`
 
@@ -1750,7 +1750,7 @@ Allow all users (`true`/`false`)
 
 `QQ_APP_ID`
 
-QQ Bot App ID from [q.qq.com](https://q.qq.com)
+QQ Bot plugin: App ID from [q.qq.com](https://q.qq.com) (from the official `qqbot` plugin, installed by default; see [QQ Bot](/docs/user-guide/messaging/qqbot))
 
 `QQ_CLIENT_SECRET`
 
@@ -2112,7 +2112,7 @@ Overrides the Chrome DevTools Protocol port the renderer exposes on `127.0.0.1` 
 
 ### Microsoft Graph (Teams Meetings)
 
-App-only credentials for the Microsoft Graph REST client used by the upcoming Teams meeting summary pipeline. See [Register a Microsoft Graph application](/docs/guides/microsoft-graph-app-registration) for the Azure portal walkthrough and the exact API permissions required.
+App-only credentials for the Microsoft Graph REST client, read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (formerly bundled as `teams_pipeline`). The plugin must be installed (`hermes plugins install teams-pipeline --enable`) before any of these take effect. See [Register a Microsoft Graph application](/docs/guides/microsoft-graph-app-registration) for the Azure portal walkthrough and the exact API permissions required.
 
 Variable
 
@@ -2168,7 +2168,7 @@ Comma-separated CIDR ranges allowed to POST to the listener (e.g. `52.96.0.0/14,
 
 ### Teams Meeting Summary Delivery
 
-Only used when the [`teams_pipeline` plugin](/docs/user-guide/messaging/msgraph-webhook) is enabled. Settings are also configurable under `platforms.teams.extra` in `config.yaml` — env vars take priority when both are set. See [Microsoft Teams → Meeting Summary Delivery](/docs/user-guide/messaging/teams#meeting-summary-delivery-teams-meeting-pipeline).
+Read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (install with `hermes plugins install teams-pipeline --enable`); inert without it. Settings are also configurable under `platforms.teams.extra` in `config.yaml` — env vars take priority when both are set. See [Microsoft Teams → Meeting Summary Delivery](/docs/user-guide/messaging/teams#meeting-summary-delivery-teams-meeting-pipeline).
 
 Variable
 

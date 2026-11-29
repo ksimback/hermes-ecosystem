@@ -242,7 +242,7 @@ DingTalk (Labs plugin)
 
 ✅
 
-Feishu/Lark
+Feishu/Lark (plugin)
 
 ✅
 
@@ -290,7 +290,7 @@ WeCom Callback (Labs plugin)
 
 —
 
-Weixin
+Weixin (plugin)
 
 ✅
 
@@ -338,7 +338,7 @@ Photon (iMessage)
 
 —
 
-QQ
+QQ (plugin)
 
 ✅
 
@@ -637,9 +637,9 @@ Set or show the session title
 
 Resume a previously named session
 
-`/sessions [all] [search <query>]`
+`/resume [all] [full] [search <query>]`
 
-List previous sessions; `search <query>` filters by title or id
+List previous sessions; `/resume <number, name or id>` resumes one; `search <query>` filters by title or id
 
 `/usage`
 
@@ -669,7 +669,7 @@ Run a prompt in a separate background session
 
 Ask a side question about the current conversation without interrupting it
 
-`/reload-mcp`
+`/reload mcp`
 
 Reload MCP servers from config
 
@@ -691,9 +691,9 @@ Invoke any installed skill
 
 Sessions persist across messages until they reset. The agent remembers your conversation context.
 
-### Finding Past Sessions (`/sessions`)
+### Finding Past Sessions (`/resume`)
 
-`/sessions` lists your previous sessions for the current chat — including the one you're in now, marked `(current)` — and `/sessions <name>` resumes one (shorthand for `/resume`). When the list grows long, `/sessions search <query>` (alias `find`) filters by title or session-id match, ordered by most recently active. Cross-origin listing with `/sessions all` is admin-only — regular users get a notice explaining the list stayed chat-scoped, and only ever see sessions from their own chat origin.
+`/resume` lists your previous named sessions for the current chat, most recently active first — including the one you're in now, marked `(current)` — and `/resume <number>`, `/resume <name>` or `/resume <id>` resumes one. `/resume full` adds unnamed sessions; when the list grows long, `/resume search <query>` (alias `find`) filters by title or session-id match, ordered by most recently active. Cross-origin listing with `/resume all` is admin-only — regular users get a notice explaining the list stayed chat-scoped, and only ever see sessions from their own chat origin.
 
 ### Persistent `/model` Overrides
 
@@ -858,7 +858,7 @@ gateway:
 
 **Backward compat:** if `allow_admin_from` is not set for a scope, the tier split is disabled for that scope and every allowed user has full access. Existing installs keep working with no changes — opt in when you want the distinction.
 
-**Answering prompts counts as running the command.** Answering a dangerous-command approval is `/approve` or `/deny`, and answering a slash-command confirmation (`/reset`, `/reload-mcp`, …) runs that command. So in a gated scope a non-admin cannot answer them any other way either: typing a bare `yes` / `always`, a typed confirm reply, or tapping a native button (Telegram, Discord, Slack, Matrix, Feishu, Teams, WhatsApp Cloud, QQ Bot, relay) gets the same _⛔ /approve is admin-only here_ note and the prompt stays pending for an admin. Adding `approve` (or `deny`, or the confirmed command) to `user_allowed_commands` lets members answer, exactly as it lets them type it. Clarify questions are not commands and are unaffected. A narrowed [`approvals.approvers`](/docs/user-guide/security#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers) takes precedence over this: then the requester, the listed ids and the admins answer.
+**Answering prompts counts as running the command.** Answering a dangerous-command approval is `/approve` or `/deny`, and answering a slash-command confirmation (`/reset`, `/reload mcp`, …) runs that command. So in a gated scope a non-admin cannot answer them any other way either: typing a bare `yes` / `always`, a typed confirm reply, or tapping a native button (Telegram, Discord, Slack, Matrix, Feishu, Teams, WhatsApp Cloud, QQ Bot, relay) gets the same _⛔ /approve is admin-only here_ note and the prompt stays pending for an admin. Adding `approve` (or `deny`, or the confirmed command) to `user_allowed_commands` lets members answer, exactly as it lets them type it. Clarify questions are not commands and are unaffected. A narrowed [`approvals.approvers`](/docs/user-guide/security#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers) takes precedence over this: then the requester, the listed ids and the admins answer.
 
 #### Inspecting your access
 
@@ -1270,11 +1270,11 @@ DingTalk (Labs plugin)
 
 Full tools including terminal, from the `dingtalk` Hermes Labs plugin
 
-Feishu/Lark
+Feishu/Lark (plugin)
 
 `hermes-feishu`
 
-Full tools including terminal
+Full tools + the `feishu_doc` / `feishu_drive` document-comment tools from the official `feishu` plugin
 
 WeCom (Labs plugin)
 
@@ -1288,11 +1288,11 @@ WeCom Callback (Labs plugin)
 
 Full tools including terminal, from the `wecom` Hermes Labs plugin
 
-Weixin
+Weixin (plugin)
 
 `hermes-weixin`
 
-Full tools including terminal
+Full tools including terminal, from the official `weixin` plugin (installed by default)
 
 BlueBubbles
 
@@ -1300,11 +1300,11 @@ BlueBubbles
 
 Full tools including terminal
 
-QQBot
+QQBot (plugin)
 
 `hermes-qqbot`
 
-Full tools including terminal
+Full tools including terminal, from the official `qqbot` plugin (installed by default)
 
 Yuanbao (Labs plugin)
 
@@ -1540,13 +1540,13 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 -   [Mattermost Setup](/docs/user-guide/messaging/mattermost)
 -   [Matrix Setup](/docs/user-guide/messaging/matrix)
 -   [DingTalk](/docs/user-guide/messaging/dingtalk) (Hermes Labs plugin)
--   [Feishu/Lark Setup](/docs/user-guide/messaging/feishu)
+-   [Feishu/Lark](/docs/user-guide/messaging/feishu) (official plugin)
 -   [WeCom](/docs/user-guide/messaging/wecom) (Hermes Labs plugin)
 -   [WeCom Callback](/docs/user-guide/messaging/wecom-callback) (Hermes Labs plugin)
--   [Weixin Setup (WeChat)](/docs/user-guide/messaging/weixin)
+-   [Weixin (WeChat)](/docs/user-guide/messaging/weixin) (official plugin, installed by default)
 -   [BlueBubbles Setup (iMessage)](/docs/user-guide/messaging/bluebubbles)
 -   [Photon Setup (iMessage)](/docs/user-guide/messaging/photon)
--   [QQBot Setup](/docs/user-guide/messaging/qqbot)
+-   [QQ Bot](/docs/user-guide/messaging/qqbot) (official plugin, installed by default)
 -   [Yuanbao](/docs/user-guide/messaging/yuanbao) (Hermes Labs plugin)
 -   [Microsoft Teams Setup](/docs/user-guide/messaging/teams)
 -   [Teams Meetings Pipeline](/docs/user-guide/messaging/teams-meetings)

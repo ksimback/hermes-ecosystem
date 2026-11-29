@@ -16,7 +16,7 @@ Path
 
 Version
 
-`2.0.0`
+`2.1.0`
 
 Author
 
@@ -106,6 +106,7 @@ A top-level `delegate_task` returns immediately with one handle per task; each c
 ## Quick Reference
 
 -   Unit must be answerable without sibling output, else it is serial.
+-   Delete fake edges: an "and then" between two steps is fake only when the next step does not read the previous one's output, they share no mutable state (files, git index, ports, test runners), and the user asked for no order. Then run both in parallel.
 -   Manifest: one unit per line in `<run>/manifest.jsonl`; print count + run dir.
 -   Per child: ~8-12 mechanical edits, or ~2-3k lines of reading, or ~50-70 KB of corpus; size by the LARGEST unit. Structured output goes to files, never the `summary` field (it truncates under load); delimiter-separated lines over JSON.
 -   Parent verifies file count and per-run freshness before merging.
@@ -156,6 +157,8 @@ The one-shot recipe does not scale to a whole-codebase pass. What did:
 -   Promising background-durable-for-days from `delegate_task`: it is turn-scoped and dies with the process. Durable graph = kanban swarm; one-off = `cronjob`.
 -   Trusting `summary` for content, or `status=completed` for completion.
 -   Same framing in every "independent" attempt: they collapse to one answer.
+-   Splitting sequential work: multi-agent setups lose to one agent when each step needs the full picture. Split only the pieces that never read each other's results, and keep exactly one owner of the merge (unowned merges compound errors).
+-   Irreversible steps (send, publish, delete, deploy, refund) inside a fan-out: route each through the user's approval, placed where a mistake is expensive to undo, not on every step.
 -   `git stash` anywhere in a worktree campaign: `refs/stash` is shared across worktrees and another worker will pop your edits. Compare via a temp worktree.
 -   Reporting a hit target when the honest number is lower. Say "16% so far, here is the path to 30%" and run the next round.
 

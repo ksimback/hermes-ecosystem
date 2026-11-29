@@ -1333,7 +1333,7 @@ Nous Portal; out-of-tree plugins via `auth_handler`
 
 User signs in elsewhere, tokens land in `auth.json`
 
-Anthropic OAuth, MiniMax OAuth, Qwen Portal, Nous Portal
+Anthropic OAuth, MiniMax OAuth, Nous Portal; Qwen Portal (legacy: reads `~/.qwen/oauth_creds.json` from older Qwen CLI versions)
 
 _plugin-defined_
 

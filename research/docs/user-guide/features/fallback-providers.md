@@ -199,7 +199,7 @@ Qwen Portal (OAuth)
 
 `qwen-oauth`
 
-`hermes model` (Qwen Portal OAuth; optional: `HERMES_QWEN_BASE_URL`)
+Discontinued; existing `~/.qwen/oauth_creds.json` token only (optional: `HERMES_QWEN_BASE_URL`)
 
 MiniMax (OAuth)
 

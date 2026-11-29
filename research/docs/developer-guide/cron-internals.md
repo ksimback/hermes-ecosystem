@@ -488,11 +488,11 @@ BlueBubbles
 
 Bare name delivers to iMessage via BlueBubbles
 
-QQ Bot
+QQ Bot (plugin)
 
 `qqbot` or `qqbot:<chat_id>`
 
-Bare name delivers to QQ (Tencent) via Official API v2
+Bare name delivers to `QQBOT_HOME_CHANNEL`; from the official `qqbot` plugin (installed by default)
 
 Bot Chat
 

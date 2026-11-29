@@ -758,6 +758,12 @@ adding-platform-adapters.md § Public helpers for platform plugins
 
 `gateway.approval_actor`
 
+`approval_is_list_only`
+
+adding-platform-adapters.md § Public helpers for platform plugins
+
+`gateway.approval_actor`
+
 `refusal_text`
 
 adding-platform-adapters.md § Public helpers for platform plugins
@@ -1061,6 +1067,12 @@ plugins/index.md § Send a credentialed HTTP request without leaking it on redir
 `parse_retry_after_seconds`
 
 plugins/index.md § Read a Retry-After header the way Hermes does
+
+`agent.aux_accounting`
+
+`main_endpoint_pricing_key`
+
+plugins/index.md § Price a main-endpoint call with the key Hermes uses
 
 `hermes_cli.version_info`
 

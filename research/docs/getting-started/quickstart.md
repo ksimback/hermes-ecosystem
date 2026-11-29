@@ -319,9 +319,9 @@ Set `LM_API_KEY` (and `LM_BASE_URL` if non-default)
 
 **Qwen OAuth**
 
-Qwen Portal browser OAuth — no API key needed
+Discontinued (free tier ended 2026-04-15); use Alibaba Cloud (Token Plan / Coding Plan) or Qwen Cloud
 
-`hermes model` → Qwen OAuth
+Existing Qwen CLI token only
 
 **Kilo Code**
 
