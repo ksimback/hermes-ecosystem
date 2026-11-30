@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and watcher-triggered turns in the chat they belong to. It supports ongoing roles…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and watcher-triggered turns in the chat they belong to. It supports ongoing roles…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and watcher-triggered turns in the chat they belong to. It supports ongoing roles…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; settings include daily turn and message limits, quiet hours, and an optional spend limit.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and watcher-triggered turns in the chat they belong to. It supports ongoing roles and optional turns on the agent’s own time, with configurable daily turn, message, and spending limits.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-11-30T19:36:17.000Z",
+  "dateModified": "2026-11-30T20:10:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; settings include daily turn and message limits, quiet hours, and an optional spend limit.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and watcher-triggered turns in the chat they belong to. It supports ongoing roles and optional turns on the agent’s own time, with configurable daily turn, message, and spending limits.</p>
     <ul class="summary-highlights">
-      <li>Supports timed reminders, recurring checks, roles, and watchers.</li>
-      <li>Watchers can monitor files, processes, URLs, commands, or Hermes events.</li>
-      <li>Commands include `/pulse`, `/pulse list`, and `/pulse why &lt;id&gt;`.</li>
+      <li>Watch files, processes, URLs, commands, and Hermes events.</li>
+      <li>Use `/pulse` commands to inspect schedules and trigger history.</li>
+      <li>Requires Hermes and Python 3.11 or later.</li>
     </ul>
   </div>
 </section>
@@ -575,6 +575,24 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>0 = off. The agent gets a turn of its own this often to work on its roles, follow things up, reflect or rest. It runs in your messaging direct chats, and, when <code>dm_only</code> is off, in each group or topic where you send <code>/pulse owntime on</code>. Desktop and TUI chats also require <code>/pulse owntime on</code> in that chat: each new conversation has its own context, key and budgets. It's off in groups and topics until you turn it on (also in a Matrix direct room, where Hermes can't tell one person from a few); <code>/pulse owntime off</code> turns it off anywhere. Each is a full model turn; quiet hours hold its messages, not its work.</td>
 </tr>
 <tr>
+<td>Own time note</td>
+<td><code>own_time_note</code></td>
+<td>blank</td>
+<td>Replace the middle of the own-time note with up to 4,000 characters.</td>
+</tr>
+<tr>
+<td>Own time note file</td>
+<td><code>own_time_note_file</code></td>
+<td>blank</td>
+<td>Path inside the Hermes workspace, with relative paths starting there. When own time fires, a readable UTF-8 file up to 8 KiB takes precedence over the inline note. If the file cannot be used, <code>/pulse status</code> shows why and the turn uses the inline note or default. The workspace follows the profile's configured terminal directory, or Hermes's default when none is set. Set an absolute <code>terminal.cwd</code> if Hermes falls back to the directory the gateway or app was started in.</td>
+</tr>
+<tr>
+<td>Own time playbox</td>
+<td><code>own_time_playbox</code></td>
+<td>blank</td>
+<td>Up to 5 comma-separated paths, each up to 200 characters. HeartBeat only names them in the own-time note.</td>
+</tr>
+<tr>
 <td>Daily priced-spend limit for the agent's own turns (USD)</td>
 <td><code>daily_cost_limit_usd</code></td>
 <td>0</td>
@@ -932,11 +950,7 @@ HeartBeat will step aside on its own once Hermes lets plugins read the warm sche
 <p>Wakes can't run in the Hermes CLI: it doesn't show plugin turns. Use the Desktop app, the TUI or a messaging chat.</p>
 <p>Wakes can't run in API-server sessions yet: Hermes drops plugin turns there. Arm it from the Desktop app, the TUI or a messaging chat.</p>
 <p>This Hermes version can't deliver wakes to app sessions. Update Hermes, or use a messaging chat.</p>
-<p>The last message applies to Desktop/TUI hosts without local-session injection support. <code>/pulse warm</code> stays messaging-only: a closed app window makes keep-warm pointless.</p>
-<p>Desktop and TUI wakes stay held while their app window is closed. An optional <code>notify_via</code> notice can tell the owner to reopen that chat; it does not run the wake elsewhere.</p>
-<h4>Closed-window notices</h4>
-<p>The owner can set <code>plugins.entries.heartbeat2.settings.notify_via</code> to <code>birdie:assistant</code> (then restart Hermes). Install and configure the notifier plugin separately. Blank disables notices; invalid values are ignored. <code>/pulse status</code> shows whether the notifier is connected.</p>
-<p>After a chat's oldest closed-window hold reaches ten minutes, HeartBeat sends one short count-and-time notice per held episode. It includes no wake titles or contents. The chat's quiet-hours override (or profile quiet hours when there is no override) and daily message c</p>
+<p>The last message applies to Desktop/TUI hosts without local-session injection support. <code>/pulse warm</code> stays messaging-</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 
