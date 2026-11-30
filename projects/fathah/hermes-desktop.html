@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>fathah/hermes-desktop — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermes One is a community-maintained native desktop app for installing, configuring, and chatting with Hermes Agent. It uses the official Hermes install…">
+<meta name="description" content="Hermes One is a community-maintained desktop app for installing, configuring, and chatting with Hermes Agent. It guides users through installation and provider…">
 <link rel="canonical" href="https://hermesatlas.com/projects/fathah/hermes-desktop">
 <meta property="og:title" content="fathah/hermes-desktop — Hermes Atlas">
-<meta property="og:description" content="Hermes One is a community-maintained native desktop app for installing, configuring, and chatting with Hermes Agent. It uses the official Hermes install…">
+<meta property="og:description" content="Hermes One is a community-maintained desktop app for installing, configuring, and chatting with Hermes Agent. It guides users through installation and provider…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/fathah/hermes-desktop">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="fathah/hermes-desktop — Hermes Atlas">
-<meta name="twitter:description" content="Hermes One is a community-maintained native desktop app for installing, configuring, and chatting with Hermes Agent. It uses the official Hermes install…">
+<meta name="twitter:description" content="Hermes One is a community-maintained desktop app for installing, configuring, and chatting with Hermes Agent. It guides users through installation and provider…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-desktop&amp;subtitle=Desktop+Companion+for+Hermes+Agent&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/fathah/hermes-desktop#software",
   "name": "hermes-desktop",
-  "description": "Hermes One is a community-maintained native desktop app for installing, configuring, and chatting with Hermes Agent. It uses the official Hermes install script, stores Hermes in `~/.hermes`, and provides a GUI for chat, sessions, profiles, memory, skills, tools, scheduling, and messaging gateways.",
+  "description": "Hermes One is a community-maintained desktop app for installing, configuring, and chatting with Hermes Agent. It guides users through installation and provider setup, and provides a GUI for chat, sessions, profiles, memory, skills, tools, scheduling, and messaging gateways.",
   "url": "https://hermesatlas.com/projects/fathah/hermes-desktop",
   "codeRepository": "https://github.com/fathah/hermes-desktop",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -47,13 +47,13 @@
     "name": "fathah",
     "url": "https://github.com/fathah"
   },
-  "dateModified": "2026-11-18T06:21:02.000Z",
+  "dateModified": "2026-11-30T12:41:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 14660
+    "userInteractionCount": 14659
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-18</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes One is a community-maintained native desktop app for installing, configuring, and chatting with Hermes Agent. It uses the official Hermes install script, stores Hermes in `~/.hermes`, and provides a GUI for chat, sessions, profiles, memory, skills, tools, scheduling, and messaging gateways.</p>
+    <p class="summary-text">Hermes One is a community-maintained desktop app for installing, configuring, and chatting with Hermes Agent. It guides users through installation and provider setup, and provides a GUI for chat, sessions, profiles, memory, skills, tools, scheduling, and messaging gateways.</p>
     <ul class="summary-highlights">
-      <li>Uses the official Hermes install script.</li>
-      <li>Provides a GUI for managing profiles, sessions, skills, and tools.</li>
-      <li>Available from the project website or GitHub Releases.</li>
+      <li>Guided Hermes Agent installation and provider setup</li>
+      <li>Supports local and remote Hermes backends</li>
+      <li>Includes chat, session, profile, and tool interfaces</li>
     </ul>
   </div>
 </section>
@@ -472,53 +472,77 @@ sudo rm /etc/sudoers.d/hermes-install
 configuration is needed — this is byte-for-byte the historical behavior, and
 nothing changes for you.</p>
 <p>If you'd rather not keep keys in a plaintext <code>.env</code>, the opt-in <strong>command</strong>
-provider resolves them by running a helper command you configure. Resolution
-order everywhere is: <code>process.env</code> → <code>.env</code> → provider → unset.</p>
-<p>Per-key helper (the requested key name arrives as <code>$HERMES_SECRET_KEY</code>):</p>
+provider resolves them by running a helper command you configure.</p>
+<ul>
+<li>Direct lookups such as MiniMax speech check <code>process.env</code> first, then the
+configured provider. The <strong>env</strong> provider reads the profile's <code>.env</code>, and
+the <strong>command</strong> provider reads the helper's output.</li>
+<li>For model keys, the local and TUI gateways give the profile's <code>.env</code>
+precedence over the process environment. The CLI fallback checks the
+process environment before the profile's <code>.env</code>. Each fills missing keys
+from the helper's dotenv output.</li>
+</ul>
+<p>A per-key helper serves direct lookups. The requested name arrives as
+<code>$HERMES_SECRET_KEY</code>.</p>
 <pre><code class="language-yaml"># ~/.hermes/config.yaml
 secrets:
   provider: command
   command: secret-tool lookup hermes "$HERMES_SECRET_KEY"
 </code></pre>
-<p>Or a helper that dumps a dotenv blob (e.g. a vault that unseals into tmpfs):</p>
+<p>To supply model keys at gateway startup or in the CLI fallback, the helper
+must print <code>KEY=VALUE</code> lines when <code>HERMES_SECRET_KEY</code> is empty. For example,
+a vault can unseal a dotenv file into tmpfs.</p>
 <pre><code class="language-yaml">secrets:
   provider: command
   command: "cat /run/user/1000/hermes-secrets.env"
 </code></pre>
-<p>The helper's stdout may be either a single bare value (per-key helpers) or
-<code>KEY=VALUE</code> lines (dotenv dumps); both shapes are auto-detected.</p>
+<p>For direct lookups, stdout may contain a single value or <code>KEY=VALUE</code> lines.
+The same helper can support direct lookups and list mode.</p>
 <h4>Vault / secret manager integration (no TPM required)</h4>
 <p>The <code>command</code> provider is <strong>vault-agnostic</strong> — it runs whatever helper you
 configure and reads its stdout. The helper is the only thing that needs to
 talk to your secret store. If you don't have a TPM-sealed keyfile, any of
 these work without code changes to Hermes:</p>
 <ul>
-<li><strong>KeePassXC (password-only DB, no keyfile):</strong> point <code>secrets.command</code> at a
+<li><p><strong>KeePassXC (password-only DB, no keyfile):</strong> point <code>secrets.command</code> at a
 small <code>kpxc-export.sh</code> script that does
 <code>keepassxc-cli ls ~/secrets/hermes.kdbx &lt;&lt;&lt;"$KPXC_PASSWORD"</code> and dumps
 the relevant group as dotenv. Prompt the user for the master password
-once per session.</li>
-<li><strong>GnuPG with a passphrase-only key:</strong> <code>gpg --batch --passphrase-fd 0 --decrypt ~/.keys/api-keys.gpg</code> works directly as the <code>command</code> value.
-Pass the passphrase via a file descriptor or env var, never argv.</li>
-<li><strong><code>pass</code> (the standard unix password manager):</strong>
+once per session.</p>
+</li>
+<li><p><strong>GnuPG with a passphrase-protected key.</strong> Hermes supplies no stdin
+input to helpers. Set <code>secrets.command</code> to a non-interactive wrapper that
+pipes the passphrase from a secure source to GnuPG. The following wrapper
+uses an unlocked libsecret keyring with a <code>hermes=gpg-passphrase</code> entry.
+Keep the passphrase out of command-line arguments and use dotenv as the
+decrypted file format.</p>
+<pre><code class="language-sh">#!/bin/sh
+secret-tool lookup hermes gpg-passphrase |
+  gpg --batch --pinentry-mode loopback --passphrase-fd 0 \
+    --decrypt "$HOME/.keys/api-keys.gpg"
+</code></pre>
+</li>
+<li><p><strong><code>pass</code> (the standard unix password manager):</strong>
 <code>command: "pass show hermes/$HERMES_SECRET_KEY"</code> for a per-key helper,
-or a small wrapper script for a dotenv dump.</li>
-<li><strong><code>secret-tool</code> (libsecret/Gnome Keyring):</strong>
-<code>command: "secret-tool lookup hermes $HERMES_SECRET_KEY"</code> (already
-shown above as the canonical per-key example).</li>
-<li><strong>Bitwarden CLI:</strong> <code>bw get item "$HERMES_SECRET_KEY" | jq -r .notes</code>
-(after <code>bw unlock</code> in the session).</li>
-<li><strong>1Password CLI:</strong> <code>op read "op://vault/$HERMES_SECRET_KEY/credential"</code>.</li>
-<li><strong>Plain env file with user-managed permissions:</strong>
+or a small wrapper script for a dotenv dump.</p>
+</li>
+<li><p><strong><code>secret-tool</code> (libsecret/Gnome Keyring):</strong>
+<code>secret-tool lookup hermes "$HERMES_SECRET_KEY"</code> (the per-key example
+shown above).</p>
+</li>
+<li><p><strong>Bitwarden CLI:</strong> <code>bw get item "$HERMES_SECRET_KEY" | jq -r .notes</code>
+(after <code>bw unlock</code> in the session).</p>
+</li>
+<li><p><strong>1Password CLI:</strong> <code>op read "op://vault/$HERMES_SECRET_KEY/credential"</code>.</p>
+</li>
+<li><p><strong>Plain env file with user-managed permissions:</strong>
 <code>command: "cat ~/.config/hermes/secrets.env"</code> with <code>chmod 600</code> and
 the file owned by your user. Not as secure as a vault, but better than
-a world-readable <code>.env</code>.</li>
+a world-readable <code>.env</code>.</p>
+</li>
 </ul>
-<p>The point: <strong>any helper that prints a value (per-key) or a dotenv blob
-(list-mode) on stdout will work</strong>, and Hermes imposes a 3-second timeout
-and 1 MiB output cap on the helper so a misbehaving one can't wedge the
-app. The provider makes no assumptions about TPM, FIDO2, smart cards,
-or platform keychains.</p>
+<p>The provider makes no assumptions about TPM, FIDO2, smart cards, or platform
+keychains.</p>
 <p>Security model:</p>
 <ul>
 <li>The command string is your own configuration — same trust level as <code>.env</code>.
@@ -585,7 +609,7 @@ helper loop.</li>
         <div class="name"><span class="org">Felix-Forever /</span> hermes-agent-desktop</div>
       </a>
       <a class="related-row" href="/projects/jazzyalex/agent-sessions">
-        <div class="stars">★ 958</div>
+        <div class="stars">★ 959</div>
         <div class="name"><span class="org">jazzyalex /</span> agent-sessions</div>
       </a>
       <a class="related-row" href="/projects/nickvasilescu/hermes-desktop-os1">

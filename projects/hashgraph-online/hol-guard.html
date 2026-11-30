@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hashgraph-online/hol-guard — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can…">
+<meta name="description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can…">
+<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can…">
+<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hol-guard&amp;subtitle=Open-source+antivirus+and+firewall+for+AI+agents%3A+block+risky+tools%2C+secret+access%2C+prompt+injection%2C+malicious+packages%2C+MCP+servers%2C+plugins%2C+and+skills+at+runtime.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hashgraph-online/hol-guard#software",
   "name": "hol-guard",
-  "description": "HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can detect secret exposure, destructive operations, prompt injection, and supply-chain risks, then allow, block, or request approval according to policy.",
+  "description": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy; a CLI and local dashboard support protection management and decision history.",
   "url": "https://hermesatlas.com/projects/hashgraph-online/hol-guard",
   "codeRepository": "https://github.com/hashgraph-online/hol-guard",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2026-11-30T08:32:41.000Z",
+  "dateModified": "2026-11-30T19:30:54.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can detect secret exposure, destructive operations, prompt injection, and supply-chain risks, then allow, block, or request approval according to policy.</p>
+    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy; a CLI and local dashboard support protection management and decision history.</p>
     <ul class="summary-highlights">
-      <li>Provides a CLI and local dashboard for managing protection and approvals.</li>
-      <li>Optional Guard Cloud adds shared history, team policy, and fleet management.</li>
-      <li>Coverage depends on the events each agent exposes.</li>
+      <li>Reviews agent actions before execution</li>
+      <li>Can allow, block, or request approval</li>
+      <li>Optional cloud adds shared history and team policy</li>
     </ul>
   </div>
 </section>
@@ -235,6 +235,10 @@ hol-guard status
 <tr>
 <td align="left"><strong>MCP servers and tools</strong></td>
 <td align="left">Inspects server configuration and reviews tool calls through supported hooks and managed proxies.</td>
+</tr>
+<tr>
+<td align="left"><strong>Browser actions</strong></td>
+<td align="left">Reviews browser MCP tool calls by action, site, and browser profile. A routine task costs at most one card per site; cookies, scripts, file transfers, and password or payment fields are reviewed every time. Optional site-reputation providers can only make Guard more careful. Browser calls that reach a harness hook without the browser relay are reviewed as ordinary MCP tool calls.</td>
 </tr>
 <tr>
 <td align="left"><strong>Prompts and tool results</strong></td>
@@ -605,6 +609,14 @@ severity_overrides = { CODEXIGNORE_MISSING = "low" }
 <td align="left">Runtime components and decision flow.</td>
 </tr>
 <tr>
+<td align="left"><a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/browser-protection.md">Browser protection</a></td>
+<td align="left">Browser reviews, site grants, the Browser area, and how to report a prompt.</td>
+</tr>
+<tr>
+<td align="left"><a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/provider-integrations.md">Provider integrations</a></td>
+<td align="left">Site-reputation providers: settings, signals, effect levels, and failure modes.</td>
+</tr>
+<tr>
 <td align="left"><a href="https://github.com/hashgraph-online/hol-guard/blob/main/spec/guard-policy/v1alpha1/README.md">Policy specification</a></td>
 <td align="left">GuardPolicy document format.</td>
 </tr>
@@ -790,11 +802,11 @@ uv build
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 79.2K</div>
+        <div class="stars">★ 79.3K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 887</div>
+        <div class="stars">★ 888</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">

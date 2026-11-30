@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sibyl-Labs/Sibyl-Memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Sibyl Memory is a local-first agentic memory system backed by SQLite, with a five-tier hierarchical schema and FTS5 search. Its packages provide an SDK, CLI,…">
+<meta name="description" content="Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory">
 <meta property="og:title" content="Sibyl-Labs/Sibyl-Memory — Hermes Atlas">
-<meta property="og:description" content="Sibyl Memory is a local-first agentic memory system backed by SQLite, with a five-tier hierarchical schema and FTS5 search. Its packages provide an SDK, CLI,…">
+<meta property="og:description" content="Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sibyl-Labs/Sibyl-Memory — Hermes Atlas">
-<meta name="twitter:description" content="Sibyl Memory is a local-first agentic memory system backed by SQLite, with a five-tier hierarchical schema and FTS5 search. Its packages provide an SDK, CLI,…">
+<meta name="twitter:description" content="Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Sibyl-Memory&amp;subtitle=Durable%2C+file-based+long-term+memory+for+AI+agents.+Five-package+plugin+family%3A+SDK%2C+CLI%2C+MCP+server%2C+Hermes+adapter%2C+and+a+LangGraph+BaseStore.+No+vector+database%2C+no+embeddings.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory#software",
   "name": "Sibyl-Memory",
-  "description": "Sibyl Memory is a local-first agentic memory system backed by SQLite, with a five-tier hierarchical schema and FTS5 search. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README states that it uses no vector database or embedding model.",
+  "description": "Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README says it uses no vector database or embedding model.",
   "url": "https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory",
   "codeRepository": "https://github.com/Sibyl-Labs/Sibyl-Memory",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "Sibyl-Labs",
     "url": "https://github.com/Sibyl-Labs"
   },
-  "dateModified": "2026-11-19T22:36:29.000Z",
+  "dateModified": "2026-11-30T18:03:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-19</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Sibyl Memory is a local-first agentic memory system backed by SQLite, with a five-tier hierarchical schema and FTS5 search. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README states that it uses no vector database or embedding model.</p>
+    <p class="summary-text">Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README says it uses no vector database or embedding model.</p>
     <ul class="summary-highlights">
-      <li>Stores memory locally in a SQLite database file.</li>
-      <li>Provides five packages for memory access and integrations.</li>
-      <li>Supports FTS5 search and multi-tenant use.</li>
+      <li>Stores memory in a single local file.</li>
+      <li>Provides integrations for MCP-compatible clients and LangGraph.</li>
+      <li>Supports Linux, macOS, and Windows through WSL2.</li>
     </ul>
   </div>
 </section>
@@ -275,6 +275,14 @@ sibyl setup claude-code    # or: sibyl setup codex | cursor | grokbot
 sibyl doctor               # end-to-end check: start, list tools, save, recall, delete a test memory
 # other MCP clients: sibyl setup --print-config prints a ready mcpServers block
 </code></pre>
+<h4>Grok Bot and Cursor plugin</h4>
+<p>This repo is also a Cursor plugin, which Grok Bot can add from its directory. <code>.cursor-plugin/plugin.json</code> is the manifest, <code>mcp.json</code> starts the MCP server from PyPI with <code>uvx sibyl-memory-mcp</code> (no remote URL, nothing to build), and <code>skills/sibyl-memory/</code> is a small skill that tells the agent when to recall and save.</p>
+<p>After adding the plugin, activate the account once in a terminal:</p>
+<pre><code class="language-bash">curl -fsSL https://sibyllabs.org/install | sh -s -- --no-setup   # CLI only; the plugin already adds the MCP server
+sibyl init       # free account
+sibyl doctor     # end-to-end check: start, list tools, save, recall, delete a test memory
+</code></pre>
+<p>Without the plugin, <code>sibyl setup grokbot</code> wires the same server into <code>~/.cursor/mcp.json</code>. Use one or the other, not both.</p>
 <p>The Hermes plugin-catalog package lives in <code>sibyl-memory-hermes/hermes-catalog/</code>; the catalog listing is pending.</p>
 <p>Full documentation at <a href="https://docs.sibyllabs.org/memory/">docs.sibyllabs.org/memory</a>.</p>
 <hr>
@@ -414,7 +422,7 @@ or environment variable turns the automation on for a free account.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.2K</div>
+        <div class="stars">★ 64.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -422,7 +430,7 @@ or environment variable turns the automation on for a free account.</p>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 387</div>
+        <div class="stars">★ 388</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watcher checks. It uses code checks to determine whether…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watcher checks. It uses code checks to determine whether…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watcher checks. It uses code checks to determine whether…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watcher checks. It uses code checks to determine whether work is due before starting a model turn, and provides commands such as `/pulse` to show upcoming work and trigger history.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; settings include daily turn and message limits, quiet hours, and an optional spend limit.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-11-30T07:56:31.000Z",
+  "dateModified": "2026-11-30T19:26:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watcher checks. It uses code checks to determine whether work is due before starting a model turn, and provides commands such as `/pulse` to show upcoming work and trigger history.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; settings include daily turn and message limits, quiet hours, and an optional spend limit.</p>
     <ul class="summary-highlights">
-      <li>Supports timed follow-ups, recurring checks, roles, and watchers.</li>
+      <li>Supports timed reminders, recurring checks, roles, and watchers.</li>
       <li>Watchers can monitor files, processes, URLs, commands, or Hermes events.</li>
-      <li>Daily turn, message, and optional spending limits are configurable.</li>
+      <li>Commands include `/pulse`, `/pulse list`, and `/pulse why &lt;id&gt;`.</li>
     </ul>
   </div>
 </section>
@@ -833,14 +833,27 @@ Owner wakes, cron and anchored repeats retain their timing. Cache lines show the
 whole prompt at the cache-write price (about 2x input on a 1h Claude cache), where a warm message pays the read price (about
 0.1x). <code>/pulse warm on</code> turns on keep-warm for that one chat: just before the cache would expire, HeartBeat sends a tiny silent
 turn ("reply [SILENT]", no tools) that reads the cache and keeps it alive, so the next real message stays warm. If you don't come back before it pauses, those pings were spent for nothing, so the pause is set with that in mind.</p>
+<p><strong>Why keep-warm pays.</strong> A ping costs a cache read; the cold start it prevents costs a cache write of the whole prompt. A worked example at one Claude model's list prices ($0.20 per million tokens to read the cache, $8 per million to write a 1-hour cache), on a chat whose prompt is about 450,000 tokens:</p>
 <ul>
-<li>It pings only where a ping can pay off: on routes whose cache lasts 30 minutes or more, while the chat's prompt is at least
-<code>keep_warm_min_tokens</code>, and while you've written in the last <code>keep_warm_idle_hours</code>. When you come back, it starts again.</li>
-<li>Any real turn in the chat (yours or a wake's) moves the next ping out, so an active chat gets no pings. It never pings a cache
-that has already gone cold.</li>
-<li>Pings are silent, aren't wake turns, and don't count toward wake turns, messages, active items or the daily priced-spend limit
-for the agent's own turns. <code>/pulse status</code> and <code>/pulse ledger</code> show them on their own row with their cost.</li>
-<li>Only you turn it on or off (<code>/pulse warm off</code>); the agent can't. When the route doesn't report the cache lifetime,
+<li><p>A ping reads the cache: about $0.09.</p>
+</li>
+<li><p>A cold start rewrites the whole prompt: about $3.60, about 40 times a ping.</p>
+</li>
+<li><p>So about 40 pings cost the same as one cold start they prevent. In one measurement on a long, busy chat, keep-warm fired 72 times in 16 days for about $10 in total, which it earns back by preventing 3 cold starts.</p>
+</li>
+<li><p>The ratio holds at any prompt size, because both costs scale with the prompt. That is why keep-warm skips small prompts (<code>keep_warm_min_tokens</code>), where a cold start is cheap anyway, and pauses after <code>keep_warm_idle_hours</code> without your messages, when the cache is unlikely to be used again.
+Prices differ by model and change over time; <code>/pulse ledger</code> shows the pings' own cost on its own row.</p>
+</li>
+<li><p>It pings only where a ping can pay off: on routes whose cache lasts 30 minutes or more, while the chat's prompt is at least
+<code>keep_warm_min_tokens</code>, and while you've written in the last <code>keep_warm_idle_hours</code>. When you come back, it starts again.</p>
+</li>
+<li><p>Any real turn in the chat (yours or a wake's) moves the next ping out, so an active chat gets no pings. It never pings a cache
+that has already gone cold.</p>
+</li>
+<li><p>Pings are silent, aren't wake turns, and don't count toward wake turns, messages, active items or the daily priced-spend limit
+for the agent's own turns. <code>/pulse status</code> and <code>/pulse ledger</code> show them on their own row with their cost.</p>
+</li>
+<li><p>Only you turn it on or off (<code>/pulse warm off</code>); the agent can't. When the route doesn't report the cache lifetime,
 HeartBeat uses the longest gap it has seen stay warm on that route. Claude caches last 5 minutes or 1 hour, so once a Claude
 route has stayed warm past 15 minutes HeartBeat counts on the hour, even on a route new after a model switch (a shorter
 warm gap can be timing skew on a 5-minute cache), and a shorter
@@ -851,13 +864,16 @@ longest warm gap stops it. <code>/pulse warm</code>,
 hours because the cache lifetime is unknown or short, caching is off, or two pings in a row found it cold, the agent tells
 you once, on the next message you send (not while HeartBeat is off in the chat). A model switch starts the two hours again
 for the new model. A small context or your rest is not a reason in itself, since keep-warm wouldn't ping then anyway, but
-time you spend resting still counts toward the two hours.</li>
-<li>Hermes has no per-turn output cap for plugins, so the ping asks for a one-word reply rather than enforcing it.</li>
-<li>Hermes builds that include its own prompt-cache warmer (NousResearch/hermes-agent#156455, merged after Hermes 0.23.2) keep
+time you spend resting still counts toward the two hours.</p>
+</li>
+<li><p>Hermes has no per-turn output cap for plugins, so the ping asks for a one-word reply rather than enforcing it.</p>
+</li>
+<li><p>Hermes builds that include its own prompt-cache warmer (NousResearch/hermes-agent#156455, merged after Hermes 0.23.2) keep
 most chats' caches warm by themselves, and HeartBeat can't yet see that schedule. In a chat that warmer handles, turn
 <code>/pulse warm off</code>, so the chat doesn't run two warmers that each bill their pings. Keep it on where Hermes doesn't warm: it
 skips requests it can't replay, such as Claude with a fixed thinking budget (<code>budget_tokens</code>) and mixture-of-agents routes.
-HeartBeat will step aside on its own once Hermes lets plugins read the warm schedule (#23).</li>
+HeartBeat will step aside on its own once Hermes lets plugins read the warm schedule (#23).</p>
+</li>
 </ul>
 <h3>Security and privacy</h3>
 <p>Disclosure — wakes and watchers run full turns on the conversation's own model, billed like any message; command watchers run allowlisted read-only commands without an approval prompt; URL watchers make the GET requests you configured; state stays in the profile's plugin-data; no telemetry. Command environments use Hermes' sanitizer on an allowlisted base and carry no provider, bot or GitHub tokens unless you name one for an allowed command in <code>probe_command_env</code>; gh uses its own hosts.yml or keyring. URL watchers always block cloud metadata, and block private/local addresses unless <code>url_allow_private</code> is enabled, checking every hop at connect time. File watchers honor Hermes read blocks at arm/update and every check, including rotation. Helpers run in the watcher's profile scope.</p>
@@ -920,8 +936,7 @@ HeartBeat will step aside on its own once Hermes lets plugins read the warm sche
 <p>Desktop and TUI wakes stay held while their app window is closed. An optional <code>notify_via</code> notice can tell the owner to reopen that chat; it does not run the wake elsewhere.</p>
 <h4>Closed-window notices</h4>
 <p>The owner can set <code>plugins.entries.heartbeat2.settings.notify_via</code> to <code>birdie:assistant</code> (then restart Hermes). Install and configure the notifier plugin separately. Blank disables notices; invalid values are ignored. <code>/pulse status</code> shows whether the notifier is connected.</p>
-<p>After a chat's oldest closed-window hold reaches ten minutes, HeartBeat sends one short count-and-time notice per held episode. It includes no wake titles or contents. The chat's quiet-hours override (or profile quiet hours when there is no override) and daily message cap defer it; the unanswered mute does not. Off or paused chats send no notice. A queued notice counts as one message, without increasing the unanswered count. One wait gets one notice. Before a notice is sent, the wait ends when a wake in that chat runs (an accepted injection) or no wake is held there any more. After a notice is sent, it lasts until a wake runs in the reopened chat or the owner writes there, and at most a day after the notice, so a window closed for days gets at most one notice a day.</p>
-<p><code>queued</code> means accepted by the notifier's bus, not read by anyone. Failed sends retry after five minutes for the first three attempts, then hourly, stopping after 24 hours. A timeout or Birdie's “can't reach birdie” error shows <strong>may repeat</strong>: the notifier couldn't confirm the send, and the message may already have gone, so a retry can duplicate it. <strong>notifier not ready</strong> means no sending-profile token is available yet; Birdie obtains one after that profile's first turn. Hosts without the plugin event bus show **not conn</p>
+<p>After a chat's oldest closed-window hold reaches ten minutes, HeartBeat sends one short count-and-time notice per held episode. It includes no wake titles or contents. The chat's quiet-hours override (or profile quiet hours when there is no override) and daily message c</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 

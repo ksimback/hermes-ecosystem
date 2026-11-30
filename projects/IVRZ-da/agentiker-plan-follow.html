@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-plan-follow — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel task groups, and review profiles. It can run…">
+<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel task groups, and review profiles. It can run…">
+<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel task groups, and review profiles. It can run…">
+<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-plan-follow&amp;subtitle=Structured+plan+creation+%26+task+enforcement+for+Hermes+Agent+%E2%80%94+review+gates%2C+parallel+groups%2C+auto-verify%2C+git+integration%2C+12+templates&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow#software",
   "name": "agentiker-plan-follow",
-  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel task groups, and review profiles. It can run verification when a task is completed, commit on task completion, check Git changes against task scope, and manage plan archives and Git operations.",
+  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task verification, Git-related tools, plan archiving and restoration, due dates, and cross-session coordination.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-plan-follow",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-11-19T11:45:56.000Z",
+  "dateModified": "2026-11-30T17:25:46.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-19</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel task groups, and review profiles. It can run verification when a task is completed, commit on task completion, check Git changes against task scope, and manage plan archives and Git operations.</p>
+    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task verification, Git-related tools, plan archiving and restoration, due dates, and cross-session coordination.</p>
     <ul class="summary-highlights">
-      <li>Supports task dependencies and parallel groups.</li>
-      <li>Includes six review profiles and verification on task completion.</li>
-      <li>Provides plan archive and restore tools.</li>
+      <li>Supports six review profiles.</li>
+      <li>Includes tools for Git branches, commits, and pull requests.</li>
+      <li>Provides plan templates and task status tracking.</li>
     </ul>
   </div>
 </section>
@@ -266,9 +266,9 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 <hr>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.5.40-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1678%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.5.40</p>
-<p><strong>Tests:</strong> 1678 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.5.46-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1755%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.5.46</p>
+<p><strong>Tests:</strong> 1755 tests</p>
 <p><strong>Tools (39):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -543,55 +543,53 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.5.40] — 2026-11-19</h3>
-<h4>🔌 Nudge nennt keinen toten Bridge-Weg mehr</h4>
-<p><code>tools.tool_search.enabled: off</code> setzt alle Plugin-Tools eager — dann existiert
-<code>tool_call</code> nicht. Der Nudge („Kein aktiver Plan") nannte trotzdem
-<code>tool_call(name='plan_create', …)</code>; das ist bei jedem dritten Turn ein toter
-Tool-Name im Prompt.</p>
+<h3>[0.5.46] — 2026-11-25</h3>
+<h4>Nudge nennt den Aufruf, der wirklich funktioniert</h4>
+<p>Der <code>pre_llm_call</code>-Hinweis bei fehlendem Plan war unter Tool Search unbrauchbar: er
+nannte <code>tool_call(name='plan_create', arguments={...})</code>, was kein gültiger Aufruf ist
+(der Sanitizer repariert das nur manchmal), und behauptete zugleich, <code>plan_create</code>
+liege eager im Set — stimmt nur ohne Bridge.</p>
+<p>Jetzt zustandsabhängig: ohne Bridge der direkte Tool-Name, mit Bridge der kopierbare
+Block <code>tool_call({"calls":[{"name":"plan_create","arguments":{...}}]})</code>, auf zwei
+Zeilen unter der 96-Zeichen-Kappung von <code>_build_banner</code>. Neu:
+<code>tests/test_nudge_lines.py</code> (12 Tests, davon einer rot ohne den Fix) — einmal pro
+Session, Plattform-Skip (cron/webhook/headless/kanban/api), Zeilenlänge in beiden
+Zweigen.</p>
+<p>README: Abschnitt „Tools under <code>tool_search</code> (deferral)" mit dem <code>calls</code>-Format,
+Batching mehrerer Kontroll-Tools in einem Aufruf, und was <code>enabled: off</code> kostet.</p>
+<h3>[0.5.45] — 2026-11-23</h3>
+<h4>Review-Profil <code>code-intel</code></h4>
+<p>Neues Profil für Umbauten an bestehendem Code. Es prüft, was ein Kompilierlauf
+nicht sieht:</p>
 <ul>
-<li><code>_tool_search_active()</code> fragt <code>should_activate(load_config_readonly(), …)</code>; die
-Bridge-Zeile erscheint nur, wenn Hermes die Tools wirklich deferrt.</li>
-<li>Test <code>test_nudge_omits_bridge_hint_when_tools_are_eager</code> deckt den eager-Fall ab,
-der bestehende Nudge-Test mockt den Bridge-Status explizit.</li>
-<li><code>_mark_tools_eager()</code> bleibt unverändert nötig, wenn die Bridge aktiv ist; bei
-<code>enabled: off</code> ist der Rebind wirkungslos, aber harmlos.</li>
+<li><code>code_intel_diagnostics</code> — <code>code_lsp op=diagnostics</code> auf den geänderten
+Dateien ist leer (statt auf den Build zu warten)</li>
+<li><code>code_intel_impact_checked</code> — <code>code_graph op=impact</code> wurde vor Symbol-
+Änderungen bemüht (Blast-Radius bekannt)</li>
+<li><code>no_unused_symbols</code> — <code>code_review op=unused_finder</code> meldet keine neuen
+verwaisten Symbole</li>
+<li><code>no_structural_drift</code> — Umbenennungen liefen über <code>code_edit op=rename</code></li>
 </ul>
-<h3>[0.5.39] — 2026-11-18</h3>
-<h4>🔧 Das Coverage-Gate misst jetzt wirklich</h4>
-<p><code>check_coverage()</code> lief mit <code>--cov-config .coveragerc</code>, aber <strong>ohne <code>--cov</code></strong>. pytest-cov
-berichtet dann nichts, es gibt keine TOTAL-Zeile — und der Hook meldete trotzdem
-„✅ Coverage &gt;=90%". Das Gate war seit seiner Einführung wirkungslos.</p>
+<p>Registriert in <code>VALID_REVIEW_PROFILES</code> und <code>VALID_PROFILES</code> (Peer-Review),
+Beschreibungen in <code>get_check_description</code>. Aufruf:
+<code>review_profile: "code-intel"</code> im Task.</p>
+<h3>[0.5.44] — 2026-11-23</h3>
+<h4>🔇 Welle 4: Peer-Review-Rauschen entfernen</h4>
+<p>Beim Anlegen des Welle-3-Plans meldete der Peer Review zwei „important"-Befunde
+für Tasks, die nichts falsch gemacht hatten. Beide Meldungen stammten aus
+Namensheuristiken mit Substring-Matching — und beide brachten einen
+Auto-Fix mit, der nichts veränderte. Genau dieses Rauschen lässt echte Befunde
+untergehen.</p>
+<p><strong>P3-19 — <code>depends_on</code>-Heuristik</strong></p>
 <ul>
-<li><code>--cov</code> und <code>--cov-report=term</code> ergänzt; die Schwelle kommt aus <code>.coveragerc</code>
-(<code>fail_under</code>, eine Quelle) und wird im Log angezeigt.</li>
-<li>Fehlt die TOTAL-Zeile im Report oder fehlt <code>pytest-cov</code>, <strong>bricht der Hook ab</strong> statt
-grün zu melden. Grün ohne Messung ist kein Gate.</li>
-<li>Timeout wird als Timeout gemeldet, nicht als „Coverage zu niedrig".</li>
-</ul>
-<p><strong>Reale Quote (gemessen, 18.11.):</strong> TOTAL <strong>91,25 %</strong> — 5735 Statements, 502 fehlend
-(vorher als „≥90 %" behauptet, tatsächlich nie geprüft). Schwelle 90 ist erreichbar und
-greift: mit <code>fail_under = 99</code> bricht der Hook mit
-„TOTAL … 91.25% — unter der Schwelle 99%" ab (verifiziert).</p>
-<h4>🧪 Eigene neue Zeilen nachgetestet</h4>
-<h3>[0.5.38] — 2026-11-18</h3>
-<h4>🔒 Parallele Sessions nehmen sich den aktiven Plan nicht mehr weg</h4>
-<p>Drei Ursachen, drei Fixes — jede Ebene einzeln getestet
-(<code>references/cross-session-kollision.md</code>).</p>
-<ul>
-<li><strong>Session-ID pro Session statt pro Prozess.</strong> <code>get_session_id()</code> las <code>HERMES_SESSION_ID</code>
-aus <code>os.environ</code> und cachte sie prozessweit; im Gateway erbten alle Sessions die ID der
-ersten. Neue Auflösung in <code>tools/session_scope.py</code>: ContextVar des Gateways
-(<code>gateway.session_context.get_session_env</code>) vor Env vor UUID. Der Cache vererbt keine
-fremde Session mehr.</li>
-<li><strong>State pro Session.</strong> <code>STATE.active_plan</code> / <code>active_plan_id</code> / <code>active_plan_sig</code> liegen
-jetzt in session-scoped Slots (Properties, <code>tools/state.py</code>). Die 56 Aufrufstellen bleiben
-unverändert; ohne Runtime-Session greift ein gemeinsamer Fallback-Slot wie bisher.
-<code>tool_metrics</code> und <code>drift_warnings</code> bleiben bewusst prozessweit.</li>
-<li><strong>Ownership-Guard am geteilten Index.</strong> <code>_update_plans_index()</code> überschreibt
-<code>plans_index.json</code> nicht mehr, wenn der Eintrag einer anderen <em>lebenden</em> Session gehört
-(<code>sessions.json</code>, <code>last_seen</code> &lt; 60 min). Der eigene Plan wird stattdessen in
-<code>sessions.json</code> geführt, eine Warnung landet in den Drift-Warnungen. Tote Sessions</li>
+<li>Die Prüfung war <code>word in task_name</code> gegen
+<code>{use, run, test, deploy, migrate, update, build}</code>. „Ände<strong>run</strong>gen" traf
+<code>run</code>, „because" traf <code>use</code>, „Runner" traf <code>run</code>. Ergebnis: fast jeder
+Code-Task bekam einen Befund.</li>
+<li>Jetzt <code>\b</code>-Wortgrenzen, und gemeldet wird nur, wenn es tatsächlich einen
+<strong>früheren</strong> Task gibt, dessen Name nach Vorarbeit klingt
+(setup/init/migrate/install/bootstrap/seed) <strong>und</strong> der dieselben Dateien
+anfasst. Ohne Kandidat gibt es keine Aussage — also keine Meldung.</li>
 </ul>
 
 
@@ -667,6 +665,32 @@ CHANGELOG.md         — Release history
 <td>Task structure must match template format (by design)</td>
 </tr>
 </tbody></table>
+<h3>🔍 Tools under <code>tool_search</code> (deferral)</h3>
+<p>When Hermes' Tool Search is active (<code>tools.tool_search.enabled</code> is not <code>off</code>), plugin
+tools are not in the prompt. Only <code>tool_search</code>, <code>tool_describe</code> and <code>tool_call</code> are
+visible, and every <code>plan_*</code> tool sits behind that bridge — except the three hot-path
+controls (<code>plan_create</code>, <code>plan_current</code>, <code>plan_complete</code>), which this plugin keeps eager
+through its core-toolset rebind. Calling a deferred one directly fails with
+"not a directly-listed tool".</p>
+<p>The bridge takes a <strong><code>calls</code> array</strong>, not named arguments:</p>
+<pre><code class="language-json">tool_call({"calls":[{"name":"plan_create",
+  "arguments":{"goal":"...","tasks":[...]}}]})
+</code></pre>
+<p>Batch related controls in one call — <code>plan_current</code> before <code>plan_complete</code>, for example —
+so the extra round trip is paid once instead of per tool:</p>
+<pre><code class="language-json">tool_call({"calls":[{"name":"plan_current","arguments":{}},
+                    {"name":"plan_complete","arguments":{"task_id":"n1"}}]})
+</code></pre>
+<p>The <code>pre_llm_call</code> nudge names the correct form for the current state: the direct tool
+name when no bridge is active, the copyable <code>calls</code> block when there is one.</p>
+<p><strong>Cost of turning it off.</strong> <code>hermes config set tools.tool_search.enabled off</code> puts all 39
+schemas into every prompt (<del>11k tokens). If you only need the control path, keep the
+bridge: <code>plan_create</code>, <code>plan_current</code> and <code>plan_complete</code> are the three tools a plan loop
+actually calls, and they cost ~4.8k characters (</del>1.2k tokens) without the bridge.</p>
+<p><strong>Catalog note.</strong> <code>hermes plugins validate</code> reports <code>no core override</code> for this plugin
+because it marks those three tools eager by way of <code>toolsets._HERMES_CORE_TOOLS</code>, which
+catalog rule 9 forbids. That rebind is the local-only path until Hermes offers a public
+eager seam.</p>
 <h3>🤖 Subagent-Integration</h3>
 <table>
 <thead>
