@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iranee/fnos-hermes-agent — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration…">
+<meta name="description" content="Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel…">
 <link rel="canonical" href="https://hermesatlas.com/projects/iranee/fnos-hermes-agent">
 <meta property="og:title" content="iranee/fnos-hermes-agent — Hermes Atlas">
-<meta property="og:description" content="Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration…">
+<meta property="og:description" content="Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/iranee/fnos-hermes-agent">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iranee/fnos-hermes-agent — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration…">
+<meta name="twitter:description" content="Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fnos-hermes-agent&amp;subtitle=Fnos+%E5%8E%9F%E7%94%9F+Hermes+Agent&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/iranee/fnos-hermes-agent#software",
   "name": "fnos-hermes-agent",
-  "description": "Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration and conversations, embeds the upstream Hermes WebApp, and uses a Node.js Monitor service to manage processes.",
+  "description": "Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel for configuration and conversation, with an embedded upstream Hermes WebApp, process management, and backup and restore tools.",
   "url": "https://hermesatlas.com/projects/iranee/fnos-hermes-agent",
   "codeRepository": "https://github.com/iranee/fnos-hermes-agent",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "iranee",
     "url": "https://github.com/iranee"
   },
-  "dateModified": "2026-11-21T10:59:33.000Z",
+  "dateModified": "2026-11-30T07:34:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>GPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-11-21</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration and conversations, embeds the upstream Hermes WebApp, and uses a Node.js Monitor service to manage processes.</p>
+    <p class="summary-text">Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel for configuration and conversation, with an embedded upstream Hermes WebApp, process management, and backup and restore tools.</p>
     <ul class="summary-highlights">
       <li>Supports web conversations and multiple messaging channels.</li>
-      <li>Routes panel requests through an application proxy.</li>
-      <li>Provides controls for service status, restart, and updates.</li>
+      <li>Backs up chats, memories, skills, settings, and workspace data.</li>
+      <li>Provides model fallback and update options.</li>
     </ul>
   </div>
 </section>
@@ -161,10 +161,12 @@
 <a href=""><img src="https://img.shields.io/badge/Arch-x86__64%20%7C%20arm64-orange.svg" alt="Arch: x86_64 | arm64" loading="lazy" decoding="async"></a></p>
 <p>Hermes Agent 是专为适配飞牛 NAS（fnOS）的 AI 助手应用，通过原生<code>fpk</code> 应用中心部署。采用基于 Node.js 的 Monitor 服务进行进程管理，提供基于 Web 的控制面板用于配置和对话交互。</p>
 <h3>新版亮点</h3>
-<p>这一版的对话页换成了 Hermes 上游官方 WebApp，管理面板只负责配置、服务和更新。</p>
+<p>新版的对话页换成了 Hermes 上游官方 WebApp，管理面板负责配置、服务、更新和数据备份。</p>
 <ul>
+<li><strong>备份与恢复</strong>：在「备份」页保存聊天记录、记忆、技能、设置和工作区等数据到 NAS 共享目录。备份后校验完整性，恢复前再次校验并保留当前数据的保险备份。</li>
+<li><strong>外部访问与远程连接</strong>：在「设置」里开启后，手机和电脑可直接登录 WebApp，不必先进入 fnOS 桌面。支持 Hermes 远程网关的客户端也能连接。可选择所有网卡或指定地址，适合局域网使用，也可配合已配置好的 Zerotier 或 Tailscale 等私有网络远程访问。</li>
 <li><strong>官方 WebApp</strong>：「对话」页内嵌的就是上游官方 WebApp，源码固定到上游的版本标签和提交。界面和交互跟上游一致，本项目只补了手机触屏适配，并关掉了它自带的更新入口。</li>
-<li><strong>访问更安全</strong>：WebApp 经应用自己的代理打开，每个请求都核对 fnOS 管理员身份，Gateway 端口只在本机使用。</li>
+<li><strong>访问保护</strong>：从管理面板进入 WebApp 时，请求核对 fnOS 管理员身份；从外部入口直接进入时，使用单独设置的用户名和密码登录。Gateway 内部通信端口仍只在本机使用。</li>
 <li><strong>打开更快</strong>：WebApp 在运行时，面板会在后台先加载对话页，点「对话」就能直接用。在同一个浏览器标签页里重开面板，会沿用上次的登录，新开标签页会自动重新登录一次。</li>
 <li><strong>手机适配</strong>：模型选择里的搜索框、收藏星标和关闭按钮按触屏重新调整过，轻点就能操作。</li>
 <li><strong>连接更稳</strong>：网络短暂切换或手机切到后台时，面板先保留上一次的服务状态。</li>
@@ -195,25 +197,53 @@
 </ol>
 <p>应用启动后自动监听内部端口，无需手动配置网络，通过应用中心的快捷入口进入。</p>
 <h3>目录结构</h3>
-<pre><code>/var/apps/hermes-agent/home/data/  # 应用数据目录（持久化，升级/重装保留）
-├── venv/                          # Python 虚拟环境
-│   └── bin/                       # Python 可执行文件（python3、hermes）
-├── bin/uv                         # 私有 uv 包管理器
-├── python/                        # uv 托管的 CPython 3.14
-├── .uv-cache/                     # uv 包缓存
-├── config.yaml                    # 主配置文件
-├── .env                           # 环境变量（API Key 等）
-├── sessions/                      # 会话历史记录
-├── skills/                        # 技能库（随版本更新）
-├── workspace/                     # 工作区文件（生成的报告、代码等）
-├── SOUL.md                        # 系统提示词（首次安装部署）
-└── AGENTS.md                      # 执行参考规则（首次安装部署）
-
+<p>下面列出应用的典型目录，实际路径以本机配置和备份页显示为准。</p>
+<pre><code>/var/apps/hermes-agent/home/data/   # TRIM_PKGHOME/data：用户数据与私有运行环境
+├── config.yaml                    # 模型、通讯、WebApp 等配置
+├── .env                           # API Key、账号等敏感配置
+├── state.db                       # 对话等状态数据库
+├── sessions/                      # 会话文件
+├── memories/                      # 记忆文件
+├── skills/                        # 用户技能与随包技能
+├── cron/                          # 定时任务
+├── profiles/                      # 多套配置及各自的业务文件，按需生成
+├── workspace/                     # 工作区文件（报告、代码等）
+├── logs/                          # Hermes 网关等服务日志
+├── SOUL.md                        # 用户使用的系统提示词
+├── AGENTS.md                      # 用户使用的执行规则
+├── .backup-state/                 # 本机备份任务状态与操作锁，不纳入数据备份
+│   └── backup-job.json            # 任务状态的权威记录
+├── .state-db-backups/             # 恢复前的独立数据库副本，不纳入数据备份
+│   └── YYYY/MM/
+│       └── state-&lt;日期时间&gt;-&lt;任务UUID&gt;.db
+├── packaged-kernels/              # 完整包解开的持久源码，不纳入数据备份
+│   ├── active.json                # 当前随包源码选择
+│   └── &lt;提交号&gt;/
+│       ├── kernel.json            # 源码身份与校验描述
+│       └── src/                   # Hermes 源码、WebApp 与 Dashboard
+├── .hermes-src/                   # 构建更新环境后的 Git 源码，可选
+│   ├── active.json                # 当前 Git 源码选择
+│   └── &lt;源码编号&gt;/src/            # 独立源码与其运行工具
+├── venv/                          # Python 虚拟环境，不纳入数据备份
+│   └── bin/                       # python3、hermes 等入口
+├── python/                        # 私有 CPython 3.14，不纳入数据备份
+├── bin/uv                         # 私有 uv 包管理器，不纳入数据备份
+├── node/                          # 私有 Node（需要时安装），不纳入数据备份
+└── .uv-cache/                     # 下载缓存，不纳入数据备份
+------------------------------------------------------------------------
 /var/apps/hermes-agent/            # 应用运行目录
-├── target/                        # 程序本体（监控脚本、静态资源，升级整体替换）
-│   ├── server/monitor.js          # Monitor HTTP 服务（Node.js）
-│   ├── ui/                        # 前端静态文件
-│   └── hermes-agent.sock          # Unix socket（通信端点）
+├── target/                        # TRIM_APPDEST：程序本体，升级整体替换
+│   ├── server/                    # 引导进程、面板服务与备份等模块
+│   │   ├── boot.js                # 面板 Unix socket 的入口
+│   │   └── monitor.js             # 管理接口与服务调度
+│   ├── ui/                        # 控制面板静态文件
+│   ├── config/                    # 引导配置与默认规则模板
+│   ├── hermes-kernel/             # 完整包内的源码归档；升级包不含
+│   │   ├── hermes-src.tar.gz
+│   │   └── archive.json           # 归档身份与校验信息
+│   ├── tui/                       # 终端界面资源
+│   ├── lib/                       # x64 / arm64 私有兼容库
+│   └── hermes-agent.sock          # 面板 Unix socket（运行时生成）
 ├── home/                          # → /vol1/@apphome/hermes-agent（data/ 所在位置）
 └── var/                           # → /vol1/@appdata/hermes-agent（运行时数据，升级保留）
     ├── app.pid                    # Monitor 进程 PID
@@ -222,10 +252,26 @@
     ├── monitor.token              # API 认证令牌
     ├── monitor.log                # Monitor 运行日志
     └── info.log                   # 安装/启停日志
+------------------------------------------------------------------------
+/var/apps/hermes-agent/shares/hermes-agent/                # fnOS 配置的 hermes-agent 应用共享目录
+├── backups/                                               # 普通备份与恢复前的保险备份
+│   └── YYYY/MM/
+│       ├── hermes-backup-&lt;时间戳&gt;-&lt;UUID&gt;.zip
+│       ├── hermes-backup-&lt;时间戳&gt;-&lt;UUID&gt;.zip.json          # 签名校验记录
+│       └── hermes-backup-&lt;时间戳&gt;-&lt;UUID&gt;.zip.details.json  # 明细与脱敏日志
+└── .backup-state/
+    └── backup-job.json                                    # 共享任务状态副本，不替代本机记录
 </code></pre>
 <blockquote>
-<p><code>vol1</code> 为示例，实际卷号由安装时选择的存储空间决定。</p>
+<p><code>vol1</code> 为示例，实际卷号由安装时选择的存储空间决定。业务文件及备份目录按使用情况生成，并非每台设备都会具备全部项目；共享根以备份页显示为准。以上目录清单不代表备份会原样保存整个 <code>data</code>，源码、运行环境、缓存和内部保护文件等会被排除。</p>
 </blockquote>
+<h4>备份与恢复</h4>
+<ul>
+<li>在「备份」页保存聊天、记忆、技能、设置和工作区等数据，不包含源码、运行环境和缓存。当前仅支持官方 Hermes 0.23.5 及以上，旧内核请到「更新」页升级。</li>
+<li>备份按年、月存入共享目录，旧备份不自动删除。另存时请一起保留 ZIP 及其两份 JSON 记录。</li>
+<li>恢复前先保留当前数据库和保险备份，再替换同名业务文件；其他文件不删除，内核不回退。停服后恢复失败会保持暂停，不自动还原。</li>
+<li>备份含密码和 API Key，未加密，请勿公开上传。</li>
+</ul>
 <h3>进程架构</h3>
 <pre><code>应用启动脚本 → Monitor 
                 │
@@ -256,6 +302,7 @@
 <img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/list-model.webp" alt="" loading="lazy" decoding="async">
 <img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/channels.webp" alt="" loading="lazy" decoding="async">
 <img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/setting.webp" alt="" loading="lazy" decoding="async">
+<img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/backup.webp" alt="" loading="lazy" decoding="async">
 <img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/update.webp" alt="" loading="lazy" decoding="async">
 <img src="https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main//preview/dashboard-chat.webp" alt="" loading="lazy" decoding="async"></p>
 <h4>QQ 交流群</h4>
@@ -298,7 +345,7 @@
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
-        <div class="stars">★ 464</div>
+        <div class="stars">★ 467</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">

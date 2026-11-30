@@ -140,14 +140,14 @@
     "auditedAt": "2026-08-31T15:33:25.003Z"
   },
   "conorbronsdon/avoid-ai-writing": {
-    "summary": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated writing. It offers rewrite, detect-only, in-place edit, and structure-audit modes, with optional voice profiles.",
+    "summary": "avoid-ai-writing is a writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI writing. It offers rewrite, detect, in-place edit, and structure-audit modes, plus optional voice profiles; the README cautions that its findings are signals, not proof of authorship.",
     "highlights": [
-      "Supports Claude Code, Codex, OpenClaw, Hermes, and compatible agents.",
-      "Includes a bundled detector and command-line usage.",
-      "Warns that findings are signals, not proof of authorship."
+      "Offers four modes, including detect-only and structure audits",
+      "Supports optional casual, professional, technical, warm, or blunt voice profiles",
+      "Includes a detector that can score files or piped text"
     ],
-    "readmeHash": "4d7218af2f83e9b51527fffecbda2bada22fa2646a6cc7f004f5d00f5d252fc3",
-    "generatedAt": "2026-11-29T20:45:34.711Z",
+    "readmeHash": "1a27c16c80c91d6be0be4b5b3250b67d2ef01e7ee20c036ed2cc4eec32fa017c",
+    "generatedAt": "2026-11-30T08:45:43.895Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -1079,14 +1079,14 @@
     "audit": "pass"
   },
   "garrytan/gbrain": {
-    "summary": "GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports integrations with agents including Claude Code, Codex, Hermes, OpenClaw, ChatGPT, and Cursor, and can start with keyword search without API keys.",
+    "summary": "GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search it and use its contents when answering; the README lists setup guides for agents including Claude Code, Codex, Hermes, OpenClaw, and Cursor. It starts with keyword search and no API keys; adding an API key enables other search options.",
     "highlights": [
-      "MIT-licensed and free to self-host.",
-      "Connects agents through MCP and setup commands.",
-      "Supports keyword search without API keys."
+      "MIT-licensed and free to self-host",
+      "Connects multiple agents to one brain",
+      "Setup commands add memory instructions and MCP connections"
     ],
-    "readmeHash": "0c1659c7a6649140802c7d9071d7623c7f89127c3650f4839fb1ff4091e7a867",
-    "generatedAt": "2026-11-29T15:48:22.313Z",
+    "readmeHash": "a0243a01c155d4465c6523bea13c13c1f1720c54eed01b8553bc266ae3242be9",
+    "generatedAt": "2026-11-30T08:45:53.811Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -1535,14 +1535,14 @@
     "auditedAt": "2026-10-12T17:04:23.730Z"
   },
   "colbymchenry/codegraph": {
-    "summary": "CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on Windows, macOS, and Linux and configured for a range of named coding agents.",
+    "summary": "CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the graph when they change.",
     "highlights": [
-      "The README describes CodeGraph as 100% local.",
-      "The CLI supports Windows, macOS, and Linux.",
-      "The installer can configure several coding agents."
+      "Builds a project graph with `codegraph init`.",
+      "Auto-sync is enabled by default.",
+      "Supports multiple coding agents, including Hermes Agent."
     ],
-    "readmeHash": "371cb955df58ff05634ffaa8931ee2a25a0f5e1a812ed0ce9dc2c3b0d34e8284",
-    "generatedAt": "2026-11-23T19:38:36.082Z",
+    "readmeHash": "054d64dec9f109124387136f5b81cff6b9d13d3333c99754266fa126dcca2df0",
+    "generatedAt": "2026-11-30T08:45:46.795Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3561,14 +3561,14 @@
     "auditedAt": "2026-10-26T14:38:34.453Z"
   },
   "wjgoarxiv/lithermes": {
-    "summary": "LitHermes is an add-on for Hermes Agent that checks work against a stated goal and records what was verified. It can write handoff notes for later sessions and includes a goal and workflow pane for Hermes Desktop 0.23 or later.",
+    "summary": "LitHermes is an add-on for Hermes Agent that tracks goals, checks whether required tests and other checks have run, and reports when work is not complete. It can write handoff notes for later sessions and provides a goal and timeline pane in Hermes Desktop 0.23 or later.",
     "highlights": [
-      "Requires watched test commands to finish with exit 0 for signed receipts.",
-      "Offers a six-step workflow from exploration through handoff.",
-      "Stores session handoff cards under `.hermes/lithermes/handoff/`."
+      "Requires signed test receipts for test results to count as green.",
+      "Offers goal handoffs under `.hermes/lithermes/handoff/`.",
+      "Includes a goal and timeline pane for Hermes Desktop."
     ],
-    "readmeHash": "119abf1dfb76b3b84f05ced638d016d2494ac0d0c72b8762bada05ac73f7e379",
-    "generatedAt": "2026-11-29T20:45:58.458Z",
+    "readmeHash": "72dea6958fc9fed3ca118f489940d73813d987d73d2d2c282720d076a2c4bed8",
+    "generatedAt": "2026-11-30T08:46:09.312Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3760,18 +3760,17 @@
     "audit": "pass"
   },
   "iranee/fnos-hermes-agent": {
-    "summary": "Hermes Agent for fnOS is an AI assistant application installed through the fnOS app center as an FPK package. It includes a web control panel for configuration and conversations, embeds the upstream Hermes WebApp, and uses a Node.js Monitor service to manage processes.",
+    "summary": "Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, deployed through the fnOS app center as an FPK package. It provides a web control panel for configuration and conversation, with an embedded upstream Hermes WebApp, process management, and backup and restore tools.",
     "highlights": [
       "Supports web conversations and multiple messaging channels.",
-      "Routes panel requests through an application proxy.",
-      "Provides controls for service status, restart, and updates."
+      "Backs up chats, memories, skills, settings, and workspace data.",
+      "Provides model fallback and update options."
     ],
-    "readmeHash": "c7b84cdb2c1d2594e0446190b8891af67cc5f3cf4c46f2ab0bf72087cd37f81e",
-    "generatedAt": "2026-11-22T21:25:16.419Z",
+    "readmeHash": "dd82d979a45295af442cb511f74cfee82233e0cdb726367b16e2d33e9548a049",
+    "generatedAt": "2026-11-30T08:46:10.957Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-11-23T19:35:24.974Z"
+    "audit": "pass"
   },
   "silent-reader-cn/hermes-anywhere": {
     "summary": "Hermes Anywhere is a Flutter and Cupertino client for Hermes Agent, with the same interface and sessions on Windows and Android. It supports streaming chat, session management, workspace tools, Kanban boards, and usage insights; the Windows installer bundles a WebUI backend and Python 3.11 runtime.",
@@ -3788,14 +3787,14 @@
     "auditedAt": "2026-10-26T14:38:54.100Z"
   },
   "hashgraph-online/hol-guard": {
-    "summary": "HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.",
+    "summary": "HOL Guard is a local-first security layer that reviews AI-agent actions such as shell commands, file access, package installs, and MCP tool calls. It can detect secret exposure, destructive operations, prompt injection, and supply-chain risks, then allow, block, or request approval according to policy.",
     "highlights": [
-      "Reviews agent actions before they run",
-      "Includes a CLI and local dashboard",
-      "Optional Guard Cloud provides shared history and team policy"
+      "Provides a CLI and local dashboard for managing protection and approvals.",
+      "Optional Guard Cloud adds shared history, team policy, and fleet management.",
+      "Coverage depends on the events each agent exposes."
     ],
-    "readmeHash": "6d3987558d88350b4c25f04260cc201f99d5bfaac7af05cf23b9f42463316c53",
-    "generatedAt": "2026-11-24T10:08:13.061Z",
+    "readmeHash": "5c6b0948b196ccff5831d08a68884059f862da6555647d0d4c79025d7359b13d",
+    "generatedAt": "2026-11-30T08:46:11.223Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

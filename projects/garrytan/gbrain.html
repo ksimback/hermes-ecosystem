@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports…">
+<meta name="description" content="GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports…">
+<meta property="og:description" content="GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports…">
+<meta name="twitter:description" content="GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports integrations with agents including Claude Code, Codex, Hermes, OpenClaw, ChatGPT, and Cursor, and can start with keyword search without API keys.",
+  "description": "GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search it and use its contents when answering; the README lists setup guides for agents including Claude Code, Codex, Hermes, OpenClaw, and Cursor. It starts with keyword search and no API keys; adding an API key enables other search options.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-11-29T20:42:44.000Z",
+  "dateModified": "2026-11-30T08:34:36.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 33722
+    "userInteractionCount": 33744
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-29</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain is a self-hostable memory system that stores personal notes and company documents for connected AI agents to search and use when answering. It supports integrations with agents including Claude Code, Codex, Hermes, OpenClaw, ChatGPT, and Cursor, and can start with keyword search without API keys.</p>
+    <p class="summary-text">GBrain is a self-hostable shared store for personal notes and company documents, including facts, decisions, and call transcripts. Connected agents can search it and use its contents when answering; the README lists setup guides for agents including Claude Code, Codex, Hermes, OpenClaw, and Cursor. It starts with keyword search and no API keys; adding an API key enables other search options.</p>
     <ul class="summary-highlights">
-      <li>MIT-licensed and free to self-host.</li>
-      <li>Connects agents through MCP and setup commands.</li>
-      <li>Supports keyword search without API keys.</li>
+      <li>MIT-licensed and free to self-host</li>
+      <li>Connects multiple agents to one brain</li>
+      <li>Setup commands add memory instructions and MCP connections</li>
     </ul>
   </div>
 </section>
@@ -235,6 +235,9 @@ Schema not migrated (<a href="https://github.com/garrytan/gbrain/issues/218">#21
 gbrain setup claude-code              # or: gbrain setup codex
 gbrain init --pglite --no-embedding   # any other harness, or no agent
 </code></pre>
+<p><strong>No Bun? One line instead.</strong> On macOS (Apple silicon) or Linux (x86-64, glibc), this installs the release binary into <code>~/.local/bin</code>, checks before running anything that GitHub's build attestation says it came from this repository's release workflow, creates a keyless brain and connects Claude Code. Swap <code>claude-code</code> for <code>codex</code>, or drop <code>--setup …</code> for the brain alone. It needs no Bun, git or API key; read <a href="https://github.com/garrytan/gbrain/blob/main/scripts/install.sh">scripts/install.sh</a> before you run it.</p>
+<pre><code class="language-bash">f="$(mktemp)" &amp;&amp; curl -fsSL https://raw.githubusercontent.com/garrytan/gbrain/stable/scripts/install.sh -o "$f" &amp;&amp; bash "$f" --setup claude-code
+</code></pre>
 <p><code>gbrain setup</code> shows what it will write first (<code>--dry-run</code> previews, <code>--remove</code> undoes), creates a keyless brain only if none exists, wires MCP, hooks and a brain-first block in the agent's instruction file (<code>--no-instructions</code> skips it), and smoke-tests them (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/setup.md">setup guide</a>). For any other coding agent, paste:</p>
 <pre><code class="language-text">Add GBrain memory to this existing agent. Read and follow:
 https://raw.githubusercontent.com/garrytan/gbrain/master/INSTALL_FOR_AGENTS.md
@@ -277,7 +280,7 @@ answers. Ask before anything destructive. You are not done until
 <h4>Connect GBrain to your AI client (MCP)</h4>
 <ul>
 <li><strong>Local stdio client:</strong> <code>gbrain setup claude-code</code> or <code>gbrain setup codex</code> registers <code>gbrain serve</code> (Claude Code lists the memory verbs, Codex every tool) behind gbrain's launcher, so a session opened in a cloned repository never loads that repository's <code>bunfig.toml</code> or <code>.env</code>, and adds the brain-first instructions: agents seldom call a brain nobody told them about. Cursor, Windsurf and other stdio clients take <code>"$(command -v gbrain)" serve --surface starter --advertise verbs</code>.</li>
-<li><strong>Plugins with curated skills:</strong> Codex <code>codex plugin marketplace add garrytan/gbrain@codex-plugin</code> + <code>codex plugin add gbrain@gbrain</code>; Claude Code <code>/plugin marketplace add garrytan/gbrain</code> + <code>/plugin install gbrain@gbrain</code>.</li>
+<li><strong>Plugins with curated skills:</strong> Codex <code>codex plugin marketplace add garrytan/gbrain@codex-plugin</code> + <code>codex plugin add gbrain@gbrain</code>; Claude Code <code>/plugin marketplace add garrytan/gbrain@codex-plugin</code> + <code>/plugin install gbrain@gbrain</code>.</li>
 <li><strong>This brain from anywhere:</strong> <code>gbrain mcp expose</code> publishes it on your Tailscale tailnet as a user service (<code>--funnel</code> for cloud agents such as Grok Bot, Muse and ChatGPT). <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/remote-mcp.md">Guide</a>.</li>
 <li><strong>A brain on another host:</strong> <code>gbrain connect https://your-host/mcp --token gbrain_xxx --install</code> (add <code>--agent codex</code> for Codex). Hosted brains use <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/hosted-harness-access.md">native OAuth or a private handoff</a>; dashboard, clients and permissions live in <a href="https://github.com/garrytan/gbrain/blob/main/docs/mcp/ADMIN.md">MCP administration</a>.</li>
 </ul>
@@ -515,11 +518,11 @@ for installation, data flow, per-harness limitations, and removal.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 69.6K</div>
+        <div class="stars">★ 69.7K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.1K</div>
+        <div class="stars">★ 64.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -527,7 +530,7 @@ for installation, data flow, per-harness limitations, and removal.</p>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 386</div>
+        <div class="stars">★ 387</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -535,7 +538,7 @@ for installation, data flow, per-harness limitations, and removal.</p>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 318</div>
+        <div class="stars">★ 319</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>colbymchenry/codegraph — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on…">
+<meta name="description" content="CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the…">
 <link rel="canonical" href="https://hermesatlas.com/projects/colbymchenry/codegraph">
 <meta property="og:title" content="colbymchenry/codegraph — Hermes Atlas">
-<meta property="og:description" content="CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on…">
+<meta property="og:description" content="CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/colbymchenry/codegraph">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="colbymchenry/codegraph — Hermes Atlas">
-<meta name="twitter:description" content="CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on…">
+<meta name="twitter:description" content="CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=codegraph&amp;subtitle=Pre-indexed+code+knowledge+graph%2C+auto+syncs+on+code+changes%2C+for+Claude+Code%2C+Codex%2C+Gemini%2C+Cursor%2C+OpenCode%2C+AntiGravity%2C+Kiro%2C+CoPilot%2C+and+Hermes+Agent+%E2%80%94+fewer+tokens%2C+fewer+t&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/colbymchenry/codegraph#software",
   "name": "codegraph",
-  "description": "CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on Windows, macOS, and Linux and configured for a range of named coding agents.",
+  "description": "CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the graph when they change.",
   "url": "https://hermesatlas.com/projects/colbymchenry/codegraph",
   "codeRepository": "https://github.com/colbymchenry/codegraph",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "colbymchenry",
     "url": "https://github.com/colbymchenry"
   },
-  "dateModified": "2026-11-29T20:13:41.000Z",
+  "dateModified": "2026-11-30T07:34:37.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 79161
+    "userInteractionCount": 79208
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-29</span>
+    <span><span class="meta-label">updated</span>2026-11-30</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">CodeGraph describes itself as a local code graph for coding agents, providing semantic code intelligence and focused context. Its CLI can be installed on Windows, macOS, and Linux and configured for a range of named coding agents.</p>
+    <p class="summary-text">CodeGraph builds a local code graph for coding agents and provides an MCP server that connects to supported agents. It can watch project files and update the graph when they change.</p>
     <ul class="summary-highlights">
-      <li>The README describes CodeGraph as 100% local.</li>
-      <li>The CLI supports Windows, macOS, and Linux.</li>
-      <li>The installer can configure several coding agents.</li>
+      <li>Builds a project graph with `codegraph init`.</li>
+      <li>Auto-sync is enabled by default.</li>
+      <li>Supports multiple coding agents, including Hermes Agent.</li>
     </ul>
   </div>
 </section>
@@ -831,6 +831,7 @@ codegraph init
 <li>Ask whether configs apply to all your projects or just this one</li>
 <li>Write each chosen agent's MCP server config, plus a small marker-fenced CodeGraph section in the agent's instructions file (<code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>GEMINI.md</code> / <code>QWEN.md</code>) — that's how subagents and non-MCP agents learn the <code>codegraph explore</code> command, since the MCP server's own guidance only reaches the main agent. Removed cleanly by <code>codegraph uninstall</code>.</li>
 <li>Set up auto-allow permissions when Claude Code or Qwen Code is one of the targets</li>
+<li>Offer to add CodeGraph context to your "how / where / trace" prompts when Claude Code or Codex CLI is one of the targets. In Codex, review the new hook once with <code>/hooks</code> (<a href="#codex-prompt-hook">Codex prompt hook</a>)</li>
 </ul>
 <p>The installer <strong>wires up your agents only — it does not index your code.</strong> After it finishes, build each project's graph yourself with <code>codegraph init</code> (step 3). One global <code>codegraph install</code> covers every project; you run <code>codegraph init</code> once per project.</p>
 <p><strong>Non-interactive (scripting / CI):</strong></p>
@@ -1023,17 +1024,7 @@ codegraph affected src/auth.ts --filter "e2e/*"     # Custom test file pattern
 </tr>
 <tr>
 <td><code>-j, --json</code></td>
-<td>Output as JSON</td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>-q, --quiet</code></td>
-<td>Output file paths only</td>
-<td><code>false</code></td>
-</tr>
-<tr>
-<td><code>--cross-tier</code></td>
-<td>Also follow links across a process boundary: a client's HTTP call to its server's route, a queue job to its consumer, an event</td>
+<td>Output as J</td>
 <td></td>
 </tr>
 </tbody></table>
