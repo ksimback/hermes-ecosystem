@@ -48,6 +48,12 @@ whole module
 
 developer-guide / plugins docs
 
+`agent.credential_pool_plugin`
+
+`external_process_pool_key`
+
+developer-guide / plugins docs
+
 `agent.delegation_backends`
 
 whole module

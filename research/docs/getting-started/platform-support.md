@@ -32,7 +32,7 @@ Desktop bundles (Microsoft Store and `.appinstaller` MSIX, x64 or ARM64) require
 
 [`install.sh`](/docs/getting-started/installation)
 
-We test on the latest Ubuntu and WSL2. If your distro has glibc, systemd, and follows the Filesystem Hierarchy Standard, it's likely to work pretty well.
+We test on the latest Ubuntu and WSL2. If your distro has glibc, systemd, and follows the Filesystem Hierarchy Standard, `install.sh` works broadly. Desktop AppImages require **Ubuntu 22.04 / Debian 12 (`glibc 2.35`)** on `x86_64` (CUDA/ROCm local engines require `glibc 2.38`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39`)** on `arm64`; no download page lists them yet ([details](/docs/getting-started/installation#desktop-packages-on-macos-windows-and-linux)).
 
 [**Docker Container**](/docs/user-guide/docker) (x86\_64, aarch64)
 
@@ -72,7 +72,7 @@ Releases build the macOS desktop bundle (`Hermes Agent.app`) for **Apple Silicon
 
 Windows desktop bundles (both the Microsoft Store package and the signed `.appinstaller` MSIX bundle, x64 and ARM64) require **Windows 11 22H2 or later (`10.0.22621.0`)**. Windows 10 and Windows 11 earlier than 22H2 are supported through the [Windows source installer (`install.ps1`)](/docs/getting-started/installation#windows-native) or [WSL2](/docs/user-guide/windows-wsl-quickstart).
 
-The Termux APT package is **not built by default**: a release includes it only when it is cut with `release.py release --with termux`. A release without Termux leaves the Termux APT channel on its previous release. The legacy `Hermes-Setup.dmg` bootstrap installer is built for Apple Silicon only, so on an Intel Mac it reports "not supported on this Mac". Linux desktop AppImages are built on canary tags as diagnostic artifacts that no release offers yet; local AppImage builds and native Linux PM bundle checks exist.
+The Termux APT package is **not built by default**: a release includes it only when it is cut with `release.py release --with termux`. A release without Termux leaves the Termux APT channel on its previous release. The legacy `Hermes-Setup.dmg` bootstrap installer is built for Apple Silicon only, so on an Intel Mac it reports "not supported on this Mac". Linux desktop AppImages (`x86_64` on Ubuntu 22.04 / Debian 12 `glibc 2.35+` with optional CUDA/ROCm engines on `glibc 2.38+`; `arm64` on Ubuntu 24.04 / Debian 13 `glibc 2.39+`) are built and install-smoked on canary tags. A canary updates the in-app updater feeds (`releases/linux/canary/canary-linux{,-arm64}.yml`) only when both architectures build and pass that smoke; otherwise the feeds keep the previous canary. A stable release cut with `release.py release --with linux` updates `releases/linux/stable/stable-linux{,-arm64}.yml` only after the release publishes, and only when the stable sequencer's reconcile finds the receipt recording that both architectures passed; otherwise the stable feeds stay where they were. Until Linux joins default release gating, default stable cuts leave Linux feeds unchanged. No release download page lists Linux AppImages yet, so [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2) remains the Linux installer.
 
 ## Unsupported
 

@@ -613,18 +613,100 @@ The consent screen shows: "Run a background copy of your agent after a turn. It 
 
 ### Signature and rules
 
-`ctx.fork_session(token, prompt, *, tools=(), max_iterations=8, input_budget=None, task=None, timeout=None)` returns a handle, or `None` when nothing was started.
+`ctx.fork_session(token, prompt, *, tools=(), max_iterations=8, input_budget=None, task=None, timeout=None, on_tool=None)` returns a handle, or `None` when nothing was started.
 
--   `token` is `post_llm_call`'s `side_question_token`: the [lease rules](#lease-rules) above apply unchanged. One token backs one request per turn, a side question _or_ a fork, shared by every plugin; unattended turns (cron, subagents) get none; another profile's plugin gets `None` and does not spend it. A plugin without `llm.session_fork` gets `None` and does not spend it either, nor does a request naming a tool outside the fork allowlist (below); every other `None` spends it.
+-   `token` is `post_llm_call`'s `side_question_token` (or a slash command's, see [From a slash command](#from-a-slash-command)): the [lease rules](#lease-rules) above apply unchanged. One token backs one request per turn, a side question _or_ a fork, shared by every plugin; unattended turns (cron, subagents) get none; another profile's plugin gets `None` and does not spend it. A plugin without `llm.session_fork` gets `None` and does not spend it either, nor does a request naming a tool outside the fork allowlist (below); every other `None` spends it.
+    
 -   `prompt` is a non-empty string of at most **8192 characters**, sent as the fork's user message. The system prompt and `tools[]` stay byte-identical to the session's, so the first request is mostly cache reads.
--   `tools` lists the tool names the fork may call, drawn from the fork allowlist: the names whose call reaches the handler this plugin registered with `register_tool` (the name's current registration is this plugin's, and Hermes dispatches it to the tool registry), plus the core tools Hermes marks fork-safe in one central list (currently none). Every other tool is outside it: another plugin's tools, every MCP tool, and every core tool not marked fork-safe, including `delegate_task`, `message_agent`, `cronjob_manage` and the Kanban tools. A name Hermes dispatches before the tool registry is outside it even when the plugin registered it, because the call would never reach the plugin's handler: an agent-level tool, a legacy alias, the Tool Search bridge, any `connectors__<connector>__<tool>` name, and the session's memory-provider and context-engine tools. Naming a tool outside the allowlist returns `None` without spending the token. A tool's handler can start work the fork cannot follow (a subagent, a remote agent task, a cron run, a detached worker, an MCP server's sampling request), and that work would keep neither the fork's tool list nor its auto-denied approvals; a plugin's own handler already runs the plugin's code.
+    
+-   `tools` lists the tool names the fork may call, drawn from the fork allowlist: the names whose call reaches the handler this plugin registered with `register_tool` (the name's current registration is this plugin's, and Hermes dispatches it to the tool registry), plus the core tools Hermes marks fork-safe in one central list (currently none), plus the core tools the user grants this plugin by name in `plugins.entries.<plugin id>.fork_tools` (below). Every other tool is outside it: another plugin's tools, every MCP tool, and every core tool not marked fork-safe, including `delegate_task`, `message_agent`, `cronjob_manage` and the Kanban tools. A name Hermes dispatches before the tool registry is outside it even when the plugin registered it, because the call would never reach the plugin's handler: an agent-level tool, a legacy alias, the Tool Search bridge, any `connectors__<connector>__<tool>` name, and the session's memory-provider and context-engine tools. Naming a tool outside the allowlist returns `None` without spending the token. A tool's handler can start work the fork cannot follow (a subagent, a remote agent task, a cron run, a detached worker, an MCP server's sampling request), and that work would keep neither the fork's tool list nor its auto-denied approvals; a plugin's own handler already runs the plugin's code.
+    
 -   Each named tool must also be in the session, else the call returns `None` and spends the token: advertised in its `tools[]`, or deferred behind Tool Search (on by default, and plugin tools defer by default), in which case the session's `tools[]` carry the `tool_call` bridge in its place. The fork still _sees_ every session tool, byte for byte (cache parity); calls outside the list are refused at dispatch with a message naming the allowed tools.
+    
 -   A deferred tool is called through `tool_call`, and the plugin does not need to know which of its tools are deferred: Hermes appends one line to the prompt telling the model to call the tool through `tool_call` with its name, followed by the tool's parameters. Inside the fork `tool_call` only carries a call to a named tool: a `tool_call` to any other tool (the plugin's own unnamed tools, another plugin's tool, a core tool, a connector) is refused at dispatch, and `tool_search` and `tool_describe` stay refused, since the prompt line already names the tool and its parameters. When the fork starts, the allowlist is read again against the live session and a tool that stopped being the plugin's own, or that the session now serves before the registry, is refused at dispatch too. An empty list means a tool-less fork.
+    
 -   `max_iterations` caps the fork's loop (1 to 16). The fork's aggregate input tokens are bounded like the background review's (`auxiliary.background_review.max_input_tokens`, default 75% of the context window); `input_budget` can only lower that bound.
--   Dangerous-command approvals are auto-denied, and nothing the fork does is written to the transcript or the session database.
+    
+-   An approval the fork needs (a dangerous command, an `execute_code` script, a plugin-flagged action) is denied before any prompt: no approval card reaches the session's chat or terminal and the guardian LLM is not asked, whatever `approvals.mode` says. Nothing the fork does is written to the transcript or the session database.
+    
 -   The fork is cancelled as soon as the session starts its next turn, whether it is running, starting or still deferred; a deferred fork then never launches. A turn a plugin injects (`ctx.inject_message`, including from the fork's own tool handler) is the exception: it waits up to 120 seconds for the session's running background review and running forks to finish, then cancels whatever is still running, so do not rely on an injected turn to cancel background work. A person never waits behind that grace: a message a person sends to the session while the injected turn waits ends the wait at once, whatever `display.busy_input_mode` makes of it, and the background work is cancelled as for any person's turn. A message that is queued (queue mode, an interrupt, any message before the injected turn has an agent) runs as its own turn after the injected one, in the order they arrived; a steer (steer mode or `/steer`) or an interrupt-mode correction that redirects the turn goes into the injected turn itself. Another plugin's injected message does not end the wait. A gateway shutdown, restart or profile retirement ends the wait the same way, inside the shutdown's drain budget. The injected turn starts from the gateway's own context: its tool calls carry no `turn_origin`, even when the fork injected it. `timeout` (seconds, at most 1800) adds a wall clock. Both are cooperative: they interrupt the fork, which stops at its next interrupt check, and the handle settles when the fork's worker exits. A provider call that ignores the interrupt holds the handle open until it returns, so wait with a bound (`handle.wait(t)`).
+    
 -   `task` names one of this plugin's own [`register_auxiliary_task`](#task-routed-auxiliary-calls) lanes: the fork then runs on that lane's model, resolved like `auxiliary.background_review` (a different model starts cache-cold and sees a digest of the conversation). A task the plugin did not register returns `None`. Without `task` the fork runs on the session's model. A lane with `inherit_from="background_review"` follows the user's review model only under `allow_task_override` ([Inheriting a built-in slot](#inheriting-a-built-in-slot)).
+    
 -   On a runtime Hermes manages locally (the bundled llama-server), the fork waits for the machine to go idle like the background review (`outcome == "deferred"`); a newer deferred fork of the same plugin for the same session replaces the queued one (`"superseded"`).
+    
+-   `on_tool(name, args)` is called on the fork's thread as each allowed tool call starts, with a copy of the call's arguments, secrets redacted: editing it never changes the call that runs. Use it for live progress (`ctx.post_message` and `handle.edit`, or `ctx.emit_to_session` for a Desktop pane); an exception it raises is logged and never reaches the fork. A denied call never reaches it.
+    
+
+### Granting core tools to one plugin's forks (`fork_tools`)
+
+No core tool is fork-safe by default: a handler like `terminal` starts processes, and `read_file` reads whatever the workspace holds. The user can still let ONE plugin's forks call named core tools:
+
+```
+plugins:
+  entries:
+    btw-explore:
+      granted_capabilities: [llm.session_fork]
+      fork_tools: [read_file, search_files, web_search, web_extract, terminal]
+```
+
+The grant is read from the plugin's own profile at request time and again when the fork starts, so removing a name takes effect on the next fork, and a fork queued while the plugin is disabled, uninstalled or reloaded starts with neither its tools nor the grant. Only tools Hermes ships count: naming an MCP server's tool or another plugin's tool grants nothing. A granted name must still be in the session and still dispatch to the tool registry: an agent-level tool (`delegate_task`, `memory`, ...), a legacy alias, the Tool Search bridge, a connector name and the session's memory and context-engine tools stay refused whatever the grant says. Approvals are denied without a prompt and secret prompts are never shown. The fork has exactly the tools granted here; nothing makes them read-only. A granted `terminal` runs in the session's own terminal environment (the same machine, container or remote host the session's commands run in), and a granted `process_manage` can list, read, write to and kill the session's background processes: both resolve against the session the fork belongs to, not the fork's own task id. Grant only what the plugin's job needs: an MCP tool or a tool that starts background work can outlive the fork's dispatch guard.
+
+### From a slash command
+
+A slash-command handler that names a `side_question_token` keyword gets a lease on the calling session's live agent, taken when the command runs, on every surface (classic CLI, TUI, Desktop, messaging). It is redeemed exactly like the turn's token, by `ctx.side_question` or `ctx.fork_session`, with the same rules: one request, 60 seconds, void once the session's next turn starts, another profile's plugin cannot spend it. It is `None` before the session's first turn and when no plugin holding `llm.side_question` or `llm.session_fork` is granted. It does not spend or replace the turn's own `post_llm_call` token.
+
+The command may run while the main turn is still working (register it with `busy_policy="dispatch"`, or the classic CLI and messaging chats hold it until the turn ends): the fork replays the conversation up to the last finished assistant reply (a half-finished tool round is left out), on the warm prompt cache, and the main turn keeps going. The fork is cancelled when the session's _next_ turn starts, and by an interrupt or the session ending, like every plugin fork.
+
+### Building a side-thread plugin (the `/btw --explore` pattern)
+
+These pieces are enough to run a tool-using side investigation beside the main conversation, report back, and bring the report in only when the user asks:
+
+```
+import contextvars
+import threading
+
+THREADS = {}  # session key -> handle; keep plain data, never the fork
+
+
+def register(ctx):
+    def explore(raw_args, *, side_question_token=None, session_key=""):
+        task = raw_args.strip()
+        if task.startswith("--promote"):
+            report = THREADS.get(session_key)
+            if report is None or not report.done or not report.result:
+                return "No finished side thread to promote."
+            # A user turn is the cache-safe way in: history only grows by real turns. On a
+            # messaging chat the gateway needs the chat's session key to find the conversation.
+            delivered = ctx.inject_message(f"[side thread findings, verify before acting]\n{report.result}",
+                                           session_key=session_key or None)
+            if not delivered:
+                return "Promotion refused: set allow_gateway_injection, or the session is gone."
+            return "Promoted the side thread's report as your next message."
+        status = ctx.post_message(f"🔭 exploring: {task}")
+        handle = ctx.fork_session(
+            side_question_token,
+            "SIDE THREAD. Investigate only this, then report with evidence: " + task,
+            tools=["read_file", "search_files", "web_search"], max_iterations=12,
+            on_tool=lambda name, args: status.edit(f"🔭 {task}\n┊ {name}"))
+        if handle is None:
+            return "Side thread unavailable (no grant, no live session, or a tool is not granted)."
+        THREADS[session_key] = handle
+
+        def _report():
+            handle.wait(900)
+            status.edit(f"🔭 {task}\n\n{handle.result or handle.outcome}\n\n/explore --promote")
+
+        # The status handle is bound to this command's conversation: keep its context.
+        threading.Thread(target=contextvars.copy_context().run, args=(_report,), daemon=True).start()
+        return None
+
+    # busy_policy="dispatch": /explore runs while the main turn is still working, as /btw does.
+    ctx.register_command("explore", explore, description="Explore in a side thread", args_hint="<task>",
+                         busy_policy="dispatch")
+```
+
+With `capabilities: [llm.session_fork]` in `plugin.yaml`, the user's `granted_capabilities` and `fork_tools` grant above, and `allow_gateway_injection: true` for promotion on gateway-hosted sessions. On Desktop the same plugin can dock its side chat beside the conversation: a `panes` contribution with `placement: 'right'` (see the [Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk#panes)) fed by `ctx.emit_to_session(session_id, "thread.progress", {...})` from `on_tool`, with its follow-up box sending the plugin's slash command for the session, so each follow-up gets a fresh `side_question_token`.
 
 ### The handle
 
