@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/pdalinis/incise#software",
   "name": "incise",
-  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated content, and refuses ambiguous or unsafe requests rather than guessing.",
+  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated document content, and refuses ambiguous or unsafe requests.",
   "url": "https://hermesatlas.com/projects/pdalinis/incise",
   "codeRepository": "https://github.com/pdalinis/incise",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "pdalinis",
     "url": "https://github.com/pdalinis"
   },
-  "dateModified": "2026-11-30T16:17:24.000Z",
+  "dateModified": "2026-12-01T02:19:31.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-01</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated content, and refuses ambiguous or unsafe requests rather than guessing.</p>
+    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated document content, and refuses ambiguous or unsafe requests.</p>
     <ul class="summary-highlights">
       <li>Selects targets by content rather than line number.</li>
-      <li>Can inspect Markdown structure and report structural hazards.</li>
-      <li>Provides integrations for Pi and Hermes.</li>
+      <li>Provides commands to inspect Markdown structure and check hazards.</li>
+      <li>Includes integrations for Pi and Hermes.</li>
     </ul>
   </div>
 </section>
@@ -168,6 +168,10 @@ Incise:        Address the table, row, and column by content.
 Result:        One targeted edit; unrelated bytes stay unchanged.
 </code></pre>
 <p><a href="https://pdalinis.github.io/incise/">Documentation</a> · <a href="#quick-start">Install</a> · <a href="#measured-with-small-models">Benchmarks</a> · <a href="https://github.com/pdalinis/incise/releases">Releases</a></p>
+<h3>SenseNova Loop 9B: experimental Pi integration</h3>
+<p>The exact local model ID sensenova-loop-9b-q8 can opt into Pi structured prompt framing and completed-operation context with INCISE_PROFILE=safe-routed. Use Pi SDK 1.7.0, the <a href="https://github.com/pdalinis/incise/blob/main/bench/sensenova_loop_9b_q8_pi_models.example.json">thinking-off provider example</a>, real read-back verification, and Incise for every Markdown write. Auto remains standard for this unqualified identity.</p>
+<p>The selected feasibility screen completed 4/4 edits across tables, lists, sections and frontmatter with correct files and clear completion replies. Median workflow time was 99 seconds on the recorded M4 Mac mini. Earlier configurations exposed completion failures, and the broad single-response Incise arm scored 22/42 edits versus 30/42 direct edits. These are different setups and populations, not an efficacy comparison. The <a href="https://github.com/pdalinis/incise/blob/main/bench/SENSENOVA_LOOP_9B_Q8_20261130.md">experiment report</a> records all failures and the full-population release qualification. Unrestricted interactive Pi, automatic-family selection and Hermes remain unqualified.</p>
+<p>The broader fresh-seed qualification did not pass: eight of ten attempted tasks completed correctly, then the run stopped after two read loops left their files unchanged. Thirty-eight of the planned 48 tasks remain untested, including all table reads. SenseNova ships as an explicit experimental feature; no qualified automatic profile is claimed.</p>
 <h3>New in 0.6: put Inkling to work on Markdown</h3>
 <p>Inkling 2 Mini now has measured automatic profiles in both Pi and Hermes. Let your local model request a change; Incise resolves the exact table, list, section, or frontmatter target and performs the edit without reconstructing the surrounding document.</p>
 <p>The recorded Q3 qualification covered all 48 tasks correctly in each host, with no incorrectly changed documents. Pi completed a 48-task seed-2 run at 32K context after one documented grader correction. Hermes combines 42 unchanged passing edits with six new passing reads after a targeted whole-table repair; an extra read repeat passed too. These are smaller qualifications than the older ten-seed, 480-trial studies.</p>

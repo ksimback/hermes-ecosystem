@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReinaMacCredy/maestro — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Maestro is a local record of work, decisions, and proof stored in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for tracking…">
+<meta name="description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta property="og:description" content="Maestro is a local record of work, decisions, and proof stored in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for tracking…">
+<meta property="og:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta name="twitter:description" content="Maestro is a local record of work, decisions, and proof stored in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for tracking…">
+<meta name="twitter:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=maestro&amp;subtitle=Local-first+coordination+for+human+and+agent+work%3A+durable+work%2C+decisions%2C+dispatches%2C+evidence%2C+and+prompt-first+methods%2C+powered+by+TypeScript+and+Bun.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ReinaMacCredy/maestro#software",
   "name": "maestro",
-  "description": "Maestro is a local record of work, decisions, and proof stored in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for tracking work and decisions, topics, search, memory, recipes, and plugins, and runs on Bun without a background service.",
+  "description": "Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands, plugins, and Markdown recipes and skills for tracking work and decisions, and integrates with Claude Code and Codex through hooks.",
   "url": "https://hermesatlas.com/projects/ReinaMacCredy/maestro",
   "codeRepository": "https://github.com/ReinaMacCredy/maestro",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "ReinaMacCredy",
     "url": "https://github.com/ReinaMacCredy"
   },
-  "dateModified": "2026-11-30T02:39:17.000Z",
+  "dateModified": "2026-11-30T22:41:00.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Maestro is a local record of work, decisions, and proof stored in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for tracking work and decisions, topics, search, memory, recipes, and plugins, and runs on Bun without a background service.</p>
+    <p class="summary-text">Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands, plugins, and Markdown recipes and skills for tracking work and decisions, and integrates with Claude Code and Codex through hooks.</p>
     <ul class="summary-highlights">
-      <li>Work items can record check results or text proof.</li>
-      <li>Plugins add verbs and optional repository-configured gates.</li>
-      <li>Recipes and skills are written in Markdown.</li>
+      <li>Runs on Bun and needs no background service.</li>
+      <li>Tracks work items, decisions, and proof.</li>
+      <li>Supports read-only inspection with `MAESTRO_READ_ONLY=1`.</li>
     </ul>
   </div>
 </section>
@@ -240,7 +240,7 @@ that was actually checked.</p>
 Empty required arguments are refused.</p>
 <h3>Verb tour</h3>
 <ul>
-<li><code>maestro work add|note|done|show|list|cancel</code> runs the work lifecycle;
+<li><code>maestro work add|note|done|show|list|cancel|verdict|review</code> runs the work lifecycle;
 blockers are retired, so order work with <code>--parent</code> or with the next line of
 a checkpoint.</li>
 <li><code>maestro decision add|draft|lock|withdraw|show|list</code> records choices.</li>
@@ -293,9 +293,10 @@ own store. Install adds nothing to <code>CLAUDE.md</code> or <code>AGENTS.md</co
 one kind of task, such as <code>bug-fix</code>, <code>feature</code>, or <code>review</code>.
 <code>~/maestro/WORKFLOW.md</code> says which recipe fits which task.</p>
 <p><code>maestro plugin list</code> shows the built-in plugins. Two policy gates are on by
-default: <code>policy-proof</code> (<code>work done</code> needs <code>--check "&lt;command&gt;"</code> or
-<code>--proof "&lt;text&gt;"</code>) and <code>policy-breakdown</code> (every open child holds its
-parent; the parent closes when every child is done or cancelled).
+default: <code>policy-proof</code> (<code>work done</code> needs <code>--check "&lt;command&gt;"</code>,
+<code>--proof "&lt;text&gt;"</code> or a check stated at add) and <code>policy-breakdown</code> (every open child holds its
+parent; the parent closes when every child is done or cancelled and no
+closed child carries FAIL).
 <code>policy-work-budget</code> and <code>policy-auto-pr</code> are off until you enable them.</p>
 <h3>Rust-era data</h3>
 <p>The last Rust stores are kept under <code>legacy/rust/</code>; see
