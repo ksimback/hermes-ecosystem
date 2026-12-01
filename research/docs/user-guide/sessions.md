@@ -827,7 +827,7 @@ sever the link; the row's own identity is kept
 
 routing rows outside the default store (under multiplexing)
 
-move to the default store; an existing row there wins
+move to the default store; an existing row there wins. Un-scoped local/API routes stay in their own profile's store
 
 routing rows / `sessions.json` entries for a profile that no longer exists
 
@@ -837,7 +837,11 @@ Telegram topic bindings and voice-mode entries missing their bot's profile
 
 relabel from the sessions that hold the chat
 
-Two cases are reported but never repaired without being told what they are: rows keyed to a profile that does not exist (create the profile, or `hermes profile migrate-identity <old> <new>`), and `agent:main:…` rows inside a named profile's store. The latter are either the history of a gateway that used to run standalone for that profile (`--legacy-main rekey` gives them the profile's namespace) or default-profile chats that leaked in under a scoped write (`--legacy-main move` sends them to the default store) — the rows themselves cannot tell the two apart.
+local/API receipts still on `agent:main:…` after an older `--legacy-main rekey` moved their row
+
+rewrite the receipt and routing rows to the row's namespace
+
+Two cases are reported but never repaired without being told what they are: rows keyed to a profile that does not exist (create the profile, or `hermes profile migrate-identity <old> <new>`), and `agent:main:…` rows inside a named profile's store. The latter are either the history of a gateway that used to run standalone for that profile (`--legacy-main rekey` gives them the profile's namespace) or default-profile chats that leaked in under a scoped write (`--legacy-main move` sends them to the default store) — the rows themselves cannot tell the two apart. `--legacy-main rekey` rewrites the row, its local/API receipts and its routing rows together, so Desktop can resume the chat afterwards. A profile that still runs its own gateway (`gateway.standalone: true`) is skipped: its `agent:main:…` rows are its own.
 
 `--apply` refuses while a gateway owns any of the stores (it holds the routing index in memory and would write it back), and is safe to re-run: a second run finds nothing.
 
@@ -1087,7 +1091,7 @@ Legacy routing mirror
 
 `~/.hermes/sessions/sessions.json`
 
-Backward-compat mirror of the routing index, written when `gateway.write_sessions_json: true` (the default)
+Backward-compat mirror of the routing index, written when `gateway.write_sessions_json: true` (the default). Refreshed on full-index saves; per-turn bookkeeping (activity time, active-turn markers, working directory, silence decisions, Slack thread watermarks) is normally saved as a single `state.db` row and reaches the mirror only with a later successful full save
 
 The SQLite database uses WAL mode for concurrent readers and a single writer, which suits the gateway's multi-platform architecture well.
 

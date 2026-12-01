@@ -427,7 +427,121 @@ the values stored in `sessions.title_source`
 
 `sqlite_support`
 
-They follow the `hermes_state` window: supported through v0.26 and removed no earlier than v0.27.0. No other moved name is carried. A plugin should import from `session_rules.turns` and `sqlite_support` now.
+They follow the `hermes_state` window: supported through v0.26 and removed no earlier than v0.27.0. A plugin should import from `session_rules.turns` and `sqlite_support` now.
+
+#### Moved modules kept for pinned catalog plugins
+
+Some internal modules moved to the package that owns their work. Pinned catalog plugins import them by their old module name, so each old name below stays importable and gives the same module object as the new one:
+
+Old module
+
+Module now
+
+`tools.async_delegation`
+
+`agent.subagents.background`
+
+`tools.browser_session_cdp`
+
+`browser.session_cdp`
+
+`tools.browser_session_lifecycle`
+
+`browser.session_lifecycle`
+
+`tools.delegate_tool`
+
+`agent.subagents.spawn`
+
+`tools.delegate_tool_config`
+
+`agent.subagents.config`
+
+`tools.delegate_tool_registry`
+
+`agent.subagents.registry`
+
+`tools.delegation_live_log`
+
+`agent.subagents.live_log`
+
+`tools.interrupt`
+
+`tools.context`
+
+`tools.mcp_oauth_manager`
+
+`tools.mcp.oauth_manager`
+
+`tools.mcp_tool`
+
+`tools.mcp.client`
+
+`tools.mcp_tool_common`
+
+`tools.mcp.common`
+
+`tools.mcp_tool_config`
+
+`tools.mcp.config`
+
+`tools.mcp_tool_handlers`
+
+`tools.mcp.handlers`
+
+`tools.mcp_tool_schema`
+
+`tools.mcp.schema`
+
+`tools.mcp_tool_scope`
+
+`tools.mcp.scope`
+
+`tools.process_registry_awaiting`
+
+`agent.completion_notices.awaiting`
+
+`tools.send_message_targets`
+
+`gateway.outbound.targets`
+
+`tools.send_message_tool`
+
+`gateway.outbound.send`
+
+`tools.thread_context`
+
+`tools.context`
+
+`tools.transcription_cloud`
+
+`speech.transcription.cloud`
+
+`tools.transcription_tools`
+
+`speech.transcription.transcriber`
+
+`tools.tts_text_normalize`
+
+`speech.synthesis.text_normalize`
+
+`tools.tts_tool_providers`
+
+`speech.synthesis.providers`
+
+`tools.voice_live`
+
+`speech.voice.live`
+
+`tools.voice_mode`
+
+`speech.voice.mode`
+
+`tools.voice_mode_transcript`
+
+`speech.voice_mode_transcript`
+
+These modules are internal under both names: neither is on the published plugin API, and a name inside one can change in any release. The old module names follow the same window: supported through v0.26 and removed no earlier than v0.27.0. No other moved name is carried.
 
 #### Core PRs that break a pinned catalog plugin
 
@@ -1440,6 +1554,20 @@ def request_headers(api_key):
     return {"Authorization": f"Bearer {api_key}", "User-Agent": hermes_user_agent("Hermes-Agent")}
 ```
 
+### Call xAI with the credentials Hermes resolves
+
+`hermes_cli.auth_xai.resolve_xai_http_credentials()` returns `{"provider", "api_key", "base_url"}` for a direct xAI HTTP call: the signed-in xAI OAuth account first, then `XAI_API_KEY`, read through the profile's secret scope. `base_url` honours `HERMES_XAI_BASE_URL` / `XAI_BASE_URL` when set; send the bearer only to that URL. Pass `prefer_api_key=True` for an endpoint billed by API key, and `force_refresh=True, api_key_hint=<rejected bearer>` after a 401 so the account that issued the bearer is refreshed. It can lock the auth store and refresh a token over the network, so `is_available()` uses `has_xai_credentials()` instead: a check of the key and the stored tokens that does no I/O beyond reading `auth.json`.
+
+```
+from hermes_cli.auth_xai import has_xai_credentials, resolve_xai_http_credentials
+
+def is_available():
+    return has_xai_credentials()
+
+def bearer():
+    return resolve_xai_http_credentials().get("api_key", "")
+```
+
 ### Ship a language pack
 
 A plugin can add a UI language or override the wording of an existing one for every surface at once — Python (`agent.i18n.t()`: approval prompts, gateway replies, tool verbs, tips), the `hermes --tui` interface and the Desktop app. Declare `provides_locales` and ship the YAML; **no Python is needed**:
@@ -1954,11 +2082,11 @@ Fired by
 
 `subagent_start`
 
-`tools/delegate_tool.py` `_build_child_agent`
+`agent/subagents/spawn.py` `_build_child_agent`
 
 `subagent_stop`
 
-`tools/delegate_tool_results.py` `_fire_subagent_stop_hooks`
+`agent/subagents/results.py` `_fire_subagent_stop_hooks`
 
 `pre_gateway_dispatch`
 

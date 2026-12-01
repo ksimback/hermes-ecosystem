@@ -1112,7 +1112,7 @@ services.hermes-agent.extraPythonPackages = [
 ];
 ```
 
-The package's `site-packages` is added to PYTHONPATH in the hermes wrapper. `importlib.metadata` discovers the entry point at session start.
+The package and its Python dependencies join the sealed venv, so Hermes imports them however it is started, and `hermes plugins enable` admits a plugin that needs them. `importlib.metadata` discovers the entry point at session start. A package that ships a distribution the venv already has fails the build: remove it from `extraPythonPackages`.
 
 ### Optional Dependency Groups (`extraDependencyGroups`)
 
@@ -1663,7 +1663,7 @@ Directory plugin packages to symlink into `$HERMES_HOME/plugins/`. Each must con
 
 `[]`
 
-Python packages added to PYTHONPATH for entry-point plugin discovery. Use the selected package’s `python.pkgs`
+Python packages added to the sealed venv for entry-point plugin discovery. Use the selected package’s `python.pkgs`
 
 `extraDependencyGroups`
 

@@ -1092,6 +1092,18 @@ plugins/index.md § Price a main-endpoint call with the key Hermes uses
 
 plugins/index.md § Send the Hermes User-Agent header
 
+`hermes_cli.auth_xai`
+
+`resolve_xai_http_credentials`
+
+plugins/index.md § Call xAI with the credentials Hermes resolves
+
+`hermes_cli.auth_xai`
+
+`has_xai_credentials`
+
+plugins/index.md § Call xAI with the credentials Hermes resolves
+
 `hermes_cli.chat_launch`
 
 `hermes_command`

@@ -379,6 +379,21 @@ MATRIX_PROCESS_NOTICES=true
 
 Processed notices count as bot messages: they use the gateway's bot loop guard and never get a pairing reply. Any Matrix user can send `m.notice`, so it grants no access: a notice sender still needs `MATRIX_ALLOWED_USERS` (or another human rung). The loop guard also ends the exchange: by default, after Hermes answers a notice sender, that sender's next notice gets no reply until someone sends a regular message in the room or the room has gone 10 minutes without a notice. Set `gateway.bot_loop_guard.bot_replies_expect_reply: true` in `config.yaml` for a workflow that needs back-and-forth (still capped at `max_hops`, default 4).
 
+### Messages sent while the gateway is offline
+
+Startup drops old events by default, and logs one WARNING per connect with the count and age range (`Matrix: initial sync skipped N message(s) older than startup …`; with E2EE, one more `decrypted backlog skipped …` line for events decrypted after the sync). Opt in with `config.yaml` (seconds, clamped to 0–86400; default `0`):
+
+```
+platforms:
+  matrix:
+    extra:
+      catch_up_window_seconds: 3600
+```
+
+On restart, a saved per-profile sync cursor makes the newest 20 old messages per room within the window eligible, up to 100 overall; normal room, ignore-pattern, and mention rules still apply. The first start has no saved cursor and does not replay history. Catch-up excludes your account's own messages, events older than the saved checkpoint (with a 5-second tolerance), and rooms whose state or timeline contains your account's join or rejoin at or after that bound. Display-name or avatar changes with a previous membership of `join` do not count; without previous membership, a join is treated as real and the room is skipped (lossy, safe direction).
+
+Limited timelines after long downtime are logged; their gaps are not recovered. The cursor is saved before dispatch: a crash mid-batch loses messages rather than duplicating them. Only the gateway reads or advances the cursor: a cron delivery or `hermes send` while the gateway is stopped leaves the offline messages for the gateway's next start. If the homeserver rate-limits the catch-up sync, Hermes backs off and retries; when the limit outlasts that, the connect fails with the cursor kept and the gateway's reconnect retries it. See also Telegram's [drop\_pending\_on\_cold\_boot](/docs/user-guide/messaging/telegram) and Discord's [missed\_message\_backfill](/docs/user-guide/messaging/discord).
+
 Outbound whole-room notifications are disabled by default. Keep `MATRIX_ALLOW_ROOM_MENTIONS=false` unless the bot is explicitly allowed to wake the whole room with `@room`.
 
 Diagnostics and debug payloads redact Matrix access tokens, recovery keys, device identifiers, and message bodies. Media downloads are limited to Matrix `mxc://` content URIs and rejected when they exceed `MATRIX_MAX_MEDIA_BYTES`. Treat federated rooms and untrusted homeservers as untrusted input: keep room allowlists tight, prefer DMs or private rooms for tool-heavy work, and avoid authorizing bridge ghosts or appservice puppets as allowed users.
@@ -629,6 +644,8 @@ Hermes only normalizes `!command` when the command is known to the gateway, a re
 ### Bot joins rooms but silently drops every message (clock skew)
 
 **Cause**: The host's system clock is set ahead of real time. The Matrix adapter applies a 5-second startup-grace filter (`event_ts < startup_ts - 5`) to ignore events replayed from initial sync. When the wall clock is ahead, every incoming event looks "older than startup" and is dropped before reaching the message handler — the bot appears connected but never replies. See [#12614](https://github.com/NousResearch/hermes-agent/issues/12614).
+
+Offline catch-up only exempts selected startup events; it does not fix clock skew.
 
 **Symptom**: Gateway log shows `Matrix: dropped N live events as 'too old' more than 30s after startup`.
 

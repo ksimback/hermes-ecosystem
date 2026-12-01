@@ -14,7 +14,7 @@ Process identity remains available until dispatch. Explicit `process_manage` wai
 -   **Messaging gateway:** `gateway/run_notifications.py` already uses its own route-keyed short-window batching. This interactive-backlog change does not replace that mechanism or alter adapter sends.
 -   **Noninteractive/headless consumers:** this change does not create a new autonomous notification loop for an API request, ACP client, or one-shot CLI.
 
-The shared renderer is `tools/process_registry_notifications.py::ProcessNotificationBatch`. Neither a batch nor its delivery status is persisted into the system prompt. Addressed events still require a provable owner; another live session cannot adopt them. Delegation delivery continues through its existing durable claim/complete ledger, once per delegation rather than once per process batch.
+The shared renderer is `agent/completion_notices/rendering.py::ProcessNotificationBatch`. Neither a batch nor its delivery status is persisted into the system prompt. Addressed events still require a provable owner; another live session cannot adopt them. Delegation delivery continues through its existing durable claim/complete ledger, once per delegation rather than once per process batch.
 
 ## Local validation and its limits
 

@@ -147,7 +147,7 @@ These receipts cover different layers. Thin-package deployment and unpacked runt
 The branch includes upstream `5bd439d3ed4ae5f099857813383389dcd0ab4369`. The following limits from the earlier audit are resolved:
 
 -   Context-only homes share one dependency root across journal recovery, selected runtime state, and plugin unions. The regression batch passed 71 tests with eight host skips.
--   `tests/tools/test_subagent_steer.py` produced the relative `MagicMock` databases. Its mock parents now explicitly have no database. The delegate verification batch passed without new debris. Earlier debris is archived outside the repository.
+-   `tests/agent/subagents/test_subagent_steer.py` produced the relative `MagicMock` databases. Its mock parents now explicitly have no database. The delegate verification batch passed without new debris. Earlier debris is archived outside the repository.
 -   Docker bootstrap includes the stdlib runtime-path and locking owners that PM imports before third-party dependencies exist. Both architecture builds passed after this fix.
 -   Installer path probes no longer read a missing lockfile. PowerShell 5.1 and 7 installer tests passed in CI.
 -   Service runtime selection uses the shared selected-environment resolver. PM facts supply managed Node paths. Native fixtures use disposable homes.
