@@ -440,7 +440,7 @@ Skip auto-injection of `AGENTS.md`, `SOUL.md`, `.cursorrules`, persistent memory
 
 `--safe-mode`
 
-Troubleshooting mode: disable ALL customizations — user config, rules/memory injection, plugins, shell hooks, and MCP servers (implies `--ignore-user-config` and `--ignore-rules`). The gateway freezes code defaults plus your explicit options into the session and runs the turn in an isolated worker process that never reads the profile, so a broken `config.yaml` cannot block it. Requires an explicit `--model` (there is no profile default to inherit); pair with `--provider custom --base-url <url> --api-key <key>` for a fully explicit endpoint.
+Troubleshooting mode: disable user customizations — user config, rules/memory injection, user and third-party plugins, shell hooks, and MCP servers (implies `--ignore-user-config` and `--ignore-rules`). Bundled provider profiles still run, so their request rules apply; a broken bundled provider cannot be isolated by safe mode. The gateway freezes code defaults plus your explicit options into the session and runs the turn in an isolated worker process that never reads the profile, so a broken `config.yaml` cannot block it. Requires an explicit `--model` (there is no profile default to inherit); pair with `--provider custom --base-url <url> --api-key <key>` for a fully explicit endpoint.
 
 `--base-url <url>` / `--api-key <key>`
 
@@ -1281,7 +1281,7 @@ Provider to query (default: the configured `model.provider`). Supported: `openai
 
 Print one JSON document instead of the human-readable block.
 
-Credentials resolve exactly as they do for `/usage` in a session with no live agent (the auth store, then the credential pool); the command never adds or refreshes a credential it would not use for chat. Exit code `0` on success; `1` with a single stderr line when no credential is configured for the provider, the provider has no usage endpoint, or the fetch fails (stdout stays empty).
+Credentials resolve exactly as they do for `/usage` in a session with no live agent (the auth store, then the credential pool); the command never adds or refreshes a credential it would not use for chat. Exit code `0` on success; `1` with a single stderr line when nothing could be fetched (stdout stays empty). The line names the cause: `no credential is configured for it`, `every configured credential is cooling down or disabled`, `the provider has no usage endpoint`, or `the fetch failed: <error type>` (an HTTP error adds its status, for example `HTTPStatusError: HTTP 401 Unauthorized`; a connect error is just `ConnectError`). Exception messages are never printed: they are free text a transport or plugin chose. A failed fetch is also logged to `agent.log` and `errors.log`. When the usage endpoint rejects a stored OAuth login with HTTP 401, the command refreshes that same pool entry once and retries before giving up.
 
 `--json` schema (keys are stable; new keys may be added):
 

@@ -216,6 +216,6 @@ These come from the prompt-cache integrity invariant — they are inherent to an
 
 ## See also
 
--   `tools/tool_search.py` — the implementation
+-   `tools/deferral.py` — the implementation
 -   `tests/tools/test_tool_search.py` — the regression suite
 -   The `openclaw-tool-search-report` PDF in the original implementation PR for the research that shaped the design

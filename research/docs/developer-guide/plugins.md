@@ -601,6 +601,14 @@ Module now
 
 `approval.threat_patterns`
 
+`tools.tool_search`
+
+`tools.deferral`
+
+`tools.tool_search_validation`
+
+`tools.deferral`
+
 `tools.transcription_cloud`
 
 `speech.transcription.cloud`
@@ -646,6 +654,18 @@ Module now
 `hermes_cli.tools_config`
 
 `tools.toolsets`
+
+`get_tool_definitions`
+
+`model_tools`
+
+`tools.schemas`
+
+`handle_function_call`
+
+`model_tools`
+
+`tools.calls`
 
 These modules are internal under both names: neither is on the published plugin API, and a name inside one can change in any release. The old module and name spellings follow the same window: supported through v0.26 and removed no earlier than v0.27.0. No other moved name is carried.
 
@@ -2912,6 +2932,17 @@ def register(ctx):
     ctx.register_hook("pre_tool_call", guard)
 ```
 
+### Read the root Hermes home's config
+
+Some settings describe the machine rather than a profile, such as a host's public callback URL or its identity with a managed service. Keep them in the root `config.yaml` and read them with `hermes_cli.config_effective.load_root_config()`. It returns the root home's merged config (defaults included) whatever profile the caller runs in, a multiplexed `/p/<profile>/` request or a process launched with `-p <name>` included. `${VAR}` references resolve against the root's own `.env`, not the calling profile's, and external secret sources are not run. A managed worker only has its session's frozen config: a session in the root home gets that, and a worker serving a named profile raises `RootConfigUnavailable` rather than return the profile's config as the root's.
+
+```
+from hermes_cli.config import cfg_get
+from hermes_cli.config_effective import load_root_config
+
+callback_url = cfg_get(load_root_config(), "myplugin", "callback_url", default="")
+```
+
 ### Schedule a job once and read where cron delivers it
 
 `cron.plugin_api` is for plugin code that works with cron jobs directly, including code with no `ctx` (a dashboard route, a standalone process). Both functions call the code cron itself runs.
@@ -3170,6 +3201,10 @@ A plugin can load while the gateway (or the TUI/Desktop server) is already runni
 -   There is no un-wire: disabling a plugin mid-run keeps its already-wired handlers until the gateway restarts, and the surfaces say so.
 
 Install surfaces report exactly this split: `hermes plugins install/enable` prints it after nudging the running gateway (`reload-plugins` control-socket verb), `plugins.manage install/toggle/update` returns `activation` + `gateway_reloaded` (`restart_required` is true only when no gateway answered).
+
+A CLI install also asks the running dashboard / Desktop backend to load the plugin for the requested profile. This activation POST accepts the backend's existing process credential even when dashboard login is required. That credential does not authorize other gated endpoints. Browser requests still use dashboard login, and activation still validates the plugin name and profile home.
+
+If the backend activation request fails, the activation result includes `backend_error` and the CLI reports the failure separately. A successful gateway reload does not mean that the dashboard / Desktop backend loaded the plugin. `backend_error` alone does not change `restart_required`; missing backend dependencies still do.
 
 tip
 

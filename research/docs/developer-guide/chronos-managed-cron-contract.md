@@ -118,7 +118,7 @@ This is the agent endpoint NAS calls in Endpoint 3 step 3. Two hops on hosted de
 1.  **Dashboard app** (`hermes_cli/web_server.py`) — the agent's only public HTTP surface (the Fly proxy exposes exactly one port, the dashboard's). It is in `PUBLIC_API_PATHS` so the dashboard cookie gate lets the bearer-JWT callback through to the verifier. The dashboard verifies the JWT, resolves the job's profile, then **hands** the fire to hop 2 with the NAS bearer preserved — it does NOT execute the job itself.
 2.  **Gateway `cron-fire` control-socket verb** (`gateway/cron_fire.py`) — the gateway's owner-only local control socket, which every running gateway binds, so the hop does not depend on the API server channel (it may be off or have no key). The active cron provider re-verifies the JWT (`CronScheduler.verify_fire`, defense in depth) and the job runs with the gateway's **live platform adapters**, which is what makes delivery work for relay-fronted logical platforms and E2EE rooms (the standalone send path can serve neither). Self-host API-server deployments that point the callback at the api\_server directly reach its `POST /api/cron/fire` route instead (`gateway/platforms/api_server.py`), with the same admission rules.
 
-Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window, gateway stopped) → the dashboard returns **503** and NAS retries (non-2xx = retryable, below); the store CAS de-dupes the eventual double fire. There is deliberately no in-dashboard execution fallback. The verifier is `plugins/cron/chronos/verify.py`.
+Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window, gateway stopped) → the dashboard returns **503** and NAS retries (non-2xx = retryable, below); the store CAS de-dupes the eventual double fire. There is deliberately no in-dashboard execution fallback. The verifier is `plugins/cron_providers/chronos/verify.py`.
 
 -   **Auth:** `Authorization: Bearer <NAS-minted JWT>`. The agent verifies:
     -   signature against the NAS JWKS (`cron.chronos.nas_jwks_url`),
@@ -180,6 +180,8 @@ this agent's JWT `aud` (`agent:{instance_id}`)
 `cron.chronos.nas_jwks_url`
 
 NAS JWKS for verifying the fire JWT
+
+NAS writes these into the **root** Hermes home's `config.yaml` only (`HERMES_HOME=/opt/data` on hosted agents) and checks them there. They describe the machine, not a profile, so arming and both fire verifiers read every `cron.chronos.*` key from the root config for every profile, whether a request runs in a multiplexed `/p/<profile>/` scope or the process was launched as a profile (`plugins/cron_providers/chronos/settings.py`). A named profile's own copy, taken when it was cloned or imported (possibly from another agent, or before a host move), is ignored. `cron.provider` is still read from the active profile.
 
 If `callback_url` / `portal_url` is blank or the agent has no Nous login, `is_available()` returns False and the resolver falls back to the built-in in-process ticker — cron never loses its trigger.
 

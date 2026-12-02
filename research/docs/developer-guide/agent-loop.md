@@ -334,7 +334,7 @@ Anthropic prompt caching markers and cache metrics
 
 Auxiliary LLM client for side tasks (vision, summarization)
 
-`model_tools.py`
+`tools/schemas.py`, `tools/calls.py`
 
 Tool schema collection, `handle_function_call()` dispatch
 

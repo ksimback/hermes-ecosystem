@@ -360,6 +360,18 @@ class AcmeProfile(ProviderProfile):
         """
         return None
 
+    def runtime_base_url(self, *, api_key, default, env_url):
+        """Return a credential-derived endpoint, or None to defer to the bundled
+        profile, then to env/default routing if the bundled profile also defers.
+
+        default is the registry endpoint; env_url is the base-URL override, or
+        an empty string. Credential-pool env
+        seeding and turn-boundary refresh use this hook for selected bundled
+        providers, not for every profile. Re-registering a bundled provider
+        without overriding the hook retains its bundled routing.
+        """
+        return None
+
     def create_client(self, **client_kwargs):
         """Supply your own client object instead of the shared openai.OpenAI.
         Default returns None (= use the standard client). Override when the
@@ -817,7 +829,7 @@ Provider-owned `(runtime_api_key, source)`
 
 Base URL derived from the credential
 
-`None` (env or default)
+`None` (bundled profile, then env or default)
 
 `prepare_pool_entry()`
 
@@ -1235,7 +1247,11 @@ Aggregator with provider preferences, public model catalog
 
 `plugins/model-providers/kimi-coding/`
 
-`OMIT_TEMPERATURE`, `extra_body.thinking`, top-level `reasoning_effort`
+`OMIT_TEMPERATURE`, `extra_body.thinking`, top-level `reasoning_effort`, key-prefix `runtime_base_url`
+
+`plugins/model-providers/zai/`
+
+`runtime_base_url` can probe for a regional endpoint and cache successful results
 
 `plugins/model-providers/qwen-oauth/`
 

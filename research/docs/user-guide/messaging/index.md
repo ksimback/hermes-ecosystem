@@ -10,6 +10,10 @@ tip
 
 Bots need both a model provider and tool providers (TTS, web). A [Nous Portal](/docs/integrations/nous-portal) subscription bundles all of them.
 
+Connecting Hermes Desktop
+
+Locally, Hermes Desktop starts or joins this profile's gateway (`hermes gateway ensure`), the same one your messaging channels use. A **Remote gateway** connection is different: it expects the URL of a `hermes serve` backend you run yourself on the other machine, not a messaging-platform setting. See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend). Desktop still shows the messaging status of the selected profile, as described below.
+
 ## Messaging status in Desktop and the dashboard
 
 Messaging status belongs to the selected profile on the selected machine. Credentials saved by `hermes gateway setup` can enable a credential-based platform without a `platforms` entry in `config.yaml`; an explicit `platforms.<name>.enabled: false` still disables it. A different profile never inherits the server process's credentials. Platforms without required credential fields are not enabled merely because that list is empty.

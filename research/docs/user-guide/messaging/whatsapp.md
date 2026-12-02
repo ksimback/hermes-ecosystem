@@ -24,7 +24,7 @@ WhatsApp does **not** officially support third-party bots outside the Business A
 
 WhatsApp Web Protocol Updates
 
-WhatsApp periodically updates their Web protocol, which can temporarily break compatibility with third-party bridges. When this happens, Hermes will update the bridge dependency. If the bot stops working after a WhatsApp update, pull the latest Hermes version and re-pair.
+WhatsApp periodically updates their Web protocol, which can temporarily break compatibility with third-party bridges. When this happens, Hermes will update the bridge dependency. If the bot stops working after a WhatsApp update, pull the latest Hermes version first. A 405 reconnect loop means WhatsApp refused the WhatsApp Web build, not that the account logged out: see [WhatsApp Web version](#whatsapp-web-version) before re-pairing.
 
 ## Multiple profiles
 
@@ -230,6 +230,31 @@ This generates a fresh QR code. Scan it again and the session is re-established.
 
 * * *
 
+## WhatsApp Web version
+
+The bridge connects as a WhatsApp Web client and has to present a WhatsApp Web build that WhatsApp still accepts. By default it looks the build up on every connect: it asks both Baileys' published version and web.whatsapp.com and uses the newer one. When neither answers, it reuses the newest build it already saw in this run, and before any answer it falls back to the build bundled with Baileys, which WhatsApp is the most likely to refuse.
+
+When WhatsApp refuses the build, the connection closes with **405**. A 405 is not a logout, and Hermes never deletes the session for it:
+
+-   **Gateway:** `bridge.log` names the build and where it came from on every connect and every 405 (`WhatsApp refused WhatsApp Web 2.3000.1023456789 (automatic lookup) (405, 3 in a row)`); the source also says when the build is the last lookup answer or Baileys' bundled build because no version source answered. Consecutive 405s back off from 3 seconds up to 5 minutes between attempts, each one looking the build up again, so the bridge recovers by itself once a source reports the new build. The bridge's `/health` reports `waVersion`, `waVersionSource` and `versionRefusals`.
+-   **Pairing** (`hermes whatsapp`, dashboard): stops at once with WhatsApp's close code and the build it tried, instead of waiting for a QR that never comes.
+
+If automatic resolution keeps getting 405, update Hermes first (`hermes update`). As an emergency control you can pin the build in the profile's `config.yaml`:
+
+```
+# ~/.hermes/config.yaml (or ~/.hermes/profiles/<name>/config.yaml)
+whatsapp:
+  web_version: "2.3000.1023456789"   # three dot-separated numbers; "" or absent = automatic
+```
+
+-   The pin wins over automatic resolution and skips the lookups, so it also works while every version host is unreachable. It is read wherever config.yaml can hold a WhatsApp setting (`whatsapp:`, `platforms.whatsapp`, `gateway.platforms.whatsapp`, each with or without `extra:`), with the gateway's precedence: a value under `platforms.whatsapp.extra` wins. Pairing and the gateway always read the same value.
+-   It belongs to that profile only: other profiles keep their own value or automatic resolution.
+-   A malformed value stops the WhatsApp connection (gateway status `whatsapp_web_version_invalid`) or pairing with an error naming the expected format. Nothing connects with a guessed build.
+-   Changes reach the gateway bridge on the next gateway restart (`hermes gateway restart`) and pairing on the next `hermes whatsapp` or dashboard pairing run.
+-   A pin goes stale the next time WhatsApp raises its minimum build. Remove it once automatic resolution connects again.
+
+* * *
+
 ## Voice Messages
 
 Hermes supports voice on WhatsApp:
@@ -246,7 +271,7 @@ whatsapp:
   send_read_receipts: false                 # Mark accepted inbound messages as read (blue ticks)
 ```
 
-When `send_read_receipts` is `true`, the adapter marks policy-accepted inbound messages as read after DM/group/mention filtering passes. Rejected messages (e.g., from non-allowlisted senders) are not marked read. Disabled by default for privacy. Changing this setting, like any other bridge setting (DM and group policy, allowlists, mention settings, mode, `reply_prefix`, debug, owner-message forwarding, message length, chunk delay, send timeout, the media cache directories) or the bridge's `package.json`, restarts the bridge subprocess on the next connection, without re-pairing.
+When `send_read_receipts` is `true`, the adapter marks policy-accepted inbound messages as read after DM/group/mention filtering passes. Rejected messages (e.g., from non-allowlisted senders) are not marked read. Disabled by default for privacy. Changing this setting, like any other bridge setting (DM and group policy, allowlists, mention settings, mode, `reply_prefix`, `web_version`, debug, owner-message forwarding, message length, chunk delay, send timeout, the media cache directories) or the bridge's `package.json`, restarts the bridge subprocess on the next connection, without re-pairing.
 
 Delivery and read status of the messages Hermes sends is logged to `gateway.log`, one line per status change (`server_ack`, `delivered`, `read`, `played`, or `error` with WhatsApp's error code). In groups, each recipient's receipt is its own line with `recipient=`. Messages typed by a person on the linked phone are not logged.
 
@@ -381,6 +406,14 @@ Solution
 
 Ensure terminal is wide enough (60+ columns). Try a different terminal. Make sure you're scanning from the correct WhatsApp account (bot number, not personal).
 
+**Pairing stops with "WhatsApp closed the connection before linking (405 …)"**
+
+WhatsApp refused the connection before showing a QR (405 usually means it rejected this WhatsApp Web build). Run `hermes whatsapp` again; if it repeats, run `hermes update` and retry, or pin a current build with [`whatsapp.web_version`](#whatsapp-web-version).
+
+**`bridge.log` repeats "WhatsApp refused WhatsApp Web … (405 …)"**
+
+The session is fine; do not re-pair. Run `hermes update`, or pin a current build with [`whatsapp.web_version`](#whatsapp-web-version) and restart the gateway.
+
 **QR code expires**
 
 QR codes refresh every ~20 seconds. If it times out, restart `hermes whatsapp`.
@@ -395,11 +428,11 @@ WhatsApp unlinks devices after long inactivity. Keep the phone on and connected 
 
 **Bridge crashes or reconnect loops**
 
-Restart the gateway, update Hermes, and re-pair if the session was invalidated by a WhatsApp protocol change.
+Restart the gateway and update Hermes. For a 405 loop see [WhatsApp Web version](#whatsapp-web-version); re-pair only if the log says the session logged out.
 
 **Bot stops working after WhatsApp update**
 
-Update Hermes to get the latest bridge version, then re-pair.
+Update Hermes to get the latest bridge version. Re-pair only if the log says the session logged out.
 
 **macOS: "Node.js not installed" but node works in terminal**
 

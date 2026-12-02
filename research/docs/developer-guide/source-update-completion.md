@@ -6,7 +6,7 @@
 
 The command process owns admission, the update lock and output lifetime, pre-update inventory, all-profile snapshots, gateway pause, Git selection/stash/restore and syntax/HEAD guards, and the ZIP download/stage/dirty recheck/release graft/swap. It imports the completion transport before swapping code. Once the final tree is selected (including upstream merge), Git, already-current retry and ZIP all send one versioned JSON request to `update_completion.py` **from that tree**. No cached application module is evicted or reloaded in the command process.
 
-The request carries canonical source/home, desktop product selection, interactive and gateway mode, pre-update version, active and sibling snapshot identifiers, serialized runtime plan, open receipt identity/data and paused-Windows token. It contains data, never callables or pickles. stdin stays inherited for interactive configuration prompts; gateway mode retains its non-interactive behavior. Child output stays visible and is mirrored by the parent's update output stream.
+The request carries canonical source/home, desktop product selection, interactive and gateway mode, pre-update version, active and sibling snapshot identifiers, serialized runtime plan, open receipt identity/data and paused-Windows token. It contains data, never callables or pickles. stdin stays inherited on POSIX for interactive configuration prompts; on Windows the child runs on its own windowless console, where no answer can ever arrive, so it is given a closed stdin pipe and every prompt takes its documented non-interactive path. Gateway mode retains its non-interactive behavior. Child output stays visible and is mirrored by the parent's update output stream.
 
 ## New-code owner
 
