@@ -142,6 +142,18 @@ async function closeSuggestion(client, repository, issue, body, stateReason) {
   });
 }
 
+// Only a 404 means gone; any other error is thrown so nothing merges or closes
+// on a GitHub outage. Renamed repos redirect and count as existing.
+async function repoExists(client, key) {
+  try {
+    await client.request("GET", `/repos/${key}`);
+    return true;
+  } catch (error) {
+    if (error.status !== 404) throw error;
+    return false;
+  }
+}
+
 async function reconcileSuggestionIssues(client, repository, suggestionIssues) {
   if (suggestionIssues.length === 0) return;
   const mainFile = await getReposFile(client, repository, "main");
@@ -161,10 +173,7 @@ async function reconcileSuggestionIssues(client, repository, suggestionIssues) {
       continue;
     }
 
-    try {
-      await client.request("GET", `/repos/${key}`);
-    } catch (error) {
-      if (error.status !== 404) throw error;
+    if (!(await repoExists(client, key))) {
       await closeSuggestion(
         client,
         repository,
@@ -248,6 +257,20 @@ export async function recoverRepoSubmissions({ client, repository, mergeClient =
 
       if (!candidate) {
         await comment(client, repository, pull.number, "Auto-closing: this repo is already present on main.");
+        await client.request("PATCH", `/repos/${repository}/pulls/${pull.number}`, { state: "closed" });
+        await closeTracker(client, repository, trackers.get(trackerTitle(pull.number)));
+        continue;
+      }
+
+      // A submission can wait days for its merge. A repo deleted meanwhile would
+      // break every stars refresh (#1533).
+      if (!(await repoExists(client, repoKey(candidate)))) {
+        await comment(
+          client,
+          repository,
+          pull.number,
+          `Auto-closing: https://github.com/${repoKey(candidate)} no longer exists (GitHub returned 404).`,
+        );
         await client.request("PATCH", `/repos/${repository}/pulls/${pull.number}`, { state: "closed" });
         await closeTracker(client, repository, trackers.get(trackerTitle(pull.number)));
         continue;

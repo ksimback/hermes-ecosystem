@@ -155,6 +155,7 @@ test("recoverRepoSubmissions refreshes a stale PR onto main before merging", asy
       if (method === "GET" && apiPath.endsWith("/pulls/516")) {
         return { ...pull, mergeable: true, mergeable_state: "unstable", head: { ...pull.head, sha: "refreshed-sha" } };
       }
+      if (method === "GET" && apiPath === "/repos/example/candidate") return { full_name: "example/candidate" };
       if (method === "PUT" && apiPath.endsWith("/pulls/516/merge")) return { merged: true };
       if (apiPath.endsWith("/actions/workflows/build-pages.yml/dispatches")) return null;
       throw new Error(`Unexpected request: ${method} ${apiPath}`);
@@ -173,6 +174,46 @@ test("recoverRepoSubmissions refreshes a stale PR onto main before merging", asy
   assert.ok(calls.some((call) => call.apiPath.endsWith("/pulls/516/merge")));
   assert.ok(calls.some((call) => call.apiPath.endsWith("/actions/workflows/build-pages.yml/dispatches")));
 });
+
+for (const status of [404, 503]) {
+  test(`recoverRepoSubmissions never merges a submission whose repo returns ${status}`, async () => {
+    const pull = {
+      number: 1533,
+      created_at: "2026-11-29T00:00:00Z",
+      body: "Adds [example/gone](https://github.com/example/gone) to the ecosystem map.",
+      head: { ref: "add-repo-example-gone", repo: { full_name: "ksimback/hermes-ecosystem" } },
+    };
+    const calls = [];
+    const encoded = (value) => Buffer.from(JSON.stringify(value)).toString("base64");
+    const mainRepos = [repo("example", "first")];
+    const client = {
+      async request(method, apiPath, body) {
+        calls.push({ method, apiPath, body });
+        if (apiPath.endsWith("/pulls?state=open&per_page=100")) return [pull];
+        if (method === "GET" && apiPath.includes("/issues?state=open")) return [];
+        if (apiPath.endsWith("/pulls/1533/files?per_page=100")) return [{ filename: "data/repos.json" }];
+        if (apiPath.endsWith("/git/ref/heads/main")) return { object: { sha: "main-sha" } };
+        if (apiPath.endsWith("/git/commits/main-sha")) return { tree: { sha: "main-tree" } };
+        if (apiPath.endsWith("repos.json?ref=main-sha")) return { content: encoded(mainRepos) };
+        if (apiPath.endsWith("repos.json?ref=add-repo-example-gone")) {
+          return { content: encoded([...mainRepos, repo("example", "gone")]) };
+        }
+        if (apiPath === "/repos/example/gone") throw Object.assign(new Error(`HTTP ${status}`), { status });
+        if (method === "POST" && apiPath.endsWith("/issues/1533/comments")) return {};
+        if (method === "PATCH" && apiPath.endsWith("/pulls/1533")) return {};
+        if (method === "POST" && apiPath.endsWith("/issues")) return { number: 1, title: body.title };
+        throw new Error(`Unexpected request: ${method} ${apiPath}`);
+      },
+    };
+
+    const run = recoverRepoSubmissions({ client, repository: "ksimback/hermes-ecosystem" });
+    if (status === 404) assert.equal((await run).mergedCount, 0);
+    else await assert.rejects(run, /#1533: HTTP 503/);
+    const closed = calls.some((call) => call.method === "PATCH" && call.body?.state === "closed");
+    assert.equal(closed, status === 404, "only a 404 closes the PR");
+    assert.ok(!calls.some((call) => call.method === "PUT" || call.apiPath.endsWith("/git/blobs")));
+  });
+}
 
 test("recoverRepoSubmissions closes cataloged and deleted suggestion issues", async () => {
   const catalog = [repo("example", "cataloged")];
