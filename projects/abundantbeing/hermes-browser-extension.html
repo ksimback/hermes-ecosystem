@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>abundantbeing/hermes-browser-extension — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting a browser to the Hermes Agent runtime through a local gateway, Hermes…">
+<meta name="description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:title" content="abundantbeing/hermes-browser-extension — Hermes Atlas">
-<meta property="og:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting a browser to the Hermes Agent runtime through a local gateway, Hermes…">
+<meta property="og:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="abundantbeing/hermes-browser-extension — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting a browser to the Hermes Agent runtime through a local gateway, Hermes…">
+<meta name="twitter:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-browser-extension&amp;subtitle=Browser-native+side+panel+for+Hermes+Agent+%E2%80%94+connect+web+context+to+your+local+Hermes+runtime.&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension#software",
   "name": "hermes-browser-extension",
-  "description": "Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting a browser to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It can provide page context to chats and includes features such as file attachments, optional tab screenshots, and Hermes Control, whose availability depends on the browser and connection.",
+  "description": "Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It includes agent chats, optional page-context sharing, file and screenshot attachments, and controls for which tabs Hermes may operate.",
   "url": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension",
   "codeRepository": "https://github.com/abundantbeing/hermes-browser-extension",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -47,7 +47,7 @@
     "name": "abundantbeing",
     "url": "https://github.com/abundantbeing"
   },
-  "dateModified": "2026-12-01T12:47:41.000Z",
+  "dateModified": "2026-12-02T21:42:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">326·repos</span>
+    <span id="meta-count">327·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting a browser to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It can provide page context to chats and includes features such as file attachments, optional tab screenshots, and Hermes Control, whose availability depends on the browser and connection.</p>
+    <p class="summary-text">Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It includes agent chats, optional page-context sharing, file and screenshot attachments, and controls for which tabs Hermes may operate.</p>
     <ul class="summary-highlights">
-      <li>Connects to local, Hermes Cloud, or self-hosted remote gateways.</li>
-      <li>Can attach files and user-selected tab screenshots.</li>
-      <li>Hermes Control is complete on Chromium and restricted on Firefox.</li>
+      <li>Supports local, Hermes Cloud, and self-hosted remote connections.</li>
+      <li>Includes agent switching and multi-agent group chats.</li>
+      <li>Tab screenshots are captured only when chosen.</li>
     </ul>
   </div>
 </section>
@@ -165,7 +165,7 @@
 </p>
 
 <p align="center">
-  <strong>v0.4.1 · Chromium and Firefox · Local / Hermes Cloud / Remote · Full Hermes runtime tools</strong>
+  <strong>v0.4.2 · Chromium and Firefox · Local / Hermes Cloud / Remote · Full Hermes runtime tools</strong>
 </p>
 
 <p align="center">
@@ -462,13 +462,13 @@ hermes gateway restart
 <h4>I loaded the extension but nothing works</h4>
 <p>Make sure you loaded <code>dist/</code>, not the repo root. The selected folder must contain <code>manifest.json</code> directly.</p>
 <h4>Chrome still shows an older version after updating</h4>
-<p>The browser is still using an old unpacked folder or an unpacked extension card that was not reloaded. For v0.4.1, the source manifest, built <code>dist/</code> manifest, and release archive should all contain <code>manifest.json</code> version <code>0.4.1</code>.</p>
+<p>The browser is still using an old unpacked folder or an unpacked extension card that was not reloaded. For v0.4.2, the source manifest, built <code>dist/</code> manifest, and release archive should all contain <code>manifest.json</code> version <code>0.4.2</code>.</p>
 <p>Fix:</p>
 <ol>
-<li>Extract/download the v0.4.1 release or run <code>npm run build</code> locally.</li>
+<li>Extract/download the v0.4.2 release or run <code>npm run build</code> locally.</li>
 <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>.</li>
 <li>On the Hermes Browser Extension card, click <strong>Reload</strong>.</li>
-<li>If it still shows an older version, click <strong>Remove</strong>, then <strong>Load unpacked</strong> again and select the fresh v0.4.1 <code>dist/</code> folder.</li>
+<li>If it still shows an older version, click <strong>Remove</strong>, then <strong>Load unpacked</strong> again and select the fresh v0.4.2 <code>dist/</code> folder.</li>
 <li>Click <strong>service worker</strong> / <strong>Inspect views</strong> only for debugging; it is not the version source.</li>
 </ol>
 <h4>Skills or profiles do not load</h4>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>roboticforce/sugar — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with a web dashboard and native macOS app for viewing…">
+<meta name="description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with atomic claims, leases, and a shared event history.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/roboticforce/sugar">
 <meta property="og:title" content="roboticforce/sugar — Hermes Atlas">
-<meta property="og:description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with a web dashboard and native macOS app for viewing…">
+<meta property="og:description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with atomic claims, leases, and a shared event history.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/roboticforce/sugar">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="roboticforce/sugar — Hermes Atlas">
-<meta name="twitter:description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with a web dashboard and native macOS app for viewing…">
+<meta name="twitter:description" content="Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with atomic claims, leases, and a shared event history.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=sugar&amp;subtitle=Mission+control+for+your+agent+fleet.+One+local-first+board+for+Claude+Code%2C+Codex%2C+Goose%2C+Cursor+and+any+MCP+harness%3A+durable+tasks%2C+live+activity%2C+cost+attribution+and+audit+expo&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/roboticforce/sugar#software",
   "name": "sugar",
-  "description": "Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with a web dashboard and native macOS app for viewing activity and history. It also provides project and global memory that agents can access through MCP, using local semantic search with an FTS5 keyword fallback.",
+  "description": "Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with atomic claims, leases, and a shared event history. It provides a dashboard, CLI, REST and SSE interfaces, and MCP servers for tasks and memory; project and global memory support semantic search with a keyword fallback.",
   "url": "https://hermesatlas.com/projects/roboticforce/sugar",
   "codeRepository": "https://github.com/roboticforce/sugar",
   "applicationCategory": "UtilitiesApplication",
@@ -46,7 +46,7 @@
     "name": "roboticforce",
     "url": "https://github.com/roboticforce"
   },
-  "dateModified": "2026-12-01T20:51:07.000Z",
+  "dateModified": "2026-12-02T19:14:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +80,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">326·repos</span>
+    <span id="meta-count">327·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with a web dashboard and native macOS app for viewing activity and history. It also provides project and global memory that agents can access through MCP, using local semantic search with an FTS5 keyword fallback.</p>
+    <p class="summary-text">Sugar is local-first infrastructure for coordinating coding agents through a durable SQLite task queue, with atomic claims, leases, and a shared event history. It provides a dashboard, CLI, REST and SSE interfaces, and MCP servers for tasks and memory; project and global memory support semantic search with a keyword fallback.</p>
     <ul class="summary-highlights">
       <li>Atomic task claims, leases, heartbeats, and retries</li>
+      <li>Project and global memory with seven types</li>
       <li>Append-only event history and audit exports</li>
-      <li>Seven memory types with local search</li>
     </ul>
   </div>
 </section>
@@ -440,7 +440,7 @@ emits (<code>sugar emit</code> / <code>POST /api/events</code>), and audit expor
 <p><strong>Do I need to change how my agents work?</strong>
 No. Add the MCP servers (tasks + memory) or use the CLI/REST API. The built-in runner is optional.</p>
 <p><strong>Is it production-ready?</strong>
-The 3.10 line is an early release: used daily, with a large test suite and CI across Linux/macOS/Windows, but
+The 3.11 line is an early release: used daily, with a large test suite and CI across Linux/macOS/Windows, but
 expect rough edges. Start with a demo board or a side project, then move your real queue over.</p>
 </details>
 
@@ -484,6 +484,7 @@ with evaluation data in <code>skills/</code>.</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/local-dashboard.md">Local Dashboard API</a> — frozen REST/SSE contract</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/trends.md">Trends</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/telemetry.md">Telemetry</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/telemetry-adapters.md">Telemetry Adapters</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/usage.md">Usage &amp; cost</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/spend-attribution.md">Spend attribution</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/evidence.md">Evidence ledger</a></li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/traces.md">Trace Explorer</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/aibom.md">Observed AIBOM</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/audit.md">Audit exports</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/audit-package.md">Audit packages</a></li>
+<li><a href="https://github.com/roboticforce/sugar/blob/main/docs/mcp-registry.md">MCP Registry and Copilot plugin</a> — official Tasks/Memory listings, PyPI ownership and Copilot-app install</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/board-server.md">Board Server</a> — team/remote access and TLS</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/storage-port.md">Storage Port</a> · <a href="https://github.com/roboticforce/sugar/blob/main/docs/adapters.md">Adapters</a> — backends and harness playbook</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/harness-verification.md">Harness verification</a> — real CLI/config checks for the installed harnesses</li>
@@ -491,7 +492,7 @@ with evaluation data in <code>skills/</code>.</li>
 <li><a href="https://github.com/roboticforce/sugar/blob/main/docs/agent-teams-architecture.md">Agent Teams: architecture</a></li>
 </ul>
 <h3>Status and roadmap</h3>
-<p>Sugar is an early 3.10 release. The stable parts: the task store contract, the event spine schema, the REST/SSE
+<p>Sugar is an early 3.11 release. The stable parts: the task store contract, the event spine schema, the REST/SSE
 contract and the audit format. The moving parts: live telemetry wiring, remote/mobile access, approval policies
 and additional runners.</p>
 <p>Next up, roughly in order: zero-config harness hooks (so Live lights up without manual <code>sugar emit</code>), pairing and
@@ -527,11 +528,11 @@ pytest tests/ -v
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 69.9K</div>
+        <div class="stars">★ 70.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.5K</div>
+        <div class="stars">★ 64.6K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
