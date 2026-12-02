@@ -88,7 +88,9 @@ async function refreshSubmissionBranch({
     }],
   });
   const commit = await client.request("POST", `/repos/${repository}/git/commits`, {
-    message: `Refresh validator PR #${pull.number} onto latest main`,
+    // [skip ci]: GitHub holds pull_request runs on GITHUB_TOKEN PRs for approval
+    // and marks them failed when the PR closes. They never execute a job.
+    message: `Refresh validator PR #${pull.number} onto latest main [skip ci]`,
     tree: tree.sha,
     parents: [mainSha],
   });
@@ -336,7 +338,7 @@ async function main() {
   if (!repository) throw new Error("GITHUB_REPOSITORY is required");
   // main is protected by a ruleset (PR + unit tests). The merge uses the
   // Hermes Atlas Bot app (MERGE_TOKEN), which is on the bypass list; the PR
-  // itself stays on GITHUB_TOKEN so it fires no pull_request workflows. [skip ci]
+  // itself stays on GITHUB_TOKEN with [skip ci] on its commit so no pull_request run is held. [skip ci]
   // keeps the merge commit from triggering push workflows, as before.
   const client = new GitHubClient({ token });
   const mergeToken = process.env.MERGE_TOKEN;

@@ -614,7 +614,8 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               path: 'data/repos.json',
-              message: `Add ${owner}/${repo} to ecosystem map\n\nSuggested in #${process.env.SOURCE_ISSUE_NUMBER}`,
+              // [skip ci]: see refreshSubmissionBranch in recover-repo-submissions.js.
+              message: `Add ${owner}/${repo} to ecosystem map [skip ci]\n\nSuggested in #${process.env.SOURCE_ISSUE_NUMBER}`,
               content: Buffer.from(JSON.stringify(repos, null, 2) + '\n').toString('base64'),
               sha: file.sha,
               branch
