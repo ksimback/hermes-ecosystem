@@ -297,7 +297,8 @@ async function ingestPlannedReleases({ client, mergeClient = client, repository,
     tree,
   });
   const commit = await client.request("POST", `/repos/${repository}/git/commits`, {
-    message: `Add Hermes Agent release notes: ${tags.join(", ")}`,
+    // [skip ci]: see refreshSubmissionBranch in recover-repo-submissions.js.
+    message: `Add Hermes Agent release notes: ${tags.join(", ")} [skip ci]`,
     tree: newTree.sha,
     parents: [mainRef.object.sha],
   });
@@ -368,7 +369,7 @@ async function main() {
 
   // main is protected by a ruleset (PR + unit tests). The merge uses the
   // Hermes Atlas Bot app (MERGE_TOKEN), which is on the bypass list; the PR
-  // itself stays on GITHUB_TOKEN so it fires no pull_request workflows. [skip ci]
+  // itself stays on GITHUB_TOKEN with [skip ci] on its commit so no pull_request run is held. [skip ci]
   // keeps the merge commit from triggering push workflows, as before.
   const client = new GitHubClient({ token });
   const mergeToken = process.env.MERGE_TOKEN;

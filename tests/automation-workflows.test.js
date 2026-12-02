@@ -221,3 +221,15 @@ test("steps that call getOctokit run on github-script v9 (v8 does not inject it)
     }
   }
 });
+
+test("bot PR branch commits skip pull_request runs", () => {
+  // Runs on GITHUB_TOKEN PRs are held for approval, never execute, and turn
+  // into zero-job failures when the PR closes (#1526).
+  for (const [file, pattern] of [
+    [".github/workflows/validate-repo-suggestion.yml", /message: `Add [^`]*\[skip ci\]/],
+    ["scripts/recover-repo-submissions.js", /message: `Refresh validator PR[^`]*\[skip ci\]`/],
+    ["scripts/sync-releases.js", /message: `Add Hermes Agent release notes:[^`]*\[skip ci\]`/],
+  ]) {
+    assert.match(fs.readFileSync(file, "utf-8"), pattern, file);
+  }
+});
