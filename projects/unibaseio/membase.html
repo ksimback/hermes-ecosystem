@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>unibaseio/membase — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Membase provides Python and TypeScript clients, a command-line tool, and an MCP server for using shared memory with AI tools. Memory can be hosted in a Membase…">
+<meta name="description" content="Membase provides a shared memory layer that AI agents and apps can read and write. This repository includes Python and TypeScript clients, a command-line tool,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/unibaseio/membase">
 <meta property="og:title" content="unibaseio/membase — Hermes Atlas">
-<meta property="og:description" content="Membase provides Python and TypeScript clients, a command-line tool, and an MCP server for using shared memory with AI tools. Memory can be hosted in a Membase…">
+<meta property="og:description" content="Membase provides a shared memory layer that AI agents and apps can read and write. This repository includes Python and TypeScript clients, a command-line tool,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/unibaseio/membase">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unibaseio/membase — Hermes Atlas">
-<meta name="twitter:description" content="Membase provides Python and TypeScript clients, a command-line tool, and an MCP server for using shared memory with AI tools. Memory can be hosted in a Membase…">
+<meta name="twitter:description" content="Membase provides a shared memory layer that AI agents and apps can read and write. This repository includes Python and TypeScript clients, a command-line tool,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=membase&amp;subtitle=Memory+layer+for+AI+agents+%E2%80%94+SDKs%2C+CLI+and+MCP+server+for+Membase&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/unibaseio/membase#software",
   "name": "membase",
-  "description": "Membase provides Python and TypeScript clients, a command-line tool, and an MCP server for using shared memory with AI tools. Memory can be hosted in a Membase account or run on a machine, and supports adding facts and documents, searching, and asking questions.",
+  "description": "Membase provides a shared memory layer that AI agents and apps can read and write. This repository includes Python and TypeScript clients, a command-line tool, and an MCP server, with hosted and local options.",
   "url": "https://hermesatlas.com/projects/unibaseio/membase",
   "codeRepository": "https://github.com/unibaseio/membase",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "unibaseio",
     "url": "https://github.com/unibaseio"
   },
-  "dateModified": "2026-11-30T08:47:33.000Z",
+  "dateModified": "2026-12-02T01:19:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Membase provides Python and TypeScript clients, a command-line tool, and an MCP server for using shared memory with AI tools. Memory can be hosted in a Membase account or run on a machine, and supports adding facts and documents, searching, and asking questions.</p>
+    <p class="summary-text">Membase provides a shared memory layer that AI agents and apps can read and write. This repository includes Python and TypeScript clients, a command-line tool, and an MCP server, with hosted and local options.</p>
     <ul class="summary-highlights">
-      <li>Offers hosted and local Python options, plus a TypeScript client.</li>
-      <li>Provides a command-line tool and MCP server.</li>
-      <li>Supports facts, documents, search, and questions.</li>
+      <li>Add and search facts, documents, and media.</li>
+      <li>Connect AI clients through MCP.</li>
+      <li>Local mode supports memory operations.</li>
     </ul>
   </div>
 </section>
@@ -226,12 +226,17 @@ npm install -g @membaseai/membase-cli       # the `membase` command (hosted) wit
 m = Membase()                    # hosted
 # m = Membase(local=True)        # local, in ~/.membase
 
-m.memories.add("We picked Postgres for the ledger service.")   # a fact
+m.memories.add("We picked Postgres for the ledger service.", wait=True)   # a fact, learned
 m.search("what database is the ledger on?")                    # {"items": [...], "partial": [...]}
 m.add("Design notes …", custom_id="design-1")                   # a document
 m.profile_facts.list()                                         # who the user is (Your profile ticked)
 m.capabilities()                                               # what this key may do, and the rules
 </code></pre>
+<p>A write is accepted at once and learned in the background, usually within a few seconds;
+search finds it once it is learned. <code>wait=True</code> on any add answers only then, with <code>status</code>
+<code>succeeded</code>, <code>failed</code>, or <code>pending</code> and a <code>reason</code> (<code>credits_used_up</code> when the account's AI
+credits are spent, which learns nothing until a plan, a model key or a connected Claude or
+ChatGPT account is added).</p>
 <p>No call names a Memory: reads cover every Memory the key reaches, and writes land in its write
 target (a key that reaches several Memories and has none is refused with <code>WriteTargetRequiredError</code>).
 Ids are typed (<code>mem_…</code> a fact, <code>doc_…</code> a document, <code>med_…</code> a photo or video), lists are
@@ -295,11 +300,11 @@ installs membase-core, the compiled engine, under its own proprietary license (M
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 69.8K</div>
+        <div class="stars">★ 69.9K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.3K</div>
+        <div class="stars">★ 64.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -307,7 +312,7 @@ installs membase-core, the compiled engine, under its own proprietary license (M
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 388</div>
+        <div class="stars">★ 390</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -315,11 +320,11 @@ installs membase-core, the compiled engine, under its own proprietary license (M
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 319</div>
+        <div class="stars">★ 320</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 323</div>
+        <div class="stars">★ 324</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

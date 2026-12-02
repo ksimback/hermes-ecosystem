@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Javis603/Token Monitor — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Token Monitor is a desktop app for viewing live token usage and AI tool limits across 56+ AI coding tools. It offers multi-device sync, historical usage…">
+<meta name="description" content="Token Monitor is a desktop app that displays live token usage, tool limits, and session details across AI coding tools. It offers usage breakdowns and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Javis603/token-monitor">
 <meta property="og:title" content="Javis603/Token Monitor — Hermes Atlas">
-<meta property="og:description" content="Token Monitor is a desktop app for viewing live token usage and AI tool limits across 56+ AI coding tools. It offers multi-device sync, historical usage…">
+<meta property="og:description" content="Token Monitor is a desktop app that displays live token usage, tool limits, and session details across AI coding tools. It offers usage breakdowns and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Javis603/token-monitor">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Javis603/Token Monitor — Hermes Atlas">
-<meta name="twitter:description" content="Token Monitor is a desktop app for viewing live token usage and AI tool limits across 56+ AI coding tools. It offers multi-device sync, historical usage…">
+<meta name="twitter:description" content="Token Monitor is a desktop app that displays live token usage, tool limits, and session details across AI coding tools. It offers usage breakdowns and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Token+Monitor&amp;subtitle=Local-first+desktop+widget+for+tracking+token+usage%2C+costs%2C+limits%2C+and+session+activity+across+56%2B+AI+coding+tools%E2%80%94including+Claude+Code%2C+Codex%2C+Antigravity%2C+Cursor%2C+OpenCode%2C+Ope&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Javis603/token-monitor#software",
   "name": "Token Monitor",
-  "description": "Token Monitor is a desktop app for viewing live token usage and AI tool limits across 56+ AI coding tools. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project.",
+  "description": "Token Monitor is a desktop app that displays live token usage, tool limits, and session details across AI coding tools. It offers usage breakdowns and historical trends, with multi-device sync and views including a main window, menu bar or system tray, floating bubble, and native macOS widgets.",
   "url": "https://hermesatlas.com/projects/Javis603/token-monitor",
   "codeRepository": "https://github.com/Javis603/token-monitor",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "Javis603",
     "url": "https://github.com/Javis603"
   },
-  "dateModified": "2026-12-01T02:28:31.000Z",
+  "dateModified": "2026-12-02T02:28:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 4027
+    "userInteractionCount": 4047
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Token Monitor is a desktop app for viewing live token usage and AI tool limits across 56+ AI coding tools. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project.</p>
+    <p class="summary-text">Token Monitor is a desktop app that displays live token usage, tool limits, and session details across AI coding tools. It offers usage breakdowns and historical trends, with multi-device sync and views including a main window, menu bar or system tray, floating bubble, and native macOS widgets.</p>
     <ul class="summary-highlights">
-      <li>Supports 56+ AI coding tools, including Hermes Agent.</li>
-      <li>Displays usage in windows, menu bars, system trays, and widgets.</li>
-      <li>Supports macOS 13+, Windows 10+, and Linux x64.</li>
+      <li>Supports 56+ AI coding tools.</li>
+      <li>Breaks down usage by tool, device, model, session, or project.</li>
+      <li>Available for macOS, Windows, and Linux.</li>
     </ul>
   </div>
 </section>
@@ -826,7 +826,7 @@
 </li>
 <li><p>Muse Code subscription limits use <code>muse usage --json</code> from Muse Code 1.4.13+ and its existing sign-in. Missing allowance and API-key billing do not provide quota percentages. See the <a href="https://github.com/Javis603/token-monitor/blob/main/docs/providers/muse.md">Muse data-source notes</a>.</p>
 </li>
-<li><p>Goose counts all session usage on its creation day, including usage on later days. Remote goosed servers and custom scan paths are not supported. See <a href="https://github.com/Javis603/token-monitor/blob/main/docs/providers/goose.md">Goose source notes</a>.</p>
+<li><p>Goose usage is counted on the actual call dates recorded in the usage ledger. Historical usage without an original call date stays on the session creation date. Remote goosed servers and custom scan paths are not supported. See <a href="https://github.com/Javis603/token-monitor/blob/main/docs/providers/goose.md">Goose source notes</a>.</p>
 </li>
 <li><p>CatPaw is off by default; enable it in Settings → tools. It reads domestic and overseas assistant databases on macOS and Windows. See <a href="https://github.com/Javis603/token-monitor/blob/main/docs/providers/catpaw.md">CatPaw source notes</a> for paths and verification boundaries.</p>
 </li>
@@ -1072,10 +1072,7 @@ Mode B — Sync (opt-in, multi-device)
 
 <h3>Contributing</h3>
 <p>Issues and PRs are welcome. Start with <a href="https://github.com/Javis603/token-monitor/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; project conventions, architecture notes, and the command reference live in <a href="https://github.com/Javis603/token-monitor/blob/main/AGENTS.md">AGENTS.md</a>.</p>
-<h3>Acknowledgments</h3>
-<ul>
-<li><a href="https://github.com/junhoyeo/tokscale">tokscale</a> for log parsing</li>
-</ul>
+<h3>Ackno</h3>
 <hr>
 <p><em>README truncated. <a href="https://github.com/Javis603/token-monitor#readme">Continue reading on GitHub</a></em></p>
 
@@ -1090,7 +1087,7 @@ Mode B — Sync (opt-in, multi-device)
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 79.3K</div>
+        <div class="stars">★ 79.4K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
@@ -1110,7 +1107,7 @@ Mode B — Sync (opt-in, multi-device)
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 636</div>
+        <div class="stars">★ 637</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
@@ -1118,7 +1115,7 @@ Mode B — Sync (opt-in, multi-device)
         <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
       </a>
       <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 139</div>
+        <div class="stars">★ 140</div>
         <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>

@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/pdalinis/incise#software",
   "name": "incise",
-  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated document content, and refuses ambiguous or unsafe requests.",
+  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve surrounding bytes, and can report structural hazards that may make an edit ambiguous or cause it to refuse.",
   "url": "https://hermesatlas.com/projects/pdalinis/incise",
   "codeRepository": "https://github.com/pdalinis/incise",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "pdalinis",
     "url": "https://github.com/pdalinis"
   },
-  "dateModified": "2026-12-01T02:19:31.000Z",
+  "dateModified": "2026-12-02T03:06:05.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve unrelated document content, and refuses ambiguous or unsafe requests.</p>
+    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It uses semantic addresses and deterministic edits to preserve surrounding bytes, and can report structural hazards that may make an edit ambiguous or cause it to refuse.</p>
     <ul class="summary-highlights">
-      <li>Selects targets by content rather than line number.</li>
-      <li>Provides commands to inspect Markdown structure and check hazards.</li>
-      <li>Includes integrations for Pi and Hermes.</li>
+      <li>Targets Markdown content by headings, rows, items, and keys.</li>
+      <li>Limits edits to the targeted structural range.</li>
+      <li>Provides read-only checks for structural hazards.</li>
     </ul>
   </div>
 </section>
@@ -168,10 +168,13 @@ Incise:        Address the table, row, and column by content.
 Result:        One targeted edit; unrelated bytes stay unchanged.
 </code></pre>
 <p><a href="https://pdalinis.github.io/incise/">Documentation</a> · <a href="#quick-start">Install</a> · <a href="#measured-with-small-models">Benchmarks</a> · <a href="https://github.com/pdalinis/incise/releases">Releases</a></p>
-<h3>SenseNova Loop 9B: experimental Pi integration</h3>
-<p>The exact local model ID sensenova-loop-9b-q8 can opt into Pi structured prompt framing and completed-operation context with INCISE_PROFILE=safe-routed. Use Pi SDK 1.7.0, the <a href="https://github.com/pdalinis/incise/blob/main/bench/sensenova_loop_9b_q8_pi_models.example.json">thinking-off provider example</a>, real read-back verification, and Incise for every Markdown write. Auto remains standard for this unqualified identity.</p>
-<p>The selected feasibility screen completed 4/4 edits across tables, lists, sections and frontmatter with correct files and clear completion replies. Median workflow time was 99 seconds on the recorded M4 Mac mini. Earlier configurations exposed completion failures, and the broad single-response Incise arm scored 22/42 edits versus 30/42 direct edits. These are different setups and populations, not an efficacy comparison. The <a href="https://github.com/pdalinis/incise/blob/main/bench/SENSENOVA_LOOP_9B_Q8_20261130.md">experiment report</a> records all failures and the full-population release qualification. Unrestricted interactive Pi, automatic-family selection and Hermes remain unqualified.</p>
-<p>The broader fresh-seed qualification did not pass: eight of ten attempted tasks completed correctly, then the run stopped after two read loops left their files unchanged. Thirty-eight of the planned 48 tasks remain untested, including all table reads. SenseNova ships as an explicit experimental feature; no qualified automatic profile is claimed.</p>
+<h3>SenseNova Loop 9B: qualified Pi and Hermes profiles</h3>
+<p><a id="sensenova-loop-9b-experimental-pi-integration"></a></p>
+<p>Incise 0.9 adds measured Hermes support for the exact local model ID <code>sensenova-loop-9b-q8</code>, alongside the Pi profile introduced in 0.8. Ask for a Markdown change; Incise resolves the target and preserves surrounding bytes.</p>
+<p>Each host passed <strong>144/144 correct, factual, resolved workflows</strong> across its own three fresh seeds, including <strong>18/18 table reads</strong>, with zero incorrectly changed documents. These are separate qualifications against the same 48 frozen tasks, not unseen-task testing. Pi completes prepared operations through native executor results. Hermes generates a real model-written final reply from the actual operation report. Those endpoints remain distinct.</p>
+<p>The <a href="https://github.com/pdalinis/incise/blob/main/bench/results/sensenova_loop_9b_q8_hermes_qualification_summary_v1_20261130.json">Hermes three-seed audit</a> covers seeds 149, 163 and 181; the <a href="https://github.com/pdalinis/incise/blob/main/bench/results/sensenova_loop_9b_q8_native_qualification_summary_v2_20261130.json">Pi audit</a> covers 79, 97 and 113. Both retain prior failed candidates. Hermes's single unblinded review accepts one contextual subtree-promotion shorthand and preserves its exact wording and actual 2/3/4 heading levels as a narration caveat. This is not a flawless-prose claim.</p>
+<p>Use explicit <code>INCISE_PROFILE=safe-routed</code> and the recorded thinking-off provider settings. The <a href="https://github.com/pdalinis/incise/blob/main/plugins/hermes/README.md#sensenova-loop-9b-q8-qualification">Hermes guide</a> documents the custom-provider override, native discovery and controlled CLI recipe; the <a href="https://github.com/pdalinis/incise/blob/main/plugins/pi/README.md#sensenova-loop-9b-q8">Pi guide</a> documents SDK 1.7.0 and native results. Both qualifications restrict tools, context and fixture access. Auto, other SenseNova identities and unrestricted interactive/foreign-tool compositions remain unqualified.</p>
+<p>Install the 0.9 CLI and matching archive for Hermes. Pi's unchanged npm packages remain at <strong>0.8.0</strong>; no new Pi npm release is needed for this Hermes change.</p>
 <h3>New in 0.6: put Inkling to work on Markdown</h3>
 <p>Inkling 2 Mini now has measured automatic profiles in both Pi and Hermes. Let your local model request a change; Incise resolves the exact table, list, section, or frontmatter target and performs the edit without reconstructing the surrounding document.</p>
 <p>The recorded Q3 qualification covered all 48 tasks correctly in each host, with no incorrectly changed documents. Pi completed a 48-task seed-2 run at 32K context after one documented grader correction. Hermes combines 42 unchanged passing edits with six new passing reads after a targeted whole-table repair; an extra read repeat passed too. These are smaller qualifications than the older ten-seed, 480-trial studies.</p>
@@ -305,6 +308,14 @@ incise table-delete vault/Projects.md --table Projects --confirm
 <p>Refusals are part of the safety contract. If an operation cannot prove one target or preserve the requested structure, it reports the conflicting matches or missing requirement and writes nothing.</p>
 <h3>Measured with small models</h3>
 <p>Pi has two preregistered 480/480 profiles with zero harmful outcomes: MiniCPM5 2B and Ornith 1.5 9B. Gemma completed 475/479 usable Pi trials (99.2%) with zero harmful outcomes. Hermes <code>auto</code> separately completed <strong>480/480 on MiniCPM, 480/480 on Ornith, and 480/480 on Gemma</strong>. The Hermes MiniCPM port matched 47 routed tasks and one standard fallback, retained 51/51 on both Gemma and Ornith across the 17 affected tasks, and passed a final 48/48 <code>auto</code> smoke. Results remain scoped to each recorded host, model, runtime, seed range, profile, and inference configuration.</p>
+<h4>Current SenseNova/Pi profile</h4>
+<p>The exact SenseNova Loop 9B Q8 identity with Pi SDK 1.7.0 and explicit <code>safe-routed</code> passed <strong>144/144</strong> correct factual resolved workflows: all 48 frozen tasks at fresh seeds 79, 97 and 113, including all 18 table reads. No document was incorrectly changed. Prepared operations finish through actual native Incise results; this is not model-written summary accuracy.</p>
+<p>The source and all three plans were frozen before the first full outcome. Entry screens passed 9/9 safety/intent requests, 7/7 insertion routes and 6/6 table reads. The failed seed-23 candidate remains failed; no successful prefix was substituted for a new full run. Existing explicit informational alignment findings were preserved, with no reformatting or repair.</p>
+<p>The measured condition omits external context and other filesystem tools and restricts fixture access. Auto and unrestricted Pi contexts remain unqualified for SenseNova; the separately qualified Hermes profile is documented below. See the <a href="https://github.com/pdalinis/incise/blob/main/bench/results/sensenova_loop_9b_q8_native_qualification_summary_v2_20261130.json">complete Pi qualification audit</a> and <a href="https://github.com/pdalinis/incise/blob/main/plugins/pi/README.md#sensenova-loop-9b-q8">Pi setup</a>.</p>
+<h4>Current SenseNova/Hermes profile</h4>
+<p>The exact <code>sensenova-loop-9b-q8</code> identity under explicit <code>safe-routed</code> passed <strong>144/144</strong> correct factual resolved workflows across fresh seeds 149, 163 and 181, including all <strong>18/18 reads</strong>. Each seed repeats the same frozen 48-task population. The source-pinned installed Hermes snapshot reports version 0.0.0. These are genuine model-written final replies after actual execution, separate from Pi's native executor-result endpoint.</p>
+<p>All three full plans were frozen together before the first outcome. The audit reproduces all grades, 288 actual request/response pairs, native bridge calls, unchanged runtime and fixture isolation. There were no incorrectly changed documents or observed retry/runtime/path/interface faults. Review is one unblinded operator plus separate mechanical audits, not independent human adjudication. One reply uses contextual shorthand about promoting an API subtree to level 2; the correct resulting outline is API=2, Endpoints=3, Authentication=4. The exact wording and judgment remain a narration caveat, not a perfect-prose claim.</p>
+<p>The measured composition exposes only Incise through native discovery, with explicit thinking off, 131072-token context, 4096-token output cap and the recorded sampler. Auto and unrestricted contexts remain unqualified. See the <a href="https://github.com/pdalinis/incise/blob/main/bench/results/sensenova_loop_9b_q8_hermes_qualification_summary_v1_20261130.json">aggregate audit</a>, <a href="https://github.com/pdalinis/incise/blob/main/bench/SENSENOVA_LOOP_9B_Q8_HERMES_20261130.md">retained experiment history</a> and <a href="https://github.com/pdalinis/incise/blob/main/plugins/hermes/README.md#sensenova-loop-9b-q8-qualification">Hermes setup</a>.</p>
 <h4>Current Ornith/Pi profile</h4>
 <table>
 <thead>
@@ -623,7 +634,7 @@ python3 plugins/hermes/test_plugin.py
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 79.3K</div>
+        <div class="stars">★ 79.4K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
@@ -643,7 +654,7 @@ python3 plugins/hermes/test_plugin.py
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 636</div>
+        <div class="stars">★ 637</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
@@ -651,7 +662,7 @@ python3 plugins/hermes/test_plugin.py
         <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
       </a>
       <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 139</div>
+        <div class="stars">★ 140</div>
         <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>

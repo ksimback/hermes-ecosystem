@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>arcmira/mcp — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, recommendations, and sponsors. It also…">
+<meta name="description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, appearances, recommendations, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/arcmira/mcp">
 <meta property="og:title" content="arcmira/mcp — Hermes Atlas">
-<meta property="og:description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, recommendations, and sponsors. It also…">
+<meta property="og:description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, appearances, recommendations, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/arcmira/mcp">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="arcmira/mcp — Hermes Atlas">
-<meta name="twitter:description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, recommendations, and sponsors. It also…">
+<meta name="twitter:description" content="Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, appearances, recommendations, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=mcp&amp;subtitle=YouTube+transcript+search+and+monitoring+for+your+AI%3A+exact+quotes%2C+full+transcripts+and+speakers.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/arcmira/mcp#software",
   "name": "mcp",
-  "description": "Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, recommendations, and sponsors. It also supports counting a person’s media appearances and setting up monitoring, with access through a remote MCP server.",
+  "description": "Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, appearances, recommendations, and sponsors. It provides a remote MCP server with sign-in or bearer-key authentication, plus tools for setting up transcript monitoring.",
   "url": "https://hermesatlas.com/projects/arcmira/mcp",
   "codeRepository": "https://github.com/arcmira/mcp",
   "applicationCategory": "CommunicationApplication",
@@ -47,13 +47,13 @@
     "name": "arcmira",
     "url": "https://github.com/arcmira"
   },
-  "dateModified": "2026-11-25T18:11:24.000Z",
+  "dateModified": "2026-12-01T23:36:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 33
+    "userInteractionCount": 32
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">YouTube transcript search and monitoring for your AI: exact quotes, full transcripts and speakers.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 33</span>
+    <span class="stars">★ 32</span>
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-11-25</span>
+    <span><span class="meta-label">updated</span>2026-12-01</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, recommendations, and sponsors. It also supports counting a person’s media appearances and setting up monitoring, with access through a remote MCP server.</p>
+    <p class="summary-text">Arcmira MCP lets AI agents search YouTube and podcast transcripts, read surrounding transcript lines, and find mentions, appearances, recommendations, and sponsors. It provides a remote MCP server with sign-in or bearer-key authentication, plus tools for setting up transcript monitoring.</p>
     <ul class="summary-highlights">
-      <li>Search transcript passages with speaker attribution when available.</li>
-      <li>Read timestamped transcript lines and inspect mentions or sponsors.</li>
-      <li>Set up monitoring through the write tool.</li>
+      <li>Search transcripts for quotes with timestamps and speaker attribution when available</li>
+      <li>Inspect mentions, appearances, recommendations, and recurring sponsors</li>
+      <li>Create and update monitors through the write tool</li>
     </ul>
   </div>
 </section>
@@ -276,7 +276,7 @@ curl -X POST "https://api.arcmira.com/v1/signups/verify" \
 <tbody><tr>
 <td><code>arcmira_describe</code></td>
 <td><code>topic?</code></td>
-<td>The arcmira client reference: the id rule, which method answers which question, every method with arguments and return fields, worked example programs, the quirks that cost answers, the usage and monitor rules, error codes, and doc links. About 26,000 characters; <code>topic</code> narrows it to one method and its examples. Never bills.</td>
+<td>The arcmira client reference: the id rule, which method answers which question, every method with arguments and return fields, worked example programs, the quirks that cost answers, the usage and monitor rules, error codes, and doc links. About 27,000 characters; <code>topic</code> narrows it to one method and its examples. Never bills.</td>
 </tr>
 <tr>
 <td><code>arcmira_execute_read</code></td>
@@ -291,7 +291,7 @@ curl -X POST "https://api.arcmira.com/v1/signups/verify" \
 <tr>
 <td><code>arcmira_youtube_search</code></td>
 <td><code>query</code>, <code>channel?</code>, <code>about?</code>, <code>by?</code>, <code>kind?</code>, <code>after?</code>, <code>before?</code>, <code>source?</code>, <code>limit?</code></td>
-<td>One <code>GET /v1/search</code>, with no program, after one <code>GET /v1/entities/resolve</code> per name given in <code>channel</code>, <code>about</code> or <code>by</code> (ids pass through). Each result is a passage: its <code>lines</code> (with <code>Name: </code> labels where the speaker is known), <code>video_title</code>, <code>channel_name</code>, <code>published_at</code>, <code>start_seconds</code>, <code>watch_url</code>, <code>video_id</code>, <code>channel_id</code>, <code>source</code>, and the <code>speakers</code> and <code>about</code> entities as ids with names. The answer also carries <code>window</code>, <code>as_of</code>, the API's <code>note</code>, and <code>search_index</code>, <code>freshness</code>, <code>access</code> or <code>unlock</code> when the API sends them. <code>channel</code>, <code>about</code> and <code>by</code> take ids only, such as a result's <code>channel_id</code> or an id from its <code>speakers</code> or <code>about</code>; a name is refused before any request. With neither <code>after</code> nor <code>before</code>, it covers the last 90 days.</td>
+<td>One <code>GET /v1/search</code>, with no program, after one <code>GET /v1/entities/resolve</code> per name given in <code>channel</code>, <code>about</code> or <code>by</code> (ids pass through). Each result is a passage: its <code>lines</code> (with <code>Name: </code> labels where the speaker is known), <code>video_title</code>, <code>channel_name</code>, <code>published_at</code>, <code>start_seconds</code>, <code>watch_url</code>, <code>video_id</code>, <code>channel_id</code>, <code>source</code>, and the <code>speakers</code> and <code>about</code> entities as ids with names. The answer also carries <code>window</code>, <code>as_of</code>, the API's <code>note</code>, its <code>suggested_monitor</code> on <code>/mcp</code> (the create and attach calls for a monitor on the search's one subject), and <code>search_index</code>, <code>freshness</code>, <code>access</code> or <code>unlock</code> when the API sends them. <code>channel</code>, <code>about</code> and <code>by</code> take ids only, such as a result's <code>channel_id</code> or an id from its <code>speakers</code> or <code>about</code>; a name is refused before any request. With neither <code>after</code> nor <code>before</code>, it covers the last 90 days.</td>
 </tr>
 <tr>
 <td><code>arcmira_youtube_transcript</code></td>
@@ -389,9 +389,14 @@ return t.state === "ready" ? t.lines : { state: t.state, eta_seconds: t.eta_seco
 <td>What one monitor already follows</td>
 </tr>
 <tr>
-<td><code>arcmira.monitors.create({ name, notify_frequency, notify_emails?, notify_slack?, ... })</code></td>
+<td><code>arcmira.alerts({ since?, limit? })</code></td>
+<td><code>GET /v1/alerts</code></td>
+<td>The alerts delivered across all of the account's monitors, newest first, sent after <code>since</code> (default 7 days ago)</td>
+</tr>
+<tr>
+<td><code>arcmira.monitors.create({ name, notify_frequency, notify_emails?, notify_slack?, ..., trackers_needed? })</code></td>
 <td><code>POST /v1/monitors</code></td>
-<td>A new monitor. Write tool only</td>
+<td>A new monitor. With <code>trackers_needed</code>, a plan with fewer free trackers refuses the create with <code>tracker_limit_reached</code> and makes no monitor. Write tool only</td>
 </tr>
 <tr>
 <td><code>arcmira.monitors.update(monitorId, { ..., paused? })</code></td>
@@ -443,7 +448,7 @@ return { entity: e.name, id: e.id, assumed: Boolean(r.suggested), why: r.suggest
 <li><code>arcmira_execute_write</code>: the read set without the mark, so a Premium transcription starts inside the transcript <code>GET</code>, plus <code>POST</code> and <code>PATCH</code> under <code>/v1/monitors</code> and <code>PATCH</code> under <code>/v1/trackers</code>. Never <code>DELETE</code>, and never the webhook secret rotation. A tracker is created inside a monitor, so nothing posts to <code>/v1/trackers</code>.</li>
 </ul>
 <p>The proxy enforces this in the Worker, so a raw <code>fetch()</code> gets the same answer as a client method. A write method called from <code>arcmira_execute_read</code> throws <code>write_tool_required</code> before any request. The isolate gets 5 seconds of CPU, the tool waits 30 seconds of wall time, the client stops at 40 API calls with <code>call_budget</code>, and the rendered output is cut at 12,000 characters in total, 3,000 per string and 100 items per array, with <code>truncated_arrays</code> naming each cut array and a <code>recovery</code> line that says how to get every row. A syntax error comes back as <code>syntax_error</code> with the function-body rule; a thrown error as <code>program_error</code> with its message.</p>
-<p>The result is valid bounded JSON with <code>ok</code> and <code>value</code> or <code>error</code> first, then actual <code>calls</code>, <code>rate_limit</code>, <code>api_build</code>, truncation facts and capped logs. Large results retain continuation and recovery fields. Execution metadata uses the same meter. Timeout reports <code>calls: null</code> and <code>outcome_uncertain: true</code>; in-flight reads may still finish and consume rows. Authentication 429/503 asks clients to retry with the same credential; only invalid credentials trigger reconnect.</p>
+<p>The result is valid bounded JSON with <code>ok</code> and <code>value</code> or <code>error</code> first, then <code>api_notes</code> when the API said something about the program's reads, then actual <code>calls</code>, <code>rate_limit</code>, <code>api_build</code>, truncation facts and capped logs. Large results retain continuation and recovery fields. Execution metadata uses the same meter. Timeout reports <code>calls: null</code> and <code>outcome_uncertain: true</code>; in-flight reads may still finish and consume rows. Authentication 429/503 asks clients to retry with the same credential; only invalid credentials trigger reconnect.</p>
 <h3>Gates</h3>
 <p>A gate inside a program throws an <code>ArcmiraError</code> with the API's error fields, and the execute tools return it as <code>ERROR</code> with <code>isError: true</code>:</p>
 <pre><code>{"ok":false,"error":{"code":"recommendations_not_enabled","message":"Sponsor recommendations require Pro.","gate":"plan"},"calls":1,"outcome_uncertain":false}
@@ -572,7 +577,7 @@ ARCMIRA_KEY=arc_sk_... node --experimental-strip-types scripts/smoke.ts http://l
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 406</div>
+        <div class="stars">★ 407</div>
         <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
       </a>
       <a class="related-row" href="/projects/teknium1/hermes-miniverse">
@@ -592,7 +597,7 @@ ARCMIRA_KEY=arc_sk_... node --experimental-strip-types scripts/smoke.ts http://l
         <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
       </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
-        <div class="stars">★ 767</div>
+        <div class="stars">★ 766</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">

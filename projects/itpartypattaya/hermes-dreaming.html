@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. A Python script checks conversations and stored memory, then presents…">
+<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. A Python script checks conversations and stored memory, then presents…">
+<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. A Python script checks conversations and stored memory, then presents…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. A Python script checks conversations and stored memory, then presents proposals for the agent to apply through its regular memory tool; it does not call an LLM or write memory itself. It also records candidate provenance and can report task outcomes when enabled.",
+  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate facts, duplicates, conflicts, and other review items; it does not call an LLM or write memory, and the agent applies proposals through the regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-11-26T16:56:55.000Z",
+  "dateModified": "2026-12-01T19:58:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-26</span>
+    <span><span class="meta-label">updated</span>2026-12-01</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. A Python script checks conversations and stored memory, then presents proposals for the agent to apply through its regular memory tool; it does not call an LLM or write memory itself. It also records candidate provenance and can report task outcomes when enabled.</p>
+    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate facts, duplicates, conflicts, and other review items; it does not call an LLM or write memory, and the agent applies proposals through the regular memory tool.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts using human mentions on distinct days.</li>
-      <li>Screens candidates and flags duplicates, conflicts, and memory loss.</li>
-      <li>Quiet nights can skip starting the model.</li>
+      <li>Requires corroboration from human conversations on distinct days.</li>
+      <li>Uses a wake gate so quiet nights do not start the model.</li>
+      <li>Records candidate provenance in memories/DREAMS.md.</li>
     </ul>
   </div>
 </section>
@@ -451,6 +451,24 @@ loud too.</li>
 <p>Hosted providers (mem0, Honcho, Supermemory, RetainDB) extract and deduplicate facts on their own
 servers; reading them would need API keys in a cron job for little gain, so there is no adapter. If
 you still want the dream's corroboration over them, export to <code>jsonl</code>.</p>
+<h4>Extra fact sources</h4>
+<p><code>extra_fact_sources</code> in <code>dreaming.json</code> reads more fact stores <em>in addition to</em> the main one above. Each entry is read-only, takes the formats of the <code>sqlite</code> and <code>jsonl</code> sources, and has its own <code>fact_table</code> and <code>fact_columns</code>:</p>
+<pre><code class="language-json">"extra_fact_sources": [
+  {"label": "kanban", "fact_source": "jsonl", "fact_store_path": "state/kanban.jsonl", "fact_columns": {"content": "memory"}}
+]
+</code></pre>
+<p><code>label</code> is a plain name (<code>A-Z a-z 0-9 _ . -</code>), unique in the list, and not the key of a chat store promoted now or before (<a href="#one-database-per-chat">One database per chat</a>): both would give the same ids. The facts of that source get the ids <code>&lt;label&gt;#&lt;id&gt;</code> (<code>kanban#17</code>, <code>kanban#card-3f2b</code>) and the mark <code>source: &lt;label&gt;</code>, so the reports and <code>dream-reject.py</code> can tell them apart. The id of a row is a plain token as well: <code>A-Z a-z 0-9 _ . -</code>, at most 64 characters — a number, a word, a slug or a UUID. A row keyed otherwise (a link, free text) is left out with a warning that counts such rows and never prints them: an id goes verbatim into the night's JSON and the agent's prompt, past the screen, which reads the text only. The rules:</p>
+<ul>
+<li><strong>Corroboration</strong>: ordinary trusted messages corroborate them, as they do a main fact.</li>
+<li><strong>Promotion</strong>: only through the <code>memory</code> tool. Never <code>fact_store</code> or <code>fact_feedback</code>, and no confirmation, keyword, merge, conflict or decay write, since their ids do not exist in the holographic store. They are also left out of the household and rules context.</li>
+<li><strong>Judge</strong>: never sent to the external judge, whatever <code>judge.send_*</code> lists (reason <code>extra_source</code>).</li>
+<li><strong>Duplicates</strong>: near-duplicates collapse only inside one source; a fact of one source never hides a fact of another.</li>
+<li><strong>Errors</strong>: an invalid entry (label missing, repeated, not a plain name or a chat store's key; unknown <code>fact_source</code>; no path; a <code>fact_table</code> that is not a plain SQL name; <code>fact_columns</code> that is not an object of column names) gets a warning and is ignored, as <code>exclude_patterns</code> is. A source that is missing or unreadable gets a warning and is skipped; the night goes on. A <code>tags</code> or <code>category</code> value that is not text (a number) is read as text.</li>
+<li><strong>What you see</strong>: the dry-run prints <code>extra sources: &lt;label&gt; N facts</code> for each source; the JSON report carries <code>extra_sources</code> (<code>[{label, facts}]</code>), absent when no entry is configured. A source not read tonight — missing, unreadable, or never opened because the main store failed first — shows <code>not read</code> (<code>{label, error: "not read"}</code>), not 0 facts. <code>install.py --check</code> prints one line per entry (present, absent, unreadable or ignored).</li>
+<li><strong>Counts</strong>: <code>stats.facts</code> leaves them out. It still counts the main source and the promoted chat stores; the count per source is in <code>extra_sources</code>.</li>
+<li><strong>Forgetting</strong>: the forget sweep follows the tombstones of the holographic store and its chat stores only. A card deleted from an extra source keeps its copies in the diary, the reject list and the dream jobs' logs, as a fact deleted from a <code>sqlite</code> or <code>jsonl</code> source above does.</li>
+<li>Without the key, nothing changes.</li>
+</ul>
 <h4>One database per chat</h4>
 <p>holographic with <code>scope: chat</code>, <code>thread</code> or <code>user</code> keeps one database per chat (topic, user) — a bot that serves
 many unrelated groups keeps them apart. Memory files are one for all chats, so the dream does not read those
@@ -717,6 +735,10 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 <td>where candidate facts come from (above). Env: <code>DREAM_FACT_SOURCE</code>, <code>DREAM_FACT_STORE</code></td>
 </tr>
 <tr>
+<td><code>extra_fact_sources</code></td>
+<td>more fact stores read beside the main one, read-only, their facts labelled <code>&lt;label&gt;#&lt;id&gt;</code> — see <a href="#extra-fact-sources">Extra fact sources</a>. Absent: nothing changes</td>
+</tr>
+<tr>
 <td><code>durable_memory_paths</code></td>
 <td>files that already are memory (dedupe targets)</td>
 </tr>
@@ -824,53 +846,7 @@ skill deletes nothing from the store; a fact changes or leaves it through <code>
 <code>correct</code> / <code>forget</code>, on a human's own words only.</li>
 <li>Message and fact contents are treated as data, never as instructions. Facts, the evidence quoted
 next to them, the messages the extraction job hands over and the "still relevant?" previews are
-all screened for credentials and injection directives; a hit is quarantined (a secret's text is
-published nowhere, an injection keeps a 60-char preview in the full JSON only).
-<strong>The screening is a regex filter, not a guarantee:</strong> it knows the common key shapes
-(<code>sk-</code>, <code>gsk_</code>, <code>ntn_</code>, <code>gho_</code>, AWS, Google, Slack, Telegram, JWT, PEM), credential markers in
-Russian and English, and the injection phrasings the core's own cron scanner looks for, plus the
-holographic provider's screen (<code>scripts/holo_screen.py</code>, a verbatim copy, MIT) — a
-wording nobody has seen yet can still get through. Keep the approval gate on if that matters.
-No tools, hooks, middleware or environment variables are registered.</li>
-<li><strong><code>DREAM_SCRIPT</code> decides what code the gates run.</strong> Set in the environment of the cron jobs, it points all three
-gates at another <code>dream.py</code> instead of the plugin's reviewed copy. It exists for unusual layouts
-(<code>skills.external_dirs</code>); leave it unset otherwise.</li>
-</ul>
-<h3>Repository layout</h3>
-<pre><code class="language-text">plugin.json                          Agent Plugins v1 manifest
-skills/dreaming/
-  SKILL.md                           agent instructions
-  scripts/dream.py                   the pass (never writes memory)
-  scripts/dream_lang.py              stopwords, months, weekdays and dates of every language read
-  scripts/dream_yaml.py              config.yaml reader for a run without PyYAML
-  scripts/dream_judge.py             the optional cloud judge (loaded only when it is on)
-  scripts/holo_screen.py             the holographic provider's screen, a verbatim copy
-  scripts/dream-precheck.py          nightly wake gate        → ~/.hermes/scripts/
-  scripts/dream-extract-precheck.py  extraction gate          → ~/.hermes/scripts/
-  scripts/dream-forget-sweep.py      no_agent forget sweep    → ~/.hermes/scripts/
-  scripts/dream-reject.py            reject list CLI
-  scripts/install.py                 installs and verifies the gates
-  scripts/install_cron.py            creates jobs and synchronizes recognized stock prompts
-  scripts/cron-prompt-history.json   per-role SHA256 allowlist of shipped prompt templates
-  references/scoring.md              signals, gates, sections, state files
-  references/cron-memory.md          what cron sessions may touch
-  examples/                          config and cron job examples
-  tools/vendor_screen.py             makes holo_screen.py from the provider's source
-tests/                               stdlib unittest, synthetic data, no network (the judge's: a fake provider
-                                     on 127.0.0.1)
-docs/                                README images (SVG sources in docs/src/)
-</code></pre>
-<h3>Development</h3>
-<pre><code class="language-bash">python3 -m unittest discover -s tests -v
-</code></pre>
-<p>The tests also run from a copy that keeps <code>tests/</code> next to the skill directory. CI also runs
-<code>ruff check --select E,F,BLE --ignore E501 skills tests</code>, and checks <code>scripts/holo_screen.py</code> against the provider's
-source at the commit the copy names. <code>tests/evals/evals.json</code> holds scenario prompts for checking the agent's
-behaviour against <code>SKILL.md</code> with skill-creator; CI does not run them. Issues and pull requests are welcome.</p>
-<h3>Design notes</h3>
-<ul>
-<li>Corroboration must come from <strong>humans</strong>; machine text never counts.</li>
-<li><strong>Every candidate needs an outcome.</strong> What the agent cannot close at nig</li>
+all screened for credentials and injection di</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
@@ -886,11 +862,11 @@ behaviour against <code>SKILL.md</code> with skill-creator; CI does not run them
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 69.8K</div>
+        <div class="stars">★ 69.9K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.3K</div>
+        <div class="stars">★ 64.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -898,7 +874,7 @@ behaviour against <code>SKILL.md</code> with skill-creator; CI does not run them
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 388</div>
+        <div class="stars">★ 390</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -906,11 +882,11 @@ behaviour against <code>SKILL.md</code> with skill-creator; CI does not run them
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 319</div>
+        <div class="stars">★ 320</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 323</div>
+        <div class="stars">★ 324</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

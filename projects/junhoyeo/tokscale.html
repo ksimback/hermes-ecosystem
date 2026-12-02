@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>junhoyeo/tokscale — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents. The README lists Claude Code and Codex…">
+<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <link rel="canonical" href="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents. The README lists Claude Code and Codex…">
+<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta name="twitter:description" content="Tokscale is a CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents. The README lists Claude Code and Codex…">
+<meta name="twitter:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=tokscale&amp;subtitle=%F0%9F%9B%B0%EF%B8%8F+Track+token+usage+across+AI+coding+agents+from+your+terminal.+%F0%9F%8F%85+Global+leaderboard+with+trillions+of+tokens+tracked.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/junhoyeo/tokscale#software",
   "name": "tokscale",
-  "description": "Tokscale is a CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents. The README lists Claude Code and Codex CLI among the clients it monitors.",
+  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for agents including OpenCode, Claude Code, OpenClaw, Codex CLI, Hermes Agent, Gemini CLI, and others.",
   "url": "https://hermesatlas.com/projects/junhoyeo/tokscale",
   "codeRepository": "https://github.com/junhoyeo/tokscale",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "junhoyeo",
     "url": "https://github.com/junhoyeo"
   },
-  "dateModified": "2026-11-26T05:17:32.000Z",
+  "dateModified": "2026-12-01T19:57:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 5926
+    "userInteractionCount": 5932
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-26</span>
+    <span><span class="meta-label">updated</span>2026-12-01</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for tracking token usage and costs across multiple AI coding agents. The README lists Claude Code and Codex CLI among the clients it monitors.</p>
+    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for agents including OpenCode, Claude Code, OpenClaw, Codex CLI, Hermes Agent, Gemini CLI, and others.</p>
     <ul class="summary-highlights">
-      <li>Tracks token consumption and costs.</li>
-      <li>Includes a visualization dashboard.</li>
-      <li>Lists Claude Code and Codex CLI as supported clients.</li>
+      <li>Tracks token usage and costs across supported agents.</li>
+      <li>Includes a dashboard with usage visualizations.</li>
+      <li>Can submit usage data to a leaderboard.</li>
     </ul>
   </div>
 </section>
@@ -517,12 +517,12 @@
 <tr>
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/main/.github/assets/client-devin.jpg" alt="Devin CLI"></td>
 <td><a href="https://devin.ai/">Devin CLI</a></td>
-<td><code>~/.local/share/devin/cli/sessions.db</code> (SQLite)</td>
+<td><code>~/.local/share/devin/cli/sessions/*/log.jsonl</code> (+ <code>meta.json</code>) and legacy <code>sessions.db</code> (SQLite); Windows: <code>%APPDATA%\devin\cli\</code></td>
 </tr>
 <tr>
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/main/.github/assets/client-devin.jpg" alt="Devin Desktop"></td>
 <td><a href="https://devin.ai/">Devin Desktop</a></td>
-<td>ACP events: macOS <code>~/Library/Application Support/Devin/User/acp-events/</code>; Linux <code>~/.config/Devin/User/acp-events/</code>; Windows <code>%APPDATA%\Devin\User\acp-events\</code></td>
+<td>ACP stores (<code>User/acp-messages/*.db</code> SQLite and legacy <code>User/acp-events/*.ndjson</code>): macOS <code>~/Library/Application Support/{Devin,devin}/User/</code>; Linux <code>~/.config/{Devin,devin}/User/</code>; Windows <code>%APPDATA%\{Devin,devin}\User\</code></td>
 </tr>
 <tr>
 <td><img width="48px" src="https://github.com/augmentcode.png" alt="Augment Code"></td>
@@ -583,6 +583,11 @@
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/main/.github/assets/client-capy.png" alt="Capy"></td>
 <td><a href="https://capy.ai">Capy</a></td>
 <td><code>~/.config/tokscale/capy-cache/usage.json</code> (API sync via <code>tokscale capy login</code> + <code>tokscale capy sync</code>)</td>
+</tr>
+<tr>
+<td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/main/packages/frontend/public/assets/v2/agents/raven.png" alt="Raven"></td>
+<td><a href="https://github.com/EverMind-AI/Raven">Raven</a></td>
+<td><code>~/.raven/telemetry/usage-*.jsonl</code> (<code>$RAVEN_HOME/telemetry/</code> when set; usage from <code>openai_api</code> HTTP sub-agents is not counted until Raven marks delegated rows)</td>
 </tr>
 </tbody></table>
 <p>Get real-time pricing calculations using <a href="https://github.com/BerriAI/litellm">🚅 LiteLLM's pricing data</a>, with support for tiered pricing models and cache token discounts.</p>
@@ -671,7 +676,7 @@
 <li>Zero flicker rendering</li>
 </ul>
 </li>
-<li><strong>Multi-platform support</strong> - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, and Capy</li>
+<li><strong>Multi-platform support</strong> - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, and Raven</li>
 <li><strong>Real-time pricing</strong> - Fetches current pricing from LiteLLM with 1-hour disk cache; automatic OpenRouter fallback and Cursor model pricing for newly released models</li>
 <li><strong>Detailed breakdowns</strong> - Input, output, cache read/write, and reasoning token tracking</li>
 <li><strong>Native Rust core</strong> - All parsing and aggregation done in Rust for 10x faster processing</li>
@@ -775,14 +780,15 @@ tokscale models --json &gt; report.json   # Save to file
 <li><code>b</code>: Toggle subagent session roll-up into parent sessions (Sessions tab)</li>
 <li><code>y</code>: Copy selected row to clipboard</li>
 <li><code>p</code>: Cycle through color themes</li>
-<li><code>L</code>: Toggle light mode (white background). Until toggled, the TUI follows the terminal background reported by <code>COLORFGBG</code></li>
+<li><code>L</code>: Toggle light mode (white background; the <code>terminal</code> theme keeps your terminal background). Until toggled, the TUI follows the terminal background reported by <code>COLORFGBG</code></li>
 <li><code>r</code>: Refresh data; <code>Shift+R</code> toggles auto-refresh; <code>+</code>/<code>-</code> adjusts interval</li>
 <li><code>e</code>: Export to JSON</li>
 <li><code>q</code> or <code>Ctrl+C</code>: Quit</li>
 </ul>
 </li>
 <li><strong>Mouse Support</strong>: Click tabs, buttons, and filters</li>
-<li><strong>Themes</strong>: Green, Halloween, Teal, Blue, Pink, Purple, Orange, Monochrome, YlGnBu, Graphite, Lagoon, Dusk</li>
+<li><strong>Themes</strong>: Green, Halloween, Teal, Blue, Pink, Purple, Orange, Monochrome, YlGnBu, Graphite, Lagoon, Dusk, Terminal</li>
+<li><strong>Terminal background</strong>: The <code>terminal</code> theme (select with <code>p</code>, or launch with <code>tokscale --theme terminal</code>) draws no background fill for panels, dialogs, empty chart cells, or selection, so your terminal's background and transparency show through. Chart colors are kept. Selection uses bold and underline instead of a fill.</li>
 <li><strong>Settings Persistence</strong>: Preferences saved to <code>~/.config/tokscale/settings.json</code> (see <a href="#configuration">Configuration</a>)</li>
 </ul>
 <h4>Group-By Strategies</h4>
@@ -998,7 +1004,7 @@ tokscale --client synthetic
 # Combine with other filters
 tokscale --client opencode,claude --week --json
 </code></pre>
-<p>Possible values: <code>opencode</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, <code>cursor</code>, <code>amp</code>, <code>codebuff</code>, <code>droid</code>, <code>openclaw</code>, <code>hermes</code>, <code>pi</code>, <code>prime-agent</code>, <code>kimchi</code>, <code>kimi</code>, <code>qwen</code>, <code>roocode</code>, <code>kilocode</code>, <code>kilo</code>, <code>mux</code>, <code>crush</code>, <code>goose</code>, <code>antigravity</code>, <code>antigravity-cli</code>, <code>antigravity-extension</code>, <code>zed</code>, <code>kiro</code>, <code>trae</code>, <code>warp</code>, <code>cline</code>, <code>gjc</code>, <code>grok</code>, <code>jcode</code>, <code>micode</code>, <code>micode-desktop</code>, <code>commandcode</code>, <code>junie</code>, <code>zcode</code>, <code>opencodereview</code>, <code>codebuddy</code>, <code>augment</code>, <code>synthetic</code>, <code>cherrystudio</code>, <code>lmstudio</code>, <code>unsloth</code>, <code>hindsight</code>, <code>muse</code>, <code>aside</code>, <code>vibe</code>, <code>proma</code>, <code>bb</code>, <code>qoder</code>, <code>capy</code>.</p>
+<p>Possible values: <code>opencode</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, <code>cursor</code>, <code>amp</code>, <code>codebuff</code>, <code>droid</code>, <code>openclaw</code>, <code>hermes</code>, <code>pi</code>, <code>prime-agent</code>, <code>kimchi</code>, <code>kimi</code>, <code>qwen</code>, <code>roocode</code>, <code>kilocode</code>, <code>kilo</code>, <code>mux</code>, <code>crush</code>, <code>goose</code>, <code>antigravity</code>, <code>antigravity-cli</code>, <code>antigravity-extension</code>, <code>zed</code>, <code>kiro</code>, <code>trae</code>, <code>warp</code>, <code>cline</code>, <code>gjc</code>, <code>grok</code>, <code>jcode</code>, <code>micode</code>, <code>micode-desktop</code>, <code>commandcode</code>, <code>junie</code>, <code>zcode</code>, <code>opencodereview</code>, <code>codebuddy</code>, <code>augment</code>, <code>synthetic</code>, <code>cherrystudio</code>, <code>lmstudio</code>, <code>unsloth</code>, <code>hindsight</code>, <code>muse</code>, <code>aside</code>, <code>vibe</code>, <code>proma</code>, <code>bb</code>, <code>qoder</code>, <code>capy</code>, <code>raven</code>.</p>
 <blockquote>
 <p><strong>Breaking change (v4.0.0):</strong> The per-client boolean flags (<code>--opencode</code>, <code>--claude</code>, <code>--codex</code>, etc.) have been removed and now error. Use the canonical <code>--client</code>/<code>-c</code> flag instead — e.g. <code>tokscale --client opencode,claude</code>.</p>
 </blockquote>
@@ -1163,25 +1169,12 @@ tokscale logout
 <h4>Autosubmit</h4>
 <p>Autosubmit schedules the normal <code>tokscale submit</code> flow with the operating system scheduler. It is useful for keeping your public profile current without a manual terminal run.</p>
 <pre><code class="language-bash"># Enable periodic submission. Uses launchd on macOS, systemd user timers on Linux
-# when available, cron as a Linux fallback, and Windows Task Scheduler on Windows.
-tokscale autosubmit enable --interval 24h
 
-# Keep the same client and date filters you would pass to submit.
-tokscale autosubmit enable --interval 2h --client opencode,claude --week
 
-# Show saved settings and the last run/error.
-tokscale autosubmit status
-tokscale autosubmit status --json
+---
 
-# Run once now, even if the saved interval has not elapsed.
-tokscale autosubmit run --force
-
-# Disable autosubmit and remove the scheduler entry.
-tokscale autosubmit disable
+*README truncated. [Continue reading on GitHub](https://github.com/junhoyeo/tokscale#readme)*
 </code></pre>
-<p>Scheduled runs are non-interactive: they never prompt for GitHub auth or star confirmation. Run <code>tokscale login --token tt_xxx</code> once, or set <code>TOKSCALE_API_TOKEN</code> in the scheduler environment. Tokscale records scheduler state in <code>settings.json</code>, writes logs under <code>~/.config/tokscale/autosubmit/</code>, and us</p>
-<hr>
-<p><em>README truncated. <a href="https://github.com/junhoyeo/tokscale#readme">Continue reading on GitHub</a></em></p>
 
   </section>
 </details>
@@ -1194,7 +1187,7 @@ tokscale autosubmit disable
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 79.3K</div>
+        <div class="stars">★ 79.4K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
@@ -1210,7 +1203,7 @@ tokscale autosubmit disable
         <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 636</div>
+        <div class="stars">★ 637</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
@@ -1218,7 +1211,7 @@ tokscale autosubmit disable
         <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
       </a>
       <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 139</div>
+        <div class="stars">★ 140</div>
         <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
       <a class="related-row" href="/projects/Abruptive/Ankh.md">
