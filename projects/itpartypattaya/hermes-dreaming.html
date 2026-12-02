@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
+<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
+<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate facts, duplicates, conflicts, and other review items; it does not call an LLM or write memory, and the agent applies proposals through the regular memory tool.",
+  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for corroborated facts, duplicates, conflicts, and stale entries, then wakes the agent only when it has something to decide; the agent applies proposals through the regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-02T14:29:08.000Z",
+  "dateModified": "2026-12-02T16:00:43.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">326·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for candidate facts, duplicates, conflicts, and other review items; it does not call an LLM or write memory, and the agent applies proposals through the regular memory tool.</p>
+    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for corroborated facts, duplicates, conflicts, and stale entries, then wakes the agent only when it has something to decide; the agent applies proposals through the regular memory tool.</p>
     <ul class="summary-highlights">
-      <li>Requires corroboration from human conversations on distinct days.</li>
-      <li>Uses a wake gate so quiet nights do not start the model.</li>
-      <li>Records candidate provenance in memories/DREAMS.md.</li>
+      <li>Rules-based checks do not call an LLM or write memory.</li>
+      <li>A wake gate skips the model on quiet nights.</li>
+      <li>Maintains a diary with provenance for each candidate.</li>
     </ul>
   </div>
 </section>
@@ -712,7 +712,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>untrusted_sources</code></td>
-<td>session sources that are machine prompts — <code>cron</code>, <code>subagent</code> and <code>tool</code> are always excluded; add <code>cli</code> when scripts drive the agent</td>
+<td>session sources that are machine prompts — <code>cron</code>, <code>subagent</code>, <code>tool</code> and <code>oneshot</code> (a script's <code>hermes chat -q</code> / <code>-z</code> run on Hermes ≥ 0.22.4) are always excluded; on an older core such a run is <code>cli</code>, so add <code>cli</code> when scripts drive the agent there</td>
 </tr>
 <tr>
 <td><code>exclude_patterns</code></td>
@@ -845,8 +845,7 @@ most 3 new); in the extraction job, candidate facts through <code>fact_store add
 skill deletes nothing from the store; a fact changes or leaves it through <code>fact_store end</code> / <code>change</code> /
 <code>correct</code> / <code>forget</code>, on a human's own words only.</li>
 <li>Message and fact contents are treated as data, never as instructions. Facts, the evidence quoted
-next to them, the messages the extraction job hands over and the "still relevant?" previews are
-all screened for credentials and injection di</li>
+next to them, the message</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
@@ -882,7 +881,7 @@ all screened for credentials and injection di</li>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 321</div>
+        <div class="stars">★ 322</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
