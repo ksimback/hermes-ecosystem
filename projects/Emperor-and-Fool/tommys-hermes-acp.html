@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emperor-and-Fool/tommys-hermes-acp — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
+<meta name="description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<link rel="canonical" href="https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp">
+<meta property="og:title" content="Emperor-and-Fool/tommys-hermes-acp — Hermes Atlas">
+<meta property="og:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=tommys-hermes-acp&amp;subtitle=VS+Code+%2F+VSCodium+extension+for+the+Hermes+agent+over+ACP.+Session+memory+across+every+Hermes+conversation%2C+projects+that+group+your+tabs%2C+a+second+agent+beside+the+first%2C+steer+a&amp;kind=project+%C2%B7+integrations">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emperor-and-Fool/tommys-hermes-acp — Hermes Atlas">
+<meta name="twitter:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=tommys-hermes-acp&amp;subtitle=VS+Code+%2F+VSCodium+extension+for+the+Hermes+agent+over+ACP.+Session+memory+across+every+Hermes+conversation%2C+projects+that+group+your+tabs%2C+a+second+agent+beside+the+first%2C+steer+a&amp;kind=project+%C2%B7+integrations">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "integrations &amp; bridges", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "tommys-hermes-acp" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp#software",
+  "name": "tommys-hermes-acp",
+  "description": "Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from past conversations into a prompt, grouping tabs into projects, and running a second agent alongside the first with user-controlled message forwarding.",
+  "url": "https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp",
+  "codeRepository": "https://github.com/Emperor-and-Fool/tommys-hermes-acp",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "TypeScript",
+  "license": "https://spdx.org/licenses/GPL-3.0.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Emperor-and-Fool",
+    "url": "https://github.com/Emperor-and-Fool"
+  },
+  "dateModified": "2026-11-27T14:56:57.000Z",
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">327·repos</span>
+    <span id="meta-version">hermes·v0.23.6</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">integrations &amp; bridges</a><span class="sep">/</span>tommys-hermes-acp
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">Emperor-and-Fool</span><span class="slash">/</span>tommys-hermes-acp
+  </h1>
+  <p class="project-desc">VS Code / VSCodium extension for the Hermes agent over ACP. Session memory across every Hermes conversation, projects that group your tabs, a second agent beside the first, steer a run while it runs.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 0</span>
+    <span><span class="meta-label">lang</span>TypeScript</span>
+    <span><span class="meta-label">license</span>GPL-3.0</span>
+    
+    <span><span class="meta-label">updated</span>2026-11-27</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/Emperor-and-Fool/tommys-hermes-acp" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from past conversations into a prompt, grouping tabs into projects, and running a second agent alongside the first with user-controlled message forwarding.</p>
+    <ul class="summary-highlights">
+      <li>Select and quote messages from Hermes sessions.</li>
+      <li>Group tabs into projects and move them between workspaces.</li>
+      <li>Run two agents side by side and forward messages between them.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <div align="center"> <img src="https://raw.githubusercontent.com/Emperor-and-Fool/tommys-hermes-acp/main/media/icon_fullcolor.png" alt="Tommys Hermes ACP icon" width="128"> <br> <h1>Tommys Hermes ACP</h1> <p><strong><a href="https://hermes-agent.nousresearch.com">Hermes</a> in your code editor. With consistent awareness of the projects you work on. Pull messages from any session into your current prompt. Keep your tabs in projects and move them between workspaces. View two agents per window. Have them exchange messages with you as the gate between them. Install extras from the three-dot menu.</strong></p> </div>
+
+<hr>
+<blockquote>
+<p><strong>TL;DR</strong> — Native dual Hermes sessions/chats, organized per agent per project. Set up a Hermes agent, then add the dashboard system tray and a secondary chat panel from inside Tommys Hermes. Add an agent profile through the dashboard (bot in Hermes Desktop) and open it in the secondary chat. You will have an extended workspace available for your agents. Ask your agents if they can find the notes location. You can mirror the files that agents can use to extend long-term memory. Use Obsidian, e.g., to help the agents helping you with your coding projects. Project folders that group your tabs and keep agents project aware, reply buttons on messages to have your agents talk to each other, and you can steer a run by mid-turn messages.</p>
+</blockquote>
+<h3>What this is</h3>
+<p>A VS Code / VSCodium extension that runs your local <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> inside the editor. It spawns <code>hermes acp --profile &lt;profile&gt;</code> and speaks the <a href="https://agentclientprotocol.com/">Agent Client Protocol</a> over stdio, so the agent you already trust is the one doing the work.</p>
+<p>The extension <em>is</em> the Hermes client. All credit to the people on the Hermes project — without them there would be no co-operation with agents like this, and I would not have seen the 'lesser' models perform at the level the frontier corporate labs charge for.</p>
+<p>Hermes keeps every conversation you have ever had with it, in whatever surface you had it. This extension reads them all. Pick a session from the composer, tick the messages that matter, and they arrive above your prompt as a quoted block — a conversation from the TUI, from the dashboard, from the other pane. Your tabs sit in named projects that stay out of the way until you switch into them.</p>
+<p>A second agent can be installed from the primary extension's menu. A premium feature for free. In the same VSCodium, each in its own panel or its own editor tab, they run side by side — different profile, different session, different transcript, even a different model if you want. You tab between them for a single view, or place them side by side for the full picture.</p>
+<p>Personally I like the primary agent specialised on the current mission; the secondant researches, drafts prompts and tracks the project with an overview. They can send messages to each other if you like. Guarded by your click.</p>
+<p>'Secondant' is Dutch (and French) for the 'second' in a classic wing-man relationship when challenged. A fencer's <em>second</em> stands beside the duellist as an equal with a different role.</p>
+<p>That's the shape of this: two agents, their challenge, your call.</p>
+<p>Enjoy the game!</p>
+<p>Thomas Kai Tchong</p>
+<p><img src="https://raw.githubusercontent.com/Emperor-and-Fool/tommys-hermes-acp/main/media/two-agents-side-by-side.png" alt="Two Hermes agents side by side in one VSCodium window: the project tree on the left groups sessions into Features, Incidents, Secondant and Rinas2Tommys; the primary pane in the middle on profile dev-vsc with a blue accent; the secondant on the right on profile kitt with an orange accent." width="880"> </p><details> <summary><strong>Read more — what the extension does</strong></summary><p></p>
+<h3>Know what it costs</h3>
+<p>See your provider balance per agent, including whether peak or off-peak pricing applies right now. Click to refresh. DeepSeek for now; the code is ready for more providers.</p>
+<h3>Bring what was said elsewhere into your current chat</h3>
+<p>Every conversation you had with Hermes — in the TUI, the dashboard, a messaging bot or the other pane — is one click away. Open one with <strong>Select session memory</strong>, tick the messages that matter, and they appear above your prompt in a new message card. Selecting a few lines in any message and pressing <strong>Reply</strong> works as you would expect.</p>
+<ul>
+<li>Each quote keeps a link to its source, so the agent can read further on its own.</li>
+<li>Choose which message types come along: user, assistant, thinking, tools.</li>
+<li>The conversation card shows who said what, and in which chat.</li>
+</ul>
+<h3>Projects, chats, workspace</h3>
+<p>Group your tabs in projects. Click a project to make it active; new chats open there. The tree keeps two projects open — the one you work in and the one before — and comes back as you left it after a reload. Ctrl-click to peek into another. <strong>Make It Sticky</strong> pins a tab on top. Move tabs to another workspace from the tab menu.</p>
+<p>Your agents see how your work is organised: each agent's folder holds a map of your projects and tabs.</p>
+<h3>Notes that outlast the chat</h3>
+<p>Every agent has a notes folder for extended, long-term, strategic memory outside of Hermes defaults. The agents know and are reminded of their 'personal' file location. Decisions, project facts, how a job was done. Non of it needs to clutter the Hermes-side agent setup. </p>
+<p>Mirror all notes folders into Obsidian or any folder or editor you like. You can set and relocate your local directory to read from, using the three-dot menu. <strong>Agent memory size</strong> in that menu shows how full an agent's Hermes memory is and lets you raise the limit.</p>
+<h3>Two agents side by side</h3>
+<p>Install the secondant from the three-dot menu and run a second agent next to the first: its own profile, its own chats, its own model if you like. A clear visual distinction between the blue primary and the orange secondant chat. Each agent can only run in one chat at a time, across your open windows.</p>
+<p>Forward any message to the other chat. It arrives as a card; take your time to think things over and decide: <strong>Deliver</strong> or <strong>Dismiss</strong>. Forward a quote from another conversation and the receiving agent finds the original session and its context.</p>
+<p>Everything travels through files on your own machine.</p>
+<h3>Hermes in your system tray</h3>
+<p>Install the <strong>Dashboard</strong> from the three-dot menu and a Hermes icon appears in the tray, on Linux and Windows. It shows whether the server runs, opens the dashboard in its own window, and starts the dashboard when you log in without opening your browser. The installer shows what you have installed and what it needs to download. Uninstall removes exactly what was added.</p>
+<p>We chose the dashboard as the back-end GUI. Hermes' own Desktop app remains available as a stand-alone chat app.</p>
+<h3>Steer a running job</h3>
+<p>Type while the agent works and Stop becomes <strong>Steer</strong>: your words join the job in progress and the agent can reply and adjust course when needed. Steered messages carry an orange tag.</p>
+<h3>Permissions</h3>
+<p>The toolbar shows the Hermes permission mode, color-coded and fetched from the Hermes server, so it is accurate at all times.</p>
+<ul>
+<li><strong>Manual</strong> (blue) asks for every command and every file edit.</li>
+<li><strong>Smart</strong> (green) lets a secondary agent judge edge-case permission requests. It allows edits inside the workspace's primary directory, the Hermes "current working directory" (cwd).</li>
+<li>You can view and switch which workspace folder is the cwd (primary) from a fly-out menu.</li>
+<li><strong>None</strong> (orange) runs commands freely and allows writes inside the primary session folder. Allow and deny policies you have set in Hermes still apply.</li>
+<li><strong>ALL</strong> (red) allows access beyond your self-set policies. They are removed, and restored with one click.</li>
+</ul>
+<p>Sensitive files — <code>.git</code>, <code>.ssh</code>, <code>.env</code>, keys — always ask. <strong>Allow for session</strong> on a flagged command covers it for the rest of the chat. When Smart lets a command through, the card that follows tells you why.</p>
+<p>A sum of the best Hermes has to offer, in a functional overview.</p>
+<h3>And the rest</h3>
+<p>Sidebar or editor tab · rename, close and reopen tabs from Closed Sessions · streaming markdown with code coloring · paste images · <code>@</code> file mentions · send your editor selection · search in every chat · copy and export messages · tool calls grouped in one card · thinking shown live, folded when done · a message lost on the way is offered back · token meter · log viewer · finds your Hermes install and fixes PATH · resizable composer · interface in English and Simplified Chinese.</p>
+</details>
+
+<h3>Who this is for</h3>
+<p>People who have already chosen Hermes, work across more than one conversation at a time, and want the editing-while-it-runs rhythm that most clients make you fight for.</p>
+<details> <summary><strong>Requirements, settings and install</strong></summary>
+
+<h3>Requirements</h3>
+<ul>
+<li>VS Code 1.85+ or VSCodium (developed against VSCodium)</li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Hermes Agent</a> installed and configured</li>
+<li><code>hermes</code> on <code>PATH</code>, or <code>tommys.path</code> set in settings</li>
+<li>For the secondant: a second Hermes profile — each agent runs in one chat at a time</li>
+<li>For the Dashboard in the tray: Linux or Windows; the installer checks and downloads what it needs</li>
+<li>The <strong>Hermes ACP patch</strong> for your Hermes version — the extension checks it when it connects and offers to apply it</li>
+</ul>
+<h3>The Hermes patch</h3>
+<p>The extension uses three ACP methods that upstream Hermes does not ship yet:</p>
+<ul>
+<li><code>_session/catalog</code> — every session, closed ones included</li>
+<li><code>_session/setHidden</code> — closing a tab hides its session; reopening shows it again</li>
+<li><code>_session/setTitle</code> — renaming a session</li>
+</ul>
+<p>They come as patches, one set per Hermes version. All of them ship inside the extension, in its installed folder under <code>packaging/hermes-patches/</code>:</p>
+<ul>
+<li><strong>Hermes 0.23.x</strong> — <code>0003-acp-023x-session-catalog-hidden-title.patch</code>, on its own</li>
+<li><strong>Hermes 0.22.5 – 0.22.x</strong> — <code>0001-acp-session-catalog-hidden-title.patch</code>, then <code>0002-acp-gateway-ext-methods.patch</code></li>
+<li><strong>Hermes 0.22.2 – 0.22.4</strong> — <code>0001-acp-session-catalog-hidden-title.patch</code></li>
+</ul>
+<p>The extension reads your Hermes checkout at every connect. When the set is missing or wrong it says so, and <strong>Patch</strong> fixes it in one click. The manual way, inside the Hermes checkout (<code>~/.hermes/hermes-agent</code> on Linux, <code>%LOCALAPPDATA%\hermes\hermes-agent</code> on Windows):</p>
+<pre><code class="language-bash">cd ~/.hermes/hermes-agent
+git apply --3way ~/.vscode-oss/extensions/emperorandfool.tommys-hermes-acp-2.6.*/packaging/hermes-patches/0003-acp-023x-session-catalog-hidden-title.patch
+</code></pre>
+<p>On Windows, in PowerShell as your normal user:</p>
+<pre><code class="language-powershell">cd "$env:LOCALAPPDATA\hermes\hermes-agent"
+git apply --3way "$env:USERPROFILE\.vscode-oss\extensions\emperorandfool.tommys-hermes-acp-2.6.*\packaging\hermes-patches\0003-acp-023x-session-catalog-hidden-title.patch"
+</code></pre>
+<p>The extensions folder is <code>.vscode-oss</code> for VSCodium and <code>.vscode</code> for VS Code.</p>
+<h4>Coming from 0.22</h4>
+<p>A checkout that ran 0.22 carries <code>0001</code> (and from 0.22.5, <code>0002</code>). On 0.23 those must go before <code>0003</code> goes in: both still apply cleanly, and left in place they answer every connect with <code>Internal error</code>. The <strong>Patch</strong> button handles this. By hand:</p>
+<pre><code class="language-bash">cd ~/.hermes/hermes-agent
+git checkout -- acp_adapter
+git apply --3way &lt;extension folder&gt;/packaging/hermes-patches/0003-acp-023x-session-catalog-hidden-title.patch
+git status --short acp_adapter        # exactly two M lines: catalog.py and gateway_server.py
+</code></pre>
+<p><code>hermes update</code> stashes local changes and asks afterwards whether to restore them. Either answer is fine: the extension checks the patch at the next connect.</p>
+<p>Every patch touches only <code>acp_adapter/</code> and only calls Hermes' own store methods; <code>packaging/hermes-patches/CHANGELOG.md</code> records each base and why 0.23 needs a set of its own.</p>
+<p><em>Tested on Ubuntu 24.04, and on Windows with Hermes 0.23.3 and <code>0003</code> applied.</em></p>
+<h3>Build and install</h3>
+<pre><code class="language-bash">npm install
+npm run package                                     # compile + bundle the pane + vsix
+codium --install-extension ./tommys-hermes-acp-&lt;version&gt;.vsix --force
+</code></pre>
+<p><code>npm run package</code> bundles the secondant and the Dashboard installer inside the primary. <code>npm run package:secondant</code> builds the secondant on its own; users never need it, because the primary installs it from the menu.</p>
+<p><code>npm run deploy</code> is the fast path while developing: it compiles, rebuilds the pane bundle and copies everything into the installed extension folder, verifying each file by hash.</p>
+<p>Extension ids: <code>emperorandfool.tommys-hermes-acp</code> and <code>emperorandfool.tommys-hermes-secondant</code>.</p>
+<h3>Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tommys.path</code></td>
+<td>Path to the Hermes executable</td>
+<td>auto-detect</td>
+</tr>
+<tr>
+<td><code>tommys.profile</code></td>
+<td>Hermes profile name</td>
+<td><code>default</code></td>
+</tr>
+<tr>
+<td><code>tommys.showThoughts</code></td>
+<td>Show agent reasoning</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>tommys.showToolCalls</code></td>
+<td>Show tool-call notifications</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>tommys.chatSurface</code></td>
+<td><code>sidebar</code> or <code>editor</code></td>
+<td><code>sidebar</code></td>
+</tr>
+<tr>
+<td><code>tommys.models</code></td>
+<td>Fallback model list</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>tommys.defaultModel</code></td>
+<td>Default model id (fallback list only)</td>
+<td><code>""</code></td>
+</tr>
+</tbody></table>
+<p>The secondant uses the same keys under <code>tommys2.*</code>. The composer's <code>Aa</code> pill sets the transcript font size (10–28 px) and remembers it.</p>
+</details>
+
+<h3>Use</h3>
+<p>Tommys Hermes ACP needs a working <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Hermes</a> install on Linux (Ubuntu) or Windows. Hermes runs on an AI engine of your choice: an API key (DeepSeek is a cheap start) or a model you host yourself.</p>
+<p><strong>AI engine (API key) → Hermes → Tommys Hermes ACP</strong></p>
+<ol>
+<li>Click the <strong>Tommys Dev Chat</strong> icon in the activity bar, or run <strong>Hermes: Open Chat</strong>.</li>
+<li>On first connect the extension checks your Hermes version and offers a patch if it is needed.</li>
+<li>Wait for <strong>Ready</strong>, then type. <strong>Enter</strong> sends, <strong>Shift+Enter</strong> adds a line. Hermes ACP loads a session in full, so we animated the relatively long wait.</li>
+<li><code>@</code> references a workspace file; click a path in a reply to open it in the editor.</li>
+<li><strong>+</strong> starts a chat. Click <strong>Create Project</strong> under the tab list and drag tabs in and out. Right-click a tab to move it to another VS Code workspace.</li>
+<li><strong>Select session memory</strong> on the composer opens any chat Hermes knows; tick messages and they appear above your next prompt. With the secondant installed, the forward button moves a message into the other chat.</li>
+<li>To steer, keep typing while the agent works. The button shows you are steering.</li>
+<li>For a second chat with a different agent, run <strong>Install secondant</strong> from the three-dot menu. It gets its own activity-bar icon, and its orange theme sets it apart from the blue first chat. VS Code allows multiple windows; the extension keeps each agent to one chat across all of them.</li>
+<li><strong>Install Dashboard</strong> from the same menu adds the Hermes dashboard with a tray icon, on Linux and Windows. It starts with your login, without opening your browser each time. The installer shows each step of the install.</li>
+</ol>
+<p>Every chat you open is a Hermes session, so you can see and continue it in the dashboard and the TUI too.</p>
+<h3>Troubleshooting</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stuck on <strong>Connecting…</strong></td>
+<td>Environment menu → <strong>Environment detection</strong>; make sure <code>hermes</code> is on <code>PATH</code>, or set <code>tommys.path</code></td>
+</tr>
+<tr>
+<td><strong>ACP dependencies missing</strong></td>
+<td>Run <code>hermes acp --check</code> in a terminal</td>
+</tr>
+<tr>
+<td>No reply on the first message</td>
+<td>Normal — Hermes may load plugins on the first turn</td>
+</tr>
+<tr>
+<td>Model not listed</td>
+<td>Add it under <code>tommys.models</code></td>
+</tr>
+<tr>
+<td>Activity-bar icon gone after an upgrade</td>
+<td>Hide the container, then show it again from the activity-bar context menu</td>
+</tr>
+<tr>
+<td>An agent is refused</td>
+<td>It runs in another chat or window; the message says where. Pick another agent, or close it there</td>
+</tr>
+<tr>
+<td>Secondant installed but not visible</td>
+<td>Reload the window</td>
+</tr>
+<tr>
+<td>Forward button missing</td>
+<td>Open the other chat; the button appears when both run</td>
+</tr>
+<tr>
+<td>Permission mode looks wrong</td>
+<td>Open the permission row; it reads the mode from Hermes again</td>
+</tr>
+<tr>
+<td><strong>No chats after a Hermes update</strong></td>
+<td>The patch Hermes needs has changed. The window says <em>Hermes was updated from X to Y</em> → <strong>Test patch</strong> → <strong>Patch</strong>. If it says <em>nothing was changed</em>, the right set was already there: reload the window</td>
+</tr>
+<tr>
+<td>The missing-chats message has no <strong>Patch</strong> button</td>
+<td>You are in the secondant. Patch from the primary, or use the manual commands in the patch README</td>
+</tr>
+<tr>
+<td><strong>Patch</strong> did not help</td>
+<td>Reload the window. A <code>hermes acp</code> that was already running keeps the old code until it restarts</td>
+</tr>
+<tr>
+<td>The patch state reads <strong>unknown</strong></td>
+<td>Files the patch touches were edited by hand, and the extension leaves them as they are. The output channel names the files; the patch README has the manual steps</td>
+</tr>
+<tr>
+<td>See what Hermes sends over ACP</td>
+<td>Start the editor with <code>HERMES_ACP_TRACE=1</code>; each <code>session/update</code> goes to the output channel and to <code>pane-mail/trace-&lt;profile&gt;.ndjson</code> in your Hermes home</td>
+</tr>
+</tbody></table>
+<h3>Known issues</h3>
+<ul>
+<li><strong>Thinking cards can merge</strong> — when a new thought starts with the same words the previous one ended with, both show as one card. Rare.</li>
+<li><strong>Forwarded quotes are found by their opening words</strong> — when a quote carries no message ids, its anchor is the first part of the text; search for that.</li>
+<li><strong>Very long chats get slow</strong> — a tab with thousands of messages takes a while to scroll.</li>
+<li><strong>The patch check knows Hermes 0.22.2 to 0.23.x</strong> — a build from a branch, a local commit or a newer version reads as <em>unknown</em>; use the manual steps.</li>
+<li><strong>The one-click patch needs git</strong> — on Windows without git on <code>PATH</code>, use the manual commands.</li>
+<li><strong>Windows awaits its first full run</strong> — the patch check, the Dashboard install with its login entries, the notes mirror and the secondant install are written and tested for Windows in code; reports from real machines are welcome.</li>
+</ul>
+<h3>FAQ</h3>
+<p><strong>Will this be maintained?</strong> It is maintained by Emperor &amp; Fool for its own daily use, and released because it may be useful to others. The code is split by runtime — <code>src/host</code> (VS Code, files, CLI, ACP), <code>src/pane</code> (the chat view), <code>src/shared</code> (the messages between them) — and those messages are typed on both sides, so a change on one side that the other misses fails to compile.</p>
+<p><strong>Is this the upstream project?</strong> This project originated from <a href="https://github.com/jove-rina/rina-hermes-acp">Rina Hermes ACP</a> (MIT, © 2026 jove-rina) and continues independently under its own extension identity, without endorsement from upstream. Provenance is in <a href="NOTICE"><code>NOTICE</code></a>.</p>
+<p><strong>Does it work with plain VS Code?</strong> Yes, 1.85 or newer. VSCodium is what it is developed against.</p>
+<p><strong>What changed in 2.x?</strong></p>
+<ul>
+<li><strong>2.0</strong> — a second agent beside the first, and every chat loaded from Hermes itself.</li>
+<li><strong>2.1</strong> — the Hermes patch.</li>
+<li><strong>2.3</strong> — projects and the permission mode in the toolbar.</li>
+<li><strong>2.5</strong> — each chat its own working folder, permission modes that cover file edits, and an active project.</li>
+<li><strong>2.6</strong> — notes per agent and agent memory size; the patch follows a Hermes update and is fixed in one click; the dashboard in the tray on Linux and Windows.</li>
+</ul>
+<p>See <a href="https://github.com/Emperor-and-Fool/tommys-hermes-acp/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a> for each release.</p>
+<p><strong>How far is this from the upstream?</strong> v1.0.0 started with image paste, theming fixes and a font-size pill on top of upstream 0.3.2. Everything listed in this README since then is new work: the secondant and forwarding between chats, projects, steering, session memory with its filters, the permission modes, chats loaded from Hermes, environment detection, the patch check with its one-click fix, the tray dashboard, notes, and the translations. The upstream MIT notice is retained in full; see Licence below.</p>
+<p><strong>Roadmap</strong></p>
+<ul>
+<li><strong>Time-limited approve-all</strong> — approve the next few steps, or everything for the next few minutes, while a steered job runs. A session permission outside of Hermes own functionality.</li>
+<li><strong>Faster long chats</strong> — draw only the part of a chat you are looking at, so thousands of messages scroll as smoothly as a few.</li>
+<li><strong>Forwarding by the agent</strong> — let an agent propose a message for the other chat, with the same Deliver gate in front of it.</li>
+<li><strong>Hermes upstream PR</strong> — offer the session catalog, hide and rename methods to Hermes, so the patch can retire.</li>
+</ul>
+<h3>Licence and attribution</h3>
+<p><strong>This project is distributed under GPL-3.0-or-later</strong>, © 2026 Emperor &amp; Fool — full text in <a href="LICENSE"><code>LICENSE</code></a>. It originated from Rina Hermes ACP, received under the <strong>MIT</strong> licence, © 2026 jove-rina; that notice is retained verbatim in <a href="https://github.com/Emperor-and-Fool/tommys-hermes-acp/blob/main/LICENSES/MIT-jove-rina.txt"><code>LICENSES/MIT-jove-rina.txt</code></a> as MIT requires, and the upstream code remains available from upstream under MIT. The full split, the upstream commits this fork is based on, and the bundled third-party licences are in <a href="NOTICE"><code>NOTICE</code></a> and <a href="packaging/copyright"><code>packaging/copyright</code></a>.</p>
+<p>Because this is a GPL work: the complete source for every distributed build is this repository, and anyone redistributing a modified version must do so under the same licence.</p>
+<p>Bundled components keep their own licences: <code>@agentclientprotocol/sdk</code> and <code>media/vendor/purify.min.js</code> (DOMPurify) Apache-2.0; <code>media/vendor/highlight.min.js</code>, <code>media/vendor/github-dark.min.css</code> and <code>media/vendor/github-light.min.css</code> (highlight.js) BSD-3-Clause; <code>media/vendor/marked.min.js</code> MIT.</p>
+<p>Neither MIT nor the GPL grant trademark rights: the upstream name "Rina Hermes ACP", the <code>jove-rina</code> name and the upstream marketplace identity are not used by this project.</p>
+<p><strong>The artwork is not ours, and the GPL does not cover it.</strong> The whale under <code>media/</code> — <code>icon.png</code>, <code>icon.svg</code>, <code>icon_fullcolor.png</code>, <code>icon_orange.svg</code>, <code>icon_SECONDANT.svg</code> — and the activity-bar glyph <code>activitybar.svg</code> are <em>designed by Magnific from Flaticon</em>, used under the <a href="https://media.flaticon.com/license/license.pdf">Flaticon Free License</a>. That licence requires attribution, permits recolouring and derivative works, and does not permit sublicensing or redistributing the artwork on its own. So it is excluded from the GPL grant above: you may redistribute this extension, not the artwork separately, and you may not relicense it.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in integrations &amp; bridges</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
+        <div class="stars">★ 407</div>
+        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
+      </a>
+      <a class="related-row" href="/projects/teknium1/hermes-miniverse">
+        <div class="stars">★ 60</div>
+        <div class="name"><span class="org">teknium1 /</span> hermes-miniverse</div>
+      </a>
+      <a class="related-row" href="/projects/Ridwannurudeen/hermes-council">
+        <div class="stars">★ 54</div>
+        <div class="name"><span class="org">Ridwannurudeen /</span> hermes-council</div>
+      </a>
+      <a class="related-row" href="/projects/gizdusum/hermes-blockchain-oracle">
+        <div class="stars">★ 6</div>
+        <div class="name"><span class="org">gizdusum /</span> hermes-blockchain-oracle</div>
+      </a>
+      <a class="related-row" href="/projects/kevinmarmstrong/hermes-claude-code-rc">
+        <div class="stars">★ 4</div>
+        <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
+      </a>
+      <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
+        <div class="stars">★ 767</div>
+        <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/Codename-11/hermes-relay">
+        <div class="stars">★ 469</div>
+        <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
+      </a>
+      <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
+        <div class="stars">★ 243</div>
+        <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

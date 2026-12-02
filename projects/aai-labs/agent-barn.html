@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aai-labs/agent-barn — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
+<meta name="description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<link rel="canonical" href="https://hermesatlas.com/projects/aai-labs/agent-barn">
+<meta property="og:title" content="aai-labs/agent-barn — Hermes Atlas">
+<meta property="og:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/aai-labs/agent-barn">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=agent-barn&amp;subtitle=Open-source+control+plane+for+AI+agents+on+your+own+Kubernetes+infrastructure%2C+with+per-agent+costs%2C+access+controls%2C+and+audit+logs.&amp;kind=project+%C2%B7+deployment">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="aai-labs/agent-barn — Hermes Atlas">
+<meta name="twitter:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-barn&amp;subtitle=Open-source+control+plane+for+AI+agents+on+your+own+Kubernetes+infrastructure%2C+with+per-agent+costs%2C+access+controls%2C+and+audit+logs.&amp;kind=project+%C2%B7+deployment">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "deployment &amp; infra", "item": "https://hermesatlas.com/lists/deployment-options" },
+    { "@type": "ListItem", "position": 3, "name": "agent-barn" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/aai-labs/agent-barn#software",
+  "name": "agent-barn",
+  "description": "Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.",
+  "url": "https://hermesatlas.com/projects/aai-labs/agent-barn",
+  "codeRepository": "https://github.com/aai-labs/agent-barn",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "author": {
+    "@type": "Organization",
+    "name": "aai-labs",
+    "url": "https://github.com/aai-labs"
+  },
+  "dateModified": "2026-12-02T13:51:38.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 116
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">327·repos</span>
+    <span id="meta-version">hermes·v0.23.6</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/lists/deployment-options">deployment &amp; infra</a><span class="sep">/</span>agent-barn
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">aai-labs</span><span class="slash">/</span>agent-barn
+  </h1>
+  <p class="project-desc">Open-source control plane for AI agents on your own Kubernetes infrastructure, with per-agent costs, access controls, and audit logs.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 116</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>Apache-2.0</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-02</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/aai-labs/agent-barn" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://agentbarn.dev" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.</p>
+    <ul class="summary-highlights">
+      <li>Runs the control plane, database, model proxy, and agents in your namespace.</li>
+      <li>Supports Helm charts and Helmfile for Kubernetes deployment.</li>
+      <li>Stores credentials encrypted at rest in PostgreSQL.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <div align="center">
+
+<img src="https://raw.githubusercontent.com/aai-labs/agent-barn/main/.github/assets/agent-barn-logo.webp" alt="Agent Barn" width="96">
+
+<p><a id="agent-barn"></a></p>
+<h2>Agent Barn — self-hosted AI agent control plane</h2>
+<p><strong>AI coworkers in Slack, Microsoft Teams, Telegram, and Discord, running on your infrastructure.</strong></p>
+<p><a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License" loading="lazy" decoding="async"></a>
+<a href="https://discord.gg/A3vJF5ZKnu"><img src="https://img.shields.io/badge/discord-join-5865F2" alt="Discord" loading="lazy" decoding="async"></a></p>
+<p><a href="https://agentbarn.dev">Website</a> · <a href="https://agentbarn.dev/guides">Docs</a> · <a href="#quick-start">Quick start</a> · <a href="https://discord.gg/A3vJF5ZKnu">Discord</a></p>
+</div>
+
+<hr>
+<p>Agent Barn is an open-source, self-hosted AI agent control plane for teams that
+want to operate OpenClaw and Hermes agents on their own Kubernetes infrastructure.
+Connect agents to Slack, Microsoft Teams, Telegram, or Discord; give each a role,
+model, and tool access; then review its activity and costs from one place.</p>
+<p><img src="https://raw.githubusercontent.com/aai-labs/agent-barn/main/docs/features/agent-workflows/evidence/af-389/05-completed.png" alt="Agent Barn workflow run view with two completed steps and a final summary" loading="lazy" decoding="async"></p>
+<p><em>UI preview using synthetic Playwright fixtures. The screenshot illustrates the
+workflow interface, not a live model run or a performance benchmark.
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/agent-workflows/evidence/af-389/README.md">Capture context</a>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Start with</th>
+<th>Configure</th>
+<th>Check the result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Turn a Slack request into a Jira task</td>
+<td>Jira Task Helper template, a Slack Connection, and a scoped Jira credential</td>
+<td>Review the draft before confirming creation; check the resulting issue key.</td>
+</tr>
+<tr>
+<td>Review a pull request</td>
+<td>PR Reviewer template and access to the intended repository</td>
+<td>Read the review and compare its findings with the actual diff.</td>
+</tr>
+<tr>
+<td>Report on team activity</td>
+<td>General Purpose agent with access to the chosen source systems</td>
+<td>Ask for a bounded report with source links; verify its facts and per-agent cost.</td>
+</tr>
+</tbody></table>
+<p>These are setup examples, not preconfigured integrations or guaranteed outcomes.
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md">Follow the workflow walkthroughs</a>,
+<a href="#quick-start">install locally</a>, or explore
+<a href="https://agentbarn.dev/pricing">managed plans and pilots</a>.</p>
+<ul>
+<li><strong>Talk to your tools.</strong> Agents live in Slack, Microsoft Teams, Telegram, and Discord.</li>
+<li><strong>A model per agent.</strong> Each gets its own virtual key on a LiteLLM proxy in your namespace.</li>
+<li><strong>See what it costs.</strong> Per-agent token and spend attribution, not one opaque monthly number.</li>
+<li><strong>Multi-tenant from the start.</strong> Organisation roles and per-agent access roles, isolated in the data layer.</li>
+<li><strong>Audit what happened.</strong> Conversation history, a tool-call log, and a domain-event trail.</li>
+<li><strong>Self-host it.</strong> Helm charts, Helmfile, PostgreSQL, your cluster.</li>
+</ul>
+<p>Everything runs in your namespace: the control plane, the database, the model
+proxy, and one pod per running agent. Outbound traffic goes to OpenRouter through
+the LiteLLM proxy you operate, to whichever tool APIs you connect, and, for installs
+that keep it on, to Agent Barn's product analytics
+(<a href="#usage-analytics">usage analytics</a>).
+Credentials are encrypted at rest in your own PostgreSQL.</p>
+<h3>Contents</h3>
+<ul>
+<li><a href="#common-questions">Common questions</a></li>
+<li><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md">Workflow walkthroughs</a></li>
+<li><a href="#quick-start">Quick start</a> — <a href="#before-you-begin">before you begin</a>, then six steps to a running agent</li>
+<li><a href="#what-ships-in-the-box">What ships in the box</a> — <a href="#agents">agents</a>, <a href="#skills">skills</a>, <a href="#runtimes">runtimes</a></li>
+<li><a href="#capabilities">Capabilities</a></li>
+<li><a href="#development">Development</a> — <a href="#native-non-docker-development">native</a>, <a href="#local-kubernetes-k3d">k3d</a>, <a href="#database-migrations">migrations</a>, <a href="#tests-and-checks">tests</a>, <a href="#troubleshooting">troubleshooting</a></li>
+<li><a href="#deploying-to-kubernetes">Deploying to Kubernetes</a> — <a href="#usage-analytics">usage analytics</a>, <a href="#connecting-agent-email-manual-step">connecting agent email</a>, <a href="#connecting-onedrive-manual-step">connecting OneDrive</a></li>
+<li><a href="#repository-layout">Repository layout</a></li>
+<li><a href="#getting-help-and-contributing">Getting help and contributing</a></li>
+</ul>
+<h3>Common questions</h3>
+<h4>How do I run OpenClaw and Hermes together?</h4>
+<p>Choose a runtime per Agent. Agent Barn manages their Kubernetes resources,
+configuration, Skills, and lifecycle in the same control plane. It does not
+replace either runtime, and their command-approval behavior differs.
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md#run-openclaw-and-hermes-together">Runtime selection and boundaries</a>.</p>
+<h4>How do I connect a Slack agent to Jira?</h4>
+<p>Connect Slack for messaging and attach a separate Jira credential and Skill for
+tool access. The Jira Task Helper drafts a ticket and asks for confirmation
+before creating it. <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md#turn-a-slack-request-into-a-jira-task">Slack-to-Jira walkthrough</a>.</p>
+<h4>How do I track costs separately for each AI agent?</h4>
+<p>Each Agent has its own LiteLLM virtual key. Imported cost records attribute calls
+to an Agent and Organization; recent calls can take time to appear after cost
+synchronization. <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md#track-per-agent-model-costs">Cost checks and limits</a>.</p>
+<h4>What does Agent Barn add to running an agent runtime directly?</h4>
+<p>Agent Barn adds shared administration: Organizations, Agent Access, reusable
+Templates and Skills, Kubernetes lifecycle management, conversation and tool-call
+history, and per-agent spend reporting. Your team still operates the cluster,
+connected tools, and model-provider configuration.
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/architecture/system-map.md">Architecture</a> ·
+<a href="https://agentbarn.dev/guides/self-hosting">Self-hosting</a>.</p>
+<h3>Quick start</h3>
+<p>Start the full local stack — control plane, database, model proxy, and the
+Kubernetes cluster agents run on — and hire your first agent. The step-by-step
+version with screenshots is at
+<a href="https://agentbarn.dev/guides/get-started/local-quickstart">agentbarn.dev/guides/get-started</a>.</p>
+<h4>Before you begin</h4>
+<p><strong>Required software</strong></p>
+<ul>
+<li><strong>Git</strong> — used to clone the repository.</li>
+<li><strong>Docker with Compose v2.24 or later</strong> — everything runs in containers, including the local Kubernetes cluster.</li>
+<li><strong><code>bash</code></strong> — <code>run.sh</code> and <code>stop.sh</code> are shell scripts. On Windows, see <a href="#windows">Windows</a>.</li>
+<li><strong><code>kubectl</code></strong> — used to seed the cluster namespace and secret.</li>
+<li><strong><a href="https://docs.astral.sh/uv/">uv</a></strong> — runs the host-side Garage bootstrap with Python 3.14; uv can download the managed interpreter.</li>
+<li><strong>OpenSSL</strong> — used below to generate local keys.</li>
+<li><strong>curl</strong> — used by the verification steps.</li>
+</ul>
+<p>Containerized startup still needs uv/Python for storage bootstrap; installing uv
+lets it supply the managed Python interpreter. Node.js and pnpm are needed only
+for native UI development, tests and lint (see <a href="#development">Development</a>).</p>
+<p><strong>Required credentials</strong></p>
+<ol>
+<li>An <strong><a href="https://openrouter.ai">OpenRouter</a> API key</strong> — every agent's model calls route through it.</li>
+</ol>
+<p><strong>Local ports</strong> — these must be free:</p>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>3000</code></td>
+<td>UI</td>
+</tr>
+<tr>
+<td><code>3900</code></td>
+<td>Garage S3 (loopback only; configurable)</td>
+</tr>
+<tr>
+<td><code>5432</code></td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td><code>7070</code></td>
+<td>LiteLLM proxy</td>
+</tr>
+<tr>
+<td><code>8000</code></td>
+<td>API</td>
+</tr>
+<tr>
+<td><code>8001</code></td>
+<td>Ingest (runtime telemetry)</td>
+</tr>
+<tr>
+<td><code>8002</code></td>
+<td>Communications gateway</td>
+</tr>
+<tr>
+<td><code>8003</code></td>
+<td>Agent Memory gateway</td>
+</tr>
+<tr>
+<td><code>8004</code></td>
+<td>Credential gateway</td>
+</tr>
+<tr>
+<td><code>16443</code></td>
+<td>k3d Kubernetes API</td>
+</tr>
+</tbody></table>
+<p>Make sure these ports are free before starting the full stack. The configurable
+ports are identified in <code>.env.spec</code> and the k3d helper scripts.</p>
+<h4>1. Clone the repository</h4>
+<pre><code class="language-bash">git clone https://github.com/aai-labs/agent-barn.git
+cd agent-barn
+</code></pre>
+<h4>2. Create the local configuration</h4>
+<pre><code class="language-bash">cp .env.spec .env
+</code></pre>
+<p>Now fill in these values. Every option in <code>.env.spec</code> is commented, and
+anything not listed here has a working local default:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What to put in it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>POSTGRES_USER</code>, <code>POSTGRES_PASSWORD</code>, <code>POSTGRES_DB</code></td>
+<td>local credentials and a database name; the database is created on first run</td>
+</tr>
+<tr>
+<td><code>POSTGRES_PORT</code></td>
+<td>a free host port; keep the default <code>5432</code> when available</td>
+</tr>
+<tr>
+<td><code>SECRET_SIGNING_KEY</code></td>
+<td>any random string</td>
+</tr>
+<tr>
+<td><code>PLATFORM_ADMIN_CREDENTIALS</code></td>
+<td><code>email:password</code> for the admin account created at startup — the password needs 8+ characters, upper, lower, and a digit</td>
+</tr>
+<tr>
+<td><code>ENVIRONMENT</code>, <code>WEB_APP_URL</code>, <code>API_PORT</code></td>
+<td>leave the <code>.env.spec</code> defaults</td>
+</tr>
+<tr>
+<td><code>AGENT_TOKEN_ENCRYPTION_KEY</code></td>
+<td>a Fernet key — generate it below</td>
+</tr>
+<tr>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>optional; your OpenRouter key, used until a key is saved in Platform Admin settings</td>
+</tr>
+<tr>
+<td><code>LITELLM_MASTER_KEY</code></td>
+<td>a <strong>stable</strong> admin key — generate it below</td>
+</tr>
+<tr>
+<td><code>LITELLM_SALT_KEY</code></td>
+<td>a <strong>permanent</strong> key that encrypts provider keys stored in LiteLLM — generate it below</td>
+</tr>
+<tr>
+<td><code>AGENT_LITELLM_BASE_URL</code></td>
+<td><code>http://host.docker.internal:7070</code> so agent pods can reach LiteLLM through the host</td>
+</tr>
+<tr>
+<td><code>OPENCLAW_IMAGE</code>, <code>HERMES_IMAGE</code></td>
+<td>full <code>name:tag</code>; each tag must equal the matching <code>openclaw-base/VERSION</code> / <code>hermes-base/VERSION</code></td>
+</tr>
+</tbody></table>
+<p>Generate the three keys:</p>
+<pre><code class="language-bash"># AGENT_TOKEN_ENCRYPTION_KEY — encrypts platform credentials at rest
+openssl rand -base64 32 | tr '+/' '-_'
+
+# LITELLM_MASTER_KEY
+echo "sk-$(openssl rand -hex 16)"
+
+# LITELLM_SALT_KEY
+openssl rand -hex 32
+</code></pre>
+<blockquote>
+<p>[!IMPORTANT]
+<code>LITELLM_SALT_KEY</code> must never change: LiteLLM encrypts the provider keys it
+stores with it and cannot decrypt them under a different value.</p>
+</blockquote>
+<p>You don't need to touch <code>API_K8S_KUBECONFIG_PATH</code> — <code>run.sh</code> sets it for you once
+the cluster is up.</p>
+<h4>3. Start Agent Barn</h4>
+<pre><code class="language-bash">./run.sh
+</code></pre>
+<p>This validates <code>.env</code>, bootstraps persistent private Garage storage, brings up
+the k3d cluster and LiteLLM, builds and loads the agent base images, starts <code>db</code>
+and <code>redis</code>, runs database migrations, then starts <code>api</code>, <code>worker</code>, <code>sync-engine</code>,
+<code>communications</code>, <code>memory</code>, <code>artifact-purge</code>, <code>workflow-maintenance</code>, and <code>ui</code> with hot reload and follows
+the logs. <code>Ctrl-C</code> detaches without stopping anything; use <code>./run.sh --detach</code>
+to skip the logs entirely.</p>
+<p>The memory gateway needs a running Hindsight backend to list or save memories.
+The optional <code>local-hindsight</code> Compose profile provides one; see
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#agent-memory-deployment">Agent Memory deployment</a>.</p>
+<p>If a startup value checked by <code>run.sh</code> is missing, the script fails immediately
+and lists it.</p>
+<blockquote>
+<p>[!NOTE]
+The <strong>first</strong> run builds both agent base images from scratch and takes a
+while. Later runs skip any image tag already present in the cluster.</p>
+</blockquote>
+<h4>4. Verify the environment</h4>
+<p>The API reports its own database connectivity:</p>
+<pre><code class="language-bash">curl -s localhost:8000/api/v1/health
+# {"status":"ok","db":"connected"}
+</code></pre>
+<p>Then check the UI answers and every container is healthy:</p>
+<pre><code class="language-bash">curl -s -o /dev/null -w '%{http_code}\n' localhost:3000   # → 200
+docker compose ps                                          # all Up / healthy
+</code></pre>
+<p>Finally, confirm the cluster agents will run on is ready and its namespace was
+seeded:</p>
+<pre><code class="language-bash">export KUBECONFIG=.k3d/kubeconfig-host.yaml
+kubectl get nodes            # one Ready node
+kubectl get ns agent-farm    # Active
+</code></pre>
+<blockquote>
+<p>[!NOTE]
+The namespace is <code>agent-farm</code>, not <code>agent-barn</code>. Kubernetes namespaces were
+deliberately left unrenamed in the rebrand — moving running workloads would
+mean recreating every agent Deployment and PVC.</p>
+</blockquote>
+<h4>5. Sign in</h4>
+<p>Open <strong><code>http://localhost:3000</code></strong> and log in with the <code>email:password</code> you set in
+<code>PLATFORM_ADMIN_CREDENTIALS</code>.</p>
+<blockquote>
+<p>[!TIP]
+If the API exited at startup with <code>500: Error while initializing startup data</code>,
+that password almost certainly failed the policy check. See
+<a href="#troubleshooting">Troubleshooting</a>.</p>
+</blockquote>
+<h4>6. Create an organisation, then hire an agent</h4>
+<p>Agents are organisation-scoped and a fresh database has none, so <strong>create an
+organisation first</strong>. Then pick a template (see
+<a href="#agents">Agents</a>), choose a model, attach any credentials its skills need, and
+start it. Connecting it to Slack, Teams, Telegram, or Discord is a per-agent
+Communication Connection; the UI walks through each platform's setup.</p>
+<h4>Stopping and restarting</h4>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>./run.sh</code></td>
+<td>start everything and follow logs</td>
+</tr>
+<tr>
+<td><code>./run.sh --detach</code></td>
+<td>same, without following logs</td>
+</tr>
+<tr>
+<td><code>./stop.sh</code></td>
+<td>stop containers; DB/redis data and the k3d cluster survive</td>
+</tr>
+<tr>
+<td><code>./stop.sh --clean</code></td>
+<td>also delete the k3d cluster (images reload next run); volumes untouched</td>
+</tr>
+<tr>
+<td><code>make restart-ui</code></td>
+<td>refresh the running Docker UI after adding an App Router directory</td>
+</tr>
+</tbody></table>
+<p><code>make run</code>, <code>make stop</code>, and <code>make stop-clean</code> are thin wrappers around the same
+scripts. Volumes are never deleted by either script.</p>
+<h3>What ships in the box</h3>
+<h4>Agents</h4>
+<p>An agent is a template plus a model, one or more communication connections, and
+a set of credentialed skills. These templates ship as seeds:</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PR Reviewer</td>
+<td>Reviews pull requests for correctness, clarity, and style</td>
+</tr>
+<tr>
+<td>Documentation Agent</td>
+<td>Documents merged pull requests into Confluence, keeps a changelog, and posts a weekly digest to Slack</td>
+</tr>
+<tr>
+<td>Email Reminder</td>
+<td>Monitors a mailbox, flags action-required mail, and posts P1/P2 pings to Slack</td>
+</tr>
+<tr>
+<td>Jira Task Helper</td>
+<td>Turns a plain-language request, in any language, into a structured Jira task</td>
+</tr>
+<tr>
+<td>Scrum Master</td>
+<td>Runs sprint ceremonies, tracks blockers, keeps the team on cadence</td>
+</tr>
+<tr>
+<td>General Purpose</td>
+<td>One flexible assistant for ad-hoc work</td>
+</tr>
+</tbody></table>
+<p>Templates are content, not code: a <code>settings.yaml</code> plus Markdown artifacts
+(<code>soul</code>, <code>identity</code>, <code>user</code>, <code>tools</code>, <code>agents</code>, <code>boot</code>, <code>bootstrap</code>,
+<code>heartbeat</code>), with anything a template omits inherited from shared defaults.
+The seeds in
+<a href="api/domains/templates/predefined/seeds/"><code>api/domains/templates/predefined/seeds/</code></a>
+bootstrap the platform lineages once; after that, new versions are authored
+through the platform admin flow, and organisations fork or override them per
+agent. Details:
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/templates-and-skills.md"><code>docs/features/templates-and-skills.md</code></a>.
+See <a href="https://agentbarn.dev/guides/templates-and-skills/templates">Templates and Skills documentation</a>
+for the template model, <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/use-cases.md">workflow walkthroughs</a> for setup examples,
+and <a href="https://agentbarn.dev/recipes">agentbarn.dev/recipes</a> for a guided setup per template.</p>
+<h4>Skills</h4>
+<p>Skills are what agents can actually do:</p>
+<p>Apollo · Bitbucket · Confluence · Excel · GitHub · GitLab · Google Drive · HubSpot ·
+Jira · Merkys · OpenPanel · Pipedrive · PostHog · Zoho Mail</p>
+<p>Each mounts documentation into the agent's workspace and is gated on the
+credential its provider needs, so an agent only gets a skill once the matching
+credential is attached. Skills whose credential lifecycle isn't modelled yet
+(Excel, Google Drive, HubSpot, OpenPanel, PostHog) are attachable but not
+auto-attached — Excel needs no credential at all, since it works on local files.
+Agents also reach a self-hosted Firecrawl for web retrieval.</p>
+<p>Building one is a
+<a href="https://github.com/aai-labs/agent-barn/blob/main/CONTRIBUTING.md#contribute-a-template-or-bundled-skill">contribution we'd welcome</a>.
+Open a Discussion first so we can tell you if one is already in progress.</p>
+<h4>Runtimes</h4>
+<p>Agents run as pods, one per agent, from a pinned base image:</p>
+<table>
+<thead>
+<tr>
+<th>Runtime</th>
+<th>Base image</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenClaw</td>
+<td><a href="openclaw-base/"><code>openclaw-base/</code></a></td>
+<td>Default runtime; command approval is always <code>AUTO</code></td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td><a href="hermes-base/"><code>hermes-base/</code></a></td>
+<td>Supports the per-agent command-approval mode</td>
+</tr>
+</tbody></table>
+<p>Both consume the same runtime-neutral communications protocol, so every platform
+works on either runtime. Both are upstream projects; this repository holds the
+Dockerfiles that pin and extend them, the telemetry plugins they load, and the
+builders that turn an agent record into Kubernetes resources.</p>
+<h3>Capabilities</h3>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What's there</th>
+<th>Docs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Agent artifacts</td>
+<td>Private file publication from chat/workflows, short-lived app download links, per-Agent storage provisioning, infinite artifact lists and permission-gated deletion</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/agent-artifacts.md"><code>features/agent-artifacts.md</code></a></td>
+</tr>
+<tr>
+<td>Agent lifecycle</td>
+<td>Start, stop, monitor; per-agent model within the organisation's default and allowlist; per-agent channel allowlist and DM policy</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/agents.md"><code>features/agents.md</code></a></td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Slack, Microsoft Teams, Telegram, Discord. An agent may own several connections, including more than one on the same platform. Slack apps are created by hand from a generated manifest; Teams connections export an installable app package</td>
+<td><a href="docs/features/communications/"><code>features/communications/</code></a></td>
+</tr>
+<tr>
+<td>Templates and skills</td>
+<td>Versioned templates and skills, seeded on startup, forkable per organisation, with per-agent overrides; agents pin the skill version they run</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/templates-and-skills.md"><code>features/templates-and-skills.md</code></a></td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>Conversation history and a tool-call audit log per agent, pushed from the runtime to the ingest API</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/activity-and-ingest.md"><code>features/activity-and-ingest.md</code></a></td>
+</tr>
+<tr>
+<td>Costs</td>
+<td>Per-agent and per-organisation token and spend attribution</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/costs.md"><code>features/costs.md</code></a></td>
+</tr>
+<tr>
+<td>Identity and access</td>
+<td>Sign-up and sign-in with Google into a trial organization, login, logout, access + refresh tokens in an httpOnly cookie, password change and reset; organisations with fixed permission-backed roles, plus separate per-agent access roles and assignments</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/identity-and-organizations.md"><code>features/identity-and-organizations.md</code></a></td>
+</tr>
+<tr>
+<td>Platform administration</td>
+<td>User and organisation management, platform statistics, and the Event Delivery Monitor</td>
+<td><a href="docs/features/platform-administration/"><code>features/platform-administration/</code></a></td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>Per-agent provider credentials, organisation-scoped shared credentials, Google OAuth for Google Workspace (Gmail, Calendar, Drive, Sheets), and Custom API connections to any public HTTPS API (API key, Bearer, Basic or OAuth2 client credentials)</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/integrations.md"><code>features/integrations.md</code></a></td>
+</tr>
+<tr>
+<td>Domain events</td>
+<td>Transactional outbox, a Dramatiq worker, event handlers, and a security-audit projection</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/domain-events.md"><code>features/domain-events.md</code></a></td>
+</tr>
+<tr>
+<td>Runtime and deployment</td>
+<td>Kubernetes agent resources, Helm + Helmfile, namespace-scoped Prometheus and Grafana</td>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/docs/architecture/runtime-and-deployment.md"><code>architecture/runtime-and-deployment.md</code></a></td>
+</tr>
+</tbody></table>
+<h3>Development</h3>
+<p><code>./run.sh</code> is enough for most work. For faster iteration, or to run only part of
+the stack, use the native path below. The contribution workflow and engineering
+context routes start in <a href="https://github.com/aai-labs/agent-barn/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+<p>Native development, tests, and lint additionally need Make, Python <code>3.14</code> +
+<a href="https://github.com/astral-sh/uv">uv</a> and Node.js <code>24</code> +
+<a href="https://pnpm.io/">pnpm <code>11.17.0</code></a>, matching the repository and CI pins.</p>
+<h4>Native (non-Docker) development</h4>
+<p>Each <code>dev-*</code> service target watches its own source. Run the ones you need in
+separate terminals, alongside <code>make db-up</code>:</p>
+<pre><code class="language-bash">make setup         # uv sync + pnpm install; creates .env from .env.spec if absent
+make db-up         # Postgres only
+make migrate       # apply migrations
+make dev-api       # API :8000, Ingest :8001, Communications :8002, Memory :8003, Credentials :8004
+make dev-ui        # UI on :3000, hot reload
+make dev-worker    # Dramatiq worker, hot reload
+make dev-sync-engine  # Sync Engine: Agent file sync, one pass every 30 s
+make dev-ingest    # Ingest only (normally started by dev-api)
+make dev-communications  # Communications only (normally started by dev-api)
+make dev-gateway   # Credential gateway only (normally started by dev-api)
+make dev-memory    # Memory gateway only (normally started by dev-api)
+make reconcile     # one-shot repair pass for stuck/unpublished deliveries
+</code></pre>
+<p>The db/redis targets and <code>./stop.sh</code> work before Garage has been configured.
+For native file uploads/downloads, run <code>make garage-up</code> before <code>make dev-api</code>;
+this generates private API management settings and a loopback endpoint as well.
+Agent creation queues storage without waiting; Artifacts shows progress and lets
+existing Agents provision or retry. No separate provisioner service is needed. See <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/garage.md">Garage operations</a>. The full <code>./run.sh</code> path starts
+Garage and the purge worker automatically, without a profile.</p>
+<p><code>make db-down</code> stops PostgreSQL; <code>make db-logs</code> and <code>make db-restart</code> manage it.
+The worker and reconciliation command also need a Redis server reachable at the
+<code>REDIS_URL</code> in <code>.env</code>. The Compose Redis service does not publish a host port,
+so <code>make redis-up</code> alone cannot serve those host-run processes. This path uses
+host ports <code>3000</code>, <code>8000</code>, <code>8001</code>, <code>8002</code>, <code>8003</code>, and <code>8004</code>, so don't run it alongside
+<code>./run.sh</code>'s containers.</p>
+<p>Two gotchas specific to this path:</p>
+<ul>
+<li><strong><code>DB_CONNECTION_URL</code> must be correct in <code>.env</code>.</strong> These targets read it
+directly; the config has no default and doesn't assemble one from the
+<code>POSTGRES_*</code> values. <code>./run.sh</code> doesn't care, because compose overrides it to
+the in-network <code>db</code> hostname.</li>
+<li><strong>Set <code>LITELLM_BASE_URL=http://127.0.0.1:7070</code>.</strong> It's blank in <code>.env.spec</code>,
+and unlike the Docker path nothing here fills it in. <code>create_agent</code> silently
+skips minting a LiteLLM key when it's empty
+(<a href="https://github.com/aai-labs/agent-barn/blob/main/api/domains/agents/service.py">agent service</a>, no error either way),
+so the agent is created and <em>looks</em> fine but can never answer.</li>
+</ul>
+<p>Starting agents still needs a k3d cluster with loaded images, even natively.
+Bring one up with <code>bash docker/k3d/k3d-up.sh</code> and
+<code>bash docker/k3d/k3d-load-images.sh</code>, then point the host API at it:</p>
+<pre><code class="language-bash">export KUBECONFIG="$PWD/.k3d/kubeconfig-host.yaml"
+export K8S_KUBECONFIG_PATH="$PWD/.k3d/kubeconfig-host.yaml"
+</code></pre>
+<h4>Agent artifacts in development</h4>
+<p>Local artifacts use a private, single-node Garage container and persistent Docker
+volumes. <strong>No AWS account, S3 credentials, GitHub Secrets, or manual Kubernetes
+bootstrap is needed locally.</strong> Docker Compose 2.24+ and uv are required. The first
+startup generates local credentials in the ignored <code>.garage/</code> directory; later
+starts reuse them and the existing volumes.</p>
+<p>For the full-stack path, complete the <code>.env</code> setup above and start the stack:</p>
+<pre><code class="language-bash">./run.sh --detach
+</code></pre>
+<p>The launcher prepares Garage, applies the artifact migrations, and starts background
+maintenance automatically. After signing in, check storage with:</p>
+<pre><code class="language-bash">make garage-status
+# The application services and Garage should be running:
+docker compose ps garage api artifact-purge ui
+</code></pre>
+<p>Open an Agent's <strong>Artifacts</strong> tab. A new Agent queues private storage setup without
+waiting for Garage; the tab shows progress. On an existing Agent, click <strong>Provision</strong>
+if storage has not been prepared. Provisioning, retry and deletion require
+<code>agent.update</code>; users with current <code>agent.read</code> access can view and download.</p>
+<p>Start the Agent, or update/restart an Agent created before this feature so it gets
+the runtime file tool. Ask it to create a small CSV and provide the download link.
+The artifact should appear in <strong>Artifacts</strong>; downloading it requests a fresh link.
+The trash action opens a confirmation dialog, and files pinned by active runs or
+reviews remain protected. This is a developer smoke test; external messaging and
+model/tool selection still depend on the configured runtime and provider.</p>
+<p>For the native API/UI path, complete the native database/migration setup above,
+then prepare storage <strong>before</strong> starting the API:</p>
+<pre><code class="language-bash">make garage-up       # persistent storage + ignored API/native management settings
+make garage-status
+make dev-api         # terminal 1; loads generated storage settings
+# In terminal 2:
+make dev-ui
+# Recover pending requests / run one bounded cleanup pass when needed:
+make purge-artifacts
+</code></pre>
+<p>For an Agent running in k3d, <code>ARTIFACT_RUNTIME_BASE_URL</code> in <code>.env</code> must point to
+the native API address reachable from Agent containers. The default uses
+<code>host.docker.internal:8000</code>; if <code>API_DEV_PORT</code> differs, update that URL and restart
+the API and the Agent. The browser-facing download origin is <code>WEB_APP_URL</code>.</p>
+<p>Native post-response provisioning runs immediately, but unattended retry needs the
+maintenance worker; <code>make purge-artifacts</code> provides an explicit one-shot recovery
+pass. Restart the native API after re-running storage bootstrap. Garage management
+and per-Agent data credentials stay server-side. Generated private files live in
+ignored <code>.garage/</code>; keep that directory and the named data volumes intact. Backup,
+restore and cluster installation are documented in <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/garage.md">Garage operations</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Storage unavailable / not configured</td>
+<td>Confirm Docker is running, run <code>make garage-up</code>, then restart the API so it loads generated settings. Check <code>make garage-status</code>.</td>
+</tr>
+<tr>
+<td>Garage cannot start on port 3900</td>
+<td>Set <code>GARAGE_S3_PORT</code> in <code>.env</code> before the first <code>make garage-up</code>. Existing initialized stores keep their saved port; follow the operations guide to migrate or restore.</td>
+</tr>
+<tr>
+<td>Provisioning failed or stays pending</td>
+<td>Check <code>docker compose logs --tail=100 api artifact-purge garage</code>; in native development run <code>make purge-artifacts</code> and retry from Artifacts.</td>
+</tr>
+<tr>
+<td>Download links use the wrong host/port</td>
+<td><code>WEB_APP_URL</code> must match the UI origin that download clients can reach. Adjust it for a second worktree and restart the API.</td>
+</tr>
+<tr>
+<td>A file uses the previous storage layout</td>
+<td>This PR deliberately does not migrate old shared-bucket files. Re-upload or plan a verified migration; provisioning a new bucket does not move old bytes.</td>
+</tr>
+<tr>
+<td>Delete reports an active pin</td>
+<td>The owning run or review must release its reference through its lifecycle before deletion.</td>
+</tr>
+</tbody></table>
+<p>Artifact checks use disposable PostgreSQL/Garage and never need installation
+storage credentials:</p>
+<pre><code class="language-bash">make check-api check-ui lint-ui check-migrations
+(cd api &amp;&amp; uv run pytest tests/integration/test_artifacts.py tests/integration/test_artifact_review.py tests/integration/test_artifact_creation.py -q)
+(cd ui &amp;&amp; pnpm exec playwright install chromium)
+(cd ui &amp;&amp; pnpm exec playwright test tests/e2e/artifacts.spec.ts)
+</code></pre>
+<p>Helm chart checks and the opt-in real-image/storage/browser contracts have extra
+prerequisites. See <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/testing.md#agent-artifact-storage-and-runtime-contracts">artifact test guidance</a>,
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/agent-artifacts.md">configuration and lifecycle</a>, and
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/agent-artifacts/EVIDENCE.md">verification evidence</a> for exact limits,
+rollback, test boundaries and recorded results.</p>
+<h4>Local Kubernetes (k3d)</h4>
+<p>Agents run as Kubernetes resources, so <code>./run.sh</code> brings up a cluster
+automatically. We use <a href="https://k3d.io">k3d</a> (k3s in Docker) from a helper
+container, so no host <code>k3d</code> or <code>helm</code> install is needed — only Docker and
+<code>kubectl</code> (the optional <a href="#resource-usage-local-prometheus">local Prometheus</a> also
+needs <code>helm</code>). The Kubernetes integration job provisions its own k3d cluster with
+<a href="https://github.com/AbsaOSS/k3d-action"><code>AbsaOSS/k3d-action</code></a>.</p>
+<p><code>./run.sh</code> drives <code>docker/k3d/k3d-up.sh</code> (cluster + LiteLLM) and
+<code>docker/k3d/k3d-load-images.sh</code> (agent base images). Both are idempotent and
+safe to run directly.</p>
+<blockquote>
+<p>[!IMPORTANT]
+Keep the <code>OPENCLAW_IMAGE</code> / <code>HERMES_IMAGE</code> tags in sync with
+<code>openclaw-base/VERSION</code> and <code>hermes-base/VERSION</code>. CI publishes each base image
+under exactly its <code>VERSION</code> tag and the API launches pods from these env-var
+refs, so a mismatched tag runs an image that isn't the version the code
+expects. <code>k3d-load-images.sh</code> refuses to run otherwise, and skips the build for
+a tag it can already see in the cluster.</p>
+</blockquote>
+<details>
+<summary><b>The two kubeconfigs, and how pods reach the host</b></summary>
+
+<p><code>./run.sh</code> writes two kubeconfigs into <code>.k3d/</code> (gitignored) — the same cluster,
+reached differently depending on where the client runs:</p>
+<ul>
+<li><code>.k3d/kubeconfig-host.yaml</code> — server on <code>127.0.0.1</code>, for host tools
+(<code>kubectl</code>, <code>helm</code>, <code>make dev-api</code>).</li>
+<li><code>.k3d/kubeconfig-internal.yaml</code> — server on <code>host.docker.internal</code>, for the
+API running <strong>inside</strong> Docker (<code>run.sh</code> points <code>API_K8S_KUBECONFIG_PATH</code> here
+automatically).</li>
+</ul>
+<p>Agent pods inside k3d reach LiteLLM at <code>http://host.docker.internal:7070</code>, so
+<code>AGENT_LITELLM_BASE_URL</code> must use that address (and the selected LiteLLM port).
+On
+Docker Desktop that name resolves inside pods automatically; on a native Linux
+docker engine, <code>k3d-up.sh</code> adds a CoreDNS entry (via the <code>coredns-custom</code> config
+map) mapping it to the cluster network gateway. No manual setup on either
+platform.</p>
+</details>
+
+<details>
+<summary><b>Runtime telemetry — where conversations and tool calls come from</b></summary>
+
+<p>Agents don't store their history in the pod. Runtime plugins push events to the
+ingest API and the UI reads what was persisted, so a broken path means agents run
+but their activity stays empty.</p>
+<p>Ingest listens on <code>8001</code>, separate from the main API on <code>8000</code>, and pods reach it
+through the host via <code>host.docker.internal</code>, same as LiteLLM.
+<code>INGEST_BASE_URL=http://host.docker.internal:8001/ingest/v1</code> is the default for
+both <code>run.sh</code> and <code>make dev-api</code>, overriding the in-cluster Service address that
+only applies when the API itself runs in k8s. Override <code>INGEST_BASE_URL</code> (or
+<code>INGEST_PORT</code>) for a different address.</p>
+<p>To check the hop from inside the cluster:</p>
+<pre><code class="language-bash">kubectl run ingest-check --rm -it --restart=Never --image=curlimages/curl -- \
+  curl -sS -o /dev/null -w '%{http_code}\n' \
+  http://host.docker.internal:8001/ingest/v1/openapi.json
+</code></pre>
+<p><code>200</code> means it works; the event endpoint behind it authenticates each pod with
+its own <code>INGEST_API_KEY</code>. A connection error means the hop is broken — in native
+mode check <code>make dev-ingest</code> is running, and on native Linux check the host
+firewall allows the k3d bridge network to reach port 8001.</p>
+</details>
+
+<details>
+<summary><b>Communication connections</b></summary>
+
+<p>Slack, Microsoft Teams, Telegram, and Discord sessions run in each Agent's native
+Hermes or OpenClaw runtime. Web Chat and Email use the separately served
+Communications gateway on port <code>8002</code>. For those gateway-owned Connections, Agent
+pods claim and complete deliveries through
+<code>http://host.docker.internal:8002/communications/v1</code>, because the Compose service
+name isn't resolvable from k3d. <code>./run.sh</code> and <code>make dev-api</code> start the gateway
+automatically. Override <code>COMMUNICATIONS_PORT</code> when the host port is already in use.
+See the <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/architecture/runtime-and-deployment.md#platform-plugin-boundary">transport contract</a>
+and <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#native-runtime-gateway-rollout">rollout runbook</a>.</p>
+</details>
+
+<details>
+<summary><b>Parallel worktrees</b></summary>
+
+<p>The k3d and LiteLLM helpers expose environment-variable overrides for their
+names and ports, but the full Compose application still uses shared container
+names, volumes, and ports. Two complete <code>./run.sh</code> stacks therefore cannot run
+side by side. Share one full stack, or run only the required native services
+against separately named dependencies.</p>
+</details>
+
+<h5>Resource usage (local Prometheus)</h5>
+<p>The Resource usage tab and the Agents overview read each Agent's CPU and memory
+from Prometheus. Compose has none, so until you install one those views say
+resource usage is not configured; status and cost are unaffected.</p>
+<p>To see real numbers locally, install the monitoring chart into the k3d cluster. This
+is the one step that needs <code>helm</code> and <code>kubectl</code> on the host:</p>
+<pre><code class="language-bash">make dev-monitoring
+</code></pre>
+<p>Keep the port-forward running in its own terminal. The API in Docker reaches
+Prometheus through it:</p>
+<pre><code class="language-bash">make forward-prometheus
+</code></pre>
+<p>Recreate the API container so it picks up the new <code>PROMETHEUS_PASSWORD</code>:</p>
+<pre><code class="language-bash">docker compose up -d api
+</code></pre>
+<p>Then stop and start an Agent. The script that reports usage ships with the Agent's
+configuration, so a running Agent reports only after a restart.</p>
+<p><code>make dev-monitoring</code> installs the same <code>helm/monitoring</code> chart a deploy uses, with
+the LiteLLM metrics-key hook skipped because LiteLLM runs in Compose. It writes a
+<code>PROMETHEUS_PASSWORD</code> to <code>.env</code> if there is none, creates the <code>agent-farm-user</code>
+ServiceAccount Prometheus runs as, and is safe to run again. Set <code>PROMETHEUS_PORT</code> to
+change the host port (default <code>9090</code>). Running the API natively (<code>make dev-api</code>)? Add
+<code>PROMETHEUS_URL=http://localhost:9090</code> to <code>.env</code>. To remove it:
+<code>helm uninstall monitoring -n agent-farm</code>.</p>
+<h4>Windows</h4>
+<p>The k3d flow needs <strong><code>bash</code></strong> — <code>run.sh</code>/<code>stop.sh</code> and the underlying
+<code>docker/k3d/*.sh</code> scripts are shell scripts. Two practical options:</p>
+<ul>
+<li><strong>WSL2 (recommended)</strong> — enable Docker Desktop integration for the distro,
+then run <code>./run.sh</code> inside WSL2.</li>
+<li><strong><code>bash</code> on <code>PATH</code></strong> — e.g. Git Bash or MSYS2; run <code>./run.sh</code> from that shell.</li>
+</ul>
+<p>Requires Docker Desktop in Linux-container mode (the default).</p>
+<h4>Database migrations</h4>
+<p><code>./run.sh</code> applies pending migrations after the database is ready and before
+starting the application services. Migration authoring, review, and verification
+commands live in the
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#database-migrations">operations guidelines</a>.</p>
+<h4>Tests and checks</h4>
+<p>The authoritative command list, prerequisites, and change-to-check matrix live
+in the <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/testing.md">testing guidelines</a>.</p>
+<h4>Troubleshooting</h4>
+<p>See <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/local-troubleshooting.md">local startup troubleshooting</a>
+for bootstrap passwords, kubeconfig/certificate errors, image pulls, memory
+pressure, missing runtime activity, and slow package downloads.</p>
+<h3>Deploying to Kubernetes</h3>
+<p>Requires a cluster with an ingress controller, a cert-manager <code>ClusterIssuer</code>, a
+<code>StorageClass</code>, and an OpenRouter API key. On your machine: <code>kubectl</code>, Helm 3,
+<a href="https://helmfile.readthedocs.io/">Helmfile</a> <code>0.171.0</code> (the CI-pinned version),
+and the <code>helm-diff</code> plugin.</p>
+<pre><code class="language-bash">cp .env.deploy.spec .env.deploy
+# replace every example image tag; fill in registry, passwords, hosts, and keys
+
+./deploy.sh         # kubectl apply of the deploy RBAC, then helmfile sync
+</code></pre>
+<p>Helmfile brings up PostgreSQL (one instance each for the app, LiteLLM, and
+Firecrawl, and Hindsight), Redis, the LiteLLM proxy, Firecrawl, Hindsight, the API
+with its worker, communications gateway, memory gateway, and credential gateway, the UI, and a
+namespace-scoped Prometheus and Grafana. Hindsight's Helm hook generates its
+LiteLLM key automatically, using the same pattern as the application key; see
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#agent-memory-deployment">Agent Memory deployment</a>.
+Ordering, values, and secrets live in
+<a href="https://github.com/aai-labs/agent-barn/blob/main/helmfile.yaml.gotmpl"><code>helmfile.yaml.gotmpl</code></a>; the charts are in
+<a href="helm/"><code>helm/</code></a>. Every option in <code>.env.deploy.spec</code> is commented.</p>
+<p>AAI Labs runs two deploy paths of its own on top of the same charts:
+<code>deploy.yml</code> ships every <code>staging</code>/<code>main</code> push to the k3s testing-ground cluster,
+and <code>deploy-public.yml</code> deploys a <code>vX.Y.Z</code> tag to the hosted public Talos
+cluster. It pushes API/UI images under that release tag and runtime images under
+their independent <code>VERSION</code> tags to <code>registry.agentbarn.dev</code>. A manual dispatch
+of <code>deploy-public.yml</code> takes an existing release tag, and its <code>skip_build</code> input
+reuses the explicitly tagged images already in the registry.</p>
+<p>Background:
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/architecture/runtime-and-deployment.md"><code>docs/architecture/runtime-and-deployment.md</code></a>
+and <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md"><code>docs/guidelines/operations.md</code></a>.</p>
+<h4>Usage analytics</h4>
+<p>Agent Barn installs send business events to Agent Barn's PostHog project (EU)
+by default (<code>ANALYTICS_ENABLED=true</code>). These are events such as an agent being
+created, started, or deleted, an organisation being created, updated, or deleted,
+a member joining an organisation,
+a user signing in or accepting an invite, and an hourly count of messages each
+agent received and sent. Each event carries random IDs (user, organisation, agent)
+and a name for your install, which defaults to your web app's host. It never
+carries agent or organisation names, prompts, message content, conversations,
+credentials, changed values, user email addresses, or full names. Users are
+identified by UUID, so the usage tracking is pseudonymous.</p>
+<p>To opt out, set <code>ANALYTICS_ENABLED=false</code> in <code>.env.deploy</code> and redeploy.
+Remote installs use the <code>WEB_APP_URL</code> hostname as their label; local installs use
+<code>local-&lt;short UUID&gt;</code>. The installation UUID remains stable when the URL changes. Local
+development stacks report too, as <code>installation_environment=local</code>; set
+<code>ANALYTICS_ENABLED=false</code> in your local <code>.env</code> to opt out. The full list of events and fields is in
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/product-analytics.md"><code>docs/features/product-analytics.md</code></a>.</p>
+<h4>Connecting agent email (manual step)</h4>
+<p>Agents reachable by email receive mail through a Cloudflare Email Worker. CI
+deploys the Worker, but <strong>it cannot connect the routing rule</strong> — Email Routing
+rules are Cloudflare dashboard state with no Terraform or API step in this
+repository, so mail bounces until someone points the rule at the Worker by hand.
+Do this once per environment, in this order:</p>
+<ol>
+<li>Merge to <code>staging</code>/<code>main</code>. The <code>deploy-worker</code> job publishes
+<code>agentbarn-email-inbound-&lt;environment&gt;</code>. The Worker must exist first — the
+routing rule's destination picker only lists deployed Workers.</li>
+<li>In Cloudflare, go to <strong>Email → Email Routing → Routing rules</strong> and point the
+custom address <code>agent@&lt;AGENT_EMAIL_DOMAIN&gt;</code> at that Worker. One rule serves
+every agent, provided <strong>subaddressing is enabled</strong> under Email Routing →
+Settings — it is off by default, and while it is off every agent address
+bounces <code>550 5.1.1</code> with nothing in the activity log.</li>
+<li>Only now delete any Worker you deployed with <code>wrangler --env local</code>. Deleting
+it while a rule still points at it bounces all inbound mail for that
+environment.</li>
+</ol>
+<p>Full setup — the two separate Cloudflare onboardings, the environment variables
+and secrets, quota limits, and secret rotation — is in
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#per-agent-email-addresses"><code>docs/guidelines/operations.md</code></a>.</p>
+<h4>Connecting OneDrive (manual step)</h4>
+<p>Organizations can connect OneDrive from <strong>Settings → Sync</strong>, so Agent Barn keeps
+an "Agent Barn" folder in one of their SharePoint sites. It is optional and needs
+your own Microsoft app: until <code>ONEDRIVE_SYNC_CLIENT_ID</code> and
+<code>ONEDRIVE_SYNC_CLIENT_SECRET</code> are both set, Settings → Sync says "OneDrive is
+not configured for the platform." Do this once per install, in the Microsoft Entra
+admin center (needs the Application Administrator or Application Developer role):</p>
+<ol>
+<li><strong>App registrations → New registration.</strong> Choose <strong>Accounts in any
+organizational directory (Multitenant)</strong>. Single-tenant apps are refused,
+because Agent Barn signs in through Microsoft's shared <code>organizations</code>
+endpoint.</li>
+<li><strong>Redirect URI:</strong> platform <strong>Web</strong>,
+<code>&lt;WEB_APP_URL&gt;/api/v1/integrations/sync-provider/onedrive/callback</code>.
+Microsoft requires HTTPS unless the host is <code>localhost</code>.</li>
+<li><strong>API permissions → Microsoft Graph:</strong> application <code>Sites.Selected</code>;
+delegated <code>Sites.FullControl.All</code>, <code>Sites.Read.All</code>, <code>openid</code>, <code>profile</code>.</li>
+<li><strong>Certificates &amp; secrets → New client secret.</strong> Copy the value at once and
+note its expiry; OneDrive connections stop working when it expires.</li>
+<li>Put the app's <strong>Application (client) ID</strong> and the secret in <code>.env.deploy</code> as
+<code>ONEDRIVE_SYNC_CLIENT_ID</code> and <code>ONEDRIVE_SYNC_CLIENT_SECRET</code>, then redeploy.</li>
+<li>A Microsoft Global Administrator of each organization that connects approves
+the app once (for your own organization: <strong>API permissions → Grant admin
+consent</strong>). An Owner or Admin who is a SharePoint Administrator then clicks
+<strong>Connect</strong> in Settings → Sync and picks a site.</li>
+</ol>
+<p>How connecting works, and its limits:
+<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/features/sync-provider/README.md"><code>docs/features/sync-provider/README.md</code></a>.</p>
+<h3>Repository layout</h3>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="api/"><code>api/</code></a></td>
+<td>FastAPI control plane, ingest and communications apps, Dramatiq worker, migrations, tests</td>
+</tr>
+<tr>
+<td><a href="ui/"><code>ui/</code></a></td>
+<td>Next.js App Router frontend</td>
+</tr>
+<tr>
+<td><a href="helm/"><code>helm/</code></a></td>
+<td>Helm charts for every deployed service</td>
+</tr>
+<tr>
+<td><a href="k8s/"><code>k8s/</code></a></td>
+<td>Cluster prerequisites the charts don't own</td>
+</tr>
+<tr>
+<td><a href="hermes-base/"><code>hermes-base/</code></a>, <a href="openclaw-base/"><code>openclaw-base/</code></a></td>
+<td>Agent runtime base images</td>
+</tr>
+<tr>
+<td><a href="docker/"><code>docker/</code></a></td>
+<td>Local k3d cluster and image-loading scripts</td>
+</tr>
+<tr>
+<td><a href="docs/"><code>docs/</code></a></td>
+<td>Architecture, feature, and decision records</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/compose.yml"><code>compose.yml</code></a>, <a href="https://github.com/aai-labs/agent-barn/blob/main/run.sh"><code>run.sh</code></a>, <a href="https://github.com/aai-labs/agent-barn/blob/main/stop.sh"><code>stop.sh</code></a>, <a href="Makefile"><code>Makefile</code></a></td>
+<td>Local development stack</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aai-labs/agent-barn/blob/main/helmfile.yaml.gotmpl"><code>helmfile.yaml.gotmpl</code></a>, <a href="https://github.com/aai-labs/agent-barn/blob/main/deploy.sh"><code>deploy.sh</code></a></td>
+<td>Kubernetes deployment</td>
+</tr>
+</tbody></table>
+<p>Two dependencies live outside it: the Hermes and OpenClaw runtimes are upstream
+projects, and <code>aai-cli</code>, the tool the bundled skills drive, is built from a
+separate public AAI Labs repository at base-image build time. You can run and
+deploy the published base images without rebuilding them. The current local
+builder requires a GitHub token only to authenticate that public clone; it does
+not require private-source permission. Third-party components keep their own
+licences.</p>
+<h3>Programmatic API</h3>
+<p>Create a Personal API Key in Account settings to use the existing user-authenticated
+<code>/api/v1</code> routes. The deployed API serves an interactive reference at
+<code>/api/v1/docs</code>, an OpenAPI schema at <code>/api/v1/openapi.json</code>, and agent guidance
+at <code>/llms.txt</code>. See the <a href="https://github.com/aai-labs/agent-barn/blob/main/api/developer_docs/quickstart.md">API quickstart</a> for
+a Bearer-token example.</p>
+<h3>Getting help and contributing</h3>
+<p>New contributors can browse <a href="https://github.com/aai-labs/agent-barn/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">good first issues</a>
+and <a href="https://github.com/aai-labs/agent-barn/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22">help wanted</a>.
+Read the <a href="https://github.com/aai-labs/agent-barn/blob/main/CONTRIBUTING.md#choose-a-first-contribution">contribution process</a> before starting.
+To follow shipped changes, choose <strong>Watch → Custom → Releases</strong> on this repository.</p>
+<p>Support, issue, discussion, and pull-request routes are collected in
+<a href="https://github.com/aai-labs/agent-barn/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Report vulnerabilities privately by
+following <a href="https://github.com/aai-labs/agent-barn/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+<h3>Licence</h3>
+<p>Apache 2.0. See <a href="LICENSE">LICENSE</a>.</p>
+<p>Built by <a href="https://aai-labs.com">AAI Labs</a> in Vilnius, Lithuania.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in deployment &amp; infra</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
+        <div class="stars">★ 300</div>
+        <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
+      </a>
+      <a class="related-row" href="/projects/ultraworkers/hermes-agent-helm-chart">
+        <div class="stars">★ 153</div>
+        <div class="name"><span class="org">ultraworkers /</span> hermes-agent-helm-chart</div>
+      </a>
+      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
+        <div class="stars">★ 550</div>
+        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      </a>
+      <a class="related-row" href="/projects/numtide/llm-agents.nix">
+        <div class="stars">★ 2.4K</div>
+        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      </a>
+      <a class="related-row" href="/projects/TheAiSingularity/hermesclaw">
+        <div class="stars">★ 76</div>
+        <div class="name"><span class="org">TheAiSingularity /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/0xrsydn/nix-hermes-agent">
+        <div class="stars">★ 47</div>
+        <div class="name"><span class="org">0xrsydn /</span> nix-hermes-agent</div>
+      </a>
+      <a class="related-row" href="/projects/xmbshwll/hermes-agent-docker">
+        <div class="stars">★ 48</div>
+        <div class="name"><span class="org">xmbshwll /</span> hermes-agent-docker</div>
+      </a>
+      <a class="related-row" href="/projects/JackTheGit/hermes-autonomous-server">
+        <div class="stars">★ 24</div>
+        <div class="name"><span class="org">JackTheGit /</span> hermes-autonomous-server</div>
+      </a>
+    </div>
+    <p class="list-link"><a href="/lists/deployment-options">see all deployment &amp; infra →</a></p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
