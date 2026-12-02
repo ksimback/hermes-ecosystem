@@ -115,10 +115,10 @@ Arm (or re-arm, idempotently) exactly one one-shot for a job.
 
 This is the agent endpoint NAS calls in Endpoint 3 step 3. Two hops on hosted deployments:
 
-1.  **Dashboard app** (`hermes_cli/web_server.py`) — the agent's only public HTTP surface (the Fly proxy exposes exactly one port, the dashboard's). It is in `PUBLIC_API_PATHS` so the dashboard cookie gate lets the bearer-JWT callback through to the verifier. The dashboard verifies the JWT, resolves the job's profile, then **forwards** the fire to hop 2 on loopback with the NAS bearer preserved — it does NOT execute the job itself.
-2.  **Gateway `APIServerAdapter`** (`gateway/platforms/api_server.py`, loopback bind, default port 8642) — re-verifies the JWT (defense in depth) and runs the job with the gateway's **live platform adapters**, which is what makes delivery work for relay-fronted logical platforms and E2EE rooms (the standalone send path can serve neither). Self-host API-server deployments that expose the api\_server directly hit hop 2 without hop 1.
+1.  **Dashboard app** (`hermes_cli/web_server.py`) — the agent's only public HTTP surface (the Fly proxy exposes exactly one port, the dashboard's). It is in `PUBLIC_API_PATHS` so the dashboard cookie gate lets the bearer-JWT callback through to the verifier. The dashboard verifies the JWT, resolves the job's profile, then **hands** the fire to hop 2 with the NAS bearer preserved — it does NOT execute the job itself.
+2.  **Gateway `cron-fire` control-socket verb** (`gateway/cron_fire.py`) — the gateway's owner-only local control socket, which every running gateway binds, so the hop does not depend on the API server channel (it may be off or have no key). The active cron provider re-verifies the JWT (`CronScheduler.verify_fire`, defense in depth) and the job runs with the gateway's **live platform adapters**, which is what makes delivery work for relay-fronted logical platforms and E2EE rooms (the standalone send path can serve neither). Self-host API-server deployments that point the callback at the api\_server directly reach its `POST /api/cron/fire` route instead (`gateway/platforms/api_server.py`), with the same admission rules.
 
-Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window, api\_server disabled) → the dashboard returns **503** and NAS retries (non-2xx = retryable, below); the store CAS de-dupes the eventual double fire. There is deliberately no in-dashboard execution fallback. The verifier is `plugins/cron/chronos/verify.py`.
+Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window, gateway stopped) → the dashboard returns **503** and NAS retries (non-2xx = retryable, below); the store CAS de-dupes the eventual double fire. There is deliberately no in-dashboard execution fallback. The verifier is `plugins/cron/chronos/verify.py`.
 
 -   **Auth:** `Authorization: Bearer <NAS-minted JWT>`. The agent verifies:
     -   signature against the NAS JWKS (`cron.chronos.nas_jwks_url`),
@@ -126,13 +126,13 @@ Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window
     -   `iss` == `cron.chronos.portal_url`,
     -   `exp` / `nbf` (30s leeway),
     -   `purpose == "cron_fire"` — a general agent JWT (no/other purpose) is rejected so it can't be replayed against this endpoint.
--   **Body:** `{"job_id": "ab12cd34", "fire_at": "..."}` (only `job_id` is used).
+-   **Body:** `{"job_id": "ab12cd34", "fire_at": "..."}`. `fire_at` names the slot the fire was armed for; the dashboard forwards it to the gateway.
 -   **Behavior:**
     -   invalid/missing/forged/expired/wrong-aud/wrong-purpose token → **401**, no execution.
     -   missing `job_id` → **400**.
     -   gateway still starting (a scale-to-zero wake) → the fire waits up to 7 s, counted from receipt, for the gateway to finish starting. If it doesn't, or a drain begins meanwhile → **503** `{"error": "gateway unreachable; retry"}` with `Retry-After: 60`, nothing claimed (NAS retries).
     -   valid → **202 `{"status": "accepted", "job_id": "..."}`** immediately, and the job runs in the background. 202-before-run means a long agent turn never trips the relay's HTTP timeout.
--   **At-most-once:** the agent claims the job with a store-level compare-and-set (`claim_job_for_fire`) before running. A relay/scheduler retry that arrives while the first fire is in flight (or after it completed) loses the claim and does not double-run.
+-   **At-most-once:** the agent claims the job with a store-level compare-and-set (`claim_job_for_fire`) before running. A relay/scheduler retry that arrives while the first fire is in flight (or after it completed) loses the claim and does not double-run: after completion the claim is gone, so the retry's `fire_at` is what identifies it. A slot whose run is still in flight or completed answers **200 `{"status": "duplicate"}`**. That covers a hand-off the dashboard timed out on (503) while the gateway was still waiting on a busy ledger and then ran the fire anyway. A fire without `fire_at` keeps the claim-only check.
 
 * * *
 

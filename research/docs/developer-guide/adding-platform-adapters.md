@@ -288,9 +288,9 @@ Profile clone credential strip
 
 `shared_env_prefixes` keeps tool-shared keys when the adapter is not in use
 
-### Service adapters: `trusted_inbound`, `display_tier`, `shared_env_prefixes`
+### Service adapters: `trusted_inbound`, `display_tier`, `shared_env_prefixes`, `credential_exclusive`
 
-Three optional `ctx.register_platform(...)` / `PlatformEntry` fields exist for adapters that bridge a service rather than a chat network. The [Home Assistant plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) is the reference consumer.
+These optional `ctx.register_platform(...)` / `PlatformEntry` fields exist for adapters that bridge a service rather than a chat network. The [Home Assistant plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) is the reference consumer.
 
 Field
 
@@ -315,6 +315,12 @@ One of `'high'`, `'medium'`, `'low'`, `'minimal'`: the built-in per-platform dis
 `tuple[str, ...] = ()`
 
 Env prefixes the platform shares with a non-channel capability, such as the same plugin's tools (Home Assistant: `('HASS_',)`). [Profile clones](/docs/user-guide/profiles) strip keys under these prefixes only when the source profile actually runs the adapter, so a profile that only uses the tools keeps its credentials.
+
+`credential_exclusive`
+
+`bool = True`
+
+`False` when the credential is not a single-owner bot identity, so every profile may hold the same value (a push-relay install key, where each profile's adapter delivers on its own). A multiplexed gateway then never parks a second profile's adapter over it, and `hermes profile list`, `hermes profile create --clone-channels`, `hermes gateway migrate --multiplex`, `hermes doctor` and `hermes gateway status` report no shared credential for the platform. Leave it `True` for any chat bot token.
 
 ```
 import dataclasses
@@ -939,8 +945,8 @@ Six touchpoints:
 
 ### 8\. Toolsets
 
-1.  **`toolsets.py`** — Add `"hermes-newplat"` toolset definition with `_HERMES_CORE_TOOLS`
-2.  **`toolsets.py`** — Add `"hermes-newplat"` to the `"hermes-gateway"` includes list
+1.  **`tools/toolsets.py`** — Add `"hermes-newplat"` toolset definition with `_HERMES_CORE_TOOLS`
+2.  **`tools/toolsets.py`** — Add `"hermes-newplat"` to the `"hermes-gateway"` includes list
 
 ### 9\. Optional: Platform Hints
 

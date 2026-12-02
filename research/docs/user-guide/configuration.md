@@ -2238,7 +2238,7 @@ Force Nous Portal
 
 `"codex"`
 
-Force Codex OAuth (ChatGPT account). Set `model` explicitly (e.g. `gpt-5.4`).
+Force Codex OAuth (ChatGPT account). Set `model` explicitly (e.g. `gpt-6-sol`).
 
 `hermes model` → ChatGPT or Codex Subscription
 
@@ -2313,7 +2313,7 @@ auxiliary:
 auxiliary:
   vision:
     provider: "codex"     # uses your ChatGPT OAuth token
-    model: "gpt-5.4"      # no implicit default on the Codex route
+    model: "gpt-6-sol"    # no implicit default on the Codex route
 ```
 
 **Using MiniMax OAuth** (browser login, no API key needed):
@@ -3835,7 +3835,7 @@ The delegation provider uses the same credential resolution as CLI/gateway start
 
 **One-shot runs:** a finite `hermes chat -q` / `--oneshot` session has no later turn to consume delegated results and no later session to learn for, so it runs a smaller footprint: the skills prompt asks for domain skills only rather than process skills (`skill_manage` stays available, so the run can still author skills), and `oneshot_max_children` caps the total subagents the run may spawn (default `2`, `0` = unlimited). Past the cap `delegate_task` returns a tool error telling the agent to finish inline. Nobody can answer or steer a one-shot either, so it also runs without the `clarify` tool, without the system prompt's mid-turn steering note, and with a `delegate_task` schema that omits the live-control parameters (`action` list/steer/stop, `subagent_id`, `message`): its children are joined inside the call, so there is never a running child to control.
 
-**Width and depth:** `max_concurrent_children` caps how many subagents run in parallel per batch (default `10`, floor of 1, no ceiling). The `DELEGATION_MAX_CONCURRENT_CHILDREN` env var is read only when no config value is loaded (`--ignore-user-config`, `--safe-mode`, or the key set to `null`). When the model submits a `tasks` array longer than the cap, `delegate_task` returns a tool error explaining the limit rather than silently truncating. `max_spawn_depth` controls the delegation tree depth (floor of 1, no ceiling). At the default `1`, delegation is flat: children cannot spawn grandchildren. Raise to `2` so children can spawn leaf grandchildren; `3` for three-level trees. The runtime decides from depth which children may delegate (`delegate_task` has no `role` parameter); `orchestrator_enabled: false` makes every child a leaf regardless. Cost scales multiplicatively — at `max_spawn_depth: 3` with `max_concurrent_children: 3`, the tree can reach 3×3×3 = 27 concurrent leaf agents. See [Subagent Delegation → Depth Limit and Nested Orchestration](/docs/user-guide/features/delegation#depth-limit-and-nested-orchestration) for usage patterns.
+**Width and depth:** `max_concurrent_children` caps how many subagents run in parallel per batch (default `10`, floor of 1, no ceiling). When the model submits a `tasks` array longer than the cap, `delegate_task` returns a tool error explaining the limit rather than silently truncating. `max_spawn_depth` controls the delegation tree depth (floor of 1, no ceiling). At the default `1`, delegation is flat: children cannot spawn grandchildren. Raise to `2` so children can spawn leaf grandchildren; `3` for three-level trees. The runtime decides from depth which children may delegate (`delegate_task` has no `role` parameter); `orchestrator_enabled: false` makes every child a leaf regardless. Cost scales multiplicatively — at `max_spawn_depth: 3` with `max_concurrent_children: 3`, the tree can reach 3×3×3 = 27 concurrent leaf agents. See [Subagent Delegation → Depth Limit and Nested Orchestration](/docs/user-guide/features/delegation#depth-limit-and-nested-orchestration) for usage patterns.
 
 **Child process notifications:** background processes started by subagents route their completion/watch notifications to the parent conversation, but those are **suppressed** there by default — the child's consolidated result is the deliverable. Set `delegation.surface_child_process_notifications: true` to deliver them (with subagent attribution). Delegation results themselves are never suppressed. See [Subagent Delegation → Child background-process notifications](/docs/user-guide/features/delegation#child-background-process-notifications).
 

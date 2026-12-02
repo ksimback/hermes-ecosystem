@@ -246,7 +246,7 @@ Decode the captured OTLP payload and assert the new name/attribute is present AN
 
 ## Status reports to a deployment URL
 
-Separate from the OTLP export above, and off unless the hosting deployment turns it on. A deployment that wants to know its gateway is alive without polling it stamps `GATEWAY_STATUS_REPORT_URL` into the gateway's launch environment. The gateway then POSTs a small report to that URL about every two minutes (`beat`). When it suspends its own machine under scale-to-zero, it starts one more (`goodbye`) just before it asks for the suspend, and does not wait for it.
+Separate from the OTLP export above, and off unless the hosting deployment turns it on. A deployment that wants to know its gateway is alive without polling it stamps `GATEWAY_STATUS_REPORT_URL` into the gateway's launch environment. The gateway then POSTs a small report to that URL about every two minutes (`beat`). When it suspends its own machine under scale-to-zero, it starts one more (`goodbye`) just before it asks for the suspend, and does not wait for it. No beat follows a goodbye for up to a minute, so a late beat cannot contradict it while the machine goes down. A gateway whose suspend was not accepted, or that sees its wall clock jump as it does when its machine resumes, sends its next beat without waiting out the minute.
 
 -   **Only the deployment can turn it on.** There is no default URL and no `config.yaml` key. The variable is launch-only: a value in a profile `.env` or from a secret source is ignored, and the `.env` writers refuse it.
 -   **URL shape.** An absolute `https` URL whose `t` query parameter holds the credential, the shape of `GATEWAY_RELAY_SLEEP_URL`. The gateway moves the credential into `Authorization: Bearer` and sends to the URL without it. The URL and the credential are never logged.
@@ -254,6 +254,7 @@ Separate from the OTLP export above, and off unless the hosting deployment turns
 -   **Not passed on.** The URL, like `GATEWAY_RELAY_SLEEP_URL`, is removed from the environment of the processes the gateway starts for the agent (the terminal tool, agent and delivery workers). A gateway it starts or restarts inherits the ones it was launched with, and so does `hermes update`, which restarts gateways. A profile's own `GATEWAY_RELAY_SLEEP_URL` still wins for that profile's gateway. A gateway started by hand from the terminal tool does not inherit either; it still loads a sleep URL set in its profile's `.env`.
 -   **Interval.** Two minutes with 10% jitter, unless the receiver sets another. A stored reply may carry `Report-Interval: <seconds>`, a positive whole number; the gateway then reports at that interval, kept within 60 and 600 seconds, with the same jitter. A stored reply without a valid one sets the interval back to two minutes, and the header on any other reply is ignored. The interval is held in memory only, never in a file, `config.yaml` or the environment: every gateway process starts at two minutes and sends its first report at once.
 -   **Replies.** `2xx` is stored. `429`/`503` wait for `Retry-After`, at most 10 minutes. `401`/`403` back off 2, 4, 8, 16, 32 and then 60 minutes until a report is stored again. A network error or another `5xx` gets one retry a few seconds later. A goodbye is never retried, but a wait asked for in its reply holds the next beat. The reply body is never read: a receiver can set the interval and ask for a wait, and cannot steer the gateway in any other way.
+-   **Stop.** A gateway that begins to stop, for a restart or for good, tries one last beat that says it is not running, with the state `draining`. One attempt with a three-second limit, never retried, and skipped while a wait or a back-off is running or within the silence after a goodbye. The stop does not wait for it; the process's exit does, so a stopped gateway can exit about three seconds later when the sender lock, the status read or the receiver is slow to answer. A gateway that ends without stopping (`SIGKILL`, a crash) sends none.
 
 What a report carries, and nothing else:
 
@@ -267,7 +268,7 @@ Contract version `1`, `beat` or `goodbye`, a counter per process, a random id pe
 
 `status.gateway_running`
 
-`true`
+`true`; `false` in the last beat of a gateway that is stopping
 
 `status.gateway_state`
 

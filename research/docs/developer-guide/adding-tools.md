@@ -11,7 +11,7 @@ This page is for adding a **built-in Hermes tool** to the repository itself. If 
 -   [Plugins](/docs/user-guide/features/plugins)
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins)
 
-Default to plugins for most custom tool creation. Only follow this page when you explicitly want to ship a new built-in tool in `tools/` and `toolsets.py`.
+Default to plugins for most custom tool creation. Only follow this page when you explicitly want to ship a new built-in tool in `tools/` and `tools/toolsets.py`.
 
 Make it a **Skill** when the capability can be expressed as instructions + shell commands + existing tools (arXiv search, git workflows, Docker management, PDF processing).
 
@@ -23,7 +23,7 @@ Adding a tool touches **3 files**:
 
 1.  **`tools/your_tool.py`** — handler, schema, check function, `registry.register()` call
 2.  **`tools/registry.py`** — add the module name to `_TOOL_MODULES`, the list of tool modules imported at startup
-3.  **`toolsets.py`** — add tool name to `_HERMES_CORE_TOOLS` (or a specific toolset)
+3.  **`tools/toolsets.py`** — add tool name to `_HERMES_CORE_TOOLS` (or a specific toolset)
 
 `just check` fails when a file under `tools/` calls `registry.register()` at its top level and is not in `_TOOL_MODULES`.
 
@@ -114,7 +114,7 @@ Important
 
 ## Step 2: Add the Built-in Tool to a Toolset
 
-In `toolsets.py`, add the tool name:
+In `tools/toolsets.py`, add the tool name:
 
 ```
 # If it should be available on all platforms (CLI + messaging):
@@ -206,7 +206,7 @@ OPTIONAL_ENV_VARS = {
 ## Checklist
 
 -    Tool file created with handler, schema, check function, and registration
--    Added to appropriate toolset in `toolsets.py`
+-    Added to appropriate toolset in `tools/toolsets.py`
 -    Confirmed this really should be a built-in/core tool and not a plugin
 -    Handler returns JSON strings, errors returned as `{"error": "..."}`
 -    Optional: API key added to `OPTIONAL_ENV_VARS` in `hermes_cli/config.py`

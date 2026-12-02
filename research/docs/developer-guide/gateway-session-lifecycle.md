@@ -946,9 +946,9 @@ Isolate thread sessions per user
 
 `int`
 
-`0`
+`90`
 
-Prune sessions older than N days (0=disabled)
+Hourly, drop routing entries idle longer than N days (0=disabled); `config.yaml` top level or `gateway.session_store_max_age_days`
 
 `agent.gateway_auto_continue_freshness`
 

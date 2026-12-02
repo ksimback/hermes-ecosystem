@@ -422,7 +422,7 @@ fallback_providers:
 ```
 fallback_providers:
   - provider: openai-codex
-    model: gpt-5.4
+    model: gpt-6-sol
 ```
 
 ### Where Fallback Works

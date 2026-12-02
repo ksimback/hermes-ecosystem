@@ -269,7 +269,7 @@ Execution was cancelled before normal completion.
 
 ### Human Input Lifecycle
 
-`on_human_input_request` / `on_human_input_resolved` fire around every point where the agent blocks for a person: sudo password prompts (`kind="sudo"`), `clarify` questions (`kind="clarify"`) and approval prompts (`kind="approval"`) on CLI, TUI/Desktop, ACP and gateway platforms. Fields: `kind`, `request_id` (shared by the pair), `session_id`, `session_key`, `platform`, and a force-redacted `prompt`; the resolved hook adds `outcome`. The typed password or answer is never included. Smart (aux-LLM) approvals do not fire it. Source: `tools/human_input_hooks.py`.
+`on_human_input_request` / `on_human_input_resolved` fire around every point where the agent blocks for a person: sudo password prompts (`kind="sudo"`), `clarify` questions (`kind="clarify"`) and approval prompts (`kind="approval"`) on CLI, TUI/Desktop, ACP and gateway platforms. Fields: `kind`, `request_id` (shared by the pair), `session_id`, `session_key`, `platform`, and a force-redacted `prompt`; the resolved hook adds `outcome`. The typed password or answer is never included. Smart (aux-LLM) approvals do not fire it. Source: `approval/human_input_hooks.py`.
 
 ### Session Prompt Lifecycle
 

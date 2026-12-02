@@ -4,9 +4,9 @@
 
 Termux is currently broken
 
-The Termux package does not work right now. A fix is in progress and will ship soon. Until then, the steps below may fail or install a package that does not run.
+The Termux package does not work reliably right now. A fix is in progress and will ship soon. Until then, the steps below may fail or install a package that does not run. No stable Termux release has been published yet, so the steps use the `canary` channel; the `stable` URLs return 404.
 
-The Termux package runs Hermes on **aarch64 (arm64-v8a)** Android devices. Two APT channels are published under `https://hermes-assets.nousresearch.com/releases/termux/<channel>`:
+The Termux package runs Hermes on **aarch64 (arm64-v8a)** Android devices. APT packages are published under `https://hermes-assets.nousresearch.com/releases/termux/<channel>`. Only the `canary` channel is published right now:
 
 Channel
 
@@ -14,19 +14,13 @@ APT suite
 
 Contents
 
-`stable`
-
-`hermes-stable`
-
-Tagged `vMAJOR.MINOR.PATCH` releases that passed the stable release gate
-
 `canary`
 
 `hermes-canary`
 
 Prerelease builds from canary tags; versions carry `~canary.<timestamp>`
 
-The steps below use `stable`. To follow prereleases, replace `stable` with `canary` and `hermes-stable` with `hermes-canary` in steps 2 and 4. Both channels are signed with the same key.
+The steps below use `canary`. The `stable` channel (`hermes-stable` suite with tagged `vMAJOR.MINOR.PATCH` releases) is not published yet. Both channels are signed with the same key.
 
 The package includes Python, Node.js, npm, uv, ripgrep, ffmpeg, and their runtime libraries. The first `hermes dashboard` downloads pnpm and installs the web UI's JavaScript dependencies. CI builds the native Python wheels and the TUI before it creates the package. The device does not compile core dependencies or assemble its base Python environment during installation. The package uses Python 3.14 with the bionic interpreter pin; it does not require the same patch version as desktop CPython. The wheel closure is core plus `acp`, not all desktop extras.
 
@@ -45,7 +39,7 @@ Use the standard [Termux](https://termux.dev/) application. The package requires
     ```
     mkdir -p "$PREFIX/etc/apt/keyrings"
     curl -fsSL \
-      https://hermes-assets.nousresearch.com/releases/termux/stable/key.asc \
+      https://hermes-assets.nousresearch.com/releases/termux/canary/key.asc \
       -o "$PREFIX/etc/apt/keyrings/hermes-agent.asc"
     ```
     
@@ -67,7 +61,7 @@ Use the standard [Termux](https://termux.dev/) application. The package requires
     
     ```
     printf '%s\n' \
-      "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/stable hermes-stable main" \
+      "deb [signed-by=$PREFIX/etc/apt/keyrings/hermes-agent.asc] https://hermes-assets.nousresearch.com/releases/termux/canary hermes-canary main" \
       > "$PREFIX/etc/apt/sources.list.d/hermes-agent.list"
     ```
     
@@ -113,7 +107,7 @@ pkg update
 pkg upgrade hermes-agent
 ```
 
-`hermes update` refuses to modify an APT-owned installation. It prints the package-manager command instead. Canary versions contain `~canary.<timestamp>` and sort before the corresponding stable version. Each suite only lists its own channel's packages; to move between channels, edit the channel path and suite in `hermes-agent.list`, then `pkg update && pkg upgrade hermes-agent`.
+`hermes update` refuses to modify an APT-owned installation. It prints the package-manager command instead. Canary versions contain `~canary.<timestamp>` and sort before the corresponding stable version. Each suite only lists its own channel's packages; to move between channels (once stable is published), edit the channel path and suite in `hermes-agent.list`, then `pkg update && pkg upgrade hermes-agent`.
 
 ## Gateway
 

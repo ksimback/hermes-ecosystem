@@ -298,7 +298,7 @@ Uses `shlex.quote()` to prevent shell injection
 
 **Dangerous command detection**
 
-Regex patterns in `tools/approval.py` with user approval flow
+Regex patterns in `approval/gate.py` with user approval flow
 
 **Cron prompt injection**
 

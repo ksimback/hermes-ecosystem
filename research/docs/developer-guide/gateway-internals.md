@@ -686,7 +686,7 @@ Cron tick
 
 Child processes (`hermes -p X` workers, relay turns, browser drivers)
 
-`tools/environments/local.py::served_profile_child_env`
+`terminal_backends/local.py::served_profile_child_env`
 
 Background threads
 

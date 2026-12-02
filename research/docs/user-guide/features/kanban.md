@@ -929,7 +929,7 @@ To disable without removing: add `dashboard.plugins.kanban.enabled: false` to `c
 
 ### Scope boundary
 
-The GUI is deliberately thin. Everything the plugin does is reachable from the CLI; the plugin just makes it comfortable for humans. Auto-assignment, budgets, governance gates, and org-chart views remain user-space — a router profile, another plugin, or a reuse of `tools/approval.py` — exactly as listed in the out-of-scope section of the design spec.
+The GUI is deliberately thin. Everything the plugin does is reachable from the CLI; the plugin just makes it comfortable for humans. Auto-assignment, budgets, governance gates, and org-chart views remain user-space — a router profile, another plugin, or a reuse of `approval/gate.py` — exactly as listed in the out-of-scope section of the design spec.
 
 ## CLI command reference
 
@@ -1013,15 +1013,15 @@ What it does
 
 `kanban.max_in_progress`
 
-unset (unlimited)
+unset (memory-derived)
 
-Caps the number of simultaneously running tasks. When the board already has N running, the dispatcher skips spawning more — useful for slow workers (local LLMs, resource-constrained hosts) so they finish what they have before more pile up and time out. Invalid or below-1 values log a warning and behave as unlimited.
+Caps the number of simultaneously running tasks. When the board already has N running, the dispatcher skips spawning more — useful for slow workers (local LLMs, resource-constrained hosts) so they finish what they have before more pile up and time out. Unset derives a default from system memory (`MemTotal / 512 MiB`, clamped 2–8; no cap where memory is unreadable). Invalid or below-1 values log a warning and behave as unset. Live: an edit applies on the next dispatcher tick, no gateway restart.
 
 `kanban.max_in_progress_per_profile`
 
 unset (unlimited)
 
-Per-profile variant of `max_in_progress` — caps how many tasks any single assignee profile may run concurrently. Useful when one profile is slow or rate-limited but others should keep flowing. Applies alongside the board-wide `max_in_progress`; both must allow a spawn for it to proceed.
+Per-profile variant of `max_in_progress` — caps how many tasks any single assignee profile may run concurrently. Useful when one profile is slow or rate-limited but others should keep flowing. Applies alongside the board-wide `max_in_progress`; both must allow a spawn for it to proceed. Live like `max_in_progress`.
 
 `kanban.dispatch_profiles`
 
@@ -1047,6 +1047,8 @@ kanban:
   auto_promote_children: false
   default_workdir: ~/work/active-project
 ```
+
+The concurrency caps — `kanban.max_in_progress`, `kanban.max_in_progress_per_profile` and `kanban.max_spawn` — are re-read on every dispatcher tick, so an edit takes effect within one `kanban.dispatch_interval_seconds` **without restarting the gateway** (a restart interrupts every in-flight worker). A changed cap logs one line naming the old and new value. Lowering a cap never stops a running worker: the dispatcher stops spawning until the running count is back under it. A read the dispatcher cannot trust keeps the current caps and logs one warning: a `config.yaml` that is empty or unreadable (as when an editor is mid-save), a `kanban` section that is not a mapping, or a cap that is not a whole number. So a `max_spawn: 0` pause holds through a save. The interval, failure limit, stale timeout, orphan reconcile and default assignee settings are read once at gateway start.
 
 ### Scheduled task starts (`scheduled_at`)
 

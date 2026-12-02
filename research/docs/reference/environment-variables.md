@@ -2956,10 +2956,6 @@ Append additional guidance text to the system prompt for custom deployments.
 
 Override the ASCII banner logo at CLI startup.
 
-`DELEGATION_MAX_CONCURRENT_CHILDREN`
-
-Max parallel subagents per `delegate_task` batch (default: `10`, floor of 1, no ceiling). Read only when no `delegation.max_concurrent_children` value is loaded: under `--ignore-user-config` or `--safe-mode`, or with the key set to `null` in `config.yaml`. Any config value, including the shipped default, takes priority.
-
 ### HERMES\_WRITE\_SAFE\_ROOT
 
 When this variable is set, `write_file` and `patch` may only target paths inside the listed directory prefix(es). Any path outside those roots is **rejected immediately** — the write does not go through the dangerous-command approval system and there is no prompt to override it.

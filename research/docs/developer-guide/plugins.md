@@ -437,9 +437,37 @@ Old module
 
 Module now
 
+`tools.ansi_strip`
+
+`utils.text`
+
+`tools.approval_detection`
+
+`approval.detection.patterns`
+
+`tools.approval_floors`
+
+`approval.floors`
+
+`tools.approval_prompt`
+
+`approval.prompt`
+
+`tools.approval_smart`
+
+`approval.smart`
+
 `tools.async_delegation`
 
 `agent.subagents.background`
+
+`tools.bot_desktop` and its submodules
+
+`bots.desktop`
+
+`tools.bot_live_delivery`
+
+`bots.live_delivery`
 
 `tools.browser_session_cdp`
 
@@ -464,6 +492,46 @@ Module now
 `tools.delegation_live_log`
 
 `agent.subagents.live_log`
+
+`tools.credential_files`
+
+`terminal_backends.credential_files`
+
+`tools.env_passthrough`
+
+`terminal_backends.env_passthrough`
+
+`tools.environments.base_output`
+
+`terminal_backends.environment_output`
+
+`tools.environments.file_sync`
+
+`terminal_backends.file_sync`
+
+`tools.environments.local`
+
+`terminal_backends.local`
+
+`tools.environments.local_env_policy`
+
+`terminal_backends.local_env_policy`
+
+`tools.environments.path_utils`
+
+`terminal_backends.path_utils`
+
+`tools.environments.remote_common`
+
+`terminal_backends.remote_common`
+
+`tools.file_tools_paths`
+
+`terminal_backends.workspace_paths`
+
+`tools.hook_output_spill`
+
+`agent.hook_output_spill`
 
 `tools.interrupt`
 
@@ -497,6 +565,14 @@ Module now
 
 `tools.mcp.scope`
 
+`tools.path_security`
+
+`utils.path_safety`
+
+`tools.process_registry`
+
+`terminal_backends.process_registry`
+
 `tools.process_registry_awaiting`
 
 `agent.completion_notices.awaiting`
@@ -509,9 +585,21 @@ Module now
 
 `gateway.outbound.send`
 
+`tools.terminal_scope`
+
+`terminal_backends.terminal_scope`
+
+`tools.terminal_tool_lifecycle`
+
+`terminal_backends.lifecycle`
+
 `tools.thread_context`
 
 `tools.context`
+
+`tools.threat_patterns`
+
+`approval.threat_patterns`
 
 `tools.transcription_cloud`
 
@@ -541,7 +629,25 @@ Module now
 
 `speech.voice_mode_transcript`
 
-These modules are internal under both names: neither is on the published plugin API, and a name inside one can change in any release. The old module names follow the same window: supported through v0.26 and removed no earlier than v0.27.0. No other moved name is carried.
+`toolsets`
+
+`tools.toolsets`
+
+Some names moved out of a module that stays. Pinned catalog plugins import them from the old module, so it still gives them:
+
+Name
+
+Old module
+
+Module now
+
+`_platform_default_toolset`
+
+`hermes_cli.tools_config`
+
+`tools.toolsets`
+
+These modules are internal under both names: neither is on the published plugin API, and a name inside one can change in any release. The old module and name spellings follow the same window: supported through v0.26 and removed no earlier than v0.27.0. No other moved name is carried.
 
 #### Core PRs that break a pinned catalog plugin
 
@@ -2102,11 +2208,11 @@ Fired by
 
 `pre_approval_request` / `post_approval_response`
 
-`tools/approval_context.py` `_fire_approval_hook`, called from `tools/approval.py`, `tools/approval_prompt.py`, `tools/approval_gateway_wait.py`, `tools/approval_smart.py` and `tools/file_tools_write_guards.py`
+`approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/file_tools_write_guards.py`
 
 `on_human_input_request` / `on_human_input_resolved`
 
-`tools/human_input_hooks.py` `human_input_request`
+`approval/human_input_hooks.py` `human_input_request`
 
 `on_session_prompt` / `on_session_prompt_settled`
 
