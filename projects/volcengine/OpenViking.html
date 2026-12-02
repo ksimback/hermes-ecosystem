@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a browsable virtual filesystem using viking://…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a browsable virtual filesystem using viking://…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a browsable virtual filesystem using viking://…">
+<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=OpenViking&amp;subtitle=Self-evolving+Context+Database+for+AI+Agents.+Unify+Agent+Memory%2C+Knowledge+RAG+and+Skills.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a browsable virtual filesystem using viking:// URIs. Agents can search within directories and use generated L0 summaries, L1 overviews, and L2 full content to guide what they read.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-02T03:01:38.000Z",
+  "dateModified": "2026-12-02T14:26:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43109
+    "userInteractionCount": 43141
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">322·repos</span>
+    <span id="meta-count">321·repos</span>
     <span id="meta-version">hermes·v0.23.5</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a browsable virtual filesystem using viking:// URIs. Agents can search within directories and use generated L0 summaries, L1 overviews, and L2 full content to guide what they read.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.</p>
     <ul class="summary-highlights">
-      <li>Browse and edit context with filesystem-style operations.</li>
-      <li>Search within a project or memory directory.</li>
-      <li>Commit sessions as inspectable Markdown memories.</li>
+      <li>Organizes context into resources, memories, and skills.</li>
+      <li>Uses L0 summaries, L1 overviews, and L2 full content.</li>
+      <li>Supports directory-scoped search and file-like operations.</li>
     </ul>
   </div>
 </section>
@@ -315,11 +315,11 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 <p><code>ov find</code> returns matching context with URIs you can inspect. For client configuration (<code>ov config</code>), standalone CLI installs, and index maintenance, see <a href="https://docs.openviking.ai/en/getting-started/05-cli-setup">CLI setup</a>.</p>
 <p>Build your own integration with the <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/python/README.md">Python</a>, <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/go/README.md">Go</a>, or <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/typescript/README.md">TypeScript</a> SDK, or the <a href="https://docs.openviking.ai/en/api/01-overview">HTTP API</a>.</p>
 <h3>Use it with your agent</h3>
-<p>Connect your coding agent to OpenViking for cross-session memory. The memory plugin installer covers Claude Code, Codex, Cursor, TRAE, OpenCode and more, and detects which ones you have.</p>
+<p>Connect your coding agent to OpenViking for cross-session context. The OpenViking plugin installer covers Claude Code, Codex, Cursor, TRAE, OpenCode and more, and detects which ones you have.</p>
 <details open="">
 <summary><strong>Let your agent install it</strong></summary>
 
-<pre><code class="language-text">Install the OpenViking memory plugin and help me start using it. OpenViking is a context database for AI agents (https://github.com/volcengine/OpenViking); the command and link below are from its official docs.
+<pre><code class="language-text">Install the OpenViking context plugin and help me start using it. OpenViking is a context database for AI agents (https://github.com/volcengine/OpenViking); the command and link below are from its official docs.
 
 1. Run the official installer. It needs network access and writes to my home directory; if your sandbox blocks that, ask me for approval:
    curl -fsSL https://openviking.ai/install | bash -s -- --yes --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
@@ -510,12 +510,13 @@ arXiv:2609.11390, 2026. Submitted.<br>
 <p>For vulnerability reporting and supported versions, see <a href="https://github.com/volcengine/OpenViking/blob/main/SECURITY.md">SECURITY.md</a></p>
 <h3>License</h3>
 <p>Copyright © 2026 Volcano Engine (火山引擎) and the OpenViking contributors.</p>
-<p>The OpenViking project uses different licenses for different components:</p>
+<p>The OpenViking project uses different licenses for different components (see <a href="https://github.com/volcengine/OpenViking/blob/main/LICENSING.md">LICENSING.md</a> for the full directory breakdown):</p>
 <ul>
-<li><strong>Main Project</strong>: AGPLv3 - see the <a href="./LICENSE">LICENSE</a> file for details</li>
-<li><strong>crates/ov_cli</strong>: Apache 2.0 - see the <a href="./crates/LICENSE">LICENSE</a> for details</li>
-<li><strong>examples</strong>: Apache 2.0 - see the <a href="./examples/LICENSE">LICENSE</a> for details. The Hermes plugin in <code>examples/hermes-plugin</code> retains its <a href="./examples/hermes-plugin/LICENSE">MIT license</a>.</li>
-<li><strong>integrations/frameworks</strong>: the LangChain/LangGraph adapter uses AGPLv3 and the Microsoft Agent Framework adapter uses MIT; see each package's <code>LICENSE</code>. Their runnable examples retain Apache 2.0; see each package's <code>examples/LICENSE</code>.</li>
+<li><strong>Main Project (Server, Frontend, VikingBot)</strong>: AGPLv3 - see <a href="./LICENSE">LICENSE</a> for details</li>
+<li><strong>SDKs (<code>sdk/python</code>, <code>sdk/typescript</code>, <code>sdk/go</code>)</strong>: Apache 2.0 - see <a href="./sdk/python/LICENSE">sdk/python/LICENSE</a>, <a href="./sdk/typescript/LICENSE">sdk/typescript/LICENSE</a>, and <a href="./sdk/go/LICENSE">sdk/go/LICENSE</a></li>
+<li><strong>CLI (<code>crates/ov\_cli</code>, <code>npm/cli</code>)</strong>: Apache 2.0 - see <a href="./crates/LICENSE">crates/LICENSE</a> and <a href="./npm/cli/LICENSE">npm/cli/LICENSE</a></li>
+<li><strong>Plugins &amp; Examples (<code>agent-plugins</code>, <code>examples</code>)</strong>: Apache 2.0 - see <a href="./agent-plugins/LICENSE">agent-plugins/LICENSE</a> and <a href="./examples/LICENSE">examples/LICENSE</a>. The Hermes plugin in <code>examples/hermes-plugin</code> retains its <a href="./examples/hermes-plugin/LICENSE">MIT license</a>.</li>
+<li><strong>Framework Integrations (<code>integrations/frameworks</code>)</strong>: the LangChain/LangGraph adapter uses Apache 2.0 and the Microsoft Agent Framework adapter uses MIT; see each package's <code>LICENSE</code>. Their runnable examples use Apache 2.0.</li>
 <li><strong>third_party</strong>: Respective original licenses of third-party projects</li>
 </ul>
 <p>Please also note: any wholesale rewriting and subsequent re-open-sourcing of this project is prohibited; any request to translate all or a substantial portion of the project code into another coding language requires prior written authorization from Volcano Engine. For permission requests, please contact the Volcano Engine team — see <a href="#community--contributing">Community &amp; Contributing</a> for contact channels.</p>
@@ -551,11 +552,11 @@ arXiv:2609.11390, 2026. Submitted.<br>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 320</div>
+        <div class="stars">★ 321</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 324</div>
+        <div class="stars">★ 325</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-plugin-holographic — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic…">
+<meta name="description" content="A local memory provider for Hermes Agent that stores facts in SQLite and searches them with FTS5, trust scoring, entity resolution, and holographic retrieval.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta property="og:description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic…">
+<meta property="og:description" content="A local memory provider for Hermes Agent that stores facts in SQLite and searches them with FTS5, trust scoring, entity resolution, and holographic retrieval.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta name="twitter:description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic…">
+<meta name="twitter:description" content="A local memory provider for Hermes Agent that stores facts in SQLite and searches them with FTS5, trust scoring, entity resolution, and holographic retrieval.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-holographic&amp;subtitle=Holographic+memory+provider+for+Hermes+Agent%3A+local+SQLite+fact+store%2C+HRR+retrieval%2C+28+languages.+Maintained+by+itpartypattaya.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it requires no API key, network access, or model calls; searching by meaning is an optional online feature.",
+  "description": "A local memory provider for Hermes Agent that stores facts in SQLite and searches them with FTS5, trust scoring, entity resolution, and holographic retrieval. By default, it works without network access, API keys, or model calls; meaning-based search is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-01T21:13:53.000Z",
+  "dateModified": "2026-12-02T15:05:20.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">322·repos</span>
+    <span id="meta-count">321·repos</span>
     <span id="meta-version">hermes·v0.23.5</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it requires no API key, network access, or model calls; searching by meaning is an optional online feature.</p>
+    <p class="summary-text">A local memory provider for Hermes Agent that stores facts in SQLite and searches them with FTS5, trust scoring, entity resolution, and holographic retrieval. By default, it works without network access, API keys, or model calls; meaning-based search is an optional online add-on.</p>
     <ul class="summary-highlights">
       <li>Stores facts in a SQLite database</li>
-      <li>Optional experience journal records task outcomes</li>
-      <li>Graph expansion is off by default</li>
+      <li>Includes FTS5 search and trust scoring</li>
+      <li>Meaning-based search is optional</li>
     </ul>
   </div>
 </section>
@@ -537,9 +537,9 @@ claim ("lives in Paris" / "lives in London"). It suggests; it never edits.</li>
 <td>the previous version is current again</td>
 </tr>
 <tr>
-<td><code>merge {fact_id, from, keywords?, expect?}</code></td>
+<td><code>merge {fact_id, from, keywords?, expect?, accept_loss?}</code></td>
 <td>two or more facts say the same thing (0.19.0)</td>
-<td>the copies leave the present into the keep; each keeps its history under its own id</td>
+<td>the copies leave the present into the keep; each keeps its history under its own id; refused when a copy says a number, version, host, path or address the keep does not, or only one side says "not" (0.34.0)</td>
 </tr>
 <tr>
 <td><code>forget {fact_id}</code></td>
@@ -569,7 +569,28 @@ claim (<code>past_version</code>); after a change, end or correction of the keep
 keeps its own text, trust and origin; keywords are joined (or given), the counts added once.
 <code>expect: {"&lt;id&gt;": &lt;version_id&gt;}</code> merges only if every named fact is still at that version (<code>version_id</code> is in
 <code>history</code>), otherwise <code>changed_since</code> and nothing is written, so a merge a person approved merges exactly the
-texts they saw. A scheduled job merges only facts it stored in the same session. There is no unmerge; <code>forget</code> of
+texts they saw. A scheduled job merges only facts it stored in the same session.
+<strong>A merge does not drop a detail (0.34.0).</strong> Since only the keep's text stays, a merge is refused whole when a copy
+says a number, a date or time in digits, a version, a host, a path, a URL or an address the keep does not say
+("born on 9 May" into "birthday in May"), or when one of the two says "not" / "without" and the other does not
+(also after "but": "draws with markers, but not pencils"). The answer names each copy and what it would lose. If
+the keep already says it in other words, or the person said to merge anyway ("merge, I know"), the same call with
+<code>accept_loss: true</code> merges and its answer lists under <code>dropped</code> what left the present (it stays in history) — to
+be told to the person. If the detail should stay, <code>correct</code> the keep so it says it too and merge then; if a copy
+is an older state or another claim, <code>change</code> or <code>end</code> the one that no longer holds. Numbers are compared after
+folding: "9:00" = "09:00" = "9", "1.5" = "1,5", "25 000" = "25000", "02.12.2026" = "2026-12-02", "v0.33.4" =
+"0.33.4"; the order of the digits and a zero inside a number count ("1.5" ≠ "5.1" ≠ "1.05", "0.33.0" ≠ "0.33.4"),
+and a date with the year last is read day.month.year ("03.04.2026" ≠ "04.03.2026"). Full-width, Thai and other
+digits count as digits ("４" = "4"), a sign counts ("-5" ≠ "5"), "21–23" = "21-23" (0.34.1). A bare number of a
+copy is carried only by the first number of a longer one in the keep ("10" by "10:30", "9" by "09.05.1990"), not
+by its other parts: "10:00" is not in "10:30", "12" not in "02.12.2026", "5" not in "10.0.0.5" (0.34.1). Paths
+and hosts count without digits too: "/var/log", "data/train", "C:\Users\…", "build.example.org" (0.34.1). Not
+refused: a retelling, a keep that says more, the same digit in another script, words without digits ("wi-fi"), a
+number only in a copy's keywords. Not seen: numbers written as words or Han numerals (三点; "seven" against "7" is a
+refusal), "5pm" against "17:00", "25,000" against "25000" (a refusal), hosts without a dot or a digit ("hr-ovh"); a
+unit with a slash ("km/h") reads as a path and a negation said by a word of another meaning ("vegetarian" / "does
+not eat meat") counts as a difference — both refusals, <code>accept_loss</code> is the way through.
+There is no unmerge; <code>forget</code> of
 the keep forgets its copies too. The first merge raises the history schema (see
 <a href="#database-and-downgrades">Database and downgrades</a>).</li>
 <li>Older prompts keep working: <code>add supersedes=X</code> is <code>change X</code> (the id now stays <code>X</code>), <code>update content=</code> is <code>correct</code>,
@@ -718,29 +739,7 @@ from Wikidata (CC0): parts of three letters or more joined by German linking ele
 differently leave the word whole unless one is clearly likelier (<code>Staubecken</code>, <code>Wachstube</code> stay whole). Both
 directions: the last part of a compound in a fact matches like the word itself (<code>Katze</code> finds <code>Familienkatze</code>), and
 a compound in a question finds a fact that writes its parts apart (<code>Zahnarzttermin</code> finds <code>Termin beim Zahnarzt</code>).
-The parts before the last count 0.6 and never recall a fact alone, and so does a last part of three letters
-(<code>Tag</code> in <code>Alltag</code>); a question compound whose last part alone is in a fact counts 0.6 too. Words the dictionary knows as one word stay whole (<code>Matrose</code> is no <code>Rose</code>, <code>Mitglied</code> no
-<code>Lied</code>, <code>Ausland</code> no <code>Land</code>); 0.6.0's suffix test stays for words it does not know (<code>Arbeitslaptop</code>). On Wikidata's
-own compounds held out of the build, 94.9 % are split, 99.9 % of the splits as Wikidata cuts them; of 204 simple
-words that look splittable, 4 are still split (<code>Plattform</code>, <code>Tablette</code>, <code>Kommode</code>, <code>Zoophobie</code>). Compounds whose
-meaning is not their parts' are never split (0.12.0: <code>Hochzeit</code> is no <code>Zeit</code>, <code>Frühstück</code> no <code>Stück</code>,
-<code>Weihnachten</code> no <code>Nacht</code>, <code>Augenblick</code>, <code>Verstand</code>, <code>Reisende</code>, <code>Wochenende</code>, <code>Flugzeug</code> …, nor their forms;
-<code>Tablette</code> is in that list too), in the table as well since its rebuild (0.17.0): the build keeps those words
-whole and cuts the other nouns as before, by Wikidata's analysis where it has one and else by the splitter's own
-judgement with stricter limits (0.12.0 had made every noun without an analysis one word; the table it would have
-built no longer split 15 of 33 everyday compounds, and was never shipped). The table of 0.17.0 was built without
-the verb forms and lacked 1,530 verbs that keep their forms whole: it cut 1,515 forms (<code>gehörte</code> as <code>geh|orte</code>,
-<code>stelltest</code> as <code>stell|test</code>); 0.17.1 is built with them, and verbs, adjectives and verb forms are read as in 0.16.3
-again. A real ambiguity
-stays: <code>Kopfschuppen</code> (dandruff) is <code>Kopf</code> + <code>Schuppen</code>, and <code>Schuppen</code> is also a shed. <code>de_compounds.tsv.gz</code>
-(212 KB, rebuilt 2026-10-17), loaded on the first German word (0.15 s, 7 MB); <code>_DE_COMPOUNDS = False</code> turns it off.</li>
-<li><strong>German and Spanish verb forms</strong> (0.11.0): Snowball keeps <code>ging</code> apart from <code>gehen</code>, <code>fue</code> from <code>ir</code> and <code>ser</code>,
-<code>hizo</code> from <code>hacer</code>. A table of such forms from Wikidata's lexemes (the 2,000 German and 4,000 Spanish verbs a
-stand-in for frequency ranks first) gives a form its lemmas' stems, in text of that language only (not in a tie
-with English: "he went"). Such a match counts 0.6, like a root, and never recalls a fact alone: a form can belong to
-two verbs (<code>fue</code> is <code>ir</code> and <code>ser</code>), the source has errors (<code>tuviese</code> under twelve verbs, dropped: a form under
-more than three is left out; <code>gelegt</code> under <code>liegen</code>), and a name can be spelled like a form (<code>Lucía</code> / <code>lucir</code>).
-Forms spelled like ano</li>
+The parts before the last count 0.6 and never recall a fact alone, and so does a last part of three letters</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -776,11 +775,11 @@ Forms spelled like ano</li>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 320</div>
+        <div class="stars">★ 321</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 324</div>
+        <div class="stars">★ 325</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

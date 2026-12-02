@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Kindly Web Search is an MCP server designed to provide AI coding agents with structured content and documentation from the web. It retrieves full…">
+<meta name="description" content="Kindly Web Search is an MCP server for AI coding tools that searches the web and retrieves page content as Markdown. It uses specialized handlers for sources…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
 <meta property="og:title" content="Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server — Hermes Atlas">
-<meta property="og:description" content="Kindly Web Search is an MCP server designed to provide AI coding agents with structured content and documentation from the web. It retrieves full…">
+<meta property="og:description" content="Kindly Web Search is an MCP server for AI coding tools that searches the web and retrieves page content as Markdown. It uses specialized handlers for sources…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server — Hermes Atlas">
-<meta name="twitter:description" content="Kindly Web Search is an MCP server designed to provide AI coding agents with structured content and documentation from the web. It retrieves full…">
+<meta name="twitter:description" content="Kindly Web Search is an MCP server for AI coding tools that searches the web and retrieves page content as Markdown. It uses specialized handlers for sources…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=kindly-web-search-mcp-server&amp;subtitle=Kindly+Web+Search+MCP+Server%3A+Web+search+%2B+robust+content+retrieval+for+AI+coding+tools+%28Claude+Code%2C+Codex%2C+Cursor%2C+GitHub+Copilot%2C+Gemini%2C+etc.%29+and+AI+agents+%28Claude+Desktop%2C+Op&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server#software",
   "name": "kindly-web-search-mcp-server",
-  "description": "Kindly Web Search is an MCP server designed to provide AI coding agents with structured content and documentation from the web. It retrieves full conversations, code snippets, and metadata from sources like StackExchange and GitHub Issues in a single call, rather than returning only search snippets.",
+  "description": "Kindly Web Search is an MCP server for AI coding tools that searches the web and retrieves page content as Markdown. It uses specialized handlers for sources including StackExchange, GitHub Issues and Discussions, Wikipedia, and arXiv, with a headless Chromium-based loader for other URLs.",
   "url": "https://hermesatlas.com/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
   "codeRepository": "https://github.com/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "Shelpuk-AI-Technology-Consulting",
     "url": "https://github.com/Shelpuk-AI-Technology-Consulting"
   },
-  "dateModified": "2026-10-19T19:18:01.000Z",
+  "dateModified": "2026-12-02T10:47:36.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">322·repos</span>
+    <span id="meta-count">321·repos</span>
     <span id="meta-version">hermes·v0.23.5</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-10-19</span>
+    <span><span class="meta-label">updated</span>2026-12-02</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Kindly Web Search is an MCP server designed to provide AI coding agents with structured content and documentation from the web. It retrieves full conversations, code snippets, and metadata from sources like StackExchange and GitHub Issues in a single call, rather than returning only search snippets.</p>
+    <p class="summary-text">Kindly Web Search is an MCP server for AI coding tools that searches the web and retrieves page content as Markdown. It uses specialized handlers for sources including StackExchange, GitHub Issues and Discussions, Wikipedia, and arXiv, with a headless Chromium-based loader for other URLs.</p>
     <ul class="summary-highlights">
-      <li>Integrates with StackExchange, GitHub, arXiv, and Wikipedia APIs.</li>
-      <li>Uses a headless browser for real-time webpage parsing and extraction.</li>
-      <li>Supports multiple search providers including Serper, Tavily, and SearXNG.</li>
+      <li>Provides web_search and get_content tools.</li>
+      <li>Supports multiple search providers with fallback.</li>
+      <li>Retrieves structured content from supported sources.</li>
     </ul>
   </div>
 </section>
@@ -941,6 +941,7 @@ Compose network, or put a reverse proxy with TLS + auth in front.</p>
 <li>Pooled slots are health-checked before use and auto-restarted if the DevTools endpoint is stale (diagnostics emit <code>pool.slot_probe</code> and <code>pool.slot_restart</code>).</li>
 <li>If pool acquisition times out or fails, the server falls back to per-request Chromium and emits a <code>pool.acquire_timeout</code>/<code>pool.slot_error</code> diagnostic when diagnostics are enabled.</li>
 <li>A request that times out or is cancelled has its browser killed mid-page, so that slot is recycled rather than reused: the request still fails with its own timeout, and the <em>next</em> request gets a freshly launched Chromium (diagnostics emit <code>pool.slot_recycled</code>). Repeated <code>pool.slot_recycled</code> records mean reuse is paying a cold start per request — raise <code>KINDLY_TOOL_TOTAL_TIMEOUT_SECONDS</code> or <code>KINDLY_HTML_TOTAL_TIMEOUT_SECONDS</code> rather than the pool settings.</li>
+<li>A server that is stopped does not leave its browsers behind. On Linux and macOS, <code>SIGTERM</code>, <code>SIGHUP</code> and <code>SIGINT</code> (<code>kill</code>, a closed terminal, Ctrl-C, <code>docker stop</code>) make it close its pooled Chromium and remove the profile directory first; it then ends by that signal (exit status <code>128 + signal</code> when it is PID 1 of a container). On Linux the kernel also kills a browser whose server, or worker, died without the chance to close it (<code>kill -9</code>, the out-of-memory killer). Known limits: on macOS and Windows a hard kill still leaves the browser running, and so does one of a snap-packaged Chromium on Linux. A leftover browser has <code>--user-data-dir=…/kindly-nodriver-…</code> on its command line.</li>
 </ul>
 </li>
 <li>Need deeper debugging? Enable diagnostics:<ul>
@@ -984,7 +985,7 @@ Compose network, or put a reverse proxy with TLS + auth in front.</p>
         <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
       </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
-        <div class="stars">★ 766</div>
+        <div class="stars">★ 767</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
