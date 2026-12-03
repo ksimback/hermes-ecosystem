@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-plan-follow — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic…">
+<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic…">
+<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic…">
+<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-plan-follow&amp;subtitle=Structured+plan+creation+%26+task+enforcement+for+Hermes+Agent+%E2%80%94+review+gates%2C+parallel+groups%2C+auto-verify%2C+git+integration%2C+12+templates&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow#software",
   "name": "agentiker-plan-follow",
-  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic verification when completing a plan, auto-commit on task completion, plan validation, archiving and restoration, due dates, and Git-related tools.",
+  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for archiving and restoring plans, coordinating sessions, and Git operations such as branch management and pull-request creation.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-plan-follow",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-11-30T17:25:46.000Z",
+  "dateModified": "2026-12-03T07:42:04.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports automatic verification when completing a plan, auto-commit on task completion, plan validation, archiving and restoration, due dates, and Git-related tools.</p>
+    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for archiving and restoring plans, coordinating sessions, and Git operations such as branch management and pull-request creation.</p>
     <ul class="summary-highlights">
-      <li>Plans can use templates and task dependencies.</li>
-      <li>Review uses an independent reviewer subagent pattern.</li>
-      <li>Git tools cover branches, stashing, status, and pull requests.</li>
+      <li>Includes review profiles and task-scope drift checks.</li>
+      <li>Supports plan templates, due dates, and task status tracking.</li>
+      <li>Provides cross-session locks and notifications.</li>
     </ul>
   </div>
 </section>
@@ -266,9 +266,9 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 <hr>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.5.46-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1755%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.5.46</p>
-<p><strong>Tests:</strong> 1755 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.5.50-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1895%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.5.50</p>
+<p><strong>Tests:</strong> 1895 tests</p>
 <p><strong>Tools (39):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -543,85 +543,64 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.5.46] — 2026-11-25</h3>
-<h4>Nudge nennt den Aufruf, der wirklich funktioniert</h4>
-<p>Der <code>pre_llm_call</code>-Hinweis bei fehlendem Plan war unter Tool Search unbrauchbar: er
-nannte <code>tool_call(name='plan_create', arguments={...})</code>, was kein gültiger Aufruf ist
-(der Sanitizer repariert das nur manchmal), und behauptete zugleich, <code>plan_create</code>
-liege eager im Set — stimmt nur ohne Bridge.</p>
-<p>Jetzt zustandsabhängig: ohne Bridge der direkte Tool-Name, mit Bridge der kopierbare
-Block <code>tool_call({"calls":[{"name":"plan_create","arguments":{...}}]})</code>, auf zwei
-Zeilen unter der 96-Zeichen-Kappung von <code>_build_banner</code>. Neu:
-<code>tests/test_nudge_lines.py</code> (12 Tests, davon einer rot ohne den Fix) — einmal pro
-Session, Plattform-Skip (cron/webhook/headless/kanban/api), Zeilenlänge in beiden
-Zweigen.</p>
-<p>README: Abschnitt „Tools under <code>tool_search</code> (deferral)" mit dem <code>calls</code>-Format,
-Batching mehrerer Kontroll-Tools in einem Aufruf, und was <code>enabled: off</code> kostet.</p>
-<h3>[0.5.45] — 2026-11-23</h3>
-<h4>Review-Profil <code>code-intel</code></h4>
-<p>Neues Profil für Umbauten an bestehendem Code. Es prüft, was ein Kompilierlauf
-nicht sieht:</p>
+<h3>[0.5.50] — 2026-12-03</h3>
+<h4>Nacharbeiten zu Runde 13: R13-33 und Per-Modul-Coverage</h4>
+<p><strong>R13-33 — <code>dry_run</code> und <code>cleanup</code> widersprachen sich.</strong> Beim Aufräumen des
+Coord-State meldete <code>plan_coord_cleanup(dry_run=true)</code> <strong>32 freigebbare Locks</strong>,
+der echte Lauf entfernte <strong>0</strong>. Ursache: der dry_run zählte nur nach Alter, während
+<code>cleanup_stale_locks</code> seit 0.5.33 zusätzlich verlangt, dass die Besitzer-Session fehlt
+oder selbst stale ist — und der echte Lauf zuerst die stale Sessions löscht, wodurch
+deren Locks besitzerlos werden. Jetzt berechnen beide Seiten dieselbe Menge:
+<code>_stale_session_ids()</code> und <code>_stale_lock_paths()</code> werden von Cleanup und dry_run
+gemeinsam genutzt, der dry_run simuliert die Reihenfolge (Sessions prunen, dann Locks).
+Damit stimmt die Vorschau wieder mit dem Ergebnis überein — auch im Grenzfall
+<code>session_max_age=0</code>, wo der Cleanup Lock und Session gemeinsam entfernt.</p>
+<p><strong>Per-Modul-Coverage ≥90 %.</strong> Die Gesamtdeckung lag bei 95,98 %, sechs Module aber
+darunter (Fehler- und Randpfade, die kein Fix berührt hatte). Neu abgedeckt:</p>
+<table>
+<thead>
+<tr>
+<th>Modul</th>
+<th>vorher</th>
+<th>jetzt</th>
+</tr>
+</thead>
+</table>
+<h3>[0.5.49] — 2026-12-02</h3>
+<h4>Bug-Hunt Runde 13: 30 Befunde, alle im Frischprozess reproduziert</h4>
+<p>Vollständiger Hunt über alle 14 k LOC (Baseline 1805 Tests grün, 96 % Coverage).
+Referenz mit Repro-Pfaden: <code>references/bughunt-2026-12-02.md</code>. Ein Subagenten-Befund
+wurde widerlegt (<code>STATE.active_plan_sig</code> ist session-scoped) und als False Positive
+geführt.</p>
+<p><strong>P1 — Daten und Pfade</strong></p>
 <ul>
-<li><code>code_intel_diagnostics</code> — <code>code_lsp op=diagnostics</code> auf den geänderten
-Dateien ist leer (statt auf den Build zu warten)</li>
-<li><code>code_intel_impact_checked</code> — <code>code_graph op=impact</code> wurde vor Symbol-
-Änderungen bemüht (Blast-Radius bekannt)</li>
-<li><code>no_unused_symbols</code> — <code>code_review op=unused_finder</code> meldet keine neuen
-verwaisten Symbole</li>
-<li><code>no_structural_drift</code> — Umbenennungen liefen über <code>code_edit op=rename</code></li>
+<li><strong>Template-Name war ungeprüft</strong> (<code>plan_templates.py</code>): <code>save_user_template("../../x")</code>
+schrieb <code>*.yaml</code> außerhalb <code>TEMPLATES_DIR</code>, <code>delete_user_template</code> löschte dort. Jetzt
+Whitelist (<code>A-Z a-z 0-9 . _ -</code>, kein <code>..</code>) plus <code>resolve()</code>-Prüfung, Fehler als
+<code>status=error</code>.</li>
+<li><strong><code>coord_state</code> ohne <code>_state_lock</code></strong>: <code>register_session</code>, <code>update_session</code>,
+<code>unregister_session</code>, <code>send_notification</code>, <code>get_notifications</code>, <code>clear_notifications</code>
+machten read-modify-write ohne die Lock, die der eigene Kommentar ab Z. 126 für alle
+mutierenden Funktionen verlangt. Messung mit 24 Prozessen: 22/24 Sessions und 22/24
+Notifications verloren — und <code>index_owner()</code> verliert damit den Besitzer, was den</li>
 </ul>
-<p>Registriert in <code>VALID_REVIEW_PROFILES</code> und <code>VALID_PROFILES</code> (Peer-Review),
-Beschreibungen in <code>get_check_description</code>. Aufruf:
-<code>review_profile: "code-intel"</code> im Task.</p>
-<h3>[0.5.44] — 2026-11-23</h3>
-<h4>🔇 Welle 4: Peer-Review-Rauschen entfernen</h4>
-<p>Beim Anlegen des Welle-3-Plans meldete der Peer Review zwei „important"-Befunde
-für Tasks, die nichts falsch gemacht hatten. Beide Meldungen stammten aus
-Namensheuristiken mit Substring-Matching — und beide brachten einen
-Auto-Fix mit, der nichts veränderte. Genau dieses Rauschen lässt echte Befunde
-untergehen.</p>
-<p><strong>P3-19 — <code>depends_on</code>-Heuristik</strong></p>
+<h3>[0.5.48] — 2026-12-02</h3>
+<h4>Auto-Verify nennt die Umgebung als Ursache</h4>
+<p>Scheitert ein verify-Befehl, weil der Interpreter kein pytest hat oder der Befehl
+im PATH des Gateway-Prozesses fehlt, trug das Ergebnis bisher nur <code>exit_code</code> und
+<code>stderr</code> — gesucht wurde der Fehler dann im Code, obwohl die Umgebung schuld war.
+<code>auto_verify_task</code> liefert jetzt ein <code>hint</code>-Feld:</p>
 <ul>
-<li>Die Prüfung war <code>word in task_name</code> gegen
-<code>{use, run, test, deploy, migrate, update, build}</code>. „Ände<strong>run</strong>gen" traf
-<code>run</code>, „because" traf <code>use</code>, „Runner" traf <code>run</code>. Ergebnis: fast jeder
-Code-Task bekam einen Befund.</li>
-<li>Jetzt <code>\b</code>-Wortgrenzen, und gemeldet wird nur, wenn es tatsächlich einen
-<strong>früheren</strong> Task gibt, dessen Name nach Vorarbeit klingt
-(setup/init/migrate/install/bootstrap/seed) <strong>und</strong> der dieselben Dateien
-anfasst. Ohne Kandidat gibt es keine Aussage — also keine Meldung.</li>
+<li><code>No module named pytest</code> → Interpreter absolut setzen
+(<code>/usr/bin/python3 -m pytest …</code>), nicht bloss <code>python3</code>.</li>
+<li>Shell-eigenes „Kommando nicht gefunden" → absoluter Pfad oder ein Script unter
+<code>~/.hermes/scripts/</code>.</li>
 </ul>
-
-
-<hr>
-<h3>📦 Installation</h3>
-<h4>1. Plugin aktivieren</h4>
-<p>Enable in <code>~/.hermes/config.yaml</code>:</p>
-<pre><code class="language-yaml">plugins:
-  enabled:
-    - plan_follow
-</code></pre>
-<p>Requires Hermes restart (<code>/new</code> or daemon restart).</p>
-<h4>2. Dependencies installieren</h4>
-<pre><code class="language-bash"># Ins Hermes-Venv installieren
-cd ~/.hermes/plugins/plan_follow
-~/.hermes/hermes-agent/venv/bin/pip install -e .
-</code></pre>
-<p><strong>Dependencies:</strong> <code>rich&gt;=13.0</code>, <code>PyYAML&gt;=6.0</code>, <code>packaging&gt;=24.0</code></p>
-<hr>
-<h3>🏗 Architecture</h3>
-<pre><code>plugin.yaml          — v0.5.17 manifest
-__init__.py          — register() entry point, tool registration, schemas
-plan_core.py         — Data model, JSON persistence, plan CRUD, validation
-plan_tools.py        — Tool handler implementations (17 tools)
-plan_hooks.py        — pre_llm_call + post_tool_call hooks
-plan_templates.py    — 6 built-in templates + YAML user template support
-plan_review.py       — Review dispatch, prompt building, result validation
-review_profiles.py   — 6 review profile definitions
-skills/              — Companion skill for LLM awareness
-tests/               — 217 tests
-CHANGELOG.md         — Release history
-</code></pre>
+<p>Ein fehlendes Eingabefile (<code>cat: daten.csv: No such file or directory</code>) erzeugt
+bewusst <strong>keinen</strong> PATH-Hinweis. Die erste Fassung prüfte auf <code>No such file</code> und
+meldete damit bei jedem fehlenden File einen falschen PATH-Fehler; der Hinweis
+greift jetzt nur bei einer Shell-Meldung in der ersten Zeile (deutsch und
+englisch).</p>
 
 
 <hr>

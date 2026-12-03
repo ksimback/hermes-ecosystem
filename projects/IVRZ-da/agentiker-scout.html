@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-scout — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its README describes a…">
+<meta name="description" content="agentiker-scout is a Hermes plugin for code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools to scan…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta property="og:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its README describes a…">
+<meta property="og:description" content="agentiker-scout is a Hermes plugin for code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools to scan…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its README describes a…">
+<meta name="twitter:description" content="agentiker-scout is a Hermes plugin for code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools to scan…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-scout&amp;subtitle=Unified+analysis%2C+bug-hunt+%26+web-research+plugin+for+Hermes+Agent+%E2%80%94+43+tools+across+code+analysis%2C+vulnerability+scanning%2C+and+autonomous+research&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its README describes a shared pattern pipeline through which patterns discovered during analysis can be used in bug-hunt scans.",
+  "description": "agentiker-scout is a Hermes plugin for code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools to scan projects, manage findings and patterns, and save, search, compare, and export research results.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-01T18:08:08.000Z",
+  "dateModified": "2026-12-03T07:21:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its README describes a shared pattern pipeline through which patterns discovered during analysis can be used in bug-hunt scans.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin for code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools to scan projects, manage findings and patterns, and save, search, compare, and export research results.</p>
     <ul class="summary-highlights">
-      <li>Provides tools for code and architecture analysis.</li>
-      <li>Supports pattern-based vulnerability scanning and finding management.</li>
-      <li>Includes tools for web research and synthesis.</li>
+      <li>Provides tools across analysis, bug-hunt, and research.</li>
+      <li>Shares patterns between analysis and bug-hunt scans.</li>
+      <li>Supports recurring analysis and research runs.</li>
     </ul>
   </div>
 </section>
@@ -227,11 +227,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.10-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-2834%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.21-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-2982%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.10
+**Version:** 0.6.21
 
-**Tests:** 2834 tests
+**Tests:** 2982 tests
 
 **Tools (50):**
 
@@ -241,7 +241,7 @@ bug_hunt_pattern(action="list_categories")
 | Tool | Description |
 |------|-------------|
 | `analysis_architecture` | Full architecture analysis: workspace structure to dependency graph to hot paths to cycle detection to complexity hotspots. |
-| `analysis_ask` | Ask a natural language question about a codebase using Honcho context. |
+| `analysis_ask` | Ask a natural language question about a codebase using fts5-memory context. |
 | `analysis_deadcode` | Dead code analysis: unused imports, unused functions, orphaned error handlers. |
 | `analysis_dependency_risk` | Rate dependency risks (score 0-10) for a file or project. |
 | `analysis_diff` | Compare two analysis results and show what changed — structured diff. |
@@ -251,7 +251,7 @@ bug_hunt_pattern(action="list_categories")
 | `analysis_inspect` | Multi-step code analysis: symbols → definition → references → call hierarchy. |
 | `analysis_pattern_discover` | Discover code patterns that look like bugs but aren't covered by shared patterns. |
 | `analysis_performance` | Performance analysis: bottlenecks, complexity hotspots, slow paths. |
-| `analysis_report` | Generate a structured analysis report from findings and persist in Honcho. |
+| `analysis_report` | Generate a structured analysis report from findings and persist in the local memory. |
 | `analysis_review` | Automated code review between git refs: diff + security + complexity delta. |
 | `analysis_risk` | Multi-factor risk assessment: dependency + complexity + deadcode + security + hotspots. |
 | `analysis_security` | Security analysis: orphaned error handlers, vulnerability patterns, anti-patterns. |
@@ -269,11 +269,11 @@ bug_hunt_pattern(action="list_categories")
 | `bug_hunt_start` | Open a bug-hunt session for a project before you record anything. |
 | `bug_hunt_finding` | Record one bug finding inside an existing session. |
 | `bug_hunt_list` | List findings of a session, optionally filtered by severity, status, category or file. |
-| `bug_hunt_close` | Close a bug-hunt session and freeze it with a summary. |
+| `bug_hunt_close` | Close a bug-hunt session with a summary and persist the final state (status, summary, counts) to the fts5 memory. |
 | `bug_hunt_scan` | Run the automated pattern scan against a project and create findings from matches. |
 | `bug_hunt_triage` | Classify findings: set a workflow status (triaged, false_positive, fixed, . |
 | `bug_hunt_verify` | Mark findings as verified after you reproduced or confirmed them. |
-| `bug_hunt_fix` | Record that a finding was fixed, with the fix description and optional commit reference. |
+| `bug_hunt_fix` | Build a fix prompt for one finding (and optionally persist a manual instruction as suggested_fix). |
 | `bug_hunt_report` | Render the session report as markdown or JSON, optionally grouped by severity, category or file. |
 | `bug_hunt_export` | Export a session report to a file on disk. |
 | `bug_hunt_history` | List past bug-hunt sessions with project, date, status and finding counts. |
@@ -305,65 +305,64 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
-## [0.6.10] — 2026-11-20
+## [0.6.21] — 2026-12-02
 
-### 🔒 Hermes-Katalog-Review (PR #157391) — 4 Blocker + 2 Empfehlungen
+### Persistenz fällt im Gateway nicht mehr aus (R3-25)
 
-Alle vier blockierenden Punkte aus dem Review von `teknium1` (gegen `e4bce1dd`,
-v0.6.6) sind umgesetzt, dazu beide Empfehlungen.
+Der Hermes-Plugin-Loader importiert Plugins über eigene Specs und legt den
+Plugin-Ordner nicht in `sys.path`. `_open_store` importierte
+`fts5_memory.store.Store` direkt — im laufenden Gateway scheiterte das mit
+`ModuleNotFoundError`, `_warn_once` loggte genau einmal, danach war der
+Ausfall unsichtbar: analysis/bughunt/research schrieben nichts mehr ins
+Memory, während `backend()` weiter „fts5" meldete. Belegt im Gateway-Log:
+</code></pre>
+<p>WARNING scout.memory: fts5_memory nicht importierbar: No module named 'fts5_memory'
+WARNING scout.memory: kein fts5-Store verfuegbar — Persistenz faellt aus</p>
+<pre><code>
+`_load_store_cls` versucht den Direktimport und wiederholt ihn notfalls mit
+`HERMES_HOME/plugins` bzw. `~/.hermes/plugins` als Suchpfad. `_register_hooks`
+prüft beim Laden einmal `memory_available()` und warnt, wenn die Persistenz
+nicht nutzbar ist — statt bis zum ersten Schreibversuch zu schweigen.
 
-- **Schema-Dateien sind wieder im Repo** (Punkt 1): Das `.gitignore`-Muster `data/`
-  ignorierte auch `bughunt/data/` und `research/data/`. `collect()` sah damit nur die
-  analysis-Domäne — der research-Dispatcher hatte für Katalog-Nutzer keine Ops und
-  bughunt/research registrierten nicht. Muster auf `/data/` verengt (plus
-  `/data/sessions/`, `/data/patterns/`), beide `tool_schemas.json` versioniert.
-  `bughunt/data/patterns_data.json` war schon getrackt (Built-in-Patterns = Code).
-- **research-Domäne vervollständigt**: `research/data/tool_schemas.json` enthielt nur
-  9 der 17 Tools — `research_verify`, `_delete`, `_tag`, `_auto`, `_compare`,
-  `_merge`, `_export_all`, `_schedule` waren für den Dispatcher unsichtbar. Jetzt 50
-  Tools overall (20 analysis + 13 bughunt + 17 research), Registry und README
-  entsprechend neu erzeugt.
-- **`bug_hunt_export` ist confined** (Punkt 2): Der `output`-Pfad kam vom Modell und
-  wurde mit `mkdir(parents=True)` überall angelegt — inklusive Shell-RCs und
+## [0.6.20] — 2026-12-02
 
-## [0.6.9] — 2026-11-19
+### Glob-Semantik wie gitignore, plus ein Netz gegen stille Nullbefunde
 
-### 🐛 Live-Debug aller 42 Tools: stille Nullen, Alias-Totpunkt, UnboundLocal
+0.6.17 hat die C7-Konsequenz dokumentiert statt sie zu beheben: ein Glob ohne
+`**/` traf nur die oberste Ebene. Beim Nachmessen zeigte sich, dass das kein
+Dokumentationsproblem war, sondern ein Filterwiderspruch:
+</code></pre>
+<p>grep --include *.py liefert:  top.py, src/deep.py, src/sub/deeper.py   (3)
+_glob_match akzeptierte:      top.py                                    (1)</p>
+<pre><code>
+`--include` matcht gegen den Basisnamen (rekursiv), `_glob_match` gegen den
+relativen Pfad (ein Segment). Der Lauf fand die Dateien also, bezahlte sie und
+warf zwei davon nach dem Lauf weg — gemeldet wurde „keine Treffer". Dieselbe
+Klasse Fehlaussage wie C1–C14, nur im Dateifilter statt im Muster.
 
-Alle 42 Ops wurden ueber die echte Registrierung aufgerufen
-(``scripts/debug_all_tools.py``) und zusaetzlich gegen echtes code_intel
-(``scripts/e2e_code_intel_probe.py``). Die Unit-Suite war gruen — diese Bugs
-kamen alle als *success mit leeren Feldern* zurueck.
+**Neue Semantik** (`shared/grep_batch.py::_glob_regex`), dieselbe Regel wie
+`gitignore` und `grep --include`:
 
-- **Alias-Layer war toter Code.** ``code_symbols`` &amp; Co. wurden nur an 2 von
-  ~50 Stellen auf die Namespace-Dispatcher umgeschrieben, und
-  ``registry_is_available()`` fragte die lokale Registry — dort steht ein
-  Host-Tool nie, das Praedikat war also immer ``False``. Folge:
-  ``Unknown tool: code_symbols``, von den Analysis-Tools als 0 Symbole / 0
-  Findings ausgegeben. Jetzt zentral in ``Registry.dispatch()`` (deckt
-  ``_call_tool``, ``_call_tool_direct`` und direkte Dispatch-Aufrufe ab) plus
-  Fallback nach einem ``Unknown tool``; ``shared/tool_alias.py`` prueft die
-  echte Host-Registry.
-- **``_raw`` wird mitgesendet.** code_intel liefert ohne ``_raw`` ein rich-Panel
-  (kein JSON). ``_call_tool`` setzt es jetzt und faellt bei ``TypeError`` je
+## [0.6.19] — 2026-12-02
 
-## [0.6.8] — 2026-11-19
+### Nachtrag zum Release: Enum-Gate, Timing-Test, Doku
 
-### 🔌 Hint folgt dem echten Bridge-Status
+Der Release-Review zu 0.6.18 war gruen, fand aber vier Stellen, die dieselbe
+Klasse Fehler wieder ermoeglichen:
 
-`tools.tool_search.enabled: off` setzt alle Plugin-Tools eager — dann existiert
-`tool_call` nicht mehr. Der Intent-Hint hatte den Bridge-Block aber an
-`namespaces_enabled()` gekoppelt (das nur die *Namensform* bestimmt) und nannte
-weiter `tool_call(...)`: ein toter Tool-Name im Prompt, bei jedem Code-/Bug-
-Intent.
-
-- `_tool_search_active()` fragt jetzt `should_activate(load_config_readonly(), …)` —
-  der Hint baut den Aufrufblock nur, wenn Hermes die Bridge tatsächlich aktiviert hat.
-- Der Cache-Key von `_contexts_for_mode()` enthält beide Dimensionen
-  (Namensform + Bridge-Status); ein Umschalten zur Laufzeit lässt keine toten
-  Namen stehen.
-- Test `test_eager_hints_have_no_bridge_payload` deckt den eager-Fall ab; die
-  bestehenden Hint-Tests mocken den Bridge-Status statt ihn zu erben.
+- **R8 im Contract-Lint.** Das `category`-Enum war in 0.6.18 handgepflegt und
+  nur zufaellig richtig. `scripts/lint_tool_contracts.py` prueft es jetzt gegen
+  `scout.bughunt.core.model.FINDING_CATEGORIES` und nennt bei Abweichung beide
+  Differenzmengen. Der Pre-Commit-Hook ruft den Linter ohnehin auf — ein
+  geratenes Enum blockiert damit den Commit.
+- **Timing-Test unter Coverage.** `test_large_volume_performance` und
+  `test_large_volume_filter_fast` messen 500 Patterns gegen eine feste Grenze;
+  unter `--cov` schlaegt das zu. Beide sind jetzt unter Coverage geskippt statt
+  die Grenze so weit zu heben, bis sie nichts mehr aussagt.
+- **Skill-Frontmatter** stand auf `version: 0.6.3`, waehrend das Plugin 0.6.18
+  war. Kein Gate prueft das Feld; jetzt 0.6.19.
+- **CHANGELOG 0.6.17** fuehrt seine Liste "Limitations (bewusst offen)" — alle
+  sieben Punkte sind mit 0.6.18 geschlossen. Der Header sagt das jetzt; nur die
 
 &lt;!-- END README_AUTO --&gt;
 
@@ -443,7 +442,7 @@ cd ~/.hermes/plugins/agentiker-scout
                        │
            ┌───────────▼───────────┐
            │  Persistence          │
-           │  • Honcho (Sessions)  │
+           │  • fts5 memory        │
            │  • JSON (Research)    │
            │  • SQLite (Patterns)  │
            └───────────────────────┘

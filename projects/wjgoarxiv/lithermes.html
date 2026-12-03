@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether tests and other criteria have been met, and reports what it verified. When a session with a goal closes, it writes a handoff note so a later session in the project can resume the unfinished work.",
+  "description": "LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether tests and other criteria have been met, and reports what it verified. When a session with a goal closes, it writes a handoff note so the next session can resume the work.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-02T09:10:31.000Z",
+  "dateModified": "2026-12-03T07:04:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-02</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether tests and other criteria have been met, and reports what it verified. When a session with a goal closes, it writes a handoff note so a later session in the project can resume the unfinished work.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether tests and other criteria have been met, and reports what it verified. When a session with a goal closes, it writes a handoff note so the next session can resume the work.</p>
     <ul class="summary-highlights">
-      <li>Adds `lit` to start a goal-based workflow.</li>
-      <li>Test evidence can become stale after code changes.</li>
-      <li>Provides a goal and timeline pane in Hermes Desktop.</li>
+      <li>Adds goals, test receipts, and a completion gate.</li>
+      <li>Writes handoff notes for unfinished goals.</li>
+      <li>Includes a goal and timeline pane for Hermes Desktop.</li>
     </ul>
   </div>
 </section>
@@ -260,7 +260,7 @@
 <p>LitHermes gives each session a routine and keeps a record of it; for a bigger change, <code>lit plan</code> writes a plan you approve before anything is edited. Goals, plans and evidence stay on disk, so a fresh session reads them and carries on. Hermes still runs the model, the tools and your sign-in; LitHermes adds the way of working on top.</p>
 <p>It suits people who already use Hermes on work that has to hold up: code that must keep passing its tests, reports and decks that go to other people, research you want sources for. It helps most when the work outlasts one sitting, or when you start it at your desk and check on it later from a phone through a gateway.</p>
 <h3>Install</h3>
-<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.0.56</code>. Run this in any terminal:</p>
+<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.0.57</code>. Run this in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <table>
@@ -537,8 +537,8 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 <li><strong>Handoff cards</strong> are written when Hermes closes the session, which can be well after your last message.</li>
 </ul>
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/privacy.md">Privacy and local records</a> lists every file it writes, and <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/privacy.md#what-the-plugin-checks-reads-and-starts">what the plugin checks, reads and starts</a> covers the rest: the run signature, the Desktop pane's read-only route, the processes it launches, the Hermes internals it reads and the one install-scan caution. To check an install without going online, or to remove it:</p>
-<pre><code class="language-sh">npx --package @litfamily/lithermes -- lithermes doctor --offline
-npx --package @litfamily/lithermes -- lithermes uninstall --yes
+<pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes doctor --offline
+npx --yes --package @litfamily/lithermes@latest -- lithermes uninstall --yes
 </code></pre>
 <p>In an offline doctor run, <code>loaded plugin</code> reads PARTIAL, because offline it cannot ask Hermes which plugins it loaded; that is expected. If the installer made compatibility edits to your Hermes installation, add <code>--rollback-patches</code> when you uninstall so they are undone too. <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/install.md#when-something-goes-wrong">When something goes wrong</a> covers missing skills, name clashes, import errors and an install lock left behind by a crashed run.</p>
 <h3>Learn more</h3>

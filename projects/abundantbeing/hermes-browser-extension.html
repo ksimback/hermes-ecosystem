@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>abundantbeing/hermes-browser-extension — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
+<meta name="description" content="Hermes Browser Extension provides a Chromium side panel or Firefox sidebar for connecting browser context to the Hermes Agent runtime. It supports local,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:title" content="abundantbeing/hermes-browser-extension — Hermes Atlas">
-<meta property="og:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
+<meta property="og:description" content="Hermes Browser Extension provides a Chromium side panel or Firefox sidebar for connecting browser context to the Hermes Agent runtime. It supports local,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="abundantbeing/hermes-browser-extension — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway,…">
+<meta name="twitter:description" content="Hermes Browser Extension provides a Chromium side panel or Firefox sidebar for connecting browser context to the Hermes Agent runtime. It supports local,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-browser-extension&amp;subtitle=Browser-native+side+panel+for+Hermes+Agent+%E2%80%94+connect+web+context+to+your+local+Hermes+runtime.&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension#software",
   "name": "hermes-browser-extension",
-  "description": "Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It includes agent chats, optional page-context sharing, file and screenshot attachments, and controls for which tabs Hermes may operate.",
+  "description": "Hermes Browser Extension provides a Chromium side panel or Firefox sidebar for connecting browser context to the Hermes Agent runtime. It supports local, Hermes Cloud, and self-hosted remote connections, with features including agent chats, page-context sharing controls, tab management, and file attachments.",
   "url": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension",
   "codeRepository": "https://github.com/abundantbeing/hermes-browser-extension",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -47,13 +47,13 @@
     "name": "abundantbeing",
     "url": "https://github.com/abundantbeing"
   },
-  "dateModified": "2026-12-02T21:42:27.000Z",
+  "dateModified": "2026-12-03T01:30:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1900
+    "userInteractionCount": 1903
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-02</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It includes agent chats, optional page-context sharing, file and screenshot attachments, and controls for which tabs Hermes may operate.</p>
+    <p class="summary-text">Hermes Browser Extension provides a Chromium side panel or Firefox sidebar for connecting browser context to the Hermes Agent runtime. It supports local, Hermes Cloud, and self-hosted remote connections, with features including agent chats, page-context sharing controls, tab management, and file attachments.</p>
     <ul class="summary-highlights">
-      <li>Supports local, Hermes Cloud, and self-hosted remote connections.</li>
-      <li>Includes agent switching and multi-agent group chats.</li>
-      <li>Tab screenshots are captured only when chosen.</li>
+      <li>Connect to local, Hermes Cloud, or remote gateways</li>
+      <li>Chat with agents and switch between them</li>
+      <li>Choose tabs Hermes may operate</li>
     </ul>
   </div>
 </section>
@@ -268,9 +268,11 @@
 <h4>1. Give Hermes an API key</h4>
 <p>Hermes serves the API the extension talks to once <code>API_SERVER_KEY</code> is set. It refuses a key shorter than 16 characters, even on <code>127.0.0.1</code>.</p>
 <ol>
-<li><p>Check whether a key is already set:</p>
+<li><p>Check whether a key is already set, and how long it is:</p>
 <pre><code class="language-bash">hermes config get API_SERVER_KEY
+hermes config get API_SERVER_KEY --raw | tr -d '\n' | wc -c
 </code></pre>
+<p>The first command masks the value (<code>99e9...674b</code>, or <code>***</code> for a short one), so it can tell you only whether a key exists: <code>Config key not set: API_SERVER_KEY</code> means none. The second prints the real length without printing the key, and a usable key is 16 or more. On PowerShell, <code>(hermes config get API_SERVER_KEY --raw).Trim().Length</code> does the same.</p>
 </li>
 <li><p>If the value is missing or shorter than 16 characters, set one:</p>
 <pre><code class="language-bash">hermes config set API_SERVER_KEY "$(openssl rand -hex 32)"
@@ -282,7 +284,7 @@
 <pre><code class="language-bash">hermes gateway restart
 curl http://127.0.0.1:8642/health
 </code></pre>
-<p>Use <code>hermes gateway run</code> instead of <code>restart</code> if you run Hermes in the foreground. The <code>curl</code> line should answer with a small JSON status.</p>
+<p>Use <code>hermes gateway run</code> instead of <code>restart</code> if you run Hermes in the foreground. If <code>hermes gateway status</code> says <code>Running manually, not as a system service</code>, <code>restart</code> stops the running gateway and then keeps running as the new one in your terminal; use <code>hermes gateway run --replace</code>, from a second terminal or with <code>nohup … &amp;</code>, to swap it without tying up a shell. The <code>curl</code> line should answer with a small JSON status.</p>
 </li>
 </ol>
 <p>To read the saved key, run <code>hermes config get API_SERVER_KEY --raw</code> in your own terminal. Keep it private; paste it into the extension in step 3.</p>
@@ -306,7 +308,13 @@ npm run build
 <li>Pin the Hermes icon and click it (or press Alt+H) to open the side panel.</li>
 </ol>
 <p>On Windows, <code>Setup_Hermes_Browser_Extension.cmd --clip</code> builds the extension, opens your default browser's extensions page and copies your Hermes key to the clipboard (without <code>--clip</code> it does not touch the clipboard).</p>
-<p>After pulling updates, run <code>npm run build</code> again and click <strong>Reload</strong> on the Hermes Browser Extension card.</p>
+<p><code>npm run build</code> regenerates <code>extension/lib/hermes-context-registry-data.mjs</code> from your installed Hermes, so <code>git status</code> shows that one tracked file as modified after every build. Discard it before you update, or <code>git pull</code> stops with <em>Your local changes would be overwritten</em> whenever a release refreshes that file:</p>
+<pre><code class="language-bash">git checkout -- extension/lib/hermes-context-registry-data.mjs
+git pull
+npm install
+npm run build
+</code></pre>
+<p>Then click <strong>Reload</strong> on the Hermes Browser Extension card.</p>
 <p><strong>Firefox</strong></p>
 <ol>
 <li>Open <a href="https://addons.mozilla.org/firefox/addon/hermes-browser-extension/">AMO</a> in Firefox.</li>
@@ -332,7 +340,14 @@ npm run build
 <p>Install the plugin on the machine that runs Hermes, then restart the gateway. For a named bot, add <code>-p &lt;profile&gt;</code> before <code>plugins</code>.</p>
 <pre><code class="language-bash">hermes plugins install hermes-browser-extension --enable
 hermes gateway restart
+hermes plugins list
 </code></pre>
+<p>The catalog name installs the commit the Hermes catalog pinned (<code>hermes plugins info hermes-browser-extension</code> shows its Version). While that is plugin 0.4.1, it loads on Hermes 0.23.5 and newer but Hermes Control cannot attach: registration answers 503 <em>Session database unavailable</em>. If <code>hermes plugins list</code> shows 0.4.1 there, replace it with this repository's copy:</p>
+<pre><code class="language-bash">hermes plugins remove hermes-browser-extension
+hermes plugins install https://github.com/abundantbeing/hermes-browser-extension.git#companion-plugin --enable
+hermes gateway restart
+</code></pre>
+<p>Hermes 0.22.x has no plugin catalog, so use the repository URL there from the start.</p>
 <p>Then turn Hermes Control on under <strong>Settings &gt; Permissions &amp; Control</strong>. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/main/companion-plugin/README.md">companion-plugin/README.md</a> lists what the plugin needs and how to get its newest version.</p>
 <h4>Using an AI agent to set this up</h4>
 <p>Point your agent at this repository and ask it to set the extension up for you. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/main/guides/agent-setup.md">guides/agent-setup.md</a> has the exact steps it should follow, including which ones only you can do in the browser.</p>
