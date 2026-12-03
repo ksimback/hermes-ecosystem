@@ -2778,7 +2778,7 @@ Auto-approve any unseen shell hooks declared in `config.yaml` without a TTY prom
 
 `HERMES_IGNORE_USER_CONFIG`
 
-Skip `~/.hermes/config.yaml` and use built-in defaults (credentials in `.env` still load). Equivalent to `--ignore-user-config`.
+Skip `~/.hermes/config.yaml` and use built-in defaults (credentials in `.env` still load). Equivalent to `--ignore-user-config`. The merged config loaders in that process serve the defaults (plus any managed settings), `hermes` runs only the commands that leave settings alone, and Hermes refuses its own `config.yaml` writes with an error (`--safe-mode` sets this too). Config migrations wait for a normal start.
 
 `HERMES_IGNORE_RULES`
 

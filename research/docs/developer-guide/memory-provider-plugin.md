@@ -430,7 +430,7 @@ Every field in `get_config_schema()` is prompted during `hermes memory setup`. P
 
 ### Provider-owned storage
 
-`config_schema.py` defaults to `storage=STORAGE_FLAT_JSON`: core reads and writes `$HERMES_HOME/<name>/config.json` for the panel. A provider whose config has its own layout (several profiles in one file, OAuth tokens beside settings) declares `storage=STORAGE_PROVIDER` and implements two methods; core never opens the file:
+`config_schema.py` imports its types (`ProviderConfigSchema`, `ProviderField`, the `KIND_*` and `STORAGE_*` constants) from `plugins.memory.config_schema`, the one Hermes module it may import. It defaults to `storage=STORAGE_FLAT_JSON`: core reads and writes `$HERMES_HOME/<name>/config.json` for the panel. A provider whose config has its own layout (several profiles in one file, OAuth tokens beside settings) declares `storage=STORAGE_PROVIDER` and implements two methods; core never opens the file:
 
 ```
 def read_config_fields(self, hermes_home: str) -> dict:

@@ -432,7 +432,7 @@ Pass the session ID into the system prompt.
 
 `--ignore-user-config`
 
-Ignore `~/.hermes/config.yaml` and use built-in defaults. Credentials in `.env` are still loaded. Useful for isolated CI runs, reproducible bug reports, and third-party integrations.
+Ignore `~/.hermes/config.yaml` and use built-in defaults. Credentials in `.env` are still loaded. Only commands that leave settings alone run (chat, `acp`, `config get`/`show`/`check`, `status`, `doctor` without `--fix` or `--ack`, `gateway run`/`status`, `logs`, `sessions list`/`browse`/`export`, …); the rest, `dashboard` included, and any settings change attempted inside them, stop with an error. `gateway run` still reads its messaging-platform and `gateway:` settings from config.yaml. Config migrations wait for a normal start. Useful for isolated CI runs, reproducible bug reports, and third-party integrations.
 
 `--ignore-rules`
 

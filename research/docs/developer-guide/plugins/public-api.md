@@ -726,6 +726,12 @@ prose in memory-provider / model-provider / terminal-environment plugin pages (t
 
 prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export)
 
+`plugins.memory.config_schema`
+
+whole module
+
+prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export)
+
 `tools.environments.base`
 
 `BaseEnvironment`
