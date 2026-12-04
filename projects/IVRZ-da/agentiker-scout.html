@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-scout — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-scout is a Hermes plugin that provides code and architecture analysis, pattern-based vulnerability scanning, and web research tools. Its shared…">
+<meta name="description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta property="og:description" content="agentiker-scout is a Hermes plugin that provides code and architecture analysis, pattern-based vulnerability scanning, and web research tools. Its shared…">
+<meta property="og:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-scout is a Hermes plugin that provides code and architecture analysis, pattern-based vulnerability scanning, and web research tools. Its shared…">
+<meta name="twitter:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-scout&amp;subtitle=Unified+analysis%2C+bug-hunt+%26+web-research+plugin+for+Hermes+Agent+%E2%80%94+43+tools+across+code+analysis%2C+vulnerability+scanning%2C+and+autonomous+research&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin that provides code and architecture analysis, pattern-based vulnerability scanning, and web research tools. Its shared pattern pipeline allows patterns discovered during analysis to be used in bug-hunt scans.",
+  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, scanning and managing findings, and searching, saving, comparing, and exporting research.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-03T11:52:29.000Z",
+  "dateModified": "2026-12-04T18:42:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-03</span>
+    <span><span class="meta-label">updated</span>2026-12-04</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin that provides code and architecture analysis, pattern-based vulnerability scanning, and web research tools. Its shared pattern pipeline allows patterns discovered during analysis to be used in bug-hunt scans.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, scanning and managing findings, and searching, saving, comparing, and exporting research.</p>
     <ul class="summary-highlights">
-      <li>Includes analysis, bug-hunt, and research tools.</li>
-      <li>Supports scanning, triaging, verifying, and reporting findings.</li>
-      <li>Can search, synthesize, and store web research.</li>
+      <li>Provides analysis, bug-hunt, and research tools.</li>
+      <li>Shares patterns between analysis and bug-hunt scans.</li>
+      <li>Supports recurring analysis and research jobs.</li>
     </ul>
   </div>
 </section>
@@ -158,7 +158,7 @@
     <h2>🔍 agentiker-scout — Hermes Plugin</h2>
 <blockquote>
 <p>Unified analysis, bug-hunt, and web-research plugin with shared pattern pipeline.
-50 tools across 3 domains — code analysis, vulnerability scanning, and autonomous web research.</p>
+51 tools across 3 domains — code analysis, vulnerability scanning, and autonomous web research.</p>
 </blockquote>
 <h3>📋 Table of Contents</h3>
 <ul>
@@ -201,7 +201,11 @@
 <pre><code class="language-bash">cd ~/.hermes/plugins
 git clone https://github.com/IVRZ-da/agentiker-scout.git
 cd agentiker-scout
-pip install -e .
+# Nur die Laufzeit-Abhaengigkeiten. Das Plugin selbst laedt Hermes aus DIESEM
+# Verzeichnis — `pip install .` legt bewusst KEINEN Code ab (siehe pyproject:
+# packages = []), sonst wuerde eine Kopie in site-packages die Verzeichnis-
+# Fassung verschatten und nach Updates veralteten Code ausliefern.
+pip install "PyYAML&gt;=6.0,&lt;7" "packaging&gt;=23.0,&lt;27"
 </code></pre>
 <h4>Analyse einen Codebase</h4>
 <pre><code class="language-python">analysis_architecture(path="/path/to/project", depth=2)
@@ -227,13 +231,13 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.27-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3031%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.36-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3531%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.27
+**Version:** 0.6.36
 
-**Tests:** 3031 tests
+**Tests:** 3531 tests
 
-**Tools (50):**
+**Tools (51):**
 
 
 ### Analysis — Code &amp; Architecture (20 Tools)
@@ -262,7 +266,7 @@ bug_hunt_pattern(action="list_categories")
 | `analysis_watch` | Set up recurring analysis watch (cron job) with change reporting. |
 
 
-### Bug-Hunt — Vulnerability Scanning (13 Tools)
+### Bug-Hunt — Vulnerability Scanning (14 Tools)
 
 | Tool | Description |
 |------|-------------|
@@ -270,6 +274,7 @@ bug_hunt_pattern(action="list_categories")
 | `bug_hunt_finding` | Record one bug finding inside an existing session. |
 | `bug_hunt_list` | List findings of a session, optionally filtered by severity, status, category or file. |
 | `bug_hunt_close` | Close a bug-hunt session with a summary and persist the final state (status, summary, counts) to the fts5 memory. |
+| `bug_hunt_delete` | Delete a bug-hunt session file — also an unreadable/damaged one that load_session() cannot open and save_session() refuses to overwrite. |
 | `bug_hunt_scan` | Run the automated pattern scan against a project and create findings from matches. |
 | `bug_hunt_triage` | Classify findings: set a workflow status (triaged, false_positive, fixed, . |
 | `bug_hunt_verify` | Mark findings as verified after you reproduced or confirmed them. |
@@ -305,65 +310,58 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
-## [0.6.27] — 2026-12-03
+## [0.6.36] — 2026-12-04
 
-### Build-Fix — die Deklaration ließ sich nicht installieren (`setuptools.backends`)
+### Welle 4 — Session-Zustand, Robustheit, Kleinbefunde (R9-14 … R9-40)
 
-`pyproject.toml` nannte `build-backend = "setuptools.backends._legacy._Backend"`.
-Dieses Modul gibt es in setuptools nicht (auch nicht in 82.0.1) — jeder Wheel-Build
-brach in der Build-Isolation mit `ModuleNotFoundError: No module named
-'setuptools.backends'` ab. Der Plugin-Manager konnte die `python_dependencies`
-dadurch nicht installieren; das Umfeld jeder neuen Session blieb ohne `scout`.
+**R9-40 (P2) — der Kontext-Banner riet die falsche Session.** Die offenen
+Sessions kommen jetzt aus den Session-Dateien, nicht aus dem prozessweiten
+`get_tracker()`. Bei mehreren offenen Sessions nennt der Block sie einzeln
+(ID, Projekt, offene Findings) und verlangt eine explizite `session_id`,
+statt eine „aktive" zu behaupten — im Gateway teilen sich alle parallelen
+Hermes-Sessions einen Prozess. Die Werkzeugzähler erscheinen nur noch, wenn
+genau eine Session offen ist. `shared/memory` nimmt ebenfalls die jüngste
+offene Session von der Platte.
 
-- `build-backend = "setuptools.build_meta:__legacy__"`, `requires = ["setuptools&gt;=69", "wheel"]`.
-- Danach kam die zweite Schicht: die Flat-Layout-Autoerkennung brach mit "Multiple
-  top-level packages discovered" ab (`analysis`, `bughunt`, `research`, `shared`,
-  `data`, `skills`, `references`). Bewusst **kein** Code im Wheel
-  (`[tool.setuptools] packages = []`): Hermes lädt das Plugin aus seinem
-  Verzeichnis als Paket `scout`; eine Kopie in `site-packages` würde diese Fassung
-  verschatten und nach Updates veralteten Code ausliefern.
-- Verifiziert über den echten PM-Pfad: `pm.workspace._workspace_member` erzeugt
-  `plugin-sources/scout-6f7787d32f82a585` (genau der Pfad aus der Fehlermeldung),
-  `uv pip install` darauf installiert `scout 0.6.27` + `PyYAML` + `packaging`.
-
-## [0.6.26] — 2026-12-03
-
-### Vertrag und Rest (R4-01, R4-02, R4-04, R4-05, R4-14, R4-15, R4-17, R4-20, R4-25/26, R4-27, R4-29)
-
-**R4-01 — `evidence` ist ein eigener Parameter.** `bug_hunt_finding` schrieb die
-Beschreibung zweimal (in `description` und `evidence`); der Report druckte sie
-als Beweis. `evidence` ist jetzt deklariert und mit Default auf `description`
-rueckwaerts-kompatibel. Damit das 8er-Budget haelt, faellt `pattern_id` aus der
-Parameterliste (der Scan-Runner setzt es intern).
-
-**R4-02 — die Hooks verstehen den Dispatcher.** Hermes ruft `bughunt` und
-`analysis` mit `op`; die Hooks matchten nur `bug_hunt_*`/`analysis_*`. Der
-Tracker blieb leer und die F3-Auto-Findings feuerten nie. `_dispatcher_tool_name`
-loest `bughunt` + `op=scan` in `bug_hunt_scan` auf, `track_tool_call` macht
-dasselbe fuer `analysis`.
-
-**R4-04 — Obergrenze fuer automatische Findings.** Ein Preset-Lauf legte 5264
-Eintraege an (3,7 MB Session). `MAX_AUTO_FINDINGS = 500`; was der Cap
-weggelassen hat, steht als `findings_truncated` im Ergebnis.
+**R9-32 — Banner empfiehlt keine ID-losen Aufrufe mehr.** Die Empfehlung nennt
+`session_id`; die alten Kurznamen (`bug_hunt_list()`) sind gefallen.
 
 
-## [0.6.25] — 2026-12-03
+## [0.6.35] — 2026-12-04
 
-### Statuskanal und Zaehlungen sagen die Wahrheit (R4-12, R4-19, R4-03, R4-08, R4-09)
+### Welle 3 — Analyse-Vertraege und Detektor (R9-05 … R9-12)
 
-**R4-12 — Report, stats und close zaehlten `false_positive` als offene P0.**
-Nach einer Triage auf 60 Fixture-Treffer meldete der Report weiter „P0: 35" und
-druckte die Fixtures als „Hardcodierte Secrets". `findings_count(only_open=True)`
-laesst `fixed`/`verified`/`false_positive`/`wont_fix` weg; Report-Header,
-Severity-Breakdown und die Gruppen `severity`/`category`/`file` nutzen sie.
-`group_by="status"` zeigt weiterhin alles, `stats` ergaenzt `open`/`closed` und
-`close` nennt `closed_findings`.
+**R9-05 — `analysis_trend` bewirbt, was der Code schreibt.** Das Schema-Enum
+kannte vier Intents, der Handler erzeugte zehn (`db`, `performance`, `security`,
+`bug`, `web` entstanden in `analysis_core`). Der Dispatcher wies die eigenen
+Werte mit `Wertfehler` ab — die Historie war nicht filterbar. Die Liste liegt
+jetzt in `analysis/tools/intents.py`; `schemas.py` setzt das Enum beim Laden
+daraus und die JSON wurde nachgezogen.
 
-**R4-19 — ein Timeout mit Teiltreffern verlor seinen Status.** Im Runner stand
-`if matches:` vor `elif run_status:`; ein Lauf, der nach dem Zeitlimit noch
-Treffer lieferte, las sich als vollstaendig. Die Trefferzeile traegt jetzt
-„UNVOLLSTAENDIG (timeout)", `batch_grep_scans` gibt den Statuskanal zurueck und
-das Scan-Ergebnis enthaelt `scan_status` plus `incomplete`.
+**R9-06 — `analysis_diff` verkraftet `findings` als Liste.** `_diff_dicts` rief
+`.keys()` auf dem Feld und starb mit `AttributeError: 'list' object has no
+attribute 'keys'`; jeder Diff zwischen zwei echten Reports scheiterte. Neu:
+`_diff_any` dispatcht auf Dict, Liste oder Skalar, `_diff_lists` paart
+Eintraege ueber `id`/`name`/`path` (ein eingefuegter Befund verschiebt nicht
+alles danach).
+
+
+## [0.6.34] — 2026-12-04
+
+### Welle 1 — Scan-Robustheit (R9-01, R9-19, R9-20, R9-21)
+
+**R9-01 — ein kaputter Glob killt den Lauf nicht mehr.** `_glob_is_valid`
+pruefte nur die Klammer-Bilanz; `[]` und `[z-a]` sind bilanzlos gueltig und
+warfen erst in `_glob_regex` ein `re.error`. Der lief aus `regex_batch`,
+`grep_batch` und damit aus `batch_grep_scans` heraus. Jetzt uebersetzt die
+Validierung den Glob selbst, `_glob_match` faengt `re.error` als Notnetz, und
+ein ungueltiger Glob wird wie bisher behandelt: Filter faellt weg, Status
+`invalid_glob`, Treffer bleiben.
+
+**R9-19 — `invalid_glob` bleibt `invalid_glob`.** Neue Rangfolge
+`_STATUS_PRECEDENCE` + `_set_status`: `partial`/`timeout` ueberschreiben den
+Glob-Status nicht mehr (Vertrag R5-10). `regex_batch` kennt den Status jetzt
+auch, statt bei `[a-` stumm 0 Treffer zu melden.
 
 
 &lt;!-- END README_AUTO --&gt;

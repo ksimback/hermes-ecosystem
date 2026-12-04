@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG while…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database, compacts older context into hierarchical summaries, and keeps the…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG while…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database, compacts older context into hierarchical summaries, and keeps the…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG while…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database, compacts older context into hierarchical summaries, and keeps the…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG while keeping the active prompt bounded. Its recall tools let agents search and inspect stored messages and recover details from compacted material.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database, compacts older context into hierarchical summaries, and keeps the active prompt bounded. Its recall tools let agents search and inspect stored messages and expand compacted material to recover details.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-04T14:45:20.000Z",
+  "dateModified": "2026-12-04T21:01:07.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 867
+    "userInteractionCount": 870
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 867</span>
+    <span class="stars">★ 870</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG while keeping the active prompt bounded. Its recall tools let agents search and inspect stored messages and recover details from compacted material.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database, compacts older context into hierarchical summaries, and keeps the active prompt bounded. Its recall tools let agents search and inspect stored messages and expand compacted material to recover details.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a plugin-local SQLite store.</li>
       <li>Builds depth-aware summaries into a hierarchical DAG.</li>
-      <li>Provides tools to search and expand compacted material.</li>
+      <li>Includes tools for searching and inspecting compacted material.</li>
     </ul>
   </div>
 </section>
@@ -984,6 +984,11 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td><code>false</code></td>
 <td>Enable the optional <code>/lcm</code> operator command surface</td>
 </tr>
+<tr>
+<td><code>LCM_EMBEDDING_AUTO_CATCHUP_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Index cloud message chunks automatically in bounded background passes when both profiles are registered for the configured provider. When catch-up is inactive, registered summary profiles use single-pass maintenance and cloud chunks require manual backfill</td>
+</tr>
 </tbody></table>
 <p>When <code>LCM_FRESH_TAIL_MAX_TOKENS</code> is above <code>0</code>, the protected suffix must satisfy
 both the message-count and token bounds. While <code>LCM_FRESH_TAIL_COUNT</code> is nonzero
@@ -1006,9 +1011,7 @@ describes index fallback and timestamp handling.</p>
 <ul>
 <li>Raw messages and summaries live in the local SQLite store, <code>lcm.db</code>.</li>
 <li>Large tool outputs move to separate plugin-managed JSON payload files under the Hermes home by default.</li>
-<li>Keep those payload files with the database: they are needed to recover externalized content.</li>
-<li>Local FastEmbed runs in process; non-local embedding providers receive copies only when configured and enabled.</li>
-<li>Optional Voyage reranking sends the query and candidate snippets; cloud-copy privacy is separate from d</li>
+<li>Kee</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>

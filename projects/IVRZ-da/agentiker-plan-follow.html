@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-plan-follow — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
+<meta name="description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
+<meta property="og:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-plan-follow — Hermes Atlas">
-<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also…">
+<meta name="twitter:description" content="plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-plan-follow&amp;subtitle=Structured+plan+creation+%26+task+enforcement+for+Hermes+Agent+%E2%80%94+review+gates%2C+parallel+groups%2C+auto-verify%2C+git+integration%2C+12+templates&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow#software",
   "name": "agentiker-plan-follow",
-  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for Git operations, plan archiving and restoration, due dates, and coordination across sessions.",
+  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task verification and optional commits, plan archiving and restoration, due-date warnings, Git tools, and coordination features for multiple sessions.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-plan-follow",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-03T12:35:48.000Z",
+  "dateModified": "2026-12-04T18:46:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-03</span>
+    <span><span class="meta-label">updated</span>2026-12-04</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for Git operations, plan archiving and restoration, due dates, and coordination across sessions.</p>
+    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It includes task verification and optional commits, plan archiving and restoration, due-date warnings, Git tools, and coordination features for multiple sessions.</p>
     <ul class="summary-highlights">
-      <li>Includes review profiles and task verification tools.</li>
-      <li>Provides Git tools for branches, commits, and pull requests.</li>
-      <li>Supports plan templates and cross-session locks and notifications.</li>
+      <li>Offers six review profiles and template-based plan creation.</li>
+      <li>Supports plan validation, task status, and drift checks.</li>
+      <li>Includes Git branch, commit, stash, and pull request tools.</li>
     </ul>
   </div>
 </section>
@@ -266,8 +266,8 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 <hr>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.5.53-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1924%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.5.53</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.5.54-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1924%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.5.54</p>
 <p><strong>Tests:</strong> 1924 tests</p>
 <p><strong>Tools (39):</strong></p>
 <p><strong>Profiles:</strong></p>
@@ -543,6 +543,17 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
+<h3>[0.5.54] — 2026-12-03</h3>
+<h4>Host-Isolation — Fehlschlag sichtbar machen</h4>
+<ul>
+<li><strong>Eager-Markierung im Plugin-Host übersprungen.</strong> <code>plugins.isolation: host</code> lädt
+Plugin-Code in einem eigenen Prozess mit einer eigenen Kopie der Core-Module; der
+Append an <code>toolsets._HERMES_CORE_TOOLS</code> erreicht Hermes dort nie. Bisher blieb das
+still: die Hot-Path-Tools (<code>plan_create</code>, <code>plan_current</code>, <code>plan_complete</code>) wurden
+deferred, ohne dass jemand es merkte. Jetzt erkennt <code>_mark_tools_eager()</code> den
+Host-Prozess (<code>HERMES_PLUGIN_HOST_PROCESS=1</code>), überspringt den Patch und loggt eine
+Warnung mit den betroffenen Tools. In-process unverändert.</li>
+</ul>
 <h3>[0.5.53] — 2026-12-03</h3>
 <h4>Hygiene — Manifest, Dependencies, Doku</h4>
 <ul>
@@ -574,17 +585,6 @@ Fassung verschatten und nach Updates veralteten Code ausliefern.</li>
 <li>Verifiziert mit <code>uv build --wheel</code> und dem echten PM-Pfad (Member-Snapshot
 <code>plugin-sources/plan_follow-2c1dc191bbd636df</code>).</li>
 </ul>
-<h3>[0.5.51] — 2026-12-03</h3>
-<h4>Bug-Hunt Runde 14 auf <code>plan_follow</code> — 26 Befunde (3× P1, 19× P2, 4× P3)</h4>
-<p>Alle 26 Befunde im Frischprozess reproduziert (Skripte: <code>~/.hermes/cache/scratch/r14/</code>),
-nach dem Fix gegen dieselben Repros erneut geprüft. Deferred-Lauf mit drei parallelen
-Tiefenanalysen (State/Session, IO/Concurrency, Randmodule); die Vorrunden-Reste aus R13
-wurden vorher als geschlossen verifiziert.</p>
-<p><strong>P1 — Review-Gate: <code>status="skipped"</code> wurde als <code>passed=True</code> gespeichert.</strong>
-<code>validate_review_result({"status": "skipped"})</code> setzte <code>passed = not has_errors</code> und
-normalisierte danach auf <code>status="passed"</code>. Die Tool-Ausgabe sagte „skipped", die
-Plan-Datei „passed", und <code>plan_complete</code> öffnete das Gate ohne Review. <code>skipped</code>
-gewinnt jetzt immer (<code>passed=False</code>).</p>
 
 
 <hr>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes existing local transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle…">
+<meta name="description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes existing local transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle…">
+<meta property="og:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes existing local transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle…">
+<meta name="twitter:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Claude+Code%2C+Codex+%26+Cursor+memory+%E2%80%94+local+MCP+memory%2C+session+history+search+%26+coding+agent+handoff.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing local transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery of recorded code edits, and repository memory.",
+  "description": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery and attribution of recorded code edits, and repository memory.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-04T14:55:49.000Z",
+  "dateModified": "2026-12-04T21:01:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1736
+    "userInteractionCount": 1738
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing local transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery of recorded code edits, and repository memory.</p>
+    <p class="summary-text">deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery and attribution of recorded code edits, and repository memory.</p>
     <ul class="summary-highlights">
-      <li>Searches existing session history across 53 coding agents</li>
-      <li>Runs locally without LLM calls or API keys</li>
-      <li>Supports handoffs, code recovery, and repository memory</li>
+      <li>Searches existing transcripts without API keys.</li>
+      <li>Transfers goals and open work between agents.</li>
+      <li>Indexes transcripts into a local append-only index.</li>
     </ul>
   </div>
 </section>
@@ -165,7 +165,10 @@
 <p align="center"><b>Instant local memory for 53 coding agents — reads the session logs already on your disk.</b><br>
 <b>97.2% R@5</b> on LongMemEval-S · <b>58% fewer tokens</b> · <b>0</b> LLM calls, <b>$0</b> API cost, <b>0.7 ms</b> lookup · one Go binary.</p>
 
+
 <p align="center">English | <a href="docs/readme/README.zh.md">简体中文</a> | <a href="docs/readme/README.zh-TW.md">繁體中文</a> | <a href="docs/readme/README.ja.md">日本語</a> | <a href="docs/readme/README.ko.md">한국어</a> | <a href="docs/readme/README.es.md">Español</a> | <a href="docs/readme/README.pt.md">Português</a> | <a href="docs/readme/README.fr.md">Français</a> | <a href="docs/readme/README.de.md">Deutsch</a> | <a href="docs/readme/README.ru.md">Русский</a> | <a href="docs/readme/README.tr.md">Türkçe</a> | <a href="docs/readme/README.hi.md">हिन्दी</a></p>
+
+
 
 <p align="center">
   <a href="https://trendshift.io/repositories/83640"><img src="https://trendshift.io/api/badge/trendshift/repositories/83640/daily?language=Go" alt="vshulcz/deja-vu — #1 Go Repository Of The Day on Trendshift" width="250" height="55"></a>
@@ -180,16 +183,17 @@
   <a href="https://vshulcz.github.io/deja-vu/">Website</a> · <a href="https://vshulcz.github.io/deja-vu/view/">Live demo</a> · <a href="https://vshulcz.github.io/deja-vu/guide/getting-started.html">Docs</a> · <a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">Benchmarks</a> · <a href="https://vshulcz.github.io/deja-vu/guide/compare.html">Compare</a> · <a href="docs/ARCHITECTURE.md">Architecture</a>
 </p>
 
+
 <p align="center"><img src="https://raw.githubusercontent.com/vshulcz/deja-vu/main/assets/demo.gif" width="720" alt="deja-vu answering a question from prior session history"></p>
+
 
 <pre><code class="language-sh">npx @vshulcz/deja-vu install --auto                # install and wire detected agents (~10 s)
 curl -fsSL https://raw.githubusercontent.com/vshulcz/deja-vu/main/install.sh | sh &amp;&amp; deja install --auto
-brew install deja-vu &amp;&amp; deja install --auto        # macOS / Linux (Windows: scoop / winget below)
-claude plugin marketplace add vshulcz/deja-vu &amp;&amp; claude plugin install deja-vu@deja-vu
-codex plugin marketplace add https://github.com/vshulcz/deja-vu &amp;&amp; codex plugin add deja-vu@deja-vu
-gemini extensions install https://github.com/vshulcz/deja-vu
-opencode plugin add opencode-deja
 </code></pre>
+<p><sub>Also via Homebrew, Scoop/winget, and native plugins for Claude Code, Codex, Gemini CLI, and opencode — see <a href="#install">Install</a>.</sub></p>
+
+
+
 <table align="center">
 <tbody><tr>
 <td align="center" width="33%">Recall<br><b>97.2% R@5</b> (LongMemEval-S)<br><sub>all 500 questions</sub></td>
@@ -197,6 +201,8 @@ opencode plugin add opencode-deja
 <td align="center" width="33%">Speed<br><b>13.6 s</b> to index 19,195 sessions<br><sub>0.7–0.8 ms in-process · 26 ms first answer · 97 ms p50</sub></td>
 </tr>
 </tbody></table>
+
+
 
 <h4>How it compares</h4>
 <table>
@@ -252,6 +258,8 @@ opencode plugin add opencode-deja
 </tr>
 </tbody></table>
 <p><sub>Every driver, corpus, and <code>tools/list</code> token counter (<code>tiktoken o200k_base</code>) is in this repo — <a href="https://vshulcz.github.io/deja-vu/guide/day-zero.html">day-zero benchmark</a> · <a href="https://vshulcz.github.io/deja-vu/guide/compare.html">full comparison</a> · <a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">LongMemEval &amp; LoCoMo runs</a>.</sub></p>
+
+
 <pre><code class="language-sh">$ deja "jwt refresh token"             # lexical + structural search across 53 coding agents
 $ deja handoff --to codex              # transfer goal, decisions &amp; open work across agents
 $ deja restore internal/auth/jwt.go    # recover an edit span replaced before git commit
@@ -278,6 +286,7 @@ $ deja audit --secrets                 # inspect store paths, cleanup risk &amp;
 <li><strong>Filter:</strong> prefix by agent (<code>codex:</code>), time (<code>today</code>, <code>yesterday</code>, <code>week</code>, <code>month</code>), or project (<code>in:&lt;project&gt;</code>).</li>
 <li><strong>Act:</strong> <code>r</code> resumes in the native harness; <code>o</code> hands off to another agent; <code>tab</code> switches between current project, all projects, and <strong>Deleted</strong> transcripts retained in the index (<code>R</code> restores, <code>D</code> deletes, <code>?</code> shows bindings).</li>
 </ul>
+<p><a id="install"></a></p>
 <h3>Install</h3>
 <p><code>install.sh</code> installs the binary to <code>~/.local/bin</code>; <code>deja install --auto</code> wires MCP recall and hooks into detected agents and builds the initial index (~10 s).</p>
 <p align="center"><img src="https://raw.githubusercontent.com/vshulcz/deja-vu/main/assets/banner.png" width="700" alt="First-run index summary and sample query"></p>
@@ -286,10 +295,11 @@ $ deja audit --secrets                 # inspect store paths, cleanup risk &amp;
 <summary><b>Package managers, Windows (Scoop / winget), native plugin bundles, and binary-only setup</b></summary>
 
 <p>Alternative installers: <code>brew install deja-vu</code>, <code>mise use -g aqua:vshulcz/deja-vu</code>, <code>nix run github:numtide/llm-agents.nix#deja-vu</code>, <code>go install github.com/vshulcz/deja-vu/cmd/deja@latest</code>, or <code>npx @vshulcz/deja-vu "query"</code> to run without installing. Desktop MCP clients can open the signed <code>.mcpb</code> bundle from the <a href="https://github.com/vshulcz/deja-vu/releases/latest">latest release</a>.</p>
-<p>Codex CLI, opencode, Claude Code, Qwen, and OpenClaw also accept native marketplace/registry installs (alongside <a href="cursor-plugin/"><code>cursor-plugin/</code></a> for Cursor and <a href="antigravity-plugin/"><code>antigravity-plugin/</code></a> for Antigravity; Copilot CLI installs only the skill from the bundle — run <code>deja install copilot-auto</code> for hooks and MCP):</p>
-<pre><code class="language-sh">codex plugin marketplace add https://github.com/vshulcz/deja-vu &amp;&amp; codex plugin add deja-vu@deja-vu
+<p>Codex CLI, opencode, Claude Code, Gemini CLI, Qwen, and OpenClaw also accept native marketplace/registry installs (alongside <a href="cursor-plugin/"><code>cursor-plugin/</code></a> for Cursor and <a href="antigravity-plugin/"><code>antigravity-plugin/</code></a> for Antigravity; Copilot CLI installs only the skill from the bundle — run <code>deja install copilot-auto</code> for hooks and MCP):</p>
+<pre><code class="language-sh">claude plugin marketplace add vshulcz/deja-vu &amp;&amp; claude plugin install deja-vu@deja-vu
+codex plugin marketplace add https://github.com/vshulcz/deja-vu &amp;&amp; codex plugin add deja-vu@deja-vu
+gemini extensions install https://github.com/vshulcz/deja-vu
 opencode plugin add opencode-deja
-claude plugin marketplace add vshulcz/deja-vu &amp;&amp; claude plugin install deja-vu@deja-vu
 </code></pre>
 <p><code>install.sh</code> targets macOS and Linux and exits with <code>unsupported OS</code> on Windows. On Windows, install via Scoop or winget, or extract <code>deja-vu_&lt;version&gt;_windows_amd64.zip</code> from the <a href="https://github.com/vshulcz/deja-vu/releases/latest">latest release</a> onto <code>PATH</code>:</p>
 <pre><code class="language-powershell">scoop install deja-vu
@@ -525,7 +535,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <h3>Supported harnesses</h3>
 <p>All fifty-three supported coding agents share one index, CLI, and MCP server (<code>DEJA_*_ROOT</code> and upstream relocation env vars are honored; <a href="https://vshulcz.github.io/deja-vu/registry/README.html">session format registry</a>). TRAE IDE transcripts live in an encrypted database, so <code>deja install trae-ide</code> wires MCP and skills (plus hooks under <code>trae-ide-auto</code> once enabled in IDE settings) without transcript ingestion.</p>
 
-<p>aider · Amp · Ante · Antigravity · Cherry Studio · Claude Code · Claw Code · Cline · CodeArts Desktop · CodeBuddy Code · CodeWhale · Codex CLI · Command Code · Continue · Copilot CLI · VS Code Copilot Chat · Crush · Cursor · DeepSeek Harness · Devin CLI · Doubao · Gemini CLI · gajae-code · Goose · Grok Build · Hermes · JetBrains AI Assistant · Junie · Kilo Code · Kimchi Coding · Kimi Code · Kiro · MiniMax Code · MiMo-Code · Muse Code · TeleAgent · Omnigent · omp (Oh My Pi) · OpenClaw · opencode · Orca · pi · prime-agent (PrimeIntellect) · Qoder · Qwen Code · GigaCode CLI · Reasonix · Roo Code · Senpi · TRAE CLI · Windsurf / Devin Desktop · ZCode · Zed.</p>
+<p>Claude Code · Codex CLI · Cursor · opencode · Gemini CLI · Antigravity · OpenClaw · Hermes · Zed · aider · Amp · Ante · Cherry Studio · Claw Code · Cline · CodeArts Desktop · CodeBuddy Code · CodeWhale · Command Code · Continue · Copilot CLI · VS Code Copilot Chat · Crush · DeepSeek Harness · Devin CLI · Doubao · gajae-code · Goose · Grok Build · JetBrains AI Assistant · Junie · Kilo Code · Kimchi Coding · Kimi Code · Kiro · MiniMax Code · MiMo-Code · Muse Code · TeleAgent · Omnigent · omp (Oh My Pi) · Orca · pi · prime-agent (PrimeIntellect) · Qoder · Qwen Code · GigaCode CLI · Reasonix · Roo Code · Senpi · TRAE CLI · Windsurf / Devin Desktop · ZCode.</p>
 <details>
 <summary>What each one supports</summary>
 
@@ -1081,6 +1091,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <summary><h3>Harnesses with a package of their own</h3></summary>
 
 <p><code>deja install --auto</code> wires all integrations directly. Ecosystem-native packages are also published and interoperate without duplicate registration:</p>
+
 <table>
 <thead>
 <tr>
@@ -1195,6 +1206,8 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td><a>Add MCP to CC Switch</a></td>
 </tr>
 </tbody></table>
+
+
 <p>Standalone agent skills (<code>npx skills add https://github.com/vshulcz/deja-vu --skill deja-search</code>, <code>openclaw skills install @vshulcz/deja-search</code>, <code>hermes skills install vshulcz/deja-vu/skills/deja-search</code>) drive the installed <code>deja</code> binary.</p>
 </details>
 
