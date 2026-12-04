@@ -264,6 +264,10 @@ Description
 
 Manage tools: list available tools, or disable/enable specific tools for the current session. Disabling a tool removes it from the agent's toolset and triggers a session reset.
 
+`/mcp`
+
+CLI-only. Open the interactive MCP server picker to inspect configured and plugin MCP servers, toggle individual tools live (zero reconnects), reconnect, enable/disable, or authenticate/deauthenticate OAuth servers.
+
 `/toolsets`
 
 List available toolsets
@@ -724,7 +728,7 @@ Cycle tool progress display, or set it with a mode word. **Off by default on mes
 
 `/yolo`
 
-Toggle YOLO mode — skip all dangerous command approval prompts.
+Toggle YOLO mode — skip all dangerous command approval prompts. Turning it on takes a gateway admin in a DM or per-user session; it is refused in shared chats and threads.
 
 `/approve [session|always]`
 
@@ -756,7 +760,7 @@ Invoke any installed skill by name.
 
 ## Notes
 
--   `/skin`, `/backup`, bare `/reload` (`.env`), `/tools`, `/toolsets`, `/browser`, `/config`, `/cron`, `/paste`, `/image`, `/statusbar`, `/plugins`, `/wake`, `/journey`, `/redraw`, `/clear`, `/history`, `/copy`, `/handoff`, `/prompt`, `/pet`, `/timestamps`, and `/quit` are **CLI-only** commands.
+-   `/skin`, `/backup`, bare `/reload` (`.env`), `/tools`, `/mcp`, `/toolsets`, `/browser`, `/config`, `/cron`, `/paste`, `/image`, `/statusbar`, `/plugins`, `/wake`, `/journey`, `/redraw`, `/clear`, `/history`, `/copy`, `/handoff`, `/prompt`, `/pet`, `/timestamps`, and `/quit` are **CLI-only** commands.
 -   `/skills` is **CLI-only for search/browse/install**; its write-approval review subcommands (`pending`, `approve`, `reject`, `diff`, `approval`) also work on messaging platforms when `skills.write_approval` is on. `/memory` works on **both** surfaces.
 -   `/verbose` is **CLI-only by default**, but can be enabled for messaging platforms by setting `display.tool_progress_command: true` in `config.yaml`. When enabled, it cycles the `display.tool_progress` mode and saves to config.
 -   `/verbose focus` and the `/verbose` modes share one suppression path (`display.tool_progress`), so they can never contradict each other: `/verbose focus on` pins tool progress to `off` and stashes your mode under `display.focus_saved_tool_progress`; `/verbose focus off` restores it; cycling `/verbose` while focus is on takes the mode back and clears the focus badge. Focus view is display-only — it never changes conversation history, the system prompt, or anything sent to the model, so it has zero prompt-cache impact.

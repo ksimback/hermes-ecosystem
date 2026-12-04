@@ -154,7 +154,7 @@ Do not manually dispatch `Stable Release` with a final tag. Recovery keeps the o
 
 When a stable run fails, its completion event starts `Stable Release Publication`, which at once reruns only the failed jobs in the same GitHub Actions run. There is no backoff and no schedule. The pass applies only the oldest unresolved retry, because GitHub keeps only one pending run in the shared stable-release concurrency group. The rerun waits in that group until the pass ends. At most two retries are admitted (run attempts 2 and 3). After attempt 3 fails, the claim is burned and the sequencer may resolve later claims. A lost retry request, or a crash between publication mutations, is recovered by the next failure event or by dispatching `Stable Release Publication` by hand.
 
-Every source install/update E2E leg also retries itself once inside its own job (`tests/install/e2e-assets/leg_retry.py`): a failed leg reruns all of its phases from a clean workroot, and a leg that passes on that retry is flagged `FLAKY` in its log and step summary. A known failure (`tests/install/KNOWN_FAILURES.md`) is never retried.
+Every source install/update E2E leg also retries itself once inside its own job (`tests/install/e2e-assets/leg_retry.py`) when a network or service fault failed it: the failing phase's last lines must match `scripts/build/transient-failures.json` (the definition the desktop build's own download retries use). Such a leg reruns all of its phases from a clean workroot, and a leg that passes on that retry is flagged `FLAKY` in its log and step summary. Any other failure fails at once, its log saying why it was not retried: a retry of a deterministic red only doubles the time to it. A known failure (`tests/install/KNOWN_FAILURES.md`) is never retried.
 
 ### Waive a flaky test
 
@@ -278,7 +278,7 @@ For an existing stable release that predates this metadata, supply `baseline-man
 
 ## Explicit exclusions and policy
 
--   Desktop Playwright E2E (`e2e-desktop.yml`) is deferred at the owner's request because it is flaky. It is reported as deferred, not passed. Stabilize it and prove repeatable CI runs before adding it to this gate.
+-   Desktop core E2E (`e2e-desktop-core.yml`) and Desktop update E2E (`e2e-desktop-update.yml`) are required on release runs.
 -   Install/update E2E and native signed-package acceptance are **not** deferred. Only a claim without the `install-e2e`, `smoke` or `upgrade` lane removes them, and the gate then requires them to be skipped.
 -   PR-only history, label and diff review checks do not apply to a stable tag. All applicable source CI jobs still run, regardless of changed paths.
 -   OSV vulnerability findings retain their existing advisory policy. Required scanner execution failures are failures, not advisory findings.

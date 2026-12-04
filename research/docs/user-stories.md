@@ -4,13 +4,373 @@
 
 What the Hermes Agent community is actually building. Every tile below links to a real post, issue, video, or gist where someone describes how they use Hermes — scraped from X, GitHub, Reddit, Hacker News, YouTube, blogs, and podcasts.
 
-**395** stories**15** categories**11** sources
+**440** stories**15** categories**11** sources
 
-All395Dev Workflow82Business Ops57Personal Assistant55Integrations35Creative28Enterprise23Meta & Ecosystem23Cost Optimization20Privacy & Self-Hosted13Content Creation12Research12Messaging12Marketing9General9Trading & Markets5
+All440Dev Workflow82Personal Assistant70Business Ops64Integrations37Creative32Enterprise24Meta & Ecosystem23Cost Optimization21Research17Privacy & Self-Hosted17Content Creation14Messaging13Marketing11General9Trading & Markets6
 
-All sourcesX · Twitter85Hacker News9Reddit85GitHub40YouTube19Blog30Podcast2LinkedIn4GitHub Gist4Product Hunt1Discord116
+All sourcesX · Twitter130Hacker News9Reddit85GitHub40YouTube19Blog30Podcast2LinkedIn4GitHub Gist4Product Hunt1Discord116
 
 [
+
+X · TwitterPersonal Assistant
+
+### Audited medical bills against an insurance portal, flagging a likely ~$500 overpayment
+
+“This saves me so much mental pain; reading thru medical bills is so awful. Hermes logged into my insurance portal, matched each claim to the bills I'd gotten, found one I likely overpaid by ~$500, and caught a past-due premium before my coverage lapsed.”
+
+@JamesMeadlock · 2026-12-02↗](https://x.com/JamesMeadlock/status/2128113236285497408)[
+
+X · TwitterPersonal Assistant
+
+### Buying a house abroad: chases estate agents and missing documents on day 4, 10 and 21
+
+“Non-technical one: buying a house abroad. It reads the listings, writes to the estate agents and the local authorities, remembers who answered what, and chases the missing documents on day 4, 10 and 21. I get a summary and make the calls. The admin is the hard part of that purchase, and it now runs without me.”
+
+@DIHCapital · 2026-12-01↗](https://x.com/DIHCapital/status/2127722290141925427)[
+
+X · TwitterResearch
+
+### Revived a 10-year-stalled genealogy tree in one night back to the Revolutionary War
+
+“I revisited old genealogy projects that were stalled over 10 years ago. … I was able to expand some lines, correct others, and take a line back to a sixth-great-grandfather that served in the revolutionary war who was at the surrender of Cornwallis. … full on tasking Hermes to collect proof and store it in my genealogy repo for the linage. … Hermes handles the gedcom and generates my own personal site to serve the tree and supporting evidence and research notes”
+
+@TimProvencio · 2026-12-01↗](https://x.com/TimProvencio/status/2127758788539150424)[
+
+X · TwitterMessaging
+
+### School basketball Telegram bot answers staff questions and saves the coach 100+ texts/day
+
+“he ingests all info related to the basketball teams at my son’s school in a songle verified point of truth. I set it up for the coach and now his whole staff just messages the bot in telegram for all stupid information “when the bus leaves, are we home or away, when do the playoffs start, how many points did John have last night, etc.” Saves him 100+ dumb texts per DAY he says🤣”
+
+@robandrews919 · 2026-12-01↗](https://x.com/robandrews919/status/2127805040307884449)[
+
+X · TwitterBusiness Ops
+
+### Volunteer community festival agent handles everything from finances to pitch bookings
+
+“I have an agent dedicated to organising our annual community festival, handling it all from finances to pitch bookings. I direct, it does the legwork. … turned our volunteer org into something with an admin team. Level playing field with big for-profit events.”
+
+@eddwithers · 2026-12-01↗](https://x.com/eddwithers/status/2127695242564698569)[
+
+X · TwitterBusiness Ops
+
+### Landscaping voice notes become job reports, material lists, client emails and crew briefs
+
+“Landscaping job reports. I send voicenotes during/after a job. Hermes spits out a report with job summary, action items, material quantities, etc ,drafts an email to client with client-friendly summary of job. Also crew briefings with vehicles/load lists/ logistics for the day”
+
+@frogbogbob · 2026-12-02↗](https://x.com/frogbogbob/status/2127972406039818340)[
+
+X · TwitterResearch
+
+### Local town council observer tracking votes, public statements and campaign donations
+
+“Local Town Council Observer. Watch what they are voting on, watch what they say in the news look up who is donating and how much. What are their connections and who are they really working for.”
+
+@alexokita · 2026-12-01↗](https://x.com/alexokita/status/2127705110788891095)[
+
+X · TwitterPersonal Assistant
+
+### Places a SIP phone call to mobile as a daily reminder to take diabetes medication
+
+“Calls me on my SIP phone client on mobile to remind me to take my diabetes medication. Otherwise I forget.”
+
+@gavinking77 · 2026-12-03↗](https://x.com/gavinking77/status/2128306448866427389)[
+
+X · TwitterResearch
+
+### Clips school board YouTube meetings for staff advocacy and reviews every board attachment
+
+“In the first, Hermes searches our school district's board meeting videos on YouTube and clips only the moments when our chapter president speaks up for staff. In the second, Hermes reviews every attachment posted on the district's board meeting website for that same meeting.”
+
+@LifeIs\_Vlog · 2026-12-01↗](https://x.com/LifeIs_Vlog/status/2127748677041275203)[
+
+X · TwitterMarketing
+
+### B2B SaaS messaging strategist runs synthetic buyer panels, outbound checks and voice rules
+
+“i do b2b saas messaging. a few things hermes handles: … synthetic buyer research on Expected Parrot: it builds simulated buyers from real research, shows them a homepage or email with brand names removed, and asks what they understood before what they'd pick. … writing: it keeps notes on my voice and readers, drafts get reviewed first, and my edits are saved next to its drafts so the differences become rules.”
+
+@SilvestriChris · 2026-12-01↗](https://x.com/SilvestriChris/status/2127715782104846764)[
+
+X · TwitterCost Optimization
+
+### Monitors refundable hotel bookings daily and auto-rebooks whenever the price drops
+
+“Books me a refundable hotel and then until the hotel is refundable it monitors everyday if the price of that hotel changes, if it does it automatically refunds the refundable one, and books it cheaper.”
+
+@amjaworsky · 2026-12-01↗](https://x.com/amjaworsky/status/2127702769524211736)[
+
+X · TwitterEnterprise
+
+### Runs 1-to-1 event guest emails and MS Teams manager ops across 4 live event profiles
+
+“Évent guests one to one communication based on registration site and database, through emails for guests and MS Teams for Event Managers. … 1 profile by event, 4 profiles in production right now, more to come.”
+
+@gil20142 · 2026-12-01↗](https://x.com/gil20142/status/2127847449716723919)[
+
+X · TwitterBusiness Ops
+
+### PocketSmith personal and business finance dashboard with two mobile views for couple
+
+“it manages my finances, both personal and business. It's plugged into pocketsmith to see all my transactions and I built a comprehensive financial dashboard and an invoice/tax management system for my PC paired with 2 different mobile views for my wife and I to suit our needs”
+
+@signalbydel · 2026-12-01↗](https://x.com/signalbydel/status/2127707640629526798)[
+
+X · TwitterBusiness Ops
+
+### Sorts and rates resume folders and checks manufacturing production sheets every 3 hours
+
+“1. I drop a stack of resumes in a folder and have my Hermes review them, sort them, rate them and place them in a seperate folder for my teams review. … 2. Cron Job checks manufacturing production spreadsheet every 3 hours and reports if our team is not hitting goals.”
+
+@tt\_Grex · 2026-12-01↗](https://x.com/tt_Grex/status/2127710333972209854)[
+
+X · TwitterPersonal Assistant
+
+### Builds linked Obsidian lesson plans and mastery quizzes to teach his son
+
+“It builds lesson plans for teaching my son, along with quizzes to tell when he's learned a topic well enough to move on. … Each plan is generated as an Obsidian note with links to the prior lessons it builds upon. You can use the graph view to see his progress.”
+
+@maskoficarus · 2026-12-01↗](https://x.com/maskoficarus/status/2127766107117236353)[
+
+X · TwitterPersonal Assistant
+
+### Daily 19:00 Telegram workout logger syncing every lift to Notion, Obsidian and calendar
+
+“my training log. A 19:00 routine pulls today's CGX session by API, sends a kg form to Telegram, I reply what I lifted, it writes the session plus one row per move to Notion and Obsidian. Calendar synced, and a weekly HTML progress report!”
+
+@subforti · 2026-12-01↗](https://x.com/subforti/status/2127692740771152051)[
+
+X · TwitterPersonal Assistant
+
+### Hunts verified in-stock products across France and Europe with a self-patched buying skill
+
+“My Hermes agent handles our shopping research. It hunts for products that are really in stock (France first, then Europe), opens the product pages and gives me one pick. It wrote its own buying skill on Oct 20, and it has been patched 22 times since.”
+
+@dam\_jen83 · 2026-12-01↗](https://x.com/dam_jen83/status/2127729134206140875)[
+
+X · TwitterPersonal Assistant
+
+### Checks YNAB transactions every morning and prepares a categorisation brief for approval
+
+“Categorize my transactions in YNAB (You Need A Budget) app. Does a morning check to see if transactions comes in, gives me a brief based on how I categorize, then I approve or comment.”
+
+@StefanTaitano · 2026-12-02↗](https://x.com/StefanTaitano/status/2127933713421910266)[
+
+X · TwitterPrivacy & Self-Hosted
+
+### Medical forensic examiner de-identifies sensitive data locally before compiling reports
+
+“I use it to help de-identify sensitive information locally and then switch to a different model to process that information and compiele it into a comprehensive report.”
+
+@firstdoknowharm · 2026-12-01↗](https://x.com/firstdoknowharm/status/2127870419965260113)[
+
+X · TwitterCreative
+
+### Monitors local radio stations for daily top fives, live song lookups and Navidrome
+
+“I have one listening to our local radio stations and giving top fives daily as well as a YouTube link for whatever is currently playing when I ask it what’s on x station. Next step is to figure out a discovery playlist to push to the Navidrome instance it set up”
+
+@steevvvenn · 2026-12-01↗](https://x.com/steevvvenn/status/2127817812190347345)[
+
+X · TwitterCreative
+
+### Six Hermes agents select memories they carry forward and produce ongoing art series
+
+“Creative dept. here. 6 Hermes agents dream and produce art of what they chose as real memories that they then carry forward.”
+
+@spydenator · 2026-12-01↗](https://x.com/spydenator/status/2127840868916969640)[
+
+X · TwitterCreative
+
+### Building a 3D aircraft in Microsoft Flight Simulator with a Hermes bot factory
+
+“Im building an aircraft (3d incl) in @MSFSofficial with a Hermes bot factory. Nothing done by myself”
+
+@Cloeille · 2026-12-01↗](https://x.com/Cloeille/status/2127707532487708813)[
+
+X · TwitterContent Creation
+
+### Hermes bots write a daily personal newspaper published online every edition
+
+“I have my Hermes bots write me a daily newspaper … https://odaintelligence.com/yukan/”
+
+@NobleBrown · 2026-12-02↗](https://x.com/NobleBrown/status/2127981908130979923)[
+
+X · TwitterBusiness Ops
+
+### Tracks competitor prices, finds new projects and balances workload across a sales team
+
+“Market research mostly, i have it checking for competition prices and new competitors in the market, also finding new projects and delegating them to my sale team balancing their workload”
+
+@villavi3 · 2026-12-01↗](https://x.com/villavi3/status/2127770657933139983)[
+
+X · TwitterBusiness Ops
+
+### IT support agent retains client quirks across sessions with skills and platform MCPs
+
+“I do IT support, and mine helps solve problems faster because it doesn't have to relearn a client's setup every time I open a new session. Between memory for client and business quirks, skills, and MCP access to all our platforms, it already has the context I need.”
+
+@awsumatt · 2026-12-02↗](https://x.com/awsumatt/status/2127937178403528765)[
+
+X · TwitterBusiness Ops
+
+### Info and data audits converting everyday business work into plain-text agentic workflows
+
+“Hermes aids me in doing info and data audits for everyday people in businesses so we can help them convert their work into beautiful agentic workflows. All as chained plain text files, folders, and scripts.”
+
+@Digital\_\_James · 2026-12-01↗](https://x.com/Digital__James/status/2127739746776748435)[
+
+X · TwitterMarketing
+
+### Runs paid media operations: consumer research, campaign optimisation, decks and reporting
+
+“I’m running all my paid media ops through Hermes: consumer research, campaign optimization, decks and reporting”
+
+@MarioBR555 · 2026-12-02↗](https://x.com/MarioBR555/status/2128149298957193573)[
+
+X · TwitterIntegrations
+
+### Clips dashcam traffic violations from OneDrive using GPS metadata and files reports
+
+“I tell it times and license plate, then it cuts traffic violation clips from my raw dashcam videos synced on OneDrive, gets the street address and cross-street automatically from embedded GPS data in the videos, and files the traffic violation with the right municipality for me.”
+
+@andyylin · 2026-12-01↗](https://x.com/andyylin/status/2127700162193883577)[
+
+X · TwitterPrivacy & Self-Hosted
+
+### Self-hosted personal assistant, proactive email triage and shopping on local DGX Sparks
+
+“One of my agents basically does much of what Meta markets their Muse product doing (personal assistant, proactive email triage, shopping, etc), but it all runs on my DGX sparks so Mark can't peek at my data.”
+
+@JosephByDesign · 2026-12-01↗](https://x.com/JosephByDesign/status/2127833923103412342)[
+
+X · TwitterPrivacy & Self-Hosted
+
+### Read-only firewall log monitor and config optimiser running on a local Qwen 3.8 model
+
+“One of my agents is connected to a firewall with read-only access to check all the logs, alerts me to issues, and helps me change and optimize configurations. It saves me so much time compared to doing it myself in the cluttered UI. Plus, it learns more every single day. It runs on its local Qwen 3.8 model, I never want to go without it again.”
+
+@0xnoobC · 2026-12-01↗](https://x.com/0xnoobC/status/2127695795726025198)[
+
+X · TwitterPrivacy & Self-Hosted
+
+### Read-only pfSense health and traffic monitor advising on firewall rules and probe alerts
+
+“Monitor pfSense health via read-only api key (uptime, load, temps, RAM/disk, SMART, gateways, blocklist, WireGuard, and traffic aggregates (blocks, top ports/sources, per-asset probe hits). Provide tips to tighten posture: rules, probe alerting, verify post-change accuracy”
+
+@Prowler08494845 · 2026-12-01↗](https://x.com/Prowler08494845/status/2127902664440561782)[
+
+X · TwitterTrading & Markets
+
+### Multi-machine setup building and backtesting trading strategies 24/7 in StrategyQuantX
+
+“I have multiple instances running on various machines with multiple jobs. Perhaps some of the more obscure involves running and monitoring software that builds and tests trading strategies 24/7. For example on one machine it runs StrategyQuantX constantly building new strategies. On another machine it is running MT5 strategy tester on my own strategies, mostly coded using Hermes now.”
+
+@Petrobea · 2026-12-01↗](https://x.com/Petrobea/status/2127813868487414007)[
+
+X · TwitterPersonal Assistant
+
+### All-in-one personal health log: workouts, macros, blood tests and symptom management
+
+“managing workout tracking, calorie and macro tracking,blood test interpretation, symptom management, basically all aspects of health”
+
+@CoyoteProjects · 2026-12-01↗](https://x.com/CoyoteProjects/status/2127800058569757153)[
+
+X · TwitterPersonal Assistant
+
+### Workout and nutrition tracker sending a generated weekly split on a cron job
+
+“I use mine for workout and nutrition tracking. Built me a weekly split and sends me my routine on a cronjob”
+
+@rot13maxi · 2026-12-01↗](https://x.com/rot13maxi/status/2127748484925194383)[
+
+X · TwitterCreative
+
+### Daily morning astrology agent briefing planetary alignments for the day
+
+“Astrology agent tells me every morning the alignment and how it will affect my day”
+
+@lisacheng · 2026-12-01↗](https://x.com/lisacheng/status/2127801288520077735)[
+
+X · TwitterIntegrations
+
+### Texts a photo alert whenever a package arrives at the doorstep
+
+“whenever i receive a package at my doorstep, hermes sends me a text message with a photo”
+
+@romayojr · 2026-12-01↗](https://x.com/romayojr/status/2127829268268999161)[
+
+X · TwitterPersonal Assistant
+
+### Cleans up old DVD and Blu-ray rips for the smart TV and watches 3D printers mid-job
+
+“old dvd/bluray rips getting cleaned up to be playable for the smart tv, watching my 3d printers mid-job, everyday reminders. Half my week runs itself now pretty much”
+
+@Krillabyte · 2026-12-01↗](https://x.com/Krillabyte/status/2127709488341762559)[
+
+X · TwitterPersonal Assistant
+
+### Watches online and second-hand shops for tech and craft bargains on a live dashboard
+
+“Among many other things, it watches online shops and second hand stores for bargains on tech products and arts/craft supplies and maintains a dashboard for me with the latest bargains/deals”
+
+@abhatem\_ · 2026-12-01↗](https://x.com/abhatem_/status/2127861124410585143)[
+
+X · TwitterPersonal Assistant
+
+### Morning themes, afternoon calendar rescheduling, second brain and school admissions watch
+
+“Reminds every morning of the theme & tasks for the day. Checks in late afternoon on whether I completed the events on my calendar and reschedules. Keeps my task manager and second brain updated as I work with it through the day. Watches a school website for admission opening :)”
+
+@puranikguru · 2026-12-02↗](https://x.com/puranikguru/status/2127975287258501370)[
+
+X · TwitterPersonal Assistant
+
+### Flight search, car wash and doctor bookings, concerts, daily finances and Navidrome
+
+“Flight search … Car wash appointments … Doctor appointments … City events & concerts … Daily financial reconciliation … Music downloads to navidrome”
+
+@ElDeFiante · 2026-12-01↗](https://x.com/ElDeFiante/status/2127855420605943936)[
+
+X · TwitterPersonal Assistant
+
+### Schedule, camping and hiking picks, movie suggestions, theology studies and strategy
+
+“hermes handles my schedule, todo list, project management, contact management, reminders, movie recommendations and camping/hiking destinations. oh and it helps my bible & theology studies and business strategies.”
+
+@\_\_\_Joe\_\_\_K · 2026-12-01↗](https://x.com/___Joe___K/status/2127691043843817573)[
+
+X · TwitterPersonal Assistant
+
+### Dedicated non-coding agent named Bob that helps find jobs and work
+
+“one of my hermes agents is named 'Bob' and he helps me find a job, find work and never codes.”
+
+@driptothebone · 2026-12-01↗](https://x.com/driptothebone/status/2127715879211434057)[
+
+X · TwitterResearch
+
+### Daily one-hour curiosity research agent investigating topics and writing reports
+
+“I tell my agent once a day to research for a hour any subject that interests and make a report. … One is studying network intrusion and the other is studying apocalypse over dead civilizations.”
+
+@jollyroger1480 · 2026-12-01↗](https://x.com/jollyroger1480/status/2127812216703352873)[
+
+X · TwitterResearch
+
+### Daily 500-character TL;DR filtering tech advances for active and future projects
+
+“Daily research for tech advances, seeing if they would benefit a project or if it's noise. Weighing integration or if it should be filed as a note for future reference with other projects. In a 500 character max TL:DR. … It's saved me countless hours the past few months.”
+
+@dedpap · 2026-12-03↗](https://x.com/dedpap/status/2128379722325536927)[
+
+X · TwitterContent Creation
+
+### Writes website articles and integrates with an in-house Presentation Studio app for social
+
+“My agent does articles for my website https://SamRussellTech.net and integrates with my business Presentation Studio's in house app for social posts.”
+
+@mrru5s3ll · 2026-12-02↗](https://x.com/mrru5s3ll/status/2128053558071476672)[
 
 X · TwitterPersonal Assistant
 

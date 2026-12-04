@@ -434,6 +434,10 @@ Restart the gateway and update Hermes. For a 405 loop see [WhatsApp Web version]
 
 Update Hermes to get the latest bridge version. Re-pair only if the log says the session logged out.
 
+**`bridge.log` says "WhatsApp cannot decrypt incoming messages … (Bad MAC)"**
+
+The socket is up but the paired session no longer decrypts what contacts send (repeated `Bad MAC` / `No session record` with no successful decrypt since). The dashboard and desktop app show WhatsApp as `retrying` with this message, and the bridge's `/health` reports `healthy: false` with a `decrypt` block. Re-pair from the dashboard or run `hermes whatsapp`; the warning clears by itself if a message decrypts again.
+
 **macOS: "Node.js not installed" but node works in terminal**
 
 launchd services don't inherit your shell PATH. Run `hermes gateway install` to re-snapshot your current PATH into the plist, then `hermes gateway start`. See the [Gateway Service docs](/docs/user-guide/messaging/#macos-launchd) for details.

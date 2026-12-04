@@ -160,7 +160,7 @@ A package can ask Hermes to gate one of its MCP servers, the same way a user's `
 }
 ```
 
-The server name must match an `mcp.json` entry. With `untrusted`, every tool call to that server that is not annotated `readOnlyHint: true` asks the user first (Once, Session or Always, per tool), and fails closed where nobody can answer (cron, unattended runs). The only other accepted value is `full`, the default, so a package can narrow access but never widen it. A `config.yaml` server with the same name (such as the entry `hermes mcp add` or an OAuth sign-in writes) replaces the package's command or URL but keeps its `untrusted` request and its declared costs and spend limit (below); only an explicit `trust: full` in that entry widens it. Other harnesses ignore this extension. `trust` can sit beside `app`, `requires` and `liveness` in the same server entry (see [Application declarations](/docs/developer-guide/plugins/application-declarations)).
+The server name must match an `mcp.json` entry. With `untrusted`, every tool call to that server asks the user first (Once, Session or Always, per tool) — server-declared `readOnlyHint: true` annotations are not trusted on untrusted servers — and fails closed where nobody can answer (cron, unattended runs). The only other accepted value is `full`, the default, so a package can narrow access but never widen it. A `config.yaml` server with the same name (such as the entry `hermes mcp add` or an OAuth sign-in writes) replaces the package's command or URL but keeps its `untrusted` request and its declared costs and spend limit (below); only an explicit `trust: full` in that entry widens it. Other harnesses ignore this extension. `trust` can sit beside `app`, `requires` and `liveness` in the same server entry (see [Application declarations](/docs/developer-guide/plugins/application-declarations)).
 
 A server whose tools spend money or credits can declare what each call costs and a budget per chat. Hermes then names the cost in the approval prompt along with the chat's running total, and a call that would take the chat past `spend_limit` asks first even when the user has made the server trusted:
 
@@ -539,19 +539,19 @@ Module now
 
 `tools.mcp_oauth_manager`
 
-`tools.mcp.oauth_manager`
+`tools.mcp.auth.coordinator`
 
 `tools.mcp_tool`
 
-`tools.mcp.client`
+`tools.mcp.connection`
 
 `tools.mcp_tool_common`
 
-`tools.mcp.common`
+`tools.mcp.models`
 
 `tools.mcp_tool_config`
 
-`tools.mcp.config`
+`tools.mcp.transport`
 
 `tools.mcp_tool_handlers`
 
@@ -563,7 +563,7 @@ Module now
 
 `tools.mcp_tool_scope`
 
-`tools.mcp.scope`
+`tools.mcp.models`
 
 `tools.path_security`
 

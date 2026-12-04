@@ -42,7 +42,7 @@ The following is the complete skill definition that Hermes loads when this skill
 
 # Unreal Engine MCP Skill
 
-Companion skill for the `unreal-engine` entry in the Hermes MCP catalog. The MCP server (Epic's official, experimental "Unreal MCP" plugin, internal id `ModelContextProtocol`) runs INSIDE the Unreal Editor process and exposes editor functionality as typed tools. This skill teaches how to drive it well: discovering the live tool surface, sequencing calls safely, translating plain-English asks into scenes that actually look good, and verifying work visually. The user should never need to touch the editor beyond launching it.
+Companion skill for an `unreal-engine` MCP server in Hermes. The MCP server (Epic's official, experimental "Unreal MCP" plugin, internal id `ModelContextProtocol`) runs INSIDE the Unreal Editor process and exposes editor functionality as typed tools. This skill teaches how to drive it well: discovering the live tool surface, sequencing calls safely, translating plain-English asks into scenes that actually look good, and verifying work visually. The user should never need to touch the editor beyond launching it.
 
 ## When to Use
 
@@ -63,11 +63,11 @@ Two halves, in this order: the editor side must be up before Hermes connects.
 
 ### One-time, Hermes side
 
-hermes mcp install unreal-engine
+hermes mcp add unreal-engine --url [http://127.0.0.1:8000/mcp](http://127.0.0.1:8000/mcp)
 
-This writes the `mcp_servers.unreal-engine` HTTP entry pointing at `http://127.0.0.1:8000/mcp` and probes the live server for its tools. Run it while the editor + server are up so the probe sees the real surface. If the user changed port/path in Editor Preferences, edit the `url` in `~/.hermes/config.yaml` under `mcp_servers.unreal-engine` to match.
+Answer "no" when it asks whether the server needs authentication: the editor-embedded server accepts only local connections and has no auth. This writes the `mcp_servers.unreal-engine` HTTP entry and probes the live server for its tools. Run it while the editor + server are up so the probe sees the real surface. If the user changed port/path in Editor Preferences, edit the `url` in `~/.hermes/config.yaml` under `mcp_servers.unreal-engine` to match.
 
-Do NOT use `ModelContextProtocol.GenerateClientConfig` for Hermes — that writes `.mcp.json`\-style files for Claude Code/Cursor/etc. Hermes connects from `config.yaml` via the catalog entry.
+Do NOT use `ModelContextProtocol.GenerateClientConfig` for Hermes — that writes `.mcp.json`\-style files for Claude Code/Cursor/etc. Hermes connects from `config.yaml` via that `mcp_servers.unreal-engine` entry.
 
 ### Every session
 
@@ -103,7 +103,7 @@ The discovery walk, always in this order:
 
 Cache what you learn for the session; re-list only after the editor side changes (new plugin enabled, toolset authored, `RefreshTools` run).
 
-The alternative eager mode (`Enable Tool Search` off in Editor Preferences) advertises every tool as its own `mcp_unreal_engine_{tool}` entry. Discovery then happens at `hermes mcp install`/`configure` time instead. Tool-search mode is the default and what this skill assumes; it also keeps schema tokens out of every API call, so prefer it.
+The alternative eager mode (`Enable Tool Search` off in Editor Preferences) advertises every tool as its own `mcp_unreal_engine_{tool}` entry. Discovery then happens at `hermes mcp add`/`configure` time instead. Tool-search mode is the default and what this skill assumes; it also keeps schema tokens out of every API call, so prefer it.
 
 See `references/tool-surface.md` for the shipped toolset catalog, authoring custom toolsets, and the full plugin configuration/console-command reference.
 
