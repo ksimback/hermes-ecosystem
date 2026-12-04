@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow#software",
   "name": "agentiker-plan-follow",
-  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for archiving and restoring plans, coordinating sessions, and Git operations such as branch management and pull-request creation.",
+  "description": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for Git operations, plan archiving and restoration, due dates, and coordination across sessions.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-plan-follow",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-plan-follow",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-03T07:42:04.000Z",
+  "dateModified": "2026-12-03T12:35:48.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">328·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for archiving and restoring plans, coordinating sessions, and Git operations such as branch management and pull-request creation.</p>
+    <p class="summary-text">plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for Git operations, plan archiving and restoration, due dates, and coordination across sessions.</p>
     <ul class="summary-highlights">
-      <li>Includes review profiles and task-scope drift checks.</li>
-      <li>Supports plan templates, due dates, and task status tracking.</li>
-      <li>Provides cross-session locks and notifications.</li>
+      <li>Includes review profiles and task verification tools.</li>
+      <li>Provides Git tools for branches, commits, and pull requests.</li>
+      <li>Supports plan templates and cross-session locks and notifications.</li>
     </ul>
   </div>
 </section>
@@ -160,9 +160,9 @@
 <p><strong>Structured plan creation, task enforcement, review gates, parallel groups, auto-verify/commit, plan validation, due dates, archive/restore, and session isolation.</strong></p>
 </blockquote>
 <blockquote>
-<p>39 tools · 3 hooks · 13 templates · 1556 tests · 0.5.33</p>
+<p>39 tools · 4 hooks · 13 templates · 1924 tests · 0.5.53</p>
 </blockquote>
-<p><a href=""><img src="https://img.shields.io/badge/version-0.5.33-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1556%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.5.53-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1924%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
 <hr>
 <h3>📋 Table of Contents</h3>
 <ul>
@@ -266,9 +266,9 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 <hr>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.5.50-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1895%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.5.50</p>
-<p><strong>Tests:</strong> 1895 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.5.53-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-1924%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.5.53</p>
+<p><strong>Tests:</strong> 1924 tests</p>
 <p><strong>Tools (39):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -543,64 +543,48 @@ plan_pr_create(title="Fix validation", body="...")           # Create PR
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.5.50] — 2026-12-03</h3>
-<h4>Nacharbeiten zu Runde 13: R13-33 und Per-Modul-Coverage</h4>
-<p><strong>R13-33 — <code>dry_run</code> und <code>cleanup</code> widersprachen sich.</strong> Beim Aufräumen des
-Coord-State meldete <code>plan_coord_cleanup(dry_run=true)</code> <strong>32 freigebbare Locks</strong>,
-der echte Lauf entfernte <strong>0</strong>. Ursache: der dry_run zählte nur nach Alter, während
-<code>cleanup_stale_locks</code> seit 0.5.33 zusätzlich verlangt, dass die Besitzer-Session fehlt
-oder selbst stale ist — und der echte Lauf zuerst die stale Sessions löscht, wodurch
-deren Locks besitzerlos werden. Jetzt berechnen beide Seiten dieselbe Menge:
-<code>_stale_session_ids()</code> und <code>_stale_lock_paths()</code> werden von Cleanup und dry_run
-gemeinsam genutzt, der dry_run simuliert die Reihenfolge (Sessions prunen, dann Locks).
-Damit stimmt die Vorschau wieder mit dem Ergebnis überein — auch im Grenzfall
-<code>session_max_age=0</code>, wo der Cleanup Lock und Session gemeinsam entfernt.</p>
-<p><strong>Per-Modul-Coverage ≥90 %.</strong> Die Gesamtdeckung lag bei 95,98 %, sechs Module aber
-darunter (Fehler- und Randpfade, die kein Fix berührt hatte). Neu abgedeckt:</p>
-<table>
-<thead>
-<tr>
-<th>Modul</th>
-<th>vorher</th>
-<th>jetzt</th>
-</tr>
-</thead>
-</table>
-<h3>[0.5.49] — 2026-12-02</h3>
-<h4>Bug-Hunt Runde 13: 30 Befunde, alle im Frischprozess reproduziert</h4>
-<p>Vollständiger Hunt über alle 14 k LOC (Baseline 1805 Tests grün, 96 % Coverage).
-Referenz mit Repro-Pfaden: <code>references/bughunt-2026-12-02.md</code>. Ein Subagenten-Befund
-wurde widerlegt (<code>STATE.active_plan_sig</code> ist session-scoped) und als False Positive
-geführt.</p>
-<p><strong>P1 — Daten und Pfade</strong></p>
+<h3>[0.5.53] — 2026-12-03</h3>
+<h4>Hygiene — Manifest, Dependencies, Doku</h4>
 <ul>
-<li><strong>Template-Name war ungeprüft</strong> (<code>plan_templates.py</code>): <code>save_user_template("../../x")</code>
-schrieb <code>*.yaml</code> außerhalb <code>TEMPLATES_DIR</code>, <code>delete_user_template</code> löschte dort. Jetzt
-Whitelist (<code>A-Z a-z 0-9 . _ -</code>, kein <code>..</code>) plus <code>resolve()</code>-Prüfung, Fehler als
-<code>status=error</code>.</li>
-<li><strong><code>coord_state</code> ohne <code>_state_lock</code></strong>: <code>register_session</code>, <code>update_session</code>,
-<code>unregister_session</code>, <code>send_notification</code>, <code>get_notifications</code>, <code>clear_notifications</code>
-machten read-modify-write ohne die Lock, die der eigene Kommentar ab Z. 126 für alle
-mutierenden Funktionen verlangt. Messung mit 24 Prozessen: 22/24 Sessions und 22/24
-Notifications verloren — und <code>index_owner()</code> verliert damit den Besitzer, was den</li>
+<li><strong>Dependency-Obergrenzen:</strong> <code>rich&gt;=13</code> → <code>rich&gt;=13,&lt;15</code>, <code>PyYAML&gt;=6</code> → <code>PyYAML&gt;=6,&lt;7</code>
+— in <code>pyproject.toml</code> <strong>und</strong> <code>plugin.yaml</code> gleichlautend (Doctor-Policy verlangt
+Obergrenzen; Drift zwischen beiden Quellen ist damit ausgeschlossen).</li>
+<li><strong><code>repo:</code> aus <code>plugin.yaml</code> entfernt.</strong> Das Feld steht nicht im Manifest-v2-Schema
+(<code>_KNOWN_MANIFEST_FIELDS</code>) und erzeugte bei jedem Boot
+<code>unknown manifest field(s) ignored: repo</code>. Die Repo-URL steht im README.</li>
+<li><strong><code>registry.deregister("todo")</code> entfernt.</strong> Das Builtin heißt <code>todo_list</code> (Toolset
+<code>todo</code>); ein Tool <code>todo</code> existiert nicht mehr. Der Aufruf war ein No-op, loggte aber
+„built-in 'todo' tool deregistered“ — eine falsche Erfolgsmeldung. Tests
+(<code>test_init.py</code>) prüfen jetzt das Gegenteil (<code>assert_not_called</code>), der Companion-Skill
+beschreibt das Verhalten korrekt.</li>
+<li><strong>Companion-Skill-Kopf</strong> auf 0.5.53 gezogen (stand noch auf v0.5.44/1.8.1).</li>
 </ul>
-<h3>[0.5.48] — 2026-12-02</h3>
-<h4>Auto-Verify nennt die Umgebung als Ursache</h4>
-<p>Scheitert ein verify-Befehl, weil der Interpreter kein pytest hat oder der Befehl
-im PATH des Gateway-Prozesses fehlt, trug das Ergebnis bisher nur <code>exit_code</code> und
-<code>stderr</code> — gesucht wurde der Fehler dann im Code, obwohl die Umgebung schuld war.
-<code>auto_verify_task</code> liefert jetzt ein <code>hint</code>-Feld:</p>
+<h3>[0.5.52] — 2026-12-03</h3>
+<h4>Build-Fix — Plugin ließ sich nicht installieren (Flat-Layout)</h4>
+<p>Ohne Paket-Deklaration im <code>pyproject.toml</code> scheiterte der Wheel-Build an der
+Flat-Layout-Autoerkennung: <code>error: Multiple top-level packages discovered in a flat-layout: ['data', 'skills', 'dashboard', 'references']</code>. Der Plugin-Manager
+konnte die Dependencies dadurch nicht installieren (<code>hermes status</code> brach mit
+<code>Call to setuptools.build_meta.get_requires_for_build_editable failed</code> ab) und
+legte pro Versuch einen neuen Env-Baum an.</p>
 <ul>
-<li><code>No module named pytest</code> → Interpreter absolut setzen
-(<code>/usr/bin/python3 -m pytest …</code>), nicht bloss <code>python3</code>.</li>
-<li>Shell-eigenes „Kommando nicht gefunden" → absoluter Pfad oder ein Script unter
-<code>~/.hermes/scripts/</code>.</li>
+<li><code>[tool.setuptools] packages = []</code> — Hermes lädt das Plugin aus seinem
+Verzeichnis als Paket <code>plan_follow</code>; eine Kopie in <code>site-packages</code> würde diese
+Fassung verschatten und nach Updates veralteten Code ausliefern.</li>
+<li><code>requires = ["setuptools&gt;=69", "wheel"]</code>.</li>
+<li>Verifiziert mit <code>uv build --wheel</code> und dem echten PM-Pfad (Member-Snapshot
+<code>plugin-sources/plan_follow-2c1dc191bbd636df</code>).</li>
 </ul>
-<p>Ein fehlendes Eingabefile (<code>cat: daten.csv: No such file or directory</code>) erzeugt
-bewusst <strong>keinen</strong> PATH-Hinweis. Die erste Fassung prüfte auf <code>No such file</code> und
-meldete damit bei jedem fehlenden File einen falschen PATH-Fehler; der Hinweis
-greift jetzt nur bei einer Shell-Meldung in der ersten Zeile (deutsch und
-englisch).</p>
+<h3>[0.5.51] — 2026-12-03</h3>
+<h4>Bug-Hunt Runde 14 auf <code>plan_follow</code> — 26 Befunde (3× P1, 19× P2, 4× P3)</h4>
+<p>Alle 26 Befunde im Frischprozess reproduziert (Skripte: <code>~/.hermes/cache/scratch/r14/</code>),
+nach dem Fix gegen dieselben Repros erneut geprüft. Deferred-Lauf mit drei parallelen
+Tiefenanalysen (State/Session, IO/Concurrency, Randmodule); die Vorrunden-Reste aus R13
+wurden vorher als geschlossen verifiziert.</p>
+<p><strong>P1 — Review-Gate: <code>status="skipped"</code> wurde als <code>passed=True</code> gespeichert.</strong>
+<code>validate_review_result({"status": "skipped"})</code> setzte <code>passed = not has_errors</code> und
+normalisierte danach auf <code>status="passed"</code>. Die Tool-Ausgabe sagte „skipped", die
+Plan-Datei „passed", und <code>plan_complete</code> öffnete das Gate ohne Review. <code>skipped</code>
+gewinnt jetzt immer (<code>passed=False</code>).</p>
 
 
 <hr>
@@ -767,7 +751,7 @@ git config core.hooksPath .githooks
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 50</div>
+        <div class="stars">★ 51</div>
         <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
       </a>
       <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">

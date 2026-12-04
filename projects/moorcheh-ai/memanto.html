@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>moorcheh-ai/memanto — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Memanto is a memory agent that runs alongside other agents, shares what they learn, handles contradictions and stale information, and briefs agents before they…">
+<meta name="description" content="Memanto is a memory agent that runs alongside other agents, combining what they learn and briefing them before they act. It can extract knowledge from…">
 <link rel="canonical" href="https://hermesatlas.com/projects/moorcheh-ai/memanto">
 <meta property="og:title" content="moorcheh-ai/memanto — Hermes Atlas">
-<meta property="og:description" content="Memanto is a memory agent that runs alongside other agents, shares what they learn, handles contradictions and stale information, and briefs agents before they…">
+<meta property="og:description" content="Memanto is a memory agent that runs alongside other agents, combining what they learn and briefing them before they act. It can extract knowledge from…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/moorcheh-ai/memanto">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="moorcheh-ai/memanto — Hermes Atlas">
-<meta name="twitter:description" content="Memanto is a memory agent that runs alongside other agents, shares what they learn, handles contradictions and stale information, and briefs agents before they…">
+<meta name="twitter:description" content="Memanto is a memory agent that runs alongside other agents, combining what they learn and briefing them before they act. It can extract knowledge from…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=memanto&amp;subtitle=Memory+that+AI+Agents+Love%21&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/moorcheh-ai/memanto#software",
   "name": "memanto",
-  "description": "Memanto is a memory agent that runs alongside other agents, shares what they learn, handles contradictions and stale information, and briefs agents before they act. The README says it can run locally or through Memanto Cloud and connect with coding tools so agents can recall memory across sessions.",
+  "description": "Memanto is a memory agent that runs alongside other agents, combining what they learn and briefing them before they act. It can extract knowledge from conversations, reconcile conflicting or outdated memories, and run locally or use Memanto Cloud for hosted sync and team sharing.",
   "url": "https://hermesatlas.com/projects/moorcheh-ai/memanto",
   "codeRepository": "https://github.com/moorcheh-ai/memanto",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "moorcheh-ai",
     "url": "https://github.com/moorcheh-ai"
   },
-  "dateModified": "2026-12-02T19:48:19.000Z",
+  "dateModified": "2026-12-03T19:13:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 2429
+    "userInteractionCount": 2456
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">328·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,11 +120,11 @@
   <p class="project-desc">Memory that AI Agents Love!</p>
 
   <div class="meta-row">
-    <span class="stars">★ 2.4K</span>
+    <span class="stars">★ 2.5K</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-02</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Memanto is a memory agent that runs alongside other agents, shares what they learn, handles contradictions and stale information, and briefs agents before they act. The README says it can run locally or through Memanto Cloud and connect with coding tools so agents can recall memory across sessions.</p>
+    <p class="summary-text">Memanto is a memory agent that runs alongside other agents, combining what they learn and briefing them before they act. It can extract knowledge from conversations, reconcile conflicting or outdated memories, and run locally or use Memanto Cloud for hosted sync and team sharing.</p>
     <ul class="summary-highlights">
-      <li>No LLM tokens are used when writing memory.</li>
-      <li>Memories are searchable as soon as they are written.</li>
-      <li>Agents can share memory across sessions.</li>
+      <li>Writes are searchable immediately without LLM calls.</li>
+      <li>Exports memory as Markdown and supports imports from five named tools.</li>
+      <li>Provides commands for memory conflicts, policies, and agent briefings.</li>
     </ul>
   </div>
 </section>
@@ -215,7 +215,7 @@
 <p>Or by hand:</p>
 <pre><code class="language-bash">pip install memanto
 memanto login      # Memanto Cloud: approve in your browser, no key to copy
-memanto connect    # pick your tools (claude-code, cursor, codex, github-copilot… 15 tools) and the agent they share
+memanto connect    # pick your tools (claude-code, cursor, codex, github-copilot… 13 tools) and the agent they share
 </code></pre>
 <p>Prefer local? Run <code>memanto</code> and pick <strong>Memanto local</strong> (on-prem with Docker, or a free Moorcheh key).</p>
 <p>That's the whole setup. No code changes, no wrapper, no vector database to run. Your agent now remembers across sessions, and so does every other agent you connect.</p>
@@ -242,7 +242,7 @@ memanto connect    # pick your tools (claude-code, cursor, codex, github-copilot
 <h4>🧭 It knows what's true <em>now</em></h4>
 <p>Your agent said "we're on Postgres" in March and "we moved to MongoDB" last week. A flat vector store returns both, and your agent has to guess. Memanto <strong>supersedes rather than appends</strong>: the current belief comes first, the old one is kept with its date, and contradictions between agents are flagged for you to review. Ask what's true now, or what you believed on any past date. Those are two different questions, and Memanto answers both.</p>
 <h4>🔓 It's yours, all of it</h4>
-<p>Your memory runs on your machine (Docker + Ollama, no account, nothing leaves). It exports as plain Markdown you can read, diff and commit. It imports from Mem0, Letta, Supermemory, Zep and Hindsight with one command. It's fully open source, with no paid tier holding back the useful half.</p>
+<p>Your memory runs on your machine (Docker + Ollama, no account, nothing leaves). It exports as plain Markdown you can read, diff and commit. It imports from Mem0, Letta, Supermemory, Zep and Hindsight with one command. The core memory agent is Apache 2.0 open source and runs fully locally, with Memanto Cloud optional for hosted sync and team sharing.</p>
 <hr>
 <h3>A memory agent, not a memory API</h3>
 <blockquote>
@@ -302,11 +302,11 @@ memanto connect    # pick your tools (claude-code, cursor, codex, github-copilot
 </thead>
 <tbody><tr>
 <td><strong>Coding agents</strong></td>
-<td>Claude Code · Cursor · Codex · GitHub Copilot · VS Code · Gemini CLI · Windsurf · Cline · Continue · Goose · Roo Code · OpenCode · Antigravity · Augment · Kimi Code · Grok Build · Pi</td>
+<td>Claude Code · Cursor · Codex · GitHub Copilot · VS Code · Devin Desktop (formerly Windsurf) · Cline · Continue · Goose · OpenCode · Antigravity · Augment · Kimi Code · Grok Build · Pi</td>
 </tr>
 <tr>
 <td><strong>Agent frameworks</strong></td>
-<td>LangChain · LangGraph · LlamaIndex · CrewAI · AG2 (AutoGen) · Google ADK · Amazon Bedrock AgentCore · Pydantic AI · NVIDIA NeMo Agent Toolkit · OpenAI SDK · Vercel AI SDK · Mastra · VoltAgent · Hermes Agent · OpenClaw · Eve · n8n</td>
+<td>LangChain · LangGraph · LlamaIndex · CrewAI · AG2 (AutoGen) · Google ADK · Amazon Bedrock AgentCore · Pydantic AI · NVIDIA NeMo Agent Toolkit · OpenAI SDK · Vercel AI SDK · Composio · Mastra · VoltAgent · Hermes Agent · OpenClaw · Eve · n8n</td>
 </tr>
 <tr>
 <td><strong>Protocols &amp; signals</strong></td>
@@ -369,7 +369,7 @@ memanto.answer("Does Alex drink dairy?")
 
 <hr>
 <h3>Proof, not adjectives</h3>
-<p><strong>Public benchmarks</strong> (<a href="https://arxiv.org/abs/2604.22085">paper</a>): <strong>89.8%</strong> on LongMemEval and <strong>87.1%</strong> on LoCoMo, with a single retrieval query and no LLM at ingestion. Datasets and harness are open at <a href="https://huggingface.co/moorcheh">huggingface.co/moorcheh</a>.</p>
+<p><strong>Public benchmarks</strong> (<a href="https://arxiv.org/abs/2604.22085">paper</a>): <strong>89.8%</strong> on LongMemEval-S (500 questions) and <strong>87.1%</strong> on LoCoMo (4 reasoning categories, 10 dialogues), using Gemini 3 as reader, Claude Sonnet 4 as judge, dynamic retrieval up to <code>k=100</code> chunks (<code>0.05</code> ITS threshold), a single retrieval query, and no LLM at ingestion. Datasets and harness are open at <a href="https://huggingface.co/moorcheh">huggingface.co/moorcheh</a>.</p>
 <p><strong>Head-to-head suites</strong> live in this repo. Each one is reproducible, and three use no LLM judge at all:</p>
 <table>
 <thead>
@@ -621,7 +621,7 @@ go get github.com/moorcheh-ai/memanto/sdks/go  # Go
 <tr>
 <td>Tool integration</td>
 <td><code>memanto connect ...</code></td>
-<td>Claude Code, Codex, Cursor, Windsurf, Antigravity, Gemini CLI, Cline, Continue, OpenCode, Goose, Roo, GitHub Copilot, Augment, Kimi Code, Pi, or <code>connect multi</code> for several at once.</td>
+<td>Claude Code, Codex, Cursor, Devin Desktop (<code>windsurf</code>), Antigravity, Cline, Continue, OpenCode, Goose, GitHub Copilot, Augment, Kimi Code, Pi, or <code>connect multi</code> for several at once.</td>
 </tr>
 </tbody></table>
 <pre><code class="language-bash">memanto remember "User prefers concise answers" --type preference
@@ -689,7 +689,7 @@ memanto recall "user communication style" --type preference
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.6K</div>
+        <div class="stars">★ 64.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

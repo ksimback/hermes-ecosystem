@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>apelabs-dev/hermes-finance — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="hermes-finance is a self-hosted personal-finance dashboard that stores account data in a local SQLite file. It imports accounts, balances, and transactions…">
+<meta name="description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <link rel="canonical" href="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta property="og:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores account data in a local SQLite file. It imports accounts, balances, and transactions…">
+<meta property="og:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta name="twitter:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores account data in a local SQLite file. It imports accounts, balances, and transactions…">
+<meta name="twitter:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-finance&amp;subtitle=Self-hosted+personal-finance+dashboard%3A+Plaid+bank+sync%2C+categories%2C+budgets+and+rules%2C+with+agent+tools+that+stay+read-only+unless+you+approve+a+change.&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance#software",
   "name": "hermes-finance",
-  "description": "hermes-finance is a self-hosted personal-finance dashboard that stores account data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, with agent access through native tools, MCP, or the dashboard’s Ask panel.",
+  "description": "hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, bills, goals, loans, investments, and net worth, with data available to an agent through native tools, MCP, or the dashboard’s Ask panel.",
   "url": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance",
   "codeRepository": "https://github.com/apelabs-dev/hermes-finance",
   "applicationCategory": "BusinessApplication",
@@ -47,13 +47,13 @@
     "name": "apelabs-dev",
     "url": "https://github.com/apelabs-dev"
   },
-  "dateModified": "2026-12-03T07:32:18.000Z",
+  "dateModified": "2026-12-03T20:54:23.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 122
+    "userInteractionCount": 125
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">328·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,7 +120,7 @@
   <p class="project-desc">Self-hosted personal-finance dashboard: Plaid bank sync, categories, budgets and rules, with agent tools that stay read-only unless you approve a change.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 122</span>
+    <span class="stars">★ 125</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-finance is a self-hosted personal-finance dashboard that stores account data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, with agent access through native tools, MCP, or the dashboard’s Ask panel.</p>
+    <p class="summary-text">hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, bills, goals, loans, investments, and net worth, with data available to an agent through native tools, MCP, or the dashboard’s Ask panel.</p>
     <ul class="summary-highlights">
       <li>Stores financial data in a local SQLite file</li>
       <li>Supports Plaid, SimpleFIN Bridge, and file imports</li>
-      <li>Provides CLI commands for spending, bills, and net worth</li>
+      <li>Tracks budgets, recurring bills, goals, and net worth</li>
     </ul>
   </div>
 </section>
@@ -234,9 +234,10 @@ uv run finance bills --next 14d      # recurring bills coming up
 <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/plaid.md">Plaid setup</a>.</p>
 <blockquote>
 <p><strong>The 10-connection rule.</strong> A Plaid Trial account allows at most 10 Items (bank logins) for the life of the account,
-and removing one does not give the slot back. The app counts every connection ever made (<code>slots used: N / 10</code>),
-refuses to connect the same bank twice, and offers <strong>Reconnect</strong> (Link's update mode, no new Item) for a broken
-one. Never connect a bank a second time. Details: <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/plaid.md">Plaid setup</a>.</p>
+and removing one does not give the slot back. The app counts every connection ever made (<code>slots used: N / 10</code>,
+an estimate), allows several logins at one bank (each its own connection), and offers <strong>Reconnect</strong> (Link's update
+mode, no new Item) for a broken one. A link whose accounts overlap an existing login is never exchanged: the app
+asks first, and only Connect anyway stores it. Details: <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/plaid.md">Plaid setup</a>.</p>
 </blockquote>
 <h3>Install as a Hermes plugin</h3>
 <p>Version 0.2.0 is a beta. No bank or API key is required to install the plugin or read
@@ -415,8 +416,9 @@ protecting it.</li>
 multi-user or multi-account (several people with their own data and permissions) support, and no concurrent-session
 story (two people editing at once are not coordinated beyond SQLite's own locking). These are out of scope.</li>
 <li><strong>10 Plaid connections per database, ever.</strong> The cap is fixed in the code at the Trial plan's limit
-(<code>config.SLOT_LIMIT</code>). Every connection ever made counts. Use <strong>Reconnect</strong> for a broken one, never a second
-connection.</li>
+(<code>config.SLOT_LIMIT</code>), and the count shown is an estimate. Every connection ever made counts. Use <strong>Reconnect</strong> for
+a broken one; a second, different login at one bank is fine (it is its own connection), and the same login again is
+never exchanged — the app asks before it stores anything.</li>
 <li><strong>US banks only</strong> in Plaid Link. Totals count only accounts in the display currency (Settings → Region); nothing is converted.</li>
 <li><strong>SimpleFIN is read-only and balance-only for investments.</strong> It imports balances and transactions, not holdings or
 liability detail, and the account type is a guess you confirm once. It allows 24 requests a day and 6 manual syncs.</li>
@@ -493,7 +495,7 @@ and <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/AGENTS.md">
         <div class="name"><span class="org">bigph00t /</span> hermescraft</div>
       </a>
       <a class="related-row" href="/projects/hxsteric/mercury">
-        <div class="stars">★ 17</div>
+        <div class="stars">★ 18</div>
         <div class="name"><span class="org">hxsteric /</span> mercury</div>
       </a>
       <a class="related-row" href="/projects/bryercowan/hermes-embodied">

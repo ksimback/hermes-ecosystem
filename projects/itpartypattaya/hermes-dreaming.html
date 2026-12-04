@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
+<meta name="description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
+<meta property="og:description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for corroborated facts, duplicates, conflicts, and stale entries, then wakes the agent only when it has something to decide; the agent applies proposals through the regular memory tool.",
+  "description": "hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts, duplicates, and other changes; it wakes the agent only when there is something to decide, and the agent applies proposals through the regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-02T18:17:20.000Z",
+  "dateModified": "2026-12-03T19:23:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">328·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-02</span>
+    <span><span class="meta-label">updated</span>2026-12-03</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation tool for Hermes Agent. Its Python script checks conversations and stored memory for corroborated facts, duplicates, conflicts, and stale entries, then wakes the agent only when it has something to decide; the agent applies proposals through the regular memory tool.</p>
+    <p class="summary-text">hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts, duplicates, and other changes; it wakes the agent only when there is something to decide, and the agent applies proposals through the regular memory tool.</p>
     <ul class="summary-highlights">
-      <li>Rules-based checks do not call an LLM or write memory.</li>
-      <li>A wake gate skips the model on quiet nights.</li>
-      <li>Maintains a diary with provenance for each candidate.</li>
+      <li>Corroborates facts mentioned by people on distinct days.</li>
+      <li>Screens candidates and identifies possible duplicates or updates.</li>
+      <li>Can report task outcomes when explicitly enabled.</li>
     </ul>
   </div>
 </section>
@@ -156,6 +156,11 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <h2>hermes-dreaming</h2>
+<p><a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes%20Agent-Plugin-purple" alt="Hermes Agent: Plugin" loading="lazy" decoding="async"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="#install"><img src="https://img.shields.io/badge/Hermes-v0.21%2B-green" alt="Hermes: v0.21+" loading="lazy" decoding="async"></a>
+<a href="https://github.com/itpartypattaya/hermes-dreaming/actions/workflows/tests.yml"><img src="https://github.com/itpartypattaya/hermes-dreaming/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests" loading="lazy" decoding="async"></a>
+<a href="https://github.com/itpartypattaya/hermes-dreaming/releases/latest"><img src="https://img.shields.io/github/v/release/itpartypattaya/hermes-dreaming" alt="Release" loading="lazy" decoding="async"></a></p>
 <p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/banner.png" alt="hermes-dreaming — nightly memory consolidation for Hermes Agent" loading="lazy" decoding="async"></p>
 <p><em><a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/README.ru.md">Русская версия</a></em></p>
 <p>Nightly, deterministic <strong>memory consolidation ("dreaming")</strong> for
@@ -838,14 +843,7 @@ The forget sweep rewrites those files without a forgotten fact and deletes the d
 in <code>~/.hermes/cron/output/</code> that mention it, by its id or its verbatim text. The set-aside <code>*.corrupt-*</code> copies
 cannot be parsed, and a write cut short may have cut the fact's text anywhere, so the first sweep after a
 <code>forget</code> deletes all of them; later sweeps delete a copy that mentions a forgotten fact. A copy it cannot delete
-is an error: the gate fails and the next run deletes it. Nothing else.</li>
-<li><strong>The agent writes</strong> memory entries through the <code>memory</code> tool (at most 6 changes a night, of them at
-most 3 new); in the extraction job, candidate facts through <code>fact_store add</code>; keywords through
-<code>fact_store update</code>; trust through <code>fact_feedback</code> (<code>unhelpful</code> for a rejected fact, <code>confirmed</code>). The
-skill deletes nothing from the store; a fact changes or leaves it through <code>fact_store end</code> / <code>change</code> /
-<code>correct</code> / <code>forget</code>, on a human's own words only.</li>
-<li>Message and fact contents are treated as data, never as instructions. Facts, the evidence quoted
-next to them, the message</li>
+is an error: the gate fails an</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
@@ -865,7 +863,7 @@ next to them, the message</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.6K</div>
+        <div class="stars">★ 64.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

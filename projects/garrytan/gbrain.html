@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain indexes plain Markdown notes into local PGLite or Postgres, supporting keyword and vector search and a typed knowledge graph. Agents can access cited…">
+<meta name="description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain indexes plain Markdown notes into local PGLite or Postgres, supporting keyword and vector search and a typed knowledge graph. Agents can access cited…">
+<meta property="og:description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain indexes plain Markdown notes into local PGLite or Postgres, supporting keyword and vector search and a typed knowledge graph. Agents can access cited…">
+<meta name="twitter:description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain indexes plain Markdown notes into local PGLite or Postgres, supporting keyword and vector search and a typed knowledge graph. Agents can access cited answers and gap flags through MCP, and users can also search notes with a CLI.",
+  "description": "GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and graph retrieval without keys by default, and supports self-hosted or hosted use through MCP and a CLI; synthesis requires a connected agent or chat API key.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-12-03T07:22:37.000Z",
+  "dateModified": "2026-12-04T02:21:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 33844
+    "userInteractionCount": 33860
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">327·repos</span>
+    <span id="meta-count">328·repos</span>
     <span id="meta-version">hermes·v0.23.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,11 +120,11 @@
   <p class="project-desc">Garry's Opinionated OpenClaw/Hermes Agent Brain</p>
 
   <div class="meta-row">
-    <span class="stars">★ 33.8K</span>
+    <span class="stars">★ 33.9K</span>
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-03</span>
+    <span><span class="meta-label">updated</span>2026-12-04</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain indexes plain Markdown notes into local PGLite or Postgres, supporting keyword and vector search and a typed knowledge graph. Agents can access cited answers and gap flags through MCP, and users can also search notes with a CLI.</p>
+    <p class="summary-text">GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and graph retrieval without keys by default, and supports self-hosted or hosted use through MCP and a CLI; synthesis requires a connected agent or chat API key.</p>
     <ul class="summary-highlights">
-      <li>Markdown notes remain on disk and can use wikilinks and frontmatter.</li>
-      <li>Self-hosted setup supports local PGLite or Postgres with pgvector.</li>
-      <li>Available as self-hosted software or a hosted service.</li>
+      <li>Stores notes as plain Markdown with typed graph links</li>
+      <li>Provides keyless keyword search, backlinks, and cited retrieval</li>
+      <li>Supports self-hosted and hosted MCP access</li>
     </ul>
   </div>
 </section>
@@ -157,8 +157,9 @@
   <section class="readme" data-nosnippet>
     <h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/gbrain-wordmark-light.svg"><img src="https://raw.githubusercontent.com/garrytan/gbrain/main/docs/images/brand/gbrain-wordmark.svg" alt="GBrain" height="52"></picture></h1>
 
-<p><strong>GBrain gives your AI agents shared, cited memory over plain Markdown.</strong> Save a decision in Claude Code and find it in Codex, Cursor, or ChatGPT: GBrain indexes Markdown into local PGLite or Postgres with keyword + vector search and a typed knowledge graph—returning cited answers that flag gaps instead of isolated search chunks, over MCP and a CLI.</p>
-<p>MIT-licensed and free to self-host (starts keyless with local keyword + graph search; add an embedding key for vectors), or managed at <a href="https://gbrain.io">gbrain.io</a>.</p>
+<p><strong>GBrain gives your AI agents shared, cited memory over plain Markdown.</strong> Save a decision in Claude Code and find it in Codex, Cursor, or ChatGPT over MCP or the CLI. The default keyless brain retrieves and cites with keyword search and a typed knowledge graph; synthesis needs a connected agent or a chat API key.</p>
+<p>MIT-licensed and free to self-host, or managed at <a href="https://gbrain.io">gbrain.io</a>.</p>
+<p><strong>Status:</strong> <code>0.x</code> with frequent releases; <code>#stable</code> tracks soaked builds with a 14-day / 2-release deprecation window for documented CLI, MCP, and page contracts (<a href="https://github.com/garrytan/gbrain/blob/main/docs/STABILITY.md">stability</a>); the opt-in Rust engine is experimental and off by default.</p>
 <h3>What it looks like</h3>
 <p>Your notes stay plain Markdown—<code>[[wikilinks]]</code> and frontmatter become typed graph edges:</p>
 <pre><code class="language-markdown">---
@@ -171,7 +172,7 @@ Alice leads engineering at [[companies/acme]].
 <blockquote>
 <p><em>"What do I need to know before my meeting with Alice tomorrow?"</em></p>
 </blockquote>
-<p>GBrain follows links across Alice, Acme, and past meetings—and flags where the record stops:</p>
+<p>Your agent retrieves linked pages across Alice, Acme, and past meetings—returning cited answers that flag gaps:</p>
 <pre><code class="language-text">Alice leads engineering at Acme, a Series B fintech [people/alice, companies/acme].
 Last met April 22 on the enterprise tier [meetings/2026-04-22-pricing]:
 - Security review from Alice was due May 1 [meetings/2026-04-22-pricing].
@@ -191,17 +192,17 @@ assuming these items are still open.
 </thead>
 <tbody><tr>
 <td><strong>Best for</strong></td>
-<td>Local-first ownership, offline keyword + graph search, or your own Postgres + pgvector</td>
+<td>Local-first ownership, offline keyword + graph retrieval, or your own Postgres</td>
 <td>Always-on memory across Claude, ChatGPT, Codex, and Cursor with nothing to host</td>
 </tr>
 <tr>
-<td><strong>Storage &amp; keys</strong></td>
-<td>Local PGLite (zero API keys; add an embedding key for vector search) or Postgres + pgvector</td>
-<td>Managed Postgres + pgvector (hybrid search included; paid plans)</td>
+<td><strong>Engine &amp; keys</strong></td>
+<td>Local PGLite (default, zero keys: keyword + typed graph) or Postgres + pgvector; add an embedding key for hybrid search on either, or a chat key for CLI <code>think</code></td>
+<td>Managed Postgres + pgvector (hybrid keyword + vector search and typed graph included; paid plans)</td>
 </tr>
 <tr>
 <td><strong>Access</strong></td>
-<td>Local stdio MCP, or remote HTTPS via <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/remote-mcp.md">Tailscale</a></td>
+<td>Local stdio MCP + CLI, or remote HTTPS via <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/remote-mcp.md">Tailscale</a></td>
 <td>Native HTTPS OAuth (notes hosted on gbrain.io)</td>
 </tr>
 </tbody></table>
@@ -249,14 +250,12 @@ which gbrain
 <pre><code class="language-bash"># Isolated offline sample brain: 15 company pages, prints cited answers, touches no personal files
 gbrain sources demo company-brain
 
-# Index a Markdown folder keyless (--no-embed skips vector embeddings) and search it
+# Index a Markdown folder keyless (--no-embed skips embeddings), search it, and inspect graph edges
 gbrain import &lt;path-to-markdown-folder&gt; --no-embed
 gbrain search "pricing"
+gbrain backlinks &lt;slug&gt;    # typed incoming links from [[wikilinks]] &amp; frontmatter (e.g. companies/acme)
 </code></pre>
-<p>Optional—for standalone CLI synthesis, set <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code> in your environment (over MCP, your agent uses its own model):</p>
-<pre><code class="language-bash">gbrain think "what did we decide about pricing?"
-</code></pre>
-<p>For vector embeddings, Git sync, or Postgres + pgvector, see <a href="https://github.com/garrytan/gbrain/blob/main/docs/INSTALL.md">docs/INSTALL.md</a> and <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/move-to-postgres.md">move to Postgres</a>.</p>
+<p>The default keyless brain retrieves and cites (<code>search</code>, <code>backlinks</code>, <code>get</code>); synthesis needs a connected agent over MCP (uses its own model) or a chat key (<code>ANTHROPIC_API_KEY</code> / <code>OPENAI_API_KEY</code>) for standalone CLI <code>gbrain think "what did we decide about pricing?"</code>. For vector embeddings, Git sync, or Postgres + pgvector, see <a href="https://github.com/garrytan/gbrain/blob/main/docs/INSTALL.md">docs/INSTALL.md</a> and <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/move-to-postgres.md">move to Postgres</a>.</p>
 <h4>Hosted (gbrain.io)</h4>
 <ol>
 <li>Create a workspace at <a href="https://gbrain.io">gbrain.io</a>.</li>
@@ -296,6 +295,11 @@ gbrain setup claude-code --instructions-only
 <td><strong>Standalone vector DB</strong></td>
 <td>Fast semantic similarity search</td>
 <td>Plain Markdown files stay on disk, Git-diffable and rebuildable alongside full-text search and typed links</td>
+</tr>
+<tr>
+<td><strong>Memory products (Mem0, Zep, Letta)</strong></td>
+<td>Managed APIs and SDKs for conversational agent memory</td>
+<td>Plain Markdown on disk (Git-diffable, rebuildable), keyless local PGLite, and per-page permissions; published LongMemEval scores aren't comparable across vendors (different readers, judges, and budgets, self-reported—see <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md#not-comparable-other-memory-systems-longmemeval-numbers">docs/proof.md</a>)</td>
 </tr>
 </tbody></table>
 <h4>Measured benchmarks</h4>
@@ -346,6 +350,7 @@ gbrain setup claude-code --instructions-only
 <td><strong>GBrain behind by 4.2 pts</strong></td>
 </tr>
 </tbody></table>
+<p><strong>Builds &amp; caveats:</strong> Measured across separate builds—row 1 on <code>v0.60.613.0</code> (one person's private brain), row 2 on <code>v0.60.95.0</code> (LongMemEval-S was a development set, not held-out), row 3 on <code>51f865d78</code>, row 4 on <code>v0.60.110.0</code>, row 5 on <code>v0.60.748.0</code>, and row 6 on <code>v0.60.138.0</code> (LoCoMo also informed tuning). Full dates, judges, and 95% intervals live in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>.</p>
 <p><strong>When not to use GBrain:</strong> Skip it if your notes fit inside one prompt window, or if you are a single user grepping huge chat logs with no need for shared access or permissions (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/what-youd-build.md">what you'd build without GBrain</a>).</p>
 <h3>Architecture</h3>
 <pre><code class="language-mermaid">flowchart LR
@@ -384,7 +389,7 @@ gbrain setup claude-code --instructions-only
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.6K</div>
+        <div class="stars">★ 64.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

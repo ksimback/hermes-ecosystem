@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>trymorse/hermes-provider-morse — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
+<meta name="description" content="hermes-provider-morse adds Morse as a model provider for Hermes Agent, using an OpenAI-compatible API for open-weight models. It supports model selection,…">
+<link rel="canonical" href="https://hermesatlas.com/projects/trymorse/hermes-provider-morse">
+<meta property="og:title" content="trymorse/hermes-provider-morse — Hermes Atlas">
+<meta property="og:description" content="hermes-provider-morse adds Morse as a model provider for Hermes Agent, using an OpenAI-compatible API for open-weight models. It supports model selection,…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/trymorse/hermes-provider-morse">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-provider-morse&amp;subtitle=Morse+as+a+model+provider+for+Hermes+Agent%3A+private%2C+OpenAI-compatible+inference+for+open-weight+models&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="trymorse/hermes-provider-morse — Hermes Atlas">
+<meta name="twitter:description" content="hermes-provider-morse adds Morse as a model provider for Hermes Agent, using an OpenAI-compatible API for open-weight models. It supports model selection,…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-provider-morse&amp;subtitle=Morse+as+a+model+provider+for+Hermes+Agent%3A+private%2C+OpenAI-compatible+inference+for+open-weight+models&amp;kind=project+%C2%B7+plugins">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-provider-morse" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/trymorse/hermes-provider-morse#software",
+  "name": "hermes-provider-morse",
+  "description": "hermes-provider-morse adds Morse as a model provider for Hermes Agent, using an OpenAI-compatible API for open-weight models. It supports model selection, per-model metadata, reasoning settings, and reporting Morse's charged usage.",
+  "url": "https://hermesatlas.com/projects/trymorse/hermes-provider-morse",
+  "codeRepository": "https://github.com/trymorse/hermes-provider-morse",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "trymorse",
+    "url": "https://github.com/trymorse"
+  },
+  "dateModified": "2026-11-29T09:21:14.000Z",
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">328·repos</span>
+    <span id="meta-version">hermes·v0.23.6</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-provider-morse
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">trymorse</span><span class="slash">/</span>hermes-provider-morse
+  </h1>
+  <p class="project-desc">Morse as a model provider for Hermes Agent: private, OpenAI-compatible inference for open-weight models</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 0</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-11-29</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/trymorse/hermes-provider-morse" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://trymorse.ai/inference" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">hermes-provider-morse adds Morse as a model provider for Hermes Agent, using an OpenAI-compatible API for open-weight models. It supports model selection, per-model metadata, reasoning settings, and reporting Morse's charged usage.</p>
+    <ul class="summary-highlights">
+      <li>Configure with MORSE_API_KEY and an optional MORSE_BASE_URL.</li>
+      <li>Supports models listed by Morse, including GLM, Kimi, DeepSeek, and Qwen.</li>
+      <li>The plugin registers a model provider and no other components.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <h2>hermes-provider-morse</h2>
+<p><a href="https://trymorse.ai/inference">Morse</a> as a native model provider for
+<a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</p>
+<p>Morse serves open-weight models (GLM, DeepSeek, Kimi, Qwen and more) behind one private,
+OpenAI-compatible API at <code>https://inference.trymorse.ai/v1</code>.</p>
+<pre><code class="language-bash">hermes plugins install morse-provider        # or: hermes plugins install trymorse/hermes-provider-morse
+hermes plugins enable morse-provider
+echo 'MORSE_API_KEY=&lt;your key&gt;' &gt;&gt; ~/.hermes/.env   # create a key at https://console.trymorse.ai
+hermes --provider morse -m z-ai/glm-5.3
+</code></pre>
+<p>Or run <code>hermes model</code> and pick <strong>Morse</strong>.</p>
+<h3>What you get</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Model picker</strong></td>
+<td><code>z-ai/glm-5.3</code>, <code>moonshotai/kimi-k3.1-pro</code>, <code>deepseek/deepseek-v4-pro</code>, <code>qwen/qwen3.8-27b</code>, <code>z-ai/glm-5.3-flash</code> and <code>deepseek-ai/deepseek-v4.1-flash-uncensored</code>, all tool-calling. Any other id from <a href="https://api.trymorse.ai/v1/models">Morse's model list</a> also works with <code>-m</code>.</td>
+</tr>
+<tr>
+<td><strong>Model metadata</strong></td>
+<td>Context window, tool support, reasoning and image input are declared per model, so compression and image routing are right without guessing.</td>
+</tr>
+<tr>
+<td><strong>Reasoning</strong></td>
+<td><code>/reasoning</code> and <code>agent.reasoning_effort</code> go out as the top-level <code>reasoning_effort</code>, clamped to the levels each model lists. Unset sends nothing and the model's default applies.</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td><code>/usage</code> shows what Morse charged for each response (<code>usage.cost</code>), not an estimate.</td>
+</tr>
+</tbody></table>
+<p>The auxiliary model (compression, summaries) defaults to <code>z-ai/glm-5.3-flash</code>.</p>
+<h3>Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>MORSE_API_KEY</code></td>
+<td>Required. Create one at <a href="https://console.trymorse.ai">https://console.trymorse.ai</a>.</td>
+</tr>
+<tr>
+<td><code>MORSE_BASE_URL</code></td>
+<td>Optional. Defaults to <code>https://inference.trymorse.ai/v1</code>.</td>
+</tr>
+</tbody></table>
+<p>Put them in <code>~/.hermes/.env</code>.</p>
+<h3>Data disclosure</h3>
+<p>The plugin registers one model provider at import and nothing else: no tools, hooks, middleware,
+commands, background work or file access. It opens no connections itself. Hermes sends chat
+requests (prompts, tool schemas and results, attached images) and the model-list request to
+<code>https://inference.trymorse.ai/v1</code> (or <code>MORSE_BASE_URL</code>) through its own client, with
+<code>MORSE_API_KEY</code>, which Hermes reads. Usage is billed to your Morse account. No attribution
+headers and no telemetry.</p>
+<h3>Development</h3>
+<pre><code class="language-bash">hermes plugins validate .
+</code></pre>
+<h3>License</h3>
+<p>MIT, Copyright (c) 2026 Watermark Labs, Inc.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in plugins &amp; extensions</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
+        <div class="stars">★ 452</div>
+        <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 560</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
+        <div class="stars">★ 51</div>
+        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
+        <div class="stars">★ 18</div>
+        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
+        <div class="stars">★ 14</div>
+        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      </a>
+      <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
+        <div class="stars">★ 311</div>
+        <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
+      </a>
+      <a class="related-row" href="/projects/briancaffey/hermes-otel">
+        <div class="stars">★ 92</div>
+        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
+      </a>
+      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
+        <div class="stars">★ 42</div>
+        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
