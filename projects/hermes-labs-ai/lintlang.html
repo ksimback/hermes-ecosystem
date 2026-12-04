@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported content in project files, reports setup…">
+<meta name="description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported content in project files, reports setup…">
+<meta property="og:description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported content in project files, reports setup…">
+<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Static+analysis+for+AI+agent+configs%2C+tool+descriptions%2C+and+system+prompts+%E2%80%94+catches+vague+tool+descriptions%2C+missing+stop+conditions%2C+and+schema+gaps+before+they+reach+runtime.+Z&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported content in project files, reports setup defects with suggested fixes, and can output JSON, SARIF, and GitLab Code Quality reports.",
+  "description": "LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-04T01:31:46.000Z",
+  "dateModified": "2026-12-04T14:30:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported content in project files, reports setup defects with suggested fixes, and can output JSON, SARIF, and GitLab Code Quality reports.</p>
+    <p class="summary-text">LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
     <ul class="summary-highlights">
-      <li>Scans prompts, tool definitions, schemas, skills, and supported Python prompt code.</li>
-      <li>Finds issues such as ambiguous tools, missing bounds, and schema gaps.</li>
-      <li>Supports advisory findings and configurable CI gates.</li>
+      <li>Scans agent-facing content in project directories and specified files.</li>
+      <li>Findings include proposed fixes and line references when available.</li>
+      <li>Supports CI gates and reviewed baselines.</li>
     </ul>
   </div>
 </section>
@@ -170,8 +170,8 @@
 <p><a href="https://lintlang.ai/">Product page</a> · <a href="https://hermes-labs.ai/lintlang#playground">Playground</a> · <a href="https://pypi.org/project/lintlang/">PyPI</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/llms-full.txt">Docs</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/zh-CN/README.md">简体中文</a></p>
 </div>
 
-<p>LintLang is a local, deterministic static linter for the instructions and tool interfaces an AI agent is given. It flags ambiguous tool choices, mixed output formats, schema gaps, missing bounds, and other setup defects before the agent runs.</p>
-<p><strong>Point it at a project directory.</strong> LintLang finds supported agent-facing content inside the files you already use: MCP and function-tool definitions nested in JSON/YAML, parameter schemas, system prompts, messages, output contracts, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code>, and supported Python prompt code.</p>
+<p>LintLang is a local, deterministic static linter for the instructions and tool interfaces an AI agent is given. It flags ambiguous tool choices, mixed output formats, schema gaps, missing bounds, and other setup defects before the agent runs. Content patterns (missing bounds, conflicting requirements) run on prompts and instruction files, and over tool, parameter, and skill descriptions, each screened as its own segment; tool definitions are also checked structurally.</p>
+<p><strong>Point it at a project directory.</strong> LintLang finds supported agent-facing content inside the files you already use, and structurally lints MCP and function-tool definitions nested in JSON/YAML (note: <code>mcp.json</code> and <code>.mcp.json</code> are picked up by a directory scan, by name, or by <code>--discover</code>): parameter schemas, system prompts, messages, output contracts, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code>, and supported Python prompt code.</p>
 <pre><code class="language-bash">uvx lintlang scan .
 </code></pre>
 <div align="center">
@@ -201,7 +201,7 @@
 <h3>How LintLang differs</h3>
 <ul>
 <li><strong>From LLM-as-judge reviewers:</strong> no model calls and no network access during a scan. <code>pyyaml</code> is the only runtime dependency, and the test suite runs the CLI with outbound sockets disabled (<code>tests/test_first_run_recipe.py</code>). Findings and verdicts are deterministic: the same tree produces byte-identical JSON and SARIF (<code>tests/test_sarif.py</code>); only the terminal summary's elapsed time varies. That is what lets it gate CI.</li>
-<li><strong>From generic linters:</strong> agent-aware. It reads tool descriptions, system prompts, <code>SKILL.md</code>, MCP definitions, and parameter schemas as instructions a model will act on, not as prose.</li>
+<li><strong>From generic linters:</strong> agent-aware. It reads system prompts and <code>SKILL.md</code> bodies as instructions a model will act on, and it structurally lints tool descriptions, MCP definitions, and parameter schemas — clarity, duplication, and agreement with the schema. Instruction-content screening also runs over tool, parameter, and skill descriptions, each read as its own segment.</li>
 <li>Every finding names the file and proposes a specific fix, and cites the line wherever the parser can justify one. LintLang never invents line numbers.</li>
 </ul>
 <h3>What LintLang catches</h3>
@@ -300,11 +300,11 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/colbymchenry/codegraph">
-        <div class="stars">★ 79.5K</div>
+        <div class="stars">★ 79.6K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 897</div>
+        <div class="stars">★ 898</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
@@ -316,11 +316,11 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
         <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
       </a>
       <a class="related-row" href="/projects/junhoyeo/tokscale">
-        <div class="stars">★ 5.9K</div>
+        <div class="stars">★ 6.0K</div>
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 639</div>
+        <div class="stars">★ 640</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">

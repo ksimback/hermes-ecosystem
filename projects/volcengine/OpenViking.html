@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents…">
+<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=OpenViking&amp;subtitle=Self-evolving+Context+Database+for+AI+Agents.+Unify+Agent+Memory%2C+Knowledge+RAG+and+Skills.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://` URIs. It provides directory summaries and three loading tiers so agents can check abstracts and overviews before reading full content, and supports searching within directories and archiving sessions into inspectable Markdown.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-04T02:36:26.000Z",
+  "dateModified": "2026-12-04T14:45:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43184
+    "userInteractionCount": 43209
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://` URIs. It provides directory summaries and three loading tiers so agents can check abstracts and overviews before reading full content, and supports searching within directories and archiving sessions into inspectable Markdown.</p>
     <ul class="summary-highlights">
-      <li>Organizes context into resources, memories, and skills.</li>
-      <li>Uses L0 summaries, L1 overviews, and L2 full content.</li>
-      <li>Supports directory-scoped search and file-like operations.</li>
+      <li>Organizes knowledge, memories, and skills in one virtual filesystem.</li>
+      <li>Uses L0 abstracts, L1 overviews, and L2 full content.</li>
+      <li>Sessions can be archived with extracted memories in Markdown.</li>
     </ul>
   </div>
 </section>
@@ -315,7 +315,7 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 <p><code>ov find</code> returns matching context with URIs you can inspect. For client configuration (<code>ov config</code>), standalone CLI installs, and index maintenance, see <a href="https://docs.openviking.ai/en/getting-started/05-cli-setup">CLI setup</a>.</p>
 <p>Build your own integration with the <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/python/README.md">Python</a>, <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/go/README.md">Go</a>, or <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/typescript/README.md">TypeScript</a> SDK, or the <a href="https://docs.openviking.ai/en/api/01-overview">HTTP API</a>.</p>
 <h3>Use it with your agent</h3>
-<p>Connect your coding agent to OpenViking for cross-session context. The OpenViking plugin installer covers Claude Code, Codex, Cursor, TRAE, OpenCode and more, and detects which ones you have.</p>
+<p>Connect your coding agent to OpenViking for cross-session context. The OpenViking plugin installer covers Claude Code, Codex, TraeCode CLI, Cursor, TRAE, CodeBuddy Code, Qoder CLI, GitHub Copilot, ZCode, Kimi Code, Antigravity, OpenCode, pi and DeepSeek Harness (DSH), and detects which ones you have. All of them run one shared plugin flow: each one recalls context before a prompt and captures every turn into memory. To connect a client with no plugin, point it at the <a href="https://docs.openviking.ai/en/guides/15-gateway">OpenViking gateway</a> instead; nothing is installed in the client.</p>
 <details open="">
 <summary><strong>Let your agent install it</strong></summary>
 
@@ -409,6 +409,7 @@ The API key is a user key I created for myself on that server; the installer sto
 </tbody>
 </table>
 
+<p>The installer also sets up these coding agents, each with its own guide: <a href="https://docs.openviking.ai/en/agent-integrations/20-codebuddy">CodeBuddy Code</a>, <a href="https://docs.openviking.ai/en/agent-integrations/21-qoder">Qoder CLI</a>, <a href="https://docs.openviking.ai/en/agent-integrations/22-copilot">GitHub Copilot</a>, <a href="https://docs.openviking.ai/en/agent-integrations/23-zcode">ZCode</a>, <a href="https://docs.openviking.ai/en/agent-integrations/24-kimicode">Kimi Code</a> and <a href="https://docs.openviking.ai/en/agent-integrations/25-antigravity">Antigravity</a>.</p>
 <p><strong>General integrations</strong></p>
 <table>
 <tbody><tr>
@@ -421,7 +422,7 @@ The API key is a user key I created for myself on that server; the installer sto
 </tr>
 </tbody></table>
 
-<p>For setup instructions and integration details, see <a href="https://openviking.ai/integrations">Integrations</a>.</p>
+<p>For setup instructions and integration details, see <a href="https://openviking.ai/integrations">Integrations</a>. To compare what each integration does, see the <a href="https://docs.openviking.ai/en/agent-integrations/16-capability-reference">capability reference</a>.</p>
 <p>For framework applications, see the <a href="https://github.com/volcengine/OpenViking/blob/main/integrations/frameworks/README.md">LangChain/LangGraph and Microsoft Agent Framework packages</a>, with a guide to adding other adapters.</p>
 <h3>Desktop App (Beta)</h3>
 <p>The desktop app is a console for macOS and Windows x64 (beta). It configures supported local agent integrations, inspects recall and capture events in sessions, and syncs local memories and skills to OpenViking.</p>
@@ -532,11 +533,11 @@ arXiv:2609.11390, 2026. Submitted.<br>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.0K</div>
+        <div class="stars">★ 70.1K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 64.7K</div>
+        <div class="stars">★ 64.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

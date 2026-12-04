@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/fish-audio-hermes — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta name="description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta property="og:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta property="og:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fish-audio-hermes&amp;subtitle=Your+Hermes+agent+speaks+and+listens+with+Fish+Audio%3A+expressive+voices+in+80%2B+languages%2C+voice+design%2C+live+dictation.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes#software",
   "name": "fish-audio-hermes",
-  "description": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text across the Hermes CLI, supported messaging apps, and Desktop.",
+  "description": "Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account information.",
   "url": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes",
   "codeRepository": "https://github.com/100yenadmin/fish-audio-hermes",
   "applicationCategory": "CommunicationApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-03T07:46:01.000Z",
+  "dateModified": "2026-12-04T06:55:48.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 361
+    "userInteractionCount": 362
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Your Hermes agent speaks and listens with Fish Audio: expressive voices in 80+ languages, voice design, live dictation.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 361</span>
+    <span class="stars">★ 362</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-03</span>
+    <span><span class="meta-label">updated</span>2026-12-04</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text across the Hermes CLI, supported messaging apps, and Desktop.</p>
+    <p class="summary-text">Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account information.</p>
     <ul class="summary-highlights">
-      <li>Streams sentence-by-sentence voice replies in CLI and Desktop.</li>
-      <li>Offers voice search, cloning, and voice design.</li>
-      <li>Supports voice notes and live dictation.</li>
+      <li>Search and select community voices from chat.</li>
+      <li>Clone or design voices, with approval for chat actions.</li>
+      <li>Transcribe audio and use live dictation.</li>
     </ul>
   </div>
 </section>
@@ -228,7 +228,7 @@ read-aloud and voice notes go through it.</p>
 </tr>
 <tr>
 <td><strong>Speech-to-text</strong></td>
-<td>Voice notes use <code>transcribe-1-pro</code>. Live dictation uses native realtime (Preview) for word-by-word captions without sound or speaker tags in CLI voice mode, TUI and Desktop (Hermes 0.21.6+). <code>fish_transcribe</code> adds speaker turns, timestamps and SRT subtitles.</td>
+<td>Voice notes use <code>transcribe-2-pro</code>. Live dictation uses native realtime (<code>transcribe-stream-2</code>) for word-by-word captions without sound or speaker tags in CLI voice mode, TUI and Desktop (Hermes 0.21.6+). <code>fish_transcribe</code> adds speaker turns, timestamps and SRT subtitles.</td>
 </tr>
 <tr>
 <td><strong>Desktop Voices page</strong></td>
@@ -549,7 +549,7 @@ stt:
   provider: fish-audio
   streaming: true              # live dictation on Hermes 0.21.6+
   fish-audio:
-    model: transcribe-1-pro
+    model: transcribe-2-pro
 plugins:
   entries:
     fish-audio:
@@ -586,26 +586,31 @@ unavailable and voice replies use whole-file speech instead of streaming; <code>
 both providers still work. Config changes apply to the active profile; managed installs may refuse writes.</p>
 <h4>Live dictation</h4>
 <p>On Hermes 0.21.6 or newer, set <code>stt.provider: fish-audio</code> and <code>stt.streaming: true</code>. Live dictation works in CLI
-voice mode, the TUI and Desktop dictation (the composer mic). Native realtime STT (<code>transcribe-stream-1</code>, Preview)
-is the default, with word-by-word draft captions. Sound tags and speaker tags are removed; the final text joins
+voice mode, the TUI and Desktop dictation (the composer mic). Native realtime STT is the default, with word-by-word
+draft captions. Its model is the <code>realtime_model</code> setting (Desktop: <strong>Live dictation model</strong>): <code>transcribe-stream-2</code>
+(the default) or <code>transcribe-stream-1</code> (Preview). Sound tags and speaker tags are removed; the final text joins
 all committed turns. Any doubt about completeness makes Hermes transcribe the recording as a file instead,
 including a degraded turn, an early close or no final answer within 15 seconds of stopping.</p>
 <p>The session opens with the first audio and closes once Fish confirms the last words, usually about a second after
 you stop; if Fish never confirms, the plugin stops waiting after 15 seconds (a recording Hermes cancels or discards
-closes 30 seconds after its last audio, because Hermes gives the plugin no cancel signal). Fish bills $0.36 per hour
-of open session, per second, including silence and that final wait (about $0.001 for a 10-second dictation plus its
-final second). Microphone PCM streams to
+closes 30 seconds after its last audio, because Hermes gives the plugin no cancel signal). Fish bills per hour of
+open session, per second, including silence and that final wait: <code>transcribe-stream-2</code> is $0.12 per session hour
+until 2027-01-01 08:00 UTC and $0.26 after (about $0.0007 for a 10-second dictation plus its final second at the
+later price); <code>transcribe-stream-1</code> is $0.36. Microphone PCM streams to
 <code>wss://api.fish.audio/v1/asr/realtime</code>. Set <code>plugins.entries.fish-audio.settings.live_transcription: compat</code> to use
 the old ElevenLabs-compatible endpoint with phrase captions and billing per committed phrase.
 Set <code>dictation_terms</code> to a comma-separated list of names, products and jargon (up to 100 terms of up to 32
 characters) and the plugin sends it to the realtime endpoint as custom vocabulary when each session opens; blank,
 repeated, over-long and extra terms are skipped (lengths count characters as Unicode code points), so the list
-stays inside Fish's limits. The compat
-endpoint and file transcription take no vocabulary.
+stays inside Fish's limits. The same list goes with <code>transcribe-2-pro</code> voice notes and <code>fish_transcribe</code> calls as
+Fish's <code>keyterms</code>. The compat endpoint and the older file models take no vocabulary.
 Remote self-hosted endpoints and plugin-host isolation keep file transcription; a loopback <code>base_url</code> receives
-live audio. Language and prompt hints are ignored on both endpoints.</p>
-<p><code>transcribe-1</code> is deprecated and retires on 2026-12-31; from then requests use <code>transcribe-1-pro</code> at the same price.
-Choose <code>transcribe-1-pro</code>. The plugin never rewrites your configured model.</p>
+live audio. On <code>transcribe-stream-2</code> the Hermes language hint is sent as Fish's <code>language_hints</code>; prompt hints are
+ignored on both endpoints.</p>
+<p>File transcription defaults to <code>transcribe-2-pro</code> ($0.06 per audio hour until 2027-01-01 08:00 UTC, then $0.16);
+<code>transcribe-1-pro</code> ($0.36) stays available. <code>transcribe-1</code> is deprecated and retires on 2026-12-31; from then Fish
+serves and bills its requests as <code>transcribe-2-pro</code>. Choose <code>transcribe-2-pro</code>. The plugin never rewrites your
+configured model.</p>
 <h4>Operator-managed keys</h4>
 <p>Set <code>plugins.entries.fish-audio.settings.operator_account: true</code> (Desktop: <strong>Operator-managed account</strong>) when the
 Fish account belongs to the agent operator. This hides balance, plan, billing and API-key links in chat and Desktop, and directs
@@ -718,7 +723,7 @@ Ask for each piece of speech through one tool only.
 Fish's <a href="https://github.com/fishaudio/fish-audio-plugin">official plugin</a> connects Claude Code, claude.ai, Codex and ChatGPT to its MCP server.
 <a href="https://docs.fish.audio/agents/overview">Fish Audio voice agents</a>, including Live 3, Fish's full-duplex real-time
 voice model, run on Fish's agent platform (website widget, React SDK, WebRTC or a phone number) and are not in this plugin.
-Live dictation in Hermes uses Fish's realtime transcription model, <code>transcribe-stream-1</code>.</p>
+Live dictation in Hermes uses Fish's realtime transcription models, <code>transcribe-stream-2</code> by default.</p>
 <h3>Troubleshooting and reporting a bug</h3>
 <table>
 <thead>
@@ -821,11 +826,11 @@ Fish Audio is a trademark of Hanabi AI Inc.</p>
         <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
       </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
-        <div class="stars">★ 767</div>
+        <div class="stars">★ 768</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
-        <div class="stars">★ 469</div>
+        <div class="stars">★ 470</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
