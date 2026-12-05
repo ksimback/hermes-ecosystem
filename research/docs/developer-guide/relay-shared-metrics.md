@@ -751,9 +751,9 @@ Which default toolsets are paid for but never used. One row per enabled toolset 
 
 `hermes.cache_break.count`
 
-provider, model, cause (`compression`, `model_switch`, `toolset_change`, `system_prompt_rebuild`, `provider_reported_miss`, `cache_expired`)
+provider, model, cause (`compression`, `model_switch`, `toolset_change`, `system_prompt_rebuild`, `provider_reported_miss`, `cache_expired`), prefix\_diverged\_at (`none`, `tools`, `system`, `user`, `assistant`, `tool`, `model`, `other`, `truncated`, `unknown`, `not_measured`)
 
-How often Hermes throws away a warm prompt cache, and why. `compression` is expected; `model_switch`, `toolset_change` (the tool array changed mid-conversation) and `system_prompt_rebuild` (a continuing conversation rebuilt its system prompt instead of replaying the stored bytes) are Hermes-known causes; `provider_reported_miss` is a primary call reading zero cached tokens right after a warm read on the same model with no Hermes-known cause, `cache_expired` the same after at least five idle minutes. A known cause is not counted again as a miss.
+How often Hermes throws away a warm prompt cache, and why. `compression` is expected; `model_switch`, `toolset_change` (the tool array changed mid-conversation) and `system_prompt_rebuild` (a continuing conversation rebuilt its system prompt instead of replaying the stored bytes) are Hermes-known causes; `provider_reported_miss` is a primary call reading zero cached tokens right after a warm read on the same model with no Hermes-known cause, `cache_expired` the same after at least five idle minutes. A known cause is not counted again as a miss. `prefix_diverged_at` says whether Hermes caused a cold read (`provider_reported_miss`, `cache_expired`; `not_measured` on causes Hermes announced): the kind of the first piece of the prompt (tool array, system prompt, a message by role) that differed from the previous answered request, `truncated` when the request got shorter, `none` when Hermes resent the whole previous prompt (the provider dropped it), `unknown` with no previous request to compare. Hermes compares 16-byte digests of each piece; no prompt text, role sequence or position is sent.
 
 #### Engagement and implicit model satisfaction
 
