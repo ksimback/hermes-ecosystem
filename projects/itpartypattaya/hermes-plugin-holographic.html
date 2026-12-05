@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it requires no API key, network access, or model calls; searching by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-05T15:36:52.000Z",
+  "dateModified": "2026-12-05T20:14:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it requires no API key, network access, or model calls; searching by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts locally in SQLite.</li>
-      <li>Supports FTS5 search and trust scoring.</li>
-      <li>Optional online search by meaning.</li>
+      <li>Stores facts in a SQLite database.</li>
+      <li>Optional experience journal records recalled facts and task outcomes.</li>
+      <li>Graph expansion is available and off by default.</li>
     </ul>
   </div>
 </section>
@@ -256,7 +256,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>auto_extract</code></td>
 <td><code>false</code></td>
-<td>Store user sentences that state a preference or decision (English, Russian, Chinese, French, Spanish) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact are skipped</td>
+<td>Store user sentences that state a preference or decision (English, Russian, Chinese, French, Spanish) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1)</td>
 </tr>
 <tr>
 <td><code>mirror_memory_writes</code></td>
@@ -735,10 +735,7 @@ In Spanish, French, Portuguese, Indonesian and German text it is a compound word
 <code>IT-Treffen</code>), so a host name in a question in those languages is matched like any word, not enforced.</li>
 <li><strong>Apostrophes</strong>: Italian elision as French (<code>dell'anno</code>, <code>l'ospedale</code>, <code>quest'anno</code>, <code>dov'è</code>, <code>anch'io</code>; not before
 a lone <code>s</code>, so English <code>dev's</code> stays). A Turkish case ending after a name comes off in text that may be Turkish
-(<code>Ankara'da</code>, <code>Ayşe'nin</code>, <code>QX24'ün</code>, <code>qx-vps'de</code> are Ankara, Ayşe, QX24, qx-vps), so the name is mentioned and an
-identifier stays required; only Turkish endings, so <code>Irma's</code>, <code>o'clock</code> and <code>rock'n'roll</code> are left alone. In Dutch
-text the plural and possessive <code>'s</code> comes off (<code>pinda's</code>).</li>
-<li><strong>German compounds</strong> (0.11.0): in text determined as German, a compound is split by a dictionary of</li>
+(<code>Ankara'da</code>, <code>Ayşe'nin</code>, <code>QX24'ün</code>, <code>qx-vps'de</code> are Ankara, Ayşe, QX24, qx-vps), so the name is mentioned</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>

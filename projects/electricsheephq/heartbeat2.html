@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; daily turn and message limits, quiet hours, and other settings control activity.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and watcher conditions without running the model until work is due, and provides commands to inspect upcoming items and their trigger history.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-05T15:34:36.000Z",
+  "dateModified": "2026-12-05T20:12:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for reminders, recurring work, roles, and watchers. It checks schedules and watcher conditions without running a model, then starts a turn in the relevant chat when work is due or a condition is met; daily turn and message limits, quiet hours, and other settings control activity.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and watcher conditions without running the model until work is due, and provides commands to inspect upcoming items and their trigger history.</p>
     <ul class="summary-highlights">
-      <li>Supports roles with charters, notes, and agent-set rhythms.</li>
-      <li>Watchers can monitor files, processes, URLs, commands, or Hermes events.</li>
-      <li>Commands include /pulse, /pulse list, and /pulse why.</li>
+      <li>Supports roles with a charter, notebook, and agent-set rhythm.</li>
+      <li>Watches files, processes, URLs, read-only commands, and Hermes events.</li>
+      <li>Daily turn and message limits, quiet hours, and optional spend limits.</li>
     </ul>
   </div>
 </section>
@@ -343,7 +343,7 @@
 </code></pre>
 <p>One poller per profile runs inside the messaging gateway that serves that profile and ticks every 5 seconds. Hermes loads every profile's plugins when a gateway starts; a gateway that does not serve a profile leaves that profile's schedule alone and delivers nothing for it. A file lock guarantees only one poller even when several Hermes processes share the profile. Chats served by an app backend of their own are scheduled by that backend under its own lock; the messaging gateway never touches them. Every fire is a durable claim with an attempt marker. In a messaging gateway, an accepted turn that never starts is tried three times, and a refused messaging injection backs off and is tried five times, before it is marked dead; app-backend wakes that the app accepted but never started wait instead and are never marked dead. Desktop and TUI wakes wait while the app session is closed, retrying every minute until it reattaches or the wake expires. A turn that started but never finished (a crash or restart) is recorded as interrupted. Hermes may auto-resume that wake turn, sometimes before heartbeat2's restart recovery has run; heartbeat2 keeps the replay silent either way, never counts it as a fire or delivery, and counts it as a model turn toward the daily cap.</p>
 <h3>Setup</h3>
-<p>Requires <strong>Hermes ≥ 0.21.6</strong> and Python ≥ 3.11 on macOS or Linux. HeartBeat 2.0 delivers into <strong>messaging-gateway DMs</strong> (and group or topic chats when <code>dm_only</code> is off): Telegram, Discord, Slack, WhatsApp and the other gateway platforms. Desktop and TUI sessions also support wakes on capable Hermes 0.23+ hosts, using the same consent and limits. Chats that an app backend of their own serves (the Desktop app's standalone <code>hermes serve</code>, or the terminal TUI's backend) take one-time and recurring schedules; the backend schedules and delivers them while the app has the chat open, and a wake that comes due while it is closed fires once when the chat is open again, unless it expires first under its own expiry or catch-up rule. Watchers, keep-warm and own time there need a messaging chat. Known limits: one app backend per profile delivers, so if the terminal TUI and the Desktop app each run their own backend on one profile, the one started first delivers and wakes armed in the other's chats wait until it closes (the arm reply says so; #241); after an app backend restart, Hermes can drop a wake due right then (NousResearch/hermes-agent#159694); HeartBeat finds it missing from the queue and sends it once more, labelled late, and on a Hermes version whose queue it cannot read the wake waits until the app process exits (with a heads-up for owner-asked wakes). It is never lost.</p>
+<p>Requires <strong>Hermes ≥ 0.21.6</strong> and Python ≥ 3.11 on macOS or Linux. HeartBeat 2.0 delivers into <strong>messaging-gateway DMs</strong> (and authorized groups or topics): Telegram, Discord, Slack, WhatsApp and the other gateway platforms. Desktop and TUI sessions also support wakes on capable Hermes 0.23+ hosts, using the same consent and limits. Chats that an app backend of their own serves (the Desktop app's standalone <code>hermes serve</code>, or the terminal TUI's backend) take one-time and recurring schedules; the backend schedules and delivers them while the app has the chat open, and a wake that comes due while it is closed fires once when the chat is open again, unless it expires first under its own expiry or catch-up rule. Watchers, keep-warm and own time there need a messaging chat. Known limits: one app backend per profile delivers, so if the terminal TUI and the Desktop app each run their own backend on one profile, the one started first delivers and wakes armed in the other's chats wait until it closes (the arm reply says so; #241); after an app backend restart, Hermes can drop a wake due right then (NousResearch/hermes-agent#159694); HeartBeat finds it missing from the queue and sends it once more, labelled late, and on a Hermes version whose queue it cannot read the wake waits until the app process exits (with a heads-up for owner-asked wakes). It is never lost.</p>
 <p>Install with the command at the top, add the <code>allow_gateway_injection</code> key shown in <a href="#try-it">Try it</a>, and restart the messaging gateway. Then send <code>/pulse</code> in your DM. It shows:</p>
 <ul>
 <li>whether the scheduler is running;</li>
@@ -524,7 +524,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Direct messages only</td>
 <td><code>dm_only</code></td>
 <td>on</td>
-<td>Refuse group chats. Unknown chat types are refused too. When off, group and topic wakes are recognised behind the gateway's sender prefix.</td>
+<td>With the default on, Telegram groups and topics require a grant for that exact chat. Turning it off permits recognized messaging groups and topics globally.</td>
 </tr>
 <tr>
 <td>Closed-window notifier</td>
@@ -572,7 +572,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Own time (hours between turns)</td>
 <td><code>own_time_hours</code></td>
 <td>0</td>
-<td>0 = off. The agent gets a turn of its own this often to work on its roles, follow things up, reflect or rest. It runs in your messaging direct chats, and, when <code>dm_only</code> is off, in each group or topic where you send <code>/pulse owntime on</code>. Desktop and TUI chats also require <code>/pulse owntime on</code> in that chat: each new conversation has its own context, key and budgets. It's off in groups and topics until you turn it on (also in a Matrix direct room, where Hermes can't tell one person from a few); <code>/pulse owntime off</code> turns it off anywhere. Each is a full model turn; quiet hours hold its messages, not its work.</td>
+<td>0 = off. The agent gets a turn of its own this often to work on its roles, follow things up, reflect or rest. It runs in your messaging direct chats, and, in each allowed group or topic where you send <code>/pulse owntime on</code>. Desktop and TUI chats also require <code>/pulse owntime on</code> in that chat: each new conversation has its own context, key and budgets. It's off in groups and topics until you turn it on (also in a Matrix direct room, where Hermes can't tell one person from a few); <code>/pulse owntime off</code> turns it off anywhere. Each is a full model turn; quiet hours hold its messages, not its work.</td>
 </tr>
 <tr>
 <td>Own time note</td>
@@ -927,7 +927,7 @@ HeartBeat will step aside on its own once Hermes lets plugins read the warm sche
 </tr>
 <tr>
 <td>Messaging groups and topics</td>
-<td>With <code>dm_only</code> off</td>
+<td>Exact Telegram grants with <code>dm_only</code> on, recognized messaging groups and topics with it off</td>
 </tr>
 <tr>
 <td>Desktop and TUI</td>
@@ -949,7 +949,7 @@ HeartBeat will step aside on its own once Hermes lets plugins read the warm sche
 <p>Wakes can't run in the Hermes CLI: it doesn't show plugin turns. Use the Desktop app, the TUI or a messaging chat.</p>
 <p>Wakes can't run in API-server sessions yet: Hermes drops plugin turns there. Arm it from the Desktop app, the TUI or a messaging chat.</p>
 <p>This Hermes version can't deliver wakes to app sessions. Update Hermes, or use a messaging chat.</p>
-<p>The last message applies to Desktop/TUI hosts without local-session injection support. <code>/pulse warm</code> stays messaging-only: a closed app window makes </p>
+<p>The last message applies to Desktop/TUI hosts without local-session injection support. `</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 

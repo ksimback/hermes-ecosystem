@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/pdalinis/incise#software",
   "name": "incise",
-  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It resolves targets by content and aims to preserve unrelated bytes, with ambiguous or unsafe requests refused rather than guessed.",
+  "description": "Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It resolves targets by content and applies minimal edits while preserving unrelated bytes; ambiguous or unsafe requests are refused.",
   "url": "https://hermesatlas.com/projects/pdalinis/incise",
   "codeRepository": "https://github.com/pdalinis/incise",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "pdalinis",
     "url": "https://github.com/pdalinis"
   },
-  "dateModified": "2026-12-05T15:40:47.000Z",
+  "dateModified": "2026-12-05T16:06:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It resolves targets by content and aims to preserve unrelated bytes, with ambiguous or unsafe requests refused rather than guessed.</p>
+    <p class="summary-text">Incise is a CLI and agent-tool backend for making targeted edits to Markdown tables, lists, sections, and YAML frontmatter. It resolves targets by content and applies minimal edits while preserving unrelated bytes; ambiguous or unsafe requests are refused.</p>
     <ul class="summary-highlights">
-      <li>Inspects Markdown structure before editing.</li>
-      <li>Reports structural hazards without writing to files.</li>
-      <li>Provides Pi and Hermes integrations.</li>
+      <li>Supports semantic edits to tables, lists, sections, and frontmatter</li>
+      <li>Applies minimal edits to targeted document ranges</li>
+      <li>Refuses ambiguous or unsafe requests</li>
     </ul>
   </div>
 </section>
@@ -168,6 +168,10 @@ Incise:        Address the table, row, and column by content.
 Result:        One targeted edit; unrelated bytes stay unchanged.
 </code></pre>
 <p><a href="https://pdalinis.github.io/incise/">Documentation</a> · <a href="#quick-start">Install</a> · <a href="#measured-with-small-models">Benchmarks</a> · <a href="https://github.com/pdalinis/incise/releases">Releases</a></p>
+<h3>Mellum 2.1 Instruct Q8 (developer preview)</h3>
+<p>Try Mellum 2.1 Instruct Q8 in Pi and Hermes with the explicit experimental <code>0.10.0-preview.2</code> developer preview. Install Pi with <code>pi install npm:pi-incise@0.10.0-preview.2</code>, select exact <code>mellum21-instruct-q8</code>, and opt in with <code>INCISE_PROFILE=safe-routed</code>. Mellum is outside <code>auto</code>.</p>
+<p><strong>Not a qualified beta.</strong> A preceding-source Pi diagnostic passed 24/28 workflows, with two incorrect documents and three false completion reports. A guard false positive was subsequently fixed and its separate actual retest passed. Hermes full current-source qualification is unfinished. Use copied or version-controlled notes and inspect actual diffs and receipts.</p>
+<p>See <a href="https://github.com/pdalinis/incise/blob/main/MELLUM.md">Mellum setup and known failures</a>, <a href="https://github.com/pdalinis/incise/blob/main/plugins/pi/README.md#mellum-21-instruct-q8">Pi setup</a>, <a href="https://github.com/pdalinis/incise/blob/main/plugins/hermes/README.md#mellum-21-instruct-q8">Hermes preview setup</a>, and <a href="https://github.com/pdalinis/incise/blob/main/bench/MELLUM_20261204.md">the retained evidence</a>.</p>
 <h3>SenseNova Loop 9B in Pi and Hermes</h3>
 <p><a id="sensenova-loop-9b-experimental-pi-integration"></a>
 <a id="sensenova-loop-9b-qualified-pi-and-hermes-profiles"></a></p>
@@ -591,6 +595,13 @@ incise table-delete vault/Projects.md --table Projects --confirm
 <h4>How do I update YAML frontmatter without reformatting?</h4>
 <p>Inspect keys with <code>incise keys FILE</code>, then call <code>incise frontmatter-set FILE --key PATH --value VALUE</code>. Incise preserves unrelated key order, comments, scalar formatting, and document content. See the <a href="https://pdalinis.github.io/incise/yaml-frontmatter-cli/">frontmatter guide</a>.</p>
 <p>Flow-style sequences and mappings such as <code>[one, two]</code> and <code>{mode: fast}</code> are reported as containers but kept opaque. Scalar <code>frontmatter-set</code> calls cannot replace them, so an array or object cannot silently become a quoted string. Quoted bracket-shaped text remains an ordinary scalar.</p>
+<p>The development CLI also provides <code>frontmatter-set-typed</code> when the JSON value type must determine the stored YAML type. A JSON string such as <code>"true"</code> stays a quoted string; JSON booleans, numbers, and null keep their scalar types. The existing <code>frontmatter-set</code> command keeps its earlier serialization behavior. Both operations retain the same container and stale-read guards.</p>
+<p>For example, after inspecting <code>incise keys notes.md --json</code> and taking its file hash, set a literal string with:</p>
+<pre><code class="language-sh">incise frontmatter-set-typed notes.md --if-match HASH \
+  --args '{"key":"category","value":"true"}'
+incise check notes.md --json
+</code></pre>
+<p>A matching structural check verifies the resulting bytes; it does not establish that the requested fact is correct.</p>
 <h3>Documentation</h3>
 <p>The <a href="https://pdalinis.github.io/incise/">Incise documentation site</a> covers installation and the core workflow, with focused guides for <a href="https://pdalinis.github.io/incise/markdown-table-editor-for-ai-agents/">Markdown tables</a>, <a href="https://pdalinis.github.io/incise/yaml-frontmatter-cli/">YAML frontmatter</a>, and <a href="https://pdalinis.github.io/incise/obsidian-ai-agent-editing/">Obsidian vaults</a>.</p>
 <p>Run <code>incise --help</code> for every command or <code>incise &lt;command&gt; --help</code> for its arguments. Integration details live in the <a href="https://github.com/pdalinis/incise/blob/main/plugins/hermes/README.md">Hermes guide</a> and <a href="https://github.com/pdalinis/incise/blob/main/plugins/pi/README.md">Pi package guide</a>.</p>

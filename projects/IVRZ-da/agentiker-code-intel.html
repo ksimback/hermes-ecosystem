@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel#software",
   "name": "agentiker-code-intel",
-  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and an LSP bridge. Its tools include symbol and reference lookup, dependency and impact analysis, diagnostics, and refactoring across nine listed languages.",
+  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and an LSP bridge. Its tools include symbol lookup, references, dependency and impact analysis, diagnostics, and dry-run refactoring across nine listed languages.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-code-intel",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-05T12:34:37.000Z",
+  "dateModified": "2026-12-05T18:49:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and an LSP bridge. Its tools include symbol and reference lookup, dependency and impact analysis, diagnostics, and refactoring across nine listed languages.</p>
+    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and an LSP bridge. Its tools include symbol lookup, references, dependency and impact analysis, diagnostics, and dry-run refactoring across nine listed languages.</p>
     <ul class="summary-highlights">
-      <li>Includes 70 tools across search, editing, and LSP profiles.</li>
-      <li>Supports C, C++, Go, Java, JavaScript, Python, Rust, TSX, and TypeScript.</li>
-      <li>AST-based refactoring is dry-run by default.</li>
+      <li>Provides 70 code intelligence tools.</li>
+      <li>Supports nine languages, including Python, Go, and Rust.</li>
+      <li>Can build a persistent SQLite Knowledge Graph.</li>
     </ul>
   </div>
 </section>
@@ -269,9 +269,9 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 <h3>🛠 Tools</h3>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.6.89-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-4661%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.6.89</p>
-<p><strong>Tests:</strong> 4661 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.6.90-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-4678%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.6.90</p>
+<p><strong>Tests:</strong> 4678 tests</p>
 <p><strong>Tools (70):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -598,17 +598,18 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.6.89] — 2026-12-05</h3>
-<p>Adoption, Paket C. Basis: <code>state.db</code>, 30 Tage, 50.515 Tool-Calls — korrigierte
-Zaehlung (siehe R33-06): code_* 902 Calls (1,79 %), davon 541 Ausfuehrungen
-durch den Guard. Code-nahe Calls 13.789, code_intel-Anteil 6,5 %. Ausweichwege:
-read_file 1.332 voll / 5.696 teil, search_files 2.853, grep auf Source 1.750,
-cat/sed auf Source 1.256. Von den 902 Calls stammen 482 aus Sessions im
-Plugin-Repo (Bughunt/Plugin-Bau) — der Alltagswert ist 420.</p>
-<p>Neu in diesem Release: die beiden groessten Ausweichwege bekommen denselben
-Zwang wie grep, und sie liefern das Ergebnis gleich mit. Dazu zwei Fehlerquellen
-weg (op=search-Sackgasse, unauffindbare Dispatcher in deutscher Sprache).</p>
-<h4>R33-01 — read_file-Guard fuer ganze Source-Dateien</h4>
+<h3>[0.6.90] — 2026-12-05</h3>
+<p>Bughunt Runde 31, Fixwelle. 15 Befunde (2× P1, 4× P2, 9× P3) aus drei neuen
+Probenachsen: Schreibpfade (27 Faelle), Cross-Op-Konsistenz (4 Fixture-Lagen),
+R30-Regression (32 Messungen). Rundenbericht: <code>references/bughunt-runde31.md</code>,
+Proben: <code>-a-schreibpfade.md</code>, <code>-b-konsistenz.md</code>, <code>-c-regression.md</code>.</p>
+<h4>R31-01 (P1) — Scanwurzel des Text-Fallbacks</h4>
+<p><code>_ast_fallback_references</code> nahm <code>_find_workspace_root</code> (erster Marker im
+Elternbaum). Eine <code>package.json</code> in <code>~/.hermes/cache/scratch</code> machte den
+5470-Eintraege-Baum zur Wurzel: <code>references</code> lieferte 1109 Fremdtreffer aus 763
+Dateien, <code>callers</code>/<code>impact</code>/<code>capsule</code> fuer dieselbe Datei still 0. R29-06 hatte
+die Geschwisterfunktion <code>_ast_fallback_definition</code> bereits umgestellt. Jetzt
+<code>Path(file_path).parent</code>, <code>scan_root</code> im Payload. Test: <code>test_r31_01</code>.</p>
 
 
 <h3>⚠️ Limitations</h3>

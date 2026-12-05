@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/fish-audio-hermes — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta name="description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice-note…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta property="og:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta property="og:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice-note…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
+<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice-note…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fish-audio-hermes&amp;subtitle=Your+Hermes+agent+speaks+and+listens+with+Fish+Audio%3A+expressive+voices+in+80%2B+languages%2C+voice+design%2C+live+dictation.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes#software",
   "name": "fish-audio-hermes",
-  "description": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text, with commands and a Voices page in Hermes Desktop.",
+  "description": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice-note transcription, live dictation, voice search and selection, and creating custom voices through chat and Hermes Desktop.",
   "url": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes",
   "codeRepository": "https://github.com/100yenadmin/fish-audio-hermes",
   "applicationCategory": "CommunicationApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-05T15:46:50.000Z",
+  "dateModified": "2026-12-05T17:00:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 361
+    "userInteractionCount": 360
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Your Hermes agent speaks and listens with Fish Audio: expressive voices in 80+ languages, voice design, live dictation.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 361</span>
+    <span class="stars">★ 360</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text, with commands and a Voices page in Hermes Desktop.</p>
+    <p class="summary-text">Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice-note transcription, live dictation, voice search and selection, and creating custom voices through chat and Hermes Desktop.</p>
     <ul class="summary-highlights">
-      <li>Streams voice replies in CLI voice mode and Desktop.</li>
-      <li>Offers voice search, cloning, design, and selection.</li>
-      <li>Supports voice notes and live dictation.</li>
+      <li>Streams sentence-by-sentence voice replies in CLI and Desktop.</li>
+      <li>Searches community voices and supports voice aliases.</li>
+      <li>Includes speech-to-text, live dictation, and speaker-tagged transcription.</li>
     </ul>
   </div>
 </section>
@@ -168,7 +168,7 @@ maintained by Fish Audio. It works in the Hermes CLI, every messaging app Hermes
 hermes fish login        # paste your key from https://fish.audio/app/api-keys
 </code></pre>
 <p>You need a Fish Audio API key (new accounts can start on Fish's free <code>s3-pro-free</code> model within fair-use limits).
-<code>--yes-deps</code> installs the plugin's Python dependencies. Then run <code>/fish setup</code> in any chat to see what is left.
+Since 1.17.1 the plugin declares no Python packages (it uses only libraries Hermes already ships), so <code>--yes-deps</code> has nothing to install; it is kept so the line also works for older plugin versions. Then run <code>/fish setup</code> in any chat to see what is left.
 This line installs the latest release from this repository; <code>main</code> only ever holds a tagged, tested release.</p>
 <p>The catalog name works too:</p>
 <pre><code class="language-bash">hermes plugins install fish-audio --enable --yes-deps
@@ -190,10 +190,10 @@ remove it first (<code>hermes plugins remove fish-audio</code>), then run the fi
 <a href="#known-limitations">Known limitations</a> · <a href="https://github.com/fishaudio/fish-audio-hermes/releases">Releases</a> ·
 <a href="https://github.com/fishaudio/fish-audio-hermes/issues/104">Roadmap (#104)</a> · <a href="https://github.com/100yenadmin/fish-audio-hermes/blob/main/VISION.md">Vision</a> ·
 <a href="https://github.com/100yenadmin/fish-audio-hermes/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/100yenadmin/fish-audio-hermes/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> · <a href="LICENSE">License</a></p>
-<p><code>--yes-deps</code> installs the plugin's Python dependencies without asking. Without it, Hermes 0.21.6 and newer asks
-first, and an install with no terminal (a script, or an agent installing the plugin for you) leaves Fish Audio
-installed but disabled. Hermes 0.21.5 installs them without asking and has no <code>--yes-deps</code> flag, so leave it out there. On either version,
-<code>hermes plugins enable fish-audio</code> afterwards also installs them.</p>
+<p>From 1.17.1 the plugin declares no Python packages, so Hermes asks no dependency question at install and
+adds nothing to its Python environment. For plugin versions before 1.17.1, <code>--yes-deps</code> installs their Python
+dependencies without asking; without it, Hermes 0.21.6 and newer asks first, and an install with no terminal leaves
+Fish Audio installed but disabled. Hermes 0.21.5 has no <code>--yes-deps</code> flag, so leave it out there.</p>
 <p><code>hermes fish login</code> checks the key against your Fish account and saves it to the active profile. It makes Fish
 Audio the speech and transcription provider where none is set, and replaces another provider only if you confirm
 at the prompt or pass <code>--yes</code>. Once Fish Audio is the provider, voice replies,
@@ -823,7 +823,7 @@ Fish Audio is a trademark of Hanabi AI Inc.</p>
         <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
       </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
-        <div class="stars">★ 768</div>
+        <div class="stars">★ 767</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
