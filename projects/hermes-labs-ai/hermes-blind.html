@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermes-blind — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Hermes Blind deterministically extracts the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable…">
+<meta name="description" content="Hermes Blind reads the first real user turn from supported local Claude Code or Codex session transcripts and creates a compact Markdown recovery anchor. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta property="og:description" content="Hermes Blind deterministically extracts the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable…">
+<meta property="og:description" content="Hermes Blind reads the first real user turn from supported local Claude Code or Codex session transcripts and creates a compact Markdown recovery anchor. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Blind deterministically extracts the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable…">
+<meta name="twitter:description" content="Hermes Blind reads the first real user turn from supported local Claude Code or Codex session transcripts and creates a compact Markdown recovery anchor. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-blind&amp;subtitle=Recovers+the+original+goal+of+a+long+Claude+Code+or+Codex+session+from+its+first+user+turn%2C+so+you+can+restate+it+before+continuing+%E2%80%94+plus+a+prompt+wrapper+that+adds+evidence+and+h&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind#software",
   "name": "hermes-blind",
-  "description": "Hermes Blind deterministically extracts the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows and integration options for Claude Code, Codex CLI, Gemini CLI, and Hermes Agent hooks.",
+  "description": "Hermes Blind reads the first real user turn from supported local Claude Code or Codex session transcripts and creates a compact Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, and supports agent integrations including a Hermes Agent hook and portable skills for Claude Code, Codex CLI, and Gemini CLI.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind",
   "codeRepository": "https://github.com/hermes-labs-ai/hermes-blind",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-10-02T17:17:46.000Z",
+  "dateModified": "2026-12-05T14:24:19.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,12 +124,12 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-10-02</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
     <a href="https://github.com/hermes-labs-ai/hermes-blind" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
-    <a href="https://hermes-labs.ai/open-source" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+    <a href="https://hermes-labs.ai/hermes-blind" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
   </div>
 </section>
 
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Blind deterministically extracts the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows and integration options for Claude Code, Codex CLI, Gemini CLI, and Hermes Agent hooks.</p>
+    <p class="summary-text">Hermes Blind reads the first real user turn from supported local Claude Code or Codex session transcripts and creates a compact Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, and supports agent integrations including a Hermes Agent hook and portable skills for Claude Code, Codex CLI, and Gemini CLI.</p>
     <ul class="summary-highlights">
-      <li>Offers goals, first-sentence, and full extraction modes.</li>
-      <li>Skips tool output and other non-user-turn records.</li>
-      <li>Does not use a summarizing model or external service.</li>
+      <li>Extracts initial goals without using a model or network request</li>
+      <li>Offers goals, first-sentence, and full extraction modes</li>
+      <li>Gemini CLI support does not include recovering Gemini session logs</li>
     </ul>
   </div>
 </section>
@@ -204,6 +204,12 @@
 <pre><code class="language-bash">python -m pip install hermes-blind
 </code></pre>
 <p>Confirm the installed release with <code>python -c "from importlib.metadata import version; print(version('hermes-blind'))"</code>.</p>
+<p>With Hermes Blind 0.4.0 or later, try recovery without using your own session history:</p>
+<pre><code class="language-bash">hermes-blind demo
+</code></pre>
+<p>The demo reads a bundled synthetic session and prints the original goal and
+constraint from its first user turn. It works offline and needs no model or
+existing session logs.</p>
 <p>From the project directory for an active Claude Code or Codex session:</p>
 <pre><code class="language-bash">hermes-blind apply   --latest   --format auto   --turn 9   --out recovery.md
 </code></pre>
@@ -296,7 +302,7 @@ claude plugin install hermes-blind@hermes-blind
 codex plugin add hermes-blind@hermes-blind
 </code></pre>
 <h4>Gemini CLI</h4>
-<pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.3.2
+<pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.4.0
 </code></pre>
 <p>Important boundary: <strong>Gemini CLI can host the Hermes Blind skill, but Hermes Blind does not currently recover Gemini session logs.</strong> From Gemini, the skill can operate on a Claude Code or Codex session you name.</p>
 <p>For packaging details, see the <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/.claude-plugin/marketplace.json">Claude marketplace manifest</a>, <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/.agents/plugins/marketplace.json">Codex marketplace manifest</a>, <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/gemini-extension.json">Gemini extension manifest</a>, and <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/claude-plugin/README.md">Claude plugin notes</a>.</p>
@@ -356,6 +362,7 @@ python -m hermes_blind.evidence --latest
 <li><a href="https://github.com/hermes-labs-ai/zer0dex">zer0dex</a> — Local agent recall without burdening the context window.</li>
 </ul>
 <p>Apache-2.0 License. See <a href="LICENSE">LICENSE</a>.</p>
+<p>To support Hermes Labs’ open-source maintenance, visit <a href="https://github.com/sponsors/hermes-labs-ai?metadata_source=hermes-blind-readme">GitHub Sponsors</a>.</p>
 
   </section>
 </details>
@@ -372,7 +379,7 @@ python -m hermes_blind.evidence --latest
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 65.0K</div>
+        <div class="stars">★ 65.1K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

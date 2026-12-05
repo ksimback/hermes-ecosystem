@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-scout — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
+<meta name="description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta property="og:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
+<meta property="og:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support…">
+<meta name="twitter:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-scout&amp;subtitle=Unified+analysis%2C+bug-hunt+%26+web-research+plugin+for+Hermes+Agent+%E2%80%94+43+tools+across+code+analysis%2C+vulnerability+scanning%2C+and+autonomous+research&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, managing bug-hunt findings and patterns, and running, storing, and comparing research sessions.",
+  "description": "agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing code structure and risks, managing bug-hunt findings, and searching, saving, and comparing research.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-05T00:46:28.000Z",
+  "dateModified": "2026-12-05T09:52:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, managing bug-hunt findings and patterns, and running, storing, and comparing research sessions.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing code structure and risks, managing bug-hunt findings, and searching, saving, and comparing research.</p>
     <ul class="summary-highlights">
-      <li>Provides 20 analysis, 14 bug-hunt, and 17 research tools.</li>
+      <li>Provides 51 tools across analysis, bug-hunt, and research.</li>
       <li>Shares patterns between analysis and bug-hunt scans.</li>
-      <li>Supports recurring analysis and research runs.</li>
+      <li>Supports recurring analysis and research jobs.</li>
     </ul>
   </div>
 </section>
@@ -231,11 +231,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.37-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3551%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.40-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3611%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.37
+**Version:** 0.6.40
 
-**Tests:** 3551 tests
+**Tests:** 3611 tests
 
 **Tools (51):**
 
@@ -310,60 +310,58 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
-## [0.6.37] — 2026-12-04
+## [0.6.40] — 2026-12-05
 
-### Welle 1 — Analyse-Verträge (R11-01/02/03/10, S3-01/05/06)
+### Welle 4 — Rest aus Runde 11 (R11-04/07/08/09/12, S2-02, S3-03/07/08/09)
 
-**R11-01 (P2) — `architecture.dependency_graph` fiel immer aus.**
-`analysis_architecture` reichte sein `format` ungefiltert an
-`code_dependency_graph`, das nur `mermaid|tree|json` kennt. Der Default `text`
-erzeugte bei *jedem* Aufruf einen Vertragsfehler. Jetzt wird `text` auf `json`
-abgebildet, explizite Graph-Formate bleiben erhalten.
+**R11-09 (P3) — `analysis(op=inspect)` auf ein Verzeichnis inspizierte nur
+`__init__.py`.** `code_symbols` kennt genau eine Datei; der Handler gab das
+Verzeichnis weiter und meldete 24 Symbole aus der ersten Datei, ohne Hinweis.
+Jetzt werden bis zu 50 Quelldateien gesammelt und die Symbole mit Herkunft
+aggregiert (Cap 200, `symbols_truncated`); die Datei-Layer entfallen sichtbar
+mit `scope: "directory"` und einer `note`.
 
-**R11-02 (P2) — `performance.complexity` war für Verzeichnisse tot.**
-`code_complexity` verlangt `directory=true`; der Parameter fehlte im Aufruf und
-im Schema. Er wird jetzt automatisch gesetzt, wenn der Pfad ein Verzeichnis ist.
-
-**R11-03 (P2) — `security.errors` rief `search_by_error` ohne Pflichtparameter.**
-Die Sektion konnte nie Befunde liefern. Sie braucht jetzt `error=&lt;text&gt;`; ohne
-Angabe erscheint sie als `skipped` im Report statt als Vertragsfehler.
-`error` steht als Schema-Property zur Verfügung.
+**R11-04 (P3) — `subprocess.run([...])` wurde als CRITICAL Command Injection
+gemeldet.** Der Auto-Finding-Hook prüft jetzt die Fundstelle: Nur `shell=True`
+oder eine String-Konkatenation zählen; eine Liste ohne Shell bleibt liegen.
+Ohne lesbare Fundstelle bleibt der Befund stehen (im Zweifel nicht verwerfen).
 
 
-## [0.6.36] — 2026-12-04
+## [0.6.39] — 2026-12-05
 
-### Welle 4 — Session-Zustand, Robustheit, Kleinbefunde (R9-14 … R9-40)
+### Welle 3 — Persistenz (S1-01…06)
 
-**R9-40 (P2) — der Kontext-Banner riet die falsche Session.** Die offenen
-Sessions kommen jetzt aus den Session-Dateien, nicht aus dem prozessweiten
-`get_tracker()`. Bei mehreren offenen Sessions nennt der Block sie einzeln
-(ID, Projekt, offene Findings) und verlangt eine explizite `session_id`,
-statt eine „aktive" zu behaupten — im Gateway teilen sich alle parallelen
-Hermes-Sessions einen Prozess. Die Werkzeugzähler erscheinen nur noch, wenn
-genau eine Session offen ist. `shared/memory` nimmt ebenfalls die jüngste
-offene Session von der Platte.
+**S1-02 (P2) — eine nicht hashbare Finding-`id` machte `save_session` dauerhaft
+unmöglich.** `_payload_defect` prüfte nur, ob `findings` eine Liste ist. Eine
+Liste/Dict als `id` ließ danach den id-Merge mit `TypeError` sterben — ohne
+Store-Defekt-Meldung, also ohne Grund für den Aufrufer, die Session zu
+reparieren. Jetzt nennt `session_load_error()` den Defekt und `save_session`
+bricht mit `SessionUnreadableError` ab (Datei bleibt unverändert).
 
-**R9-32 — Banner empfiehlt keine ID-losen Aufrufe mehr.** Die Empfehlung nennt
-`session_id`; die alten Kurznamen (`bug_hunt_list()`) sind gefallen.
+**S1-06 (INFO) — `int`-IDs aus Altbestand waren über `triage` unerreichbar.**
+`update_finding` verglich `123 == "123"`. Beim Laden werden IDs jetzt nach
+`str` normalisiert.
+
+**S1-03 (P3) — `_apply_payload` verdeckte Methoden.** Jedes Top-Level-Feld lief
+durch `setattr`; `"close": ...` in einer Datei überschrieb die Methode. Jetzt
+werden nur Attribute des Session-Objekts gesetzt, unbekannte Schlüssel landen in
+`extra` (und kommen via `to_dict` wieder heraus).
 
 
-## [0.6.35] — 2026-12-04
+## [0.6.38] — 2026-12-05
 
-### Welle 3 — Analyse-Vertraege und Detektor (R9-05 … R9-12)
+### Welle 2 — Scan-Wahrheit &amp; Engine (R11-11/13/14, S2-01/03/04, S3-02/04)
 
-**R9-05 — `analysis_trend` bewirbt, was der Code schreibt.** Das Schema-Enum
-kannte vier Intents, der Handler erzeugte zehn (`db`, `performance`, `security`,
-`bug`, `web` entstanden in `analysis_core`). Der Dispatcher wies die eigenen
-Werte mit `Wertfehler` ab — die Historie war nicht filterbar. Die Liste liegt
-jetzt in `analysis/tools/intents.py`; `schemas.py` setzt das Enum beim Laden
-daraus und die JSON wurde nachgezogen.
+**R11-13 (P2) — fehlender Projektpfad endete als „sauberes Ergebnis".**
+`bug_hunt_scan` lief mit einem nicht existierenden Pfad durch beide Engines und
+antwortete `status: ok` + „Keine automatischen Treffer". Jetzt kommt der Fehler
+*„Scan-Pfad existiert nicht — keine Aussage möglich"* (geprüft nach dem Lauf,
+damit die Bewertung am tatsächlichen Ergebnis hängt).
 
-**R9-06 — `analysis_diff` verkraftet `findings` als Liste.** `_diff_dicts` rief
-`.keys()` auf dem Feld und starb mit `AttributeError: 'list' object has no
-attribute 'keys'`; jeder Diff zwischen zwei echten Reports scheiterte. Neu:
-`_diff_any` dispatcht auf Dict, Liste oder Skalar, `_diff_lists` paart
-Eintraege ueber `id`/`name`/`path` (ein eingefuegter Befund verschiebt nicht
-alles danach).
+**R11-14 (P3) — `~` blieb unexpandiert in der Session.**
+`start` prüfte mit `expanduser`, speicherte aber das Rohargument; der Scan
+expandiert nicht und lief in `missing_path`. Beide Seiten normalisieren jetzt
+denselben Pfad.
 
 
 &lt;!-- END README_AUTO --&gt;

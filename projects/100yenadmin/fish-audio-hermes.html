@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/fish-audio-hermes — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
+<meta name="description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta property="og:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
+<meta property="og:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and…">
+<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fish-audio-hermes&amp;subtitle=Your+Hermes+agent+speaks+and+listens+with+Fish+Audio%3A+expressive+voices+in+80%2B+languages%2C+voice+design%2C+live+dictation.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes#software",
   "name": "fish-audio-hermes",
-  "description": "Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account information.",
+  "description": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text, with commands and a Voices page in Hermes Desktop.",
   "url": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes",
   "codeRepository": "https://github.com/100yenadmin/fish-audio-hermes",
   "applicationCategory": "CommunicationApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-04T06:55:48.000Z",
+  "dateModified": "2026-12-05T15:46:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 362
+    "userInteractionCount": 361
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Your Hermes agent speaks and listens with Fish Audio: expressive voices in 80+ languages, voice design, live dictation.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 362</span>
+    <span class="stars">★ 361</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription features to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account information.</p>
+    <p class="summary-text">Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes Agent. It supports voice replies, voice search and selection, voice cloning or design, and speech-to-text, with commands and a Voices page in Hermes Desktop.</p>
     <ul class="summary-highlights">
-      <li>Search and select community voices from chat.</li>
-      <li>Clone or design voices, with approval for chat actions.</li>
-      <li>Transcribe audio and use live dictation.</li>
+      <li>Streams voice replies in CLI voice mode and Desktop.</li>
+      <li>Offers voice search, cloning, design, and selection.</li>
+      <li>Supports voice notes and live dictation.</li>
     </ul>
   </div>
 </section>
@@ -167,8 +167,8 @@ maintained by Fish Audio. It works in the Hermes CLI, every messaging app Hermes
 <pre><code class="language-bash">hermes plugins install fishaudio/fish-audio-hermes --enable --yes-deps
 hermes fish login        # paste your key from https://fish.audio/app/api-keys
 </code></pre>
-<p>You need a Fish Audio API key (new accounts can start on Fish's free <code>s2.1-pro-free</code> model, free through 30 November
-2026). <code>--yes-deps</code> installs the plugin's Python dependencies. Then run <code>/fish setup</code> in any chat to see what is left.
+<p>You need a Fish Audio API key (new accounts can start on Fish's free <code>s3-pro-free</code> model within fair-use limits).
+<code>--yes-deps</code> installs the plugin's Python dependencies. Then run <code>/fish setup</code> in any chat to see what is left.
 This line installs the latest release from this repository; <code>main</code> only ever holds a tagged, tested release.</p>
 <p>The catalog name works too:</p>
 <pre><code class="language-bash">hermes plugins install fish-audio --enable --yes-deps
@@ -242,8 +242,7 @@ read-aloud and voice notes go through it.</p>
 <h3>Setup</h3>
 <p>Run <code>/fish setup</code> from chat, follow its next step until Ready, then hear a short billed sample with <code>/fish preview</code>.</p>
 <ol>
-<li><strong>Get a key</strong> at <a href="https://fish.audio/app/api-keys">https://fish.audio/app/api-keys</a>. New accounts can start on Fish's free <code>s2.1-pro-free</code> model, free through 30 November 2026;
-after that, add API credit.</li>
+<li><strong>Get a key</strong> at <a href="https://fish.audio/app/api-keys">https://fish.audio/app/api-keys</a>. New accounts can start on Fish's free <code>s3-pro-free</code> model.</li>
 <li><strong>Add it</strong> with <code>hermes fish login</code> on the machine running Hermes, or in Desktop: <strong>Voices ▸ Enter API key</strong> opens
 the key field in Settings ▸ Plugins ▸ Fish Audio ▸ Agent settings (on older Desktop, open it with the gear on the
 fish-audio row in Capabilities ▸ Plugins). Or use
@@ -290,7 +289,7 @@ Desktop app to pick up the new key.</li>
 </tr>
 <tr>
 <td><code>/fish model &lt;id&gt;</code></td>
-<td>Pick a model (<code>s2.1-pro</code>, <code>s3-pro</code>, <code>s2.1-pro-free</code>, <code>s2-pro</code>, <code>s1</code>, <code>drama-3</code>)</td>
+<td>Pick a model (<code>s3-pro</code>, <code>s2.1-pro</code>, <code>s3-pro-free</code>, <code>s2-pro</code>, <code>s1</code>, <code>drama-3</code>)</td>
 </tr>
 <tr>
 <td><code>/fish preview [voice-id, name or own title] [text]</code></td>
@@ -494,7 +493,7 @@ settings pages; use the Voices page and <code>/fish</code> there.</p>
 <tr>
 <td>Model</td>
 <td><code>tts.fish-audio.model</code>; <code>/fish model</code>, the settings page</td>
-<td><code>s2.1-pro</code>, <code>s3-pro</code>, <code>s2-pro</code>, <code>drama-3</code>, <code>s1</code> (deprecated) or <code>s2.1-pro-free</code>. Unset: chosen from your wallet (see "Which model?").</td>
+<td><code>s3-pro</code>, <code>s2.1-pro</code>, <code>s2-pro</code>, <code>drama-3</code>, <code>s1</code> (deprecated) or <code>s3-pro-free</code>. Unset: chosen from your wallet (see "Which model?").</td>
 </tr>
 <tr>
 <td>Reading speed</td>
@@ -524,7 +523,7 @@ settings pages; use the Voices page and <code>/fish</code> there.</p>
 <tr>
 <td>Free-model policy</td>
 <td><code>allow_free_model</code></td>
-<td><code>false</code> never uses <code>s2.1-pro-free</code>, even when named.</td>
+<td><code>false</code> substitutes <code>s3-pro</code> for any free model, even when named.</td>
 </tr>
 <tr>
 <td>API endpoint</td>
@@ -542,7 +541,7 @@ settings pages; use the Voices page and <code>/fish</code> there.</p>
   provider: fish-audio
   fish-audio:
     voice: 933563129e564b19a115bedd57b7406a   # any Fish voice id (this one: "Sarah", a conversational narrator)
-    model: s2.1-pro                           # optional; see "Which model?"
+    model: s3-pro                             # optional; see "Which model?"
     latency: balanced                         # normal | balanced | low
     temperature: 0.7
 stt:
@@ -557,7 +556,7 @@ plugins:
         streaming: auto        # auto | "off"
         live_transcription: realtime # realtime (Preview) | compat
         dictation_terms: "Fish Audio, Hermes, Kubernetes" # live dictation vocabulary (realtime)
-        allow_free_model: true # false = never use s2.1-pro-free
+        allow_free_model: true # false = use the paid default instead of any free model
 </code></pre>
 <p>The <code>plugins.entries.fish-audio.settings</code> keys (<code>base_url</code>, <code>streaming</code>, <code>transport</code>, <code>allow_free_model</code>,
 <code>live_transcription</code>, <code>dictation_terms</code>, <code>operator_account</code>) and the API key also appear in Desktop ▸ Settings ▸ Plugins ▸ Fish Audio ▸ Agent settings (on
@@ -565,13 +564,11 @@ older Desktop, the gear on the fish-audio row in Capabilities ▸ Plugins). Set 
 <code>/fish model</code>. Saved voice names live in <code>tts.fish-audio.aliases</code> (name → voice id). On a managed agent, when the
 operator sets the voice, model or names, the plugin says so instead of saving.</p>
 <p><strong>Which model?</strong> A valid <code>tts.fish-audio.model</code> is used as set (for <code>fish_speak</code>, a model named in the call comes
-first); invalid ids are ignored. Otherwise the plugin uses <code>s2.1-pro</code>, and picks <code>s2.1-pro-free</code> only when Fish
+first); invalid ids are ignored. Otherwise the plugin uses Fish’s recommended <code>s3-pro</code>, and picks <code>s3-pro-free</code> only when Fish
 reports a wallet with no API credit and no past top-ups that doesn't carry Fish's free-credit flag. If the wallet can't be read, it uses
-<code>s2.1-pro</code>. Before 1 November 2026, its free-model notice says the model is free until 30 November 2026 and that
-Fish Audio may use free-tier requests to improve its models; during November it adds a reminder to add API credit to keep speaking.
-After 30 November it describes the announced end and suggests adding credit if speech fails, without changing the model sent.
-<code>allow_free_model: false</code> replaces <code>s2.1-pro-free</code>
-with <code>s2.1-pro</code> everywhere, even when you name the free model yourself.</p>
+<code>s3-pro</code>. The <code>s2.1-pro-free</code> alias resolves to <code>s3-pro-free</code> and stays free within fair-use limits.
+On the free tier, the plugin sends <code>balanced</code> when you choose <code>low</code> latency. Fish may use free-tier requests
+to improve its models. <code>allow_free_model: false</code> uses <code>s3-pro</code> in place of either free-model name.</p>
 <p><strong>Streaming voice.</strong> With <code>tts.provider: fish-audio</code> on Hermes 0.21.6 or later, which has the plugin streaming hook,
 the plugin streams 24 kHz PCM from <code>POST /v1/tts</code> to CLI and TUI voice playback, Desktop read-aloud and gateway
 streaming. Hermes 0.21.5 uses whole-file synthesis instead: sentence by sentence in CLI voice mode, and the whole reply
@@ -649,7 +646,7 @@ Desktop Voices page confirms them on the page instead (see <a href="#disclosure"
 <h3>Disclosure</h3>
 <ul>
 <li>Synthesis, transcription, cloning and voice design are paid Fish Audio requests billed to your Fish account (except
-<code>s2.1-pro-free</code> while Fish offers it free, announced through 30 November 2026).</li>
+<code>s3-pro-free</code> within fair-use limits).</li>
 <li><code>fish_account balance</code> reads the wallet and plan like <code>/fish balance</code>; <code>models</code> and <code>estimate</code> work offline.
 <code>fish_settings</code> and <code>fish_account</code> have no Fish charge. Before a long or Drama 3 job, ask for <code>fish_account estimate</code>.</li>
 <li><code>fish_pronunciations</code> management calls are free. They send dictionary names, descriptions, rules and IDs to Fish.
@@ -830,7 +827,7 @@ Fish Audio is a trademark of Hanabi AI Inc.</p>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
-        <div class="stars">★ 471</div>
+        <div class="stars">★ 472</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">

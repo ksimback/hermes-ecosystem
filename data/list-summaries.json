@@ -12,7 +12,6 @@
       "aliasocracy/hermes-tool-slimmer": "Hermes Tool Slimmer reduces tool-schema token use through local keyword-based ranking and Tool Search support. It integrates through middleware without patching Hermes core on version 0.19 or later, and includes a dashboard for tracking savings and managing tool configurations.",
       "Ladybug-Memory/hermes-memory-plugin": "This local-only Hermes memory plugin stores data in a single .lbdb embedded graph database file and uses importance-weighted recall to surface high-priority memories during context prefetch. Retrieval supports BM25 keyword search and named graph relationships between entries.",
       "MukundaKatta/hermes-agentmemory": "Hermes AgentMemory is a pull-model episodic memory plugin with an on-demand summarizer and a trace.jsonl audit log of prefetch operations. It supports immediate event deletion, so deleted events are not retained as persistent summaries.",
-      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal of a long Claude Code or Codex session from its first user turn, with goals, first-sentence, and full extraction modes. It skips tool output and other non-user-turn records, and does not use a summarizing model or external service.",
       "piprail/piprail": "Piprail provides a TypeScript SDK for x402 payments and an MCP server for budget-bound agent wallets. It operates without a backend, database, or API keys.",
       "yonro/hermes-xmemo-plugin": "The Hermes XMemo plugin runs inside Hermes and communicates with XMemo over HTTPS for durable cross-session memory with semantic search. It provides ranked, bounded context recall before a turn and includes a local SQLite reliability layer.",
       "futurebrowser/hermes-exabase-plugin": "The Hermes Exabase plugin integrates Exabase M-1 for self-organizing long-term agent memory. It provides tools to search and manually store memories, with configurable query expansion and result reranking for retrieval.",
@@ -57,9 +56,10 @@
       "volcengine/OpenViking": "OpenViking is an open-source context database and official Hermes Agent memory provider that organizes knowledge, memories, and skills in one virtual filesystem. Its L0 abstracts, L1 overviews, and L2 full content support tiered loading, while sessions can be archived with extracted memories in Markdown.",
       "vshulcz/deja-vu": "Deja-vu searches existing coding-agent transcripts already stored on disk, including sessions from Claude Code, Codex, Cursor, Copilot CLI, OpenClaw, and other agents, without requiring API keys. Its local append-only index makes past sessions searchable, and it can transfer goals and open work between agents.",
       "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and maintains user profiles, with connectors for Google Drive, Gmail, Notion, OneDrive, and GitHub. Its stated Hermes Agent provider support and JavaScript and Python packages make it an option for connecting Hermes to persistent, cross-service memory.",
-      "electricsheephq/lcm-x": "LCM-X preserves Hermes messages in a plugin-local SQLite database and builds depth-aware summaries into a hierarchical DAG. Search and inspection tools support bounded, source-aware recall from compacted conversation history."
+      "electricsheephq/lcm-x": "LCM-X preserves Hermes messages in a plugin-local SQLite database and builds depth-aware summaries into a hierarchical DAG. Search and inspection tools support bounded, source-aware recall from compacted conversation history.",
+      "hermes-labs-ai/hermes-blind": "hermes-blind recovers the original goal from the first user turn of a long Claude Code or Codex session, helping you restate it before continuing. It extracts goals without a model or network request and offers goals, first-sentence, and full extraction modes; Gemini CLI support does not recover Gemini session logs."
     },
-    "generatedAt": "2026-12-05T08:07:49.314Z",
+    "generatedAt": "2026-12-05T15:53:22.714Z",
     "version": 1
   },
   "top-skills": {
@@ -118,9 +118,9 @@
       "asiernoide/agentpodcast": "AgentPodcast turns feeds into podcast episodes through a local-first newsroom workflow. It scores, deduplicates, and selects stories using fixed rules, validates scripts for structure, speakers, sources, length, and figures, and supports several hosted and local text-to-speech options.",
       "tubeagentkit/youtube-transcript-skills": "This Agent Skill lets compatible tools fetch YouTube transcripts, search videos, and browse channels and playlists. Its README includes API-key setup instructions, making it a practical option for bringing YouTube content into agent workflows.",
       "sergebulaev/linkedin-skills": "This project provides 12 LinkedIn skills for writing human-sounding posts, drafting comments, auditing drafts, and planning a week of publishing cadence. It follows the agentskills.io open standard, works with Hermes Agent, Claude Code, Codex, and other agents that read SKILL.md files, and requires approval before publishing.",
-      "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lists open USDC support bounties and lets users check wallet earnings for free; paid tools provide bounty context, answer submission, and board creation. It brings x402-based bounty participation to Hermes, with payments on Base and no account or API key required."
+      "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lets agents find open support bounties, buy context, and submit answer drafts; board owners can also post tasks and grade answers over REST. It brings paid, human-reviewed support work to the list, with the README stating that winning answers are approved by a human and paid in USDC."
     },
-    "generatedAt": "2026-12-05T08:07:51.860Z",
+    "generatedAt": "2026-12-05T15:53:26.660Z",
     "version": 1
   },
   "deployment-options": {
@@ -190,16 +190,15 @@
       "hashgraph-online/hol-guard": "HOL Guard is an open-source runtime security tool for AI agents, with protections covering risky tools, secret access, prompt injection, malicious packages, MCP servers, plugins, and skills. A CLI and local dashboard handle protection and approvals; optional Guard Cloud adds shared history, team policy, and fleet management, with coverage depending on the events an agent exposes.",
       "junhoyeo/tokscale": "tokscale is a CLI tool for tracking token usage and costs across Claude Code, OpenClaw, Hermes, Codex, Gemini, and other clients. It also offers a visualization dashboard, leaderboard, and public profiles for exploring usage.",
       "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across Hermes Agent and more than 56 other AI coding tools. It also syncs across devices, shows historical usage trends and detailed breakdowns, and is available for macOS, Windows, and Linux.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed agent files at pre_verify, with findings that can include proposed fixes and line references; it also supports CI gates and reviewed baselines.",
-      "pdalinis/incise": "Incise helps AI agents make safe, semantic, byte-preserving edits to Markdown by inspecting document structure before editing. It can report structural hazards without writing to files and provides integrations for Pi and Hermes."
+      "pdalinis/incise": "Incise helps AI agents make safe, semantic, byte-preserving edits to Markdown by inspecting document structure before editing. It can report structural hazards without writing to files and provides integrations for Pi and Hermes.",
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed agent files at pre_verify, scanning supported project content and structurally checking tool definitions and parameter schemas; findings are advisory by default."
     },
-    "generatedAt": "2026-12-04T15:05:17.641Z",
+    "generatedAt": "2026-12-05T15:53:30.374Z",
     "version": 1
   },
   "workspaces-and-guis": {
     "entries": {
       "dodo-reach/hermes-desktop": "This native Mac workspace connects directly to Hermes hosts locally or over SSH and provides views for sessions, Kanban, skills, and cron jobs. Its embedded terminal offers direct shell access for system repair.",
-      "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first desktop app for Hermes Agent that also supports macOS, with native window and process management. It includes a Hermes-CN-Core kernel with health checks and updates, plus UI for chat, memory management, and LaTeX and Markdown rendering.",
       "freestylefly/wesight": "Wesight is a desktop AI agent workspace with one-click setup for Hermes Agent, Claude Code, Codex, and OpenClaw, plus custom LLM model routing. Its runtime dashboard tracks token usage and latency, while a live workspace shows code writes and diffs.",
       "joeynyc/hermes-hud": "Hermes HUD is an interactive TUI with nine tabs and four selectable color themes for monitoring agent growth, git projects, and scheduled cron jobs. Its tmux operator view also lets users manage live agent panes.",
       "xaspx/hermes-control-interface": "This self-hosted web dashboard brings a browser-based terminal, file explorer, session overview, cron management, system metrics, and agent status panel together in one interface. It also offers streaming chat with tool-call visualization, MCP server lifecycle controls, and a ZOO Swarm Monitor for agent health and kanban pipelines.",
@@ -218,7 +217,6 @@
       "Med34000/hermes-sanctuary": "Hermes Sanctuary visualizes tool activity by waking a Greek mythology character whenever the agent uses a tool, and alerts users to loops, silent fallbacks, and budget overruns. Available for Hermes Desktop and the web dashboard, it records tool names, times, and counts—not conversation content—and includes Olympus and Clearing worlds in English and French.",
       "spacering-net/codeg": "Codeg is a collaborative coding workspace that brings sessions from Hermes, Claude Code, Codex, OpenCode, and other agents into a desktop or self-hosted app. Its infinite canvas puts chats, files, terminals, and notes side by side, while agents can delegate work and run concurrently.",
       "aivrar/portable-hermes-agent": "Portable Hermes Agent packages a desktop GUI for Windows with chat, session management, and configurable permissions, and describes itself as requiring no installation, Docker, or administrator rights. Its highlights include 100 tools across more than 20 toolsets, with extensions for speech, music, and image-generation servers.",
-      "nesquena/hermes-webui": "Hermes WebUI brings Hermes Agent to a browser or phone through a three-panel interface with chat and workspace file browsing. Its composer footer provides model, profile, and workspace controls, while the Hermes Control Center groups settings and session tools.",
       "fathah/hermes-desktop": "Hermes Desktop is a desktop companion for installing, configuring, and chatting with Hermes Agent, with guided installation and progress tracking. Its chat shows streaming responses, tool progress, and syntax highlighting, and the app also manages sessions, profiles, memory, skills, and tools.",
       "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts in one place, with versions for Windows, macOS, and Linux.",
       "EKKOLearnAI/ekko-studio": "Ekko Studio is a web dashboard for Hermes Agent that brings together multi-platform chat, session management, scheduled jobs, usage views, and channel configuration for Telegram, Discord, Slack, and WhatsApp. It also supports group chat and executable visual workflows, and can run on Windows, macOS, or Linux, or through npm or Docker.",
@@ -226,9 +224,11 @@
       "thomasbek3/hermes-bot-kit": "Hermes Bot Kit adds iMessage-style chat bubbles and a live remote-desktop pane to Hermes Desktop, with a dockable noVNC viewer for each bot’s cloud box or LAN machine. An agent-side plugin provides shell and GUI tools on that computer; the kit also includes separate Grokbot Override and Computer viewer plugins, light and dark themes, and shell-script installation.",
       "uzairansaruzi/hermex": "Hermex is a native SwiftUI iPhone app for driving a self-hosted Hermes Agent from your phone, pairing with a hermes-webui server. It supports iOS and iPadOS 18 or later and can connect to multiple servers.",
       "jazzyalex/agent-sessions": "Agent Sessions is a native macOS session browser and cockpit for Hermes agents and other coding-agent CLIs. It searches local histories from tools including Antigravity, Codex, Claude Code, and Cursor, and tracks quota balances and active-session usage where supported; its search index is built locally without uploading session history.",
-      "outsourc-e/hermes-workspace": "This native web workspace brings Hermes Agent chat, a terminal, a memory browser, a skills manager, and an inspector panel together. Streaming chat supports multiple sessions and tool-call rendering, while users can browse, search, and edit memory and skills; Swarm Mode dispatches work by role to persistent workers."
+      "outsourc-e/hermes-workspace": "This native web workspace brings Hermes Agent chat, a terminal, a memory browser, a skills manager, and an inspector panel together. Streaming chat supports multiple sessions and tool-call rendering, while users can browse, search, and edit memory and skills; Swarm Mode dispatches work by role to persistent workers.",
+      "nesquena/hermes-webui": "Hermes WebUI lets users access Hermes Agent from a web browser or phone. Its three-panel layout brings sessions, chat, and workspace files together, with inline file previews and secure access through an SSH tunnel.",
+      "Eynzof/Hermes-CN-Desktop": "This Windows-first Chinese desktop app provides a local runtime manager for Hermes Agent, including installation, updates, health checks, and rollback. It also brings chat, Skills, Memory, scheduled tasks, and runtime health panels to Windows and macOS."
     },
-    "generatedAt": "2026-12-05T08:07:58.326Z",
+    "generatedAt": "2026-12-05T15:53:33.092Z",
     "version": 1
   }
 }

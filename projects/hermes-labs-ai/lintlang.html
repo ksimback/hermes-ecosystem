@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
+<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions, tool interfaces, and supported agent-facing files. It checks for issues such as…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
+<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions, tool interfaces, and supported agent-facing files. It checks for issues such as…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues…">
+<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions, tool interfaces, and supported agent-facing files. It checks for issues such as…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Static+analysis+for+AI+agent+configs%2C+tool+descriptions%2C+and+system+prompts+%E2%80%94+catches+vague+tool+descriptions%2C+missing+stop+conditions%2C+and+schema+gaps+before+they+reach+runtime.+Z&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
+  "description": "LintLang is a local, deterministic static linter for AI-agent instructions, tool interfaces, and supported agent-facing files. It checks for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-04T20:48:36.000Z",
+  "dateModified": "2026-12-05T15:20:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local, deterministic static linter for AI agent instructions, tool interfaces, and related configuration. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
+    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions, tool interfaces, and supported agent-facing files. It checks for issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
     <ul class="summary-highlights">
-      <li>Scans agent-facing content in project directories and specified files.</li>
-      <li>Findings include proposed fixes and line references when available.</li>
-      <li>Supports CI gates and reviewed baselines.</li>
+      <li>Scans supported agent-facing content in project directories.</li>
+      <li>Checks tool definitions and parameter schemas structurally.</li>
+      <li>Findings are advisory by default.</li>
     </ul>
   </div>
 </section>
@@ -246,10 +246,15 @@ lintlang scan .
 <p>LintLang also emits JSON, SARIF, and GitLab Code Quality reports for automation.
 See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitlab.md">GitLab CI guide</a> for a copyable Code Quality job.</p>
 <h3>Put it in CI</h3>
+<p><a href="https://lintlang.ai/playground#advisory-check">Build an advisory GitHub Actions workflow</a>
+for one instruction file your agent already reads. Enter its path once, then
+copy or download the workflow and <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#try-one-advisory-check">run it on a pull request</a>.</p>
 <p>Generate a pinned GitHub Actions workflow that scans the repository directory:</p>
 <pre><code class="language-bash">lintlang init --github --path .
 </code></pre>
-<p>The generated Action gates HIGH or CRITICAL findings by default. Use a narrower path when CI should check only one configuration source.</p>
+<p>The generated workflow enables a HIGH or CRITICAL finding threshold and SARIF
+output. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#generate-and-verify">Review the generated workflow</a>
+before committing it.</p>
 <p>For an existing repository with known findings, record a reviewed baseline:</p>
 <pre><code class="language-bash">lintlang scan . --write-baseline .lintlang-baseline.json
 </code></pre>
@@ -266,7 +271,7 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
 <li><strong>Regression corpus</strong> (<code>evals/corpus/cases.jsonl</code>, 2 cases and 23 variants today): immutable case IDs with positive/negative controls per phrase class, each linked to a focused test. It guards detector boundaries against drift — it does not estimate accuracy or false-positive rates.</li>
 <li><strong>Sample detection check</strong> (<code>evals/sample-detection-rate.sh</code>): 4 deliberately-broken fixtures must fail, 1 clean fixture must pass. A release gate, not a benchmark.</li>
 <li><strong>Daily proof loop</strong> (<code>.github/workflows/proof-benchmark.yml</code>): a clean clone scans a broken fixture to SARIF, swaps in the clean one, and must go fail → pass in under 300 seconds. It proves the wiring and timing, not accuracy.</li>
-<li><strong>Field evidence:</strong> lintlang findings merged upstream, including bytedance/deer-flow PR #5656 (H1.9 skill name/directory mismatch — the skill declared <code>vercel-deploy</code> but lived under <code>vercel-deploy-claimable</code>, merged by the maintainer) and bytebase/dbhub PR #447 (H4.5 — a <code>CLAUDE.md</code> path that no longer existed in the tree).</li>
+<li><strong>Field evidence:</strong> <a href="examples/real-world/merged-fixes/">Replay two merged fixes</a> with LintLang 0.9.0. See a broken <code>CLAUDE.md</code> reference in DBHub and a skill name/directory mismatch in DeerFlow go from <code>REVIEW</code> to <code>PASS</code> on the exact upstream commits.</li>
 </ul>
 <p>What we don't publish yet: accuracy and false-positive rates on real-world projects. The corpus measures reproducible boundaries, not prevalence. Reproducible false positives are the most useful bug reports; see <a href="#contributing">Contributing</a>.</p>
 <h3>Integrations</h3>
@@ -304,7 +309,7 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 899</div>
+        <div class="stars">★ 900</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
@@ -320,7 +325,7 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 640</div>
+        <div class="stars">★ 641</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
