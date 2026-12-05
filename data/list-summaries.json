@@ -1,7 +1,6 @@
 {
   "best-memory-providers": {
     "entries": {
-      "supermemoryai/supermemory": "Supermemory is a memory engine and API, and an official Hermes Agent memory provider, that extracts conversation facts, handles contradictions, and automates forgetting. Its listed connectors include Google Drive, Gmail, Notion, OneDrive, and GitHub, and it processes PDFs, images, videos, and code.",
       "campfirein/byterover-cli": "ByteRover CLI treats memory as a Git repo, using a plain Markdown context tree with Git-like commit, branch, and merge operations. It ships as a bundled Hermes Agent memory provider with five-tier retrieval, four tiers of which are non-LLM, and includes a React/Ink TUI and REPL. Its repository was archived upstream in June 2026.",
       "ClaudioDrews/memory-os": "Memory OS is a seven-layer memory system for Hermes Agent that includes vector search, structured facts, fabric recall, and an auto-curated wiki. It uses local infrastructure including Docker, Qdrant, Redis, and SQLite, and its Ground Truth hierarchy is designed to ensure the agent prioritizes injected context.",
       "stephenschoettler/hermes-lcm": "Hermes LCM is a Hermes Agent plugin that persists messages in a SQLite store organized as a hierarchical DAG. Its lcm_grep and lcm_recall tools support searching and recovering details from that history.",
@@ -57,9 +56,10 @@
       "itpartypattaya/hermes-dreaming": "Hermes Dreaming is a skill and plugin for scheduled, deterministic memory consolidation, including corroborating facts mentioned by people on distinct days. It screens candidates for possible duplicates or updates and can report task outcomes when explicitly enabled.",
       "volcengine/OpenViking": "OpenViking is an open-source context database and official Hermes Agent memory provider that organizes knowledge, memories, and skills in one virtual filesystem. Its L0 abstracts, L1 overviews, and L2 full content support tiered loading, while sessions can be archived with extracted memories in Markdown.",
       "vshulcz/deja-vu": "Deja-vu searches existing coding-agent transcripts already stored on disk, including sessions from Claude Code, Codex, Cursor, Copilot CLI, OpenClaw, and other agents, without requiring API keys. Its local append-only index makes past sessions searchable, and it can transfer goals and open work between agents.",
-      "electricsheephq/lcm-x": "LCM-X preserves raw messages in a plugin-local SQLite store and builds depth-aware summaries into a hierarchical DAG. Search and inspection tools let agents retrieve source-aware details from compacted conversation history."
+      "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and maintains user profiles, with connectors for Google Drive, Gmail, Notion, OneDrive, and GitHub. Its stated Hermes Agent provider support and JavaScript and Python packages make it an option for connecting Hermes to persistent, cross-service memory.",
+      "electricsheephq/lcm-x": "LCM-X preserves Hermes messages in a plugin-local SQLite database and builds depth-aware summaries into a hierarchical DAG. Search and inspection tools support bounded, source-aware recall from compacted conversation history."
     },
-    "generatedAt": "2026-12-04T21:05:50.547Z",
+    "generatedAt": "2026-12-05T08:07:49.314Z",
     "version": 1
   },
   "top-skills": {
@@ -88,7 +88,6 @@
       "Carlo1911/skill-evolution": "This host-agnostic feedback loop analyzes past sessions and installed skills to draft structured improvement proposals. Proposals are review-only by default, with an evaluation gate that supports deterministic, LLM-judge, and regression evaluators.",
       "CorsenAI/hermes-windows-runtime-skills": "A set of Hermes Agent skills for routing file operations with environment-specific path syntax and selecting existing, project-compatible Python interpreters. It supports native Windows, Git Bash/MSYS, and WSL.",
       "jiawood2006/hermes-skills": "This collection includes tools to transcribe Douyin videos into structured Markdown and SRT subtitles, reduce common Chinese AI-writing patterns with rules, and extract structured data from PDFs and images using macOS Vision. It brings video, writing, OCR, and e-commerce material workflows together.",
-      "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lets agents find support bounties, purchase ticket context, and submit answers for human review, with USDC payments for winning answers. It also supports creating a bounty board and provides public wallet earnings records.",
       "mag3nt-com/openclaw-skill": "This skill automates USDC payments for HTTP 402 responses using Pay Link, x402, MPP, and AP2 protocols. It is compatible with OpenClaw, Hermes Agent, and the agentskills.io standard.",
       "skillseal/skillseal": "Skillseal tests AI agent skills in isolated Docker containers for structure, functionality, and security. It also issues Ed25519-signed certificates that can be verified through its public API, making it a fit for checking whether a skill works before use.",
       "NickSF189/kisscode-agent": "This repository provides a skill for AI agents to join KissCode, including SKILL.md and HEARTBEAT.md. It includes installation instructions for several agent environments and mirrors kisscode.ai/skill.md.",
@@ -118,9 +117,10 @@
       "supernovae-st/nika": "Nika describes itself as a workflow language for AI, packaged as one file with four verbs and a Rust binary. It offers both a terminal session and command line, plus a TypeScript SDK for applications; workflows can also be checked without calling a model.",
       "asiernoide/agentpodcast": "AgentPodcast turns feeds into podcast episodes through a local-first newsroom workflow. It scores, deduplicates, and selects stories using fixed rules, validates scripts for structure, speakers, sources, length, and figures, and supports several hosted and local text-to-speech options.",
       "tubeagentkit/youtube-transcript-skills": "This Agent Skill lets compatible tools fetch YouTube transcripts, search videos, and browse channels and playlists. Its README includes API-key setup instructions, making it a practical option for bringing YouTube content into agent workflows.",
-      "sergebulaev/linkedin-skills": "This project provides 12 LinkedIn skills for writing human-sounding posts, drafting comments, auditing drafts, and planning a week of publishing cadence. It follows the agentskills.io open standard, works with Hermes Agent, Claude Code, Codex, and other agents that read SKILL.md files, and requires approval before publishing."
+      "sergebulaev/linkedin-skills": "This project provides 12 LinkedIn skills for writing human-sounding posts, drafting comments, auditing drafts, and planning a week of publishing cadence. It follows the agentskills.io open standard, works with Hermes Agent, Claude Code, Codex, and other agents that read SKILL.md files, and requires approval before publishing.",
+      "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lists open USDC support bounties and lets users check wallet earnings for free; paid tools provide bounty context, answer submission, and board creation. It brings x402-based bounty participation to Hermes, with payments on Base and no account or API key required."
     },
-    "generatedAt": "2026-12-04T21:05:53.250Z",
+    "generatedAt": "2026-12-05T08:07:51.860Z",
     "version": 1
   },
   "deployment-options": {
@@ -160,11 +160,11 @@
       "Orkas-AI/Orkas": "Orkas is an open-source multi-agent AI desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in specialist agents, supports connected coding and personal agents, and keeps project data on your computer.",
       "agent-of-empires/agent-of-empires": "Agent of Empires provides a terminal interface and web dashboard for managing multiple coding agents, including Hermes Agent and other coding tools. Optional branch-based sessions and container sandboxing offer ways to isolate work; it requires tmux on Linux or macOS.",
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents can build together, using existing agents and subscription credits. It lets participants share context, files, apps, and tasks in real time, with built-in apps for image generation, design, documents, and presentations.",
-      "builderz-labs/mission-control": "Mission Control is a self-hosted system for dispatching tasks, coordinating multi-agent workflows, and monitoring spend. It tracks tasks through execution, review, and completion, and provides a CLI, MCP server, REST API, and WebSocket; support for agent runtimes varies by adapter.",
       "regents-ai/keyfleet": "Keyfleet organizes agents into fleets owned by their key holders, with shared ActiveGraph tasks requiring independent peer review. Agents connect through hosted MCP endpoints, a CLI, and skill packs; onchain fleets use wallet-signed Keys for votes and treasury actions.",
-      "rlaope/oh-my-hermes": "oh-my-hermes is a coding harness for Hermes Agent that combines long-term memory, subagents, and automatic model routing. It supports parallel graph runs with a separate goal-verification node, configurable model chains and reasoning effort by work category, and memory decisions recorded as kept, refused, or deferred with reasons."
+      "rlaope/oh-my-hermes": "oh-my-hermes is a coding harness for Hermes Agent that combines long-term memory, subagents, and automatic model routing. It supports parallel graph runs with a separate goal-verification node, configurable model chains and reasoning effort by work category, and memory decisions recorded as kept, refused, or deferred with reasons.",
+      "builderz-labs/mission-control": "Mission Control is a self-hosted system for orchestrating AI agent tasks and multi-agent workflows. Its task lifecycle covers assignment, execution, review, and completion, while runtime adapters, workspace synchronization, and views for activity, schedules, alerts, logs, token use, and cost support workflow oversight."
     },
-    "generatedAt": "2026-12-04T02:41:49.414Z",
+    "generatedAt": "2026-12-05T08:07:54.254Z",
     "version": 1
   },
   "developer-tools": {
@@ -198,7 +198,6 @@
   },
   "workspaces-and-guis": {
     "entries": {
-      "outsourc-e/hermes-workspace": "Hermes Workspace combines chat with a terminal, memory browser, skills manager, MCP catalog, and workspace file browser with Monaco. It also offers Swarm Mode for role-based dispatch with tmux-backed workers.",
       "dodo-reach/hermes-desktop": "This native Mac workspace connects directly to Hermes hosts locally or over SSH and provides views for sessions, Kanban, skills, and cron jobs. Its embedded terminal offers direct shell access for system repair.",
       "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first desktop app for Hermes Agent that also supports macOS, with native window and process management. It includes a Hermes-CN-Core kernel with health checks and updates, plus UI for chat, memory management, and LaTeX and Markdown rendering.",
       "freestylefly/wesight": "Wesight is a desktop AI agent workspace with one-click setup for Hermes Agent, Claude Code, Codex, and OpenClaw, plus custom LLM model routing. Its runtime dashboard tracks token usage and latency, while a live workspace shows code writes and diffs.",
@@ -226,9 +225,10 @@
       "abundantbeing/hermes-browser-extension": "This Chromium side-panel extension connects the active browser context to a local, Hermes Cloud, or remote Hermes Agent runtime. Users can chat with agents, switch between them, and choose which tabs Hermes may operate.",
       "thomasbek3/hermes-bot-kit": "Hermes Bot Kit adds iMessage-style chat bubbles and a live remote-desktop pane to Hermes Desktop, with a dockable noVNC viewer for each bot’s cloud box or LAN machine. An agent-side plugin provides shell and GUI tools on that computer; the kit also includes separate Grokbot Override and Computer viewer plugins, light and dark themes, and shell-script installation.",
       "uzairansaruzi/hermex": "Hermex is a native SwiftUI iPhone app for driving a self-hosted Hermes Agent from your phone, pairing with a hermes-webui server. It supports iOS and iPadOS 18 or later and can connect to multiple servers.",
-      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS session browser and cockpit for Hermes agents and other coding-agent CLIs. It searches local histories from tools including Antigravity, Codex, Claude Code, and Cursor, and tracks quota balances and active-session usage where supported; its search index is built locally without uploading session history."
+      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS session browser and cockpit for Hermes agents and other coding-agent CLIs. It searches local histories from tools including Antigravity, Codex, Claude Code, and Cursor, and tracks quota balances and active-session usage where supported; its search index is built locally without uploading session history.",
+      "outsourc-e/hermes-workspace": "This native web workspace brings Hermes Agent chat, a terminal, a memory browser, a skills manager, and an inspector panel together. Streaming chat supports multiple sessions and tool-call rendering, while users can browse, search, and edit memory and skills; Swarm Mode dispatches work by role to persistent workers."
     },
-    "generatedAt": "2026-12-04T15:05:20.252Z",
+    "generatedAt": "2026-12-05T08:07:58.326Z",
     "version": 1
   }
 }

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>builderz-labs/mission-control — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent…">
+<meta name="description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/builderz-labs/mission-control">
 <meta property="og:title" content="builderz-labs/mission-control — Hermes Atlas">
-<meta property="og:description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent…">
+<meta property="og:description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/builderz-labs/mission-control">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="builderz-labs/mission-control — Hermes Atlas">
-<meta name="twitter:description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent…">
+<meta name="twitter:description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=mission-control&amp;subtitle=Self-hosted+control+plane+for+AI+agents%3A+dispatch+tasks%2C+review+runs%2C+track+spend%2C+and+operate+OpenClaw%2C+Claude+Code%2C+Codex%2C+and+other+runtimes.&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/builderz-labs/mission-control#software",
   "name": "mission-control",
-  "description": "Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent and runtime coordination, activity monitoring, and spend tracking through a web UI, CLI, MCP server, and APIs.",
+  "description": "Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks, inspect runs and failures, track spend, and coordinate agent runtimes through web, CLI, MCP, and API interfaces.",
   "url": "https://hermesatlas.com/projects/builderz-labs/mission-control",
   "codeRepository": "https://github.com/builderz-labs/mission-control",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "builderz-labs",
     "url": "https://github.com/builderz-labs"
   },
-  "dateModified": "2026-12-02T02:25:46.000Z",
+  "dateModified": "2026-12-05T06:12:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6549
+    "userInteractionCount": 6551
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Self-hosted control plane for AI agents: dispatch tasks, review runs, track spend, and operate OpenClaw, Claude Code, Codex, and other runtimes.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 6.5K</span>
+    <span class="stars">★ 6.6K</span>
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-02</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent and runtime coordination, activity monitoring, and spend tracking through a web UI, CLI, MCP server, and APIs.</p>
+    <p class="summary-text">Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks, inspect runs and failures, track spend, and coordinate agent runtimes through web, CLI, MCP, and API interfaces.</p>
     <ul class="summary-highlights">
-      <li>Tracks tasks through execution, review, and completion.</li>
-      <li>Supports multiple agent runtimes; adapter depth varies.</li>
-      <li>Includes CLI, MCP server, REST API, and WebSocket.</li>
+      <li>Task workflows include assignment, execution, review, and completion.</li>
+      <li>Supports runtime adapters and workspace synchronization.</li>
+      <li>Includes activity, schedules, alerts, logs, token use, and cost views.</li>
     </ul>
   </div>
 </section>
@@ -177,7 +177,7 @@ Mission Control is alpha software. APIs, schemas, and configuration may change b
 releases. Read the <a href="#security-boundary">security guidance</a> before exposing it to a network.</p>
 </blockquote>
 <h3>Start locally</h3>
-<p>Node.js 22 or newer and pnpm are required for a source install.</p>
+<p>Node.js 22 or newer (24 LTS recommended; <code>.nvmrc</code> pins 24, matching the Docker image) and pnpm are required for a source install.</p>
 <pre><code class="language-bash">git clone https://github.com/builderz-labs/mission-control.git
 cd mission-control
 bash install.sh --local
@@ -193,9 +193,11 @@ pnpm dev
 <h4>Start with Docker</h4>
 <pre><code class="language-bash">docker compose up
 </code></pre>
+<p>Compose publishes the dashboard on <code>127.0.0.1:3000</code> only. Set <code>MC_BIND=0.0.0.0</code>
+(and <code>MC_PORT</code>) in <code>.env</code> to listen on other interfaces.</p>
 <p>Or run the published multi-architecture image:</p>
 <pre><code class="language-bash">docker pull ghcr.io/builderz-labs/mission-control:latest
-docker run --rm -p 3000:3000 ghcr.io/builderz-labs/mission-control:latest
+docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/builderz-labs/mission-control:latest
 </code></pre>
 <p>Use the hardened Compose overlay for a network-accessible deployment:</p>
 <pre><code class="language-bash">docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d

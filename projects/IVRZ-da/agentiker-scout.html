@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, scanning and managing findings, and searching, saving, comparing, and exporting research.",
+  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, managing bug-hunt findings and patterns, and running, storing, and comparing research sessions.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-04T18:42:15.000Z",
+  "dateModified": "2026-12-05T00:46:28.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, scanning and managing findings, and searching, saving, comparing, and exporting research.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support analyzing codebases, managing bug-hunt findings and patterns, and running, storing, and comparing research sessions.</p>
     <ul class="summary-highlights">
-      <li>Provides analysis, bug-hunt, and research tools.</li>
+      <li>Provides 20 analysis, 14 bug-hunt, and 17 research tools.</li>
       <li>Shares patterns between analysis and bug-hunt scans.</li>
-      <li>Supports recurring analysis and research jobs.</li>
+      <li>Supports recurring analysis and research runs.</li>
     </ul>
   </div>
 </section>
@@ -231,11 +231,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.36-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3531%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.37-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3551%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.36
+**Version:** 0.6.37
 
-**Tests:** 3531 tests
+**Tests:** 3551 tests
 
 **Tools (51):**
 
@@ -310,6 +310,26 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
+## [0.6.37] — 2026-12-04
+
+### Welle 1 — Analyse-Verträge (R11-01/02/03/10, S3-01/05/06)
+
+**R11-01 (P2) — `architecture.dependency_graph` fiel immer aus.**
+`analysis_architecture` reichte sein `format` ungefiltert an
+`code_dependency_graph`, das nur `mermaid|tree|json` kennt. Der Default `text`
+erzeugte bei *jedem* Aufruf einen Vertragsfehler. Jetzt wird `text` auf `json`
+abgebildet, explizite Graph-Formate bleiben erhalten.
+
+**R11-02 (P2) — `performance.complexity` war für Verzeichnisse tot.**
+`code_complexity` verlangt `directory=true`; der Parameter fehlte im Aufruf und
+im Schema. Er wird jetzt automatisch gesetzt, wenn der Pfad ein Verzeichnis ist.
+
+**R11-03 (P2) — `security.errors` rief `search_by_error` ohne Pflichtparameter.**
+Die Sektion konnte nie Befunde liefern. Sie braucht jetzt `error=&lt;text&gt;`; ohne
+Angabe erscheint sie als `skipped` im Report statt als Vertragsfehler.
+`error` steht als Schema-Property zur Verfügung.
+
+
 ## [0.6.36] — 2026-12-04
 
 ### Welle 4 — Session-Zustand, Robustheit, Kleinbefunde (R9-14 … R9-40)
@@ -344,24 +364,6 @@ attribute 'keys'`; jeder Diff zwischen zwei echten Reports scheiterte. Neu:
 `_diff_any` dispatcht auf Dict, Liste oder Skalar, `_diff_lists` paart
 Eintraege ueber `id`/`name`/`path` (ein eingefuegter Befund verschiebt nicht
 alles danach).
-
-
-## [0.6.34] — 2026-12-04
-
-### Welle 1 — Scan-Robustheit (R9-01, R9-19, R9-20, R9-21)
-
-**R9-01 — ein kaputter Glob killt den Lauf nicht mehr.** `_glob_is_valid`
-pruefte nur die Klammer-Bilanz; `[]` und `[z-a]` sind bilanzlos gueltig und
-warfen erst in `_glob_regex` ein `re.error`. Der lief aus `regex_batch`,
-`grep_batch` und damit aus `batch_grep_scans` heraus. Jetzt uebersetzt die
-Validierung den Glob selbst, `_glob_match` faengt `re.error` als Notnetz, und
-ein ungueltiger Glob wird wie bisher behandelt: Filter faellt weg, Status
-`invalid_glob`, Treffer bleiben.
-
-**R9-19 — `invalid_glob` bleibt `invalid_glob`.** Neue Rangfolge
-`_STATUS_PRECEDENCE` + `_set_status`: `partial`/`timeout` ueberschreiben den
-Glob-Status nicht mehr (Vertrag R5-10). `regex_batch` kennt den Status jetzt
-auch, statt bei `[a-` stumm 0 Treffer zu melden.
 
 
 &lt;!-- END README_AUTO --&gt;
@@ -507,7 +509,7 @@ patching of Hermes core packages.</li>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 453</div>
+        <div class="stars">★ 452</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">

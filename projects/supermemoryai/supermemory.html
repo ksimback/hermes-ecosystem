@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>supermemoryai/supermemory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Supermemory describes itself as a memory and context layer for AI, with an API for adding memory, RAG, user profiles, connectors, and file processing. Its…">
+<meta name="description" content="Supermemory is a memory and context layer for AI, with an API for memory, RAG, user profiles, connectors, and file processing. It also offers plugins and an…">
 <link rel="canonical" href="https://hermesatlas.com/projects/supermemoryai/supermemory">
 <meta property="og:title" content="supermemoryai/supermemory — Hermes Atlas">
-<meta property="og:description" content="Supermemory describes itself as a memory and context layer for AI, with an API for adding memory, RAG, user profiles, connectors, and file processing. Its…">
+<meta property="og:description" content="Supermemory is a memory and context layer for AI, with an API for memory, RAG, user profiles, connectors, and file processing. It also offers plugins and an…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/supermemoryai/supermemory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="supermemoryai/supermemory — Hermes Atlas">
-<meta name="twitter:description" content="Supermemory describes itself as a memory and context layer for AI, with an API for adding memory, RAG, user profiles, connectors, and file processing. Its…">
+<meta name="twitter:description" content="Supermemory is a memory and context layer for AI, with an API for memory, RAG, user profiles, connectors, and file processing. It also offers plugins and an…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=supermemory&amp;subtitle=Memory+and+context+engine+%2B+app+that+is+extremely+fast%2C+scalable%2C+and+can+be+run+fully+locally.+The+Memory+API+for+the+AI+era.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/supermemoryai/supermemory#software",
   "name": "supermemory",
-  "description": "Supermemory describes itself as a memory and context layer for AI, with an API for adding memory, RAG, user profiles, connectors, and file processing. Its plugins and MCP server provide persistent memory for supported AI assistants, including Hermes.",
+  "description": "Supermemory is a memory and context layer for AI, with an API for memory, RAG, user profiles, connectors, and file processing. It also offers plugins and an MCP server for compatible AI assistants to save, search, and use persistent context across conversations.",
   "url": "https://hermesatlas.com/projects/supermemoryai/supermemory",
   "codeRepository": "https://github.com/supermemoryai/supermemory",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "supermemoryai",
     "url": "https://github.com/supermemoryai"
   },
-  "dateModified": "2026-12-04T20:47:36.000Z",
+  "dateModified": "2026-12-05T08:00:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 32058
+    "userInteractionCount": 32060
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-05</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Supermemory describes itself as a memory and context layer for AI, with an API for adding memory, RAG, user profiles, connectors, and file processing. Its plugins and MCP server provide persistent memory for supported AI assistants, including Hermes.</p>
+    <p class="summary-text">Supermemory is a memory and context layer for AI, with an API for memory, RAG, user profiles, connectors, and file processing. It also offers plugins and an MCP server for compatible AI assistants to save, search, and use persistent context across conversations.</p>
     <ul class="summary-highlights">
-      <li>Extracts conversation facts and handles contradictions and automatic forgetting.</li>
-      <li>Connectors include Google Drive, Gmail, Notion, OneDrive, and GitHub.</li>
-      <li>Processes PDFs, images, videos, and code.</li>
+      <li>Extracts facts and maintains user profiles.</li>
+      <li>Supports Google Drive, Gmail, Notion, OneDrive, and GitHub connectors.</li>
+      <li>Provides JavaScript and Python packages.</li>
     </ul>
   </div>
 </section>
@@ -342,71 +342,72 @@
 <pre><code class="language-bash">npm install supermemory    # or: pip install supermemory
 </code></pre>
 <h4>Quickstart</h4>
+<p>Every call takes the <strong>namespace</strong> first: one per end user (<code>user_123</code>). The first write to a namespace creates it.</p>
 <pre><code class="language-typescript">import Supermemory from "supermemory";
 
-const client = new Supermemory();
+const client = new Supermemory(); // reads SUPERMEMORY_API_KEY
 
-// Store a conversation
-await client.add({
+// Store a conversation; reuse the id to append to the same document
+await client.add("user_123", {
   content: "User loves TypeScript and prefers functional patterns",
-  containerTag: "user_123",
+  id: "conv_1",
 });
 
-// Get user profile + relevant memories in one call
-const { profile, searchResults } = await client.profile({
-  containerTag: "user_123",
-  q: "What programming style does the user prefer?",
+// The maintained profile for this user
+const { profile } = await client.profile("user_123");
+
+// Memories and document chunks relevant to the current message
+const { results } = await client.search("user_123", {
+  query: "What programming style does the user prefer?",
 });
 
 // profile.static  → ["Loves TypeScript", "Prefers functional patterns"]
 // profile.dynamic → ["Working on API integration"]
-// searchResults   → Relevant memories ranked by similarity
+// results         → Relevant memories and chunks ranked by similarity
 </code></pre>
 <pre><code class="language-python">from supermemory import Supermemory
 
-client = Supermemory()
+client = Supermemory()  # reads SUPERMEMORY_API_KEY
 
-client.add(
-    content="User loves TypeScript and prefers functional patterns",
-    container_tag="user_123"
-)
+client.add("user_123", content="User loves TypeScript and prefers functional patterns", id="conv_1")
 
-result = client.profile(container_tag="user_123", q="programming style")
+profile = client.profile("user_123")
+response = client.search("user_123", query="programming style")
 
-print(result.profile.static)   # Long-term facts
-print(result.profile.dynamic)  # Recent context
+print(profile.profile.static)   # Long-term facts
+print(profile.profile.dynamic)  # Recent context
+print(response.results)         # Ranked memories and chunks
 </code></pre>
 <p>Supermemory automatically extracts memories, builds user profiles, and returns relevant context. No embedding pipelines, no vector DB config, no chunking strategies.</p>
+<p><strong>The loop for a chat agent.</strong> Every turn: pull the profile, search with the user's message before replying, then add the turn after replying. Use the same namespace for all three.</p>
 <h4>Framework integrations</h4>
-<p>Drop-in wrappers for every major AI framework:</p>
+<p>Drop-in wrappers for every major AI framework, from <code>@supermemory/tools</code>:</p>
 <pre><code class="language-typescript">// Vercel AI SDK
 import { withSupermemory } from "@supermemory/tools/ai-sdk";
-const model = withSupermemory(openai("gpt-4o"), { containerTag: "user_123", customId: "conv-1" });
+const model = withSupermemory(openai("gpt-4o"), { namespace: "user_123", id: "conv_1" });
 
 // Mastra
 import { withSupermemory } from "@supermemory/tools/mastra";
-const agent = new Agent(withSupermemory(config, "user-123", { mode: "full" }));
+const agent = new Agent(withSupermemory(config, { namespace: "user_123", id: "conv_1", mode: "full" }));
 </code></pre>
 <p><strong>Vercel AI SDK</strong> · <strong>LangChain</strong> · <strong>LangGraph</strong> · <strong>OpenAI Agents SDK</strong> · <strong>Mastra</strong> · <strong>Agno</strong> · <strong>Claude Memory Tool</strong> · <strong>n8n</strong></p>
 <h4>Search modes</h4>
 <pre><code class="language-typescript">// Hybrid (default) — RAG + Memory in one query
-const results = await client.search({
-  q: "how do I deploy?",
-  containerTag: "user_123",
+const hybrid = await client.search("user_123", {
+  query: "how do I deploy?",
   searchMode: "hybrid",
 });
 // Returns deployment docs (RAG) + user's deploy preferences (Memory)
 
 // Memories only
-const results = await client.search({
-  q: "user preferences",
-  containerTag: "user_123",
+const facts = await client.search("user_123", {
+  query: "user preferences",
   searchMode: "memories",
 });
 </code></pre>
 <h4>User profiles</h4>
 <p>Traditional memory relies on search — you need to know what to ask for. Supermemory automatically maintains a profile for every user:</p>
-<pre><code class="language-typescript">const { profile } = await client.profile({ containerTag: "user_123" });
+<pre><code class="language-typescript">const { profile } = await client.profile("user_123");
 
 // profile.static  → ["Senior engineer at Acme", "Prefers dark mode", "Uses Vim"]
 // profile.dynamic → ["Working on auth migration", "Debugging rate limits"]
@@ -421,38 +422,42 @@ const results = await client.search({
 <thead>
 <tr>
 <th>Method</th>
+<th>Route</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>client.add()</code></td>
+<td><code>client.add(namespace, { content, id? })</code></td>
+<td><code>POST /ns/{namespace}/document</code></td>
 <td>Store content — text, conversations, URLs, HTML</td>
 </tr>
 <tr>
-<td><code>client.profile()</code></td>
-<td>User profile + optional search in one call</td>
+<td><code>client.profile(namespace)</code></td>
+<td><code>POST /ns/{namespace}/profile</code></td>
+<td>The user's maintained profile</td>
 </tr>
 <tr>
-<td><code>client.search()</code></td>
-<td>Hybrid search across memories and documents (<code>searchMode</code>)</td>
+<td><code>client.search(namespace, { query })</code></td>
+<td><code>POST /ns/{namespace}/search</code></td>
+<td>Hybrid search across memories and chunks (<code>searchMode</code>)</td>
 </tr>
 <tr>
-<td><code>client.search.documents()</code></td>
-<td>Document search with metadata filters (legacy v3 response shape)</td>
-</tr>
-<tr>
-<td><code>client.documents.uploadFile()</code></td>
+<td><code>client.documents.uploadFile(namespace, { file })</code></td>
+<td><code>POST /ns/{namespace}/document/file</code></td>
 <td>Upload PDFs, images, videos, code</td>
 </tr>
 <tr>
-<td><code>client.documents.list()</code></td>
+<td><code>client.list(namespace, "documents")</code></td>
+<td><code>POST /ns/{namespace}/list/documents</code></td>
 <td>List and filter documents</td>
 </tr>
 <tr>
-<td><code>client.settings.update()</code></td>
-<td>Configure memory extraction and chunking</td>
+<td><code>client.memories.forget(namespace, { ids })</code></td>
+<td><code>DELETE /ns/{namespace}/memories</code></td>
+<td>Forget specific memories</td>
 </tr>
 </tbody></table>
+<p>Do not use the legacy <code>/v3</code> and <code>/v4</code> routes or <code>containerTag</code>: they shut down on December 31, 2026. To upgrade existing code, run <code>npx supermemory@latest migrate</code>.</p>
 <p>Full API reference → <a href="https://supermemory.ai/docs">supermemory.ai/docs</a></p>
 <hr>
 <h3>Supermemory local — run it yourself</h3>
@@ -466,7 +471,7 @@ npx supermemory local
 <p>First boot sets up the embedded Supermemory graph engine, local embeddings, and your credentials, then prints an API key. The full Memory API — documents, memories, user profiles, hybrid search — runs against <code>http://localhost:6767</code>.</p>
 <pre><code class="language-typescript">const client = new Supermemory({
   apiKey: "sm_...",
-  baseURL: "http://localhost:6767", // that's the only change
+  baseUrl: "http://localhost:6767", // that's the only change
 });
 </code></pre>
 <ul>
@@ -474,7 +479,7 @@ npx supermemory local
 <li><strong>Embeddings</strong> — local <code>Xenova/bge-base-en-v1.5</code> by default (no API key); optionally OpenAI, Gemini, or Ollama. Same provider stack as cloud.</li>
 <li><strong>Offline text memories if you want</strong> — point it at Ollama (<code>gpt-oss:20b</code> works great), disable telemetry with <code>SUPERMEMORY_DISABLE_TELEMETRY=1</code>, and use local text or file inputs after the first embedding-model download. URL ingestion uses a hosted reader service.</li>
 <li><strong>Your data, one directory</strong> — everything lives in <code>~/.supermemory</code>, easy to back up or move.</li>
-<li><strong>Same API as the platform</strong> — prototype locally, ship on the hosted platform by changing <code>baseURL</code>.</li>
+<li><strong>Same API as the platform</strong> — prototype locally, ship on the hosted platform by changing <code>baseUrl</code>.</li>
 </ul>
 <h4>Run with Docker</h4>
 <p>Prebuilt images support Linux amd64 and arm64. You don’t need to build or clone the server source.</p>

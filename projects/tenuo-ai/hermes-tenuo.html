@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tenuo-ai/hermes-tenuo — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="hermes-tenuo checks Hermes tool calls and their arguments against signed, expiring permissions before the tools run. It also supports narrowing permissions for…">
+<meta name="description" content="hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs, refusing calls outside those permissions. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tenuo-ai/hermes-tenuo">
 <meta property="og:title" content="tenuo-ai/hermes-tenuo — Hermes Atlas">
-<meta property="og:description" content="hermes-tenuo checks Hermes tool calls and their arguments against signed, expiring permissions before the tools run. It also supports narrowing permissions for…">
+<meta property="og:description" content="hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs, refusing calls outside those permissions. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tenuo-ai/hermes-tenuo">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="tenuo-ai/hermes-tenuo — Hermes Atlas">
-<meta name="twitter:description" content="hermes-tenuo checks Hermes tool calls and their arguments against signed, expiring permissions before the tools run. It also supports narrowing permissions for…">
+<meta name="twitter:description" content="hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs, refusing calls outside those permissions. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-tenuo&amp;subtitle=Guardrails+Hermes+Agent+can%27t+talk+its+way+past%3A+enforce+tool+permissions+and+argument+limits+in+code%2C+and+give+subagents+and+Kanban+workers+only+what+their+task+needs.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tenuo-ai/hermes-tenuo#software",
   "name": "hermes-tenuo",
-  "description": "hermes-tenuo checks Hermes tool calls and their arguments against signed, expiring permissions before the tools run. It also supports narrowing permissions for subagents and includes Hands, which adds an OS sandbox for work on a connected device.",
+  "description": "hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs, refusing calls outside those permissions. It also supports narrowing permissions for subagents, logging authorization decisions, and connecting a remote Hermes to selected local files through Hands.",
   "url": "https://hermesatlas.com/projects/tenuo-ai/hermes-tenuo",
   "codeRepository": "https://github.com/tenuo-ai/hermes-tenuo",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "tenuo-ai",
     "url": "https://github.com/tenuo-ai"
   },
-  "dateModified": "2026-12-04T20:25:38.000Z",
+  "dateModified": "2026-12-04T21:35:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-tenuo checks Hermes tool calls and their arguments against signed, expiring permissions before the tools run. It also supports narrowing permissions for subagents and includes Hands, which adds an OS sandbox for work on a connected device.</p>
+    <p class="summary-text">hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs, refusing calls outside those permissions. It also supports narrowing permissions for subagents, logging authorization decisions, and connecting a remote Hermes to selected local files through Hands.</p>
     <ul class="summary-highlights">
-      <li>Restricts which tools can run and which arguments they can use.</li>
-      <li>Logs allowed and refused calls locally.</li>
-      <li>Supports scoped permissions for subagents.</li>
+      <li>Restricts allowed tools, arguments, and permission duration.</li>
+      <li>Subagents cannot receive more authority than their parent.</li>
+      <li>Hands supports local terminal and file work on Mac or Linux.</li>
     </ul>
   </div>
 </section>
@@ -205,12 +205,12 @@ DENY   terminal  command=ls
 After expiry: DENY read_file path=/data/reports/q3.csv
 </code></pre>
 <p><strong>See the checks run locally—no Hermes process or model API key needed:</strong></p>
-<pre><code class="language-sh">uvx hermes-tenuo==0.4.2 demo
+<pre><code class="language-sh">uvx hermes-tenuo==0.4.3 demo
 </code></pre>
 <p><strong>Apply it to your Hermes:</strong> <a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/reference.md#install-into-hermes">install and configure Tenuo</a>,
 mint a warrant for the task, and run <code>hermes-tenuo doctor</code> to check the configuration.
 For example, this grants only <code>web_search</code> for one hour:</p>
-<pre><code class="language-sh">uvx hermes-tenuo==0.4.2 mint --ttl 1h --allow web_search
+<pre><code class="language-sh">uvx hermes-tenuo==0.4.3 mint --ttl 1h --allow web_search
 </code></pre>
 <p>The command prints the configuration and signing-key instructions. Apply them
 in the Hermes profile serving the task, check the configuration, and restart
@@ -262,7 +262,7 @@ to connect the server and laptop, then restart the Hermes gateway/profile servin
 your chat. An existing HTTPS endpoint works too; the guide covers both.</p>
 <p><strong>2. Laptop — create a practice folder.</strong></p>
 <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> if needed:</p>
-<pre><code class="language-sh">uvx hermes-tenuo==0.4.2 hands demo
+<pre><code class="language-sh">uvx hermes-tenuo==0.4.3 hands demo
 </code></pre>
 <p>Follow the printed <code>cd</code> command.
 The demo creates a new temporary project; it does not change your existing files.</p>
@@ -319,7 +319,7 @@ chat only, or chosen tools narrowed to one device or folder.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 453</div>
+        <div class="stars">★ 452</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
