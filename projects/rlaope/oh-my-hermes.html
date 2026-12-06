@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>rlaope/oh-my-hermes — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers in parallel, assigning models and reasoning effort by work category. It can turn…">
+<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with their own skills, models, and reasoning effort. It can turn a goal into…">
 <link rel="canonical" href="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers in parallel, assigning models and reasoning effort by work category. It can turn…">
+<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with their own skills, models, and reasoning effort. It can turn a goal into…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta name="twitter:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers in parallel, assigning models and reasoning effort by work category. It can turn…">
+<meta name="twitter:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with their own skills, models, and reasoning effort. It can turn a goal into…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=oh-my-hermes&amp;subtitle=%E2%9A%9A+The+coding+agent+with+AI+coworkers+wired+into+you&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/rlaope/oh-my-hermes#software",
   "name": "oh-my-hermes",
-  "description": "oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers in parallel, assigning models and reasoning effort by work category. It can turn goals into parallel task graphs, route specialist skills into runs, and provide task-ranked long-term memory with explicit decisions about what is remembered.",
+  "description": "oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with their own skills, models, and reasoning effort. It can turn a goal into a graph of tasks, route models by work category, and verify results through tests, reviews, or CI gates. It also provides reviewed long-term memory and a terminal user interface.",
   "url": "https://hermesatlas.com/projects/rlaope/oh-my-hermes",
   "codeRepository": "https://github.com/rlaope/oh-my-hermes",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "rlaope",
     "url": "https://github.com/rlaope"
   },
-  "dateModified": "2026-12-06T07:36:22.000Z",
+  "dateModified": "2026-12-06T15:13:23.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6402
+    "userInteractionCount": 6414
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers in parallel, assigning models and reasoning effort by work category. It can turn goals into parallel task graphs, route specialist skills into runs, and provide task-ranked long-term memory with explicit decisions about what is remembered.</p>
+    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with their own skills, models, and reasoning effort. It can turn a goal into a graph of tasks, route models by work category, and verify results through tests, reviews, or CI gates. It also provides reviewed long-term memory and a terminal user interface.</p>
     <ul class="summary-highlights">
-      <li>Parallel graph runs with a separate goal-verification node</li>
-      <li>Model chains and reasoning effort configurable by work category</li>
-      <li>Long-term memory candidates are kept, refused, or deferred with reasons</li>
+      <li>Runs ready graph nodes in parallel with separate write scopes.</li>
+      <li>Routes lanes to editable model chains by work category.</li>
+      <li>Reviews memory candidates and provides task-ranked recall packs.</li>
     </ul>
   </div>
 </section>
@@ -214,7 +214,7 @@ Off by default; enable <code>lsp_tools</code> in the OMH plugin settings.</p>
 <li><p><strong>Long-term memory you can trust.</strong><br>
 Nothing is remembered silently: each candidate is kept, refused or deferred with a written reason.<br>
 The next session gets a recall pack ranked for its task and cut to a token budget.<br>
-Hermes' own memory is never read or patched.</p>
+Hermes-owned memory files are not directly modified; memory review can inspect them read-only.</p>
 </li>
 <li><p><strong>OMH Native.</strong><br>
 Bare <code>omh</code> opens OMH's own TUI on Hermes' gateway; switch its launch look with <code>/theme</code>.<br>
@@ -525,8 +525,8 @@ live in <a href="https://github.com/rlaope/oh-my-hermes/blob/main/docs/WORKFLOWS
 <td>Token counts and dollar figures on every HUD row and run summary, priced from a rate table that cites its source; an unpriceable run reads <code>unknown</code>, never <code>$0</code>.</td>
 </tr>
 <tr>
-<td>🧠 <strong>Long-term project memory</strong></td>
-<td>A file-backed memory provider Hermes loads, admission and retention policies, reviewer-gated writes, and recall packs with freshness and budget — Hermes' own memory stays untouched.</td>
+<td>◫ <strong>Long-term project memory</strong></td>
+<td>Canonical JSON store accelerated by an incremental SQLite FTS5/hybrid sidecar, on-demand verbatim drawers (<code>wing</code>/<code>room</code> hierarchy &amp; Obsidian wiki export), a bitemporal entity graph, reviewer-gated admission/retention, and MCP shared memory across Cursor, Claude Code, Codex, and Hermes — Hermes' own memory stays untouched (<a href="https://github.com/rlaope/oh-my-hermes/blob/main/docs/MEMORY.md">Project Memory</a>).</td>
 </tr>
 <tr>
 <td>🔎 <strong>Structural code search</strong></td>
@@ -649,7 +649,7 @@ Built in the open with <a href="https://github.com/rlaope/oh-my-hermes/graphs/co
         <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
       </a>
       <a class="related-row" href="/projects/agent37-platform/minions">
-        <div class="stars">★ 634</div>
+        <div class="stars">★ 633</div>
         <div class="name"><span class="org">agent37-platform /</span> minions</div>
       </a>
       <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">

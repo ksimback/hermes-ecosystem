@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Eynzof/Hermes-CN-Desktop#software",
   "name": "Hermes-CN-Desktop",
-  "description": "Hermes Agent CN Desktop is a desktop client maintained by the Hermes Agent Chinese community, built with Tauri v2, Rust, React, and TypeScript for Windows and macOS. It includes a modified Chinese-community Hermes Agent runtime and provides desktop features such as local process management, runtime installation and diagnostics, chat, and configuration for model providers and platform integrations.",
+  "description": "Hermes Agent CN Desktop is a desktop client maintained by the Hermes Agent Chinese community, built with Tauri v2, Rust, React, and TypeScript for Windows and macOS. It provides a native desktop shell for Hermes Agent, including local process and runtime management, chat and agent tools, and runtime diagnostics.",
   "url": "https://hermesatlas.com/projects/Eynzof/Hermes-CN-Desktop",
   "codeRepository": "https://github.com/Eynzof/Hermes-CN-Desktop",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -46,7 +46,7 @@
     "name": "Eynzof",
     "url": "https://github.com/Eynzof"
   },
-  "dateModified": "2026-12-06T07:38:08.000Z",
+  "dateModified": "2026-12-06T15:46:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Agent CN Desktop is a desktop client maintained by the Hermes Agent Chinese community, built with Tauri v2, Rust, React, and TypeScript for Windows and macOS. It includes a modified Chinese-community Hermes Agent runtime and provides desktop features such as local process management, runtime installation and diagnostics, chat, and configuration for model providers and platform integrations.</p>
+    <p class="summary-text">Hermes Agent CN Desktop is a desktop client maintained by the Hermes Agent Chinese community, built with Tauri v2, Rust, React, and TypeScript for Windows and macOS. It provides a native desktop shell for Hermes Agent, including local process and runtime management, chat and agent tools, and runtime diagnostics.</p>
     <ul class="summary-highlights">
       <li>Supports Windows and macOS.</li>
-      <li>Manages installation, updates, health checks, and rollback of its local runtime.</li>
-      <li>Includes chat, Skills, Memory, scheduled tasks, and runtime health panels.</li>
+      <li>Manages installation, updates, health checks, and rollback for its local agent runtime.</li>
+      <li>Includes chat, MCP tools, Skills, Memory, and scheduled tasks.</li>
     </ul>
   </div>
 </section>
@@ -164,7 +164,7 @@
 <p>Hermes Agent CN Desktop 是 Hermes Agent 中文社区推出的桌面客户端，原生支持 Windows 与 macOS 系统。项目基于 <a href="https://v2.tauri.app/">Tauri v2</a>、Rust、React 和 TypeScript 构建，包含 <a href="https://github.com/Eynzof/Hermes-CN-Core">Hermes-CN-Core</a> 中文社区修改版的 Hermes Agent 内核。</p>
 <p>官网与下载页见 <a href="https://desktop.hermesagent.org.cn">desktop.hermesagent.org.cn</a>。桌面端隶属于 <a href="https://hermesagent.org.cn">Hermes Agent 中文社区</a> 生态，社区主站提供中文文档、实践指南、社群入口和更多生态项目。</p>
 <blockquote>
-<p>当前版本是 <code>v0.8.0-rc8</code>。项目仍在快速迭代，API、打包流程、运行时分发策略和界面细节都可能继续调整。</p>
+<p>当前版本是 <code>v0.9.7</code>。项目仍在快速迭代，API、打包流程、运行时分发策略和界面细节都可能继续调整。</p>
 </blockquote>
 <h3>❤️赞助商</h3>
 <table>
@@ -307,15 +307,20 @@
 <li><strong>生产级传输桥</strong>：生产模式下通过 Rust command 代理 REST 与上传；Gateway 使用官方 <code>/api/ws</code>，打包态必要时通过 Rust WS 中继绕过 WebView 限制，并集中处理鉴权。</li>
 <li><strong>YOLO 模式开关</strong>：「设置 → 常规」底部独立的「高风险操作」区提供开关，开启需二次确认，自动批准危险命令（对应后端 <code>HERMES_YOLO_MODE</code>），切换后自动重启内核生效，详见 <a href="https://github.com/Eynzof/Hermes-CN-Desktop/blob/main/docs/yolo-mode.md">docs/yolo-mode.md</a>。</li>
 </ul>
+<p>在全局搜索中输入「字体大小」可打开主题设置，调整整个界面的缩放或单独调整对话字号。使用 Ctrl（Mac 上用 ⌘）配合 <code>=</code>、<code>-</code>、<code>0</code> 可放大、缩小或恢复到 100%。</p>
 <h3>下载</h3>
 <p>安装包可以从 <a href="https://desktop.hermesagent.org.cn">桌面端官网</a> 下载，也会同步发布在 <a href="https://github.com/Eynzof/Hermes-CN-Desktop/releases">GitHub Releases</a> 页面。</p>
 <p>当前版本包含：</p>
 <ul>
-<li>macOS Apple Silicon DMG：<code>Hermes.Agent.CN.Desktop_0.8.0-rc8_aarch64.dmg</code></li>
-<li>macOS Intel DMG：<code>Hermes.Agent.CN.Desktop_0.8.0-rc8_x64.dmg</code></li>
-<li>Windows x64 安装器：<code>Hermes.Agent.CN.Desktop_0.8.0-rc8_x64-setup.exe</code></li>
+<li>macOS Apple Silicon DMG：<code>Hermes.Agent.CN.Desktop_0.9.7_aarch64.dmg</code></li>
+<li>macOS Intel DMG：<code>Hermes.Agent.CN.Desktop_0.9.7_x64.dmg</code></li>
+<li>Windows x64 安装器：<code>Hermes.Agent.CN.Desktop_0.9.7_x64-setup.exe</code></li>
 </ul>
 <p>当前 Windows 与 macOS 安装包都会预置 <code>Hermes-CN-Core</code> runtime，安装后优先从包内 runtime 完成本地内核初始化；托管 runtime 下载与更新流程只作为升级或兜底路径使用。</p>
+<h4>自建 HTTPS 模型服务刷新失败</h4>
+<p>如果「刷新模型列表」提示 <code>CERTIFICATE_VERIFY_FAILED</code>，先检查服务端是否提供了完整的证书链，以及系统是否信任签发证书的根 CA。0.9.x 内置内核刷新模型时使用自己的证书包，单独将私有根证书加入系统信任库，仍可能遇到这个错误。</p>
+<p>在运行内核的机器上，把标准公共根证书包和管理员提供的私有根证书合并成一个 PEM 文件，再将环境变量 <code>SSL_CERT_FILE</code> 设为这个文件的绝对路径。内置内核需要完全退出桌面应用并重新打开，外部内核需要重启对应的服务。随后回到同一服务商，重新刷新模型列表。</p>
+<p><code>SSL_CERT_FILE</code> 会替换默认的公共证书包。合并文件里要保留公共根证书，否则其他公共 HTTPS 模型服务也可能连接失败。</p>
 <h3>开发环境要求</h3>
 <ul>
 <li><a href="https://rustup.rs/">Rust</a> stable</li>
@@ -480,7 +485,7 @@ v0.1.1
         <div class="name"><span class="org">Felix-Forever /</span> hermes-agent-desktop</div>
       </a>
       <a class="related-row" href="/projects/jazzyalex/agent-sessions">
-        <div class="stars">★ 965</div>
+        <div class="stars">★ 966</div>
         <div class="name"><span class="org">jazzyalex /</span> agent-sessions</div>
       </a>
       <a class="related-row" href="/projects/nickvasilescu/hermes-desktop-os1">

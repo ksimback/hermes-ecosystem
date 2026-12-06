@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-scout — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta name="description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta property="og:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta property="og:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta name="twitter:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-scout&amp;subtitle=Unified+analysis%2C+bug-hunt+%26+web-research+plugin+for+Hermes+Agent+%E2%80%94+43+tools+across+code+analysis%2C+vulnerability+scanning%2C+and+autonomous+research&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing code structure and risks, managing bug-hunt findings, and searching, saving, and comparing research.",
+  "description": "agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as dependency and complexity analysis, managing bug-hunt findings, and searching, saving, and comparing research.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-05T09:52:55.000Z",
+  "dateModified": "2026-12-06T11:42:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing code structure and risks, managing bug-hunt findings, and searching, saving, and comparing research.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as dependency and complexity analysis, managing bug-hunt findings, and searching, saving, and comparing research.</p>
     <ul class="summary-highlights">
-      <li>Provides 51 tools across analysis, bug-hunt, and research.</li>
+      <li>Provides tools across analysis, bug-hunting, and research.</li>
       <li>Shares patterns between analysis and bug-hunt scans.</li>
-      <li>Supports recurring analysis and research jobs.</li>
+      <li>Includes workflows for managing findings and research results.</li>
     </ul>
   </div>
 </section>
@@ -231,11 +231,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.40-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3611%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.41-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3614%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.40
+**Version:** 0.6.41
 
-**Tests:** 3611 tests
+**Tests:** 3614 tests
 
 **Tools (51):**
 
@@ -310,6 +310,25 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
+## [0.6.41] — 2026-12-06
+
+### Welle 5 — Bug-Hunt Runde 12 (R12-01..03, C009)
+
+**R12-01 (P1) — Auto-Findings gingen bei Schreibfehlern still verloren.**
+Der Security-Hook (`_auto_create_findings_from_security`) hatte einen
+`except Exception: pass` um Finding-Konstruktion und `add_finding`. Ein
+fehlgeschlagener Eintrag verschwand ohne Log und ohne Zähler. Jetzt wird jeder
+verworfene Befund mit Titel und Fehlertyp geloggt, am Ende steht eine
+Sammelwarnung mit der Anzahl. Test: `test_r12_auto_finding_errors.py`.
+
+**R12-02 / R12-03 (P3) — Optionale Anreicherung fiel unsichtbar aus.**
+`bug_hunt_history` (Timeline, git blame) und `bug_hunt_stats` (Risk-Score)
+verschluckten Fehler. Jetzt stehen sie im Ergebnis als `timeline_error`,
+`git_blame_error` bzw. `risk_error`. Fehlt das Feld, ist der Ausfall nicht
+mehr von „kein Wert vorhanden“ zu unterscheiden. Test:
+`test_r12_history_session_errors.py`.
+
+
 ## [0.6.40] — 2026-12-05
 
 ### Welle 4 — Rest aus Runde 11 (R11-04/07/08/09/12, S2-02, S3-03/07/08/09)
@@ -346,22 +365,6 @@ bricht mit `SessionUnreadableError` ab (Datei bleibt unverändert).
 durch `setattr`; `"close": ...` in einer Datei überschrieb die Methode. Jetzt
 werden nur Attribute des Session-Objekts gesetzt, unbekannte Schlüssel landen in
 `extra` (und kommen via `to_dict` wieder heraus).
-
-
-## [0.6.38] — 2026-12-05
-
-### Welle 2 — Scan-Wahrheit &amp; Engine (R11-11/13/14, S2-01/03/04, S3-02/04)
-
-**R11-13 (P2) — fehlender Projektpfad endete als „sauberes Ergebnis".**
-`bug_hunt_scan` lief mit einem nicht existierenden Pfad durch beide Engines und
-antwortete `status: ok` + „Keine automatischen Treffer". Jetzt kommt der Fehler
-*„Scan-Pfad existiert nicht — keine Aussage möglich"* (geprüft nach dem Lauf,
-damit die Bewertung am tatsächlichen Ergebnis hängt).
-
-**R11-14 (P3) — `~` blieb unexpandiert in der Session.**
-`start` prüfte mit `expanduser`, speicherte aber das Rohargument; der Scan
-expandiert nicht und lief in `missing_path`. Beide Seiten normalisieren jetzt
-denselben Pfad.
 
 
 &lt;!-- END README_AUTO --&gt;

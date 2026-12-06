@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>agent-of-empires/agent-of-empires — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="Agent of Empires runs coding agents in persistent sessions on your machine, optionally using separate branches and containers. You can manage sessions from a…">
+<meta name="description" content="Agent of Empires runs and coordinates coding agents on your machine in persistent sessions, optionally using separate branches and containers. It provides…">
 <link rel="canonical" href="https://hermesatlas.com/projects/agent-of-empires/agent-of-empires">
 <meta property="og:title" content="agent-of-empires/agent-of-empires — Hermes Atlas">
-<meta property="og:description" content="Agent of Empires runs coding agents in persistent sessions on your machine, optionally using separate branches and containers. You can manage sessions from a…">
+<meta property="og:description" content="Agent of Empires runs and coordinates coding agents on your machine in persistent sessions, optionally using separate branches and containers. It provides…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/agent-of-empires/agent-of-empires">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="agent-of-empires/agent-of-empires — Hermes Atlas">
-<meta name="twitter:description" content="Agent of Empires runs coding agents in persistent sessions on your machine, optionally using separate branches and containers. You can manage sessions from a…">
+<meta name="twitter:description" content="Agent of Empires runs and coordinates coding agents on your machine in persistent sessions, optionally using separate branches and containers. It provides…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-of-empires&amp;subtitle=Manage+multiple+Claude+Code%2C+OpenCode+agents+from+either+TUI+or+Web+for+easy+access+on+mobile.+Also+supports+Mistral+Vibe%2C+Codex+CLI%2C+Gemini+CLI%2C+Pi.dev%2C+Copilot+CLI%2C+Factory+Droid&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/agent-of-empires/agent-of-empires#software",
   "name": "agent-of-empires",
-  "description": "Agent of Empires runs coding agents in persistent sessions on your machine, optionally using separate branches and containers. You can manage sessions from a terminal interface or web dashboard, and sessions continue running in the background when you close AoE.",
+  "description": "Agent of Empires runs and coordinates coding agents on your machine in persistent sessions, optionally using separate branches and containers. It provides terminal and web interfaces for managing sessions, with status detection, worktrees, sandboxes, and diff review.",
   "url": "https://hermesatlas.com/projects/agent-of-empires/agent-of-empires",
   "codeRepository": "https://github.com/agent-of-empires/agent-of-empires",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "agent-of-empires",
     "url": "https://github.com/agent-of-empires"
   },
-  "dateModified": "2026-12-06T04:45:57.000Z",
+  "dateModified": "2026-12-06T15:41:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 5283
+    "userInteractionCount": 5281
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Agent of Empires runs coding agents in persistent sessions on your machine, optionally using separate branches and containers. You can manage sessions from a terminal interface or web dashboard, and sessions continue running in the background when you close AoE.</p>
+    <p class="summary-text">Agent of Empires runs and coordinates coding agents on your machine in persistent sessions, optionally using separate branches and containers. It provides terminal and web interfaces for managing sessions, with status detection, worktrees, sandboxes, and diff review.</p>
     <ul class="summary-highlights">
-      <li>Provides a terminal interface and web dashboard.</li>
-      <li>Supports optional branch-based sessions and container sandboxing.</li>
-      <li>Requires tmux on Linux or macOS.</li>
+      <li>Offers terminal and browser interfaces.</li>
+      <li>Sessions continue running in the background.</li>
+      <li>Docker is optional for sandboxing.</li>
     </ul>
   </div>
 </section>
@@ -182,6 +182,17 @@ while you are away.</p>
 <p>The factory is yours. It runs locally, drives the agent CLIs you already use,
 and needs no account or hosted service: no platform can reprice it or lock you
 in.</p>
+<h3>Install</h3>
+<p>Requires <a href="https://github.com/tmux/tmux/wiki">tmux</a> on Linux or macOS.
+<a href="https://www.docker.com/">Docker</a> is optional, for sandboxing.</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/agent-of-empires/agent-of-empires/main/scripts/install.sh | bash
+</code></pre>
+<p>Or with Homebrew:</p>
+<pre><code class="language-bash">brew install aoe
+</code></pre>
+<p>Then run <code>aoe</code> for the terminal UI, or <code>aoe serve</code> for the web UI. Nix, source
+builds and the nightly channel are covered in
+<a href="https://www.agent-of-empires.com/docs/installation/">Installation</a>.</p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/agent-of-empires/agent-of-empires/main/docs/assets/demo.gif" alt="Agent of Empires Demo" width="800">
   <br>
@@ -203,19 +214,6 @@ in.</p>
   </tr>
 </tbody></table>
 
-<h3>Install</h3>
-<p>Requires <a href="https://github.com/tmux/tmux/wiki">tmux</a> on Linux or macOS.
-<a href="https://www.docker.com/">Docker</a> is optional, for sandboxing.</p>
-<pre><code class="language-bash">brew install aoe
-# or
-curl -fsSL https://raw.githubusercontent.com/agent-of-empires/agent-of-empires/main/scripts/install.sh | bash
-</code></pre>
-<p>Nix and source builds are covered in
-<a href="https://www.agent-of-empires.com/docs/installation/">Installation</a>.</p>
-<pre><code class="language-bash">aoe                          # Launch the TUI (press ? for help)
-aoe add --cmd claude         # Create a session running Claude Code
-aoe serve                    # Start the web dashboard
-</code></pre>
 <h3>Documentation</h3>
 <ul>
 <li><a href="https://www.agent-of-empires.com/docs/quick-start/">Quick start</a> and
@@ -298,7 +296,7 @@ credits, <a href="https://runs-on.com/">RunsOn</a> for the CI runners, and
         <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
       </a>
       <a class="related-row" href="/projects/agent37-platform/minions">
-        <div class="stars">★ 634</div>
+        <div class="stars">★ 633</div>
         <div class="name"><span class="org">agent37-platform /</span> minions</div>
       </a>
       <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">
