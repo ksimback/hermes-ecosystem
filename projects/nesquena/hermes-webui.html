@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>nesquena/hermes-webui — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation,…">
+<meta name="description" content="Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README…">
 <link rel="canonical" href="https://hermesatlas.com/projects/nesquena/hermes-webui">
 <meta property="og:title" content="nesquena/hermes-webui — Hermes Atlas">
-<meta property="og:description" content="Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation,…">
+<meta property="og:description" content="Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/nesquena/hermes-webui">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="nesquena/hermes-webui — Hermes Atlas">
-<meta name="twitter:description" content="Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation,…">
+<meta name="twitter:description" content="Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-webui&amp;subtitle=Hermes+WebUI%3A+The+best+way+to+use+Hermes+Agent+from+the+web+or+from+your+phone%21&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/nesquena/hermes-webui#software",
   "name": "hermes-webui",
-  "description": "Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation, workspace file browsing, and controls for models, profiles, and workspaces; the README says it uses your existing Hermes setup and models.",
+  "description": "Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README says it aims for parity with the CLI and uses the existing Hermes agent and models; it is built with Python and vanilla JavaScript, with no build step or framework.",
   "url": "https://hermesatlas.com/projects/nesquena/hermes-webui",
   "codeRepository": "https://github.com/nesquena/hermes-webui",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -47,7 +47,7 @@
     "name": "nesquena",
     "url": "https://github.com/nesquena"
   },
-  "dateModified": "2026-12-05T20:43:22.000Z",
+  "dateModified": "2026-12-06T06:00:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation, workspace file browsing, and controls for models, profiles, and workspaces; the README says it uses your existing Hermes setup and models.</p>
+    <p class="summary-text">Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README says it aims for parity with the CLI and uses the existing Hermes agent and models; it is built with Python and vanilla JavaScript, with no build step or framework.</p>
     <ul class="summary-highlights">
-      <li>Three-panel layout for sessions, chat, and workspace files</li>
-      <li>Includes a workspace file browser with inline preview</li>
-      <li>Can be accessed securely through an SSH tunnel</li>
+      <li>Three-panel interface for sessions, chat, and workspace files</li>
+      <li>Includes workspace file browsing and session tools</li>
+      <li>Can be accessed remotely through an SSH tunnel</li>
     </ul>
   </div>
 </section>
@@ -781,7 +781,7 @@ export HERMES_WEBUI_AUTO_INSTALL=1  # enable auto-install of agent deps (disable
 <tr>
 <td><code>HERMES_WEBUI_MALLOC_ARENA_MAX</code></td>
 <td><code>2</code></td>
-<td>Linux glibc only: caps the server's malloc arenas at startup so idle per-thread arenas cannot pile up resident memory (#9052). Set a positive integer to change the cap, or <code>0</code>/<code>off</code>/<code>false</code> to keep glibc's default. A <code>MALLOC_ARENA_MAX</code> or <code>GLIBC_TUNABLES=glibc.malloc.arena_max=N</code> in the launch environment wins. Read at process start, so set it in the launch environment; exec'd child processes keep glibc's default. Native code that allocates from many threads at once can be slower with a small cap; raise it or turn it off if that matters for your setup</td>
+<td>Linux glibc only: caps the server's malloc arenas at startup so idle per-thread arenas cannot pile up resident memory (#9052). Set a positive integer to change the cap, or <code>0</code>/<code>off</code>/<code>false</code> to keep glibc's default. An arena setting already in the launch environment (a non-blank <code>MALLOC_ARENA_MAX</code>, or a <code>glibc.malloc.arena_max</code> item with a value in <code>GLIBC_TUNABLES</code>) is the operator's and wins whatever its value: WebUI then applies no cap of its own. If that value is not a plain positive integer (such as <code>0</code>, <code>-1</code>, <code>abc</code>, <code>010</code>, or a number with spaces around it), or the <code>GLIBC_TUNABLES</code> string is malformed (a trailing <code>:</code>, an item without <code>=value</code>, a second <code>=</code>), glibc may have set no cap from that value, so a warning is logged. Read at process start, so set it in the launch environment; exec'd child processes keep glibc's default. Native code that allocates from many threads at once can be slower with a small cap; raise it or turn it off if that matters for your setup. <code>MALLOC_ARENA_MAX</code> written as an item inside <code>GLIBC_TUNABLES</code> is not a glibc tunable and glibc ignores it, so WebUI logs a warning and, unless an arena setting is also present, applies its own cap.</td>
 </tr>
 <tr>
 <td><code>HERMES_WEBUI_RUN_JOURNAL_SWEEP</code></td>
@@ -908,27 +908,12 @@ docker compose up -d --force-recreate
 <h4>Manual <code>docker run</code> (no compose)</h4>
 <pre><code class="language-bash">docker pull ghcr.io/nesquena/hermes-webui:latest
 docker run -d \
-  -e WANTED_UID=$(id -u) -e WANTED_GID=$(id -g) \
-  -v ~/.hermes:/home/hermeswebui/.hermes \
-  -e HERMES_WEBUI_STATE_DIR=/home/hermeswebui/.hermes/webui \
-  -v ~/workspace:/workspace \
-  -p 127.0.0.1:8787:8787 \
-  ghcr.io/nesquena/hermes-webui:latest
+  -e WANTED_UID=$(id -u) -e WANTED_GID=$(id -
+
+---
+
+*README truncated. [Continue reading on GitHub](https://github.com/nesquena/hermes-webui#readme)*
 </code></pre>
-<h4>Build locally</h4>
-<pre><code class="language-bash">docker build -t hermes-webui .
-docker run -d \
-  -e WANTED_UID=$(id -u) -e WANTED_GID=$(id -g) \
-  -v ~/.hermes:/home/hermeswebui/.hermes \
-  -e HERMES_WEBUI_STATE_DIR=/home/hermeswebui/.hermes/webui \
-  -v ~/workspace:/workspace \
-  -p 127.0.0.1:8787:8787 \
-  hermes-webui
-</code></pre>
-<h4>Multi-container setups</h4>
-<p>If you want the agent and WebUI in separate containers (for isolation, or becau</p>
-<hr>
-<p><em>README truncated. <a href="https://github.com/nesquena/hermes-webui#readme">Continue reading on GitHub</a></em></p>
 
   </section>
 </details>

@@ -521,14 +521,14 @@
     "auditedAt": "2026-07-13T09:02:34.575Z"
   },
   "builderz-labs/mission-control": {
-    "summary": "Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It lets operators dispatch and review tasks, inspect runs and failures, track spend, and coordinate agent runtimes through web, CLI, MCP, and API interfaces.",
+    "summary": "Mission Control is a self-hosted dashboard for overseeing AI agents and their runtimes. It supports task assignment and review, agent and runtime monitoring, and views for activity, schedules, token use, and costs, with local control-plane state stored in SQLite.",
     "highlights": [
-      "Task workflows include assignment, execution, review, and completion.",
-      "Supports runtime adapters and workspace synchronization.",
-      "Includes activity, schedules, alerts, logs, token use, and cost views."
+      "Provides a web UI, CLI, MCP server, REST API, WebSocket, and SSE.",
+      "Includes task workflows with approval records for completion.",
+      "Works with multiple agent runtimes; adapter depth varies."
     ],
-    "readmeHash": "30036f1d1887e5b5119472f29f3d9bbc5307ef12df6e08f18c9ec24679ff2056",
-    "generatedAt": "2026-12-05T08:07:15.395Z",
+    "readmeHash": "01fa0bb14eebd593d23d728c5188a2822c33d858f1b4e04de9c919bc72f3024a",
+    "generatedAt": "2026-12-06T07:51:41.207Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -1061,27 +1061,27 @@
     "auditedAt": "2026-07-13T09:06:05.716Z"
   },
   "nesquena/hermes-webui": {
-    "summary": "Hermes WebUI is a browser-based interface for Hermes Agent, described as offering near-full parity with the CLI. It includes chat, session navigation, workspace file browsing, and controls for models, profiles, and workspaces; the README says it uses your existing Hermes setup and models.",
+    "summary": "Hermes Web UI is a lightweight, dark-themed browser interface for Hermes Agent, with a three-panel layout for sessions, chat, and workspace files. The README says it aims for parity with the CLI and uses the existing Hermes agent and models; it is built with Python and vanilla JavaScript, with no build step or framework.",
     "highlights": [
-      "Three-panel layout for sessions, chat, and workspace files",
-      "Includes a workspace file browser with inline preview",
-      "Can be accessed securely through an SSH tunnel"
+      "Three-panel interface for sessions, chat, and workspace files",
+      "Includes workspace file browsing and session tools",
+      "Can be accessed remotely through an SSH tunnel"
     ],
-    "readmeHash": "1a3347e82c93e6f7501081512312dd9ca4d8ce0e0fde34f112eefbdeb9d7544e",
-    "generatedAt": "2026-12-05T15:52:52.160Z",
+    "readmeHash": "ce7ff7f436c1f296d8c03660a3839452a0b7640a2a6fb740731cab0183c23edf",
+    "generatedAt": "2026-12-06T07:51:47.465Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
   },
   "garrytan/gbrain": {
-    "summary": "GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and graph retrieval without keys by default, and supports self-hosted or hosted use through MCP and a CLI; synthesis requires a connected agent or chat API key.",
+    "summary": "GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge graph by default; vector search and answer synthesis require additional setup or connected services.",
     "highlights": [
-      "Stores notes as plain Markdown with typed graph links",
-      "Provides keyless keyword search, backlinks, and cited retrieval",
-      "Supports self-hosted and hosted MCP access"
+      "Markdown notes use wikilinks and frontmatter for typed graph edges.",
+      "Available as self-hosted software or a hosted service.",
+      "Supports MCP access and a command-line interface."
     ],
-    "readmeHash": "c95f4c11a588316c80db693aeedfae425256904af32ed2b00864567743b88471",
-    "generatedAt": "2026-12-04T02:41:00.268Z",
+    "readmeHash": "12e53ec2b3e42e23b7da293048928cfe4f2efdcd327daec2900b4ea2d8c1ed07",
+    "generatedAt": "2026-12-06T07:51:47.686Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3000,14 +3000,14 @@
     "auditedAt": "2026-11-02T17:30:32.517Z"
   },
   "Heybinshao/hermes-appearance-hub": {
-    "summary": "Hermes Appearance Hub is a desktop plugin that gathers appearance and conversation-behavior settings in a status-bar pop-up. It includes two themes, paper-texture simulation, and an optional LXGW WenKai font setting that uses fonts installed on the system.",
+    "summary": "Hermes Appearance Hub is a desktop plugin that brings appearance and conversation settings into a status-bar pop-up. It includes two themes, paper-texture simulation, and an option to use LXGW WenKai fonts installed on the system.",
     "highlights": [
-      "Settings are described as taking effect immediately, with some requiring a restart.",
+      "Offers appearance, chat, desktop, and conversation settings.",
       "Includes Ink & Paper and Binshao themes.",
-      "Offers appearance, chat, desktop, and conversation settings."
+      "Settings persist and most changes take effect immediately."
     ],
-    "readmeHash": "734d1c2047706469acbdb69d0e07e0019911da0d05fe0e3289346ea05da09a93",
-    "generatedAt": "2026-12-05T15:53:06.503Z",
+    "readmeHash": "d76fd8be059630c329a072930a86b1ad179691a9d98312e5f3fb324addb55c52",
+    "generatedAt": "2026-12-06T07:51:57.503Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3249,14 +3249,14 @@
     "auditedAt": "2026-10-19T15:04:40.177Z"
   },
   "vshulcz/deja-vu": {
-    "summary": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery and attribution of recorded code edits, and repository memory exports.",
+    "summary": "deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also provides tools for cross-agent handoffs, recovering recorded code edits, and tracking decisions; the README says it works without API keys or capture daemons.",
     "highlights": [
-      "Searches existing session history without capture daemons or API keys.",
-      "Transfers goals and open work between coding agents.",
-      "Indexes recorded edit spans for code recovery and attribution."
+      "Indexes transcripts from 53 supported coding agents.",
+      "Includes search, handoff, restore, and blame commands.",
+      "Strips credentials at index time."
     ],
-    "readmeHash": "14072f6fc1ef1df17ce5181704afd9bf4e1cd6e8f6d13ea17f7c039299b695fd",
-    "generatedAt": "2026-12-05T20:46:20.956Z",
+    "readmeHash": "39bdc008c431326c91f217a09751e47d93fc746c3216c5112a79d53ee94eff5d",
+    "generatedAt": "2026-12-06T07:51:59.513Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3846,18 +3846,17 @@
     "audit": "pass"
   },
   "apelabs-dev/hermes-mock-review": {
-    "summary": "mock-review is a Hermes plugin that presents UI and design options as review boards. Reviewers can approve, request changes, or skip decisions, add notes and pins, then send feedback to the chat the review came from. Boards can display mocks at desktop, tablet, and phone widths in light and dark modes, and viewer-access users can export rounds in several formats.",
+    "summary": "mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and pins, and send feedback to the chat the review came from. Boards support plan rounds, responsive mock previews, and export to PNG, PDF, HTML or Markdown.",
     "highlights": [
-      "Supports approval, change, and skip decisions with notes and pins.",
-      "Displays mocks at desktop, tablet, and phone widths.",
-      "Exports rounds as PNG, PDF, HTML, or Markdown."
+      "Sends marked feedback to the originating chat.",
+      "Supports plan and design review rounds.",
+      "Exports rounds as PNG, PDF, HTML or Markdown."
     ],
-    "readmeHash": "6ee06111d0a187993101735aa9d2c3df25b6181e81f3ab9dc83e1fca55a76e44",
-    "generatedAt": "2026-11-23T12:06:02.043Z",
+    "readmeHash": "bb7dda951f4a2ec53264d5593f2c38cde92c16a73933d6e1378b4dae7a47971d",
+    "generatedAt": "2026-12-06T07:52:04.485Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-11-23T19:35:27.509Z"
+    "audit": "pass"
   },
   "apelabs-dev/hermes-finance": {
     "summary": "Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending, budgets, recurring bills, goals, loans, investments, and net worth; an agent can access the same financial data through MCP, native tools, or the dashboard’s Ask panel.",

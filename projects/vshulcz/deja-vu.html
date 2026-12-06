@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta name="description" content="deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta property="og:description" content="deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta name="twitter:description" content="deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Claude+Code%2C+Codex+%26+Cursor+memory+%E2%80%94+local+MCP+memory%2C+session+history+search+%26+coding+agent+handoff.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery and attribution of recorded code edits, and repository memory exports.",
+  "description": "deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also provides tools for cross-agent handoffs, recovering recorded code edits, and tracking decisions; the README says it works without API keys or capture daemons.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-05T20:02:46.000Z",
+  "dateModified": "2026-12-05T23:09:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1742
+    "userInteractionCount": 1745
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, recovery and attribution of recorded code edits, and repository memory exports.</p>
+    <p class="summary-text">deja-vu indexes existing local transcripts from supported coding agents and makes that history searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also provides tools for cross-agent handoffs, recovering recorded code edits, and tracking decisions; the README says it works without API keys or capture daemons.</p>
     <ul class="summary-highlights">
-      <li>Searches existing session history without capture daemons or API keys.</li>
-      <li>Transfers goals and open work between coding agents.</li>
-      <li>Indexes recorded edit spans for code recovery and attribution.</li>
+      <li>Indexes transcripts from 53 supported coding agents.</li>
+      <li>Includes search, handoff, restore, and blame commands.</li>
+      <li>Strips credentials at index time.</li>
     </ul>
   </div>
 </section>
@@ -258,7 +258,7 @@ curl -fsSL https://raw.githubusercontent.com/vshulcz/deja-vu/main/install.sh | s
 <td>Cloud API or Docker server</td>
 </tr>
 </tbody></table>
-<p><sub>Every driver, corpus, and <code>tools/list</code> token counter (<code>tiktoken o200k_base</code>) is in this repo — <a href="https://vshulcz.github.io/deja-vu/guide/day-zero.html">day-zero benchmark</a> · <a href="https://vshulcz.github.io/deja-vu/guide/compare.html">full comparison</a> · <a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">LongMemEval &amp; LoCoMo runs</a>.</sub></p>
+<p><sub>97.2% R@5 is LongMemEval-S (all 500 questions); 36/100 hit@5 is the harder 100-query raw-transcript day-zero suite. Every driver, corpus, and <code>tools/list</code> token counter (<code>tiktoken o200k_base</code>) is in this repo — <a href="https://vshulcz.github.io/deja-vu/guide/day-zero.html">day-zero benchmark</a> · <a href="https://vshulcz.github.io/deja-vu/guide/compare.html">full comparison</a> · <a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">LongMemEval &amp; LoCoMo runs</a>.</sub></p>
 
 
 <pre><code class="language-sh">$ deja "jwt refresh token"             # lexical + structural search across 53 coding agents
@@ -529,6 +529,24 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td>Session id or harness name</td>
 <td><code>harness?</code></td>
 <td>Structured task packet to resume in another agent.</td>
+</tr>
+<tr>
+<td><code>wip</code></td>
+<td><em>(empty)</em></td>
+<td><code>project?</code>, <code>harness?</code></td>
+<td>Latest work-in-progress resume packet for this project.</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Working tree, diff, or revision</td>
+<td><code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
+<td>Past sessions and <code>repo:</code> decisions for changed files.</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>Working tree, commit, or revision</td>
+<td><code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
+<td>Sessions that first introduced files or commits in scope.</td>
 </tr>
 </tbody></table>
 </details>
@@ -1326,7 +1344,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 65.1K</div>
+        <div class="stars">★ 65.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

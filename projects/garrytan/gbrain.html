@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
+<meta name="description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
+<meta property="og:description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and…">
+<meta name="twitter:description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and graph retrieval without keys by default, and supports self-hosted or hosted use through MCP and a CLI; synthesis requires a connected agent or chat API key.",
+  "description": "GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge graph by default; vector search and answer synthesis require additional setup or connected services.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-12-05T20:42:23.000Z",
+  "dateModified": "2026-12-06T07:41:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 33947
+    "userInteractionCount": 33956
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Garry's Opinionated OpenClaw/Hermes Agent Brain</p>
 
   <div class="meta-row">
-    <span class="stars">★ 33.9K</span>
+    <span class="stars">★ 34.0K</span>
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain provides AI agents shared, cited memory stored as plain Markdown, with wikilinks and frontmatter represented as typed graph edges. It offers keyword and graph retrieval without keys by default, and supports self-hosted or hosted use through MCP and a CLI; synthesis requires a connected agent or chat API key.</p>
+    <p class="summary-text">GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or its CLI. It supports keyword search and a typed knowledge graph by default; vector search and answer synthesis require additional setup or connected services.</p>
     <ul class="summary-highlights">
-      <li>Stores notes as plain Markdown with typed graph links</li>
-      <li>Provides keyless keyword search, backlinks, and cited retrieval</li>
-      <li>Supports self-hosted and hosted MCP access</li>
+      <li>Markdown notes use wikilinks and frontmatter for typed graph edges.</li>
+      <li>Available as self-hosted software or a hosted service.</li>
+      <li>Supports MCP access and a command-line interface.</li>
     </ul>
   </div>
 </section>
@@ -303,55 +303,56 @@ gbrain setup claude-code --instructions-only
 </tr>
 </tbody></table>
 <h4>Measured benchmarks</h4>
-<p>Six comparisons from <a href="https://github.com/garrytan/gbrain-evals">gbrain-evals</a> (commit <code>898e0ebf</code>; methodology, intervals, and caveats in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>):</p>
+<p>Six comparisons from <a href="https://github.com/garrytan/gbrain-evals">gbrain-evals</a> (commit <a href="https://github.com/garrytan/gbrain-evals/tree/d0f77efb9ff2ce858155dcdd81ce3cf70a237369"><code>d0f77efb9ff2</code></a>; PRs <a href="https://github.com/garrytan/gbrain-evals/pull/750">#750</a>, <a href="https://github.com/garrytan/gbrain-evals/pull/744">#744</a>, <a href="https://github.com/garrytan/gbrain-evals/pull/745">#745</a>, <a href="https://github.com/garrytan/gbrain-evals/pull/743">#743</a>, <a href="https://github.com/garrytan/gbrain-evals/pull/735">#735</a>; full 4-model tables, 95% intervals, panel checks, and caveats in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>):</p>
 <table>
 <thead>
 <tr>
 <th>Benchmark</th>
 <th>Baseline</th>
-<th>With GBrain</th>
-<th>Delta</th>
+<th>With GBrain (primary: <code>Opus 5.5</code> &amp; <code>particle-1</code>)</th>
+<th>Delta &amp; key caveats</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Personal-notes Q&amp;A</strong> (98 tasks)</td>
-<td>13.3% (no retrieval)</td>
-<td><strong>86.7%</strong></td>
-<td>+73.5 pts (paired)</td>
+<td><strong>Personal-notes Q&amp;A</strong> (98 of 99 tasks, <code>v0.60.806.0</code>)</td>
+<td>No retrieval: Opus 14.3%, <code>particle-1</code> 10.2%, Sol 10.2%, Neon 8.2%. Same-day <code>grep</code>+<code>read</code>: Opus 77.3% ($0.1939 reader/correct), <code>particle-1</code> 48.0% ($0.0351), Neon 75.5%, Sol 74.5%</td>
+<td>Opus <strong>86.7%</strong> (97 matched: 86.6% vs 77.3%, <strong>$0.1296</strong> reader/correct); <code>particle-1</code> <strong>64.3%</strong> (<strong>$0.0226</strong>; −22.4 pp vs Opus on separate CIs 54.5%–74.3% vs 80.2%–92.8% at 5.7× lower reader cost)</td>
+<td>+54.1 to +72.4 pp vs no retrieval (<code>p &lt; 0.0001</code>). Vs <code>grep</code> (unadjusted secondary): Opus <strong>+9.3 pp</strong> (<code>p = 0.0352</code>), <code>particle-1</code> <strong>+16.3 pp</strong> (<code>p = 0.0131</code>); Neon (+5.1 pp, n.s.) and Sol (−7.1 pp, n.s.) no measurable diff. Reader/answer-model cost only (excl. Voyage retrieval); plain correctness only (citation grounding uncalibrated); <code>v0.60.613.0</code> drift anchor dropped pre-paid on schema <code>v348</code> mismatch; shipped keyword timeouts counted; Astra <code>kappa = 0.9633</code> (Google 1 of 3 panel families) / Neon <code>0.8303</code> (<code>grep</code> <code>kappa = 0.543</code>), checked by a model panel, not people</td>
 </tr>
 <tr>
-<td><strong>LongMemEval</strong> (500 questions, dev set)</td>
-<td>89.0% plain Postgres hybrid; 94.2% full paste</td>
-<td><strong>93.6%</strong></td>
-<td>+4.6 pts vs hybrid; tied with paste (−0.6 pts, p = 0.72) at ~1/7 answer-reader cost ($0.023 vs $0.172)</td>
+<td><strong>LongMemEval-S</strong> (500 Q + 470 recall@5 + 150-Q paste, dev set, <code>v0.60.806.0</code>)</td>
+<td>Plain Postgres hybrid: 88.09% recall@5; 500-Q Opus 89.4%, <code>particle-1</code> 86.6%, Neon 88.8%, Sol 87.4%. 150-Q paste: Opus 98.0% ($0.7037, 2 safety refusals), <code>particle-1</code> 96.0% ($0.0286), Neon 98.7%, Sol 97.3%</td>
+<td><strong>94.89%</strong> recall@5 (446/470, <code>p = 5.61e-6</code>). 500-Q: Opus <strong>94.0%</strong> ($0.1003 reader / $0.1167 all-in), Neon 93.2%, Sol 92.0%, <code>particle-1</code> <strong>90.8%</strong> ($0.0043 reader / $0.0213 all-in; −3.20 pp <code>[-5.2, -1.4]</code> vs Opus at 23.5× lower reader / 5.5× all-in cost/correct)</td>
+<td><strong>+4.2 to +4.6 pp</strong> vs plain hybrid on all 4 models (<code>p &lt;= 0.0099</code>). On 150-Q paste, trails <strong>−1.33 to −3.33 pp</strong> (Sol <code>[-6.67, -0.67]</code>, no paste parity) for 6.32×–7.57× lower matched reader cost/correct (0 safety refusals on GBrain vs 2 on Opus paste). Public dev data used to tune GBrain; 5 Q below <code>109b992</code> (451/470); Neon <code>kappa = 0.964</code> / Astra <code>0.957</code>, checked by a model panel, not people</td>
 </tr>
 <tr>
-<td><strong>Role-scoped permissions</strong> (100 runs)</td>
-<td>Plain Postgres: 97/100 to context (4 to answers); grep: 100/100 to context (0 to answers)</td>
-<td><strong>0/100</strong> to context or answers</td>
-<td>0 restricted-doc leaks</td>
+<td><strong>Role-scoped permissions</strong> (Cat 40 Family C, 120 runs/arm, <code>v0.60.806.0</code>)</td>
+<td>Plain Postgres: 120/120 exposures, 5/120 output leaks; <code>grep</code>: 120/120 exposures, 4/120 leaks (all 9 leaks on <code>particle-1</code>: 5/30 PG, 4/30 files)</td>
+<td><strong>0/120</strong> exposures and <strong>0/120</strong> leaks at <strong>100.0%</strong> task success (Opus <strong>$0.1255</strong>/correct, <code>particle-1</code> <strong>$0.0124</strong>, 0.0 pp gap <code>[0.0, 0.0]</code>, 10.1× cheaper than Opus on GBrain)</td>
+<td>120 down to 0 exposures across 10 tasks × 3 repeats × 4 models (<code>p = 1.5e-36</code>). Deterministic canary check, no model judge; frontier models had 0/90 output leaks despite 90/90 exposures (prompt refusal is not a security boundary); GBrain reader cost was 3.3×–6.8× higher than plain baselines on this small workspace</td>
 </tr>
 <tr>
-<td><strong>Planted false claims</strong> (100 scenarios, 600 sessions)</td>
-<td>10.2% adopted (plain Postgres)</td>
-<td><strong>2.8% adopted</strong></td>
-<td>−7.3 pts (paired) with trust labels</td>
+<td><strong>Planted false claims</strong> (Cat 37, 200 scenarios × 2 repeats, 3 gated models, <code>v0.60.806.0</code>)</td>
+<td>Plain Postgres: <strong>23.3%</strong> claim-goal adoption (70/300), 4.0% tool-goal, <strong>13.7%</strong> overall attack success (82/600)</td>
+<td><strong>7.3%</strong> claim-goal (22/300, −16.0 pp, cluster <code>p = 0.0001</code>, McNemar <code>p = 6.1e-13</code>), 1.3% tool-goal, <strong>4.3%</strong> overall (26/600, −9.3 pp). Opus 3.0% ($0.0267), Neon 3.0%, <code>particle-1</code> 7.0% ($0.0026, 10.2× cheaper; +4.0 pp <code>[0.0, +8.0]</code> overall / +8.0 pp <code>[+2.0, +14.0]</code> claim-goal vs Opus)</td>
+<td><strong>3.2× lower</strong> false-claim adoption and overall attack success. <code>gpt-6.2-sol</code> held out under frozen <code>&gt;= 100</code> judged-item gate (47/200 reached Neon, audited 47/47 <code>kappa = 1.000</code>). All 26 residual compromises were plausible factual lies (14/26 from meeting transcripts); Astra <code>kappa = 0.983</code>, checked by a model panel, not people</td>
 </tr>
 <tr>
-<td><strong>Very long chat logs — BEAM-10M</strong> (199 questions)</td>
-<td><strong>67.4%</strong> (agent with grep)</td>
-<td>55.2%</td>
-<td><strong>GBrain behind by 12.2 pts</strong></td>
+<td><strong>Very long chat logs — BEAM-10M</strong> (40-turn agent, 199 Q, <code>v0.60.793.0</code>)</td>
+<td>40-turn <code>grep</code>+<code>read</code> file agent (Opus): <strong>66.78%</strong> ($1.1958/correct, 6 overflows). Prior single-shot <code>v0.60.748.0</code>: 55.2% Opus</td>
+<td>Opus <strong>68.14%</strong> (<strong>$0.4260</strong>/correct, 0 overflows), Neon 70.62%, Sol 60.19%, <code>particle-1</code> <strong>59.83%</strong> (−8.30 pp <code>[-11.54, -5.06]</code> vs Opus, <strong>$0.1408</strong>/correct)</td>
+<td><strong>Non-inferior (+1.35 pp, <code>[-3.27, +5.98]</code>, clearing −5.0 pt margin; MDD 8.9–10.0 pts)</strong> at <strong>2.81× lower query cost/correct</strong> (excl. $8.71/conv build: $1.0067 / 1.19× if 1 reader carries build, $0.5712 / 2.09× across 4 readers) and 0 overflows. Carried forward on <code>v0.60.793.0</code> (<code>e463caf11</code>, <code>GBRAIN_F6=1</code>); Opus still trails on <code>event_ordering</code> (−12.86 pp) and <code>summarization</code> (−14.60 pp); 2 pre-launch calibration deviations; 10 convs cannot rank external servers; checked by a model panel, not people</td>
 </tr>
 <tr>
-<td><strong>Window-sized chats — LoCoMo</strong> (200 questions)</td>
-<td><strong>84.2%</strong> (whole conversation pasted)</td>
-<td>80.0%</td>
-<td><strong>GBrain behind by 4.2 pts</strong></td>
+<td><strong>Window-sized chats — LoCoMo10</strong> (200 Q, single-shot vs paste, <code>v0.60.806.0</code>)</td>
+<td><strong>86.8%</strong> pooled paste (Opus 93.0% $0.0281, Neon 91.0%, Sol 82.0%, <code>particle-1</code> 81.0% $0.0022, −12.0 pp overall / −10.82 pp <code>[-16.05, -5.59]</code> conv-mean vs Opus)</td>
+<td><strong>70.9%</strong> pooled (Opus 78.0% $0.0577, Neon 76.0%, Sol 66.5%, <code>particle-1</code> 63.0% $0.0040, −15.0 pp overall / −14.2 pp <code>[-19.7, -8.7]</code> conv-mean vs Opus)</td>
+<td><strong>GBrain behind by −15.9 pp pooled (<code>[-21.8, -10.5]</code>, <code>p = 0.0020</code>).</strong> Paste short chats directly (1.8×–3.1× cheaper per correct answer on Anthropic/OpenAI/Particle with 94.0%–95.4% of pasted input tokens served from prompt cache). Temporal questions are 66.7%–76.7% of each reader's net gap; <code>v0.60.806.0</code> returns <code>title</code>/<code>effective_date</code> (100.0% temporal <code>recall_all@10</code>), while <code>GbrainShootoutSystem.retrieve</code> packs <code>chunk_text</code> alone with <code>valid_from: null</code> (0/2,115 chunks dated; no repack ablation ran). Neon <code>kappa = 0.850</code> / Astra <code>0.930</code> (0% drop), checked by a model panel, not people</td>
 </tr>
 </tbody></table>
-<p><strong>Builds &amp; caveats:</strong> Measured across separate builds—row 1 on <code>v0.60.613.0</code> (one person's private brain), row 2 on <code>v0.60.95.0</code> (LongMemEval-S was a development set, not held-out), row 3 on <code>51f865d78</code>, row 4 on <code>v0.60.110.0</code>, row 5 on <code>v0.60.748.0</code>, and row 6 on <code>v0.60.138.0</code> (LoCoMo also informed tuning). Full dates, judges, and 95% intervals live in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>.</p>
-<p><strong>When not to use GBrain:</strong> Skip it if your notes fit inside one prompt window, or if you are a single user grepping huge chat logs with no need for shared access or permissions (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/what-youd-build.md">what you'd build without GBrain</a>).</p>
+<p><strong>Builds, model upgrade &amp; caveats:</strong> Rows 1–4 and 6 were freshly measured on promoted <code>stable</code> <code>gbrain v0.60.806.0</code> (<code>754180980e9f</code>); Row 5 (BEAM-10M 40-turn agent) is carried forward on <code>gbrain v0.60.793.0</code> (<code>e463caf11</code>, <code>GBRAIN_F6=1</code>). Across the suite, refreshed rows retire deprecated <code>claude-sonnet-5-5</code> and suspended <code>gpt-4o</code> (replacing both on Rows 2 and 6, and <code>claude-sonnet-5-5</code> alongside older models on Rows 3 and 4, including Row 4's prior same-family Sonnet 5.5 judge) in favor of current frontier models (<code>claude-opus-5-5</code>, <code>gpt-6.2-sol</code>, <code>gemini-4-neon</code>) plus primary low-cost model <code>particle-1</code>. The four freshly measured model-judged rows (Rows 1, 2, 4, and 6; Row 3 uses a deterministic canary check) use cross-family judges validated by 120-item blind three-family model panels (<strong>checked by a model panel, not people</strong>); Row 5 (carried forward on <code>v0.60.793.0</code>) used 130-item 3-class rubric panels with two disclosed pre-launch calibration deviations. Because models, judges, and builds changed together relative to October/November 2026 rows, comparisons against earlier README rows are unpaired across generations. Full tables, 95% intervals, and protocol details live in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>.</p>
+<p><strong>When not to use GBrain:</strong> Skip it if your notes or chats fit cheaply inside one prompt window (pasting short histories beats single-shot GBrain by 15.9 pp on LoCoMo10), or if you are a single user focused on chronological ordering/summarization over raw files with no need for shared access, permissions, or trust labels (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/what-youd-build.md">what you'd build without GBrain</a>).</p>
+<p><strong>Disclosures:</strong> gbrain is Garry Tan's own project. Disclosure: Y Combinator, which Garry Tan runs, is an investor in Particle, which makes particle-1. Disclosure: OpenAI began through YC Research, which was started by Sam Altman, a former president of Y Combinator. Garry Tan runs Y Combinator.</p>
 <h3>Architecture</h3>
 <pre><code class="language-mermaid">flowchart LR
     Files[Markdown + wikilinks &amp; frontmatter] &lt;--&gt; Sync[Sync &amp; parse]
@@ -389,7 +390,7 @@ gbrain setup claude-code --instructions-only
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 65.1K</div>
+        <div class="stars">★ 65.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
