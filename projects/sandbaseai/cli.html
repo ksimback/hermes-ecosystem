@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="@sandbaseai/cli connects supported AI assistants to SandBase models and data APIs through a local MCP bridge. It also lets users discover and call APIs from…">
+<meta name="description" content="SandBase CLI connects supported AI tools to SandBase models and data APIs through a local MCP bridge. It supports browser authorization and provides commands…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="@sandbaseai/cli connects supported AI assistants to SandBase models and data APIs through a local MCP bridge. It also lets users discover and call APIs from…">
+<meta property="og:description" content="SandBase CLI connects supported AI tools to SandBase models and data APIs through a local MCP bridge. It supports browser authorization and provides commands…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sandbaseai/cli — Hermes Atlas">
-<meta name="twitter:description" content="@sandbaseai/cli connects supported AI assistants to SandBase models and data APIs through a local MCP bridge. It also lets users discover and call APIs from…">
+<meta name="twitter:description" content="SandBase CLI connects supported AI tools to SandBase models and data APIs through a local MCP bridge. It supports browser authorization and provides commands…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=cli&amp;subtitle=Open-source+AI+CLI+and+local+MCP+server+connecting+25+clients%E2%80%94Claude+Code%2C+Cursor%2C+Codex%2C+ChatGPT%2C+Hermes%2C+and+OpenClaw%E2%80%94to+2%2C900%2B+models%2FAPIs%2C+with+OAuth+and+rollback.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "@sandbaseai/cli connects supported AI assistants to SandBase models and data APIs through a local MCP bridge. It also lets users discover and call APIs from the terminal, with browser authorization and a shared daily free-call allowance for eligible data APIs.",
+  "description": "SandBase CLI connects supported AI tools to SandBase models and data APIs through a local MCP bridge. It supports browser authorization and provides commands to discover, inspect, and run available models and APIs; data API calls include a daily free allowance, with further usage billed per call.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2026-12-06T15:04:27.000Z",
+  "dateModified": "2026-12-06T18:05:57.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">@sandbaseai/cli connects supported AI assistants to SandBase models and data APIs through a local MCP bridge. It also lets users discover and call APIs from the terminal, with browser authorization and a shared daily free-call allowance for eligible data APIs.</p>
+    <p class="summary-text">SandBase CLI connects supported AI tools to SandBase models and data APIs through a local MCP bridge. It supports browser authorization and provides commands to discover, inspect, and run available models and APIs; data API calls include a daily free allowance, with further usage billed per call.</p>
     <ul class="summary-highlights">
-      <li>Connects AI assistants through the Model Context Protocol.</li>
-      <li>Supports discovery and terminal calls for SandBase APIs.</li>
-      <li>Includes a read-only client catalog command.</li>
+      <li>Requires Node.js 20 or newer.</li>
+      <li>Offers a read-only client catalog command.</li>
+      <li>Can be installed with npx or Homebrew.</li>
     </ul>
   </div>
 </section>
@@ -158,7 +158,7 @@
     <p align="center">
   </p><h1 align="center">@sandbaseai/cli</h1>
   <p align="center">
-    <strong>Give your AI agent superpowers. One line. 2,000+ AI models and APIs. 100 free data API calls a day, then pay per call from one balance.</strong>
+    <strong>Give your AI agent superpowers. One line. 2,900+ AI models and APIs. 100 free data API calls a day, then pay per call from one balance.</strong>
   </p>
   <p align="center">
     English | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a> | <a href="./README.de.md">Deutsch</a> | <a href="./README.pt-BR.md">Português</a>
@@ -174,7 +174,7 @@
 <p></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 2,000+ AI models and APIs" width="100%">
+  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 2,900+ AI models and APIs" width="100%">
 </p>
 
 <hr>
@@ -200,7 +200,6 @@ with specialized model gateways.</p>
 <pre><code class="language-sh">brew install sandbaseai/tap/sandbaseai-cli
 sandbase connect
 </code></pre>
-<p>See the <a href="https://github.com/sandbaseai/cli/discussions/55">Homebrew launch announcement and macOS/Linux CI evidence</a>.</p>
 <p>Approve the browser authorization once; each supported client can then discover,
 inspect, and run available SandBase models and APIs through the local MCP bridge.
 Start a new session afterwards so the <code>sandbase_*</code> tools load.</p>
@@ -258,24 +257,21 @@ AI agents and automated installers can use the concise
 <ul>
 <li><strong><a href="https://github.com/sandbaseai/sandbase-harness">SandBase Harness</a></strong> — self-hosted agent runtime with persistent sessions, sandbox isolation, approvals, audit, and replay.</li>
 <li><strong><a href="https://github.com/sandbaseai/sandbase-skills">SandBase Agent Skills</a></strong> — installable Skills for research, social intelligence, marketing, and business workflows.</li>
-<li><strong><a href="https://github.com/sandbaseai/sandbase-codex-plugin">SandBase for Codex</a></strong> — official Codex plugin packaging the SandBase MCP bridge and guided Agent Skill; its required HOL security scan passes on <code>main</code>.</li>
 </ul>
 <p>Discover the authenticated remote bridge in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.sandbaseai%2Fcli">official MCP Registry</a>,
-read its <a href="https://github.com/modelcontextprotocol/registry/discussions/1584">Registry community showcase</a>, or find it through
-<a href="https://github.com/1c7/chinese-independent-developer/blob/master/pages/README-Programmer-Edition.md#sandbase---github">Chinese Independent Developer</a>,
+or find it through
+<a href="https://github.com/1c7/chinese-independent-developer/blob/master/.github/pages/README-Programmer-Edition.md#sandbase---github">Chinese Independent Developer</a>,
 <a href="https://github.com/AlexMili/Awesome-MCP#ai-agents--memory">Awesome MCP</a>,
 <a href="https://glama.ai/mcp/connectors/io.github.sandbaseai/cli">Glama</a>,
 <a href="https://tensorblock.co/mcp/servers/github-sandbaseai-cli-c4e113db">TensorBlock MCP Index</a>,
 <a href="https://mcprepository.com/sandbaseai/cli">MCPRepository</a>,
-<a href="https://www.vaultplane.com/server/sandbase-cli">VaultPlane</a>,
 <a href="https://www.aimcp.info/en/g/522d366e-114b-4d90-9f1a-552b4b3a9c86">AIMCP</a>,
 <a href="https://mcpserver.dev/s/sandbase-cli_r2sjd4x">MCP Server Hub</a>,
 <a href="https://www.mcpserverspot.com/servers/sandbase-cli">MCP Server Spot</a>, or the
 <a href="https://github.com/howardpen9/awesome-ai-api-proxy#global-gateways--aggregators">Awesome AI API Proxy</a>.
 External maintainers have merged SandBase into
-<a href="https://github.com/milisp/awesome-codex-cli/pull/110">Awesome Codex CLI</a>,
-<a href="https://github.com/junminhong/awesome-agent-skills/pull/39">Awesome Agent Skills</a>, and
-<a href="https://github.com/AIAnytime/Awesome-MCP-Server/pull/70">Awesome MCP Server</a>.
+<a href="https://github.com/junminhong/awesome-agent-skills">Awesome Agent Skills</a> and
+<a href="https://github.com/AIAnytime/Awesome-MCP-Server">Awesome MCP Server</a>.
 The Hermes integration is independently listed in the
 <a href="https://github.com/ksimback/hermes-ecosystem">Hermes Atlas</a> ecosystem catalog and as beta in
 <a href="https://github.com/0xNyk/awesome-hermes-agent#integrations--bridges">Awesome Hermes Agent</a>.
@@ -284,8 +280,7 @@ verified <a href="https://www.skills.sh/sandbaseai/cli/sandbase"><code>sandbase<
 the <a href="https://skills.cat/skills/sandbaseai/cli/sandbase"><code>sandbaseai/cli/sandbase</code> listing on SkillsCat</a>,
 the <a href="https://skills.re/skills/sandbaseai/cli/sandbase"><code>sandbaseai/cli/sandbase</code> listing on skills.re</a>,
 the <a href="https://verified-skill.com/skills/sandbaseai/cli/sandbase">93/100 verified SandBase listing on vSkill</a>,
-the <a href="https://skillstore.io/skills/sandbaseai-sandbase">security-audited SandBase listing on Skillstore</a>,
-or the versioned <a href="https://agentskillhub.dev/u/sandbaseai/sk/sandbase"><code>sandbaseai/sandbase</code> snapshot on Agent Skill Hub</a>.</p>
+or the <a href="https://skillstore.io/skills/sandbaseai-sandbase">security-audited SandBase listing on Skillstore</a>.</p>
 <hr>
 <h3>A Verifiable Agent Workflow</h3>
 <p>After connecting, ask your agent to follow the same inspectable sequence for
@@ -316,8 +311,8 @@ catalog before it spends.</p>
 you want to run. Catalog entries, schemas, pricing, latency, and availability
 can change, so use the tool response from the current session rather than a
 static example.</p>
-<p>See the <a href="https://github.com/sandbaseai/cli/discussions/47">complete Claude Code and Codex walkthrough</a>
-or the <a href="https://github.com/sandbaseai/cli/discussions/48">Chinese workflow guide</a>. For a live
+<p>See the <a href="https://www.sandbase.ai/guides/mcp-claude">Claude Code</a> and <a href="https://www.sandbase.ai/guides/mcp-codex">Codex</a>
+setup guides. For a live
 catalog example, read the <a href="https://github.com/sandbaseai/cli/discussions/57">GitHub connector discover-and-inspect dogfooding note</a>.</p>
 <hr>
 <h3>What's Inside</h3>
@@ -470,7 +465,7 @@ Skill, and local credential while retaining the shared bridge for other clients:
 <h3>How It Works</h3>
 <pre><code>┌─────────────────┐         ┌───────────────┐         ┌────────────────────┐
 │   Your Agent    │  MCP    │  Local Bridge │  HTTPS  │    SandBase API     │
-│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 2,000+ models/APIs │
+│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 2,900+ models/APIs │
 │                 │◀────────│               │◀────────│                    │
 └─────────────────┘         └───────────────┘         └────────────────────┘
 </code></pre>
@@ -521,7 +516,7 @@ sandbase balance
 </thead>
 <tbody><tr>
 <td><code>sandbase_discover</code></td>
-<td>Search all 2,000+ available AI models and APIs — free</td>
+<td>Search all 2,900+ available AI models and APIs — free</td>
 </tr>
 <tr>
 <td><code>sandbase_inspect</code></td>
@@ -576,11 +571,10 @@ sandbase balance
 <ul>
 <li><a href="https://sandbase.ai">SandBase Platform</a></li>
 <li><a href="https://www.sandbase.ai/docs/">Documentation</a></li>
-<li><a href="https://www.sandbase.ai/docs/setup/cli">CLI setup guide</a></li>
+<li><a href="https://www.sandbase.ai/docs/setup/">CLI setup guide</a></li>
 <li>CLI deep dive: <a href="https://blog.sandbase.ai/sandbase-cli-mcp-bridge-25-ai-clients/">English</a> · <a href="https://blog.sandbase.ai/zh-CN/sandbase-cli-mcp-bridge-25-ai-clients/">中文</a></li>
-<li>Six-tool practical workflow: <a href="https://github.com/sandbaseai/cli/discussions/47">English</a> · <a href="https://github.com/sandbaseai/cli/discussions/48">中文</a></li>
+<li>Client guides: <a href="https://www.sandbase.ai/guides/mcp-claude">Claude Code</a> · <a href="https://www.sandbase.ai/guides/mcp-codex">Codex</a> · <a href="https://www.sandbase.ai/guides/mcp-cursor">Cursor</a></li>
 <li><a href="https://www.npmjs.com/package/@sandbaseai/cli">npm Package</a></li>
-<li><a href="https://github.com/sandbaseai/sandbase-codex-plugin">Official Codex Plugin</a></li>
 <li><a href="https://sandbase.ai/console">Dashboard</a></li>
 </ul>
 <h3>Community</h3>
@@ -592,8 +586,6 @@ sandbase balance
 </ul>
 <p>Community-curated listings:</p>
 <ul>
-<li><a href="https://github.com/modelcontextprotocol/registry/discussions/1584">Official Registry community showcase</a></li>
-<li><a href="https://www.vaultplane.com/server/sandbase-cli">VaultPlane MCP directory</a></li>
 <li><a href="https://www.aimcp.info/en/g/522d366e-114b-4d90-9f1a-552b4b3a9c86">AIMCP directory</a></li>
 <li><a href="https://github.com/AlexMili/Awesome-MCP">Awesome MCP</a></li>
 <li><a href="https://github.com/howardpen9/awesome-ai-api-proxy">Awesome AI API Proxy</a></li>
@@ -604,7 +596,6 @@ sandbase balance
 <li><a href="https://github.com/AIAnytime/Awesome-MCP-Server">Awesome MCP Server</a></li>
 <li><a href="https://github.com/0xNyk/awesome-agent-cortex">Awesome Agent Cortex</a></li>
 <li><a href="https://github.com/michielhdoteth/awesome-ai-agent-tools">Awesome AI Agent Tools</a></li>
-<li><a href="https://github.com/milisp/awesome-codex-cli">Awesome Codex CLI</a></li>
 </ul>
 <h3>License</h3>
 <p>Apache-2.0</p>
@@ -644,7 +635,7 @@ sandbase balance
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
-        <div class="stars">★ 473</div>
+        <div class="stars">★ 474</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">

@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-05T20:14:13.000Z",
+  "dateModified": "2026-12-06T20:31:17.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -312,6 +312,11 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <td><code>prefetch_max_tokens</code></td>
 <td><code>0</code></td>
 <td>Approximate tokens the block recalled before a turn may take, header and every line included (0.21.0). The budget never shortens a line: a fact whose line does not fit is left out whole; the rest keep their order. The older 300-character cap on each prefetch line still applies with or without a budget, so a longer fact's line ends in "…"; <code>stats</code> counts what was left out. <code>0</code> = off: up to five facts as before. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md">docs/context-budget.md</a></td>
+</tr>
+<tr>
+<td><code>prefetch_max_hints</code></td>
+<td><code>0</code></td>
+<td>Maximum number of wiki pointers (<code>[WIKI HINT]</code> page stubs) per recall block. Use <code>0</code> to disable the cap. Wiki pointers follow the same ranking rules as other facts. A pointer over the cap frees a slot for the next eligible fact. All five slots fill only when enough eligible facts are available. A capped pointer can return on a later matching turn because the repeat window only tracks facts that were shown. A fact is a pointer when its own text starts the pointer line and that line names a page the plugin links (<code>entities.is_wiki_pointer</code>: a URL, a single-segment path and a page whose names are all structural, such as <code>index/index.md</code>, are neither linked nor counted; neither is a path in backticks — code is blanked out, as the linker blanks it), so a fact that quotes the marker, or shows it as code, is a claim — and only its <strong>first</strong> line is read: a pointer that opens a fact's second line is linked as a wiki page but is not capped. A fraction, a negative or a boolean is refused as a config problem. The cap runs before <code>prefetch_max_tokens</code></td>
 </tr>
 <tr>
 <td><code>recall_source</code></td>
@@ -725,17 +730,7 @@ without search by meaning. 55 such words are listed (apps and services, devices,
 its group only in English or in text of no known language (0.14.6): French <code>chat</code> is a cat, German <code>über</code> folds to
 <code>uber</code>, Spanish <code>botes</code> are boats. A spelling whose Russian forms are another word is not listed (<code>убер</code> gives
 <code>уберу</code>, of <code>убрать</code>), and a short one is searched by its forms as whole words, so <code>бот</code> does not bring in
-<code>ботинки</code>. Words two languages share by meaning, not spelling (<code>password</code> / <code>пароль</code>), are not listed: that is what
-keywords are for.</li>
-<li><strong>Hyphens</strong>: French elision and inversion (<code>d'Irma</code>, <code>prend-il</code>, <code>est-ce</code>) and Portuguese enclisis (<code>chama-se</code>) are
-taken apart in text of that language, reduplication (<code>anak-anak</code>) in any; a hyphen between scripts splits
-(<code>qx-vps-এর</code>). A letters-only hyphenated token is an identifier in English text or text of no determined language
-(<code>qx-vps</code>, <code>carry-on</code>): a message naming it is about that one, and a fact about <code>qx-other</code> is not recalled for it.
-In Spanish, French, Portuguese, Indonesian and German text it is a compound word (<code>week-end</code>, <code>sexta-feira</code>,
-<code>IT-Treffen</code>), so a host name in a question in those languages is matched like any word, not enforced.</li>
-<li><strong>Apostrophes</strong>: Italian elision as French (<code>dell'anno</code>, <code>l'ospedale</code>, <code>quest'anno</code>, <code>dov'è</code>, <code>anch'io</code>; not before
-a lone <code>s</code>, so English <code>dev's</code> stays). A Turkish case ending after a name comes off in text that may be Turkish
-(<code>Ankara'da</code>, <code>Ayşe'nin</code>, <code>QX24'ün</code>, <code>qx-vps'de</code> are Ankara, Ayşe, QX24, qx-vps), so the name is mentioned</li>
+<code>ботинки</code>. Words two languages share by meaning, not spelling (</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -767,7 +762,7 @@ a lone <code>s</code>, so English <code>dev's</code> stays). A Turkish case endi
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 212</div>
+        <div class="stars">★ 213</div>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
@@ -775,7 +770,7 @@ a lone <code>s</code>, so English <code>dev's</code> stays). A Turkish case endi
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 325</div>
+        <div class="stars">★ 326</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
