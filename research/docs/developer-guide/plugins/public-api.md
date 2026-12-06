@@ -1028,6 +1028,12 @@ user-guide/features/plugins.md § Plugin code inside the gateway: which client s
 
 `hermes_cli.plugin_session`
 
+`webhook_delivery_platforms`
+
+user-guide/features/plugins.md § Plugin code inside the gateway: which client sent the turn and who is attached
+
+`hermes_cli.plugin_session`
+
 `session_source`
 
 user-guide/features/plugins.md § Plugin code inside the gateway: how the session was created, delegated children and forks
@@ -1175,6 +1181,12 @@ user-guide/multi-profile-gateways.md § Profiles a plugin runs elsewhere
 whole module
 
 plugins/index.md § Schedule a job once and read where cron delivers it
+
+`hermes_cli.gateway_platform_live`
+
+`reconcile_running_gateway_platforms`
+
+plugins/index.md § Reconcile a profile's platforms in a running gateway
 
 `agent.bounded_response`
 

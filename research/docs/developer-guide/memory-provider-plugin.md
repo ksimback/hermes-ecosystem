@@ -161,6 +161,10 @@ Messages already stored for this session id. On TUI/Desktop it can include the p
 
 Runtime agent scope. `agent_workspace` is `hermes`; `agent_context` is `cron` for scheduler runs, `subagent` for `delegate_task` children, else `primary` — skip automatic writes for the non-primary values.
 
+`notice_callback`
+
+Call once with an `AgentNotice` (`agent.credits_tracker.AgentNotice`) when the provider pauses or degrades for the session — out of credits, rejected credential. Passed by every `AIAgent` build (read with `kwargs.get` and guard for `None`: older Hermes omits it, and a direct `MemoryManager.initialize_all()` call may too). It resolves against the active driver's notice sink at call time; emissions are not buffered, so a notice fired while no sink is attached is dropped. Gateway surfaces wire the sink per turn after the build — mid-session degradations are delivered, an emit during `initialize()` itself is not. Under `plugins.isolation: host` the callback crosses as a callable reference and behaves the same; a callback whose receiver is gone (a superseded turn) no-ops.
+
 Read optional keys with `kwargs.get(...)`; older Hermes versions omit the newer ones (`resumed`, `message_count`).
 
 `on_turn_start(turn_number, message, **kwargs)` receives `model` (the turn's primary model id at turn start; `""` when unset, a preset name under mixture-of-agents) and the turn's author: `author_id`, `author_name`, `author_is_bot`. Declare only the keywords you need; the manager passes a provider only the ones its signature accepts.
