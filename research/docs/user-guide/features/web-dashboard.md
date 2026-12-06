@@ -474,6 +474,8 @@ How you get in afterwards depends on the address (details in [What clients notic
 
 The dry run's last lines and the **Move** card with its confirmation say this before anything changes. The `hermes update` notice says that the address will serve the Webapp and points at the dry run.
 
+An agent that Hermes Cloud runs (the Portal sets `HERMES_HOSTING=nous_cloud`) is never moved: the dry run, `--apply` (also with `--force-interrupt`) and the **Move** card answer "This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to the gateway here." and change nothing (exit 6); `--restore` and `--status` work as usual.
+
 #### Keeping or restoring the dashboard
 
 -   **To keep the Web Dashboard at its address, do not move it.** Nothing moves by itself: the move runs only when you run `--apply` or confirm the **Move** card, and `hermes update` only prints a notice.
@@ -565,7 +567,7 @@ Returns a schema describing every config field — type, description, category, 
 
 ### PUT /api/config
 
-Saves a new configuration. Body: `{"config": {...}}`.
+Saves a new configuration. Body: `{"config": {...}}`. The body is deep-merged over the saved file, so a key it leaves out is kept; to remove one, add `"unset"` with its key path, e.g. `{"config": {}, "unset": [["personalities", "poet"]]}`. Only one entry of `personalities` or `agent.personalities` can be unset; any other path refuses the whole request (422). Unset paths are removed before the merge, so unsetting an entry and sending it in `config` replaces it. A key path segment matches a YAML key by its text (`"42"` matches an unquoted `42:`). `GET /api/status` lists those blocks as `config_unset` (empty on a package-managed install); a backend without that field cannot remove keys. On a package-managed install (NixOS) every save is refused with 409, as Hermes does not write that `config.yaml`.
 
 ### GET /api/env
 

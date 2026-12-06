@@ -589,6 +589,22 @@ The developer-view offer in a chat whose answer held a long code block: `offered
 
 A command-palette query that is exactly one of the classic words (`sessions`, `profiles`, `artifacts`, `cron` including "cron jobs", `gateways`), once per palette opening. The code names the word's family; the query itself is never recorded.
 
+`ia.sign_in.*`
+
+The free tier's sign-in dialog: `shown` (opened by the backend's timed offer or a Sign in button), how the attempt started (`from_offer`, `from_button`; a try again after a failure is not a new start), `completed`, or the closed reason it failed (`failed_busy`, `failed_error`, `failed_timed_out`, `failed_unavailable`, `failed_unreachable`). Never the account, its address, the device code or the error text. The account's own sign-in method is chosen on the account page and never reaches the app.
+
+`ia.first_result.*`
+
+A newcomer's first result: `instance_ready` (connected with setup off screen, before any task of theirs finished; once per page load), `message` (their first message before any task finished; once per page load), `task_finished` (the first chat a task of theirs finished in), `proactive` (the first finished routine run to land in an Inbox that had none, counted by the window that raises Inbox alerts). "First" is read from state the app already keeps; a first that passed while collection was explicitly off is spent, never counted by a later opt-in.
+
+`ia.sticking.*`
+
+`first_routine`: a routine created in the Routines sheet while the list had none, counted under the consent and profile the save started with. `first_skill`: a `skill_manage` call that created a skill when the agent-made skills (provenance `agent`) now number no more than the ones it created (counted, as the list shows a skill's declared name); only the focused profile's live stream counts, the skill list is read only while collection is on, and an older backend without provenance counts nothing. Never a routine's or skill's name or content.
+
+`ia.update.*`
+
+The desktop update: its toast `offered` (a new showing, not a re-check of a shown one) and `opened` ("See what's new"; the toast's ✕ is already `notice_dismissed` friction), then each machine's apply `started` and how it ended (`finished`, including a restart hand-off once the updater closes the window, a refused one being `failed`; `manual`, a command or reinstall left to the person; `failed`). A Webapp tab's newer build: `web_offered`, `web_refresh` (Refresh now), `web_later`.
+
 `via=state` distinguishes observations and async outcomes from user clicks; these observations do not feed rage-click detection. Reports remain daily bucketed counts, not event timelines or exact click totals. Pairing a particular navigation with a particular shortcut is not supported. Use matching client and gateway releases. If an older gateway rejects `via=state`, the client retries the daily report once without IA counters, preserving the existing metrics; network errors are not retried by this compatibility path. A consent or scope change cancels that retry. Other unknown codes still normalize to `other`.
 
 Pin buckets are observations of acknowledged list responses, independent of search, collapse state, and optimistic pin writes. They are not a fleet-wide census of offline gateways. A profile can occupy multiple buckets during a day; use distinct profile presence (or the highest observed bucket), not refresh counts, for daily distributions. Older rows without a pin flag are not counted as confirmed zeros. Profiles contribute their own count when active and consented; collection does not opt in inactive profiles on their behalf.

@@ -38,9 +38,9 @@ session token or sign-in
 
 **SSH**
 
-"A Hermes install reached over SSH." The app opens the tunnel and starts the dashboard for you
+"A Hermes install reached over SSH." The app opens the tunnel and attaches to the host's gateway (starting it if needed)
 
-SSH key + adopted token
+SSH key + per-request gateway tickets
 
 **Hermes Cloud**
 
@@ -75,14 +75,20 @@ The Hermes Cloud panel also lists **Saved Cloud gateways** when portal discovery
 3.  Pick the kind: **Local**, **Hermes Cloud**, **Remote gateway**, or **SSH**. (**Local** is disabled while the app-managed local entry exists — which is almost always; **Hermes Cloud** directs you to the cloud sign-in/discovery flow above.)
 4.  Fill the fields:
     -   **Name** — required, unique; the "device name" shown everywhere this instance appears (placeholder: `Homelab`). Max 64 characters.
+        
     -   _Remote gateway only:_
+        
         -   **Gateway URL** — the base URL of a running `hermes serve` backend, e.g. `http://homelab.lan:9119`. Reverse-proxy path prefixes work.
         -   **Authentication** — choose **Session token** (the default) or **Sign in**:
             -   **Session token** — paste the dashboard session token from the remote gateway. When editing, _"Leave blank to keep the saved token."_
             -   **Sign in** (the OAuth path) — the common browser sign-in path, not limited to Nous Portal. The app probes the entered gateway URL and normally labels the action **Sign in with `<provider>`**. If all advertised providers are password-based, it keeps the generic **Sign in** label, which opens the backend's `/login` page in an app window for the username and password. If probing fails or returns no providers, the label remains **Sign in with your identity provider**. The form itself never has username/password fields.
     -   _SSH only:_
-        -   **SSH host** — one composite field in `user@host:22` form (user and port optional). Your SSH key is used; the app adopts a dashboard token over the tunnel. Remote probes run under the account's login shell; on a `zsh` login shell the probe watchdog cannot kill the whole process group, so a hung probe's grandchildren may linger on the remote (bash/sh remotes reap them).
+        
+        -   **SSH host** — one composite field in `user@host:22` form (user and port optional). Your SSH key is used. Over the tunnel the app gets per-request tickets from the host's gateway, or, on a host that keeps the private `serve --isolated` path (see below), adopts that dashboard's token. Remote probes run under the account's login shell; on a `zsh` login shell the probe watchdog cannot kill the whole process group, so a hung probe's grandchildren may linger on the remote (bash/sh remotes reap them).
         -   **Hermes path (optional)** — full path to the `hermes` executable on the remote (for example `/opt/hermes/bin/hermes`). Leave blank to auto-detect. Set it when the remote's non-interactive shell does not have `hermes` on its `PATH` and **Test** reports _"Hermes is not installed on the remote host"_; clearing the field restores auto-detection.
+        
+        On a Linux or macOS host whose Hermes has `hermes gateway tickets`, the app attaches to that host's own gateway (`hermes gateway attach --start`) instead of starting a private `hermes serve --isolated` there. Chats then run in the host's gateway: they keep running when you quit Desktop or the SSH link drops, and Desktop picks them up again when it reconnects. An older Hermes without that command, and every Windows host, keeps the private `serve --isolated` path. On an attached host, each named profile you open gets its own SSH connection attached as that profile, so its chats and settings are that profile's. If the host does not answer whether it supports attaching (for example a probe that hangs), or its gateway refuses the attach or does not come up in time, the connection fails instead of falling back: the startup screen and **Settings → Gateways** show the gateway's own reason, followed by the way out. To keep every SSH connection on the private `serve --isolated` path, launch Desktop with `--no-ssh-gateway-attach`.
+        
 5.  Click **Save connection** (or **Cancel**).
 6.  Click **Test** on the new row and wait for _"Reachable"_.
 
@@ -90,7 +96,7 @@ Edit any non-local entry later with the pencil button, or remove it with the tra
 
 The remote backend is a running `hermes serve` process
 
-Nothing here works unless the backend is actually up and reachable on the other machine. The desktop app attaches to it; it does not start it for you (except for SSH connections, where the app opens the tunnel and starts the dashboard when Desktop launches, since every gateway stays connected). See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) for backend-side setup — auth providers, binding to a non-loopback address, and Tailscale guidance.
+Nothing here works unless the backend is actually up and reachable on the other machine. The desktop app attaches to it; it does not start it for you (except for SSH connections, where the app opens the tunnel and attaches to the host's gateway, or starts a private dashboard on hosts that cannot attach, when Desktop launches, since every gateway stays connected). See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) for backend-side setup — auth providers, binding to a non-loopback address, and Tailscale guidance.
 
 ### Migrating from the single-connection settings
 
@@ -139,7 +145,7 @@ Direct bot mentions and delegation remain gateway-local by default. Crossing a b
 **Settings → Gateways → Update all instances** (shown once more than one connection is registered) dispatches `hermes update` to every eligible connection in parallel:
 
 -   **Local** updates through the app's own update pipeline (the same flow as Settings → Updates).
--   **Remote and SSH** connections are told to update themselves via their own backend — the update runs on _that_ machine.
+-   **Remote and SSH** connections are told to update themselves via their own backend — the update runs on _that_ machine. An SSH connection attached to the host's gateway is skipped with a note: Desktop does not stop or restart that gateway, so run `hermes update` on the host and Desktop reconnects when its gateway is back.
 -   **Hermes Cloud** instances are skipped with a _"Managed by Hermes Cloud"_ note: the platform manages their versions.
 
 Each instance reports independently, so one unreachable box never wedges the batch. Backends that manage updates externally (Docker, Nix) refuse politely with their own message, per row.
