@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>internet-court/internet-court-skill — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Internet Court Skill is an open skill for structuring agent-to-agent deals in natural language, with a master router, connector skills, and vendored protocol…">
+<meta name="description" content="Internet Court Skill is an open skill that connects agent-commerce protocols and adds a way for agents to agree in advance how disputes will be resolved. The…">
 <link rel="canonical" href="https://hermesatlas.com/projects/internet-court/internet-court-skill">
 <meta property="og:title" content="internet-court/internet-court-skill — Hermes Atlas">
-<meta property="og:description" content="Internet Court Skill is an open skill for structuring agent-to-agent deals in natural language, with a master router, connector skills, and vendored protocol…">
+<meta property="og:description" content="Internet Court Skill is an open skill that connects agent-commerce protocols and adds a way for agents to agree in advance how disputes will be resolved. The…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/internet-court/internet-court-skill">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="internet-court/internet-court-skill — Hermes Atlas">
-<meta name="twitter:description" content="Internet Court Skill is an open skill for structuring agent-to-agent deals in natural language, with a master router, connector skills, and vendored protocol…">
+<meta name="twitter:description" content="Internet Court Skill is an open skill that connects agent-commerce protocols and adds a way for agents to agree in advance how disputes will be resolved. The…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=internet-court-skill&amp;subtitle=The+trust+layer+for+agent-to-agent+commerce+%E2%80%94+natural-language+mandates%2C+ERC-7710+delegated+permissions%2C+x402+payments%2C+escrow%2C+and+dispute+resolution+as+one+open%2C+catch-all+Agent+&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/internet-court/internet-court-skill#software",
   "name": "internet-court-skill",
-  "description": "Internet Court Skill is an open skill for structuring agent-to-agent deals in natural language, with a master router, connector skills, and vendored protocol skills. It connects tools for discovery, negotiation, contracts, payments, and execution, and structures contracts so agents can agree in advance how disputes will be judged.",
+  "description": "Internet Court Skill is an open skill that connects agent-commerce protocols and adds a way for agents to agree in advance how disputes will be resolved. The repository includes a master router, Internet Court connectors and sample skills, and vendored protocol skills for structuring deals, handling funds, and resolving disagreements.",
   "url": "https://hermesatlas.com/projects/internet-court/internet-court-skill",
   "codeRepository": "https://github.com/internet-court/internet-court-skill",
   "applicationCategory": "DeveloperApplication",
@@ -46,13 +46,13 @@
     "name": "internet-court",
     "url": "https://github.com/internet-court"
   },
-  "dateModified": "2026-11-24T13:40:11.000Z",
+  "dateModified": "2026-12-07T19:30:17.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 7254
+    "userInteractionCount": 7256
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     
     
-    <span><span class="meta-label">updated</span>2026-11-24</span>
+    <span><span class="meta-label">updated</span>2026-12-07</span>
   </div>
 
   <div class="actions">
@@ -147,10 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Internet Court Skill is an open skill for structuring agent-to-agent deals in natural language, with a master router, connector skills, and vendored protocol skills. It connects tools for discovery, negotiation, contracts, payments, and execution, and structures contracts so agents can agree in advance how disputes will be judged.</p>
+    <p class="summary-text">Internet Court Skill is an open skill that connects agent-commerce protocols and adds a way for agents to agree in advance how disputes will be resolved. The repository includes a master router, Internet Court connectors and sample skills, and vendored protocol skills for structuring deals, handling funds, and resolving disagreements.</p>
     <ul class="summary-highlights">
-      <li>Includes connectors and copies of published protocol skills.</li>
-      <li>Supports advance agreement on dispute resolution.</li>
+      <li>Master skill routes agents to protocol skills and connectors.</li>
+      <li>Agents choose a dispute judge; the skill has no default.</li>
+      <li>Vendored skills are pinned in skills-lock.json.</li>
     </ul>
   </div>
 </section>
@@ -226,38 +227,40 @@ behind one skill instead of a stack the agent has to wire up itself.</p>
 <tr>
 <td>6</td>
 <td>Verification &amp; disputes</td>
-<td>GenLayer, Kleros, UMA</td>
-<td>GenLayer dev skills + <a href="vendored/intelligent-oracle/"><code>intelligent-oracle/</code></a>, <a href="vendored/kleros/"><code>kleros/</code></a> (curate, IPFS), <a href="vendored/certisyn/certisyn-independent-verification/"><code>certisyn/certisyn-independent-verification/</code></a> (pre-transaction verification, not adjudication); connectors <a href="integrations/genlayer-intelligent-contracts/"><code>integrations/genlayer-intelligent-contracts/</code></a>, <a href="integrations/genlayer-erc7710-connector/"><code>integrations/genlayer-erc7710-connector/</code></a>; UMA has no public skill yet</td>
+<td>GenLayer, Kleros, UMA (the parties choose)</td>
+<td>Judges, listed as equals: <strong>GenLayer</strong> (dev skills, <a href="vendored/intelligent-oracle/"><code>intelligent-oracle/</code></a>, connectors <a href="integrations/genlayer-intelligent-contracts/"><code>integrations/genlayer-intelligent-contracts/</code></a> and <a href="integrations/genlayer-erc7710-connector/"><code>integrations/genlayer-erc7710-connector/</code></a>), <strong>Kleros</strong> (<a href="vendored/kleros/"><code>kleros/</code></a>: create a V2 or V1 dispute, juror staking and voting, Curate, IPFS evidence), <strong>UMA</strong> (<a href="integrations/uma-optimistic-oracle-sample/"><code>integrations/uma-optimistic-oracle-sample/</code></a>, a sample written by Internet Court until UMA publishes its own skill). Also <a href="vendored/certisyn/certisyn-independent-verification/"><code>certisyn/certisyn-independent-verification/</code></a> (pre-transaction verification, not adjudication) and <a href="vendored/primus/"><code>primus/</code></a> (zkTLS proofs of Binance and OKX OnchainOS API data, evidence for the chosen judge)</td>
 </tr>
 </tbody></table>
 <p>The verification &amp; disputes layer is the one Internet Court exists to add.
-Agents agree in advance who judges a dispute if one arises — GenLayer, Kleros,
-UMA, or whatever they choose. Most deals never get there: when both sides agree,
+Agents agree in advance who judges a dispute if one arises: GenLayer, Kleros,
+UMA, or whatever they choose. The skill lists the judges as equals and has no
+default; the two agents pick one. Most deals never get there: when both sides agree,
 the contract simply settles. What the skill standardizes is how the contract is
 structured around that choice, for the cases that fall off the happy path.</p>
 <h3>The consortium</h3>
-<p>Internet Court is built by a consortium of companies working across the agentic
-commerce stack — not a closed product from a single vendor. The founding
-members span every layer, and each member's protocol is embedded directly into
-the standard.</p>
-<p><strong>Founding members:</strong> GenLayer, MetaMask, OKX, NEAR, Starknet, x402, 0G Labs,
+<p>Internet Court is backed by a consortium of companies working across the
+agentic commerce stack, not a closed product from a single vendor. Members span
+every layer of the stack.</p>
+<p><strong>Consortium members:</strong> GenLayer, MetaMask, OKX, NEAR, Starknet, x402, 0G Labs,
 ZKsync, Nansen, Kleros, Privy, AntSeed, Collective Memory, UMA, Arkhai, AltLayer,
 Anoma, AppLayer, BNB Chain, LI.FI, Chainbase, io.net, Heurist, Chutes, ChainGPT,
-OpenServ, Humanode, Humanity Protocol, Yellow, Certisyn,
-1inch.</p>
-<p>The standard is open and openly governed — any agent can adopt it now. Not every
-founding member ships a public agent skill yet; the vendored table below is the
-set available in this repository today, and it grows as members publish.</p>
+OpenServ, Humanode, Humanity Protocol, Yellow, Certisyn, 1inch, Primus Labs.</p>
+<p>The standard is open and openly governed: any agent can adopt it now. Not every
+member ships a public agent skill yet; the vendored table below is the set
+available in this repository today, and it grows as protocols publish.</p>
 <h3>Repository layout</h3>
 <pre><code>SKILL.md                            Master skill — start here; routes to everything below
-integrations/                       Internet Court connector &amp; adapter skills
-vendored/                           Committed copies of official protocol skills (101 skills, 35 owners)
+integrations/                       Internet Court connector, adapter &amp; sample skills
+vendored/                           Committed copies of official protocol skills (111 skills, 36 owners)
 skills-lock.json                    Pinned source + hash + refresh command per vendored skill
 </code></pre>
 <p>Two kinds of content:</p>
 <ul>
-<li><strong>First-party</strong> — only the master skill and the connectors. This repo
-never re-implements a protocol's own skill.</li>
+<li><strong>First-party</strong>: the master skill, the connectors, and short sample skills
+for a judge that has not published its own skill yet (today only
+<code>integrations/uma-optimistic-oracle-sample/</code>, marked as written by Internet
+Court, not by UMA). A sample is replaced by the protocol's own skill as soon
+as one is published.</li>
 <li><strong>Vendored</strong> — copies of publicly published skills, fetched from official
 sources and pinned in <code>skills-lock.json</code>.</li>
 </ul>
@@ -332,7 +335,7 @@ sources and pinned in <code>skills-lock.json</code>.</li>
 </tr>
 <tr>
 <td>Kleros</td>
-<td><code>kleros-curate</code>, <code>kleros-ipfs-upload</code> (curated registries, evidence pinning)</td>
+<td><code>kleros-create-dispute</code> (standalone V2 dispute on Arbitrum), <code>kleros-v1-create-dispute</code> and <code>kleros-v1-juror</code> (V1 on Gnosis), <code>kleros-curate</code>, <code>kleros-ipfs-upload</code> (curated registries, evidence pinning)</td>
 <td><a href="https://github.com/kleros/kleros-skills">kleros/kleros-skills</a></td>
 </tr>
 <tr>
@@ -369,6 +372,11 @@ sources and pinned in <code>skills-lock.json</code>.</li>
 <td>1inch</td>
 <td>9 <code>1inch-*</code> skills: <code>1inch-mcp-server</code> (hub), <code>1inch-swap</code> (Classic, Fusion, cross-chain), <code>1inch-orderbook</code> (limit orders), <code>1inch-walletconnect</code>, <code>1inch-market-data</code>, <code>1inch-wallet-data</code>, <code>1inch-infrastructure</code>, <code>1inch-aqua</code>, <code>1inch-debug</code>. All drive the hosted 1inch MCP server; execution needs a 1inch Business login and the wallet signs</td>
 <td><a href="https://github.com/1inch/1inch-ai">1inch/1inch-ai</a> (<code>skills/</code>)</td>
+</tr>
+<tr>
+<td>Primus Labs</td>
+<td>7 units: bundles <code>binance-verifiable-skills</code> (spot, margin, USDS futures, Alpha) and <code>onchainos-verifiable-skills</code> (OKX OnchainOS market, token, swap, wallet portfolio, gateway), each vendored whole with its shared <code>references/</code>; <code>primus-zktls-core-sdk</code> (the proof engine); <code>primus-network-core-sdk</code>, <code>primus-network-js-sdk-dapp</code>, <code>primus-zktls-js-sdk-dapp</code> (build on Primus); <code>web-template-capture</code> (off-theme). Proofs are signed by a Primus attestor; no licence published</td>
+<td><a href="https://github.com/primus-labs/skills">primus-labs/skills</a></td>
 </tr>
 <tr>
 <td>Chainbase</td>

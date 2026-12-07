@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechFlipsi/FlipsiBridge — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="FlipsiBridge is a self-hosted Android companion app for connecting a phone to the Hermes Agent Gateway. It provides end-to-end encrypted chat and 58 device…">
+<meta name="description" content="FlipsiBridge connects an Android phone to the Hermes Agent Gateway through a self-hosted relay, allowing agents to use 58 device tools. Chat and media use…">
 <link rel="canonical" href="https://hermesatlas.com/projects/TechFlipsi/FlipsiBridge">
 <meta property="og:title" content="TechFlipsi/FlipsiBridge — Hermes Atlas">
-<meta property="og:description" content="FlipsiBridge is a self-hosted Android companion app for connecting a phone to the Hermes Agent Gateway. It provides end-to-end encrypted chat and 58 device…">
+<meta property="og:description" content="FlipsiBridge connects an Android phone to the Hermes Agent Gateway through a self-hosted relay, allowing agents to use 58 device tools. Chat and media use…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/TechFlipsi/FlipsiBridge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TechFlipsi/FlipsiBridge — Hermes Atlas">
-<meta name="twitter:description" content="FlipsiBridge is a self-hosted Android companion app for connecting a phone to the Hermes Agent Gateway. It provides end-to-end encrypted chat and 58 device…">
+<meta name="twitter:description" content="FlipsiBridge connects an Android phone to the Hermes Agent Gateway through a self-hosted relay, allowing agents to use 58 device tools. Chat and media use…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=FlipsiBridge&amp;subtitle=FlipsiBridge+-+remote+Android+device+control+for+AI+agents+%28MIT%29.+Voice%2C+camera%2C+screen+%26+device+actions+for+the+Hermes+Agent%3A+self-hosted+relay%2C+E2E-encrypted+chat%2C+works+behind+N&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/TechFlipsi/FlipsiBridge#software",
   "name": "FlipsiBridge",
-  "description": "FlipsiBridge is a self-hosted Android companion app for connecting a phone to the Hermes Agent Gateway. It provides end-to-end encrypted chat and 58 device tools, with the phone connecting to the user’s relay over mTLS and WebSocket so it can work behind NAT.",
+  "description": "FlipsiBridge connects an Android phone to the Hermes Agent Gateway through a self-hosted relay, allowing agents to use 58 device tools. Chat and media use end-to-end encryption, while device commands travel over a TLS-authenticated connection; the phone connects out, so the README says no port forwarding or VPN is needed.",
   "url": "https://hermesatlas.com/projects/TechFlipsi/FlipsiBridge",
   "codeRepository": "https://github.com/TechFlipsi/FlipsiBridge",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "TechFlipsi",
     "url": "https://github.com/TechFlipsi"
   },
-  "dateModified": "2026-12-06T08:34:13.000Z",
+  "dateModified": "2026-12-07T19:19:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Kotlin</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-06</span>
+    <span><span class="meta-label">updated</span>2026-12-07</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">FlipsiBridge is a self-hosted Android companion app for connecting a phone to the Hermes Agent Gateway. It provides end-to-end encrypted chat and 58 device tools, with the phone connecting to the user’s relay over mTLS and WebSocket so it can work behind NAT.</p>
+    <p class="summary-text">FlipsiBridge connects an Android phone to the Hermes Agent Gateway through a self-hosted relay, allowing agents to use 58 device tools. Chat and media use end-to-end encryption, while device commands travel over a TLS-authenticated connection; the phone connects out, so the README says no port forwarding or VPN is needed.</p>
     <ul class="summary-highlights">
-      <li>Double Ratchet encryption for chat and media</li>
-      <li>58 tools for Android device actions</li>
-      <li>Phone connects outbound to a self-hosted relay</li>
+      <li>Provides 58 Android device tools, including camera, screen, files, and notifications.</li>
+      <li>Supports end-to-end encrypted chat using Double Ratchet.</li>
+      <li>Uses a self-hosted relay and works behind NAT.</li>
     </ul>
   </div>
 </section>
@@ -208,7 +208,7 @@
 <li>Let an AI agent do the whole setup: <a href="https://github.com/TechFlipsi/FlipsiBridge/blob/main/docs/AGENT_SETUP.md">docs/AGENT_SETUP.md</a></li>
 </ul>
 <h4>2. Install the app on your phone</h4>
-<p>Download the current signed APK from <a href="https://github.com/TechFlipsi/FlipsiBridge/releases"><strong>Releases</strong></a>, or the auto-published debug build from <a href="https://github.com/TechFlipsi/FlipsiBridge/releases/tag/latest-build"><strong>Latest Build</strong></a>, or build from source:</p>
+<p>Download the current signed APK from <a href="https://github.com/TechFlipsi/FlipsiBridge/releases"><strong>Releases</strong></a>, or the debug build uploaded automatically to <a href="https://github.com/TechFlipsi/FlipsiBridge/releases/tag/latest-build"><strong>Latest Build</strong></a> — the build workflow runs only when files under <code>hermes-android-bridge/</code> change — or build from source:</p>
 <pre><code class="language-bash">cd hermes-android-bridge
 ./gradlew assembleGithubDebug
 adb install app/build/outputs/apk/github/debug/flipsibridge-*-github.apk
@@ -477,14 +477,13 @@ cd hermes-android-bridge
 <h3>Roadmap</h3>
 <p>The vision: <strong>give Hermes its own phone</strong> — a fully autonomous mobile presence. Shipped milestones live in the <a href="https://github.com/TechFlipsi/FlipsiBridge/blob/main/CHANGELOG.md">CHANGELOG</a> — file/media transfer, multi-device live status, notifications, clipboard, SMS/calls, location, microphone recording, text-to-speech, voice calls in both directions, mTLS enrollment and the hardened signed installer are all in.</p>
 <h4>Upcoming</h4>
+<p>Shipped since this list was first written: scheduled automations, macro
+recording, and agent calls with a spoken answer — see the changelog.</p>
 <ul>
 <li>Certificate pinning in the app (with backup pins for CA rotation)</li>
 <li>Server-side call counter to prevent tool call loops</li>
 <li>Better error reporting (screenshot + annotated explanation on failure)</li>
-<li>Scheduled automations — "every morning, check my commute price on Bolt"</li>
 <li>Event triggers — "when a notification arrives from this app, do X"</li>
-<li>Macro recording — watch a workflow once, replay it on demand</li>
-<li>Phone call handling — answer, take a message, relay a callback (dialing is in)</li>
 <li>Voice assistant mode — always-listening on the phone, responds via speaker</li>
 <li>Local model execution — run small models on-device; offline fallback for basic commands</li>
 <li>On-device app adapters — fast structured parsing without server round-trips</li>

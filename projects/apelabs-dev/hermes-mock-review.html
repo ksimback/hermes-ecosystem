@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>apelabs-dev/hermes-mock-review — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and…">
+<meta name="description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change, or skip decisions, add notes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/apelabs-dev/hermes-mock-review">
 <meta property="og:title" content="apelabs-dev/hermes-mock-review — Hermes Atlas">
-<meta property="og:description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and…">
+<meta property="og:description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change, or skip decisions, add notes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/apelabs-dev/hermes-mock-review">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="apelabs-dev/hermes-mock-review — Hermes Atlas">
-<meta name="twitter:description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and…">
+<meta name="twitter:description" content="mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change, or skip decisions, add notes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-mock-review&amp;subtitle=Review+boards+for+UI+mockups%2C+as+a+Hermes+plugin%3A+mark+decisions%2C+pin+comments%2C+press+Send%2C+and+your+agent+wakes+up+with+the+feedback.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/apelabs-dev/hermes-mock-review#software",
   "name": "hermes-mock-review",
-  "description": "mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and pins, and send feedback to the chat the review came from. Boards support plan rounds, responsive mock previews, and export to PNG, PDF, HTML or Markdown.",
+  "description": "mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change, or skip decisions, add notes and pins, and send feedback to the chat the review came from; boards can also display mocks at desktop, tablet, and phone widths in light and dark modes.",
   "url": "https://hermesatlas.com/projects/apelabs-dev/hermes-mock-review",
   "codeRepository": "https://github.com/apelabs-dev/hermes-mock-review",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "apelabs-dev",
     "url": "https://github.com/apelabs-dev"
   },
-  "dateModified": "2026-12-05T21:17:12.000Z",
+  "dateModified": "2026-12-07T18:22:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-07</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change or skip decisions, add notes and pins, and send feedback to the chat the review came from. Boards support plan rounds, responsive mock previews, and export to PNG, PDF, HTML or Markdown.</p>
+    <p class="summary-text">mock-review is a Hermes plugin for reviewing UI and design options through linked review boards. Reviewers can approve, change, or skip decisions, add notes and pins, and send feedback to the chat the review came from; boards can also display mocks at desktop, tablet, and phone widths in light and dark modes.</p>
     <ul class="summary-highlights">
-      <li>Sends marked feedback to the originating chat.</li>
-      <li>Supports plan and design review rounds.</li>
-      <li>Exports rounds as PNG, PDF, HTML or Markdown.</li>
+      <li>Export rounds as PNG, PDF, HTML, or Markdown.</li>
+      <li>Plan boards can wake Hermes with an approved plan.</li>
+      <li>Design profiles apply to rounds created for a project.</li>
     </ul>
   </div>
 </section>
@@ -456,8 +456,10 @@ Every push opens or updates one release pull request; merging it bumps the versi
 when they disagree.</li>
 <li>After a release the catalog pin stays manual: a pull request against <code>NousResearch/hermes-agent</code> that points its
 catalog at the new tag.</li>
-<li>The action needs one repository setting, once: Settings &gt; Actions &gt; General &gt; Workflow permissions, "Allow GitHub
-Actions to create and approve pull requests".</li>
+<li>The release PR is opened with a short-lived GitHub App token, so its CI starts without a manual approval. The App
+needs Contents, Pull requests and Issues write on this repository. Its Client ID is the repository variable
+<code>RELEASE_APP_CLIENT_ID</code>, and its private key is a secret of the <code>release</code> environment only, limited to <code>main</code>. The
+built-in workflow token gets no permissions.</li>
 </ul>
 <h3>License</h3>
 <p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
