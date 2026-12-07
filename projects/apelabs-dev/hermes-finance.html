@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>apelabs-dev/hermes-finance — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
+<meta name="description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <link rel="canonical" href="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta property="og:description" content="Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
+<meta property="og:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
+<meta name="twitter:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-finance&amp;subtitle=Self-hosted+personal-finance+dashboard%3A+Plaid+bank+sync%2C+categories%2C+budgets+and+rules%2C+with+agent+tools+that+stay+read-only+unless+you+approve+a+change.&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance#software",
   "name": "hermes-finance",
-  "description": "Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending, budgets, recurring bills, goals, loans, investments, and net worth; an agent can access the same financial data through MCP, native tools, or the dashboard’s Ask panel.",
+  "description": "hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, with agent access through native tools, MCP, or its Ask panel.",
   "url": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance",
   "codeRepository": "https://github.com/apelabs-dev/hermes-finance",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "apelabs-dev",
     "url": "https://github.com/apelabs-dev"
   },
-  "dateModified": "2026-12-04T06:43:26.000Z",
+  "dateModified": "2026-12-06T21:07:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending, budgets, recurring bills, goals, loans, investments, and net worth; an agent can access the same financial data through MCP, native tools, or the dashboard’s Ask panel.</p>
+    <p class="summary-text">hermes-finance is a self-hosted personal-finance dashboard that stores data in a local SQLite file. It imports accounts, balances, and transactions from Plaid or SimpleFIN Bridge, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, with agent access through native tools, MCP, or its Ask panel.</p>
     <ul class="summary-highlights">
       <li>Stores financial data in a local SQLite file</li>
       <li>Supports Plaid, SimpleFIN Bridge, and file imports</li>
-      <li>Tracks budgets, bills, goals, investments, and net worth</li>
+      <li>Offers agent access through native tools, MCP, and Ask</li>
     </ul>
   </div>
 </section>
@@ -304,9 +304,9 @@ hermes config set APCA_API_KEY_ID &lt;key id&gt;     # Alpaca, live account only
 hermes config set APCA_API_SECRET_KEY &lt;secret&gt;
 hermes config set APCA_ENV live
 </code></pre>
-<p>Under the plugin (its tools and its report jobs) the app reads its keys only from Hermes.
-It doesn't read your Plaid, AI or Alpaca keys from <code>secrets.env</code>, the Hermes <code>.env</code> file or the Alpaca key file. The one
-exception is the SimpleFIN access link, which has no Hermes credential name and stays in <code>secrets.env</code>
+<p>Under the plugin (its tools and its report jobs) the app takes its Plaid, AI and Alpaca keys only from Hermes. Values
+for them in <code>secrets.env</code>, the Hermes <code>.env</code> file or the Alpaca key file aren't used. The one value the app still takes
+from <code>secrets.env</code> is the SimpleFIN access link, which has no Hermes credential name
 (<a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/simplefin.md">SimpleFIN</a>). A missing
 key gives "Plaid not configured in Hermes (...)". Report jobs set up before this
 change pick it up after <code>hermes finance crons apply</code>. The standalone app is unchanged.</p>

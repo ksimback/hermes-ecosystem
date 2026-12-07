@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lethe044/hermes-incident-commander — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta name="description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Lethe044/hermes-incident-commander">
 <meta property="og:title" content="Lethe044/hermes-incident-commander — Hermes Atlas">
-<meta property="og:description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta property="og:description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Lethe044/hermes-incident-commander">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lethe044/hermes-incident-commander — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta name="twitter:description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-incident-commander&amp;subtitle=Autonomous+SRE+agent+that+detects%2C+diagnoses%2C+and+self-heals+production+incidents+-+with+a+standalone+watchdog+that+needs+no+Hermes+install%2C+just+an+Anthropic+API+key.+Memory+%2B+Ski&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Lethe044/hermes-incident-commander#software",
   "name": "hermes-incident-commander",
-  "description": "Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also offers a standalone watchdog for Linux hosts that can run without Hermes Agent and includes incident storage, notifications, and an offline dashboard.",
+  "description": "Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on Linux without a Hermes installation and supports HTTP, TCP, process, and system resource checks, with incident reporting and notifications.",
   "url": "https://hermesatlas.com/projects/Lethe044/hermes-incident-commander",
   "codeRepository": "https://github.com/Lethe044/hermes-incident-commander",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "Lethe044",
     "url": "https://github.com/Lethe044"
   },
-  "dateModified": "2026-12-04T20:56:22.000Z",
+  "dateModified": "2026-12-06T21:51:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-04</span>
+    <span><span class="meta-label">updated</span>2026-12-06</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also offers a standalone watchdog for Linux hosts that can run without Hermes Agent and includes incident storage, notifications, and an offline dashboard.</p>
+    <p class="summary-text">Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on Linux without a Hermes installation and supports HTTP, TCP, process, and system resource checks, with incident reporting and notifications.</p>
     <ul class="summary-highlights">
-      <li>Standalone watchdog runs on Linux without Hermes Agent.</li>
-      <li>Supports Slack, Discord, PagerDuty, Teams, and generic webhooks.</li>
-      <li>Includes incident digests, a dashboard, and Prometheus metrics.</li>
+      <li>Checks HTTP, TCP, processes, CPU, memory, and disk.</li>
+      <li>Supports a standalone Linux watchdog.</li>
+      <li>Exports monitoring metrics to Prometheus.</li>
     </ul>
   </div>
 </section>
@@ -170,7 +170,31 @@ for the <em>"Show us what Hermes Agent can do"</em> hackathon. Now also ships a 
 watchdog</strong> that runs on any real Linux host with nothing but an Anthropic API key -
 no Hermes installation required.</p>
 <hr>
-<h3>What's New in 2.10.0</h3>
+<h3>What's New in 2.11.0</h3>
+<ul>
+<li>🌐 <strong>HTTP, TCP and process checks</strong> - "is my site returning 200 and
+saying <code>ok</code>?", "does Postgres accept connections on 5432?", "is
+<code>gunicorn</code> running?" - checked on every poll next to CPU/memory/disk,
+triaged like any other breach, and exported to Prometheus with per-check
+up/latency gauges. Read-only: HTTP checks only ever send a GET.</li>
+<li>🌊 <strong>Incident-storm protection</strong> - <code>max_notifications_per_hour</code> caps
+pages during a cascade (P0s exempt by default). The next notification
+that goes out says how many were held back; reports and the index still
+record everything. Every suppressed notification is counted by reason in
+<code>hermes_watchdog_notifications_suppressed_total</code>.</li>
+<li>☸️ <strong>Kubernetes DaemonSet</strong> - <a href="https://github.com/Lethe044/hermes-incident-commander/tree/main/deploy/kubernetes"><code>deploy/kubernetes/</code></a>:
+one watchdog per node, compliant with the <code>restricted</code> Pod Security
+Standard (no root, no hostPath, no API token), validated in CI against
+Kubernetes 1.27 and 1.30 schemas.</li>
+<li>📅 <strong>"This Week" in the dashboard</strong> - incidents this week vs last week
+and clickable chips for categories that keep coming back, matching the
+<code>hermes-ic digest</code> summary.</li>
+<li>🐛 Dashboard fixes: the tallest severity bar's count label was clipped,
+and the summary cards stacked vertically in some rendering engines.</li>
+</ul>
+<details>
+<summary><b>2.10.0</b></summary>
+
 <ul>
 <li>🧭 <strong>Notification routing</strong> - send P0s to PagerDuty + Teams, disk
 incidents only to Slack, and everything else everywhere, with a few
@@ -193,6 +217,8 @@ hour, categories that keep coming back, most recent incidents);
 <code>hermes-ic watch | db | digest | dashboard | notify-test | version</code>. The
 <code>hermes-ic-*</code> scripts keep working.</li>
 </ul>
+</details>
+
 <details>
 <summary><b>2.9.0</b></summary>
 
@@ -575,6 +601,38 @@ Routing applies to P0 reminders too. <code>--validate-config</code> flags unknow
 channels or severities, categories the watchdog never produces, rules
 that can never match because a catch-all rule above them already does,
 and rules that route to no channels.</p>
+<p>CPU, memory and disk aren't the only things that break. The watchdog can
+also check what your users actually hit, on every poll:</p>
+<pre><code class="language-yaml">http_checks:
+  - name: shop
+    url: https://shop.example.com/health
+    expect_status: 200            # default: any 2xx/3xx
+    contains: '"status":"ok"'     # optional: must appear in the response
+    timeout_seconds: 5            # default 5, max 60
+tcp_checks:
+  - name: postgres
+    host: 127.0.0.1
+    port: 5432
+watched_processes: [gunicorn, redis-server]   # for hosts/containers without systemd
+</code></pre>
+<p>A failing HTTP/TCP check is an <code>endpoint</code> breach (category <code>network</code>), a
+missing process a <code>process</code> breach (category <code>service</code>). They go through
+the same pipeline as everything else - consecutive-breach requirement,
+Claude triage (which sees exactly which checks failed and why), reports,
+routing, quiet hours, P0 reminders - and <code>/metrics</code> exposes
+<code>hermes_watchdog_check_up{name,type}</code> and
+<code>hermes_watchdog_check_latency_seconds{name,type}</code> per check. Checks run in
+parallel so a few slow endpoints can't stretch a poll by the sum of their
+timeouts. They're read-only: an HTTP check only ever sends a <code>GET</code>, a TCP
+check only opens and closes a connection.</p>
+<p>When something big breaks, everything breaks at once. Set
+<code>max_notifications_per_hour</code> to cap how many notifications go out in any
+rolling hour; severities in <code>rate_limit_exempt_severities</code> (default <code>[P0]</code>)
+always go out. The next notification that does go out says how many were
+held back and since when, and every incident is still in the reports, the
+index and the dashboard. <code>hermes_watchdog_notifications_suppressed_total{reason}</code>
+counts every held-back notification by why: <code>flapping</code>, <code>quiet_hours</code>,
+<code>routing</code> or <code>rate_limit</code>.</p>
 <p>Monitoring needs monitoring: if the watchdog process dies, nothing pages
 you. Point <code>heartbeat_url</code> (or <code>HERMES_HEARTBEAT_URL</code>, or
 <code>--heartbeat-url</code>) at a <a href="https://healthchecks.io">healthchecks.io</a>, Uptime
@@ -621,7 +679,9 @@ service and prune timer alike.</p>
 <pre><code class="language-bash">python -m monitor.dashboard --open
 </code></pre>
 <p>This writes a single, self-contained HTML file (no server, no external
-requests) summarizing incident counts by severity and category (click a
+requests) with a "This Week" summary (this week vs last week, and
+clickable chips for categories that keep coming back), incident counts by
+severity and category (click a
 category bar to filter the table below to it), a 14-day incidents-per-day
 trend, auto-remediation rate, and a searchable recent-incidents table with
 a "Download CSV" button that exports exactly what's currently visible
@@ -631,7 +691,7 @@ round-trip.</p>
   <img src="https://raw.githubusercontent.com/Lethe044/hermes-incident-commander/main/docs/assets/dashboard-screenshot.png" alt="Hermes Incident Commander dashboard, rendered from monitor/dashboard.py with sample data, including the incidents-per-day trend chart" width="700">
 </p>
 
-<p align="center"><sub>Real output of <code>monitor/dashboard.py</code> - rendered from sample incident history (including the category breakdown, 14-day trend chart, search box with CSV export, and a flapping badge), not a mockup.</sub></p>
+<p align="center"><sub>Real output of <code>monitor/dashboard.py</code> - rendered from sample incident history (including the "This Week" panel, the category breakdown, 14-day trend chart, search box with CSV export, and a flapping badge), not a mockup.</sub></p>
 
 <p>If you already run Prometheus and Grafana, you can scrape the watchdog
 directly instead of (or alongside) the dashboard - <code>--metrics-port</code> starts a
@@ -641,7 +701,10 @@ exposing <code>hermes_watchdog_cpu_percent</code>, <code>hermes_watchdog_mem_per
 a <code>hermes_watchdog_breach{metric="..."}</code> gauge per tracked metric, and
 <code>hermes_watchdog_flapping</code>/<code>hermes_watchdog_in_quiet_hours</code> reflecting the
 current incident's suppression state, <code>hermes_watchdog_incidents_total{severity="..."}</code>,
-<code>hermes_watchdog_p0_escalations_open</code>, <code>hermes_watchdog_build_info{version="..."}</code>
+<code>hermes_watchdog_p0_escalations_open</code>, <code>hermes_watchdog_build_info{version="..."}</code>,
+<code>hermes_watchdog_notifications_suppressed_total{reason="..."}</code>, per-check
+<code>hermes_watchdog_check_up</code>/<code>hermes_watchdog_check_latency_seconds</code>,
+<code>hermes_watchdog_missing_processes_count</code>
 and <code>hermes_watchdog_last_check_timestamp_seconds</code> - alert on
 <code>time() - hermes_watchdog_last_check_timestamp_seconds &gt; 600</code> to find out
 when the watchdog itself has stopped. It binds to <code>127.0.0.1</code> by default
@@ -649,8 +712,9 @@ when the watchdog itself has stopped. It binds to <code>127.0.0.1</code> by defa
 cannot be used to control the watchdog. Import
 <a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/docs/assets/grafana-dashboard.json"><code>docs/assets/grafana-dashboard.json</code></a>
 into Grafana to get CPU/memory/disk gauges, a breach timeline, flapping /
-quiet-hours / open-P0 / watchdog-staleness stats and incidents per hour by
-severity, without building panels by hand.</p>
+quiet-hours / open-P0 / watchdog-staleness stats, incidents per hour by
+severity, an up/down timeline and latency graph for every endpoint check,
+and suppressed notifications by reason, without building panels by hand.</p>
 <h4>Docker</h4>
 <p>The image (<code>ghcr.io/lethe044/hermes-incident-commander</code>, or <code>docker build .</code> from a checkout) runs <code>hermes-ic-watchdog</code> as an unprivileged user with
 <code>/metrics</code> on port 9877 and a <code>HEALTHCHECK</code> that fails if the poll loop
@@ -674,6 +738,19 @@ container - use the systemd installer for that. Leave
 it would turn a read-only monitor into something that can control the
 host (see SAFETY.md).</li>
 </ul>
+<h4>Kubernetes</h4>
+<p><a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/deploy/kubernetes/hermes-watchdog.yaml"><code>deploy/kubernetes/hermes-watchdog.yaml</code></a>
+runs one observe-only watchdog per node as a DaemonSet, configured through
+a ConfigMap, with secrets from an optional <code>hermes-watchdog-env</code> Secret:</p>
+<pre><code class="language-bash">kubectl apply -f deploy/kubernetes/hermes-watchdog.yaml
+kubectl -n hermes-incident-commander create secret generic hermes-watchdog-env --from-env-file=.env
+</code></pre>
+<p>Its namespace enforces the <code>restricted</code> Pod Security Standard and the pod
+complies: non-root, read-only root filesystem, all capabilities dropped,
+no <code>hostPath</code>, no service-account token. It watches node-wide CPU/memory,
+the node's container storage, and any HTTP/TCP checks you add - including
+in-cluster Services. Details in
+<a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/deploy/kubernetes/README.md"><code>deploy/kubernetes/README.md</code></a>.</p>
 <hr>
 <h3>How It Uses Every Hermes Feature</h3>
 <p>This project was designed to push every capability of Hermes Agent:</p>
@@ -766,6 +843,7 @@ host (see SAFETY.md).</li>
     ROOT --&gt; CI["📁 .github/workflows/"]
     ROOT --&gt; REQ["📄 requirements.txt · pyproject.toml"]
     ROOT --&gt; DOCKER["🐳 Dockerfile · docker-compose.example.yml"]
+    ROOT --&gt; DEPLOY["☸️ deploy/kubernetes/&lt;br/&gt;← restricted-PSS DaemonSet"]
 
     SKILLS --&gt; SKILL_MD["📄 incident-commander/SKILL.md&lt;br/&gt;← install into ~/.hermes/skills/"]
 
@@ -782,10 +860,11 @@ host (see SAFETY.md).</li>
     MON --&gt; BASE["🐍 baseline.py&lt;br/&gt;← time-of-day-aware thresholds"]
     MON --&gt; FLAP["🐍 flapping.py&lt;br/&gt;← repeated-incident detection"]
     MON --&gt; CLI["🐍 cli.py&lt;br/&gt;← the hermes-ic command"]
+    MON --&gt; CHECKS["🐍 checks.py&lt;br/&gt;← HTTP / TCP / process checks"]
 
     SCRIPTS --&gt; INSTALL["🔧 install-watchdog.sh&lt;br/&gt;← one-command systemd install, dry-run by default"]
 
-    TESTS --&gt; TEST_PY["🐍 test_incident_env.py + test_monitor.py&lt;br/&gt;← 333 pytest cases"]
+    TESTS --&gt; TEST_PY["🐍 test_incident_env.py + test_monitor.py&lt;br/&gt;← 372 pytest cases"]
 
     DOCS --&gt; SETUP["📄 SETUP.md"]
     DOCS --&gt; WRITEUP["📄 WRITEUP.md"]
@@ -808,6 +887,8 @@ host (see SAFETY.md).</li>
     style BASE fill:#1a4731,color:#fff
     style FLAP fill:#1a4731,color:#fff
     style CLI fill:#1a4731,color:#fff
+    style CHECKS fill:#1a4731,color:#fff
+    style DEPLOY fill:#1e3a5f,color:#fff
     style INSTALL fill:#7b2d00,color:#fff
     style CIWORKFLOW fill:#2d2d2d,color:#fff
     style PUBWORKFLOW fill:#2d2d2d,color:#fff
@@ -939,13 +1020,16 @@ pip install pytest pytest-asyncio psutil
 # Fast sanity check, no dependencies beyond the stdlib + pyyaml
 python environments/incident_env.py --smoke-test
 
-# Run full test suite (333 tests: scenarios, reward function, skill file,
+# Run full test suite (372 tests: scenarios, reward function, skill file,
 # demo script, notifier incl. Teams MessageCard/Adaptive Card + PagerDuty +
 # retry/backoff + generic webhook w/ custom templates, watchdog dry-run/
 # resolve wiring/--validate-config/notification throttling/quiet hours +
 # still-ongoing notice in both --once and long-running mode, P0
 # escalation reminders, triage-failure fallback, notification routing,
 # heartbeat, cgroup v1/v2 metrics, incident digest, the hermes-ic command,
+# HTTP/TCP/process checks against a real local server, notification rate
+# limiting, the dashboard's week panel (incl. a Node.js click test), the
+# Kubernetes manifest's Pod Security settings,
 # Prometheus exporter incl.
 # counters/staleness/Grafana-dashboard consistency, incident
 # search + stats + prune/archive (SQLite/FTS + CSV/JSON export), adaptive
