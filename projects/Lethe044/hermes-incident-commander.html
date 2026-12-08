@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lethe044/hermes-incident-commander — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta name="description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Lethe044/hermes-incident-commander">
 <meta property="og:title" content="Lethe044/hermes-incident-commander — Hermes Atlas">
-<meta property="og:description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta property="og:description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Lethe044/hermes-incident-commander">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lethe044/hermes-incident-commander — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also…">
+<meta name="twitter:description" content="Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-incident-commander&amp;subtitle=Autonomous+SRE+agent+that+detects%2C+diagnoses%2C+and+self-heals+production+incidents+-+with+a+standalone+watchdog+that+needs+no+Hermes+install%2C+just+an+Anthropic+API+key.+Memory+%2B+Ski&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Lethe044/hermes-incident-commander#software",
   "name": "hermes-incident-commander",
-  "description": "Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also offers a standalone Linux watchdog with CPU, memory, disk, HTTP, TCP, and process checks, plus incident notifications and Prometheus metrics.",
+  "description": "Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on Linux hosts and supports HTTP, TCP, TLS, DNS, and process checks alongside CPU, memory, and disk monitoring. It records incidents and supports notifications, maintenance windows, and Prometheus metrics.",
   "url": "https://hermesatlas.com/projects/Lethe044/hermes-incident-commander",
   "codeRepository": "https://github.com/Lethe044/hermes-incident-commander",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "Lethe044",
     "url": "https://github.com/Lethe044"
   },
-  "dateModified": "2026-12-06T21:51:30.000Z",
+  "dateModified": "2026-12-07T23:31:39.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-06</span>
+    <span><span class="meta-label">updated</span>2026-12-07</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Incident Commander is an SRE agent that detects, diagnoses, and heals production infrastructure incidents, then learns from resolved incidents. It also offers a standalone Linux watchdog with CPU, memory, disk, HTTP, TCP, and process checks, plus incident notifications and Prometheus metrics.</p>
+    <p class="summary-text">Hermes Incident Commander is an SRE agent that monitors production infrastructure, diagnoses incidents, and can heal them. Its standalone watchdog runs on Linux hosts and supports HTTP, TCP, TLS, DNS, and process checks alongside CPU, memory, and disk monitoring. It records incidents and supports notifications, maintenance windows, and Prometheus metrics.</p>
     <ul class="summary-highlights">
-      <li>Standalone watchdog runs on Linux without Hermes installation.</li>
-      <li>Supports HTTP, TCP, and process checks alongside CPU, memory, and disk.</li>
-      <li>Exports per-check availability and latency gauges to Prometheus.</li>
+      <li>Standalone watchdog runs on Linux hosts.</li>
+      <li>Supports HTTP, TCP, TLS, DNS, and process checks.</li>
+      <li>Includes incident notifications and Prometheus metrics.</li>
     </ul>
   </div>
 </section>
@@ -170,7 +170,28 @@ for the <em>"Show us what Hermes Agent can do"</em> hackathon. Now also ships a 
 watchdog</strong> that runs on any real Linux host with nothing but an Anthropic API key -
 no Hermes installation required.</p>
 <hr>
-<h3>What's New in 2.11.0</h3>
+<h3>What's New in 2.12.0</h3>
+<ul>
+<li>🔐 <strong>TLS certificate checks</strong> - <code>tls_checks</code> completes a real TLS
+handshake (normal verification, SNI, optional internal CA) and raises a
+<code>certificate</code> breach when a certificate is invalid or expires within
+<code>warn_days</code> (default 14). Days left are exported as
+<code>hermes_watchdog_cert_expiry_days</code> and shown in Grafana.</li>
+<li>🧭 <strong>DNS checks</strong> - <code>dns_checks</code> makes sure a name resolves, and
+optionally that the answer contains the addresses you expect.</li>
+<li>🛠️ <strong>Maintenance mode</strong> - <code>hermes-ic maintenance start --minutes 45 --reason "db migration"</code> holds notifications during planned work, while
+incidents are still detected and recorded. Every window has an end
+(at most a week), so a forgotten one can't silence you forever; if
+something is still broken when it ends, you get a "still ongoing"
+notification.</li>
+<li>✅ <strong><code>--test-checks</code></strong> - run every configured HTTP/TCP/TLS/DNS/process
+check once and get a PASS/FAIL table, without recording anything.
+Handy while writing a config, and in deploy pipelines (exit code 1 on
+any failure).</li>
+</ul>
+<details>
+<summary><b>2.11.0</b></summary>
+
 <ul>
 <li>🌐 <strong>HTTP, TCP and process checks</strong> - "is my site returning 200 and
 saying <code>ok</code>?", "does Postgres accept connections on 5432?", "is
@@ -192,6 +213,8 @@ and clickable chips for categories that keep coming back, matching the
 <li>🐛 Dashboard fixes: the tallest severity bar's count label was clipped,
 and the summary cards stacked vertically in some rendering engines.</li>
 </ul>
+</details>
+
 <details>
 <summary><b>2.10.0</b></summary>
 
@@ -614,9 +637,29 @@ tcp_checks:
     host: 127.0.0.1
     port: 5432
 watched_processes: [gunicorn, redis-server]   # for hosts/containers without systemd
+tls_checks:
+  - name: shop-cert
+    host: shop.example.com        # port 443 by default
+    warn_days: 21                 # fail 21 days before expiry (default 14)
+dns_checks:
+  - hostname: shop.example.com
+    expect: [203.0.113.10]        # optional: these addresses must be in the answer
 </code></pre>
-<p>A failing HTTP/TCP check is an <code>endpoint</code> breach (category <code>network</code>), a
-missing process a <code>process</code> breach (category <code>service</code>). They go through
+<p>Try them before you rely on them - <code>--test-checks</code> runs everything once
+and prints a table, without recording an incident or sending anything:</p>
+<pre><code class="language-bash">$ hermes-ic watch --config watchdog.yaml --test-checks
+PASS  http    shop            84 ms  HTTP 200
+PASS  tcp     postgres         1 ms  connected
+FAIL  tls     shop-cert       41 ms  certificate expires in 9 day(s) (2026-12-16), warn_days=21
+PASS  dns     shop-dns         3 ms  resolves to 203.0.113.10
+PASS  process gunicorn               running
+
+4/5 check(s) passed.
+</code></pre>
+<p>A failing HTTP/TCP/DNS check is an <code>endpoint</code> breach (category <code>network</code>),
+an invalid or expiring certificate a <code>certificate</code> breach (also
+<code>network</code>, usually P2), and a missing process a <code>process</code> breach
+(category <code>service</code>). They go through
 the same pipeline as everything else - consecutive-breach requirement,
 Claude triage (which sees exactly which checks failed and why), reports,
 routing, quiet hours, P0 reminders - and <code>/metrics</code> exposes
@@ -633,6 +676,22 @@ held back and since when, and every incident is still in the reports, the
 index and the dashboard. <code>hermes_watchdog_notifications_suppressed_total{reason}</code>
 counts every held-back notification by why: <code>flapping</code>, <code>quiet_hours</code>,
 <code>routing</code> or <code>rate_limit</code>.</p>
+<p>For planned work, use a maintenance window instead of editing
+<code>quiet_hours</code>:</p>
+<pre><code class="language-bash">sudo hermes-ic maintenance start --minutes 45 --reason "db migration"
+sudo hermes-ic maintenance extend --minutes 15     # running long
+sudo hermes-ic maintenance status                  # exit 0 if active, 3 if not
+sudo hermes-ic maintenance end                     # done early
+</code></pre>
+<p>While a window is active, incidents are detected, triaged, reported and
+indexed as usual; only notifications and P0 reminders are held (counted as
+<code>reason="maintenance"</code>, and <code>hermes_watchdog_in_maintenance</code> is 1). Every
+window has an end time, at most a week out, so a forgotten window can't
+silence the watchdog indefinitely - and if a category is still breaching
+when it ends, you get one "still ongoing" notification, just like after
+quiet hours. Run it as the same user as the watchdog (<code>sudo</code> for the
+systemd service, <code>docker exec &lt;container&gt; hermes-ic maintenance ...</code> for
+Docker).</p>
 <p>Monitoring needs monitoring: if the watchdog process dies, nothing pages
 you. Point <code>heartbeat_url</code> (or <code>HERMES_HEARTBEAT_URL</code>, or
 <code>--heartbeat-url</code>) at a <a href="https://healthchecks.io">healthchecks.io</a>, Uptime
@@ -704,7 +763,8 @@ current incident's suppression state, <code>hermes_watchdog_incidents_total{seve
 <code>hermes_watchdog_p0_escalations_open</code>, <code>hermes_watchdog_build_info{version="..."}</code>,
 <code>hermes_watchdog_notifications_suppressed_total{reason="..."}</code>, per-check
 <code>hermes_watchdog_check_up</code>/<code>hermes_watchdog_check_latency_seconds</code>,
-<code>hermes_watchdog_missing_processes_count</code>
+<code>hermes_watchdog_missing_processes_count</code>, <code>hermes_watchdog_cert_expiry_days{name}</code>,
+<code>hermes_watchdog_in_maintenance</code>
 and <code>hermes_watchdog_last_check_timestamp_seconds</code> - alert on
 <code>time() - hermes_watchdog_last_check_timestamp_seconds &gt; 600</code> to find out
 when the watchdog itself has stopped. It binds to <code>127.0.0.1</code> by default
@@ -714,7 +774,8 @@ cannot be used to control the watchdog. Import
 into Grafana to get CPU/memory/disk gauges, a breach timeline, flapping /
 quiet-hours / open-P0 / watchdog-staleness stats, incidents per hour by
 severity, an up/down timeline and latency graph for every endpoint check,
-and suppressed notifications by reason, without building panels by hand.</p>
+suppressed notifications by reason, TLS certificate days left, and
+maintenance status, without building panels by hand.</p>
 <h4>Docker</h4>
 <p>The image (<code>ghcr.io/lethe044/hermes-incident-commander</code>, or <code>docker build .</code> from a checkout) runs <code>hermes-ic-watchdog</code> as an unprivileged user with
 <code>/metrics</code> on port 9877 and a <code>HEALTHCHECK</code> that fails if the poll loop
@@ -860,11 +921,12 @@ in-cluster Services. Details in
     MON --&gt; BASE["🐍 baseline.py&lt;br/&gt;← time-of-day-aware thresholds"]
     MON --&gt; FLAP["🐍 flapping.py&lt;br/&gt;← repeated-incident detection"]
     MON --&gt; CLI["🐍 cli.py&lt;br/&gt;← the hermes-ic command"]
-    MON --&gt; CHECKS["🐍 checks.py&lt;br/&gt;← HTTP / TCP / process checks"]
+    MON --&gt; CHECKS["🐍 checks.py&lt;br/&gt;← HTTP / TCP / TLS / DNS / process checks"]
+    MON --&gt; MAINT["🐍 maintenance.py&lt;br/&gt;← on-demand maintenance windows"]
 
     SCRIPTS --&gt; INSTALL["🔧 install-watchdog.sh&lt;br/&gt;← one-command systemd install, dry-run by default"]
 
-    TESTS --&gt; TEST_PY["🐍 test_incident_env.py + test_monitor.py&lt;br/&gt;← 372 pytest cases"]
+    TESTS --&gt; TEST_PY["🐍 test_incident_env.py + test_monitor.py&lt;br/&gt;← 397 pytest cases"]
 
     DOCS --&gt; SETUP["📄 SETUP.md"]
     DOCS --&gt; WRITEUP["📄 WRITEUP.md"]
@@ -888,6 +950,7 @@ in-cluster Services. Details in
     style FLAP fill:#1a4731,color:#fff
     style CLI fill:#1a4731,color:#fff
     style CHECKS fill:#1a4731,color:#fff
+    style MAINT fill:#1a4731,color:#fff
     style DEPLOY fill:#1e3a5f,color:#fff
     style INSTALL fill:#7b2d00,color:#fff
     style CIWORKFLOW fill:#2d2d2d,color:#fff
@@ -1020,7 +1083,7 @@ pip install pytest pytest-asyncio psutil
 # Fast sanity check, no dependencies beyond the stdlib + pyyaml
 python environments/incident_env.py --smoke-test
 
-# Run full test suite (372 tests: scenarios, reward function, skill file,
+# Run full test suite (397 tests: scenarios, reward function, skill file,
 # demo script, notifier incl. Teams MessageCard/Adaptive Card + PagerDuty +
 # retry/backoff + generic webhook w/ custom templates, watchdog dry-run/
 # resolve wiring/--validate-config/notification throttling/quiet hours +
@@ -1029,7 +1092,8 @@ python environments/incident_env.py --smoke-test
 # heartbeat, cgroup v1/v2 metrics, incident digest, the hermes-ic command,
 # HTTP/TCP/process checks against a real local server, notification rate
 # limiting, the dashboard's week panel (incl. a Node.js click test), the
-# Kubernetes manifest's Pod Security settings,
+# Kubernetes manifest's Pod Security settings, TLS checks against a real
+# local TLS server, DNS checks, --test-checks, maintenance windows,
 # Prometheus exporter incl.
 # counters/staleness/Grafana-dashboard consistency, incident
 # search + stats + prune/archive (SQLite/FTS + CSV/JSON export), adaptive
@@ -1058,34 +1122,11 @@ clean virtualenv, and builds + smoke-tests the Docker image (including its
 </li>
 <li><p><strong>Closes the training loop.</strong> The Atropos RL environment means this isn't just a demo - it's a path to training models that are genuinely better at agentic SRE tasks.</p>
 </li>
-<li><p><strong>Works standalone, today, on a real host.</strong> <code>monitor/watchdog.py</code> doesn't need Hermes at all - just <code>ANTHROPIC_API_KEY</code> - and is built with an explicit, documented safety model instead of giving an LLM raw shell access to your production box.</p>
-</li>
-<li><p><strong>Ships with working code and CI.</strong> The demo runs standalone, 220 tests pass, GitHub Actions verifies every push, and the skill file installs in one command.</p>
+<li><p><strong>Works standalone, today, on a real host.</strong> <code>monitor/watchdog.py</code> doesn't need Hermes at all - just <code>ANTHROPIC_API_KEY</code> - and is built with an explicit, documented safety model instead of giving an LLM</p>
 </li>
 </ol>
 <hr>
-<h3>Star History</h3>
-<a href="https://star-history.com/#Lethe044/hermes-incident-commander&amp;Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Lethe044/hermes-incident-commander&amp;type=Date&amp;theme=dark">
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Lethe044/hermes-incident-commander&amp;type=Date">
-  </picture>
-</a>
-
-<h3>Contributing</h3>
-<p>New incident scenarios, notifier integrations, and dashboard improvements are
-welcome - see <a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for how to get set up and
-what a good PR looks like, and <a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/ROADMAP.md">ROADMAP.md</a> if you want ideas.
-This project is meant to keep growing - if you use it and hit a rough edge,
-please open an issue even if you don't have time to fix it yourself.</p>
-<h3>Safety</h3>
-<p>Please read <a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/SAFETY.md">SAFETY.md</a> before pointing anything in this repo at
-a machine you care about - demo mode and the watchdog have very different
-risk profiles.</p>
-<h3>License</h3>
-<p>MIT - see <a href="https://github.com/Lethe044/hermes-incident-commander/blob/main/LICENSE">LICENSE</a>.</p>
-<hr>
-<p><em>Built with <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a> - the agent that grows with you.</em></p>
+<p><em>README truncated. <a href="https://github.com/Lethe044/hermes-incident-commander#readme">Continue reading on GitHub</a></em></p>
 
   </section>
 </details>
@@ -1098,7 +1139,7 @@ risk profiles.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/ucsandman/DashClaw">
-        <div class="stars">★ 319</div>
+        <div class="stars">★ 320</div>
         <div class="name"><span class="org">ucsandman /</span> DashClaw</div>
       </a>
       <a class="related-row" href="/projects/Christabel337/job-scout-agent">

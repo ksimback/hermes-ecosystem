@@ -50,16 +50,16 @@
       "vectorize-io/hindsight": "Hindsight organizes agent memory around retain, recall, and reflect operations, covering the workflow from storing information to retrieving and reviewing it. It also supports more than 25 LLM providers, making it a provider-flexible option for long-term memory.",
       "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and handles updates, contradictions, and forgetting. It combines memory with knowledge-base search and offers plugins and an MCP server for compatible AI assistants.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne stores agent memory in a SQLite database and offers optional vector search. MCP client support and a Python SDK make it accessible through both assistant integrations and Python code.",
-      "moorcheh-ai/memanto": "Memanto says it makes no LLM calls when writing memories, and keeps superseded beliefs with dates while surfacing conflicts for review. It can be set up locally or used through Memanto Cloud.",
       "MemTensor/memmy-agent": "Memmy-Agent connects a shared memory service with Claude Code, Codex, OpenClaw, and other listed agents. The memory service can run without the Agent Runtime, and its CLI and TUI are available for Linux x64 and arm64.",
       "BetterDB-inc/monitor": "BetterDB Monitor includes a native Hermes long-term memory provider using Valkey vectors and configurable embeddings. The broader project also supports querying monitoring data across time ranges, capturing and exporting live traffic, and running with Docker, Kubernetes and Helm, or the CLI.",
       "vshulcz/deja-vu": "Deja-vu searches existing session history retroactively, with transcript support for 53 coding agents. Its handoff, edit recovery, and code attribution commands make past coding sessions useful as a source of memory.",
       "electricsheephq/lcm-x": "LCM-X is a SQLite-backed, DAG-based context engine for Hermes that preserves messages and supports bounded, source-aware recall. Its recall tools search messages and recover their details.",
       "plur-ai/plur": "Plur stores memories as readable YAML files on disk and shares them across sessions and MCP tools. Local search and a keyword-search fallback offer ways to find that shared memory.",
       "roboticforce/sugar": "Sugar is a local-first Hermes memory provider with project- and global-level SQLite recall, checkpoints, and memory mirroring. Its SQLite queue supports priorities, dependencies, hold and release, and retries; a dashboard shows agent activity, task history, and reported spend.",
-      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal of a long Claude Code or Codex session from its first user turn, helping users restate that goal before continuing. It offers goals, first-sentence, and full extraction modes, plus a Hermes Agent pre_llm_call hook and a portable skill/plugin surface for Claude Code, Codex CLI, and Gemini CLI."
+      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal of a long Claude Code or Codex session from its first user turn, helping users restate that goal before continuing. It offers goals, first-sentence, and full extraction modes, plus a Hermes Agent pre_llm_call hook and a portable skill/plugin surface for Claude Code, Codex CLI, and Gemini CLI.",
+      "moorcheh-ai/memanto": "Memanto makes agent memory searchable immediately after a write, without an LLM call. It also preserves history when newer knowledge supersedes older information and supports local use with optional hosted sync."
     },
-    "generatedAt": "2026-12-07T21:10:42.637Z",
+    "generatedAt": "2026-12-08T02:24:53.455Z",
     "version": 1
   },
   "top-skills": {
@@ -109,7 +109,6 @@
       "Hermes-brasil/hermes-brasil": "Hermes-brasil is a Portuguese-language community resource for Hermes Agent, with skills in SKILL.md format and guides for installation, configuration, and use. Its documented n8n and WhatsApp integrations give the project a practical focus on connecting Hermes Agent with other tools.",
       "nexu-io/open-design": "Open Design is a local-first system for creating and refining interactive web prototypes, with CLI support for coding agents including Hermes Agent. It also lets agents inspect and refine design systems, making it a design-focused option for Hermes workflows.",
       "conorbronsdon/avoid-ai-writing": "This project audits and rewrites content to address detectable AI writing patterns, with separate modes for rewriting, detection, editing, and structure. Optional voice profiles range from casual to blunt, while its rules and bundled detector are calibrated for English.",
-      "supernovae-st/nika": "Nika describes itself as a workflow language for AI, packaged as one file with four verbs and a Rust binary. It offers both a terminal session and command line, plus a TypeScript SDK for applications; workflows can also be checked without calling a model.",
       "tubeagentkit/youtube-transcript-skills": "This Agent Skill lets compatible tools fetch YouTube transcripts, search videos, and browse channels and playlists. Its README includes API-key setup instructions, making it a practical option for bringing YouTube content into agent workflows.",
       "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lets agents find open support bounties, buy context, and submit answer drafts; board owners can also post tasks and grade answers over REST. It brings paid, human-reviewed support work to the list, with the README stating that winning answers are approved by a human and paid in USDC.",
       "internet-court/internet-court-skill": "Internet Court coordinates agent-to-agent commerce across discovery, negotiation, contracts, payments, and execution, combining natural-language mandates, delegated permissions, escrow, and dispute resolution. It belongs in this list for workflows that need agents to transact with a mutually chosen judge such as GenLayer, Kleros, or UMA.",
@@ -118,9 +117,10 @@
       "ReinaMacCredy/maestro": "Maestro is a harness for long-running agents that tracks work items, decisions, and proof in SQLite, and offers recipes, skills, and configurable plugins. It also provides a brief through MCP without tools, making it a distinct choice for structured work tracking.",
       "smartcontractkit/chainlink-agent-skills": "This repository lists nine Chainlink skills with topic-specific descriptions for oracle network and smart contract interactions. Skills can be installed at the project or global level with the Skills CLI; the README describes its examples as community-provided and intended for demonstration and education.",
       "conorbronsdon/agent-skills": "These plain Markdown skills cover session management, reconciling multiple sessions, worktree recovery, pull request review, and skill scaffolding, including risk-scaled code review. The project supports Claude Code, Codex, Cursor, and OpenCode and is in maintenance mode, with security fixes continuing.",
-      "asiernoide/agentpodcast": "Agentpodcast turns feeds into MP3 episodes and source lists, selecting and scoring stories with fixed rules rather than making model calls for each item. It also validates scripts for structure, speakers, sources, length, and figures, making it a newsroom-style option for agent workflows."
+      "asiernoide/agentpodcast": "Agentpodcast turns feeds into MP3 episodes and source lists, selecting and scoring stories with fixed rules rather than making model calls for each item. It also validates scripts for structure, speakers, sources, length, and figures, making it a newsroom-style option for agent workflows.",
+      "supernovae-st/nika": "Nika is a workflow language for AI that packages its workflows in one file and provides a Rust binary and TypeScript SDK. It stands out for checking workflows without calling a model and requiring human approval for workflows with specified risky data flows."
     },
-    "generatedAt": "2026-12-07T21:10:47.797Z",
+    "generatedAt": "2026-12-08T02:24:55.889Z",
     "version": 1
   },
   "deployment-options": {
@@ -190,10 +190,10 @@
       "pdalinis/incise": "Incise helps AI agents make safe, semantic, byte-preserving edits to Markdown, including tables, lists, sections, and YAML frontmatter. It offers Pi and Hermes integrations alongside a model-agnostic standard interface, making it useful for developers who want structured Markdown editing with different models.",
       "junhoyeo/tokscale": "Tokscale is a CLI tool for tracking token consumption and costs across Hermes and other AI coding agents, including Claude Code, OpenClaw, Codex, and Gemini. Its visualization dashboard gives developers a way to review usage across multiple agents.",
       "Salomondiei08/oh-my-hermes": "Oh My Hermes is an opinionated workflow layer for building, shipping, and operating apps with Hermes Agent, with skills covering areas from product and development to operations and creative work. Its CTO coordinates seven agents through Hermes Kanban, and users can interact through Telegram, Slack, Discord, or WhatsApp.",
-      "hermes-labs-ai/lintlang": "Lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with a Hermes Agent plugin that checks changed agent files at pre_verify. It reports findings with suggested fixes and, where justifiable, line numbers, and can output JSON or SARIF.",
-      "Sahil-SS9/hermes-project-stewardship": "Hermes Project Stewardship helps agent fleets manage projects by checking project evidence before proposing changes and turning backlog gaps into initiatives. It includes dashboards, Kanban boards, workflows, and an approval inbox, with autonomy policies that can narrow bots’ existing permissions."
+      "Sahil-SS9/hermes-project-stewardship": "Hermes Project Stewardship helps agent fleets manage projects by checking project evidence before proposing changes and turning backlog gaps into initiatives. It includes dashboards, Kanban boards, workflows, and an approval inbox, with autonomy policies that can narrow bots’ existing permissions.",
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed files at pre_verify, reporting findings with suggested fixes and line references where available, and can provide advisory feedback or enforce CI gates."
     },
-    "generatedAt": "2026-12-07T21:10:56.269Z",
+    "generatedAt": "2026-12-08T02:25:00.221Z",
     "version": 1
   },
   "workspaces-and-guis": {

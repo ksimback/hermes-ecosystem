@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>moorcheh-ai/memanto — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Memanto is a memory agent that runs alongside other agents, retains what they learn, handles contradictions and stale memories, and briefs agents before they…">
+<meta name="description" content="Memanto is a memory agent that works alongside other agents, saving what they learn and providing relevant memory before they act. It can merge shared…">
 <link rel="canonical" href="https://hermesatlas.com/projects/moorcheh-ai/memanto">
 <meta property="og:title" content="moorcheh-ai/memanto — Hermes Atlas">
-<meta property="og:description" content="Memanto is a memory agent that runs alongside other agents, retains what they learn, handles contradictions and stale memories, and briefs agents before they…">
+<meta property="og:description" content="Memanto is a memory agent that works alongside other agents, saving what they learn and providing relevant memory before they act. It can merge shared…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/moorcheh-ai/memanto">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="moorcheh-ai/memanto — Hermes Atlas">
-<meta name="twitter:description" content="Memanto is a memory agent that runs alongside other agents, retains what they learn, handles contradictions and stale memories, and briefs agents before they…">
+<meta name="twitter:description" content="Memanto is a memory agent that works alongside other agents, saving what they learn and providing relevant memory before they act. It can merge shared…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=memanto&amp;subtitle=Memory+that+AI+Agents+Love%21&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/moorcheh-ai/memanto#software",
   "name": "memanto",
-  "description": "Memanto is a memory agent that runs alongside other agents, retains what they learn, handles contradictions and stale memories, and briefs agents before they act. The README describes local and cloud setup options and says agents can share memory across sessions.",
+  "description": "Memanto is a memory agent that works alongside other agents, saving what they learn and providing relevant memory before they act. It can merge shared knowledge, supersede outdated or contradictory information while retaining history, and apply policies to expire memories. The README says it can run locally or use Memanto Cloud for hosted sync and team sharing.",
   "url": "https://hermesatlas.com/projects/moorcheh-ai/memanto",
   "codeRepository": "https://github.com/moorcheh-ai/memanto",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "moorcheh-ai",
     "url": "https://github.com/moorcheh-ai"
   },
-  "dateModified": "2026-12-07T19:47:45.000Z",
+  "dateModified": "2026-12-07T21:24:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Memanto is a memory agent that runs alongside other agents, retains what they learn, handles contradictions and stale memories, and briefs agents before they act. The README describes local and cloud setup options and says agents can share memory across sessions.</p>
+    <p class="summary-text">Memanto is a memory agent that works alongside other agents, saving what they learn and providing relevant memory before they act. It can merge shared knowledge, supersede outdated or contradictory information while retaining history, and apply policies to expire memories. The README says it can run locally or use Memanto Cloud for hosted sync and team sharing.</p>
     <ul class="summary-highlights">
-      <li>Calls no LLM on writes, according to the README.</li>
-      <li>Keeps superseded beliefs with dates and surfaces conflicts for review.</li>
-      <li>Offers local setup and Memanto Cloud.</li>
+      <li>Writes are searchable immediately without an LLM call.</li>
+      <li>Keeps history when newer knowledge supersedes older information.</li>
+      <li>Supports local use and optional hosted sync.</li>
     </ul>
   </div>
 </section>
@@ -199,7 +199,7 @@
 
 <p align="center">
   <img alt="Accuracy vs. cost: Memanto at 83.8% for $10.86, compared with Mem0, Hindsight, Honcho, Supermemory and built-in memory" src="https://github.com/moorcheh-ai/memanto/raw/main/assets/accuracy-vs-cost.png" width="900"><br>
-  <sub>DolphinBench results. Read the <a href="https://arxiv.org/abs/2611.28231">paper</a>.</sub>
+  <sub>DolphinBench (600 tasks; complete-system comparison across different agent models — Memanto on Hermes / GPT-6-Luna, ≤6 iterations: 83.8% for $10.86). Read the <a href="https://arxiv.org/abs/2611.28231">paper</a>.</sub>
 </p>
 
 <p align="center">
@@ -408,11 +408,10 @@ memanto.answer("Does Alex drink dairy?")
 <td><a href="examples/benchmarks/adversarial-memory-resilience">Adversarial resilience</a></td>
 <td>Stale, poisoned and cross-tenant leakage</td>
 <td><strong>94.4%</strong> accuracy</td>
-<td>Mem0: 72.9% accuracy, but <em>lower</em> stale and poison exposure than Memanto</td>
+<td>Mem0: 72.9% accuracy</td>
 </tr>
 </tbody></table>
-<p><strong>We publish the suites we lose on, too.</strong> Memanto currently lets more stale and injected records into the top results than Mem0 on the adversarial suite, and we're working on it in the open. In the temporal suite, Mem0 with extraction switched off reaches 98.6%. That tells you its LLM extraction pipeline is what costs it accuracy, which is exactly the step Memanto doesn't have.</p>
-<p>One caveat we'd rather state plainly: scores from different projects on these benchmarks aren't comparable. Reader model, judge model, judge prompt and retrieval budget each move results by several points, and no two published runs share a configuration. Treat every number in this category as directional, ours included. In the long run a memory agent should be measured on memory quality over time: contradiction rate, staleness, and precision at month six.</p>
+<p>Skipping LLM extraction on write avoids the token and latency overhead without sacrificing recall as facts change. Benchmark scores across projects aren't directly comparable since reader models, judges, prompts, and retrieval budgets differ, so treat published numbers as directional and run the suites above on your own setup.</p>
 <hr>
 <h3>Memory that expires on your terms</h3>
 <p>Every memory stays <strong>active</strong> until a policy you wrote retires it. Expiry is stamped with the rule and the date, it's auditable, and it can be reversed. Expired memories still show up in recall, marked <code>[EXPIRED]</code>, until you choose to purge them. An agent with no policy never expires anything.</p>
@@ -450,6 +449,7 @@ purge_expired_after: never   # optional hard delete, off by default
 <li><strong>Forgetting is a decision, not a side effect.</strong> Expiry is policy-driven and reversible. Deletion is a separate, explicit act.</li>
 <li><strong>Deploy it your way.</strong> pip, Docker, Compose, systemd or Kubernetes, against cloud or on-prem. <code>memanto use</code> switches between them, and <code>memanto migrate to-cloud</code> moves your memories up to Memanto Cloud.</li>
 </ul>
+<p>See <a href="https://docs.memanto.ai/cloud/security">Security &amp; Data Flow</a> for hosting region, encryption, deletion semantics, and where data goes in each mode.</p>
 <p><strong>No lock-in, because there's nothing to lock.</strong> <code>memanto memory export --okf</code> writes the <a href="https://docs.memanto.ai/integrations/okf">Open Knowledge Format</a>: plain Markdown you can read, diff, grep and commit. OKF is an open format that any framework or vendor can implement, our competitors included, on purpose. <code>memanto migrate</code> imports from Mem0, Letta, Supermemory, Zep, Hindsight, Langfuse or any OKF bundle.</p>
 <hr>
 <h3>The dashboard</h3>
