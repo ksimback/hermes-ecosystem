@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, missing…">
+<meta name="description" content="LintLang is a local, deterministic static linter for agent instructions and tool interfaces. It detects issues such as ambiguous tools, missing bounds, schema…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, missing…">
+<meta property="og:description" content="LintLang is a local, deterministic static linter for agent instructions and tool interfaces. It detects issues such as ambiguous tools, missing bounds, schema…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, missing…">
+<meta name="twitter:description" content="LintLang is a local, deterministic static linter for agent instructions and tool interfaces. It detects issues such as ambiguous tools, missing bounds, schema…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Static+analysis+for+AI+agent+configs%2C+tool+descriptions%2C+and+system+prompts+%E2%80%94+catches+vague+tool+descriptions%2C+missing+stop+conditions%2C+and+schema+gaps+before+they+reach+runtime.+Z&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
+  "description": "LintLang is a local, deterministic static linter for agent instructions and tool interfaces. It detects issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-08T01:52:22.000Z",
+  "dateModified": "2026-12-08T18:41:04.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 151
+    "userInteractionCount": 153
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Static analysis for AI agent configs, tool descriptions, and system prompts — catches vague tool descriptions, missing stop conditions, and schema gaps before they reach runtime. Zero-LLM, deterministic checks, built for CI.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 151</span>
+    <span class="stars">★ 153</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
+    <p class="summary-text">LintLang is a local, deterministic static linter for agent instructions and tool interfaces. It detects issues such as ambiguous tools, missing bounds, schema gaps, and mixed output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
     <ul class="summary-highlights">
-      <li>Scans supported instruction files and tool definitions.</li>
-      <li>Findings include specific fixes and line references where available.</li>
-      <li>Supports advisory findings or CI gates.</li>
+      <li>Scans supported instruction files, tool definitions, and prompt code.</li>
+      <li>Findings include specific fixes and parser-supported line references.</li>
+      <li>Advisory by default, with configurable CI failure thresholds.</li>
     </ul>
   </div>
 </section>
@@ -173,6 +173,10 @@
 <p>LintLang is a local, deterministic static linter for the instructions and tool interfaces an AI agent is given. It flags ambiguous tool choices, mixed output formats, schema gaps, missing bounds, and other setup defects before the agent runs. Content patterns (missing bounds, conflicting requirements) run on prompts and instruction files, and over tool, parameter, and skill descriptions, each screened as its own segment; tool definitions are also checked structurally.</p>
 <p><strong>Start with the files your agent reads.</strong> Discovery selects supported instruction files such as <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code>, and common MCP configs. Name a file directly to check other supported inputs, including tool definitions in JSON or YAML and prompt code in Python.</p>
 <pre><code class="language-bash">uvx lintlang scan --discover .
+</code></pre>
+<p>For an opt-in cross-file check of direct, opposite requirements with identical
+actions, add <code>--orchestration</code>:</p>
+<pre><code class="language-bash">uvx lintlang scan --discover . --orchestration
 </code></pre>
 <div align="center">
 
@@ -211,7 +215,7 @@
 <li><strong>Ambiguous tools</strong> — sibling tools that overlap without a clear reason for the model to choose one over another.</li>
 <li><strong>Missing bounds</strong> — retries, loops, or tool use without explicit stopping or progress conditions.</li>
 <li><strong>Schema mismatches</strong> — missing required fields, unclear parameters, and schemas that do not communicate enough intent.</li>
-<li><strong>Mixed output formats and missing priorities</strong> — a prompt that names more than one output format (H6 flags any two recognized formats, even when each is scoped to a case), and long instruction lists with no stated priority order (H5). LintLang does not detect semantic contradictions between two instructions, for example "always do X" next to "never do X".</li>
+<li><strong>Mixed output formats and missing priorities</strong> — a prompt that names more than one output format (H6 flags any two recognized formats, even when each is scoped to a case), and long instruction lists with no stated priority order (H5). Cross-file semantic analysis is not enabled by default; opt-in <code>--orchestration</code> reports only exact opposite directives for the same action, and does not infer semantic equivalence.</li>
 <li><strong>SKILL.md defects</strong> — missing or invalid metadata, unclear usage criteria, and skill names that do not match their directory.</li>
 <li><strong>Context and message errors</strong> — stale project references, unbounded persistence, malformed roles, and broken tool-message sequences.</li>
 <li><strong>Embedded agent logic</strong> — supported Python prompts, literal tool definitions, and selected pipeline thresholds.</li>
@@ -318,7 +322,7 @@ before committing it.</p>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 906</div>
+        <div class="stars">★ 910</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
@@ -334,7 +338,7 @@ before committing it.</p>
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 644</div>
+        <div class="stars">★ 645</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">

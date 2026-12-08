@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://`…">
+<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=OpenViking&amp;subtitle=Self-evolving+Context+Database+for+AI+Agents.+Unify+Agent+Memory%2C+Knowledge+RAG+and+Skills.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://` URIs. It provides directory summaries and three loading tiers so agents can check abstracts and overviews before reading full content, and supports searching within directories and archiving sessions into inspectable Markdown.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to assess relevance before loading full content.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-08T02:11:07.000Z",
+  "dateModified": "2026-12-08T18:37:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43332
+    "userInteractionCount": 43384
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 43.3K</span>
+    <span class="stars">★ 43.4K</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills as a browsable virtual filesystem using `viking://` URIs. It provides directory summaries and three loading tiers so agents can check abstracts and overviews before reading full content, and supports searching within directories and archiving sessions into inspectable Markdown.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to assess relevance before loading full content.</p>
     <ul class="summary-highlights">
-      <li>Organizes knowledge, memories, and skills in one virtual filesystem.</li>
-      <li>Uses L0 abstracts, L1 overviews, and L2 full content.</li>
-      <li>Sessions can be archived with extracted memories in Markdown.</li>
+      <li>Organizes context into resources, memories, and skills.</li>
+      <li>Provides L0 summaries, L1 overviews, and L2 details.</li>
+      <li>Supports directory-scoped search and file-like browsing.</li>
     </ul>
   </div>
 </section>
@@ -249,18 +249,19 @@
         └── endpoints.md
 </code></pre>
 <h3>Proof it works</h3>
-<p>OpenViking 0.3.22 has been evaluated on long-conversation user memory (LoCoMo) and multi-turn agent tasks (tau2-bench). Full results and setup details, including knowledge-base QA, are in the <a href="https://blog.openviking.ai/post/openviking-benchmark-results/">benchmark report</a>; reproduction scripts live in <a href="./benchmark">./benchmark</a>.</p>
-<p>To run your own experiments, follow the <a href="https://github.com/volcengine/OpenViking/blob/main/benchmark/README.md">RAG and Memory evaluation guide</a> for routine VikingBot memory evaluation, published LoCoMo reproduction, separate mem0 prompt comparisons, and RAG evaluation.</p>
-<p>The memory evaluation used <a href="https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-seed-2-0-pro">Doubao 2.0 Pro</a> as the VLM and <a href="https://console.volcengine.com/ark/region:cn-beijing/model/detail?Id=doubao-embedding-vision">Doubao-embedding-vision-251215</a> as the embedding model.</p>
+<p><a href="https://dolphinbench.ai/leaderboard/">DolphinBench</a> tests agent memory on office work. Three simulated users each have about 500K tokens of dated chat, email and document history, and each of the 600 tasks asks the agent to get something done in simulated apps (email, calendar, docs, chat) using what it remembers: who to send it to, which day to book, what to write. Grading looks only at the app actions the agent actually takes, and every task is certified to pass with the relevant history and fail without it.</p>
+<p>Every run below uses the same agent (Hermes Agent 0.21.0), the same model (GPT 5.6 Luna) and the official grader; only the memory layer changes.</p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/benchmark-dark.svg">
-  <img alt="Benchmark results. LoCoMo accuracy: OpenClaw 24.20% native vs 82.08% with OpenViking; Hermes 33.38% vs 82.86%; Claude Code 57.21% vs 80.32%. tau2-bench task success: Retail 70.94% vs 77.81%; Airline 54.38% vs 66.25%." src="https://raw.githubusercontent.com/volcengine/OpenViking/main/docs/images/benchmark-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dolphinbench-dark.svg">
+  <img alt="DolphinBench, Hermes Agent 0.21.0 + GPT 5.6 Luna, tasks passed out of 600: OpenViking 475 (79.2%, median 33.6 s); Mem0 (open source) 424 (37.7 s); Hindsight 417 (55.3 s); Honcho 411 (44.7 s); Hermes built-in memory 394 (44.4 s); Supermemory 355 (52.7 s)." src="https://raw.githubusercontent.com/volcengine/OpenViking/main/docs/images/dolphinbench-light.svg">
 </picture>
 
 <ul>
-<li><strong>User memory (LoCoMo)</strong>: with OpenViking, all three agent integrations land at 80–83% accuracy — up from 24–57% on their native memory — while input tokens drop by 34.3–91.0% and query latency by 58.45–66.10%.</li>
-<li><strong>Agent experience (tau2-bench)</strong>: experience memory lifts task success by +6.87pp (retail) and +11.87pp (airline) over the same LLM without memory.</li>
+<li>OpenViking passes <strong>475 of 600 tasks (79.2%)</strong>, 81 more than Hermes' built-in memory (394, 65.7%).</li>
+<li>It also has the shortest median time per task, <strong>33.6 s</strong>.</li>
 </ul>
+<p>The other results come from the <a href="https://github.com/mem0ai/dolphinbench/tree/main/results">official run records</a>. The full OpenViking run (configuration, responses, tool calls and grades) is <a href="https://github.com/mem0ai/dolphinbench/pull/15">submitted to DolphinBench</a> and pending merge into the official leaderboard.</p>
+<p>Earlier results on LoCoMo and tau2-bench are in the <a href="https://blog.openviking.ai/post/openviking-benchmark-results/">benchmark report</a>. To run your own experiments, follow the <a href="https://github.com/volcengine/OpenViking/blob/main/benchmark/README.md">RAG and Memory evaluation guide</a>.</p>
 <h3>Quick start</h3>
 <p>Set up an OpenViking server first; if you already have one, skip to <a href="#use-it-with-your-agent">Use it with your agent</a>. Deploying your own needs uv, Python 3.10+ and a model provider with an embedding model and a VLM.</p>
 <details open="">
@@ -515,7 +516,8 @@ arXiv:2609.11390, 2026. Submitted.<br>
 <ul>
 <li><strong>Main Project (Server, Frontend, VikingBot)</strong>: AGPLv3 - see <a href="./LICENSE">LICENSE</a> for details</li>
 <li><strong>SDKs (<code>sdk/python</code>, <code>sdk/typescript</code>, <code>sdk/go</code>)</strong>: Apache 2.0 - see <a href="./sdk/python/LICENSE">sdk/python/LICENSE</a>, <a href="./sdk/typescript/LICENSE">sdk/typescript/LICENSE</a>, and <a href="./sdk/go/LICENSE">sdk/go/LICENSE</a></li>
-<li><strong>CLI (<code>crates/ov\_cli</code>, <code>npm/cli</code>)</strong>: Apache 2.0 - see <a href="./crates/LICENSE">crates/LICENSE</a> and <a href="./npm/cli/LICENSE">npm/cli/LICENSE</a></li>
+<li><strong>CLI (<code>crates/ov\_cli</code>, <code>npm/cli</code>)</strong>: Apache 2.0 - see <a href="./crates/ov_cli/LICENSE">crates/ov_cli/LICENSE</a> and <a href="./npm/cli/LICENSE">npm/cli/LICENSE</a></li>
+<li><strong>RAGFS (<code>crates/ragfs</code>, <code>crates/ragfs-python</code>)</strong>: Apache 2.0 - see <a href="./crates/ragfs/LICENSE">crates/ragfs/LICENSE</a> and <a href="./crates/ragfs-python/LICENSE">crates/ragfs-python/LICENSE</a></li>
 <li><strong>Plugins &amp; Examples (<code>agent-plugins</code>, <code>examples</code>)</strong>: Apache 2.0 - see <a href="./agent-plugins/LICENSE">agent-plugins/LICENSE</a> and <a href="./examples/LICENSE">examples/LICENSE</a>. The Hermes plugin in <code>examples/hermes-plugin</code> retains its <a href="./examples/hermes-plugin/LICENSE">MIT license</a>.</li>
 <li><strong>Framework Integrations (<code>integrations/frameworks</code>)</strong>: the LangChain/LangGraph adapter uses Apache 2.0 and the Microsoft Agent Framework adapter uses MIT; see each package's <code>LICENSE</code>. Their runnable examples use Apache 2.0.</li>
 <li><strong>third_party</strong>: Respective original licenses of third-party projects</li>
@@ -537,7 +539,7 @@ arXiv:2609.11390, 2026. Submitted.<br>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 65.4K</div>
+        <div class="stars">★ 66.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -557,7 +559,7 @@ arXiv:2609.11390, 2026. Submitted.<br>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 326</div>
+        <div class="stars">★ 327</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

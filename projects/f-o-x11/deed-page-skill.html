@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>f-o-x11/deed-page-skill — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="This repository documents the hosted deed.page MCP server and provides an agent skill that publishes files or folders to a permanent deed.page URL. The skill…">
+<meta name="description" content="This repository contains an agent skill for publishing files or folders to a permanent deed.page URL with one curl request, plus documentation and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/f-o-x11/deed-page-skill">
 <meta property="og:title" content="f-o-x11/deed-page-skill — Hermes Atlas">
-<meta property="og:description" content="This repository documents the hosted deed.page MCP server and provides an agent skill that publishes files or folders to a permanent deed.page URL. The skill…">
+<meta property="og:description" content="This repository contains an agent skill for publishing files or folders to a permanent deed.page URL with one curl request, plus documentation and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/f-o-x11/deed-page-skill">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="f-o-x11/deed-page-skill — Hermes Atlas">
-<meta name="twitter:description" content="This repository documents the hosted deed.page MCP server and provides an agent skill that publishes files or folders to a permanent deed.page URL. The skill…">
+<meta name="twitter:description" content="This repository contains an agent skill for publishing files or folders to a permanent deed.page URL with one curl request, plus documentation and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deed-page-skill&amp;subtitle=Agent+skill%3A+publish+files+to+a+permanent+deed.page+URL+with+one+curl+request.+No+account.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/f-o-x11/deed-page-skill#software",
   "name": "deed-page-skill",
-  "description": "This repository documents the hosted deed.page MCP server and provides an agent skill that publishes files or folders to a permanent deed.page URL. The skill can be installed for supported agents, and the README also describes optional scripts for publishing files or clean output folders.",
+  "description": "This repository contains an agent skill for publishing files or folders to a permanent deed.page URL with one curl request, plus documentation and configuration for deed.page’s hosted remote MCP server. It includes optional publishing scripts and plugin manifests for several agent environments.",
   "url": "https://hermesatlas.com/projects/f-o-x11/deed-page-skill",
   "codeRepository": "https://github.com/f-o-x11/deed-page-skill",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "f-o-x11",
     "url": "https://github.com/f-o-x11"
   },
-  "dateModified": "2026-12-08T02:19:21.000Z",
+  "dateModified": "2026-12-08T02:56:39.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">This repository documents the hosted deed.page MCP server and provides an agent skill that publishes files or folders to a permanent deed.page URL. The skill can be installed for supported agents, and the README also describes optional scripts for publishing files or clean output folders.</p>
+    <p class="summary-text">This repository contains an agent skill for publishing files or folders to a permanent deed.page URL with one curl request, plus documentation and configuration for deed.page’s hosted remote MCP server. It includes optional publishing scripts and plugin manifests for several agent environments.</p>
     <ul class="summary-highlights">
-      <li>Publishes files or folders to a permanent deed.page URL.</li>
-      <li>Documents a hosted remote MCP server.</li>
-      <li>Includes optional publishing scripts.</li>
+      <li>The skill can be installed with `npx skills add f-o-x11/deed-page-skill`.</li>
+      <li>The hosted MCP server supports publishing, updating, and deleting sites.</li>
+      <li>Optional scripts support uploads larger than 4 MB.</li>
     </ul>
   </div>
 </section>
@@ -281,8 +281,20 @@
 <td>Owner-only human page views and daily unique visitors for a slug. 7 days on Free, 30 on Hobby, 90 on Pro.</td>
 </tr>
 <tr>
+<td><code>check_domain</code></td>
+<td>Check if a domain is available, with the first-year price, the yearly renewal price, and alternatives.</td>
+</tr>
+<tr>
+<td><code>buy_domain</code></td>
+<td>After the user confirms the exact domain and prices, start a secure checkout. deed.page registers the domain, sets DNS and HTTPS, and connects it to the site; failures are refunded.</td>
+</tr>
+<tr>
+<td><code>domain_order</code></td>
+<td>Track a domain purchase until the domain serves the site.</td>
+</tr>
+<tr>
 <td><code>add_domain</code></td>
-<td>Attach a custom domain and get the DNS records to create.</td>
+<td>Attach a domain you already own and get the DNS records to create.</td>
 </tr>
 <tr>
 <td><code>list_domains</code></td>
@@ -306,7 +318,7 @@
 </tr>
 <tr>
 <td><code>set_badge</code></td>
-<td>Set the "Published with deed.page" badge. Only a paid plan (Hobby $3/mo or Pro) removes it.</td>
+<td>Set the "Published with deed.page" badge. Only a paid plan (Hobby $2.99/mo or Pro) removes it.</td>
 </tr>
 <tr>
 <td><code>claim_share_credit</code></td>
@@ -339,7 +351,7 @@
 </tbody></table>
 <h4>Use</h4>
 <p>Ask your agent to "publish this folder to deed.page" or "host this report and give me a link". The agent calls <code>publish_site</code> with the files and answers with the live URL. A request that only says "make a website" or "build a page" stays a local draft until you ask to publish or confirm the public URL and the exact file list. An unattended run publishes only when its instructions explicitly say to. To change the site later, it calls <code>update_site</code> with the same slug and token.</p>
-<p>Free plan: 25 sites, 25 MB per site, 60 publishes per hour. Free sites are public, so do not publish secrets. Static files only. Free sites show a small "Published with deed.page" badge; Hobby ($3/mo) and Pro never do.</p>
+<p>Free plan: 25 sites, 25 MB per site, 60 publishes per hour. Free sites are public, so do not publish secrets. Static files only. Free sites show a small "Published with deed.page" badge; Hobby ($2.99/mo) and Pro never do.</p>
 <h3>Skill and plugins</h3>
 <p>The skill is <a href="https://github.com/f-o-x11/deed-page-skill/blob/main/skills/deed-page/SKILL.md"><code>skills/deed-page/SKILL.md</code></a>. Since 1.7.0 it also ships two optional scripts in <a href="skills/deed-page/scripts/"><code>skills/deed-page/scripts/</code></a>: <code>publish.sh</code> publishes a file or a clean output folder and, above 4 MB, hands off to <code>publish-large.mjs</code> (Node 18+), which uploads through the manifest flow (<code>/v1/uploads</code>). Both skip sensitive and repo-metadata paths and refuse a project root that has no <code>dist</code>, <code>build</code>, <code>out</code>, <code>public</code>, or <code>_site</code> directory unless <code>--allow-root</code> is set. The same scripts are also published at <a href="https://deed.page/cli/">https://deed.page/cli/</a>. This plugin always runs the bundled copies in <a href="skills/deed-page/scripts/"><code>skills/deed-page/scripts/</code></a>. The repo is also a plugin that bundles the skill with the hosted deed.page MCP server, with manifests for each agent:</p>
 <table>
@@ -490,7 +502,7 @@ copilot plugin install deed-page@deed-page
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 3.1K</div>
+        <div class="stars">★ 3.2K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
       <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">

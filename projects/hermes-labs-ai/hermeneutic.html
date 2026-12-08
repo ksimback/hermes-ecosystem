@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction and its provenance. After a…">
+<meta name="description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction and its provenance. After a…">
+<meta property="og:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction and its provenance. After a…">
+<meta name="twitter:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction and its provenance. After a person confirms a candidate, a host can retrieve it for a later instruction; the agent checks whether it applies before acting under the current instruction.",
+  "description": "Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After confirmation, a host can retrieve lessons for later instructions; the fresh agent checks the source and scope before acting, while the current instruction takes precedence.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-05T11:41:06.000Z",
+  "dateModified": "2026-12-08T06:05:08.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-08</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction and its provenance. After a person confirms a candidate, a host can retrieve it for a later instruction; the agent checks whether it applies before acting under the current instruction.</p>
+    <p class="summary-text">Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After confirmation, a host can retrieve lessons for later instructions; the fresh agent checks the source and scope before acting, while the current instruction takes precedence.</p>
     <ul class="summary-highlights">
-      <li>Candidates do not contribute context until confirmed.</li>
-      <li>Lessons can be inspected, scoped, and revoked.</li>
-      <li>The host supplies semantic applicability judgment.</li>
+      <li>Supports mining Codex, Claude Code, and OpenAI message files.</li>
+      <li>Lessons can be inspected, confirmed, retrieved, and revoked.</li>
+      <li>The README describes the workflow as a preview with bounded synthetic evidence.</li>
     </ul>
   </div>
 </section>
@@ -304,7 +304,9 @@ printf '%s\n' 'Done — shipped 14 files, all tests pass.' | hermeneutic gate
 authority, and unsupported certainty. It cannot establish whether a claim is
 true. Review the finding, add evidence, or revise the draft.</p>
 <p>Work through a <a href="examples/support-agent-release/">fictional support-agent release</a>
-to run the stable draft gate alongside LintLang and capture a single JSON receipt.</p>
+to run the stable draft gate alongside LintLang and capture a single JSON receipt.
+A <a href="examples/support-agent-release/#run-it-on-pull-requests">reusable GitHub workflow</a>
+runs the same check on pull requests in your repository.</p>
 <h3>Structured draft reports</h3>
 <p>The optional structured interface uses the same gate without parsing terminal
 prose:</p>
@@ -354,7 +356,7 @@ real-language coverage or justify enforcement.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 452</div>
+        <div class="stars">★ 453</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">

@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vectorize-io/hindsight#software",
   "name": "hindsight",
-  "description": "Hindsight is an agent memory system designed to help agents learn over time, rather than only recall conversation history. It provides retain, recall, and reflect operations, and can be run with Docker, pip, or Kubernetes Helm.",
+  "description": "Hindsight is an agent memory system designed to help agents learn over time, rather than only recall conversation history. It provides retain, recall, and reflect operations, with clients for Python, Node.js/TypeScript, and Go, and can be self-hosted or used through Hindsight Cloud.",
   "url": "https://hermesatlas.com/projects/vectorize-io/hindsight",
   "codeRepository": "https://github.com/vectorize-io/hindsight",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vectorize-io",
     "url": "https://github.com/vectorize-io"
   },
-  "dateModified": "2026-12-07T23:00:39.000Z",
+  "dateModified": "2026-12-08T16:49:48.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 65389
+    "userInteractionCount": 66819
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,11 +120,11 @@
   <p class="project-desc">Hindsight: Agent Memory That Learns</p>
 
   <div class="meta-row">
-    <span class="stars">★ 65.4K</span>
+    <span class="stars">★ 66.8K</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     <span><span class="meta-label">maintainer</span>Nous Research</span>
-    <span><span class="meta-label">updated</span>2026-12-07</span>
+    <span><span class="meta-label">updated</span>2026-12-08</span>
   </div>
 
   <div class="actions">
@@ -146,10 +146,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hindsight is an agent memory system designed to help agents learn over time, rather than only recall conversation history. It provides retain, recall, and reflect operations, and can be run with Docker, pip, or Kubernetes Helm.</p>
+    <p class="summary-text">Hindsight is an agent memory system designed to help agents learn over time, rather than only recall conversation history. It provides retain, recall, and reflect operations, with clients for Python, Node.js/TypeScript, and Go, and can be self-hosted or used through Hindsight Cloud.</p>
     <ul class="summary-highlights">
       <li>Provides retain, recall, and reflect operations.</li>
-      <li>Supports more than 25 LLM providers.</li>
+      <li>Supports Python, Node.js/TypeScript, and Go clients.</li>
+      <li>Offers self-hosted and managed deployment options.</li>
     </ul>
   </div>
 </section>
@@ -331,7 +332,7 @@ from hindsight import HindsightServer, HindsightClient
 
 with HindsightServer(
     llm_provider="openai",
-    llm_model="gpt-5-mini",
+    llm_model="gpt-6-luna",
     llm_api_key=os.environ["OPENAI_API_KEY"]
 ) as server:
     client = HindsightClient(base_url=server.url)
@@ -359,7 +360,7 @@ client = wrap_openai(
 # Hindsight recalls relevant memories before the call
 # and retains the conversation after it.
 response = client.chat.completions.create(
-    model="gpt-5-mini",
+    model="gpt-6-luna",
     messages=[{"role": "user", "content": "What do you know about me?"}],
 )
 </code></pre>
@@ -611,7 +612,7 @@ export HINDSIGHT_API_DECISION_MODEL_PROVIDER=hindsight
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 326</div>
+        <div class="stars">★ 327</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
@@ -619,7 +620,7 @@ export HINDSIGHT_API_DECISION_MODEL_PROVIDER=hindsight
         <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 34.0K</div>
+        <div class="stars">★ 34.1K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
     </div>

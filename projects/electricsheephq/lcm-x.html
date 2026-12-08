@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in SQLite, preserves raw messages, and keeps the active prompt bounded. It provides tools for…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in SQLite, preserves raw messages, and keeps the active prompt bounded. It provides tools for…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in SQLite, preserves raw messages, and keeps the active prompt bounded. It provides tools for…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in SQLite, preserves raw messages, and keeps the active prompt bounded. It provides tools for agents to search and recover details from messages after compaction.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-06T05:13:00.000Z",
+  "dateModified": "2026-12-08T18:49:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 880
+    "userInteractionCount": 881
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">328·repos</span>
-    <span id="meta-version">hermes·v0.23.6</span>
+    <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,11 +120,11 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 880</span>
+    <span class="stars">★ 881</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-06</span>
+    <span><span class="meta-label">updated</span>2026-12-08</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in SQLite, preserves raw messages, and keeps the active prompt bounded. It provides tools for agents to search and recover details from messages after compaction.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
     <ul class="summary-highlights">
-      <li>Uses a SQLite-backed, DAG-based context engine.</li>
-      <li>Provides recall tools for message search and detail recovery.</li>
+      <li>Preserves raw messages in a local store.</li>
+      <li>Builds depth-aware summary nodes into a hierarchical DAG.</li>
+      <li>Provides agent tools for searching and recalling compacted material.</li>
     </ul>
   </div>
 </section>
@@ -653,26 +654,31 @@ separate fleet-migration change owned outside this repository.</p>
 <h4>Hermes plugin catalog and install-scanner notes</h4>
 <p>The catalog build follows the plugin-catalog admission rules: no self-updater
 (<code>scripts/update.sh</code> was removed; catalog installs update only through
-<code>hermes plugins update hermes-lcm-x</code>), <code>provides_hooks</code> matches what
-<code>register()</code> registers (<code>pre_llm_call</code>, <code>post_llm_call</code>, <code>subagent_start</code>,
-<code>subagent_stop</code>, all through <code>ctx.register_hook</code>), and <code>hermes plugins validate</code>
-reports the install scanner verdict <code>safe</code>: zero <code>dangerous</code> and zero <code>caution</code>
-(high-severity) findings. Planted-secret fixtures build their PEM markers by
-string concatenation and the bench env captures avoid piping the <code>env</code> listing, so test
-data is not read as a real key or an environment dump.</p>
-<p>The scanner still lists informational (medium/low) findings; none affects the
-verdict:</p>
+<code>hermes plugins update hermes-lcm-x</code>), <code>provides_hooks</code> lists every hook that
+<code>register()</code> can register (<code>pre_llm_call</code>, <code>pre_api_request</code>, <code>post_api_request</code>,
+<code>post_llm_call</code>, <code>subagent_start</code> and <code>subagent_stop</code>, all through
+<code>ctx.register_hook</code>; <code>post_api_request</code> only when the turn-start defer gate is
+set with <code>LCM_TURN_START_DEFER_CEILING</code>). The install scanner's verdict is
+<code>caution</code>, not <code>safe</code>. Its medium-or-higher findings in plugin code are the
+committed baseline in <code>tests/fixtures/catalog-scanner-findings.json</code>:
+<code>proc_access</code> (high) in <code>cpu_capacity.py</code>, the CPU detector's read-only <code>/proc</code>
+discovery, and <code>python_subprocess</code> (medium) in <code>inactive_record.py</code> and
+<code>runtime_identity.py</code>. <code>docs/operations/catalog-payload.md</code> explains them, and
+the real-host cell fails when a medium-or-higher occurrence is added or removed.
+Planted-secret fixtures build their PEM markers by string concatenation, so test
+data is not read as a real key.</p>
+<p>The scanner also lists these lower-severity (medium/low) findings:</p>
 <ul>
 <li><code>embedded_private_key</code>, <code>hardcoded_secret</code>, <code>openai_key_leaked</code> — planted,
 non-functional fixtures in <code>tests/</code> that prove redaction and privacy controls.</li>
-<li><code>python_subprocess</code>, <code>hex_encoded_string</code>, <code>uv_run</code>, <code>path_traversal</code> —
-benchmark and release-gauntlet harnesses under <code>bench/</code> and <code>benchmarks/</code>
+<li><code>python_subprocess</code> (beyond the two baseline files), <code>hex_encoded_string</code>,
+<code>uv_run</code>, <code>path_traversal</code> — benchmark and release-gauntlet harnesses under <code>bench/</code> and <code>benchmarks/</code>
 that drive local Hermes runs; not loaded by the plugin.</li>
 <li><code>git_clone</code>, <code>unpinned_pip_install</code>, <code>dump_all_env</code> — install/contributor
 docs and CI (<code>pip install pytest numpy</code>), plus one doc describing an env
 dump; documentation only.</li>
-<li><code>eval_string</code>, <code>proc_access</code>, <code>system_passwd_access</code> — test assertions that
-such strings are rejected or handled.</li>
+<li><code>eval_string</code>, <code>system_passwd_access</code> — test assertions that such strings are
+rejected or handled.</li>
 <li><code>oversized_file</code>, <code>oversized_bundle</code>, <code>too_many_files</code> — the repository
 ships docs images, large test modules, and benchmark tooling with the plugin.</li>
 <li><code>agent_config_ref</code>, <code>hermes_config_ref</code>, <code>hardcoded_ip_port</code> (low) —
@@ -957,6 +963,11 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td>The window of that guard, in seconds</td>
 </tr>
 <tr>
+<td><code>LCM_BACKGROUND_MERGE_PREP_ENABLED</code></td>
+<td><code>false</code></td>
+<td>With leaf preparation enabled, prepare merges after the leaf step on turn ends that already enqueue a job, even when the leaf level rule prepares no leaves. Merges use at most half the shared call window, a merge call needs more than half of the limit left and at least two calls, so a limit of 1 allows none. A last-resort merge result is retried only after the sources or summary route change. Compaction can publish matching merges from memory without a model call</td>
+</tr>
+<tr>
 <td><code>LCM_FOREGROUND_SOFT_SECONDS</code></td>
 <td><code>60</code></td>
 <td>Sweep soft target, counted from <code>compress()</code> entry: after the first stored leaf or condensed node, no summariser call starts unless its recent duration says it ends by then (<code>0</code> = none; at most the hard bound)</td>
@@ -996,24 +1007,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 both the message-count and token bounds. While <code>LCM_FRESH_TAIL_COUNT</code> is nonzero
 the newest message is never dropped (<code>0</code> keeps no fresh tail), and a boundary
 that would begin inside an assistant tool-call/result group is moved back to that
-assistant even when doing so exceeds a configured bound.</p>
-<h4>Filtering and storage settings</h4>
-<p>Recall experiments can opt into a different recency floor or stemmed full-text
-grep through <code>config.yaml</code> (the corresponding environment variables take precedence):</p>
-<pre><code class="language-yaml">lcm:
-  recall_recency_floor: 0.5  # LCM_RECALL_RECENCY_FLOOR; 0..1, 1 disables decay
-  recall_grep_stemmed: false  # LCM_RECALL_GREP_STEMMED; ready Porter index, OR relevance
-</code></pre>
-<p>These values preserve existing recall and grep answers. Invalid recency floors
-warn and use <code>0.5</code>. Enabling stemmed grep also sorts a top-level uppercase <code>OR</code>
-query by relevance when <code>sort</code> is omitted; an explicit sort is preserved.
-The <a href="https://github.com/electricsheephq/lcm-x/blob/main/skills/hermes-lcm/references/configuration.md#recall-ranking">configuration reference</a>
-describes index fallback and timestamp handling.</p>
-<p><strong>What is stored where</strong></p>
-<ul>
-<li>Raw messages and summaries live in the local SQLite store, <code>lcm.db</code>.</li>
-<li>Large tool outputs move to separate plugin-managed JSON</li>
-</ul>
+assistant even when doing so exce</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>
 
@@ -1032,7 +1026,7 @@ describes index fallback and timestamp handling.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 65.4K</div>
+        <div class="stars">★ 66.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -1052,7 +1046,7 @@ describes index fallback and timestamp handling.</p>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 326</div>
+        <div class="stars">★ 327</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
