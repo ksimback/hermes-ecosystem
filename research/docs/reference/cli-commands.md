@@ -226,6 +226,10 @@ Inspect / prune / clear `~/.hermes/checkpoints/` (the shadow store used by `/rol
 
 Restore a Hermes backup from a zip file.
 
+`hermes cloud`
+
+List your Hermes Cloud agents and move this Hermes into one (replace it or create a new one).
+
 `hermes logs`
 
 View, tail, and filter agent/gateway/error log files.
@@ -1956,6 +1960,10 @@ Label for the snapshot (only used with `--quick`).
 
 After a full backup, delete older `hermes-backup-*.zip` files in the output directory beyond the newest N (default 3; `0` keeps everything). Custom-named zips are never touched.
 
+`--routines-paused`
+
+Every scheduled job in the archive is paused the way `hermes cron pause` pauses it (its first resume starts at its next run); this machine's own jobs keep running. Ends with `Routines paused: <count>`. The Hermes Cloud transfer (Desktop and `hermes cloud transfer`) passes it, so a cloud agent never runs a routine this machine also runs, whatever version it is on.
+
 The backup uses SQLite's `backup()` API for safe copying, so it works correctly even when Hermes is running (WAL-mode safe).
 
 **Exit status:** `0` only when every selected file landed in the archive. If some files could not be added (`Backup incomplete: …`), the zip is kept so the rest can still be restored, but the command exits `1` — a cron or systemd timer will not report a partial archive as success, and `--keep` pruning is skipped so older complete archives survive. `2` means another backup was already running.
@@ -2139,6 +2147,57 @@ Importing an older backup over newer work is still allowed, but it is no longer 
 hermes import ~/hermes-backup-20260423.zip           # Prompts before overwriting existing config
 hermes import ~/hermes-backup-20260423.zip --force   # Overwrite without prompting
 hermes import ~/hermes-backup-20260423.zip --keep-host --messaging-off --routines-paused   # Replace a cloud agent, keep its Nous sign-in, bots arrive off, jobs paused
+```
+
+## `hermes cloud`
+
+```
+hermes cloud [list|transfer|undo]
+```
+
+Moves this Hermes into a Hermes Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](/docs/user-guide/backup-and-transfer) does in Desktop. It uses this install's Nous Portal sign-in. That sign-in must carry the Cloud permission: run `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked (a sign-in from before that permission existed needs this once).
+
+Subcommand
+
+What it does
+
+`list` (default)
+
+Your team's Hermes Cloud agents: name, status, id.
+
+`transfer`
+
+Backs up this Hermes, copies it to a cloud agent and restores it there with `hermes import --keep-host --messaging-off --routines-paused`. With no flag it asks which agent to replace, or whether to create a new one.
+
+`undo`
+
+Restores a cloud agent from the undo point a transfer printed.
+
+Option
+
+Description
+
+`transfer --agent <name or id>`
+
+Replace this cloud agent. A stopped or sleeping one is started first.
+
+`transfer --new [name]`
+
+Create a new cloud agent (named after this machine by default) and move into it. Nous Portal checks your team can create one first, and the command waits for it to be running.
+
+`undo --agent <name or id> --archive <path>`
+
+The cloud agent and the undo point to restore it from.
+
+`--yes`, `-y`
+
+Do not ask for confirmation (`transfer`, `undo`). Required when not in a terminal.
+
+The cloud agent backs itself up before it changes anything; the command prints that undo point, and on a restore that fails part-way it prints the `hermes cloud undo` line. The local backup it sends is deleted once copied. Messaging bots arrive switched off and scheduled jobs paused on the cloud agent, as in Desktop.
+
+```
+hermes cloud transfer --new my-agent --yes
+hermes cloud undo --agent my-agent --archive <the undo point the transfer printed>
 ```
 
 ## `hermes logs`

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/google-vertex
 
-Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike the [Google AI Studio provider](/docs/guides/google-gemini) (which uses a static API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account rather than an AI Studio key.
+Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike [Hermes Agent with Gemini](/docs/guides/google-gemini) (which connects via your Google AI Ultra plan or a Gemini API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account.
 
 Vertex authenticates with OAuth2, not an API key
 
@@ -124,17 +124,17 @@ Gemini 3 Flash Preview
 
 `google/gemini-3-flash-preview`
 
+Gemini 3.5 Flash-Lite
+
+`google/gemini-3.5-flash-lite`
+
 Gemini 3.1 Flash Lite Preview
 
 `google/gemini-3.1-flash-lite-preview`
 
-Gemini 2.5 Pro
+Gemini 2.5 Deprecation (December 1)
 
-`google/gemini-2.5-pro`
-
-Gemini 2.5 Flash
-
-`google/gemini-2.5-flash`
+Google is deprecating `gemini-2.5-pro` and `gemini-2.5-flash` on **December 1**. Migrate existing Vertex configs from `google/gemini-2.5-pro` to `google/gemini-3.8-flash` and from `google/gemini-2.5-flash` to `google/gemini-3.5-flash-lite`.
 
 `global` region for Gemini 3.x
 
@@ -181,7 +181,7 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 
 ## Related
 
--   [Google Gemini (AI Studio)](/docs/guides/google-gemini) — static-API-key Gemini without GCP
+-   [Hermes Agent with Gemini](/docs/guides/google-gemini) — Google AI Ultra plan or Gemini API key without GCP
 -   [AWS Bedrock](/docs/guides/aws-bedrock) — another native cloud-provider integration
 -   [AI Providers](/docs/integrations/providers)
 -   [Configuration](/docs/user-guide/configuration)

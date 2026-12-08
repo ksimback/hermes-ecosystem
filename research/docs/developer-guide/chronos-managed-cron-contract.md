@@ -130,6 +130,7 @@ Gateway unreachable from hop 1 (scale-to-zero wake still booting, restart window
 -   **Behavior:**
     -   invalid/missing/forged/expired/wrong-aud/wrong-purpose token → **401**, no execution.
     -   missing `job_id` → **400**.
+    -   the `cron-fire` verb on a gateway running the built-in ticker (more than one profile, below) → **200 `{"status": "gone"}`**, nothing claimed: that ticker runs the job.
     -   gateway still starting (a scale-to-zero wake) → the fire waits up to 7 s, counted from receipt, for the gateway to finish starting. If it doesn't, or a drain begins meanwhile → **503** `{"error": "gateway unreachable; retry"}` with `Retry-After: 60`, nothing claimed (NAS retries).
     -   valid → **202 `{"status": "accepted", "job_id": "..."}`** immediately, and the job runs in the background. 202-before-run means a long agent turn never trips the relay's HTTP timeout.
 -   **At-most-once:** the agent claims the job with a store-level compare-and-set (`claim_job_for_fire`) before running. A relay/scheduler retry that arrives while the first fire is in flight (or after it completed) loses the claim and does not double-run: after completion the claim is gone, so the retry's `fire_at` is what identifies it. A slot whose run is still in flight or completed answers **200 `{"status": "duplicate"}`**. That covers a hand-off the dashboard timed out on (503) while the gateway was still waiting on a busy ledger and then ran the fire anyway. A fire without `fire_at` keeps the claim-only check.
@@ -186,6 +187,8 @@ NAS writes these into the **root** Hermes home's `config.yaml` only (`HERMES_HOM
 If `callback_url` / `portal_url` is blank or the agent has no Nous login, `is_available()` returns False and the resolver falls back to the built-in in-process ticker — cron never loses its trigger.
 
 **Identity rejection at runtime (`403 invalid_client`).** `is_available()` is config-only, so it cannot tell whether the stored Nous token is the identity NAS maps to a provisioned instance (hop 1 above). When `provision` answers 403 `invalid_client` — the token in `auth.json` is a plain `hermes-cli` user login rather than the `hermes-cli-vps` bootstrap session or an `agent:*` client — the rejection is deterministic for the life of that credential: every arm, re-arm and `list` would fail the same way, and a `hermes auth` re-login makes it permanent (it _replaces_ the bootstrap session; only NAS can re-mint one). The provider therefore logs ONE warning naming that remedy, stops calling NAS, and starts the built-in ticker for the rest of the process so jobs keep firing on time instead of only through the late misfire sweep (`cron.misfire_grace_minutes`). Transient failures (5xx, transport) do not degrade; the next reconcile retries them.
+
+**More than one profile.** The NAS registry is keyed by instance, not by profile, so Chronos serves single-profile hosts only. Elsewhere the gateway runs the built-in ticker, and every arming path asks the same `effective_cron_scheduler()`, so nothing is armed in NAS. A gateway that fell back cancels the one-shots armed for each profile's jobs at start (best-effort).
 
 ## Escape hatch (not default)
 

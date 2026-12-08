@@ -18,7 +18,7 @@ Notes
 
 **macOS** (Apple Silicon)
 
-[Hermes Desktop](https://hermes-agent.nousresearch.com/), [`install.sh`](/docs/getting-started/installation)
+[Hermes Desktop](https://hermesagent.com/), [`install.sh`](/docs/getting-started/installation)
 
 The macOS desktop bundle (`Hermes Agent.app`) requires **macOS 13 Ventura or later** on Apple Silicon (`arm64`). Intel Macs and macOS 12 or earlier use [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2).
 

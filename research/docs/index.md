@@ -16,7 +16,7 @@ Explore Agents
 
 Download Desktop
 
-](https://hermes-agent.nousresearch.com/)[
+](https://hermesagent.com/)[
 
 View on GitHub
 
@@ -26,7 +26,7 @@ View on GitHub
 
 ### Windows or macOS
 
-To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermes-agent.nousresearch.com/) from our website and run it.
+To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermesagent.com/) from our website and run it.
 
 ### Without Hermes Desktop:
 
@@ -37,7 +37,7 @@ For aarch64 Android devices, use the separate [Termux APT guide](/docs/getting-s
 #### Linux / macOS / WSL2
 
 ```
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 #### Windows (native)
@@ -45,7 +45,7 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 Run in powershell:
 
 ```
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
+iex (irm https://hermesagent.com/install.ps1)
 ```
 
 See the full **[Installation Guide](/docs/getting-started/installation)** for what the installer does, installation ownership and data locations, and Windows-specific notes. For the complete platform support matrix, see **[Platform Support](/docs/getting-started/platform-support)**.

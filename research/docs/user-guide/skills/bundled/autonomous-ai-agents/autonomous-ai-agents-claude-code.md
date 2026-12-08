@@ -4,7 +4,7 @@
 
 Delegate coding to Claude Code CLI (features, PRs).
 
-Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermes-agent.nousresearch.com/compare/claude-code).
+Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesagent.com/compare/claude-code).
 
 ## Skill metadata
 

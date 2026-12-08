@@ -136,9 +136,9 @@ Setup
 
 `HF_TOKEN` in `~/.hermes/.env` (provider: `huggingface`, aliases: `hf`)
 
-**Google / Gemini**
+**Google (Google AI Ultra plan or Gemini API key)**
 
-`GOOGLE_API_KEY` (or `GEMINI_API_KEY`) in `~/.hermes/.env` (provider: `gemini`)
+`hermes model` → `Sign in with Google (AI Ultra)` for your **Google AI Ultra plan**, or `GOOGLE_API_KEY` / `GEMINI_API_KEY` in `~/.hermes/.env` for a **Gemini API key** ([guide](/docs/guides/google-gemini))
 
 **Google Vertex AI**
 
@@ -188,7 +188,7 @@ Both built-in OpenCode providers send an opaque, per-conversation `x-opencode-se
 
 The two built-in OpenCode providers each pin their own relay on `opencode.ai` (`opencode-zen` → `/zen/v1`, `opencode-go` → `/zen/go/v1`). A `model.base_url` left behind by the other relay is healed to the selected provider's relay, and the model you pick (`-m`, `/model`, a fallback entry or a channel override) decides which relay is used — so switching from a Zen model to a Go-only one never sends the request to Zen. The same per-model routing is re-applied when a session is resumed (`hermes --resume`, `/resume`, the TUI and desktop resume paths): a wire format or relay URL recorded while the session ran a different OpenCode model never carries over to the model the session is reopened on. OpenCode models whose id carries a `-vision` marker (for example `deepseek-v4-flash-vision-exp`) are treated as vision-capable even before models.dev lists them, so `agent.image_input_mode: auto` attaches images natively without a `supports_vision` override. A custom provider you define under `providers:` whose name extends a family slug (for example `opencode-go-bridge`) still gets the family's per-model API-mode routing and `/v1` handling, but its `base_url` is taken as declared: name it after the relay it actually points at. Auxiliary tasks (`auxiliary.compression`, titles, vision, MoA) pointed at an OpenCode provider follow the same per-model table, so a Responses-only model such as `gpt-5.6-luna` or an Anthropic-wire one such as `minimax-m2.5` works there exactly as it does for the main conversation.
 
-For the official API-key path, see the dedicated [Google Gemini guide](/docs/guides/google-gemini).
+For setup with your **Google AI Ultra plan** or a **Gemini API key**, see the dedicated [Hermes Agent with Gemini guide](/docs/guides/google-gemini).
 
 Model key alias
 
@@ -321,15 +321,15 @@ Your **subscription quota** (documented explicitly for X Search: OAuth is prefer
 
 `HTTP 403` after a successful login — xAI has restricted OAuth API access to specific SuperGrok tiers despite an active in-app subscription
 
-**Google — Gemini consumer plan (Google AI Pro / Ultra)**
+**Google — Google AI Ultra plan**
 
-❌ No documented path — the `gemini` provider is API-key only (`GOOGLE_API_KEY` / `GEMINI_API_KEY`); Vertex AI uses GCP billing
+✅ Yes — `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** (requires an active Google AI Ultra subscription; non-Ultra plans such as Google AI Pro are not eligible)
 
-Your **API key's quota** (free tier or billing-enabled Google Cloud project) — _consumer-plan consumption not currently documented_
+Included monthly allowance pooled across all supported Gemini release models (`Gemini 4 Hydrogen`, `Gemini 4 Neon`, `Gemini 4 Carbon`, and Flash-Lite), with cached input tokens discounted and a rolling monthly reset
 
-_Not currently documented_
+`Gemini API key` / Google Cloud pay-per-token billing (and separate from AI Studio / Antigravity limits)
 
-Free-tier keys can be exhausted after a handful of agent turns, because Hermes may make several model calls per user turn
+Runs under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) (no Zero Data Retention); sign-in grants expire every 7 days; hitting the monthly `429` pauses all supported Gemini models together (continue in [Antigravity](https://antigravity.google/) or switch to a `Gemini API key`)
 
 **Anthropic.** The OAuth path routes as Claude Code against your Anthropic account and **only works on a Claude Max plan with purchased extra usage credits** — the base Max allowance is never consumed by Hermes, only the extra/overage credits on top. Claude Pro subscribers cannot use this path; the supported alternative is an `ANTHROPIC_API_KEY`, billed pay-per-token against that key's organization at standard API pricing. See [Anthropic (Native)](#anthropic-native) below.
 
@@ -337,7 +337,7 @@ Free-tier keys can be exhausted after a handful of agent turns, because Hermes m
 
 **xAI (SuperGrok / X Premium+).** Browser OAuth works with either an active SuperGrok subscription or an X Premium+ subscription on the linked X account, and the same bearer token is reused by direct-to-xAI tools (TTS, image gen, video gen, transcription, X Search). If inference returns `HTTP 403` after a successful login, that's a tier/entitlement restriction on xAI's side, not a stale token — the workaround is switching to an `XAI_API_KEY`. See [xAI (Grok)](#xai-grok--responses-api--prompt-caching) below and the [xAI Grok OAuth guide](/docs/guides/xai-grok-oauth).
 
-**Google Gemini.** There is currently no way to sign in to Hermes with a consumer Gemini subscription — the `gemini` provider takes an API key, and [Google Vertex AI](#google-vertex-ai) bills to your GCP project. A billing-enabled Google Cloud project is recommended for agent use; free-tier quotas are too small for long-running agent sessions. See the [Google Gemini guide](/docs/guides/google-gemini).
+**Google (Google AI Ultra plan or Gemini API key).** Google AI Ultra subscribers can sign in directly through `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** to run Gemini models from Google using a separate monthly bonus allowance pooled across all supported release models (cached input tokens discounted; grants renew every 7 days and run under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), with no Zero Data Retention). Reaching the monthly allowance pauses all supported Gemini models together until the rolling window resets; users can continue in [Antigravity](https://antigravity.google/) or switch to a **Gemini API key**. For Paid Services data governance, non-Ultra accounts, or pay-as-you-go billing, use a **Gemini API key** (`GOOGLE_API_KEY` / `GEMINI_API_KEY`) on a billing-enabled Google Cloud project — or [Google Vertex AI](#google-vertex-ai) for enterprise GCP billing. See the [Hermes Agent with Gemini guide](/docs/guides/google-gemini).
 
 One subscription instead of five
 
@@ -636,7 +636,7 @@ vertex:
   region: "global"               # required for the Gemini 3.x previews
 ```
 
-`VERTEX_PROJECT_ID` / `VERTEX_REGION` env vars override the `config.yaml` values. Hermes lazy-installs `google-auth` on first use; run `hermes setup` if the managed install needs repair. See the [Google Vertex AI guide](/docs/guides/google-vertex) for the full walkthrough, and the [Google Gemini guide](/docs/guides/google-gemini) for the static-API-key AI Studio path instead.
+`VERTEX_PROJECT_ID` / `VERTEX_REGION` env vars override the `config.yaml` values. Hermes lazy-installs `google-auth` on first use; run `hermes setup` if the managed install needs repair. See the [Google Vertex AI guide](/docs/guides/google-vertex) for the full walkthrough, and the [Hermes Agent with Gemini guide](/docs/guides/google-gemini) for Google AI Ultra plan sign-in or a Gemini API key.
 
 ### Qwen Portal (OAuth)
 

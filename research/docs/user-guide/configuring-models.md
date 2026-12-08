@@ -104,7 +104,7 @@ When title latency or cost matters more than matching the main model. Pin a know
 
 **Vision**
 
-When your main model lacks vision support. Point it at `google/gemini-2.5-flash` or `gpt-4o-mini`.
+When your main model lacks vision support. Point it at `google/gemini-3.5-flash-lite` or `gpt-4o-mini`.
 
 **Compression**
 
@@ -186,7 +186,7 @@ model:
 auxiliary:
   vision:
     provider: openrouter
-    model: google/gemini-2.5-flash
+    model: google/gemini-3.5-flash-lite
     base_url: ''
     api_key: ''
     timeout: 120
@@ -450,12 +450,12 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 
 # Override a single auxiliary task
 curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TOKEN" \
-  -d '{"scope":"auxiliary","task":"vision","provider":"openrouter","model":"google/gemini-2.5-flash"}' \
+  -d '{"scope":"auxiliary","task":"vision","provider":"openrouter","model":"google/gemini-3.5-flash-lite"}' \
   http://localhost:PORT/api/model/set
 
 # Assign one model to every auxiliary task
 curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TOKEN" \
-  -d '{"scope":"auxiliary","task":"","provider":"openrouter","model":"google/gemini-2.5-flash"}' \
+  -d '{"scope":"auxiliary","task":"","provider":"openrouter","model":"google/gemini-3.5-flash-lite"}' \
   http://localhost:PORT/api/model/set
 
 # Reset all auxiliary tasks to auto

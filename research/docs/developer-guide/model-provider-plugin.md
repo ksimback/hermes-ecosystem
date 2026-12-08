@@ -975,6 +975,12 @@ Credential files whose mtime joins every cached catalog's fingerprint
 
 `()`
 
+`relay_aware_catalog`
+
+`True`: the catalog source runs when `model.base_url` differs from `base_url` (a first-party plan or regional host) instead of core's relay probe. The source then lists what that endpoint serves, and for a host the provider does not run returns its curated list or `None` without sending the credential to its own host
+
+`False` (core probes the configured URL and otherwise serves the curated list)
+
 `probe_models()`
 
 `(ids or None, probed_url, resolved_base_url)` for a `/models` probe this provider answers
@@ -1127,7 +1133,7 @@ Env var that overrides argv (shlex-split)
 
 `login_args`
 
-The CLI's own sign-in after the binary, e.g. `("auth", "login")`. Error replies, cron notices and the Desktop sign-in card show the binary plus these; empty keeps `hermes model`. Read from the declaration only, never by running the CLI
+The CLI's own sign-in after the binary, e.g. `("auth", "login")`. Error replies, cron notices and the Desktop sign-in card show the binary plus these, also when the plugin ships an `auth_handler` (its `hermes auth add` fills a pool and does not renew the CLI's own login); empty keeps `hermes model`, or `hermes auth add` when an `auth_handler` exists. Read from the declaration only, never by running the CLI
 
 The `process_command_env_vars` and `process_args_env_var` names are executable authority: Hermes' generic env writers (dashboard, MCP and connector installs, `save_env_value`) refuse them, so set them in `.env` or the shell.
 
@@ -1241,9 +1247,9 @@ Why look
 
 Aggregator with provider preferences, public model catalog
 
-`plugins/model-providers/google/`
+`plugins/model-providers/vertex/`
 
-`thinking_config` translation (native + OpenAI-compat nested forms)
+Gemini `thinking_config` translation (OpenAI-compat nested form)
 
 `plugins/model-providers/kimi-coding/`
 

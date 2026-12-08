@@ -12,7 +12,7 @@ For the full platform support matrix (which OSes, distribution methods, and plat
 
 ### Desktop packages on macOS, Windows, and Linux
 
-Download the macOS or Windows package from the [Hermes website](https://hermes-agent.nousresearch.com/). Linux AppImages are built on canary and opt-in `--with linux` stable releases, but no download page lists them yet. Until one does, install Hermes on Linux with [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with `scripts/build-bundle.sh` (see the [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)). A local build is a one-off commit build: its CLI command is `hermes-<short-sha>`, and it does not update itself.
+Download the macOS or Windows package from the [Hermes website](https://hermesagent.com/). Linux AppImages are built on canary and opt-in `--with linux` stable releases, but no download page lists them yet. Until one does, install Hermes on Linux with [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with `scripts/build-bundle.sh` (see the [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)). A local build is a one-off commit build: its CLI command is `hermes-<short-sha>`, and it does not update itself.
 
 -   **Windows (Windows 11 22H2 / `10.0.22621.0` or later, x64 or ARM64):** install from the Microsoft Store, or download the `.appinstaller` file and open it with Windows App Installer to install the signed MSIX bundle and register its update source. Microsoft Store packages have separate Store ownership.
 -   **macOS (macOS 13 Ventura or later, Apple Silicon `arm64`):** open the DMG, then copy `Hermes Agent.app` to Applications. The ZIP artifact carries the signed app used by the in-app updater.
@@ -37,7 +37,7 @@ For a command-line only install without Hermes Desktop, run:
 #### Linux / macOS / WSL2
 
 ```
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 #### Windows (native)
@@ -45,7 +45,7 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 Run in powershell:
 
 ```
-iex (irm https://hermes-agent.nousresearch.com/install.ps1) 
+iex (irm https://hermesagent.com/install.ps1) 
 ```
 
 If you want to install & run Hermes Desktop after a command-line only install, simply run
@@ -199,7 +199,7 @@ Run the source installer as the intended service user. Its home, tool store, con
 2.  As the service user, run the regular installer:
     
     ```
-    curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+    curl -fsSL https://hermesagent.com/install.sh | bash
     ```
     
 3.  Add the actual launcher directory to the service user's shell environment:

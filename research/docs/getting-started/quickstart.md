@@ -65,7 +65,7 @@ Add routing and fallback only after the base chat works
 
 ### With the Hermes Desktop installer on macOS or Windows (recommended)
 
-To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermes-agent.nousresearch.com/) from our website and run it.
+To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermesagent.com/) from our website and run it.
 
 ### Without Hermes Desktop:
 
@@ -76,7 +76,7 @@ For aarch64 Android devices, use the separate [Termux APT guide](/docs/getting-s
 #### Linux / macOS / WSL2
 
 ```
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
 #### Windows (native)
@@ -84,7 +84,7 @@ curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 Run in powershell:
 
 ```
-iex (irm https://hermes-agent.nousresearch.com/install.ps1) 
+iex (irm https://hermesagent.com/install.ps1) 
 ```
 
 After it finishes, reload your shell:
@@ -245,11 +245,11 @@ Azure AI Foundry-hosted models
 
 Set `AZURE_FOUNDRY_API_KEY` + `AZURE_FOUNDRY_BASE_URL`
 
-**Google AI Studio**
+**Google (Google AI Ultra plan or Gemini API key)**
 
-Gemini models via direct API
+Gemini models from Google via your Google AI Ultra plan or a Gemini API key
 
-Set `GOOGLE_API_KEY` / `GEMINI_API_KEY`
+`hermes model` → `Sign in with Google (AI Ultra)`, or set `GOOGLE_API_KEY` / `GEMINI_API_KEY` ([guide](/docs/guides/google-gemini))
 
 **xAI**
 

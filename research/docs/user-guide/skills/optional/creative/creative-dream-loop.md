@@ -58,7 +58,7 @@ This skill does NOT cover general web-app functionality, 2D UI design, or non-vi
 ## Prerequisites
 
 -   **Concept art**: the `image_generate` tool. If unavailable, stop and ask the user for a concept image (or an image-generation API to connect to).
--   **Screenshots**: `browser_exec` — serve the build locally (`python3 -m http.server` for static builds), then `new_tab(url)`, `wait_for_load()`, `capture_screenshot()`.
+-   **Screenshots**: `browser_exec` — serve the build locally (`python3 -m http.server --bind 127.0.0.1` for static builds), then `new_tab(url)`, `wait_for_load()`, `capture_screenshot()`.
 -   **Judging**: `vision_analyze` (see Judge section for the one-image-per-call workaround).
 -   **Optional**: Blender for asset modeling — see the `blender-3d-automation` skill. `delegate_task` for parallel asset work and fresh-context judging.
 
@@ -160,7 +160,7 @@ Look at the concept art and implement it in one go, making that first pass count
 
 ### 5\. Screenshot
 
-Serve the build (e.g. `python3 -m http.server` in the build dir), then via `browser_exec`: `new_tab('http://localhost:8000')`, `wait_for_load()`, allow the scene to settle, `capture_screenshot()`. Target the same resolution and aspect ratio as the concept art so the comparison is fair. Save as `.dream-loop/round-N.png`.
+Serve the build (e.g. `python3 -m http.server --bind 127.0.0.1` in the build dir), then via `browser_exec`: `new_tab('http://127.0.0.1:8000')`, `wait_for_load()`, allow the scene to settle, `capture_screenshot()`. Target the same resolution and aspect ratio as the concept art so the comparison is fair. Save as `.dream-loop/round-N.png`.
 
 ### 6\. Self-check before judging
 

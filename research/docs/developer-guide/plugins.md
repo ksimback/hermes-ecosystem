@@ -1946,6 +1946,14 @@ Before any tool executes
 
 optional directive: `{"action": "block", "message": ...}` vetoes the call; `{"action": "approve", "message": ...}` escalates to the human-approval gate
 
+[`on_tool_start`](/docs/user-guide/features/hooks#on_tool_start)
+
+After `pre_tool_call`, guardrails, and ACP edit approval approve execution (before the handler runs)
+
+`tool_name: str, args: dict, task_id: str, session_id: str, conversation_id: str, tool_call_id: str, turn_id: str, api_request_id: str, middleware_trace: list`
+
+ignored (bounded fail-open; never blocks execution)
+
 [`post_tool_call`](/docs/user-guide/features/hooks#post_tool_call)
 
 After any tool returns
@@ -2116,7 +2124,11 @@ Fired by
 
 `pre_tool_call`
 
-`hermes_cli/plugins.py` `_dispatch_pre_tool_call_hooks`, called from `agent/tool_executor.py` `_pre_tool_block`, `agent/agent_runtime_helpers.py` `_pre_tool_block_message` and `model_tools.py` `_pre_dispatch_guards`
+`hermes_cli/plugins.py` `_dispatch_pre_tool_call_hooks`, called from `agent/tool_executor.py` `_pre_tool_block`, `agent/agent_runtime_helpers.py` `_pre_tool_block_message` and `tools/calls.py` `_pre_dispatch_guards`
+
+`on_tool_start`
+
+`tools/calls.py` `_emit_on_tool_start_hook` (registry and bridge tools, right after `pre_tool_call`, guardrails, and ACP edit approval approve execution) and `agent/inline_tool_executors.py` `emit_on_tool_start` (inline, context-engine, and memory-provider tools, called from `agent/tool_executor.py` `_dispatch_authorized_once` and `agent/agent_runtime_helpers.py` `invoke_tool`); bounded fail-open like `post_tool_call`, never blocks tool execution
 
 `post_tool_call`
 

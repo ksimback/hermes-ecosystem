@@ -798,6 +798,12 @@ adding-platform-adapters.md § Public helpers for platform plugins
 
 adding-platform-adapters.md § Public helpers for platform plugins
 
+`approval.slash_confirm`
+
+`resolve`
+
+adding-platform-adapters.md § Public helpers for platform plugins
+
 `gateway.approval_actor`
 
 `clarify_refusal`
@@ -1023,6 +1029,12 @@ user-guide/features/plugins.md § Plugin code inside the gateway: which client s
 `hermes_cli.plugin_session`
 
 `session_viewers`
+
+user-guide/features/plugins.md § Plugin code inside the gateway: which client sent the turn and who is attached
+
+`hermes_cli.plugin_session`
+
+`active_clients`
 
 user-guide/features/plugins.md § Plugin code inside the gateway: which client sent the turn and who is attached
 

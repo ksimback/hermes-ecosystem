@@ -141,9 +141,9 @@ Not optional. Every scroll position is a different frame; failures live between 
 ```
 cd <build project> && npm i playwright-core     # once
 node <skill>/scripts/serve.mjs --root . --port 4500 &
-node <skill>/scripts/shoot.mjs --url http://localhost:4500 --out lab/shots
-node <skill>/scripts/shoot.mjs --url http://localhost:4500 --out lab/mobile --width 390 --height 844
-node <skill>/scripts/shoot.mjs --url http://localhost:4500 --out lab/reduced --reduced-motion
+node <skill>/scripts/shoot.mjs --url http://127.0.0.1:4500 --out lab/shots
+node <skill>/scripts/shoot.mjs --url http://127.0.0.1:4500 --out lab/mobile --width 390 --height 844
+node <skill>/scripts/shoot.mjs --url http://127.0.0.1:4500 --out lab/reduced --reduced-motion
 ```
 
 The harness walks each act at six positions, waits for scrub video to settle, reports dead scroll, cues that never reach full opacity, and composited contrast; it writes a contact sheet. Then read `sheet.png` yourself (vision\_analyze) — the harness proves a clip advances, not that the page means anything. Run the feel check ([references/feel.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/feel.md) §6): scroll cold, one word per act, diff against BRIEF.md. Where they disagree the page is wrong, not the brief.

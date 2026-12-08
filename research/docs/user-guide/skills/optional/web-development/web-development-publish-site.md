@@ -67,7 +67,7 @@ At least ONE authenticated provider CLI (check in this order):
 Plus:
 
 -   A directory of static output to publish (site root or a `dist/`/`build/` folder). If the project needs a build step, run it first and publish the output directory, never the source.
--   For local preview sharing: `cloudflared` (optional — `python3 -m http.server` covers local-only preview).
+-   For local preview sharing: `cloudflared` (optional — `python3 -m http.server --bind 127.0.0.1` covers local-only preview).
 
 ## How to Run
 
@@ -83,11 +83,11 @@ Command
 
 Local preview
 
-`python3 -m http.server 8080 --directory dist`
+`python3 -m http.server 8080 --bind 127.0.0.1 --directory dist`
 
 Shareable preview
 
-`cloudflared tunnel --url http://localhost:8080`
+`cloudflared tunnel --url http://127.0.0.1:8080`
 
 Version a deploy
 
@@ -124,13 +124,13 @@ Verify live
 Build if needed (`npm run build`, etc.) and identify the output directory. Serve it:
 
 ```
-python3 -m http.server 8080 --directory dist
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
 For a shareable preview link (user on another machine, or you want their sign-off before going live), open a quick tunnel in a background `terminal` session:
 
 ```
-cloudflared tunnel --url http://localhost:8080
+cloudflared tunnel --url http://127.0.0.1:8080
 ```
 
 Give the user the `https://*.trycloudflare.com` URL and get sign-off before deploying. Kill the tunnel afterwards.
