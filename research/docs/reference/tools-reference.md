@@ -188,7 +188,7 @@ note
 
 **Yuanbao tools** (`yb_query_group_info`, `yb_query_group_members`, `yb_send_dm`, `yb_search_sticker`, `yb_send_sticker`, toolset `yuanbao`) are no longer built-in. They come from the `yuanbao` Hermes Labs plugin (`hermes plugins install yuanbao`). See [Yuanbao](/docs/user-guide/messaging/yuanbao).
 
-**Feishu / Lark tools** (`feishu_doc_read`, `feishu_drive_list_comments`, `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`, toolsets `feishu_doc` / `feishu_drive`) are no longer built-in. They come from the official `feishu` plugin (`hermes plugins install feishu`; profiles that already used Feishu get it automatically on upgrade), offered to the model only once Feishu's App ID and App Secret are set. See [Feishu / Lark](/docs/user-guide/messaging/feishu).
+**Feishu / Lark tools** (`feishu_doc_read`, `feishu_drive_list_comments`, `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`, toolsets `feishu_doc` / `feishu_drive`) are no longer built-in. They come from the official `feishu` plugin (`hermes plugins install feishu`; agents that already used Feishu get it automatically on upgrade), offered to the model only once Feishu's App ID and App Secret are set. See [Feishu / Lark](/docs/user-guide/messaging/feishu).
 
 ## `image_gen` toolset
 
@@ -206,7 +206,7 @@ FAL\_KEY / OPENAI\_API\_KEY / Codex OAuth / xAI OAuth / KREA\_API\_KEY
 
 ## `kanban` toolset
 
-Registered when the agent is either (a) spawned by the kanban dispatcher (`HERMES_KANBAN_TASK` env set) or (b) running in a profile that explicitly enables the `kanban` toolset. Task-scoped workers use lifecycle tools for their assigned task; orchestrator profiles additionally get board-routing tools like `kanban_list` and `kanban_unblock`. See [Kanban Multi-Agent](/docs/user-guide/features/kanban) for the full workflow.
+Registered when the agent is either (a) spawned by the kanban dispatcher (`HERMES_KANBAN_TASK` env set) or (b) running under an agent whose config enables the `kanban` toolset. Task-scoped workers use lifecycle tools for their assigned task; orchestrator agents additionally get board-routing tools like `kanban_list` and `kanban_unblock`. See [Kanban Multi-Agent](/docs/user-guide/features/kanban) for the full workflow.
 
 Tool
 
@@ -224,7 +224,7 @@ Show the active kanban task assigned to this worker (title, description, comment
 
 List board tasks with filters. Orchestrator-only; hidden from dispatcher-spawned task workers.
 
-profile with `kanban` toolset
+agent with `kanban` toolset
 
 `kanban_complete`
 
@@ -240,7 +240,7 @@ Block the current task on a question for the user — the dispatcher pauses, sur
 
 `kanban_request_review`
 
-Hand the implementation to a reviewer with `summary`, optional structured `metadata`, and an optional reviewer profile. Moves the same task to `review`; it is not a block and does not affect block-loop accounting.
+Hand the implementation to a reviewer with `summary`, optional structured `metadata`, and an optional reviewer agent. Moves the same task to `review`; it is not a block and does not affect block-loop accounting.
 
 `HERMES_KANBAN_TASK` or `kanban` toolset
 
@@ -278,7 +278,7 @@ Link tasks with a parent → child dependency edge.
 
 Move a blocked task to `ready` when all parents are done, or `todo` while any parent remains open. Orchestrator-only; hidden from dispatcher-spawned task workers.
 
-profile with `kanban` toolset
+agent with `kanban` toolset
 
 `kanban_attach`
 
@@ -340,7 +340,7 @@ Requires environment
 
 `manage_catalog`
 
-Desktop sessions only, deferred behind `tool_search` by default. `search` lists catalog plugins and hub skills matching `query` (optionally one `kind`) with `id`, `kind`, `display`, `tier`, `platforms` and `installed` (present in this chat's profile); it changes nothing. `install` takes `items: [{kind, id}]` and shows one approval card with a row per item (Install, Advanced, Skip); an id the catalog does not know, or a plugin this OS cannot run, is drawn failed with the reason. An approved row installs into this chat's profile (or the profile chosen under Advanced) at the catalog's reviewed commit, with the same kill list, security scan and live activation as the Plugins tab, so the plugin's MCP tools and skills are usable in that profile's open chats at once. The result lists each row as `connected` (with `tools` and `skill`), `skipped`, `failed` (with `detail`) or `not_connected`; a failed row ends the wait like an installed or skipped one, and an install turns on a catalog plugin that is on disk but not enabled. The model cannot pass a source, commit, profile or setting. Anywhere else the call returns the `hermes plugins install` / `hermes skills install` command to run instead.
+Desktop sessions only, deferred behind `tool_search` by default. `search` lists catalog plugins and hub skills matching `query` (optionally one `kind`) with `id`, `kind`, `display`, `tier`, `platforms` and `installed` (present in this chat's agent); it changes nothing. `install` takes `items: [{kind, id}]` and shows one approval card with a row per item (Install, Advanced, Skip); an id the catalog does not know, or a plugin this OS cannot run, is drawn failed with the reason. An approved row installs into this chat's agent (or the agent chosen under Advanced) at the catalog's reviewed commit, with the same kill list, security scan and live activation as the Plugins tab, so the plugin's MCP tools and skills are usable in that agent's open chats at once. The result lists each row as `connected` (with `tools` and `skill`), `skipped`, `failed` (with `detail`) or `not_connected`; a failed row ends the wait like an installed or skipped one, and an install turns on a catalog plugin that is on disk but not enabled. The model cannot pass a source, commit, agent or setting. Anywhere else the call returns the `hermes plugins install` / `hermes skills install` command to run instead.
 
 —
 
@@ -500,7 +500,7 @@ What it names
 
 `overlay-nav`
 
-the left nav of any route overlay (settings, cron, profiles, agents)
+the left nav of any route overlay (settings, cron, agents)
 
 `nav-<id>`
 
@@ -552,7 +552,7 @@ The `show_tip` tool takes the same selectors `gui_tour(action='targets')` report
 
 The app can also show its own, walking a built-in catalog of app features in order, paced like a game's loading-screen tips rather than a notification: a few minutes into a launch at the earliest, then at most one every six hours, and only at a genuinely idle moment. A tip from Hermes shares that cooldown, so it also buys the user six hours of quiet from the rotation. The rotation is a single lap: each catalog tip shows once, whether it timed out or was closed with the ✕, and once every tip has had its turn the app goes quiet. The settings row starts the lap over.
 
-Both tips and tours are on by default and switched off in Settings → Appearance (`display.in_app_tips`, `display.in_app_tours`). Off covers Hermes as well as the app: the switch reaches the connected gateway's config and the tool leaves the model's schema, so the agent is never told about a surface it isn't allowed to use. Like every schema change, that lands on the next session — a running conversation keeps the toolset it started with, and the app declines the call in the meantime.
+Both tips and tours are on by default and switched off in Settings → Appearance (`display.in_app_tips`, `display.in_app_tours`). Off covers Hermes as well as the app: the switch reaches the connected machine's config and the tool leaves the model's schema, so the agent is never told about a surface it isn't allowed to use. Like every schema change, that lands on the next session — a running conversation keeps the toolset it started with, and the app declines the call in the meantime.
 
 ## `todo` toolset
 

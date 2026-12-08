@@ -90,7 +90,7 @@ Pin the route to one signature scheme: `generic` (`X-Webhook-Signature-V2` + `X-
 
 No
 
-Profile authorized to execute this route when `gateway.multiplex_profiles` is enabled. Omit it for a default-profile-only route; set a profile name (for example `coder`) to bind the route and its secret to `/p/coder/webhooks/<route>`. Dynamic subscriptions set it with `hermes webhook subscribe <name> --route-profile coder`.
+Agent authorized to execute this route when `gateway.multiplex_profiles` is enabled. Omit it for a default-agent-only route; set an agent name (for example `coder`) to bind the route and its secret to `/p/coder/webhooks/<route>`. Dynamic subscriptions set it with `hermes webhook subscribe <name> --route-profile coder`.
 
 `prompt`
 
@@ -270,7 +270,7 @@ How it works:
 
 ### Script Filters and Transforms
 
-Use `script` when declarative filters are not enough. Scripts must live under `~/.hermes/scripts/` for the active profile; relative paths resolve there, and path traversal outside that directory is blocked. `.sh` and `.bash` scripts run with bash, and all other extensions run with the current Python interpreter.
+Use `script` when declarative filters are not enough. Scripts must live under `~/.hermes/scripts/` for the active agent; relative paths resolve there, and path traversal outside that directory is blocked. `.sh` and `.bash` scripts run with bash, and all other extensions run with the current Python interpreter.
 
 The route payload is sent to stdin as JSON:
 
@@ -485,7 +485,7 @@ For cross-platform delivery, the target platform must also be enabled and connec
 By default a delivery is fire-and-forget: each webhook event runs in its own session, so if you reply to the delivered message in that chat, the agent there has no record of what was sent. Set `mirror_to_session: true` on the route (or pass `--mirror-to-session` to `hermes webhook subscribe`) and the delivered text is also appended to the target chat's session as `[Webhook delivery: <route>]` followed by the message, so a follow-up ("so he's out?") has the context.
 
 -   The mirror is best-effort: it never fails the delivery, and it is skipped when the chat has no gateway session yet (nobody has talked to the agent there).
--   On a `/p/<profile>/` route it is written into that profile's session for the chat, never another profile's.
+-   On a `/p/<profile>/` route it is written into that agent's session for the chat, never another agent's.
 -   The mirrored text enters the chat's history as if you had sent it. On a [`deliver_only`](#direct-delivery-mode) route it is the raw rendered payload, so only enable it for sources whose content you trust to sit in your conversation (your own services, not a public issue tracker).
 
 * * *
@@ -684,7 +684,7 @@ hermes webhook test github-issues --payload '{"issue": {"number": 42, "title": "
 -   Static routes from `config.yaml` always take precedence over dynamic ones with the same name
 -   Dynamic subscriptions use the same route format and capabilities as static routes (events, prompt templates, skills, delivery)
 -   Create, update, enable/disable, and remove operations are serialized and atomically replace the store; a stale concurrent update is rejected rather than restoring a route another operation removed or disabled
--   Rebinding an existing route with `--route-profile` rotates its HMAC secret automatically. A caller with the old profile's secret cannot authenticate the rebound route; pass a different `--secret` only when the receiving service requires an operator-chosen value
+-   Rebinding an existing route with `--route-profile` rotates its HMAC secret automatically. A caller with the old agent's secret cannot authenticate the rebound route; pass a different `--secret` only when the receiving service requires an operator-chosen value
 -   No gateway restart required — subscribe and it's immediately live
 
 ### Agent-driven subscriptions
@@ -772,7 +772,7 @@ If a sender used body-only V1 (`X-Webhook-Signature`), **rotate that route's sec
 
 Every route must have a secret — either set directly on the route or inherited from the global `secret`. Routes without a secret cause the adapter to fail at startup with an error. For development/testing only, you can set the secret to `"INSECURE_NO_AUTH"` to skip validation entirely.
 
-When multi-profile routing is enabled, the route's `profile` field also binds that secret to one execution target. A route without `profile` is default-profile-only. A request carrying a valid route signature is still rejected if its `/p/<profile>/` prefix does not match the route binding.
+When multi-agent routing is enabled, the route's `profile` field also binds that secret to one execution target. A route without `profile` is default-agent-only. A request carrying a valid route signature is still rejected if its `/p/<profile>/` prefix does not match the route binding.
 
 `INSECURE_NO_AUTH` is only accepted when the gateway is bound to a loopback host (`127.0.0.1`, `localhost`, `::1`). If it is combined with a non-loopback bind such as `0.0.0.0` or a LAN IP, the adapter refuses to start — this prevents accidentally exposing an unauthenticated endpoint on a public interface.
 

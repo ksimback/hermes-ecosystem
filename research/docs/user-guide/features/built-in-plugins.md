@@ -241,7 +241,7 @@ Langfuse tracing is no longer bundled with Hermes. It ships as the official [`la
 hermes plugins install langfuse
 ```
 
-Profiles that had `observability/langfuse` enabled get the plugin installed and enabled automatically by `hermes update` (or on the first start after updating), and keep tracing to the same Langfuse project. Setup, tuning and capture modes are documented in the [plugin's README](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse).
+Agents that had `observability/langfuse` enabled get the plugin installed and enabled automatically by `hermes update` (or on the first start after updating), and keep tracing to the same Langfuse project. Setup, tuning and capture modes are documented in the [plugin's README](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse).
 
 ### Google Meet and Teams meeting pipeline (moved to the plugin catalog)
 
@@ -252,7 +252,7 @@ hermes plugins install google-meet --enable      # meet_join / meet_status / mee
 hermes plugins install teams-pipeline --enable   # Graph-backed Teams meeting summaries
 ```
 
-Profiles that had `google_meet` or `teams_pipeline` enabled get the matching plugin installed and enabled automatically by `hermes update` (or on the next agent or gateway start). The old names keep working as aliases in `plugins.enabled` / `plugins.disabled`. Tool names, the `google_meet` toolset, the `hermes meet` and `hermes teams-pipeline` commands, the `HERMES_MEET_*` and `MSGRAPH_*` environment variables, `platforms.teams.extra.meeting_pipeline` and the stored data (`workspace/meetings/`, `teams_pipeline_store.json`) are unchanged.
+Agents that had `google_meet` or `teams_pipeline` enabled get the matching plugin installed and enabled automatically by `hermes update` (or on the next agent or gateway start). The old names keep working as aliases in `plugins.enabled` / `plugins.disabled`. Tool names, the `google_meet` toolset, the `hermes meet` and `hermes teams-pipeline` commands, the `HERMES_MEET_*` and `MSGRAPH_*` environment variables, `platforms.teams.extra.meeting_pipeline` and the stored data (`workspace/meetings/`, `teams_pipeline_store.json`) are unchanged.
 
 What the `google-meet` plugin sends off the machine: the bot opens the Meet URL in Playwright's Chromium (Google Meet sees the guest name and the bot's camera and microphone, which are Chromium's fake devices in transcribe mode); captions are scraped from the page into a local `transcript.txt` and reach your model provider only as `meet_transcript` tool output. Realtime mode sends the `meet_say` text (plus the session instructions and voice) to the OpenAI Realtime API and plays the returned speech into the call; meeting audio is never sent to OpenAI. A remote node is reached over a plain WebSocket with a shared token. The plugin's README has the full list with code references.
 
@@ -270,7 +270,7 @@ Configure Relay middleware or exporters through a standard Relay `plugins.toml`.
 
 The old `HERMES_NEMO_RELAY_ATOF_*` and `HERMES_NEMO_RELAY_ATIF_*` settings no longer configure exporters. When `HERMES_NEMO_RELAY_PLUGINS_TOML` is unset, the gateway warns about remaining legacy variables and `hermes doctor` reports them. Independently discovered Relay user or system exporters still apply.
 
-**Automatic migration.** `hermes update` (and `hermes migrate relay`, or `hermes migrate relay --all-profiles` for every profile home) converts the legacy variables into `<hermes home>/relay-plugins.toml`, sets `HERMES_NEMO_RELAY_PLUGINS_TOML` in that profile's `.env`, and comments the legacy lines out (nothing is deleted). Under a multiplexed gateway every profile home gets its own file. The generated file is validated through Relay before it is written; this is the shape it produces (note the `type = "file"` sink discriminator — a sink without it is rejected):
+**Automatic migration.** `hermes update` (and `hermes migrate relay`, or `hermes migrate relay --all-profiles` for every agent home) converts the legacy variables into `<hermes home>/relay-plugins.toml`, sets `HERMES_NEMO_RELAY_PLUGINS_TOML` in that agent's `.env`, and comments the legacy lines out (nothing is deleted). Under a multiplexed gateway every agent home gets its own file. The generated file is validated through Relay before it is written; this is the shape it produces (note the `type = "file"` sink discriminator — a sink without it is rejected):
 
 ```
 version = 1

@@ -67,7 +67,7 @@ Managed installs
 
 ## Configuration
 
-Relay activates when a connector relay URL is configured. To keep a profile off the relay even when the deployment injects a URL, disable the platform in `config.yaml`:
+Relay activates when a connector relay URL is configured. To keep an agent off the relay even when the deployment injects a URL, disable the platform in `config.yaml`:
 
 ```
 platforms:

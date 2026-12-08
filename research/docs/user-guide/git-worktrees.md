@@ -181,7 +181,7 @@ One-shot runs (`-q`, `-z`), cron jobs, gateway sessions and any exit without a t
 
 ## Stale worktree sweep and restore
 
-Every repository Hermes creates a worktree in (`hermes -w`, `/worktree new`, subagent worktree isolation, the desktop app's git pane) is recorded in `<HERMES_HOME>/worktree_repos.json` for the active profile. At `hermes -w` startup and every 6 hours from the cron ticker, Hermes sweeps each of those repositories' `.worktrees/`:
+Every repository Hermes creates a worktree in (`hermes -w`, `/worktree new`, subagent worktree isolation, the desktop app's git pane) is recorded in `<HERMES_HOME>/worktree_repos.json` for the active agent. At `hermes -w` startup and every 6 hours from the cron ticker, Hermes sweeps each of those repositories' `.worktrees/`:
 
 Tree
 

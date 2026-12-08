@@ -22,7 +22,7 @@ Official Docker container
 
 `/opt/data/`, mapped to host storage
 
-`HERMES_HOME` and the selected profile can override these defaults. Record the actual source and destination homes before changing installations.
+`HERMES_HOME` and the selected agent can override these defaults. Record the actual source and destination homes before changing installations.
 
 ## 1\. Back up and stop the old runtime
 
@@ -37,7 +37,7 @@ Keep the backup outside any directory you plan to remove. Backups can contain cr
 
 Quit the desktop and stop gateways/services that you own before the handoff. Desktop quit and `hermes gateway stop` are different operations: quitting the app does not necessarily stop an independently managed messaging gateway.
 
-The per-profile gateway lock prevents duplicate gateways. Session locks and SQLite concurrency are separate concerns; starting a second process does not itself switch SQLite journal mode. For the handoff, avoid mixed code versions writing the same home while either version performs migrations.
+The per-agent gateway lock prevents duplicate gateways. Session locks and SQLite concurrency are separate concerns; starting a second process does not itself switch SQLite journal mode. For the handoff, avoid mixed code versions writing the same home while either version performs migrations.
 
 ## 2\. Clone an independent checkout
 
@@ -72,7 +72,7 @@ For test dependencies and manual environments, use the [development setup](/docs
 
 ## 4\. Select data deliberately
 
-For normal use on the same host, select the same `HERMES_HOME` and profile as the previous installation. For development, a separate home is safer because new code can migrate stored data.
+For normal use on the same host, select the same `HERMES_HOME` and agent as the previous installation. For development, a separate home is safer because new code can migrate stored data.
 
 POSIX example:
 
@@ -124,5 +124,5 @@ Deleting the source checkout does not remove the packaged app. It also does not 
 
 -   **Wrong version:** inspect command resolution, then use `hermes --version` from the activated checkout.
 -   **Missing dependencies:** run `python -m pm.cli install` from the intended source environment, then restart the affected Hermes process.
--   **Gateway already running:** inspect `hermes gateway status` for the selected profile. Stop the identified owner; do not kill unrelated processes.
+-   **Gateway already running:** inspect `hermes gateway status` for the selected agent. Stop the identified owner; do not kill unrelated processes.
 -   **Different skills after first run:** newer code can sync bundled skills into the data home. A source checkout is not a read-only view of that home.

@@ -30,7 +30,7 @@ Tool interception, metrics, guardrails
 
 **[Shell hooks](#shell-hooks)**
 
-`hooks:` block in profile `config.yaml` pointing at shell scripts
+`hooks:` block in the agent's `config.yaml` pointing at shell scripts
 
 CLI + Gateway + Desktop/TUI/dashboard chat
 
@@ -54,11 +54,11 @@ Gateway hooks fire automatically during gateway operation (Telegram, Discord, Sl
 
 The hooks directory is a **trusted-by-placement** extension point — the documented contract since `3988c3c245f` (April 2026), when the comparison table below first recorded its consent model as "Implicit (dir trust)". It has no enable list, and `plugins.enabled` / `plugins.disabled` do not apply to it — gateway hooks are not plugins. Exactly what loads:
 
--   **When:** once, at gateway startup (`HookRegistry.discover_and_load()`, called from `gateway/run_startup.py`). Under [multi-profile gateways](/docs/user-guide/multi-profile-gateways), each served profile's own `hooks/` is loaded the first time an event fires inside that profile. The CLI, TUI, Desktop and cron never load gateway hooks.
--   **What:** every subdirectory of `<profile home>/hooks/` (`~/.hermes/hooks/` for the default profile) that contains both a `HOOK.yaml` parsing to a mapping with a non-empty `events` list **and** a `handler.py`. Directories missing either file are skipped silently; an invalid manifest or an empty `events` list is skipped with a `[hooks] Skipping …` log line.
+-   **When:** once, at gateway startup (`HookRegistry.discover_and_load()`, called from `gateway/run_startup.py`). Under [multi-agent gateways](/docs/user-guide/multi-profile-gateways), each served agent's own `hooks/` is loaded the first time an event fires inside that agent. The CLI, TUI, Desktop and cron never load gateway hooks.
+-   **What:** every subdirectory of `<profile home>/hooks/` (`~/.hermes/hooks/` for the default agent) that contains both a `HOOK.yaml` parsing to a mapping with a non-empty `events` list **and** a `handler.py`. Directories missing either file are skipped silently; an invalid manifest or an empty `events` list is skipped with a `[hooks] Skipping …` log line.
 -   **How:** `handler.py` is imported in-process — its module body runs at import, and its `handle` function is registered for the declared events. It runs as the gateway process with the same access as the gateway itself (loaded credentials, tools, plugin state). There is no sandbox, no first-use prompt, and `HERMES_SAFE_MODE` does not skip this loader.
 
-Dropping the two files into the directory **is** the opt-in; removing (or renaming) `HOOK.yaml` or the directory is the opt-out. Anyone who can write into your profile home can already run code as you through `config.yaml` shell hooks or `plugins.enabled`, so the directory sits inside the same trust envelope as the rest of `~/.hermes/` — see [Trusted-by-placement extension points](/docs/user-guide/security#trusted-by-placement) on the security page. Review a hook's `handler.py` before you place it, exactly as you would a plugin before enabling it.
+Dropping the two files into the directory **is** the opt-in; removing (or renaming) `HOOK.yaml` or the directory is the opt-out. Anyone who can write into your agent home can already run code as you through `config.yaml` shell hooks or `plugins.enabled`, so the directory sits inside the same trust envelope as the rest of `~/.hermes/` — see [Trusted-by-placement extension points](/docs/user-guide/security#trusted-by-placement) on the security page. Review a hook's `handler.py` before you place it, exactly as you would a plugin before enabling it.
 
 ### Creating a Hook
 
@@ -731,7 +731,7 @@ Identifiers and routing metadata only.
 
 Observer
 
-Once each time a client creates or opens a local session (CLI, TUI, Desktop, ACP, kanban/A2A workers), in the gateway under the session's profile, before its first turn; never for messaging chats. Timeout-bounded; return ignored.
+Once each time a client creates or opens a local session (CLI, TUI, Desktop, ACP, kanban/A2A workers), in the gateway under the session's agent, before its first turn; never for messaging chats. Timeout-bounded; return ignored.
 
 `session_id`, `platform`, `reason` (`create` or `resume`)
 
@@ -851,7 +851,7 @@ Extremely privileged in-process objects expose inbound user/routing data and hos
 
 Directive/control (fail-open)
 
-Admitted non-internal message after auth, pause/drain, pending-reply, running-session and slash-command lanes, inside the claimed session slot and the routed profile's scope; first `handled` result skips the agent turn, anything else (including a raise or timeout) runs it.
+Admitted non-internal message after auth, pause/drain, pending-reply, running-session and slash-command lanes, inside the claimed session slot and the routed agent's scope; first `handled` result skips the agent turn, anything else (including a raise or timeout) runs it.
 
 `session_key`, `platform`, `source` (dict snapshot), `message_id`, `text`
 
@@ -861,7 +861,7 @@ Inbound text is untrusted user data; no runner or session-store handles are pass
 
 Observer
 
-After the gateway's profile-scoped authorization succeeds, when a supported platform-native event is normalized at the gateway boundary (Telegram: reactions, message edits; Discord: message edits/deletes, thread created/renamed); return ignored.
+After the gateway's agent-scoped authorization succeeds, when a supported platform-native event is normalized at the gateway boundary (Telegram: reactions, message edits; Discord: message edits/deletes, thread created/renamed); return ignored.
 
 `platform`, `event_type`, `payload` (event-type-specific dict — see the per-event contracts below)
 
@@ -921,7 +921,7 @@ Outcome only — never the answer itself.
 
 Observer
 
-In the gateway, once when a session's owner opens a prompt a person answers for that session's viewers (approval, clarify, sudo, secret, password-manager prompts), after it is registered; queued off the prompt path, in the owning profile; return ignored.
+In the gateway, once when a session's owner opens a prompt a person answers for that session's viewers (approval, clarify, sudo, secret, password-manager prompts), after it is registered; queued off the prompt path, in the owning agent; return ignored.
 
 `session_id`, `kind`, `prompt_id`, `execution_generation`, `params`
 
@@ -941,7 +941,7 @@ Identifiers and reason only.
 
 Observer
 
-While a hosted Group Chat member turn runs on the Bot Mode gateway, once per runtime event the member session emits (tool start/complete, approval request, message/reasoning deltas, errors); queued per consumer off the token path; return ignored.
+While a hosted Group Chat member turn runs on the agent's gateway, once per runtime event the member session emits (tool start/complete, approval request, message/reasoning deltas, errors); queued per consumer off the token path; return ignored.
 
 `room_id`, `thread_id`, `member_id`, `turn_id`, `task_id`, `execution_generation`, `kind`, `seq`, `payload`
 
@@ -955,7 +955,7 @@ After claim commit, in dispatcher process before worker spawn; return ignored.
 
 `task_id`, `profile_name`, `board`, `assignee`, `run_id`
 
-Board/task/profile/assignee identifiers.
+Board/task/agent/assignee identifiers.
 
 `kanban_task_completed`
 
@@ -1801,7 +1801,7 @@ The surface that created it: `cli`, `tui`, `desktop`, `acp`, ...
 
 `create` while the session has no messages yet (a new chat), `resume` once it has a conversation (a stored chat being reopened)
 
-**Fires:** In the gateway (`gateway/session_open.py`), when a client connection attaches to a local session it was not already attached to. Once per open: a client re-reading a session it already has open, or reconnecting after a dropped socket, does not fire it again. Two clients opening the same session fire it twice. It runs in the profile that owns the session, so on a gateway serving several profiles each profile's plugins see only their own sessions. The callback runs on its own thread: opening the session never waits for it, but the session's next turn does, for up to 5 s or `plugins.hook_callback_timeout` if that is longer; past that the turn proceeds and the callback keeps running. While a callback for a session is still running, further opens of that session wait behind it as a single call: they fire once when it ends, with the latest open's details. `--safe-mode` / `--ignore-user-config` sessions fire nothing. Messaging chats (Telegram, Discord, ...) do not fire it: their first message starts the session, so use `on_session_start` there.
+**Fires:** In the gateway (`gateway/session_open.py`), when a client connection attaches to a local session it was not already attached to. Once per open: a client re-reading a session it already has open, or reconnecting after a dropped socket, does not fire it again. Two clients opening the same session fire it twice. It runs in the agent that owns the session, so on a gateway serving several agents each agent's plugins see only their own sessions. The callback runs on its own thread: opening the session never waits for it, but the session's next turn does, for up to 5 s or `plugins.hook_callback_timeout` if that is longer; past that the turn proceeds and the callback keeps running. While a callback for a session is still running, further opens of that session wait behind it as a single call: they fire once when it ends, with the latest open's details. `--safe-mode` / `--ignore-user-config` sessions fire nothing. Messaging chats (Telegram, Discord, ...) do not fire it: their first message starts the session, so use `on_session_start` there.
 
 **Return value:** Ignored.
 
@@ -2046,7 +2046,7 @@ Gateway-only replacement session ID.
 
 ### `on_session_delete`
 
-Fires **once per operation, after the transaction commits**, when a session actually went away: deleted (single, bulk, the empty-session sweep, retention prune, ghost-prune maintenance, profile repair) or deliberately archived. Every surface ends in the same session-store operations, so CLI (`hermes sessions delete|prune|archive`, `/exit --delete`), TUI, Desktop/dashboard (single and bulk delete, archive) and the gateway API server are all covered. Plugins that keep per-session state on disk can clean up without polling the session store.
+Fires **once per operation, after the transaction commits**, when a session actually went away: deleted (single, bulk, the empty-session sweep, retention prune, ghost-prune maintenance, agent repair) or deliberately archived. Every surface ends in the same session-store operations, so CLI (`hermes sessions delete|prune|archive`, `/exit --delete`), TUI, Desktop/dashboard (single and bulk delete, archive) and the gateway API server are all covered. Plugins that keep per-session state on disk can clean up without polling the session store.
 
 **Callback signature:**
 
@@ -2076,7 +2076,7 @@ The session the operation targeted. Always present.
 
 `str | None`
 
-Profile that owns the session store (`"default"` for the root home), `None` for a store outside any profile home.
+Agent that owns the session store (`"default"` for the root home), `None` for a store outside any agent home.
 
 `deleted_ids`
 
@@ -2088,9 +2088,9 @@ Every row removed, including cascade-deleted delegate children, compression-chai
 
 `str`, optional
 
-The profile's `sessions/` dir when the caller passed one.
+The agent's `sessions/` dir when the caller passed one.
 
-**Fires:** Post-commit only, and only when something changed: unknown ids, repeat archives and un-archives stay silent. `reason="archive"` means the user hid the session (the transcript is kept and it can be un-archived); the idle auto-archive sweep and profile adoption do not fire. A failing callback is logged and skipped like every other observer and never fails the delete. The payload carries no message content.
+**Fires:** Post-commit only, and only when something changed: unknown ids, repeat archives and un-archives stay silent. `reason="archive"` means the user hid the session (the transcript is kept and it can be un-archived); the idle auto-archive sweep and agent adoption do not fire. A failing callback is logged and skipped like every other observer and never fails the delete. The payload carries no message content.
 
 **Delivery scope:** Process-local — the callback runs only in the process that committed the delete. It is not a durable cross-process delivery channel, and it carries no exactly-once guarantee: external side effects driven from the callback should tolerate a missed or duplicated invocation.
 
@@ -2164,7 +2164,7 @@ Messages before minus after; `None` when unknown.
 
 ### `post_curator_run`
 
-Fires once after a curator pass has written its per-run report directory, so a plugin or shell hook can react to what the curator changed (route new skills to another profile, override an archival, write an audit log) instead of polling `logs/curator/`.
+Fires once after a curator pass has written its per-run report directory, so a plugin or shell hook can react to what the curator changed (route new skills to another agent, override an archival, write an audit log) instead of polling `logs/curator/`.
 
 **Callback signature:**
 
@@ -2182,7 +2182,7 @@ Description
 
 `str`
 
-The run's report directory under the profile's `logs/curator/`.
+The run's report directory under the agent's `logs/curator/`.
 
 `run_json_path`
 
@@ -2202,7 +2202,7 @@ The run's report directory under the profile's `logs/curator/`.
 
 `True` for a preview (`hermes curator run --dry-run`): the report lists what WOULD change and nothing was archived or rewritten. Check it before acting on the report.
 
-**Fires:** in the process that ran the pass (the gateway's scheduled curator tick, or `hermes curator run`), under that profile, after both files are written. A pass whose report directory could not be created fires nothing.
+**Fires:** in the process that ran the pass (the gateway's scheduled curator tick, or `hermes curator run`), under that agent, after both files are written. A pass whose report directory could not be created fires nothing.
 
 **Return value:** Ignored. A callback that raises is logged and skipped; the curator pass is unaffected.
 
@@ -2523,7 +2523,7 @@ Replace `event.text`, then continue normal dispatch with the modified event. Use
 
 Normal dispatch — runs the rest of the auth / pairing / agent-loop chain.
 
-**Use cases:** Listen-only group chats (only respond when tagged; buffer ambient messages into context); human handover (silent-ingest customer messages while owner handles the chat manually); per-profile rate limiting; policy-driven routing.
+**Use cases:** Listen-only group chats (only respond when tagged; buffer ambient messages into context); human handover (silent-ingest customer messages while owner handles the chat manually); per-agent rate limiting; policy-driven routing.
 
 **Example — drop unauthorized DMs silently without triggering the pairing code** (platform-adapter messages; a refused webhook or relay sender never reaches the hook):
 
@@ -2576,7 +2576,7 @@ def register(ctx):
     ctx.register_hook("post_gateway_admission", consume)
 ```
 
-**Fail-open.** A callback that raises, times out (`plugins.hook_callback_timeout`) or returns something else is logged and the message proceeds to the agent, so one buggy plugin cannot block a profile's traffic. A plugin that needs fail-closed behaviour catches its own errors and returns `handled` with its own failure reply. The payload is a snapshot (`source` is `SessionSource.to_dict()`); do not send through adapters directly, return `reply` instead. Dedupe and durable acceptance are the plugin's responsibility.
+**Fail-open.** A callback that raises, times out (`plugins.hook_callback_timeout`) or returns something else is logged and the message proceeds to the agent, so one buggy plugin cannot block an agent's traffic. A plugin that needs fail-closed behaviour catches its own errors and returns `handled` with its own failure reply. The payload is a snapshot (`source` is `SessionSource.to_dict()`); do not send through adapters directly, return `reply` instead. Dedupe and durable acceptance are the plugin's responsibility.
 
 * * *
 
@@ -3009,7 +3009,7 @@ The turn's generation for `approval` / `clarify` events, `None` for request fram
 
 A deep copy of the prompt as the viewers received it (event payload or frame `params`). Every string is redacted with the secret redactor, even when `security.redact_secrets` is off
 
-What the person types is **never** passed. **Return value:** ignored; a raising callback is logged at debug and the prompt is unaffected. Calls run in order on one background worker, never on the agent thread or the event loop and never under a session lock, in the scope of the profile that owns the session (on a multi-profile gateway, only that profile's plugins are called). A slow callback only delays later calls of these two hooks.
+What the person types is **never** passed. **Return value:** ignored; a raising callback is logged at debug and the prompt is unaffected. Calls run in order on one background worker, never on the agent thread or the event loop and never under a session lock, in the scope of the agent that owns the session (on a multi-agent gateway, only that agent's plugins are called). A slow callback only delays later calls of these two hooks.
 
 **When to use which:** `on_human_input_request` is surface-neutral (it also fires on messaging platforms and for the CLI's in-process prompts) but carries no answerable id, fires once for a whole multi-question clarify, and never for secret or password-manager prompts. Use `on_session_prompt` when you need to answer or track a specific prompt of a gateway session. A plugin can detect support with `importlib.util.find_spec("gateway.session_prompt_hooks")`.
 
@@ -3372,7 +3372,7 @@ def register(ctx):
     ctx.register_hook("transform_llm_output", redact, hold_stream=True)
 ```
 
-While a plugin loaded in a profile holds the stream, that profile's sessions show the reply only as the rewritten final:
+While a plugin loaded in an agent holds the stream, that agent's sessions show the reply only as the rewritten final:
 
 Surface
 
@@ -3468,9 +3468,9 @@ Five additional observers (RFC #58548) extend the kanban family. All are observe
 
 ## Shell Hooks
 
-Declare shell-script hooks in your profile's `config.yaml` and Hermes will run them as subprocesses whenever the corresponding plugin-hook event fires — in CLI, gateway, Desktop, TUI, and dashboard chat sessions. No Python plugin authoring required.
+Declare shell-script hooks in your agent's `config.yaml` and Hermes will run them as subprocesses whenever the corresponding plugin-hook event fires — in CLI, gateway, Desktop, TUI, and dashboard chat sessions. No Python plugin authoring required.
 
-Desktop, TUI, and dashboard chat register hooks when building an agent, using that session's profile configuration and consent allowlist. Switching profiles does not reuse another profile's hooks. Existing hook consent requirements and safe-mode behavior still apply; unapproved hooks are skipped rather than silently approved.
+Desktop, TUI, and dashboard chat register hooks when building an agent, using the configuration and consent allowlist of that session's agent. Switching agents does not reuse another agent's hooks. Existing hook consent requirements and safe-mode behavior still apply; unapproved hooks are skipped rather than silently approved.
 
 Use shell hooks when you want a drop-in, single-file script (Bash, Python, anything with a shebang) to:
 
@@ -3599,7 +3599,7 @@ Each time the event fires, Hermes spawns a subprocess for every matching hook (m
 }
 ```
 
-`profile` names the Hermes profile that fired the hook (`"default"` outside profiles), so one script can serve every profile behind a multiplexed gateway; the subprocess also runs with that profile's `HERMES_HOME`. `tool_name` and `tool_input` are `null` for non-tool events (`pre_llm_call`, `subagent_stop`, session lifecycle). The `extra` dict carries all event-specific kwargs (`user_message`, `conversation_history`, `child_role`, `duration_ms`, …). Unserialisable values are stringified rather than omitted.
+`profile` names the Hermes agent that fired the hook (`"default"` outside named agents), so one script can serve every agent behind a multiplexed gateway; the subprocess also runs with that agent's `HERMES_HOME`. `tool_name` and `tool_input` are `null` for non-tool events (`pre_llm_call`, `subagent_stop`, session lifecycle). The `extra` dict carries all event-specific kwargs (`user_message`, `conversation_history`, `child_role`, `duration_ms`, …). Unserialisable values are stringified rather than omitted.
 
 `extra.kanban_task_id` identifies the board task owned by the execution firing the hook. It is empty for ordinary sessions, delegated children and in-process cron runs, even if their process inherited a worker environment. `extra.task_id` keeps its existing turn/session meaning. Use the board identity in a policy hook instead of inferring it from workspace paths. The hook subprocess still has its worker identity environment stripped; payload metadata does not grant worker authority. The same field is included by the shared outbound-webhook payload builder.
 
@@ -3792,7 +3792,7 @@ printf '{}\n'
 
 ### Consent model
 
-Each unique `(event, command)` pair prompts the user for approval the first time Hermes sees it, then persists the decision to `~/.hermes/shell-hooks-allowlist.json`. Subsequent runs (CLI or gateway) skip the prompt. The classic CLI asks on its terminal before it opens its gateway session; the gateway re-reads `hooks:` and the allowlist whenever a local session (CLI, TUI, Desktop) is created or resumed, so a hook added, approved, removed or revoked since the gateway started takes effect then. A change to a profile's allowlist or `hooks:` block (an approval, `hermes hooks revoke`, an edit) also takes effect within about 30 seconds without any session opening, on every profile a gateway serves.
+Each unique `(event, command)` pair prompts the user for approval the first time Hermes sees it, then persists the decision to `~/.hermes/shell-hooks-allowlist.json`. Subsequent runs (CLI or gateway) skip the prompt. The classic CLI asks on its terminal before it opens its gateway session; the gateway re-reads `hooks:` and the allowlist whenever a local session (CLI, TUI, Desktop) is created or resumed, so a hook added, approved, removed or revoked since the gateway started takes effect then. A change to an agent's allowlist or `hooks:` block (an approval, `hermes hooks revoke`, an edit) also takes effect within about 30 seconds without any session opening, on every agent a gateway serves.
 
 Three escape hatches bypass the interactive prompt — any one is sufficient:
 
@@ -3800,7 +3800,7 @@ Three escape hatches bypass the interactive prompt — any one is sufficient:
 2.  `HERMES_ACCEPT_HOOKS=1` environment variable
 3.  `hooks_auto_accept: true` in `~/.hermes/config.yaml`
 
-Only a foreground `hermes chat` (or `hermes rl`) ever asks. The gateway, cron, `hermes mcp-serve --tools` (the mcp-serve plugin), `hermes acp` and CI never prompt, even when stdin looks like a terminal (a hidden console from a Windows login-item launcher does), so they need one of these three or an allowlist entry. Otherwise a newly-added hook stays un-registered and a warning names the profile's allowlist file it is missing from (`profiles/<name>/shell-hooks-allowlist.json` for a non-default profile). `hermes gateway run --accept-hooks` (like `HERMES_ACCEPT_HOOKS=1` on the gateway) approves the hooks of every profile that gateway serves, including hooks added after it started.
+Only a foreground `hermes chat` (or `hermes rl`) ever asks. The gateway, cron, `hermes mcp-serve --tools` (the mcp-serve plugin), `hermes acp` and CI never prompt, even when stdin looks like a terminal (a hidden console from a Windows login-item launcher does), so they need one of these three or an allowlist entry. Otherwise a newly-added hook stays un-registered and a warning names the agent's allowlist file it is missing from (`profiles/<name>/shell-hooks-allowlist.json` for a non-default agent). `hermes gateway run --accept-hooks` (like `HERMES_ACCEPT_HOOKS=1` on the gateway) approves the hooks of every agent that gateway serves, including hooks added after it started.
 
 **Script edits are silently trusted.** The allowlist keys on the exact command string, not the script's hash, so editing the script on disk does not invalidate consent. `hermes hooks doctor` flags mtime drift so you can spot edits and decide whether to re-approve.
 
@@ -3892,7 +3892,7 @@ Secrets: prefer `secret_env` (the name of an environment variable, typically set
 
 ### Wire format
 
-Each firing POSTs a JSON body with the same top-level shape as shell hooks' stdin, plus delivery metadata. `profile` names the Hermes profile that emitted the event (`"default"` outside profiles), so receivers behind a multiplexed gateway can tell profiles apart:
+Each firing POSTs a JSON body with the same top-level shape as shell hooks' stdin, plus delivery metadata. `profile` names the Hermes agent that emitted the event (`"default"` outside named agents), so receivers behind a multiplexed gateway can tell agents apart:
 
 ```
 {

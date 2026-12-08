@@ -269,7 +269,7 @@ Effect
 
 **No effect.** Hermes no longer reads it. `hermes acp` / `hermes-acp` runs as a viewer of the gateway daemon and never starts the `config.yaml` MCP servers itself, so there is no ACP-side startup to skip.
 
-The ACP process does no MCP discovery. The gateway daemon starts the `mcp_servers` from its own profile's `config.yaml` once at gateway boot, and ACP sessions get those servers through the `platform_toolsets.acp` rules [above](#what-hermes-exposes-in-acp-mode). Setting the variable on the ACP subprocess or on the gateway does not change that. Use `platform_toolsets.acp` or `no_mcp` to keep configured servers out of ACP sessions.
+The ACP process does no MCP discovery. The gateway daemon starts the `mcp_servers` from its own agent's `config.yaml` once at gateway boot, and ACP sessions get those servers through the `platform_toolsets.acp` rules [above](#what-hermes-exposes-in-acp-mode). Setting the variable on the ACP subprocess or on the gateway does not change that. Use `platform_toolsets.acp` or `no_mcp` to keep configured servers out of ACP sessions.
 
 The editor's `session/new` `mcpServers` are passed to the gateway and attached to that canonical session (see [Editor-provided MCP servers](#editor-provided-mcp-servers)), whether or not the variable is set.
 

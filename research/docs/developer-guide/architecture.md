@@ -282,9 +282,9 @@ One AIAgent class serves CLI, gateway, ACP, batch, and API server. Platform diff
 
 Optional subsystems (MCP, plugins, memory providers, RL environments) use registry patterns and check\_fn gating, not hard dependencies.
 
-**Profile isolation**
+**Agent isolation**
 
-Each profile (`hermes -p <name>`) gets its own HERMES\_HOME, config, memory, sessions, and gateway PID. Multiple profiles run concurrently.
+Each agent (`hermes -p <name>`) gets its own HERMES\_HOME, config, memory, sessions, and gateway PID. Multiple agents run concurrently.
 
 ## File Dependency Chain
 

@@ -30,7 +30,7 @@ Both are stored in `~/.hermes/memories/` and are injected into the system prompt
 
 One agent per Hermes home
 
-Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [profile](/docs/user-guide/profiles) by design — give a second agent its own profile, and if they need shared memory, use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
+Don't point two agent processes at the same Hermes home directory. Memory writes are automatic and load back into the system prompt at session start, so two writers sharing one home will compound each other's entries into state neither of them (nor you) authored. Memory is scoped per [agent](/docs/user-guide/profiles) by design — give the second process its own agent, and if they need shared memory, use an [external memory provider](/docs/user-guide/features/memory-providers) instead.
 
 info
 
@@ -83,7 +83,7 @@ The most common report looks like this: you tell the agent where something lives
     
 2.  **Check the write wasn't staged.** With `write_approval: true`, writes outside the interactive CLI are held for review and never reach the file until approved — run `/memory pending` and `/memory approve all`. See [Controlling memory writes](#controlling-memory-writes-write_approval).
     
-3.  **Check you are reading the same memory you wrote.** Memory is per [profile](/docs/user-guide/profiles): `hermes -p work` (or `work chat` / `work gateway start`) reads `~/.hermes/profiles/work/memories/`, not `~/.hermes/memories/`. A CLI session in the default profile and a Telegram bot on another profile do not share notes. `hermes profile list` shows what exists.
+3.  **Check you are reading the same memory you wrote.** Memory is per [agent](/docs/user-guide/profiles): `hermes -p work` (or `work chat` / `work gateway start`) reads `~/.hermes/profiles/work/memories/`, not `~/.hermes/memories/`. A CLI session in the default agent and a Telegram bot on another agent do not share notes. `hermes profile list` shows what exists.
     
 4.  **Check memory is enabled.** `memory.memory_enabled: false` (or `memory` under `agent.disabled_toolsets`) removes the tool entirely — the model cannot save anything, whatever it says. See [Configuration](#configuration).
     
@@ -309,7 +309,7 @@ The learning journey is a timeline view of everything Hermes has learned — sav
 -   **TUI** — `/journey` (aliases: `/learning`, `/memory-graph`) opens the timeline as an overlay.
 -   **Desktop app** — `/journey` opens the Star Map / memory-graph panel, an interactive visual of the same nodes.
 
-A skill appears on the timeline as soon as it has a learning signal: it was created in this profile (a `/learn` result or a foreground `skill_manage` create), created by the background review, or used at least once. Bundled skills and hand-written skills that have never been used stay out of the timeline.
+A skill appears on the timeline as soon as it has a learning signal: it was created in this agent (a `/learn` result or a foreground `skill_manage` create), created by the background review, or used at least once. Bundled skills and hand-written skills that have never been used stay out of the timeline.
 
 Beyond viewing, the journey is also where you **prune and correct** what Hermes has learned:
 
@@ -350,7 +350,7 @@ With only `memory_enabled: false` (user profile still on), the tool stays — it
 
 ### External recall size
 
-External memory providers return their full prefetched context by default, up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000 characters); recall above that still spills so a runaway provider can't overflow the context window. `memory.prefetch_spill_enabled: true` opts the active profile into replacing oversized recall with a head/tail preview and a file path. This can reduce replayed context, but the relevance-ranked middle is no longer immediately visible to the model. Prefer your provider's own recall budget when available.
+External memory providers return their full prefetched context by default, up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000 characters); recall above that still spills so a runaway provider can't overflow the context window. `memory.prefetch_spill_enabled: true` opts the active agent into replacing oversized recall with a head/tail preview and a file path. This can reduce replayed context, but the relevance-ranked middle is no longer immediately visible to the model. Prefer your provider's own recall budget when available.
 
 The opt-in uses the shared `hooks.output_spill` threshold, preview lengths, and directory; `hooks.output_spill.enabled: false` still disables it. Normal plugin hooks continue to spill by default, independently of the memory opt-in. Settings are captured at provider registration: restart Hermes after changing them. See [oversized prefetch results](/docs/developer-guide/memory-provider-plugin#oversized-prefetch-results) for the configuration details.
 
@@ -467,7 +467,7 @@ Fork usage is persisted in `session_model_usage` with `task='background_review'`
 
 ### Allowing a narrowly scoped extra review tool (`extra_tools`)
 
-Background review can use memory, skill-management, and read-only file tools by default. If a profile provides another tool that is safe for unattended review, opt it in by name:
+Background review can use memory, skill-management, and read-only file tools by default. If an agent provides another tool that is safe for unattended review, opt it in by name:
 
 ```
 auxiliary:

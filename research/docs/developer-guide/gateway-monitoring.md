@@ -50,7 +50,7 @@ Cron execution lifecycle
 
 Durable `claimed/running/completed/failed/unknown` states, bounded source and error class, opaque hashed job key, elapsed duration when timestamps exist, and delivery outcome when the scheduler knows it; terminal states make a fail-open flush attempt that can delay completion by up to one second
 
-Signals carry `service.name`, version, supervision mode, and a stable one-way hash of the install id so an operator can distinguish instances without exporting account/profile identity or the raw install identifier.
+Signals carry `service.name`, version, supervision mode, and a stable one-way hash of the install id so an operator can distinguish instances without exporting account/agent identity or the raw install identifier.
 
 `hermes.gateway.active_agents`, `hermes.gateway.background_work`, and `hermes.gateway.background_delegations` are complementary. `active_agents` counts foreground message turns plus in-flight cron jobs plus API runs — the work the gateway drains on shutdown. `background_work` counts detached work that `active_agents` never includes: backgrounded `delegate_task` subagents, `terminal(background=true)` processes, and kanban workers; it is **task-granular** — a fan-out batch of N subagents counts as N — so it reflects real concurrent subagent load. `background_delegations` counts only async delegation **units** (each `delegate_task` dispatch is one, a fan-out batch is one), matching the async pool's capacity accounting; alert it against `delegation.max_concurrent_children` to see slot pressure. Sum `active_agents` and `background_work` for total live work per instance; use `background_delegations` for pool-saturation.
 
@@ -168,7 +168,7 @@ Recommended operator views:
 3.  a cron lifecycle feed keyed only by opaque `hermes.job_key`;
 4.  separate alerts for box absence, local bridge down, scheduler stale, cron failed/unknown, delivery failure, and overdue/catch-up activity.
 
-Keep alert thresholds and routing in deployment-owned configuration. Do not add job names, prompts, outputs, schedules, destinations, raw errors, profile names, or account identity merely to make a dashboard easier to read.
+Keep alert thresholds and routing in deployment-owned configuration. Do not add job names, prompts, outputs, schedules, destinations, raw errors, agent names, or account identity merely to make a dashboard easier to read.
 
 ## Release-validation scenarios
 
@@ -205,7 +205,7 @@ This plane is a **fixed, enumerated, content-free vocabulary** by design. Adding
 
 ### Content-free invariant (applies to every change)
 
-Before adding anything, confirm it cannot carry content. Numbers, booleans, ages, durations, monotonic counts, and one-way hashes are safe. **Never** add an attribute that can hold a job name, prompt, output, schedule, destination, raw exception text, file path, profile name, account id, or free-form string. When you must key a record to a job/entity, hash it (`sha256(...)[:24]`, see `_job_key` in `agent/monitoring/cron_health.py`) — never emit the raw id. All string attributes that could touch user input must pass through `redaction.redact_for_export` and be truncated (see `_span_attrs` in `agent/monitoring/otlp_exporter.py`).
+Before adding anything, confirm it cannot carry content. Numbers, booleans, ages, durations, monotonic counts, and one-way hashes are safe. **Never** add an attribute that can hold a job name, prompt, output, schedule, destination, raw exception text, file path, agent name, account id, or free-form string. When you must key a record to a job/entity, hash it (`sha256(...)[:24]`, see `_job_key` in `agent/monitoring/cron_health.py`) — never emit the raw id. All string attributes that could touch user input must pass through `redaction.redact_for_export` and be truncated (see `_span_attrs` in `agent/monitoring/otlp_exporter.py`).
 
 ### Adding a new gauge/metric
 
@@ -248,10 +248,10 @@ Decode the captured OTLP payload and assert the new name/attribute is present AN
 
 Separate from the OTLP export above, and off unless the hosting deployment turns it on. A deployment that wants to know its gateway is alive without polling it stamps `GATEWAY_STATUS_REPORT_URL` into the gateway's launch environment. The gateway then POSTs a small report to that URL about every two minutes (`beat`). When it suspends its own machine under scale-to-zero, it starts one more (`goodbye`) just before it asks for the suspend, and does not wait for it. No beat follows a goodbye for up to a minute, so a late beat cannot contradict it while the machine goes down. A gateway whose suspend was not accepted, or that sees its wall clock jump as it does when its machine resumes, sends its next beat without waiting out the minute.
 
--   **Only the deployment can turn it on.** There is no default URL and no `config.yaml` key. The variable is launch-only: a value in a profile `.env` or from a secret source is ignored, and the `.env` writers refuse it.
+-   **Only the deployment can turn it on.** There is no default URL and no `config.yaml` key. The variable is launch-only: a value in an agent's `.env` or from a secret source is ignored, and the `.env` writers refuse it.
 -   **URL shape.** An absolute `https` URL whose `t` query parameter holds the credential, the shape of `GATEWAY_RELAY_SLEEP_URL`. The gateway moves the credential into `Authorization: Bearer` and sends to the URL without it. The URL and the credential are never logged.
--   **One sender per machine and report URL.** Only the default profile's gateway reports, and it holds a machine-local lock for the URL while it does, so a host that runs one gateway per profile sends one stream of reports.
--   **Not passed on.** The URL, like `GATEWAY_RELAY_SLEEP_URL`, is removed from the environment of the processes the gateway starts for the agent (the terminal tool, agent and delivery workers). A gateway it starts or restarts inherits the ones it was launched with, and so does `hermes update`, which restarts gateways. A profile's own `GATEWAY_RELAY_SLEEP_URL` still wins for that profile's gateway. A gateway started by hand from the terminal tool does not inherit either; it still loads a sleep URL set in its profile's `.env`.
+-   **One sender per machine and report URL.** Only the default agent's gateway reports, and it holds a machine-local lock for the URL while it does, so a host that runs one gateway per agent sends one stream of reports.
+-   **Not passed on.** The URL, like `GATEWAY_RELAY_SLEEP_URL`, is removed from the environment of the processes the gateway starts for the agent (the terminal tool, agent and delivery workers). A gateway it starts or restarts inherits the ones it was launched with, and so does `hermes update`, which restarts gateways. An agent's own `GATEWAY_RELAY_SLEEP_URL` still wins for that agent's gateway. A gateway started by hand from the terminal tool does not inherit either; it still loads a sleep URL set in its agent's `.env`.
 -   **Interval.** Two minutes with 10% jitter, unless the receiver sets another. A stored reply may carry `Report-Interval: <seconds>`, a positive whole number; the gateway then reports at that interval, kept within 60 and 600 seconds, with the same jitter. A stored reply without a valid one sets the interval back to two minutes, and the header on any other reply is ignored. The interval is held in memory only, never in a file, `config.yaml` or the environment: every gateway process starts at two minutes and sends its first report at once.
 -   **Replies.** `2xx` is stored. `429`/`503` wait for `Retry-After`, at most 10 minutes. `401`/`403` back off 2, 4, 8, 16, 32 and then 60 minutes until a report is stored again. A network error or another `5xx` gets one retry a few seconds later. A goodbye is never retried, but a wait asked for in its reply holds the next beat. The reply body is never read: a receiver can set the interval and ask for a wait, and cannot steer the gateway in any other way.
 -   **Stop.** A gateway that begins to stop, for a restart or for good, tries one last beat that says it is not running, with the state `draining`. One attempt with a three-second limit, never retried, and skipped while a wait or a back-off is running or within the silence after a goodbye. The stop does not wait for it; the process's exit does, so a stopped gateway can exit about three seconds later when the sender lock, the status read or the receiver is slow to answer. A gateway that ends without stopping (`SIGKILL`, a crash) sends none.
@@ -286,7 +286,19 @@ Per platform key: `state` and, when one is set, `error_code`
 
 `valid`, `terminal` or `unknown`; absent when the gateway could not read it
 
-`status` is the form an unverified `/api/status` caller already gets, cut down to these fields. Platform keys are the ones that endpoint shows: `<platform>`, or `<profile>:<platform>` for a platform the gateway serves for another profile. No install id, profile list, session counts, messages, prompts, config, error text, paths or version are sent.
+`status.version`
+
+The release version, as `/api/status` shows it; absent when it could not be read
+
+`status.memory`
+
+`pressure` (`ok`, `elevated`, `critical` or `unknown`), `system_total_mb`, `system_available_mb`, `last_boot_suspected_oom` and `boot_id` (when this gateway life started); absent when it could not be read
+
+`status.disk`
+
+`pressure` for the volume that holds the Hermes home, the same four levels; absent when it could not be read
+
+`status` is the form the dashboard's public `/api/status` body already has, cut down to these fields. Platform keys are the ones that endpoint shows: `<platform>`, or `<profile>:<platform>` for a platform the gateway serves for another agent. `memory` and `disk` are the advisory readouts of that body without their other numbers: no process size, swap, disk size or free space is sent. No install id, agent list, session counts, messages, prompts, config, error text, paths or commit are sent.
 
 The contract and its test vectors are in `tests/fixtures/status_report/v1/`; the code is `gateway/status_report/`.
 

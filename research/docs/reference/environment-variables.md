@@ -436,11 +436,11 @@ Fallback STT language hint, used only when both the provider's own `language` an
 
 `HERMES_HOME`
 
-Select the configuration and user-data home. A literal `~` or `$VAR` in the value is expanded (fish does not expand `~` inside `VAR=~/…`), so it never resolves relative to the current directory. Defaults to `~/.hermes` on POSIX and `%LOCALAPPDATA%\hermes` on Windows; the official Docker image uses `/opt/data`. Profile/runtime context can select a more specific home.
+Select the configuration and user-data home. A literal `~` or `$VAR` in the value is expanded (fish does not expand `~` inside `VAR=~/…`), so it never resolves relative to the current directory. Defaults to `~/.hermes` on POSIX and `%LOCALAPPDATA%\hermes` on Windows; the official Docker image uses `/opt/data`. Agent/runtime context can select a more specific home.
 
 `HERMES_CONFIG_BACKEND`
 
-Select where the profile's `config.yaml` user layer is read and written. `file` (the default) is the local `config.yaml`; `remote` is [Remote Config](/docs/user-guide/remote-config). Any other value, or a remote backend that cannot serve config, stops Hermes at startup with an error instead of falling back to defaults. An explicitly empty value in a `.env` resets a stale shell value to `file`. Read from the launch environment, the launch home's `.env` and the managed `.env`, never from `config.yaml`. See [Config backend](/docs/developer-guide/config-backend).
+Select where the agent's `config.yaml` user layer is read and written. `file` (the default) is the local `config.yaml`; `remote` is [Remote Config](/docs/user-guide/remote-config). Any other value, or a remote backend that cannot serve config, stops Hermes at startup with an error instead of falling back to defaults. An explicitly empty value in a `.env` resets a stale shell value to `file`. Read from the launch environment, the launch home's `.env` and the managed `.env`, never from `config.yaml`. See [Config backend](/docs/developer-guide/config-backend).
 
 `HERMES_CONFIG_REMOTE_URL`
 
@@ -456,7 +456,7 @@ This agent's id in the [Remote Config](/docs/user-guide/remote-config) plane; re
 
 `HERMES_KANBAN_HOME`
 
-Override the shared Hermes root that anchors the kanban board (db + workspaces + worker logs). Falls back to `get_default_hermes_root()` (the parent of any active profile). Useful for tests and unusual deployments
+Override the shared Hermes root that anchors the kanban board (db + workspaces + worker logs). Falls back to `get_default_hermes_root()` (the parent of any active agent). Useful for tests and unusual deployments
 
 `HERMES_KANBAN_BOARD`
 
@@ -464,7 +464,7 @@ Pin the active kanban board for this process. Takes precedence over `~/.hermes/k
 
 `HERMES_KANBAN_DB`
 
-Pin the kanban database file path directly (highest precedence; beats `HERMES_KANBAN_BOARD` and `HERMES_KANBAN_HOME`). The dispatcher injects this into worker subprocess env so profile workers converge on the dispatcher's board
+Pin the kanban database file path directly (highest precedence; beats `HERMES_KANBAN_BOARD` and `HERMES_KANBAN_HOME`). The dispatcher injects this into worker subprocess env so agent workers converge on the dispatcher's board
 
 `HERMES_KANBAN_WORKSPACES_ROOT`
 
@@ -484,11 +484,11 @@ Description
 
 `HERMES_PORTAL_BASE_URL`
 
-Override Nous Portal URL (for development/testing). Per-profile under multiplexing: set it in the served profile's `.env`.
+Override Nous Portal URL (for development/testing). Per-agent under multiplexing: set it in the served agent's `.env`.
 
 `NOUS_INFERENCE_BASE_URL`
 
-Override Nous inference API URL. Also the only non-production host a Portal response may name: when the Portal's returned inference URL matches this override it is accepted and persisted instead of being healed to production. Per-profile under multiplexing.
+Override Nous inference API URL. Also the only non-production host a Portal response may name: when the Portal's returned inference URL matches this override it is accepted and persisted instead of being healed to production. Per-agent under multiplexing.
 
 `HERMES_NOUS_MIN_KEY_TTL_SECONDS`
 
@@ -586,7 +586,7 @@ Browser session inactivity timeout in seconds
 
 `AGENT_BROWSER_*`
 
-No longer read. On update, values in the profile's `.env` are copied into config when the key is unset (`browser.engine: auto` and `browser.headed: false` count as unset; a relative `AGENT_BROWSER_PROFILE` becomes an absolute path): `AGENT_BROWSER_EXECUTABLE_PATH` → `browser.executable_path`, `AGENT_BROWSER_PROFILE` → `browser.user_data_dir`, `AGENT_BROWSER_ARGS` → `browser.chromium_args`, `AGENT_BROWSER_HEADED` → `browser.headed`, `AGENT_BROWSER_ENGINE` → `browser.engine`.
+No longer read. On update, values in the agent's `.env` are copied into config when the key is unset (`browser.engine: auto` and `browser.headed: false` count as unset; a relative `AGENT_BROWSER_PROFILE` becomes an absolute path): `AGENT_BROWSER_EXECUTABLE_PATH` → `browser.executable_path`, `AGENT_BROWSER_PROFILE` → `browser.user_data_dir`, `AGENT_BROWSER_ARGS` → `browser.chromium_args`, `AGENT_BROWSER_HEADED` → `browser.headed`, `AGENT_BROWSER_ENGINE` → `browser.engine`.
 
 `FAL_KEY`
 
@@ -1994,7 +1994,7 @@ Host/bind address for the API server (default: `127.0.0.1`). `API_SERVER_KEY` is
 
 `API_SERVER_MODEL_NAME`
 
-Model name advertised on `/v1/models`. Defaults to the profile name (or `hermes-agent` for the default profile). Useful for multi-user setups where frontends like Open WebUI need distinct model names per connection.
+Model name advertised on `/v1/models`. Defaults to the agent name (or `hermes-agent` for the default agent). Useful for multi-user setups where frontends like Open WebUI need distinct model names per connection.
 
 `GATEWAY_PROXY_URL`
 
@@ -2016,11 +2016,11 @@ Comma-separated user IDs allowed across all platforms
 
 Allow all users without allowlists (`true`/`false`, default: `false`). Also configurable via `gateway.allow_all_users` in `config.yaml`; the env var wins when both are set.
 
-### Web Dashboard & Hermes Desktop
+### Webapp & Hermes Desktop
 
-Auth for the [web dashboard](/docs/user-guide/features/web-dashboard) and for connecting [Hermes Desktop to a remote backend](/docs/user-guide/features/web-dashboard#connecting-hermes-desktop-to-a-remote-backend). Per the secrets-only convention, credentials belong in `~/.hermes/.env`; the OAuth `client_id` is better set under `dashboard.oauth` in `config.yaml` (env wins when set).
+Auth for the gateway [Webapp](/docs/user-guide/features/webapp-auth) and for connecting [Hermes Desktop to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend). For interactive CLI setup, use `hermes webapp register` (Nous Portal OAuth) or `hermes webapp password` (username/password). The `HERMES_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
 
-Three dashboard-auth providers ship in the box. For a remote Hermes Desktop connection or any internet-facing dashboard, the recommended provider is **OAuth (Nous Portal)** — set `HERMES_DASHBOARD_OAUTH_CLIENT_ID` (provision it with `hermes dashboard register`). The bundled **username/password** provider (`HERMES_DASHBOARD_BASIC_AUTH_*`) is the quickest option for a backend on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use the **self-hosted OIDC** provider (`HERMES_DASHBOARD_OIDC_*`). Either way, a non-loopback bind (`hermes dashboard --host 0.0.0.0`) engages the auth gate. See [Web Dashboard → Authentication](/docs/user-guide/features/web-dashboard#authentication-gated-mode) for the full picture.
+Four sign-in providers ship in the box. For a remote Hermes Desktop connection or any internet-facing Webapp, the recommended provider is **OAuth (Nous Portal)** — run `hermes webapp register` (which stores the client in `<gateway_home>/webapp/sign-in-registration.json`) or inject `HERMES_DASHBOARD_OAUTH_CLIENT_ID` for hosted/container deploys. The bundled **username/password** provider (`hermes webapp password` or `HERMES_DASHBOARD_BASIC_AUTH_*`) is the quickest option on a trusted LAN or behind a VPN, but is not suitable for direct public-internet exposure. To authenticate against your own identity provider, use **self-hosted OIDC** (`HERMES_DASHBOARD_OIDC_*`). For token-only secret-managed deploys, use `HERMES_DASHBOARD_SESSION_TOKEN`. Either way, a non-loopback bind (`hermes webapp --host 0.0.0.0`) or non-loopback `webapp.public_url` engages the sign-in gate. See [Webapp Authentication](/docs/user-guide/features/webapp-auth) for the full picture.
 
 Variable
 
@@ -2028,7 +2028,7 @@ Description
 
 `HERMES_DASHBOARD_BASIC_AUTH_USERNAME`
 
-Username for the bundled username/password dashboard-auth provider (`plugins/dashboard_auth/basic`). Activates the provider when set together with a password. Overrides `dashboard.basic_auth.username`.
+Username for the bundled username/password sign-in provider (`plugins/dashboard_auth/basic`). Activates the provider when set together with a password. Overrides `dashboard.basic_auth.username` (or set via `hermes webapp password`).
 
 `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD`
 
@@ -2036,7 +2036,7 @@ Plaintext password for the basic provider (hashed in-memory at load). Wins over 
 
 `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH`
 
-scrypt password hash for the basic provider (preferred — no plaintext at rest). Compute with `python -c "from plugins.dashboard_auth.basic import hash_password; print(hash_password('PW'))"`. Overrides `dashboard.basic_auth.password_hash`.
+scrypt password hash for the basic provider (preferred — no plaintext at rest). Set via `hermes webapp password` or compute with `python -c "from plugins.dashboard_auth.basic import hash_password; print(hash_password('PW'))"`. Overrides `dashboard.basic_auth.password_hash`.
 
 `HERMES_DASHBOARD_BASIC_AUTH_SECRET`
 
@@ -2048,15 +2048,15 @@ Access-token lifetime for the basic provider (default 12h). Overrides `dashboard
 
 `HERMES_DASHBOARD_OAUTH_CLIENT_ID`
 
-OAuth client id (`agent:{instance_id}`) for the gated/public dashboard, activating the Nous (`plugins/dashboard_auth/nous`) provider. Overrides `dashboard.oauth.client_id`. Provision it with `hermes dashboard register`.
+OAuth client id (`agent:{instance_id}`) for hosted/container deploys using the Nous (`plugins/dashboard_auth/nous`) provider. Overrides `dashboard.oauth.client_id`. For self-hosted Webapp installs, prefer `hermes webapp register` (which writes `<gateway_home>/webapp/sign-in-registration.json`).
 
 `HERMES_DASHBOARD_SESSION_TOKEN`
 
-Per-process session token for the dashboard's sensitive `/api` routes, minted by the launcher that spawns `hermes dashboard` (Desktop shell, link-style integrations). A value injected by the parent process is kept as-is: a `HERMES_DASHBOARD_SESSION_TOKEN` line in `~/.hermes/.env` does not replace it. Unset, the server mints a fresh token per start.
+Deployment session token for gated token-only deploys (`plugins/dashboard_auth/session_token`, supports `file:<path>`) and per-process token for launcher-spawned backends. A value injected by the parent process is kept as-is: a `HERMES_DASHBOARD_SESSION_TOKEN` line in `~/.hermes/.env` does not replace it. See [Deployment session token](/docs/user-guide/features/webapp-auth#deployment-session-token).
 
 `HERMES_DASHBOARD_PUBLIC_URL`
 
-Complete public URL the dashboard is reached at behind a reverse proxy. It controls OAuth callback construction, adds its exact hostname to the HTTP Host/WebSocket Origin guard, and requires the auth gate for non-loopback public hosts even when the backend binds to loopback. Overrides `dashboard.public_url`.
+Legacy public URL for the deprecated standalone `hermes dashboard` / `hermes serve` process only (overrides `dashboard.public_url`). The gateway Webapp reads `webapp.public_url` in `config.yaml` and ignores this variable.
 
 `HERMES_DASHBOARD_OIDC_ISSUER`
 
@@ -2072,7 +2072,7 @@ Requested OIDC scopes for the self-hosted OIDC provider (default `openid profile
 
 `HERMES_DESKTOP_REMOTE_URL`
 
-(Desktop side) Base URL of the remote backend, e.g. `http://host:9119`. When set, overrides the in-app Gateway URL; you still sign in from the Gateway settings panel (OAuth redirect or username/password, whichever the backend advertises).
+(Desktop side) Base URL of the remote backend, e.g. `http://host:9119`. When set, overrides the in-app Machine URL; you still sign in from the Machine settings panel (OAuth redirect or username/password, whichever the backend advertises).
 
 `HERMES_DESKTOP_HERMES`
 
@@ -2674,7 +2674,7 @@ Per-platform connect timeout during gateway startup and reconnect (seconds; `0`/
 
 `HERMES_GATEWAY_BUSY_INPUT_MODE`
 
-Default gateway busy-input behavior: `queue`, `steer`, or `interrupt`. Can be overridden for the active profile with `/busy`.
+Default gateway busy-input behavior: `queue`, `steer`, or `interrupt`. Can be overridden for the active agent with `/busy`.
 
 `HERMES_GATEWAY_BUSY_ACK_ENABLED`
 
@@ -2762,7 +2762,7 @@ Description
 
 `HERMES_MAX_ITERATIONS`
 
-Max tool-calling iterations per conversation (default: 500)
+Max tool-calling iterations per conversation (default: unlimited)
 
 `HERMES_INFERENCE_MODEL`
 
@@ -2798,7 +2798,7 @@ Deprecated compatibility variable for tool progress mode (still read by the gate
 
 `HERMES_HUMAN_DELAY_MODE` / `HERMES_HUMAN_DELAY_MIN_MS` / `HERMES_HUMAN_DELAY_MAX_MS`
 
-No longer read. Response pacing is the `human_delay` section of each profile's `config.yaml` (`mode`, `min_ms`, `max_ms`), so multiplexed profiles keep independent pacing.
+No longer read. Response pacing is the `human_delay` section of each agent's `config.yaml` (`mode`, `min_ms`, `max_ms`), so multiplexed agents keep independent pacing.
 
 `HERMES_QUIET`
 
@@ -2814,7 +2814,7 @@ Set by the kanban dispatcher when spawning a worker (task UUID). Workers and the
 
 `HERMES_ACP_SKIP_CONFIGURED_MCP`
 
-Obsolete. No longer read, and has no effect. `hermes acp` is a viewer of the gateway daemon and never starts `config.yaml` MCP servers itself. The gateway starts its profile's `mcp_servers` at boot (filtered for ACP by `platform_toolsets.acp`), and the editor's `session/new` `mcpServers` are attached by the gateway either way. See [ACP host integration](/docs/user-guide/features/acp#host-integration).
+Obsolete. No longer read, and has no effect. `hermes acp` is a viewer of the gateway daemon and never starts `config.yaml` MCP servers itself. The gateway starts its agent's `mcp_servers` at boot (filtered for ACP by `platform_toolsets.acp`), and the editor's `session/new` `mcpServers` are attached by the gateway either way. See [ACP host integration](/docs/user-guide/features/acp#host-integration).
 
 `HERMES_API_TIMEOUT`
 
@@ -2862,7 +2862,7 @@ Startup-liveness watchdog for `hermes gateway run`: if the process does not reac
 
 `HERMES_STARTUP_WATCHDOG_TIMEOUT_S`
 
-Startup watchdog timeout in seconds (default: `300`). Slow-but-alive phases (state.db schema migrations, repair, construction-time archive/prune/VACUUM) hold their own progress leases, so raise this only when a large install's startup is legitimately longer than five minutes _outside_ those phases (many multiplexed profiles, thousands of skills on a slow disk). Bridged from `gateway.startup_watchdog_timeout_seconds` in `config.yaml` when unset.
+Startup watchdog timeout in seconds (default: `300`). Slow-but-alive phases (state.db schema migrations, repair, construction-time archive/prune/VACUUM) hold their own progress leases, so raise this only when a large install's startup is legitimately longer than five minutes _outside_ those phases (many multiplexed agents, thousands of skills on a slow disk). Bridged from `gateway.startup_watchdog_timeout_seconds` in `config.yaml` when unset.
 
 `HERMES_AGENT_TIMEOUT_WARNING`
 
@@ -2962,7 +2962,7 @@ When this variable is set, `write_file` and `patch` may only target paths inside
 
 The official Docker image sets `HERMES_WRITE_SAFE_ROOT=/opt/data` alongside `HERMES_HOME=/opt/data` so the agent cannot escape the mounted data volume.
 
-**Do not add this to `~/.hermes/.env` unless you intend to sandbox writes.** A common mistake is pointing it at a project directory while expecting the agent to edit `~/.hermes/cron/jobs.json`, `~/.hermes/skills/`, or scripts under a profile — those paths are outside the sandbox and every `write_file`/`patch` to them fails with an `outside HERMES_WRITE_SAFE_ROOT` error.
+**Do not add this to `~/.hermes/.env` unless you intend to sandbox writes.** A common mistake is pointing it at a project directory while expecting the agent to edit `~/.hermes/cron/jobs.json`, `~/.hermes/skills/`, or scripts under an agent — those paths are outside the sandbox and every `write_file`/`patch` to them fails with an `outside HERMES_WRITE_SAFE_ROOT` error.
 
 To allow both a workspace and Hermes state, list both prefixes (order does not matter):
 

@@ -435,7 +435,7 @@ hermes --continue    # Resume the most recent session
 hermes -c            # Short form
 ```
 
-That should bring you back to the session you just had. If it doesn't, check whether you're in the same profile and whether the session actually saved. This matters later when you're juggling multiple setups or machines.
+That should bring you back to the session you just had. If it doesn't, check whether you're in the same agent and whether the session actually saved. This matters later when you're juggling multiple setups or machines.
 
 ## 5\. Try Key Features
 
@@ -599,9 +599,9 @@ Re-run `hermes gateway setup` and check `hermes gateway status`
 
 `hermes --continue` can't find old session
 
-Switched profiles or session never saved
+Switched agents or session never saved
 
-Check `hermes sessions list` and confirm you're in the right profile
+Check `hermes sessions list` and confirm you're in the right agent
 
 Model unavailable or odd fallback behavior
 
@@ -678,4 +678,4 @@ Resume last session
 -   **[AI Providers](/docs/integrations/providers)** — Full provider list and setup details
 -   **[Skills System](/docs/user-guide/features/skills)** — Reusable workflows and knowledge
 -   **[Tips & Best Practices](/docs/guides/tips)** — Power user tips
--   **[Moving to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)** — `hermes backup` migrates your whole setup (or [a single profile](/docs/reference/faq#moving-a-single-profile-to-another-machine)); no need to rebuild from scratch
+-   **[Moving to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)** — `hermes backup` migrates your whole setup (or [a single agent](/docs/reference/faq#moving-a-single-profile-to-another-machine)); no need to rebuild from scratch

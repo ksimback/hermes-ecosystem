@@ -620,7 +620,7 @@ Multi-agent list
 
 `archive/agents-list.json`
 
-Use Hermes profiles
+Use Hermes agents
 
 Channel bindings
 

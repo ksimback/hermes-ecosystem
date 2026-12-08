@@ -46,7 +46,7 @@ Where commands start when `terminal.cwd` is unset or unusable
 
 `default_cwd`
 
-Bot Desktop, `computer_use` and the browser following the terminal
+Agent screen, `computer_use` and the browser following the terminal
 
 `supports_streams` + the environment's `exec_prefix()`
 
@@ -211,7 +211,7 @@ Hermes keeps `~` as the backend default, so every new sandbox resolves its own h
 
 `default_cwd` is read on every command, so keep it cheap (no network calls). Relative paths are ignored, because Hermes would anchor them on the host.
 
-## Bot Desktop and `computer_use`
+## Agent screen and `computer_use`
 
 The screen, `computer_use` and the browser follow the terminal into Docker and SSH sandboxes (and the Singularity plugin's) by spawning long-lived processes there with stdin and stdout left open. A plugin backend can opt in the same way:
 
@@ -224,9 +224,9 @@ class AcmeBoxEnvironment:
         return ["acmebox", "exec", "--stdin", self.sandbox_id, "--"]
 ```
 
-The sandbox image still needs the desktop stack (Xvnc, Xfce, Chromium, `cua-driver`); `nousresearch/hermes-sandbox:desktop` has it. Bot Desktop and the browser keep their scratch files under the environment's `get_temp_dir()`. An environment that doesn't subclass `BaseEnvironment` and has no such method gets the same default `BaseEnvironment` uses.
+The sandbox image still needs the desktop stack (Xvnc, Xfce, Chromium, `cua-driver`); `nousresearch/hermes-sandbox:desktop` has it. The agent screen and the browser keep their scratch files under the environment's `get_temp_dir()`. An environment that doesn't subclass `BaseEnvironment` and has no such method gets the same default `BaseEnvironment` uses.
 
-A terminal backend runs only in-process: its environment object is what the terminal tool, file tools, `exec_prefix()` and the `~` home resolution all drive. Under `plugins.isolation: host` the object cannot cross the host boundary, so creating the environment refuses with a message naming `plugins.isolation: in_process` (before the host starts a sandbox), and Bot Desktop refuses a `supports_streams` backend the same way.
+A terminal backend runs only in-process: its environment object is what the terminal tool, file tools, `exec_prefix()` and the `~` home resolution all drive. Under `plugins.isolation: host` the object cannot cross the host boundary, so creating the environment refuses with a message naming `plugins.isolation: in_process` (before the host starts a sandbox), and the agent screen refuses a `supports_streams` backend the same way.
 
 ## Session isolation semantics
 
@@ -236,13 +236,13 @@ If your sandbox is **resumed by name** (a durable VM the backend re-attaches to)
 
 A hosted deployment runs many tenants' agents in one Hermes process, and each agent's commands, code, background processes and files live in that agent's own remote sandbox. A backend that provides those sandboxes sets `serves_hosted_scopes = True`. With a hosted `hermes_scope.Scope` bound (a tenant other than `local`), Hermes refuses every backend without it, the built-ins included, so nothing a hosted agent runs ever runs on the Hermes host.
 
-**Identity.** The sandbox is the agent's, not the task's or the session's: `SandboxIdentity(scope.tenant, scope.agent)` from `terminal_backends/hosted_scope.py`, never a tool argument, task id or profile path. All of an agent's sessions share one sandbox; two agents never do, even with the same agent name in different tenants. `create_environment` additionally receives `scope=` (the bound scope) and `sandbox=` (the identity), and `task_id` is `sandbox.key`. Create or resume the sandbox that `sandbox` names and nothing else.
+**Identity.** The sandbox is the agent's, not the task's or the session's: `SandboxIdentity(scope.tenant, scope.agent)` from `terminal_backends/hosted_scope.py`, never a tool argument, task id or agent home path. All of an agent's sessions share one sandbox; two agents never do, even with the same agent name in different tenants. `create_environment` additionally receives `scope=` (the bound scope) and `sandbox=` (the identity), and `task_id` is `sandbox.key`. Create or resume the sandbox that `sandbox` names and nothing else.
 
 **The guard.** Hermes wraps the environment you return in `ScopedEnvironment`. Every call made through it first checks that the bound scope names the same agent, and raises `CrossAgentHandleRefused` otherwise (including when no scope is bound), then passes that scope to your method as `scope=`. Your environment must implement the hosted operation interface: `execute`, `cleanup`, `stop_idle`, `start_process`, `attach_process` and `stop_process`, plus `fetch_file`, `fetch_realpath` and `get_temp_dir` when it has them, each accepting `scope=` (a named parameter or `**kwargs`). An environment that lacks one, or would drop the scope, is refused with `HostedSandboxRequired` when it is created. The idle reaper runs with no scope bound: its `stop_idle` (suspend: keep the workspace, resume on the next call) and `cleanup` (destroy) calls run under the scope that created the sandbox. An idle hosted sandbox is always suspended with `stop_idle`, never destroyed in its place; a sandbox with a background process still running is never reaped.
 
 **Tools.** In a hosted scope the terminal, `execute_code` (always the remote kernel, never the host's), background processes and the file tools (read, write, patch, search) all go through your environment. The file tools never take a host fast path and never open, write, list, stat or dereference the requested path on the host: their path policies (credential denylists, protected files) judge the path's lexical form. Media the agent names (vision, video, image-generation references) is read inside the sandbox, and an oversized tool result is written into it, never on the host. Background processes, and the completion, watch and heartbeat events they produce, carry the agent's sandbox key; another agent's process is indistinguishable from a missing one and its events stay queued for it.
 
-**Refused in a hosted scope.** Tools with no sandbox route yet fail closed before any setup, file or process (`tools/context.py`): the browser tools, computer use and desktop UI, image/video generation, text to speech, skills, cron jobs and their scripts, delegation, kanban, catalog and connection management, onboarding, and every MCP server from the profile's config (stdio servers are never started). So are the paths outside the tool registry that would act on the host: checkpoints and rollback, inline skill shell, `@`\-references, the workspace git probe, media delivery by host path, connector file inputs, document extraction and voice transcription.
+**Refused in a hosted scope.** Tools with no sandbox route yet fail closed before any setup, file or process (`tools/context.py`): the browser tools, computer use and desktop UI, image/video generation, text to speech, skills, cron jobs and their scripts, delegation, kanban, catalog and connection management, onboarding, and every MCP server from the agent's own config (stdio servers are never started). So are the paths outside the tool registry that would act on the host: checkpoints and rollback, inline skill shell, `@`\-references, the workspace git probe, media delivery by host path, connector file inputs, document extraction and voice transcription.
 
 **Long-lived processes.** A hosted environment also implements:
 

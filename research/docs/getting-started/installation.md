@@ -22,7 +22,7 @@ Bundled packages contain the agent, Python, supported dependencies, and prebuilt
 
 A `Hermes-Setup` bootstrap installer is different: it downloads a source installation and builds the desktop app. See [Hermes Desktop](/docs/user-guide/desktop).
 
-There is no separate remote-only Desktop download. To use Desktop with a Hermes backend on another machine, install one of the packages above and connect it from **Settings → Gateways**; see [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
+There is no separate remote-only Desktop download. To use Desktop with a Hermes backend on another machine, install one of the packages above and connect it from **Settings → Machines**; see [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend).
 
 Desktop bundle OS requirements and fallbacks
 
@@ -164,7 +164,7 @@ That logs you in, sets Nous as your provider, and turns on the Tool Gateway in o
 
 Already running Hermes on another machine?
 
-You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single profile to another machine](/docs/reference/faq#moving-a-single-profile-to-another-machine)). Note that a profile export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export) explains which to use.
+You don't need to rebuild your setup from scratch. Restore a full backup with `hermes import` (see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)), or bring over a single agent with `hermes profile import` (see [Moving a single agent to another machine](/docs/reference/faq#moving-a-single-profile-to-another-machine)). Note that an agent export excludes credentials by design, so an export alone is not a full backup — [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export) explains which to use.
 
 * * *
 

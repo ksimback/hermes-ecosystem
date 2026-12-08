@@ -21,7 +21,7 @@ Tasks where the agent does one turn and stops don't need `/goal`. Tasks where _y
 
 `/goal` and [Kanban](/docs/user-guide/features/kanban) both keep Hermes working without you re-prompting, so it's tempting to assume one flows into the other. It doesn't — the boundary is sharp:
 
--   **`/goal` is single-session.** The loop feeds continuation prompts back into _this_ conversation until the judge says done. Setting a goal never creates a kanban card, never assigns work to another profile, and never fans out. There is no handoff to the board, implicit or otherwise.
+-   **`/goal` is single-session.** The loop feeds continuation prompts back into _this_ conversation until the judge says done. Setting a goal never creates a kanban card, never assigns work to another agent, and never fans out. There is no handoff to the board, implicit or otherwise.
 -   **Kanban is a board of many tasks.** Each card is dispatched to its own worker process with its own session. Cards, dependencies, assignees, and handoffs live on the board — not in `/goal`.
 -   **The overlap is deliberate, and small.** A kanban card created with `--goal` runs the same Ralph-style continuation engine as `/goal` — but _inside that one card's worker session_. It borrows the engine, not the board. See [Goal-mode cards](/docs/user-guide/features/kanban#goal-mode-cards---goal).
 
@@ -33,7 +33,7 @@ Keep iterating on one task in this chat until it's done
 
 `/goal <text>`
 
-Many independent tasks, with dependencies, handoffs, or multiple profiles
+Many independent tasks, with dependencies, handoffs, or multiple agents
 
 [Kanban](/docs/user-guide/features/kanban) — `hermes kanban create …`
 
@@ -108,6 +108,10 @@ Drop the wait barrier and resume the loop immediately.
 `/goal gate add <command>`
 
 Add a **quality gate**: a shell command that must pass before the goal can be judged done. See [Quality gates](#quality-gates).
+
+`/goal gate add --freeze <path> <command>`
+
+Add a gate and freeze the files it checks, so the agent cannot pass it by editing them. See [Freezing what a gate checks](#freezing-what-a-gate-checks).
 
 `/goal gate` or `/goal gate list`
 
@@ -230,6 +234,27 @@ How it works, each turn:
 Gates persist with the goal in the session store's `state_meta` (they survive `/resume` and context compression), and gate management (`/goal gate …`) is safe mid-run on the gateway — gates only run at turn boundary.
 
 Gates and contracts compose: use a contract to shape _what the agent aims for_, and gates to make _"done" mechanically checkable_. When both are set, gates run first.
+
+### Freezing what a gate checks
+
+A gate proves the goal is done only if the agent can't change the check itself. Without a freeze, an agent stuck on a failing test can edit the test until it passes (an assert weakened, the expectation rewritten to match the bug, a `conftest.py` that skips the file), and the gate goes green.
+
+`--freeze <path>` hashes the named files or directories when you add the gate:
+
+```
+/goal gate add --freeze tests/test_auth.py --freeze tests/fixtures scripts/run_tests.sh tests/test_auth.py
+/goal gate add --freeze tests,conftest.py pytest tests
+```
+
+At each turn boundary the gate first re-hashes its frozen paths. If any byte changed, or a file was added, removed or renamed under a frozen directory, the gate fails _without running_. The agent is told which paths changed and asked to restore them, and the attempt counts toward the gate's retries like any other failure. Once the files match again, the gate runs normally.
+
+-   Paths are relative to the directory the gate runs in; quote one that contains spaces (`--freeze "my tests"`). When you add the gate, these are refused: a missing path, a directory with more than 10,000 entries, a directory containing a symlink (its target could change without the snapshot noticing; freeze the target instead), and a directory containing a repository (`.git` hooks and config run code but change on every commit; freeze the test files, not the repo root).
+-   Only the cache directories a check regenerates on each run (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) are left out of the snapshot, so a passing run never counts as tampering. Everything else is included, a stray `.pyc` too. A frozen gate runs with a fresh private Python bytecode cache (`PYTHONPYCACHEPREFIX`), so bytecode the agent leaves in those directories is never loaded in place of the frozen source.
+-   The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught. The freeze stops an agent from taking the shortcut of editing its check; it is not a sandbox against an agent racing the gate on purpose.
+-   Freeze every input the check reads that must not change: configuration such as a root `conftest.py`, `pytest.ini` or a runner script counts too.
+-   Freezing is opt-in per gate. A goal that legitimately adds tests should freeze only the files that must not change.
+-   To change a frozen file on purpose, `/goal gate remove` the gate and add it again. This takes a new snapshot.
+-   `/goal gate list` shows each gate's frozen paths. Freezes persist with the gate across `/resume` and context compression.
 
 ## Parking on a background process: automatic, with a manual override
 

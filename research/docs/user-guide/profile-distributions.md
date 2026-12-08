@@ -1,12 +1,12 @@
-# Profile Distributions: Share a Whole Agent
+# Agent Distributions: Share a Whole Agent
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions
 
-A **profile distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
+An **agent distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
 
-If a [profile](/docs/user-guide/profiles) is a local agent, a distribution is that agent made shareable.
+If an [agent](/docs/user-guide/profiles) lives on one machine, a distribution is that agent made shareable.
 
-## Two ways to share a profile
+## Two ways to share an agent
 
 Hermes has two sharing paths, and they answer different questions. Distributions are the durable one; export files are the quick one.
 
@@ -58,9 +58,9 @@ Made with
 
 Pick a **distribution** when the agent is a product you'll keep improving and other people should track: a team's reviewed internal agent, a community release, the same agent deployed to five machines.
 
-Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/export` in chat, hand over the file, they run `/import`. See [Export and import a profile file](#export-and-import-a-profile-file).
+Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/export` in chat, hand over the file, they run `/import`. See [Export and import an agent file](#export-and-import-a-profile-file).
 
-The two aren't exclusive. Plenty of authors dogfood a profile, `/export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
+The two aren't exclusive. Plenty of authors dogfood an agent, `/export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
 
 ## What this means
 
@@ -119,9 +119,9 @@ Good fits:
 
 Not a fit:
 
--   **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/export` needs none of that — see [Export and import a profile file](#export-and-import-a-profile-file). Same for backing up or moving a profile to a new machine.
+-   **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/export` needs none of that — see [Export and import an agent file](#export-and-import-a-profile-file). Same for backing up or moving an agent to a new machine.
 -   **You want to share your desktop theme and layout.** A distribution carries the agent — SOUL, config, skills, cron, MCP, plugins. An export made from the desktop app also carries the look: skin, light/dark mode, custom themes, rail color, and window layout.
--   **You want to share API keys alongside the agent.** `auth.json`, `.env` and the other credential stores Hermes reads from a profile (`.op.env`, `npmrc`, OAuth and bot token files, `honcho.json`, `mem0.json`, `teams_pipeline_store.json`, `mcp-tokens/`, `vault/`, `proxy/`, browser profiles, platform sessions, and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc` at the root or nested under a skill) are deliberately excluded from distributions. Each installer brings their own credentials. (Export files strip them too.)
+-   **You want to share API keys alongside the agent.** `auth.json`, `.env` and the other credential stores Hermes reads from an agent (`.op.env`, `npmrc`, OAuth and bot token files, `honcho.json`, `mem0.json`, `teams_pipeline_store.json`, `mcp-tokens/`, `vault/`, `proxy/`, browser profiles, platform sessions, and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc` at the root or nested under a skill) are deliberately excluded from distributions. Each installer brings their own credentials. (Export files strip them too.)
 -   **You want to share memories / sessions / conversation history.** Those are user data, not distribution content. Never shipped. (Export files are different here — read [what an export contains](#what-an-export-file-contains) before sending one.)
 
 caution
@@ -136,9 +136,9 @@ Below is the full end-to-end flow. Pick the side you care about.
 
 ## For authors: publishing a distribution
 
-### Step 1 — Start from a working profile
+### Step 1 — Start from a working agent
 
-Build and refine the agent like any other profile:
+Build and refine the agent like any other agent:
 
 ```
 hermes profile create research-bot
@@ -179,7 +179,7 @@ That's the whole manifest. Every field except `name` has a sensible default.
 
 warning
 
-Do this **before** running `git init` or `git add`. If you have already chatted with the profile, run setup, or otherwise used it, the directory now contains files you must not ship: `.env`, `auth.json`, `memories/`, `sessions/`, `state.db*`, `logs/`, and more.
+Do this **before** running `git init` or `git add`. If you have already chatted with the agent, run setup, or otherwise used it, the directory now contains files you must not ship: `.env`, `auth.json`, `memories/`, `sessions/`, `state.db*`, `logs/`, and more.
 
 Create `~/.hermes/profiles/research-bot/.gitignore` with at minimum:
 
@@ -248,7 +248,7 @@ This mirrors the [hard-excluded paths](#whats-not-in-a-distribution-ever) that t
 
 For cron, commit only `cron/jobs.json`. Hermes treats every other entry under `cron/` as runtime state (locks, ledgers, output, suggestions, and future scheduler sidecars) and never installs or replaces it from a distribution. Root-level hidden entries under `skills/` are likewise local Hermes bookkeeping; hidden files inside an authored skill directory remain part of that skill.
 
-A shipped job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's profile timezone. See [Pinned and local-time jobs in a shipped profile](/docs/user-guide/features/cron#pinned-and-local-time-jobs-in-a-shipped-profile).
+A shipped job can pin its own `timezone` (for example a 09:00 `America/New_York` market update that every installer gets at the same instant) while the others follow each user's own timezone. See [Pinned and local-time jobs in a shipped agent](/docs/user-guide/features/cron#pinned-and-local-time-jobs-in-a-shipped-profile).
 
 ### Step 4 — Push to a git repo
 
@@ -328,7 +328,7 @@ Actually preserved by default — the installer may have tuned model or provider
 
 `memories/`, `sessions/`, `state.db*`, `auth.json`, `.env` and the other credential stores (including those below a distribution-owned directory, such as `platforms/pairing/` and `platforms/whatsapp/session/`) and the recovery copies Hermes keeps of them (`state-snapshots/`, `auth.json.corrupt`, `.env.bak-*`), `logs/`, `workspace/`, `plans/`, `home/`, `*_cache/`, `local/`
 
-Never touched, and `distribution_owned` cannot claim a credential store. An update that ships a file where your profile has a directory holding one (a file named `platforms`) is refused before anything is written
+Never touched, and `distribution_owned` cannot claim a credential store. An update that ships a file where your agent has a directory holding one (a file named `platforms`) is refused before anything is written
 
 You can override the distribution-owned list in the manifest:
 
@@ -355,7 +355,7 @@ What happens:
 
 1.  Clones the repo into a temporary directory.
 2.  Reads `distribution.yaml`, shows you the manifest (name, version, description, author, required env vars).
-3.  Checks each required env var against your shell environment and the target profile's existing `.env`. Marks each as `✓ set` or `needs setting` so you know exactly what to configure.
+3.  Checks each required env var against your shell environment and the target agent's existing `.env`. Marks each as `✓ set` or `needs setting` so you know exactly what to configure.
 4.  Asks for confirmation. Pass `-y` / `--yes` to skip.
 5.  Copies distribution-owned files into `~/.hermes/profiles/research-bot/` (or wherever the manifest's `name` resolves). The [hard-excluded paths](#whats-not-in-a-distribution-ever) are stripped during this copy, even if the author accidentally left them in the repo.
 6.  Writes `.env.EXAMPLE` with the required keys commented out — copy to `.env` and fill in.
@@ -385,9 +385,9 @@ hermes profile install git@github.com:your-org/internal-bot.git
 hermes profile install ~/my-profile-in-progress/
 ```
 
-### Override the profile name
+### Override the agent name
 
-Two users wanting the same distribution under different profile names:
+Two users wanting the same distribution under different agent names:
 
 ```
 # Alice
@@ -398,7 +398,7 @@ hermes profile install github.com/acme/support-bot --name support-eu --alias
 
 ### Fill in env vars
 
-After install, the agent's profile contains a `.env.EXAMPLE`:
+After install, the agent's directory contains a `.env.EXAMPLE`:
 
 ```
 # Environment variables required by this Hermes distribution.
@@ -444,7 +444,7 @@ Environment variables:
   SERPAPI_KEY (optional) — SerpAPI key for web search
 ```
 
-`hermes profile list` also shows a `Distribution` column so at a glance you can see which of your profiles came from repos and which you hand-built:
+`hermes profile list` also shows a `Distribution` column so at a glance you can see which of your agents came from repos and which you hand-built:
 
 ```
  Profile          Model                        Gateway      Alias        Distribution
@@ -676,9 +676,9 @@ hermes profile install ~/.hermes/profiles/research-bot --name research-bot-test
 
 * * *
 
-## Export and import a profile file
+## Export and import an agent file
 
-When you don't need versioning, skip the repo. `/export` packs a profile into a single `.tar.gz`; `/import` unpacks it as a new profile on the other end. Credentials are stripped on the way out.
+When you don't need versioning, skip the repo. `/export` packs an agent into a single `.tar.gz`; `/import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
 
 ### Export
 
@@ -690,7 +690,7 @@ In the CLI, TUI, or desktop chat:
 /export research-bot -o ~/Desktop/research-bot.tar.gz
 ```
 
-Without `-o`, the CLI and TUI place the archive in Hermes's managed `profile-exports/` directory under the default Hermes home, not in the current working directory. This keeps routine exports out of source checkouts and prevents a generated profile snapshot from being mistaken for a repository source file. If the Hermes home itself lives inside a Git checkout (some Docker/custom deployments), the archive goes to `~/.hermes-profile-exports/` or, failing that, a per-user directory under the OS temp dir — never into the checkout. If no safe automatic location exists at all (every candidate is inside a Git checkout), the export refuses with "No safe automatic export destination" and you must pass `-o` with a path outside the checkout. An explicit `-o` path is still honored when you intentionally choose where to save the archive.
+Without `-o`, the CLI and TUI place the archive in Hermes's managed `profile-exports/` directory under the default Hermes home, not in the current working directory. This keeps routine exports out of source checkouts and prevents a generated agent snapshot from being mistaken for a repository source file. If the Hermes home itself lives inside a Git checkout (some Docker/custom deployments), the archive goes to `~/.hermes-profile-exports/` or, failing that, a per-user directory under the OS temp dir — never into the checkout. If no safe automatic location exists at all (every candidate is inside a Git checkout), the export refuses with "No safe automatic export destination" and you must pass `-o` with a path outside the checkout. An explicit `-o` path is still honored when you intentionally choose where to save the archive.
 
 Or from a shell, same machinery:
 
@@ -701,11 +701,11 @@ hermes profile export research-bot -o ./research-bot.tar.gz
 
 In the **desktop app** there are three doors, all landing on a native save dialog:
 
--   **⌘K → Export profile…**
--   Right-click a profile square in the sidebar rail → **Export profile…**
+-   **⌘K → Export agent…**
+-   Right-click an agent square in the agent rail → **Export agent…**
 -   The import button beside the rail's **+** covers the other direction
 
-A desktop export adds one extra file the CLI doesn't: `desktop.json`, carrying your skin, light/dark mode, any custom theme definitions the skin needs, the profile's rail color, and your window layout. That's why a profile shared from the desktop arrives _looking_ like yours, not just behaving like yours.
+A desktop export adds one extra file the CLI doesn't: `desktop.json`, carrying your skin, light/dark mode, any custom theme definitions the skin needs, the agent's rail color, and your window layout. That's why an agent shared from the desktop arrives _looking_ like yours, not just behaving like yours.
 
 ### Import
 
@@ -719,27 +719,27 @@ hermes profile import ./research-bot.tar.gz
 hermes profile import ./research-bot.tar.gz --name research-bot-2
 ```
 
-The profile name is inferred from the archive unless you pass `--name`. Importing over an existing profile is refused — rename or delete the old one first. A shell wrapper (`research-bot` → `hermes -p research-bot`) is created when the name doesn't collide with an existing command.
+The agent name is inferred from the archive unless you pass `--name`. Importing over an existing agent is refused — rename or delete the old one first. A shell wrapper (`research-bot` → `hermes -p research-bot`) is created when the name doesn't collide with an existing command.
 
-Importing in the desktop app also applies the `desktop.json` overlay and drops you into the new profile on a fresh chat. Importing a desktop-made archive from the CLI is fine — the overlay file rides along on disk and applies the next time you open that profile in the desktop.
+Importing in the desktop app also applies the `desktop.json` overlay and drops you into the new agent on a fresh chat. Importing a desktop-made archive from the CLI is fine — the overlay file rides along on disk and applies the next time you open that agent in the desktop.
 
 note
 
-You cannot import as `default` — that name is the built-in root profile (`~/.hermes`). Pass `--name something-else`.
+You cannot import as `default` — that name is the built-in root agent (`~/.hermes`). Pass `--name something-else`.
 
 ### What an export file contains
 
-Always excluded, both profile types: `auth.json`, `.env` and the other credential stores Hermes reads from a profile (OAuth and bot token files such as WeChat's `weixin/accounts/`, `honcho.json`, `mcp-tokens/`, `vault/`, the iron-proxy keys in `proxy/`, browser profiles including the `/browser connect` one in `chrome-debug/`, platform sessions and pairing stores, the Teams pipeline's `teams_pipeline_store.json` with its Graph webhook `clientState`), and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc`, at the root or nested under a skill. Your API keys never leave the machine. `honcho.json` and `mem0.json` can hold the provider's API key next to its settings, so after an import run `hermes honcho setup` or `hermes memory setup` again.
+Always excluded, both agent types: `auth.json`, `.env` and the other credential stores Hermes reads from an agent (OAuth and bot token files such as WeChat's `weixin/accounts/`, `honcho.json`, `mcp-tokens/`, `vault/`, the iron-proxy keys in `proxy/`, browser profiles including the `/browser connect` one in `chrome-debug/`, platform sessions and pairing stores, the Teams pipeline's `teams_pipeline_store.json` with its Graph webhook `clientState`), and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc`, at the root or nested under a skill. Your API keys never leave the machine. `honcho.json` and `mem0.json` can hold the provider's API key next to its settings, so after an import run `hermes honcho setup` or `hermes memory setup` again.
 
-**The default profile** (`~/.hermes`) is exported through an allow-list — only known Hermes artifacts, so an unrelated file sitting in your home directory can't get swept in:
+**The default agent** (`~/.hermes`) is exported through an allow-list — only known Hermes artifacts, so an unrelated file sitting in your home directory can't get swept in:
 
 `config.yaml`, `SOUL.md`, `MEMORY.md`, `USER.md`, `todo.json`, `system_prompt.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `skills/`, `plugins/`, `cron/`, `scripts/`, `sessions/`, `memories/`, `knowledge/`, `preferences/`, and `desktop.json` when the desktop staged one.
 
-**A named profile** (`~/.hermes/profiles/<name>`) copies the whole directory minus those credential stores, `home/` (the `HOME` of Hermes' tool subprocesses, where `git`, `ssh`, `gh`, `npm` and skill CLIs keep their credentials), and the recovery copies Hermes keeps of them (`backups/`, `state-snapshots/`, any `auth.json.*` or `.env.bak*`, and the `config.yaml.bak-<timestamp>` copies `hermes update` writes). A copy you name yourself, such as `config.yaml.bak-my-note`, is exported, with its secrets redacted like `config.yaml`'s. That's broader — if the profile has `state.db`, logs, or caches, they go in the archive too, and the file gets big.
+**A named agent** (`~/.hermes/profiles/<name>`) copies the whole directory minus those credential stores, `home/` (the `HOME` of Hermes' tool subprocesses, where `git`, `ssh`, `gh`, `npm` and skill CLIs keep their credentials), and the recovery copies Hermes keeps of them (`backups/`, `state-snapshots/`, any `auth.json.*` or `.env.bak*`, and the `config.yaml.bak-<timestamp>` copies `hermes update` writes). A copy you name yourself, such as `config.yaml.bak-my-note`, is exported, with its secrets redacted like `config.yaml`'s. That's broader — if the agent has `state.db`, logs, or caches, they go in the archive too, and the file gets big.
 
 Read your archive before you send it
 
-An export is a snapshot of your profile, not a curated release. Unlike a distribution, it **can** include `memories/`, `sessions/`, and `USER.md` — and nothing scans skills, memories, or your persona for anything personal you wrote into them. Credentials are filtered by filename; content is not.
+An export is a snapshot of your agent, not a curated release. Unlike a distribution, it **can** include `memories/`, `sessions/`, and `USER.md` — and nothing scans skills, memories, or your persona for anything personal you wrote into them. Credentials are filtered by filename; content is not.
 
 Before sharing with someone else, list what's inside:
 
@@ -765,7 +765,7 @@ The installer hard-excludes these paths even if an author accidentally ships the
 -   `*_cache/` — image / audio / document caches
 -   `local/` — user-reserved customization namespace
 
-When you clone a distribution as an installer, these simply aren't copied into your profile directory. When you update, your copies stay put. If you installed the same distribution on five machines, you have five isolated sets of this data — one per machine.
+When you clone a distribution as an installer, these simply aren't copied into your agent directory. When you update, your copies stay put. If you installed the same distribution on five machines, you have five isolated sets of this data — one per machine.
 
 caution
 
@@ -773,12 +773,12 @@ This exclusion runs at **install / update time on the installer's machine**. It 
 
 ## Security and trust
 
-Profile distributions are unsigned by default. You're trusting:
+Agent distributions are unsigned by default. You're trusting:
 
 -   **The git host** (GitHub / GitLab / wherever) to serve the bytes the author pushed.
 -   **The author** to not ship a malicious SOUL, skills, or cron jobs.
 
-Cron jobs from a distribution are **not auto-scheduled** — newly shipped jobs are installed paused. Review them with `hermes -p <name> cron list` and resume only the jobs you trust. SOUL.md and skills ARE active as soon as you start chatting with the profile, so read them before your first run if you're installing from someone you don't know.
+Cron jobs from a distribution are **not auto-scheduled** — newly shipped jobs are installed paused. Review them with `hermes -p <name> cron list` and resume only the jobs you trust. SOUL.md and skills ARE active as soon as you start chatting with the agent, so read them before your first run if you're installing from someone you don't know.
 
 Rough analogy: installing a distribution is like installing a browser extension or a VS Code extension. Low friction, high power, trust the source. For internal company distributions, use a private repo and your normal git auth — nothing new to configure.
 
@@ -786,20 +786,20 @@ Future versions may add signing, a lockfile (`.distribution-lock.yaml`) with a r
 
 ## Under the hood
 
-For implementation details, precise CLI behavior, and all flags, see the [Profile Commands reference](/docs/reference/profile-commands#distribution-commands).
+For implementation details, precise CLI behavior, and all flags, see the [Agent Commands reference](/docs/reference/profile-commands#distribution-commands).
 
 The short version:
 
 -   `install`, `update`, `info` live inside `hermes profile` — not a parallel command tree.
 -   The manifest format is YAML with a tiny required schema (`name` only).
 -   The installer uses your local `git` binary for cloning, so any auth your shell already handles (SSH keys, credential helpers) works transparently.
--   After clone, `.git/` is stripped — the installed profile isn't itself a git checkout, avoiding "oh my, I accidentally committed my `.env` to the distribution's git history" traps.
--   Reserved profile names (`hermes`, `test`, `tmp`, `root`, `sudo`) are rejected at install time to avoid collisions with common binaries.
+-   After clone, `.git/` is stripped — the installed agent isn't itself a git checkout, avoiding "oh my, I accidentally committed my `.env` to the distribution's git history" traps.
+-   Reserved agent names (`hermes`, `test`, `tmp`, `root`, `sudo`) are rejected at install time to avoid collisions with common binaries.
 
 ## See also
 
--   [Profiles: Running Multiple Agents](/docs/user-guide/profiles) — the base concept
--   [Profile Commands reference](/docs/reference/profile-commands) — every flag, every option
+-   [Agents](/docs/user-guide/profiles) — the base concept
+-   [Agent Commands reference](/docs/reference/profile-commands) — every flag, every option
 -   [`hermes profile export` / `import`](/docs/reference/profile-commands#hermes-profile-export) — the CLI form of [export files](#export-and-import-a-profile-file)
 -   [Slash Commands reference](/docs/reference/slash-commands) — `/export`, `/import`, and every other in-chat command
 -   [Using SOUL with Hermes](/docs/guides/use-soul-with-hermes) — authoring personalities

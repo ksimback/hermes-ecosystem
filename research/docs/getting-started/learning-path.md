@@ -103,13 +103,13 @@ tip
 
 Cron jobs let Hermes Agent run tasks on a schedule — daily summaries, periodic checks, automated reports — without you being present.
 
-### "I want a team of specialist Bots"
+### "I want a team of specialist agents"
 
-Create named Bots with their own model, memory, skills, routines, and chats, then bring them together in group chats or through `@mentions`.
+Create named agents with their own model, memory, skills, routines, and chats, then bring them together in group chats or through `@mentions`.
 
 1.  [Desktop](/docs/user-guide/desktop)
-2.  [Profiles](/docs/user-guide/profiles)
-3.  [Bot Mode](/docs/user-guide/bot-mode)
+2.  [Agents](/docs/user-guide/profiles)
+3.  [Agents view](/docs/user-guide/bot-mode)
 4.  [Cron Scheduling](/docs/user-guide/features/cron)
 5.  [Multi-connection Desktop](/docs/user-guide/multi-connection-desktop)
 
@@ -183,11 +183,11 @@ Persistent memory across sessions
 
 [Memory](/docs/user-guide/features/memory)
 
-**Bot Mode**
+**Agents**
 
-Named specialist Bots with persistent chats, routines, group chats, and `@mentions`
+Named specialist agents with persistent chats, routines, group chats, and `@mentions`
 
-[Bot Mode](/docs/user-guide/bot-mode)
+[Agents view](/docs/user-guide/bot-mode)
 
 **Context Files**
 

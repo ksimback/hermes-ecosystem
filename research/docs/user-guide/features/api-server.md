@@ -63,7 +63,7 @@ API requests use the gateway's durable admission queue. Structured image content
 
 `POST /v1/chat/completions` and `POST /v1/responses` accept an `Idempotency-Key` header. What a key guarantees depends on the execution mode:
 
--   **Canonical mode** (the gateway runs a session authority): a key is a durable admission identity. The first request with it is admitted and runs once, and the key belongs to that admission from then on. Keys are scoped to the authenticated API profile and credential, so another profile or a rotated `API_SERVER_KEY` reusing the same client key is a new request. The rest of this section describes this mode.
+-   **Canonical mode** (the gateway runs a session authority): a key is a durable admission identity. The first request with it is admitted and runs once, and the key belongs to that admission from then on. Keys are scoped to the authenticated agent and credential, so another agent or a rotated `API_SERVER_KEY` reusing the same client key is a new request. The rest of this section describes this mode.
 -   **Legacy mode** (no session authority): non-streaming requests are deduplicated by a 5-minute in-memory cache. Streaming requests are not deduplicated.
 
 `/v1/runs` keys have their own ledger and 24-hour retention (see the Runs API below).
@@ -89,7 +89,7 @@ After a session is deleted (`DELETE /api/sessions/{id}`), its admissions are kep
 
 note
 
-By default the response store retains the 1,000 most recently settled identities per profile (10 per stored-response slot). Pending or running identities are not counted and are never dropped, and deleting a response removes its identity sooner. This is a current default, not a replay guarantee.
+By default the response store retains the 1,000 most recently settled identities per agent (10 per stored-response slot). Pending or running identities are not counted and are never dropped, and deleting a response removes its identity sooner. This is a current default, not a replay guarantee.
 
 An explicit `X-Hermes-Session-Id` is never remapped. The deleted session's id stays retired even after pruning. An exact keyed retry whose identity is still retained there replays, and a changed one is refused as a conflict. A request with no retained identity there, such as a fresh request or a retry whose identity was pruned, is refused with `not_found`.
 
@@ -259,7 +259,7 @@ Delete a stored response.
 
 ### GET /v1/models
 
-Lists the agent as an available model. The advertised model name defaults to the [profile](/docs/user-guide/profiles) name (or `hermes-agent` for the default profile). Required by most frontends for model discovery.
+Lists the agent as an available model. The advertised model name defaults to the [agent](/docs/user-guide/profiles) name (or `hermes-agent` for the default agent). Required by most frontends for model discovery.
 
 `/v1/models` is intentionally the cheap OpenAI-compat surface. It does **not** enumerate every authenticated provider/model combination Hermes can route to, and it does not do pricing or capability enrichment.
 
@@ -371,7 +371,7 @@ Health check. Returns `{"status": "ok"}`. Also available at **GET /v1/health** f
 
 ### GET /health/detailed
 
-Authenticated readiness check for monitoring and control planes. It reports bounded status for the active profile's config, state database, configured model, disk space, gateway/platform state, active API runs, pending process completions, and active delegations. The response exposes status and counts, not config values, credentials, paths, commands, queue payloads, or raw errors.
+Authenticated readiness check for monitoring and control planes. It reports bounded status for the active agent's config, state database, configured model, disk space, gateway/platform state, active API runs, pending process completions, and active delegations. The response exposes status and counts, not config values, credentials, paths, commands, queue payloads, or raw errors.
 
 The public `/health` route remains a cheap liveness probe and does not run readiness checks. A degraded readiness result still uses HTTP 200; inspect the top-level `status` and `readiness.checks` fields.
 
@@ -392,9 +392,9 @@ Create a new agent run. Returns a `run_id` that can be used to subscribe to prog
 
 Runs accept a simple `input` string and optional `session_id`, `instructions`, `conversation_history`, or `previous_response_id`. When `session_id` is provided, Hermes surfaces it in the run status so external UIs can correlate runs with their own conversation IDs.
 
-For safely retryable creation, send an `Idempotency-Key` header (1–255 visible ASCII characters). Hermes durably reserves the key before starting work. An identical retry returns the original `run_id` with HTTP 202 and `Idempotency-Replayed: true`, including after a gateway restart and after the run has completed, failed, or been cancelled. Reusing the same key with a different JSON payload returns HTTP 409 with code `idempotency_key_conflict`. Keys are isolated by authenticated API profile/credential and retained for 24 hours after their last status update; clients should use unique, unguessable keys and must not reuse them for unrelated operations. Requests without the header retain the legacy behavior and always create a new run.
+For safely retryable creation, send an `Idempotency-Key` header (1–255 visible ASCII characters). Hermes durably reserves the key before starting work. An identical retry returns the original `run_id` with HTTP 202 and `Idempotency-Replayed: true`, including after a gateway restart and after the run has completed, failed, or been cancelled. Reusing the same key with a different JSON payload returns HTTP 409 with code `idempotency_key_conflict`. Keys are isolated by authenticated API agent/credential and retained for 24 hours after their last status update; clients should use unique, unguessable keys and must not reuse them for unrelated operations. Requests without the header retain the legacy behavior and always create a new run.
 
-A run the gateway could not admit keeps no reservation, so an exact retry is safe. While the profile is draining or retiring, or when the state database stays locked past the write timeout, `POST /v1/runs` and the run controls answer HTTP 503 (`runtime_draining` or `storage_unavailable`) with `Retry-After`; a malformed control body answers 400 `invalid_params`; ownership, generation and identity refusals stay 409.
+A run the gateway could not admit keeps no reservation, so an exact retry is safe. While the agent is draining or retiring, or when the state database stays locked past the write timeout, `POST /v1/runs` and the run controls answer HTTP 503 (`runtime_draining` or `storage_unavailable`) with `Retry-After`; a malformed control body answers 400 `invalid_params`; ownership, generation and identity refusals stay 409.
 
 When `session_id` identifies an existing Hermes session and no explicit `conversation_history` or `previous_response_id` is supplied, the run loads that session's active transcript. Session turn leases serialize concurrent writers and refresh the transcript after a contended wait.
 
@@ -647,18 +647,18 @@ Authorization: Bearer ***
 
 Configure the key via `API_SERVER_KEY` env var. If you need a browser to call Hermes directly, also set `API_SERVER_CORS_ORIGINS` to an explicit allowlist.
 
-### Multi-profile routing (`/p/<profile>/…`)
+### Multi-agent routing (`/p/<profile>/…`)
 
-When [multi-profile gateway routing](/docs/user-guide/multi-profile-gateways) is enabled (`gateway.multiplex_profiles`), the shared listener serves every profile through a `/p/<profile>/` URL prefix — and **authentication is bound to the routed profile**:
+When [multi-agent gateway routing](/docs/user-guide/multi-profile-gateways) is enabled (`gateway.multiplex_profiles`), the shared listener serves every agent through a `/p/<profile>/` URL prefix — and **authentication is bound to the routed agent**:
 
--   Requests to `/p/<profile>/v1/...` must present that profile's own `API_SERVER_KEY` (from `~/.hermes/profiles/<profile>/.env`). The default listener's key is rejected on named-profile prefixes.
--   Unprefixed routes and `/p/default/...` keep using the default profile's key.
--   A named profile with no `API_SERVER_KEY` of its own fails closed — its prefix is unreachable until you set one.
--   Runs are per-profile scoped: `/v1/runs/{run_id}` and its `events`, `stop`, `steer`, and `approval` routes only answer for the profile that created the run (including runs started via `/api/sessions/{id}/chat/stream`); another profile's run id returns `404`, never `403`.
+-   Requests to `/p/<profile>/v1/...` must present that agent's own `API_SERVER_KEY` (from `~/.hermes/profiles/<profile>/.env`). The default listener's key is rejected on named-agent prefixes.
+-   Unprefixed routes and `/p/default/...` keep using the default agent's key.
+-   A named agent with no `API_SERVER_KEY` of its own fails closed — its prefix is unreachable until you set one.
+-   Runs are per-agent scoped: `/v1/runs/{run_id}` and its `events`, `stop`, `steer`, and `approval` routes only answer for the agent that created the run (including runs started via `/api/sessions/{id}/chat/stream`); another agent's run id returns `404`, never `403`.
 
 Breaking change (July 2026)
 
-Before this fix, a valid default-profile key was accepted on any `/p/<profile>/` prefix. If you relied on one shared key across profile prefixes, set a distinct `API_SERVER_KEY` in each profile's `.env` — reused default keys on named prefixes now return `401`.
+Before this fix, a valid default-agent key was accepted on any `/p/<profile>/` prefix. If you relied on one shared key across agent prefixes, set a distinct `API_SERVER_KEY` in each agent's `.env` — reused default keys on named prefixes now return `401`.
 
 Security
 
@@ -706,9 +706,9 @@ Comma-separated allowed browser origins
 
 `API_SERVER_MODEL_NAME`
 
-_(profile name)_
+_(agent name)_
 
-Model name on `/v1/models`. Defaults to profile name, or `hermes-agent` for default profile.
+Model name on `/v1/models`. Defaults to agent name, or `hermes-agent` for default agent.
 
 ### config.yaml
 
@@ -839,9 +839,9 @@ curl
 
 Direct HTTP requests
 
-## Multi-User Setup with Profiles
+## Multi-User Setup with Agents
 
-To give multiple users their own isolated Hermes instance (separate config, memory, skills), use [profiles](/docs/user-guide/profiles):
+To give multiple users their own isolated Hermes instance (separate config, memory, skills), use [agents](/docs/user-guide/profiles):
 
 ```
 # Create a profile per user
@@ -867,7 +867,7 @@ hermes -p alice gateway &
 hermes -p bob gateway &
 ```
 
-Each profile's API server automatically advertises the profile name as the model ID:
+Each agent's API server automatically advertises the agent name as the model ID:
 
 -   `http://localhost:8643/v1/models` → model `alice`
 -   `http://localhost:8644/v1/models` → model `bob`
@@ -878,7 +878,7 @@ In Open WebUI, add each as a separate connection. The model dropdown shows `alic
 
 -   **Response storage** — stored responses (for `previous_response_id`) are persisted in SQLite and survive gateway restarts. Max 100 stored responses (LRU eviction).
 -   **No file upload** — inline images are supported on both `/v1/chat/completions` and `/v1/responses`, but uploaded files (`file`, `input_file`, `file_id`) and non-image document inputs are not supported through the API.
--   **Simple OpenAI clients still see an alias** — `/v1/models` advertises the stable Hermes alias (`hermes-agent` or the active profile name). Richer clients can send explicit `provider` / `model_options` overrides on requests.
+-   **Simple OpenAI clients still see an alias** — `/v1/models` advertises the stable Hermes alias (`hermes-agent` or the active agent name). Richer clients can send explicit `provider` / `model_options` overrides on requests.
 
 ## Proxy Mode
 

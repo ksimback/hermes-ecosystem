@@ -11,7 +11,7 @@ What a pack translates is the **static UI text**. Agent responses, tool output, 
 When Hermes looks up a string it walks these layers, top first, and takes the first hit:
 
 1.  **Plugin language packs** — every installed plugin that declares `provides_locales` (the last one loaded wins when two packs cover the same key).
-2.  **Your overlay** — `<HERMES_HOME>/locales/<lang>.yaml` (per profile: each profile home has its own `locales/` folder).
+2.  **Your overlay** — `<HERMES_HOME>/locales/<lang>.yaml` (per agent: each agent home has its own `locales/` folder).
 3.  **Bundled** — the `locales/<lang>.yaml` files shipped with Hermes.
 4.  The same three layers for English, then the raw key.
 
@@ -108,7 +108,7 @@ approval:
   denied: "      ✗ Nope."
 ```
 
-The overlay applies to that profile only (`~/.hermes/profiles/<name>/locales/` for a named profile). Overlay files for a language Hermes does not bundle make that language selectable too. Edits are read on the next start or the next `display.language` change.
+The overlay applies to that agent only (`~/.hermes/profiles/<name>/locales/` for a named agent). Overlay files for a language Hermes does not bundle make that language selectable too. Edits are read on the next start or the next `display.language` change.
 
 ## Troubleshooting
 

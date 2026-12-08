@@ -441,7 +441,7 @@ Custom servers are never auto-installed: put the binary on PATH (or give an abso
 
 When `install_strategy: auto`, Hermes installs binaries into `<HERMES_HOME>/lsp/bin/`. NPM packages land in `<HERMES_HOME>/lsp/node_modules/` with bin symlinks one level up. Go binaries come from `go install` with `GOBIN` pointed at the staging dir.
 
-Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other shared location — the staging dir is fully Hermes-owned and is removed when you reset the profile.
+Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other shared location — the staging dir is fully Hermes-owned and is removed when you reset the agent.
 
 ## Performance characteristics
 

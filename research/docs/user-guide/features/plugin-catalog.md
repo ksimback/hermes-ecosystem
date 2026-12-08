@@ -12,7 +12,7 @@ Browse it on the **[Hermes Marketplace](https://hermes-agent.nousresearch.com/ma
 
 The catalog complements — it does not replace — the existing [plugin system](/docs/user-guide/features/plugins). Anything you can install from the catalog is a normal plugin under the hood; the catalog just adds discovery and a review layer on top.
 
-During desktop onboarding, the setup guide can also offer catalog plugins and skills through an approval card. Each row installs into your `default` profile only when you click Install, at the same reviewed commit this page describes.
+During desktop onboarding, the setup guide can also offer catalog plugins and skills through an approval card. Each row installs into your `default` agent only when you click Install, at the same reviewed commit this page describes.
 
 ## What's in an entry
 
@@ -76,7 +76,7 @@ Human name shown on cards, e.g. `NVIDIA App` (optional; defaults to `name`)
 
 `default`
 
-`true` installs and enables the plugin in every Hermes home, once: at the end of an install (or on first start for Desktop, Docker, Nix and Termux), on `hermes update` when it became a default since, and when a profile is created. Removing or disabling it sticks. Official or verified entries only; nothing is fetched where `security.allow_lazy_installs` is off (optional, default `false`)
+`true` installs and enables the plugin in every Hermes home, once: at the end of an install (or on first start for Desktop, Docker, Nix and Termux), on `hermes update` when it became a default since, and when an agent is created. Removing or disabling it sticks. Official or verified entries only; nothing is fetched where `security.allow_lazy_installs` is off (optional, default `false`)
 
 `docs_url`
 
@@ -138,7 +138,7 @@ hermes plugins install touchdesigner
 hermes plugins enable touchdesigner   # same as: hermes plugins enable td
 ```
 
-In the Desktop app a package with both an agent half and a Desktop half (`desktop/plugin.js`) is one row with one switch per half. Turning the package on (installing it from the install dialog, which turns it on, or the row's **Agent** switch) turns its Desktop half on as well, unless you switched that half off yourself. Turning it off stays per half, because the Desktop half is shared by every profile.
+In the Desktop app a package with both an agent half and a Desktop half (`desktop/plugin.js`) is one row with one switch per half. Turning the package on (installing it from the install dialog, which turns it on, or the row's **Agent** switch) turns its Desktop half on as well, unless you switched that half off yourself. Turning it off stays per half, because the Desktop half is shared by every agent.
 
 Portable packages can also carry a stdio MCP server. The `snyk` entry pins the Snyk CLI (`npx -y snyk@<version> mcp`) and bundles the `snyk-security-scan` skill, so one install gives Hermes code, dependency, container and IaC scanning plus the workflow for using it; the catalog name and manifest name match:
 
@@ -149,7 +149,7 @@ hermes plugins enable snyk
 
 ### Platform plugins whose credentials are already set
 
-When the gateway starts (or rescans a served profile after its `.env` changes), it looks for `category: platform` entries whose `capabilities.requires_env` variables are all set for that profile while the plugin is not installed. A `default: true` entry (official or verified) is installed then, so its adapter starts in the same gateway start. Any other entry is never installed unattended: the gateway logs, and the profile's next chat shows, one line naming `hermes plugins install <name>`. A plugin that was installed automatically once and then removed, or that `plugins.disabled` names, is left alone, and nothing is fetched where `security.allow_lazy_installs` is off.
+When the gateway starts (or rescans a served agent after its `.env` changes), it looks for `category: platform` entries whose `capabilities.requires_env` variables are all set for that agent while the plugin is not installed. A `default: true` entry (official or verified) is installed then, so its adapter starts in the same gateway start. Any other entry is never installed unattended: the gateway logs, and the agent's next chat shows, one line naming `hermes plugins install <name>`. A plugin that was installed automatically once and then removed, or that `plugins.disabled` names, is left alone, and nothing is fetched where `security.allow_lazy_installs` is off.
 
 ### Updating a catalog install
 

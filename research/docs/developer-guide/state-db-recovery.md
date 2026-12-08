@@ -46,7 +46,7 @@ or restore the newest snapshot from `state-snapshots/`.
 
 ## Explicit repair
 
-Stop every process that can open the profile database before repairing it. Keep them stopped for the complete repair and verification window.
+Stop every process that can open the agent's database before repairing it. Keep them stopped for the complete repair and verification window.
 
 ```
 hermes gateway stop

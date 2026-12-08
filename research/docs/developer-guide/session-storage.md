@@ -4,31 +4,31 @@
 
 Hermes Agent uses a SQLite database (`~/.hermes/state.db`) to persist session metadata, full message history, and model configuration across CLI and gateway sessions. This replaces the earlier per-session JSONL file approach.
 
-The profile's gateway is the **only writer of canonical sessions**: `hermes chat`, the TUI, Desktop (local), the API server, ACP, cron, Bot Chat and Kanban workers are clients that admit input to its session authority over `/api/ws` (see [Gateway local sessions](/docs/developer-guide/gateway-local-sessions)). Out-of-process managed workers write through that owner (`RuntimeSessionStore` RPC), never by opening `state.db` for transcript writes themselves.
+The agent's gateway is the **only writer of canonical sessions**: `hermes chat`, the TUI, Desktop (local), the API server, ACP, cron, Bot Chat and Kanban workers are clients that admit input to its session authority over `/api/ws` (see [Gateway local sessions](/docs/developer-guide/gateway-local-sessions)). Out-of-process managed workers write through that owner (`RuntimeSessionStore` RPC), never by opening `state.db` for transcript writes themselves.
 
 Source files: the storage contracts in `persistence/`, the entry point `persistence_assembly.py` (`open_persistence`, `open_persistence_reader`), and the SQLite backend in `persistence/sqlite/` (schema, FTS, search, compression, portability, gateway, ...)
 
-## Hermes home and profile isolation
+## Hermes home and agent isolation
 
 `get_hermes_home()` is the authoritative filesystem resolver for state and configuration. It uses a context-local override first, then the `HERMES_HOME` environment variable, and finally the platform default (`~/.hermes` on macOS and Linux; `%LOCALAPPDATA%/hermes` on Windows). Consequently, the default database is always `get_hermes_home() / "state.db"`, not a path that callers should hard-code as `~/.hermes/state.db`.
 
-Named profiles are isolated directories: a profile named `coder`, for example, uses `<default Hermes root>/profiles/coder/` and therefore has its own `state.db`, configuration, logs, and other profile-scoped state. A process that creates a database, reads configuration, or starts a child process for a profile must retain or pass that profile's `HERMES_HOME`; falling back to the default root mixes the wrong profile's state into the operation.
+Named agents are isolated directories: an agent named `coder`, for example, uses `<default Hermes root>/profiles/coder/` and therefore has its own `state.db`, configuration, logs, and other agent-scoped state. A process that creates a database, reads configuration, or starts a child process for a agent must retain or pass that agent's `HERMES_HOME`; falling back to the default root mixes the wrong agent's state into the operation.
 
-The CLI bootstrap calls `_apply_profile_override()` before importing the rest of Hermes. An explicit `--profile`/`-p` resolves that profile and writes the resolved directory to `HERMES_HOME`. Without an explicit selector, a profile-specific `HERMES_HOME` is preserved; otherwise the bootstrap can use the default root's active-profile selection. `HOME` only determines the platform default used when no context override or `HERMES_HOME` is available. Changing `HOME` is not a safe way to select a named profile. In particular, a subprocess that drops `HERMES_HOME` can fall back to the default profile even when another profile is active, so subprocess spawners should pass `HERMES_HOME` explicitly.
+The CLI bootstrap calls `_apply_profile_override()` before importing the rest of Hermes. An explicit `--profile`/`-p` resolves that agent and writes the resolved directory to `HERMES_HOME`. Without an explicit selector, a agent-specific `HERMES_HOME` is preserved; otherwise the bootstrap can use the default root's active-agent selection. `HOME` only determines the platform default used when no context override or `HERMES_HOME` is available. Changing `HOME` is not a safe way to select a named agent. In particular, a subprocess that drops `HERMES_HOME` can fall back to the default agent even when another agent is active, so subprocess spawners should pass `HERMES_HOME` explicitly.
 
 Use `display_hermes_home()` only for user-facing text. It formats the resolved home relative to the user's home directory when possible (for example, `~/.hermes/profiles/coder`); it does not provide a separate resolution rule.
 
 ### Test isolation guard
 
-Tests must use a temporary `HERMES_HOME` or an explicit temporary database path. The live-system guard raises before a test-context process opens a production `state.db` under the real default Hermes root or a real named profile, preventing fixture data or SQLite side effects from reaching a live installation.
+Tests must use a temporary `HERMES_HOME` or an explicit temporary database path. The live-system guard raises before a test-context process opens a production `state.db` under the real default Hermes root or a real named agent, preventing fixture data or SQLite side effects from reaching a live installation.
 
 `HERMES_STATE_DB_GUARD_BYPASS=1` is a test-only escape hatch for a spawned child process that genuinely must access the live database. The equivalent in-process escape hatch is `@pytest.mark.live_system_guard_bypass`. Do not set either bypass in normal Hermes commands, development shells, or application configuration: it disables the guard (a hard `RuntimeError`) that protects live session history, and a shell that exports it hands the bypass to every later pytest run.
 
-### Desktop profile isolation and compaction generations
+### Desktop agent isolation and compaction generations
 
-Each named profile stores its transcript in its own `$HERMES_HOME/state.db`, including when one process (the multiplex gateway, or a `hermes serve`) serves several profiles. In-session agent rebuilds (Bot Chat capability refresh and `tools.configure`) must retain that session's database handle and bind its profile home during construction. Releasing the outgoing agent must not close the handle inherited by its replacement. `tools.configure` resolves configuration from the live session's `profile_home`, even when the client supplies only `session_id`. Rebuilds prepare model configuration before allocating a replacement, then install the agent and transfer ownership together; preparation failure leaves the existing agent responsible for teardown. Explicit profiles that cannot be resolved or whose directory has disappeared fail before accessing launch configuration or history. A stale `tools.configure` session ID likewise returns `session not found` without changing configuration; omitting the session ID still supports the global settings operation.
+Each named agent stores its transcript in its own `$HERMES_HOME/state.db`, including when one process (the multiplex gateway, or a `hermes serve`) serves several agents. In-session agent rebuilds (Bot Chat capability refresh and `tools.configure`) must retain that session's database handle and bind its agent home during construction. Releasing the outgoing agent must not close the handle inherited by its replacement. `tools.configure` resolves configuration from the live session's `profile_home`, even when the client supplies only `session_id`. Rebuilds prepare model configuration before allocating a replacement, then install the agent and transfer ownership together; preparation failure leaves the existing agent responsible for teardown. Explicit agents that cannot be resolved or whose directory has disappeared fail before accessing launch configuration or history. A stale `tools.configure` session ID likewise returns `session not found` without changing configuration; omitting the session ID still supports the global settings operation.
 
-In-place compaction archives old rows with `active=0` and inserts the retained context as `active=1` rows. A protected message can therefore legitimately appear in both generations with identical content and timestamp. Do not delete these archive rows as duplicates. Diagnose duplicate _live_ writes using `active=1`, and check the database's profile as well as the session ID when investigating history that appears to revert.
+In-place compaction archives old rows with `active=0` and inserts the retained context as `active=1` rows. A protected message can therefore legitimately appear in both generations with identical content and timestamp. Do not delete these archive rows as duplicates. Diagnose duplicate _live_ writes using `active=1`, and check the database's agent as well as the session ID when investigating history that appears to revert.
 
 ## Codex app-server input ownership
 
@@ -36,7 +36,7 @@ The agent persists an accepted user input before starting its Codex turn. Codex 
 
 ## Gateway exception-path input ownership
 
-A gateway exception can occur before agent construction or after its input reaches SQLite. The gateway gives the accepted input an owner marker in the existing `display_metadata` sidecar and passes it through the agent's normal persistence path. Provider messages never contain this metadata. Platform markers namespace the inbound message ID by platform, profile, scope, chat, and thread; the original `platform_message_id` remains unchanged for quote/reply resolution. Keyless turns receive a fresh marker, even for identical text and timestamps.
+A gateway exception can occur before agent construction or after its input reaches SQLite. The gateway gives the accepted input an owner marker in the existing `display_metadata` sidecar and passes it through the agent's normal persistence path. Provider messages never contain this metadata. Platform markers namespace the inbound message ID by platform, agent, scope, chat, and thread; the original `platform_message_id` remains unchanged for quote/reply resolution. Keyless turns receive a fresh marker, even for identical text and timestamps.
 
 The exception writer probes only for that marker, following the published reroute and canonical live compression successor, then compression ancestors. Active rows and compaction archives count; undone rows, observed input, and unrelated writers do not. An unrelated process writing the same session cannot suppress this turn. No whole-history baseline or archived message-body allocation is needed. Failed ownership reads do not authorize a speculative append; ordinary history-read failures retain the existing history-unavailable response.
 
@@ -65,7 +65,7 @@ Normal agent-owned persistence is unchanged. This is failure-writer arbitration,
 
 `session_admissions`, `worker_executions` and `worker_receipts` reference `sessions` with `ON DELETE RESTRICT`: deleting or pruning a session retires its terminal ledger rows in the same transaction and refuses while work is live or `unknown`. An input that was `started` when its owner died becomes `unknown` at the next owner start and is never replayed; its later inputs wait until it is resolved (`prompt.resolve_unknown`).
 
-The `runtime_epoch` row is the store's owner fence: the gateway captures it once at boot and every write is checked against it, so bumping it is a takeover. Only the profile's lock holder may take it over — `begin_runtime_epoch()` refuses a bump while another process holds the profile's `gateway.lock` flock, because a stray bump leaves the running gateway permanently behind the fence: every write on that store then fails with `stale_epoch` until it restarts, and `/reset` does not recover it (#142330).
+The `runtime_epoch` row is the store's owner fence: the gateway captures it once at boot and every write is checked against it, so bumping it is a takeover. Only the agent's lock holder may take it over — `begin_runtime_epoch()` refuses a bump while another process holds the agent's `gateway.lock` flock, because a stray bump leaves the running gateway permanently behind the fence: every write on that store then fails with `stale_epoch` until it restarts, and `/reset` does not recover it (#142330).
 
 `hermes sessions recover` copies the row-bearing tables above into the recovered database (FTS indexes and `schema_version` are regenerated), including the lazily-created `delivery_obligations` ledger when the source has one — its row count is verified like `sessions`/`messages`. The four runtime-ledger tables (`runtime_epoch`, `session_admissions`, `worker_executions`, `worker_receipts`) are inventoried and reported as excluded, not copied: a partial ledger could replay started effects or adopt another owner's workers. A full `hermes backup` restore keeps the complete ledger for startup reconciliation instead.
 
@@ -186,9 +186,9 @@ The FTS5 table is kept in sync via three triggers that fire on INSERT, UPDATE, a
 
 ## Dashboard browsing and owner maintenance
 
-Session browsing opens `state.db` read-only. GET listing, search, details, messages, statistics and export never create an absent database, quarantine a zero-byte file, reconcile a stale schema, or trigger auto-archive. Uninitialized or incompatible stores return HTTP 503 with owner-start/recovery guidance; profile aggregation reports schema failures in its per-profile `errors` list.
+Session browsing opens `state.db` read-only. GET listing, search, details, messages, statistics and export never create an absent database, quarantine a zero-byte file, reconcile a stale schema, or trigger auto-archive. Uninitialized or incompatible stores return HTTP 503 with owner-start/recovery guidance; agent aggregation reports schema failures in its per-agent `errors` list.
 
-The profile's gateway initializes and reconciles its store at startup. The standalone `serve` backend retains its existing startup reconciliation worker. Configured `sessions.auto_archive` remains active through gateway startup and housekeeping, or the standalone backend's maintenance ticker, independently of browsing. Explicit mutation endpoints retain their existing write behavior.
+The agent's gateway initializes and reconciles its store at startup. The standalone `serve` backend retains its existing startup reconciliation worker. Configured `sessions.auto_archive` remains active through gateway startup and housekeeping, or the standalone backend's maintenance ticker, independently of browsing. Explicit mutation endpoints retain their existing write behavior.
 
 SQLite WAL readers still participate in shared-memory coordination: `mode=ro` may create empty WAL/SHM sidecars or update SHM read marks. The read-only contract forbids canonical schema/data writes, repair and checkpointing; it does not make live SQLite coordination files immutable.
 
@@ -308,7 +308,7 @@ Lock contention is recognised by SQLite result code (`SQLITE_BUSY` / `SQLITE_LOC
 
 ## Common Operations
 
-Application code reaches the store through one entry point, `persistence_assembly`. `open_persistence(scope)` returns a handle bound to one profile's store. The handle carries one repository per capability (`sessions`, `messages`, `lineage`, `search`, `maintenance`, `state_meta`, ...), and no operation takes a profile argument. The contracts and their typed records live in `persistence/`; the SQLite backend in `persistence/sqlite/` implements them. Code on an asyncio event loop uses the awaitable view `store.aio` (`await store.aio.messages.read_transcript(...)`), which runs each call off the loop.
+Application code reaches the store through one entry point, `persistence_assembly`. `open_persistence(scope)` returns a handle bound to one agent's store. The handle carries one repository per capability (`sessions`, `messages`, `lineage`, `search`, `maintenance`, `state_meta`, ...), and no operation takes an agent argument. The contracts and their typed records live in `persistence/`; the SQLite backend in `persistence/sqlite/` implements them. Code on an asyncio event loop uses the awaitable view `store.aio` (`await store.aio.messages.read_transcript(...)`), which runs each call off the loop.
 
 ### Initialize
 
@@ -326,7 +326,7 @@ with open_persistence_reader("coder") as reader:
     count = reader.sessions.count_sessions()
 ```
 
-Handles on one profile share one backend per process. Opening a handle touches no file: the store opens on the handle's first use, or at once with `open_persistence(scope, eager=True)`, so an unopenable store raises its typed error there.
+Handles on one agent share one backend per process. Opening a handle touches no file: the store opens on the handle's first use, or at once with `open_persistence(scope, eager=True)`, so an unopenable store raises its typed error there.
 
 ### Create and Manage Sessions
 
@@ -563,6 +563,6 @@ store.sessions.delete("sess_abc123", media_root=media_root)
 
 ## Database Location
 
-Default path: `get_hermes_home() / "state.db"` — `~/.hermes/state.db` for the default profile, `~/.hermes/profiles/<name>/state.db` for a named profile, or wherever `HERMES_HOME` points (see [Hermes home and profile isolation](#hermes-home-and-profile-isolation)).
+Default path: `get_hermes_home() / "state.db"` — `~/.hermes/state.db` for the default agent, `~/.hermes/profiles/<name>/state.db` for a named agent, or wherever `HERMES_HOME` points (see [Hermes home and agent isolation](#hermes-home-and-profile-isolation)).
 
 The database file, WAL file (`state.db-wal`), and shared-memory file (`state.db-shm`) are all created in the same directory.

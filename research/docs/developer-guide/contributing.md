@@ -28,7 +28,7 @@ The project's intent layer, summarised in the root `AGENTS.md`; this is the long
 -   **Keep the core narrow.** Prefer, in order: extend existing code → CLI command + skill → service-gated tool (`check_fn`) → plugin → new core tool (last resort). See the Footprint Ladder below.
 -   **Extend, don't duplicate.** Check whether existing infrastructure covers the use case before adding a module/manager/hook. When 3+ open PRs integrate the same _category_ (memory backends, providers, notifiers), design an ABC + orchestrator, wrap the existing built-in as the first provider, and turn the competing PRs into plugins against it.
 -   **Behavior contracts over snapshots.** Tests assert how two pieces of data relate, never freeze a current value (see `tests/AGENTS.md`).
--   **E2E validation, not just green unit mocks.** Anything touching resolution chains, config propagation, security boundaries, remote backends, or file/network I/O must exercise the real path with real imports against a temp `HERMES_HOME` — two of them (A→B→A) when the change touches profile scope. Mocks hide integration bugs.
+-   **E2E validation, not just green unit mocks.** Anything touching resolution chains, config propagation, security boundaries, remote backends, or file/network I/O must exercise the real path with real imports against a temp `HERMES_HOME` — two of them (A→B→A) when the change touches agent scope. Mocks hide integration bugs.
 -   **Cache-, alternation-, and invariant-safe.** Preserve prompt caching, strict role alternation (never two same-role messages in a row; never a synthetic user message injected mid-loop), and a system prompt byte-stable for the life of a conversation.
 -   **Contributor credit preserved.** Salvage external work by cherry-picking (rebase-merge) so authorship survives; build on top rather than reimplementing.
 
@@ -47,7 +47,7 @@ The project's intent layer, summarised in the root `AGENTS.md`; this is the long
 
 The most common reason a well-written PR is closed is a **wrong premise** or treating an **intentional design as a gap**. These patterns tell a reviewer what to scrutinize and tell the sweeper when a PR is NOT safe to close (when in doubt, leave it open for a human):
 
--   **"Intentional design, not a gap."** Ask whether the isolation IS the design. Profiles are independent islands on purpose: a PR adding live config inheritance from the default profile was closed because coupling profiles is exactly what the design prevents (`--clone` already covers "start from my default"). Read `git log -p -S "<symbol>"` before assuming something is unfinished.
+-   **"Intentional design, not a gap."** Ask whether the isolation IS the design. Agents are independent islands on purpose: a PR adding live config inheritance from the default agent was closed because coupling agents is exactly what the design prevents (`--clone` already covers "start from my default"). Read `git log -p -S "<symbol>"` before assuming something is unfinished.
 -   **"The premise doesn't hold against how X actually works."** Trace the real runtime before accepting a rationale. Real closes: a rate-limit "re-probe during cooldown" PR (the breaker trips only on a _confirmed-empty_ bucket, so re-probing hammers a bucket proven empty); a usage fix whose new branch **never executes** because an earlier guard already popped the state. If you can't point to the exact line where the bug manifests AND show the fix changes that line's behavior, the premise is unverified.
 -   **"The absence was deliberate."** Restoring "missing" `__init__.py` files made a test tree importable as a dotted package that shadowed the real plugin and deleted its `register()` at import time. The omission was load-bearing.
 -   **"Overreached / resurrected an approach we moved past."** Scope creep beyond the agreed base, or reviving a direction maintainers closed, is rejected even when it works. Offer the rest as a focused follow-up.
@@ -249,7 +249,7 @@ Run the relevant JS workspace checks for JS changes. Native install/update E2E r
 -   **Comments**: Only when explaining non-obvious intent, trade-offs, or API quirks
 -   **Error handling**: Catch specific exceptions. Use `logger.warning()`/`logger.error()` with `exc_info=True` for unexpected errors
 -   **Cross-platform**: Never assume Unix (see below)
--   **Profile-safe paths**: Never hardcode `~/.hermes` — use `get_hermes_home()` from `hermes_constants` for code paths and `display_hermes_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
+-   **Agent-safe paths**: Never hardcode `~/.hermes` — use `get_hermes_home()` from `hermes_constants` for code paths and `display_hermes_home()` for user-facing messages. See [AGENTS.md](https://github.com/NousResearch/hermes-agent/blob/main/AGENTS.md#profiles-multi-instance-support) for full rules.
 
 ## Cross-Platform Compatibility
 

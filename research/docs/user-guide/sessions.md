@@ -23,9 +23,9 @@ The SQLite database stores:
 
 ### Authenticated gateway session access and attribution
 
-The gateway owns execution; a client does not own the running agent. Verified operators of the same gateway profile can attach to canonical local CLI, TUI, or Desktop sessions created through another operator authentication method. For example, a native local operator and an authenticated dashboard operator can access the same conversation without creating another runtime. Closing a client connection detaches that client; accepted work remains with the gateway.
+The gateway owns execution; a client does not own the running agent. Verified operators of the same agent can attach to canonical local CLI, TUI, or Desktop sessions created through another operator authentication method. For example, a native local operator and an authenticated dashboard operator can access the same conversation without creating another runtime. Closing a client connection detaches that client; accepted work remains with the gateway.
 
-This deliberately replaces creator-only access for verified operators, preserving the dashboard's existing operator permissions. Password and OAuth identities stay distinct but do not create separate access barriers to canonical local sessions when both connections have operator access to the profile. The trusted server paths include native interactive bootstrap, authenticated dashboard tickets, internal credentials used by server-spawned PTY clients, and the verified legacy dashboard token. HTTP session mutations also accept the verified native HTTP owner grant. This does not grant operator permissions to restricted worker, messaging, room, or service credentials, or remove profile and operation-specific checks.
+This deliberately replaces creator-only access for verified operators, preserving the dashboard's existing operator permissions. Password and OAuth identities stay distinct but do not create separate access barriers to canonical local sessions when both connections have operator access to the agent. The trusted server paths include native interactive bootstrap, authenticated dashboard tickets, internal credentials used by server-spawned PTY clients, and the verified legacy dashboard token. HTTP session mutations also accept the verified native HTTP owner grant. This does not grant operator permissions to restricted worker, messaging, room, or service credentials, or remove agent and operation-specific checks.
 
 Attribution remains identity-specific. Dashboard identities include the provider, verified OAuth issuer (when present), and subject. Creation receipts retain the original identity; submissions and mutation retries retain the acting identity. An operator joining a session does not replace its recorded owner or merge retry identities. Native bootstrap owner keys and session IDs remain unchanged.
 
@@ -244,7 +244,7 @@ hermes --resume 20250305_091523_a1b2c3 --no-restore-cwd
 
 A `↪ restored workspace dir: …` line confirms the switch. Restore failures never break the resume itself.
 
-Resuming an idle session picks up the profile's current config: toolsets, MCP servers, `terminal` settings, `max_turns`, checkpoints and the default reasoning effort. The session keeps its model, its launch flags and any `/reasoning` or workspace change you made. Side-task models (the `auxiliary:` section: compression, vision, title generation and the other helper calls) always come from the profile's current `config.yaml`, with their keys and the `providers:` entries they name, so an edit reaches existing sessions from their next side-task call. A session started with `--ignore-user-config` or `--safe-mode` never reads them. Any difference starts a new prompt-cache prefix, so the first turn after the resume costs more. A change to the `terminal` settings, even an unrelated one like `terminal.timeout`, also resets an earlier `cd` to the session's directory.
+Resuming an idle session picks up the agent's current config: toolsets, MCP servers, `terminal` settings, `max_turns`, checkpoints and the default reasoning effort. The session keeps its model, its launch flags and any `/reasoning` or workspace change you made. Side-task models (the `auxiliary:` section: compression, vision, title generation and the other helper calls) always come from the agent's current `config.yaml`, with their keys and the `providers:` entries they name, so an edit reaches existing sessions from their next side-task call. A session started with `--ignore-user-config` or `--safe-mode` never reads them. Any difference starts a new prompt-cache prefix, so the first turn after the resume costs more. A change to the `terminal` settings, even an unrelated one like `terminal.timeout`, also resets an earlier `cd` to the session's directory.
 
 ### Filtering Sessions by Workspace
 
@@ -607,7 +607,7 @@ Without `--yes` the command asks for confirmation, and it refuses (exit code 2) 
 
 Pinning sets a durable "keep" flag: pinned sessions are exempt from the `sessions.auto_archive` stale sweep and always appear in listings. It is the same flag the Desktop sidebar's Pinned section uses — pin from either surface and both see it.
 
-Restoring a session export (the dashboard import, or a profile adopting a stranded session) keeps the pinned, archived and hidden flags, whether an archive came from the `sessions.auto_archive` sweep, and the chat's project filing. A restored pinned session stays exempt from retention cleanup, an adopted Bot Mode chat stays hidden, and a restored sweep archive still comes back when you resume it. A chat you detached from its folder's project stays detached; a chat filed into a project stays there when this profile has that project and it is not archived, and is otherwise filed by its folder again. Exports that predate these flags restore as ordinary, unpinned, visible sessions.
+Restoring a session export (the dashboard import, or an agent adopting a stranded session) keeps the pinned, archived and hidden flags, whether an archive came from the `sessions.auto_archive` sweep, and the chat's project filing. A restored pinned session stays exempt from retention cleanup, an adopted agent chat stays hidden, and a restored sweep archive still comes back when you resume it. A chat you detached from its folder's project stays detached; a chat filed into a project stays there when this agent has that project and it is not archived, and is otherwise filed by its folder again. Exports that predate these flags restore as ordinary, unpinned, visible sessions.
 
 ```
 # Pin one or more sessions (unique ID prefixes work)
@@ -718,11 +718,11 @@ Database size: 12.4 MB
 
 For deeper analytics — token usage, cost estimates, tool breakdown, and activity patterns — use [`hermes insights`](/docs/reference/cli-commands#hermes-insights).
 
-### Refresh Prompts After a Profile Update
+### Refresh Prompts After an Agent Update
 
 A continuing session sends the same system prompt on every turn, the bytes it built on its first turn. Keeping those bytes fixed is what lets the provider reuse its prompt cache across a long conversation. The side effect: changes to `SOUL.md`, installed or edited skills, or project context files (`AGENTS.md` and friends) do not reach a session that is already running. A gateway restart does not change that, because the gateway restores each session's stored prompt. Until now the only way in was `/new`, which also drops the conversation.
 
-After updating a profile's prompt sources, ask its sessions to adopt them:
+After updating an agent's prompt sources, ask its sessions to adopt them:
 
 ```
 # Every session in the active profile (add -p <profile> for another one)
@@ -732,7 +732,7 @@ hermes sessions refresh-prompts
 hermes sessions refresh-prompts --session SESSION_ID
 ```
 
-The command records a refresh request in the profile's `state.db` and prints how many sessions hold a stored prompt. On each session's next turn, Hermes rebuilds the system prompt from the current sources and then sends the message. The conversation history, the session id and the session's tool list stay as they were. The rebuilt prompt is saved, so every later turn reuses it byte for byte.
+The command records a refresh request in the agent's `state.db` and prints how many sessions hold a stored prompt. On each session's next turn, Hermes rebuilds the system prompt from the current sources and then sends the message. The conversation history, the session id and the session's tool list stay as they were. The rebuilt prompt is saved, so every later turn reuses it byte for byte.
 
 -   **Cost:** each refreshed session pays one prompt-cache miss, on the turn that rebuilds. Later turns are cached again.
 -   **No restart needed:** the request is read at the start of every turn, by agents the gateway keeps in memory and by agents it restores from the database. It also survives restarts. Run it once the new files are in place: an update script can call it before or after replacing the gateway.
@@ -796,9 +796,9 @@ Run the repair only after the #122822 root fix is present; otherwise a later mai
 
 A running gateway keeps each cached session's old prompt in memory, so restart the gateway after `--apply` (`hermes gateway restart`) for repaired rows to take effect.
 
-### Repair State Crossed Between Profiles
+### Repair State Crossed Between Agents
 
-Every profile owns one `state.db`, and every gateway session key names the profile that owns the conversation (`agent:main:…` for the default profile, `agent:<name>:…` for a named one). Older releases could leave the two disagreeing — a named profile's rows written into the default store, a child session inheriting from another profile's row, a routing row copied into the wrong store, a Telegram topic or `/voice` setting saved without the bot's profile. Current versions put new state in the right place; `hermes sessions repair-profiles` settles what is already crossed.
+Every agent owns one `state.db`, and every gateway session key names the agent that owns the conversation (`agent:main:…` for the default agent, `agent:<name>:…` for a named one). Older releases could leave the two disagreeing — a named agent's rows written into the default store, a child session inheriting from another agent's row, a routing row copied into the wrong store, a Telegram topic or `/voice` setting saved without the owning agent. Current versions put new state in the right place; `hermes sessions repair-profiles` settles what is already crossed.
 
 ```
 # Report only — every store is scanned, nothing is written
@@ -821,23 +821,23 @@ Repair
 
 relabel from the key
 
-rows sitting in another profile's store
+rows sitting in another agent's store
 
-move (with all messages) to the owning profile's store
+move (with all messages) to the owning agent's store
 
-`parent_session_id` pointing at another profile's row
+`parent_session_id` pointing at another agent's row
 
 sever the link; the row's own identity is kept
 
 routing rows outside the default store (under multiplexing)
 
-move to the default store; an existing row there wins. Un-scoped local/API routes stay in their own profile's store
+move to the default store; an existing row there wins. Un-scoped local/API routes stay in their own agent's store
 
-routing rows / `sessions.json` entries for a profile that no longer exists
+routing rows / `sessions.json` entries for an agent that no longer exists
 
 delete
 
-Telegram topic bindings and voice-mode entries missing their bot's profile
+Telegram topic bindings and voice-mode entries missing their owning agent
 
 relabel from the sessions that hold the chat
 
@@ -845,7 +845,7 @@ local/API receipts still on `agent:main:…` after an older `--legacy-main rekey
 
 rewrite the receipt and routing rows to the row's namespace
 
-Two cases are reported but never repaired without being told what they are: rows keyed to a profile that does not exist (create the profile, or `hermes profile migrate-identity <old> <new>`), and `agent:main:…` rows inside a named profile's store. The latter are either the history of a gateway that used to run standalone for that profile (`--legacy-main rekey` gives them the profile's namespace) or default-profile chats that leaked in under a scoped write (`--legacy-main move` sends them to the default store) — the rows themselves cannot tell the two apart. `--legacy-main rekey` rewrites the row, its local/API receipts and its routing rows together, so Desktop can resume the chat afterwards. A profile that still runs its own gateway (`gateway.standalone: true`) is skipped: its `agent:main:…` rows are its own.
+Two cases are reported but never repaired without being told what they are: rows keyed to an agent that does not exist (create the agent, or `hermes profile migrate-identity <old> <new>`), and `agent:main:…` rows inside a named agent's store. The latter are either the history of a gateway that used to run standalone for that agent (`--legacy-main rekey` gives them the agent's namespace) or default-agent chats that leaked in under a scoped write (`--legacy-main move` sends them to the default store) — the rows themselves cannot tell the two apart. `--legacy-main rekey` rewrites the row, its local/API receipts and its routing rows together, so Desktop can resume the chat afterwards. An agent that still runs its own gateway (`gateway.standalone: true`) is skipped: its `agent:main:…` rows are its own.
 
 `--apply` refuses while a gateway owns any of the stores (it holds the routing index in memory and would write it back), and is safe to re-run: a second run finds nothing.
 
@@ -881,7 +881,7 @@ hermes --resume @codex
 
 `hermes sessions import` creates a new Hermes session titled `Imported from Claude Code: <first user message>` (or Codex CLI) and prints the id plus a ready-to-paste `hermes --resume <id>` command. `--resume @claude` / `--resume @codex` show the same picker and drop you straight into the imported conversation.
 
-**Hermes Desktop** has the same importer in the command palette (**Import session**). It lists the logs on the machine the connected backend runs on — not the computer running the app — shows a read-only preview, and **Continue in Hermes** copies the conversation into the selected profile. Browsing never writes to your session store, importing never touches the source file, and importing the same log twice opens the existing copy instead of making another.
+**Hermes Desktop** has the same importer in the command palette (**Import session**). It lists the logs on the machine the connected backend runs on — not the computer running the app — shows a read-only preview, and **Continue in Hermes** copies the conversation into the selected agent. Browsing never writes to your session store, importing never touches the source file, and importing the same log twice opens the existing copy instead of making another.
 
 What carries over: the ordered user/assistant conversation, with tool activity condensed to short `[ran tool: …]` notes inside assistant turns. System prompts, injected context, reasoning traces, and raw tool output are left behind — the import is a clean transcript, not a byte-for-byte replay.
 
@@ -960,9 +960,9 @@ The keyword mode supports standard FTS5 query syntax:
 
 ### Who can search what
 
-`session_search` reads the whole session store of the profile it runs in: every chat, from every platform and every user in that profile's allowlist. On a shared or family bot, anyone allowed to talk to it can ask the agent to find and read anyone else's conversations with it. Hermes does not separate users inside one profile (see `SECURITY.md` §2.6), and profiles on one host are not isolated from each other either: the default profile reads every profile's sessions (below), and an agent with terminal or code-execution tools can read any profile's files. Give each person who needs private history their own instance, under a separate OS user or container (`SECURITY.md` §2.2).
+`session_search` reads the whole session store of the agent it runs in: every chat, from every platform and every user in that agent's allowlist. On a shared or family bot, anyone allowed to talk to it can ask the agent to find and read anyone else's conversations with it. Hermes does not separate users inside one agent (see `SECURITY.md` §2.6), and agents on one host are not isolated from each other either: the default agent reads every agent's sessions (below), and an agent with terminal or code-execution tools can read any agent's files. Give each person who needs private history their own instance, under a separate OS user or container (`SECURITY.md` §2.2).
 
-`profile=` (and an `@session:<profile>/<id>` link) reads another profile's store. When one process serves several profiles (a multiplexed gateway, a dashboard or `hermes serve` backend on a host with more than one profile), only the **default** profile may do that, except in your own Desktop, TUI, CLI and editor (ACP) sessions; a call from any other profile that names a different profile is refused with an error. A process running a single profile on its own keeps cross-profile reads.
+`profile=` (and an `@session:<profile>/<id>` link) reads another agent's store. When one process serves several agents (a multiplexed gateway, a dashboard or `hermes serve` backend on a host with more than one agent), only the **default** agent may do that, except in your own Desktop, TUI, CLI and editor (ACP) sessions; a call from any other agent that names a different agent is refused with an error. A process running a single agent on its own keeps cross-agent reads.
 
 ### When It's Used
 
@@ -1030,7 +1030,7 @@ By default, Hermes uses `group_sessions_per_user: true` in `config.yaml`. That m
 -   one user's long tool-heavy task does not pollute another user's context window
 -   a running turn is keyed to the sender that started it, but `/stop` still reaches it — see below
 
-`/stop` means "stop what is running in this chat": it first tries the caller's own session key, then any live turn in this chat — other participants' runs in the caller's own thread included — authorization-gated, and never another room, workspace or profile. So an idle Alice's `/stop` can end a turn Bob (or a bot) started in the room she is in. A `/stop` sent from _inside_ a thread is narrower: it reaches runs belonging to that thread and a room-wide run that carries no thread slot (the rolling-DM shape), but never another thread of the same channel and never a peer's per-sender top-level run.
+`/stop` means "stop what is running in this chat": it first tries the caller's own session key, then any live turn in this chat — other participants' runs in the caller's own thread included — authorization-gated, and never another room, workspace or agent. So an idle Alice's `/stop` can end a turn Bob (or a bot) started in the room she is in. A `/stop` sent from _inside_ a thread is narrower: it reaches runs belonging to that thread and a room-wide run that carries no thread slot (the rolling-DM shape), but never another thread of the same channel and never a peer's per-sender top-level run.
 
 If you want one shared "room brain" instead, set:
 

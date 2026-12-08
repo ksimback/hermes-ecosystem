@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery
 
-Hermes keeps every conversation in one SQLite file per profile, `state.db`, with two sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`. Several Hermes processes can share that file safely — the gateway, the Desktop app, the dashboard, cron, and CLI commands all write through SQLite's own locking.
+Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`. Several Hermes processes can share that file safely — the gateway, the Desktop app, the dashboard, cron, and CLI commands all write through SQLite's own locking.
 
 One thing is not safe: **rewriting the store while another process is writing to it**. When that happens, the processes still holding the _old_ copy of the log stop writing on purpose and every turn answers with a message like:
 
@@ -12,7 +12,7 @@ This page is the guide that message links to. Nothing is lost when you see it; t
 
 ## The fix in three steps
 
-1.  **Quit every Hermes process on that profile.** Desktop app, gateway, dashboard, cron:
+1.  **Quit every Hermes process on that agent.** Desktop app, gateway, dashboard, cron:
     
     ```
     hermes gateway stop          # add -p <profile> for a named profile

@@ -8,7 +8,7 @@ Pets are purely cosmetic. They have **no effect on prompt caching, tokens, or th
 
 ## How it works
 
--   Pets are installed into your profile's `pets/` directory (`<HERMES_HOME>/pets/<slug>/`), so each [profile](/docs/user-guide/profiles) keeps its own set.
+-   Pets are installed into your agent's `pets/` directory (`<HERMES_HOME>/pets/<slug>/`), so each [agent](/docs/user-guide/profiles) keeps its own set.
     
 -   Selecting a pet writes `display.pet.slug` and `display.pet.enabled` to `config.yaml` — nothing is stored as a secret or env var.
     
@@ -244,7 +244,7 @@ Common gotchas:
 
 -   A pet only shows once one is **installed AND selected** (`enabled: true`).
 -   Inside a pipe/redirect (no TTY), terminal rendering is disabled by design.
--   The petdex npm CLI installs to `~/.codex/pets`; Hermes uses its own profile-scoped `<HERMES_HOME>/pets/` instead — install through `hermes pets`.
+-   The petdex npm CLI installs to `~/.codex/pets`; Hermes uses its own agent-scoped `<HERMES_HOME>/pets/` instead — install through `hermes pets`.
 
 ## See also
 

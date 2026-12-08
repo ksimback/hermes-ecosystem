@@ -873,7 +873,7 @@ The package ships the [Webapp](/docs/user-guide/desktop#use-the-desktop-workspac
 }
 ```
 
-Open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the [dashboard's sign-in providers](/docs/user-guide/features/web-dashboard#authentication-gated-mode), as for the dashboard. `nix build .#webapp` builds the bundle on its own. The wrapper points `HERMES_WEBAPP_DIST` at it, so `hermes webapp --force-build` has nothing to rebuild and says so.
+Open it with `hermes webapp`. A non-loopback `host` or a `public_url` needs one of the [Webapp sign-in providers](/docs/user-guide/features/webapp-auth). `nix build .#webapp` builds the bundle on its own. The wrapper points `HERMES_WEBAPP_DIST` at it, so `hermes webapp --force-build` has nothing to rebuild and says so.
 
 ### Moving the Backend to the Gateway
 

@@ -16,7 +16,7 @@ Loading blueprints…
 
 ## Blueprints from plugins
 
-Plugins can add their own blueprints. They show up in the same catalog as the built-ins: in `/blueprint`, the dashboard's Blueprints tab, and the desktop Cron page, labelled with the plugin's name. Their keys are prefixed with the plugin name (`/blueprint teamtools:standup`), so a plugin can never replace a built-in. Plugins load per profile, so a plugin blueprint is listed only in profiles where that plugin is enabled.
+Plugins can add their own blueprints. They show up in the same catalog as the built-ins: in `/blueprint`, the dashboard's Blueprints tab, and the desktop Cron page, labelled with the plugin's name. Their keys are prefixed with the plugin name (`/blueprint teamtools:standup`), so a plugin can never replace a built-in. Plugins load per agent, so a plugin blueprint is listed only in agents where that plugin is enabled.
 
 A job you create from a plugin blueprint is an ordinary cron job. Disabling the plugin removes the blueprint from the catalog, but jobs you already created keep running.
 
