@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; optional online search by meaning is off unless enabled.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-08T20:45:26.000Z",
+  "dateModified": "2026-12-09T21:03:22.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; optional online search by meaning is off unless enabled.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts locally in SQLite.</li>
-      <li>Optional graph expansion and online search by meaning.</li>
-      <li>Optional experience journal records recalled facts and task outcomes.</li>
+      <li>Stores facts in a SQLite database.</li>
+      <li>Supports FTS5 search and trust scoring.</li>
+      <li>Optional online search by meaning.</li>
     </ul>
   </div>
 </section>
@@ -319,6 +319,11 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <td>Maximum number of wiki pointers (<code>[WIKI HINT]</code> page stubs) per recall block. Use <code>0</code> to disable the cap. Wiki pointers follow the same ranking rules as other facts. A pointer over the cap frees a slot for the next eligible fact. All five slots fill only when enough eligible facts are available. A capped pointer can return on a later matching turn because the repeat window only tracks facts that were shown. A fact is a pointer when its own text starts the pointer line and that line names a page the plugin links (<code>entities.is_wiki_pointer</code>: a URL, a single-segment path and a page whose names are all structural, such as <code>index/index.md</code>, are neither linked nor counted; neither is a path in backticks — code is blanked out, as the linker blanks it), so a fact that quotes the marker, or shows it as code, is a claim — and only its <strong>first</strong> line is read: a pointer that opens a fact's second line is linked as a wiki page but is not capped. A fraction, a negative or a boolean is refused as a config problem. The cap runs before <code>prefetch_max_tokens</code></td>
 </tr>
 <tr>
+<td><code>recall_workspace</code></td>
+<td><code>off</code></td>
+<td>Set in <code>config.yaml</code> (not in <code>hermes memory setup</code>). Labels facts from another known local Git worktree as references on pre-turn recall lines only, not in search, probe, related, or reason results. Enable it when writing the fact and when recalling it. Facts stored without a workspace stay unlabeled. The path digest is an internal comparison key, not a privacy guarantee. Separate clones and linked worktrees count separately; this does not change ranking or store access.</td>
+</tr>
+<tr>
 <td><code>recall_source</code></td>
 <td><code>off</code></td>
 <td><code>short</code>: each fact recalled before a turn also says where it was written (<code>recorded 2026-10-12 · Leon · this chat</code>; no ids). Off by default: it costs tokens and tells the room which chat a fact came from. <code>list</code>, <code>history</code> and <code>export</code> always show the source in full</td>
@@ -394,7 +399,7 @@ risk: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/
 </tr>
 <tr>
 <td><code>fact_feedback</code></td>
-<td>Rate a fact helpful or unhelpful (moves its trust score and counts the vote: <code>helpful_count</code>, <code>unhelpful_count</code> since 0.37.0), or record that the person confirmed it (0.15.0)</td>
+<td>Rate a fact helpful or unhelpful (moves its trust score and counts the vote: <code>helpful_count</code>, <code>unhelpful_count</code> since 0.37.0), or record that the person confirmed it (0.15.0); <code>expect</code> as on <code>change</code> (0.43.0)</td>
 </tr>
 </tbody></table>
 <ul>
@@ -528,22 +533,22 @@ claim ("lives in Paris" / "lives in London"). It suggests; it never edits.</li>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>change {fact_id, content, valid_from?, keywords?}</code></td>
+<td><code>change {fact_id, content, valid_from?, keywords?, expect?, resume?}</code></td>
 <td>it changed (moved, new job, new price)</td>
 <td>the old text becomes a past version of the <strong>same</strong> fact id; the old text's keywords go unless given again (the result names those dropped)</td>
 </tr>
 <tr>
-<td><code>end {fact_id, valid_to?}</code></td>
+<td><code>end {fact_id, valid_to?, expect?}</code></td>
 <td>it no longer holds and nothing replaces it</td>
 <td>the fact leaves the current store; its history stays</td>
 </tr>
 <tr>
-<td><code>correct {fact_id, content?, valid_from?, keywords?}</code></td>
+<td><code>correct {fact_id, content?, valid_from?, keywords?, expect?}</code></td>
 <td>it was wrong</td>
 <td>the wrong version is never shown as the past; keywords given replace the fact's, otherwise they stay</td>
 </tr>
 <tr>
-<td><code>revert {fact_id}</code></td>
+<td><code>revert {fact_id, expect?, resume?}</code></td>
 <td>undo the last change, correction or end</td>
 <td>the previous version is current again</td>
 </tr>
@@ -553,7 +558,7 @@ claim ("lives in Paris" / "lives in London"). It suggests; it never edits.</li>
 <td>the copies leave the present into the keep; each keeps its history under its own id; refused when a copy says a number, version, host, path or address the keep does not, or only one side says "not" (0.34.0)</td>
 </tr>
 <tr>
-<td><code>forget {fact_id}</code></td>
+<td><code>forget {fact_id, expect?}</code></td>
 <td>the user asks to forget it</td>
 <td>deleted for good, every version included; only a tombstone without text stays</td>
 </tr>
@@ -565,6 +570,22 @@ then) from <code>undetermined</code> (may have held: a start or an end that is n
 dates: a fact without <code>valid_from</code> is known to hold from the day it was recorded, and so is every fact stored
 before 0.8.0.</li>
 <li><strong><code>history {fact_id}</code></strong> lists the versions with their dates, status and source.</li>
+<li><strong>A write on what you saw (0.42.0).</strong> <code>change</code>, <code>correct</code> and <code>end</code> take <code>expect: {"&lt;id&gt;": &lt;version_id&gt;}</code>,
+as <code>merge</code> does: the write applies only while every named fact is still at that version (<code>version_id</code> is in
+<code>history</code>). Otherwise nothing is written and <code>changed_since</code> gives each fact's current version id (<code>null</code>:
+forgotten), so a window or agent that read a fact before someone corrected it cannot silently write over the
+correction. Without <code>expect</code> a write is as before. Since 0.43.0 <code>forget</code>, <code>update</code> and <code>fact_feedback</code>
+(<code>helpful</code>, <code>unhelpful</code>, <code>confirmed</code>) take it too, so what is forgotten, edited or rated is the text that was
+read. Since 0.44.0 <code>revert</code> takes it as well, and the version id is wherever the agent already has the fact:
+<code>search</code>, <code>probe</code>, <code>related</code>, <code>reason</code> and <code>list</code> give each fact's <code>version_id</code>, and so does the answer of every
+write (<code>add</code>, <code>change</code>, <code>correct</code>, <code>end</code>, <code>revert</code>, <code>update</code>), so the next conditional write needs no <code>history</code>
+call. <code>version</code> in a write's answer is the n-th text of the fact; <code>expect</code> takes <code>version_id</code>. Recall's hints in the
+prompt do not carry it (they are paid on every turn). A version is a text and its start: keywords and category
+change the current version in place, so <code>expect</code> does not see another window's keyword edit. <code>end</code> closes the
+version in place too, so its id stays the one read while the fact held: since 0.45.0 a <code>change</code> or <code>revert</code> with
+<code>expect</code> of a fact that has ended is refused (<code>ended</code>) unless it says <code>resume: true</code> (the agent read the fact as
+ended and the person said it holds again). Without <code>expect</code>, a <code>change</code> of an ended fact resumes it as before. A
+forget with <code>expect</code> still rewrites the file (<code>scrub</code>), right after the conditional write is committed.</li>
 <li><strong>Source.</strong> Each version records where it was written: via (<code>tool</code>, <code>auto_extract</code>, <code>mirror</code>), platform, chat
 type, chat and thread id, session, and the author of the turn. Chat names are not stored.</li>
 <li><strong>Forget means gone.</strong> The fact, its versions, links and orphaned entities are deleted, both search indexes are
@@ -605,7 +626,7 @@ There is no unmerge; <code>forget</code> of
 the keep forgets its copies too. The first merge raises the history schema (see
 <a href="#database-and-downgrades">Database and downgrades</a>).</li>
 <li>Older prompts keep working: <code>add supersedes=X</code> is <code>change X</code> (the id now stays <code>X</code>), <code>update content=</code> is <code>correct</code>,
-<code>remove</code> is <code>forget</code>.</li>
+<code>remove</code> is <code>forget</code> (<code>expect</code> included, since 0.44.1).</li>
 </ul>
 <h4>Who stands behind a fact (0.15.0)</h4>
 <p>The source says where a fact was written; it did not say whether the person said it or the agent concluded it. Six
@@ -709,28 +730,7 @@ words of the four newer languages that are also everyday words, names or abbrevi
 <code>dove</code>, <code>per</code>; Turkish <code>kim</code>, <code>ben</code>; Polish <code>bo</code>; Dutch <code>door</code>, <code>met</code>, <code>van</code>, <code>wat</code>) do not tell the language and are
 dropped only where that language alone fits the other words: "Ana come carne" stays Spanish, "Kim Lane lives in Oslo"
 keeps <code>kim</code>. Italian <code>mia</code> (my) is not on the list: it is a common name. 0.33.1: Turkish <code>ve</code> (and), its commonest
-word, no longer votes for Italian (except before a clitic, <code>ve lo dico</code>); Turkish postpositions and determiners
-(<code>tarafından</code>, <code>diğer</code>, <code>bazı</code>, <code>arasında</code>, <code>rağmen</code> …), more Polish ones (<code>gdy</code>, <code>aby</code>, <code>jako</code>, <code>podczas</code>, <code>również</code>
-…) and a few Dutch ones (<code>zich</code>, <code>toen</code>, <code>tijdens</code> …) tell the language and stay search words; Polish <code>w</code> (in) and <code>z</code>
-(with) vote when written alone in lower case before another word, <code>z</code> only beside other Polish evidence, so <code>George W. Bush</code>, <code>Gen Z</code> and <code>gen z trends</code> are not read as Polish. On FLORES-200 devtest Turkish is told exactly in 91 % of
-sentences (was 78 %; of no language 5 %, was 8 %), Polish in 96 % (was 84 %; of no language 1 %, was 3 %). Of the
-other languages only Dutch moves: four sentences that tied with Spanish are Dutch alone. Retrieval moves by at most
-0.1 point (Dutch).</li>
-<li><strong>Folding</strong>: Latin accents and ligatures (<code>esta</code> finds <code>está</code>, <code>coeur</code> finds <code>cœur</code>), Arabic vowel marks and letter
-variants, the Indic nukta, and native digits (<code>2027</code> finds <code>২০২৭</code>, <code>QX24</code> finds <code>QX২৪</code>). Folding also merges what
-only an accent tells apart (Spanish <code>año</code> / <code>ano</code>), as the FTS5 index already did. Turkish <code>ı</code> and Polish <code>ł</code> compare
-as <code>i</code> and <code>l</code> (<code>İstanbul</code>, <code>ISTANBUL</code> and <code>istanbul</code> meet, <code>KIZIM</code> meets <code>kızım</code>, <code>szkola</code> meets <code>szkoła</code>); since the
-FTS5 index keeps those two letters, such a word is also searched as written.</li>
-<li><strong>One word, two scripts</strong> (0.14.5): Russian text writes a borrowed word either way, and <code>бэкап</code> finds <code>backup</code>,
-<code>телеграме</code> finds <code>Telegram</code>, <code>впн</code> finds <code>VPN</code>, <code>визы</code> finds <code>visa</code>, and the other way round — as the same word,
-without search by meaning. 55 such words are listed (apps and services, devices, <code>server</code>, <code>backup</code>, <code>token</code>,
-<code>hotel</code>, <code>visa</code>, <code>chat</code>, <code>site</code>, <code>bot</code>…; <code>_LOANWORDS</code> in <code>text.py</code>). A word belongs to its group by its exact form
-— the spelling, an English plural, a Russian case ending — never by its stem: Snowball cuts <code>токен</code> to <code>ток</code>
-(electric current) and <code>виза</code> to <code>виз</code>, as in <code>визит</code>, and neither meets <code>token</code> or <code>visa</code>. A Latin spelling joins
-its group only in English or in text of no known language (0.14.6): French <code>chat</code> is a cat, German <code>über</code> folds to
-<code>uber</code>, Spanish <code>botes</code> are boats. A spelling whose Russian forms are another word is not listed (<code>убер</code> gives
-<code>уберу</code>, of <code>убрать</code>), and a short one is searched by its forms as whole words, so <code>бот</code> does not bring in
-<code>ботинки</code>. Words two languages share by meaning, not spelling (</li>
+word, no longer votes for Italian (except before a clitic, `</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -750,7 +750,7 @@ its group only in English or in text of no known language (0.14.6): French <code
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 66.9K</div>
+        <div class="stars">★ 68.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

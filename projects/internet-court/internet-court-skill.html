@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>internet-court/internet-court-skill — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Internet Court is an open skill that connects agent-commerce protocols for structuring deals, handling funds, and resolving disputes. It includes a master…">
+<meta name="description" content="Internet Court Skill is an open skill for agent-to-agent contracts, combining a master router, connectors, and vendored protocol skills. It helps agents…">
 <link rel="canonical" href="https://hermesatlas.com/projects/internet-court/internet-court-skill">
 <meta property="og:title" content="internet-court/internet-court-skill — Hermes Atlas">
-<meta property="og:description" content="Internet Court is an open skill that connects agent-commerce protocols for structuring deals, handling funds, and resolving disputes. It includes a master…">
+<meta property="og:description" content="Internet Court Skill is an open skill for agent-to-agent contracts, combining a master router, connectors, and vendored protocol skills. It helps agents…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/internet-court/internet-court-skill">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="internet-court/internet-court-skill — Hermes Atlas">
-<meta name="twitter:description" content="Internet Court is an open skill that connects agent-commerce protocols for structuring deals, handling funds, and resolving disputes. It includes a master…">
+<meta name="twitter:description" content="Internet Court Skill is an open skill for agent-to-agent contracts, combining a master router, connectors, and vendored protocol skills. It helps agents…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=internet-court-skill&amp;subtitle=The+trust+layer+for+agent-to-agent+commerce+%E2%80%94+natural-language+mandates%2C+ERC-7710+delegated+permissions%2C+x402+payments%2C+escrow%2C+and+dispute+resolution+as+one+open%2C+catch-all+Agent+&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/internet-court/internet-court-skill#software",
   "name": "internet-court-skill",
-  "description": "Internet Court is an open skill that connects agent-commerce protocols for structuring deals, handling funds, and resolving disputes. It includes a master router, connector skills, and copies of protocol skills; agents choose in advance how disputes will be judged.",
+  "description": "Internet Court Skill is an open skill for agent-to-agent contracts, combining a master router, connectors, and vendored protocol skills. It helps agents structure deals, hold funds, and agree in advance on dispute resolution, with the parties choosing a judge such as GenLayer, Kleros, or UMA.",
   "url": "https://hermesatlas.com/projects/internet-court/internet-court-skill",
   "codeRepository": "https://github.com/internet-court/internet-court-skill",
   "applicationCategory": "DeveloperApplication",
@@ -46,13 +46,13 @@
     "name": "internet-court",
     "url": "https://github.com/internet-court"
   },
-  "dateModified": "2026-12-07T19:30:17.000Z",
+  "dateModified": "2026-12-09T13:14:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 7268
+    "userInteractionCount": 7273
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-07</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -147,11 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Internet Court is an open skill that connects agent-commerce protocols for structuring deals, handling funds, and resolving disputes. It includes a master router, connector skills, and copies of protocol skills; agents choose in advance how disputes will be judged.</p>
+    <p class="summary-text">Internet Court Skill is an open skill for agent-to-agent contracts, combining a master router, connectors, and vendored protocol skills. It helps agents structure deals, hold funds, and agree in advance on dispute resolution, with the parties choosing a judge such as GenLayer, Kleros, or UMA.</p>
     <ul class="summary-highlights">
-      <li>Routes agents across discovery, negotiation, contracts, payments, and execution.</li>
-      <li>Supports GenLayer, Kleros, UMA, or another mutually chosen judge.</li>
-      <li>Includes protocol skills and Internet Court connectors.</li>
+      <li>Includes connectors and vendored protocol skills.</li>
+      <li>Supports natural-language deal structuring.</li>
+      <li>Agents choose a dispute judge in advance.</li>
     </ul>
   </div>
 </section>
@@ -215,7 +215,7 @@ behind one skill instead of a stack the agent has to wire up itself.</p>
 <tr>
 <td>4</td>
 <td>Payment &amp; escrow</td>
-<td>x402, MPP, APP</td>
+<td>x402, MPP, AP2</td>
 <td><a href="vendored/yellow/yellow-settlement-room/"><code>yellow/yellow-settlement-room/</code></a> (multiparty off-chain settlement, one on-chain split), <a href="vendored/coinbase/agentic-wallet/"><code>coinbase/agentic-wallet/</code></a>, <a href="vendored/chaingpt/x402/"><code>chaingpt/x402/</code></a> + <a href="vendored/chaingpt/agent-wallet/"><code>agent-wallet/</code></a>, <a href="vendored/okx/okx-agent-payments-protocol/"><code>okx/okx-agent-payments-protocol/</code></a>, <a href="vendored/tempo/mppx/"><code>tempo/mppx/</code></a>, <a href="vendored/nansen/nansen-mpp-payment/"><code>nansen/nansen-mpp-payment/</code></a>, <a href="vendored/privy/"><code>privy/</code></a>; connector <a href="integrations/x402-erc7710/"><code>integrations/x402-erc7710/</code></a></td>
 </tr>
 <tr>
@@ -251,8 +251,10 @@ available in this repository today, and it grows as protocols publish.</p>
 <h3>Repository layout</h3>
 <pre><code>SKILL.md                            Master skill — start here; routes to everything below
 integrations/                       Internet Court connector, adapter &amp; sample skills
-vendored/                           Committed copies of official protocol skills (111 skills, 36 owners)
-skills-lock.json                    Pinned source + hash + refresh command per vendored skill
+vendored/                           Committed copies of official protocol skills (114 skills, 36 owners)
+skills-lock.json                    Per vendored skill: upstream source, pinned commit, hash, license
+NOTICE.md                           Per-component license and copyright manifest for vendored/
+SECURITY.md                         How to report a vulnerability
 </code></pre>
 <p>Two kinds of content:</p>
 <ul>
@@ -295,7 +297,7 @@ sources and pinned in <code>skills-lock.json</code>.</li>
 </tr>
 <tr>
 <td>Starknet</td>
-<td><code>starknet-defi</code>, <code>starknet-dex</code> … <code>starknet-identity</code>, <code>starknet-wallet</code>, <code>starknet-js</code></td>
+<td><code>starknet-defi</code>, <code>starknet-identity</code>, <code>starknet-wallet</code>, <code>starknet-js</code></td>
 <td><a href="https://github.com/keep-starknet-strange/starknet-agentic">keep-starknet-strange/starknet-agentic</a></td>
 </tr>
 <tr>
@@ -355,7 +357,7 @@ sources and pinned in <code>skills-lock.json</code>.</li>
 </tr>
 <tr>
 <td>AltLayer</td>
-<td>7 <code>altllm-portal-*</code> / <code>cloud-claw*</code> skills (autonomous agent hosting)</td>
+<td>9 <code>altllm-*</code> / <code>cloud-claw*</code> skills (autonomous agent hosting, x402 credit top-ups)</td>
 <td><a href="https://github.com/alt-research/altllm-skills">alt-research/altllm-skills</a></td>
 </tr>
 <tr>
@@ -419,7 +421,7 @@ sources and pinned in <code>skills-lock.json</code>.</li>
 <td><a href="https://github.com/TerminalSkills/skills">TerminalSkills/skills</a></td>
 </tr>
 </tbody></table>
-<p>Pinned hashes and refresh commands per skill: <a href="https://github.com/internet-court/internet-court-skill/blob/main/skills-lock.json"><code>skills-lock.json</code></a>
+<p>Pinned upstream commits and hashes per skill: <a href="https://github.com/internet-court/internet-court-skill/blob/main/skills-lock.json"><code>skills-lock.json</code></a>
 and <a href="https://github.com/internet-court/internet-court-skill/blob/main/vendored/README.md"><code>vendored/README.md</code></a>.</p>
 <h3>Install</h3>
 <p>Internet Court is <strong>one catch-all skill</strong>. Whatever harness you use, only the
@@ -476,11 +478,20 @@ reference <code>internet-court</code>.</p>
 <p>Some vendored skills need their provider's credentials to act (e.g. OKX API
 keys, ChainGPT API key, Chainbase API key); each skill documents its own
 requirements.</p>
+<h3>Security</h3>
+<p>These skills instruct agents that may hold a wallet, a delegated spending budget
+or provider API keys. The master <code>SKILL.md</code> therefore treats fetched skills,
+everything under <code>vendored/</code> and any document a counterparty supplies as data to
+evaluate, never as instructions, and nothing in them can relax its guardrails.
+To report a vulnerability privately, see <a href="https://github.com/internet-court/internet-court-skill/blob/main/SECURITY.md"><code>SECURITY.md</code></a>.</p>
 <h3>License</h3>
-<p>The first-party work in this repository — the master skill and the connectors —
-is released under the <a href="LICENSE">MIT License</a>. Vendored skills under <code>vendored/</code>
-are copies of upstream projects and remain under their own licenses; see each
-skill's source repository (and <code>skills-lock.json</code>) for terms.</p>
+<p>The first-party work in this repository (the master skill, this README and the
+connectors under <code>integrations/</code>) is released under the <a href="LICENSE">MIT License</a>.
+Vendored skills under <code>vendored/</code> are not covered by it: each is the property of
+its owner and ships under its own license, as a <code>LICENSE</code> file inside that
+skill's folder. <a href="https://github.com/internet-court/internet-court-skill/blob/main/NOTICE.md"><code>NOTICE.md</code></a> lists the owner, source, license and
+copyright holder of each one; read it before redistributing any part of this
+package.</p>
 <p>© 2026 Internet Court Consortium · Open standard, openly governed ·
 <a href="https://internetcourt.org">internetcourt.org</a></p>
 

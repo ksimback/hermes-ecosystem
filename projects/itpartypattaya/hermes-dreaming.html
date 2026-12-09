@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
+<meta name="description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify candidate facts, screen and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
+<meta property="og:description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify candidate facts, screen and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts,…">
+<meta name="twitter:description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify candidate facts, screen and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts, duplicates, and other changes; it wakes the agent only when there is something to decide, and the agent applies proposals through the regular memory tool.",
+  "description": "hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify candidate facts, screen and compare them with stored memory, and wake the agent only when there is something to decide; the agent applies proposals through its regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-07T09:38:54.000Z",
+  "dateModified": "2026-12-09T17:01:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-07</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a nightly memory consolidation plugin for Hermes Agent. Its deterministic script checks conversations and stored memory for candidate facts, duplicates, and other changes; it wakes the agent only when there is something to decide, and the agent applies proposals through the regular memory tool.</p>
+    <p class="summary-text">hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify candidate facts, screen and compare them with stored memory, and wake the agent only when there is something to decide; the agent applies proposals through its regular memory tool.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts mentioned by people on distinct days.</li>
-      <li>Screens candidates and identifies possible duplicates or updates.</li>
-      <li>Can report task outcomes when explicitly enabled.</li>
+      <li>Corroborates facts from human conversations on distinct days.</li>
+      <li>Includes screening, duplicate checks, and a memory-loss guard.</li>
+      <li>Can report task outcomes when enabled.</li>
     </ul>
   </div>
 </section>
@@ -248,7 +248,11 @@ the agent actually answered: a night that failed halfway re-shows the same items
 <p>With holographic ≥ 0.8.0 (<code>stats.fact_history: true</code>) a human's answer about a <strong>fact</strong> goes to the
 store, which keeps the fact's history: "no longer true" → <code>fact_store end</code>, "it changed" → <code>change</code>,
 "that was wrong" → <code>correct</code>, "forget it" → <code>forget</code> (final: the store's fact history goes too) plus removing the
-memory entry that carries it. After a <code>forget</code> the store keeps only a tombstone — the id, never the
+memory entry that carries it. The answer may come days later, so the agent first reads <code>history</code>: a text
+changed since is asked about again, and with holographic ≥ 0.42.0 (≥ 0.43.0 for <code>forget</code>) the write carries that
+version as <code>expect</code>,
+so a change landing between the check and the write is refused (<code>changed_since</code>) rather than overwritten.
+After a <code>forget</code> the store keeps only a tombstone — the id, never the
 text — and this skill removes its own copies of the fact by that id: the last payload, the reject
 list, the cooldowns, the diary lines (tagged <code>[#&lt;id&gt;]</code> since 2.4.0; older ones through an index of
 line hashes kept while the fact still existed) and the logs of the dream cron jobs. Every pass does
@@ -840,10 +844,7 @@ job's log, and the pass runs without it — look there if rejections or cooldown
 Only a run that holds the state lock moves a file aside; <code>dream-reject.py --list</code> reports a broken list and leaves
 it as it is.
 The forget sweep rewrites those files without a forgotten fact and deletes the dream jobs' own logs
-in <code>~/.hermes/cron/output/</code> that mention it, by its id or its verbatim text. The set-aside <code>*.corrupt-*</code> copies
-cannot be parsed, and a write cut short may have cut the fact's text anywhere, so the first sweep after a
-<code>forget</code> deletes all of them; later sweeps delete a copy that mentions a forgotten fact. A copy it cannot delete
-is an error: the gate fails an</li>
+in <code>~/.hermes/cron/output/</code> that mention it, by its</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
@@ -863,7 +864,7 @@ is an error: the gate fails an</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 66.9K</div>
+        <div class="stars">★ 68.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

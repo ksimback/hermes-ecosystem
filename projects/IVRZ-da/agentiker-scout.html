@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as analyzing dependencies and complexity, recording and reporting bug findings, and searching, saving, and comparing research.",
+  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as reviewing code changes, managing bug-hunt findings, and saving, comparing, or exporting research results.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-08T16:57:53.000Z",
+  "dateModified": "2026-12-09T20:23:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as analyzing dependencies and complexity, recording and reporting bug findings, and searching, saving, and comparing research.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. Its tools support tasks such as reviewing code changes, managing bug-hunt findings, and saving, comparing, or exporting research results.</p>
     <ul class="summary-highlights">
-      <li>Provides 20 analysis tools, 14 bug-hunt tools, and 17 research tools.</li>
-      <li>Shares patterns between analysis and bug-hunt scans.</li>
+      <li>Provides 51 tools across analysis, bug-hunt, and research.</li>
+      <li>Shares patterns between analysis scans and bug-hunt scans.</li>
       <li>Supports recurring analysis and research jobs.</li>
     </ul>
   </div>
@@ -231,11 +231,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.48-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3759%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.58-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-3907%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.48
+**Version:** 0.6.58
 
-**Tests:** 3759 tests
+**Tests:** 3907 tests
 
 **Tools (51):**
 
@@ -310,59 +310,61 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
-## [0.6.48] — 2026-12-08
+## [0.6.58] — 2026-12-09
 
-### Welle 1 aus Bug-Hunt Runde 15 — Scan-Absturz, Gegenprobe, Ausfallsignale
+### Bug-Hunt Runde 19 — Fixwellen-Kanten, Aufruf-Fläche, Store-Locks, Zeitbudgets
 
-**R15-01 (P1) — Abbruch durch das Gesamtbudget ließ den Scan abstürzen.** Der
-Budget-Zweig im Chunk-Loop kehrte mit nacktem `return` zurück; `grep_batch`
-lieferte `None`, `batch_grep_scans` rief `.get()` darauf und `bug_hunt_scan`
-endete mit `AttributeError`. Jetzt kehrt die Funktion regulär mit `results`
-zurück; zusätzlich fängt der Handler eine Runner-Ausnahme als Fehlerantwort
-statt als Ausnahme.
+Sechzehn Befunde auf 0.6.57 (2 P2, 11 P3, 3 INFO); ein Kandidat (B6) nach Gegenprobe
+widerlegt (Gateway-Modul-Cache). Report: `skills/references/bughunt-runde19-report.md`.
+69 Automatik-Treffer des Scans wurden als `false_positive` triagiert (65 aus `tests/`).
 
-**R15-07 (P2) — Abgebrochene Patterns galten als „keine Treffer".** Nach dem
-Budget-Ende bekamen die restlichen Glob-Gruppen und die ERE-Sonderfälle nie
-einen Status, der Runner meldete sie als sauber. Jetzt werden alle nicht
-gelaufenen Patterns auf `timeout` gesetzt (über `_set_status`, das einen
-stärkeren Status nicht überschreibt).
+**R19-A2 (P2) — `_atomic_write_json` schloss den fd doppelt.** `os.fdopen` übernimmt den
+Deskriptor, das `finally` schloss dieselbe Nummer erneut. Ohne Nebenläufigkeit nur ein
+geschlucktes EBADF; mit einem zweiten Thread traf der Close einen fremden fd (Writer starb
+in 3 von 3 Läufen mit `[Errno 9]`). Jetzt Sentinel `fd = -1` wie in `shared/patterns.py`.
 
-
-## [0.6.47] — 2026-12-08
-
-### Welle 4 aus Bug-Hunt Runde 14 — Scan-Rauschen und Hooks
-
-**R14-12 (P2) — Fixture-Deckel griff nur bei P0/P1.** C011 („assert als
-Production-Check") ist als P2 definiert und bestimmte mit 6211 Treffern aus
-`tests/` Zählung und Cap. Jetzt wird jeder Treffer aus einem Fixture-Pfad auf
-P3 gedeckelt (P4/INFO bleiben), und die Zahl steht getrennt als
-`fixture_findings_count` in der Antwort.
-
-**R14-13 (P2) — Command-Injection-Gegenprobe lief im Scan-Pfad nie.** Zwei
-Ursachen: `bug_hunt_scan` rief `_verify_command_injection` nicht auf, und der
-Filter `"COMMAND"/"SHELL" in rule` übersah die Pattern-ID `S023`. Jetzt greift
-die Gegenprobe auch für Preset-Treffer, und sie liest nur Code: ein Kommentar,
-der `shell=True` beschreibt, bestätigt den Befund nicht mehr
-(`_strip_code_comment`).
+**R19-B1 (P2) — `scan` erkannte Frameworks vor jeder Validierung.** `detect_fast()` startet je
+Detector ein eigenes `rglob` ohne Deadline; ein Tippfehler in `patterns` kostete auf `/tmp`
+149 s trotz `timeout=1`. `timeout`/`max_files`/`_tree_too_large` laufen jetzt zuerst, die
+Auto-Erkennung nur noch ohne explizite Auswahl (dort speist sie keinen Filter).
 
 
-## [0.6.46] — 2026-12-08
+## [0.6.57] — 2026-12-09
 
-### Welle 3 aus Bug-Hunt Runde 14 — analysis/research-Verträge
+### Bug-Hunt Runde 18 — Tool-Fläche, Session-Writer, Zähler
 
-**R14-08 (P1) — Sechs analysis-Ops erfanden Kennzahlen für fehlende Pfade.**
-`_validate_path` prüfte nie `os.path.exists`; performance, security,
-pattern_discover, dependency_risk, review und test_insight antworteten auf
-`/nonexistent/xyz` mit `status: ok`, `risk_level: "low"` und `risk_score: 0.0`,
-während inspect/architecture/deadcode dieselbe Eingabe ablehnten. Neu:
-`_validate_and_resolve_path(..., require_exists=True)` für diese sechs Ops
-(`Path not found: …`).
+Dreizehn Befunde auf 0.6.56 (1 P2, 9 P3, 3 INFO) plus vier Zähler-Kanten aus
+der Fixwellen-Prüfung. Report: `skills/references/bughunt-runde18-report.md`.
 
-**R14-09 (P1) — Totalausfall war ein „ok".** `analysis_performance` gab
-`fmt_ok(report)` unbedingt zurück; wenn keine der vier Sektionen antwortete,
-stand das nur in `sections[*_error]` und im verschachtelten
-`summary.degraded`. Jetzt `status: error`, `ok: false`, `degraded: true` auf
-der Top-Ebene plus `message`.
+**R18-B1 (P2) — `scan`: `timeout`/`max_files` wirkten nicht für Regex-Patterns.**
+`batch_grep_scans` reichte den Zeitrahmen nur an `grep_batch` weiter;
+`regex_batch` lief mit seinem Default von 60 s. `scan(path='/', patterns=['security'],
+timeout=5)` lief gemessen 2:33 min bei 99,7 % CPU. Jetzt bekommt auch der
+Regex-Durchlauf den `timeout`.
+
+**R18-B2 (P3) — Antwort-Envelope.** `report`/`stats` setzten `status` auf den
+Session-Status, `close` auf `"closed"`, `start` auf `"open"`, `finding` auf den
+Finding-Status. Jeder Aufrufer, der `status == "ok"` prüft, brach. Jetzt:
+`status` bleibt ok/error, der Zustand steht in `session_status` bzw.
+`finding_status` (Markdown-Zweig inklusive).
+
+
+## [0.6.56] — 2026-12-09
+
+### Bug-Hunt Runde 17 — zwei Regressionen der eigenen Fixwellen
+
+**R17-01 (P2) — `_finding_count` zählte Beifang als Funde.** Der R16-19-Fix
+summierte jede Liste; `{items: [1,2], recommendations: [a,b,c]}` ergab 5 statt 2,
+`{recommendations: [a,b]}` ergab 1 statt 0. `recommendations`, `sources`,
+`warnings`, `tags` &amp; Co. sind jetzt ausgenommen (`_NON_FINDING_KEYS`); ein Dict
+aus lauter Beifang-Listen ergibt 0.
+
+**R17-02 (P3) — bughunt-Writer ließ verwaiste Temp-Dateien liegen.** Der
+Shared-Writer räumt `.name.*.tmp`-Reste nach einer Stunde auf (R14-21), der
+bughunt-Store nicht. Jetzt dieselbe Funktion und dieselbe Frist.
+
+**R17-03 (INFO, wont_fix)** — „0 automatische Findings (1 Kandidaten)" ist
+korrekt, aber missverständlich; Kandidatenzahl bleibt daneben stehen.
 
 
 &lt;!-- END README_AUTO --&gt;

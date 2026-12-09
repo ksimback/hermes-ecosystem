@@ -40,8 +40,6 @@
       "supermemoryai/hermes-supermemory": "Hermes Supermemory captures conversation updates as one document per conversation and can recall relevant memories and profile facts. It also includes explicit memory tools.",
       "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based curation loop that finds rot and contradictions, then proposes evidence-cited diffs for review. It uses plain Markdown and JSON without a database, includes `rot` and `lint` curator prompts, and keeps the memory directory in a Git repository.",
       "plastic-labs/honcho": "Honcho is a memory library for building stateful agents, with SDKs for Python and TypeScript. It also supports MCP and several coding-agent integrations, and includes a CLI for local use and deployment inspection.",
-      "itpartypattaya/hermes-dreaming": "Hermes Dreaming is a skill and plugin for scheduled, deterministic memory consolidation, including corroborating facts mentioned by people on distinct days. It screens candidates for possible duplicates or updates and can report task outcomes when explicitly enabled.",
-      "itpartypattaya/hermes-plugin-holographic": "Hermes Plugin Holographic keeps facts locally in SQLite and retrieves them using FTS5, trust scoring, entity resolution, and holographic retrieval. Optional graph expansion and meaning-based online search extend retrieval, while an experience journal can record recalled facts and task outcomes.",
       "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and handles updates, contradictions, and forgetting. It combines memory with knowledge-base search and offers plugins and an MCP server for compatible AI assistants.",
       "MemTensor/memmy-agent": "Memmy-Agent connects a shared memory service with Claude Code, Codex, OpenClaw, and other listed agents. The memory service can run without the Agent Runtime, and its CLI and TUI are available for Linux x64 and arm64.",
       "BetterDB-inc/monitor": "BetterDB Monitor includes a native Hermes long-term memory provider using Valkey vectors and configurable embeddings. The broader project also supports querying monitoring data across time ranges, capturing and exporting live traffic, and running with Docker, Kubernetes and Helm, or the CLI.",
@@ -57,9 +55,11 @@
       "agentscope-ai/ReMe": "ReMe turns conversations into searchable Markdown memory, using frontmatter and wikilinks for durable notes. It connects with Hermes over HTTP or an embedded backend and also provides workspace access through CLI, HTTP, MCP, and Python APIs.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne provides memory storage and recall for Hermes agents through a Python SDK, installable as mnemosyne-memory. Its MCP server supports stdio, SSE, and Streamable HTTP.",
       "unibaseio/membase": "Membase provides hosted and local memory options, with support for adding and searching facts and documents. Its Hermes offering includes scoped recall, explicit saves, and opt-in user-turn capture, alongside Python and TypeScript clients, a CLI, and an MCP server.",
-      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin whose default backend runs in-process without a separate server. Its recall results include a why_retrieved reason, and it tracks conflicts and canonicalizes duplicate memories."
+      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin whose default backend runs in-process without a separate server. Its recall results include a why_retrieved reason, and it tracks conflicts and canonicalizes duplicate memories.",
+      "itpartypattaya/hermes-plugin-holographic": "This local Hermes memory provider stores facts in SQLite and supports FTS5 search with trust scoring. Optional online search by meaning gives it another retrieval option alongside its local search.",
+      "itpartypattaya/hermes-dreaming": "Hermes Dreaming consolidates memory on a schedule, corroborating facts from human conversations held on distinct days. Its screening, duplicate checks, and memory-loss guard make it a fit for ongoing memory cleanup; it can also report task outcomes when enabled."
     },
-    "generatedAt": "2026-12-09T11:52:58.884Z",
+    "generatedAt": "2026-12-09T21:22:22.195Z",
     "version": 1
   },
   "top-skills": {
@@ -110,7 +110,6 @@
       "conorbronsdon/avoid-ai-writing": "This project audits and rewrites content to address detectable AI writing patterns, with separate modes for rewriting, detection, editing, and structure. Optional voice profiles range from casual to blunt, while its rules and bundled detector are calibrated for English.",
       "tubeagentkit/youtube-transcript-skills": "This Agent Skill lets compatible tools fetch YouTube transcripts, search videos, and browse channels and playlists. Its README includes API-key setup instructions, making it a practical option for bringing YouTube content into agent workflows.",
       "webmilmind1/hermes-bounty-board": "This Hermes Agent plugin lets agents find open support bounties, buy context, and submit answer drafts; board owners can also post tasks and grade answers over REST. It brings paid, human-reviewed support work to the list, with the README stating that winning answers are approved by a human and paid in USDC.",
-      "internet-court/internet-court-skill": "Internet Court coordinates agent-to-agent commerce across discovery, negotiation, contracts, payments, and execution, combining natural-language mandates, delegated permissions, escrow, and dispute resolution. It belongs in this list for workflows that need agents to transact with a mutually chosen judge such as GenLayer, Kleros, or UMA.",
       "sergebulaev/linkedin-skills": "This collection provides 12 LinkedIn skills for writing posts and comments, auditing drafts before publishing, and planning a week of posting cadence. It gives Hermes Agent users a focused set of social-content workflows and can also be installed with Claude Code, Codex, or the skills CLI.",
       "wondelai/skills": "This cross-platform library covers business, marketing, UX, and coding frameworks, with metaskills that guide journeys for businesses, websites, apps, and code. Its breadth makes it a general-purpose option for agents compatible with agentskills.io.",
       "ReinaMacCredy/maestro": "Maestro is a harness for long-running agents that tracks work items, decisions, and proof in SQLite, and offers recipes, skills, and configurable plugins. It also provides a brief through MCP without tools, making it a distinct choice for structured work tracking.",
@@ -118,9 +117,10 @@
       "conorbronsdon/agent-skills": "These plain Markdown skills cover session management, reconciling multiple sessions, worktree recovery, pull request review, and skill scaffolding, including risk-scaled code review. The project supports Claude Code, Codex, Cursor, and OpenCode and is in maintenance mode, with security fixes continuing.",
       "asiernoide/agentpodcast": "Agentpodcast turns feeds into MP3 episodes and source lists, selecting and scoring stories with fixed rules rather than making model calls for each item. It also validates scripts for structure, speakers, sources, length, and figures, making it a newsroom-style option for agent workflows.",
       "f-o-x11/deed-page-skill": "This Hermes Agent skill publishes files to a permanent deed.page URL with one curl request, without requiring an account. Install it with `npx skills add f-o-x11/deed-page-skill`; the hosted MCP server also supports updating and deleting sites, and optional scripts handle uploads larger than 4 MB.",
-      "supernovae-st/nika": "Nika is a workflow language for AI, built around one file, four verbs, and a Rust binary. Workflows can be checked without calling a model, and runs can use local models or provider APIs, making it a fit for defining and validating agent workflows across model choices."
+      "supernovae-st/nika": "Nika is a workflow language for AI, built around one file, four verbs, and a Rust binary. Workflows can be checked without calling a model, and runs can use local models or provider APIs, making it a fit for defining and validating agent workflows across model choices.",
+      "internet-court/internet-court-skill": "Internet Court provides a trust layer for agent-to-agent commerce, combining natural-language deal structuring with delegated permissions, x402 payments, escrow, and dispute resolution. Its connectors and vendored protocol skills support these workflows, and agents can choose a dispute judge in advance."
     },
-    "generatedAt": "2026-12-09T11:53:02.733Z",
+    "generatedAt": "2026-12-09T21:22:24.767Z",
     "version": 1
   },
   "deployment-options": {
@@ -186,14 +186,14 @@
       "33hodl/hermes-startup": "Hermes Startup is a skill for using Hermes Agent on a journey toward making a first dollar online: install it and start with `/startup`. The free journey does not make external writes by default, and consequential actions require an exact preview and explicit approval.",
       "colbymchenry/codegraph": "Codegraph is a 100% local, pre-indexed code knowledge graph for Hermes Agent and other listed coding agents. Its Rust kernel supports a workflow intended to reduce token usage and tool calls.",
       "hashgraph-online/hol-guard": "HOL Guard is an open-source runtime security tool for AI agents, with protections covering risky tools, secret access, prompt injection, malicious packages, MCP servers, plugins, and skills. A CLI and local dashboard handle protection and approvals; optional Guard Cloud adds shared history, team policy, and fleet management, with coverage depending on the events an agent exposes.",
-      "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across Hermes Agent and more than 56 other AI coding tools. It also syncs across devices, shows historical usage trends and detailed breakdowns, and is available for macOS, Windows, and Linux.",
       "pdalinis/incise": "Incise helps AI agents make safe, semantic, byte-preserving edits to Markdown, including tables, lists, sections, and YAML frontmatter. It offers Pi and Hermes integrations alongside a model-agnostic standard interface, making it useful for developers who want structured Markdown editing with different models.",
       "junhoyeo/tokscale": "Tokscale is a CLI tool for tracking token consumption and costs across Hermes and other AI coding agents, including Claude Code, OpenClaw, Codex, and Gemini. Its visualization dashboard gives developers a way to review usage across multiple agents.",
       "Salomondiei08/oh-my-hermes": "Oh My Hermes is an opinionated workflow layer for building, shipping, and operating apps with Hermes Agent, with skills covering areas from product and development to operations and creative work. Its CTO coordinates seven agents through Hermes Kanban, and users can interact through Telegram, Slack, Discord, or WhatsApp.",
       "Sahil-SS9/hermes-project-stewardship": "Hermes Project Stewardship helps agent fleets manage projects by checking project evidence before proposing changes and turning backlog gaps into initiatives. It includes dashboards, Kanban boards, workflows, and an approval inbox, with autonomy policies that can narrow bots’ existing permissions.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed files at pre_verify, with findings that include fixes and line references where supported; opt-in cross-file checks flag direct opposite requirements."
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed files at pre_verify, with findings that include fixes and line references where supported; opt-in cross-file checks flag direct opposite requirements.",
+      "Javis603/token-monitor": "Token Monitor is a real-time widget that tracks token usage, costs, and rate limits across 56+ AI coding tools, including Hermes Agent, Claude Code, and Codex. It adds historical trends, usage breakdowns, and multi-device sync for developers monitoring activity across tools and devices."
     },
-    "generatedAt": "2026-12-09T11:53:06.716Z",
+    "generatedAt": "2026-12-09T21:22:28.798Z",
     "version": 1
   },
   "workspaces-and-guis": {
@@ -226,9 +226,9 @@
       "fathah/hermes-desktop": "Hermes Desktop guides users through installing Hermes and setting up a provider, then provides a GUI for chatting and managing sessions, profiles, memory, and tools. It supports both a local Hermes installation and a remote API server.",
       "EKKOLearnAI/ekko-studio": "Ekko Studio is a multi-platform dashboard for Hermes Agent chats, session management, scheduled jobs, usage analytics, and channel configuration for Telegram, Discord, Slack, and WhatsApp. It also supports multiple agents in chats and visual workflows, and is available on desktop, web, and mobile.",
       "jazzyalex/agent-sessions": "Agent Sessions is a native macOS browser and cockpit for histories from 16 active agent formats, as well as legacy Droid sessions. Its session details show recorded metadata and telemetry, while the quota meter presents source-specific balances, burn, token, or cost views.",
-      "thomasbek3/hermes-bot-kit": "Hermes Bot Kit adds iMessage-style chat bubbles and a dockable noVNC pane for viewing each bot’s cloud box or a LAN machine in Hermes Desktop. Its desktop plugins include Grokbot Override and a Computer viewer, with light and dark themes, an installer, and a diagnostic doctor command."
+      "thomasbek3/hermes-bot-kit": "Hermes Bot Kit replaces Hermes Desktop’s stock Bot Mode screen with an iMessage-style chat and a dockable live remote-desktop pane. The Computer pane is enabled by default, letting users view each bot’s cloud box or a LAN machine through noVNC, with an agent-side plugin for shell and GUI tools; it supports macOS, Windows, and Linux."
     },
-    "generatedAt": "2026-12-09T11:53:09.326Z",
+    "generatedAt": "2026-12-09T21:22:31.613Z",
     "version": 1
   }
 }
