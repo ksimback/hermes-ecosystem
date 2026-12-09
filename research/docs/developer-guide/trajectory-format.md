@@ -1,12 +1,14 @@
-# Trajectory Format
+# Trajectory FormatCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format
+
+Developer GuideInternals
 
 Hermes Agent saves conversation trajectories in ShareGPT-compatible JSONL format for use as training data, debugging artifacts, and reinforcement learning datasets.
 
 Source files: `agent/trajectory.py`, `agent/session_persistence.py` (search for `_save_trajectory`), `batch_runner.py`
 
-## File Naming Convention
+## [File Naming Convention](#file-naming-convention)Copy Anchor Link
 
 Trajectories are written to files in the current working directory:
 
@@ -26,11 +28,13 @@ The batch runner (`batch_runner.py`) writes to a custom output file per batch (e
 
 You can override the filename via the `filename` parameter in `save_trajectory()`.
 
-## JSONL Entry Format
+## [JSONL Entry Format](#jsonl-entry-format)Copy Anchor Link
 
 Each line in the file is a self-contained JSON object. There are two variants:
 
-### CLI/Interactive Format (from `_save_trajectory`)
+### [CLI/Interactive Format (from `_save_trajectory`)](#cliinteractive-format-from-_save_trajectory)Copy Anchor Link
+
+Copy Text
 
 ```
 {
@@ -41,7 +45,9 @@ Each line in the file is a self-contained JSON object. There are two variants:
 }
 ```
 
-### Batch Runner Format (from `batch_runner.py`)
+### [Batch Runner Format (from `batch_runner.py`)](#batch-runner-format-from-batch_runnerpy)Copy Anchor Link
+
+Copy Text
 
 ```
 {
@@ -67,7 +73,7 @@ Each line in the file is a self-contained JSON object. There are two variants:
 
 The `tool_stats` and `tool_error_counts` dictionaries are normalized to include ALL possible tools (from `tools.schemas.get_all_tool_names()`) with zero defaults, ensuring consistent schema across entries for HuggingFace dataset loading.
 
-## Conversations Array (ShareGPT Format)
+## [Conversations Array (ShareGPT Format)](#conversations-array-sharegpt-format)Copy Anchor Link
 
 The `conversations` array uses ShareGPT role conventions:
 
@@ -91,7 +97,9 @@ tool
 
 `"tool"`
 
-### Complete Example
+### [Complete Example](#complete-example)Copy Anchor Link
+
+Copy Text
 
 ```
 {
@@ -123,9 +131,9 @@ tool
 }
 ```
 
-## Normalization Rules
+## [Normalization Rules](#normalization-rules)Copy Anchor Link
 
-### Reasoning Content Markup
+### [Reasoning Content Markup](#reasoning-content-markup)Copy Anchor Link
 
 The trajectory converter normalizes ALL reasoning into `<think>` tags, regardless of how the model originally produced it:
 
@@ -136,9 +144,11 @@ The trajectory converter normalizes ALL reasoning into `<think>` tags, regardles
 3.  **Empty think blocks**: Every `gpt` turn is guaranteed to have a `<think>` block. If no reasoning was produced, an empty block is inserted: `<think>\n</think>\n` — this ensures consistent format for training data.
     
 
-### Tool Call Normalization
+### [Tool Call Normalization](#tool-call-normalization)Copy Anchor Link
 
 Tool calls from the API format (with `tool_call_id`, function name, arguments as JSON string) are converted to XML-wrapped JSON:
+
+Copy Text
 
 ```
 <tool_call>
@@ -150,9 +160,11 @@ Tool calls from the API format (with `tool_call_id`, function name, arguments as
 -   If JSON parsing fails (shouldn't happen — validated during conversation), an empty `{}` is used with a warning logged
 -   Multiple tool calls in one assistant turn produce multiple `<tool_call>` blocks in a single `gpt` message
 
-### Tool Response Normalization
+### [Tool Response Normalization](#tool-response-normalization)Copy Anchor Link
 
 All tool results following an assistant message are grouped into a single `tool` turn with XML-wrapped JSON responses:
+
+Copy Text
 
 ```
 <tool_response>
@@ -164,7 +176,7 @@ All tool results following an assistant message are grouped into a single `tool`
 -   Multiple tool results are joined with newlines in one message
 -   The tool name is matched by position against the parent assistant's `tool_calls` array
 
-### System Message
+### [System Message](#system-message)Copy Anchor Link
 
 The system message is generated at save time (not taken from the conversation). It follows the Hermes function-calling prompt template with:
 
@@ -175,9 +187,11 @@ The system message is generated at save time (not taken from the conversation). 
 
 Tool definitions include `name`, `description`, `parameters`, and `required` (set to `null` to match the canonical format).
 
-## Loading Trajectories
+## [Loading Trajectories](#loading-trajectories)Copy Anchor Link
 
 Trajectories are standard JSONL — load with any JSON-lines reader:
+
+Copy Text
 
 ```
 import json
@@ -200,7 +214,9 @@ successful = [e for e in load_trajectories("trajectory_samples.jsonl")
 training_data = [e["conversations"] for e in successful]
 ```
 
-### Loading for HuggingFace Datasets
+### [Loading for HuggingFace Datasets](#loading-for-huggingface-datasets)Copy Anchor Link
+
+Copy Text
 
 ```
 from datasets import load_dataset
@@ -210,9 +226,11 @@ ds = load_dataset("json", data_files="trajectory_samples.jsonl")
 
 The normalized `tool_stats` schema ensures all entries have the same columns, preventing Arrow schema mismatch errors during dataset loading.
 
-## Controlling Trajectory Saving
+## [Controlling Trajectory Saving](#controlling-trajectory-saving)Copy Anchor Link
 
 Trajectory saving is a `run_agent.py` / library-level switch — the `hermes` CLI does not expose a config key or flag for it:
+
+Copy Text
 
 ```
 python run_agent.py --save_trajectories --query='your question here'
@@ -223,3 +241,19 @@ Or programmatically: `AIAgent(..., save_trajectories=True)` / `initialize_agent(
 The batch runner always saves trajectories (that's its primary purpose).
 
 Samples with zero reasoning across all turns are automatically discarded by the batch runner to avoid polluting training data with non-reasoning examples.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/trajectory-format.md)
+
+[
+
+Billing Lifecycle (TUI)
+
+Previous Page
+
+](/docs/developer-guide/billing-lifecycle)[
+
+Source update completion ownership
+
+Next Page
+
+](/docs/developer-guide/source-update-completion)

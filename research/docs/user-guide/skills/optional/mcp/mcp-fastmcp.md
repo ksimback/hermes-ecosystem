@@ -1,10 +1,12 @@
-# Fastmcp
+# FastmcpCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-fastmcp
 
+FeaturesSkillsOptionalmcp
+
 Build, test, and deploy Python MCP servers.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Related skills
 
 [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent), [`mcporter`](/docs/user-guide/skills/optional/mcp/mcp-mcporter)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# FastMCP
+# [FastMCP](#fastmcp-1)Copy Anchor Link
 
 Build MCP servers in Python with FastMCP, validate them locally, install them into MCP clients, and deploy them as HTTP endpoints.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 Use this skill when the task is to:
 
@@ -61,9 +63,11 @@ Use this skill when the task is to:
 
 Use `native-mcp` when the server already exists and only needs to be connected to Hermes. Use `mcporter` when the goal is ad-hoc CLI access to an existing MCP server instead of building one.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 Install FastMCP in the working environment first:
+
+Copy Text
 
 ```
 pip install fastmcp
@@ -72,29 +76,31 @@ fastmcp version
 
 For the API template, install `httpx` if it is not already present:
 
+Copy Text
+
 ```
 pip install httpx
 ```
 
-## Included Files
+## [Included Files](#included-files)Copy Anchor Link
 
-### Templates
+### [Templates](#templates)Copy Anchor Link
 
 -   `templates/api_wrapper.py` - REST API wrapper with auth header support
 -   `templates/database_server.py` - read-only SQLite query server
 -   `templates/file_processor.py` - text-file inspection and search server
 
-### Scripts
+### [Scripts](#scripts)Copy Anchor Link
 
 -   `scripts/scaffold_fastmcp.py` - copy a starter template and replace the server name placeholder
 
-### References
+### [References](#references)Copy Anchor Link
 
 -   `references/fastmcp-cli.md` - FastMCP CLI workflow, installation targets, and deployment checks
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
-### 1\. Pick the Smallest Viable Server Shape
+### [1\. Pick the Smallest Viable Server Shape](#1-pick-the-smallest-viable-server-shape)Copy Anchor Link
 
 Choose the narrowest useful surface area first:
 
@@ -105,9 +111,11 @@ Choose the narrowest useful surface area first:
 
 Prefer a thin server with good names, docstrings, and schemas over a large server with vague tools.
 
-### 2\. Scaffold from a Template
+### [2\. Scaffold from a Template](#2-scaffold-from-a-template)Copy Anchor Link
 
 Copy a template directly or use the scaffold helper:
+
+Copy Text
 
 ```
 python ~/.hermes/skills/mcp/fastmcp/scripts/scaffold_fastmcp.py \
@@ -118,13 +126,15 @@ python ~/.hermes/skills/mcp/fastmcp/scripts/scaffold_fastmcp.py \
 
 Available templates:
 
+Copy Text
+
 ```
 python ~/.hermes/skills/mcp/fastmcp/scripts/scaffold_fastmcp.py --list
 ```
 
 If copying manually, replace `__SERVER_NAME__` with a real server name.
 
-### 3\. Implement Tools First
+### [3\. Implement Tools First](#3-implement-tools-first)Copy Anchor Link
 
 Start with `@mcp.tool` functions before adding resources or prompts.
 
@@ -150,7 +160,7 @@ Weak tool examples:
 -   `process`
 -   `do_thing`
 
-### 4\. Add Resources and Prompts Only When They Help
+### [4\. Add Resources and Prompts Only When They Help](#4-add-resources-and-prompts-only-when-they-help)Copy Anchor Link
 
 Add `@mcp.resource` when the client benefits from fetching stable read-only content such as schemas, policy docs, or generated reports.
 
@@ -162,9 +172,11 @@ Do not turn every document into a prompt. Prefer:
 -   resources for data/document retrieval
 -   prompts for reusable LLM instructions
 
-### 5\. Test the Server Before Integrating It Anywhere
+### [5\. Test the Server Before Integrating It Anywhere](#5-test-the-server-before-integrating-it-anywhere)Copy Anchor Link
 
 Use the FastMCP CLI for local validation:
+
+Copy Text
 
 ```
 fastmcp inspect acme_server.py:mcp
@@ -174,11 +186,15 @@ fastmcp call acme_server.py search_resources query=router limit=5 --json
 
 For fast iterative debugging, run the server locally:
 
+Copy Text
+
 ```
 fastmcp run acme_server.py:mcp
 ```
 
 To test HTTP transport locally:
+
+Copy Text
 
 ```
 fastmcp run acme_server.py:mcp --transport http --host 127.0.0.1 --port 8000
@@ -188,9 +204,11 @@ fastmcp call http://127.0.0.1:8000/mcp search_resources query=router --json
 
 Always run at least one real `fastmcp call` against each new tool before claiming the server works.
 
-### 6\. Install into a Client When Local Validation Passes
+### [6\. Install into a Client When Local Validation Passes](#6-install-into-a-client-when-local-validation-passes)Copy Anchor Link
 
 FastMCP can register the server with supported MCP clients:
+
+Copy Text
 
 ```
 fastmcp install claude-code acme_server.py
@@ -205,9 +223,11 @@ When the goal is Hermes integration, either:
 -   configure the server in `~/.hermes/config.yaml` using the `native-mcp` skill, or
 -   keep using FastMCP CLI commands during development until the interface stabilizes
 
-### 7\. Deploy After the Local Contract Is Stable
+### [7\. Deploy After the Local Contract Is Stable](#7-deploy-after-the-local-contract-is-stable)Copy Anchor Link
 
 For managed hosting, Prefect Horizon is the path FastMCP documents most directly. Before deployment:
+
+Copy Text
 
 ```
 fastmcp inspect acme_server.py:mcp
@@ -221,9 +241,9 @@ Make sure the repo contains:
 
 For generic HTTP hosting, validate the HTTP transport locally first, then deploy on any Python-compatible platform that can expose the server port.
 
-## Common Patterns
+## [Common Patterns](#common-patterns)Copy Anchor Link
 
-### API Wrapper Pattern
+### [API Wrapper Pattern](#api-wrapper-pattern)Copy Anchor Link
 
 Use when exposing a REST or HTTP API as MCP tools.
 
@@ -242,7 +262,7 @@ Implementation notes:
 
 Start from `templates/api_wrapper.py`.
 
-### Database Pattern
+### [Database Pattern](#database-pattern)Copy Anchor Link
 
 Use when exposing safe query and inspection capabilities.
 
@@ -261,7 +281,7 @@ Implementation notes:
 
 Start from `templates/database_server.py`.
 
-### File Processor Pattern
+### [File Processor Pattern](#file-processor-pattern)Copy Anchor Link
 
 Use when the server needs to inspect or transform files on demand.
 
@@ -280,7 +300,7 @@ Implementation notes:
 
 Start from `templates/file_processor.py`.
 
-## Quality Bar
+## [Quality Bar](#quality-bar)Copy Anchor Link
 
 Before handing off a FastMCP server, verify all of the following:
 
@@ -291,18 +311,20 @@ Before handing off a FastMCP server, verify all of the following:
 -   environment variables are documented
 -   the tool surface is small enough to understand without guesswork
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### FastMCP command missing
+### [FastMCP command missing](#fastmcp-command-missing)Copy Anchor Link
 
 Install the package in the active environment:
+
+Copy Text
 
 ```
 pip install fastmcp
 fastmcp version
 ```
 
-### `fastmcp inspect` fails
+### [`fastmcp inspect` fails](#fastmcp-inspect-fails)Copy Anchor Link
 
 Check that:
 
@@ -310,9 +332,11 @@ Check that:
 -   the FastMCP instance is named correctly in `<file.py:object>`
 -   optional dependencies from the template are installed
 
-### Tool works in Python but not through CLI
+### [Tool works in Python but not through CLI](#tool-works-in-python-but-not-through-cli)Copy Anchor Link
 
 Run:
+
+Copy Text
 
 ```
 fastmcp list server.py --json
@@ -321,10 +345,26 @@ fastmcp call server.py your_tool_name --json
 
 This usually exposes naming mismatches, missing required arguments, or non-serializable return values.
 
-### Hermes cannot see the deployed server
+### [Hermes cannot see the deployed server](#hermes-cannot-see-the-deployed-server)Copy Anchor Link
 
 The server-building part may be correct while the Hermes config is not. Load the `native-mcp` skill and configure the server in `~/.hermes/config.yaml`, then restart Hermes.
 
-## References
+## [References](#references-1)Copy Anchor Link
 
 For CLI details, install targets, and deployment checks, read `references/fastmcp-cli.md`.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
+
+[
+
+Neuroskill Bci
+
+Previous Page
+
+](/docs/user-guide/skills/optional/health/health-neuroskill-bci)[
+
+Mcp Oauth Remote Gateway
+
+Next Page
+
+](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)

@@ -1,6 +1,8 @@
-# Programmatic Integration
+# Programmatic IntegrationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/programmatic-integration
+
+Developer GuideArchitecture
 
 Hermes ships three protocols for driving the agent from external programs — IDE plugins, custom UIs, CI pipelines, embedded sub-agents. Pick the one that matches your transport and consumer.
 
@@ -40,13 +42,15 @@ All three drive the same `AIAgent` core. They differ only in wire format and whi
 
 * * *
 
-## ACP (Agent Client Protocol)
+## [ACP (Agent Client Protocol)](#acp-agent-client-protocol)Copy Anchor Link
 
 `hermes acp` starts a stdio JSON-RPC server speaking ACP. Used in production by VS Code (Zed Industries' ACP extension), Zed, and any JetBrains IDE with an ACP plugin.
 
 Capabilities exposed: session creation, prompt submission, streaming agent message chunks, tool-call events, permission requests, session fork, cancel, and authentication. Tool output is rendered into ACP `Diff`/`ToolCall` content blocks the IDE understands.
 
 Full lifecycle, event bridge, and approval flow: [ACP Internals](/docs/developer-guide/acp-internals).
+
+Copy Text
 
 ```
 hermes acp                  # serve ACP on stdio
@@ -56,15 +60,17 @@ hermes acp --setup          # interactive provider/model setup for ACP terminal 
 
 * * *
 
-## TUI Gateway JSON-RPC
+## [TUI Gateway JSON-RPC](#tui-gateway-json-rpc)Copy Anchor Link
 
 `tui_gateway/server.py` is the method and event catalog behind the Ink TUI (`hermes --tui`), the Desktop app and the embedded dashboard PTY bridge. The Ink TUI reaches it on the agent's shared gateway over WebSocket (`/api/ws`, protocol `hermes-gateway-v1`, a single-use ticket per connection); any external host can speak the same frames over stdio (`tui_gateway/entry.py`) or a WebSocket (`tui_gateway/ws.py`).
 
-### A Node client: `@hermes/shared/gateway-client`
+### [A Node client: `@hermes/shared/gateway-client`](#a-node-client-hermessharedgateway-client)Copy Anchor Link
 
 The Ink TUI's gateway client lives in `apps/shared` (`@hermes/shared`), so another Node frontend can use it without compiling Ink's source. It dials the owner with a ticket, reads `runtime.describe` before `session.create`, translates requests and results for `hermes-gateway-v1` (`@hermes/shared/gateway-canonical`), reconnects with backoff, re-ensures a gone owner a bounded number of times per minute, and emits typed events (`@hermes/shared/gateway-types`).
 
 The client does not know where its connection comes from. The caller passes `connect(start, recover)`, which returns `{url, protocols, profile_id, instance_id}` and runs again for every reconnect (tickets are single-use). Ink passes its `gateway_bootstrap.py` helper; any other local client can run [`hermes gateway attach --json`](/docs/developer-guide/gateway-internals#hermes-gateway-attach), with `--start` on the first call and `--recover` when asked to recover, and pass its `url` and `protocols`:
+
+Copy Text
 
 ```
 import { execFile } from 'node:child_process'
@@ -93,6 +99,8 @@ const session = await gw.request('session.create', {})
 
 Two options say who is launching. `source` picks another policy label from `runtime.describe`'s `session_create.sources` (`session.create` is refused if the owner does not list it). `client` is your client's own name, sent on `session.create` only when the owner lists `client` in `session_create.parameters`; an older owner gets the request without it. `name` is 1-64 characters of `a-z`, `0-9`, `.`, `_` and `-`, starting with a letter or digit (`my-client`, not `My Client` or `@acme/client`), and the optional `version` is 1-64 printable ASCII characters without spaces, with no other keys: an owner that takes `client` refuses `session.create` for anything else. The name is a label for attribution: Hermes never grants anything because of it.
 
+Copy Text
+
 ```
 const gw = new GatewayClient({
   connect,                                           // as above
@@ -103,7 +111,7 @@ const gw = new GatewayClient({
 
 Other options (`terminalConnectFailure`, `attachUrl`, `sidecarUrl`, timeouts, `toolProgress`, `onLifecycle`, `text`, `fallbackWebSocket`) are documented on `GatewayClientOptions`. Browser-safe modules stay in `apps/shared/src/`; Node-only ones (the client, `prompt-history`) are in `apps/shared/src/node/`, and `apps/shared/src/node/boundary.test.ts` fails if the package's program ever includes a file from another workspace.
 
-### Which methods the shared gateway answers
+### [Which methods the shared gateway answers](#which-methods-the-shared-gateway-answers)Copy Anchor Link
 
 On the shared gateway's `/api/ws` socket (the one `hermes gateway attach --json` opens), the socket answers the heartbeat `gateway.ping` itself, and every other frame goes to the session authority first. A method the authority does not serve can still reach an older handler in `tui_gateway/server.py`, but only for a connection whose ticket carries the full interactive grant (an attach ticket does). The older handler is never used for a method that acts on the whole process, or for a `session.*`, `prompt.*` or `message.*` method other than a few store-wide reads and the foreign-history import (`session.most_recent`, `session.active_list`, `session.events.stats`, `session.foreign.*`; `tui_gateway/ws_legacy_fallback.py`). Everything else gets `-32601`.
 
@@ -129,11 +137,11 @@ On the shared gateway's `hermes-gateway-v1` socket, a session picker reads store
 
 Within one authenticated gateway, resuming or activating a live session attaches another event subscriber rather than replacing the previous connection. Streaming and terminal events go to all attached clients; disconnecting one client does not end a session another client is viewing. Existing submit exclusivity and configured busy-input policy remain in force. Attached clients can steer the session's subagents. This does not enable independent gateway processes to write the same session, nor does it imply durable prompt admission across an owner restart.
 
-### Model overrides on `session.create`
+### [Model overrides on `session.create`](#model-overrides-on-sessioncreate)Copy Anchor Link
 
 `session.create` accepts per-session `model` / `provider` overrides. A pair the provider cannot serve (`model: gpt-5.5` with `provider: anthropic`, or with no `provider` when the agent's configured provider is Anthropic) is refused up front with JSON-RPC code `-32602` instead of minting a session whose first turn fails at the provider; `error.data` carries `model`, `provider` and up to five `suggestions` from that provider's catalog, and `error.message` repeats them. The check is offline and only refuses names Hermes knows belong elsewhere: custom endpoints (`custom`, `custom:<name>`), aggregators (OpenRouter, Nous, …), models in the provider's own family that the curated list has not caught up with, and names no catalog lists are all accepted as before.
 
-### Rewinding history on `prompt.submit`
+### [Rewinding history on `prompt.submit`](#rewinding-history-on-promptsubmit)Copy Anchor Link
 
 A rewind / edit / regenerate is a `prompt.submit` that drops part of the stored transcript before running the new turn. Because that write is a destructive rewrite of the session's durable rows, the gateway honors it only when the client states its intent:
 
@@ -169,13 +177,15 @@ A user's Stop passes `hold_queue: true` to `session.interrupt` when it should no
 
 On a successful truncating submit against a durable session, the `prompt.submit` result additionally carries `survivor_user_row_ids` — the fresh post-rewrite row IDs of the surviving user turns, in visible-user-ordinal order. The rewrite re-inserts the kept prefix as new rows, so every row ID the host cached before the rewind is stale afterward; rebind cached IDs from this list (a `null` entry means that turn has no durable ID — drop the cached one) or the next rewind targeting an older surviving turn will be refused with `4018`.
 
-### Events streamed back
+### [Events streamed back](#events-streamed-back)Copy Anchor Link
 
 `message.delta`, `message.complete`, `tool.start`, `tool.generating`, `tool.complete`, `gateway.ready`, `request.cancel`, plus session lifecycle and error events.
 
-### Server→client requests (questions the agent asks you)
+### [Server→client requests (questions the agent asks you)](#serverclient-requests-questions-the-agent-asks-you)Copy Anchor Link
 
 Approvals, clarify questions, sudo/secret prompts, vault unlock, MCP setup and the desktop read/act bridges are **JSON-RPC requests from the gateway to the client**, not events. The frame carries a string id, and the client answers with a normal JSON-RPC response bearing the same id:
+
+Copy Text
 
 ```
 ← {"jsonrpc":"2.0","id":"srq-7","method":"approval","params":{"session_id":"…","request_id":"…","command":"rm -rf build","description":"…"}}
@@ -188,11 +198,11 @@ Methods: `approval` → `{choice}`; `clarify` → `{answers}` keyed by question 
 
 When the gateway withdraws a question (timeout, interrupt, answered from another surface) it emits `request.cancel` `{ id, method, reason }`; clear only the matching prompt. `session.resume` / `session.activate` results and `session.events.since` carry `open_requests` — the still-open frames — so a reconnecting client re-renders (and can still answer) them.
 
-### Rebuilding the in-flight turn on reconnect
+### [Rebuilding the in-flight turn on reconnect](#rebuilding-the-in-flight-turn-on-reconnect)Copy Anchor Link
 
 `session.resume` / `session.activate` results carry `inflight` — the turn still running (or the retained failed one) that history does not hold yet: `user`, `assistant` streamed so far, `streaming`, mid-turn `corrections`, and error fields. When the turn was started by the gateway rather than typed by a person (a background-process completion, an async delegation result, a hidden scaffolding prompt) `inflight` also carries the same `display_kind` / `display_metadata` the persisted `messages` row will get, so a client renders the live prompt exactly as it will render history after the turn lands — a `process_complete` timeline marker with `display_metadata.display_text`, nothing at all for `hidden`. Both fields are absent for genuine user input; never infer origin from the prompt text (a user quoting a marker string is still a user).
 
-### Pi-style RPC mapping
+### [Pi-style RPC mapping](#pi-style-rpc-mapping)Copy Anchor Link
 
 Every command in the Pi-mono RPC spec ([issue #360](https://github.com/NousResearch/hermes-agent/issues/360)) has a TUI-gateway equivalent:
 
@@ -246,11 +256,13 @@ server→client requests `clarify` / `sudo` / `secret` / `approval` answered by 
 
 * * *
 
-## OpenAI-Compatible API Server
+## [OpenAI-Compatible API Server](#openai-compatible-api-server)Copy Anchor Link
 
 `gateway/platforms/api_server.py` exposes hermes over HTTP for any client that already speaks the OpenAI format. Useful when you want a web frontend, a curl-driven CI runner, or a non-Python consumer.
 
 Endpoints:
+
+Copy Text
 
 ```
 POST /v1/chat/completions        OpenAI Chat Completions (streaming via SSE)
@@ -272,7 +284,7 @@ Setup, headers (`X-Hermes-Session-Id`, `X-Hermes-Session-Key`), and frontend wir
 
 The browser-extension controller protocol has been removed; to let Hermes drive a browser you already run, use `browser.cdp_url` or `/browser connect` — see [Browser-extension control (removed)](/docs/user-guide/features/api-server#browser-extension-control-removed).
 
-### Model catalog surfaces
+### [Model catalog surfaces](#model-catalog-surfaces)Copy Anchor Link
 
 The OpenAI-compatible API intentionally keeps `GET /v1/models` minimal: it is the compatibility endpoint frontends expect, not the full Hermes provider/model picker catalog.
 
@@ -295,7 +307,7 @@ Use `/v1/models` for OpenAI-client compatibility. Use `/api/model/options` or `m
 
 A `200` (and the `run.steered` event) means the text was **queued**, not that the agent consumed it. If a steer lands after the agent's final response — with no later tool boundary to deliver it at — the undelivered text is returned as `pending_steer` on the terminal event (`run.completed`, `run.failed`, or `run.cancelled`) and run status, so the client can replay it as the next user turn instead of losing it.
 
-#### Terminal run status
+#### [Terminal run status](#terminal-run-status)Copy Anchor Link
 
 The terminal status of a run is derived from how the agent's turn actually ended, and the terminal event name always matches it (`run.<status>`):
 
@@ -355,7 +367,7 @@ New canonical API admissions retain an opaque owner scope in the admission row, 
 
 * * *
 
-## Which one should I use?
+## [Which one should I use?](#which-one-should-i-use)Copy Anchor Link
 
 -   **You're writing an IDE plugin and the IDE already speaks ACP** → ACP. Zero protocol work on the IDE side.
 -   **You're writing a custom desktop / web / TUI host and want every Hermes feature** (slash commands, approvals, clarify, multi-agent, session branching) → TUI gateway JSON-RPC.
@@ -365,7 +377,7 @@ New canonical API admissions retain an opaque owner scope in the admission row, 
 
 * * *
 
-## Model hot-swapping
+## [Model hot-swapping](#model-hot-swapping)Copy Anchor Link
 
 Mid-session model switching works on every surface — it's the `/model` slash command under the hood.
 
@@ -378,6 +390,22 @@ Provider-aware resolution (the same model name picks the right format for whatev
 
 * * *
 
-## A note on `--mode rpc`
+## [A note on `--mode rpc`](#a-note-on---mode-rpc)Copy Anchor Link
 
 Hermes does not have a `--mode rpc` flag. The three protocols above already cover the use cases — ACP for IDE-protocol clients, the TUI gateway for stdio JSON-RPC hosts, and the API server for HTTP. If you find a real gap that none of them fill, open an issue with the concrete consumer you're building.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/programmatic-integration.md)
+
+[
+
+Config Backend Seam
+
+Previous Page
+
+](/docs/developer-guide/config-backend)[
+
+Gateway over SSH: client contract
+
+Next Page
+
+](/docs/developer-guide/gateway-ssh-clients)

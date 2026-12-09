@@ -1,10 +1,14 @@
-# Agent Commands Reference
+# Agent Commands ReferenceCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/profile-commands
 
+ReferenceCommand Reference
+
 This page covers all commands related to [Hermes agents](/docs/user-guide/profiles). For general CLI commands, see [CLI Commands Reference](/docs/reference/cli-commands).
 
-## `hermes profile`
+## [`hermes profile`](#hermes-profile)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile <subcommand>
@@ -68,7 +72,9 @@ Re-pull a distribution-managed agent and re-apply its bundle.
 
 Show distribution metadata for an agent (origin URL, commit, last update).
 
-## `hermes profile list`
+## [`hermes profile list`](#hermes-profile-list)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile list
@@ -77,6 +83,8 @@ hermes profile list
 Lists all agents. The currently active agent is marked with `*`.
 
 **Example:**
+
+Copy Text
 
 ```
 $ hermes profile list
@@ -88,7 +96,9 @@ $ hermes profile list
 
 No options.
 
-## `hermes profile use`
+## [`hermes profile use`](#hermes-profile-use)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile use <name>
@@ -106,12 +116,16 @@ Agent name to activate. Use `default` to return to the base agent.
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile use work
 hermes profile use default
 ```
 
-## `hermes profile create`
+## [`hermes profile create`](#hermes-profile-create)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile create <name> [options]
@@ -155,6 +169,8 @@ Creating an agent does **not** make that agent directory the default project/wor
 
 **Examples:**
 
+Copy Text
+
 ```
 # Blank profile — needs full setup
 hermes profile create mybot
@@ -172,7 +188,9 @@ hermes profile create work2 --clone-from work
 hermes profile create work2-backup --clone-from work --clone-all
 ```
 
-## `hermes profile describe`
+## [`hermes profile describe`](#hermes-profile-describe)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile describe [<name>] [options]
@@ -208,6 +226,8 @@ With `--auto`, sweep every agent missing a description.
 
 **Examples:**
 
+Copy Text
+
 ```
 # Read the current description
 hermes profile describe researcher
@@ -222,7 +242,9 @@ hermes profile describe researcher --auto
 hermes profile describe --all --auto
 ```
 
-## `hermes profile delete`
+## [`hermes profile delete`](#hermes-profile-delete)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile delete <name> [options]
@@ -244,6 +266,8 @@ Skip confirmation prompt.
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile delete mybot
 hermes profile delete mybot --yes
@@ -253,7 +277,9 @@ warning
 
 This permanently deletes the agent's entire directory including all config, memories, sessions, and skills. The `default` agent (`~/.hermes`) cannot be deleted — use `hermes uninstall` to remove everything.
 
-## `hermes profile show`
+## [`hermes profile show`](#hermes-profile-show)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile show <name>
@@ -275,6 +301,8 @@ Agent to inspect.
 
 **Example:**
 
+Copy Text
+
 ```
 $ hermes profile show work
 Profile: work
@@ -287,7 +315,9 @@ SOUL.md: exists
 Alias:   ~/.local/bin/work
 ```
 
-## `hermes profile alias`
+## [`hermes profile alias`](#hermes-profile-alias)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile alias <name> [options]
@@ -313,6 +343,8 @@ Custom alias name (default: agent name).
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile alias work
 # Creates/updates ~/.local/bin/work
@@ -324,7 +356,9 @@ hermes profile alias work --remove
 # Removes the wrapper script
 ```
 
-## `hermes profile rename`
+## [`hermes profile rename`](#hermes-profile-rename)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile rename <old-name> <new-name>
@@ -346,6 +380,8 @@ New agent name.
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile rename mybot assistant
 # ~/.hermes/profiles/mybot → ~/.hermes/profiles/assistant
@@ -354,7 +390,9 @@ hermes profile rename mybot assistant
 
 The rename also migrates the agent's persisted session/routing identity — session keys (`agent:<old>:*`), `sessions.profile_name`, heartbeats, and routing/delivery rows — to the new name. A live multiplexed gateway owns that migration (it holds the routing index in memory), so when it is running the CLI delegates to it. Checkpoint (`/rollback`) history of workspaces that live inside the agent directory is rekeyed to their new path as well, so it stays reachable after the rename; `hermes profile migrate-identity` retries that step too if it was reported as failed.
 
-## `hermes profile migrate-identity`
+## [`hermes profile migrate-identity`](#hermes-profile-migrate-identity)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile migrate-identity <old-name> <new-name>
@@ -366,6 +404,8 @@ The migration is driven by the rows that still name `<old>`, so `profiles/<old>`
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile rename mybot assistant
 # ⚠ Profile was renamed, but the live gateway could not migrate session identity (…).
@@ -376,7 +416,9 @@ hermes profile migrate-identity mybot assistant
 # ✓ Session/routing identity migrated: mybot → assistant
 ```
 
-## `hermes profile purge-identity`
+## [`hermes profile purge-identity`](#hermes-profile-purge-identity)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile purge-identity <name>
@@ -388,6 +430,8 @@ The purge keys off `<name>` alone, so the agent directory does not have to exist
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile delete mybot
 # ⚠ Profile was deleted, but the live gateway could not purge its session identity (…).
@@ -398,7 +442,9 @@ hermes profile purge-identity mybot
 # ✓ Session/routing identity purged: mybot
 ```
 
-## `hermes profile export`
+## [`hermes profile export`](#hermes-profile-export)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile export <name> [options]
@@ -422,6 +468,8 @@ Output file path (default: `<name>.tar.gz`).
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile export work
 # Creates work.tar.gz in the current directory
@@ -431,7 +479,9 @@ hermes profile export work -o ./work-2026-03-29.tar.gz
 
 See [Export and import an agent file](/docs/user-guide/profile-distributions#export-and-import-a-profile-file) for exactly what lands in the archive and what to check before sending one to someone else.
 
-## `hermes profile import`
+## [`hermes profile import`](#hermes-profile-import)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile import <archive> [options]
@@ -455,6 +505,8 @@ Name for the imported agent (default: inferred from archive).
 
 **Example:**
 
+Copy Text
+
 ```
 hermes profile import ./work-2026-03-29.tar.gz
 # Infers profile name from the archive
@@ -462,7 +514,7 @@ hermes profile import ./work-2026-03-29.tar.gz
 hermes profile import ./work-2026-03-29.tar.gz --name work-restored
 ```
 
-## Distribution commands
+## [Distribution commands](#distribution-commands)Copy Anchor Link
 
 tip
 
@@ -478,7 +530,9 @@ info
 
 Two ways to share an agent, and they complement each other. `hermes profile export` / `import` (also `/export` and `/import` in chat) produce a **single file** — no repo, no manifest, and a desktop export carries your theme and layout too. Distribution (`install` / `update` / `info`) publishes an agent as a **git repo** so recipients can pull versioned updates later. Backup and restore is the export file's other job. See [Two ways to share an agent](/docs/user-guide/profile-distributions#two-ways-to-share-a-profile).
 
-### `hermes profile install`
+### [`hermes profile install`](#hermes-profile-install)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile install <source> [--name <name>] [--alias] [--force] [--yes]
@@ -514,6 +568,8 @@ The installer shows the manifest, lists required env vars, and warns about cron 
 
 **Examples:**
 
+Copy Text
+
 ```
 # Install from a GitHub repo (shorthand)
 hermes profile install github.com/kyle/telemetry-distribution --alias
@@ -528,7 +584,9 @@ hermes profile install git@github.com:kyle/telemetry-distribution.git
 hermes profile install ./telemetry/
 ```
 
-### `hermes profile update`
+### [`hermes profile update`](#hermes-profile-update)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile update <name> [--force-config] [--yes]
@@ -538,7 +596,9 @@ Re-clones the distribution from its recorded source and applies updates. Distrib
 
 `config.yaml` is preserved by default to keep your local overrides. Pass `--force-config` to reset it to the distribution's shipped config.
 
-### `hermes profile info`
+### [`hermes profile info`](#hermes-profile-info)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes profile info <name>
@@ -548,9 +608,11 @@ Prints the agent's distribution manifest — name, version, required Hermes vers
 
 `hermes profile list` also shows the distribution name and version in a `Distribution` column, and `hermes profile show <name>` / `delete <name>` surface the source URL so you can tell at a glance which agents came from a git repo vs. were created locally.
 
-### Private distributions
+### [Private distributions](#private-distributions)Copy Anchor Link
 
 A private git repository works as a distribution source with no extra configuration — the install shells out to your normal `git` binary, so whatever authentication your shell is already set up for (SSH key, `git credential` helper, GitHub CLI's stored HTTPS credentials) applies transparently.
+
+Copy Text
 
 ```
 # Uses your SSH key, the same as any other `git clone`
@@ -562,9 +624,11 @@ hermes profile install https://github.com/your-org/internal-assistant.git
 
 If a clone prompts for credentials interactively in your terminal during install, that prompt flows through. Set up your auth the way you'd normally use `git clone` against the same repo first, then install.
 
-### Distribution manifest (`distribution.yaml`)
+### [Distribution manifest (`distribution.yaml`)](#distribution-manifest-distributionyaml)Copy Anchor Link
 
 Every distribution has a `distribution.yaml` at the root of its repository:
+
+Copy Text
 
 ```
 name: telemetry
@@ -592,7 +656,7 @@ distribution_owned:   # optional; defaults to SOUL.md, config.yaml,
 
 `distribution_owned` is optional. If set, only those paths are updated; anything else in the agent stays user-owned. A directory of skills, such as `skills/` or a category like `skills/research/`, is merged per skill: the skills the distribution ships are replaced, and skills you added there stay. A skill the author later drops from the distribution is left in place on update, as with top-level `skills/`. If omitted, the defaults above apply.
 
-### Publishing a distribution
+### [Publishing a distribution](#publishing-a-distribution)Copy Anchor Link
 
 Authoring a distribution is just a git push:
 
@@ -602,7 +666,9 @@ Authoring a distribution is just a git push:
 
 Use git tags for versioned releases — recipients who clone `HEAD` get your latest state, and you can always bump `version:` in the manifest.
 
-## `hermes -p` / `hermes --profile`
+## [`hermes -p` / `hermes --profile`](#hermes--p--hermes---profile)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes -p <name> <command> [options]
@@ -621,6 +687,8 @@ Agent to use for this command.
 
 **Examples:**
 
+Copy Text
+
 ```
 hermes -p work chat -q "Check the server status"
 hermes --profile dev gateway start
@@ -628,7 +696,9 @@ hermes -p personal skills list
 hermes -p work config edit
 ```
 
-## `hermes completion`
+## [`hermes completion`](#hermes-completion)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes completion <shell>
@@ -646,6 +716,8 @@ Shell to generate completions for: `bash`, `zsh`, or `fish`.
 
 **Examples:**
 
+Copy Text
+
 ```
 # Install completions
 hermes completion bash >> ~/.bashrc
@@ -662,8 +734,24 @@ After installation, tab completion works for:
 -   `hermes profile use <TAB>` — agent names
 -   `hermes -p <TAB>` — agent names
 
-## See also
+## [See also](#see-also)Copy Anchor Link
 
 -   [Agents User Guide](/docs/user-guide/profiles)
 -   [CLI Commands Reference](/docs/reference/cli-commands)
 -   [FAQ — Agents section](/docs/reference/faq#profiles)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
+
+[
+
+Slash Commands Reference
+
+Previous Page
+
+](/docs/reference/slash-commands)[
+
+Environment Variables
+
+Next Page
+
+](/docs/reference/environment-variables)

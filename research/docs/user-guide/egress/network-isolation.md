@@ -1,18 +1,22 @@
-# Network Egress Isolation for Docker Deployments
+# Network Egress Isolation for Docker DeploymentsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/egress/network-isolation
+
+Using HermesEgress proxy
 
 When running Hermes inside Docker, the default `network_mode: host` gives the agent process unrestricted outbound network access. This guide shows how to segment traffic so the agent core can only reach the services it needs, while blocking arbitrary outbound connections.
 
 This is primarily a defense against prompt injection attacks that attempt to exfiltrate data via `curl`, `wget`, or raw HTTP from tool-generated shell commands.
 
-## Threat Model
+## [Threat Model](#threat-model)Copy Anchor Link
 
 The Hermes [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) §2 defines the trust model. The terminal backend is the primary execution boundary. However, when running with `network_mode: host`, any command the agent executes can reach any endpoint on the network, including external ones.
 
 Network egress isolation adds a second layer: even if a malicious command executes inside the container, it cannot reach endpoints outside the explicitly allowlisted set.
 
-## Architecture
+## [Architecture](#architecture)Copy Anchor Link
+
+Copy Text
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -47,9 +51,11 @@ Two Docker networks:
 
 The gateway service is dual-homed (attached to both networks) so it can receive inbound messages from Telegram/Slack/etc. and forward them to the agent on the internal network.
 
-## Compose Configuration
+## [Compose Configuration](#compose-configuration)Copy Anchor Link
 
 Override the default `docker-compose.yml` with a `docker-compose.override.yml`:
+
+Copy Text
 
 ```
 # docker-compose.override.yml
@@ -82,9 +88,11 @@ services:
       - internal            # internal only, no egress needed
 ```
 
-### With an Egress Proxy (Recommended)
+### [With an Egress Proxy (Recommended)](#with-an-egress-proxy-recommended)Copy Anchor Link
 
 For tighter control, route all outbound traffic through an HTTP proxy with an explicit allowlist:
+
+Copy Text
 
 ```
 # docker-compose.override.yml (with egress proxy)
@@ -123,6 +131,8 @@ services:
 
 Example `config/squid-allowlist.conf`:
 
+Copy Text
+
 ```
 # Only allow HTTPS CONNECT to these hosts
 acl allowed_hosts dstdomain api.openai.com
@@ -139,9 +149,11 @@ http_access deny all
 
 Adjust the allowlist to match your LLM provider and messaging platform.
 
-## Validating the Setup
+## [Validating the Setup](#validating-the-setup)Copy Anchor Link
 
 After bringing up the stack, verify isolation:
+
+Copy Text
 
 ```
 # From the agent container: this should FAIL (no egress)
@@ -157,7 +169,7 @@ docker compose exec gateway \
   curl -sf --max-time 5 --proxy http://egress-proxy:3128 https://api.openai.com/v1/models && echo "OK" || echo "FAIL"
 ```
 
-## Limitations
+## [Limitations](#limitations)Copy Anchor Link
 
 -   **DNS resolution:** The `internal` network can still resolve external DNS names unless you also run a local DNS resolver that blocks external queries. For most threat models this is acceptable since DNS resolution alone does not exfiltrate meaningful data.
     
@@ -166,9 +178,25 @@ docker compose exec gateway \
 -   **Platform adapters need egress:** The gateway service needs outbound access to reach messaging platform APIs. If you add new platform adapters, add their API endpoints to the proxy allowlist.
     
 
-## Related
+## [Related](#related)Copy Anchor Link
 
 -   [SECURITY.md](https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md) — Hermes trust model and vulnerability reporting
 -   [Docker](/docs/user-guide/docker) — running Hermes in a container
 -   [Egress proxy](/docs/user-guide/egress/iron-proxy) — credential-injection firewall for the sandbox
 -   [docker-compose.yml](https://github.com/NousResearch/hermes-agent/blob/main/docker-compose.yml) — default compose configuration
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/network-isolation.md)
+
+[
+
+Egress credential-injection proxy (iron-proxy)
+
+Previous Page
+
+](/docs/user-guide/egress/iron-proxy)[
+
+Sessions
+
+Next Page
+
+](/docs/user-guide/sessions)

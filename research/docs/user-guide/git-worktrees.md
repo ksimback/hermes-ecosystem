@@ -1,6 +1,8 @@
-# Git Worktrees
+# Git WorktreesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/git-worktrees
+
+Using Hermes
 
 Hermes Agent is often used on large, long‑lived repositories. When you want to:
 
@@ -11,7 +13,7 @@ Git **worktrees** are the safest way to give each agent its own checkout without
 
 This page shows how to combine worktrees with Hermes so each session has a clean, isolated working directory.
 
-## Why Use Worktrees with Hermes?
+## [Why Use Worktrees with Hermes?](#why-use-worktrees-with-hermes)Copy Anchor Link
 
 Hermes treats the **current working directory** as the project root:
 
@@ -30,11 +32,13 @@ With worktrees, each agent gets:
 
 See also: [Checkpoints and /rollback](/docs/user-guide/checkpoints-and-rollback).
 
-## Quick Start: Creating a Worktree
+## [Quick Start: Creating a Worktree](#quick-start-creating-a-worktree)Copy Anchor Link
 
-### From inside a session: `/worktree new`
+### [From inside a session: `/worktree new`](#from-inside-a-session-worktree-new)Copy Anchor Link
 
 The fastest path (inspired by Copilot CLI's `/worktree new`): from an interactive CLI session, run
+
+Copy Text
 
 ```
 /worktree new my-experiment
@@ -42,9 +46,11 @@ The fastest path (inspired by Copilot CLI's `/worktree new`): from an interactiv
 
 Hermes creates `.worktrees/my-experiment/` inside the repo (branch `hermes/my-experiment`, based on the freshly-fetched remote tip unless `worktree_sync: false`), and retargets the session's terminal and file tools into it — no restart needed. Omit the name to get a random `hermes-<id>` tree. `/worktree` alone shows the active tree; `/worktree list` lists all of them. On exit a clean, pushed tree is removed; a tree with uncommitted changes or unpushed commits triggers the same keep / archive / remove question as `hermes -w`.
 
-### Manually with git
+### [Manually with git](#manually-with-git)Copy Anchor Link
 
 From your main repository (containing `.git/`), create a new worktree for a feature branch:
+
+Copy Text
 
 ```
 # From the main repo root
@@ -61,6 +67,8 @@ This creates:
 
 Now you can `cd` into the new worktree and run Hermes there:
 
+Copy Text
+
 ```
 cd ../repo-feature
 
@@ -74,9 +82,11 @@ Hermes will:
 -   Use that directory for context files, code edits, and tools.
 -   Use a **separate checkpoint history** for `/rollback` scoped to this worktree.
 
-## Running Multiple Agents in Parallel
+## [Running Multiple Agents in Parallel](#running-multiple-agents-in-parallel)Copy Anchor Link
 
 You can create multiple worktrees, each with its own branch:
+
+Copy Text
 
 ```
 cd /path/to/your/repo
@@ -86,6 +96,8 @@ git worktree add ../repo-experiment-b feature/hermes-b
 ```
 
 In separate terminals:
+
+Copy Text
 
 ```
 # Terminal 1
@@ -109,7 +121,7 @@ This is especially useful when:
 -   Trying different approaches to the same task.
 -   Pairing CLI + gateway sessions against the same upstream repo.
 
-## Cleaning Up Worktrees Safely
+## [Cleaning Up Worktrees Safely](#cleaning-up-worktrees-safely)Copy Anchor Link
 
 When you are done with an experiment:
 
@@ -117,6 +129,8 @@ When you are done with an experiment:
 2.  If you want to keep it:
     -   Merge the branch into your main branch as usual.
 3.  Remove the worktree:
+
+Copy Text
 
 ```
 cd /path/to/your/repo
@@ -131,7 +145,7 @@ Notes:
 -   Removing a worktree does **not** automatically delete the branch; you can delete or keep the branch using normal `git branch` commands.
 -   Hermes checkpoint data under `~/.hermes/checkpoints/` is not automatically pruned when you remove a worktree, but it is usually very small.
 
-## Best Practices
+## [Best Practices](#best-practices)Copy Anchor Link
 
 -   **One worktree per Hermes experiment**
     -   Create a dedicated branch/worktree for each substantial change.
@@ -144,9 +158,11 @@ Notes:
 -   **Avoid running Hermes from the bare repo root when using worktrees**
     -   Prefer the worktree directories instead, so each agent has a clear scope.
 
-## Using `hermes -w` (Automatic Worktree Mode)
+## [Using `hermes -w` (Automatic Worktree Mode)](#using-hermes--w-automatic-worktree-mode)Copy Anchor Link
 
 Hermes has a built‑in `-w` flag that **automatically creates a disposable git worktree** with its own branch. You don't need to set up worktrees manually — just `cd` into your repo and run:
+
+Copy Text
 
 ```
 cd /path/to/your/repo
@@ -163,13 +179,15 @@ Hermes checks the worktree out without running the repository's own git configur
 
 This is the easiest way to get worktree isolation. You can also combine it with a single query:
 
+Copy Text
+
 ```
 hermes -w -z "Fix issue #123"
 ```
 
 For parallel agents, open multiple terminals and run `hermes -w` in each — every invocation gets its own worktree and branch automatically.
 
-### Leaving a session with unfinished work
+### [Leaving a session with unfinished work](#leaving-a-session-with-unfinished-work)Copy Anchor Link
 
 When an interactive `hermes -w` session (classic CLI or `--tui`) exits and its worktree has uncommitted changes or unpushed commits, Hermes asks:
 
@@ -179,7 +197,7 @@ When an interactive `hermes -w` session (classic CLI or `--tui`) exits and its w
 
 One-shot runs (`-q`, `-z`), cron jobs, gateway sessions and any exit without a terminal never ask: the tree is kept and the stale-worktree sweep handles it later. A clean tree whose commits are pushed is removed without asking.
 
-## Stale worktree sweep and restore
+## [Stale worktree sweep and restore](#stale-worktree-sweep-and-restore)Copy Anchor Link
 
 Every repository Hermes creates a worktree in (`hermes -w`, `/worktree new`, subagent worktree isolation, the desktop app's git pane) is recorded in `<HERMES_HOME>/worktree_repos.json` for the active agent. At `hermes -w` startup and every 6 hours from the cron ticker, Hermes sweeps each of those repositories' `.worktrees/`:
 
@@ -229,6 +247,8 @@ The same checks run on clean merged trees, and every dirty check counts files th
 
 An archive is a commit stored at `refs/hermes/archive/<tree>` holding the tree's `HEAD`, staged changes, unstaged changes and untracked files (files your `.gitignore` excludes, such as `node_modules/` or `.venv/`, are not captured). It is built with a temporary index, so the tree itself is never modified; if the archive cannot be built, the tree is kept. If the tree is entered or its staged changes move (`git add`, `git apply --cached`) while the archive is being built, the archive is saved and the tree is kept too. File bytes are stored and restored exactly: no `.gitattributes`, `info/attributes`, `core.attributesFile` line-ending or filter rule is applied. Untracked files larger than `worktrees.archive_max_file_mb` are left out and listed in the archive, and the tree is then kept: exit **Archive** and the subagent result say so. A branch that exists on a remote (an open PR) is kept; otherwise the archive holds its commits and the local branch is deleted.
 
+Copy Text
+
 ```
 hermes worktree list                 # trees plus archives (name, age, branch, reason)
 hermes worktree prune --dry-run      # every archive/remove/skip decision and why; changes nothing
@@ -237,6 +257,8 @@ hermes worktree restore lane-x --path ../lane-x-review
 ```
 
 Restore puts the branch back when it is missing or still points at the archived `HEAD`; otherwise the tree comes back detached at that commit. Archives older than `worktrees.archive_retention_days` are deleted by the sweep.
+
+Copy Text
 
 ```
 worktrees:
@@ -253,7 +275,7 @@ There is no limit on how many trees may exist: hundreds of parallel subagents ea
 
 Subagent worktrees (`delegation.worktree_isolation: true`) follow the same rule when the child finishes: a clean tree is removed, and a tree with commits or edits is archived and removed with its branch kept for the parent to merge.
 
-## Putting It All Together
+## [Putting It All Together](#putting-it-all-together)Copy Anchor Link
 
 -   Use **git worktrees** to give each Hermes session its own clean checkout.
 -   Use **branches** to capture the high‑level history of your experiments.
@@ -265,6 +287,22 @@ This combination gives you:
 -   Fast iteration cycles with easy recovery from bad edits.
 -   Clean, reviewable pull requests.
 
-## Developing the UI surfaces across worktrees
+## [Developing the UI surfaces across worktrees](#developing-the-ui-surfaces-across-worktrees)Copy Anchor Link
 
 The TypeScript surfaces (`ui-tui/`, `apps/desktop/`) each need a `node_modules`, which a fresh `pnpm install` per worktree repeats for every branch. If you hack on the TUI or desktop app from multiple worktrees, see [TUI & Desktop from Worktrees](/docs/developer-guide/worktree-ui-dev) for the `htui` / `hgui` helpers that share one install by symlink.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/git-worktrees.md)
+
+[
+
+Connecting Desktop to Many Hermes Instances
+
+Previous Page
+
+](/docs/user-guide/multi-connection-desktop)[
+
+Hermes Docker Setup
+
+Next Page
+
+](/docs/user-guide/docker)

@@ -1,6 +1,8 @@
-# IRC
+# IRCCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/irc
+
+Messaging PlatformsOther
 
 The IRC adapter connects Hermes to any IRC server and relays messages between an IRC channel (or direct messages) and the agent. It speaks the IRC protocol over Python's stdlib `asyncio` — **no external dependencies, no SDK, no daemon**. It works with public networks like [Libera.Chat](https://libera.chat/) and any self-hosted ircd.
 
@@ -8,18 +10,20 @@ IRC is plain text: there is no voice, image, file, thread, reaction, typing, or 
 
 > Run `hermes gateway setup` and pick **IRC** for a guided walk-through.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   An IRC server to connect to (e.g. `irc.libera.chat`)
 -   A channel to join (e.g. `#hermes`) — comma-separate to join several
 -   A nickname for the bot (default: `hermes-bot`)
 -   Optional: a registered nick + NickServ password if your network requires identification
 
-## Configure Hermes
+## [Configure Hermes](#configure-hermes)Copy Anchor Link
 
 You can configure IRC two ways — environment variables (for a quick env-only setup) or the `gateway` block in `~/.hermes/config.yaml`.
 
-### Option A — config.yaml
+### [Option A — config.yaml](#option-a--configyaml)Copy Anchor Link
+
+Copy Text
 
 ```
 gateway:
@@ -38,7 +42,7 @@ gateway:
         max_message_length: 450   # IRC line limit (safe default)
 ```
 
-### Option B — environment variables
+### [Option B — environment variables](#option-b--environment-variables)Copy Anchor Link
 
 Variable
 
@@ -106,20 +110,22 @@ Allow anyone in the channel to talk to the bot (dev only)
 
 Channel for cron / notification delivery (defaults to `IRC_CHANNEL`)
 
-## Access control
+## [Access control](#access-control)Copy Anchor Link
 
 By default, only nicks listed in `allowed_users` (or `IRC_ALLOWED_USERS`) may talk to the bot. Leave the list empty **and** set `IRC_ALLOW_ALL_USERS=true` to let anyone in the channel chat with Hermes — useful for testing, but not recommended on public networks since IRC nicks are not authenticated unless the network enforces NickServ.
 
 If your network registers nicks, set `IRC_NICKSERV_PASSWORD` (or `nickserv_password`) so the bot identifies to NickServ on connect and keeps its registered nick.
 
-## Channels vs. DMs
+## [Channels vs. DMs](#channels-vs-dms)Copy Anchor Link
 
 -   Messages in a joined channel are treated as a **group** conversation.
 -   Private messages to the bot are treated as **direct messages**.
 
 Cron jobs and notifications are delivered to the **home channel** — `IRC_HOME_CHANNEL` if set, otherwise the first `IRC_CHANNEL`.
 
-## Run the gateway
+## [Run the gateway](#run-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway start
@@ -127,7 +133,23 @@ hermes gateway start
 
 Check status with `hermes gateway status` — IRC connection state is reported there, including for env-only setups.
 
-## Notes
+## [Notes](#notes)Copy Anchor Link
 
 -   Long agent replies are automatically split into multiple `PRIVMSG` lines to stay within the IRC line limit (`max_message_length`, default 450 bytes after protocol overhead).
 -   The adapter acquires a scoped credential lock per server+nick, so two Hermes agents won't fight over the same IRC identity.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
+
+[
+
+ntfy
+
+Previous Page
+
+](/docs/user-guide/messaging/ntfy)[
+
+Open WebUI
+
+Next Page
+
+](/docs/user-guide/messaging/open-webui)

@@ -1,10 +1,12 @@
-# Simplify Code
+# Simplify CodeCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-simplify-code
 
+FeaturesSkillsBundledsoftware-development
+
 Parallel 4-agent cleanup of recent code changes.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,13 +40,13 @@ Related skills
 
 [`requesting-code-review`](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review), [`test-driven-development`](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Simplify Code — Parallel Review & Cleanup
+# [Simplify Code — Parallel Review & Cleanup](#simplify-code--parallel-review--cleanup)Copy Anchor Link
 
 Review your recent code changes with four focused reviewers running in parallel, aggregate their findings, and apply the fixes worth applying.
 
@@ -52,7 +54,7 @@ Review your recent code changes with four focused reviewers running in parallel,
 
 **Core principle:** Four narrow reviewers beat one broad reviewer. Each one deeply searches the codebase for a single class of problem — reuse, quality, efficiency, altitude — without diluting its attention across all four. They run concurrently, so you pay the latency of one review, not four.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 Trigger this skill when the user says any of:
 
@@ -68,11 +70,13 @@ Optional modifiers the user may add — honor them:
 
 Do NOT auto-run this after every edit or tack it onto the end of unrelated tasks. It costs four subagents' worth of tokens — invoke it only when the user explicitly asks.
 
-## The Process
+## [The Process](#the-process)Copy Anchor Link
 
-### Phase 1 — Identify the changes
+### [Phase 1 — Identify the changes](#phase-1--identify-the-changes)Copy Anchor Link
 
 Capture the diff to review. Pick the source by what the user asked for, in this default order:
+
+Copy Text
 
 ```
 # 1. Default: uncommitted working-tree changes (tracked files)
@@ -92,7 +96,7 @@ If `git diff` and `git diff HEAD` are both empty and there's no git repo or no c
 
 Capture the full diff text. Note its size: if it's very large (say >2000 changed lines), warn the user that four subagents each carrying the full diff will be token-heavy, and offer to scope it down (per-directory, per-commit) before proceeding.
 
-### Phase 2 — Launch four reviewers in parallel
+### [Phase 2 — Launch four reviewers in parallel](#phase-2--launch-four-reviewers-in-parallel)Copy Anchor Link
 
 Use `delegate_task` **batch mode** — pass all four tasks in one `tasks` array so they run concurrently. Four is the right fan-out for this pattern; it's within the `delegation.max_concurrent_children` budget on any default install.
 
@@ -105,6 +109,8 @@ Tell each reviewer to:
 -   Search the existing codebase for evidence (don't reason from the diff alone).
 -   **Apply Chesterton's Fence:** before flagging anything for removal, run `git blame` on the line to understand why it exists. If you can't determine the original purpose, mark it `confidence: low` — don't guess.
 -   Report findings as structured output with the concrete cost, confidence, and risk:
+    
+    Copy Text
     
     ```
     file:line → problem → cost (what's duplicated/wasted/harder to maintain) → suggested fix | confidence: high/medium/low | risk: SAFE/CAREFUL/RISKY
@@ -134,7 +140,7 @@ Pass these four goals (drop any the user's focus excludes):
 
 > Review this diff for changes implemented at the wrong depth — band-aids layered on top of shared infrastructure instead of fixes to the infrastructure itself. Signs of a too-shallow fix: a special case added to a generic code path to handle one caller (an `if (caller == X)` branch, a type check, a magic-value escape hatch); a symptom patched at the call site while sibling call sites keep the same flaw; a workaround stacked on an earlier workaround; a wrapper added to avoid touching the thing that actually needs changing; configuration or flags introduced to route around a broken default instead of fixing the default. For each, identify the underlying mechanism the change is dodging and describe the deeper fix — generalize the shared path, fix the root default, or fix the whole bug class — and honestly note when the deeper fix is large enough that it should be its own task rather than part of this cleanup. Read the surrounding code and `git blame` first: what looks like a band-aid is sometimes a deliberate boundary (compat shims, staged migrations, vendored-code isolation). Don't flag those.
 
-### Phase 3 — Aggregate and apply
+### [Phase 3 — Aggregate and apply](#phase-3--aggregate-and-apply)Copy Anchor Link
 
 Wait for all four to return (batch mode returns them together).
 
@@ -148,7 +154,7 @@ Wait for all four to return (batch mode returns them together).
 5.  **Verify** you didn't break anything: run the project's targeted tests for the touched files (not the full suite), and re-run any linter/type check the repo uses. If a fix breaks a test, revert that one fix and report it.
 6.  **Summarize** what you changed: a short list of applied fixes grouped by reviewer category and risk tier, plus any findings you deliberately skipped and why. If you ran inline (no delegation), say so here.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Don't fan out wider than 4.** More reviewers means more cost and more conflicting suggestions to reconcile, not better coverage. The four categories cover the space.
 -   **Give the WHOLE diff to each reviewer.** Splitting the diff across reviewers defeats the design — cross-file duplication and N+1s only show up with the full picture.
@@ -162,6 +168,22 @@ Wait for all four to return (batch mode returns them together).
 -   **Removing "unnecessary" error handling.** An empty catch block or ignored error might be intentional — the error is expected and benign in that context. Flag it, don't remove it; let the human decide.
 -   **Not every special case is a band-aid.** Compat shims, staged migrations, and isolation layers around vendored code look like altitude violations but are deliberate design. Check `git blame` and surrounding comments before flagging; when the intent is unclear, mark `confidence: low`.
 
-## Related
+## [Related](#related)Copy Anchor Link
 
 If your install has the `subagent-driven-development` skill (optional), it covers the complementary case: parallel review _during_ implementation, per task. This skill is the standalone _after-the-fact_ cleanup pass. Use `requesting-code-review` for the pre-commit security/quality gate — that's the bug hunt; this is the cleanup.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
+
+[
+
+Requesting Code Review
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)[
+
+Spike
+
+Next Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-spike)

@@ -1,10 +1,12 @@
-# Rss Feeds
+# Rss FeedsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-rss-feeds
 
+FeaturesSkillsOptionalresearch
+
 Read RSS, Atom, JSON feeds; discover feeds behind a page.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,29 +40,31 @@ Related skills
 
 [`reddit-reading`](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading), [`competitor-news-monitor`](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor), [`grounded-citations`](/docs/user-guide/skills/bundled/research/research-grounded-citations), [`youtube-content`](/docs/user-guide/skills/bundled/media/media-youtube-content), [`blogwatcher`](/docs/user-guide/skills/optional/research/research-blogwatcher)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# RSS Feeds Skill
+# [RSS Feeds Skill](#rss-feeds-skill)Copy Anchor Link
 
 Reads any RSS 2.0, RSS 1.0/RDF, Atom, or JSON Feed URL into a clean, date-sorted list of entries, and discovers the feed behind an ordinary page URL (`<link rel="alternate">` or the usual `/feed`, `/rss.xml`, `/atom.xml` paths). Standard library only, nothing to install. It does not fetch full article bodies — pass an entry's link to `web_extract` for that.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   "What's new on <blog/site>", "latest releases of <GitHub repo>", "recent posts in <subreddit>", "read this feed", "does this site have an RSS feed".
 -   Building a recurring digest with `cronjob_manage` (feeds are cheaper and more stable than scraping the HTML front page every run). For a persistent read/unread database across many feeds install the optional `blogwatcher` skill; this skill is the zero-install read.
 -   Anything where a structured list of `title / link / date / author / summary` beats a rendered page: podcasts, changelogs, YouTube channels, newsrooms, forum categories.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 None. Python 3.10+, network access to the feed host.
 
-## How to Run
+## [How to Run](#how-to-run)Copy Anchor Link
 
 Run through `terminal` with the skill-relative script path:
+
+Copy Text
 
 ```
 python3 scripts/feed.py read https://hnrss.org/frontpage --limit 10
@@ -69,7 +73,7 @@ python3 scripts/feed.py read URL --since 2026-09-01 --json          # only newer
 python3 scripts/feed.py discover https://example.com/               # list candidate feed URLs
 ```
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 Source
 
@@ -105,7 +109,7 @@ the show's RSS URL from its hosting page (`discover` finds it)
 
 Output fields per entry: `title`, `link`, `published` (UTC ISO 8601), `author`, `summary` (HTML stripped, ≤ 2000 chars). Entries are sorted newest-first.
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 ① If you only have a site URL, run `read` on it directly; the script discovers the feed and reports which URL it used (`discovered_from`). Use `discover` when you want to choose between several advertised feeds (comments feed vs posts feed, per-category feeds).
 
@@ -115,13 +119,29 @@ Output fields per entry: `title`, `link`, `published` (UTC ISO 8601), `author`, 
 
 ④ Cite the entry `link`, not the feed URL, when the result feeds a report (`grounded-citations`).
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   A 200 response with HTML means the URL is a page, not a feed; the script falls through to discovery automatically, but a site with no `<link rel="alternate">` and none of the common paths reports `no feed found` — check the site's footer or `/sitemap.xml` before concluding there is none.
 -   Reddit feeds share Reddit's anonymous throttle (about one request per minute per IP). Chain them through `reddit-reading`, which waits out the window, when you need more than one Reddit call.
 -   Dates: RSS `pubDate` is RFC 822 and Atom uses ISO 8601; the script normalises both to UTC. Feeds that omit dates sort to the bottom and are dropped by `--since`.
 -   Some feeds are Cloudflare-fronted and 403 non-browser clients; `blocked-page-recovery` handles that class.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 `python3 scripts/feed.py read https://github.com/NousResearch/hermes-agent/releases.atom --limit 1` prints one entry with a `releases/tag/` link and a `[atom]` format tag; `discover https://simonwillison.net/` prints an `/atom/` URL.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
+
+[
+
+Research Paper Writing
+
+Previous Page
+
+](/docs/user-guide/skills/optional/research/research-research-paper-writing)[
+
+Scrapling
+
+Next Page
+
+](/docs/user-guide/skills/optional/research/research-scrapling)

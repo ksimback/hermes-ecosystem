@@ -1,12 +1,16 @@
-# Spotify
+# SpotifyCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/spotify
+
+FeaturesMedia & Web
 
 Hermes can control Spotify — playback, queue, search, playlists, saved tracks/albums, and listening history — through the official **`spotify` plugin** from the [plugin catalog](/docs/user-guide/features/plugins). It uses Spotify's Web API with PKCE OAuth. The plugin is maintained by Nous Research in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/spotify) and is not part of Hermes core. Tokens are stored in `~/.hermes/auth.json` and refreshed automatically on 401; you only log in once per machine (refresh tokens expire after ~6 months; re-run `hermes spotify login` when they do).
 
 Unlike Hermes' built-in OAuth integrations, Spotify requires every user to register their own lightweight developer app. Spotify does not let third parties ship a public OAuth app that anyone can use. It takes about two minutes and `hermes spotify login` walks you through it.
 
-## Install
+## [Install](#install)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes plugins install spotify
@@ -18,23 +22,27 @@ Upgrading from a release that bundled Spotify
 
 Nothing to do. Every agent that was already using Spotify (a Spotify login in its `auth.json`, or the `spotify` toolset listed in `platform_toolsets`) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the agent starts if that step could not run (this honours `security.allow_lazy_installs`). Your login, the `spotify` toolset and the tool names carry over unchanged. The one visible change: `hermes auth spotify` is now `hermes spotify login` (and `hermes auth status spotify` / `hermes auth logout spotify` are `hermes spotify status` / `hermes spotify logout`); the old spelling prints the new one. If you later remove the plugin (`hermes plugins remove spotify`), it stays removed.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   A Spotify account. **Free** works for search, playlist, library, and activity tools. **Premium** is required for playback control (play, pause, skip, seek, volume, queue add, transfer).
 -   Hermes Agent installed and running, with the `spotify` plugin installed.
 -   For playback tools: an **active Spotify Connect device** — the Spotify app must be open on at least one device (phone, desktop, web player, speaker) so the Web API has something to control. If nothing is active you'll get a `403 Forbidden` with a "no active device" message; open Spotify on any device and retry.
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
-### 1\. Enable the toolset
+### [1\. Enable the toolset](#1-enable-the-toolset)Copy Anchor Link
 
 The plugin's `spotify` toolset is opt-in, so users who don't want it don't ship extra tool schemas on every API call. Turn it on in `hermes tools` (toggle `🔌 Spotify`, then save) or with:
+
+Copy Text
 
 ```
 hermes tools enable spotify
 ```
 
-### 2\. Log in
+### [2\. Log in](#2-log-in)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes spotify login
@@ -52,7 +60,7 @@ If no `HERMES_SPOTIFY_CLIENT_ID` is set, Hermes walks you through the app regist
 
 After you approve, tokens are written under `providers.spotify` in `~/.hermes/auth.json`. The active inference provider is NOT changed — Spotify auth is independent of your LLM provider.
 
-### Creating the Spotify app (what the wizard asks for)
+### [Creating the Spotify app (what the wizard asks for)](#creating-the-spotify-app-what-the-wizard-asks-for)Copy Anchor Link
 
 When the dashboard opens, click **Create app** and fill in:
 
@@ -82,9 +90,11 @@ check **Web API**
 
 Agree to the terms and click **Save**. On the next page click **Settings** → copy the **Client ID** and paste it into the Hermes prompt. That's the only value Hermes needs — PKCE doesn't use a client secret.
 
-### Running over SSH / in a headless environment
+### [Running over SSH / in a headless environment](#running-over-ssh--in-a-headless-environment)Copy Anchor Link
 
 If `SSH_CLIENT` or `SSH_TTY` is set, Hermes skips the automatic browser open during both the wizard and the OAuth step. Copy the dashboard URL and the authorization URL Hermes prints, open them in a browser on your local machine, and proceed normally — the local HTTP listener still runs on the remote host on port `43827`. Your laptop's browser can't reach the remote loopback without an SSH local-forward:
+
+Copy Text
 
 ```
 ssh -N -L 43827:127.0.0.1:43827 user@remote-host
@@ -92,7 +102,9 @@ ssh -N -L 43827:127.0.0.1:43827 user@remote-host
 
 For jump-box / bastion setups and other gotchas (mosh, tmux, port conflicts), see [OAuth over SSH / Remote Hosts](/docs/guides/oauth-over-ssh).
 
-## Verify
+## [Verify](#verify)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes spotify status
@@ -100,9 +112,11 @@ hermes spotify status
 
 Shows whether tokens are present and when the access token expires. Refresh is automatic: when any Spotify API call returns 401, the client exchanges the refresh token and retries once. Refresh tokens persist across Hermes restarts, so you only re-auth if you revoke the app in your Spotify account settings or run `hermes spotify logout`.
 
-## Using it
+## [Using it](#using-it)Copy Anchor Link
 
 Once logged in, the agent has access to 7 Spotify tools. You talk to the agent naturally — it picks the right tool and action. For the best behavior, the agent loads a companion skill that teaches canonical usage patterns (single-search-then-play, when not to preflight `get_state`, etc.).
+
+Copy Text
 
 ```
 > play some miles davis
@@ -115,11 +129,11 @@ Once logged in, the agent has access to 7 Spotify tools. You talk to the agent n
 > transfer playback to my kitchen speaker
 ```
 
-### Tool reference
+### [Tool reference](#tool-reference)Copy Anchor Link
 
 All playback-mutating actions accept an optional `device_id` to target a specific device. If omitted, Spotify uses the currently active device.
 
-#### `spotify_playback`
+#### [`spotify_playback`](#spotify_playback)Copy Anchor Link
 
 Control and inspect playback, plus fetch recently played history.
 
@@ -189,7 +203,7 @@ Last played tracks. Optional `limit`, `before`, `after` (Unix ms)
 
 No
 
-#### `spotify_devices`
+#### [`spotify_devices`](#spotify_devices)Copy Anchor Link
 
 Action
 
@@ -203,13 +217,13 @@ Every Spotify Connect device visible to your account
 
 Move playback to `device_id`. Optional `play: true` starts playback on transfer
 
-### Home Assistant-managed speakers
+### [Home Assistant-managed speakers](#home-assistant-managed-speakers)Copy Anchor Link
 
 If Home Assistant manages speakers that already support Spotify Connect (for example Sonos, Echo, Nest, or other Connect-capable speakers), they appear in `spotify_devices list` automatically whenever Spotify can see them. Hermes does not need a Home Assistant ↔ Spotify bridge for this path — Spotify handles the device routing natively.
 
 Ask Hermes to transfer playback by the speaker's display name (for example, “transfer Spotify to the kitchen speaker”), or call `spotify_devices list` and pass the exact `device_id` to `spotify_devices transfer` when scripting. If the speaker is missing, open the Spotify app or the speaker's Spotify integration once so Spotify registers it as an active Connect target.
 
-#### `spotify_queue`
+#### [`spotify_queue`](#spotify_queue)Copy Anchor Link
 
 Action
 
@@ -229,11 +243,11 @@ Append `uri` to the queue
 
 Yes
 
-#### `spotify_search`
+#### [`spotify_search`](#spotify_search)Copy Anchor Link
 
 Search the catalog. `query` is required. Optional: `types` (array of `track` / `album` / `artist` / `playlist` / `show` / `episode`), `limit`, `offset`, `market`.
 
-#### `spotify_playlists`
+#### [`spotify_playlists`](#spotify_playlists)Copy Anchor Link
 
 Action
 
@@ -277,7 +291,7 @@ Rename / edit
 
 `playlist_id` + any of `name`, `description`, `public`, `collaborative`
 
-#### `spotify_albums`
+#### [`spotify_albums`](#spotify_albums)Copy Anchor Link
 
 Action
 
@@ -297,7 +311,7 @@ Album track list
 
 `album_id`
 
-#### `spotify_library`
+#### [`spotify_library`](#spotify_library)Copy Anchor Link
 
 Unified access to saved tracks and saved albums. Pick the collection with the `kind` arg.
 
@@ -319,7 +333,7 @@ Remove `ids` / `uris` from library
 
 Required: `kind` = `tracks` or `albums`, plus `action`.
 
-### Feature matrix: Free vs Premium
+### [Feature matrix: Free vs Premium](#feature-matrix-free-vs-premium)Copy Anchor Link
 
 Read-only tools work on Free accounts. Anything that mutates playback or the queue requires Premium.
 
@@ -347,11 +361,13 @@ Premium required
 
 `spotify_library` (all)
 
-## Scheduling: Spotify + cron
+## [Scheduling: Spotify + cron](#scheduling-spotify--cron)Copy Anchor Link
 
 Because Spotify tools are regular Hermes tools, a cron job running in a Hermes session can trigger playback on any schedule. No new code needed.
 
-### Morning wake-up playlist
+### [Morning wake-up playlist](#morning-wake-up-playlist)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes cron add \
@@ -366,7 +382,9 @@ What happens at 7am every weekday:
 2.  Agent reads the prompt, calls `spotify_devices list` to find "kitchen speaker" by name, then `spotify_devices transfer` → `spotify_playback set_volume` → `spotify_playback set_shuffle` → `spotify_search` + `spotify_playback play`.
 3.  Music starts on the target speaker. Total cost: one session, a few tool calls, no human input.
 
-### Wind-down at night
+### [Wind-down at night](#wind-down-at-night)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes cron add \
@@ -375,7 +393,7 @@ hermes cron add \
   "Pause Spotify. Then set volume to 20 so it's quiet when I start it again tomorrow."
 ```
 
-### Gotchas
+### [Gotchas](#gotchas)Copy Anchor Link
 
 -   **An active device must exist when the cron fires.** If no Spotify client is running (phone/desktop/Connect speaker), playback actions return `403 no active device`. For morning playlists, the trick is to target a device that's always on (Sonos, Echo, a smart speaker) rather than your phone.
 -   **Premium required for anything that mutates playback** — play, pause, skip, volume, transfer. Read-only cron jobs (scheduled "email me my recently played tracks") work fine on Free.
@@ -384,7 +402,9 @@ hermes cron add \
 
 Full cron reference: [Cron Jobs](/docs/user-guide/features/cron).
 
-## Sign out
+## [Sign out](#sign-out)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes spotify logout
@@ -394,7 +414,7 @@ Removes tokens from `~/.hermes/auth.json`. To also clear the app config, delete 
 
 To revoke the app on Spotify's side, visit [Apps connected to your account](https://www.spotify.com/account/apps/) and click **REMOVE ACCESS**.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 **`403 Forbidden — Player command failed: No active device found`** — You need Spotify running on at least one device. Open the Spotify app on your phone, desktop, or web player, start any track for a second to register it, and retry. `spotify_devices list` shows what's currently visible.
 
@@ -410,9 +430,11 @@ To revoke the app on Spotify's side, visit [Apps connected to your account](http
 
 **Wizard doesn't open the browser** — If you're over SSH or in a container without a display, Hermes detects it and skips the auto-open. Copy the dashboard URL it prints and open it manually.
 
-## Advanced: custom scopes
+## [Advanced: custom scopes](#advanced-custom-scopes)Copy Anchor Link
 
 By default Hermes requests the scopes needed for every shipped tool. Override if you want to restrict access:
+
+Copy Text
 
 ```
 hermes spotify login --scope "user-read-playback-state user-modify-playback-state playlist-read-private"
@@ -420,13 +442,17 @@ hermes spotify login --scope "user-read-playback-state user-modify-playback-stat
 
 Scope reference: [Spotify Web API scopes](https://developer.spotify.com/documentation/web-api/concepts/scopes). If you request fewer scopes than a tool needs, that tool's calls will fail with 403.
 
-## Advanced: custom client ID / redirect URI
+## [Advanced: custom client ID / redirect URI](#advanced-custom-client-id--redirect-uri)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes spotify login --client-id <id> --redirect-uri http://localhost:3000/callback
 ```
 
 Or set them permanently in `~/.hermes/.env`:
+
+Copy Text
 
 ```
 HERMES_SPOTIFY_CLIENT_ID=<your_id>
@@ -435,7 +461,7 @@ HERMES_SPOTIFY_REDIRECT_URI=http://localhost:3000/callback
 
 The redirect URI must be allow-listed in your Spotify app's settings. The default works for almost everyone — only change it if port 43827 is taken.
 
-## Where things live
+## [Where things live](#where-things-live)Copy Anchor Link
 
 File
 
@@ -452,3 +478,19 @@ access token, refresh token, expiry, scope, redirect URI
 Spotify app
 
 owned by you at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard); contains the Client ID and the redirect URI allow-list
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/spotify.md)
+
+[
+
+Image Generation
+
+Previous Page
+
+](/docs/user-guide/features/image-generation)[
+
+Pets (Petdex Mascots)
+
+Next Page
+
+](/docs/user-guide/features/pets)

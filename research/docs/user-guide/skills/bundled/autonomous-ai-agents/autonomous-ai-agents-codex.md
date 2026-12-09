@@ -1,12 +1,14 @@
-# Codex
+# CodexCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex
+
+FeaturesSkillsBundledautonomous-ai-agents
 
 Delegate coding to OpenAI Codex CLI (features, PRs).
 
 Want the full side-by-side? Read [Hermes Agent vs Codex](https://hermesagent.com/compare/codex).
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -40,17 +42,17 @@ Related skills
 
 [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Codex CLI
+# [Codex CLI](#codex-cli)Copy Anchor Link
 
 Delegate coding tasks to [Codex](https://github.com/openai/codex) via the Hermes terminal. Codex is OpenAI's autonomous coding agent CLI.
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 -   Building features
 -   Refactoring
@@ -59,7 +61,7 @@ Delegate coding tasks to [Codex](https://github.com/openai/codex) via the Hermes
 
 Requires the codex CLI and a git repository.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Codex installed: `npm install -g @openai/codex`
 -   OpenAI auth configured: either `OPENAI_API_KEY` or Codex OAuth credentials from the Codex CLI login flow
@@ -68,7 +70,9 @@ Requires the codex CLI and a git repository.
 
 For Hermes itself, `model.provider: openai-codex` uses Hermes-managed Codex OAuth from `~/.hermes/auth.json` after `hermes auth add openai-codex`. For the standalone Codex CLI, a valid CLI OAuth session may live under `~/.codex/auth.json`; do not treat a missing `OPENAI_API_KEY` alone as proof that Codex auth is missing.
 
-## One-Shot Tasks
+## [One-Shot Tasks](#one-shot-tasks)Copy Anchor Link
+
+Copy Text
 
 ```
 terminal(command="codex exec 'Add dark mode toggle to settings'", workdir="~/project", pty=true)
@@ -76,11 +80,15 @@ terminal(command="codex exec 'Add dark mode toggle to settings'", workdir="~/pro
 
 For scratch work (Codex needs a git repo):
 
+Copy Text
+
 ```
 terminal(command="cd $(mktemp -d) && git init && codex exec 'Build a snake game in Python'", pty=true)
 ```
 
-## Background Mode (Long Tasks)
+## [Background Mode (Long Tasks)](#background-mode-long-tasks)Copy Anchor Link
+
+Copy Text
 
 ```
 # Start in background with PTY
@@ -98,7 +106,7 @@ process(action="submit", session_id="<id>", data="yes")
 process(action="kill", session_id="<id>")
 ```
 
-## Key Flags
+## [Key Flags](#key-flags)Copy Anchor Link
 
 Flag
 
@@ -122,11 +130,13 @@ No Codex sandbox; useful when the host service context breaks bubblewrap
 
 > **Deprecated:** `--full-auto` still works but the live CLI warns to use `--sandbox workspace-write` instead.
 
-## Hermes Gateway Caveat
+## [Hermes Gateway Caveat](#hermes-gateway-caveat)Copy Anchor Link
 
 When invoking the Codex CLI from a Hermes gateway/service context (for example, Telegram-driven agent sessions), Codex `workspace-write` sandboxing may fail even when the same command works in the user's interactive shell. A typical symptom is bubblewrap/user-namespace errors such as `setting up uid map: Permission denied` or `loopback: Failed RTM_NEWADDR: Operation not permitted`.
 
 In that context, prefer:
+
+Copy Text
 
 ```
 codex exec --sandbox danger-full-access "<task>"
@@ -134,15 +144,19 @@ codex exec --sandbox danger-full-access "<task>"
 
 Use process boundaries as the safety layer instead: explicit `workdir`, clean git status before launch, narrow task prompts, `git diff` review, targeted tests, and human/agent confirmation before committing broad changes.
 
-## PR Reviews
+## [PR Reviews](#pr-reviews)Copy Anchor Link
 
 Clone to a temp directory for safe review:
+
+Copy Text
 
 ```
 terminal(command="REVIEW=$(mktemp -d) && git clone https://github.com/user/repo.git $REVIEW && cd $REVIEW && gh pr checkout 42 && codex review --base origin/main", pty=true)
 ```
 
-## Parallel Issue Fixing with Worktrees
+## [Parallel Issue Fixing with Worktrees](#parallel-issue-fixing-with-worktrees)Copy Anchor Link
+
+Copy Text
 
 ```
 # Create worktrees
@@ -164,7 +178,9 @@ terminal(command="gh pr create --repo user/repo --head fix/issue-78 --title 'fix
 terminal(command="git worktree remove ~/.hermes/cache/scratch/issue-78", workdir="~/project")
 ```
 
-## Batch PR Reviews
+## [Batch PR Reviews](#batch-pr-reviews)Copy Anchor Link
+
+Copy Text
 
 ```
 # Fetch all PR refs
@@ -178,7 +194,7 @@ terminal(command="codex exec 'Review PR #87. git diff origin/main...origin/pr/87
 terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 ```
 
-## Rules
+## [Rules](#rules)Copy Anchor Link
 
 1.  **Always use `pty=true`** — Codex is an interactive terminal app and hangs without a PTY
 2.  **Git repo required** — Codex won't run outside a git directory. Use `mktemp -d && git init` for scratch
@@ -187,3 +203,19 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 5.  **Background for long tasks** — use `background=true` and monitor with `process` tool
 6.  **Don't interfere** — monitor with `poll`/`log`, be patient with long-running tasks
 7.  **Parallel is fine** — run multiple Codex processes at once for batch work
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md)
+
+[
+
+Claude Code
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)[
+
+Computer Use
+
+Next Page
+
+](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)

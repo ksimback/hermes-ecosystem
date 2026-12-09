@@ -1,12 +1,14 @@
-# Remote Config
+# Remote ConfigCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/remote-config
+
+Using Hermes
 
 **Remote config mode** replaces `config.yaml` with the config plane: each agent's config is the document the plane resolves for this Hermes instance and that agent. The plane layers it from global, tenant, group, owner, and instance settings, with the agent's own settings last. Administrators can lock keys at an upper level, and the agent cannot change a locked key.
 
 Remote config is for fleet deployments, for example Hermes Cloud. A single machine with one user should keep `config.yaml`.
 
-## Turning it on
+## [Turning it on](#turning-it-on)Copy Anchor Link
 
 Set the following in the environment, in `~/.hermes/.env`, or in the managed `/etc/hermes/.env` (which wins over the other two). A value in `config.yaml` cannot select the backend, because the backend is what serves config.
 
@@ -35,7 +37,7 @@ These values, and the `HERMES_CONFIG_*` variables above, must come from `auth.js
 
 A Hermes process started for another agent (a `hermes -p <name>` worker, a agent's cron job or chat child) keeps the `HERMES_CONFIG_*` deployment of the process that started it, so it reads that agent's config from the plane too. It does not inherit the plane credential: on-prem, put the `GATEWAY_RELAY_IDP_*` values where every agent reads them (the managed `/etc/hermes/.env`) or in each agent's `.env`. Without one, the process exits with an error rather than read a local file.
 
-## What changes
+## [What changes](#what-changes)Copy Anchor Link
 
 -   **Startup fetches config and fails closed.** Every Hermes process (gateway, dashboard, CLI, terminal children) fetches its agent's config when it loads `.env`. If the plane cannot be reached after about 30 seconds of retries, or refuses the agent, the process exits with an error. It never falls back to a local file or to defaults.
     
@@ -49,6 +51,8 @@ A Hermes process started for another agent (a `hermes -p <name>` worker, a agent
     
 -   **Secrets stay out of the plane.** A secret-shaped key such as `api_key` accepts only a `${VAR}` reference, never the secret itself. Put the value in `.env` or a secret source and set the reference:
     
+    Copy Text
+    
     ```
     hermes config set model.api_key '${OPENROUTER_API_KEY}'
     ```
@@ -60,11 +64,11 @@ A Hermes process started for another agent (a `hermes -p <name>` worker, a agent
 -   **Unknown keys** in the fetched document are ignored with a warning, for example a key added by a newer Hermes.
     
 
-## Managed scope
+## [Managed scope](#managed-scope)Copy Anchor Link
 
 `/etc/hermes/config.yaml` (see [Managed Scope](/docs/user-guide/managed-scope)) is **ignored** in remote mode: config and locks come only from the plane. Hermes warns at startup, and `hermes doctor` flags the file. The managed `/etc/hermes/.env` still applies.
 
-## Commands that work on the config file
+## [Commands that work on the config file](#commands-that-work-on-the-config-file)Copy Anchor Link
 
 These commands copy or edit `config.yaml` and are refused in remote mode:
 
@@ -74,3 +78,19 @@ These commands copy or edit `config.yaml` and are refused in remote mode:
 -   `hermes gateway --config <file>`
 
 `hermes doctor` reports the backend instead of the file: the plane URL, the agent, the agent level's version, the number of locks, and when the config was last fetched.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
+
+[
+
+Managed Scope
+
+Previous Page
+
+](/docs/user-guide/managed-scope)[
+
+Configuring Models
+
+Next Page
+
+](/docs/user-guide/configuring-models)

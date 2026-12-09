@@ -1,10 +1,12 @@
-# Hyperframes
+# HyperframesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-hyperframes
 
+FeaturesSkillsOptionalcreative
+
 Render MP4/WebM videos from HTML compositions.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,19 @@ Related skills
 
 [`manim-video`](/docs/user-guide/skills/bundled/creative/creative-manim-video), [`meme-generation`](/docs/user-guide/skills/optional/creative/creative-meme-generation)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# HyperFrames
+# [HyperFrames](#hyperframes-1)Copy Anchor Link
 
 HTML is the source of truth for video. A composition is an HTML file with `data-*` attributes for timing, a GSAP timeline for animation, and CSS for appearance. The HyperFrames engine captures the page frame-by-frame and encodes to MP4/WebM with FFmpeg.
 
 **Complement to `manim-video`:** Use `manim-video` for mathematical/geometric explainers (equations, 3B1B-style). Use `hyperframes` for motion-graphics, talking-head with captions, product tours, social overlays, shader transitions, and anything driven by real video/audio media.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   User asks for a rendered video from text, a script, or a website
 -   Animated title cards, lower thirds, or typographic intros
@@ -67,7 +69,9 @@ Do **not** use this skill for:
 -   Image generation or memes (→ `meme-generation`, image models)
 -   Live video conferencing or streaming
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
+
+Copy Text
 
 ```
 npx hyperframes init my-video               # scaffold a project
@@ -84,7 +88,9 @@ Render flags: `--quality draft|standard|high` · `--fps 24|30|60` · `--format m
 
 Full CLI reference: [references/cli.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/cli.md).
 
-## Setup (one-time)
+## [Setup (one-time)](#setup-one-time)Copy Anchor Link
+
+Copy Text
 
 ```
 bash "$(dirname "$(find ~/.hermes/skills -path '*/hyperframes/SKILL.md' 2>/dev/null | head -1)")/scripts/setup.sh"
@@ -99,9 +105,9 @@ The script:
 
 See [references/troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) if setup fails.
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
-### 1\. Plan before writing HTML
+### [1\. Plan before writing HTML](#1-plan-before-writing-html)Copy Anchor Link
 
 Before touching code, articulate at a high level:
 
@@ -125,7 +131,9 @@ Before touching code, articulate at a high level:
     Then generate a `DESIGN.md` from the answers. Every composition must trace its palette and typography back to `DESIGN.md` or explicit user direction.
     
 
-### 2\. Scaffold
+### [2\. Scaffold](#2-scaffold)Copy Anchor Link
+
+Copy Text
 
 ```
 npx hyperframes init my-video --non-interactive
@@ -133,7 +141,7 @@ npx hyperframes init my-video --non-interactive
 
 Templates: `blank`, `warm-grain`, `play-mode`, `swiss-grid`, `vignelli`, `decision-tree`, `kinetic-type`, `product-promo`, `nyt-graph`. Pass `--example <name>` to pick one, `--video clip.mp4` or `--audio track.mp3` to seed with media.
 
-### 3\. Layout before animation
+### [3\. Layout before animation](#3-layout-before-animation)Copy Anchor Link
 
 Write the static HTML+CSS for the **hero frame first** — no GSAP yet. The `.scene-content` container must fill the scene (`width:100%; height:100%; padding:Npx`) with `display:flex` + `gap`. Use padding to push content inward — never `position: absolute; top: Npx` on a content container (content overflows when taller than the remaining space).
 
@@ -141,7 +149,7 @@ Only after the hero frame looks right, add `gsap.from()` entrances (animate **to
 
 See [references/composition.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/composition.md) for the full data-attribute schema and composition rules.
 
-### 4\. Animate with GSAP
+### [4\. Animate with GSAP](#4-animate-with-gsap)Copy Anchor Link
 
 Every composition must:
 
@@ -153,7 +161,7 @@ Every composition must:
 
 See [references/gsap.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/gsap.md) for the core GSAP API (tweens, eases, stagger, timelines).
 
-### 5\. Transitions between scenes
+### [5\. Transitions between scenes](#5-transitions-between-scenes)Copy Anchor Link
 
 Multi-scene compositions require transitions. Rules:
 
@@ -164,7 +172,7 @@ Multi-scene compositions require transitions. Rules:
 
 Use `npx hyperframes add <transition-name>` to install shader transitions (`flash-through-white`, `liquid-wipe`, etc.). Full list: `npx hyperframes add --list`.
 
-### 6\. Audio, captions, TTS, audio-reactive, highlighting
+### [6\. Audio, captions, TTS, audio-reactive, highlighting](#6-audio-captions-tts-audio-reactive-highlighting)Copy Anchor Link
 
 -   **Audio:** always a separate `<audio>` element (video is `muted playsinline`).
 -   **TTS:** `npx hyperframes tts "Script text" --voice af_nova --output narration.wav`. List voices with `--list`. Voice ID first letter encodes language (`a`/`b`\=English, `e`\=Spanish, `f`\=French, `j`\=Japanese, `z`\=Mandarin, etc.) — the CLI auto-infers the phonemizer locale; pass `--lang` only to override. Non-English phonemization requires `espeak-ng` installed system-wide.
@@ -173,7 +181,9 @@ Use `npx hyperframes add <transition-name>` to install shader transitions (`flas
 -   **Marker-style highlighting:** highlight, circle, burst, scribble, sketchout effects for text emphasis are deterministic CSS+GSAP — see `references/features.md#marker-highlighting`. Fully seekable, no animated SVG filters.
 -   **Scene transitions:** every multi-scene composition MUST use transitions (no jump cuts). Pick from CSS primitives (push slide, blur crossfade, zoom through, staggered blocks) or shader transitions (`flash-through-white`, `liquid-wipe`, `cross-warp-morph`, `chromatic-split`, etc.) via `npx hyperframes add`. Mood and energy tables live in `references/features.md#transitions`. Do not mix CSS and shader transitions in the same composition.
 
-### 7\. Lint, validate, inspect, preview, render
+### [7\. Lint, validate, inspect, preview, render](#7-lint-validate-inspect-preview-render)Copy Anchor Link
+
+Copy Text
 
 ```
 npx hyperframes lint              # catches missing data-composition-id, overlapping tracks, unregistered timelines
@@ -186,15 +196,17 @@ npx hyperframes render --quality high --output final.mp4     # final delivery
 
 `hyperframes validate` samples background pixels behind every text element and warns on contrast ratios below 4.5:1 (or 3:1 for large text). `hyperframes inspect` is the layout-side companion — runs the page at multiple timestamps and flags issues that a static lint can't see (a caption that wraps past the safe area only at 4.5s, a card that overflows when its title is the longest variant, an element that ends up behind a transition shader). Run `inspect` especially on compositions with speech bubbles, cards, captions, or tight typography.
 
-### 8\. Website-to-video (if the user gives a URL)
+### [8\. Website-to-video (if the user gives a URL)](#8-website-to-video-if-the-user-gives-a-url)Copy Anchor Link
 
 Use the 7-step capture-to-video workflow in [references/website-to-video.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md): capture → DESIGN.md → SCRIPT.md → storyboard → composition → render → deliver.
 
-## Cleanup
+## [Cleanup](#cleanup)Copy Anchor Link
 
 `render` is one-shot (workers exit when it finishes). `preview` is **not** — it runs a background Next.js server that keeps Chrome workers resident until you stop it. Never leave one running: on GPU-less hosts each idle worker's swiftshader process pegs a CPU core, and a preview left open for days stacks up multiple.
 
 Stop a preview when the user is done reviewing (or before starting a new one):
+
+Copy Text
 
 ```
 pkill -f "hyperframes.*preview"     # the Studio server (frees port 3002)
@@ -203,7 +215,7 @@ pkill -f chrome-headless-shell      # its render workers; only safe if nothing e
 
 If unsure whether other tools use `chrome-headless-shell`, check first: `pgrep -af chrome-headless-shell`. Recover a wedged host (many idle workers spinning CPU) the same way — see [references/troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md#runaway-cpu-from-leftover-preview-workers).
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Leaving `preview` running** — it's a long-lived server holding Chrome workers; on WSL/containers/CI those idle workers spin a CPU core each (software WebGL). Stop it when done — see [Cleanup](#cleanup).
     
@@ -228,12 +240,14 @@ If unsure whether other tools use `chrome-headless-shell`, check first: `pgrep -
 -   **Using video for audio** — always muted `<video>` + separate `<audio>`.
     
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 Before and after rendering:
 
 1.  **Lint + validate + inspect pass:** `npx hyperframes lint --strict && npx hyperframes validate && npx hyperframes inspect` (lint catches structural issues, validate catches contrast, inspect catches visual layout / overflow issues — see troubleshooting.md if warnings appear).
 2.  **Animation choreography** — for new compositions or significant animation changes, run the animation map. `npx hyperframes init` copies the skill scripts into the project, so the path is project-local:
+    
+    Copy Text
     
     ```
     node skills/hyperframes/scripts/animation-map.mjs <composition-dir> \
@@ -248,7 +262,7 @@ Before and after rendering:
 
 If `hyperframes render` fails, run `npx hyperframes doctor` and attach its output when reporting.
 
-## References
+## [References](#references)Copy Anchor Link
 
 -   [composition.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/composition.md) — data attributes, timeline contract, non-negotiable rules, typography/asset rules
 -   [cli.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/cli.md) — every CLI command (init, capture, lint, validate, inspect, preview, render, transcribe, tts, doctor, browser, info, upgrade, benchmark)
@@ -256,3 +270,19 @@ If `hyperframes render` fails, run `npx hyperframes doctor` and attach its outpu
 -   [features.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/features.md) — captions, TTS, audio-reactive, marker highlighting, transitions (load on demand)
 -   [website-to-video.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7-step capture-to-video workflow
 -   [troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw fix, env vars, common render errors
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md)
+
+[
+
+Heartmula
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-heartmula)[
+
+Impeccable
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-impeccable)

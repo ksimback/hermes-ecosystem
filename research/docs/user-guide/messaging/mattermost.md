@@ -1,6 +1,8 @@
-# Mattermost Setup
+# Mattermost SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/mattermost
+
+Messaging PlatformsOther
 
 Hermes Agent integrates with Mattermost as a bot, letting you chat with your AI assistant through direct messages or team channels. Mattermost is a self-hosted, open-source Slack alternative — you run it on your own infrastructure, keeping full control of your data. The bot connects via Mattermost's REST API (v4) and WebSocket for real-time events, processes messages through the Hermes Agent pipeline (including tool use, memory, and reasoning), and responds in real time. It supports text, file attachments, images, and slash commands. Inbound attachments are downloaded only for senders the gateway authorizes, and each is capped by `gateway.max_inbound_media_bytes`.
 
@@ -8,7 +10,7 @@ No external Mattermost library is required — the adapter uses `aiohttp`, which
 
 Before setup, here's the part most people want to know: how Hermes behaves once it's in your Mattermost instance.
 
-## How Hermes Behaves
+## [How Hermes Behaves](#how-hermes-behaves)Copy Anchor Link
 
 Context
 
@@ -34,7 +36,7 @@ tip
 
 If you want Hermes to reply as threaded conversations (nested under your original message), set `MATTERMOST_REPLY_MODE=thread`. The default is `off`, which sends flat messages in the channel.
 
-### Session Model in Mattermost
+### [Session Model in Mattermost](#session-model-in-mattermost)Copy Anchor Link
 
 By default:
 
@@ -44,11 +46,15 @@ By default:
 
 This is controlled by `config.yaml`:
 
+Copy Text
+
 ```
 group_sessions_per_user: true
 ```
 
 Set it to `false` only if you explicitly want one shared conversation for the entire channel:
+
+Copy Text
 
 ```
 group_sessions_per_user: false
@@ -62,7 +68,7 @@ Shared sessions can be useful for a collaborative channel, but they also mean:
 
 This guide walks you through the full setup process — from creating your bot on Mattermost to sending your first message.
 
-## Step 1: Enable Bot Accounts
+## [Step 1: Enable Bot Accounts](#step-1-enable-bot-accounts)Copy Anchor Link
 
 Bot accounts must be enabled on your Mattermost server before you can create one.
 
@@ -75,7 +81,7 @@ info
 
 If you don't have System Admin access, ask your Mattermost administrator to enable bot accounts and create one for you.
 
-## Step 2: Create a Bot Account
+## [Step 2: Create a Bot Account](#step-2-create-a-bot-account)Copy Anchor Link
 
 1.  In Mattermost, click the **☰** menu (top-left) → **Integrations** → **Bot Accounts**.
 2.  Click **Add Bot Account**.
@@ -97,7 +103,7 @@ tip
 
 You can also use a **personal access token** instead of a bot account. Go to **Profile** → **Security** → **Personal Access Tokens** → **Create Token**. This is useful if you want Hermes to post as your own user rather than a separate bot user.
 
-## Step 3: Add the Bot to Channels
+## [Step 3: Add the Bot to Channels](#step-3-add-the-bot-to-channels)Copy Anchor Link
 
 The bot needs to be a member of any channel where you want it to respond:
 
@@ -107,7 +113,7 @@ The bot needs to be a member of any channel where you want it to respond:
 
 For DMs, simply open a direct message with the bot — it will be able to respond immediately.
 
-## Step 4: Find Your Mattermost User ID
+## [Step 4: Find Your Mattermost User ID](#step-4-find-your-mattermost-user-id)Copy Anchor Link
 
 Hermes Agent uses your Mattermost User ID to control who can interact with the bot. The profile dialog (avatar → Profile) does not show it.
 
@@ -118,6 +124,8 @@ Use one of these (see Mattermost's [Identify a user's ID](https://docs.mattermos
 2.  **Browser** (any user): while logged in to Mattermost, open `https://your-mattermost-server/api/v4/users/me` in a new tab. The `id` field is your User ID.
     
 3.  **API with the bot token**: look up your username. The `id` field in the response is yours:
+    
+    Copy Text
     
     ```
     curl -s -H "Authorization: Bearer YOUR_BOT_TOKEN" \
@@ -139,11 +147,13 @@ tip
 
 To get a **Channel ID**: click the channel name → **View Info**. The Channel ID is shown in the info panel. You'll need this if you want to set a home channel manually.
 
-## Step 5: Configure Hermes Agent
+## [Step 5: Configure Hermes Agent](#step-5-configure-hermes-agent)Copy Anchor Link
 
-### Option A: Interactive Setup (Recommended)
+### [Option A: Interactive Setup (Recommended)](#option-a-interactive-setup-recommended)Copy Anchor Link
 
 Run the guided setup command:
+
+Copy Text
 
 ```
 hermes gateway setup
@@ -151,9 +161,11 @@ hermes gateway setup
 
 Select **Mattermost** when prompted, then paste your server URL, bot token, and user ID when asked.
 
-### Option B: Manual Configuration
+### [Option B: Manual Configuration](#option-b-manual-configuration)Copy Anchor Link
 
 Add the following to your `~/.hermes/.env` file:
+
+Copy Text
 
 ```
 # Required
@@ -182,15 +194,19 @@ MATTERMOST_ALLOWED_USERS=3uo8dkh1p7g1mfk49ear5fzs5c
 
 Optional behavior settings in `~/.hermes/config.yaml`:
 
+Copy Text
+
 ```
 group_sessions_per_user: true
 ```
 
 -   `group_sessions_per_user: true` keeps each participant's context isolated inside shared channels and threads
 
-### Start the Gateway
+### [Start the Gateway](#start-the-gateway)Copy Anchor Link
 
 Once configured, start the Mattermost gateway:
+
+Copy Text
 
 ```
 hermes gateway
@@ -202,17 +218,19 @@ tip
 
 You can run `hermes gateway` in the background or as a systemd service for persistent operation. See the deployment docs for details.
 
-## Home Channel
+## [Home Channel](#home-channel)Copy Anchor Link
 
 You can designate a "home channel" where the bot sends proactive messages (such as cron job output, reminders, and notifications). There are two ways to set it:
 
-### Using the Slash Command
+### [Using the Slash Command](#using-the-slash-command)Copy Anchor Link
 
 Type `/sethome` in any Mattermost channel where the bot is present. That channel becomes the home channel.
 
-### Manual Configuration
+### [Manual Configuration](#manual-configuration)Copy Anchor Link
 
 Add this to your `~/.hermes/.env`:
+
+Copy Text
 
 ```
 MATTERMOST_HOME_CHANNEL=abc123def456ghi789jkl012mn
@@ -220,7 +238,7 @@ MATTERMOST_HOME_CHANNEL=abc123def456ghi789jkl012mn
 
 Replace the ID with the actual channel ID (click the channel name → View Info → copy the ID).
 
-## Reply Mode
+## [Reply Mode](#reply-mode)Copy Anchor Link
 
 The `MATTERMOST_REPLY_MODE` setting controls how Hermes posts responses:
 
@@ -238,11 +256,13 @@ Hermes replies in a thread under your original message. Keeps channels clean whe
 
 Set it in your `~/.hermes/.env`:
 
+Copy Text
+
 ```
 MATTERMOST_REPLY_MODE=thread
 ```
 
-## Mention Behavior
+## [Mention Behavior](#mention-behavior)Copy Anchor Link
 
 By default, the bot only responds in channels when `@mentioned`. You can change this:
 
@@ -268,11 +288,13 @@ To find a channel ID in Mattermost: open the channel, click the channel name hea
 
 When the bot is `@mentioned`, the mention is automatically stripped from the message before processing.
 
-## Channel allowlist (`allowed_channels`)
+## [Channel allowlist (`allowed_channels`)](#channel-allowlist-allowed_channels)Copy Anchor Link
 
 Restrict the bot to a fixed set of Mattermost channels. When set, the bot **only** responds in channels whose ID appears in the list — messages from any other channel are silently ignored, even if the bot is `@mentioned`.
 
 **DMs are exempt** from this filter, so authorized users can always reach the bot in a direct message.
+
+Copy Text
 
 ```
 mattermost:
@@ -282,6 +304,8 @@ mattermost:
 ```
 
 Or via env var (comma-separated):
+
+Copy Text
 
 ```
 MATTERMOST_ALLOWED_CHANNELS="abc123def456ghi789jkl012mno,xyz987uvw654rst321opq098nml"
@@ -295,27 +319,29 @@ Behavior:
 
 See also: [admin/user slash command split](/docs/reference/slash-commands#permissions-and-adminuser-split).
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### Bot is not responding to messages
+### [Bot is not responding to messages](#bot-is-not-responding-to-messages)Copy Anchor Link
 
 **Cause**: The bot is not a member of the channel, or `MATTERMOST_ALLOWED_USERS` doesn't include your User ID.
 
 **Fix**: Add the bot to the channel (channel name → Add Members → search for the bot). Verify your User ID is in `MATTERMOST_ALLOWED_USERS`. Restart the gateway.
 
-### 403 Forbidden errors
+### [403 Forbidden errors](#403-forbidden-errors)Copy Anchor Link
 
 **Cause**: The bot token is invalid, or the bot doesn't have permission to post in the channel.
 
 **Fix**: Check that `MATTERMOST_TOKEN` in your `.env` file is correct. Make sure the bot account hasn't been deactivated. Verify the bot has been added to the channel. If using a personal access token, ensure your account has the required permissions.
 
-### WebSocket disconnects / reconnection loops
+### [WebSocket disconnects / reconnection loops](#websocket-disconnects--reconnection-loops)Copy Anchor Link
 
 **Cause**: Network instability, Mattermost server restarts, or firewall/proxy issues with WebSocket connections.
 
 **Fix**: The adapter automatically reconnects with exponential backoff (2s → 60s). Check your server's WebSocket configuration — reverse proxies (nginx, Apache) need WebSocket upgrade headers configured. Verify no firewall is blocking WebSocket connections on your Mattermost server.
 
 For nginx, ensure your config includes:
+
+Copy Text
 
 ```
 location /api/v4/websocket {
@@ -326,11 +352,13 @@ location /api/v4/websocket {
 }
 ```
 
-### "Failed to authenticate" on startup
+### ["Failed to authenticate" on startup](#failed-to-authenticate-on-startup)Copy Anchor Link
 
 **Cause**: The token or server URL is incorrect.
 
 **Fix**: Verify `MATTERMOST_URL` points to your Mattermost server (include `https://`, no trailing slash). Check that `MATTERMOST_TOKEN` is valid — try it with curl:
+
+Copy Text
 
 ```
 curl -H "Authorization: Bearer YOUR_TOKEN" \
@@ -339,21 +367,23 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 If this returns your bot's user info, the token is valid. If it returns an error, regenerate the token.
 
-### Bot is offline
+### [Bot is offline](#bot-is-offline)Copy Anchor Link
 
 **Cause**: The Hermes gateway isn't running, or it failed to connect.
 
 **Fix**: Check that `hermes gateway` is running. Look at the terminal output for error messages. Common issues: wrong URL, expired token, Mattermost server unreachable.
 
-### "User not allowed" / Bot ignores you
+### ["User not allowed" / Bot ignores you](#user-not-allowed--bot-ignores-you)Copy Anchor Link
 
 **Cause**: Your User ID isn't in `MATTERMOST_ALLOWED_USERS`.
 
 **Fix**: Add your User ID to `MATTERMOST_ALLOWED_USERS` in `~/.hermes/.env` and restart the gateway. Remember: the User ID is a 26-character alphanumeric string, not your `@username`.
 
-## Per-Channel Prompts
+## [Per-Channel Prompts](#per-channel-prompts)Copy Anchor Link
 
 Assign ephemeral system prompts to specific Mattermost channels. The prompt is injected at runtime on every turn — never persisted to transcript history — so changes take effect immediately.
+
+Copy Text
 
 ```
 mattermost:
@@ -368,7 +398,7 @@ mattermost:
 
 Keys are Mattermost channel IDs (find them in the channel URL or via the API). All messages in the matching channel get the prompt injected as an ephemeral system instruction.
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
@@ -376,8 +406,24 @@ Always set `MATTERMOST_ALLOWED_USERS` to restrict who can interact with the bot.
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
 
-## Notes
+## [Notes](#notes)Copy Anchor Link
 
 -   **Self-hosted friendly**: Works with any self-hosted Mattermost instance. No Mattermost Cloud account or subscription required.
 -   **No extra dependencies**: The adapter uses `aiohttp` for HTTP and WebSocket, which is already included with Hermes Agent.
 -   **Team Edition compatible**: Works with both Mattermost Team Edition (free) and Enterprise Edition.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/mattermost.md)
+
+[
+
+Home Assistant
+
+Previous Page
+
+](/docs/user-guide/messaging/homeassistant)[
+
+Matrix
+
+Next Page
+
+](/docs/user-guide/messaging/matrix)

@@ -1,10 +1,12 @@
-# 1Password
+# 1PasswordCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets/onepassword
 
+Using HermesSecrets
+
 Resolve provider API keys from [1Password](https://1password.com/) at process startup instead of storing them in plaintext inside `~/.hermes/.env`. You keep your keys as 1Password items and reference them by `op://vault/item/field`; rotating a credential becomes a single change in 1Password.
 
-## How it works
+## [How it works](#how-it-works)Copy Anchor Link
 
 1.  You install the official [1Password CLI](https://developer.1password.com/docs/cli/get-started/) (`op`) and authenticate it — either with a **service-account token** (headless servers) or an **interactive/desktop session** (your laptop).
 2.  You map environment-variable names to `op://` references in `~/.hermes/config.yaml`.
@@ -13,20 +15,22 @@ Resolve provider API keys from [1Password](https://1password.com/) at process st
 
 Hermes never authenticates on your behalf and never downloads `op`: it shells out to your already-installed, already-trusted CLI. If `op` is missing, your session is locked, or a reference is wrong, Hermes prints a one-line warning and continues with whatever credentials `.env` already had — it never blocks startup.
 
-## Authentication
+## [Authentication](#authentication)Copy Anchor Link
 
 `op` supports two non-interactive-friendly modes; Hermes works with either:
 
 -   **Service accounts** (recommended for servers/CI): create a service account in 1Password, grant it read access to the relevant vault, and export its token as `OP_SERVICE_ACCOUNT_TOKEN` in `~/.hermes/.env`. The token is the credential — treat it like any other bearer token.
 -   **Desktop / interactive sessions** (laptops): run `op signin` (or enable CLI integration in the 1Password app). Hermes passes your `OP_SESSION_*` variables through to the `op` child process. The 1Password cache key includes those session variables, so signing into a different account never serves a value cached under the previous identity.
 
-## Bootstrap token
+## [Bootstrap token](#bootstrap-token)Copy Anchor Link
 
 When you authenticate with a **service-account token**, that token is itself the bootstrap credential Hermes needs _before_ it can resolve any `op://` reference. It must be present in `os.environ` of every process that resolves secrets — including cron jobs (`kanban.dispatch_in_gateway: false`), subprocess invocations, CLI runs, macOS launchd agents, and Docker containers — not just the interactive gateway. There are three ways to make it available, in order of precedence:
 
 1.  **In `~/.hermes/.env` (recommended).** `hermes secrets onepassword setup --token <token>` writes the token to `~/.hermes/.env`, exactly like Bitwarden's `BWS_ACCESS_TOKEN`. Because `load_hermes_dotenv()` always loads `.env`, the token is available everywhere with zero extra setup. This is the simplest reliable option.
     
 2.  **In `~/.hermes/.op.env` (gitignored).** If you'd rather keep the service-account token out of `.env` — for example so `.env` can be checked into a private dotfiles repo while the token stays out of version control — place it in `~/.hermes/.op.env`:
+    
+    Copy Text
     
     ```
     echo 'OP_SERVICE_ACCOUNT_TOKEN=ops_...' > ~/.hermes/.op.env
@@ -36,6 +40,8 @@ When you authenticate with a **service-account token**, that token is itself the
     Hermes auto-loads `.op.env` at startup, **after** `.env`, and **never** overrides a token already present in the environment. `.op.env` is gitignored so the token never enters a committed file.
     
 3.  **Via systemd `EnvironmentFile` (Linux gateway).** If you run the gateway under systemd, you can inject the token directly into the service environment:
+    
+    Copy Text
     
     ```
     [Service]
@@ -47,23 +53,29 @@ When you authenticate with a **service-account token**, that token is itself the
 
 If the token is reachable only through an interactive shell (`op signin`, `OP_SESSION_*` exports in `.bashrc`, etc.), it will **not** be inherited by cron jobs or freshly spawned subprocesses, and those contexts will log a warning and fall back to whatever credentials `.env` already held. Use one of the three options above for any non-interactive workload.
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
-### 1\. Install and sign in to `op`
+### [1\. Install and sign in to `op`](#1-install-and-sign-in-to-op)Copy Anchor Link
 
 Follow the [1Password CLI getting-started guide](https://developer.1password.com/docs/cli/get-started/). Verify it works:
+
+Copy Text
 
 ```
 op whoami
 ```
 
-### 2\. Enable the integration
+### [2\. Enable the integration](#2-enable-the-integration)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes secrets onepassword setup
 ```
 
 This verifies `op` is on `PATH` (or use `--binary-path`), records your account/token settings, checks for an active session, and flips `secrets.onepassword.enabled: true`. Non-interactive flags:
+
+Copy Text
 
 ```
 hermes secrets onepassword setup \
@@ -72,16 +84,20 @@ hermes secrets onepassword setup \
   --token "$OP_SERVICE_ACCOUNT_TOKEN"
 ```
 
-### 3\. Map your credentials
+### [3\. Map your credentials](#3-map-your-credentials)Copy Anchor Link
 
 The reference format is `op://<vault>/<item>/<field>`:
+
+Copy Text
 
 ```
 hermes secrets onepassword set OPENAI_API_KEY    "op://Private/OpenAI/api key"
 hermes secrets onepassword set ANTHROPIC_API_KEY "op://Private/Anthropic/credential"
 ```
 
-### 4\. Preview and confirm
+### [4\. Preview and confirm](#4-preview-and-confirm)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes secrets onepassword sync     # dry-run: resolve now, show what would apply
@@ -90,7 +106,7 @@ hermes secrets onepassword status   # config + binary + references + auth
 
 From now on, every `hermes` invocation resolves the references at startup. You'll see a one-line summary in stderr the first time secrets are applied in a process.
 
-## CLI
+## [CLI](#cli)Copy Anchor Link
 
 Command
 
@@ -130,9 +146,11 @@ Flip `enabled: false`; leaves mappings in place
 
 `op` and `1password` are accepted as aliases for `onepassword`.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 Defaults in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 secrets:
@@ -196,7 +214,7 @@ How long resolved values are reused (in-process and on disk). Set to `0` to disa
 
 When true, resolved values overwrite anything already in env (so rotation takes effect). Flip to `false` to let `.env` / shell exports win; those references are then skipped _before_ `op` is invoked.
 
-## Failure modes
+## [Failure modes](#failure-modes)Copy Anchor Link
 
 1Password never blocks Hermes startup. If anything goes wrong you'll see a one-line warning in stderr and Hermes continues:
 
@@ -238,7 +256,7 @@ Check connectivity / the desktop app integration
 
 Startup warnings now include a `→` remediation line telling you exactly which command fixes the failure.
 
-## Caching
+## [Caching](#caching)Copy Anchor Link
 
 Successful, complete pulls are cached in-process and on disk at `<hermes_home>/op_cache.json` (written atomically, mode `0600`), so back-to-back short-lived `hermes` invocations don't re-shell `op` for every reference. The cache:
 
@@ -247,7 +265,7 @@ Successful, complete pulls are cached in-process and on disk at `<hermes_home>/o
 -   is **not** written when a pull had any per-reference error, so a transient auth failure isn't frozen in for the TTL;
 -   is fully disabled — reads _and_ writes — when `cache_ttl_seconds: 0`.
 
-## Security notes
+## [Security notes](#security-notes)Copy Anchor Link
 
 -   A 1Password service-account token can read every secret the account has access to. Store it in `~/.hermes/.env` (not `config.yaml`), and revoke + regenerate from 1Password if it leaks.
 -   Hermes refuses to let a resolved value overwrite the token env var itself, even with `override_existing: true`.
@@ -255,10 +273,26 @@ Successful, complete pulls are cached in-process and on disk at `<hermes_home>/o
 -   The `op` child process gets a minimal allowlisted environment (auth/session vars + `PATH`/`HOME` and the `op` config-location vars `OP_CONFIG_DIR`/`XDG_CONFIG_HOME`), not a copy of the full `os.environ`, so post-dotenv provider credentials aren't all inherited by the child. Set `OP_CONFIG_DIR` when `~/.config` is not writable by the Hermes user (common in containers).
 -   References are validated to start with `op://`, and the reference is passed after a `--` option terminator so a crafted value can't be parsed as an `op` flag.
 
-## When NOT to use this
+## [When NOT to use this](#when-not-to-use-this)Copy Anchor Link
 
 -   **Single-machine personal setups** where `~/.hermes/.env` is fine.
 -   **Air-gapped environments** that can't reach 1Password.
 -   **CI/CD** where an existing secrets-injection mechanism is already wired up — pick one path, not two.
 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or anywhere you want centralized rotation and revocation across multiple Hermes installations.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
+
+[
+
+Bitwarden Secrets Manager
+
+Previous Page
+
+](/docs/user-guide/secrets/bitwarden)[
+
+Egress proxy
+
+Next Page
+
+](/docs/user-guide/egress)

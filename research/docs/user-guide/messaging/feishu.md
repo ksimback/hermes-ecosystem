@@ -1,12 +1,16 @@
-# Feishu / Lark
+# Feishu / LarkCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/feishu
 
+Messaging PlatformsChinese platforms
+
 The [Feishu / Lark](https://open.feishu.cn/) gateway platform and its document-comment tools (`feishu_doc_read`, `feishu_drive_list_comments`, `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`) are no longer part of Hermes core. They ship as the official `feishu` plugin in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/feishu), which carries the full setup guide (WebSocket and webhook modes, QR onboarding, group policies, document comments, meeting invites).
 
-## Install
+## [Install](#install)Copy Anchor Link
 
 Agents that already used Feishu get the `feishu` plugin automatically on upgrade (see below). Anywhere else, install it, or pick Feishu / Lark in `hermes gateway setup`, which installs it for you:
+
+Copy Text
 
 ```
 hermes plugins install feishu
@@ -21,3 +25,19 @@ Upgrading from a release that bundled Feishu / Lark
 Nothing to do. Every agent that was already using Feishu (`FEISHU_APP_ID` plus `FEISHU_APP_SECRET` in its `.env`, `platforms.feishu` enabled or carrying an `app_id` in `config.yaml`, or the `feishu_doc` / `feishu_drive` / `hermes-feishu` toolset listed for another platform) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. Either way it is installed once per agent: if you later remove the plugin (`hermes plugins remove feishu`), it stays removed.
 
 One exception: an agent that sets `plugins.isolation: host` loads catalog plugins in the plugin host, where platform adapters cannot run. The plugin installs, but Feishu stays off there until that agent loads plugins in-process; the upgrade notice says so.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/feishu.md)
+
+[
+
+DingTalk
+
+Previous Page
+
+](/docs/user-guide/messaging/dingtalk)[
+
+WeCom (Enterprise WeChat)
+
+Next Page
+
+](/docs/user-guide/messaging/wecom)

@@ -1,4 +1,4 @@
-# MiniMax OAuth
+# MiniMax OAuthCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/minimax-oauth
 
@@ -6,7 +6,7 @@ Hermes Agent supports **MiniMax** through a browser-based OAuth login flow, usin
 
 The transport reuses the `anthropic_messages` adapter (MiniMax exposes an Anthropic Messages-compatible endpoint at `/anthropic`), so all existing tool-calling, streaming, and context features work without any adapter changes.
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 Item
 
@@ -44,14 +44,16 @@ Requires env var
 
 No (`MINIMAX_API_KEY` is **not** used for this provider)
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Python 3.9+
 -   Hermes Agent installed
 -   A MiniMax account at [minimax.io](https://www.minimax.io) (global) or [minimaxi.com](https://www.minimaxi.com) (China)
 -   A browser available on the local machine (or use `--no-browser` for remote sessions)
 
-## Quick Start
+## [Quick Start](#quick-start)Copy Anchor Link
+
+Copy Text
 
 ```
 # Launch the provider and model picker
@@ -67,25 +69,31 @@ hermes
 
 After the first login, credentials are stored under `~/.hermes/auth.json` and are refreshed automatically before each session.
 
-## Logging In Manually
+## [Logging In Manually](#logging-in-manually)Copy Anchor Link
 
 You can trigger a login without going through the model picker:
+
+Copy Text
 
 ```
 hermes auth add minimax-oauth
 ```
 
-### China region
+### [China region](#china-region)Copy Anchor Link
 
 If your account is on the China platform (`minimaxi.com`), use the API-key-based `minimax-cn` provider instead — `minimax-cn` is registered with `auth_type="api_key"` only (no OAuth flow). Configure `MINIMAX_CN_API_KEY` (and optionally `MINIMAX_CN_BASE_URL`) directly:
+
+Copy Text
 
 ```
 echo 'MINIMAX_CN_API_KEY=your-key' >> ~/.hermes/.env
 ```
 
-### Remote / headless sessions
+### [Remote / headless sessions](#remote--headless-sessions)Copy Anchor Link
 
 On servers or containers where no browser is available:
+
+Copy Text
 
 ```
 hermes auth add minimax-oauth --no-browser
@@ -93,7 +101,7 @@ hermes auth add minimax-oauth --no-browser
 
 Hermes will print the verification URL and user code — open the URL on any device and enter the code when prompted.
 
-## The OAuth Flow
+## [The OAuth Flow](#the-oauth-flow)Copy Anchor Link
 
 Hermes implements a PKCE browser OAuth flow against the MiniMax OAuth endpoints:
 
@@ -105,7 +113,9 @@ Hermes implements a PKCE browser OAuth flow against the MiniMax OAuth endpoints:
 
 Token refresh (standard OAuth `refresh_token` grant) runs automatically at each session start when the access token is within 60 seconds of expiry.
 
-## Checking Login Status
+## [Checking Login Status](#checking-login-status)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes doctor
@@ -113,17 +123,23 @@ hermes doctor
 
 The `◆ Auth Providers` section will show:
 
+Copy Text
+
 ```
 ✓ MiniMax OAuth  (logged in, region=global)
 ```
 
 or, if not logged in:
 
+Copy Text
+
 ```
 ⚠ MiniMax OAuth  (not logged in)
 ```
 
-## Switching Models
+## [Switching Models](#switching-models)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes model
@@ -133,14 +149,18 @@ hermes model
 
 Or set the model directly:
 
+Copy Text
+
 ```
 hermes config set model.default MiniMax-M2.7
 hermes config set model.provider minimax-oauth
 ```
 
-## Configuration Reference
+## [Configuration Reference](#configuration-reference)Copy Anchor Link
 
 After login, `~/.hermes/config.yaml` will contain entries similar to:
+
+Copy Text
 
 ```
 model:
@@ -149,7 +169,7 @@ model:
   base_url: https://api.minimax.io/anthropic
 ```
 
-### Region endpoints
+### [Region endpoints](#region-endpoints)Copy Anchor Link
 
 Provider id
 
@@ -169,9 +189,11 @@ Inference endpoint
 
 `https://api.minimaxi.com/anthropic`
 
-### Provider aliases
+### [Provider aliases](#provider-aliases)Copy Anchor Link
 
 All of the following resolve to `minimax-oauth`:
+
+Copy Text
 
 ```
 hermes --provider minimax-oauth    # canonical
@@ -180,7 +202,7 @@ hermes --provider minimax-global   # alias
 hermes --provider minimax_oauth    # alias (underscore form)
 ```
 
-## Environment Variables
+## [Environment Variables](#environment-variables)Copy Anchor Link
 
 The `minimax-oauth` provider does **not** use `MINIMAX_API_KEY` or `MINIMAX_BASE_URL`. Those variables are for the API-key-based `minimax` and `minimax-cn` providers only.
 
@@ -198,11 +220,13 @@ Used by `minimax-cn` provider only — ignored for `minimax-oauth`
 
 To use `minimax-oauth` as the active provider, set `model.provider: minimax-oauth` in `config.yaml` (use `hermes setup` for the guided flow), or pass `--provider minimax-oauth` for a single invocation:
 
+Copy Text
+
 ```
 hermes --provider minimax-oauth
 ```
 
-## Models
+## [Models](#models)Copy Anchor Link
 
 Model
 
@@ -220,9 +244,9 @@ Both models support up to 200,000 tokens of context.
 
 `MiniMax-M2.7` is also used automatically as the auxiliary model for vision and delegation tasks when `minimax-oauth` is the primary provider.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### Token expired — not re-logging in automatically
+### [Token expired — not re-logging in automatically](#token-expired--not-re-logging-in-automatically)Copy Anchor Link
 
 Hermes refreshes the token on every session start if it is within 60 seconds of expiry. If the access token is already expired (for example, after a long offline period), the refresh happens automatically on the next request. If refresh fails with `refresh_token_reused` or `invalid_grant`, Hermes marks the session as requiring re-login.
 
@@ -230,21 +254,23 @@ When the refresh failure is terminal (HTTP 4xx, `invalid_grant`, revoked grant, 
 
 **Fix:** run `hermes auth add minimax-oauth` again to start a fresh login. The quarantine clears on the next successful exchange.
 
-### Authorization timed out
+### [Authorization timed out](#authorization-timed-out)Copy Anchor Link
 
 The device-code flow has a finite expiry window. If you don't approve the login in time, Hermes raises a timeout error.
 
 **Fix:** re-run `hermes auth add minimax-oauth` (or `hermes model`). The flow starts fresh.
 
-### State mismatch (possible CSRF)
+### [State mismatch (possible CSRF)](#state-mismatch-possible-csrf)Copy Anchor Link
 
 Hermes detected that the `state` value returned by the authorization server does not match what it sent.
 
 **Fix:** re-run the login. If it persists, check for a proxy or redirect that is modifying the OAuth response.
 
-### Logging in from a remote server
+### [Logging in from a remote server](#logging-in-from-a-remote-server)Copy Anchor Link
 
 If `hermes` cannot open a browser window, use `--no-browser`:
+
+Copy Text
 
 ```
 hermes auth add minimax-oauth --no-browser
@@ -252,29 +278,33 @@ hermes auth add minimax-oauth --no-browser
 
 Hermes prints the URL and code. Open the URL on any device and complete the flow there.
 
-### "Not logged into MiniMax OAuth" error at runtime
+### ["Not logged into MiniMax OAuth" error at runtime](#not-logged-into-minimax-oauth-error-at-runtime)Copy Anchor Link
 
 The auth store has no credentials for `minimax-oauth`. You have not logged in yet, or the credential file was deleted.
 
 **Fix:** run `hermes model` and select MiniMax (OAuth), or run `hermes auth add minimax-oauth`.
 
-### "Provider 'minimax-oauth' is set in config.yaml but no credentials were found"
+### ["Provider 'minimax-oauth' is set in config.yaml but no credentials were found"](#provider-minimax-oauth-is-set-in-configyaml-but-no-credentials-were-found)Copy Anchor Link
 
 The main agent or an auxiliary task (compression, vision, …) is pinned to `minimax-oauth` and the auth store has no login. There is no `MINIMAX_API_KEY`\-style environment variable for the OAuth provider — `MINIMAX_API_KEY` belongs to the plain API-key `minimax` provider.
 
 **Fix:** run `hermes auth add minimax-oauth` to sign in, or switch that provider to `minimax` with an API key.
 
-## Logging Out
+## [Logging Out](#logging-out)Copy Anchor Link
 
 To remove stored MiniMax OAuth credentials:
+
+Copy Text
 
 ```
 hermes auth logout minimax-oauth
 ```
 
-## See Also
+## [See Also](#see-also)Copy Anchor Link
 
 -   [AI Providers reference](/docs/integrations/providers)
 -   [Environment Variables](/docs/reference/environment-variables)
 -   [Configuration](/docs/user-guide/configuration)
 -   [hermes doctor](/docs/reference/cli-commands)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/minimax-oauth.md)

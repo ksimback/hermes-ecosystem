@@ -1,10 +1,12 @@
-# Official Domains & Phishing Safety
+# Official Domains & Phishing SafetyCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/official-domains
 
+Getting Started
+
 Hermes Agent's popularity has attracted impersonation campaigns: fake "Hermes" websites, GitHub accounts that mass-mention contributors with shortlinks, and cold emails offering "credits" on lookalike products. This page lists the official sources so you can check anything that claims to be Hermes Agent.
 
-## Official sources
+## [Official sources](#official-sources)Copy Anchor Link
 
 Nous Research operates `hermesagent.com`, plus `nousresearch.com` and its subdomains. The ones Hermes Agent uses:
 
@@ -43,14 +45,18 @@ Outside `nousresearch.com`:
 -   **X (Twitter):** [@NousResearch](https://x.com/NousResearch)
 -   **Discord:** [discord.gg/NousResearch](https://discord.gg/NousResearch)
 
-## Installing from an official source
+## [Installing from an official source](#installing-from-an-official-source)Copy Anchor Link
 
 The script installers are served from `hermesagent.com`:
+
+Copy Text
 
 ```
 # Linux / macOS / WSL2
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
+
+Copy Text
 
 ```
 # Windows (native)
@@ -61,14 +67,14 @@ The other supported routes also stay on official sources: Desktop packages downl
 
 If an installer, download, image, or "portal" is hosted anywhere other than the sources listed on this page, treat it as untrusted.
 
-## Not official
+## [Not official](#not-official)Copy Anchor Link
 
 -   **Any domain that is not `hermesagent.com`, `nousresearch.com`, or a subdomain of `nousresearch.com`** (apart from the accounts listed above), even when it contains "hermes" or "hermes-agent" (`.icu`, `.org`, `.ai` and other variants), copies the branding, or says it "points to official docs". Only the exact host `hermesagent.com` is official; variations of it, such as an added hyphen or a different ending, are not. Read the whole host name: `hermes-agent.nousresearch.com.example.net` is not a Nous Research subdomain, and `hermesagent.com.example.net` is not ours either.
 -   **Cryptocurrency tokens.** There is **no Hermes Agent or Nous Research token**. Any account or site promoting one is a scam.
 -   **GitHub accounts that mass-mention users** in discussions or issues with "community notice" posts and URL-shortener links (`goo.su`, `bit.ly`, etc.). Genuine project announcements never arrive as mass @-mentions with shortlinks.
 -   **Unsolicited emails** offering credits, hosted "multiplayer Hermes" products, or partnership deals that name-drop the project to build trust.
 
-## If you receive a suspicious message
+## [If you receive a suspicious message](#if-you-receive-a-suspicious-message)Copy Anchor Link
 
 1.  **Don't click** shortened or off-domain links; don't enter credentials or connect wallets.
 2.  **Report the account** to GitHub (`Report abuse` on the profile) or the relevant platform.
@@ -76,3 +82,19 @@ If an installer, download, image, or "portal" is hosted anywhere other than the 
 4.  Optionally flag it in the [Nous Research Discord](https://discord.gg/NousResearch) or an issue so others see it, but note that impersonation campaigns are external abuse: they're handled by platform reports, not code changes.
 
 Hermes Agent is MIT-licensed and free to self-host. Nobody legitimate will ever ask you to pay for the open-source agent itself, claim "your account has credits waiting", or DM you an alternate download link.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/official-domains.md)
+
+[
+
+Learning Path
+
+Previous Page
+
+](/docs/getting-started/learning-path)[
+
+CLI Interface
+
+Next Page
+
+](/docs/user-guide/cli)

@@ -1,10 +1,12 @@
-# Mono Color
+# Mono ColorCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-mono-color
 
+FeaturesSkillsOptionalcreative
+
 Generate one- or two-ink editorial print poster images.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,28 +40,28 @@ Related skills
 
 [`baoyu-infographic`](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic), [`meme-generation`](/docs/user-guide/skills/optional/creative/creative-meme-generation), [`pixel-art`](/docs/user-guide/skills/optional/creative/creative-pixel-art)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Mono-Color Editorial Print Skill
+# [Mono-Color Editorial Print Skill](#mono-color-editorial-print-skill)Copy Anchor Link
 
 Turn any user theme, sentence, or reference photo into an original printed editorial artifact with one stable visual language: adaptive neutral substrate + one or two inks + mechanically reproduced image + typographic tension + concise human voice.
 
 This skill designs and generates the image; it does not imitate any one reference, copy a source composition, wording, logo, or artwork, and it never uses more than two printing inks.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 The user asks for a monochrome editorial poster, duotone print, risograph/zine poster, halftone photo treatment, one-ink or two-ink cover, or names the mono-color style. Chinese trigger vocabulary includes 单色海报、双色印刷、单色调视觉、蓝色/绿色孔版印刷、网点照片、复古或当代编辑排版. Do not trigger merely because a request mentions a color.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   The Hermes `image_generate` tool (search/describe it via the deferred-tool catalog if not loaded). If image generation is unavailable, deliver prompt-only and say so.
 -   The `design-system/` catalogs bundled with this skill (see Quick Reference).
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 Print modes:
 
@@ -119,7 +121,7 @@ References:
 -   `references/composition.md` — layout decision flow, layout families, composition grammar, rhythm
 -   `references/quality-gate.md` — originality firewall, hard avoids, inspection checklist
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 1.  **Read the input.** Extract five things:
     
@@ -132,6 +134,8 @@ References:
     For a complex topic, pick one concrete visual metaphor; do not illustrate every point. If the user supplies an image, preserve its identity and factual content — crop/isolate/halftone it, never replace the subject or invent branded details.
     
 2.  **Resolve the recipe manifest.** Fill every field; do not skip any and do not expose the manifest unless the user asks for process details. Look up IDs and exact values in `design-system/`.
+    
+    Copy Text
     
     ```
     subject: <one recognizable subject>
@@ -186,7 +190,7 @@ References:
     Stop at prompt-only only when the user explicitly asks or image generation is unavailable.
     
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Never more than two printing inks.** The substrate is not an ink; overprint mixing and density variation are not extra inks. Gradients, rainbow accents, and full-color photography are always out.
 -   **Catalog wins over prose.** When a hex, ID, range, or geometry in `design-system/` differs from any prose description, use the catalog value.
@@ -195,7 +199,7 @@ References:
 -   **Contemporary by default.** Do not add yellowed paper, sepia, distressed borders, or retro props merely because the work uses halftone or limited inks — only when the user asks for vintage/archival mood.
 -   **One focal event, one release zone.** Never center everything, never distribute elements evenly like a template, never fill the quiet zone with decoration.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -   Manifest fully resolved, all IDs present in the `design-system/` catalogs.
 -   Result uses one intentional white/gray/pale-beige substrate and ≤2 inks with clear plate roles.
@@ -204,6 +208,22 @@ References:
 -   Supplied subject and text preserved exactly; ≥4 structural features differ from every supplied reference.
 -   An image was generated (unless prompt-only was requested) and saved under the output directory, and the recipe note was delivered.
 
-## Notice
+## [Notice](#notice)Copy Anchor Link
 
 Upstream example artwork is not included: `examples/` in the source repo is all-rights-reserved (see upstream ASSET-LICENSE.md); only MIT-licensed text and design-system catalogs are vendored here. Code and text are MIT (see `LICENSE.txt`).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md)
+
+[
+
+Meme Generation
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-meme-generation)[
+
+Pixel Art
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-pixel-art)

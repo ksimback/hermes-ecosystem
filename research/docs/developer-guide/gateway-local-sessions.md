@@ -1,10 +1,14 @@
-# Gateway-owned fresh local sessions
+# Gateway-owned fresh local sessionsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-local-sessions
+
+Developer GuideArchitecture
 
 The composed gateway listener can create fresh local **CLI, TUI, or GUI-policy** sessions without starting `tui_gateway`'s separate agent runtime. The existing `GatewayRunner` / `TurnRunner` own execution, approval waiters, tool calls, session storage, and canonical event delivery.
 
 A server-authenticated identity with `session:create` can call:
+
+Copy Text
 
 ```
 {"jsonrpc":"2.0","id":1,"method":"session.create","params":{"request_id":"stable-client-create-id","source":"cli"}}
@@ -12,7 +16,7 @@ A server-authenticated identity with `session:create` can call:
 
 The result preserves `session_id`, `stored_session_id`, `messages`, `message_count`, and `info`, and includes the authority's normal resume snapshot fields. Both session IDs are the same stable persisted **logical** ID. Compression and reset may rotate the private physical transcript target without changing either client ID. Creation is lazy with respect to the agent, but reserves the real stored-session/SessionStore identity before returning. One canonical SQLite transaction commits the session row, route, and private `gateway.local_policy.v1:<stored-id>` creation receipt. Repeating the request ID for the same principal and agent reuses that identity and frozen policy, including after daemon death. Omit the ID for a new session; clients that need lost-ACK retry protection must retain it. A failed transaction publishes no live session.
 
-### Naming the client
+### [Naming the client](#naming-the-client)Copy Anchor Link
 
 A client may say who it is with an optional `client` object on `session.create`, for example `"client": {"name": "my-client", "version": "1.2.0", "kind": "desktop"}`. `name` is 1-64 characters of `a-z`, `0-9`, `.`, `_` and `-`, starting with a letter or digit; `version` is optional, 1-64 printable ASCII characters without spaces; `kind` is optional, a string of 1-32 characters. The known kinds are `desktop`, `webapp`, `tui` and `mobile`; an unknown kind is not an error, the label is kept and read without it. Anything else is refused with `invalid_params` (field `client`). Send `name` and `version` only to an owner whose `runtime.describe` lists `client` in `session_create.parameters` (capability `session-client-v1`); an older owner refuses the unknown key. Add `kind` only when the owner also lists `client-identity-v1` in its capabilities: an owner with `session-client-v1` alone refuses a label that carries one.
 
@@ -26,7 +30,7 @@ Each turn a connection submits is stamped with its label (`surface_v1.client` on
 
 Attach another authenticated viewer with `session.resume({session_id})`, and submit through `prompt.submit({session_id, submission_id, text})`. The accepted receipt is durable admission, not inference completion. Closing every viewer leaves the execution and its pending approval alive. A new viewer can resume the same identity and answer through `approval.respond({session_id, execution_generation, prompt_id, choice})`.
 
-## Deliberate behavior change: shared operator access
+## [Deliberate behavior change: shared operator access](#deliberate-behavior-change-shared-operator-access)Copy Anchor Link
 
 Verified operators of the same agent's gateway may attach to canonical local sessions created through another operator authentication path. This replaces the creator-subject-only access fence for those operators: the existing dashboard gate already grants operator access, so changing from native CLI/TUI to an authenticated dashboard must not create a second runtime or prevent attachment solely because the raw identities differ. This is shared access, not shared identity: creation receipts keep the original owner, and admissions and retries keep the submitting principal.
 
@@ -40,7 +44,7 @@ A client cannot request this scope in RPC parameters or an identity capability l
 
 Cross-subject local submissions carry a private, server-written agent/session/principal binding for queued execution and recovery. It is not exposed in model requests or public session snapshots. This change does not implement OpenAI API-to-local session affinity. The gateway listener stays on loopback unless `webapp.host` binds a wildcard address or one IP address of this machine. A specific address also gets a loopback socket on the same port, serving the same app under the same boundary state (`loopback_companion` in `gateway/webapp_listener.py`), because native clients accept only a loopback origin; its Host check accepts the address, loopback names and the Webapp's public host, nothing else. The Webapp's listener engages the dashboard sign-in gate on a wildcard or specific-address bind or when `webapp.public_url` is set, on any bind, and one-use launch links are then off. `dashboard.public_url` never applies to the Webapp's listener; the gateway's private listener for native clients reads it as main does, so hosted sign-in on that listener keeps working.
 
-## Deliberately limited compatibility
+## [Deliberately limited compatibility](#deliberately-limited-compatibility)Copy Anchor Link
 
 -   `source` accepts `cli` (default), `tui`, `gui`, `acp`, `tool` and `oneshot` (`gateway.session_policy.SURFACES`). They select the agent platforms `cli`, `tui`, `desktop`, `acp`, `cli` and `cli`; `tool` (third-party integrations) and `oneshot` (finite `chat -q` / `-z` runs) keep their own stored label so human pickers hide them. The native local routing identity remains server-owned `Platform.LOCAL`; source never grants messaging/native trust. Default TUI selection folds in `project`; GUI folds in the client-surface toolsets (`project`, `desktop_ui`, `catalog`). GUI policy is independent of `HERMES_DESKTOP` and of the attaching viewer's identity. Without explicit `toolsets`, the gateway applies the coding posture (`agent.coding_context: focus` in a code workspace, `agent/coding_context.py`) from the `cwd` a `session.create` names, decided once at creation; clients never send it as a pick. Only `session.create` applies it, never for `source: tool`: Kanban workers, cron jobs, A2A, hosted rooms and migrated legacy rows keep the agent's toolsets.
 -   Optional flat creation fields: `cwd` (existing absolute gateway-local directory), `model` (nonempty model identifier on the daemon's configured provider), and `toolsets` (explicit array of established toolset names, including an empty array). Unknown or policy-filtered toolsets reject instead of silently disappearing. Explicit toolsets override the default surface additions; CLI/TUI cannot explicitly request `desktop_ui`. `cwd`, model selection, source and effective toolsets are captured at creation; attach cannot change them. A conflicting repeat `request_id` returns `invalid_params`.
@@ -59,7 +63,7 @@ Cross-subject local submissions carry a private, server-written agent/session/pr
 -   The canonical SessionStore local reset commits the new row, old-row closure, receipt and route before changing the in-memory entry. Reset deliberately starts empty history while preserving the frozen launch policy and queued admission owner. It does not replay an interrupted execution or cancel later accepted inputs. Creating an independent conversation still uses `session.create` with a new request ID; this is not a new revision-fenced reset RPC or a change to the multi-view `/new` contract.
 -   Admission targets, digests, claim generations, subscriber identity and uncertain outcomes remain on the stable logical row. Thus lost-ACK retries keep their existing receipts after either transition, and shared controls/stream callbacks keep the same execution owner. Clients continue resuming the creation ID, not an internal physical continuation ID.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 `tests/gateway/test_operator_cross_surface.py` exercises native-created/dashboard-attached and dashboard-created/native-attached sessions through real bootstrap and dashboard login/callback/cookie/ticket paths in a disposable gateway process. The identity provider and model endpoint are test fixtures. It verifies client disconnect/reconnect, FIFO admission and retry, retained attribution and model context, unchanged system messages, and private operator provenance absent from public responses and model requests. It does **not** kill and restart the gateway process, directly compare simultaneous live fanout, or exercise shared approval/clarify across those two authentication methods.
 
@@ -70,3 +74,19 @@ Cross-subject local submissions carry a private, server-written agent/session/pr
 `tests/gateway/test_session_policy.py` adds three simultaneous CLI/TUI/GUI turns against an owned loopback model. A barrier holds their first requests concurrently; real terminal calls write separate files in three owned working directories. The next requests expose the correct cwd results, distinct requested models and surface-specific tool schemas. Reconnect preserves each agent; launcher environment carriers and config bytes do not change. This is loopback integration evidence, not native launcher or vendor evidence. `tests/gateway/test_local_session_recovery.py` proves rollback-before-publication and cold receipt reuse, then starts separate ordinary daemons on the same temporary database using real control-socket tickets and authenticated WebSockets. A fixture-only scheduler barrier kills the first daemon after an input commits but before claim; another model request is held after its real claim. Fresh daemons execute only the authorized queued input, preserve history/source/model/toolsets despite changed defaults, and refuse unknown, foreign, missing and corrupt policy cases. A further restart executes nothing twice. All inference is loopback-only; this is not native launcher or compression-transfer evidence.
 
 `tests/gateway/test_local_session_lineage.py` adds rollback and isolation invariants, plus three separate ordinary daemon processes. Its first-process fixture invokes the production agent rotation publication on the real cached AIAgent and the production SessionStore reset, then kills the daemon after a durable queued admission. Cold unmodified daemons preserve compressed history, reset's empty-history boundary, policy/cwd, admission identities and unknown-state blocking. Unrelated fork work and foreign receipts stay unclaimed. The model peer verifies recovered cwd in the actual prompt and frozen model/toolsets; this fixture does not execute a post-restart cwd tool effect, generate a compression summary, or exercise a native launcher. It proves the production publication/recovery boundary, not those separate surfaces.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
+
+[
+
+Gateway Session Lifecycle
+
+Previous Page
+
+](/docs/developer-guide/gateway-session-lifecycle)[
+
+Classic gateway client
+
+Next Page
+
+](/docs/developer-guide/gateway-classic-cli)

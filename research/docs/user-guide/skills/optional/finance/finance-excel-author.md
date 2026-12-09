@@ -1,10 +1,12 @@
-# Excel Author
+# Excel AuthorCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-excel-author
 
+FeaturesSkillsOptionalfinance
+
 Build auditable financial workbooks headless via openpyxl.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,27 +40,29 @@ Related skills
 
 [`microsoft-office`](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`dcf-model`](/docs/user-guide/skills/optional/finance/finance-dcf-model), [`comps-analysis`](/docs/user-guide/skills/optional/finance/finance-comps-analysis), [`lbo-model`](/docs/user-guide/skills/optional/finance/finance-lbo-model), [`3-statement-model`](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# excel-author
+# [excel-author](#excel-author-1)Copy Anchor Link
 
 Produce an .xlsx file on disk using `openpyxl`. Follow the banker-grade conventions below so the model is auditable, flexible, and reviewable by someone other than the person who built it.
 
 Adapted from Anthropic's `xlsx-author` and `audit-xls` skills in the [anthropics/financial-services](https://github.com/anthropics/financial-services) repo. The MCP / Office-JS / Cowork-specific branches of the originals are dropped — this skill assumes headless Python.
 
-## Output contract
+## [Output contract](#output-contract)Copy Anchor Link
 
 -   Write to `./out/<name>.xlsx`. Create `./out/` if it does not exist.
 -   Return the relative path in your final message so downstream tools can pick it up.
 -   One logical model per file. Do not append to an existing workbook unless explicitly asked.
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
 Use `python` when it already imports `openpyxl` (the Hermes Docker image ships it). Otherwise, when `hermes` is on PATH, let Hermes build its shared, pinned documents environment under the Hermes home (safe to run from several agents at once); in a Docker sandbox without Hermes the block builds a venv in the sandbox home with the same pinned versions. It is the same block as the microsoft-office/pdf skills. Never `pip install` into the interpreter that runs Hermes:
+
+Copy Text
 
 ```
 python -c "import openpyxl" 2>/dev/null && PY=python || if command -v hermes >/dev/null 2>&1; then
@@ -87,9 +91,9 @@ export PY
 
 Run the model-building Python with `"$PY"`.
 
-## Core conventions (non-negotiable)
+## [Core conventions (non-negotiable)](#core-conventions-non-negotiable)Copy Anchor Link
 
-### Blue / black / green cell color
+### [Blue / black / green cell color](#blue--black--green-cell-color)Copy Anchor Link
 
 -   **Blue** (`Font(color="0000FF")`) — hardcoded input a human entered. Revenue drivers, WACC inputs, terminal growth, market data.
 -   **Black** (default) — formula. Every derived cell is a live Excel formula.
@@ -97,9 +101,11 @@ Run the model-building Python with `"$PY"`.
 
 A reviewer can then scan the sheet and immediately see what's an assumption vs. what's computed.
 
-### Formulas over hardcodes
+### [Formulas over hardcodes](#formulas-over-hardcodes)Copy Anchor Link
 
 Every calculation cell MUST be a formula string, never a number computed in Python and pasted as a value.
+
+Copy Text
 
 ```
 # WRONG — silent bug waiting to happen
@@ -117,9 +123,11 @@ The only hardcoded numbers permitted:
 
 If you catch yourself computing a value in Python and writing the result, stop.
 
-### Named ranges for cross-sheet references
+### [Named ranges for cross-sheet references](#named-ranges-for-cross-sheet-references)Copy Anchor Link
 
 Use named ranges for any figure referenced from another sheet, a deck, or a memo.
+
+Copy Text
 
 ```
 from openpyxl.workbook.defined_name import DefinedName
@@ -128,7 +136,7 @@ wb.defined_names["WACC"] = DefinedName("WACC", attr_text="Inputs!$C$8")
 calc["D30"] = "=D29/WACC"
 ```
 
-### Balance checks tab
+### [Balance checks tab](#balance-checks-tab)Copy Anchor Link
 
 Include a `Checks` tab that ties everything and surfaces TRUE/FALSE:
 
@@ -139,6 +147,8 @@ Include a `Checks` tab that ties everything and surfaces TRUE/FALSE:
 
 Example:
 
+Copy Text
+
 ```
 checks = wb.create_sheet("Checks")
 checks["A2"] = "BS balances"
@@ -146,9 +156,11 @@ checks["B2"] = "=IS!D20-IS!D21-IS!D22"
 checks["C2"] = "=ABS(B2)<0.01"  # TRUE/FALSE
 ```
 
-### Cell comments on every hardcoded input
+### [Cell comments on every hardcoded input](#cell-comments-on-every-hardcoded-input)Copy Anchor Link
 
 Add the comment AS you create the cell, not later.
+
+Copy Text
 
 ```
 from openpyxl.comments import Comment
@@ -161,7 +173,9 @@ Format: `Source: [System/Document], [Date], [Reference], [URL if applicable]`.
 
 Never defer sourcing. Never write `TODO: add source`.
 
-## Skeleton: typical financial model
+## [Skeleton: typical financial model](#skeleton-typical-financial-model)Copy Anchor Link
+
+Copy Text
 
 ```
 from openpyxl import Workbook
@@ -210,9 +224,11 @@ Path("./out").mkdir(exist_ok=True)
 wb.save("./out/model.xlsx")
 ```
 
-## Section headers with merged cells
+## [Section headers with merged cells](#section-headers-with-merged-cells)Copy Anchor Link
 
 openpyxl quirk: when you merge, set the value on the top-left cell and style the full range separately.
+
+Copy Text
 
 ```
 ws["A7"] = "CASH FLOW PROJECTION"
@@ -222,7 +238,7 @@ for col in range(1, 9):  # A..H
     ws.cell(row=7, column=col).fill = HEADER_FILL
 ```
 
-## Sensitivity tables
+## [Sensitivity tables](#sensitivity-tables)Copy Anchor Link
 
 Build with loops, not hardcoded formulas per cell. Rules:
 
@@ -230,6 +246,8 @@ Build with loops, not hardcoded formulas per cell. Rules:
 -   **Center cell = base case.** The middle row/col header must equal the model's actual WACC and terminal g so the center output equals the base-case implied share price. That's the sanity check.
 -   **Highlight the center cell** with medium-blue fill (`"BDD7EE"`) and bold.
 -   Populate every cell with a full recalculation formula — never an approximation.
+
+Copy Text
 
 ```
 # 5x5 WACC (rows) x terminal growth (cols) sensitivity
@@ -264,11 +282,13 @@ center.fill = PatternFill("solid", fgColor="BDD7EE")
 center.font = BOLD
 ```
 
-## Recalculating before delivery
+## [Recalculating before delivery](#recalculating-before-delivery)Copy Anchor Link
 
 openpyxl writes formula strings but does not compute them. Excel recalculates on open, but downstream consumers (auto-check scripts, CI) need computed values.
 
 Run LibreOffice or a dedicated recalc step before delivery:
+
+Copy Text
 
 ```
 # LibreOffice headless recalc
@@ -277,7 +297,7 @@ libreoffice --headless --calc --convert-to xlsx ./out/model.xlsx --outdir ./out/
 
 Or use a Python recalc helper (see `scripts/recalc.py` in this skill).
 
-## Model layout planning
+## [Model layout planning](#model-layout-planning)Copy Anchor Link
 
 Before writing any formula:
 
@@ -288,7 +308,7 @@ Before writing any formula:
 
 This prevents the cascading-formula-breakage pattern where inserting a header row after formulas are written shifts every downstream reference.
 
-## Verify step-by-step with the user
+## [Verify step-by-step with the user](#verify-step-by-step-with-the-user)Copy Anchor Link
 
 For large models (DCFs, 3-statement, LBO), stop and show the user intermediate artifacts before continuing. Catching a wrong margin assumption before you've built downstream sensitivity tables saves an hour.
 
@@ -301,12 +321,28 @@ Checkpoint pattern:
 -   After valuation → confirm the equity bridge
 -   THEN build sensitivity tables
 
-## When NOT to use this skill
+## [When NOT to use this skill](#when-not-to-use-this-skill)Copy Anchor Link
 
 -   Users in a live Excel session with an Office MCP available — drive their live workbook instead.
 -   Pure tabular data export with no formulas — `csv` or `pandas.to_excel` is simpler.
 -   Dashboards / charts with heavy interactivity — use a real BI tool.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 Conventions (blue/black/green, formulas-over-hardcodes, named ranges, sensitivity rules) adapted from Anthropic's Claude for Financial Services plugin suite, Apache-2.0 licensed. Original: [https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/xlsx-author](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/xlsx-author)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-excel-author.md)
+
+[
+
+Dcf Model
+
+Previous Page
+
+](/docs/user-guide/skills/optional/finance/finance-dcf-model)[
+
+Lbo Model
+
+Next Page
+
+](/docs/user-guide/skills/optional/finance/finance-lbo-model)

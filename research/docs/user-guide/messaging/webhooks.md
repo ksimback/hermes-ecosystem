@@ -1,16 +1,18 @@
-# Webhooks
+# WebhooksCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks
+
+Messaging PlatformsOther
 
 Receive events from external services (GitHub, GitLab, JIRA, Stripe, etc.) and trigger Hermes agent runs automatically. The webhook adapter runs an HTTP server that accepts POST requests, validates HMAC signatures, transforms payloads into agent prompts, and routes responses back to the source or to another configured platform.
 
 The agent processes the event and can respond by posting comments on PRs, sending messages to Telegram/Discord, or logging the result.
 
-## Video Tutorial
+## [Video Tutorial](#video-tutorial)Copy Anchor Link
 
 * * *
 
-## Quick Start
+## [Quick Start](#quick-start)Copy Anchor Link
 
 1.  Enable via `hermes gateway setup` or environment variables
 2.  Define routes in `config.yaml` **or** create them dynamically with `hermes webhook subscribe`
@@ -18,11 +20,13 @@ The agent processes the event and can respond by posting comments on PRs, sendin
 
 * * *
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
 There are two ways to enable the webhook adapter.
 
-### Via setup wizard
+### [Via setup wizard](#via-setup-wizard)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway setup
@@ -30,9 +34,11 @@ hermes gateway setup
 
 Follow the prompts to enable webhooks, set the port, and set a global HMAC secret.
 
-### Via environment variables
+### [Via environment variables](#via-environment-variables)Copy Anchor Link
 
 Add to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 WEBHOOK_ENABLED=true
@@ -40,9 +46,11 @@ WEBHOOK_PORT=8644        # default
 WEBHOOK_SECRET=your-global-secret
 ```
 
-### Verify the server
+### [Verify the server](#verify-the-server)Copy Anchor Link
 
 Once the gateway is running:
+
+Copy Text
 
 ```
 curl http://localhost:8644/health
@@ -50,17 +58,19 @@ curl http://localhost:8644/health
 
 Expected response:
 
+Copy Text
+
 ```
 {"status": "ok", "platform": "webhook"}
 ```
 
 * * *
 
-## Configuring Routes
+## [Configuring Routes](#configuring-routes)Copy Anchor Link
 
 Routes define how different webhook sources are handled. Each route is a named entry under `platforms.webhook.extra.routes` in your `config.yaml`. Adapter settings (`port`, `host`, `secret`, `routes`) may also be written directly under `platforms.webhook:` — both spellings reach the adapter; a value nested under `extra:` wins if the same key appears in both places.
 
-### Route properties
+### [Route properties](#route-properties)Copy Anchor Link
 
 Property
 
@@ -158,7 +168,9 @@ No
 
 Default `false`. When `true`, after a successful delivery to a chat platform the delivered message is also written into that chat's session transcript (as a labelled user turn, the same way continuable cron briefs are), so when you reply in that chat the agent knows what it just sent you. See [Replying to a delivery](#replying-to-a-delivery).
 
-### Full example
+### [Full example](#full-example)Copy Anchor Link
+
+Copy Text
 
 ```
 platforms:
@@ -195,9 +207,11 @@ platforms:
           deliver: "telegram"
 ```
 
-### Payload Filters
+### [Payload Filters](#payload-filters)Copy Anchor Link
 
 Use `filters` when a provider sends a broad event stream but only some payloads should wake the agent or trigger `deliver_only` delivery. Filters run after signature validation, body parsing, and `events`, but before prompt rendering, idempotency, agent dispatch, or direct delivery.
+
+Copy Text
 
 ```
 platforms:
@@ -231,11 +245,13 @@ Supported operators:
 
 Field paths use dot notation. `payload.foo` reads from a top-level `payload` object when one exists, or from the root webhook body for flat payloads. `event` / `event_type` match the resolved event type, and `headers.<Name>` reads request headers.
 
-### Event Coalescing
+### [Event Coalescing](#event-coalescing)Copy Anchor Link
 
 Providers often fire several distinct events for the same logical entity in quick succession — five rapid pushes to one pull request, a burst of edits to one ticket, a flapping monitoring alert. Each event carries a fresh delivery ID, so the idempotency cache cannot suppress them and every event wakes a separate agent run.
 
 Set `coalesce` on a route to debounce these into a single run per entity:
+
+Copy Text
 
 ```
 platforms:
@@ -268,11 +284,13 @@ How it works:
 -   Pending groups are flushed (dispatched immediately) when the adapter disconnects — a gateway reconnect or `hermes gateway stop` — not dropped. Buffered events live in memory, so a hard process kill loses at most the current window's buffered burst.
 -   `coalesce` applies to agent-mode routes only; combining it with `deliver_only` or `cron_job` is rejected at startup.
 
-### Script Filters and Transforms
+### [Script Filters and Transforms](#script-filters-and-transforms)Copy Anchor Link
 
 Use `script` when declarative filters are not enough. Scripts must live under `~/.hermes/scripts/` for the active agent; relative paths resolve there, and path traversal outside that directory is blocked. `.sh` and `.bash` scripts run with bash, and all other extensions run with the current Python interpreter.
 
 The route payload is sent to stdin as JSON:
+
+Copy Text
 
 ```
 # ~/.hermes/scripts/todoist-hermes-label.py
@@ -295,7 +313,7 @@ Script outcomes:
 -   Non-JSON text stdout is added to the payload as `script_output`.
 -   Empty stdout, exact `[SILENT]`, `{"__hermes_ignore__": true}`, timeout, missing script, or nonzero exit code returns HTTP 200 with `{"status":"ignored","reason":"script"}`.
 
-### Prompt Templates
+### [Prompt Templates](#prompt-templates)Copy Anchor Link
 
 Prompts use dot-notation to access nested fields in the webhook payload:
 
@@ -307,6 +325,8 @@ Prompts use dot-notation to access nested fields in the webhook payload:
 
 You can mix `{__raw__}` with regular template variables:
 
+Copy Text
+
 ```
 prompt: "PR #{pull_request.number} by {pull_request.user.login}: {__raw__}"
 ```
@@ -315,9 +335,11 @@ If no `prompt` template is configured for a route, the entire payload is dumped 
 
 The same dot-notation templates work in `deliver_extra` values.
 
-### Forum Topic Delivery
+### [Forum Topic Delivery](#forum-topic-delivery)Copy Anchor Link
 
 When delivering webhook responses to Telegram, you can target a specific forum topic by including `message_thread_id` (or `thread_id`) in `deliver_extra`:
+
+Copy Text
 
 ```
 webhooks:
@@ -335,11 +357,11 @@ If `chat_id` is not provided in `deliver_extra`, the delivery falls back to the 
 
 * * *
 
-## GitHub PR Review (Step by Step)
+## [GitHub PR Review (Step by Step)](#github-pr-review)Copy Anchor Link
 
 This walkthrough sets up automatic code review on every pull request.
 
-### 1\. Create the webhook in GitHub
+### [1\. Create the webhook in GitHub](#1-create-the-webhook-in-github)Copy Anchor Link
 
 1.  Go to your repository → **Settings** → **Webhooks** → **Add webhook**
 2.  Set **Payload URL** to `http://your-server:8644/webhooks/github-pr`
@@ -348,29 +370,31 @@ This walkthrough sets up automatic code review on every pull request.
 5.  Under **Which events?**, select **Let me select individual events** and check **Pull requests**
 6.  Click **Add webhook**
 
-### 2\. Add the route config
+### [2\. Add the route config](#2-add-the-route-config)Copy Anchor Link
 
 Add the `github-pr` route to your `~/.hermes/config.yaml` as shown in the example above.
 
-### 3\. Ensure `gh` CLI is authenticated
+### [3\. Ensure `gh` CLI is authenticated](#3-ensure-gh-cli-is-authenticated)Copy Anchor Link
 
 The `github_comment` delivery type uses the GitHub CLI to post comments:
+
+Copy Text
 
 ```
 gh auth login
 ```
 
-### 4\. Test it
+### [4\. Test it](#4-test-it)Copy Anchor Link
 
 Open a pull request on the repository. The webhook fires, Hermes processes the event, and posts a review comment on the PR.
 
 * * *
 
-## GitLab Webhook Setup
+## [GitLab Webhook Setup](#gitlab-webhook-setup)Copy Anchor Link
 
 GitLab webhooks work similarly but use a different authentication mechanism. GitLab sends the secret as a plain `X-Gitlab-Token` header (exact string match, not HMAC).
 
-### 1\. Create the webhook in GitLab
+### [1\. Create the webhook in GitLab](#1-create-the-webhook-in-gitlab)Copy Anchor Link
 
 1.  Go to your project → **Settings** → **Webhooks**
 2.  Set the **URL** to `http://your-server:8644/webhooks/gitlab-mr`
@@ -378,7 +402,9 @@ GitLab webhooks work similarly but use a different authentication mechanism. Git
 4.  Select **Merge request events** (and any other events you want)
 5.  Click **Add webhook**
 
-### 2\. Add the route config
+### [2\. Add the route config](#2-add-the-route-config-1)Copy Anchor Link
+
+Copy Text
 
 ```
 platforms:
@@ -402,7 +428,7 @@ platforms:
 
 * * *
 
-## Delivery Options
+## [Delivery Options](#delivery-options)Copy Anchor Link
 
 The `deliver` field controls where the agent's response goes after processing the webhook event.
 
@@ -480,7 +506,7 @@ Routes the response to BlueBubbles (iMessage). Uses the home channel, or specify
 
 For cross-platform delivery, the target platform must also be enabled and connected in the gateway. If no `chat_id` is provided in `deliver_extra`, the response is sent to that platform's configured home channel.
 
-### Replying to a delivery
+### [Replying to a delivery](#replying-to-a-delivery)Copy Anchor Link
 
 By default a delivery is fire-and-forget: each webhook event runs in its own session, so if you reply to the delivered message in that chat, the agent there has no record of what was sent. Set `mirror_to_session: true` on the route (or pass `--mirror-to-session` to `hermes webhook subscribe`) and the delivered text is also appended to the target chat's session as `[Webhook delivery: <route>]` followed by the message, so a follow-up ("so he's out?") has the context.
 
@@ -490,13 +516,13 @@ By default a delivery is fire-and-forget: each webhook event runs in its own ses
 
 * * *
 
-## Direct Delivery Mode
+## [Direct Delivery Mode](#direct-delivery-mode)Copy Anchor Link
 
 By default, every webhook POST triggers an agent run — the payload becomes a prompt, the agent processes it, and the agent's response is delivered. This costs LLM tokens on every event.
 
 For use cases where you just want to **push a plain notification** — no reasoning, no agent loop, just deliver the message — set `deliver_only: true` on the route. The rendered `prompt` template becomes the literal message body, and the adapter dispatches it directly to the configured delivery target.
 
-### When to use direct delivery
+### [When to use direct delivery](#when-to-use-direct-delivery)Copy Anchor Link
 
 -   **External service push** — Supabase/Firebase webhook fires on a database change → notify a user in Telegram instantly
 -   **Monitoring alerts** — Datadog/Grafana alert webhook → push to a Discord channel
@@ -510,7 +536,9 @@ Benefits:
 -   **Same security as agent mode** — HMAC auth, rate limits, idempotency, and body-size limits all still apply
 -   **Synchronous response** — the POST returns `200 OK` once delivery succeeds, or `502` if the target rejects it, so your upstream service can retry intelligently
 
-### Example: Telegram push from Supabase
+### [Example: Telegram push from Supabase](#example-telegram-push-from-supabase)Copy Anchor Link
+
+Copy Text
 
 ```
 platforms:
@@ -531,7 +559,9 @@ platforms:
 
 Your Supabase edge function signs the payload with HMAC-SHA256 and POSTs to `https://your-server:8644/webhooks/antenna-matches`. The webhook adapter validates the signature, renders the template from the payload, delivers to Telegram, and returns `200 OK`.
 
-### Example: Dynamic subscription via CLI
+### [Example: Dynamic subscription via CLI](#example-dynamic-subscription-via-cli)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook subscribe antenna-matches \
@@ -542,7 +572,7 @@ hermes webhook subscribe antenna-matches \
   --description "Antenna match notifications"
 ```
 
-### Response codes
+### [Response codes](#response-codes)Copy Anchor Link
 
 Status
 
@@ -576,7 +606,7 @@ Route rate limit exceeded.
 
 Target adapter rejected the message or raised. The error is logged server-side; the response body is a generic `Delivery failed` to avoid leaking adapter internals.
 
-### Configuration gotchas
+### [Configuration gotchas](#configuration-gotchas)Copy Anchor Link
 
 -   `deliver_only: true` requires `deliver` to be a real target. `deliver: log` (or omitting `deliver`) is rejected at startup — the adapter refuses to start if it finds a misconfigured route.
 -   The `skills` field is ignored in direct delivery mode (no agent runs, so there's nothing to inject skills into).
@@ -585,7 +615,7 @@ Target adapter rejected the message or raised. The error is logged server-side; 
 
 * * *
 
-## Event-Triggered Cron Jobs
+## [Event-Triggered Cron Jobs](#event-triggered-cron-jobs)Copy Anchor Link
 
 Set `cron_job` on a route to fire an **existing cron job** whenever an event arrives — instead of polling on a fixed cadence or starting a fresh webhook agent session. This turns any scheduled job into an event-driven task: keep the schedule as a fallback sweep (or make it a rarely-firing one) and let the webhook fire it the moment something actually changes.
 
@@ -595,7 +625,9 @@ How it works:
 2.  The route's `prompt` template is rendered from the payload and injected into the job as **transient per-run context** (the same rail as `cronjob(action='run', prompt=...)` — the job's stored prompt is never mutated).
 3.  The job fires through the same at-most-once claim the scheduler uses, so a webhook burst cannot double-fire a job that is already running, and the job's own delivery target receives the output.
 
-### Example: fire a PR-review job on review feedback
+### [Example: fire a PR-review job on review feedback](#example-fire-a-pr-review-job-on-review-feedback)Copy Anchor Link
+
+Copy Text
 
 ```
 platforms:
@@ -613,7 +645,9 @@ platforms:
             from {review.user.login}: {review.body}
 ```
 
-### Via the CLI
+### [Via the CLI](#via-the-cli)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook subscribe pr-feedback \
@@ -625,7 +659,7 @@ hermes webhook subscribe pr-feedback \
 
 The job reference is validated when you create the subscription, so typos surface immediately.
 
-### Notes
+### [Notes](#notes)Copy Anchor Link
 
 -   `cron_job` and `deliver_only` are mutually exclusive (the adapter refuses to start if a route sets both). A cron job handles its own delivery.
 -   The route-level `deliver`, `deliver_extra`, and `skills` fields are ignored on `cron_job` routes — the job's own settings apply.
@@ -634,11 +668,13 @@ The job reference is validated when you create the subscription, so typos surfac
 
 * * *
 
-## Dynamic Subscriptions (CLI)
+## [Dynamic Subscriptions (CLI)](#dynamic-subscriptions)Copy Anchor Link
 
 In addition to static routes in `config.yaml`, you can create webhook subscriptions dynamically using the `hermes webhook` CLI command. This is especially useful when the agent itself needs to set up event-driven triggers.
 
-### Create a subscription
+### [Create a subscription](#create-a-subscription)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook subscribe github-issues \
@@ -656,19 +692,25 @@ New subscriptions are pinned to `--signature generic` (timestamp-bound V2 or Sta
 
 The dashboard's **New subscription** form (web dashboard and desktop app) has the same choice as a **Signature** select, defaulting to `generic`; pick GitHub, GitLab or Linear for routes those services deliver to. Through the API, `POST /api/webhooks` takes an optional `signature` (`generic`, `github`, `gitlab` or `linear`; anything else is a `422`): a new route without it is pinned to `generic`, and a re-POST without it keeps the stored pin.
 
-### List subscriptions
+### [List subscriptions](#list-subscriptions)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook list
 ```
 
-### Remove a subscription
+### [Remove a subscription](#remove-a-subscription)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook remove github-issues
 ```
 
-### Test a subscription
+### [Test a subscription](#test-a-subscription)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes webhook test github-issues
@@ -677,7 +719,7 @@ hermes webhook test github-issues --payload '{"issue": {"number": 42, "title": "
 
 `test` signs the way the route's `signature` pin expects: `X-Hub-Signature-256` for `github`, `X-Gitlab-Token` for `gitlab`, `Linear-Signature` for `linear`, and `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` for `generic` or unpinned routes.
 
-### How dynamic subscriptions work
+### [How dynamic subscriptions work](#how-dynamic-subscriptions-work)Copy Anchor Link
 
 -   Subscriptions are stored in `~/.hermes/webhook_subscriptions.json`
 -   The webhook adapter hot-reloads a coherent snapshot of this file on each incoming request (stat-gated (mtime/size/inode), lock-free)
@@ -687,17 +729,19 @@ hermes webhook test github-issues --payload '{"issue": {"number": 42, "title": "
 -   Rebinding an existing route with `--route-profile` rotates its HMAC secret automatically. A caller with the old agent's secret cannot authenticate the rebound route; pass a different `--secret` only when the receiving service requires an operator-chosen value
 -   No gateway restart required — subscribe and it's immediately live
 
-### Agent-driven subscriptions
+### [Agent-driven subscriptions](#agent-driven-subscriptions)Copy Anchor Link
 
 The agent can create subscriptions via the terminal tool when guided by the `webhook-subscriptions` skill. Ask the agent to "set up a webhook for GitHub issues" and it will run the appropriate `hermes webhook subscribe` command.
 
 * * *
 
-## Per-route toolsets
+## [Per-route toolsets](#per-route-toolsets)Copy Anchor Link
 
 Webhook agent runs default to a deliberately constrained toolset (`web_search`, `web_extract`, `vision_analyze`, `clarify`) because webhook payloads can carry untrusted third-party content — a public PR title or issue comment should never be able to prompt-inject its way into your terminal.
 
 For **trusted** routes — a localhost monitoring daemon pushing system alerts, an internal CI system — you can grant a wider toolset to that route only, without widening every other webhook route:
+
+Copy Text
 
 ```
 platforms:
@@ -713,6 +757,8 @@ platforms:
 ```
 
 For dynamic subscriptions, add the `toolsets` key by editing `~/.hermes/webhook_subscriptions.json` directly:
+
+Copy Text
 
 ```
 {
@@ -734,11 +780,11 @@ Behavior and safety properties:
 
 * * *
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 The webhook adapter includes multiple layers of security:
 
-### HMAC signature validation
+### [HMAC signature validation](#hmac-signature-validation)Copy Anchor Link
 
 The adapter validates incoming webhook signatures using the appropriate method for each source:
 
@@ -750,9 +796,11 @@ The adapter validates incoming webhook signatures using the appropriate method f
 
 If a secret is configured but no recognized signature header is present, the request is rejected.
 
-### Pin the signature scheme
+### [Pin the signature scheme](#pin-the-signature-scheme)Copy Anchor Link
 
 GitHub (`X-Hub-Signature-256`), Linear (`Linear-Signature`) and the rejected V1 header all carry the same value: HMAC-SHA256 of the body under the route secret, with no timestamp. On a route without `signature`, a captured V1 request can therefore still be replayed by moving its MAC into `Linear-Signature` (or `X-Hub-Signature-256` with a `sha256=` prefix) and sending a fresh delivery ID. Set `signature` on every route so it accepts only the scheme its sender uses:
+
+Copy Text
 
 ```
 routes:
@@ -768,7 +816,7 @@ An unknown value is a configuration error: a static route stops the adapter from
 
 If a sender used body-only V1 (`X-Webhook-Signature`), **rotate that route's secret** when you move it to V2. Old captures stop validating under every header family only once the secret changes. GitHub and Linear signatures have no timestamp of their own, so a pinned `github`/`linear` route still relies on the 1-hour delivery-ID cache against replays of its own provider's requests.
 
-### Secret is required
+### [Secret is required](#secret-is-required)Copy Anchor Link
 
 Every route must have a secret — either set directly on the route or inherited from the global `secret`. Routes without a secret cause the adapter to fail at startup with an error. For development/testing only, you can set the secret to `"INSECURE_NO_AUTH"` to skip validation entirely.
 
@@ -776,9 +824,11 @@ When multi-agent routing is enabled, the route's `profile` field also binds that
 
 `INSECURE_NO_AUTH` is only accepted when the gateway is bound to a loopback host (`127.0.0.1`, `localhost`, `::1`). If it is combined with a non-loopback bind such as `0.0.0.0` or a LAN IP, the adapter refuses to start — this prevents accidentally exposing an unauthenticated endpoint on a public interface.
 
-### Rate limiting
+### [Rate limiting](#rate-limiting)Copy Anchor Link
 
 Each route is rate-limited to **30 requests per minute** by default (fixed-window). Configure this globally:
+
+Copy Text
 
 ```
 platforms:
@@ -789,13 +839,15 @@ platforms:
 
 Requests exceeding the limit receive a `429 Too Many Requests` response.
 
-### Idempotency
+### [Idempotency](#idempotency)Copy Anchor Link
 
 Delivery IDs (from `X-GitHub-Delivery`, `svix-id`, `webhook-id`, `X-Request-ID`, or a random per-request ID) are cached for **1 hour**. Duplicate deliveries (e.g. webhook retries) are silently skipped with a `200` response, preventing duplicate agent runs.
 
-### Body size limits
+### [Body size limits](#body-size-limits)Copy Anchor Link
 
 Payloads exceeding **1 MB** are rejected before the body is read. Configure this:
+
+Copy Text
 
 ```
 platforms:
@@ -804,7 +856,7 @@ platforms:
       max_body_bytes: 2097152  # 2 MB
 ```
 
-### Authenticated does not mean trusted
+### [Authenticated does not mean trusted](#authenticated-does-not-mean-trusted)Copy Anchor Link
 
 warning
 
@@ -819,16 +871,16 @@ This is the same trust model that applies to everything the agent reads: web pag
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### Webhook not arriving
+### [Webhook not arriving](#webhook-not-arriving)Copy Anchor Link
 
 -   Verify the port is exposed and accessible from the webhook source
 -   Check firewall rules — port `8644` (or your configured port) must be open
 -   Verify the URL path matches: `http://your-server:8644/webhooks/<route-name>`
 -   Use the `/health` endpoint to confirm the server is running
 
-### Signature validation failing
+### [Signature validation failing](#signature-validation-failing)Copy Anchor Link
 
 -   Ensure the secret in your route config exactly matches the secret configured in the webhook source
 -   For GitHub, the secret is HMAC-based — check `X-Hub-Signature-256`
@@ -837,25 +889,25 @@ This is the same trust model that applies to everything the agent reads: web pag
 -   A route with `signature` set rejects every other scheme with the same `404 Unknown route` as a missing route (look for `is pinned to signature` in the gateway log); a subscription created by `hermes webhook subscribe` without `--signature` is pinned to `generic`
 -   A bad signature returns the same `404 Unknown route` as a missing route; check gateway logs for `Invalid signature` warnings to tell them apart
 
-### Event being ignored
+### [Event being ignored](#event-being-ignored)Copy Anchor Link
 
 -   Check that the event type is in your route's `events` list
 -   GitHub events use values like `pull_request`, `push`, `issues` (the `X-GitHub-Event` header value)
 -   GitLab events use values like `merge_request`, `push` (the `X-GitLab-Event` header value)
 -   If `events` is empty or not set, all events are accepted
 
-### Agent not responding
+### [Agent not responding](#agent-not-responding)Copy Anchor Link
 
 -   Run the gateway in foreground to see logs: `hermes gateway run`
 -   Check that the prompt template is rendering correctly
 -   Verify the delivery target is configured and connected
 
-### Duplicate responses
+### [Duplicate responses](#duplicate-responses)Copy Anchor Link
 
 -   The idempotency cache should prevent this — check that the webhook source is sending a delivery ID header (`X-GitHub-Delivery`, `svix-id`, `webhook-id`, or `X-Request-ID`)
 -   Delivery IDs are cached for 1 hour
 
-### `gh` CLI errors (GitHub comment delivery)
+### [`gh` CLI errors (GitHub comment delivery)](#gh-cli-errors-github-comment-delivery)Copy Anchor Link
 
 -   Run `gh auth login` on the gateway host
 -   Ensure the authenticated GitHub user has write access to the repository
@@ -863,7 +915,7 @@ This is the same trust model that applies to everything the agent reads: web pag
 
 * * *
 
-## Environment Variables
+## [Environment Variables](#environment-variables)Copy Anchor Link
 
 Variable
 
@@ -888,3 +940,19 @@ HTTP server port for receiving webhooks
 Global HMAC secret (used as fallback when routes don't specify their own)
 
 _(none)_
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
+
+[
+
+Hermes Relay
+
+Previous Page
+
+](/docs/user-guide/messaging/relay)[
+
+Overview
+
+Next Page
+
+](/docs/integrations)

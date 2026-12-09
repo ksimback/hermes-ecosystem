@@ -1,6 +1,8 @@
-# Kanban worker lanes
+# Kanban worker lanesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-worker-lanes
+
+FeaturesAutomation
 
 A **worker lane** is a class of process that the kanban dispatcher can route tasks to. Each lane has an identity (the assignee string), a spawn mechanism, and a contract for what it must do with the task once spawned.
 
@@ -11,7 +13,9 @@ This page is the contract. It exists for two audiences:
 
 If you're writing the worker code itself — the agent that runs _inside_ a lane — the kanban lifecycle and reference details are injected into the worker's system prompt automatically (the `KANBAN_GUIDANCE` block in [`agent/prompt_builder.py`](https://github.com/NousResearch/hermes-agent/blob/main/agent/prompt_builder.py)).
 
-## The hierarchy
+## [The hierarchy](#the-hierarchy)Copy Anchor Link
+
+Copy Text
 
 ```
 Hermes Kanban  =  canonical task lifecycle + audit trail
@@ -22,15 +26,15 @@ GitHub PR      =  upstreamable artifact (optional, for code lanes)
 
 Hermes Kanban owns lifecycle truth — `ready` → `running` → `review` / `blocked` / `done` / `archived`. Worker lanes execute work but never own that truth; everything they do flows back through the kanban kernel via the `kanban_*` tools (or, for non-Hermes external workers, via the API). Reviewers gate the transition from "code change written" to "task done."
 
-## What a lane provides
+## [What a lane provides](#what-a-lane-provides)Copy Anchor Link
 
 To be a kanban worker lane, an integration must provide three things:
 
-### 1\. An assignee string
+### [1\. An assignee string](#1-an-assignee-string)Copy Anchor Link
 
 The dispatcher matches `task.assignee` against either a Hermes agent name (the default lane shape) or a registered non-spawnable identifier (the plugin lane shape — see [Adding an external CLI worker lane](#adding-an-external-cli-worker-lane) below). Tasks whose assignee doesn't resolve are left on `ready` with a `skipped_nonspawnable` event so a board operator can fix them; they are not silently dropped or executed by an arbitrary fallback.
 
-### 2\. A spawn mechanism
+### [2\. A spawn mechanism](#2-a-spawn-mechanism)Copy Anchor Link
 
 For Hermes agent lanes, the dispatcher's `_default_spawn` runs `hermes -p <assignee> chat -q <prompt>` (or the equivalent module form when the `hermes` shim isn't on `$PATH`) inside the task's pinned workspace, with these env vars set:
 
@@ -76,7 +80,7 @@ tenant namespace, if the task has one
 
 For non-Hermes lanes (registered via a plugin), the plugin supplies its own `spawn_fn` callable that gets `task`, `workspace`, and `board` and returns an optional pid for crash detection.
 
-### Descendant process scope
+### [Descendant process scope](#descendant-process-scope)Copy Anchor Link
 
 A task assignment belongs to the dispatcher worker, not to every program it starts. Hermes subprocess helpers carry a non-owner fence into shells, execution kernels, cron deliveries, hooks, language servers, and ordinary stdio MCP servers. Later children remain fenced even when a script removes the inherited task ID: CLI and tool mutations are rejected, rather than treating that script as an orchestrator. Board/database routing and workspace paths are retained. Descendants can read an existing board without running schema migrations; its owner must initialize it. The fence is scoped to the lineage's board root (the marker's value is that root, plus the dispatcher-pinned `HERMES_KANBAN_DB`): a descendant that works against a different Kanban home — a test or reproduction under a scratch `HERMES_HOME` — gets a normal read-write board.
 
@@ -84,7 +88,7 @@ The dispatcher explicitly grants a newly assigned worker its own scope. The mana
 
 Integration authors spawning code should use `agent.delegation_context.delegated_child_subprocess_env` at the actual spawn, after merging environment overrides. It preserves the caller's credential/agent policy. This is cooperative runtime scoping, **not OS confinement**: it does not prevent arbitrary code from deliberately erasing lineage metadata or opening SQLite directly.
 
-### 3\. A lifecycle terminator
+### [3\. A lifecycle terminator](#3-a-lifecycle-terminator)Copy Anchor Link
 
 Every claim must end in exactly one of:
 
@@ -95,7 +99,7 @@ Every claim must end in exactly one of:
 
 The kanban kernel enforces that exactly one of these terminates each run. A worker that calls neither and exits normally is treated as crashed.
 
-## Outputs and the review handoff
+## [Outputs and the review handoff](#outputs-and-the-review-handoff)Copy Anchor Link
 
 For code-changing tasks, pick the review model encoded by the task graph:
 
@@ -107,7 +111,7 @@ Both review models carry their structured handoff on the lifecycle transition it
 
 The injected `KANBAN_GUIDANCE` covers both graph shapes, `kanban_complete`, the same-card review loop, and `kanban_block` for genuine blockers.
 
-## Logs and audit trail
+## [Logs and audit trail](#logs-and-audit-trail)Copy Anchor Link
 
 The dispatcher writes per-task worker stdout/stderr to `<board-root>/logs/<task_id>.log`. Logs are auditable from kanban metadata:
 
@@ -117,19 +121,19 @@ The dispatcher writes per-task worker stdout/stderr to `<board-root>/logs/<task_
 
 The dashboard renders run history with summaries, metadata blocks, and exit-status badges. CLI users can run `hermes kanban tail <task_id>` to follow live, or `hermes kanban runs <task_id>` for the historical attempt list.
 
-## Existing lane shapes
+## [Existing lane shapes](#existing-lane-shapes)Copy Anchor Link
 
-### Hermes agent lane (default)
+### [Hermes agent lane (default)](#hermes-profile-lane-default)Copy Anchor Link
 
 The shape every kanban worker takes today: the assignee is an agent name, the dispatcher spawns `hermes -p <profile>`, the worker gets the `KANBAN_GUIDANCE` system-prompt block injected automatically, and uses the `kanban_*` tools to terminate the run. No setup beyond defining the agent.
 
 When you create agents for your fleet, choose names that match the _role_ you want the orchestrator to route to. The orchestrator (when there is one) discovers your agent names via `hermes profile list` — there's no fixed roster the system assumes (the orchestrator side of the contract is part of the injected `KANBAN_GUIDANCE`).
 
-### Orchestrator agent lane
+### [Orchestrator agent lane](#orchestrator-profile-lane)Copy Anchor Link
 
 A specialisation of the agent lane: an orchestrator is a Hermes agent whose toolset includes `kanban` but excludes `terminal` / `file` / `code` / `web` for implementation. Its job is decomposing a high-level goal into child tasks via `kanban_create` + `kanban_link` and stepping back. The orchestrator skill encodes the anti-temptation rules.
 
-## Adding an external CLI worker lane
+## [Adding an external CLI worker lane](#adding-an-external-cli-worker-lane)Copy Anchor Link
 
 Wiring a non-Hermes CLI tool (Codex CLI, Claude Code CLI, OpenCode CLI, a local coding-model runner, etc.) as a kanban worker lane is _not yet a paved path_. The dispatcher's spawn function is pluggable (`spawn_fn` is a parameter on `dispatch_once`), and a plugin could register its own `spawn_fn` for a non-Hermes assignee, but the surrounding integration work — wrapping the CLI's exit code into `kanban_complete` / `kanban_block` calls, mapping the CLI's workspace/sandbox conventions onto the dispatcher's `HERMES_KANBAN_WORKSPACE` env, handling auth and per-CLI policy — is still per-integration design work.
 
@@ -137,7 +141,7 @@ If you're considering adding a CLI lane, open an issue describing the specific C
 
 The historical issue for this is [#19931](https://github.com/NousResearch/hermes-agent/issues/19931) and the closed-not-merged Codex-specific PR [#19924](https://github.com/NousResearch/hermes-agent/pull/19924) — those describe the original architecture proposal but didn't land a runner.
 
-## Failure modes the dispatcher handles
+## [Failure modes the dispatcher handles](#failure-modes-the-dispatcher-handles)Copy Anchor Link
 
 So lane authors don't have to reimplement these:
 
@@ -150,8 +154,24 @@ So lane authors don't have to reimplement these:
 -   **Running with open parents** — a `running` card whose direct parent is not `done`/`archived` (the parent reopened mid-run, or the link predates the running-child refusal) shows a `running_with_open_parents` warning: the dependency gate is not serialising the two runs and `kanban_complete` will be refused until the parent finishes. Read-only; suggests `hermes kanban unlink`.
 -   **Legacy review dependency deadlock** — a parent sticky-blocked with `review-required:` while one or more direct children remain dependency-gated in `todo` produces an immediate `review_dependency_deadlock` error. The diagnostic is read-only: it suggests completing the finished phase or unlinking the incorrect edge but never removes a user block automatically.
 
-## Related
+## [Related](#related)Copy Anchor Link
 
 -   [Kanban overview](/docs/user-guide/features/kanban) — the user-facing intro.
 -   [Kanban tutorial](/docs/user-guide/features/kanban-tutorial) — walkthrough with the dashboard open.
 -   [`KANBAN_GUIDANCE`](https://github.com/NousResearch/hermes-agent/blob/main/agent/prompt_builder.py) — the worker + orchestrator lifecycle injected into every kanban worker's system prompt.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-worker-lanes.md)
+
+[
+
+Kanban tutorial
+
+Previous Page
+
+](/docs/user-guide/features/kanban-tutorial)[
+
+Kanban Multi-Gateway Deployment
+
+Next Page
+
+](/docs/user-guide/features/kanban-multi-gateway)

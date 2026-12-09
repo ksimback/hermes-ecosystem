@@ -1,6 +1,8 @@
-# Automated GitHub PR Comments with Webhooks
+# Automated GitHub PR Comments with WebhooksCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/webhook-github-pr-review
+
+Guides & Tutorials
 
 This guide walks you through connecting Hermes Agent to GitHub so it automatically fetches a pull request's diff, analyzes the code changes, and posts a comment — triggered by a webhook event with no manual prompting.
 
@@ -20,7 +22,7 @@ Webhook payloads contain attacker-controlled data — PR titles, commit messages
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Hermes Agent installed and running (`hermes gateway`)
 -   [`gh` CLI](https://cli.github.com/) installed and authenticated on the gateway host (`gh auth login`)
@@ -29,9 +31,11 @@ Webhook payloads contain attacker-controlled data — PR titles, commit messages
 
 * * *
 
-## Step 1 — Enable the webhook platform
+## [Step 1 — Enable the webhook platform](#step-1--enable-the-webhook-platform)Copy Anchor Link
 
 Add the following to your `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -108,7 +112,9 @@ The GitHub webhook payload includes PR metadata (title, description, branch name
 
 * * *
 
-## Step 2 — Start the gateway
+## [Step 2 — Start the gateway](#step-2--start-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway
@@ -116,11 +122,15 @@ hermes gateway
 
 You should see:
 
+Copy Text
+
 ```
 [webhook] Listening on 0.0.0.0:8644 — routes: github-pr-review
 ```
 
 Verify it's running:
+
+Copy Text
 
 ```
 curl http://localhost:8644/health
@@ -129,7 +139,7 @@ curl http://localhost:8644/health
 
 * * *
 
-## Step 3 — Register the webhook on GitHub
+## [Step 3 — Register the webhook on GitHub](#step-3--register-the-webhook-on-github)Copy Anchor Link
 
 1.  Go to your repository → **Settings** → **Webhooks** → **Add webhook**
 2.  Fill in:
@@ -143,11 +153,13 @@ GitHub will immediately send a `ping` event to confirm the connection. It is saf
 
 * * *
 
-## Step 4 — Open a test PR
+## [Step 4 — Open a test PR](#step-4--open-a-test-pr)Copy Anchor Link
 
 Create a branch, push a change, and open a PR. Within 30–90 seconds (depending on PR size and model), Hermes should post a review comment.
 
 To follow the agent's progress in real time:
+
+Copy Text
 
 ```
 tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
@@ -155,9 +167,11 @@ tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
 
 * * *
 
-## Local testing with ngrok
+## [Local testing with ngrok](#local-testing-with-ngrok)Copy Anchor Link
 
 If Hermes is running on your laptop, use [ngrok](https://ngrok.com/) to expose it:
+
+Copy Text
 
 ```
 ngrok http 8644
@@ -170,6 +184,8 @@ You can smoke-test a static route directly with `curl` — no GitHub account or 
 Use `deliver: log` when testing locally
 
 Change `deliver: github_comment` to `deliver: log` in your config while testing. Otherwise the agent will attempt to post a comment to the fake `org/repo#99` repo in the test payload, which will fail. Switch back to `deliver: github_comment` once you're satisfied with the prompt output.
+
+Copy Text
 
 ```
 SECRET="your-webhook-secret-here"
@@ -186,6 +202,8 @@ curl -s -X POST http://localhost:8644/webhooks/github-pr-review \
 
 Then watch the agent run:
 
+Copy Text
+
 ```
 tail -f "${HERMES_HOME:-$HOME/.hermes}/logs/gateway.log"
 ```
@@ -196,7 +214,7 @@ note
 
 * * *
 
-## Filtering to specific actions
+## [Filtering to specific actions](#filtering-to-specific-actions)Copy Anchor Link
 
 GitHub sends `pull_request` events for many actions: `opened`, `synchronize`, `reopened`, `closed`, `labeled`, etc. The `events` list filters by the `X-GitHub-Event` header value, and route-level `filters` can narrow by payload fields such as `action`.
 
@@ -205,6 +223,8 @@ The prompt in Step 1 already handles this by instructing the agent to stop early
 The agent still runs and consumes tokens
 
 The "stop here" instruction prevents a meaningful review, but the agent still runs to completion for every `pull_request` event regardless of action. Prefer filtering before the agent wakes:
+
+Copy Text
 
 ```
 filters:
@@ -218,9 +238,11 @@ For high-volume repositories, you can still filter upstream with a GitHub Action
 
 * * *
 
-## Using a skill for consistent review style
+## [Using a skill for consistent review style](#using-a-skill-for-consistent-review-style)Copy Anchor Link
 
 Load a [Hermes skill](/docs/user-guide/features/skills) to give the agent a consistent review persona. Add `skills` to your route inside `platforms.webhook.extra.routes` in `config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -255,9 +277,11 @@ platforms:
 
 * * *
 
-## Sending responses to Slack or Discord instead
+## [Sending responses to Slack or Discord instead](#sending-responses-to-slack-or-discord-instead)Copy Anchor Link
 
 Replace the `deliver` and `deliver_extra` fields inside your route with your target platform:
+
+Copy Text
 
 ```
 # Inside platforms.webhook.extra.routes.<route-name>:
@@ -279,11 +303,13 @@ Valid `deliver` values: `log` · `github_comment` · `telegram` · `discord` · 
 
 * * *
 
-## GitLab support
+## [GitLab support](#gitlab-support)Copy Anchor Link
 
 The same adapter works with GitLab. GitLab authenticates with `X-Gitlab-Token` (plain string match, not HMAC) or, when a signing token is configured, a Standard Webhooks `webhook-signature`. Change the route's pin to `signature: gitlab`: a route left at `signature: github` rejects every GitLab delivery with `404`, even with the correct secret.
 
 For event filtering, GitLab sets `X-GitLab-Event` to values like `Merge Request Hook`, `Push Hook`, `Pipeline Hook`. Use the exact header value in `events`:
+
+Copy Text
 
 ```
 signature: gitlab
@@ -295,7 +321,7 @@ GitLab payload fields differ from GitHub's — e.g. `{object_attributes.title}` 
 
 * * *
 
-## Security notes
+## [Security notes](#security-notes)Copy Anchor Link
 
 -   **Never use `INSECURE_NO_AUTH`** in production — it disables signature validation entirely. It is only for local development.
 -   **Rotate your webhook secret** periodically and update it in both GitHub (webhook settings) and your `config.yaml`.
@@ -305,7 +331,7 @@ GitLab payload fields differ from GitHub's — e.g. `{object_attributes.title}` 
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Symptom
 
@@ -343,7 +369,9 @@ Ignored events return `{"status":"ignored","event":"ping"}` at DEBUG log level o
 
 * * *
 
-## Full config reference
+## [Full config reference](#full-config-reference)Copy Anchor Link
+
+Copy Text
 
 ```
 platforms:
@@ -367,9 +395,25 @@ platforms:
 
 * * *
 
-## What's Next?
+## [What's Next?](#whats-next)Copy Anchor Link
 
 -   **[Cron-Based PR Reviews](/docs/guides/github-pr-review-agent)** — poll for PRs on a schedule, no public endpoint needed
 -   **[Webhook Reference](/docs/user-guide/messaging/webhooks)** — full config reference for the webhook platform
 -   **[Build a Plugin](/docs/developer-guide/plugins)** — package review logic into a shareable plugin
 -   **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/webhook-github-pr-review.md)
+
+[
+
+Tutorial: GitHub PR Review Agent
+
+Previous Page
+
+](/docs/guides/github-pr-review-agent)[
+
+Migrate from OpenClaw
+
+Next Page
+
+](/docs/guides/migrate-from-openclaw)

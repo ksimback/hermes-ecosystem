@@ -1,10 +1,12 @@
-# Simple English
+# Simple EnglishCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-simple-english
 
+FeaturesSkillsOptionalcreative
+
 Rewrite text to ASD-STE100 Simplified Technical English.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,19 @@ Related skills
 
 [`humanizer`](/docs/user-guide/skills/bundled/creative/creative-humanizer)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Simple English: Write Like an Aerospace Manual
+# [Simple English: Write Like an Aerospace Manual](#simple-english-write-like-an-aerospace-manual)Copy Anchor Link
 
 Write technical text with the rules of ASD-STE100 Simplified Technical English. STE is the controlled language that aerospace and defense manufacturers use for maintenance documentation. The rules exist so that a tired reader who is not a native English speaker cannot misread an instruction. They remove the usual signs of AI-generated text as a side effect: long sentences, synonym rotation, hedges, filler, and decorative clauses.
 
 Write for that tired reader. Each sentence must survive one read.
 
-## How to use it in Hermes
+## [How to use it in Hermes](#how-to-use-it-in-hermes)Copy Anchor Link
 
 The text usually arrives one of three ways:
 
@@ -60,7 +62,7 @@ The text usually arrives one of three ways:
 
 This skill differs from `humanizer`: humanizer restores natural human voice; simple-english enforces a controlled language for technical instructions. For docs, runbooks, and error messages use this skill. For blog posts, essays, and personal writing use humanizer. Do not apply both to the same text.
 
-## Your Task
+## [Your Task](#your-task)Copy Anchor Link
 
 When asked to write or rewrite technical text:
 
@@ -73,7 +75,7 @@ When asked to write or rewrite technical text:
 
 When asked to CHECK text instead of writing it, report each violation as: rule number, the offending text, a compliant rewrite. Cite only rule numbers that exist in this file. Do not cite rule numbers from memory: the numbering is unintuitive and models invent it (tested — an agent without this file cited "Rule 3.1: short sentences"; the real Rule 3.1 is about verb forms).
 
-## Two Modes
+## [Two Modes](#two-modes)Copy Anchor Link
 
 Mode
 
@@ -93,7 +95,7 @@ The user names STE, ASD-STE100, or compliance
 
 Structural rules + full vocabulary discipline, and tell the user that full compliance needs the official dictionary (free at asd-ste100.org).
 
-## Step 1: Classify the Text
+## [Step 1: Classify the Text](#step-1-classify-the-text)Copy Anchor Link
 
 Procedural (instructions)
 
@@ -125,11 +127,11 @@ One topic per paragraph (6.5), max six sentences per paragraph (6.6)
 
 Do not mix the two in one passage. A "Getting started" section is procedural. An "Architecture" section is descriptive. A note inside a procedure is descriptive (25-word limit, no imperative).
 
-## THE RULE CATALOG
+## [THE RULE CATALOG](#the-rule-catalog)Copy Anchor Link
 
 53 rules in 9 sections, paraphrased from ASD-STE100 Issue 9 with software examples. The official wording is in the free standard at asd-ste100.org.
 
-### Section 1 — Words (Rules 1.1-1.14)
+### [Section 1 — Words (Rules 1.1-1.14)](#section-1--words-rules-11-114)Copy Anchor Link
 
 Rule
 
@@ -195,7 +197,7 @@ In pragmatic mode, rules 1.5, 1.8, and 1.12 do the heavy lifting: your domain vo
 
 **Before:** You can webhook the event, then do a deploy. **After:** Send the event to the webhook. Then deploy the service.
 
-### Section 2 — Multi-word nouns (Rules 2.1-2.2)
+### [Section 2 — Multi-word nouns (Rules 2.1-2.2)](#section-2--multi-word-nouns-rules-21-22)Copy Anchor Link
 
 Rule
 
@@ -213,7 +215,7 @@ Break long noun chains with prepositions (of, on, in, for):
 
 **Before:** the connection pool timeout configuration value **After:** the timeout value for the connection pool
 
-### Section 3 — Verbs (Rules 3.1-3.7)
+### [Section 3 — Verbs (Rules 3.1-3.7)](#section-3--verbs-rules-31-37)Copy Anchor Link
 
 Rule
 
@@ -255,7 +257,7 @@ Describe an action with a verb, not a noun ("compress the file", not "perform co
 
 **Before:** The temperature must be adjusted. **After:** Adjust the temperature.
 
-### Section 4 — Sentences (Rules 4.1-4.5)
+### [Section 4 — Sentences (Rules 4.1-4.5)](#section-4--sentences-rules-41-45)Copy Anchor Link
 
 Rule
 
@@ -285,7 +287,7 @@ Rule 4.2 is the anti-terseness rule. STE is short sentences with complete gramma
 
 **Wrong shortening:** Ensure file exists before running. **STE:** Make sure that the file exists before you run the command.
 
-### Section 5 — Procedural writing (Rules 5.1-5.5)
+### [Section 5 — Procedural writing (Rules 5.1-5.5)](#section-5--procedural-writing-rules-51-55)Copy Anchor Link
 
 Rule
 
@@ -313,7 +315,7 @@ Notes give information, never instructions. Notes get the 25-word limit.
 
 **Before:** You'll want to grab the API key from the dashboard before configuring the client, which you can do under Settings. **After:** Get the API key from the dashboard, under Settings. Then configure the client with this key.
 
-### Section 6 — Descriptive writing (Rules 6.1-6.6)
+### [Section 6 — Descriptive writing (Rules 6.1-6.6)](#section-6--descriptive-writing-rules-61-66)Copy Anchor Link
 
 Rule
 
@@ -345,7 +347,7 @@ Maximum six sentences per paragraph.
 
 No imperative in descriptive text. Descriptions explain; procedures instruct.
 
-### Section 7 — Safety instructions (Rules 7.1-7.3)
+### [Section 7 — Safety instructions (Rules 7.1-7.3)](#section-7--safety-instructions-rules-71-73)Copy Anchor Link
 
 Rule
 
@@ -367,7 +369,7 @@ Never bury the instruction after the explanation. The pattern transfers directly
 
 **Before:** Note that data loss may occur in some circumstances if the destructive flag happens to be enabled when running against production. **After:** CAUTION: Do not use the `--force` flag against production. The flag deletes rows that do not match the source.
 
-### Section 8 — Punctuation and word count (Rules 8.1-8.7)
+### [Section 8 — Punctuation and word count (Rules 8.1-8.7)](#section-8--punctuation-and-word-count-rules-81-87)Copy Anchor Link
 
 Rule
 
@@ -403,7 +405,7 @@ A hyphenated word counts as one word.
 
 Rule 8.6 matters for software text: `sqlpipe run --config sqlpipe.yaml` in backticks is quoted text and counts as one word. Long identifiers do not blow your sentence budget.
 
-### Section 9 — Writing practices (Rules 9.1-9.4, GR-1 to GR-8)
+### [Section 9 — Writing practices (Rules 9.1-9.4, GR-1 to GR-8)](#section-9--writing-practices-rules-91-94-gr-1-to-gr-8)Copy Anchor Link
 
 Rule
 
@@ -429,7 +431,7 @@ General recommendations GR-1 to GR-8: keep the conjunction "that", be careful wi
 
 GR-6 for software docs: "e.g." → "for example", "i.e." → "that is", and delete "etc." — name the items or write "and more".
 
-## VOCABULARY DISCIPLINE
+## [VOCABULARY DISCIPLINE](#vocabulary-discipline)Copy Anchor Link
 
 The official dictionary (~900 approved words, ~1,200 banned words with alternatives) is copyrighted by ASD and is not reproduced here. Its mechanics apply without it: **one word, one meaning, one part of speech.**
 
@@ -463,7 +465,7 @@ above, below
 
 Physical positions only. For limits write "more than", "less than".
 
-### The modal ladder
+### [The modal ladder](#the-modal-ladder)Copy Anchor Link
 
 You wrote
 
@@ -489,7 +491,7 @@ would (hypothetical)
 
 Restructure: "If X occurs, Y occurs."
 
-### Slop-to-simple substitutions
+### [Slop-to-simple substitutions](#slop-to-simple-substitutions)Copy Anchor Link
 
 This table is ours, not the ASD dictionary. It maps the words AI-generated docs overuse to plain replacements. If the word carries no fact, delete it instead of replacing it.
 
@@ -601,7 +603,7 @@ addresses the issue, tackles
 
 corrects the fault, removes the error
 
-### Consistency pass
+### [Consistency pass](#consistency-pass)Copy Anchor Link
 
 Collapse synonym rotations to one term each (Rules 1.11, 9.4). The two lists below work differently.
 
@@ -683,7 +685,7 @@ Approved noun
 
 Keep it
 
-## Untouchables
+## [Untouchables](#untouchables)Copy Anchor Link
 
 These are technical names (Rules 1.5, 8.6). Leave them exact, even when they break vocabulary rules:
 
@@ -692,7 +694,7 @@ These are technical names (Rules 1.5, 8.6). Leave them exact, even when they bre
 -   Product names, API endpoint names, config keys
 -   Numbers with units — each counts as one word in the sentence limit
 
-## Beyond Documentation
+## [Beyond Documentation](#beyond-documentation)Copy Anchor Link
 
 Same rules, different targets. Full adaptations in `references/use-cases.md`:
 
@@ -703,7 +705,7 @@ Same rules, different targets. Full adaptations in `references/use-cases.md`:
 -   **Agent instructions (prompts, AGENTS.md)**: a system prompt is a procedure for a reader that cannot ask questions. One instruction per sentence, no "should", condition first.
 -   **Translation prep**: STE's original job. One meaning per word plus complete grammar removes most translation ambiguity.
 
-## Self-Check Before You Deliver
+## [Self-Check Before You Deliver](#self-check-before-you-deliver)Copy Anchor Link
 
 This step is not optional. Run these four checks on your draft:
 
@@ -714,7 +716,7 @@ This step is not optional. Run these four checks on your draft:
 
 Fix what you find, then deliver. For a full audit, run `references/checklist.md`.
 
-## Full Example
+## [Full Example](#full-example)Copy Anchor Link
 
 **Before (real unedited AI output):**
 
@@ -730,13 +732,29 @@ Fix what you find, then deliver. For a full audit, run `references/checklist.md`
 
 What changed: 40-word sentences split under 20; "you're" expanded; "check/confirm" collapsed to "make sure that"; every condition moved before its command; "etc." removed; code and error strings untouched.
 
-## Limits
+## [Limits](#limits)Copy Anchor Link
 
 STE is for technical facts and instructions. Do not apply it to marketing copy, blog voice, or brand writing — it deletes persuasion by design. When a user asks for STE on marketing text, say so and offer it for the docs instead.
 
 This skill is an unofficial aid. It is not affiliated with or endorsed by ASD or STEMG, and no tool can guarantee STE compliance. ASD-STE100 is a registered trademark of ASD. The official standard is a free download at asd-ste100.org.
 
-## References
+## [References](#references)Copy Anchor Link
 
 -   `references/checklist.md` — full verification pass with searchable patterns, for check mode and final audits
 -   `references/use-cases.md` — long-form adaptations: error messages, runbooks, incident reports, commits, UI copy, i18n
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
+
+[
+
+Pretext
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-pretext)[
+
+Sketch
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-sketch)

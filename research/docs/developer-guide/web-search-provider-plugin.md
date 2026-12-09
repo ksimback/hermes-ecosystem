@@ -1,6 +1,8 @@
-# Building a Web Search Provider Plugin
+# Building a Web Search Provider PluginCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Web-search provider plugins register a backend that services `web_search`, `web_extract`, and (optionally) deep-crawl tool calls. Built-in providers — Firecrawl, SearXNG, Tavily, Perplexity, Exa, Parallel, Keenable, Brave Search (free tier), xAI, and DDGS — all ship as plugins under `plugins/web/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
@@ -8,7 +10,7 @@ tip
 
 Web search is one of several **backend plugins** Hermes supports. The others (with their own ABCs) are [Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin), [Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin), [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin), [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), and [Model Provider Plugins](/docs/developer-guide/model-provider-plugin). General tool/hook/CLI plugins live in [Build a Hermes Plugin](/docs/developer-guide/plugins).
 
-## How discovery works
+## [How discovery works](#how-discovery-works)Copy Anchor Link
 
 Hermes scans for web-search backends in three places:
 
@@ -44,7 +46,9 @@ Deep crawl modes inside `web_extract`
 
 When neither key is set, Hermes auto-detects the backend from whichever API key/URL is present in the environment. `hermes tools` walks users through selection.
 
-## Directory structure
+## [Directory structure](#directory-structure)Copy Anchor Link
+
+Copy Text
 
 ```
 plugins/web/my-backend/
@@ -55,9 +59,11 @@ plugins/web/my-backend/
 
 `brave_free/` and `ddgs/` are the smallest in-tree references — `brave_free` for an API-key-gated search-only provider, `ddgs` for a no-key provider that lazy-installs its SDK.
 
-## The WebSearchProvider ABC
+## [The WebSearchProvider ABC](#the-websearchprovider-abc)Copy Anchor Link
 
 Subclass `agent.web_search_provider.WebSearchProvider`. The only required members are `name`, `is_available()`, and whichever of `search()` / `extract()` you implement. (Deep crawling is not a separate method — it's a mode of `extract()`.)
+
+Copy Text
 
 ```
 # plugins/web/my-backend/provider.py
@@ -127,6 +133,8 @@ class MyBackendWebSearchProvider(WebSearchProvider):
         }
 ```
 
+Copy Text
+
 ```
 # plugins/web/my-backend/__init__.py
 from plugins.web.my_backend.provider import MyBackendWebSearchProvider
@@ -137,7 +145,9 @@ def register(ctx) -> None:
     ctx.register_web_search_provider(MyBackendWebSearchProvider())
 ```
 
-## plugin.yaml
+## [plugin.yaml](#pluginyaml)Copy Anchor Link
+
+Copy Text
 
 ```
 name: web-my-backend
@@ -167,7 +177,7 @@ List of provider `name`s this plugin registers — used by the loader to adverti
 
 Interactive credential prompt during `hermes plugins install` (see [Build a Hermes Plugin](/docs/developer-guide/plugins#gate-on-environment-variables) for the rich format)
 
-## ABC reference
+## [ABC reference](#abc-reference)Copy Anchor Link
 
 Full contract in `agent/web_search_provider.py`. Methods you may override:
 
@@ -237,11 +247,13 @@ Required when `supports_extract()` returns `True`
 
 Providers can advertise multiple capabilities from a single class — Firecrawl, Tavily, Perplexity, Keenable, Exa, and Parallel all implement both search and extract. Brave Search and DDGS are search-only; SearXNG is search-only with a documented "pair me with an extract provider" workflow.
 
-## Response shape
+## [Response shape](#response-shape)Copy Anchor Link
 
 The tool wrapper expects a fixed envelope so it doesn't have to translate between backends.
 
 **Search success:**
+
+Copy Text
 
 ```
 {
@@ -256,6 +268,8 @@ The tool wrapper expects a fixed envelope so it doesn't have to translate betwee
 ```
 
 **Extract success:**
+
+Copy Text
 
 ```
 {
@@ -276,15 +290,19 @@ The tool wrapper expects a fixed envelope so it doesn't have to translate betwee
 
 **Either capability, on failure:**
 
+Copy Text
+
 ```
 {"success": False, "error": "human-readable message"}
 ```
 
 Both `search()` and `extract()` may be `async def` — the dispatcher detects coroutine functions via `inspect.iscoroutinefunction` and awaits accordingly. Sync implementations that do blocking I/O (HTTP, SDK calls) are fine for small backends; the dispatcher handles threading.
 
-## Capability flags
+## [Capability flags](#capability-flags)Copy Anchor Link
 
 Hermes routes calls to the right provider based on the `supports_*` flags. A common multi-provider setup:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -297,7 +315,7 @@ When `web.search_backend` or `web.extract_backend` aren't set, both fall through
 
 If your provider only supports one capability, leave the other flags at their default (`False`) and the registry will skip it for that tool — users won't see misleading "provider X failed" errors when they're using X only for search and asking the agent to extract.
 
-## How Hermes wires it into the tools
+## [How Hermes wires it into the tools](#how-hermes-wires-it-into-the-tools)Copy Anchor Link
 
 The `web_search` and `web_extract` tools live in `tools/web_tools.py`. At call time they:
 
@@ -309,13 +327,13 @@ The `web_search` and `web_extract` tools live in `tools/web_tools.py`. At call t
 
 Errors surface as the tool result; the LLM decides how to explain them. If no provider is registered (or every available one fails the capability gate), the tool returns a helpful error pointing at `hermes tools`.
 
-## Lazy-installing optional dependencies
+## [Lazy-installing optional dependencies](#lazy-installing-optional-dependencies)Copy Anchor Link
 
 Keep availability checks read-only. For an SDK covered by a Hermes extra, use `pm.available("extra-name")` in `is_available()`. Request `pm.ensure_import("extra-name")` from the operation that needs it. Report `InstallError`, including a required restart, to the caller.
 
 Declare a third-party plugin's own dependencies in its manifest or `pyproject.toml` rather than inventing a Hermes extra. See [Build a Hermes Plugin → Lazy-install](/docs/developer-guide/plugins#lazy-install-optional-python-dependencies).
 
-## Reference implementations
+## [Reference implementations](#reference-implementations)Copy Anchor Link
 
 -   **`plugins/web/brave_free/`** — small, API-key-gated, search-only HTTP provider. Good starting template.
 -   **`plugins/web/ddgs/`** — no-key provider that lazy-installs its SDK. Useful pattern for backends that wrap a Python package.
@@ -323,7 +341,9 @@ Declare a third-party plugin's own dependencies in its manifest or `pyproject.to
 -   **`plugins/web/searxng/`** — self-hosted, URL-configured backend with no auth.
 -   **`plugins/web/xai/`** — LLM-backed search via Grok's server-side `web_search` tool. Shows how to reuse an existing OAuth/env-var credential surface (`hermes_cli/auth_xai.py`) without adding new env vars, and how to write a cheap `is_available()` that honors the no-network contract.
 
-## Distribute via pip
+## [Distribute via pip](#distribute-via-pip)Copy Anchor Link
+
+Copy Text
 
 ```
 # pyproject.toml
@@ -333,8 +353,24 @@ my-backend-web = "my_backend_web_package"
 
 `my_backend_web_package` must expose a top-level `register` function. See [Distribute via pip](/docs/developer-guide/plugins#distribute-via-pip) in the general plugin guide for the full setup.
 
-## Related pages
+## [Related pages](#related-pages)Copy Anchor Link
 
 -   [Web Search](/docs/user-guide/features/web-search) — user-facing feature documentation and per-backend configuration
 -   [Plugins overview](/docs/user-guide/features/plugins) — all plugin types at a glance
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/web-search-provider-plugin.md)
+
+[
+
+Video Generation Provider Plugins
+
+Previous Page
+
+](/docs/developer-guide/video-gen-provider-plugin)[
+
+Browser Provider Plugins
+
+Next Page
+
+](/docs/developer-guide/browser-provider-plugin)

@@ -1,6 +1,8 @@
-# Voice & TTS
+# Voice & TTSCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/tts
+
+FeaturesMedia & Web
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -10,7 +12,7 @@ Nous Subscribers
 
 If you have a paid [Nous Portal](https://portal.nousresearch.com) subscription, OpenAI TTS is available through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** without a separate OpenAI API key. New installs can run `hermes setup --portal` to log in and turn on every gateway tool at once; existing installs can pick **Nous Subscription** for just TTS via `hermes model` or `hermes tools`.
 
-## Text-to-Speech
+## [Text-to-Speech](#text-to-speech)Copy Anchor Link
 
 Convert text to speech with eleven providers:
 
@@ -110,7 +112,7 @@ Free (local)
 
 None needed
 
-### Platform Delivery
+### [Platform Delivery](#platform-delivery)Copy Anchor Link
 
 Platform
 
@@ -142,7 +144,9 @@ Saved to `~/.hermes/audio_cache/`
 
 MP3
 
-### Configuration
+### [Configuration](#configuration)Copy Anchor Link
+
+Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -223,11 +227,13 @@ MiniMax TTS selects its region, endpoint, and credential together:
 
 **Speed control**: The global `tts.speed` value applies to all providers by default. Each provider can override it with its own `speed` setting (e.g., `tts.openai.speed: 1.5`). Provider-specific speed takes precedence over the global value. Default is `1.0` (normal speed).
 
-### Gemini Persona Prompts
+### [Gemini Persona Prompts](#gemini-persona-prompts)Copy Anchor Link
 
 Gemini TTS can follow natural-language performance direction. Set `tts.gemini.persona_prompt_file` to a local Markdown or text file that describes the voice persona. The file can include Gemini-style sections such as `AUDIO PROFILE`, `SCENE`, `DIRECTOR'S NOTES`, `SAMPLE CONTEXT`, and `TRANSCRIPT`.
 
 If the file contains `{transcript}` or `{{ transcript }}`, Hermes replaces that placeholder with the live TTS text. Otherwise, Hermes appends a labeled `TRANSCRIPT` section automatically. The persona prompt stays local and is not shown in the chat reply.
+
+Copy Text
 
 ```
 tts:
@@ -237,9 +243,11 @@ tts:
     persona_prompt_file: ~/.hermes/tts/butler-voice.md
 ```
 
-### Audio Tags (Gemini, xAI)
+### [Audio Tags (Gemini, xAI)](#audio-tags-gemini-xai)Copy Anchor Link
 
 Google's Gemini 3.1 Flash TTS and xAI's Grok TTS support freeform square-bracket audio tags such as `[whispers]`, `[excitedly]`, `[very slow]`, `[laughs]`, and other expressive delivery notes. Enable `tts.gemini.audio_tags` or `tts.xai.auto_speech_tags` to have Hermes run a hidden rewrite pass before TTS. The rewrite inserts inline tags into the TTS script only; the visible chat reply stays unchanged.
+
+Copy Text
 
 ```
 tts:
@@ -259,7 +267,7 @@ The rewrite uses `auxiliary.tts_audio_tags` and defaults to your main chat model
 
 **Cloned-voice consent (OpenAI-compatible endpoints)**: some self-hosted OpenAI-compatible TTS servers reject a cloned voice with `400 consent_required` unless the request carries a `consent_attestation` field. Set `tts.openai.consent_attestation` to the attestation text your server expects; Hermes forwards it verbatim in the request body on every OpenAI-compatible path (whole-file synthesis, streaming, and the desktop's client-direct voice). Leave it unset for the official OpenAI API — when unset, the field is not sent.
 
-### Input length limits
+### [Input length limits](#input-length-limits)Copy Anchor Link
 
 Each provider has a documented per-request input-character cap. Hermes splits longer replies into ordered, sentence-aware chunks before calling the provider, so the full normalized text is preserved instead of silently truncated:
 
@@ -335,6 +343,8 @@ Falls back to provider default (10000)
 
 **Override per provider** with `max_text_length:` under the provider section of your TTS config:
 
+Copy Text
+
 ```
 tts:
   openai:
@@ -343,7 +353,7 @@ tts:
 
 Only positive integers are honored. Zero, negative, non-numeric, or boolean values fall through to the provider default, so a broken config can't accidentally bypass the provider request limit.
 
-### Telegram Voice Bubbles & ffmpeg
+### [Telegram Voice Bubbles & ffmpeg](#telegram-voice-bubbles--ffmpeg)Copy Anchor Link
 
 Telegram voice bubbles require Opus/OGG audio format:
 
@@ -356,6 +366,8 @@ Telegram voice bubbles require Opus/OGG audio format:
 -   **NeuTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
 -   **KittenTTS** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
 -   **Piper** outputs WAV and also needs **ffmpeg** to convert for Telegram voice bubbles
+
+Copy Text
 
 ```
 # Ubuntu/Debian
@@ -374,7 +386,7 @@ tip
 
 If you want voice bubbles without installing ffmpeg, switch to the OpenAI, ElevenLabs, or Mistral provider.
 
-### ElevenLabs: agent-selected voices
+### [ElevenLabs: agent-selected voices](#elevenlabs-agent-selected-voices)Copy Anchor Link
 
 With `tts.provider: elevenlabs` and `ELEVENLABS_API_KEY` set, the agent can pick a different voice for each `text_to_speech` call, for example one voice per character in a script. The ElevenLabs version of `text_to_speech` has two extra fields that other providers never see (they keep the configured voice):
 
@@ -390,9 +402,11 @@ The ElevenLabs API key needs the **Text to Speech** permission to speak and **Vo
 
 The agent can't listen to voices. It chooses from each voice's labels and description, and every result carries a `preview_url` you can open to hear the voice before committing to it.
 
-### xAI Custom Voices (voice cloning)
+### [xAI Custom Voices (voice cloning)](#xai-custom-voices-voice-cloning)Copy Anchor Link
 
 xAI supports cloning your voice and using it with TTS. Create a custom voice in the [xAI Console](https://console.x.ai/team/default/voice/voice-library), then set the resulting `voice_id` in your config:
+
+Copy Text
 
 ```
 tts:
@@ -403,13 +417,15 @@ tts:
 
 See the [xAI Custom Voices docs](https://docs.x.ai/developers/model-capabilities/audio/custom-voices) for details on recording, supported formats, and limits.
 
-### Piper (local, 44 languages)
+### [Piper (local, 44 languages)](#piper-local-44-languages)Copy Anchor Link
 
 Piper is a fast, local neural TTS engine from the Open Home Foundation (the Home Assistant maintainers). It runs entirely on CPU, supports **44 languages** with pre-trained voices, and needs no API key.
 
 **Install via `hermes tools`** → Voice & TTS → Piper. Hermes requests the `piper` extra through PM. From a prepared source checkout, the explicit command is `python -c "import pm; pm.sync_venv(['piper'], explicit=True)"`. Platform markers still apply.
 
 **Switch to Piper:**
+
+Copy Text
 
 ```
 tts:
@@ -424,6 +440,8 @@ On the first TTS call for a voice that isn't cached locally, Hermes runs `python
 
 **Using a pre-downloaded voice.** Set `tts.piper.voice` to an absolute path ending in `.onnx`:
 
+Copy Text
+
 ```
 tts:
   piper:
@@ -432,7 +450,7 @@ tts:
 
 **Advanced knobs** (`tts.piper.length_scale` / `noise_scale` / `noise_w_scale` / `volume` / `normalize_audio`, `use_cuda`) correspond 1:1 to Piper's `SynthesisConfig`. They're ignored on older `piper-tts` versions.
 
-### Warm-up and unload via speech toggles (local engines)
+### [Warm-up and unload via speech toggles (local engines)](#warm-up-and-unload-via-speech-toggles-local-engines)Copy Anchor Link
 
 Local engines (Piper, KittenTTS) load their model lazily, so without help the _first_ spoken reply after you turn speech on pays the whole model load — and on a fresh install the voice download — as silence before the first word. Hermes treats the speech-output toggles as the signal that TTS is about to be needed:
 
@@ -445,11 +463,13 @@ The Desktop calls `POST /api/audio/tts-lease` with `{"lease": "<name>", "active"
 
 The same lease also reaches user-declared providers, so a self-hosted TTS server can preload and unload its model on the toggles: a [command provider](#custom-command-providers) runs its optional `warm_command` / `release_command`, and a [Python plugin provider](#python-plugin-providers) gets `warm()` / `release()`.
 
-### Custom command providers
+### [Custom command providers](#custom-command-providers)Copy Anchor Link
 
 If a TTS engine you want isn't natively supported (VoxCPM, MLX-Kokoro, XTTS CLI, a voice-cloning script, anything else that exposes a CLI), you can wire it in as a **command-type provider** without writing any Python. Hermes writes the input text to a temp UTF-8 file, runs your shell command, and reads the audio file the command produced.
 
 Declare one or more providers under `tts.providers.<name>` and switch between them with `tts.provider: <name>` — the same way you switch between built-ins like `edge` and `openai`.
+
+Copy Text
 
 ```
 tts:
@@ -478,6 +498,8 @@ tts:
 
 **Subprocess environment:** command providers (TTS and STT) run with Hermes secrets scrubbed from the child environment — gateway bot tokens, LLM provider API keys, and internal relay credentials are removed; `PATH`, `HOME`, locale, and other normal variables are kept. If your command template needs its own API key from the environment (e.g. a `curl` one-liner), list the variable names under `env_passthrough` in the provider config. Hermes-managed provider keys such as `OPENAI_API_KEY` are refused there (dropped with a log warning); give the command's key its own variable name:
 
+Copy Text
+
 ```
 tts:
   providers:
@@ -487,17 +509,21 @@ tts:
       env_passthrough: [MYCLOUD_API_KEY]
 ```
 
-#### Example: Doubao (Chinese seed-tts-2.0)
+#### [Example: Doubao (Chinese seed-tts-2.0)](#example-doubao-chinese-seed-tts-20)Copy Anchor Link
 
 For high-quality Chinese TTS via ByteDance's [seed-tts-2.0](https://www.volcengine.com/docs/6561/1257544) bidirectional-streaming API, install the [`doubao-speech`](https://pypi.org/project/doubao-speech/) PyPI package and wire it in as a command provider:
 
 Install this external command provider in its own tool environment, not in Hermes's Python environment. Make its executable available on `PATH`.
+
+Copy Text
 
 ```
 pip install doubao-speech
 export VOLCENGINE_APP_ID="your-app-id"
 export VOLCENGINE_ACCESS_TOKEN="your-access-token"
 ```
+
+Copy Text
 
 ```
 tts:
@@ -513,7 +539,7 @@ tts:
 
 Credentials come from your shell environment (`VOLCENGINE_APP_ID` / `VOLCENGINE_ACCESS_TOKEN`) or `~/.doubao-speech/config.yaml`. Pick a voice by adding `--voice zh-female-warm` (or any other alias from `doubao-speech list-voices`) to the command. `doubao-speech` also bundles streaming ASR — see the [STT section below](#example-doubao--volcengine-asr) for Hermes integration. Source and full docs: [github.com/Hypnus-Yuan/doubao-speech](https://github.com/Hypnus-Yuan/doubao-speech).
 
-#### Placeholders
+#### [Placeholders](#placeholders)Copy Anchor Link
 
 Your command template can reference these placeholders. Hermes substitutes them at render time and shell-quotes each value for the surrounding context (bare / single-quoted / double-quoted), so paths with spaces and other shell-sensitive characters are safe.
 
@@ -551,7 +577,7 @@ Resolved speed multiplier (provider or global)
 
 Use `{{` and `}}` for literal braces.
 
-#### Optional keys
+#### [Optional keys](#optional-keys)Copy Anchor Link
 
 Key
 
@@ -595,7 +621,7 @@ unset
 
 Shell commands run when a surface toggles speech output on / when the last lease across surfaces is released — e.g. `curl -s localhost:5002/load?model={model}` to preload a local TTS server, and its `unload` counterpart. Best-effort and non-blocking: run in the background with the same `timeout`, `env_passthrough` and `{voice}` / `{model}` / `{speed}` placeholders as `command`; output is discarded and failures are only logged at debug.
 
-#### Behavior notes
+#### [Behavior notes](#behavior-notes)Copy Anchor Link
 
 -   **Built-in names always win.** A `tts.providers.openai` entry never shadows the native OpenAI provider, so no user config can silently replace a built-in.
 -   **Default delivery is a document.** Command providers deliver as regular audio attachments on every platform. Opt in to voice-bubble delivery per-provider with `voice_compatible: true`.
@@ -603,15 +629,15 @@ Shell commands run when a surface toggles speech output on / when the last lease
 -   **`type: command` is the default when `command:` is set.** Writing `type: command` explicitly is good practice but not required; an entry with a non-empty `command` string is treated as a command provider.
 -   **`{input_path}` / `{text_path}` are interchangeable.** Use whichever reads better in your command.
 
-#### Security
+#### [Security](#security)Copy Anchor Link
 
 Command-type providers run whatever shell command you configure, with your user's permissions. Hermes quotes placeholder values, never puts a caller-chosen output path into the command (the command writes a Hermes-named temp file), and enforces the configured timeout, but the command template itself is trusted local input — treat it the same way you would a shell script on your PATH.
 
-### Python plugin providers
+### [Python plugin providers](#python-plugin-providers)Copy Anchor Link
 
 For TTS engines that can't be expressed as a single shell command — Python SDKs without a CLI, streaming engines, voice-listing APIs, OAuth-refreshing auth — register a Python plugin via `ctx.register_tts_provider()`. The plugin **coexists with** (does not replace) the [Custom command providers](#custom-command-providers) registry; pick the surface that fits your engine.
 
-#### When to pick which
+#### [When to pick which](#when-to-pick-which)Copy Anchor Link
 
 Your backend has…
 
@@ -643,11 +669,13 @@ OAuth refresh flow (not a static bearer token)
 
 Built-ins always win, and command providers win over a same-name plugin — so plugins are safe to register against any non-built-in name without worrying about shadowing your existing config.
 
-#### Minimal plugin
+#### [Minimal plugin](#minimal-plugin)Copy Anchor Link
 
 Drop this in `~/.hermes/plugins/my-tts/`:
 
 `plugin.yaml`:
+
+Copy Text
 
 ```
 name: my-tts
@@ -656,6 +684,8 @@ description: "My custom Python TTS backend"
 ```
 
 `__init__.py`:
+
+Copy Text
 
 ```
 from agent.tts_provider import TTSProvider
@@ -695,7 +725,7 @@ def register(ctx):
 
 Enable it (`hermes plugins enable my-tts`), point `tts.provider` at it (`tts.provider: my-tts` in `config.yaml`), and the `text_to_speech` tool will route through your plugin.
 
-#### Optional hooks
+#### [Optional hooks](#optional-hooks)Copy Anchor Link
 
 Override these on your provider class for richer integration:
 
@@ -709,7 +739,7 @@ Override these on your provider class for richer integration:
 
 See `agent/tts_provider.py` for the full ABC including docstrings.
 
-## Voice Message Transcription (STT)
+## [Voice Message Transcription (STT)](#voice-message-transcription-stt)Copy Anchor Link
 
 Voice messages sent on Telegram, Discord, WhatsApp, Slack, or Signal are automatically transcribed and injected as text into the conversation. The agent sees the transcript as normal text.
 
@@ -749,7 +779,9 @@ Zero Config
 
 Local transcription works out of the box when `faster-whisper` is installed. If that's unavailable, Hermes can also use a local `whisper` CLI from common install locations (like `/opt/homebrew/bin`) or a custom command via `HERMES_LOCAL_STT_COMMAND`.
 
-### Configuration
+### [Configuration](#configuration-1)Copy Anchor Link
+
+Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -772,7 +804,7 @@ stt:
 
 Blank provider language settings in this example inherit the global `"en"`; they do not select auto-detection. See [STT language resolution](/docs/user-guide/configuration#speech-to-text-stt) for precedence, an auto-detection example, and command-backend limits.
 
-### Provider Details
+### [Provider Details](#provider-details)Copy Anchor Link
 
 **Local (faster-whisper)** — Runs Whisper locally via [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Uses CPU by default, GPU if available. Model sizes:
 
@@ -826,6 +858,8 @@ Best
 
 The first use downloads the selected model from `huggingface.co`; later loads prefer the local cache and do not require an online revision check. On networks where the Hub is unavailable, export an accessible mirror in the shell or service that starts Hermes:
 
+Copy Text
+
 ```
 HF_ENDPOINT=https://your-hugging-face-mirror.example
 HF_HUB_DISABLE_XET=1
@@ -843,11 +877,13 @@ HF_HUB_DISABLE_XET=1
 
 **Custom local CLI fallback** — Set `HERMES_LOCAL_STT_COMMAND` if you want Hermes to call a local transcription command directly. The command template supports `{input_path}`, `{output_dir}`, `{language}`, and `{model}` placeholders. Hermes tokenizes the rendered template into an argument list and executes it without a shell, so operators such as `|`, `>`, `&&`, and `;` are passed as literal arguments. Your command must write a `.txt` transcript somewhere under `{output_dir}`.
 
-#### Example: Doubao / Volcengine ASR
+#### [Example: Doubao / Volcengine ASR](#example-doubao--volcengine-asr)Copy Anchor Link
 
 If you use [`doubao-speech`](https://pypi.org/project/doubao-speech/) for Doubao TTS (see [above](#example-doubao-chinese-seed-tts-20)), the same package handles speech-to-text via the local-command STT surface:
 
 Install this external command provider in its own tool environment, not in Hermes's Python environment. Make its executable available on `PATH`.
+
+Copy Text
 
 ```
 pip install doubao-speech
@@ -858,11 +894,15 @@ export HERMES_LOCAL_STT_COMMAND='doubao-speech transcribe {input_path} --out {ou
 
 If a trusted local template intentionally needs pipes, redirects, or another shell feature, invoke the shell explicitly. Keep dynamic paths outside the shell program and pass them as positional arguments:
 
+Copy Text
+
 ```
 export HERMES_LOCAL_STT_COMMAND='sh -c '\''whisper "$1" --output_format txt --output_dir "$2" | tee "$2/whisper.log"'\'' _ {input_path} {output_dir}'
 ```
 
 On Windows, use an explicit `cmd /c` or PowerShell wrapper instead. An explicit wrapper makes shell interpretation an opt-in part of the configured argv rather than an implicit property of every local STT template.
+
+Copy Text
 
 ```
 stt:
@@ -871,7 +911,7 @@ stt:
 
 Hermes writes the incoming voice message to `{input_path}`, runs the command, and reads the `.txt` file produced under `{output_dir}`. Language is auto-detected by the Volcengine bigmodel endpoint.
 
-### Fallback Behavior
+### [Fallback Behavior](#fallback-behavior)Copy Anchor Link
 
 An **explicit** `stt.provider` selection (written in `config.yaml`, e.g. via `hermes tools`) is honored strictly — if that provider can't run, transcription fails with a clear error (`stt is configured to use <provider> (set via hermes tools), but <failure>. Run 'hermes tools' to change it.`) instead of silently switching engines. Note that `stt.provider: local` written in your config counts as an explicit selection.
 
@@ -883,11 +923,13 @@ When **no provider has ever been selected**, Hermes auto-detects from what's ava
 -   **Mistral key/SDK not set** → Skipped in auto-detect; falls through to next available provider
 -   **Nothing available** → Voice messages pass through with an accurate note to the user
 
-### STT custom command providers
+### [STT custom command providers](#stt-custom-command-providers)Copy Anchor Link
 
 If the STT engine you want isn't natively supported (Doubao ASR, NVIDIA Parakeet, a whisper.cpp build, an open-source SenseVoice CLI, anything else that exposes a shell command), wire it in as a **command-type provider** without writing any Python. Hermes runs your shell command against the audio file and reads back the transcript.
 
 Declare one or more providers under `stt.providers.<name>` and switch between them with `stt.provider: <name>` — same shape as the TTS [command-provider registry](#custom-command-providers), adapted for the input=audio → output=transcript direction.
+
+Copy Text
 
 ```
 stt:
@@ -913,7 +955,7 @@ stt:
 
 This complements the legacy `HERMES_LOCAL_STT_COMMAND` escape hatch via the built-in `local_command` path. Unlike the shell-driven command-provider registry, the legacy template is tokenized into argv and runs without implicit shell interpretation. Use `stt.providers.<name>` when you want **multiple** shell-driven STT engines, a name you can pick via `stt.provider`, or anything that needs per-provider `language` / `model` / `timeout`.
 
-#### STT placeholders
+#### [STT placeholders](#stt-placeholders)Copy Anchor Link
 
 Your command template can reference these placeholders. Hermes substitutes them at render time and shell-quotes each value for the surrounding context (bare / single-quoted / double-quoted), so paths with spaces are safe.
 
@@ -947,7 +989,7 @@ Configured language code (defaults to `en`)
 
 Use `{{` and `}}` for literal braces (handy when embedding JSON snippets in the command).
 
-#### How the transcript is read back
+#### [How the transcript is read back](#how-the-transcript-is-read-back)Copy Anchor Link
 
 After your command exits successfully:
 
@@ -959,7 +1001,7 @@ This lets you use the registry for both file-writing CLIs (`whisper-cli`, `parak
 
 For `format: json` / `srt` / `vtt`, Hermes returns the raw file content as the `transcript` field. Extracting `.text` from JSON is out of scope for the runner — either configure `format: txt`, or post-process JSON downstream.
 
-#### STT command-provider optional keys
+#### [STT command-provider optional keys](#stt-command-provider-optional-keys)Copy Anchor Link
 
 Key
 
@@ -997,21 +1039,21 @@ Forwarded to `{model}`. The `model=` argument to `transcribe_audio()` overrides 
 
 Transcode the input to 16 kHz mono m4a (ffmpeg) before the command runs; `{input_path}` then points at the normalized file.
 
-#### STT command-provider behavior notes
+#### [STT command-provider behavior notes](#stt-command-provider-behavior-notes)Copy Anchor Link
 
 -   **Built-ins always win.** Declaring `stt.providers.openai: type: command` does NOT override the real OpenAI Whisper handler. The built-in name is short-circuited before the command-provider resolver runs.
 -   **Process-tree cleanup.** A command running over `timeout` has its entire process tree killed, not just the shell wrapper. Long-running ASR pipelines that fork model-loading subprocesses are reaped reliably.
 -   **Shell-quoting is automatic.** Placeholders inside `'…'` get single-quote-safe escaping; inside `"…"` get `$`/`` ` ``/`"` escaping; outside quotes get `shlex.quote`. Don't pre-quote placeholder values.
 
-#### STT command-provider security
+#### [STT command-provider security](#stt-command-provider-security)Copy Anchor Link
 
 The shell command runs under the same user as Hermes with full filesystem access — same trust model as `tts.providers.<name>: type: command` and `HERMES_LOCAL_STT_COMMAND`. Only declare command providers from sources you trust.
 
-### Python plugin providers (STT)
+### [Python plugin providers (STT)](#python-plugin-providers-stt)Copy Anchor Link
 
 For STT engines that aren't built-in AND can't be expressed as a shell command (need a Python SDK, OAuth-refreshing auth, streaming chunks, etc.), register a Python plugin via `ctx.register_transcription_provider()`. The plugin **coexists with** the 8 built-in providers (`local`, `local_command`, `groq`, `openai`, `mistral`, `xai`, `elevenlabs`, `deepinfra`) and the `stt.providers.<name>: type: command` registry — built-ins keep their native implementations and always win on name collision; command providers win over plugins of the same name (config is more local than plugin install).
 
-#### When to pick which (STT)
+#### [When to pick which (STT)](#when-to-pick-which-stt)Copy Anchor Link
 
 Backend has…
 
@@ -1037,7 +1079,7 @@ A built-in already covers it (`local`, `groq`, `openai`, …)
 
 Set `stt.provider: <name>` — built-ins are inline
 
-#### Resolution order
+#### [Resolution order](#resolution-order)Copy Anchor Link
 
 1.  **`stt.provider` is a built-in name** → built-in dispatch. **Always wins.**
 2.  **`stt.provider` matches `stt.providers.<name>` with `command:` set** → command-provider runner (see [STT custom command providers](#stt-custom-command-providers)). Wins over a same-name plugin.
@@ -1046,9 +1088,11 @@ Set `stt.provider: <name>` — built-ins are inline
     -   otherwise the plugin's `transcribe()` is called with `model` (from the public `model=` arg, falling back to `stt.<provider>.model`) and the resolved `language` hint (see [STT language resolution](/docs/user-guide/configuration#speech-to-text-stt)).
 4.  **No match** → "No STT provider available" error.
 
-#### Per-provider config namespace
+#### [Per-provider config namespace](#per-provider-config-namespace)Copy Anchor Link
 
 Plugins read their per-provider configuration from `stt.<provider>` in `config.yaml`, mirroring how built-ins read `stt.openai.model` / `stt.mistral.model`:
+
+Copy Text
 
 ```
 stt:
@@ -1062,11 +1106,13 @@ stt:
 
 Other plugin-specific keys are read by the plugin itself.
 
-#### Minimal plugin
+#### [Minimal plugin](#minimal-plugin-1)Copy Anchor Link
 
 Drop this in `~/.hermes/plugins/my-stt/`:
 
 `plugin.yaml`:
+
+Copy Text
 
 ```
 name: my-stt
@@ -1075,6 +1121,8 @@ description: "My custom Python STT backend"
 ```
 
 `__init__.py`:
+
+Copy Text
 
 ```
 from agent.transcription_provider import TranscriptionProvider
@@ -1124,7 +1172,7 @@ def register(ctx):
 
 Enable it (`hermes plugins enable my-stt`), set `stt.provider: my-stt` in `config.yaml`, and voice-message transcription will route through your plugin.
 
-#### Optional hooks
+#### [Optional hooks](#optional-hooks-1)Copy Anchor Link
 
 Override these on your provider class for richer integration:
 
@@ -1133,3 +1181,19 @@ Override these on your provider class for richer integration:
 -   `get_setup_schema()` → return `{name, badge, tag, env_vars: [{key, prompt, url}]}` to power picker rows in `hermes tools` / `hermes setup` (the picker category for STT is not yet shipped — this metadata is available to plugins for forward compatibility).
 
 See `agent/transcription_provider.py` for the full ABC including docstrings.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tts.md)
+
+[
+
+Pets (Petdex Mascots)
+
+Previous Page
+
+](/docs/user-guide/features/pets)[
+
+Deliverable Mode
+
+Next Page
+
+](/docs/user-guide/features/deliverable-mode)

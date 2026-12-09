@@ -1,16 +1,22 @@
-# Checkpoints and /rollback
+# Checkpoints and /rollbackCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/checkpoints-and-rollback
+
+Using Hermes
 
 Hermes Agent can automatically snapshot your project before **destructive operations** and restore it with a single command. Checkpoints are **opt-in** as of v2 — most users never use `/rollback`, and the shadow-store storage is non-trivial over time, so the default is off.
 
 Enable checkpoints per-session with `--checkpoints`:
+
+Copy Text
 
 ```
 hermes chat --checkpoints
 ```
 
 Or enable globally in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 checkpoints:
@@ -19,7 +25,7 @@ checkpoints:
 
 This safety net is powered by an internal **Checkpoint Manager** that keeps a single shared shadow git repository under `~/.hermes/checkpoints/store/` — your real project `.git` is never touched. Every project the agent works in shares the same store, so git's content-addressable object DB deduplicates across projects and across turns.
 
-## What Triggers a Checkpoint
+## [What Triggers a Checkpoint](#what-triggers-a-checkpoint)Copy Anchor Link
 
 Checkpoints are taken automatically before:
 
@@ -28,7 +34,7 @@ Checkpoints are taken automatically before:
 
 The agent creates **at most one checkpoint per directory per turn**, so long-running sessions don't spam snapshots.
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 In-session slash commands:
 
@@ -86,7 +92,7 @@ Nuke the entire checkpoint base (asks first)
 
 Delete only the `legacy-*` archives from v1 migration
 
-## How Checkpoints Work
+## [How Checkpoints Work](#how-checkpoints-work)Copy Anchor Link
 
 At a high level:
 
@@ -97,9 +103,27 @@ At a high level:
     -   Stages into a per-project index, builds a tree, and commits to a per-project ref (`refs/hermes/<project-hash>`).
 -   These per-project refs form a checkpoint history that you can inspect and restore via `/rollback`.
 
-## Configuration
+```
+flowchart LR
+  user["User command\n(hermes, gateway)"]
+  agent["AIAgent\n(run_agent.py)"]
+  tools["File & terminal tools"]
+  cpMgr["CheckpointManager"]
+  store["Shared shadow store\n~/.hermes/checkpoints/store/"]
+
+  user --> agent
+  agent -->|"tool call"| tools
+  tools -->|"before mutate\nensure_checkpoint()"| cpMgr
+  cpMgr -->|"git add/commit-tree/update-ref"| store
+  cpMgr -->|"OK / skipped"| tools
+  tools -->|"apply changes"| agent
+```
+
+## [Configuration](#configuration)Copy Anchor Link
 
 Configure in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 checkpoints:
@@ -126,6 +150,8 @@ checkpoints:
 
 To disable everything:
 
+Copy Text
+
 ```
 checkpoints:
   enabled: false
@@ -134,15 +160,19 @@ checkpoints:
 
 When `enabled: false`, the Checkpoint Manager is a no-op and never attempts git operations. When `auto_prune: false`, the store grows until you run `hermes checkpoints prune` manually.
 
-## Listing Checkpoints
+## [Listing Checkpoints](#listing-checkpoints)Copy Anchor Link
 
 From a CLI session:
+
+Copy Text
 
 ```
 /rollback
 ```
 
 Hermes responds with a formatted list showing change statistics:
+
+Copy Text
 
 ```
 📸 Checkpoints for /path/to/project:
@@ -157,13 +187,17 @@ Hermes responds with a formatted list showing change statistics:
   /rollback <N> <file>      restore a single file from checkpoint N
 ```
 
-## Inspecting the Store from the Shell
+## [Inspecting the Store from the Shell](#inspecting-the-store-from-the-shell)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes checkpoints
 ```
 
 Sample output:
+
+Copy Text
 
 ```
 Checkpoint base: /home/you/.hermes/checkpoints
@@ -186,13 +220,17 @@ Clear with: hermes checkpoints clear-legacy
 
 Force a full sweep (ignores the 24h idempotency marker):
 
+Copy Text
+
 ```
 hermes checkpoints prune --retention-days 3 --max-size-mb 200
 ```
 
-## Previewing Changes with `/rollback diff`
+## [Previewing Changes with `/rollback diff`](#previewing-changes-with-rollback-diff)Copy Anchor Link
 
 Before committing to a restore, preview what has changed since a checkpoint:
+
+Copy Text
 
 ```
 /rollback diff 1
@@ -200,7 +238,9 @@ Before committing to a restore, preview what has changed since a checkpoint:
 
 This shows a git diff stat summary followed by the actual diff.
 
-## Restoring with `/rollback`
+## [Restoring with `/rollback`](#restoring-with-rollback)Copy Anchor Link
+
+Copy Text
 
 ```
 /rollback 1
@@ -213,9 +253,11 @@ Behind the scenes, Hermes:
 3.  Restores tracked files in your working directory — **preserving your hand-edits** (see below).
 4.  **Undoes the last conversation turn** so the agent's context matches the restored filesystem state.
 
-### User hand-edits are preserved by default
+### [User hand-edits are preserved by default](#user-hand-edits-are-preserved-by-default)Copy Anchor Link
 
 `/rollback <N>` restores only the files Hermes itself changed. Every successful `write_file` / `patch` records the file's content hash in an **agent-write ledger**; at restore time, any file whose current contents no longer match what Hermes last wrote (you edited it afterwards, or Hermes never touched it) is **skipped** instead of overwritten, and listed in the output:
+
+Copy Text
 
 ```
 ✅ Restored to checkpoint a1b2c3d4: before write_file
@@ -225,15 +267,19 @@ Use /rollback <N> --all to restore those too.
 
 To force the classic full restore that reverts everything — including your own edits — add `--all`:
 
+Copy Text
+
 ```
 /rollback 1 --all
 ```
 
 If the ledger is empty (a store created before this feature, or Hermes hasn't written any files in the project yet), `/rollback` falls back to the full restore automatically.
 
-## `/undo` lists the files the undone turns changed
+## [`/undo` lists the files the undone turns changed](#undo-lists-the-files-the-undone-turns-changed)Copy Anchor Link
 
 `/undo` only rewinds the conversation; it never touches files. When checkpoints are on and the undone turns changed files in the project, `/undo` adds one line naming them and pointing at `/rollback`:
+
+Copy Text
 
 ```
 /undo
@@ -244,23 +290,25 @@ The line names no checkpoint: run `/rollback` to see the list and pick the one t
 
 A whole-tree `/rollback` also undoes the newest remaining chat turn (step 4 above), but only when that turn made the checkpoint or came after it. After `/undo`, the turns you kept ended before the checkpoint, so they stay. Each checkpoint records its exact time; for a checkpoint made by an older version, only the second is known, and a kept turn in that same second is kept too.
 
-## Single-File Restore
+## [Single-File Restore](#single-file-restore)Copy Anchor Link
 
 Restore just one file from a checkpoint without affecting the rest of the directory:
+
+Copy Text
 
 ```
 /rollback 1 src/broken_file.py
 ```
 
-## Safety and Performance Guards
+## [Safety and Performance Guards](#safety-and-performance-guards)Copy Anchor Link
 
-### Nested Git repositories
+### [Nested Git repositories](#nested-git-repositories)Copy Anchor Link
 
 A checkpoint of a parent directory can store a nested repository as a Git **gitlink** (a commit reference), not a copy of its files. Recursive capture of nested repositories is not supported: their uncommitted edits and untracked files are not recoverable from that parent checkpoint. Checkpoints taken by this version or later are labelled in `/rollback` listings, for example `before write_file: app.py [nested git repos not captured: tool]`.
 
 If the selected checkpoint contains gitlinks, a full rollback (including `--all`) is refused before changing files or creating a pre-rollback snapshot. Selecting a nested repository, a file below it, or a Git pathspec matching it also refuses the restore rather than reporting success for uncaptured files. You can still restore unrelated captured files, for example `/rollback 1 notes.txt`. Keep separate backups or checkpoints taken directly from the nested repository's own working directory.
 
-### Container Backends
+### [Container Backends](#container-backends)Copy Anchor Link
 
 With a container terminal backend (`docker`, `modal`, `daytona`, `vercel_sandbox`, or a container plugin such as `singularity`), file paths belong to the sandbox rather than the host. Hermes therefore does not take checkpoints or record the agent-write ledger for those paths, and `/rollback` explains the limitation: it still lists existing host checkpoints but refuses diff and restore, on the CLI and in messaging-gateway chats alike; `/diff session` answers with the same reason. The TUI and Desktop behave the same: `/rollback list` still works while `/rollback diff` and `/rollback <N>` are refused with that reason. Local and SSH backends are unaffected. To point `terminal.cwd` at the container-side view of a mounted directory see [`terminal.docker_mount_cwd_to_workspace`](/docs/user-guide/configuration).
 
@@ -274,7 +322,9 @@ With a container terminal backend (`docker`, `modal`, `daytona`, `vercel_sandbox
 -   **No-change snapshots** — if there are no changes since the last snapshot, the checkpoint is skipped.
 -   **Non-fatal errors** — snapshot failures do not block your tools. Pruning failures are logged as warnings; explicit maintenance reports an error count.
 
-## Where Checkpoints Live
+## [Where Checkpoints Live](#where-checkpoints-live)Copy Anchor Link
+
+Copy Text
 
 ```
 ~/.hermes/checkpoints/
@@ -293,11 +343,13 @@ Each `<hash>` is derived from the absolute path of the working directory. You no
 
 The sibling `.checkpoints.lock` coordinates processes and survives a store clear. Do not remove it while Hermes is running.
 
-### Migration from v1
+### [Migration from v1](#migration-from-v1)Copy Anchor Link
 
 Before the v2 rewrite, each working directory got its own complete shadow git repo directly under `~/.hermes/checkpoints/<hash>/`. That layout couldn't dedup objects across projects and had a documented no-op pruner — the store would grow without bound.
 
 On first v2 run, any pre-v2 shadow repos are moved into `~/.hermes/checkpoints/legacy-<timestamp>/` so the new single-store layout starts clean. Old `/rollback` history is still reachable by manually inspecting the legacy archive with `git`; once you're confident you don't need it, run:
+
+Copy Text
 
 ```
 hermes checkpoints clear-legacy
@@ -305,7 +357,7 @@ hermes checkpoints clear-legacy
 
 to reclaim the space. Legacy archives are also swept by `auto_prune` after `retention_days`.
 
-## Best Practices
+## [Best Practices](#best-practices)Copy Anchor Link
 
 -   **Enable checkpoints only when you need them** — `hermes chat --checkpoints` or per-agent `enabled: true`.
 -   **Use `/rollback diff` before restoring** — preview what will change to pick the right checkpoint.
@@ -314,3 +366,19 @@ to reclaim the space. Legacy archives are also swept by `auto_prune` after `rete
 -   **Combine with Git worktrees** for maximum safety — keep each Hermes session in its own worktree/branch, with checkpoints as an extra layer.
 
 For running multiple agents in parallel on the same repo, see the guide on [Git worktrees](/docs/user-guide/git-worktrees).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
+
+[
+
+Security
+
+Previous Page
+
+](/docs/user-guide/security)[
+
+Overview
+
+Next Page
+
+](/docs/user-guide/features/overview)

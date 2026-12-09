@@ -1,10 +1,12 @@
-# Which File Does What?
+# Which File Does What?Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/which-file-does-what
 
+Using Hermes
+
 "I told my agent something and it forgot." "Which file is my agent's brain?" "I edited SOUL.md — why doesn't it know my name?" These questions all come down to the same thing: Hermes Agent is shaped by several markdown files, and each one has a different job. This page maps them all in one place. For depth on any of them, follow the links to [Persistent Memory](/docs/user-guide/features/memory), [Personality & SOUL.md](/docs/user-guide/features/personality), and [Context Files](/docs/user-guide/features/context-files).
 
-## The Master Table
+## [The Master Table](#the-master-table)Copy Anchor Link
 
 File
 
@@ -77,17 +79,17 @@ A useful shorthand:
 -   **MEMORY.md** is what the agent has _learned_ — it maintains this itself too.
 -   **AGENTS.md** (or `.hermes.md`) is what the _project_ needs — if it belongs to a project, it belongs here.
 
-## "Why did it forget what I just said?"
+## ["Why did it forget what I just said?"](#why-did-it-forget-what-i-just-said)Copy Anchor Link
 
 Memory (MEMORY.md and USER.md) is injected into the system prompt as a **frozen snapshot** captured once at session start — when the agent saves something mid-session, the change is persisted to disk immediately but won't appear in the system prompt until the next session starts. This is intentional: it preserves the LLM's prefix cache for performance, and tool responses always show the live state, so nothing is lost — start a new session and the updated memory is there. Full details in [How Memory Appears in the System Prompt](/docs/user-guide/features/memory#how-memory-appears-in-the-system-prompt).
 
-## Common Mix-Ups
+## [Common Mix-Ups](#common-mix-ups)Copy Anchor Link
 
-### "I put facts about myself in SOUL.md, but USER.md stayed empty"
+### ["I put facts about myself in SOUL.md, but USER.md stayed empty"](#i-put-facts-about-myself-in-soulmd-but-usermd-stayed-empty)Copy Anchor Link
 
 `SOUL.md` and `USER.md` are separate systems that never feed each other. `SOUL.md` is a personality file **you** edit directly — it shapes tone and identity, and its content is injected verbatim as slot #1 of the prompt. `USER.md` is part of persistent memory and is written by **the agent** through the `memory` tool. If you want facts about yourself in USER.md, tell the agent ("remember that I prefer concise answers") and it saves them — editing SOUL.md won't populate memory, and memory entries won't change the persona. Use SOUL.md for durable voice and personality guidance; leave preferences and profile facts to memory. See [What should go in SOUL.md?](/docs/user-guide/features/personality#what-should-go-in-soulmd) and [Two Targets Explained](/docs/user-guide/features/memory#two-targets-explained).
 
-### "I told it my name mid-session and it acted like it never heard it"
+### ["I told it my name mid-session and it acted like it never heard it"](#i-told-it-my-name-mid-session-and-it-acted-like-it-never-heard-it)Copy Anchor Link
 
 If the agent saved your name to memory, the save worked — check with the `memory` tool's responses or `hermes journey list`. What you're seeing is the frozen-snapshot rule above: the system prompt doesn't refresh mid-session, so the _injected_ memory block still shows the session-start state. The agent can still use what you told it within the current conversation (it's in the context), and the saved entry will be in the system prompt from the next session onward. The same applies to edits you make to `SOUL.md` or `AGENTS.md` while a session is running: context is assembled at session start, so restart the session to pick up changes. For long-running gateway conversations you do not want to reset, `hermes sessions refresh-prompts` makes them adopt the updated files on their next turn while keeping the history (see [Refresh Prompts After a Profile Update](/docs/user-guide/sessions#refresh-prompts-after-a-profile-update)).
 
@@ -98,8 +100,24 @@ Quick decision guide
 -   Want to set **project rules**? Put an `AGENTS.md` (or `.hermes.md`) in the project — [Context Files](/docs/user-guide/features/context-files).
 -   Need a **temporary** personality change? Use `/personality` — it's a session-level overlay, no file edits needed.
 
-## Related Docs
+## [Related Docs](#related-docs)Copy Anchor Link
 
 -   [Persistent Memory](/docs/user-guide/features/memory) — MEMORY.md, USER.md, the `memory` tool, capacity limits, `write_approval`
 -   [Personality & SOUL.md](/docs/user-guide/features/personality) — SOUL.md content guidance, `/personality` presets, the prompt stack
 -   [Context Files](/docs/user-guide/features/context-files) — AGENTS.md, `.hermes.md`, progressive discovery, security scanning
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/which-file-does-what.md)
+
+[
+
+Hermes Agent Configuration
+
+Previous Page
+
+](/docs/user-guide/configuration)[
+
+Managed Scope
+
+Next Page
+
+](/docs/user-guide/managed-scope)

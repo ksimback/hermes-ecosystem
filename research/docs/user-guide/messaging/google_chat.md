@@ -1,6 +1,8 @@
-# Google Chat Setup
+# Google Chat SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/google_chat
+
+Messaging PlatformsOther
 
 Connect Hermes Agent to Google Chat as a bot. The integration uses Cloud Pub/Sub pull subscriptions for inbound events and the Chat REST API for outbound messages. Equivalent ergonomics to Slack Socket Mode or Telegram long-polling: your Hermes process does not need a public URL, a tunnel, or a TLS certificate. It connects, authenticates, and listens on a subscription — the same way a Telegram bot listens on a token.
 
@@ -10,7 +12,7 @@ Workspace edition
 
 Google Chat is part of Google Workspace. You can use this integration with a personal Workspace (`@yourdomain.com` registered through Google) or a work Workspace where you have the Admin rights to publish an app. Gmail-only accounts cannot host Chat apps.
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 Component
 
@@ -38,7 +40,7 @@ Chat resource names (`users/{id}`) + email
 
 * * *
 
-## Step 1: Create or pick a GCP project
+## [Step 1: Create or pick a GCP project](#step-1-create-or-pick-a-gcp-project)Copy Anchor Link
 
 You need a Google Cloud project to host the Pub/Sub topic. If you don't have one, create it at [console.cloud.google.com](https://console.cloud.google.com) — personal accounts get a free tier that easily covers bot traffic.
 
@@ -46,7 +48,7 @@ Note the project ID (e.g., `my-chat-bot-123`). You'll use it in every subsequent
 
 * * *
 
-## Step 2: Enable two APIs
+## [Step 2: Enable two APIs](#step-2-enable-two-apis)Copy Anchor Link
 
 In the console, go to **APIs & Services → Library** and enable:
 
@@ -57,7 +59,7 @@ Both are free for the volumes a personal bot generates.
 
 * * *
 
-## Step 3: Create a Service Account
+## [Step 3: Create a Service Account](#step-3-create-a-service-account)Copy Anchor Link
 
 **IAM & Admin → Service Accounts → Create Service Account.**
 
@@ -72,7 +74,7 @@ A common mistake is to search for a Chat-specific IAM role and grant it at the p
 
 * * *
 
-## Step 4: Create the Pub/Sub topic and subscription
+## [Step 4: Create the Pub/Sub topic and subscription](#step-4-create-the-pubsub-topic-and-subscription)Copy Anchor Link
 
 **Pub/Sub → Topics → Create topic.**
 
@@ -88,7 +90,7 @@ After creation, the topic's detail page has a **Subscriptions** tab. Create one:
 
 * * *
 
-## Step 5: IAM binding on the topic (critical)
+## [Step 5: IAM binding on the topic (critical)](#step-5-iam-binding-on-the-topic-critical)Copy Anchor Link
 
 On the **topic** (not the subscription), add an IAM principal:
 
@@ -99,7 +101,7 @@ Without this, Google Chat cannot publish events to your topic and your bot will 
 
 * * *
 
-## Step 6: IAM binding on the subscription
+## [Step 6: IAM binding on the subscription](#step-6-iam-binding-on-the-subscription)Copy Anchor Link
 
 On the **subscription**, add your own Service Account as a principal:
 
@@ -110,7 +112,7 @@ Also grant `Pub/Sub Viewer` on the same subscription — Hermes calls `subscript
 
 * * *
 
-## Step 7: Configure the Chat app
+## [Step 7: Configure the Chat app](#step-7-configure-the-chat-app)Copy Anchor Link
 
 Go to **APIs & Services → Google Chat API → Configuration**.
 
@@ -125,15 +127,17 @@ Save.
 
 * * *
 
-## Step 8: Install the bot in a test space
+## [Step 8: Install the bot in a test space](#step-8-install-the-bot-in-a-test-space)Copy Anchor Link
 
 Open Google Chat in a browser. Start a DM with your app by searching for its name in the **\+ New Chat** menu. The first time you message it, Google sends an `ADDED_TO_SPACE` event that Hermes uses to cache the bot's own `users/{id}` for self-message filtering.
 
 * * *
 
-## Step 9: Configure Hermes
+## [Step 9: Configure Hermes](#step-9-configure-hermes)Copy Anchor Link
 
 Add the Google Chat section to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 # Required
@@ -156,6 +160,8 @@ Under a [multi-agent gateway](/docs/user-guide/multi-profile-gateways), every `G
 
 Install the Google Chat adapter dependencies through its maintained installer. It applies the same pinned security floors used by the runtime checks:
 
+Copy Text
+
 ```
 python -m plugins.platforms.google_chat.oauth --install-deps
 ```
@@ -164,11 +170,15 @@ python -m plugins.platforms.google_chat.oauth --install-deps
 
 Start the gateway:
 
+Copy Text
+
 ```
 hermes gateway
 ```
 
 You should see a log line like:
+
+Copy Text
 
 ```
 [GoogleChat] Connected; project=my-chat-bot-123, subscription=<redacted>,
@@ -177,9 +187,11 @@ You should see a log line like:
 
 Send "hola" in the test DM. The bot posts a "Hermes is thinking…" marker, then edits that same message in place with the real response — no "message deleted" tombstones.
 
-### Customizing the working-state marker
+### [Customizing the working-state marker](#customizing-the-working-state-marker)Copy Anchor Link
 
 The marker text is configurable via `typing_status_text` in `~/.hermes/config.yaml` — e.g. a kitten assistant named Ada:
+
+Copy Text
 
 ```
 platforms:
@@ -192,7 +204,7 @@ Unlike Slack's ephemeral status line, this is a **real posted message** that get
 
 * * *
 
-## Formatting and capabilities
+## [Formatting and capabilities](#formatting-and-capabilities)Copy Anchor Link
 
 Google Chat renders a limited markdown subset:
 
@@ -218,17 +230,17 @@ Message size limit: 4000 characters per message. Longer agent responses are auto
 
 Thread support: when a user replies inside a thread, Hermes detects the `thread.name` and posts its reply in the same thread, so each thread gets a separate Hermes session.
 
-### Clarify questions as interactive cards
+### [Clarify questions as interactive cards](#clarify-questions-as-interactive-cards)Copy Anchor Link
 
 When the agent asks a multiple-choice clarify question, the adapter renders it as a native **Card v2** with one button per choice plus an **"Other / type answer"** button, instead of a plain numbered text list. Clicking a button answers the question directly (`CARD_CLICKED` events route the choice back into the waiting session). If the card fails to send, or the question has no fixed choices, the adapter falls back to the standard text clarify. No configuration needed.
 
 * * *
 
-## Step 10: Native attachment delivery (optional)
+## [Step 10: Native attachment delivery (optional)](#step-10-native-attachment-delivery-optional)Copy Anchor Link
 
 Out of the box the bot can post text, inline images via URL, and download cards for audio/video/documents. To deliver **native** Chat attachments — the same file widget you get when a human drags-and-drops a file — each user authorizes the bot once via a per-user OAuth flow.
 
-### Why a separate flow
+### [Why a separate flow](#why-a-separate-flow)Copy Anchor Link
 
 Google Chat's `media.upload` endpoint hard-rejects service-account auth:
 
@@ -236,12 +248,14 @@ Google Chat's `media.upload` endpoint hard-rejects service-account auth:
 
 There's no IAM role or scope that fixes this. The endpoint only accepts user credentials. So the bot has to act _as a user_ whenever it uploads a file — specifically, as the user who asked for the file.
 
-### One-time setup (per agent)
+### [One-time setup (per agent)](#one-time-setup-per-profile)Copy Anchor Link
 
 1.  Go to **APIs & Services → Credentials** in the same GCP project.
 2.  **Create credentials → OAuth client ID → Desktop app**.
 3.  Download the JSON. Move it onto the host that runs Hermes.
 4.  Register the client with Hermes (run under the agent you want it scoped to):
+
+Copy Text
 
 ```
 # Default profile:
@@ -255,7 +269,7 @@ hermes -p <profile> python -m plugins.platforms.google_chat.oauth \
 
 That writes the client secret into the active agent's Hermes home (e.g. `~/.hermes/google_chat_user_client_secret.json` for the default agent). The client secret is **agent-scoped, not shared across agents** — each agent registers its own. This is deliberate: agents are isolated auth boundaries, so two agents can point at different Google OAuth apps / accounts. Register it once per agent that needs Google Chat attachment delivery.
 
-### Per-user authorization (in chat)
+### [Per-user authorization (in chat)](#per-user-authorization-in-chat)Copy Anchor Link
 
 Each user runs the flow once, in their own DM with the bot:
 
@@ -268,11 +282,11 @@ The token lands at `~/.hermes/google_chat_user_tokens/<sanitized_email>.json`. S
 
 To revoke later: `/setup-files revoke` deletes only that user's token. Other users' tokens are untouched.
 
-### Scope
+### [Scope](#scope)Copy Anchor Link
 
 The flow requests exactly one scope: `chat.messages.create`. That covers both `media.upload` and the `messages.create` that references the uploaded `attachmentDataRef`. No Drive, no broader Chat scopes — this is least-privilege on purpose.
 
-### Multi-user behavior
+### [Multi-user behavior](#multi-user-behavior)Copy Anchor Link
 
 When the asker has no per-user token yet, the bot falls back to a legacy single-user token at `~/.hermes/google_chat_user_token.json` (if present from a pre-multi-user install). When neither is available, the bot posts a clear text notice telling the asker to run `/setup-files`.
 
@@ -280,7 +294,7 @@ A user revoking only clears their own slot. A 401/403 from one user's token evic
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 **Bot stays silent after sending "hola."**
 
@@ -308,6 +322,8 @@ The asker has no per-user OAuth token and there's no legacy fallback. Run `/setu
 
 The one-time setup wasn't done _for this agent_ (the client secret is agent-scoped, so a registration under one agent won't be seen by another). From a terminal, run it under the agent the gateway uses:
 
+Copy Text
+
 ```
 # Default profile:
 python -m plugins.platforms.google_chat.oauth \
@@ -326,10 +342,26 @@ The auth code is single-use and short-lived (typically a few minutes). Send `/se
 
 * * *
 
-## Security notes
+## [Security notes](#security-notes)Copy Anchor Link
 
 -   **Service Account scope**: the adapter requests `chat.bot` and `pubsub` scopes. IAM should be the actual enforcement — grant your SA the minimum (`roles/pubsub.subscriber` + `roles/pubsub.viewer` on the subscription), not project-level or org-level Pub/Sub roles.
 -   **Attachment download protection**: Hermes will only attach the SA bearer token to URLs whose host matches a short allowlist of Google-owned domains (`googleapis.com`, `drive.google.com`, `lh[3-6].googleusercontent.com`, and a few others). Any other host is rejected before the HTTP request, to protect against SSRF scenarios where a crafted event could redirect the bearer token to the GCE metadata service.
 -   **Redaction**: Service Account emails, subscription paths, and topic paths are stripped from log output by `agent/redact.py`. The debug envelope dump (`GOOGLE_CHAT_DEBUG_RAW=1`) routes through the same redaction filter and logs at DEBUG level.
 -   **Compliance**: if you plan to connect this bot to a regulated workspace (anything with a data-residency or AI-governance policy), get that approval before the first install.
 -   **User OAuth scope**: the per-user attachment flow requests _only_ `chat.messages.create` — the minimum that covers `media.upload` plus the follow-up `messages.create`. Tokens are persisted as plain JSON at `~/.hermes/google_chat_user_tokens/<sanitized_email>.json` (filesystem permissions are the protection — same model as the SA key file). Each token is owned by exactly one user; revoke is scoped to that user.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
+
+[
+
+Photon iMessage
+
+Previous Page
+
+](/docs/user-guide/messaging/photon)[
+
+LINE
+
+Next Page
+
+](/docs/user-guide/messaging/line)

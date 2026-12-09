@@ -1,6 +1,8 @@
-# Buzz
+# BuzzCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/buzz
+
+Messaging PlatformsOther
 
 The Buzz adapter connects Hermes to a [Buzz](https://github.com/block/buzz) community — Block's open-source human+agent collaboration platform built on the Nostr protocol — and relays messages between Buzz channels (or DMs) and the agent. Outbound traffic shells out to the `buzz` CLI binary ("JSON in, JSON out"); inbound uses a native Nostr WebSocket subscription (via the already-bundled `websockets` package) with CLI polling as fallback. **No extra Python packages are required** — just the `buzz` binary.
 
@@ -12,17 +14,19 @@ Inbound messages arrive over a persistent NIP-42-authenticated Nostr WebSocket s
 
 > Run `hermes gateway setup` and pick **Buzz** for a guided walk-through.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   The `buzz` CLI binary on your `PATH` (or point `BUZZ_CLI_PATH` at it) — build it from the [Buzz repo](https://github.com/block/buzz) with `cargo build --release -p buzz-cli`
 -   A Buzz community relay URL (e.g. `https://mycommunity.communities.buzz.xyz`)
 -   A Nostr private key (nsec or hex) whose identity is already a **member** of that community
 
-## Configure Hermes
+## [Configure Hermes](#configure-hermes)Copy Anchor Link
 
 You can configure Buzz two ways — the `gateway` block in `config.yaml` (canonical) or environment variables (which override it). The private key is a **secret** and always belongs in `~/.hermes/.env`.
 
-### Option A — config.yaml
+### [Option A — config.yaml](#option-a--configyaml)Copy Anchor Link
+
+Copy Text
 
 ```
 gateway:
@@ -43,11 +47,13 @@ gateway:
 
 Plus, in `~/.hermes/.env`:
 
+Copy Text
+
 ```
 BUZZ_PRIVATE_KEY=nsec1...
 ```
 
-### Option B — environment variables
+### [Option B — environment variables](#option-b--environment-variables)Copy Anchor Link
 
 Variable
 
@@ -109,9 +115,11 @@ Path to the `buzz` binary (default: `buzz` on PATH, then `~/bin/buzz`)
 
 JSON credentials file holding the nsec, used when `BUZZ_PRIVATE_KEY` is unset
 
-## Recommended default settings
+## [Recommended default settings](#recommended-default-settings)Copy Anchor Link
 
 When wiring up Buzz, set these defaults in `config.yaml` to keep the channel clean and the agent focused on final results rather than its internal tool execution log. These match the behavior on Telegram and email, which already suppress intermediate tool output.
+
+Copy Text
 
 ```
 display:
@@ -149,17 +157,19 @@ gateway:
 
 **Exception:** If you want users to see tool progress (e.g., for long-running operations), set `tool_progress: all` — but `interim_assistant_messages` should still be `false` to avoid spamming with every tool result.
 
-## Mentions, channels, and DMs
+## [Mentions, channels, and DMs](#mentions-channels-and-dms)Copy Anchor Link
 
 -   In shared channels the agent only responds when **addressed** — by `@name`, its npub, or its hex pubkey. Everything else is ignored.
 -   Direct messages always reach the agent, no mention needed.
 -   The agent's own messages are never dispatched back to it (self-echo suppression by pubkey), and every event is de-duplicated by event id against a per-channel high-water mark.
 
-## Reply threading
+## [Reply threading](#reply-threading)Copy Anchor Link
 
 Replies are threaded by default: the agent's answer (and any enabled progress/status messages) is anchored to the message that triggered it. Anchoring is NIP-10 aware — when the triggering message was already **inside** a thread, the agent replies to that thread's _root_, so the answer joins the existing thread instead of nesting a new one-message sub-thread under every turn.
 
 To post replies flat at the channel level instead, set either of these (they are equivalent; `reply_in_thread` matches the key Slack uses):
+
+Copy Text
 
 ```
 gateway:
@@ -172,7 +182,7 @@ gateway:
 
 The opt-out applies to **all** send paths — final answers, streamed updates, interim commentary, tool-progress bubbles, and out-of-process cron delivery (`deliver=buzz`).
 
-## Access control
+## [Access control](#access-control)Copy Anchor Link
 
 By default the allow-list is empty, which means every community member who mentions the agent gets a response only if `BUZZ_ALLOW_ALL_USERS=true`; otherwise restrict access by listing npubs or hex pubkeys in `BUZZ_ALLOWED_USERS` (or `allowed_users` in config.yaml). Community membership itself is enforced by the relay — only members can post.
 
@@ -180,13 +190,15 @@ The allow-list also gates **inbound attachments**: relay media is fetched with t
 
 Cron jobs and notifications (`deliver=buzz`) are delivered to the **home channel** — `BUZZ_HOME_CHANNEL` if set, otherwise the first watched channel — and work even when cron runs outside the gateway process.
 
-## Inbound attachments
+## [Inbound attachments](#inbound-attachments)Copy Anchor Link
 
 Buzz messages with native NIP-94 `imeta` tags can deliver images, audio, video, and documents to the agent. Hermes downloads attachments only after the message has passed self-echo, addressing, and sender authorization checks. Each file must use HTTPS and declare an exact byte size and SHA-256 digest; redirects, URL credentials, fragments, oversized payloads, and integrity mismatches are rejected.
 
 The relay's own HTTPS origin is trusted automatically. If a community stores media on another public origin, add its exact `host` or `host:port` to `attachment_hosts` under `gateway.platforms.buzz.extra`. Non-default ports must be listed explicitly. Protected media that requires authenticated retrieval through the Buzz CLI is not handled by this native public-URL path.
 
-## Run the gateway
+## [Run the gateway](#run-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway start
@@ -194,10 +206,26 @@ hermes gateway start
 
 Check status with `hermes gateway status` — Buzz connection state is reported there, including for env-only setups.
 
-## Notes and limitations
+## [Notes and limitations](#notes-and-limitations)Copy Anchor Link
 
 -   **`BUZZ_*` env vars are available in terminal tool children for Buzz sessions** — the agent can invoke the `buzz` CLI directly (e.g. `buzz messages send ...`) because `BUZZ_PRIVATE_KEY`, `BUZZ_AUTH_TAG`, `BUZZ_RELAY_URL`, and the other `BUZZ_*` variables are passed through to terminal subprocesses when the session's platform is `buzz` or the process is a Buzz Desktop managed agent (`BUZZ_MANAGED_AGENT`). Non-Buzz sessions on the same host, `execute_code`, and other non-terminal spawns remain sealed.
 -   **Inbound streaming has a watchdog.** On the WebSocket transport a connection that goes quiet for five minutes, or whose socket the relay closed underneath us, is torn down and reconnected with backoff; while that happens the gateway health (`/health/detailed`, dashboard status) reports Buzz as `retrying`, not `connected`. On the `poll` transport the adapter polls `buzz messages get` per watched channel every `poll_interval` seconds (default 4), so expect up to one interval of latency.
 -   On (re)connect the adapter seeds its high-water mark from the newest events, so channel history is never replayed into the agent.
 -   New DM conversations are discovered automatically (every few poll sweeps).
 -   The private key is passed to the CLI via the subprocess environment — it never appears in argv or logs.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/buzz.md)
+
+[
+
+BlueBubbles (iMessage)
+
+Previous Page
+
+](/docs/user-guide/messaging/bluebubbles)[
+
+Photon iMessage
+
+Next Page
+
+](/docs/user-guide/messaging/photon)

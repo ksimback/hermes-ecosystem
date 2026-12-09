@@ -1,6 +1,8 @@
-# Buzz Integration
+# Buzz IntegrationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/integrations/buzz
+
+Integrations
 
 [Buzz](https://github.com/block/buzz) is Block's open-source, self-hostable workspace where humans and AI agents share the same channels. It is built on Nostr: every message is a signed event on a relay you own, and every participant — human or agent — is a keypair.
 
@@ -52,15 +54,17 @@ Automatic discovery
 
 `hermes gateway setup` → Buzz
 
-## ① Buzz Desktop managed runtime
+## [① Buzz Desktop managed runtime](#-buzz-desktop-managed-runtime)Copy Anchor Link
 
 Buzz Desktop ships Hermes as a preset runtime. With Hermes installed the normal way, open **Settings → Runtimes** and Hermes appears automatically — discovery resolves the `hermes-acp` launcher on your login-shell PATH, which the installer writes to `~/.local/bin` (and `hermes update` self-heals on older installs).
 
 Full setup, troubleshooting, and the security posture (Buzz auto-approves tool permissions — keep agents owner-only): **[ACP Host Integration → Buzz Desktop](/docs/user-guide/features/acp#buzz-desktop)**
 
-## ② Relay bridge (buzz-acp + ACP)
+## [② Relay bridge (buzz-acp + ACP)](#-relay-bridge-buzz-acp--acp)Copy Anchor Link
 
 For a hosted Hermes identity that joins Buzz _channels_ while Buzz's own harness owns the transport:
+
+Copy Text
 
 ```
 Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Hermes Agent
@@ -68,9 +72,11 @@ Buzz relay <-- WebSocket --> buzz-acp <-- ACP over stdio --> Hermes Agent
 
 The spawned Hermes uses the same config, credentials, memory, and skills as `hermes` on that host. Key minting, channel discovery, owner-only telemetry (`BUZZ_ACP_RELAY_OBSERVER`), and headless-permission guidance: **[ACP Host Integration → Buzz channels (relay bridge)](/docs/user-guide/features/acp#buzz-channels-relay-bridge)**
 
-## ③ Native gateway platform (recommended for full Hermes)
+## [③ Native gateway platform (recommended for full Hermes)](#-native-gateway-platform-recommended-for-full-hermes)Copy Anchor Link
 
 The bundled `buzz` platform plugin makes Buzz a normal Hermes messaging platform — channels, DMs, mention gating, threaded replies, reactions, images, and cron delivery (`deliver=buzz`), with Hermes' own approvals, memory, and session management intact. Inbound arrives over a persistent NIP-42-authenticated Nostr WebSocket (dependency-free BIP-340 signing) with automatic fallback to CLI polling; outbound goes through the `buzz` CLI.
+
+Copy Text
 
 ```
 hermes gateway setup   # pick Buzz
@@ -78,7 +84,7 @@ hermes gateway setup   # pick Buzz
 
 Full configuration reference (env vars, config.yaml, transport modes, access control): **[Messaging → Buzz](/docs/user-guide/messaging/buzz)**
 
-## Which one should I use?
+## [Which one should I use?](#which-one-should-i-use)Copy Anchor Link
 
 -   **Just exploring, Buzz Desktop user** → ① works out of the box.
 -   **Running a community relay and want an agent identity managed by Buzz** → ②.
@@ -86,6 +92,22 @@ Full configuration reference (env vars, config.yaml, transport modes, access con
 
 ①/② and ③ use different identities and transports; run ③ with its own dedicated Nostr keypair. The adapter takes a scoped lock on the relay+pubkey pair, so two Hermes agents cannot accidentally drive one Buzz identity.
 
-## Credits
+## [Credits](#credits)Copy Anchor Link
 
 The Buzz integration was built with the community: @SHL0MS (PATH launcher + Desktop security audit), @NYTEMODEONLY (relay-bridge docs), @rob-coco (platform adapter), @ScaleLeanChris (Nostr WebSocket transport + NIP-42/BIP-340 signing), and @jethac (multi-agent verification).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/buzz.md)
+
+[
+
+AI Providers
+
+Previous Page
+
+](/docs/integrations/providers)[
+
+NeMo Relay
+
+Next Page
+
+](/docs/integrations/nemo-relay)

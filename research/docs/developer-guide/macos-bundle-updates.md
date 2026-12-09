@@ -1,12 +1,14 @@
-# macOS bundle updates
+# macOS bundle updatesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/macos-bundle-updates
+
+Developer GuidePackaging & Releases
 
 Tagged macOS bundles use `electron-updater`. The bundled and Light stamps name that owner. Stable and canary are separate application identities; each updates within its baked channel. Development and bootstrap installs keep checkout updates.
 
 One-off builds carry `source: commit-build` and have no updater. Their package identity includes the short commit SHA, so different commit builds can coexist. Checks and apply requests explain that the developer must provide a new build. This applies to the desktop and its bundled CLI, not to an unrelated remote backend the desktop connects to.
 
-## Feed contract
+## [Feed contract](#feed-contract)Copy Anchor Link
 
 Channel registration lives in R2 at `releases/channels/NAME.json`, not in a checked-in channel map. Channel bundles resolve that record and its digest-bound build manifest before selecting an immutable native feed. The admitted request keeps the application identity stable across builds and records the source commit separately from the increasing native package version.
 
@@ -24,11 +26,11 @@ The current workflow builds the bundled variant on ARM64 runners only; there is 
 
 `python -m scripts.releases.r2 finalize` requires exactly one metadata file, named `arm64-CHANNEL-mac.yml`. It rejects wrong versions, variants, architectures, hashes and inconsistent legacy path fields. Each referenced ZIP/DMG is streamed back and checked against its SHA-512 and size. Publication checks the live version, conditionally replaces its ETag, and reads back the resulting feed. Same-tag macOS artifacts cannot be overwritten with different bytes. Mutable feeds use `Cache-Control: no-store`. Canary retention protects the artifacts and blockmaps referenced by live feeds. An unreadable feed prevents pruning.
 
-## Client lifecycle
+## [Client lifecycle](#client-lifecycle)Copy Anchor Link
 
 Checks never download automatically. Apply rechecks the release, downloads it, and waits for Squirrel.Mac to accept the signed app. Only then does Hermes stop its app-owned backends and request installation/relaunch. Unrelated quits do not trigger installation. Downloads and native-verification failures leave backends running. Concurrent checks cannot replace an apply operation's target. The existing checkout updater never mutates the sealed app bundle.
 
-## Release environment
+## [Release environment](#release-environment)Copy Anchor Link
 
 The existing `release-signing` environment supplies:
 
@@ -39,8 +41,24 @@ The existing `release-signing` environment supplies:
 
 Publishing requires the Apple credentials. The `afterSign` hook owns `.app` notarization (so electron-builder's second notarization path is disabled), and `artifactBuildCompleted` (`scripts/notarize-dmg.mjs`) signs the outer `.dmg` with `--timestamp`, notarizes and staples it, verifies `codesign`, `stapler`, and `spctl -t open --context context:primary-signature`, and refreshes `.dmg.blockmap` and feed hashes from the stapled bytes. The publish gate and macOS smoke verify both the outer `.dmg` and the contained `.app`. Recording the build refuses an update ZIP of 1 GiB (1,073,741,824 bytes) or more: Squirrel.Mac before Electron 44.7, which v0.22.0 ships, reads the whole ZIP into memory and crashes downloading one that size ([electron/electron#55089](https://github.com/electron/electron/issues/55089)). The Darwin publish job waits for the arm64 build and its smoke, and serializes channel writes.
 
-## Verification limits
+## [Verification limits](#verification-limits)Copy Anchor Link
 
 Helper tests exercise the strategy, native-event ordering, feed validation, conditional publication, and retention. They are not proof of a signed install or actual app replacement.
 
 Native macOS packaged-update drivers are part of the existing [install/update family](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/BUNDLED_UPDATES.md). The stable gate requires signed-package transitions on both architectures. Each acceptance claim needs a successful native run for the exact old/new package pair. Workflow definitions and historical helper results do not establish acceptance of the current head. See [PM audit status](/docs/developer-guide/pm-audit-status) for scoped receipts.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/macos-bundle-updates.md)
+
+[
+
+Stable release admission and promotion
+
+Previous Page
+
+](/docs/developer-guide/stable-releases)[
+
+PM audit remediation status
+
+Next Page
+
+](/docs/developer-guide/pm-audit-status)

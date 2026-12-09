@@ -1,10 +1,12 @@
-# LLM and Model Providers
+# LLM and Model ProvidersCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/integrations/providers
 
+Integrations
+
 This page covers setting up inference providers for Hermes Agent — from cloud APIs like OpenRouter and Anthropic, to self-hosted endpoints like Ollama and vLLM, to advanced routing and fallback configurations. You need at least one provider configured to use Hermes.
 
-## Inference Providers
+## [Inference Providers](#inference-providers)Copy Anchor Link
 
 You need at least one way to connect to an LLM. Use `hermes model` to switch providers and models interactively, or configure directly:
 
@@ -194,9 +196,11 @@ Model key alias
 
 In the `model:` config section, you can use either `default:` or `model:` as the key name for your model ID. Both `model: { default: my-model }` and `model: { model: my-model }` work identically.
 
-### Nous Portal
+### [Nous Portal](#nous-portal)Copy Anchor Link
 
 [Nous Portal](https://portal.nousresearch.com) is Nous Research's unified subscription gateway and **the recommended way to run Hermes Agent**. One OAuth login covers 300+ frontier agentic models (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM, MiniMax, Grok, ...) plus the [Tool Gateway](/docs/user-guide/features/tool-gateway) (web search, image generation, TTS, browser automation) — billed against your Nous subscription instead of separate per-provider accounts.
+
+Copy Text
 
 ```
 hermes setup --portal     # fresh install — OAuth + provider + gateway in one command
@@ -220,6 +224,8 @@ If a token refresh fails with a terminal error (HTTP 4xx, `invalid_grant`, revok
 
 Device login can fail with `[SSL: UNEXPECTED_EOF_WHILE_READING]` or a TLS handshake timeout on Python/OpenSSL 3.5+ when a middlebox rejects post-quantum groups such as X25519MLKEM768 (curl may still work). A one-off dropped connection is not fatal: while waiting for your browser approval Hermes keeps polling through up to six consecutive transport errors (and retries the device-code request and token exchange twice) before giving up, so only a persistently broken network surfaces this error. Hermes does not change default TLS policy. Point `OPENSSL_CONF` at a config that restricts `Groups` to classic curves before running `hermes model`, or diagnose with TLS 1.2:
 
+Copy Text
+
 ```
 openssl_conf = openssl_init
 
@@ -241,7 +247,7 @@ Nous Tool Gateway
 
 Paid Nous Portal subscribers also get access to the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** — web search, image generation, TTS, and browser automation routed through your subscription. No extra API keys needed. On a fresh install, `hermes setup --portal` logs you in, sets Nous as your provider, and turns the gateway on in one command. Existing users can enable it from `hermes model` or per-tool from `hermes tools`. Inspect routing at any time with `hermes portal info`.
 
-### Two Commands for Model Management
+### [Two Commands for Model Management](#two-commands-for-model-management)Copy Anchor Link
 
 Hermes has **two** model commands that serve different purposes:
 
@@ -265,7 +271,7 @@ Quick switch between **already-configured** providers and models
 
 If you're trying to switch to a provider you haven't set up yet (e.g. you only have OpenRouter configured and want to use Anthropic), you need `hermes model`, not `/model`. Exit your session first (`Ctrl+C` or `/quit`), run `hermes model`, complete the provider setup, then start a new session.
 
-### Subscription plans: what your plan pays for
+### [Subscription plans: what your plan pays for](#subscription-plans-what-your-plan-pays-for)Copy Anchor Link
 
 Several providers let you sign in to Hermes with a **consumer subscription** (Claude Max, ChatGPT, SuperGrok / X Premium+, …) instead of an API key. What that subscription actually pays for — and what it doesn't — differs per provider, and it's the single most common source of billing surprises. The table below is the short version; each provider's own section has the details.
 
@@ -329,7 +335,7 @@ Included monthly allowance pooled across all supported Gemini release models (`G
 
 `Gemini API key` / Google Cloud pay-per-token billing (and separate from AI Studio / Antigravity limits)
 
-Runs under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) (no Zero Data Retention); sign-in grants expire every 7 days; hitting the monthly `429` pauses all supported Gemini models together (continue in [Antigravity](https://antigravity.google/) or switch to a `Gemini API key`)
+Runs under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services) (no Zero Data Retention); sign-in grants expire every 7 days; hitting the monthly `429` pauses all supported Gemini models together (wait for reset or switch to a `Gemini API key`)
 
 **Anthropic.** The OAuth path routes as Claude Code against your Anthropic account and **only works on a Claude Max plan with purchased extra usage credits** — the base Max allowance is never consumed by Hermes, only the extra/overage credits on top. Claude Pro subscribers cannot use this path; the supported alternative is an `ANTHROPIC_API_KEY`, billed pay-per-token against that key's organization at standard API pricing. See [Anthropic (Native)](#anthropic-native) below.
 
@@ -337,13 +343,13 @@ Runs under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/t
 
 **xAI (SuperGrok / X Premium+).** Browser OAuth works with either an active SuperGrok subscription or an X Premium+ subscription on the linked X account, and the same bearer token is reused by direct-to-xAI tools (TTS, image gen, video gen, transcription, X Search). If inference returns `HTTP 403` after a successful login, that's a tier/entitlement restriction on xAI's side, not a stale token — the workaround is switching to an `XAI_API_KEY`. See [xAI (Grok)](#xai-grok--responses-api--prompt-caching) below and the [xAI Grok OAuth guide](/docs/guides/xai-grok-oauth).
 
-**Google (Google AI Ultra plan or Gemini API key).** Google AI Ultra subscribers can sign in directly through `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** to run Gemini models from Google using a separate monthly bonus allowance pooled across all supported release models (cached input tokens discounted; grants renew every 7 days and run under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), with no Zero Data Retention). Reaching the monthly allowance pauses all supported Gemini models together until the rolling window resets; users can continue in [Antigravity](https://antigravity.google/) or switch to a **Gemini API key**. For Paid Services data governance, non-Ultra accounts, or pay-as-you-go billing, use a **Gemini API key** (`GOOGLE_API_KEY` / `GEMINI_API_KEY`) on a billing-enabled Google Cloud project — or [Google Vertex AI](#google-vertex-ai) for enterprise GCP billing. See the [Hermes Agent with Gemini guide](/docs/guides/google-gemini).
+**Google (Google AI Ultra plan or Gemini API key).** Google AI Ultra subscribers can sign in directly through `hermes model` → **Google (Google AI Ultra plan or Gemini API key)** → **Sign in with Google (AI Ultra)** to run Gemini models from Google using a separate monthly bonus allowance pooled across all supported release models (cached input tokens discounted; grants renew every 7 days and run under [Gemini API Unpaid Services Terms](https://ai.google.dev/gemini-api/terms#unpaid-services), with no Zero Data Retention). Reaching the monthly allowance pauses all supported Gemini models together until the rolling window resets; wait for reset or switch to a **Gemini API key**. For Paid Services data governance, non-Ultra accounts, or pay-as-you-go billing, use a **Gemini API key** (`GOOGLE_API_KEY` / `GEMINI_API_KEY`) on a billing-enabled Google Cloud project — or [Google Vertex AI](#google-vertex-ai) for enterprise GCP billing. See the [Hermes Agent with Gemini guide](/docs/guides/google-gemini).
 
 One subscription instead of five
 
 If you'd rather not track per-provider plan semantics at all, [Nous Portal](#nous-portal) covers 300+ models under a single subscription with one OAuth login.
 
-### Anthropic (Native)
+### [Anthropic (Native)](#anthropic-native)Copy Anchor Link
 
 Use Claude models directly through the Anthropic API — no OpenRouter proxy needed. Supports three auth methods:
 
@@ -354,6 +360,8 @@ Requires Claude Max "extra usage" credits
 When you authenticate via `hermes model` → Anthropic OAuth (or via `hermes auth add anthropic --type oauth`), Hermes routes as Claude Code against your Anthropic account. **It only works if you're on a Claude Max plan and have purchased extra usage credits.** The base Max plan allowance (the usage included in Claude Code by default) is not consumed by Hermes — only the extra/overage credits you've added on top are. Claude Pro subscribers cannot use this path.
 
 If you don't have Max + extra credits, use an `ANTHROPIC_API_KEY` instead — requests are billed pay-per-token against that key's organization (standard API pricing, independent of any Claude subscription).
+
+Copy Text
 
 ```
 # With an API key (pay-per-token)
@@ -376,6 +384,8 @@ When you choose Anthropic OAuth through `hermes model`, Hermes prefers Claude Co
 
 Or set it permanently:
 
+Copy Text
+
 ```
 model:
   provider: "anthropic"
@@ -386,9 +396,11 @@ Aliases
 
 `--provider claude` and `--provider claude-code` also work as shorthand for `--provider anthropic`.
 
-### GitHub Copilot (labs plugin)
+### [GitHub Copilot (labs plugin)](#github-copilot-labs-plugin)Copy Anchor Link
 
 The GitHub Copilot providers (`copilot` for the Copilot API, `copilot-acp` for the Copilot CLI over ACP) are no longer built into Hermes. They ship as the `github-copilot` **labs plugin** — built by Nous Research, but not supported:
+
+Copy Text
 
 ```
 hermes plugins install github-copilot
@@ -400,9 +412,11 @@ Sign in with `hermes auth add copilot` (device-code login), or set `COPILOT_GITH
 
 Setup, models and environment variables: [github-copilot plugin docs](https://github.com/NousResearch/hermes-labs-plugins/tree/main/github-copilot).
 
-### First-Class API-Key Providers
+### [First-Class API-Key Providers](#first-class-api-key-providers)Copy Anchor Link
 
 These providers have built-in support with dedicated provider IDs. Set the API key and use `--provider` to select:
+
+Copy Text
 
 ```
 # Fireworks AI
@@ -475,6 +489,8 @@ Fireworks uses its native slash-form catalog IDs, such as `accounts/fireworks/mo
 
 Or set the provider permanently in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   provider: "gmi"
@@ -491,7 +507,7 @@ Z.AI Endpoint Auto-Detection
 
 When using the Z.AI / GLM provider, Hermes automatically probes multiple endpoints (global, China, coding variants) to find one that accepts your API key. You don't need to set `GLM_BASE_URL` manually — the working endpoint is detected and cached automatically.
 
-### OpenAI GPT-6.2 Astra and Sol
+### [OpenAI GPT-6.2 Astra and Sol](#openai-gpt-62-astra-and-sol)Copy Anchor Link
 
 Select `gpt-6.2-astra` or `gpt-6.2-sol` with `hermes model` under **OpenAI API** (API key) or **OpenAI Codex** (ChatGPT subscription). Explicit model selections are unchanged. When no model is configured, OpenAI API defaults to `gpt-6.2-sol`. Codex can use the account's catalog when available, with `gpt-6-sol` as its curated offline fallback. The Codex picker shows GPT-6.2 when the account's catalog offers it. If your ChatGPT plan doesn't include GPT-6.2, select `gpt-6-sol` instead.
 
@@ -505,7 +521,7 @@ The direct API has a 1,050,000-token window, a 922,000-token input cap, and 128,
 
 Sources: [Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [migration guide](https://developers.openai.com/api/docs/guides/latest-model), and [Codex catalog](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json).
 
-### xAI (Grok) — Responses API + Prompt Caching
+### [xAI (Grok) — Responses API + Prompt Caching](#xai-grok--responses-api--prompt-caching)Copy Anchor Link
 
 xAI is wired through the Responses API (`codex_responses` transport) for automatic reasoning support on Grok 4 models — no `reasoning_effort` parameter needed, the server reasons by default. Set `XAI_API_KEY` in `~/.hermes/.env` and pick xAI in `hermes model`, or drop `grok` as a shortcut into `/model grok-4-fast-reasoning`.
 
@@ -519,6 +535,8 @@ xAI also ships a dedicated TTS endpoint (`/v1/tts`). Select **xAI TTS** in `herm
 
 **Retired xAI model migration (May 15, 2026):** xAI is retiring `grok-4*`, `grok-3`, `grok-code-fast-1`, and `grok-imagine-image-pro` on 2026-05-15. `hermes doctor` and `hermes chat` startup both detect any config still pointing at a retired ref and print the recommended replacement. Use `hermes migrate xai` for a one-shot config rewrite — dry-run by default, add `--apply` to write changes (a timestamped copy of the previous config lands in `backups/config/` first).
 
+Copy Text
+
 ```
 hermes migrate xai          # preview replacements
 hermes migrate xai --apply  # rewrite ~/.hermes/config.yaml in place
@@ -526,9 +544,11 @@ hermes migrate xai --apply  # rewrite ~/.hermes/config.yaml in place
 
 **xAI Web Search backend.** When the [Web Search](/docs/user-guide/features/web-search) toolset is enabled, `web.backend: xai` routes search through xAI's hosted search endpoint using the same `XAI_API_KEY` / OAuth credentials. No additional setup required if xAI is already configured as a provider.
 
-### NovitaAI
+### [NovitaAI](#novitaai)Copy Anchor Link
 
 [NovitaAI](https://novita.ai) is the AI-native cloud for builders and agents. Its three product lines are Model API for 200+ models, Agent Sandbox for building and running AI agents, and GPU Cloud for scalable compute, all available from one platform.
+
+Copy Text
 
 ```
 # Use any available model
@@ -541,6 +561,8 @@ hermes chat --provider novita-ai --model deepseek/deepseek-v3-0324
 
 Or set it permanently in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   provider: "novita"
@@ -550,9 +572,11 @@ model:
 
 Get your API key at [novita.ai/settings/key-management](https://novita.ai/settings/key-management). The base URL can be overridden with `NOVITA_BASE_URL`.
 
-### Ollama Cloud — Managed Ollama Models, OAuth + API Key
+### [Ollama Cloud — Managed Ollama Models, OAuth + API Key](#ollama-cloud--managed-ollama-models-oauth--api-key)Copy Anchor Link
 
 [Ollama Cloud](https://ollama.com/cloud) hosts the same open-weight catalog as local Ollama but without the GPU requirement. Pick it in `hermes model` as **Ollama Cloud**, paste your API key from [ollama.com/settings/keys](https://ollama.com/settings/keys), and Hermes auto-discovers the available models.
+
+Copy Text
 
 ```
 hermes model
@@ -562,6 +586,8 @@ hermes model
 ```
 
 Or `config.yaml` directly:
+
+Copy Text
 
 ```
 model:
@@ -575,13 +601,15 @@ Ollama Cloud vs local Ollama
 
 Both speak the same OpenAI-compatible API. Cloud is a first-class provider (`--provider ollama-cloud`, `OLLAMA_API_KEY`); local Ollama is reached via the Custom Endpoint flow (base URL `http://localhost:11434/v1`, no key). Use cloud for large models you can't run locally; use local for privacy or offline work.
 
-### DeepInfra
+### [DeepInfra](#deepinfra)Copy Anchor Link
 
 DeepInfra (`--provider deepinfra`, `DEEPINFRA_API_KEY`) is discovered live from its catalog. Reasoning is controlled through DeepInfra's top-level `reasoning_effort` field, so `agent.reasoning_effort`, `/reasoning <level>`, `--reasoning` and per-model `agent.reasoning_overrides` work in **both directions**: an effort turns thinking on for models that default off (DeepSeek-V4.x), `/reasoning none` turns it off for models that default on (GLM-4.6, Qwen3-Thinking). Leaving reasoning unset keeps DeepInfra's per-model default; `xhigh` is native and `ultra` is sent as `max`.
 
-### AWS Bedrock
+### [AWS Bedrock](#aws-bedrock)Copy Anchor Link
 
 Anthropic Claude, Amazon Nova, DeepSeek v3.2, Meta Llama 4, and other models via AWS Bedrock. Uses the AWS SDK (`boto3`) credential chain — no API key, just standard AWS auth.
+
+Copy Text
 
 ```
 # Simplest — named profile in ~/.aws/credentials
@@ -592,6 +620,8 @@ AWS_PROFILE=myprofile AWS_REGION=us-east-1 hermes chat --provider bedrock --mode
 ```
 
 Or permanently in `config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -612,9 +642,11 @@ Bedrock uses the **Converse API** under the hood — requests are translated to 
 
 See the [AWS Bedrock guide](/docs/guides/aws-bedrock) for a walkthrough of IAM setup, region selection, and cross-region inference.
 
-### Google Vertex AI
+### [Google Vertex AI](#google-vertex-ai)Copy Anchor Link
 
 Gemini models on Google Cloud Vertex AI via Vertex's OpenAI-compatible endpoint. Authentication is **OAuth2** — a short-lived access token (~1 hour) minted from a service-account JSON or Application Default Credentials (ADC). There is **no static API key**; Hermes mints and auto-refreshes the token for you, including re-minting on a mid-session `401`.
+
+Copy Text
 
 ```
 # Service account JSON (recommended for servers / gateways)
@@ -627,6 +659,8 @@ hermes model   # → "Google Vertex AI" → project → region → model
 
 Or in `config.yaml` (project/region are non-secret and live here; the credential path stays in `.env`):
 
+Copy Text
+
 ```
 model:
   provider: "vertex"
@@ -638,7 +672,7 @@ vertex:
 
 `VERTEX_PROJECT_ID` / `VERTEX_REGION` env vars override the `config.yaml` values. Hermes lazy-installs `google-auth` on first use; run `hermes setup` if the managed install needs repair. See the [Google Vertex AI guide](/docs/guides/google-vertex) for the full walkthrough, and the [Hermes Agent with Gemini guide](/docs/guides/google-gemini) for Google AI Ultra plan sign-in or a Gemini API key.
 
-### Qwen Portal (OAuth)
+### [Qwen Portal (OAuth)](#qwen-portal-oauth)Copy Anchor Link
 
 Discontinued
 
@@ -647,6 +681,8 @@ Qwen ended the Qwen OAuth free tier on 2026-04-15, and current Qwen CLI no longe
 `qwen-oauth` reads the token file the old Qwen CLI free-tier login wrote (`~/.qwen/oauth_creds.json`) and keeps working only while an existing token from that login is still accepted. Hermes refreshes that token in place but cannot create a new login.
 
 To use an existing token, configure `config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -660,9 +696,11 @@ Qwen OAuth vs Qwen Cloud (Alibaba DashScope)
 
 `qwen-oauth` used the consumer Qwen Portal through the old Qwen CLI login, which is discontinued. The `alibaba` provider uses Qwen Cloud (Alibaba DashScope) with a `DASHSCOPE_API_KEY`, and `alibaba-token-plan` / `alibaba-coding-plan` use Alibaba Cloud's subscription keys. Both route to Qwen-family models but live at different endpoints.
 
-### Alibaba Cloud (Coding Plan)
+### [Alibaba Cloud (Coding Plan)](#alibaba-cloud-coding-plan)Copy Anchor Link
 
 If you're subscribed to Alibaba's **Coding Plan** (a pricing SKU separate from standard DashScope API access), Hermes exposes it as its own first-class provider: `alibaba-coding-plan`. Endpoint: `https://coding-intl.dashscope.aliyuncs.com/v1`. It's OpenAI-compatible like the regular `alibaba` provider but with a different base URL and billing surface.
+
+Copy Text
 
 ```
 model:
@@ -672,6 +710,8 @@ model:
 
 Or from the CLI:
 
+Copy Text
+
 ```
 hermes chat --provider alibaba_coding --model qwen3-coder-plus
 ```
@@ -680,9 +720,11 @@ hermes chat --provider alibaba_coding --model qwen3-coder-plus
 
 For the mainland-China endpoint (`alibaba-coding-plan-cn`, `https://coding.dashscope.aliyuncs.com/v1`) set `ALIBABA_CODING_PLAN_CN_API_KEY`. The CN provider still falls back to `ALIBABA_CODING_PLAN_API_KEY` / `DASHSCOPE_API_KEY`, but with only the shared key set the `/model` picker lists just the international row — set the CN key (or `provider: alibaba-coding-plan-cn` in `config.yaml`) to surface the CN one. The same applies to `alibaba-token-plan-cn` with `ALIBABA_TOKEN_PLAN_CN_API_KEY`.
 
-### MiniMax (OAuth)
+### [MiniMax (OAuth)](#minimax-oauth)Copy Anchor Link
 
 MiniMax-M2.7 via browser OAuth login — no API key needed. Pick **MiniMax (OAuth)** in `hermes model`, sign in through the browser, and Hermes persists the access + refresh tokens. Uses the Anthropic Messages-compatible endpoint (`/anthropic`) under the hood.
+
+Copy Text
 
 ```
 hermes model
@@ -694,6 +736,8 @@ hermes chat   # uses api.minimax.io/anthropic endpoint
 ```
 
 Or configure `config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -707,7 +751,7 @@ MiniMax OAuth vs API key
 
 `minimax-oauth` uses MiniMax's consumer-facing portal with OAuth login — no billing setup required. The `minimax` and `minimax-cn` providers use `MINIMAX_API_KEY` / `MINIMAX_CN_API_KEY` — for programmatic access. See the [MiniMax OAuth guide](/docs/guides/minimax-oauth) for a full walkthrough.
 
-### NVIDIA NIM
+### [NVIDIA NIM](#nvidia-nim)Copy Anchor Link
 
 Use the NVIDIA NIM provider to access Nemotron and other open-source models through NVIDIA’s hosted service or a local NIM endpoint. Model identifiers for hosted endpoints and instructions for local deployment are available at [build.nvidia.com/models](https://build.nvidia.com/models).
 
@@ -715,15 +759,19 @@ Nemotron 3.5 Super VL
 
 The examples below use Nemotron 3.5 Super VL, which supports text and image inputs, reasoning, and tool calls.
 
-#### Cloud (build.nvidia.com)
+#### [Cloud (build.nvidia.com)](#cloud-buildnvidiacom)Copy Anchor Link
 
 Create an account and a free API key at [build.nvidia.com/settings/api-keys](https://build.nvidia.com/settings/api-keys) and add it to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 NVIDIA_API_KEY=nvapi-...
 ```
 
 Then start a chat:
+
+Copy Text
 
 ```
 hermes chat --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
@@ -733,9 +781,11 @@ BILLING
 
 Hermes automatically includes the NIM billing-origin header in requests to `build.nvidia.com`, ensuring consumption is attributed to the correct origin in NVIDIA’s billing dashboard. No additional configuration is required.
 
-#### Local NIM
+#### [Local NIM](#local-nim)Copy Anchor Link
 
 For local or on-premises deployments, such as DGX Spark, DGX Station, or a local GPU, set `NVIDIA_BASE_URL` to your NIM endpoint in `~/.hermes/.env`:
+
+Copy Text
 
 ```
 NVIDIA_API_KEY=local-no-auth
@@ -745,6 +795,8 @@ NVIDIA_BASE_URL=http://localhost:8000/v1
 Use `local-no-auth` as a placeholder if your endpoint does not require authentication. Otherwise, provide its API key.
 
 Then start a chat using the model served by your endpoint:
+
+Copy Text
 
 ```
 hermes chat --provider nvidia --model nvidia/nemotron-3.5-super-vl-120b-a12b
@@ -756,9 +808,11 @@ VISION
 
 If your local NIM model isn't in models.dev catalog and supports vision, set `model.supports_vision: true` for native image support — see [Native vision for custom-provider models](#named-custom-providers).
 
-#### Set the default model
+#### [Set the default model](#set-the-default-model)Copy Anchor Link
 
 For either deployment, save the provider and model identifier in `config.yaml` to avoid specifying them on every invocation:
+
+Copy Text
 
 ```
 model:
@@ -770,9 +824,11 @@ CONTACT
 
 For issues with the Nemotron models themselves, see the [NVIDIA Nemotron developer forum](https://forums.developer.nvidia.com/c/ai-data-science/nvidia-nemotron/669).
 
-### GMI Cloud
+### [GMI Cloud](#gmi-cloud)Copy Anchor Link
 
 Open and reasoning models via [GMI Cloud](https://www.gmicloud.ai/) — OpenAI-compatible API, API key authentication.
+
+Copy Text
 
 ```
 # GMI Cloud
@@ -782,6 +838,8 @@ hermes chat --provider gmi --model deepseek-ai/DeepSeek-V3.2
 
 Or set it permanently in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   provider: "gmi"
@@ -790,12 +848,14 @@ model:
 
 The base URL can be overridden with `GMI_BASE_URL` (default: `https://api.gmi-serving.com/v1`).
 
-### Actual Computer
+### [Actual Computer](#actual-computer)Copy Anchor Link
 
 Your own hardware as a private inference cluster via [Actual Computer](https://actual.inc). Two serving modes, both using Chat Completions so reasoning and final content are returned together:
 
 -   **Hosted relay** — `https://api.actual.inc`, end-to-end encrypted, routes to _your_ cluster. Authenticate with an `ac_` inference key from [actual.inc/user/keys](https://actual.inc/user/keys).
 -   **Local daemon** — on-device at `http://127.0.0.1:8080`, fully offline. No API key needed: Hermes detects the loopback base URL and authenticates with an internal placeholder automatically.
+
+Copy Text
 
 ```
 # Hosted relay (ACTUAL_API_KEY in ~/.hermes/.env)
@@ -806,6 +866,8 @@ hermes chat --provider actual --model <installed-model-name>
 ```
 
 Store provider settings in `~/.hermes/config.yaml`; only the hosted API key belongs in `.env`:
+
+Copy Text
 
 ```
 model:
@@ -823,9 +885,11 @@ Notes:
 -   Small local models: Hermes' full default toolset plus the system prompt can exceed a 32k context window, producing an empty-stream error from llama.cpp-family servers. Restrict the toolset (`-t file,web`) or load the model with a larger context. The optional `actual-setup` skill (`hermes skills install official/devops/actual-setup`) covers setup and troubleshooting in detail.
 -   Aliases: `actual-computer`, `actualcomputer`, `aci`.
 
-### StepFun
+### [StepFun](#stepfun)Copy Anchor Link
 
 Step-series models via [StepFun](https://platform.stepfun.com) — OpenAI-compatible API, API key authentication.
+
+Copy Text
 
 ```
 # StepFun
@@ -835,6 +899,8 @@ hermes chat --provider stepfun --model step-3.5-flash
 
 Or set it permanently in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   provider: "stepfun"
@@ -843,9 +909,11 @@ model:
 
 The base URL can be overridden with `STEPFUN_BASE_URL` (default: `https://api.stepfun.com/v1`).
 
-### Hugging Face Inference Providers
+### [Hugging Face Inference Providers](#hugging-face-inference-providers)Copy Anchor Link
 
 [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers) routes to 20+ open models through a unified OpenAI-compatible endpoint (`router.huggingface.co/v1`). Requests are automatically routed to the fastest available backend (Groq, Together, SambaNova, etc.) with automatic failover.
+
+Copy Text
 
 ```
 # Use any available model
@@ -857,6 +925,8 @@ hermes chat --provider hf --model deepseek-ai/DeepSeek-V3.2
 ```
 
 Or set it permanently in `config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -870,15 +940,17 @@ You can append routing suffixes to model names: `:fastest` (default), `:cheapest
 
 The base URL can be overridden with `HF_BASE_URL`.
 
-## Custom & Self-Hosted LLM Providers
+## [Custom & Self-Hosted LLM Providers](#custom--self-hosted-llm-providers)Copy Anchor Link
 
 Hermes Agent works with **any OpenAI-compatible API endpoint**. If a server implements `/v1/chat/completions`, you can point Hermes at it. This means you can use local models, GPU inference servers, multi-provider routers, or any third-party API.
 
-### General Setup
+### [General Setup](#general-setup)Copy Anchor Link
 
 Three ways to configure a custom endpoint:
 
 **Interactive setup (recommended):**
+
+Copy Text
 
 ```
 hermes model
@@ -887,6 +959,8 @@ hermes model
 ```
 
 **Manual config (`config.yaml`):**
+
+Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -904,7 +978,7 @@ Legacy env vars
 
 Both approaches persist to `config.yaml`, which is the source of truth for model, provider, and base URL.
 
-### Switching Models with `/model`
+### [Switching Models with `/model`](#switching-models-with-model)Copy Anchor Link
 
 hermes model vs /model
 
@@ -916,6 +990,8 @@ hermes model vs /model
 
 Once you have at least one custom endpoint configured, you can switch models mid-session:
 
+Copy Text
+
 ```
 /model custom:qwen-2.5          # Switch to a model on your custom endpoint
 /model custom                    # Auto-detect the model from the endpoint
@@ -923,6 +999,8 @@ Once you have at least one custom endpoint configured, you can switch models mid
 ```
 
 If you have **named custom providers** configured (see below), use the triple syntax:
+
+Copy Text
 
 ```
 /model custom:local:qwen-2.5    # Use the "local" custom provider with model qwen-2.5
@@ -939,9 +1017,11 @@ Everything below follows this same pattern — just change the URL, key, and mod
 
 * * *
 
-### Ollama — Local Models, Zero Config
+### [Ollama — Local Models, Zero Config](#ollama--local-models-zero-config)Copy Anchor Link
 
 [Ollama](https://ollama.com/) runs open-weight models locally with one command. Best for: quick local experimentation, privacy-sensitive work, offline use. Supports tool calling via the OpenAI-compatible API.
+
+Copy Text
 
 ```
 # Install and run a model
@@ -950,6 +1030,8 @@ ollama serve   # Starts on port 11434
 ```
 
 Then configure Hermes:
+
+Copy Text
 
 ```
 hermes model
@@ -960,6 +1042,8 @@ hermes model
 ```
 
 Or configure `config.yaml` directly:
+
+Copy Text
 
 ```
 model:
@@ -993,6 +1077,8 @@ Hermes Agent requires at least **64,000 tokens** of context for agent use with t
 
 **How to increase it** (pick one):
 
+Copy Text
+
 ```
 # Option 1: Set server-wide via environment variable (recommended)
 OLLAMA_CONTEXT_LENGTH=64000 ollama serve
@@ -1011,6 +1097,8 @@ ollama create qwen2.5-coder-64k -f Modelfile
 
 **Verify your context is set correctly:**
 
+Copy Text
+
 ```
 ollama ps
 # Look at the CONTEXT column — it should show your configured value
@@ -1022,9 +1110,11 @@ List available models with `ollama list`. Pull any model from the [Ollama librar
 
 * * *
 
-### vLLM — High-Performance GPU Inference
+### [vLLM — High-Performance GPU Inference](#vllm--high-performance-gpu-inference)Copy Anchor Link
 
 [vLLM](https://docs.vllm.ai/) is the standard for production LLM serving. Best for: maximum throughput on GPU hardware, serving large models, continuous batching.
+
+Copy Text
 
 ```
 pip install vllm
@@ -1037,6 +1127,8 @@ vllm serve meta-llama/Llama-3.1-70B-Instruct \
 ```
 
 Then configure Hermes:
+
+Copy Text
 
 ```
 hermes model
@@ -1072,9 +1164,11 @@ vLLM supports human-readable sizes: `--max-model-len 64k` (lowercase k = 1000, u
 
 * * *
 
-### SGLang — Fast Serving with RadixAttention
+### [SGLang — Fast Serving with RadixAttention](#sglang--fast-serving-with-radixattention)Copy Anchor Link
 
 [SGLang](https://github.com/sgl-project/sglang) is an alternative to vLLM with RadixAttention for KV cache reuse. Best for: multi-turn conversations (prefix caching), constrained decoding, structured output.
+
+Copy Text
 
 ```
 pip install "sglang[all]"
@@ -1087,6 +1181,8 @@ python -m sglang.launch_server \
 ```
 
 Then configure Hermes:
+
+Copy Text
 
 ```
 hermes model
@@ -1105,9 +1201,11 @@ If responses seem truncated, check the server's generation default and configure
 
 * * *
 
-### llama.cpp / llama-server — CPU & Metal Inference
+### [llama.cpp / llama-server — CPU & Metal Inference](#llamacpp--llama-server--cpu--metal-inference)Copy Anchor Link
 
 [llama.cpp](https://github.com/ggml-org/llama.cpp) runs quantized models on CPU, Apple Silicon (Metal), and consumer GPUs. Best for: running models without a datacenter GPU, Mac users, edge deployment.
+
+Copy Text
 
 ```
 # Build and start llama-server
@@ -1123,6 +1221,8 @@ cmake -B build && cmake --build build --config Release
 **Context length (`-c`):** Recent builds default to `0` which reads the model's training context from the GGUF metadata. For models with 128k+ training context, this can OOM trying to allocate the full KV cache. Set `-c` explicitly to at least 64,000 tokens for Hermes. If using parallel slots (`-np`), the total context is divided among slots — with `-c 64000 -np 4`, each slot only gets 16k, which is below Hermes' minimum per active session.
 
 Then configure Hermes to point at it:
+
+Copy Text
 
 ```
 hermes model
@@ -1148,11 +1248,13 @@ Download GGUF models from [Hugging Face](https://huggingface.co/models?library=g
 
 * * *
 
-### LM Studio — Desktop App with Local Models
+### [LM Studio — Desktop App with Local Models](#lm-studio--desktop-app-with-local-models)Copy Anchor Link
 
 [LM Studio](https://lmstudio.ai/) is a desktop app for running local models with a GUI. Best for: users who prefer a visual interface, quick model testing, developers on macOS/Windows/Linux.
 
 Start the server from the LM Studio app (Developer tab → Start Server), or use the CLI:
+
+Copy Text
 
 ```
 lms server start                        # Starts on port 1234
@@ -1160,6 +1262,8 @@ lms load qwen2.5-coder --context-length 64000
 ```
 
 Then configure Hermes:
+
+Copy Text
 
 ```
 hermes model
@@ -1186,11 +1290,15 @@ To set persistent per-model defaults: My Models tab → gear icon on the model �
 
 If you use LM Studio's Just-In-Time loading / Auto-Evict feature and want LM Studio to manage model loading and eviction from normal chat requests, skip Hermes' explicit preload step:
 
+Copy Text
+
 ```
 hermes config set model.lmstudio_load_mode jit
 ```
 
 Set it back to the default explicit preload behavior with:
+
+Copy Text
 
 ```
 hermes config set model.lmstudio_load_mode explicit
@@ -1200,7 +1308,7 @@ hermes config set model.lmstudio_load_mode explicit
 
 * * *
 
-### WSL2 Networking (Windows Users)
+### [WSL2 Networking (Windows Users)](#wsl2-networking-windows-users)Copy Anchor Link
 
 Since Hermes Agent requires a Unix environment, Windows users run it inside WSL2. If your model server (Ollama, LM Studio, etc.) runs on the **Windows host**, you need to bridge the network gap — WSL2 uses a virtual network adapter with its own subnet, so `localhost` inside WSL2 refers to the Linux VM, **not** the Windows host.
 
@@ -1208,11 +1316,13 @@ Both in WSL2? No problem.
 
 If your model server also runs inside WSL2 (common for vLLM, SGLang, and llama-server), `localhost` works as expected — they share the same network namespace. Skip this section.
 
-#### Option 1: Mirrored Networking Mode (Recommended)
+#### [Option 1: Mirrored Networking Mode (Recommended)](#option-1-mirrored-networking-mode-recommended)Copy Anchor Link
 
 Available on **Windows 11 22H2+**, mirrored mode makes `localhost` work bidirectionally between Windows and WSL2 — the simplest fix.
 
 1.  Create or edit `%USERPROFILE%\.wslconfig` (e.g., `C:\Users\YourName\.wslconfig`):
+    
+    Copy Text
     
     ```
     [wsl2]
@@ -1221,11 +1331,15 @@ Available on **Windows 11 22H2+**, mirrored mode makes `localhost` work bidirect
     
 2.  Restart WSL from PowerShell:
     
+    Copy Text
+    
     ```
     wsl --shutdown
     ```
     
 3.  Reopen your WSL2 terminal. `localhost` now reaches Windows services:
+    
+    Copy Text
     
     ```
     curl http://localhost:11434/v1/models   # Ollama on Windows — works
@@ -1236,13 +1350,17 @@ Hyper-V Firewall
 
 On some Windows 11 builds, the Hyper-V firewall blocks mirrored connections by default. If `localhost` still doesn't work after enabling mirrored mode, run this in an **Admin PowerShell**:
 
+Copy Text
+
 ```
 Set-NetFirewallHyperVVMSetting -Name '{40E0AC32-46A5-438A-A0B2-2B479E8F2E90}' -DefaultInboundAction Allow
 ```
 
-#### Option 2: Use the Windows Host IP (Windows 10 / older builds)
+#### [Option 2: Use the Windows Host IP (Windows 10 / older builds)](#option-2-use-the-windows-host-ip-windows-10--older-builds)Copy Anchor Link
 
 If you can't use mirrored mode, find the Windows host IP from inside WSL2 and use that instead of `localhost`:
+
+Copy Text
 
 ```
 # Get the Windows host IP (the default gateway of WSL2's virtual network)
@@ -1251,6 +1369,8 @@ ip route show | grep -i default | awk '{ print $3 }'
 ```
 
 Use that IP in your Hermes config:
+
+Copy Text
 
 ```
 model:
@@ -1263,6 +1383,8 @@ Dynamic helper
 
 The host IP can change on WSL2 restart. You can grab it dynamically in your shell:
 
+Copy Text
+
 ```
 export WSL_HOST=$(ip route show | grep -i default | awk '{ print $3 }')
 echo "Windows host at: $WSL_HOST"
@@ -1271,12 +1393,14 @@ curl http://$WSL_HOST:11434/v1/models   # Test Ollama
 
 Or use your machine's mDNS name (requires `libnss-mdns` in WSL2):
 
+Copy Text
+
 ```
 sudo apt install libnss-mdns
 curl http://$(hostname).local:11434/v1/models
 ```
 
-#### Server Bind Address (Required for NAT Mode)
+#### [Server Bind Address (Required for NAT Mode)](#server-bind-address-required-for-nat-mode)Copy Anchor Link
 
 If you're using **Option 2** (NAT mode with the host IP), the model server on Windows must accept connections from outside `127.0.0.1`. By default, most servers only listen on localhost — WSL2 connections in NAT mode come from a different virtual subnet and will be refused. In mirrored mode, `localhost` maps directly so the default `127.0.0.1` binding works fine.
 
@@ -1322,9 +1446,11 @@ Add `--host 0.0.0.0` to the startup command
 2.  Add a new **System variable**: `OLLAMA_HOST` = `0.0.0.0`
 3.  Restart the Ollama service (or reboot)
 
-#### Windows Firewall
+#### [Windows Firewall](#windows-firewall)Copy Anchor Link
 
 Windows Firewall treats WSL2 as a separate network (in both NAT and mirrored mode). If connections still fail after the steps above, add a firewall rule for your model server's port:
+
+Copy Text
 
 ```
 # Run in Admin PowerShell — replace PORT with your server's port
@@ -1333,9 +1459,11 @@ New-NetFirewallRule -DisplayName "Allow WSL2 to Model Server" -Direction Inbound
 
 Common ports: Ollama `11434`, vLLM `8000`, SGLang `30000`, llama-server `8080`, LM Studio `1234`.
 
-#### Quick Verification
+#### [Quick Verification](#quick-verification)Copy Anchor Link
 
 From inside WSL2, test that you can reach your model server:
+
+Copy Text
 
 ```
 # Replace URL with your server's address and port
@@ -1347,15 +1475,15 @@ If you get a JSON response listing your models, you're good. Use that same URL a
 
 * * *
 
-### Troubleshooting Local Models
+### [Troubleshooting Local Models](#troubleshooting-local-models)Copy Anchor Link
 
 These issues affect **all** local inference servers when used with Hermes.
 
-#### "Connection refused" from WSL2 to a Windows-hosted model server
+#### ["Connection refused" from WSL2 to a Windows-hosted model server](#connection-refused-from-wsl2-to-a-windows-hosted-model-server)Copy Anchor Link
 
 If you're running Hermes inside WSL2 and your model server on the Windows host, `http://localhost:<port>` won't work in WSL2's default NAT networking mode. See [WSL2 Networking](#wsl2-networking-windows-users) above for the fix.
 
-#### Tool calls appear as text instead of executing
+#### [Tool calls appear as text instead of executing](#tool-calls-appear-as-text-instead-of-executing)Copy Anchor Link
 
 The model outputs something like `{"name": "web_search", "arguments": {...}}` as a message instead of actually calling the tool.
 
@@ -1385,11 +1513,13 @@ Tool calling is enabled by default — make sure your model supports it (check w
 
 Update to 0.3.6+ and use a model with native tool support
 
-#### Model seems to forget context or give incoherent responses
+#### [Model seems to forget context or give incoherent responses](#model-seems-to-forget-context-or-give-incoherent-responses)Copy Anchor Link
 
 **Cause:** Context window is too small. When the conversation exceeds the context limit, most servers silently drop older messages. Hermes's system prompt + tool schemas alone can use 4k–8k tokens.
 
 **Diagnosis:**
+
+Copy Text
 
 ```
 # Check what Hermes thinks the context is
@@ -1405,11 +1535,13 @@ Update to 0.3.6+ and use a model with native tool support
 
 The startup refusal for a local endpoint (`127.0.0.1`, LAN, Docker service names) says which window the server is serving and names the fix for any OpenAI-compatible server, not just Ollama: raise the server's context (llama.cpp `-c 64000`, vLLM `--max-model-len`, Ollama `OLLAMA_CONTEXT_LENGTH`/Modelfile `num_ctx`) or set `model.ollama_num_ctx` in `config.yaml` to the window the server really serves (at least 64K). `model.ollama_num_ctx` is honoured on every local endpoint; only the automatic detection behind it uses Ollama's `/api/show`.
 
-#### "Context limit: 2048 tokens" at startup
+#### ["Context limit: 2048 tokens" at startup](#context-limit-2048-tokens-at-startup)Copy Anchor Link
 
 Hermes auto-detects context length from your server's `/v1/models` endpoint. If the server reports a low value (or doesn't report one at all), Hermes uses the model's declared limit which may be wrong.
 
 **Fix:** Set it explicitly in `config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -1419,7 +1551,7 @@ model:
   context_length: 64000
 ```
 
-#### Responses get cut off mid-sentence
+#### [Responses get cut off mid-sentence](#responses-get-cut-off-mid-sentence)Copy Anchor Link
 
 **Possible causes:**
 
@@ -1428,9 +1560,11 @@ model:
 
 * * *
 
-### LiteLLM Proxy — Multi-Provider Gateway
+### [LiteLLM Proxy — Multi-Provider Gateway](#litellm-proxy--multi-provider-gateway)Copy Anchor Link
 
 [LiteLLM](https://docs.litellm.ai/) is an OpenAI-compatible proxy that unifies 100+ LLM providers behind a single API. Best for: switching between providers without config changes, load balancing, fallback chains, budget controls.
+
+Copy Text
 
 ```
 # Install and start
@@ -1444,6 +1578,8 @@ litellm --config litellm_config.yaml --port 4000
 Then configure Hermes with `hermes model` → Custom endpoint → `http://localhost:4000/v1`.
 
 Example `litellm_config.yaml` with fallback:
+
+Copy Text
 
 ```
 model_list:
@@ -1461,9 +1597,11 @@ router_settings:
 
 * * *
 
-### ClawRouter — Cost-Optimized Routing
+### [ClawRouter — Cost-Optimized Routing](#clawrouter--cost-optimized-routing)Copy Anchor Link
 
 [ClawRouter](https://github.com/BlockRunAI/ClawRouter) by BlockRunAI is a local routing proxy that auto-selects models based on query complexity. It classifies requests across 14 dimensions and routes to the cheapest model that can handle the task. Payment is via USDC cryptocurrency (no API keys).
+
+Copy Text
 
 ```
 # Install and start
@@ -1516,7 +1654,7 @@ ClawRouter requires a USDC-funded wallet on Base or Solana for payment. All requ
 
 * * *
 
-### Other Compatible Providers
+### [Other Compatible Providers](#other-compatible-providers)Copy Anchor Link
 
 Any service with an OpenAI-compatible API works. Some popular options:
 
@@ -1600,6 +1738,8 @@ Desktop app with local models
 
 Configure any of these with `hermes model` → Custom endpoint, or in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   default: meta-llama/Llama-3.1-70B-Instruct-Turbo
@@ -1610,7 +1750,7 @@ model:
 
 * * *
 
-### Context Length Detection
+### [Context Length Detection](#context-length-detection)Copy Anchor Link
 
 Context windows and output limits are different
 
@@ -1638,6 +1778,8 @@ For most setups this works out of the box. The system is provider-aware — the 
 
 To set the context length explicitly, add `context_length` to your model config:
 
+Copy Text
+
 ```
 model:
   default: "qwen3.5:9b"
@@ -1646,6 +1788,8 @@ model:
 ```
 
 For custom endpoints, you can also set context length per model:
+
+Copy Text
 
 ```
 providers:
@@ -1668,9 +1812,11 @@ When to set this manually
 
 * * *
 
-### Named Custom Providers
+### [Named Custom Providers](#named-custom-providers)Copy Anchor Link
 
 If you work with multiple custom endpoints (e.g., a local dev server and a remote GPU server), you can define them as named custom providers under the `providers:` dict in `config.yaml`, keyed by provider name:
+
+Copy Text
 
 ```
 providers:
@@ -1695,11 +1841,13 @@ Migration: built-in keys and same-named entries
 
 Earlier releases sent the built-in's env key (for example `DEEPSEEK_API_KEY`) to a key-less `providers.deepseek` entry on any address. Now that key stays on the built-in's own host. If such an entry now gets `401`, add `key_env: DEEPSEEK_API_KEY` (use your provider's variable) to the entry. Hermes logs one warning per entry naming the remedy when this happens. Pooled keys added before addresses were recorded (`hermes auth add`, the dashboard) for a built-in's pool belong to the built-in's own address. To use one on the entry's host, re-add it with `hermes auth add <name>` while the entry is configured.
 
-#### Command-minted credentials (`key_cmd`)
+#### [Command-minted credentials (`key_cmd`)](#command-minted-credentials-key_cmd)Copy Anchor Link
 
 Vision, thinking, and native local-model capability probes materialize the same callable credential used by chat before building authentication headers. They reuse the command token cache without replacing the chat client's callable. If a command cannot mint a string token, these best-effort probes send no bearer rather than an object representation or a lower-priority configured credential. Native local-model probes remove inherited Authorization on a failed explicit callable while retaining unrelated configured headers. Chat retains its normal error handling.
 
 Enterprise gateways often issue short-lived bearer tokens (SSO/OIDC brokers, cloud IAM, internal auth proxies) rather than static API keys, so a token copied into `.env` goes stale mid-session and requests start returning 401. `key_cmd` names a command that _prints_ a token; Hermes runs it and caches the result until shortly before expiry, so long sessions keep working with no restart:
+
+Copy Text
 
 ```
 providers:
@@ -1729,6 +1877,8 @@ Older configs used a top-level `custom_providers:` list instead. It still works 
 
 Some OpenAI-compatible endpoints need provider-specific request body fields. Add an `extra_body` map to the matching custom provider and Hermes will merge it into each chat-completions request for that endpoint:
 
+Copy Text
+
 ```
 providers:
   gemma-local:
@@ -1741,6 +1891,8 @@ providers:
 
 Use the shape your server documents. For example, vLLM Gemma deployments and some NVIDIA NIM endpoints expect `enable_thinking` under `chat_template_kwargs` instead of as a top-level `extra_body` field:
 
+Copy Text
+
 ```
 extra_body:
   chat_template_kwargs:
@@ -1748,6 +1900,8 @@ extra_body:
 ```
 
 For Qwen reasoning models served by vLLM, this same shape can be used to disable thinking when a reasoning parser separates all generated text into reasoning fields and leaves the assistant `content` empty:
+
+Copy Text
 
 ```
 extra_body:
@@ -1761,6 +1915,8 @@ The `hermes model` → Custom Endpoint wizard now prompts for the API mode expli
 
 **Native vision for custom-provider models.** If your custom endpoint serves a vision-capable model that isn't in models.dev, set `model.supports_vision: true` so Hermes routes attached images natively (as `image_url` parts) instead of pre-processing them through `vision_analyze`. Single knob — no need to also set `agent.image_input_mode: native`.
 
+Copy Text
+
 ```
 model:
   provider: custom
@@ -1772,6 +1928,8 @@ model:
 The same key is honored on per-named-provider models (`providers.<name>.models.<id>.supports_vision`) and accepts standard YAML booleans (`true/false/yes/no/on/off/1/0`).
 
 **Reasoning levels a custom model accepts.** Some chat templates accept only part of the effort ladder: a llama.cpp Qwen template, for example, takes `low`, `high` and `xhigh` and answers HTTP 400 to `medium`, which is Hermes' default for custom endpoints. Declare the levels the model accepts and Hermes sends only those:
+
+Copy Text
 
 ```
 providers:
@@ -1788,6 +1946,8 @@ A `model_overrides` entry that only corrects metadata (for example `context_wind
 
 **Chat request compatibility overrides.** Set these fields for an exact provider/model under `model_overrides` when an endpoint needs a different Chat Completions request shape:
 
+Copy Text
+
 ```
 model_overrides:
   custom:
@@ -1803,6 +1963,8 @@ model_overrides:
 
 **Inheriting a catalogued vendor's metadata (`catalog_provider`).** When a named custom provider (a gateway, proxy or reseller) serves models that Hermes already knows under a built-in provider, point the entry at that vendor and its models inherit the catalogued context window, output limit, vision and reasoning flags — no `model_overrides` needed:
 
+Copy Text
+
 ```
 providers:
   my-gateway:
@@ -1815,6 +1977,8 @@ providers:
 
 Switch between them mid-session with the triple syntax:
 
+Copy Text
+
 ```
 /model custom:local:qwen-2.5       # Use the "local" endpoint with qwen-2.5
 /model custom:work:llama3-70b      # Use the "work" endpoint with llama3-70b
@@ -1825,13 +1989,15 @@ You can also select named custom providers from the interactive `hermes model` m
 
 * * *
 
-### Cookbook: Together AI, Groq, Perplexity
+### [Cookbook: Together AI, Groq, Perplexity](#cookbook-together-ai-groq-perplexity)Copy Anchor Link
 
 The cloud providers listed in [Other Compatible Providers](#other-compatible-providers) all speak OpenAI's REST dialect, so they wire up the same way under the `providers:` dict. Three worked recipes follow. Each drops into `~/.hermes/config.yaml` and the matching API key goes in `~/.hermes/.env`.
 
-#### Together AI
+#### [Together AI](#together-ai)Copy Anchor Link
 
 Hosts open-weight models (Llama, MiniMax, Gemma, DeepSeek, Qwen) at prices significantly below first-party APIs. Good default for multi-model fleets.
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -1846,12 +2012,16 @@ model:
   provider: custom:together
 ```
 
+Copy Text
+
 ```
 # ~/.hermes/.env
 TOGETHER_API_KEY=your-together-key
 ```
 
 Switch models mid-session:
+
+Copy Text
 
 ```
 /model custom:together:meta-llama/Llama-3.3-70B-Instruct-Turbo
@@ -1861,9 +2031,11 @@ Switch models mid-session:
 
 Together's `/v1/models` endpoint works, so `hermes model` can auto-discover available models.
 
-#### Groq
+#### [Groq](#groq)Copy Anchor Link
 
 Ultra-fast inference (~500 tok/s on Llama-3.3-70B). Small catalog but strong for latency-sensitive interactive use.
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -1877,14 +2049,18 @@ model:
   provider: custom:groq
 ```
 
+Copy Text
+
 ```
 # ~/.hermes/.env
 GROQ_API_KEY=your-groq-key
 ```
 
-#### Perplexity
+#### [Perplexity](#perplexity)Copy Anchor Link
 
 Useful when you want a model that does live web search and citation automatically. Strict about which models are available — check [perplexity.ai/settings/api](https://www.perplexity.ai/settings/api) for the current list.
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -1898,6 +2074,8 @@ model:
   provider: custom:perplexity
 ```
 
+Copy Text
+
 ```
 # ~/.hermes/.env
 PERPLEXITY_API_KEY=your-perplexity-key
@@ -1905,9 +2083,11 @@ PERPLEXITY_API_KEY=your-perplexity-key
 
 Perplexity's Agent API (`api: https://api.perplexity.ai/v1` with `api_mode: codex_responses`) reserves the function names `web_search`, `search_files`, `fetch_url`, `people_search` and `finance_search` for its own built-in tools. Hermes renames its client tools of the same name to `hermes_<name>` on the wire and maps them back before dispatch, for the main agent loop and auxiliary calls (title generation, compression, MoA aggregation) alike — the same treatment OpenCode's `/v1/responses` endpoints get.
 
-#### Multiple providers in one config
+#### [Multiple providers in one config](#multiple-providers-in-one-config)Copy Anchor Link
 
 The three recipes compose — use all of them together and switch per turn with `/model custom:<name>:<model>`:
+
+Copy Text
 
 ```
 providers:
@@ -1934,7 +2114,7 @@ Troubleshooting
 
 * * *
 
-### Choosing the Right Setup
+### [Choosing the Right Setup](#choosing-the-right-setup)Copy Anchor Link
 
 Use Case
 
@@ -1980,7 +2160,7 @@ tip
 
 You can switch between providers at any time with `hermes model` — no restart required. Your conversation history, memory, and skills carry over regardless of which provider you use.
 
-## Optional API Keys
+## [Optional API Keys](#optional-api-keys)Copy Anchor Link
 
 Feature
 
@@ -2036,7 +2216,7 @@ Semantic long-term memory
 
 `SUPERMEMORY_API_KEY`
 
-### Self-Hosting Firecrawl
+### [Self-Hosting Firecrawl](#self-hosting-firecrawl)Copy Anchor Link
 
 By default, Hermes uses the [Firecrawl cloud API](https://firecrawl.dev/) for web search and scraping. If you prefer to run Firecrawl locally, you can point Hermes at a self-hosted instance instead. See Firecrawl's [SELF\_HOST.md](https://github.com/firecrawl/firecrawl/blob/main/SELF_HOST.md) for complete setup instructions.
 
@@ -2048,6 +2228,8 @@ By default, Hermes uses the [Firecrawl cloud API](https://firecrawl.dev/) for we
 
 1.  Clone and start the Firecrawl Docker stack (5 containers: API, Playwright, Redis, RabbitMQ, PostgreSQL — requires ~4-8 GB RAM):
     
+    Copy Text
+    
     ```
     git clone https://github.com/firecrawl/firecrawl
     cd firecrawl
@@ -2057,6 +2239,8 @@ By default, Hermes uses the [Firecrawl cloud API](https://firecrawl.dev/) for we
     
 2.  Point Hermes at your instance (no API key needed):
     
+    Copy Text
+    
     ```
     hermes config set FIRECRAWL_API_URL http://localhost:3002
     ```
@@ -2064,9 +2248,11 @@ By default, Hermes uses the [Firecrawl cloud API](https://firecrawl.dev/) for we
 
 You can also set both `FIRECRAWL_API_KEY` and `FIRECRAWL_API_URL` if your self-hosted instance has authentication enabled.
 
-## OpenRouter Provider Routing
+## [OpenRouter Provider Routing](#openrouter-provider-routing)Copy Anchor Link
 
 When using OpenRouter, you can control how requests are routed across providers. Add a `provider_routing` section to `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 provider_routing:
@@ -2083,9 +2269,11 @@ provider_routing:
 
 **Shortcuts:** Append `:nitro` to any model name for throughput sorting (e.g., `anthropic/claude-sonnet-4:nitro`), or `:floor` for price sorting. Per-model details: [Provider Routing](/docs/user-guide/features/provider-routing#per-model-overrides-models).
 
-## OpenRouter Pareto Code Router
+## [OpenRouter Pareto Code Router](#openrouter-pareto-code-router)Copy Anchor Link
 
 OpenRouter ships an experimental coding-model router at `openrouter/pareto-code` that auto-routes requests to the cheapest model meeting a coding-quality bar (ranked by [Artificial Analysis](https://artificialanalysis.ai/)). Pick this model and tune the `min_coding_score` knob in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 model:
@@ -2104,9 +2292,11 @@ Notes:
 -   See OpenRouter's [Pareto Router docs](https://openrouter.ai/docs/guides/routing/routers/pareto-router) for the full router behavior.
 -   To use the Pareto Code router for a specific **auxiliary task** (compression, vision, etc.) instead of the main agent, set `extra_body.plugins` under that task — see [Auxiliary Models → OpenRouter routing & Pareto Code for auxiliary tasks](/docs/user-guide/configuration#openrouter-routing--pareto-code-for-auxiliary-tasks).
 
-## Fallback Providers
+## [Fallback Providers](#fallback-providers)Copy Anchor Link
 
 Configure a chain of backup providers Hermes tries in order when the primary model fails (rate limits, server errors, auth failures). The canonical format is a top-level `fallback_providers:` list:
+
+Copy Text
 
 ```
 fallback_providers:
@@ -2121,6 +2311,8 @@ fallback_providers:
 An entry that names a `providers.<name>` block (`provider: my-relay` or `provider: custom:my-relay`) inherits that block's `transport` / `api_mode` when the entry sets none, so a Responses-only or Anthropic-Messages relay keeps its declared wire on fallback. Set `api_mode` on the entry to override it.
 
 The legacy single-pair `fallback_model:` dict is still accepted for back-compat:
+
+Copy Text
 
 ```
 fallback_model:
@@ -2138,7 +2330,23 @@ Fallback is configured exclusively through `config.yaml` — or interactively vi
 
 * * *
 
-## See Also
+## [See Also](#see-also)Copy Anchor Link
 
 -   [Configuration](/docs/user-guide/configuration) — General configuration (directory structure, config precedence, terminal backends, memory, compression, and more)
 -   [Environment Variables](/docs/reference/environment-variables) — Complete reference of all environment variables
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
+
+[
+
+Nous Portal
+
+Previous Page
+
+](/docs/integrations/nous-portal)[
+
+Buzz Integration
+
+Next Page
+
+](/docs/integrations/buzz)

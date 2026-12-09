@@ -1,6 +1,8 @@
-# Building a Browser Provider Plugin
+# Building a Browser Provider PluginCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Browser provider plugins register a **cloud browser backend**: when `browser.cloud_provider` selects it, `browser_exec` (and the CDP tools `browser_cdp`, `browser_dialog`, `browser_vault`) drive a remote browser session it creates instead of a local Chromium. Built-in providers — Browserbase, Browser Use, and Firecrawl — all ship as plugins under `plugins/browser/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
@@ -8,13 +10,13 @@ tip
 
 Browser backends are one of several **backend plugins** Hermes supports. The others (with their own ABCs) are [Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin) (which this ABC deliberately mirrors), [Image Generation](/docs/developer-guide/image-gen-provider-plugin), [Video Generation](/docs/developer-guide/video-gen-provider-plugin), [Memory Providers](/docs/developer-guide/memory-provider-plugin), [Context Engines](/docs/developer-guide/context-engine-plugin), [Secret Sources](/docs/developer-guide/secret-source-plugin), and [Model Providers](/docs/developer-guide/model-provider-plugin). General tool/hook/CLI plugins live in [Build a Hermes Plugin](/docs/developer-guide/plugins).
 
-## How it fits together
+## [How it fits together](#how-it-fits-together)Copy Anchor Link
 
 A browser provider does **not** implement browsing. It implements **session lifecycle**: create a remote browser session, hand back a CDP websocket URL, and tear the session down. Hermes hands the CDP URL you return to `browser_exec`, which drives the page from there — every provider gets the full browser toolset (`browser_exec`, `browser_cdp`, `browser_dialog`, `browser_vault`) for free.
 
 The active provider is selected by `browser.cloud_provider` in `config.yaml`; the resolver in `browser/session_cloud.py` is a pure registry lookup with no per-provider conditionals.
 
-## Discovery
+## [Discovery](#discovery)Copy Anchor Link
 
 Hermes scans for browser backends in three places:
 
@@ -24,7 +26,9 @@ Hermes scans for browser backends in three places:
 
 Each plugin's `register(ctx)` calls `ctx.register_browser_provider(...)`, which puts the instance into the registry in `agent/browser_registry.py`.
 
-## Directory structure
+## [Directory structure](#directory-structure)Copy Anchor Link
+
+Copy Text
 
 ```
 plugins/browser/my-backend/
@@ -34,6 +38,8 @@ plugins/browser/my-backend/
 ```
 
 `plugin.yaml`:
+
+Copy Text
 
 ```
 name: browser-my-backend
@@ -47,6 +53,8 @@ provides_browser_providers:
 
 `__init__.py`:
 
+Copy Text
+
 ```
 from plugins.browser.my_backend.provider import MyBackendProvider
 
@@ -55,9 +63,11 @@ def register(ctx) -> None:
     ctx.register_browser_provider(MyBackendProvider())
 ```
 
-## The BrowserProvider ABC
+## [The BrowserProvider ABC](#the-browserprovider-abc)Copy Anchor Link
 
 Implement `agent.browser_provider.BrowserProvider`. Three lifecycle methods plus identity:
+
+Copy Text
 
 ```
 from agent.browser_provider import BrowserProvider
@@ -98,7 +108,7 @@ class MyBackendProvider(BrowserProvider):
         ...
 ```
 
-### The session-metadata contract
+### [The session-metadata contract](#the-session-metadata-contract)Copy Anchor Link
 
 `create_session()` must return at least `session_name`, `bb_session_id`, `cdp_url`, and `features`. Two quirks worth knowing:
 
@@ -107,9 +117,11 @@ class MyBackendProvider(BrowserProvider):
 
 An optional `external_call_id` key supports managed-gateway billing.
 
-### `get_setup_schema()` — the `hermes tools` picker row
+### [`get_setup_schema()` — the `hermes tools` picker row](#get_setup_schema--the-hermes-tools-picker-row)Copy Anchor Link
 
 Override this to appear as a first-class option in the Browser Automation picker with API-key prompts (an optional `post_setup` key names an install hook to run after selection):
+
+Copy Text
 
 ```
 def get_setup_schema(self) -> dict:
@@ -127,18 +139,20 @@ def get_setup_schema(self) -> dict:
 
 Per the project standard for tool backends: if a backend can't be selected and configured through `hermes tools`, it isn't done — "set this env var manually" is not an integration.
 
-## Users configure it
+## [Users configure it](#users-configure-it)Copy Anchor Link
+
+Copy Text
 
 ```
 browser:
   cloud_provider: my-backend
 ```
 
-## Reference implementations
+## [Reference implementations](#reference-implementations)Copy Anchor Link
 
 The three bundled providers under `plugins/browser/` are the canonical examples, in ascending complexity: `firecrawl` (simplest), `browser_use`, and `browserbase` (stealth/proxy/keep-alive feature flags with graceful fallback when paid features are unavailable). Copy the closest one.
 
-## Checklist
+## [Checklist](#checklist)Copy Anchor Link
 
 -    `name` is lowercase and stable (it's a config value users write)
 -    `is_available()` makes zero network calls
@@ -146,3 +160,19 @@ The three bundled providers under `plugins/browser/` are the canonical examples,
 -    `close_session()` / `emergency_cleanup()` never raise
 -    `get_setup_schema()` exposes your env vars so `hermes tools` can configure the backend
 -    `plugin.yaml` declares `kind: backend` + `provides_browser_providers`
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-provider-plugin.md)
+
+[
+
+Web Search Provider Plugins
+
+Previous Page
+
+](/docs/developer-guide/web-search-provider-plugin)[
+
+Terminal Environment Provider Plugins
+
+Next Page
+
+](/docs/developer-guide/terminal-environment-plugin)

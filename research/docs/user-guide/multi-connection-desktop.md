@@ -1,12 +1,14 @@
-# Connecting Desktop to Many Hermes Instances
+# Connecting Desktop to Many Hermes InstancesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/multi-connection-desktop
+
+Using Hermes
 
 Register every Hermes backend you own — the local runtime, remote machines on your LAN or VPS, SSH hosts, and Hermes Cloud instances — in one desktop app, and use the agents on all of them side by side. Every registered machine is connected all the time: Desktop dials each one when it starts, keeps its connection open, and redials it if it drops, so there is no switching cost and background agents keep streaming whichever machine you are looking at.
 
 This is the desktop-side complement to [Running Many Gateways at Once](/docs/user-guide/multi-profile-gateways): that page is about hosting several gateways on one machine; this one is about one desktop app talking to several machines.
 
-## Where to find it
+## [Where to find it](#where-to-find-it)Copy Anchor Link
 
 Everything lives on the unified **Settings → Machines** page (older builds had separate **Gateway** and **Connections** pages; legacy Connections deep links redirect there). Three doors lead to it:
 
@@ -14,7 +16,7 @@ Everything lives on the unified **Settings → Machines** page (older builds had
 -   **The sidebar agent rail** — the plug button at the right end of the rail (tooltip: **"Connect another Hermes gateway…"**) deep-links straight to the Machines page. It is always visible, even before you have created a second agent or a second connection.
 -   **The command palette** — **Cmd/Ctrl+K**, then type _Machines_ (also matches _connections_, _add gateway_, _remote_, _ssh_, _instances_).
 
-## The machine registry
+## [The machine registry](#the-gateway-registry)Copy Anchor Link
 
 The **Saved connections** page of **Settings → Machines** manages a named list of machines running Hermes. Its intro says it plainly: _"Manage this device and every machine running Hermes it can reach through remote, SSH, or Cloud connections."_ Each entry is a _connection_:
 
@@ -60,7 +62,7 @@ Rules worth knowing:
 
 Every registered machine stays connected, and the **Sessions** sidebar can show all of them at once. Agents, chats, messaging, and cron stay with their own machine; the app-managed window backend is still chosen by the connection-mode controls above. **Primary** is the registry fallback and does not change the current workspace.
 
-## Organizing session groups
+## [Organizing session groups](#organizing-session-groups)Copy Anchor Link
 
 In the Sessions sidebar's view menu, choose **Machine & agent** while viewing all agents. Each machine gets its own collapsible section, with agent subsections containing their sessions. Two machines with a `default` agent stay separate. Machine headers start with the saved connection name; agent headers show the agent name.
 
@@ -68,7 +70,7 @@ Use a machine or agent section's menu to **Rename group**, **Reset name**, **Mov
 
 The Hermes Cloud panel also lists **Saved Cloud machines** when portal discovery is signed out. **Use machine** selects an existing saved connection without changing the default machine; **Active in this window** identifies the current one. Adding a new instance uses its friendly Cloud name, while existing custom connection names are preserved. Saved connections still need valid machine authentication; manage sign-in from the registered connection controls.
 
-## Adding a connection, step by step
+## [Adding a connection, step by step](#adding-a-connection-step-by-step)Copy Anchor Link
 
 1.  Open **Settings → Machines → Saved connections** (or click the plug in the agent rail).
 2.  Click **Add connection**.
@@ -98,11 +100,11 @@ The remote backend is a running `hermes serve` process
 
 Nothing here works unless the backend is actually up and reachable on the other machine. The desktop app attaches to it; it does not start it for you (except for SSH connections, where the app opens the tunnel and attaches to the host's gateway, or starts a private dashboard on hosts that cannot attach, when Desktop launches, since every machine stays connected). See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) for backend-side setup — auth providers, binding to a non-loopback address, and Tailscale guidance.
 
-### Migrating from the single-connection settings
+### [Migrating from the single-connection settings](#migrating-from-the-single-connection-settings)Copy Anchor Link
 
 The first launch of a registry-capable build imports your existing settings automatically: the global connection mode and any legacy per-agent overrides from Settings → Gateway become named registry entries (deduplicated by URL/host). (Newer builds no longer offer per-agent overrides in the Machines settings page — connections are machine-level, and agents are discovered from the machines you connect.) The legacy settings file is left untouched, so older builds on the same machine keep working. If a migrated name collided, it was suffixed (`Homelab 2`).
 
-## Agents across machines
+## [Agents across machines](#agents-across-gateways)Copy Anchor Link
 
 Every [agent](/docs/user-guide/profiles) on every registered connection shows up here. The union roster is what multi-machine surfaces (and the built-in [Agents](/docs/user-guide/bot-mode) roster) render:
 
@@ -114,7 +116,7 @@ Each `(connection, profile)` pair gets its own socket, and Desktop caches the ga
 
 Approval buttons route back to the session's owning backend, not whichever agent is currently selected. For a local secondary agent, Desktop can use the socket that delivered the request even when the cached session binding is missing. Saved session ownership still takes precedence, and deleting or renaming that local agent clears this temporary route rather than reconnecting an obsolete backend.
 
-### Machines, agents and scope
+### [Machines, agents and scope](#gateways-profiles-and-scope)Copy Anchor Link
 
 The sidebar foot follows one hierarchy: **machine → agent → sessions**. Machines are computers or hosted backends; each agent is isolated from the others and lives on one machine.
 
@@ -134,13 +136,13 @@ The sidebar foot follows one hierarchy: **machine → agent → sessions**. Mach
 
 Add, test, rename, or remove machines in **Settings → Machines**. The plug button beside the agent actions is a shortcut to that single management home, not a second add flow.
 
-### Sessions and the Agents pane
+### [Sessions and the Agents pane](#sessions-and-bot-mode)Copy Anchor Link
 
 With **All agents** selected, the Sessions list shows the sessions of every registered machine at once; group it by **Machine & agent** to give each machine its own section. Opening any of those sessions talks to its own machine directly — there is no machine to switch to first. A new chat still runs on exactly one `(gateway, profile)`: the one you picked, so files, tools, channels and cron for that chat stay in one execution context. The Agents pane presents the same union roster, grouped by machine, so you can open one agent on a NAS and another on a VPS from one surface.
 
 Direct agent mentions and delegation remain machine-local by default. Crossing a backend boundary changes filesystem, credentials, tools, and trust context, so cross-machine execution should be an explicit bridge rather than an accidental side effect of sharing one Desktop window.
 
-## Updating every instance at once
+## [Updating every instance at once](#updating-every-instance-at-once)Copy Anchor Link
 
 **Settings → Machines → Update all instances** (shown once more than one connection is registered) dispatches `hermes update` to every eligible connection in parallel:
 
@@ -152,14 +154,14 @@ Each instance reports independently, so one unreachable box never wedges the bat
 
 You rarely need the Settings button, though: once more than one update target exists, the app's regular update affordances (**Update now** on the About panel, ⌘K **Update Hermes**, the update-ready toast) run the same fan-out automatically — active backend first, then every other eligible machine, then the desktop app itself last. See [Updating](/docs/user-guide/desktop#updating) in the desktop guide.
 
-## Security notes
+## [Security notes](#security-notes)Copy Anchor Link
 
 -   **Where connections and tokens live.** The saved list is `gateway-connections.json` in your Hermes home (beside `ui-preferences.json`): labels, URLs, SSH hosts, and each connection's session token and extra headers. Sign-in (OAuth) credentials, keyed by connection, are in `gateway-connection-tokens.json` next to it. Both are owner-only (0600) files, written by the Electron main process and by the Webapp's server, which share them; the renderer and plugins never see token bytes.
 -   **Secrets are plain text inside those files.** File permissions are the protection: the Webapp's server has to read the credentials, so they are not run through the OS keychain. A secret an older build encrypted with the keychain is decrypted once when it is copied in; one that will not decrypt is kept as it was and listed in the file's `importNotices`, never dropped.
 -   **One-time import from the old files.** The first launch of a build with the shared list copies `connections.json`, `connection.json` and `native-oauth-tokens.json` from the app's user-data directory into the shared files. The old files are left untouched (older builds keep working) and are not read again, so removing a connection here or in the Webapp sticks across restarts. Removing a connection also clears its sign-in credentials and its cookie session.
 -   The plugin SDK's `host.connections()` deliberately returns labels, kinds, and the primary id — never token material.
 
-## For plugin authors
+## [For plugin authors](#for-plugin-authors)Copy Anchor Link
 
 The Desktop [plugin SDK](/docs/developer-guide/desktop-plugin-sdk) exposes the multi-machine surface directly:
 
@@ -170,7 +172,7 @@ The Desktop [plugin SDK](/docs/developer-guide/desktop-plugin-sdk) exposes the m
 
 All four are feature-detected: on an older Desktop build they're absent and a plugin should fall back to the single-machine `profiles.list` flow. The Agents plugin's multi-machine roster is the reference consumer.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 -   **"Connection test failed"** — the backend isn't reachable at that URL from this machine. Check that `hermes serve` is running on the remote host, the port is open, and (for token auth) the token is current. Re-run **Test** after fixing.
 -   **An agent shows but won't open** — run **Test** on its connection. The WebSocket leg failing while HTTP passes usually means a proxy, firewall, or gateway auth/origin guard is blocking `/api/ws`.
@@ -178,3 +180,19 @@ All four are feature-detected: on an older Desktop build they're absent and a pl
 -   **"Update Hermes Desktop to chat with agents on other connections"** — the app predates the multi-connection stack; update the desktop app itself.
 -   **Duplicate device names** — not possible; names are enforced unique at save time. If a migrated name collided, it was suffixed (`Homelab 2`).
 -   **"Could not save the connection"** — most commonly a missing **Name**, a name already in use, or a malformed **Machine URL** / **SSH host**; the error message names the exact violation.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
+
+[
+
+Running Many Gateways at Once
+
+Previous Page
+
+](/docs/user-guide/multi-profile-gateways)[
+
+Git Worktrees
+
+Next Page
+
+](/docs/user-guide/git-worktrees)

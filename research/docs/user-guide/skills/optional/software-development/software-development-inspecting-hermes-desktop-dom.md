@@ -1,10 +1,12 @@
-# Inspecting Hermes Desktop Dom
+# Inspecting Hermes Desktop DomCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom
 
+FeaturesSkillsOptionalsoftware-development
+
 Read the live Hermes desktop DOM/CSS over CDP.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,15 +40,15 @@ Related skills
 
 [`node-inspect-debugger`](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger), [`systematic-debugging`](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging), [`dogfood`](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Inspecting the live Hermes desktop DOM
+# [Inspecting the live Hermes desktop DOM](#inspecting-the-live-hermes-desktop-dom)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 When you are developing `apps/desktop` and the user is running that same app (`hgui` / `pnpm run dev`), you can read the **live rendered DOM** of the window they are looking at — computed styles, geometry, which CSS rule actually won, console output — instead of inferring it from `.tsx` and being wrong.
 
@@ -54,7 +56,7 @@ Dev-server runs open a Chrome DevTools Protocol port on `127.0.0.1:9222` automat
 
 **This does not replace looking at it.** CDP answers _factual_ questions ("what is the computed padding", "did this element render", "which selector matches"). It cannot tell you whether the result looks good. Colour balance, spacing feel, and "is this ugly" still need the user's eyes or a screenshot. Answer facts with CDP; hand aesthetics to the user.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   Verifying a UI change actually took effect in the running app
 -   "Why is this element still X?" — find the winning rule before editing anything
@@ -64,7 +66,7 @@ Dev-server runs open a Chrome DevTools Protocol port on `127.0.0.1:9222` automat
 
 **Don't use for:** perf profiling or heap work (`node-inspect-debugger`, `debugging-hermes-desktop`), or anything where the real question is "does this look right".
 
-## The port
+## [The port](#the-port)Copy Anchor Link
 
 Open on `127.0.0.1:9222` for any dev-server run. Closed in exactly two cases (`apps/desktop/electron/dev-cdp.ts`):
 
@@ -75,6 +77,8 @@ Open on `127.0.0.1:9222` for any dev-server run. Closed in exactly two cases (`a
 
 Check before doing anything else:
 
+Copy Text
+
 ```
 curl -s --max-time 3 http://127.0.0.1:${HERMES_DESKTOP_CDP_PORT:-9222}/json/version
 ```
@@ -83,9 +87,11 @@ Empty → no port. Do not guess another port silently.
 
 **Never relaunch the user's app to get a port.** That destroys their session and their state. Launch your own isolated instance instead (below).
 
-## Reading the DOM
+## [Reading the DOM](#reading-the-dom)Copy Anchor Link
 
 `apps/desktop/scripts/eval.mjs` is the one-liner:
+
+Copy Text
 
 ```
 cd apps/desktop
@@ -93,6 +99,8 @@ node scripts/eval.mjs "document.querySelectorAll('[data-slot]').length"
 ```
 
 For multi-step work use the shared client — it has target discovery and promise-aware eval:
+
+Copy Text
 
 ```
 import { CDP, SELECTORS } from './scripts/perf/lib/cdp.mjs'
@@ -107,9 +115,11 @@ cdp.close()
 
 `SELECTORS` in `scripts/perf/lib/cdp.mjs` holds the stable `data-slot` hooks (composer, thread viewport, assistant message, turn pair, profile rail). Prefer them over inventing a `querySelector` — they are updated as a unit when components move.
 
-## The question this is best at: which rule won?
+## [The question this is best at: which rule won?](#the-question-this-is-best-at-which-rule-won)Copy Anchor Link
 
 Editing every call site because a style "isn't applying" is the classic waste. Read the real node first:
+
+Copy Text
 
 ```
 const el = document.querySelector('[data-slot="aui_assistant-message-root"] a')
@@ -127,9 +137,11 @@ JSON.stringify({
 
 If the node carries no class of its own, the value is **inherited** — sweeping call sites will not fix it, and you need the ancestor rule. A plugin stylesheet (e.g. `@tailwindcss/typography`'s `prose a { font-weight: 500 }`) routinely beats a utility class; override on the shared class, not at each usage.
 
-## Your own isolated instance
+## [Your own isolated instance](#your-own-isolated-instance)Copy Anchor Link
 
 When there is no port, or you must not disturb the user's window:
+
+Copy Text
 
 ```
 cd apps/desktop
@@ -143,7 +155,7 @@ The separate `--user-data-dir` dodges Electron's single-instance lock, so it can
 
 `pnpm run perf:serve` does the same with a temp `HERMES_HOME` baked in, if you also want the perf harness.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Never kill the user's dev server or app to "free" anything.** A mid-serve kill nukes Chromium's socket pool, and the resulting `ERR_NETWORK_CHANGED` gets blamed on whatever you just changed.
 -   **A throwaway `HERMES_HOME` has no backend.** The app logs `ECONNREFUSED` for `hermes:api` and may exit on its own. The renderer still mounts and the DOM is readable — read promptly, and don't mistake a self-exited probe for a broken port. Chromium logs `DevTools listening on ws://127.0.0.1:<port>/…` when it binds; that line is the proof the port opened.
@@ -152,3 +164,19 @@ The separate `--user-data-dir` dodges Electron's single-instance lock, so it can
 -   **Pass `match` to `CDP.connect`.** Without it you may attach to the pet overlay, quick-entry window, or a devtools target instead of the main window.
 -   **`cdp.eval` returns the value; raw `Runtime.evaluate` double-nests it** (`.result.result.value`). Use the wrapper.
 -   **`import.meta.env.DEV` is `true` under `vite dev`** in this repo. The note in `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
+
+[
+
+Hermes Agent Skill Authoring
+
+Previous Page
+
+](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)[
+
+Node Inspect Debugger
+
+Next Page
+
+](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)

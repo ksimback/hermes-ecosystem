@@ -1,6 +1,8 @@
-# Hermes Relay (Connector)
+# Hermes Relay (Connector)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/relay
+
+Messaging PlatformsOther
 
 Experimental
 
@@ -16,13 +18,15 @@ Key properties:
 
 The formal gateway ⇄ connector interface lives in the repository at `docs/relay-connector-contract.md`.
 
-## When to use Relay
+## [When to use Relay](#when-to-use-relay)Copy Anchor Link
 
 Relay is for deployments where a hosted or shared connector service manages the platform side — for example multi-tenant hosting where one shared bot fronts many users' agents, or setups where you don't want bot tokens on the gateway machine. If you run your own bots directly, use the native platform adapters ([Telegram](/docs/user-guide/messaging/telegram), [Discord](/docs/user-guide/messaging/discord), etc.) instead.
 
-## Enrollment
+## [Enrollment](#enrollment)Copy Anchor Link
 
 A self-hosted gateway authenticates to the connector with a per-gateway secret. `hermes gateway enroll` redeems a **single-use enrollment token** (minted by the connector when your tenant's route is provisioned and delivered with your gateway config) for that secret:
+
+Copy Text
 
 ```
 hermes gateway enroll \
@@ -65,9 +69,11 @@ Managed installs
 
 `hermes gateway enroll` refuses to run in managed/hosted installs — there the hosting platform provisions the relay secret directly into the container environment.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 Relay activates when a connector relay URL is configured. To keep an agent off the relay even when the deployment injects a URL, disable the platform in `config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -140,7 +146,7 @@ JSON map of per-platform bot identities, e.g. `{"discord": {"botId": "…"}}`. P
 
 When set, enrollment/provisioning authenticates against your own IdP instead of Nous Portal: OAuth2 client-credentials when `gateway.idp.client_id`/`client_secret` are also set; otherwise an ambient token endpoint (plain GET returning the token, raw or `{"access_token": …}`).
 
-## Supported capabilities
+## [Supported capabilities](#supported-capabilities)Copy Anchor Link
 
 What actually works over a relay connection is negotiated at handshake: the connector advertises a `supported_ops` list, and the gateway only uses an operation the connector explicitly advertises (older connectors fall back to a legacy `send`/`edit`/`typing`/`follow_up` set). Per-platform capability flags (edit-based streaming, threads, draft streaming, markdown dialect, message length limit) also come from the handshake descriptor. Subject to that negotiation, the relay supports:
 
@@ -155,7 +161,7 @@ What actually works over a relay connection is negotiated at handshake: the conn
 
 Multi-platform fronting is supported: one gateway can front several platforms (e.g. Discord _and_ Telegram) over a single relay connection, with each outbound message tagged for the platform it targets.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 **Enrollment fails with 401** — the connector could not verify your identity token. Re-login with `hermes auth add nous` (or `hermes setup`) and retry.
 
@@ -172,3 +178,19 @@ Multi-platform fronting is supported: one gateway can front several platforms (e
 **Inbound attachments are missing and the log says a `/relay/media/` URL "is not on the relay origin"** — the gateway sends its bearer only to the origin of `GATEWAY_RELAY_URL`, but the connector mints re-host URLs from its `PUBLIC_BASE_URL`. Point both at the same scheme, host and port.
 
 **A feature (buttons, media, threads…) silently degrades to plain text** — the connector for your platform did not advertise that operation in its handshake `supported_ops`. The gateway intentionally falls back to the text behavior rather than sending an op the connector can't handle.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
+
+[
+
+Open WebUI
+
+Previous Page
+
+](/docs/user-guide/messaging/open-webui)[
+
+Webhooks
+
+Next Page
+
+](/docs/user-guide/messaging/webhooks)

@@ -1,6 +1,8 @@
-# Micro-compaction
+# Micro-compactionCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/micro-compaction
+
+Developer GuideArchitecture
 
 **A way to amortize the cost of compression.**
 
@@ -16,7 +18,7 @@ What the feature gives you is a **tuning option**: you choose how the compressio
 
 * * *
 
-## What it does
+## [What it does](#what-it-does)Copy Anchor Link
 
 After every turn that finishes normally, `finalize_turn` asks the context compressor to absorb **one** exchange:
 
@@ -28,7 +30,7 @@ One exchange per turn. The per-turn cost stays bounded no matter how long the co
 
 An **exchange** is one full agent turn: an assistant message together with its tool results and any follow-up assistant iterations, up to the next user message. In tool-heavy work that's where the bulk of the tokens live — a file read or a command's output dwarfs the surrounding prose — which is why absorbing one exchange at a time is worth doing at all. Taking the whole turn (rather than a single assistant+tools group) also keeps the transcript's role alternation strictly valid: the summary marker is an assistant-role message, and a full turn is always bounded by user messages on both sides.
 
-## Your messages are never compacted
+## [Your messages are never compacted](#your-messages-are-never-compacted)Copy Anchor Link
 
 An exchange deliberately starts at the _assistant_ message. Micro-compaction walks straight past user messages to get there, so **what you typed is never summarized** — your prompts stay verbatim for the entire session, no matter how long it runs or how many times compaction fires.
 
@@ -36,7 +38,7 @@ This is the most useful property of the whole design, and it's worth being expli
 
 So the asymmetry is on purpose: compact the derived material, keep the source of truth. The cost is a floor on how small the middle can get, since user turns accumulate and are never absorbed. In practice that floor is low — a prompt is normally a tiny fraction of what a single tool result costs — but it is a real floor. If you routinely paste 10–20K-token prompts, that weight stays in context by design.
 
-## What it never touches
+## [What it never touches](#what-it-never-touches)Copy Anchor Link
 
 Two more regions are protected and stay verbatim:
 
@@ -45,15 +47,15 @@ Two more regions are protected and stay verbatim:
 
 Micro-compaction only ever works in the middle, between those two.
 
-## How it works
+## [How it works](#how-it-works)Copy Anchor Link
 
-### The cursor
+### [The cursor](#the-cursor)Copy Anchor Link
 
 The compressor keeps a cursor: the index of the first message not yet absorbed. Each successful pass advances it past the exchange it just summarized.
 
 If that in-memory cursor is missing or out of range — a fresh process, a resumed session — it's recovered by scanning the transcript for the last summary marker and resuming just after it. The transcript itself is the source of truth, so resuming a session doesn't re-summarize work already done.
 
-### The rolling summary
+### [The rolling summary](#the-rolling-summary)Copy Anchor Link
 
 Rather than keeping a pile of per-exchange summaries, there is exactly one running summary that each new exchange is merged into. The summarizer is asked to fold in the new material's decisions, requirements, file paths and open questions, drop details that are no longer relevant, and preserve the existing structure. It's also explicitly instructed to replace any credentials it encounters with `[REDACTED]`.
 
@@ -61,31 +63,33 @@ Because that summary is cumulative, only the newest marker is kept in the transc
 
 Dropping a marker leaves the user turns on either side of it adjacent, so they are joined into one user message for the model. That joined row is flagged `display_metadata.model_only`: the originals stay in display history as compacted rows, and every display projection (resume, paged history, prompt timeline) skips the join, so a resumed session shows each input exactly once.
 
-### Defrag
+### [Defrag](#defrag)Copy Anchor Link
 
 Merge into a summary often enough and it gets baggy — repetitive, and larger than the material justifies. When the running summary crosses a token threshold (2000 by default), the next pass **defrags**: one auxiliary call re-summarizes the running summary _itself_ into a fresh compact version, and the summary marker in the transcript is rewritten in place.
 
 Defrag never touches the transcript's structure — no messages are absorbed or spliced, the cursor doesn't move, and user turns are untouched. It processes only the accumulated summary text, never conversation messages, so the "your messages are never compacted" guarantee holds through it.
 
-### Staying in step with the session database
+### [Staying in step with the session database](#staying-in-step-with-the-session-database)Copy Anchor Link
 
 The in-memory splice alone isn't enough. Hermes's normal session flush is append-only, so the original rows would stay marked active and a resume would load _both_ the summary and the messages it replaced — putting the session straight over the context limit.
 
 So each pass also calls `archive_and_compact`, which atomically soft-archives the active rows and inserts the compacted set. The messages are then stamped as already-persisted so the append-only flush that follows skips them. If that database step fails, it's logged and the session continues; the resume would double-load until the next batch compression cleans up.
 
-### When the summarizer fails
+### [When the summarizer fails](#when-the-summarizer-fails)Copy Anchor Link
 
 A summarization call can fail — the auxiliary model is unreachable, out of quota, or the exchange itself is somehow unsummarizable. The transcript is left untouched and the failure is counted.
 
 If the _same_ exchange fails three times in a row, the cursor is advanced past it anyway. Without that, one bad exchange would be retried on every single turn forever. Those skipped messages stay in the transcript and get picked up by the next batch compaction.
 
-## Interaction with batch compaction
+## [Interaction with batch compaction](#interaction-with-batch-compaction)Copy Anchor Link
 
 Micro-compaction doesn't replace batch compaction — it defers it. Threshold-based compaction is still there and still fires if the window fills anyway, and its summary markers are the same format, so the two interoperate. In practice micro-compaction keeps the transcript far enough below the threshold that the batch path fires much less often.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 Micro-compaction is **off by default**. Turn it on explicitly:
+
+Copy Text
 
 ```
 compression:
@@ -102,7 +106,7 @@ With `micro_compact` unset or `false` Hermes behaves exactly as it always has: b
 
 It ships opt-in rather than on because of the prompt-cache cost described in the next section — that cost is real, it is not universally worth paying, and it should be a decision you make rather than one you inherit.
 
-## Prompt caching — the cost you are opting into
+## [Prompt caching — the cost you are opting into](#prompt-caching--the-cost-you-are-opting-into)Copy Anchor Link
 
 Read this before enabling the feature. It is the strongest argument against it.
 
@@ -138,9 +142,11 @@ Broken every turn
 
 Which side wins depends on numbers specific to you: how much your provider discounts cached input, how large your prefix is, how long your sessions run, and how much a mid-session stall actually costs you. On a provider with a deep cache discount and a big prefix, the per-turn invalidation can plausibly cost more than the stall it removes. Measure your own sessions — see [Measuring it](#measuring-it) — rather than assuming.
 
-## Choosing a compression model
+## [Choosing a compression model](#choosing-a-compression-model)Copy Anchor Link
 
 Micro-compaction uses the `auxiliary.compression` model:
+
+Copy Text
 
 ```
 auxiliary:
@@ -175,7 +181,7 @@ The pattern is that a small, fast, non-reasoning instruct model is usually the r
 
 If passes feel too slow, your options in rough order of effect are: pick a faster or smaller compression model; give it a less contended host; or turn micro-compaction off and go back to batch compaction.
 
-## Measuring it
+## [Measuring it](#measuring-it)Copy Anchor Link
 
 Micro-compaction is not primarily a token-saving or time-saving optimisation, and judging it on tokens saved will undersell it. The two things it actually buys you are:
 
@@ -187,6 +193,8 @@ So the number that matters is **occupancy**: how full the window is being kept, 
 A session can save nothing on paper and still be a clear win on both counts.
 
 Every pass emits one content-free JSON line, in the same style as the batch compaction telemetry:
+
+Copy Text
 
 ```
 micro compaction telemetry: {"event":"micro_compaction","outcome":"absorbed",
@@ -202,13 +210,15 @@ micro compaction telemetry: {"event":"micro_compaction","outcome":"absorbed",
 
 To turn a log into an answer:
 
+Copy Text
+
 ```
 python scripts/micro_compaction_report.py [--per-session] [LOGFILE ...]
 ```
 
 Defaults to `$HERMES_HOME/logs/agent.log`. It reports passes, outcome mix, net tokens saved, mean absorbed-exchange size and pass durations.
 
-### What it looks like when it is working
+### [What it looks like when it is working](#what-it-looks-like-when-it-is-working)Copy Anchor Link
 
 One real session — a 3.5 hour whole-project code review, ~75K tokens of transcript, 400K window, compaction threshold at 320K:
 
@@ -294,13 +304,15 @@ Three things to read off it.
 
 And the cost, stated plainly: passes ran 2 to 37 seconds, median around 31, on a small local model that was also serving other work. Roughly two minutes of summarisation spread across three and a half hours. Against one batch compaction of a 75K-token middle that is still the better trade, but a 37-second increment is not a rounding error. See [Choosing a compression model](#choosing-a-compression-model).
 
-### Reading the numbers honestly
+### [Reading the numbers honestly](#reading-the-numbers-honestly)Copy Anchor Link
 
 **The first pass in a session usually costs tokens rather than saving them.** Inserting the summary marker carries a fixed ~400 tokens of scaffolding — the compaction preamble, the historical heading, the end marker — and on pass one that is paid against a single absorbed exchange. A first pass showing `tokens_delta: +330` is not a malfunction.
 
 From the second pass on, the marker is _replaced_ rather than added, so the scaffolding is already paid for and each absorbed exchange is close to pure saving. The break-even is normally the second or third pass. This is why the per-session view matters more than any single line: judge the feature on a session's trajectory, not on one turn.
 
 The plainer human-readable lines are still there too:
+
+Copy Text
 
 ```
 Micro-compaction: 37 -> 36 messages
@@ -310,6 +322,22 @@ Micro-compaction: skipping exchange at cursor 12 after 3 consecutive failures
 
 Message counts move by small amounts — that's expected. The token count is where the effect shows: absorbing one tool-heavy exchange can drop hundreds of tokens while changing the message count by one or two.
 
-## Failure behaviour
+## [Failure behaviour](#failure-behaviour)Copy Anchor Link
 
 Micro-compaction is best-effort throughout. The call in `finalize_turn` is wrapped so that any exception is logged and swallowed — a failure returns the conversation unchanged and the turn completes normally. It can degrade, but it shouldn't be able to break a session.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/micro-compaction.md)
+
+[
+
+Context Compression and Caching
+
+Previous Page
+
+](/docs/developer-guide/context-compression-and-caching)[
+
+Gateway Internals
+
+Next Page
+
+](/docs/developer-guide/gateway-internals)

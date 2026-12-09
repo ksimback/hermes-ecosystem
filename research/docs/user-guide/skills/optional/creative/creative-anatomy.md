@@ -1,10 +1,12 @@
-# Anatomy
+# AnatomyCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-anatomy
 
+FeaturesSkillsOptionalcreative
+
 Explain an idea as an interactive isometric machine figure.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,27 +40,31 @@ Related skills
 
 [`concept-diagrams`](/docs/user-guide/skills/optional/creative/creative-concept-diagrams), [`system-atlas`](/docs/user-guide/skills/optional/creative/creative-system-atlas), [`architecture-diagram`](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Anatomy
+# [Anatomy](#anatomy-1)Copy Anchor Link
 
 This skill builds figures that work like a small instrument on a bench: a heavy base on feet, rails with tick rulers, a carriage on bushings, knurled knobs, coil springs, a dial gauge whose needle moves, and screws drawn as tiny dots. The reader understands the idea because they recognise the machine. Every number the figure shows comes from the same model that moves its parts.
 
 Output is a standalone HTML page (SVG plus optional WebGL layers), a lone `.svg`, or React/Next.js components. The kit uses only Node built-ins, so there is nothing to `npm install`.
 
-## Running it in Hermes
+## [Running it in Hermes](#running-it-in-hermes)Copy Anchor Link
 
 **Skill directory.** Hermes expands `${HERMES_SKILL_DIR}` to this skill's installed directory. Shell variables don't carry over between terminal calls, so repeat the assignment in every call that uses it:
+
+Copy Text
 
 ```
 SKILL_DIR="${HERMES_SKILL_DIR}"
 ```
 
 **Never build inside the skill directory.** Every `build.mjs` writes its HTML next to itself, and the examples import `../../kit/` and `../../scripts/`. Lay out a workspace with the same shape: the user's project if they have one, otherwise a folder they name.
+
+Copy Text
 
 ```
 SKILL_DIR="${HERMES_SKILL_DIR}"
@@ -83,7 +89,7 @@ Start a new figure by copying the closest example into `$WORK/figures/<name>/` a
 
 **Delivering.** Hand over the absolute path of the built HTML (both themes) plus the PNG captures you verified. On a messaging platform, attach the desktop and phone PNGs, since a chat can't run the page.
 
-## The examples
+## [The examples](#the-examples)Copy Anchor Link
 
 Open the closest one before you start. Each framework-free example builds with `node build.mjs` in its directory; add `--light` for the light theme.
 
@@ -98,7 +104,7 @@ Open the closest one before you start. Each framework-free example builds with `
 
 The test rig sets the quality bar for the drawing itself. The Raptor sets the bar for shader work: a WebGL effect has to match its world-space, no-pop, seamless rendering.
 
-## The one idea that matters
+## [The one idea that matters](#the-one-idea-that-matters)Copy Anchor Link
 
 **The object is the explanation.** Don't draw boxes, arrows and labels. Invent a real, well-made physical thing whose working _is_ the concept. Here is how earlier figures mapped:
 
@@ -148,7 +154,7 @@ The fix for both is the same: a recognisable machine, built from many small, pre
 -   **Purposeful, never noise.** Detail comes from parts that belong to the mechanism. Each one sits on another part, ends on an edge, and fades rather than stops.
 -   **Check it last.** Before you finish, zoom to 4× (over the subject and mechanism for a Figure, the whole drawing for a Hero or an Epic) and add the real parts that are missing wherever a region is plain.
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 Work in this order. Write the concept and the parts list before any geometry. Most of the quality is decided there.
 
@@ -174,7 +180,7 @@ Work in this order. Write the concept and the parts list before any geometry. Mo
 -   **Shaders:** a contact sheet slowed with `["slow", 0.05]` across every transition; nothing pops, no colour switch, edges read 0. In light, also log ink per frame through each transition (it must follow the light monotonically) and crop where the ink meets strokes at 8–16× (`references/verify.md`, "Light-theme shaders").
 -   Put your PNG next to the examples and ask: is it instantly a real object, rich in small parts with volume, with every line ending on something? Is it highly detailed at 1× and still rewarding at 4×, with no bare face or empty corner? Iterate until yes. Checklist: `references/verify.md`.
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
 The kit is in `kit/`:
 
@@ -247,7 +253,7 @@ Pick the path that fits the project:
 -   **Standalone HTML, a static SVG, a blog post or any non-React site.** Write a Node build script like `examples/dial-indicator/build.mjs` in the workspace laid out under "Running it in Hermes". It imports `kit/iso-kit.mjs`, assembles strings with `solidSvg`, `lineSvg`, `dotsSvg`, `wireSvg` and `faceTextSvg`, wraps them with `figureSvg` and `plateHtml`, and writes the page with `pageHtml({ script: kitScript() + live })`, or `kitScript() + glScript() + live` when it has a shader. For a lone `.svg` file use `figureSvg({ standalone: "dark" | "light" })`, which embeds the styles.
 -   **React or Next.js.** Copy `kit/` into the project (for example `components/iso/`). Keep geometry in plain `.ts` modules, build the static art in a server component with the `draw.tsx` components, and pass it as element props to one `"use client"` live component that moves things. `references/react.md` explains the split and a trap with large pages.
 
-## Craft rules (short form)
+## [Craft rules (short form)](#craft-rules-short-form)Copy Anchor Link
 
 These are the rules that separate a crafted figure from a diagram. `references/craft.md` gives the full reasoning and recipes.
 
@@ -265,7 +271,7 @@ These are the rules that separate a crafted figure from a diagram. `references/c
 -   **Volume.** Give things real thickness, make them stand on other things, and put a soft halo under the base and under anything lifted.
 -   **Composition.** Centre the figure and let it fill about 55–65% of the card. Keep a consistent scale across a set of figures, and make sure it still reads at 390 px wide.
 
-## WebGL inside the drawing
+## [WebGL inside the drawing](#webgl-inside-the-drawing)Copy Anchor Link
 
 Use a shader only for what lines can't draw: fire and exhaust, water and caustics, real lamp light, glow, steam. The parts stay SVG. The core rules come from the first shader figure, whose colour change between phases looked cut rather than crossfaded:
 
@@ -285,7 +291,7 @@ Use a shader only for what lines can't draw: fire and exhaust, water and caustic
 
 Read `references/webgl.md` before writing any shader.
 
-## 3D: figures that turn (beta)
+## [3D: figures that turn (beta)](#3d-figures-that-turn-beta)Copy Anchor Link
 
 3D is an option like WebGL. Use it when a part moving in depth is the idea: a dial or turntable that turns, fingers that flex, a piece that breaks off and falls. The rest of the figure stays static kit art.
 
@@ -302,7 +308,7 @@ It is in beta: the engine is proved on its example and one test figure, not yet 
 
 Read `references/3d.md` first.
 
-## References
+## [References](#references)Copy Anchor Link
 
 Read these as you need them:
 
@@ -314,3 +320,19 @@ Read these as you need them:
 -   `references/webgl.md`: shaders inside the drawing: when one earns its place, the layer stack, the camera contract, ray-marching in the iso camera, the full API with a minimal page, the craft rules with the bugs that taught them, the light theme (inks on paper, per-phenomenon recipes, the reviewers' faults), and how to verify them.
 -   `references/walkthrough.md`: how the test rig was designed, step by step, from concept to code.
 -   `references/3d.md`: the optional 3D mode: groups and poses, live layers, convex parts and their rules, materials, free groups, hinge chains, painter's order, static clutter around a turntable, shaders that follow the turn, the orbit audit, browser checks, performance and limits.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-anatomy.md)
+
+[
+
+Ai Presenter Video
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)[
+
+Archify
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-archify)

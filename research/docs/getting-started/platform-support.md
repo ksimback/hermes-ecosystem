@@ -1,12 +1,14 @@
-# Platform Support
+# Platform SupportCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/platform-support
+
+Getting Started
 
 Hermes Agent maintains support for many platforms and distribution methods, but we can't support every possible install method.
 
 * * *
 
-## Tier 1
+## [Tier 1](#tier-1)Copy Anchor Link
 
 We strive to never break installations and updates for these. Issues & regressions in Tier 1 are our first priority and take precedence over other platforms.
 
@@ -42,7 +44,7 @@ Docker installs do not support `hermes update`. Updating is done by running a ne
 
 * * *
 
-## Tier 2
+## [Tier 2](#tier-2)Copy Anchor Link
 
 These platforms are maintained in-tree only as a best effort. Releases may break them, and we can't promise we'll fix them promptly when they break.
 
@@ -66,7 +68,7 @@ Nix owns runtime installation and updates.
 
 Prerelease package with Python, Node, and TUI. Not built by default: only releases cut with `--with termux` (and `windows` and `macos-arm64`) update the APT channel. Run the gateway in a Termux session; Android can terminate background processes.
 
-### Build targets and support priority
+### [Build targets and support priority](#build-targets-and-support-priority)Copy Anchor Link
 
 Releases build the macOS desktop bundle (`Hermes Agent.app`) for **Apple Silicon (`arm64`) on macOS 13 Ventura or later** (`LSMinimumSystemVersion` `13.0`, matching Electron 44's OS floor); no release or CI workflow builds or tests an Intel macOS (`x64`) bundle. The macOS update feed is arm64-only, so Intel Macs installed from an older desktop bundle get no update. Intel Macs and macOS 12 Monterey or earlier should use the [CLI / source installer (`install.sh`)](/docs/getting-started/installation#linux--macos--wsl2).
 
@@ -74,7 +76,7 @@ Windows desktop bundles (both the Microsoft Store package and the signed `.appin
 
 The Termux APT package is **not built by default**: a release includes it only when it is cut with `release.py release --with termux`. A release without Termux leaves the Termux APT channel on its previous release. The legacy `Hermes-Setup.dmg` bootstrap installer is built for Apple Silicon only, so on an Intel Mac it reports "not supported on this Mac". Linux desktop AppImages (`x86_64` on Ubuntu 22.04 / Debian 12 `glibc 2.35+` with optional CUDA/ROCm engines on `glibc 2.38+`; `arm64` on Ubuntu 24.04 / Debian 13 `glibc 2.39+`) are built and install-smoked on canary tags. A canary updates the in-app updater feeds (`releases/linux/canary/canary-linux{,-arm64}.yml`) only when both architectures build and pass that smoke; otherwise the feeds keep the previous canary. A stable release cut with `release.py release --with linux` updates `releases/linux/stable/stable-linux{,-arm64}.yml` only after the release publishes, and only when the stable sequencer's reconcile finds the receipt recording that both architectures passed; otherwise the stable feeds stay where they were. Until Linux joins default release gating, default stable cuts leave Linux feeds unchanged. No release download page lists Linux AppImages yet, so [`install.sh`](/docs/getting-started/installation#linux--macos--wsl2) remains the Linux installer.
 
-## Unsupported
+## [Unsupported](#unsupported)Copy Anchor Link
 
 These platforms and distribution methods are **not** supported. We suggest that you migrate to a supported distribution method or platform. They may be broken right now, they may break more in the future. PRs to fix them will _not_ be accepted, and any code that keeps compatibility with them may be removed at any point.
 
@@ -86,3 +88,19 @@ These platforms and distribution methods are **not** supported. We suggest that 
 -   installs via `brew` (`brew install hermes-agent`)
 
 If you are using an unsupported distribution method, please read the [the installation guide](/docs/getting-started/installation) to learn how to switch to a supported one.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
+
+[
+
+Installation
+
+Previous Page
+
+](/docs/getting-started/installation)[
+
+Android / Termux
+
+Next Page
+
+](/docs/getting-started/termux)

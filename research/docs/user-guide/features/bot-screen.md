@@ -1,6 +1,8 @@
-# Agent Screen
+# Agent ScreenCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen
+
+FeaturesMedia & Web
 
 On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent gets its **own desktop**: an Xfce screen the agent's `computer_use` and headed browser act on, streamed live into Hermes Desktop. Watch what the agent does, **take over** when it hits a login, 2FA prompt, CAPTCHA or payment step, then **hand control back** and let it continue with the session you just signed in to. The agent keeps working after you close the app or turn off your laptop; the screen lives on that machine, not on your laptop. If the gateway runs its `terminal` in a sandbox (`terminal.backend: docker`, `ssh`, or a streaming plugin backend such as `singularity`), the screen lives **inside that sandbox** instead, alongside the shell, so the agent's `computer_use` and browser never act outside the boundary you drew (see [Where the screen runs](#where-the-screen-runs)).
 
@@ -8,7 +10,7 @@ Every Hermes agent has its own screen, its own browser profile and its own cooki
 
 **Threat model.** The screen's RFB socket, the X display, the browser profile and the control-lease file all belong to the gateway's OS user. Any process running as that user — another agent on the same host, and the agent's own `terminal` tool included — can reach them directly, bypassing the pane and the lease. The lease is a tool-level fence on `computer_use` and the browser tools, not an OS one. One boundary is wider than the OS user: Chromium's DevTools port (the dock's Browser and every Chromium Hermes launches advertise one on loopback so the agent can attach) is reachable by **any** local user on the host, and Chromium offers no per-user restriction for it. Running each agent as its own OS user is out of scope; if that isolation matters to you, or the host has untrusted local users, put the agents on separate hosts. Two timing details worth knowing: the WebSocket bridge caches its lease decision for up to 250 ms between re-reads of the lease file, so a takeover made by another process is enforced within that window (the agent's tool results are voided by the lease epoch regardless of the window). And the viewer's single-use, 30-second `display_ticket` travels as a URL query parameter on purpose — noVNC cannot negotiate WebSocket subprotocols, so a header is not an option — which means a reverse proxy's access log may record an already-spent ticket.
 
-## Requirements
+## [Requirements](#requirements)Copy Anchor Link
 
 -   The machine runs Linux. macOS and Windows hosts already have a real display; the pane is not offered there.
     
@@ -39,11 +41,13 @@ Every Hermes agent has its own screen, its own browser profile and its own cooki
     Before starting a screen, Hermes checks that the host — or its container cgroup, whichever is tighter — has `bot_desktop.min_free_memory_mb` free (default 1536; `0` disables the check). Below that the pane shows why in place of **Start screen** and `hermes computer-use screen start` refuses; a screen already running is never taken down by this check. A screen nobody uses is stopped after `bot_desktop.idle_stop_minutes` (default 30) and comes back on the next use, so an instance pays for a desktop only while something is on it. The screen applies that window itself too, so it also stops when the gateway that started it is gone and never restarts. A screen a human has taken over is kept while their viewer keeps it in use; once nothing has used it for four windows, and at least 10 minutes (a viewer whose link dropped and never came back), it stops as well and control returns to the agent. Practical guidance for small instances: 4 GB runs the desktop, 8 GB is where a takeover with a browser is comfortable.
     
 
-### Baking the packages into a container image
+### [Baking the packages into a container image](#baking-the-packages-into-a-container-image)Copy Anchor Link
 
 An image for a hosted or unprivileged deployment cannot install anything at run time, so the packages have to be built in. CI publishes two variants of every version: the unsuffixed tags (`:latest`, `:v*`) without them, and the **`-desktop` tags** (`:latest-desktop`, `:v*-desktop`) with them. A hosted deployment (Fly Machines, Azure container instances) gets Agent Screen by pulling the suffixed tag; a build argument could not reach it anyway, since it never runs a build. Nothing in the provisioner selects `-desktop` yet, so a hosted instance still comes up slim; pulling the suffixed tag yourself works today.
 
 Build your own only if you want the packages in a custom image. The official `Dockerfile` has an opt-in build argument, off by default so a plain `docker build .` stays lean:
+
+Copy Text
 
 ```
 docker build --build-arg HERMES_BOT_DESKTOP=1 -t hermes-agent:screen .
@@ -51,7 +55,7 @@ docker build --build-arg HERMES_BOT_DESKTOP=1 -t hermes-agent:screen .
 
 It adds TigerVNC, the Xfce components and the distro `chromium` (the sandbox fallback described under [Browser sessions](#browser-sessions-that-survive-the-handoff)) — the apt layer measured ~930 MB on Debian 13. It adds no second Playwright browser: every image, slim or `-desktop`, already carries PM's pinned full Chromium, which can open a window. Nothing starts at boot; an image built this way costs no memory until a screen is started.
 
-## Using it
+## [Using it](#using-it)Copy Anchor Link
 
 Every agent's computer is one click away in three places of Hermes Desktop:
 
@@ -70,7 +74,7 @@ When the agent hits a step it should not do itself (a login, 2FA, a CAPTCHA, a p
 
 Two viewers on one screen: the most recent **Take over** wins; the previous controller drops back to watching.
 
-## Browser sessions that survive the handoff
+## [Browser sessions that survive the handoff](#browser-sessions-that-survive-the-handoff)Copy Anchor Link
 
 While the screen runs, the agent's browser tool and the dock's **Browser** icon are the same browser: the Chromium `browser_exec` drives, with one persistent user-data-dir per agent (`<HERMES_HOME>/bot-desktop/browser-profile`; set `browser.user_data_dir` to pin your own — `~` expands, and a relative path such as `pin` resolves against that agent's `HERMES_HOME`, i.e. `<HERMES_HOME>/pin`). Click Browser during a takeover and you are in the agent's own windows and cookie jar; what you sign in to is what the agent uses afterwards and in every later session, until the site expires the login. Set `browser.headed: true` so the agent's own browsing is visible on the screen too.
 
@@ -78,7 +82,9 @@ The dock is seeded **once**, the first time the screen starts for an agent. The 
 
 Which Chromium the dock and the agent use: an explicit `browser.executable_path` wins; otherwise Hermes uses the PM-managed Chromium and falls back to a system `chromium` / `google-chrome`. A non-root user on a host with `kernel.apparmor_restrict_unprivileged_userns=1` (Ubuntu 23.10 and later) gets the reverse order, because there the managed build cannot set up its sandbox and exits with `FATAL: No usable sandbox!`, while the distro's Chromium ships with an AppArmor profile that allows it. If the pick is wrong for your host, set `browser.executable_path: /usr/bin/chromium` (or your Chrome path) in the agent's `config.yaml`. The official Docker image records PM's pinned full Chromium in `/etc/hermes/chromium-executable-path`; that build can draw a window, so the dock's Browser icon uses it. The `-desktop` tags also carry the distro `chromium` — set `browser.executable_path: /usr/bin/chromium` on hosts that refuse the pinned build's sandbox. A Playwright _headless shell_ is never used for the icon: when it is the only browser, the pane / `screen status` report **no headed browser** until you install a headed one (`apt-get install chromium`). The dock icon starts the browser with the same sandbox settings Hermes's Chromium launcher uses in that container, so the human's Browser and the agent's browser are one and the same.
 
-## CLI
+## [CLI](#cli)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes computer-use screen status          # installed? running? who holds control?
@@ -89,7 +95,7 @@ hermes computer-use screen install [-y]    # apt/dnf/pacman the packages
 hermes -p research computer-use screen start   # another bot's screen
 ```
 
-## Where the screen runs
+## [Where the screen runs](#where-the-screen-runs)Copy Anchor Link
 
 `computer_use`, the agent's browser and the screen they act on always run in the same place. `bot_desktop.placement` decides where:
 
@@ -127,9 +133,11 @@ These backends cannot host a display yet. Rather than quietly running the screen
 
 Placement is policy, not a snapshot of what happens to be running. When the screen is placed in the sandbox, the first browser or `computer_use` call brings it up there on demand (no `auto_start` opt-in needed: the sandbox is the boundary you chose, and a screen inside it touches nothing outside it), and when it cannot come up the call fails with the reason. The host is never the fallback for a sandbox whose screen is down. A gateway restart does not lose the screen either: the host-side marker records which container owns it, so the restarted gateway re-attaches to a still-running sandbox, and `Stop` takes down the screen where it actually runs even if you changed `placement` in the meantime.
 
-### The sandbox image
+### [The sandbox image](#the-sandbox-image)Copy Anchor Link
 
 The sandbox needs the desktop stack. `nousresearch/hermes-sandbox:desktop` is the default image for every container backend (Docker, Modal, Daytona, Singularity): the `nikolaik/python-nodejs` base (Python 3.13 / Node 26) plus TigerVNC, the Xfce components, a headed Chromium, `cua-driver` and the everyday tools that base lacked (jq, ripgrep, fd, tmux, rsync, sudo for the image's `pn` user). Its default user is root, like the old default, so shell workflows do not change. An image you pinned yourself is left alone, and the screen then tells you it needs this image or `bot_desktop.placement: gateway`:
+
+Copy Text
 
 ```
 terminal:
@@ -147,7 +155,9 @@ An SSH host is whatever you point the backend at, so it carries the stack itself
 
 Runtime state inside the sandbox (X socket, cookie, launcher log) lives under `<sandbox tmp>/hermes-bot-desktop/<profile>/`; the host keeps only a marker under `<HERMES_HOME>/bot-desktop/`. The browser profile (logins, cookies) lives in the desktop user's home inside the sandbox, `~/.hermes/bot-desktop/browser-profile`, shared by the agent's browser and the dock's **Browser** icon. It follows the container's own persistence: kept across stops and restarts of a persisted container, gone with an ephemeral one or when you approve an image switch (the container's writable layer is what a switch replaces). It is deliberately not under the container's temp dir, which Docker mounts as a small tmpfs that is emptied on every stop. Screenshots the browser tools take are copied back to the host so `MEDIA:` paths keep working, the pane's thumbnail is grabbed inside the sandbox, and `browser_exec` / the vault autofill reach the sandbox's Chromium through a port forwarded over the same `docker exec` / `ssh` channel.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
+
+Copy Text
 
 ```
 bot_desktop:
@@ -162,7 +172,7 @@ bot_desktop:
 
 State lives under `<HERMES_HOME>/bot-desktop/` per agent (RFB Unix socket, Xauthority, launcher log, per-agent xfconf).
 
-## How it works
+## [How it works](#how-it-works)Copy Anchor Link
 
 -   **TigerVNC `Xvnc`** is the X server and the RFB server in one process, per agent, listening only on a `0600` Unix socket. No TCP port, no VNC password: only processes running as the gateway's user can reach it (see the threat model above), and the gateway's WebSocket bridge is the authenticated way in.
 -   **Xfce** starts component-wise (`xfsettingsd`, `xfwm4 --compositor=off`, `xfdesktop`, `xfce4-panel`) under a private D-Bus session, without `xfce4-session`, so nothing tries to lock the screen or reach `logind`.
@@ -170,18 +180,20 @@ State lives under `<HERMES_HOME>/bot-desktop/` per agent (RFB Unix socket, Xauth
 -   **Control lease.** The gateway drops keyboard, pointer and clipboard messages from any viewer that does not hold the lease, at the RFB byte level; noVNC's view-only flag is only the UI hint. The same lease gates `computer_use` and the browser tools. It is a file under `<HERMES_HOME>/bot-desktop/`: no file means the agent holds control (a fresh agent); a file that exists but cannot be read or parsed fails closed — the agent is treated as locked out until the next successful hand-off rewrites it. Xvnc never pushes the screen's clipboard to viewers (`-SendCutText=0`), so watchers do not receive what the person in control copies; pasting into the screen still works.
 -   **Display binding.** The launcher publishes `DISPLAY`, `XAUTHORITY` and the D-Bus address; every cua-driver and headed-browser spawn for that agent inherits them, so the agent never acts on a display a human is sitting at.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 -   **"Screen packages missing"** — click **Install on host** in the pane, or run the printed install line on the agent's machine (not on the computer running Hermes Desktop). The pane refuses a second install while one is running.
 -   **Screen starts then stops** — read `<HERMES_HOME>/bot-desktop/launcher.log`.
 -   **Typing produces wrong characters during a takeover** — the screen runs a US keymap so RFB keysyms and cua-driver agree, and noVNC sends raw keycodes (QEMU extended key events) once Xvnc offers them, so on a non-US physical keyboard layout-dependent keys (Y/Z, symbols) land as their US counterparts while you hold control. Type passwords with that in mind, or change the layout with `setxkbmap` on that `DISPLAY`.
 -   **Agent says `human_has_control` after you left** — click **Hand back** in the pane (or **Hand back (force)** after a reload). From a shell, `hermes computer-use screen stop --force` releases the lease and stops the screen (without `--force` the command refuses while a human holds control, so a runbook can never yank a live takeover); `hermes computer-use screen start` brings it back with the agent in control.
 
-### Testing under WSL
+### [Testing under WSL](#testing-under-wsl)Copy Anchor Link
 
 WSL2 counts as a supported Linux host: `screen status` reports it as such and the pane is offered. One WSLg quirk gets in the way of the first start: WSLg
 
 mounts `/tmp/.X11-unix` read-only, so `Xvnc` cannot create its display socket and dies with `Cannot establish any listening sockets` in `launcher.log`. Replace the mount with a writable directory before starting the screen:
+
+Copy Text
 
 ```
 sudo umount /tmp/.X11-unix  # no-tmp: ok — X11 socket directory, fixed by the protocol
@@ -189,3 +201,19 @@ sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix  # no-tmp: ok —
 ```
 
 The mount comes back on the next WSL restart; repeat the two commands then.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
+
+[
+
+Execution on This Computer
+
+Previous Page
+
+](/docs/user-guide/features/execution-on-this-computer)[
+
+Vision & Image Paste
+
+Next Page
+
+](/docs/user-guide/features/vision)

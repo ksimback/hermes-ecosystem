@@ -1,10 +1,12 @@
-# Minecraft Modpack Server
+# Minecraft Modpack ServerCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server
 
+FeaturesSkillsOptionalgaming
+
 Host modded Minecraft servers (CurseForge, Modrinth).
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -30,21 +32,21 @@ Platforms
 
 linux, macos
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Minecraft Modpack Server Setup
+# [Minecraft Modpack Server Setup](#minecraft-modpack-server-setup)Copy Anchor Link
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 -   User wants to set up a modded Minecraft server from a server pack zip
 -   User needs help with NeoForge/Forge server configuration
 -   User asks about Minecraft server performance tuning or backups
 
-## Gather User Preferences First
+## [Gather User Preferences First](#gather-user-preferences-first)Copy Anchor Link
 
 Before starting setup, ask the user for:
 
@@ -62,9 +64,11 @@ Before starting setup, ask the user for:
 
 Use sensible defaults if the user doesn't care, but always ask before generating the config.
 
-## Steps
+## [Steps](#steps)Copy Anchor Link
 
-### 1\. Download & Inspect the Pack
+### [1\. Download & Inspect the Pack](#1-download--inspect-the-pack)Copy Anchor Link
+
+Copy Text
 
 ```
 mkdir -p ~/minecraft-server
@@ -76,16 +80,18 @@ ls server/
 
 Look for: `startserver.sh`, installer jar (neoforge/forge), `user_jvm_args.txt`, `mods/` folder. Check the script to determine: mod loader type, version, and required Java version.
 
-### 2\. Install Java
+### [2\. Install Java](#2-install-java)Copy Anchor Link
 
 -   Minecraft 1.21+ → Java 21: `sudo apt install openjdk-21-jre-headless`
 -   Minecraft 1.18-1.20 → Java 17: `sudo apt install openjdk-17-jre-headless`
 -   Minecraft 1.16 and below → Java 8: `sudo apt install openjdk-8-jre-headless`
 -   Verify: `java -version`
 
-### 3\. Install the Mod Loader
+### [3\. Install the Mod Loader](#3-install-the-mod-loader)Copy Anchor Link
 
 Most server packs include an install script. Use the INSTALL\_ONLY env var to install without launching:
+
+Copy Text
 
 ```
 cd ~/minecraft-server/server
@@ -96,13 +102,15 @@ ATM10_INSTALL_ONLY=true bash startserver.sh
 
 This downloads libraries, patches the server jar, etc.
 
-### 4\. Accept EULA
+### [4\. Accept EULA](#4-accept-eula)Copy Anchor Link
 
 `write_file` `~/minecraft-server/server/eula.txt` with the single line `eula=true`.
 
-### 5\. Configure server.properties
+### [5\. Configure server.properties](#5-configure-serverproperties)Copy Anchor Link
 
 Key settings for modded/LAN:
+
+Copy Text
 
 ```
 motd=\u00a7b\u00a7lServer Name \u00a7r\u00a78| \u00a7aModpack Name
@@ -118,6 +126,8 @@ enable-command-block=true
 
 Performance settings (scale to hardware):
 
+Copy Text
+
 ```
 # 2 players, beefy machine:
 view-distance=16
@@ -132,13 +142,15 @@ view-distance=8
 simulation-distance=4
 ```
 
-### 6\. Tune JVM Args (user\_jvm\_args.txt)
+### [6\. Tune JVM Args (user\_jvm\_args.txt)](#6-tune-jvm-args-user_jvm_argstxt)Copy Anchor Link
 
 Scale RAM to player count and mod count. Rule of thumb for modded:
 
 -   100-200 mods: 6-12GB
 -   200-350+ mods: 12-24GB
 -   Leave at least 8GB free for the OS/other tasks
+
+Copy Text
 
 ```
 -Xms12G
@@ -163,7 +175,9 @@ Scale RAM to player count and mod count. Rule of thumb for modded:
 -XX:MaxTenuringThreshold=1
 ```
 
-### 7\. Open Firewall
+### [7\. Open Firewall](#7-open-firewall)Copy Anchor Link
+
+Copy Text
 
 ```
 sudo ufw allow 25565/tcp comment "Minecraft Server"
@@ -171,9 +185,11 @@ sudo ufw allow 25565/tcp comment "Minecraft Server"
 
 Check with: `sudo ufw status | grep 25565`
 
-### 8\. Create Launch Script
+### [8\. Create Launch Script](#8-create-launch-script)Copy Anchor Link
 
 `write_file` `~/start-minecraft.sh`:
+
+Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -183,9 +199,11 @@ java @user_jvm_args.txt @libraries/net/neoforged/neoforge/<VERSION>/unix_args.tx
 
 Then `chmod +x ~/start-minecraft.sh`. Note: For Forge (not NeoForge), the args file path differs. Check `startserver.sh` for the exact path.
 
-### 9\. Set Up Automated Backups
+### [9\. Set Up Automated Backups](#9-set-up-automated-backups)Copy Anchor Link
 
 Create the backup script with `write_file` `~/minecraft-server/backup.sh`:
+
+Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -214,11 +232,13 @@ Then `chmod +x ~/minecraft-server/backup.sh`.
 
 Add hourly cron:
 
+Copy Text
+
 ```
 (crontab -l 2>/dev/null | grep -v "minecraft/backup.sh"; echo "0 * * * * $HOME/minecraft-server/backup.sh >> $HOME/minecraft-server/backups/backup.log 2>&1") | crontab -
 ```
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   ALWAYS set `allow-flight=true` for modded — mods with jetpacks/flight will kick players otherwise
 -   `max-tick-time=180000` or higher — modded servers often have long ticks during worldgen
@@ -229,9 +249,25 @@ Add hourly cron:
 -   Delete the world/ folder to regenerate with a new seed
 -   Some packs have env vars to control behavior (e.g., ATM10 uses ATM10\_JAVA, ATM10\_RESTART, ATM10\_INSTALL\_ONLY)
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -   `pgrep -fa neoforge` or `pgrep -fa minecraft` to check if running
 -   Check logs: `tail -f ~/minecraft-server/server/logs/latest.log`
 -   Look for "Done (Xs)!" in the log = server is ready
 -   Test connection: player adds server IP in Multiplayer
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md)
+
+[
+
+Stocks
+
+Previous Page
+
+](/docs/user-guide/skills/optional/finance/finance-stocks)[
+
+Pokemon Player
+
+Next Page
+
+](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)

@@ -1,6 +1,8 @@
-# Hermes Observer Hooks
+# Hermes Observer HooksCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/observer-hooks
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Hermes observer hooks are the read-only telemetry contract for plugins that need to reconstruct agent execution without changing runtime behavior. This contract supports trace, metrics, audit, replay, and export integrations such as Langfuse, OpenTelemetry-style collectors, and NeMo Relay.
 
@@ -10,9 +12,11 @@ Behavior-changing request or execution wrappers are outside this observer contra
 
 Hermes also has a first-party NeMo Relay shared-metrics path. It uses these lifecycle boundaries directly and does not require enabling an observability plugin. See [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
 
-## Contract
+## [Contract](#contract)Copy Anchor Link
 
 Plugins register observer callbacks from `register(ctx)`:
+
+Copy Text
 
 ```
 def register(ctx):
@@ -24,6 +28,8 @@ def register(ctx):
 
 Every hook callback receives keyword arguments. Plugins should accept `**kwargs` so additive fields remain backward-compatible:
 
+Copy Text
+
 ```
 def on_post_tool_call(**kwargs):
     tool_name = kwargs.get("tool_name")
@@ -32,6 +38,8 @@ def on_post_tool_call(**kwargs):
 ```
 
 The plugin manager injects this field into every hook payload:
+
+Copy Text
 
 ```
 telemetry_schema_version = "hermes.observer.v1"
@@ -63,7 +71,7 @@ May return a replacement final assistant text string.
 
 Telemetry plugins should treat these behavior-affecting returns as optional compatibility features, not as observability requirements.
 
-## Correlation IDs
+## [Correlation IDs](#correlation-ids)Copy Anchor Link
 
 Observer payloads use stable IDs so plugins can join events without relying on callback order alone.
 
@@ -109,9 +117,9 @@ Parent turn that spawned delegated work.
 
 Consumers should prefer explicit fields over parsing compound IDs. In particular, `api_request_id` is an opaque correlation value.
 
-## Event Families
+## [Event Families](#event-families)Copy Anchor Link
 
-### Session Lifecycle
+### [Session Lifecycle](#session-lifecycle)Copy Anchor Link
 
 Session hooks describe conversation boundaries and resets:
 
@@ -143,7 +151,7 @@ Common fields include `session_id`, `completed`, `interrupted`, `reason`, `old_s
 
 `on_session_end` is turn/run scoped. It is not necessarily the final lifetime boundary for a chat identity. Use `on_session_finalize` and `on_session_reset` for lifecycle cleanup that must happen once per session identity.
 
-### Turn-Scoped LLM Hooks
+### [Turn-Scoped LLM Hooks](#turn-scoped-llm-hooks)Copy Anchor Link
 
 These hooks frame the user turn, not individual provider API attempts:
 
@@ -165,7 +173,7 @@ Common `post_llm_call` fields include `session_id`, `turn_id`, `user_message`, `
 
 Use request-scoped API hooks for LLM span telemetry. Use `pre_llm_call` and `post_llm_call` for turn-level context, compatibility, and final turn summary.
 
-### Request-Scoped API Hooks
+### [Request-Scoped API Hooks](#request-scoped-api-hooks)Copy Anchor Link
 
 API hooks describe provider attempts inside the agent loop:
 
@@ -219,7 +227,7 @@ After that attempt returns or raises (`error` set on failure).
 
 The sanitized `request`, `response`, and `error` fields are the canonical observer inputs for new consumers.
 
-### Tool Lifecycle
+### [Tool Lifecycle](#tool-lifecycle)Copy Anchor Link
 
 Tool hooks describe individual tool calls:
 
@@ -267,11 +275,11 @@ Execution was cancelled before normal completion.
 
 `post_tool_call` is emitted for blocked and cancelled paths so telemetry plugins can close spans cleanly.
 
-### Human Input Lifecycle
+### [Human Input Lifecycle](#human-input-lifecycle)Copy Anchor Link
 
 `on_human_input_request` / `on_human_input_resolved` fire around every point where the agent blocks for a person: sudo password prompts (`kind="sudo"`), `clarify` questions (`kind="clarify"`) and approval prompts (`kind="approval"`) on CLI, TUI/Desktop, ACP and gateway platforms. Fields: `kind`, `request_id` (shared by the pair), `session_id`, `session_key`, `platform`, and a force-redacted `prompt`; the resolved hook adds `outcome`. The typed password or answer is never included. Smart (aux-LLM) approvals do not fire it. Source: `approval/human_input_hooks.py`.
 
-### Session Prompt Lifecycle
+### [Session Prompt Lifecycle](#session-prompt-lifecycle)Copy Anchor Link
 
 `on_session_prompt` / `on_session_prompt_settled` fire in the gateway when the session owner opens a prompt that a person answers for a session's viewers (CLI, Ink TUI, Desktop or a phone app attached to that session), and again when it stops being open. Unlike `on_human_input_request`, each call carries the id that answers the prompt:
 
@@ -307,7 +315,7 @@ Calls are queued and run in order on one worker thread, never under the session'
 
 Use these hooks when you need to answer or track a specific prompt of a gateway session (a notification someone answers in place); use `on_human_input_request` for a surface-neutral "Hermes is waiting on you" signal, which also covers messaging platforms and the CLI's in-process prompts but has no answerable id and fires once per `clarify` call. Source: `gateway/session_prompt_hooks.py`.
 
-### Approval Lifecycle
+### [Approval Lifecycle](#approval-lifecycle)Copy Anchor Link
 
 Approval hooks describe dangerous-command approval prompts:
 
@@ -329,7 +337,7 @@ Common fields include `command`, `description`, `pattern_key`, `pattern_keys`, `
 
 Approval hooks are observer-only. Plugins cannot pre-answer or veto approvals from these hooks. To prevent a tool from reaching approval, use `pre_tool_call` blocking.
 
-### Subagent Lifecycle
+### [Subagent Lifecycle](#subagent-lifecycle)Copy Anchor Link
 
 Subagent hooks describe delegated child-agent work:
 
@@ -351,7 +359,7 @@ A delegated child agent returns or fails.
 
 Observers can use these hooks to model nested trajectories while keeping child agent execution linked to the parent turn that spawned it.
 
-## Payload Safety
+## [Payload Safety](#payload-safety)Copy Anchor Link
 
 Observer payloads are designed for telemetry consumers, not raw object access. New consumers should use the sanitized API payloads:
 
@@ -364,7 +372,7 @@ Sanitization converts provider objects to JSON-compatible structures, bounds lar
 
 Legacy compatibility fields such as `request_messages`, `conversation_history`, and `assistant_message` may still be present for existing plugins. New observability consumers should prefer the sanitized payloads.
 
-## Performance
+## [Performance](#performance)Copy Anchor Link
 
 The default uninstrumented path should stay cheap. Expensive request/response payload construction is gated behind `has_hook(...)`, so Hermes only builds sanitized API telemetry payloads when at least one plugin registered the relevant hook.
 
@@ -375,9 +383,11 @@ Plugin authors should preserve this property:
 -   Keep hook callbacks fast and fail-open.
 -   Offload network export or batch writes when practical.
 
-## Writing An Observer Plugin
+## [Writing An Observer Plugin](#writing-an-observer-plugin)Copy Anchor Link
 
 Minimal observer plugin:
+
+Copy Text
 
 ```
 def register(ctx):
@@ -424,8 +434,24 @@ def on_post_tool_call(**kwargs):
 
 Use `session_id`, `turn_id`, `api_request_id`, and `tool_call_id` for span correlation. Use subagent and approval hooks when the export format supports nested agent work or security lifecycle events.
 
-## Existing Consumers
+## [Existing Consumers](#existing-consumers)Copy Anchor Link
 
 The official [Langfuse catalog plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) demonstrates direct hook-based observability for turns, provider requests, and tool calls.
 
 The native NeMo Relay SDK integration maps Hermes session, turn, LLM, and tool lifecycles to Relay. Relay's discovered user and system configuration, or an explicit file selected with `HERMES_NEMO_RELAY_PLUGINS_TOML`, can add [ATOF, ATIF, or OTEL](https://docs.nvidia.com/nemo/relay/configure-plugins/observability/about) exporters and execution middleware; see [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/observer-hooks.md)
+
+[
+
+Plugin LLM Access
+
+Previous Page
+
+](/docs/developer-guide/plugin-llm-access)[
+
+Middleware
+
+Next Page
+
+](/docs/developer-guide/middleware)

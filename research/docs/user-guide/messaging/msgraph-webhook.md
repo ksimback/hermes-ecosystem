@@ -1,20 +1,24 @@
-# Microsoft Graph Webhook Listener
+# Microsoft Graph Webhook ListenerCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/msgraph-webhook
+
+Messaging PlatformsMicrosoft 365
 
 The `msgraph_webhook` gateway platform is an inbound event listener. It's how Hermes receives **change notifications** from Microsoft Graph — "a Teams meeting ended," "a new message landed in this chat," "this calendar event was updated." Different from the `teams` platform (which is a chat bot users type to) — this one is M365 telling Hermes something happened, not a person.
 
 Right now the primary consumer is the Teams meeting summary pipeline, shipped as the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (`hermes plugins install teams-pipeline --enable`): Graph notifies when a meeting produces a transcript, the pipeline fetches it, and Hermes posts a summary back into Teams. The listener itself stays in core; the plugin binds to it through the plugin platform-handler API (`ctx.register_platform_handler("msgraph_webhook", ...)`). Other Graph resources (`/chats/.../messages`, `/users/.../events`) use the same listener — the pipeline consumers land with their own PRs.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Microsoft Graph application credentials — [Register a Microsoft Graph Application](/docs/guides/microsoft-graph-app-registration)
 -   A **public HTTPS URL** that Microsoft Graph can reach (Graph does not call private endpoints). A dev tunnel works for testing; production needs a real domain with a valid certificate.
 -   A strong shared secret to use as the `clientState` value. Generate with `openssl rand -hex 32` and put it in `~/.hermes/.env` as `MSGRAPH_WEBHOOK_CLIENT_STATE`.
 
-## Quick Start
+## [Quick Start](#quick-start)Copy Anchor Link
 
 Minimum `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -29,6 +33,8 @@ platforms:
 ```
 
 Or via env vars in `~/.hermes/.env` (auto-merged on startup):
+
+Copy Text
 
 ```
 MSGRAPH_WEBHOOK_ENABLED=true
@@ -47,11 +53,13 @@ Start the gateway: `hermes gateway run`. The listener exposes:
 
 Expose the listener publicly (reverse proxy, dev tunnel, ingress). Your notification URL for Graph subscriptions is your public HTTPS origin followed by `/msgraph/webhook`:
 
+Copy Text
+
 ```
 https://ops.example.com/msgraph/webhook
 ```
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 All settings go under `platforms.msgraph_webhook.extra`:
 
@@ -111,17 +119,19 @@ Required for non-loopback binds. Leave empty only when the listener is bound to 
 
 Most settings also have an equivalent env var (`MSGRAPH_WEBHOOK_*`) that merges into the config at gateway startup (the exception is `host`, which is config-only — see the note above) — see the [environment variables reference](/docs/reference/environment-variables#microsoft-graph-teams-meetings).
 
-## Security Hardening
+## [Security Hardening](#security-hardening)Copy Anchor Link
 
-### clientState is the primary auth check
+### [clientState is the primary auth check](#clientstate-is-the-primary-auth-check)Copy Anchor Link
 
 Every Graph notification includes the `clientState` string your subscription registered with. The listener rejects any notification whose `clientState` doesn't match, using timing-safe comparison. This is Microsoft's documented mechanism — treat the value as a strong shared secret.
 
 If `client_state` is unset, the listener refuses to start.
 
-### Source-IP allowlisting (production deployments)
+### [Source-IP allowlisting (production deployments)](#source-ip-allowlisting-production-deployments)Copy Anchor Link
 
 For production, restrict the listener to Microsoft's published Graph webhook source IP ranges. Microsoft documents the egress ranges under the [Office 365 IP Address and URL Web service](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges). Configure them as:
+
+Copy Text
 
 ```
 platforms:
@@ -138,17 +148,19 @@ platforms:
 
 Or as an env var:
 
+Copy Text
+
 ```
 MSGRAPH_WEBHOOK_ALLOWED_SOURCE_CIDRS="52.96.0.0/14,52.104.0.0/14"
 ```
 
 Binding a non-loopback host such as `0.0.0.0`, `::`, or a LAN IP without `allowed_source_cidrs` is refused at startup. If you're using a dev tunnel or reverse proxy on the same machine, bind Hermes to `127.0.0.1` or `::1` and leave the allowlist empty there. Invalid CIDR strings log a warning and are ignored. **Review the Microsoft IP list quarterly** — it changes.
 
-### HTTPS termination
+### [HTTPS termination](#https-termination)Copy Anchor Link
 
 The listener speaks plain HTTP. Terminate TLS at your reverse proxy (Caddy, Nginx, Cloudflare Tunnel, AWS ALB) and proxy to the listener over the local network. Graph refuses to deliver to non-HTTPS endpoints, so there's no path for unencrypted traffic to reach you from Graph itself.
 
-### Response hygiene
+### [Response hygiene](#response-hygiene)Copy Anchor Link
 
 On success the listener returns `202 Accepted` with an empty body — internal counters stay out of the wire response. Operators can observe counts via `/health`, which is guarded by the same source-IP rules as the webhook path.
 
@@ -182,7 +194,7 @@ Bare GET without `validationToken`
 
 400
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -212,8 +224,24 @@ Real Graph requests from Microsoft get 403'd
 
 Source IP allowlist is too narrow. Widen the list to include the current Microsoft egress ranges. If you're still validating the tunnel path, bind Hermes to loopback and let the tunnel handle public exposure.
 
-## Related Docs
+## [Related Docs](#related-docs)Copy Anchor Link
 
 -   [Register a Microsoft Graph Application](/docs/guides/microsoft-graph-app-registration) — Azure app registration prereq
 -   [Environment Variables → Microsoft Graph](/docs/reference/environment-variables#microsoft-graph-teams-meetings) — full env var list
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams) — the different platform that lets users chat with Hermes in Teams
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/msgraph-webhook.md)
+
+[
+
+Teams Meetings
+
+Previous Page
+
+](/docs/user-guide/messaging/teams-meetings)[
+
+DingTalk
+
+Next Page
+
+](/docs/user-guide/messaging/dingtalk)

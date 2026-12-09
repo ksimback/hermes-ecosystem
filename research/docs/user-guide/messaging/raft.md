@@ -1,4 +1,4 @@
-# Raft Setup
+# Raft SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/raft
 
@@ -14,7 +14,7 @@ The adapter holds no Raft credentials — only a per-session shared token for lo
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   A **Raft workspace** where you can create an External Agent
 -   The **Raft CLI** installed and logged in to that External Agent profile
@@ -24,9 +24,11 @@ In Raft, open the Agents menu, create an External Agent, and follow the setup ca
 
 * * *
 
-## Setup
+## [Setup](#setup)Copy Anchor Link
 
 Add to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 RAFT_PROFILE=your-agent-profile
@@ -36,7 +38,9 @@ That's it — the adapter auto-enables when `RAFT_PROFILE` is set. It generates 
 
 * * *
 
-## How It Works
+## [How It Works](#how-it-works)Copy Anchor Link
+
+Copy Text
 
 ```
 Raft Server → Bridge (wake-hints SSE) → POST /wake → Hermes Adapter → Agent context
@@ -53,13 +57,13 @@ Wake payloads are **content-free by contract** — they carry metadata (event ID
 
 * * *
 
-## Bridge
+## [Bridge](#bridge)Copy Anchor Link
 
 The adapter automatically spawns `raft agent bridge` as a child process, passing the endpoint URL and token. The bridge gets Hermes' scrubbed child environment plus `RAFT_PROFILE` and that token, never Hermes' gateway tokens or provider API keys. The bridge connects to the Raft server using the configured profile and begins forwarding wake hints. It is terminated when the gateway shuts down.
 
 * * *
 
-## Environment Variables
+## [Environment Variables](#environment-variables)Copy Anchor Link
 
 Variable
 
@@ -72,3 +76,5 @@ Default
 Raft agent profile slug — auto-enables the adapter when set
 
 _(required)_
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/raft.md)

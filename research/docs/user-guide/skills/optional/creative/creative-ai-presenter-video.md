@@ -1,10 +1,12 @@
-# Ai Presenter Video
+# Ai Presenter VideoCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video
 
+FeaturesSkillsOptionalcreative
+
 Make a verified AI presenter video from script + image.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,13 +40,13 @@ Related skills
 
 [`hyperframes`](/docs/user-guide/skills/optional/creative/creative-hyperframes), [`kanban-video-orchestrator`](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator), [`comfyui`](/docs/user-guide/skills/optional/creative/creative-comfyui)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# AI Presenter Video
+# [AI Presenter Video](#ai-presenter-video-1)Copy Anchor Link
 
 Turn a topic (or finished script) plus ONE authorized adult presenter image into a complete, publish-ready presenter-led video: locked narration, avatar generation with lip-sync QA, captions, deterministic editing, loudness-normalized master/share encodes, and machine + visual acceptance reports.
 
@@ -52,9 +54,11 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
 
 > Ported from cclank/lanshu-create-ai-presenter-video (MIT). Upstream body kept substantively verbatim in `references/`; Hermes adaptations live in this hub file. Scripts are deterministic (no network, no credentials).
 
-## Hermes adaptations (read first)
+## [Hermes adaptations (read first)](#hermes-adaptations-read-first)Copy Anchor Link
 
 -   **Skill dir resolution** — upstream hardcoded its own agent's skills path. In Hermes the loader expands `${HERMES_SKILL_DIR}` to this skill's installed directory, so every command below uses that token directly:
+    
+    Copy Text
     
     ```
     SKILL_DIR="${HERMES_SKILL_DIR}"
@@ -71,9 +75,11 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
 -   **Consent flags live under `input`** — `rights_confirmed`, `adult_presenter_confirmed`, `remote_upload_approved`, and `voice_clone_approved` sit inside the `input` object of `job.json` (init flags set them; hand-editing must target `input.*`, not the job root). `manual_input_review.*` sits at the root. `preflight.py` distinguishes `errors` (block everything) from `remote_blockers` (block only remote generation) — local script/audio work may proceed while remote is blocked.
     
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 1.  **Start or resume a job.** New job:
+    
+    Copy Text
     
     ```
     python3 "$SKILL_DIR/scripts/init_job.py" \
@@ -87,6 +93,8 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
     Use `--script` for an existing script file; other flags: `--voice-sample`, `--supporting-media`, `--width`, `--height`, `--fps`, `--watermark`, `--cta`. For an existing job, read `job.json` + QA reports and resume from the earliest unfinished state — never regenerate accepted work.
     
 2.  **Manual input review.** Actually look at the presenter image (`vision_analyze`) and listen to any voice sample; record findings by setting the `manual_input_review` booleans in `job.json`, e.g.:
+    
+    Copy Text
     
     ```
     python3 - <<'PY'
@@ -102,6 +110,8 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
     
     Then gate:
     
+    Copy Text
+    
     ```
     python3 "$SKILL_DIR/scripts/preflight.py" ~/Videos/my-presenter-video/job.json
     ```
@@ -116,6 +126,8 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
     
 6.  **Verify and deliver** — read `references/qa-recovery.md`, render, then:
     
+    Copy Text
+    
     ```
     bash "$SKILL_DIR/scripts/finalize_delivery.sh" \
       ~/Videos/my-presenter-video/renders/rendered.mp4 \
@@ -125,7 +137,7 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
     The finalizer preserves aspect ratio, runs two-pass loudness normalization (program ≈ −16 LUFS), produces master + share encodes, decode-verifies both, writes a delivery report JSON, and emits a nine-frame contact sheet. Inspect the contact sheet with `vision_analyze` before claiming completion.
     
 
-## Operating rules (non-negotiable)
+## [Operating rules (non-negotiable)](#operating-rules-non-negotiable)Copy Anchor Link
 
 -   Confirm image rights, adult status, remote-upload approval, and voice-cloning authorization before the relevant remote action.
 -   Never infer or clone a real person's voice from an image; use an authorized sample or a stock TTS voice.
@@ -135,17 +147,17 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
 -   Stop after three rejected paid candidates and summarize the failure mode.
 -   Do not claim completion until the final files fully decode and the contact sheet or full playback has been reviewed.
 
-## Defaults for minimal input
+## [Defaults for minimal input](#defaults-for-minimal-input)Copy Anchor Link
 
 9:16, 1080×1920, 30fps; topic-derived videos target 45–75s; stock voice when no authorized sample; presenter-led layout with hook → 2–4 beats → close; no music/CTA unless requested; language inferred from the request.
 
-## Reference routing
+## [Reference routing](#reference-routing)Copy Anchor Link
 
 -   `references/generation.md` — intake, content, voice, capability selection, presenter prompts, paid generation, provider changes.
 -   `references/editing.md` — timeline contract, openings/closes, captions, keyword-callout presets, HyperFrames composition, exports.
 -   `references/qa-recovery.md` — technical acceptance, visual acceptance, and recovery for lip-sync/identity/hands/exposure/freeze/caption/audio faults.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   `preflight.py` requires ffprobe; on a bare box install ffmpeg first.
 -   The consent booleans set by init flags land under `input.*`; editing them at the job-json root silently does nothing (preflight keeps blocking).
@@ -153,6 +165,22 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
 -   Long avatar clips drift: prefer one continuous presenter source sliced on the audio timeline over many regenerated chapter clips (identity drift across regenerations is the #1 visual-QA failure).
 -   FAL i2v endpoints cap duration (typically 5–15s); plan chapter-level presenter segments accordingly and reuse the pilot's seed/params for consistency where the endpoint supports it.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 Validated hands-on (Aug 2026): `init_job.py` → `job.json` with correct state machine; `preflight.py` correctly blocked on unreviewed inputs, flipped to `ok: true` after review booleans, and kept `remote_ready: false` until `input.remote_upload_approved`; `finalize_delivery.sh` on a synthetic 5s 1080×1920 render produced decode-verified master (631kbit/s) + share encodes, delivery-report JSON, and a 9-frame contact sheet, exit 0.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
+
+[
+
+One Three One Rule
+
+Previous Page
+
+](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)[
+
+Anatomy
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-anatomy)

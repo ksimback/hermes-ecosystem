@@ -1,10 +1,12 @@
-# Decision Questionnaire
+# Decision QuestionnaireCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire
 
+FeaturesSkillsOptionalproductivity
+
 Turn an unanswerable decision into a questionnaire doc.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,19 @@ Related skills
 
 [`meeting-action-items`](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items), [`document-to-action-items`](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Decision Questionnaire
+# [Decision Questionnaire](#decision-questionnaire-1)Copy Anchor Link
 
 Turns something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together in a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
 
 Ported from mattpocock/skills' MIT-licensed `to-questionnaire` skill.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   A decision blocks on facts or judgment held by someone else (a domain expert, a stakeholder, a vendor contact, ops)
 -   The user says "I need to ask X about this" or keeps deferring a decision pending someone else's input
@@ -58,7 +60,7 @@ Ported from mattpocock/skills' MIT-licensed `to-questionnaire` skill.
 
 Do NOT use when the answer is discoverable from the environment (codebase, docs, web) — find it yourself first.
 
-## Core Principle: Interview the Send, Not the Subject
+## [Core Principle: Interview the Send, Not the Subject](#core-principle-interview-the-send-not-the-subject)Copy Anchor Link
 
 The user cannot answer the subject-matter questions (that's the point), but they can ALWAYS answer questions about the send. Interview them only about that, in two short exchanges:
 
@@ -67,11 +69,13 @@ The user cannot answer the subject-matter questions (that's the point), but they
 
 Then **write the questionnaire**: draft questions aimed at the gap between what the recipient knows and what the user needs, following the structure below. Write it to `decision-questionnaire-<slug>.md` in the current directory (slug from the topic) and report the absolute path. Done when the file exists and every item from step 2 is covered by a question.
 
-## Document Structure
+## [Document Structure](#document-structure)Copy Anchor Link
 
 Frame it as a **discovery questionnaire**: the user lacks context, the recipient holds it. Order questions most-important-first (async means you may only get one pass). Group under `##` headings by theme once there are more than a handful.
 
 Template:
+
+Copy Text
 
 ```
 # <Questionnaire title>
@@ -107,7 +111,7 @@ A closing catch-all: anything we didn't ask that we should know?
 
 Every question gets an answer stub (`>`) directly beneath it.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 1.  **Grilling the user about the subject.** They can't answer it — that's why the document exists. Only interview the send.
 2.  **Compound questions.** One idea per question; split "and/or" questions.
@@ -115,9 +119,25 @@ Every question gets an answer stub (`>`) directly beneath it.
 4.  **Context dump.** One orienting paragraph, not the whole history.
 5.  **Skipping the "why this matters" line on ambiguous questions.** It's what turns a throwaway answer into a useful one — but don't add it to questions that are already unambiguous.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -    Recipient's role/knowledge and the needed outcomes captured in two exchanges before drafting
 -    Every step-2 item covered by at least one question
 -    Questions single-idea, most-important-first, answer stubs present
 -    File written and absolute path reported to the user
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
+
+[
+
+Canvas
+
+Previous Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-canvas)[
+
+Here Now
+
+Next Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-here-now)

@@ -1,6 +1,8 @@
-# Configuring Models
+# Configuring ModelsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/configuring-models
+
+Using Hermes
 
 Hermes uses two kinds of model slots:
 
@@ -19,22 +21,22 @@ Fastest path: Nous Portal
 
 On a brand-new install the bundled default config has `model: ""` (an empty string sentinel meaning "not configured yet"). The first time you run `hermes setup` or `hermes model`, that key is upgraded in-place to a mapping with `provider`, `default`, `base_url`, and `api_mode` sub-keys — the shape shown throughout this page and in [`profiles.md`](/docs/user-guide/profiles) / [`configuration.md`](/docs/user-guide/configuration). If you ever see an empty string in `config.yaml`, run `hermes model` (or click **Change** in the dashboard) and Hermes will write the dict form for you.
 
-## The Models page
+## [The Models page](#the-models-page)Copy Anchor Link
 
 Open the dashboard and click **Models** in the sidebar. You get two sections:
 
 1.  **Model Settings** — the top panel, where you assign models to slots.
 2.  **Usage analytics** — ranked cards showing every model that ran a session in the selected period, with token counts, cost, and capability badges.
 
-![Models page overview](/docs/assets/images/overview-7ea6bbb1b2b6a12e2ff92ae07084c434.png)
+![Models page overview](/docs/img/docs/dashboard-models/overview.png)
 
 The top card is the **Model Settings** panel. The main row always shows what the agent will spin up for new sessions. Click **Change** to open the picker.
 
-## Setting the main model
+## [Setting the main model](#setting-the-main-model)Copy Anchor Link
 
 Click **Change** on the Main model row:
 
-![Model picker dialog](/docs/assets/images/picker-dialog-6fa8d5ea35b1ebcbad9b1e862822bf91.png)
+![Model picker dialog](/docs/img/docs/dashboard-models/picker-dialog.png)
 
 The picker has two columns:
 
@@ -45,13 +47,13 @@ Type in the filter box to narrow by provider name, slug, or model ID.
 
 Pick a model, hit **Switch**, and Hermes writes it to `~/.hermes/config.yaml` under the `model` section. **This applies to new sessions only** — any chat tab you already have open keeps running whatever model it started with. To hot-swap the current chat, use the `/model` slash command inside it.
 
-### Subscription speed and extended context
+### [Subscription speed and extended context](#subscription-speed-and-extended-context)Copy Anchor Link
 
 Speed is separate from reasoning effort. On supported subscription models, **Fast** requests Priority; **Ultrafast** requests the Ultrafast tier. Selecting one clears the other. The chosen tier is remembered per model and carried into a new chat. The agent default lives under **Settings → Model → Main model → Speed** (`agent.service_tier`: `normal`, `fast` or `ultrafast`); Ultrafast is listed only for models that offer it, and on a subscription only when your account's Codex catalog lists it for that model. A legacy setting can be cleared with **Use standard speed**. An accepted request does not guarantee that OpenAI served the requested tier.
 
 Hermes creates a `-900k` choice (for example **GPT-6.2 Sol-900k**) for every model your account's Codex catalog publishes a larger maximum window for (`max_context_window` above `context_window`), so new models get one with no Hermes update; without a readable catalog it falls back to the known list (GPT-6.2 Sol and Astra, GPT-6.1 Sol and Terra, and the GPT-6 and GPT-5.6 tiers). The CLI, TUI and messaging `/model` pickers list it as its own row; the desktop app shows the model once with a **900K context** switch (labelled with your account's real budget, such as 872K) in its **Options**, next to Thinking, Fast and Daybreak, and the subagent route editor offers it as **Context: Standard / Extended**. The `-900k` suffix is a local context choice, removed from the model ID sent to OpenAI. Hermes limits its budget to the account catalog's maximum, and Codex may report a smaller usable context after its own reserve. Use **Refresh models** if a new model is absent. A failed discovery uses short-lived compatibility hints instead of caching them as a successful account catalog.
 
-### Mid-session switches and context warnings
+### [Mid-session switches and context warnings](#mid-session-switches-and-context-warnings)Copy Anchor Link
 
 When you switch models **inside an active session** (Herm TUI model picker, `hermes` CLI, or `/model` on Telegram/Discord), Hermes estimates whether your **next message** will run **preflight context compression** against the new model's window. If the session is already near or above that model's compression threshold (see [Context Compression](/docs/user-guide/configuration#context-compression)), the switch reply includes a warning — the same `warning_message` path used for expensive-model notices. The switch still applies immediately; compression runs on the **first user message after the switch**, before the model answers.
 
@@ -63,6 +65,8 @@ An explicit `/model` switch also rewrites the `Model:` (and `Provider:`) line in
 
 Because of that one-time re-read cost, Hermes asks for **explicit confirmation** before applying a mid-session switch when the live session already holds a large context (default: **100,000 tokens**, measured from the latest provider-billed prompt size). The confirmation renders through the same selection-guard prompt as the expensive-model and data-training warnings wherever a live session is switching: the CLI and TUI `/model` command and picker, and a typed gateway `/model` in a chat with an active agent. Tune or disable it in `config.yaml`:
 
+Copy Text
+
 ```
 model:
   # Ask before mid-session switches when the session exceeds this many
@@ -72,11 +76,13 @@ model:
 
 Re-selecting the model you're already on never prompts (the cache stays warm), and sessions with no measured context (fresh sessions, non-live surfaces) are exempt.
 
-### Unattended data-training tiers
+### [Unattended data-training tiers](#unattended-data-training-tiers)Copy Anchor Link
 
 Models with a `-contributor` suffix (e.g. `muse-spark-1.2-contributor`, `muse-spark-1.3-contributor`) are discounted because the vendor may train on your prompts and completions. Interactive model selection always shows a confirmation prompt. Non-interactive startup paths such as Kanban workers and cron agents fail closed because they cannot ask that question.
 
 If training on the unattended workload's data is acceptable, record a persistent acknowledgement:
+
+Copy Text
 
 ```
 hermes config set security.allow_data_training_tiers_noninteractive true
@@ -84,15 +90,15 @@ hermes config set security.allow_data_training_tiers_noninteractive true
 
 Hermes still prints the full data-policy warning and the acknowledgement key on every unattended startup, so worker logs retain an audit trail. This setting does not approve expensive-model or provider-routing warnings, and it does not replace the interactive confirmation prompt. Revoke it with `hermes config unset security.allow_data_training_tiers_noninteractive`.
 
-## Setting auxiliary models
+## [Setting auxiliary models](#setting-auxiliary-models)Copy Anchor Link
 
 Click **Show auxiliary** to reveal one row per auxiliary task (plugins can register more):
 
-![Auxiliary panel expanded](/docs/assets/images/auxiliary-expanded-bc717f35df24e9d19ca45d5086688b56.png)
+![Auxiliary panel expanded](/docs/img/docs/dashboard-models/auxiliary-expanded.png)
 
 Every auxiliary task defaults to `auto` — meaning Hermes tries your main model for that job too. If that route is unavailable or hits a capacity-style failure, `auto` follows any task-specific `auxiliary.<task>.fallback_chain`, then the main `fallback_providers` / `fallback_model` chain. It never guesses a provider you did not configure: with a main provider selected and no fallback declared, the side task is skipped with a warning rather than billed to another account you happen to be logged into. (Hermes' built-in discovery chain only runs when no main provider is selected at all.) Override a specific task when you want a cheaper or faster model for a side-job.
 
-### Common override patterns
+### [Common override patterns](#common-override-patterns)Copy Anchor Link
 
 Task
 
@@ -144,19 +150,19 @@ Routes the curator skill-usage review pass. Can run for minutes on reasoning mod
 
 For more auxiliary-model options in `config.yaml`, including tasks the dashboard doesn't list, see [Auxiliary Models](/docs/user-guide/configuration#auxiliary-models).
 
-### Per-task override
+### [Per-task override](#per-task-override)Copy Anchor Link
 
 Click **Change** on any auxiliary row. Same picker opens, same behavior — pick provider + model, hit Switch. The row updates to show `provider · model` instead of `auto (use main model)`.
 
-### Reset all to auto
+### [Reset all to auto](#reset-all-to-auto)Copy Anchor Link
 
 If you've over-tuned and want to start over, click **Reset all to auto** at the top of the auxiliary section. Every slot goes back to using your main model.
 
-## The "Use as" shortcut
+## [The "Use as" shortcut](#the-use-as-shortcut)Copy Anchor Link
 
 Every model card on the page has a **Use as** dropdown. This is the fast path — pick a model you see in your analytics, click **Use as**, and assign it to the main slot or any specific auxiliary task in one click:
 
-![Use as dropdown](/docs/assets/images/use-as-dropdown-6795915e52daf2b74eb099fe11fde7ac.png)
+![Use as dropdown](/docs/img/docs/dashboard-models/use-as-dropdown.png)
 
 The dropdown has:
 
@@ -166,11 +172,13 @@ The dropdown has:
 
 Cards are badged with `main` or `aux · <task>` when they're currently assigned to something — so you can see at a glance which of your historical models are wired in where.
 
-## What gets written to `config.yaml`
+## [What gets written to `config.yaml`](#what-gets-written-to-configyaml)Copy Anchor Link
 
 When you save via the dashboard, Hermes writes to `~/.hermes/config.yaml`:
 
 **Main model:**
+
+Copy Text
 
 ```
 model:
@@ -181,6 +189,8 @@ model:
 ```
 
 **Auxiliary override (example — vision on gemini-flash):**
+
+Copy Text
 
 ```
 auxiliary:
@@ -196,6 +206,8 @@ auxiliary:
 
 **Auxiliary on auto (default):**
 
+Copy Text
+
 ```
 auxiliary:
   compression:
@@ -209,6 +221,8 @@ auxiliary:
 
 Optional task-specific fallback chains live under the same auxiliary task:
 
+Copy Text
+
 ```
 auxiliary:
   title_generation:
@@ -221,11 +235,13 @@ auxiliary:
 
 When `fallback_chain` is absent, `auto` uses the top-level `fallback_providers` chain. If that is also absent and the main provider cannot serve the call, the task is skipped with a warning — Hermes does not fall through to other logged-in providers.
 
-## Per-provider request options
+## [Per-provider request options](#per-provider-request-options)Copy Anchor Link
 
 Provider entries (`providers.<name>` in the `providers:` dict, or items in the legacy `custom_providers` list) accept knobs that shape how Hermes talks to the endpoint:
 
 **`extra_headers`** — a mapping of extra HTTP headers attached to every LLM request routed to that provider's base URL. They are applied last, after URL/profile defaults and user header overrides, so they survive credential swaps and client rebuilds. Useful for Cloudflare Access service tokens, proxy auth, or custom bearer schemes:
+
+Copy Text
 
 ```
 providers:
@@ -241,6 +257,8 @@ Header values routinely carry credentials — Hermes never logs them. `extra_hea
 
 **`session_affinity_header`** — the NAME of a header that carries Hermes' conversation id on every request to that provider (main turn on `chat_completions`, `anthropic_messages` and `codex_responses`, plus auxiliary calls such as compression and titles). Off unless set — Hermes never sends a session identifier to an endpoint that did not ask for one. Session-aware proxies fronting a stateful backend (LiteLLM's `x-litellm-session-id`, self-hosted Claude/OpenAI gateways) otherwise have nothing to correlate an agent loop on and treat nearly every request as a new conversation, re-sending the whole history upstream on each turn. The value is opaque, stable across the turns of one conversation (including compaction), and different for every conversation:
 
+Copy Text
+
 ```
 providers:
   my-proxy:
@@ -250,6 +268,8 @@ providers:
 ```
 
 **`discover_models`** — set to `false` (default `true`) to skip querying the endpoint's `/models` listing and use only the `models` you configured on the entry. Handy for gateways whose model listing is slow, unreliable, or noisy:
+
+Copy Text
 
 ```
 providers:
@@ -265,6 +285,8 @@ With discovery off, the model picker (`hermes model`, `/model`) shows the config
 
 **`openai_native_compaction`** — set this capability to `true` only for an OpenAI-compatible endpoint that you trust with conversation content. Native compaction sends its payload to that provider's configured `base_url`:
 
+Copy Text
+
 ```
 providers:
   trusted-proxy:
@@ -274,6 +296,8 @@ providers:
 ```
 
 For a gateway that resolves a bare model alias only after receiving the request, opt the alias into prompt-cache markers with the per-model `prompt_caching` capability:
+
+Copy Text
 
 ```
 providers:
@@ -290,6 +314,8 @@ Hermes matches this declaration to the exact provider route and runtime model id
 
 Some OpenAI-compatible servers return the whole answer in the `reasoning` field with empty `content`. Hermes does not show reasoning as the reply by default, because most providers put private chain-of-thought there. It retries instead. If your server's parser really does put the final answer in `reasoning`, opt that model in with `answer_in_reasoning`:
 
+Copy Text
+
 ```
 providers:
   local-vllm:
@@ -305,9 +331,11 @@ Legacy format
 
 Older configs used a top-level `custom_providers:` list (with `base_url` instead of `api`). It still works and is auto-migrated to the `providers:` dict on `hermes update` (config v12).
 
-### Nous Portal: which wire carries Claude
+### [Nous Portal: which wire carries Claude](#nous-portal-which-wire-carries-claude)Copy Anchor Link
 
 Nous Portal serves its `anthropic/*` models on two routes: OpenAI-compatible `/v1/chat/completions` and the native Anthropic Messages wire `/v1/messages`. `nous.anthropic_wire` picks one:
+
+Copy Text
 
 ```
 nous:
@@ -318,7 +346,7 @@ nous:
 
 `auto` is for when the Portal serves the same model from more than one upstream. A session starts on chat, Hermes reads which upstream answered the first call, and switches that session to native only when the upstream is one where native is known to be clean (the switch happens between calls, so no in-flight response and no warm cache is lost). Today no upstream is cleared, so `auto` behaves exactly like `chat`; it exists so the flip can be made from a measurement rather than a config change.
 
-## When does it take effect?
+## [When does it take effect?](#when-does-it-take-effect)Copy Anchor Link
 
 -   **CLI** (`hermes chat`): next `hermes chat` invocation.
 -   **Gateway** (Telegram, Discord, Slack, etc.): next _new_ session. Existing sessions keep their model. Restart the gateway (`hermes gateway restart`) if you want to force all sessions to pick up the change.
@@ -326,17 +354,17 @@ nous:
 
 Changes never invalidate prompt caches on running sessions. That's deliberate: swapping the main model inside a session requires a cache reset (the system prompt contains model-specific content), and we reserve that for the explicit `/model` slash command inside chat.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### "No authenticated providers" in the picker
+### ["No authenticated providers" in the picker](#no-authenticated-providers-in-the-picker)Copy Anchor Link
 
 Hermes lists a provider only if it has a working credential. Check **Keys** in the sidebar — you should see one of: an API key, a successful OAuth, or a custom endpoint URL. If the provider you want isn't there, run `hermes setup` to wire it up, or go to **Keys** and add the env var.
 
-### Main model didn't change in my running chat
+### [Main model didn't change in my running chat](#main-model-didnt-change-in-my-running-chat)Copy Anchor Link
 
 Expected. The dashboard writes `config.yaml`, which new sessions read. The currently-open chat is a live agent process — it keeps whatever model it was spawned with. Use `/model <name>` inside the chat to hot-swap that specific session.
 
-### Auxiliary override "didn't take effect"
+### [Auxiliary override "didn't take effect"](#auxiliary-override-didnt-take-effect)Copy Anchor Link
 
 Three things to check:
 
@@ -344,15 +372,17 @@ Three things to check:
 2.  **Is `provider` set to something other than `auto`?** If the field shows `auto`, the task is still using your main model. Click **Change** and pick a real provider.
 3.  **Is the provider authenticated?** If you assigned `minimax` to a task but don't have a MiniMax API key, that task falls back to the openrouter default and logs a warning in `agent.log`.
 
-### I picked a model but Hermes switched providers on me
+### [I picked a model but Hermes switched providers on me](#i-picked-a-model-but-hermes-switched-providers-on-me)Copy Anchor Link
 
 On OpenRouter (or any aggregator), bare model names resolve _within_ the aggregator first. So `claude-sonnet-4` on OpenRouter becomes `anthropic/claude-sonnet-4.6`, staying on your OpenRouter auth. But if you typed `claude-sonnet-4` on a native Anthropic auth, it would stay as `claude-sonnet-4-6`. If you see an unexpected provider switch, check that your current provider is what you expect — the picker always shows the current main at the top of the dialog.
 
-## Alternative methods
+## [Alternative methods](#alternative-methods)Copy Anchor Link
 
-### CLI slash command
+### [CLI slash command](#cli-slash-command)Copy Anchor Link
 
 Inside any `hermes chat` session:
+
+Copy Text
 
 ```
 /model gpt-5.4 --provider openrouter             # session-only
@@ -368,11 +398,13 @@ Prompt-cache cost
 
 A one-turn switch breaks the provider's prompt-cache prefix twice (switching out and back). In a long session on a cached-prefix provider (Anthropic, OpenAI), the next turn re-pays full input cost — `--once` wins for short sessions or cheap→expensive escalation, but a quick side question inside a long expensive session can cost more than it saves.
 
-### Custom aliases
+### [Custom aliases](#custom-aliases)Copy Anchor Link
 
 Define your own short names for models you reach for often, then use `/model <alias>` in a running session or `hermes chat --model <alias>` at startup. There are two equivalent formats — pick whichever fits your workflow.
 
 **Canonical (top-level `model_aliases:`)** — full control over provider + base\_url:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -387,6 +419,8 @@ model_aliases:
 
 An alias that points at its own endpoint can also carry that endpoint's credential, with either `api_key` (a literal, or a `"${VAR}"` reference) or `key_env` (the name of an environment variable). If both are set, `api_key` wins:
 
+Copy Text
+
 ```
 model_aliases:
   theta:
@@ -400,12 +434,16 @@ When an alias sets neither, the key is resolved from the alias **host** — `OLL
 
 **Short string form (`model.aliases.<name>: provider/model`)** — convenient from the shell because `hermes config set` writes scalars and now also parses inline list/mapping literals, though this short alias form still can't carry a custom `base_url`:
 
+Copy Text
+
 ```
 hermes config set model.aliases.fav anthropic/claude-opus-4.6
 hermes config set model.aliases.grok x-ai/grok-4
 ```
 
 > `hermes config set` also accepts inline **list/mapping literals** (JSON/YAML flow style). Quote them so your shell passes them through intact:
+> 
+> Copy Text
 > 
 > ```
 > hermes config set platform_toolsets.line '["clarify", "file", "web"]'
@@ -416,7 +454,9 @@ Both paths feed the same loader (`hermes_cli/model_switch.py`). Entries declared
 
 Then `/model fav` or `/model grok` in chat. User aliases shadow built-in short names (`sonnet`, `kimi`, `opus`, etc.). See [Custom model aliases](/docs/reference/slash-commands#custom-model-aliases) for the full reference.
 
-### `hermes model` subcommand
+### [`hermes model` subcommand](#hermes-model-subcommand)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes model            # Interactive provider + model picker (the canonical way to switch defaults)
@@ -428,13 +468,15 @@ hermes model            # Interactive provider + model picker (the canonical way
 
 To list providers/models without launching the picker, use the dashboard or the REST endpoints below. To inspect what the CLI will actually use right now: `hermes config get model --json` and `hermes status`.
 
-### Direct config edit
+### [Direct config edit](#direct-config-edit)Copy Anchor Link
 
 Edit `~/.hermes/config.yaml` and restart whatever reads it. See the [Configuration reference](/docs/user-guide/configuration) for the full schema.
 
-### REST API
+### [REST API](#rest-api)Copy Anchor Link
 
 The dashboard uses three endpoints. Useful for scripting:
+
+Copy Text
 
 ```
 # List authenticated providers + curated model lists
@@ -465,3 +507,19 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 ```
 
 The session token is injected into the dashboard HTML at startup and rotates on every server restart. Grab it from the browser devtools (`window.__HERMES_SESSION_TOKEN__`) if you're scripting against a running dashboard.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuring-models.md)
+
+[
+
+Remote Config
+
+Previous Page
+
+](/docs/user-guide/remote-config)[
+
+Secrets
+
+Next Page
+
+](/docs/user-guide/secrets)

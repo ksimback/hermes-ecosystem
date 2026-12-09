@@ -1,10 +1,12 @@
-# Requesting Code Review
+# Requesting Code ReviewCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review
 
+FeaturesSkillsBundledsoftware-development
+
 Pre-commit review: security scan, quality gates, auto-fix.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,19 @@ Related skills
 
 [`subagent-driven-development`](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development), [`test-driven-development`](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development), [`github`](/docs/user-guide/skills/bundled/software-development/software-development-github)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Pre-Commit Code Verification
+# [Pre-Commit Code Verification](#pre-commit-code-verification)Copy Anchor Link
 
 Automated verification pipeline before code lands. Static scans, baseline-aware quality gates, an independent reviewer subagent, and an auto-fix loop.
 
 **Core principle:** No agent should verify its own work. Fresh context finds what you miss.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   After implementing a feature or bug fix, before `git commit` or `git push`
 -   When user says "commit", "push", "ship", "done", "verify", or "review before merge"
@@ -61,7 +63,9 @@ Automated verification pipeline before code lands. Static scans, baseline-aware 
 
 **This skill vs github:** This skill verifies YOUR changes before committing. `github` reviews OTHER people's PRs on GitHub with inline comments.
 
-## Step 1 — Get the diff
+## [Step 1 — Get the diff](#step-1--get-the-diff)Copy Anchor Link
+
+Copy Text
 
 ```
 git diff --cached
@@ -73,14 +77,18 @@ If `git diff --cached` is empty but `git diff` shows changes, tell the user to `
 
 If the diff exceeds 15,000 characters, split by file:
 
+Copy Text
+
 ```
 git diff --name-only
 git diff HEAD -- specific_file.py
 ```
 
-## Step 2 — Static security scan
+## [Step 2 — Static security scan](#step-2--static-security-scan)Copy Anchor Link
 
 Scan added lines only. Any match is a security concern fed into Step 5.
+
+Copy Text
 
 ```
 # Hardcoded secrets
@@ -99,11 +107,13 @@ git diff --cached | grep "^+" | grep -E "pickle\.loads?\("
 git diff --cached | grep "^+" | grep -E "execute\(f\"|\.format\(.*SELECT|\.format\(.*INSERT"
 ```
 
-## Step 3 — Baseline tests and linting
+## [Step 3 — Baseline tests and linting](#step-3--baseline-tests-and-linting)Copy Anchor Link
 
 Detect the project language and run the appropriate tools. Capture the failure count BEFORE your changes as **baseline\_failures** (stash changes, run, pop). Only NEW failures introduced by your changes block the commit.
 
 **Test frameworks** (auto-detect by project files):
+
+Copy Text
 
 ```
 # Python (pytest)
@@ -120,6 +130,8 @@ go test ./... 2>&1 | tail -5
 ```
 
 **Linting and type checking** (run only if installed):
+
+Copy Text
 
 ```
 # Python
@@ -139,7 +151,7 @@ which go && go vet ./... 2>&1 | tail -10
 
 **Baseline comparison:** If baseline was clean and your changes introduce failures, that's a regression. If baseline already had failures, only count NEW ones.
 
-## Step 4 — Self-review checklist
+## [Step 4 — Self-review checklist](#step-4--self-review-checklist)Copy Anchor Link
 
 Quick scan before dispatching the reviewer:
 
@@ -152,13 +164,15 @@ Quick scan before dispatching the reviewer:
 -    No commented-out code
 -    New code has tests (if test suite exists)
 
-## Step 5 — Independent reviewer subagent
+## [Step 5 — Independent reviewer subagent](#step-5--independent-reviewer-subagent)Copy Anchor Link
 
 **Interactive sessions only.** In a one-shot run (`hermes chat -q`, `--oneshot`, a benchmark harness) there is no one to hand the verdict to and a fresh subagent re-pays the whole system prompt plus a repo re-read: skip Steps 5 and 7, apply the Step 4 checklist to the diff yourself, run the tests, and go to Step 8.
 
 Call `delegate_task` directly — it is NOT available inside execute\_code or scripts.
 
 The reviewer gets ONLY the diff and static scan results. No shared context with the implementer. Fail-closed: unparseable response = fail.
+
+Copy Text
 
 ```
 delegate_task(
@@ -204,13 +218,15 @@ Return ONLY this JSON:
 )
 ```
 
-## Step 6 — Evaluate results
+## [Step 6 — Evaluate results](#step-6--evaluate-results)Copy Anchor Link
 
 Combine results from Steps 2, 3, and 5.
 
 **All passed:** Proceed to Step 8 (commit).
 
 **Any failures:** Report what failed, then proceed to Step 7 (auto-fix).
+
+Copy Text
 
 ```
 VERIFICATION FAILED
@@ -222,11 +238,13 @@ New lint errors: [details]
 Suggestions (non-blocking): [list]
 ```
 
-## Step 7 — Auto-fix loop
+## [Step 7 — Auto-fix loop](#step-7--auto-fix-loop)Copy Anchor Link
 
 **Maximum 2 fix-and-reverify cycles. Interactive sessions only (see Step 5).**
 
 Spawn a THIRD agent context — not you (the implementer), not the reviewer. It fixes ONLY the reported issues:
+
+Copy Text
 
 ```
 delegate_task(
@@ -255,9 +273,11 @@ After the fix agent completes, re-run Steps 1-6 (full verification cycle).
 -   Failed and attempts < 2: repeat Step 7
 -   Failed after 2 attempts: escalate to user with the remaining issues and suggest `git stash` or `git reset` to undo
 
-## Step 8 — Commit
+## [Step 8 — Commit](#step-8--commit)Copy Anchor Link
 
 If verification passed:
+
+Copy Text
 
 ```
 git add -A && git commit -m "[verified] <description>"
@@ -265,9 +285,11 @@ git add -A && git commit -m "[verified] <description>"
 
 The `[verified]` prefix indicates an independent reviewer approved this change.
 
-## Reference: Common Patterns to Flag
+## [Reference: Common Patterns to Flag](#reference-common-patterns-to-flag)Copy Anchor Link
 
-### Python
+### [Python](#python)Copy Anchor Link
+
+Copy Text
 
 ```
 # Bad: SQL injection
@@ -281,7 +303,9 @@ os.system(f"ls {user_input}")
 subprocess.run(["ls", user_input], check=True)
 ```
 
-### JavaScript
+### [JavaScript](#javascript)Copy Anchor Link
+
+Copy Text
 
 ```
 // Bad: XSS
@@ -290,7 +314,7 @@ element.innerHTML = userInput;
 element.textContent = userInput;
 ```
 
-## Integration with Other Skills
+## [Integration with Other Skills](#integration-with-other-skills)Copy Anchor Link
 
 **subagent-driven-development:** Run this after EACH task as the quality gate. The two-stage review (spec compliance + code quality) uses this pipeline.
 
@@ -298,7 +322,7 @@ element.textContent = userInput;
 
 **plan:** Validates implementation matches the plan requirements.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Empty diff** — check `git status`, tell user nothing to verify
 -   **Not a git repo** — skip and tell user
@@ -308,3 +332,19 @@ element.textContent = userInput;
 -   **No test framework found** — skip regression check, reviewer verdict still runs
 -   **Lint tools not installed** — skip that check silently, don't fail
 -   **Auto-fix introduces new issues** — counts as a new failure, cycle continues
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
+
+[
+
+Github
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-github)[
+
+Simplify Code
+
+Next Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)

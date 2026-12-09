@@ -1,6 +1,8 @@
-# Hermes Docker Setup
+# Hermes Docker SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/docker
+
+Using Hermes
 
 There are two distinct ways Docker intersects with Hermes Agent:
 
@@ -9,7 +11,7 @@ There are two distinct ways Docker intersects with Hermes Agent:
 
 This page covers option 1. The container stores all user data (config, API keys, sessions, skills, memories) in a single directory mounted from the host at `/opt/data`. The image itself is stateless and can be upgraded by pulling a new version without losing any configuration.
 
-## Image channels and runtime ownership
+## [Image channels and runtime ownership](#image-channels-and-runtime-ownership)Copy Anchor Link
 
 Image tag
 
@@ -31,7 +33,7 @@ The workflow builds and tests amd64 and arm64 images. Stable publication uses th
 
 The image's Python environment follows `pyproject.toml` and `uv.lock` (currently Python 3.14). Its curated extras are not the native desktop bundle's `--all-extras` set. It does not include an Electron desktop app.
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
 If this is your first time running Hermes Agent, create a data directory on the host and start the container interactively to run the setup wizard:
 
@@ -40,6 +42,8 @@ Avoid browser-based VPS consoles for the install commands
 Some VPS providers (Hetzner Cloud, and several others) offer a browser-based console for managing hosts. These consoles transmit special characters incorrectly — `:` may arrive as `;`, `@` may be mis-rendered, and non-English keyboard layouts fare worse — which silently corrupts `docker run` arguments like `-v ~/.hermes:/opt/data`, `-e KEY=value`, and pasted API keys / tokens.
 
 **Connect over SSH instead** (`ssh root@<host>`) for copy-paste-safe command entry. If you must use the browser console, type the commands manually instead of pasting, and double-check every `:`, `@`, `=`, and `/` in the result before hitting Enter.
+
+Copy Text
 
 ```
 mkdir -p ~/.hermes
@@ -54,9 +58,11 @@ tip
 
 Inside the container, run `hermes setup --portal` once — the refresh token persists in the mounted `~/.hermes` volume. See [Nous Portal](/docs/integrations/nous-portal).
 
-## Running in gateway mode
+## [Running in gateway mode](#running-in-gateway-mode)Copy Anchor Link
 
 Once configured, run the container in the background as a persistent gateway (Telegram, Discord, Slack, WhatsApp, etc.):
+
+Copy Text
 
 ```
 docker run -d \
@@ -87,12 +93,16 @@ Tool-loop hard stops for unattended gateways
 
 Unattended gateway and cron sessions enable the tool-loop `same_tool_failure` hard stop by default through `non_interactive_hard_stop_enabled`; interactive CLI, TUI, Desktop, and ACP sessions remain warning-only there. A repeated identical call is steered (not run again, the turn continues) on every platform either way. To opt an unattended deployment out in the agent's `config.yaml`:
 
+Copy Text
+
 ```
 tool_loop_guardrails:
   non_interactive_hard_stop_enabled: false
 ```
 
 Note: the API server is gated on `API_SERVER_ENABLED=true`. To expose it beyond `127.0.0.1` inside the container, also set `API_SERVER_HOST=0.0.0.0` and an `API_SERVER_KEY` (minimum 8 characters — generate one with `openssl rand -hex 32`). Example:
+
+Copy Text
 
 ```
 docker run -d \
@@ -109,9 +119,11 @@ docker run -d \
 
 Opening any port on an internet facing machine is a security risk. You should not do it unless you understand the risks.
 
-## Running the Webapp
+## [Running the Webapp](#running-the-webapp)Copy Anchor Link
 
 The container image ships the [Webapp](/docs/user-guide/desktop#use-the-desktop-workspace-from-a-browser) (Hermes Desktop in a browser) prebuilt. The gateway serves it on port `9120` when the mounted `config.yaml` enables it (see [Configuration → Webapp](/docs/user-guide/configuration#webapp)):
+
+Copy Text
 
 ```
 webapp:
@@ -124,6 +136,8 @@ webapp:
 Keep `host: 0.0.0.0` inside a container. The default (`127.0.0.1`) is the container's own loopback, which neither a published host port nor a reverse proxy in another container can reach. `hermes webapp --status` inside the container still prints `Serving at http://127.0.0.1:9120`, because that is the loopback view inside the namespace.
 
 Publish port `9120` and provide a [Webapp sign-in provider](/docs/user-guide/features/webapp-auth) — a non-loopback `host` refuses to start without one. You can pass env vars on `docker run` (for example username/password on a trusted LAN or VPN):
+
+Copy Text
 
 ```
 docker run -d \
@@ -144,9 +158,11 @@ You can also configure sign-in interactively inside the running container and th
 
 Without `public_url`, links printed by `hermes webapp` inside the container point at the container's own address rather than the published host URL.
 
-### Behind a tunnel or reverse proxy
+### [Behind a tunnel or reverse proxy](#webapp-behind-a-proxy)Copy Anchor Link
 
 When Cloudflare Tunnel, Caddy, Traefik, or nginx runs in another container and serves the Webapp at an HTTPS address, configure three things in `/opt/data/config.yaml`:
+
+Copy Text
 
 ```
 webapp:
@@ -164,6 +180,8 @@ dashboard:
 -   **`dashboard.trusted_proxies`**: the Webapp accepts `X-Forwarded-Proto` and `X-Forwarded-For` only from loopback and the addresses listed here. Trusting the proxy lets `X-Forwarded-Proto: https` set `Secure` cookies. List the proxy's exact IP or a small dedicated subnet; Hermes rejects `*`, `0.0.0.0/0`, and `::/0`.
 
 Cloudflare Tunnel needs no published port because `cloudflared` dials out; it only needs a shared network with Hermes. Here is a Compose sketch with a fixed subnet for `trusted_proxies`:
+
+Copy Text
 
 ```
 services:
@@ -190,19 +208,21 @@ networks:
 
 Point the tunnel's public hostname at `http://hermes:9120`.
 
-### Next to the legacy dashboard
+### [Next to the legacy dashboard](#webapp-next-to-the-dashboard)Copy Anchor Link
 
 The deprecated dashboard (`HERMES_DASHBOARD=1`, port `9119`) and the gateway Webapp (port `9120`) can run in the same container on separate hostnames: `dashboard.public_url` applies only to the dashboard and `webapp.public_url` applies only to the Webapp. Username/password and OIDC settings are shared between them.
 
 For Nous Portal sign-in on the Webapp, run `docker exec hermes hermes webapp register --public-url https://<webapp-host>`. It saves a dedicated OAuth client in `/opt/data/webapp/sign-in-registration.json` without changing `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`, so an existing legacy dashboard keeps its own client. See [Webapp Authentication → Nous Research](/docs/user-guide/features/webapp-auth#nous-research).
 
-## Running the dashboard (deprecated)
+## [Running the dashboard (deprecated)](#running-the-dashboard)Copy Anchor Link
 
 Deprecated — slated for removal
 
 The standalone web dashboard (`HERMES_DASHBOARD=1`) is **deprecated and being removed**. For new container deployments, use the [Webapp](#running-the-webapp) instead. If you already run the dashboard in Docker, see [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway) below.
 
 The legacy web dashboard runs as a supervised s6-rc service alongside the gateway in the same container. Set `HERMES_DASHBOARD=1` to bring it up:
+
+Copy Text
 
 ```
 docker run -d \
@@ -224,6 +244,8 @@ When the dashboard's session relay is enabled (`dashboard.sessions: gateway`), a
 Once the gateway starts, it activates any scheduled cron jobs and messaging platform tokens present in the mounted `config.yaml` and `.env`. Do not leave a bot or messaging token on a dashboard-only container's volume if another host is already polling that same token.
 
 `dashboard.sessions` defaults to `legacy` when unset unless changed; set `legacy` explicitly in `/opt/data/config.yaml` to prevent the dashboard relay from auto-starting the gateway:
+
+Copy Text
 
 ```
 dashboard:
@@ -272,7 +294,7 @@ An unauthenticated public dashboard was the entry point for the June 2026 MCP-co
 
 When a reverse proxy such as Traefik or nginx runs in another container, set `dashboard.public_url` and `dashboard.trusted_proxies` in `/opt/data/config.yaml` (using the proxy's exact IP or a bounded CIDR; `*`, `0.0.0.0/0`, and `::/0` are rejected). Running the dashboard as a separate container **is** supported when it shares the host PID and network namespace (`network_mode: host`, as in the repo's `docker-compose.yml`).
 
-## Moving a dashboard backend to the gateway
+## [Moving a dashboard backend to the gateway](#moving-a-dashboard-backend-to-the-gateway)Copy Anchor Link
 
 The dashboard (the `dashboard` slot with `HERMES_DASHBOARD=1`, or the `dashboard` service of the repo's Compose files) is a second copy of Hermes beside the gateway: chats started in it run in its own process. The gateway's Webapp can serve the dashboard's address instead, so every chat runs in the gateway. `hermes gateway migrate --backends --apply` does not do this in a container: the slot and the sidecar are declared by the image and the Compose file, which it does not edit, so it exits 6 (also with `--detach`, which starts nothing), changes nothing and says why; an exit 3 means something blocks the move, and it prints no steps until you fix what it names. These are the steps for a container. Run `hermes gateway migrate --backends --dry-run` in the container first to see the backend it found and its address.
 
@@ -286,6 +308,8 @@ A dashboard reached through a proxy or tunnel at its own `https://` hostname has
 
 `dashboard.trusted_proxies` already applies to the Webapp. These commands read each one for the `dashboard` slot, where the dashboard runs in the `hermes` container itself; for the Compose `dashboard` service, read step 2 from its own container, `hermes-dashboard`, instead:
 
+Copy Text
+
 ```
 docker exec hermes hermes config get webapp.public_url                   # set already: leave it
 docker exec hermes grep '^HERMES_DASHBOARD_PUBLIC_URL=' /opt/data/.env   # 1
@@ -294,9 +318,11 @@ docker exec hermes hermes config get dashboard.public_url                # 3
 docker exec hermes hermes config set webapp.public_url https://dashboard.example.com   # the first one found
 ```
 
-### The `dashboard` slot (`HERMES_DASHBOARD=1`)
+### [The `dashboard` slot (`HERMES_DASHBOARD=1`)](#the-dashboard-slot-hermes_dashboard1)Copy Anchor Link
 
 1.  Point the Webapp at the dashboard's address. Use the container's `HERMES_DASHBOARD_HOST` and `HERMES_DASHBOARD_PORT` when you set them; these are their defaults:
+    
+    Copy Text
     
     ```
     docker exec hermes hermes config set webapp.enabled true
@@ -307,6 +333,8 @@ docker exec hermes hermes config set webapp.public_url https://dashboard.example
     When the dashboard had a public address and `webapp.public_url` is unset, copy it into `webapp.public_url` as shown above.
     
 2.  Recreate the container without `HERMES_DASHBOARD` (a container's environment cannot change on restart). Use your own `docker run` line minus `-e HERMES_DASHBOARD=1`, still publishing the port and passing the sign-in variables. The [Running the dashboard](#running-the-dashboard) example becomes:
+    
+    Copy Text
     
     ```
     docker rm -f hermes
@@ -323,6 +351,8 @@ docker exec hermes hermes config set webapp.public_url https://dashboard.example
     
 3.  Check that the gateway serves the address and that no old backend is left, then open the old address in a browser (the public `https://` one when there is one) and sign in:
     
+    Copy Text
+    
     ```
     docker exec hermes hermes webapp --status
     docker exec hermes hermes gateway migrate --backends --dry-run
@@ -331,11 +361,13 @@ docker exec hermes hermes config set webapp.public_url https://dashboard.example
     A gateway that has just started takes a few seconds to serve the address: if `webapp --status` prints "The gateway is not running", wait 5 seconds and run it again.
     
 
-### The Compose `dashboard` service
+### [The Compose `dashboard` service](#the-compose-dashboard-service)Copy Anchor Link
 
 The repo's `docker-compose.yml` runs the dashboard as a second container at `127.0.0.1:9119`. Both containers use the host network (`network_mode: host`), so that loopback address is the host's own and the Webapp keeps it:
 
 1.  Point the Webapp at that address:
+    
+    Copy Text
     
     ```
     docker compose exec gateway hermes config set webapp.enabled true
@@ -349,6 +381,8 @@ The repo's `docker-compose.yml` runs the dashboard as a second container at `127
     
 3.  Remove the dashboard container and restart the gateway so it reads the new settings:
     
+    Copy Text
+    
     ```
     docker compose up -d --remove-orphans
     docker compose restart gateway
@@ -359,9 +393,11 @@ The repo's `docker-compose.yml` runs the dashboard as a second container at `127
 
 `docker-compose.windows.yml` publishes the dashboard with `ports: - "127.0.0.1:9119:9119"` and binds `0.0.0.0` inside its container. There, set `webapp.host 0.0.0.0` instead, move that `ports:` entry to the `gateway` service, give the gateway a sign-in provider (a `0.0.0.0` Webapp refuses to start without one), and pass `-f docker-compose.windows.yml` to every `docker compose` command above.
 
-## Running interactively (CLI chat)
+## [Running interactively (CLI chat)](#running-interactively-cli-chat)Copy Anchor Link
 
 To open an interactive chat session against a running data directory:
+
+Copy Text
 
 ```
 docker run -it --rm \
@@ -371,11 +407,13 @@ docker run -it --rm \
 
 Or if you have already opened a terminal in your running container (via Docker Desktop for instance), just run:
 
+Copy Text
+
 ```
 /opt/hermes/.venv/bin/hermes
 ```
 
-## Persistent volumes
+## [Persistent volumes](#persistent-volumes)Copy Anchor Link
 
 The `/opt/data` volume is the single source of truth for all Hermes state. It maps to your host's `~/.hermes/` directory and contains:
 
@@ -427,7 +465,7 @@ Runtime logs
 
 Custom CLI skins
 
-### Filesystem requirements for `state.db` in containers
+### [Filesystem requirements for `state.db` in containers](#filesystem-requirements-for-statedb-in-containers)Copy Anchor Link
 
 Hermes keeps sessions in a SQLite database (`/opt/data/state.db`) that is opened in WAL journal mode by default. WAL relies on shared memory (`state.db-shm`) being coherent between every process that has the file open. Bind mounts that cross a VM boundary do not provide that: **virtiofs** (Docker Desktop and Podman on macOS, OrbStack) and **9p / drvfs** (Docker Desktop on Windows) both let concurrent writers silently corrupt a WAL database while the main file still passes `PRAGMA integrity_check`.
 
@@ -440,7 +478,7 @@ What Hermes does about it (since v2026.9.14):
 
 Detection reads `/proc/self/mountinfo` inside the container, so it works regardless of the host operating system. NFS, CIFS/SMB and sshfs mounts are detected separately: a fresh database there starts in rollback (`DELETE`) journal mode unless `database.journal_mode` is set (set `wal` to force WAL), because every WAL shared-memory lock is a network round trip and concurrent connections stall on it. An existing WAL database on one keeps WAL, logs a one-time warning at startup with the `hermes sessions set-journal-mode delete` remedy, and is flagged by `hermes doctor`. Generic FUSE mounts are not classified; on those, set `database.journal_mode: delete` explicitly. Hermes does not offer SQLite's `locking_mode=EXCLUSIVE` as an alternative because the gateway, cron, and worker processes open the database concurrently.
 
-### Immutable install tree
+### [Immutable install tree](#immutable-install-tree)Copy Anchor Link
 
 In hosted and published Docker images, `/opt/hermes` is the installed application tree. It is root-owned and read-only to the runtime `hermes` user, so agent turns, gateway sessions, dashboard actions, and normal `docker exec hermes hermes ...` commands cannot edit the core source, bundled `.venv`, `node_modules`, or TUI bundle in place.
 
@@ -456,7 +494,7 @@ warning
 
 Never run two Hermes **gateway** containers against the same data directory simultaneously — session files and memory stores are not designed for concurrent write access.
 
-## Multi-agent support
+## [Multi-agent support](#multi-profile-support)Copy Anchor Link
 
 Hermes supports [multiple agents](/docs/reference/profile-commands) — separate `~/.hermes/` subdirectories, each an independent agent (different SOUL, skills, memory, sessions, credentials) from a single installation. **Inside the official Docker image, the s6 supervision tree treats each agent as a first-class supervised service**, so the recommended deployment is **one container hosting all agents**.
 
@@ -470,6 +508,8 @@ Each agent created with `hermes profile create <name>` gets:
 An agent created from the **host** against a bind-mounted `~/.hermes` gets its directory but no slot (the host process cannot reach the container's `/run/hermes-service`). Inside the container, `hermes -p <name> gateway start` registers the missing slot on demand and starts it — no `docker restart` needed. Only `start` does this, and only for a real agent directory (one carrying `SOUL.md`); `stop`/`restart` on an unregistered agent and a mistyped `-p` name still fail with `✗ no such gateway`.
 
 The lifecycle commands you'd run on the host work the same way from inside the container:
+
+Copy Text
 
 ```
 # Create a profile — registers the gateway-<name> s6 slot.
@@ -489,13 +529,15 @@ docker exec hermes hermes profile delete coder
 
 Under the hood, `hermes gateway start/stop/restart` inside the container is intercepted and routed to `s6-svc` against the right service directory; you don't need to learn the s6 commands directly. For raw supervisor state, use `/command/s6-svstat /run/hermes-service/gateway-<name>` (note `/command/` is on PATH only for processes spawned by the supervision tree — when calling from `docker exec`, pass the absolute path).
 
-### Reaching more than one agent from outside the container
+### [Reaching more than one agent from outside the container](#reaching-more-than-one-profile-from-outside-the-container)Copy Anchor Link
 
 Two different surfaces reach an agent's gateway from outside, and they behave differently — don't conflate them:
 
 **Hermes Desktop (and the web dashboard).** The Desktop app's **Remote machine** connection talks to a `hermes dashboard` backend (default **port 9119**, enabled by `HERMES_DASHBOARD=1`) — _not_ the OpenAI API server. One dashboard backend serves **every** co-located agent: the app's agent switcher sends the target agent with each request and the backend opens that agent's `HERMES_HOME` on disk. So you do **not** need a second port — or a second connection — per agent for Desktop; one `:9119` connection covers them all through the switcher.
 
 **OpenAI-compatible API clients (Open WebUI, LobeChat, `/v1/...`).** These talk to each agent's **API server**, which binds **port 8642 for every agent** (resolved from `API_SERVER_PORT` / `platforms.api_server.extra.port` — there is no auto-allocation and no `config.yaml`/`gateway.port` key). If you want a client to reach a _specific_ second agent, give that agent a distinct `API_SERVER_PORT` in **its own** `.env`, otherwise its gateway tries to bind 8642 too and conflicts with the default agent:
+
+Copy Text
 
 ```
 # Create the profile (registers its gateway-<name> s6 slot)
@@ -512,7 +554,7 @@ docker exec hermes hermes -p work gateway restart
 
 Keep `API_SERVER_PORT` in each agent's **own** `.env`, never in the container-wide `environment:` block — a global value would force every agent onto the same port and they would collide. With bridge networking, publish the extra port in `docker-compose.yml` (`- "8643:8643"`); with `network_mode: host` it is already reachable on the host. The default agent's 8642 connection is untouched.
 
-### Why one container with many agents, not many containers
+### [Why one container with many agents, not many containers](#why-one-container-with-many-profiles-not-many-containers)Copy Anchor Link
 
 Before the s6 migration, "one container per agent" was the recommended pattern because there was no in-container supervisor to manage multiple gateways. With s6 as PID 1, that's no longer necessary, and the single-container layout is simpler in almost every dimension:
 
@@ -558,7 +600,7 @@ N directories to coordinate
 
 The default agent (`default`) is always registered on first boot, so a fresh container ships with one supervised gateway out of the box. Additional agents are pure runtime adds.
 
-### When you DO want a separate container
+### [When you DO want a separate container](#when-you-do-want-a-separate-container)Copy Anchor Link
 
 Agent-in-container is the default. Run a separate container per agent only when you have a specific reason:
 
@@ -568,6 +610,8 @@ Agent-in-container is the default. Run a separate container per agent only when 
 -   **Compliance / blast radius** — distinct credentials never share an OS-level process tree.
 
 In those cases, declare one service per agent with distinct `container_name`, `volumes`, and `ports`:
+
+Copy Text
 
 ```
 services:
@@ -594,7 +638,7 @@ services:
 
 The warning from [Persistent volumes](#persistent-volumes) still applies: never point two containers at the same `~/.hermes` directory simultaneously. The s6 supervisor inside each container manages its own agent set; cross-container sharing of a data volume corrupts session files and memory stores.
 
-## Where the logs go
+## [Where the logs go](#where-the-logs-go)Copy Anchor Link
 
 The s6 container has four distinct log surfaces, and "why isn't my gateway showing anything in `docker logs`" is a common surprise. Cheatsheet:
 
@@ -637,9 +681,11 @@ Two practical consequences worth knowing:
 -   The file copy at `logs/gateways/<profile>/current` is what survives container restarts. `docker logs` only retains output from the current container's lifetime (and is wiped on `docker rm`); the rotated files persist on the bind-mounted volume.
 -   The boot reconciler's audit line shape is `<iso-timestamp> profile=<name> prior_state=<state> action=<registered|started>`, so a quick `grep profile=coder ~/.hermes/logs/container-boot.log` reveals when a given agent was last restored and whether s6 auto-started it.
 
-## Environment variable forwarding
+## [Environment variable forwarding](#environment-variable-forwarding)Copy Anchor Link
 
 API keys are read from `/opt/data/.env` inside the container. You can also pass environment variables directly:
+
+Copy Text
 
 ```
 docker run -it --rm \
@@ -655,9 +701,11 @@ Looking for Docker as the **terminal backend**?
 
 This page covers running Hermes itself inside Docker. If you want Hermes to execute the agent's `terminal` / `execute_code` calls inside a Docker sandbox container (one long-lived container shared across Hermes processes — see issue #20561), that's a separate config block — `terminal.backend: docker` plus `terminal.docker_image`, `terminal.docker_volumes`, `terminal.docker_forward_env`, `terminal.docker_env`, `terminal.docker_run_as_host_user`, `terminal.docker_extra_args`, `terminal.docker_persist_across_processes`, and `terminal.docker_orphan_reaper`. See [Configuration → Docker Backend](/docs/user-guide/configuration#docker-backend) for the full set including container-lifecycle rules.
 
-## Docker Compose example
+## [Docker Compose example](#docker-compose-example)Copy Anchor Link
 
 For persistent deployment with both the gateway and dashboard, a `docker-compose.yaml` is convenient:
+
+Copy Text
 
 ```
 services:
@@ -686,7 +734,7 @@ services:
 
 Start with `docker compose up -d` and view logs with `docker compose logs -f`. The supervised gateway's stdout is also tee'd to `${HERMES_HOME}/logs/gateways/<profile>/current` on the volume — see [Where the logs go](#where-the-logs-go) for the full routing map.
 
-## Optional: Linux desktop audio bridge
+## [Optional: Linux desktop audio bridge](#optional-linux-desktop-audio-bridge)Copy Anchor Link
 
 Voice mode in Docker needs two separate things to work: Hermes must be allowed to probe audio devices inside the container, and the container must be able to reach your host audio server. The setup below covers the host audio plumbing for Linux desktops that expose a PulseAudio-compatible socket, including many PipeWire setups.
 
@@ -697,6 +745,8 @@ This is a Linux desktop workaround, not a general Docker Desktop feature. It is 
 First, create an ALSA config next to your Compose file:
 
 asound.conf
+
+Copy Text
 
 ```
 pcm.!default {
@@ -720,6 +770,8 @@ Then build a small derived image with the ALSA PulseAudio plugin installed:
 
 Dockerfile.audio
 
+Copy Text
+
 ```
 FROM nousresearch/hermes-agent:latest
 
@@ -730,6 +782,8 @@ RUN apt-get update \
 ```
 
 Use that image in Compose and pass through the host user's PulseAudio socket and cookie:
+
+Copy Text
 
 ```
 services:
@@ -758,6 +812,8 @@ services:
 
 Start it with your host UID/GID so the container process can access the per-user audio socket:
 
+Copy Text
+
 ```
 export HERMES_UID="$(id -u)"
 export HERMES_GID="$(id -g)"
@@ -766,11 +822,13 @@ docker compose up -d --build
 
 To verify what PortAudio sees inside the container:
 
+Copy Text
+
 ```
 docker exec hermes /opt/hermes/.venv/bin/python -c "import sounddevice as sd; print(sd.query_devices())"
 ```
 
-## Resource limits
+## [Resource limits](#resource-limits)Copy Anchor Link
 
 The Hermes container needs moderate resources. Recommended minimums:
 
@@ -802,6 +860,8 @@ Browser automation (Playwright/Chromium) is the most memory-hungry feature. If y
 
 Set limits in Docker:
 
+Copy Text
+
 ```
 docker run -d \
   --name hermes \
@@ -811,7 +871,7 @@ docker run -d \
   nousresearch/hermes-agent gateway run
 ```
 
-## What the Dockerfile does
+## [What the Dockerfile does](#what-the-dockerfile-does)Copy Anchor Link
 
 The image uses Debian 13.4 and includes:
 
@@ -859,6 +919,8 @@ Overriding `entrypoint:` also removes the zombie reaper
 
 If you must override the entrypoint, add Docker's init as PID 1 so orphans are reaped:
 
+Copy Text
+
 ```
 services:
   hermes-dashboard:
@@ -870,11 +932,13 @@ services:
 
 (`docker run --init …` is the equivalent flag.) This fixes the zombie accumulation only — with `/init` out of the chain, the s6 supervision tree is still gone: the dashboard, `hermes gateway run` and per-agent gateways are unsupervised, exactly as the dispatcher's own non-PID-1 warning says. Keep the default `ENTRYPOINT` whenever you can.
 
-### `docker exec` automatically drops to the `hermes` user
+### [`docker exec` automatically drops to the `hermes` user](#docker-exec-automatically-drops-to-the-hermes-user)Copy Anchor Link
 
 `docker exec hermes <cmd>` defaults to running as root inside the container, but the image ships a thin shim at `/opt/hermes/bin/hermes` (earliest on PATH) that detects root callers and transparently re-execs through `s6-setuidgid hermes`. So `docker exec hermes hermes login`, `docker exec hermes hermes profile create …`, `docker exec hermes hermes setup`, etc. all write files owned by UID 10000 — i.e. readable by the supervised gateway — with no extra `--user` flag needed. Non-root callers (the supervised processes themselves, `docker exec --user hermes`, kanban subagents inside the container) hit a short-circuit that exec's the venv binary directly, so there's no overhead on the hot paths.
 
 If you specifically need a `docker exec` that retains root semantics (diagnostic sessions, inspecting root-only state, files outside `/opt/data` that root happens to own), opt out per invocation:
+
+Copy Text
 
 ```
 docker exec -e HERMES_DOCKER_EXEC_AS_ROOT=1 hermes <cmd>
@@ -882,7 +946,7 @@ docker exec -e HERMES_DOCKER_EXEC_AS_ROOT=1 hermes <cmd>
 
 The shim accepts `1` / `true` / `yes` (case-insensitive). Anything else — including typos like `=0` — falls through to the drop, so silent opt-outs aren't possible. If `s6-setuidgid` isn't available (custom builds that stripped s6-overlay), the shim refuses to run as root and exits 126 instead, surfacing the broken privilege model loudly rather than regressing to the historical footgun where `docker exec hermes login` would write `auth.json` as `root:root` and break the supervised gateway's auth on every chat platform message.
 
-### Per-agent gateway supervision
+### [Per-agent gateway supervision](#per-profile-gateway-supervision)Copy Anchor Link
 
 Each agent created with `hermes profile create <name>` automatically gets an s6-supervised gateway service registered at `/run/hermes-service/gateway-<name>/`, with state-persistent auto-restart across container restarts. See [Multi-agent support](#multi-profile-support) above for the user-facing workflow and the lifecycle commands.
 
@@ -895,9 +959,11 @@ Each agent created with `hermes profile create <name>` automatically gets an s6-
 
 `hermes status --full` inside the container reports `Manager: s6 (container supervisor)`. Use `/command/s6-svstat /run/hermes-service/gateway-<name>` for the raw supervisor view (note `/command/` is on PATH for supervision-tree processes only; pass the absolute path when calling from `docker exec`).
 
-## Upgrading
+## [Upgrading](#upgrading)Copy Anchor Link
 
 Pull the latest image and recreate the container. Your data directory is preserved, and the container runs non-interactive config-schema migrations against the mounted `$HERMES_HOME/config.yaml` before starting the gateway. When a migration is needed, Hermes writes timestamped backups next to `config.yaml` and `.env` first.
+
+Copy Text
 
 ```
 docker pull nousresearch/hermes-agent:latest
@@ -911,6 +977,8 @@ docker run -d \
 
 Or with Docker Compose:
 
+Copy Text
+
 ```
 docker compose pull
 docker compose up -d
@@ -918,31 +986,33 @@ docker compose up -d
 
 Set `HERMES_SKIP_CONFIG_MIGRATION=1` only if you need to inspect or migrate the persisted config manually before letting the new image rewrite it.
 
-## Skills and credential files
+## [Skills and credential files](#skills-and-credential-files)Copy Anchor Link
 
 When using Docker as the execution environment (not the methods above, but when the agent runs commands inside a Docker sandbox — see [Configuration → Docker Backend](/docs/user-guide/configuration#docker-backend)), Hermes reuses a single long-lived container for all tool calls and automatically bind-mounts the skills directory (`~/.hermes/skills/`) and any credential files declared by skills into that container as read-only volumes. Skill scripts, templates, and references are available inside the sandbox without manual configuration, and because the container persists for the life of the Hermes process, any dependencies you install or files you write stay around for the next tool call.
 
 The same syncing happens for SSH and Modal backends — skills and credential files are uploaded via rsync or the Modal mount API before each command.
 
-## Installing more tools in the container
+## [Installing more tools in the container](#installing-more-tools-in-the-container)Copy Anchor Link
 
 The official image ships with a curated set of utilities (see [What the Dockerfile does](#what-the-dockerfile-does)), but not every tool an agent might want is preinstalled. There are five recommended approaches, in increasing order of effort and durability.
 
-### npm or Python tools — use `npx` or `uvx`
+### [npm or Python tools — use `npx` or `uvx`](#npm-or-python-tools--use-npx-or-uvx)Copy Anchor Link
 
 For any tool published to npm or PyPI, instruct Hermes to run it via `npx` (npm) or `uvx` (Python) and to remember that command in its persistent memory. If the tool needs a config file or credentials, instruct it to drop those under `/opt/data` (e.g. `/opt/data/<tool>/config.yaml`).
 
 Dependencies are fetched on demand and cached for the life of the container. Configuration written under `/opt/data` survives container restarts because it lives on the bind-mounted host directory. The package cache itself is rebuilt after a `docker rm`, but `npx` and `uvx` re-fetch transparently the next time the tool runs.
 
-### Other tools (apt packages, binaries) — install and remember
+### [Other tools (apt packages, binaries) — install and remember](#other-tools-apt-packages-binaries--install-and-remember)Copy Anchor Link
 
 The runtime user cannot install system APT packages. For occasional tools, an operator can deliberately use a root shell; those changes last only until the container is replaced. A container restart retains its writable layer, while recreation does not. Memory of an install command is not automatic provisioning. Use a derived image for repeatable system dependencies.
 
 This is a good fit for tools that are quick to install and used occasionally. For tools used constantly, prefer the next approach.
 
-### Durable installs — build a derived image
+### [Durable installs — build a derived image](#durable-installs--build-a-derived-image)Copy Anchor Link
 
 When a tool must be available immediately on every container start with no re-install delay, build a new image that inherits from `nousresearch/hermes-agent` and installs the tool in a layer:
+
+Copy Text
 
 ```
 FROM nousresearch/hermes-agent:latest
@@ -956,6 +1026,8 @@ RUN apt-get update \
 
 Build it and use it in place of the official image:
 
+Copy Text
+
 ```
 docker build -t my-hermes:latest .
 docker run -d \
@@ -968,9 +1040,11 @@ docker run -d \
 
 The entrypoint script and `/opt/data` semantics are inherited unchanged, so the rest of this page still applies. Remember to rebuild the image when pulling a newer upstream `nousresearch/hermes-agent`.
 
-### Complex tools or multi-service stacks — run a sidecar container
+### [Complex tools or multi-service stacks — run a sidecar container](#complex-tools-or-multi-service-stacks--run-a-sidecar-container)Copy Anchor Link
 
 For tools that bring their own service (a database, a web server, a queue, a headless browser farm) or that are too heavy to live inside the Hermes container, run them as a separate container on a shared Docker network. Hermes reaches the sidecar by container name, the same way it reaches a local inference server (see [Connecting to local inference servers](#connecting-to-local-inference-servers-vllm-ollama-etc)).
+
+Copy Text
 
 ```
 services:
@@ -1000,17 +1074,19 @@ networks:
 
 From inside the Hermes container, the sidecar is reachable at `http://my-tool:<port>` (or whatever protocol it serves). This pattern keeps each service's lifecycle, resource limits, and upgrade cadence independent, and avoids bloating the Hermes image with dependencies that are only needed by one tool.
 
-### Broadly useful tools — open an issue or pull request
+### [Broadly useful tools — open an issue or pull request](#broadly-useful-tools--open-an-issue-or-pull-request)Copy Anchor Link
 
 If a tool is likely to be useful to most Hermes Agent users, consider contributing it upstream rather than carrying it in a private derived image. Open an issue or pull request on the [hermes-agent repository](https://github.com/NousResearch/hermes-agent) describing the tool and its use case. Tools that get bundled into the official image benefit every user and avoid the maintenance overhead of a downstream fork.
 
-## Connecting to local inference servers (vLLM, Ollama, etc.)
+## [Connecting to local inference servers (vLLM, Ollama, etc.)](#connecting-to-local-inference-servers-vllm-ollama-etc)Copy Anchor Link
 
 When running Hermes in Docker and your inference server (vLLM, Ollama, text-generation-inference, etc.) is also running on the host or in another container, networking requires extra attention.
 
-### Docker Compose (recommended)
+### [Docker Compose (recommended)](#docker-compose-recommended)Copy Anchor Link
 
 Put both services on the same Docker network. This is the most reliable approach:
+
+Copy Text
 
 ```
 services:
@@ -1051,6 +1127,8 @@ networks:
 
 Then in your `~/.hermes/config.yaml`, use the **container name** as the hostname:
 
+Copy Text
+
 ```
 model:
   provider: custom
@@ -1066,11 +1144,13 @@ Key points
 -   Set `api_key` to any non-empty string (vLLM requires the header but doesn't validate it by default).
 -   Do **not** include a trailing slash in `base_url`.
 
-### Standalone Docker run (no Compose)
+### [Standalone Docker run (no Compose)](#standalone-docker-run-no-compose)Copy Anchor Link
 
 If your inference server runs directly on the host (not in Docker), use `host.docker.internal` on macOS/Windows, or `--network host` on Linux:
 
 **macOS / Windows:**
+
+Copy Text
 
 ```
 docker run -d \
@@ -1079,6 +1159,8 @@ docker run -d \
   -p 8642:8642 \
   nousresearch/hermes-agent gateway run
 ```
+
+Copy Text
 
 ```
 # config.yaml
@@ -1091,6 +1173,8 @@ model:
 
 **Linux (host networking):**
 
+Copy Text
+
 ```
 docker run -d \
   --name hermes \
@@ -1098,6 +1182,8 @@ docker run -d \
   -v ~/.hermes:/opt/data \
   nousresearch/hermes-agent gateway run
 ```
+
+Copy Text
 
 ```
 # config.yaml
@@ -1110,9 +1196,11 @@ model:
 
 With `--network host`, the `-p` flag is ignored — all container ports are directly exposed on the host.
 
-### Verifying connectivity
+### [Verifying connectivity](#verifying-connectivity)Copy Anchor Link
 
 From inside the Hermes container, confirm the inference server is reachable:
+
+Copy Text
 
 ```
 docker exec hermes curl -s http://vllm:8000/v1/models
@@ -1124,9 +1212,11 @@ You should see a JSON response listing your served model. If this fails, check:
 2.  The inference server is listening on `0.0.0.0`, not `127.0.0.1`
 3.  The port number matches
 
-### Ollama
+### [Ollama](#ollama)Copy Anchor Link
 
 Ollama works the same way. If Ollama runs on the host, use `host.docker.internal:11434` (macOS/Windows) or `127.0.0.1:11434` (Linux with `--network host`). If Ollama runs in its own container on the same Docker network:
+
+Copy Text
 
 ```
 model:
@@ -1136,22 +1226,24 @@ model:
   api_key: "none"
 ```
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### Container exits immediately
+### [Container exits immediately](#container-exits-immediately)Copy Anchor Link
 
 Check logs: `docker logs hermes`. Common causes:
 
 -   Missing or invalid `.env` file — run interactively first to complete setup
 -   Port conflicts if running with exposed ports
 
-### "Permission denied" errors
+### ["Permission denied" errors](#permission-denied-errors)Copy Anchor Link
 
 The container's stage2 hook drops privileges to the non-root `hermes` user (UID 10000) via `s6-setuidgid` inside each supervised service. If your host `~/.hermes/` is owned by a different UID, set `HERMES_UID`/`HERMES_GID` — or their `PUID`/`PGID` aliases, for parity with LinuxServer.io and NAS images — to match your host user, or ensure the data directory is writable:
 
 Do not make the whole data tree world-readable. It contains credentials. Match the container UID/GID to the bind mount's owner instead.
 
 On a NAS (UGOS, Synology, unRAID) the data directory is typically a **bind mount** owned by a host UID the container cannot `chown`. Set `PUID`/`PGID` (or `HERMES_UID`/`HERMES_GID`) to that host user so the runtime runs as the owner of the mount rather than UID 10000:
+
+Copy Text
 
 ```
 docker run -d \
@@ -1165,27 +1257,31 @@ The first boot with a new `PUID` re-owns the files UID 10000 left in the data di
 
 `docker exec hermes <cmd>` automatically drops to UID 10000 too — see [`docker exec` automatically drops to the `hermes` user](#docker-exec-automatically-drops-to-the-hermes-user) for details and the per-invocation opt-out.
 
-### Shared data directory keeps resetting to `0700`
+### [Shared data directory keeps resetting to `0700`](#shared-data-directory-keeps-resetting-to-0700)Copy Anchor Link
 
 Outside a container Hermes locks `HERMES_HOME` (and its `cron/`, `sessions/`, `logs/`, `memories/` subdirectories) to owner-only `0700` on every start. Inside a container it leaves directory modes alone, so a bind mount shared with a sibling container running as a different UID (a web UI, a permissions fixer) keeps whatever mode and ACLs you set on the host. To force a specific directory mode anyway, set `HERMES_HOME_MODE` (octal, e.g. `HERMES_HOME_MODE=0755`); it is applied in containers too.
 
-### "Permission denied" on every `docker exec` (install dir locked to 0700)
+### ["Permission denied" on every `docker exec` (install dir locked to 0700)](#permission-denied-on-every-docker-exec-install-dir-locked-to-0700)Copy Anchor Link
 
 Images built before late August 2026 had a bug where writing a credential file directly under `/opt/hermes` restricted that directory to `0700`, locking the `hermes` user (UID 10000) out of the install tree. Every new `docker exec` then fails with `Permission denied`.
 
 Pulling a newer image and recreating the container fixes it permanently (the install dir ships as `0755` and current releases no longer restrict it). If you need to recover a running container in place without recreating it:
 
+Copy Text
+
 ```
 docker exec -u root hermes chmod 0755 /opt/hermes
 ```
 
-### Zombie (`<defunct>`) processes piling up under PID 1
+### [Zombie (`<defunct>`) processes piling up under PID 1](#zombie-defunct-processes-piling-up-under-pid-1)Copy Anchor Link
 
 `ps -eo stat,ppid,comm | awk '$1 ~ /^Z/'` inside the container lists dead children that were never reaped. This happens when hermes itself is PID 1 — almost always because a Compose service overrides `entrypoint:` and so skips `docker/entrypoint-dispatch.sh` → `/init`. Hermes also warns about it at startup (`this process is PID 1 with no init above it`). Restore the default entrypoint, or add `init: true` (Compose) / `docker run --init` so `docker-init` reaps orphans; see [What the Dockerfile does](#what-the-dockerfile-does). Recreating the container clears the existing zombies.
 
-### Browser tools not working
+### [Browser tools not working](#browser-tools-not-working)Copy Anchor Link
 
 Chromium needs shared memory. Add `--shm-size=1g` to your Docker run command:
+
+Copy Text
 
 ```
 docker run -d \
@@ -1195,18 +1291,38 @@ docker run -d \
   nousresearch/hermes-agent gateway run
 ```
 
-### Gateway not reconnecting after network issues
+### [Gateway not reconnecting after network issues](#gateway-not-reconnecting-after-network-issues)Copy Anchor Link
 
 The `--restart unless-stopped` flag handles most transient failures. If the gateway is stuck, restart the container:
+
+Copy Text
 
 ```
 docker restart hermes
 ```
 
-### Checking container health
+### [Checking container health](#checking-container-health)Copy Anchor Link
+
+Copy Text
 
 ```
 docker logs --tail 50 hermes          # Recent logs
 docker run -it --rm nousresearch/hermes-agent:latest --version   # Verify version
 docker stats hermes                    # Resource usage
 ```
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
+
+[
+
+Git Worktrees
+
+Previous Page
+
+](/docs/user-guide/git-worktrees)[
+
+Security
+
+Next Page
+
+](/docs/user-guide/security)

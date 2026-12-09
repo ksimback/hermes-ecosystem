@@ -1,10 +1,12 @@
-# Dcf Model
+# Dcf ModelCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-dcf-model
 
+FeaturesSkillsOptionalfinance
+
 Build discounted cash flow valuation workbooks in Excel.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,27 +40,27 @@ Related skills
 
 [`excel-author`](/docs/user-guide/skills/optional/finance/finance-excel-author), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`comps-analysis`](/docs/user-guide/skills/optional/finance/finance-comps-analysis), [`lbo-model`](/docs/user-guide/skills/optional/finance/finance-lbo-model), [`3-statement-model`](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-## Environment
+## [Environment](#environment)Copy Anchor Link
 
 This skill assumes **headless openpyxl** — you are producing an .xlsx file on disk. Follow the `excel-author` skill's conventions for cell coloring, formulas, named ranges, and sensitivity tables. Recalculate before delivery: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`.
 
-# DCF Model Builder
+# [DCF Model Builder](#dcf-model-builder)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 This skill creates institutional-quality DCF models for equity valuation following investment banking standards. Each analysis produces a detailed Excel model (with sensitivity analysis included at the bottom of the DCF sheet).
 
-## Tools
+## [Tools](#tools)Copy Anchor Link
 
 -   Default to using all of the information provided by the user and MCP servers available for data sourcing.
 
-## Critical Constraints - Read These First
+## [Critical Constraints - Read These First](#critical-constraints---read-these-first)Copy Anchor Link
 
 These constraints apply throughout all DCF model building. Review before starting:
 
@@ -116,9 +118,9 @@ These constraints apply throughout all DCF model building. Review before startin
 -   Use IF formulas: `=IF($B$6=1,[Bear cell],IF($B$6=2,[Base cell],[Bull cell]))`
 -   Verify formulas reference correct scenario block cells
 
-## DCF Process Workflow
+## [DCF Process Workflow](#dcf-process-workflow)Copy Anchor Link
 
-### Step 1: Data Retrieval and Validation
+### [Step 1: Data Retrieval and Validation](#step-1-data-retrieval-and-validation)Copy Anchor Link
 
 Fetch data from MCP servers, user provided data, and the web.
 
@@ -136,7 +138,7 @@ Fetch data from MCP servers, user provided data, and the web.
 -   Cross-check revenue growth rates with industry benchmarks
 -   Verify tax rate is reasonable (typically 21-28%)
 
-### Step 2: Historical Analysis (3-5 years)
+### [Step 2: Historical Analysis (3-5 years)](#step-2-historical-analysis-3-5-years)Copy Anchor Link
 
 Analyze and document:
 
@@ -147,6 +149,8 @@ Analyze and document:
 -   **Return metrics**: ROIC, ROE trends
 
 Create summary tables showing:
+
+Copy Text
 
 ```
 Historical Metrics (LTM):
@@ -159,7 +163,7 @@ CapEx % of revenue: X%
 FCF margin: X%
 ```
 
-### Step 3: Build Revenue Projections
+### [Step 3: Build Revenue Projections](#step-3-build-revenue-projections)Copy Anchor Link
 
 **Methodology:**
 
@@ -180,13 +184,15 @@ FCF margin: X%
 
 **Three-scenario approach:**
 
+Copy Text
+
 ```
 Bear Case: Conservative growth (e.g., 8-12%)
 Base Case: Most likely scenario (e.g., 12-16%)
 Bull Case: Optimistic growth (e.g., 16-20%)
 ```
 
-### Step 4: Operating Expense Modeling
+### [Step 4: Operating Expense Modeling](#step-4-operating-expense-modeling)Copy Anchor Link
 
 **Fixed/Variable Cost Analysis:**
 
@@ -205,15 +211,19 @@ Operating expenses should model realistic operating leverage:
 
 **Margin expansion framework:**
 
+Copy Text
+
 ```
 Current State → Target State (Year 5)
 Gross Margin: X% → Y% (justify based on scale, efficiency)
 EBIT Margin: X% → Y% (result of revenue growth + opex leverage)
 ```
 
-### Step 5: Free Cash Flow Calculation
+### [Step 5: Free Cash Flow Calculation](#step-5-free-cash-flow-calculation)Copy Anchor Link
 
 **Build FCF in proper sequence:**
+
+Copy Text
 
 ```
 EBIT
@@ -238,9 +248,11 @@ EBIT
 -   Growth CapEx: Supports expansion (additional 2-5% revenue)
 -   Total CapEx should align with company's growth strategy
 
-### Step 6: Cost of Capital (WACC) Research
+### [Step 6: Cost of Capital (WACC) Research](#step-6-cost-of-capital-wacc-research)Copy Anchor Link
 
 **CAPM Methodology for Cost of Equity:**
+
+Copy Text
 
 ```
 Cost of Equity = Risk-Free Rate + Beta × Equity Risk Premium
@@ -253,6 +265,8 @@ Where:
 
 **Cost of Debt Calculation:**
 
+Copy Text
+
 ```
 After-Tax Cost of Debt = Pre-Tax Cost of Debt × (1 - Tax Rate)
 
@@ -263,6 +277,8 @@ Determine Pre-Tax Cost of Debt from:
 ```
 
 **Capital Structure Weights:**
+
+Copy Text
 
 ```
 Market Value Equity = Current Stock Price × Shares Outstanding
@@ -288,7 +304,7 @@ WACC = (Cost of Equity × Equity Weight) + (After-Tax Cost of Debt × Debt Weigh
 -   Growth Companies: 9-12%
 -   High Growth/Risk: 12-15%
 
-### Step 7: Discount Rate Application (5-10 Year Forecast)
+### [Step 7: Discount Rate Application (5-10 Year Forecast)](#step-7-discount-rate-application-5-10-year-forecast)Copy Anchor Link
 
 **Mid-Year Convention:**
 
@@ -297,6 +313,8 @@ WACC = (Cost of Equity × Equity Weight) + (After-Tax Cost of Debt × Debt Weigh
 -   Discount Factor = 1 / (1 + WACC)^Period
 
 **Present Value Calculation:**
+
+Copy Text
 
 ```
 For each projection year:
@@ -316,9 +334,11 @@ PV = $1,000 × 0.9535 = $954
 -   **7-10 years**: High growth companies with longer runway
 -   **3 years**: Mature, stable businesses
 
-### Step 8: Terminal Value Calculation
+### [Step 8: Terminal Value Calculation](#step-8-terminal-value-calculation)Copy Anchor Link
 
 **Perpetuity Growth Method (Preferred):**
+
+Copy Text
 
 ```
 Terminal FCF = Final Year FCF × (1 + Terminal Growth Rate)
@@ -337,6 +357,8 @@ Critical Constraint: Terminal Growth < WACC (otherwise infinite value)
 
 **Exit Multiple Method (Alternative):**
 
+Copy Text
+
 ```
 Terminal Value = Final Year EBITDA × Exit Multiple
 
@@ -347,6 +369,8 @@ Where Exit Multiple comes from:
 ```
 
 **Present Value of Terminal Value:**
+
+Copy Text
 
 ```
 PV of Terminal Value = Terminal Value / (1 + WACC)^Final Period
@@ -361,9 +385,11 @@ Where Final Period accounts for timing:
 -   If >75%, model may be over-reliant on terminal assumptions
 -   If <40%, check if terminal assumptions are too conservative
 
-### Step 9: Enterprise to Equity Value Bridge
+### [Step 9: Enterprise to Equity Value Bridge](#step-9-enterprise-to-equity-value-bridge)Copy Anchor Link
 
 **Valuation Summary Structure:**
+
+Copy Text
 
 ```
 (+) Sum of PV of Projected FCFs = $X million
@@ -393,6 +419,8 @@ Implied Return = (Implied Price / Current Price) - 1 = XX%
 
 **Valuation Output Format:**
 
+Copy Text
+
 ```
 Valuation Component,Amount ($M)
 PV Explicit FCFs,X.X
@@ -407,7 +435,7 @@ Current Share Price,$YY.YY
 Implied Upside/(Downside),+XX%
 ```
 
-### Step 10: Sensitivity Analysis
+### [Step 10: Sensitivity Analysis](#step-10-sensitivity-analysis)Copy Anchor Link
 
 Build **three sensitivity tables** at the bottom of the DCF sheet showing how valuation changes with different assumptions:
 
@@ -421,11 +449,13 @@ Build **three sensitivity tables** at the bottom of the DCF sheet showing how va
 
 This section contains all the CORRECT patterns to follow when building DCF models.
 
-### Scenario Block Selection Pattern - Follow This Approach
+### [Scenario Block Selection Pattern - Follow This Approach](#scenario-block-selection-pattern---follow-this-approach)Copy Anchor Link
 
 **Assumptions are organized in separate blocks for each scenario:**
 
 **CRITICAL STRUCTURE - Three rows per section header:**
+
+Copy Text
 
 ```
 BEAR CASE ASSUMPTIONS (section header, merge cells across)
@@ -459,7 +489,7 @@ EBIT Margin (%),50%,51%,52%,53%,54%
 
 The consolidation column approach centralizes logic and makes the model easier to audit.
 
-### Correct Revenue Projection Pattern
+### [Correct Revenue Projection Pattern](#correct-revenue-projection-pattern)Copy Anchor Link
 
 **Create a consolidation column with INDEX formulas, then reference it in projections:**
 
@@ -475,11 +505,13 @@ Where:
 
 **This approach is cleaner than embedding IF statements in every projection formula** and makes it much easier to audit which scenario assumptions are being used.
 
-### Correct FCF Formula Pattern
+### [Correct FCF Formula Pattern](#correct-fcf-formula-pattern)Copy Anchor Link
 
 **Use consolidation columns with INDEX formulas, then reference them in FCF calculations:**
 
 **Consolidation column approach:**
+
+Copy Text
 
 ```
 Item,Formula,Reference
@@ -493,13 +525,15 @@ Unlevered FCF,=E57+E58-E60-E62,E57=NOPAT E58=D&A E60=CapEx E62=Δ NWC
 
 Before writing formulas, confirm scenario block row locations and set up consolidation columns.
 
-### Correct Cell Comment Format
+### [Correct Cell Comment Format](#correct-cell-comment-format)Copy Anchor Link
 
 **Every hardcoded value needs this format:**
 
 "Source: \[System/Document\], \[Date\], \[Reference\], \[URL if applicable\]"
 
 **Examples:**
+
+Copy Text
 
 ```
 Item,Source Comment
@@ -510,7 +544,7 @@ Beta,Source: Market data script 2025-10-12 5-year monthly beta
 Consensus estimates,Source: Management guidance Q3 2024 earnings call
 ```
 
-### Correct Assumption Table Structure
+### [Correct Assumption Table Structure](#correct-assumption-table-structure)Copy Anchor Link
 
 **CRITICAL: Each scenario block requires THREE structural elements:**
 
@@ -519,6 +553,8 @@ Consensus estimates,Source: Management guidance Q3 2024 earnings call
 3.  **Data rows** with assumption values
 
 **Structure:**
+
+Copy Text
 
 ```
 BEAR CASE ASSUMPTIONS (section header - merge across columns A:G)
@@ -547,9 +583,11 @@ WACC,X%,,,,
 
 **Then create a consolidation column** (typically the next column to the right) that uses INDEX formulas to pull from the selected scenario block based on the case selector. This consolidation column is what your projection formulas reference.
 
-### Correct Row Planning Process
+### [Correct Row Planning Process](#correct-row-planning-process)Copy Anchor Link
 
 **1\. Write ALL headers and labels FIRST:**
+
+Copy Text
 
 ```
 Row,Content
@@ -578,7 +616,7 @@ Row,Content
 -   Good: Add headers, then write formulas (formulas stable)
 -   Bad: Write formulas, then add headers (formulas break)
 
-### Correct Sensitivity Table Implementation
+### [Correct Sensitivity Table Implementation](#correct-sensitivity-table-implementation)Copy Anchor Link
 
 **IMPORTANT**: These are NOT Excel's "Data Table" feature. These are simple grids where you write regular formulas using openpyxl. Yes, this means ~75 formulas total (3 tables × 25 cells each), but this is straightforward and required.
 
@@ -591,6 +629,8 @@ Each sensitivity table must be fully populated with formulas that recalculate th
 **Table Structure — 5×5 grid (ODD dimensions, base case centered):**
 
 If the model's base WACC = 9.0% and base terminal growth = 3.0%, build the axes symmetrically around those values:
+
+Copy Text
 
 ```
 WACC vs Terminal Growth,  2.0%,  2.5%,  3.0%,  3.5%,  4.0%
@@ -622,6 +662,8 @@ The formula in B88 should recalculate the implied price using:
 
 **Python implementation pattern:**
 
+Copy Text
+
 ```
 # Pseudocode for populating sensitivity table
 for row_idx, wacc_value in enumerate(wacc_range):
@@ -639,9 +681,11 @@ for row_idx, wacc_value in enumerate(wacc_range):
 
 This section contains all the WRONG patterns to avoid when building DCF models.
 
-### WRONG: Simplified Sensitivity Table Approximations or Placeholder Text
+### [WRONG: Simplified Sensitivity Table Approximations or Placeholder Text](#wrong-simplified-sensitivity-table-approximations-or-placeholder-text)Copy Anchor Link
 
 **Don't use linear approximations:**
+
+Copy Text
 
 ```
 // WRONG - Linear approximation
@@ -652,6 +696,8 @@ B105: =B88/(1+(E48-0.07))      // Doesn't recalculate full DCF
 ```
 
 **Don't leave placeholder text:**
+
+Copy Text
 
 ```
 // WRONG - Placeholder note
@@ -681,7 +727,7 @@ B105: =B88/(1+(E48-0.07))      // Doesn't recalculate full DCF
 
 **Instead:** Populate every sensitivity cell with formulas that recalculate the full DCF for that specific combination of assumptions
 
-### WRONG: Missing Cell Comments
+### [WRONG: Missing Cell Comments](#wrong-missing-cell-comments)Copy Anchor Link
 
 **Don't do this:**
 
@@ -699,7 +745,7 @@ B105: =B88/(1+(E48-0.07))      // Doesn't recalculate full DCF
 
 **Instead:** Add cell comment AS EACH hardcoded value is created
 
-### WRONG: Formula Row References Off
+### [WRONG: Formula Row References Off](#wrong-formula-row-references-off)Copy Anchor Link
 
 **Symptom:** The FCF section references wrong assumption rows: `D&A: =E29*$E$34 // Should be $E$21, but referencing wrong row` `CapEx: =E29*$E$41 // Should be $E$22, but row shifted`
 
@@ -712,9 +758,11 @@ B105: =B88/(1+(E48-0.07))      // Doesn't recalculate full DCF
 
 **Instead:** Lock row layout FIRST, then write formulas
 
-### WRONG: Single Row for Each Assumption Across Scenarios
+### [WRONG: Single Row for Each Assumption Across Scenarios](#wrong-single-row-for-each-assumption-across-scenarios)Copy Anchor Link
 
 **Don't structure assumptions like this:**
+
+Copy Text
 
 ```
 Assumption,Bear,Base,Bull
@@ -736,7 +784,7 @@ This vertical layout makes it hard to see the progression across years within ea
 -   Within each block, show assumptions horizontally across projection years
 -   This makes each scenario's assumptions easier to review as a cohesive set
 
-### WRONG: No Borders
+### [WRONG: No Borders](#wrong-no-borders)Copy Anchor Link
 
 **Don't deliver a model without borders:**
 
@@ -752,7 +800,7 @@ This vertical layout makes it hard to see the progression across years within ea
 
 **Instead:** Add borders around all major sections
 
-### WRONG: Wrong Font Colors or No Font Color Distinction
+### [WRONG: Wrong Font Colors or No Font Color Distinction](#wrong-wrong-font-colors-or-no-font-color-distinction)Copy Anchor Link
 
 **Don't do this:**
 
@@ -768,7 +816,7 @@ This vertical layout makes it hard to see the progression across years within ea
 
 **Instead:** Blue text for ALL hardcoded inputs, black text for ALL formulas, green for sheet links
 
-### WRONG: Operating Expenses Based on Gross Profit
+### [WRONG: Operating Expenses Based on Gross Profit](#wrong-operating-expenses-based-on-gross-profit)Copy Anchor Link
 
 **Don't do this:** `S&M: =E33*0.15 // E33 = Gross Profit (WRONG)`
 
@@ -780,7 +828,7 @@ This vertical layout makes it hard to see the progression across years within ea
 
 **Instead:** `S&M: =E29*0.15 // E29 = Revenue (CORRECT)`
 
-### TOP 5 ERRORS SUMMARY
+### [TOP 5 ERRORS SUMMARY](#top-5-errors-summary)Copy Anchor Link
 
 1.  **Formula row references off** → Define ALL row positions BEFORE writing formulas
 2.  **Missing cell comments** → Add comments AS cells are created, not at end
@@ -790,7 +838,7 @@ This vertical layout makes it hard to see the progression across years within ea
 
 In addition, be aware of these errors:
 
-### WACC Calculation Errors
+### [WACC Calculation Errors](#wacc-calculation-errors)Copy Anchor Link
 
 -   Mixing book and market values in capital structure
 -   Using equity beta instead of asset/unlevered beta incorrectly
@@ -798,7 +846,7 @@ In addition, be aware of these errors:
 -   Incorrect risk-free rate (must use current 10Y Treasury)
 -   Failure to adjust for net debt vs net cash position
 
-### Growth Assumption Flaws
+### [Growth Assumption Flaws](#growth-assumption-flaws)Copy Anchor Link
 
 -   Terminal growth > WACC (creates infinite value)
 -   Projection growth rates inconsistent with historical performance
@@ -806,14 +854,14 @@ In addition, be aware of these errors:
 -   Revenue growth not aligned with unit economics
 -   Margin expansion without operational justification
 
-### Terminal Value Mistakes
+### [Terminal Value Mistakes](#terminal-value-mistakes)Copy Anchor Link
 
 -   Using wrong growth method (perpetuity vs exit multiple)
 -   Terminal value >80% of enterprise value (suggests over-reliance)
 -   Inconsistent terminal margins with steady state assumptions
 -   Wrong discount period for terminal value
 
-### Cash Flow Projection Errors
+### [Cash Flow Projection Errors](#cash-flow-projection-errors)Copy Anchor Link
 
 -   Operating expenses based on gross profit instead of revenue
 -   D&A/CapEx percentages misaligned with business model
@@ -825,7 +873,7 @@ In addition, be aware of these errors:
 
 </common\_mistakes>
 
-## Excel File Creation
+## [Excel File Creation](#excel-file-creation)Copy Anchor Link
 
 **This skill uses the `microsoft-office` skill for all spreadsheet operations.** It provides:
 
@@ -836,7 +884,7 @@ In addition, be aware of these errors:
 
 All Excel files created by this skill must follow `microsoft-office` skill requirements, including zero formula errors and proper recalculation.
 
-## Quality Rubric
+## [Quality Rubric](#quality-rubric)Copy Anchor Link
 
 Every DCF model must maximize for:
 
@@ -847,9 +895,9 @@ Every DCF model must maximize for:
 5.  **Professional model structure** enabling scenario analysis
 6.  **Transparent documentation** of all key assumptions
 
-## Input Requirements
+## [Input Requirements](#input-requirements)Copy Anchor Link
 
-### Minimum Required Inputs
+### [Minimum Required Inputs](#minimum-required-inputs)Copy Anchor Link
 
 1.  **Company identifier**: Ticker symbol or company name
 2.  **Growth assumptions**: Revenue growth rates for projection period (or "use consensus")
@@ -859,9 +907,9 @@ Every DCF model must maximize for:
     -   Terminal growth rate (default: 2.5-3.0%)
     -   Specific WACC inputs if not using CAPM
 
-## Excel Model Structure
+## [Excel Model Structure](#excel-model-structure)Copy Anchor Link
 
-### Sheet Architecture
+### [Sheet Architecture](#sheet-architecture)Copy Anchor Link
 
 Create **two sheets**:
 
@@ -870,15 +918,19 @@ Create **two sheets**:
 
 **CRITICAL**: Sensitivity tables go at the BOTTOM of the DCF sheet (not on a separate sheet). This keeps all valuation outputs together.
 
-### Formula Recalculation (MANDATORY)
+### [Formula Recalculation (MANDATORY)](#formula-recalculation-mandatory)Copy Anchor Link
 
 After creating or modifying the Excel model, **recalculate all formulas** using the `recalc.py` script from the `excel-author` skill:
+
+Copy Text
 
 ```
 python recalc.py [path_to_excel_file] [timeout_seconds]
 ```
 
 Example:
+
+Copy Text
 
 ```
 python recalc.py AAPL_DCF_Model_2025-10-12.xlsx 30
@@ -892,6 +944,8 @@ The script will:
 
 **Expected output format:**
 
+Copy Text
+
 ```
 {
   "status": "success",           // or "errors_found"
@@ -902,6 +956,8 @@ The script will:
 ```
 
 **If errors are found**, the output will include details:
+
+Copy Text
 
 ```
 {
@@ -919,7 +975,7 @@ The script will:
 
 **Fix all errors** and re-run recalc.py until status is "success" before delivering the model.
 
-### Formatting Standards
+### [Formatting Standards](#formatting-standards)Copy Anchor Link
 
 **IMPORTANT**: Follow the `microsoft-office` skill for formula construction rules and number formatting conventions. The DCF skill adds specific visual presentation standards.
 
@@ -952,7 +1008,7 @@ The script will:
 
 **Font color tells you WHAT it is (input/formula/link). Fill color tells you WHERE you are (header/data/output).**
 
-### Border Standards (REQUIRED for Professional Appearance)
+### [Border Standards (REQUIRED for Professional Appearance)](#border-standards-required-for-professional-appearance)Copy Anchor Link
 
 **Thick borders** (1.5pt) around major sections:
 
@@ -992,9 +1048,11 @@ Per the `microsoft-office` skill, ALL hardcoded values must have cell comments d
 
 **CRITICAL**: Add comments AS CELLS ARE CREATED. Do not defer to the end.
 
-### DCF Sheet Detailed Structure
+### [DCF Sheet Detailed Structure](#dcf-sheet-detailed-structure)Copy Anchor Link
 
 **Section 1: Header**
+
+Copy Text
 
 ```
 Row,Content
@@ -1006,6 +1064,8 @@ Row,Content
 ```
 
 **Section 2: Market Data (NOT case dependent)**
+
+Copy Text
 
 ```
 Item,Value
@@ -1022,6 +1082,8 @@ Create separate assumption blocks for each scenario (Bear, Base, Bull) with DCF-
 **Section 4: Historical & Projected Financials**
 
 **Reference a consolidation column (e.g., "Selected Case") that pulls from scenario blocks**, not scattered IF formulas in every projection row.
+
+Copy Text
 
 ```
 Income Statement ($M),2020A,2021A,2022A,2023A,2024E,2025E,2026E
@@ -1057,6 +1119,8 @@ This approach is cleaner, easier to audit, and prevents formula errors by centra
 
 **CRITICAL**: Verify row references point to the CORRECT assumption rows. Test formulas immediately after creation.
 
+Copy Text
+
 ```
 Cash Flow ($M),2020A,2021A,2022A,2023A,2024E,2025E,2026E
 NOPAT,XXX,XXX,XXX,XXX,[=E45],[=F45],[=G45]
@@ -1082,6 +1146,8 @@ Unlevered FCF,XXX,XXX,XXX,XXX,[=E57+E58-E60-E62],[=F57+F58-F60-F62],[=G57+G58-G6
 
 **Section 6: Discounting & Valuation**
 
+Copy Text
+
 ```
 DCF Valuation,2024E,2025E,2026E,2027E,2028E,Terminal
 Unlevered FCF ($M),XXX,XXX,XXX,XXX,XXX,
@@ -1106,7 +1172,9 @@ Current Stock Price,$XX.XX,,,,,
 Implied Upside/(Downside),XX%,,,,,
 ```
 
-### WACC Sheet Structure
+### [WACC Sheet Structure](#wacc-sheet-structure)Copy Anchor Link
+
+Copy Text
 
 ```
 COST OF EQUITY CALCULATION,,
@@ -1141,6 +1209,8 @@ WEIGHTED AVERAGE COST OF CAPITAL,X.XX%,[Green output]
 
 **Key WACC Formulas:**
 
+Copy Text
+
 ```
 Market Cap = Price × Shares
 Net Debt = Total Debt - Cash
@@ -1150,7 +1220,7 @@ Debt Weight = Net Debt / EV
 WACC = (Cost of Equity × Equity Weight) + (After-tax Cost of Debt × Debt Weight)
 ```
 
-### Sensitivity Analysis (Bottom of DCF Sheet)
+### [Sensitivity Analysis (Bottom of DCF Sheet)](#sensitivity-analysis-bottom-of-dcf-sheet)Copy Anchor Link
 
 **TERMINOLOGY REMINDER**: "Sensitivity tables" = simple 2D grids with row headers, column headers, and formulas in each data cell. NOT Excel's "Data Table" feature (Data → What-If Analysis → Data Table). You will use openpyxl to write regular Excel formulas into each cell.
 
@@ -1181,11 +1251,11 @@ WACC = (Cost of Equity × Equity Weight) + (After-tax Cost of Debt × Debt Weigh
 
 **No manual intervention required** - the sensitivity tables must be fully functional when the user opens the file.
 
-## Case Selector Implementation
+## [Case Selector Implementation](#case-selector-implementation)Copy Anchor Link
 
 **Three-Case Framework:**
 
-### Bear Case
+### [Bear Case](#bear-case)Copy Anchor Link
 
 -   Conservative revenue growth (low end of historical range)
 -   Margin compression or no expansion
@@ -1193,7 +1263,7 @@ WACC = (Cost of Equity × Equity Weight) + (After-tax Cost of Debt × Debt Weigh
 -   Lower terminal growth rate
 -   Higher CapEx assumptions
 
-### Base Case
+### [Base Case](#base-case)Copy Anchor Link
 
 -   Consensus or management guidance revenue growth
 -   Moderate margin expansion based on operating leverage
@@ -1201,7 +1271,7 @@ WACC = (Cost of Equity × Equity Weight) + (After-tax Cost of Debt × Debt Weigh
 -   GDP-aligned terminal growth (2.5-3.0%)
 -   Standard CapEx assumptions
 
-### Bull Case
+### [Bull Case](#bull-case)Copy Anchor Link
 
 -   Optimistic revenue growth (high end of projections)
 -   Significant margin expansion
@@ -1219,7 +1289,7 @@ WACC = (Cost of Equity × Equity Weight) + (After-tax Cost of Debt × Debt Weigh
 
 This approach centralizes scenario logic, making the model easier to audit and maintain.
 
-## Deliverables Structure
+## [Deliverables Structure](#deliverables-structure)Copy Anchor Link
 
 **File naming**: `[Ticker]_DCF_Model_[Date].xlsx`
 
@@ -1230,9 +1300,9 @@ This approach centralizes scenario logic, making the model easier to audit and m
 
 **Key features**: Case selector (1/2/3), consolidation column with INDEX/OFFSET formulas, color-coded cells, cell comments on all inputs, professional borders
 
-## Best Practices
+## [Best Practices](#best-practices)Copy Anchor Link
 
-### Model Construction
+### [Model Construction](#model-construction)Copy Anchor Link
 
 1.  **Build incrementally**: Complete each section before moving to next
 2.  **Test as building**: Enter sample numbers to verify formulas
@@ -1240,23 +1310,23 @@ This approach centralizes scenario logic, making the model easier to audit and m
 4.  **Comment complex formulas**: Add notes for unusual calculations
 5.  **Build in checks**: Sum checks and balance checks where applicable
 
-### Documentation
+### [Documentation](#documentation)Copy Anchor Link
 
 1.  **Document all assumptions**: Explain reasoning behind key inputs
 2.  **Cite data sources**: Note where each data point came from
 3.  **Explain methodology**: Describe any non-standard approaches
 4.  **Flag uncertainties**: Highlight areas with limited visibility
 
-### Quality Control
+### [Quality Control](#quality-control)Copy Anchor Link
 
 1.  **Cross-check calculations**: Verify math in multiple ways
 2.  **Stress test assumptions**: Run sensitivity to ensure model is robust
 3.  **Peer review**: Have someone else check formulas
 4.  **Version control**: Save versions as work progresses
 
-## Common Variations
+## [Common Variations](#common-variations)Copy Anchor Link
 
-### High-Growth Technology Companies
+### [High-Growth Technology Companies](#high-growth-technology-companies)Copy Anchor Link
 
 -   Longer projection period (7-10 years)
 -   Higher initial growth rates (20-30%)
@@ -1264,7 +1334,7 @@ This approach centralizes scenario logic, making the model easier to audit and m
 -   Higher WACC (12-15%)
 -   Model unit economics (users, ARPU, etc.)
 
-### Mature/Stable Companies
+### [Mature/Stable Companies](#maturestable-companies)Copy Anchor Link
 
 -   Shorter projection period (3-5 years)
 -   Modest growth rates (GDP +1-3%)
@@ -1272,27 +1342,27 @@ This approach centralizes scenario logic, making the model easier to audit and m
 -   Lower WACC (7-9%)
 -   Focus on cash generation and capital allocation
 
-### Cyclical Companies
+### [Cyclical Companies](#cyclical-companies)Copy Anchor Link
 
 -   Model through economic cycle
 -   Normalize margins at mid-cycle
 -   Consider trough and peak scenarios
 -   Adjust beta for cyclicality
 
-### Multi-Segment Companies
+### [Multi-Segment Companies](#multi-segment-companies)Copy Anchor Link
 
 -   Separate DCFs for each business unit
 -   Different growth rates and margins by segment
 -   Sum-of-parts valuation
 -   Consider synergies
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 **If you encounter errors or unreasonable results, read [TROUBLESHOOTING.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/finance/dcf-model/TROUBLESHOOTING.md) for detailed debugging guidance.**
 
-## Workflow Integration
+## [Workflow Integration](#workflow-integration)Copy Anchor Link
 
-### At Start of DCF Build
+### [At Start of DCF Build](#at-start-of-dcf-build)Copy Anchor Link
 
 1.  **Gather market data**:
     
@@ -1307,13 +1377,13 @@ This approach centralizes scenario logic, making the model easier to audit and m
 3.  **Begin model construction** using the DCF methodology detailed in this skill
     
 
-### During Model Construction
+### [During Model Construction](#during-model-construction)Copy Anchor Link
 
 1.  **Build Excel model** using openpyxl with formulas (not hardcoded values)
 2.  **Follow `microsoft-office` skill conventions** for formula construction and formatting
 3.  **Apply fill colors only if requested** by user or if specific brand guidelines are provided
 
-### Before Delivering Model (MANDATORY)
+### [Before Delivering Model (MANDATORY)](#before-delivering-model-mandatory)Copy Anchor Link
 
 1.  **Verify structure**:
     
@@ -1339,14 +1409,14 @@ This approach centralizes scenario logic, making the model easier to audit and m
 6.  **Deliver model**
     
 
-### Available Data Sources
+### [Available Data Sources](#available-data-sources)Copy Anchor Link
 
 -   **MCP servers**: If configured (Daloopa for historical financials)
 -   **Web search/fetch**: For current stock prices, beta, and market data
 -   **User-provided data**: Historical financials, consensus estimates
 -   **Manual extraction**: SEC EDGAR filings as fallback
 
-## Final Output Checklist
+## [Final Output Checklist](#final-output-checklist)Copy Anchor Link
 
 Before delivering DCF model:
 
@@ -1367,7 +1437,7 @@ Before delivering DCF model:
 -   Tax rate 21-28%
 -   File naming: `[Ticker]_DCF_Model_[Date].xlsx`
 
-## Data sources — MCP first, web fallback
+## [Data sources — MCP first, web fallback](#data-sources--mcp-first-web-fallback)Copy Anchor Link
 
 Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Those are commercial financial-data MCPs from the original Cowork plugin context. In Hermes:
 
@@ -1379,6 +1449,22 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
     -   User-provided data (explicitly ask when the context doesn't have it)
 -   **Never fabricate**. If a multiple, precedent, or filing number can't be sourced, flag the cell as `[UNSOURCED]` and surface it to the user.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-dcf-model.md)
+
+[
+
+Comps Analysis
+
+Previous Page
+
+](/docs/user-guide/skills/optional/finance/finance-comps-analysis)[
+
+Excel Author
+
+Next Page
+
+](/docs/user-guide/skills/optional/finance/finance-excel-author)

@@ -1,16 +1,20 @@
-# Code Execution (Programmatic Tool Calling)
+# Code Execution (Programmatic Tool Calling)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/code-execution
 
+FeaturesAutomation
+
 The `execute_code` tool lets the agent write Python scripts that call Hermes tools programmatically, collapsing multi-step workflows into a single LLM turn. The script runs in a child process on the agent host, communicating with Hermes over a Unix domain socket RPC.
 
-## How It Works
+## [How It Works](#how-it-works)Copy Anchor Link
 
 1.  The agent writes a Python script using `from hermes_tools import ...`
 2.  Hermes generates a `hermes_tools.py` stub module with RPC functions
 3.  Hermes opens a Unix domain socket and starts an RPC listener thread
 4.  The script runs in a child process — tool calls travel over the socket back to Hermes
 5.  Only the script's `print()` output is returned to the LLM; intermediate tool results never enter the context window
+
+Copy Text
 
 ```
 # The agent can write scripts like:
@@ -25,7 +29,7 @@ print(summary)
 
 **Available tools inside scripts:** `web_search`, `web_extract`, `read_file`, `write_file`, `search_files`, `patch`, `terminal` (foreground only).
 
-## When the Agent Uses This
+## [When the Agent Uses This](#when-the-agent-uses-this)Copy Anchor Link
 
 The agent uses `execute_code` when there are:
 
@@ -35,9 +39,11 @@ The agent uses `execute_code` when there are:
 
 The key benefit: intermediate tool results never enter the context window — only the final `print()` output comes back, dramatically reducing token usage.
 
-## Practical Examples
+## [Practical Examples](#practical-examples)Copy Anchor Link
 
-### Data Processing Pipeline
+### [Data Processing Pipeline](#data-processing-pipeline)Copy Anchor Link
+
+Copy Text
 
 ```
 from hermes_tools import search_files, read_file
@@ -53,7 +59,9 @@ for match in matches.get("matches", []):
 print(json.dumps(configs, indent=2))
 ```
 
-### Multi-Step Web Research
+### [Multi-Step Web Research](#multi-step-web-research)Copy Anchor Link
+
+Copy Text
 
 ```
 from hermes_tools import web_search, web_extract
@@ -75,7 +83,9 @@ for r in results["data"]["web"]:
 print(json.dumps(summaries, indent=2))
 ```
 
-### Bulk File Refactoring
+### [Bulk File Refactoring](#bulk-file-refactoring)Copy Anchor Link
+
+Copy Text
 
 ```
 from hermes_tools import search_files, read_file, patch
@@ -96,7 +106,9 @@ for match in matches.get("matches", []):
 print(f"Fixed {fixed} files out of {len(matches.get('matches', []))} matches")
 ```
 
-### Build and Test Pipeline
+### [Build and Test Pipeline](#build-and-test-pipeline)Copy Anchor Link
+
+Copy Text
 
 ```
 from hermes_tools import terminal, read_file
@@ -122,7 +134,7 @@ report = {
 print(json.dumps(report, indent=2))
 ```
 
-## Execution Mode
+## [Execution Mode](#execution-mode)Copy Anchor Link
 
 `execute_code` has two execution modes controlled by `code_execution.mode` in `~/.hermes/config.yaml`:
 
@@ -148,6 +160,8 @@ A temp staging directory isolated from the user's project
 
 **When to flip to `strict`:** you need maximum reproducibility — you want the same interpreter every session regardless of which venv the user activated, and you want scripts quarantined from the project tree (no risk of accidentally reading project files through a relative path).
 
+Copy Text
+
 ```
 # ~/.hermes/config.yaml
 code_execution:
@@ -164,13 +178,13 @@ Security-critical invariants are identical across both modes:
 
 Switching mode changes where scripts run and which interpreter runs them, not what credentials they can see or which tools they can call.
 
-## Persistent session kernel
+## [Persistent session kernel](#persistent-session-kernel)Copy Anchor Link
 
 Calls reuse a Python child for the same session, execution mode, interpreter, working directory, and tool set. Imports, variables, and loaded data can persist between cells. The child environment is fixed when the kernel starts.
 
 Pass `reset: true` to discard that kernel state. A timeout or interrupted kernel can also lose it. Do not assume that a later terminal environment change is already visible inside an existing kernel. The old `code_execution.kernel_mode` setting is no longer a separate switch.
 
-## Resource Limits
+## [Resource Limits](#resource-limits)Copy Anchor Link
 
 Resource
 
@@ -204,6 +218,8 @@ Error returned when limit reached
 
 All limits are configurable via `config.yaml`:
 
+Copy Text
+
 ```
 # In ~/.hermes/config.yaml
 code_execution:
@@ -212,7 +228,7 @@ code_execution:
   max_tool_calls: 50 # Max tool calls per execution (default: 50)
 ```
 
-## State Between Calls (the session kernel)
+## [State Between Calls (the session kernel)](#state-between-calls-the-session-kernel)Copy Anchor Link
 
 On the local terminal backend, `execute_code` does not start a fresh interpreter for every call. Each session owns a persistent Python kernel, so variables, imports, and loaded data from one call are available in the next. The agent can load a dataset once and query it across several turns instead of re-reading it every time. Subagents get their own kernel; kernels are never shared across sessions. A subagent's kernel lives exactly as long as the subagent: it is exempt from the live-kernel cap while the subagent runs (a wide fan-out no longer evicts a sibling's kernel mid-task) and is disposed when the subagent finishes.
 
@@ -226,6 +242,8 @@ What ends a kernel:
 
 The security envelope is the same as a one-shot script: environment scrubbing, the tool whitelist, and the per-call tool budget all apply to every cell, and tool-call authority (approvals, session, allow-list) is rebound on each cell.
 
+Copy Text
+
 ```
 # ~/.hermes/config.yaml
 code_execution:
@@ -237,7 +255,7 @@ code_execution:
 
 **Large output.** Stdout over 50 KB is shown head-and-tail inline, and the full text is saved under `~/.hermes/cache/exec/` with the path included in the result, so the agent can page through it with `read_file` instead of re-running the script.
 
-## How Tool Calls Work Inside Scripts
+## [How Tool Calls Work Inside Scripts](#how-tool-calls-work-inside-scripts)Copy Anchor Link
 
 When your script calls a function like `web_search("query")`:
 
@@ -248,7 +266,7 @@ When your script calls a function like `web_search("query")`:
 
 This means tool calls inside scripts behave identically to normal tool calls — same rate limits, same error handling, same capabilities. The only restriction is that `terminal()` is foreground-only (no `background` or `pty` parameters).
 
-## Error Handling
+## [Error Handling](#error-handling)Copy Anchor Link
 
 When a script fails, the agent receives structured error information:
 
@@ -259,7 +277,7 @@ When a script fails, the agent receives structured error information:
 
 The response always includes `status` (success/error/timeout/interrupted), `output`, `tool_calls_made`, and `duration_seconds`.
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 Security Model
 
@@ -269,11 +287,13 @@ Environment variables containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTI
 
 Approvals: gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt. See [`execute_code` scripts](/docs/user-guide/security#execute-code-scripts).
 
-### Skill Environment Variable Passthrough
+### [Skill Environment Variable Passthrough](#skill-environment-variable-passthrough)Copy Anchor Link
 
 When a skill declares `required_environment_variables` in its frontmatter, those variables are **automatically passed through** to both `execute_code` and `terminal` child processes after the skill is loaded. This lets skills use their declared API keys without weakening the security posture for arbitrary code.
 
 For non-skill use cases, you can explicitly allowlist variables in `config.yaml`:
+
+Copy Text
 
 ```
 terminal:
@@ -284,7 +304,7 @@ terminal:
 
 See the [Security guide](/docs/user-guide/security#environment-variable-passthrough) for full details.
 
-### `HERMES_*` variables in the child
+### [`HERMES_*` variables in the child](#hermes_-variables-in-the-child)Copy Anchor Link
 
 The child process receives only a small, fixed set of operational `HERMES_*` variables by exact name:
 
@@ -305,6 +325,8 @@ If an `execute_code` script — or a repo/plugin module it imports at import tim
 
 1.  **Per-machine, in `config.yaml`** — add the exact variable name to the passthrough allowlist:
     
+    Copy Text
+    
     ```
     terminal:
       env_passthrough:
@@ -313,6 +335,8 @@ If an `execute_code` script — or a repo/plugin module it imports at import tim
     ```
     
 2.  **Per-skill, in the skill's frontmatter** — declare it so it is registered automatically whenever that skill is loaded:
+    
+    Copy Text
     
     ```
     required_environment_variables:
@@ -324,7 +348,7 @@ If an `execute_code` script — or a repo/plugin module it imports at import tim
 
 Hermes always writes the script and the auto-generated `hermes_tools.py` RPC stub into a temp staging directory that is cleaned up after execution. In `strict` mode the script also _runs_ there; in `project` mode it runs in the session's working directory (the staging directory stays on `PYTHONPATH` so imports still resolve). The child process runs in its own process group so it can be cleanly killed on timeout or interruption.
 
-## execute\_code vs terminal
+## [execute\_code vs terminal](#execute_code-vs-terminal)Copy Anchor Link
 
 Use Case
 
@@ -376,6 +400,22 @@ Needs API keys in environment
 
 **Rule of thumb:** Use `execute_code` when you need to call Hermes tools programmatically with logic between calls. Use `terminal` for running shell commands, builds, and processes.
 
-## Platform Support
+## [Platform Support](#platform-support)Copy Anchor Link
 
 Code execution is available on **Linux, macOS, and Windows**. On Linux and macOS the RPC channel uses a Unix domain socket; on Windows, where `AF_UNIX` is unreliable, Hermes automatically falls back to a loopback TCP socket for the sandbox RPC transport. Remote terminal backends (Docker/SSH/Modal/etc.) use a file-based RPC transport instead and additionally require Python 3 inside the backend.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/code-execution.md)
+
+[
+
+Recurring Loops
+
+Previous Page
+
+](/docs/user-guide/features/loops)[
+
+Event Hooks
+
+Next Page
+
+](/docs/user-guide/features/hooks)

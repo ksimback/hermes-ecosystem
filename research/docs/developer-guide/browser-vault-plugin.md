@@ -1,14 +1,18 @@
-# Browser Vault Plugins
+# Browser Vault PluginsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/browser-vault-plugin
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 A plugin can add a password manager (KeePass, a team vault, a hardware-backed store) as a login source for the `browser_vault` tool, when it comes from a verified source: the manager's vendor through the plugin catalog, or Nous (see [Who can register a backend](#who-can-register-a-backend)). The agent then lists and fills that manager's logins the same way it does for the built-in Hermes vault, 1Password and Bitwarden: it sees handles and metadata, never a password.
 
 Browser login backends are separate from [secret sources](/docs/developer-guide/secret-source-plugin). A `SecretSource` registration does not make a password manager available to `browser_vault`.
 
-## Registering a backend
+## [Registering a backend](#registering-a-backend)Copy Anchor Link
 
 An **in-process** plugin subclasses `agent.vault_backends.base.LoginBackend` and registers one instance:
+
+Copy Text
 
 ```
 from agent.vault_backends.base import LoginBackend
@@ -36,6 +40,8 @@ def register(ctx):
 
 The backend stays off until the user turns it on for the agent:
 
+Copy Text
+
 ```
 vault:
   keepass:
@@ -44,7 +50,7 @@ vault:
 
 Construct the backend without fetching credentials or reading agent state, and read the active agent's configuration lazily. Registration is agent-scoped and removed when the plugin unloads.
 
-## Who can register a backend
+## [Who can register a backend](#who-can-register-a-backend)Copy Anchor Link
 
 Password-manager integrations come only from verified sources. `ctx.register_login_backend` is accepted from:
 
@@ -55,7 +61,7 @@ Every other plugin is refused at registration with a log line naming this rule: 
 
 If you build a password manager and want it in Hermes, submit the plugin to the catalog from your own repository and ask for `verified` tier (catalog admission rule 18). Integrations for managers whose vendor has not published one come from Nous as `official` entries.
 
-## Isolation rules
+## [Isolation rules](#isolation-rules)Copy Anchor Link
 
 Hermes wraps every plugin backend in a core-owned adapter before the vault tool sees it. These rules hold however the plugin implements its class:
 
@@ -97,17 +103,19 @@ Values you return are registered with the browser-result redaction boundary befo
 
 An in-process plugin is ordinary Python running inside Hermes, so these rules are an API contract, not a sandbox. They guarantee that Hermes never hands your backend another backend's data; they do not stop arbitrary code in the same process from reading files. The provenance rule above decides which plugins Hermes offers this seam to; it is not a sandbox either.
 
-## Fill context
+## [Fill context](#fill-context)Copy Anchor Link
 
 `fill_context()` defaults to a no-op. A backend may return its own context manager to lock fills and freeze credential-reference/origin configuration for the whole operation, so a reload cannot pair old metadata with a newly configured secret. Hermes enters it only for fills of your own handles (a password fill, and an automatic one-time code for `browser_vault action=enter_code`, both through the in-page write), and only after the page origin matched your item's `get_meta()`: a page on another origin never opens your context. Inside the context Hermes calls `get_meta()` again and refuses the fill unless the frozen item still binds that page origin, so the origins checked and the secret resolved come from one snapshot. It calls `fill_context()` with no arguments and exits it with `(None, None, None)`, so you never see the core's exception. Release on exit even when the fill failed. A fill lock does not serialize unrelated browser navigation.
 
-## Writing errors
+## [Writing errors](#writing-errors)Copy Anchor Link
 
 Raise exceptions with fixed diagnostics. Hermes discards your exception text, but your own logs may still record it, so never put credential values or secret-manager response bodies in it. Never expose a model-facing tool that returns a password: it would bypass every rule above.
 
-## Browser page backends
+## [Browser page backends](#browser-page-backends)Copy Anchor Link
 
 A plugin browser that has no CDP endpoint (Camofox talks to its own REST server) cannot be reached by the vault's supervisor, so `browser_vault` would refuse every fill with "Could not determine the current page origin". Such a plugin registers an `agent.browser_page_backend.BrowserPageBackend`:
+
+Copy Text
 
 ```
 from agent.browser_page_backend import BrowserPageBackend
@@ -131,3 +139,19 @@ def register(ctx):
 When `has_page(task_id)` is true, the vault reads the page origin, inspects the form and writes the password through `evaluate` instead of CDP. Everything else stays core's: the exact-origin pre-check and in-page re-check, payment confirmation, the Bot Desktop takeover check, redaction of the filled value. A secret-bearing script (`secret=True`) arrives wrapped so a page exception is answered in-page, and any failure on that path is reported with fixed text, so your exception never reaches the model. Send a secret script only over a transport that keeps it out of argv and off the network in clear text (loopback or HTTPS), never follow a redirect with it, and never log it.
 
 The provenance rule above applies here too (bundled, or catalog `verified`/`official` at its pin), and the registration is refused under `plugins.isolation: host`, because the fill script carries the credential and must stay in the Hermes process.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-vault-plugin.md)
+
+[
+
+Secret Source Plugins
+
+Previous Page
+
+](/docs/developer-guide/secret-source-plugin)[
+
+Model Provider Plugins
+
+Next Page
+
+](/docs/developer-guide/model-provider-plugin)

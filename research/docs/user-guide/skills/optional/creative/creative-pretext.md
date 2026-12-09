@@ -1,10 +1,12 @@
-# Pretext
+# PretextCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-pretext
 
+FeaturesSkillsOptionalcreative
+
 Build creative browser demos with DOM-free text layout.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,15 +40,15 @@ Related skills
 
 [`p5js`](/docs/user-guide/skills/bundled/creative/creative-p5js), [`claude-design`](/docs/user-guide/skills/bundled/creative/creative-claude-design), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw), [`architecture-diagram`](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Pretext Creative Demos
+# [Pretext Creative Demos](#pretext-creative-demos)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 [`@chenglou/pretext`](https://github.com/chenglou/pretext) is a 15KB zero-dependency TypeScript library by Cheng Lou (React core, ReasonML, Midjourney) for **DOM-free multiline text measurement and layout**. It does one thing: given `(text, font, width)`, return the line breaks, per-line widths, per-grapheme positions, and total height — all via canvas measurement, no reflow.
 
@@ -54,7 +56,7 @@ That sounds like plumbing. It is not. Because it is fast and geometric, it is a 
 
 This skill exists so Hermes can make **cool demos** with it — the kind people post to X. See `pretext.cool` and `chenglou.me/pretext` for the community demo corpus.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 Use when the user asks for:
 
@@ -74,7 +76,7 @@ Don't use for:
 -   Image → text (use `ascii-art` / `ascii-video` skills)
 -   Pure canvas generative art with no text role — use `p5js`
 
-## Creative Standard
+## [Creative Standard](#creative-standard)Copy Anchor Link
 
 This is visual art rendered in a browser. Pretext returns numbers; **you** draw the thing.
 
@@ -84,7 +86,7 @@ This is visual art rendered in a browser. Pretext returns numbers; **you** draw 
 -   **Real source/text, not lorem ipsum.** The corpus should mean something. Short manifestos, poetry, real source code, a found text, the library's own README — never `lorem ipsum`.
 -   **First-paint excellence.** No loading states, no blank frames. The demo must look shippable the instant it opens.
 
-## Stack
+## [Stack](#stack)Copy Anchor Link
 
 Single self-contained HTML file per demo. No build step.
 
@@ -118,6 +120,8 @@ Raw DOM events
 
 Mouse / touch / wheel — no framework
 
+Copy Text
+
 ```
 <script type="module">
 import {
@@ -131,11 +135,13 @@ import {
 
 Pin the version. `@0.0.6` at time of writing — check [npm](https://www.npmjs.com/package/@chenglou/pretext) for the latest if demo behavior is off.
 
-## The Two Use Cases
+## [The Two Use Cases](#the-two-use-cases)Copy Anchor Link
 
 Almost everything reduces to one of these two shapes. Learn both.
 
-### Use-case 1 — measure, then render with CSS/DOM
+### [Use-case 1 — measure, then render with CSS/DOM](#use-case-1--measure-then-render-with-cssdom)Copy Anchor Link
+
+Copy Text
 
 ```
 const prepared = prepare(text, "16px Inter");
@@ -151,7 +157,9 @@ You still let the browser draw the text. Pretext just tells you how tall the box
 
 **Keep `font` and `letterSpacing` exactly in sync with your CSS.** The canvas `ctx.font` format (e.g. `"16px Inter"`, `"500 17px 'JetBrains Mono'"`) must match the rendered CSS, or measurements drift.
 
-### Use-case 2 — measure _and_ render yourself
+### [Use-case 2 — measure _and_ render yourself](#use-case-2--measure-and-render-yourself)Copy Anchor Link
+
+Copy Text
 
 ```
 const prepared = prepareWithSegments(text, FONT);
@@ -169,6 +177,8 @@ This is where the creative work lives. You own the drawing, so you can:
 
 For **variable-width-per-line** flow (text around a shape, text in a donut band, text in a non-rectangular column):
 
+Copy Text
+
 ```
 let cursor = { segmentIndex: 0, graphemeIndex: 0 };
 let y = 0;
@@ -185,13 +195,13 @@ while (true) {
 
 This is the most important pattern in the whole library. It's what unlocks "text flowing around a dragged sprite" — the demo that went viral on X.
 
-### Helpers worth knowing
+### [Helpers worth knowing](#helpers-worth-knowing)Copy Anchor Link
 
 -   `measureLineStats(prepared, maxWidth)` → `{ lineCount, maxLineWidth }` — the widest line, i.e. multiline shrink-wrap width.
 -   `walkLineRanges(prepared, maxWidth, callback)` — iterate lines without allocating strings. Use for stats/physics over graphemes when you don't need the characters.
 -   `@chenglou/pretext/rich-inline` — the same system but for paragraphs mixing fonts / chips / mentions. Import from the subpath.
 
-## Demo Recipe Patterns
+## [Demo Recipe Patterns](#demo-recipe-patterns)Copy Anchor Link
 
 The community corpus (see `references/patterns.md`) clusters into a handful of strong patterns. Pick one and riff — don't invent a new category unless asked.
 
@@ -245,7 +255,7 @@ Quote card that auto-sizes to its tightest container
 
 See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working single-file starters.
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 1.  **Pick a pattern** from the table above based on the user's brief.
 2.  **Start from a template**:
@@ -256,6 +266,8 @@ See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working
 4.  **Tune the aesthetic** — font, palette, composition, interaction. This is the work; don't skip it.
 5.  **Verify locally**:
     
+    Copy Text
+    
     ```
     cd <dir-with-html> && python -m http.server --bind 127.0.0.1 8765
     # then open http://127.0.0.1:8765/<file>.html
@@ -264,7 +276,7 @@ See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working
 6.  **Check the console** — pretext will throw if `prepareWithSegments` is called with a bad font string; `Intl.Segmenter` is available in every modern browser.
 7.  **Show the user the file path**, not just the code — they want to open it.
 
-## Performance Notes
+## [Performance Notes](#performance-notes)Copy Anchor Link
 
 -   `prepare()` / `prepareWithSegments()` is the expensive call. Do it **once** per text+font pair. Cache the handle.
 -   On resize, only rerun `layout()` / `layoutWithLines()` — never re-prepare.
@@ -274,7 +286,7 @@ See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working
 -   For fades, prefer layer opacity over changing glyph intensity or obstacle scale. Put transient ASCII sprites on their own canvas and fade the canvas with CSS/GSAP opacity so geometry does not appear to shrink.
 -   Canvas `ctx.font` setting is surprisingly slow; set it **once** per frame if font doesn't vary, not per `fillText` call.
 
-## Common Pitfalls
+## [Common Pitfalls](#common-pitfalls)Copy Anchor Link
 
 1.  **Drifting CSS/canvas font strings.** `ctx.font = "16px Inter"` measured, but CSS says `font-family: Inter, sans-serif; font-size: 16px`. Fine _if_ Inter loads. If Inter 404s, CSS falls back to sans-serif and measurements drift by 5-20%. Always `preload` the font or use a web-safe family.
     
@@ -293,7 +305,7 @@ See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working
 8.  **Shipping a cold demo.** The default first-paint looks tutorial-grade. Add: vignette, subtle scanline, idle auto-motion, one carefully chosen interactive response (drag, hover, scroll, click). Without these, "cool pretext demo" lands as "intern repro of the README."
     
 
-## Verification Checklist
+## [Verification Checklist](#verification-checklist)Copy Anchor Link
 
 -    Demo is a single self-contained `.html` file — opens by double-click or `python -m http.server --bind 127.0.0.1`
 -    `@chenglou/pretext` imported via `esm.sh` with pinned version
@@ -306,7 +318,7 @@ See `templates/donut-orbit.html` and `templates/hello-orb-flow.html` for working
 -    60fps on a mid-tier laptop (or graceful degradation documented)
 -    One "extra mile" detail the user didn't ask for
 
-## Reference: Community Demos
+## [Reference: Community Demos](#reference-community-demos)Copy Anchor Link
 
 Clone these for inspiration / patterns (all MIT-ish, linked from [pretext.cool](https://www.pretext.cool/)):
 
@@ -319,3 +331,19 @@ Clone these for inspiration / patterns (all MIT-ish, linked from [pretext.cool](
 -   **Alarmy editorial clock** — `github.com/SmisLee/alarmy-pretext-demo`
 
 Official playground: [chenglou.me/pretext](https://chenglou.me/pretext/) — accordion, bubbles, dynamic-layout, editorial-engine, justification-comparison, masonry, markdown-chat, rich-note.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
+
+[
+
+Pixel Art
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-pixel-art)[
+
+Simple English
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-simple-english)

@@ -1,10 +1,12 @@
-# Gitnexus Explorer
+# Gitnexus ExplorerCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-gitnexus-explorer
 
+FeaturesSkillsOptionalresearch
+
 Serve an interactive codebase knowledge graph web UI.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,35 +40,37 @@ Related skills
 
 [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent), [`codebase-inspection`](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# GitNexus Explorer
+# [GitNexus Explorer](#gitnexus-explorer-1)Copy Anchor Link
 
 Index any codebase into a knowledge graph and serve an interactive web UI for exploring symbols, call chains, clusters, and execution flows. Tunneled via Cloudflare for remote access.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   User wants to visually explore a codebase's architecture
 -   User asks for a knowledge graph / dependency graph of a repo
 -   User wants to share an interactive codebase explorer with someone
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **Node.js** (v18+) — required for GitNexus and the proxy
 -   **git** — repo must have a `.git` directory
 -   **cloudflared** — for tunneling (auto-installed to ~/.local/bin if missing)
 
-## Size Warning
+## [Size Warning](#size-warning)Copy Anchor Link
 
 The web UI renders all nodes in the browser. Repos under ~5,000 files work well. Large repos (30k+ nodes) will be sluggish or crash the browser tab. The CLI/MCP tools work at any scale — only the web visualization has this limit.
 
-## Steps
+## [Steps](#steps)Copy Anchor Link
 
-### 1\. Clone and Build GitNexus (one-time setup)
+### [1\. Clone and Build GitNexus (one-time setup)](#1-clone-and-build-gitnexus-one-time-setup)Copy Anchor Link
+
+Copy Text
 
 ```
 GITNEXUS_DIR="${GITNEXUS_DIR:-$HOME/.local/share/gitnexus}"
@@ -78,11 +82,13 @@ if [ ! -d "$GITNEXUS_DIR/gitnexus-web/dist" ]; then
 fi
 ```
 
-### 2\. Patch the Web UI for Remote Access
+### [2\. Patch the Web UI for Remote Access](#2-patch-the-web-ui-for-remote-access)Copy Anchor Link
 
 The web UI defaults to `localhost:4747` for API calls. Patch it to use same-origin so it works through a tunnel/proxy:
 
 **File: `$GITNEXUS_DIR/gitnexus-web/src/config/ui-constants.ts`** Change:
+
+Copy Text
 
 ```
 export const DEFAULT_BACKEND_URL = 'http://localhost:4747';
@@ -90,11 +96,15 @@ export const DEFAULT_BACKEND_URL = 'http://localhost:4747';
 
 To:
 
+Copy Text
+
 ```
 export const DEFAULT_BACKEND_URL = typeof window !== 'undefined' && window.location.hostname !== 'localhost' ? window.location.origin : 'http://localhost:4747';
 ```
 
 **File: `$GITNEXUS_DIR/gitnexus-web/vite.config.ts`** Add `allowedHosts: true` inside the `server: { }` block (only needed if running dev mode instead of production build):
+
+Copy Text
 
 ```
 server: {
@@ -105,11 +115,15 @@ server: {
 
 Then build the production bundle:
 
+Copy Text
+
 ```
 cd "$GITNEXUS_DIR/gitnexus-web" && npx vite build
 ```
 
-### 3\. Index the Target Repo
+### [3\. Index the Target Repo](#3-index-the-target-repo)Copy Anchor Link
+
+Copy Text
 
 ```
 cd /path/to/target-repo
@@ -121,9 +135,11 @@ Add `--embeddings` for semantic search (slower — minutes instead of seconds).
 
 The index lives in `.gitnexus/` inside the repo (auto-gitignored).
 
-### 4\. Create the Proxy Script
+### [4\. Create the Proxy Script](#4-create-the-proxy-script)Copy Anchor Link
 
 Write this to a file (e.g., `$GITNEXUS_DIR/proxy.mjs`). It serves the production web UI and proxies `/api/*` to the GitNexus backend — same origin, no CORS issues, no sudo, no nginx.
+
+Copy Text
 
 ```
 import http from 'node:http';
@@ -172,7 +188,9 @@ http.createServer((req, res) => {
 }).listen(PORT, '127.0.0.1', () => console.log(`GitNexus proxy on http://127.0.0.1:${PORT}`));
 ```
 
-### 5\. Start the Services
+### [5\. Start the Services](#5-start-the-services)Copy Anchor Link
+
+Copy Text
 
 ```
 # Terminal 1: GitNexus backend API
@@ -184,7 +202,9 @@ node "$GITNEXUS_DIR/proxy.mjs" "$GITNEXUS_DIR/gitnexus-web/dist" 8888 &
 
 Verify: `curl -s http://127.0.0.1:8888/api/repos` should return the indexed repo(s).
 
-### 6\. Tunnel with Cloudflare (optional — for remote access)
+### [6\. Tunnel with Cloudflare (optional — for remote access)](#6-tunnel-with-cloudflare-optional--for-remote-access)Copy Anchor Link
+
+Copy Text
 
 ```
 # Install cloudflared if needed (no sudo)
@@ -202,7 +222,9 @@ cloudflared tunnel --config /dev/null --url http://127.0.0.1:8888 --no-autoupdat
 
 The tunnel URL (e.g., `https://random-words.trycloudflare.com`) is printed to stderr. Share it — anyone with the link can explore the graph.
 
-### 7\. Cleanup
+### [7\. Cleanup](#7-cleanup)Copy Anchor Link
+
+Copy Text
 
 ```
 # Stop services
@@ -216,7 +238,7 @@ npx gitnexus clean
 rm -rf .claude/
 ```
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **`--config /dev/null` is required for cloudflared** if the user has an existing named tunnel config at `~/.cloudflared/config.yml`. Without it, the catch-all ingress rule in the config returns 404 for all quick tunnel requests.
     
@@ -229,3 +251,20 @@ rm -rf .claude/
 -   **Embeddings are optional.** `--embeddings` enables semantic search but takes minutes on large repos. Skip it for quick exploration; add it if you want natural language queries via the AI chat panel.
     
 -   **Multiple repos.** `gitnexus serve` serves ALL indexed repos. Index several repos, start serve once, and the web UI lets you switch between them.
+    
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
+
+[
+
+Drug Discovery
+
+Previous Page
+
+](/docs/user-guide/skills/optional/research/research-drug-discovery)[
+
+Llm Wiki
+
+Next Page
+
+](/docs/user-guide/skills/optional/research/research-llm-wiki)

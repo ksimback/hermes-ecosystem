@@ -1,10 +1,12 @@
-# Billing lifecycle: client-side state, errors, and recovery
+# Billing lifecycle: client-side state, errors, and recoveryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/billing-lifecycle
 
+Developer GuideInternals
+
 This is the map from every `billing.*`/`subscription.*` state shape the gateway serves (from NAS) to what the terminal actually renders, and from every typed refusal/error code to its exact user-facing copy and recovery action. The guarantee: no NAS billing state and no typed refusal falls through to a generic toast — every case below is an explicit branch in `ui-tui/src/app/slash/commands/topup.ts`, `ui-tui/src/components/billingOverlay.tsx`, or `ui-tui/src/components/subscriptionOverlay.tsx`. An **unknown** code still degrades gracefully: it hits the `default` branch (a generic-but-real message pulled from the server payload, never a blank toast) rather than crashing or silently dropping the refusal.
 
-## 1\. `billing.state` shapes → render
+## [1\. `billing.state` shapes → render](#1-billingstate-shapes--render)Copy Anchor Link
 
 Source: `ui-tui/src/components/billingOverlay.tsx` (`OverviewScreen`, `BuyScreen`, `AutoReloadScreen`), `ui-tui/src/app/slash/commands/topup.ts` (`/billing topup` run).
 
@@ -66,7 +68,7 @@ Note: `Remote spending is off for this org — a billing admin can turn it on fr
 
 Note: `full = s.is_admin && s.cli_billing_enabled` gates the **org-level** switch, not the per-terminal `billing:manage` scope — that's discovered reactively (a charge 403s `insufficient_scope`) and routes to the resumable step-up screen instead of a preflight check.
 
-## 2\. Refusal codes (`renderBillingError`, in code order)
+## [2\. Refusal codes (`renderBillingError`, in code order)](#2-refusal-codes-renderbillingerror-in-code-order)Copy Anchor Link
 
 Source: `renderBillingError` in `ui-tui/src/app/slash/commands/topup.ts:37-149`. "Portal" row = `sys('Portal: {portal_url}')` is appended whenever `portal_url` is present, for every code (including default).
 
@@ -198,7 +200,7 @@ if present
 
 —
 
-## 3\. Charge settlement outcomes (`pollCharge` / `renderChargeFailed`)
+## [3\. Charge settlement outcomes (`pollCharge` / `renderChargeFailed`)](#3-charge-settlement-outcomes-pollcharge--renderchargefailed)Copy Anchor Link
 
 Source: `pollCharge` (`ui-tui/src/app/slash/commands/topup.ts:170-258`) and `renderChargeFailed` (`:260-290`). Poll cadence: 2s interval, 5-minute cap (`POLL_INTERVAL_MS=2000`, `POLL_CAP_MS=5*60*1000`), applied on **every** non-terminal path (pending _and_ throttled), so a sustained 429/503 can't keep the poll alive forever.
 
@@ -272,7 +274,7 @@ Transport loss (poll RPC throws/rejects)
 
 Same "unconfirmed, check balance" framing as revocation mid-poll — a dropped connection can never be read as "failed".
 
-## 4\. Subscription preview / pending-change / upgrade outcomes
+## [4\. Subscription preview / pending-change / upgrade outcomes](#4-subscription-preview--pending-change--upgrade-outcomes)Copy Anchor Link
 
 Source: `previewAndRoute`, `applyPendingAndRoute`, `upgradeResult`, `stepUpDenialResult` in `ui-tui/src/components/subscriptionOverlay.tsx`.
 
@@ -412,7 +414,7 @@ other/unknown
 
 A **repeat** scope denial during a post-grant replay never re-enters the step-up screen (it's already mounted there — re-patching would freeze it); `allowStepUp=false` instead surfaces a terminal result: `Remote Spending still isn’t active for this terminal — the authorization didn’t take. Retry, or make this change on the portal.`
 
-## Text-mode (CLI) parity
+## [Text-mode (CLI) parity](#text-mode-cli-parity)Copy Anchor Link
 
 `cli.py`'s `_show_billing` / `_billing_overview` and `_show_subscription` / `_subscription_overview` render the same state shapes (balance title, two-bar dollar usage, auto-reload line, card line, monthly cap) and share the "fail-open on logged-out/portal-hiccup, never crash" discipline. The CLI's `/billing upgrade` gives a paid admin/owner in an interactive context the **full in-terminal change flow** (tier picker → preview → confirm → apply, parity with the TUI overlay); members and non-interactive contexts fall back to `_billing_portal_hint`'s deep-link to `subscription_manage_url`. `/billing topup`'s interactive modal (prompt\_toolkit) mirrors the TUI overlay the same way, and non-interactive contexts fall back to the same text + portal-link rendering, never prompting.
 
@@ -436,6 +438,22 @@ Stay **native / in-app** for normal changes (chargeless scheduling via `put_subs
 
 Splits one-time top-up from automatic refill, the distinction stated up front in each first sentence: `Add funds now — a single charge, added to your balance today.` vs `Refill when low — charges $X automatically when your balance falls below $Y.` ("credits" stays out of the dollars-only `/topup` surface — "Add funds now" carries the one-time meaning without it). When auto-reload is off, the automatic line omits concrete amounts.
 
-## Forward compatibility
+## [Forward compatibility](#forward-compatibility)Copy Anchor Link
 
 Any `error`/`status`/`reason` code not in the tables above lands on the `default` branch in `renderBillingError` (§2) or `errorResult`/`upgradeResult`'s fallthrough (§4): it still renders the server's own `message` (never blank, never a crash), just without bespoke copy or a typed recovery affordance. NAS W3 introduces card-health codes (`card_paused`, `card_expired`, `card_mismatch`) that are not yet typed here — until a client update adds explicit branches, they will arrive as unknown codes and degrade to this default path.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/billing-lifecycle.md)
+
+[
+
+Streaming TTS Internals
+
+Previous Page
+
+](/docs/developer-guide/streaming-tts)[
+
+Trajectory Format
+
+Next Page
+
+](/docs/developer-guide/trajectory-format)

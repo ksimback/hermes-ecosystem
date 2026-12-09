@@ -1,6 +1,8 @@
-# Email Setup
+# Email SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/email
+
+Messaging PlatformsPopular
 
 Hermes can receive and reply to emails using standard IMAP and SMTP protocols. Send an email to the agent's address and it replies in-thread — no special client or bot API needed. Works with Gmail, Outlook, Yahoo, Fastmail, or any provider that supports IMAP/SMTP.
 
@@ -30,27 +32,27 @@ Himalaya email skill
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **A dedicated email account** for your Hermes agent (don't use your personal email)
 -   **IMAP enabled** on the email account
 -   **An app password** if using Gmail or another provider with 2FA
 
-### Gmail Setup
+### [Gmail Setup](#gmail-setup)Copy Anchor Link
 
 1.  Enable 2-Factor Authentication on your Google Account
 2.  Go to [App Passwords](https://myaccount.google.com/apppasswords)
 3.  Create a new App Password (select "Mail" or "Other")
 4.  Copy the 16-character password — you'll use this instead of your regular password
 
-### Outlook / Microsoft 365
+### [Outlook / Microsoft 365](#outlook--microsoft-365)Copy Anchor Link
 
 1.  Go to [Security Settings](https://account.microsoft.com/security)
 2.  Enable 2FA if not already active
 3.  Create an App Password under "Additional security options"
 4.  IMAP host: `outlook.office365.com`, SMTP host: `smtp.office365.com`
 
-### Other Providers
+### [Other Providers](#other-providers)Copy Anchor Link
 
 Most email providers support IMAP/SMTP. Check your provider's documentation for:
 
@@ -58,9 +60,11 @@ Most email providers support IMAP/SMTP. Check your provider's documentation for:
 -   SMTP host and port (usually port 587 with STARTTLS)
 -   Whether app passwords are required
 
-### Proton Mail Bridge / local relays
+### [Proton Mail Bridge / local relays](#proton-mail-bridge--local-relays)Copy Anchor Link
 
 Proton Mail Bridge (and similar local relays such as a self-hosted MTA) listen on loopback with **STARTTLS** and a self-signed certificate, so the defaults (implicit TLS on IMAP 993, verified certificates) won't connect. Override the transport in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -79,9 +83,11 @@ and set `EMAIL_IMAP_PORT=1143` / `EMAIL_SMTP_PORT=1025` alongside your Bridge cr
 
 * * *
 
-## Step 1: Configure Hermes
+## [Step 1: Configure Hermes](#step-1-configure-hermes)Copy Anchor Link
 
 The easiest way:
+
+Copy Text
 
 ```
 hermes gateway setup
@@ -89,9 +95,11 @@ hermes gateway setup
 
 Select **Email** from the platform menu. The wizard prompts for your email address, password, IMAP/SMTP hosts, and allowed senders.
 
-### Manual Configuration
+### [Manual Configuration](#manual-configuration)Copy Anchor Link
 
 Add to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 # Required
@@ -116,7 +124,9 @@ EMAIL_HOME_ADDRESS=your@email.com      # Default delivery target for cron jobs
 
 * * *
 
-## Step 2: Start the Gateway
+## [Step 2: Start the Gateway](#step-2-start-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway              # Run in foreground
@@ -132,9 +142,9 @@ On startup, the adapter:
 
 * * *
 
-## How It Works
+## [How It Works](#how-it-works)Copy Anchor Link
 
-### Receiving Messages
+### [Receiving Messages](#receiving-messages)Copy Anchor Link
 
 The adapter polls the IMAP inbox for UNSEEN messages at a configurable interval (default: 15 seconds). For each new email:
 
@@ -147,7 +157,7 @@ The adapter polls the IMAP inbox for UNSEEN messages at a configurable interval 
 -   **Self-messages** are filtered out to prevent reply loops
 -   **Automated/noreply senders** are silently ignored — `noreply@`, `mailer-daemon@`, `bounce@`, `no-reply@`, and emails with `Auto-Submitted`, `Precedence: bulk`, or `List-Unsubscribe` headers
 
-### Sending Replies
+### [Sending Replies](#sending-replies)Copy Anchor Link
 
 Replies are sent via SMTP with proper email threading:
 
@@ -156,13 +166,15 @@ Replies are sent via SMTP with proper email threading:
 -   **Message-ID** generated with the agent's domain
 -   Responses are sent as plain text (UTF-8)
 
-### File Attachments
+### [File Attachments](#file-attachments)Copy Anchor Link
 
 The agent can send file attachments in replies. Include `MEDIA:/path/to/file` in the response and the file is attached to the outgoing email.
 
-### Skipping Attachments
+### [Skipping Attachments](#skipping-attachments)Copy Anchor Link
 
 To ignore all incoming attachments (for malware protection or bandwidth savings), add to your `config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -174,7 +186,7 @@ When enabled, attachment and inline parts are skipped before payload decoding. T
 
 * * *
 
-## Access Control
+## [Access Control](#access-control)Copy Anchor Link
 
 Email access is stricter by default than chat-style platforms:
 
@@ -196,7 +208,7 @@ warning
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -232,7 +244,7 @@ The adapter uses In-Reply-To headers. Some email clients (especially web-based) 
 
 * * *
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
@@ -246,7 +258,7 @@ warning
 
 * * *
 
-## Environment Variables Reference
+## [Environment Variables Reference](#environment-variables-reference)Copy Anchor Link
 
 Variable
 
@@ -343,3 +355,19 @@ No
 `false`
 
 Allow all senders (not recommended)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
+
+[
+
+Signal
+
+Previous Page
+
+](/docs/user-guide/messaging/signal)[
+
+SMS (Twilio)
+
+Next Page
+
+](/docs/user-guide/messaging/sms)

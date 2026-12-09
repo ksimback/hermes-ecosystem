@@ -1,6 +1,8 @@
-# Adding Tools
+# Adding ToolsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools
+
+Developer GuideExtending
 
 Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-guide/creating-skills) instead?**
 
@@ -17,7 +19,7 @@ Make it a **Skill** when the capability can be expressed as instructions + shell
 
 Make it a **Tool** when it requires end-to-end integration with API keys, custom processing logic, binary data handling, or streaming (browser automation, TTS, vision analysis).
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 Adding a tool touches **3 files**:
 
@@ -27,9 +29,11 @@ Adding a tool touches **3 files**:
 
 `just check` fails when a file under `tools/` calls `registry.register()` at its top level and is not in `_TOOL_MODULES`.
 
-## Step 1: Create the Built-in Tool File
+## [Step 1: Create the Built-in Tool File](#step-1-create-the-built-in-tool-file)Copy Anchor Link
 
 Every tool file follows the same structure:
+
+Copy Text
 
 ```
 # tools/weather_tool.py
@@ -103,7 +107,7 @@ registry.register(
 )
 ```
 
-### Key Rules
+### [Key Rules](#key-rules)Copy Anchor Link
 
 Important
 
@@ -112,9 +116,11 @@ Important
 -   The `check_fn` is called when building tool definitions — if it returns `False`, the tool is silently excluded
 -   The `handler` receives `(args: dict, **kwargs)` where `args` is the LLM's tool call arguments
 
-## Step 2: Add the Built-in Tool to a Toolset
+## [Step 2: Add the Built-in Tool to a Toolset](#step-2-add-the-built-in-tool-to-a-toolset)Copy Anchor Link
 
 In `tools/toolsets.py`, add the tool name:
+
+Copy Text
 
 ```
 # If it should be available on all platforms (CLI + messaging):
@@ -131,9 +137,11 @@ _HERMES_CORE_TOOLS = [
 },
 ```
 
-## Step 3: List the Module
+## [Step 3: List the Module](#step-3-list-the-module)Copy Anchor Link
 
 Add the module name to `_TOOL_MODULES` in `tools/registry.py`:
+
+Copy Text
 
 ```
 _TOOL_MODULES: tuple[str, ...] = (
@@ -144,9 +152,11 @@ _TOOL_MODULES: tuple[str, ...] = (
 
 `discover_builtin_tools()` imports exactly the modules in this list at startup, in this order. `scripts/check_tool_discovery.py` (part of `just check`) fails when a module that registers a tool is missing from it. A tool that is a package registers from `tools/<pkg>/tool.py` and is listed as `tools.<pkg>.tool`.
 
-## Async Handlers
+## [Async Handlers](#async-handlers)Copy Anchor Link
 
 If your handler needs async code, mark it with `is_async=True`:
+
+Copy Text
 
 ```
 async def weather_tool_async(location: str) -> str:
@@ -166,9 +176,11 @@ registry.register(
 
 The registry handles async bridging transparently — you never call `asyncio.run()` yourself.
 
-## Handlers That Need task\_id
+## [Handlers That Need task\_id](#handlers-that-need-task_id)Copy Anchor Link
 
 Tools that manage per-session state receive `task_id` via `**kwargs`:
+
+Copy Text
 
 ```
 def _handle_weather(args, **kw):
@@ -182,13 +194,15 @@ registry.register(
 )
 ```
 
-## Agent-Loop Intercepted Tools
+## [Agent-Loop Intercepted Tools](#agent-loop-intercepted-tools)Copy Anchor Link
 
 Some tools (`todo_list`, `memory`, `session_search`, `delegate_task`) need access to per-session agent state. These are intercepted by the agent loop (`agent/tool_executor.py`, called from `agent/conversation_loop.py`) before reaching the registry. The registry still holds their schemas, but `dispatch()` returns a fallback error if the intercept is bypassed.
 
-## Optional: Setup Wizard Integration
+## [Optional: Setup Wizard Integration](#optional-setup-wizard-integration)Copy Anchor Link
 
 If your tool requires an API key, add it to `hermes_cli/config.py`:
+
+Copy Text
 
 ```
 OPTIONAL_ENV_VARS = {
@@ -203,7 +217,7 @@ OPTIONAL_ENV_VARS = {
 }
 ```
 
-## Checklist
+## [Checklist](#checklist)Copy Anchor Link
 
 -    Tool file created with handler, schema, check function, and registration
 -    Added to appropriate toolset in `tools/toolsets.py`
@@ -212,3 +226,19 @@ OPTIONAL_ENV_VARS = {
 -    Optional: API key added to `OPTIONAL_ENV_VARS` in `hermes_cli/config.py`
 -    Optional: Added to `toolset_distributions.py` for batch processing
 -    Tested with `hermes chat -q "Use the weather tool for London"`
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
+
+[
+
+Gateway over SSH: client contract
+
+Previous Page
+
+](/docs/developer-guide/gateway-ssh-clients)[
+
+Adding Providers
+
+Next Page
+
+](/docs/developer-guide/adding-providers)

@@ -1,10 +1,12 @@
-# P5Js
+# P5JsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-p5js
 
+FeaturesSkillsBundledcreative
+
 p5.js sketches: gen art, shaders, interactive, 3D.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,23 +40,23 @@ Related skills
 
 [`ascii-video`](/docs/user-guide/skills/bundled/creative/creative-ascii-video), [`manim-video`](/docs/user-guide/skills/bundled/creative/creative-manim-video), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# p5.js Production Pipeline
+# [p5.js Production Pipeline](#p5js-production-pipeline)Copy Anchor Link
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 Use when users request: p5.js sketches, creative coding, generative art, interactive visualizations, canvas animations, browser-based visual art, data viz, shader effects, or any p5.js project.
 
-## What's inside
+## [What's inside](#whats-inside)Copy Anchor Link
 
 Production pipeline for interactive and generative visual art using p5.js. Creates browser-based sketches, generative art, data visualizations, interactive experiences, 3D scenes, audio-reactive visuals, and motion graphics — exported as HTML, PNG, GIF, MP4, or SVG. Covers: 2D/3D rendering, noise and particle systems, flow fields, shaders (GLSL), pixel manipulation, kinetic typography, WebGL scenes, audio analysis, mouse/keyboard interaction, and headless high-res export.
 
-## Creative Standard
+## [Creative Standard](#creative-standard)Copy Anchor Link
 
 This is visual art rendered in the browser. The canvas is the medium; the algorithm is the brush.
 
@@ -70,7 +72,7 @@ This is visual art rendered in the browser. The canvas is the medium; the algori
 
 **Cohesive aesthetic over feature count.** All elements must serve a unified visual language — shared color temperature, consistent stroke weight vocabulary, harmonious motion speeds. A sketch with ten unrelated effects is worse than one with three that belong together.
 
-## Modes
+## [Modes](#modes)Copy Anchor Link
 
 Mode
 
@@ -136,7 +138,7 @@ Sound-driven generative visuals
 
 `references/interaction.md` § Audio Input
 
-## Stack
+## [Stack](#stack)Copy Anchor Link
 
 Single self-contained HTML file per project. No build step required.
 
@@ -206,15 +208,17 @@ Google Fonts / `loadFont()`
 
 Custom typography via OTF/TTF/WOFF2
 
-### Version Note
+### [Version Note](#version-note)Copy Anchor Link
 
 **p5.js 1.x** (1.11.3) is the default — stable, well-documented, broadest library compatibility. Use this unless a project requires 2.x features.
 
 **p5.js 2.x** (2.2+) adds: `async setup()` replacing `preload()`, OKLCH/OKLAB color modes, `splineVertex()`, shader `.modify()` API, variable fonts, `textToContours()`, pointer events. Required for p5.brush. See `references/core-api.md` § p5.js 2.0.
 
-## Pipeline
+## [Pipeline](#pipeline)Copy Anchor Link
 
 Every project follows the same 6-stage path:
+
+Copy Text
 
 ```
 CONCEPT → DESIGN → CODE → PREVIEW → EXPORT → VERIFY
@@ -227,9 +231,9 @@ CONCEPT → DESIGN → CODE → PREVIEW → EXPORT → VERIFY
 5.  **EXPORT** — Capture output: `saveCanvas()` for PNG, `saveGif()` for GIF, `saveFrames()` + ffmpeg for MP4, Puppeteer for headless batch
 6.  **VERIFY** — Does the output match the concept? Is it visually striking at the intended display size? Would you frame it?
 
-## Creative Direction
+## [Creative Direction](#creative-direction)Copy Anchor Link
 
-### Aesthetic Dimensions
+### [Aesthetic Dimensions](#aesthetic-dimensions)Copy Anchor Link
 
 Dimension
 
@@ -309,7 +313,7 @@ Perlin surface, stippling, hatching, halftone, pixel sorting
 
 `references/visual-effects.md` § Texture Generation
 
-### Per-Project Variation Rules
+### [Per-Project Variation Rules](#per-project-variation-rules)Copy Anchor Link
 
 Never use default configurations. For every project:
 
@@ -319,7 +323,7 @@ Never use default configurations. For every project:
 -   **Motion variety** — different speeds for different elements. Primary at 1x, secondary at 0.3x, ambient at 0.1x
 -   **At least one invented element** — a custom particle behavior, a novel noise application, a unique interaction response
 
-### Project-Specific Invention
+### [Project-Specific Invention](#project-specific-invention)Copy Anchor Link
 
 For every project, invent at least one of:
 
@@ -329,7 +333,7 @@ For every project, invent at least one of:
 -   An interaction mechanic the user didn't request but that elevates the piece
 -   A compositional technique that creates visual hierarchy
 
-### Parameter Design Philosophy
+### [Parameter Design Philosophy](#parameter-design-philosophy)Copy Anchor Link
 
 Parameters should emerge from the algorithm, not from a generic menu. Ask: "What properties of _this_ system should be tunable?"
 
@@ -349,9 +353,9 @@ Parameters should emerge from the algorithm, not from a generic menu. Ask: "What
 
 Every parameter should change how the algorithm _thinks_, not just how it _looks_. A "turbulence" parameter that changes noise octaves is good. A "particle size" slider that only changes `ellipse()` radius is shallow.
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
-### Step 1: Creative Vision
+### [Step 1: Creative Vision](#step-1-creative-vision)Copy Anchor Link
 
 Before any code, articulate:
 
@@ -364,7 +368,7 @@ Before any code, articulate:
 
 Map the user's prompt to aesthetic choices. "Relaxing generative background" demands different everything from "glitch data visualization."
 
-### Step 2: Technical Design
+### [Step 2: Technical Design](#step-2-technical-design)Copy Anchor Link
 
 -   **Mode** — which of the 7 modes from the table above
 -   **Canvas size** — landscape 1920x1080, portrait 1080x1920, square 1080x1080, or responsive `windowWidth/windowHeight`
@@ -374,13 +378,15 @@ Map the user's prompt to aesthetic choices. "Relaxing generative background" dem
 -   **Interaction model** — passive (no input), mouse-driven, keyboard-driven, audio-reactive, scroll-driven
 -   **Viewer UI** — for interactive generative art, start from `templates/viewer.html` which provides seed navigation, parameter sliders, and download. For simple sketches or video export, use bare HTML
 
-### Step 3: Code the Sketch
+### [Step 3: Code the Sketch](#step-3-code-the-sketch)Copy Anchor Link
 
 For **interactive generative art** (seed exploration, parameter tuning): start from `templates/viewer.html`. Read the template first, keep the fixed sections (seed nav, actions), replace the algorithm and parameter controls. This gives the user seed prev/next/random/jump, parameter sliders with live update, and PNG download — all wired up.
 
 For **animations, video export, or simple sketches**: use bare HTML:
 
 Single HTML file. Structure:
+
+Copy Text
 
 ```
 <!DOCTYPE html>
@@ -461,7 +467,7 @@ Key implementation patterns:
 -   **Class-based entities**: Particles, agents, shapes as classes with `update()` + `display()` methods
 -   **Offscreen buffers**: `createGraphics()` for layered composition, trails, masks
 
-### Step 4: Preview & Iterate
+### [Step 4: Preview & Iterate](#step-4-preview--iterate)Copy Anchor Link
 
 -   Open HTML file directly in browser — no server needed for basic sketches
 -   For `loadImage()`/`loadFont()` from local files: use `scripts/serve.sh` or `python -m http.server --bind 127.0.0.1`
@@ -469,7 +475,7 @@ Key implementation patterns:
 -   Test at target export resolution, not just the window size
 -   Adjust parameters until the visual matches the concept from Step 1
 
-### Step 5: Export
+### [Step 5: Export](#step-5-export)Copy Anchor Link
 
 Format
 
@@ -513,7 +519,7 @@ Puppeteer frame capture + ffmpeg
 
 `save('output.svg')`
 
-### Step 6: Quality Verification
+### [Step 6: Quality Verification](#step-6-quality-verification)Copy Anchor Link
 
 -   **Does it match the vision?** Compare output to the creative concept. If it looks generic, go back to Step 1
 -   **Resolution check**: Is it sharp at the target display size? No aliasing artifacts?
@@ -521,11 +527,13 @@ Puppeteer frame capture + ffmpeg
 -   **Color check**: Do the colors work together? Test on both light and dark monitors
 -   **Edge cases**: What happens at canvas edges? On resize? After running for 10 minutes?
 
-## Critical Implementation Notes
+## [Critical Implementation Notes](#critical-implementation-notes)Copy Anchor Link
 
-### Performance — Disable FES First
+### [Performance — Disable FES First](#performance--disable-fes-first)Copy Anchor Link
 
 The Friendly Error System (FES) adds up to 10x overhead. Disable it in every production sketch:
+
+Copy Text
 
 ```
 p5.disableFriendlyErrors = true;  // BEFORE setup()
@@ -538,6 +546,8 @@ function setup() {
 
 In hot loops (particles, pixel ops), use `Math.*` instead of p5 wrappers — measurably faster:
 
+Copy Text
+
 ```
 // In draw() or update() hot paths:
 let a = Math.sin(t);          // not sin(t)
@@ -548,9 +558,11 @@ let m = Math.min(a, b);       // not min(a, b)
 
 Never `console.log()` inside `draw()`. Never manipulate DOM in `draw()`. See `references/troubleshooting.md` § Performance.
 
-### Seeded Randomness — Always
+### [Seeded Randomness — Always](#seeded-randomness--always)Copy Anchor Link
 
 Every generative sketch must be reproducible. Same seed, same output.
+
+Copy Text
 
 ```
 function setup() {
@@ -562,9 +574,11 @@ function setup() {
 
 Never use `Math.random()` for generative content — only for performance-critical non-visual code. Always `random()` for visual elements. If you need a random seed: `CONFIG.seed = floor(random(99999))`.
 
-### Generative Art Platform Support (fxhash / Art Blocks)
+### [Generative Art Platform Support (fxhash / Art Blocks)](#generative-art-platform-support-fxhash--art-blocks)Copy Anchor Link
 
 For generative art platforms, replace p5's PRNG with the platform's deterministic random:
+
+Copy Text
 
 ```
 // fxhash convention
@@ -582,9 +596,11 @@ let x = rng() * width;  // instead of random(width)
 
 See `references/export-pipeline.md` § Platform Export.
 
-### Color Mode — Use HSB
+### [Color Mode — Use HSB](#color-mode--use-hsb)Copy Anchor Link
 
 HSB (Hue, Saturation, Brightness) is dramatically easier to work with than RGB for generative art:
+
+Copy Text
 
 ```
 colorMode(HSB, 360, 100, 100, 100);
@@ -596,9 +612,11 @@ colorMode(HSB, 360, 100, 100, 100);
 
 Never hardcode raw RGB values. Define a palette object, derive variations procedurally. See `references/color-systems.md`.
 
-### Noise — Multi-Octave, Not Raw
+### [Noise — Multi-Octave, Not Raw](#noise--multi-octave-not-raw)Copy Anchor Link
 
 Raw `noise(x, y)` looks like smooth blobs. Layer octaves for natural texture:
+
+Copy Text
 
 ```
 function fbm(x, y, octaves = 4) {
@@ -615,9 +633,11 @@ function fbm(x, y, octaves = 4) {
 
 For flowing organic forms, use **domain warping**: feed noise output back as noise input coordinates. See `references/visual-effects.md`.
 
-### createGraphics() for Layers — Not Optional
+### [createGraphics() for Layers — Not Optional](#creategraphics-for-layers--not-optional)Copy Anchor Link
 
 Flat single-pass rendering looks flat. Use offscreen buffers for composition:
+
+Copy Text
 
 ```
 let bgLayer, fgLayer, trailLayer;
@@ -637,9 +657,11 @@ function draw() {
 }
 ```
 
-### Performance — Vectorize Where Possible
+### [Performance — Vectorize Where Possible](#performance--vectorize-where-possible)Copy Anchor Link
 
 p5.js draw calls are expensive. For thousands of particles:
+
+Copy Text
 
 ```
 // SLOW: individual shapes
@@ -665,9 +687,11 @@ updatePixels();
 
 See `references/troubleshooting.md` § Performance.
 
-### Instance Mode for Multiple Sketches
+### [Instance Mode for Multiple Sketches](#instance-mode-for-multiple-sketches)Copy Anchor Link
 
 Global mode pollutes `window`. For production, use instance mode:
+
+Copy Text
 
 ```
 const sketch = (p) => {
@@ -684,7 +708,7 @@ new p5(sketch, 'canvas-container');
 
 Required when embedding multiple sketches on one page or integrating with frameworks.
 
-### WebGL Mode Gotchas
+### [WebGL Mode Gotchas](#webgl-mode-gotchas)Copy Anchor Link
 
 -   `createCanvas(w, h, WEBGL)` — origin is center, not top-left
 -   Y-axis is inverted (positive Y goes up in WEBGL, down in P2D)
@@ -693,9 +717,11 @@ Required when embedding multiple sketches on one page or integrating with framew
 -   `texture()` before `rect()`/`plane()` — not after
 -   Custom shaders: `createShader(vert, frag)` — test on multiple browsers
 
-### Export — Key Bindings Convention
+### [Export — Key Bindings Convention](#export--key-bindings-convention)Copy Anchor Link
 
 Every sketch should include these in `keyPressed()`:
+
+Copy Text
 
 ```
 function keyPressed() {
@@ -706,9 +732,11 @@ function keyPressed() {
 }
 ```
 
-### Headless Video Export — Use noLoop()
+### [Headless Video Export — Use noLoop()](#headless-video-export--use-noloop)Copy Anchor Link
 
 For headless rendering via Puppeteer, the sketch **must** use `noLoop()` in setup. Without it, p5's draw loop runs freely while screenshots are slow — the sketch races ahead and you get skipped/duplicate frames.
+
+Copy Text
 
 ```
 function setup() {
@@ -723,7 +751,7 @@ The bundled `scripts/export-frames.js` detects `_p5Ready` and calls `redraw()` o
 
 For multi-scene videos, use the per-clip architecture: one HTML per scene, render independently, stitch with `ffmpeg -f concat`. See `references/export-pipeline.md` § Per-Clip Architecture.
 
-### Agent Workflow
+### [Agent Workflow](#agent-workflow)Copy Anchor Link
 
 When building p5.js sketches:
 
@@ -736,7 +764,7 @@ When building p5.js sketches:
 7.  **Iterative refinement** — edit the HTML file, user refreshes browser to see changes
 8.  **Load references on demand** — use `skill_view(name="p5js", file_path="references/...")` to load specific reference files as needed during implementation
 
-## Performance Targets
+## [Performance Targets](#performance-targets)Copy Anchor Link
 
 Metric
 
@@ -770,7 +798,7 @@ Load time
 
 < 2s to first frame
 
-## References
+## [References](#references)Copy Anchor Link
 
 File
 
@@ -822,7 +850,7 @@ Interactive viewer template: seed navigation (prev/next/random/jump), parameter 
 
 * * *
 
-## Creative Divergence (use only when user requests experimental/creative/unique output)
+## [Creative Divergence (use only when user requests experimental/creative/unique output)](#creative-divergence-use-only-when-user-requests-experimentalcreativeunique-output)Copy Anchor Link
 
 If the user asks for creative, experimental, surprising, or unconventional output, select the strategy that best fits and reason through its steps BEFORE generating code.
 
@@ -830,14 +858,14 @@ If the user asks for creative, experimental, surprising, or unconventional outpu
 -   **SCAMPER** — when the user wants a twist on a known generative art pattern
 -   **Distance Association** — when the user gives a single concept and wants exploration ("make something about time")
 
-### Conceptual Blending
+### [Conceptual Blending](#conceptual-blending)Copy Anchor Link
 
 1.  Name two distinct visual systems (e.g., particle physics + handwriting)
 2.  Map correspondences (particles = ink drops, forces = pen pressure, fields = letterforms)
 3.  Blend selectively — keep mappings that produce interesting emergent visuals
 4.  Code the blend as a unified system, not two systems side-by-side
 
-### SCAMPER Transformation
+### [SCAMPER Transformation](#scamper-transformation)Copy Anchor Link
 
 Take a known generative pattern (flow field, particle system, L-system, cellular automata) and systematically transform it:
 
@@ -849,7 +877,7 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
 -   **Eliminate**: remove the grid, remove color, remove symmetry
 -   **Reverse**: run the simulation backward, invert the parameter space
 
-### Distance Association
+### [Distance Association](#distance-association)Copy Anchor Link
 
 1.  Anchor on the user's concept (e.g., "loneliness")
 2.  Generate associations at three distances:
@@ -857,3 +885,19 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
     -   Medium (interesting): one fish in a school swimming the wrong way, a phone with no notifications, the gap between subway cars
     -   Far (abstract): prime numbers, asymptotic curves, the color of 3am
 3.  Develop the medium-distance associations — they're specific enough to visualize but unexpected enough to be interesting
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-p5js.md)
+
+[
+
+Manim Video
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/creative/creative-manim-video)[
+
+Popular Web Designs
+
+Next Page
+
+](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)

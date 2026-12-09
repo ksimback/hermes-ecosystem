@@ -1,10 +1,12 @@
-# Architecture Diagram
+# Architecture DiagramCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-architecture-diagram
 
+FeaturesSkillsBundledcreative
+
 Dark-themed SVG architecture/cloud/infra diagrams as HTML.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Related skills
 
 [`concept-diagrams`](/docs/user-guide/skills/optional/creative/creative-concept-diagrams), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Architecture Diagram Skill
+# [Architecture Diagram Skill](#architecture-diagram-skill)Copy Anchor Link
 
 Generate professional, dark-themed technical architecture diagrams as standalone HTML files with inline SVG graphics. No external tools, no API keys, no rendering libraries — just write the HTML file and open it in a browser.
 
-## Scope
+## [Scope](#scope)Copy Anchor Link
 
 **Best suited for:**
 
@@ -70,24 +72,28 @@ If a more specialized skill is available for the subject, prefer that. If none f
 
 Based on [Cocoon AI's architecture-diagram-generator](https://github.com/Cocoon-AI/architecture-diagram-generator) (MIT).
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 1.  User describes their system architecture (components, connections, technologies)
 2.  Generate the HTML file following the design system below
 3.  Save with `write_file` to a `.html` file (e.g. `~/architecture-diagram.html`)
 4.  User opens in any browser — works offline, no dependencies
 
-### Output Location
+### [Output Location](#output-location)Copy Anchor Link
 
 Save diagrams to a user-specified path, or default to the current working directory:
+
+Copy Text
 
 ```
 ./[project-name]-architecture.html
 ```
 
-### Preview
+### [Preview](#preview)Copy Anchor Link
 
 After saving, suggest the user open it:
+
+Copy Text
 
 ```
 # macOS
@@ -96,9 +102,9 @@ open ./my-architecture.html
 xdg-open ./my-architecture.html
 ```
 
-## Design System & Visual Language
+## [Design System & Visual Language](#design-system--visual-language)Copy Anchor Link
 
-### Color Palette (Semantic Mapping)
+### [Color Palette (Semantic Mapping)](#color-palette-semantic-mapping)Copy Anchor Link
 
 Use specific `rgba` fills and hex strokes to categorize components:
 
@@ -150,11 +156,13 @@ Stroke (Hex)
 
 `#94a3b8` (slate-400)
 
-### Typography & Background
+### [Typography & Background](#typography--background)Copy Anchor Link
 
 -   **Font:** JetBrains Mono (Monospace), loaded from Google Fonts
 -   **Sizes:** 12px (Names), 9px (Sublabels), 8px (Annotations), 7px (Tiny labels)
 -   **Background:** Slate-950 (`#020617`) with a subtle 40px grid pattern
+
+Copy Text
 
 ```
 <!-- Background Grid Pattern -->
@@ -163,16 +171,16 @@ Stroke (Hex)
 </pattern>
 ```
 
-## Technical Implementation Details
+## [Technical Implementation Details](#technical-implementation-details)Copy Anchor Link
 
-### Component Rendering
+### [Component Rendering](#component-rendering)Copy Anchor Link
 
 Components are rounded rectangles (`rx="6"`) with 1.5px strokes. To prevent arrows from showing through semi-transparent fills, use a **double-rect masking technique**:
 
 1.  Draw an opaque background rect (`#0f172a`)
 2.  Draw the semi-transparent styled rect on top
 
-### Connection Rules
+### [Connection Rules](#connection-rules)Copy Anchor Link
 
 -   **Z-Order:** Draw arrows _early_ in the SVG (after the grid) so they render behind component boxes
 -   **Arrowheads:** Defined via SVG markers
@@ -181,14 +189,14 @@ Components are rounded rectangles (`rx="6"`) with 1.5px strokes. To prevent arro
     -   _Security Groups:_ Dashed (`4,4`), rose color
     -   _Regions:_ Large dashed (`8,4`), amber color, `rx="12"`
 
-### Spacing & Layout Logic
+### [Spacing & Layout Logic](#spacing--layout-logic)Copy Anchor Link
 
 -   **Standard Height:** 60px (Services); 80-120px (Large components)
 -   **Vertical Gap:** Minimum 40px between components
 -   **Message Buses:** Must be placed _in the gap_ between services, not overlapping them
 -   **Legend Placement:** **CRITICAL.** Must be placed outside all boundary boxes. Calculate the lowest Y-coordinate of all boundaries and place the legend at least 20px below it.
 
-## Document Structure
+## [Document Structure](#document-structure)Copy Anchor Link
 
 The generated HTML file follows a four-part layout:
 
@@ -197,7 +205,9 @@ The generated HTML file follows a four-part layout:
 3.  **Summary Cards:** A grid of three cards below the diagram for high-level details
 4.  **Footer:** Minimal metadata
 
-### Info Card Pattern
+### [Info Card Pattern](#info-card-pattern)Copy Anchor Link
+
+Copy Text
 
 ```
 <div class="card">
@@ -212,19 +222,37 @@ The generated HTML file follows a four-part layout:
 </div>
 ```
 
-## Output Requirements
+## [Output Requirements](#output-requirements)Copy Anchor Link
 
 -   **Single File:** One self-contained `.html` file
 -   **No External Dependencies:** All CSS and SVG must be inline (except Google Fonts)
 -   **No JavaScript:** Use pure CSS for any animations (like pulsing dots)
 -   **Compatibility:** Must render correctly in any modern web browser
 
-## Template Reference
+## [Template Reference](#template-reference)Copy Anchor Link
 
 Load the full HTML template for the exact structure, CSS, and SVG component examples:
+
+Copy Text
 
 ```
 skill_view(name="architecture-diagram", file_path="templates/template.html")
 ```
 
 The template contains working examples of every component type (frontend, backend, database, cloud, security), arrow styles (standard, dashed, curved), security groups, region boundaries, and the legend — use it as your structural reference when generating diagrams.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-architecture-diagram.md)
+
+[
+
+Hermes Agent
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)[
+
+Ascii Video
+
+Next Page
+
+](/docs/user-guide/skills/bundled/creative/creative-ascii-video)

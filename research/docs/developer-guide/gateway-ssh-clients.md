@@ -1,6 +1,8 @@
-# Gateway over SSH: client contract
+# Gateway over SSH: client contractCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-ssh-clients
+
+Developer GuideArchitecture
 
 This page is for authors of a client that reaches a Hermes host over SSH: it runs commands on the host, forwards the gateway's loopback port, and then talks to the gateway as a local client would. Two commands on the host give it everything it needs:
 
@@ -22,9 +24,11 @@ Single-use tickets over one long-lived SSH channel: one per HTTP request, and (o
 
 Both commands work for the agent the command runs in (`HERMES_HOME`, or `hermes -p <name>`). A `--serve` request can name another agent that the same gateway serves. A non-interactive SSH command often does not have `hermes` on its `PATH`; the client has to locate the binary.
 
-## `hermes gateway tickets --probe --json`
+## [`hermes gateway tickets --probe --json`](#hermes-gateway-tickets---probe---json)Copy Anchor Link
 
 Starts nothing and contacts no gateway. Exits `0` and prints one JSON line:
+
+Copy Text
 
 ```
 {"protocol": 1, "purposes": ["native-http", "native-profile-create", "native-profile-registry", "interactive"],
@@ -41,13 +45,15 @@ A host that lists `interactive` mints the WebSocket's ticket too (see [The WebSo
 
 A host whose Hermes predates this command exits non-zero and prints no JSON on stdout. That is the signal to use the client's previous SSH path.
 
-## `hermes gateway tickets --serve --json`
+## [`hermes gateway tickets --serve --json`](#hermes-gateway-tickets---serve---json)Copy Anchor Link
 
 Run it once per connection and keep its SSH channel open. It finds the running gateway for the agent as `attach` without flags does. It never starts one: run `attach --start` first.
 
 All lines are single-line JSON objects, one per line, on stdout (replies) and stdin (requests).
 
 **First line.** When a gateway is ready:
+
+Copy Text
 
 ```
 {"type": "hello", "protocol": 1,
@@ -60,6 +66,8 @@ All lines are single-line JSON objects, one per line, on stdout (replies) and st
 
 When there is no gateway to use, the first line is an error and the command exits non-zero with the exit code `hermes gateway ensure` gives that verdict (`5` when absent):
 
+Copy Text
+
 ```
 {"type": "error", "error": {"code": "absent", "reason_code": null, "message": "gateway absent: not ready"}}
 ```
@@ -68,11 +76,15 @@ When there is no gateway to use, the first line is an error and the command exit
 
 **Requests.** After the hello, write one line per ticket you need:
 
+Copy Text
+
 ```
 {"id": 7, "purpose": "native-http"}
 ```
 
 `id` is an integer or a string of your choice. `purpose` is one of the probe's `purposes`. An optional `"profile": "<name>"` asks for a ticket for another agent of the same gateway (see [Agents](#profiles)); without it the ticket is for the agent the command runs in. Leave the key out to mean that: `"profile": null` is refused, not read as absent. A request line may be at most 65536 bytes (64 KiB), not counting its line ending (LF or CRLF); a longer line is discarded as it is read and gets one `invalid_request` reply. Each request line gets exactly one reply line, in order, carrying your `id`:
+
+Copy Text
 
 ```
 {"id": 7, "ok": true, "ticket": "<ticket>", "expires_in": 30}
@@ -109,7 +121,7 @@ The gateway did not mint the ticket: it stopped, was replaced, or refused. Close
 
 Close stdin to end the command; it exits `0`.
 
-### Agents
+### [Agents](#profiles)Copy Anchor Link
 
 One gateway usually serves every agent of the host, and each ticket is bound to one of them. The gateway answers `403` with `{"detail": "profile_scope_mismatch"}` when a request selects an agent other than its ticket's. So name, in the ticket request, the agent the HTTP request selects:
 
@@ -151,7 +163,9 @@ omit
 
 Creating, renaming or deleting an agent makes the gateway rescan what it serves. For a moment after it, a ticket request can fail with `ticket_unavailable` or `profile_not_served`, or a request with `401`; retry.
 
-### The WebSocket ticket
+### [The WebSocket ticket](#the-websocket-ticket)Copy Anchor Link
+
+Copy Text
 
 ```
 {"id": 8, "purpose": "interactive"}
@@ -166,7 +180,7 @@ It takes no `profile`: a request that carries the key is refused with `invalid_r
 
 Tickets are credentials. The command writes them to its stdout only, never to stderr or a log; a client must not log them either.
 
-## Client rules
+## [Client rules](#client-rules)Copy Anchor Link
 
 1.  **Probe first.** Run `hermes gateway tickets --probe --json` (one SSH exec). If it fails or does not print JSON, use your previous SSH path unchanged. Once the probe has succeeded, never fall back: show a gateway refusal (authorization, draining, another session, agent) to the user.
 2.  **A Windows service session only attaches.** If the probe reports `"windows_service_session": true`, run `attach --json` only, never `--start`. If the gateway is absent, tell the user to start Hermes from a normal (non-administrator) window on that machine's desktop. Do not suggest `hermes gateway install`: it can start the gateway elevated, which that user's own windows are then refused by. A host that does not report the key is treated as `false`.
@@ -174,3 +188,19 @@ Tickets are credentials. The command writes them to its stdout only, never to st
 4.  **Forward the returned loopback port** over SSH and dial the WebSocket, as in [`hermes gateway attach`](/docs/developer-guide/gateway-internals#hermes-gateway-attach). When the probe's `purposes` list `interactive`, dial with an `interactive` ticket from your `--serve` channel ([The WebSocket ticket](#the-websocket-ticket)), so the one socket serves every agent; otherwise dial with the ticket `attach` returned, which serves the agent `attach` ran in.
 5.  **Keep one `hermes gateway tickets --serve --json` channel open** and, for HTTP, request one ticket per request, with the purpose and agent [that request needs](#profiles). A new SSH exec per ticket costs seconds; a request on an open channel does not.
 6.  **One path per connection.** Never mix the gateway path with your previous one in the same connection.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
+
+[
+
+Programmatic Integration
+
+Previous Page
+
+](/docs/developer-guide/programmatic-integration)[
+
+Adding Tools
+
+Next Page
+
+](/docs/developer-guide/adding-tools)

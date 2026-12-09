@@ -1,10 +1,12 @@
-# Optimizing Attention Flash
+# Flash AttentionCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-flash-attention
 
+FeaturesSkillsOptionalmlops
+
 Speed up long-sequence transformer training and inference.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,21 @@ Tags
 
 `Optimization`, `Flash Attention`, `Attention Optimization`, `Memory Efficiency`, `Speed Optimization`, `Long Context`, `PyTorch`, `SDPA`, `H100`, `FP8`, `Transformers`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Flash Attention - Fast Memory-Efficient Attention
+# [Flash Attention - Fast Memory-Efficient Attention](#flash-attention---fast-memory-efficient-attention)Copy Anchor Link
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
 Flash Attention provides 2-4x speedup and 10-20x memory reduction for transformer attention through IO-aware tiling and recomputation.
 
 **PyTorch native (easiest, PyTorch 2.2+)**:
+
+Copy Text
 
 ```
 import torch
@@ -66,9 +70,13 @@ out = F.scaled_dot_product_attention(q, k, v)
 
 **flash-attn library (more features)**:
 
+Copy Text
+
 ```
 pip install flash-attn --no-build-isolation
 ```
+
+Copy Text
 
 ```
 from flash_attn import flash_attn_func
@@ -77,11 +85,13 @@ from flash_attn import flash_attn_func
 out = flash_attn_func(q, k, v, dropout_p=0.0, causal=True)
 ```
 
-## Common workflows
+## [Common workflows](#common-workflows)Copy Anchor Link
 
-### Workflow 1: Enable in existing PyTorch model
+### [Workflow 1: Enable in existing PyTorch model](#workflow-1-enable-in-existing-pytorch-model)Copy Anchor Link
 
 Copy this checklist:
+
+Copy Text
 
 ```
 Flash Attention Integration:
@@ -93,12 +103,16 @@ Flash Attention Integration:
 
 **Step 1: Check PyTorch version**
 
+Copy Text
+
 ```
 python -c "import torch; print(torch.__version__)"
 # Should be ≥2.2.0
 ```
 
 If <2.2, upgrade:
+
+Copy Text
 
 ```
 pip install --upgrade torch
@@ -107,6 +121,8 @@ pip install --upgrade torch
 **Step 2: Enable Flash Attention backend**
 
 Replace standard attention:
+
+Copy Text
 
 ```
 # Before (standard attention)
@@ -120,6 +136,8 @@ out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
 
 Force Flash Attention backend (`torch.backends.cuda.sdp_kernel` is deprecated; use `torch.nn.attention.sdpa_kernel` with `SDPBackend`):
 
+Copy Text
+
 ```
 from torch.nn.attention import SDPBackend, sdpa_kernel
 
@@ -128,6 +146,8 @@ with sdpa_kernel(SDPBackend.FLASH_ATTENTION):
 ```
 
 **Step 3: Verify speedup with profiling**
+
+Copy Text
 
 ```
 import torch.utils.benchmark as benchmark
@@ -155,6 +175,8 @@ Expected: 2-4x speedup for sequences >512 tokens.
 
 **Step 4: Test accuracy matches baseline**
 
+Copy Text
+
 ```
 # Compare outputs
 q, k, v = [torch.randn(1, 8, 512, 64, device='cuda', dtype=torch.float16) for _ in range(3)]
@@ -172,11 +194,13 @@ print(f"Max difference: {diff:.6f}")
 # Should be <1e-3 for float16
 ```
 
-### Workflow 2: Use flash-attn library for advanced features
+### [Workflow 2: Use flash-attn library for advanced features](#workflow-2-use-flash-attn-library-for-advanced-features)Copy Anchor Link
 
 For multi-query attention, sliding window, or H100 FP8.
 
 Copy this checklist:
+
+Copy Text
 
 ```
 flash-attn Library Setup:
@@ -188,6 +212,8 @@ flash-attn Library Setup:
 
 **Step 1: Install flash-attn library**
 
+Copy Text
+
 ```
 # NVIDIA GPUs (CUDA 12.0+)
 pip install flash-attn --no-build-isolation
@@ -197,6 +223,8 @@ python -c "from flash_attn import flash_attn_func; print('Success')"
 ```
 
 **Step 2: Modify attention code**
+
+Copy Text
 
 ```
 from flash_attn import flash_attn_func
@@ -222,6 +250,8 @@ out = out.transpose(1, 2)  # Back to [batch, heads, seq, dim]
 
 Multi-query attention (shared K/V across heads):
 
+Copy Text
+
 ```
 from flash_attn import flash_attn_func
 
@@ -231,6 +261,8 @@ out = flash_attn_func(q, k, v)  # Automatically handles MQA
 ```
 
 Sliding window attention (local attention):
+
+Copy Text
 
 ```
 # Only attend to window of 256 tokens before/after
@@ -242,6 +274,8 @@ out = flash_attn_func(
 ```
 
 **Step 4: Benchmark performance**
+
+Copy Text
 
 ```
 import torch
@@ -266,11 +300,13 @@ print(f"Time per iteration: {(end-start)/100*1000:.2f}ms")
 print(f"Memory allocated: {torch.cuda.max_memory_allocated()/1e9:.2f}GB")
 ```
 
-### Workflow 3: H100 FP8 optimization (FlashAttention-3)
+### [Workflow 3: H100 FP8 optimization (FlashAttention-3)](#workflow-3-h100-fp8-optimization-flashattention-3)Copy Anchor Link
 
 For maximum performance on Hopper GPUs (H100).
 
 > **Important:** The pip package `flash-attn` (2.8.x) ships **FlashAttention-2 only** — it does **not** contain FA3 or FP8 H100 kernels, and `flash_attn_func` does **not** auto-use FP8. FlashAttention-3 is a separate **beta** build compiled from source from the repo's `hopper/` directory, exposed via the `flash_attn_interface` module. FA3 supports FP16/BF16 forward+backward and **FP8 forward only**.
+
+Copy Text
 
 ```
 FP8 Setup:
@@ -281,6 +317,8 @@ FP8 Setup:
 
 **Step 1: Verify H100 GPU**
 
+Copy Text
+
 ```
 nvidia-smi --query-gpu=name --format=csv
 # Should show "H100" or "H800"
@@ -289,6 +327,8 @@ nvidia-smi --query-gpu=name --format=csv
 **Step 2: Build & install FlashAttention-3 from source**
 
 FA3 is NOT included in `pip install flash-attn`. Build it from the `hopper/` subdirectory:
+
+Copy Text
 
 ```
 git clone https://github.com/Dao-AILab/flash-attention.git
@@ -300,6 +340,8 @@ python setup.py install
 **Step 3: Use the FA3 interface (FP8 forward)**
 
 FA3 exposes its own module `flash_attn_interface` (distinct from the FA2 `flash_attn`). FP8 is a **forward-only** path and expects `float8_e4m3fn` inputs:
+
+Copy Text
 
 ```
 import torch
@@ -319,7 +361,7 @@ out = flash_attn_func(q_fp8, k_fp8, v_fp8, causal=True)
 # FP16/BF16 forward+backward is also supported by the FA3 interface.
 ```
 
-## When to use vs alternatives
+## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
 
 **Use Flash Attention when:**
 
@@ -335,17 +377,21 @@ out = flash_attn_func(q_fp8, k_fp8, v_fp8, causal=True)
 -   **xFormers**: Need more attention variants (not just speed)
 -   **Memory-efficient attention**: CPU inference (Flash Attention needs GPU)
 
-## Common issues
+## [Common issues](#common-issues)Copy Anchor Link
 
 **Issue: ImportError: cannot import flash\_attn**
 
 Install with no-build-isolation flag:
+
+Copy Text
 
 ```
 pip install flash-attn --no-build-isolation
 ```
 
 Or install CUDA toolkit first:
+
+Copy Text
 
 ```
 conda install cuda -c nvidia
@@ -367,6 +413,8 @@ Check sequence length is sufficient.
 
 Verify GPU supports Flash Attention:
 
+Copy Text
+
 ```
 import torch
 print(torch.cuda.get_device_capability())
@@ -383,19 +431,21 @@ Flash Attention requires:
 
 Check dtype is float16 or bfloat16 (not float32):
 
+Copy Text
+
 ```
 q = q.to(torch.float16)  # Or torch.bfloat16
 ```
 
 Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 
-## Advanced topics
+## [Advanced topics](#advanced-topics)Copy Anchor Link
 
 **Integration with HuggingFace Transformers**: See [references/transformers-integration.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/flash-attention/references/transformers-integration.md) for enabling Flash Attention in BERT, GPT, Llama models.
 
 **Performance benchmarks**: See [references/benchmarks.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/flash-attention/references/benchmarks.md) for detailed speed and memory comparisons across GPUs and sequence lengths.
 
-## Hardware requirements
+## [Hardware requirements](#hardware-requirements)Copy Anchor Link
 
 -   **GPU**: NVIDIA Ampere+ (A100, A10, A30) or AMD MI200+
 -   **VRAM**: Same as standard attention (Flash Attention doesn't increase memory)
@@ -404,10 +454,26 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 
 **Not supported**: V100 (Volta), CPU inference
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   Paper: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness" (NeurIPS 2022)
 -   Paper: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning" (ICLR 2024)
 -   Blog: [https://tridao.me/blog/2024/flash3/](https://tridao.me/blog/2024/flash3/)
 -   GitHub: [https://github.com/Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)
 -   PyTorch docs: [https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled\_dot\_product\_attention.html](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
+
+[
+
+Faiss
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-faiss)[
+
+Lambda Labs
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)

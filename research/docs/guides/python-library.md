@@ -1,14 +1,18 @@
-# Using Hermes as a Python Library
+# Using Hermes as a Python LibraryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/python-library
+
+Guides & Tutorials
 
 Hermes isn't just a CLI tool. You can import `AIAgent` directly and use it programmatically in your own Python scripts, web applications, or automation pipelines. This guide shows you how.
 
 * * *
 
-## Installation
+## [Installation](#installation)Copy Anchor Link
 
 Clone Hermes and prepare its source environment through PM. The Bash recipe is:
+
+Copy Text
 
 ```
 git clone https://github.com/NousResearch/hermes-agent.git
@@ -24,9 +28,11 @@ The same environment variables used by the CLI are required when using Hermes as
 
 * * *
 
-## Basic Usage
+## [Basic Usage](#basic-usage)Copy Anchor Link
 
 The simplest way to use Hermes is the `chat()` method — pass a message, get a string back:
+
+Copy Text
 
 ```
 from run_agent import AIAgent
@@ -47,9 +53,11 @@ Always set `quiet_mode=True` when embedding Hermes in your own code. Without it,
 
 * * *
 
-## Full Conversation Control
+## [Full Conversation Control](#full-conversation-control)Copy Anchor Link
 
 For more control over the conversation, use `run_conversation()` directly. It returns a dictionary with the full response, message history, and metadata:
+
+Copy Text
 
 ```
 agent = AIAgent(
@@ -75,6 +83,8 @@ The returned dictionary contains:
 
 You can also pass a custom system message that overrides the ephemeral system prompt for that call:
 
+Copy Text
+
 ```
 result = agent.run_conversation(
     user_message="Explain quicksort",
@@ -84,9 +94,11 @@ result = agent.run_conversation(
 
 * * *
 
-## Configuring Tools
+## [Configuring Tools](#configuring-tools)Copy Anchor Link
 
 Control which toolsets the agent has access to using `enabled_toolsets` or `disabled_toolsets`:
+
+Copy Text
 
 ```
 # Only enable web tools (browsing, search)
@@ -110,9 +122,11 @@ Use `enabled_toolsets` when you want a minimal, locked-down agent (e.g., only we
 
 * * *
 
-## Multi-turn Conversations
+## [Multi-turn Conversations](#multi-turn-conversations)Copy Anchor Link
 
 Maintain conversation state across multiple turns by passing the message history back in:
+
+Copy Text
 
 ```
 agent = AIAgent(
@@ -136,9 +150,11 @@ The `conversation_history` parameter accepts the `messages` list from a previous
 
 * * *
 
-## Saving Trajectories
+## [Saving Trajectories](#saving-trajectories)Copy Anchor Link
 
 Enable trajectory saving to capture conversations in ShareGPT format — useful for generating training data or debugging:
+
+Copy Text
 
 ```
 agent = AIAgent(
@@ -155,9 +171,11 @@ Each conversation is appended as a single JSONL line, making it easy to collect 
 
 * * *
 
-## Custom System Prompts
+## [Custom System Prompts](#custom-system-prompts)Copy Anchor Link
 
 Use `ephemeral_system_prompt` to set a custom system prompt that guides the agent's behavior but is **not** saved to trajectory files (keeping your training data clean):
+
+Copy Text
 
 ```
 agent = AIAgent(
@@ -174,15 +192,19 @@ This is ideal for building specialized agents — a code reviewer, a documentati
 
 * * *
 
-## Batch Processing
+## [Batch Processing](#batch-processing)Copy Anchor Link
 
 For running many prompts in parallel, Hermes includes `batch_runner.py`. It manages concurrent `AIAgent` instances with proper resource isolation:
+
+Copy Text
 
 ```
 python batch_runner.py --input prompts.jsonl --output results.jsonl
 ```
 
 Each prompt gets its own `task_id` and isolated environment. If you need custom batch logic, you can build your own using `AIAgent` directly:
+
+Copy Text
 
 ```
 import concurrent.futures
@@ -216,9 +238,11 @@ Always create a **new `AIAgent` instance per thread or task**. The agent maintai
 
 * * *
 
-## Integration Examples
+## [Integration Examples](#integration-examples)Copy Anchor Link
 
-### FastAPI Endpoint
+### [FastAPI Endpoint](#fastapi-endpoint)Copy Anchor Link
+
+Copy Text
 
 ```
 from fastapi import FastAPI
@@ -243,7 +267,9 @@ async def chat(request: ChatRequest):
     return {"response": response}
 ```
 
-### Discord Bot
+### [Discord Bot](#discord-bot)Copy Anchor Link
+
+Copy Text
 
 ```
 import discord
@@ -270,7 +296,9 @@ async def on_message(message):
 client.run("YOUR_DISCORD_TOKEN")
 ```
 
-### CI/CD Pipeline Step
+### [CI/CD Pipeline Step](#cicd-pipeline-step)Copy Anchor Link
+
+Copy Text
 
 ```
 #!/usr/bin/env python3
@@ -296,7 +324,7 @@ print(review)
 
 * * *
 
-## Key Constructor Parameters
+## [Key Constructor Parameters](#key-constructor-parameters)Copy Anchor Link
 
 Parameter
 
@@ -404,7 +432,7 @@ Platform hint (`"discord"`, `"telegram"`, etc.)
 
 * * *
 
-## Important Notes
+## [Important Notes](#important-notes)Copy Anchor Link
 
 tip
 
@@ -417,3 +445,19 @@ warning
 -   **Thread safety**: Create one `AIAgent` per thread or task. Never share an instance across concurrent calls.
 -   **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
 -   **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
+
+[
+
+Tutorial: Team Telegram Assistant
+
+Previous Page
+
+](/docs/guides/team-telegram-assistant)[
+
+Use MCP with Hermes
+
+Next Page
+
+](/docs/guides/use-mcp-with-hermes)

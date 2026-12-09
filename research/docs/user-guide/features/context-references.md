@@ -1,10 +1,12 @@
-# Context References
+# Context ReferencesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/context-references
 
+FeaturesCore
+
 Type `@` followed by a reference to inject content directly into your message. Hermes expands the reference inline and appends the content under an `--- Attached Context ---` section.
 
-## Supported References
+## [Supported References](#supported-references)Copy Anchor Link
 
 Syntax
 
@@ -38,7 +40,9 @@ Inject last N commits with patches (max 10)
 
 Fetch and inject web page content
 
-## Usage Examples
+## [Usage Examples](#usage-examples)Copy Anchor Link
+
+Copy Text
 
 ```
 Review @file:src/main.py and suggest improvements
@@ -54,13 +58,15 @@ Summarize this article @url:https://arxiv.org/abs/2301.00001
 
 Multiple references work in a single message:
 
+Copy Text
+
 ```
 Check @file:main.py, and also @file:test.py.
 ```
 
 Trailing punctuation (`,`, `.`, `;`, `!`, `?`) is automatically stripped from reference values.
 
-## CLI Tab Completion
+## [CLI Tab Completion](#cli-tab-completion)Copy Anchor Link
 
 In the interactive CLI, typing `@` triggers autocomplete:
 
@@ -68,9 +74,11 @@ In the interactive CLI, typing `@` triggers autocomplete:
 -   `@file:` and `@folder:` trigger filesystem path completion with file size metadata
 -   Bare `@` followed by partial text shows matching files and folders from the current directory
 
-## Line Ranges
+## [Line Ranges](#line-ranges)Copy Anchor Link
 
 The `@file:` reference supports line ranges for precise content injection:
+
+Copy Text
 
 ```
 @file:src/main.py:42        # Single line 42
@@ -79,7 +87,7 @@ The `@file:` reference supports line ranges for precise content injection:
 
 Lines are 1-indexed. Invalid ranges are silently ignored (full file is returned).
 
-## Size Limits
+## [Size Limits](#size-limits)Copy Anchor Link
 
 Context references are bounded to prevent overwhelming the model's context window:
 
@@ -113,9 +121,9 @@ Git commits
 
 `@git:N` clamped to range \[1, 10\]
 
-## Security
+## [Security](#security)Copy Anchor Link
 
-### Sensitive Path Blocking
+### [Sensitive Path Blocking](#sensitive-path-blocking)Copy Anchor Link
 
 These paths are always blocked from `@file:` references to prevent credential exposure:
 
@@ -128,21 +136,21 @@ These directories are fully blocked (any file inside):
 
 -   `~/.ssh/`, `~/.aws/`, `~/.gnupg/`, `~/.kube/`, `$HERMES_HOME/skills/.hub/`
 
-### Path Traversal Protection
+### [Path Traversal Protection](#path-traversal-protection)Copy Anchor Link
 
 All paths are resolved relative to the working directory. References that resolve outside the allowed workspace root are rejected.
 
-### Binary File Detection
+### [Binary File Detection](#binary-file-detection)Copy Anchor Link
 
 Binary files are detected via MIME type and null-byte scanning. Known text extensions (`.py`, `.md`, `.json`, `.yaml`, `.toml`, `.js`, `.ts`, etc.) bypass MIME-based detection. Binary files are rejected with a warning.
 
-## Platform Availability
+## [Platform Availability](#platform-availability)Copy Anchor Link
 
 Context references are primarily a **CLI feature**. They work in the interactive CLI where `@` triggers tab completion and references are expanded before the message is sent to the agent.
 
-In **messaging platforms** (Telegram, Discord, etc.), the `@` syntax is not expanded by the gateway — messages are passed through as-is. The agent itself can still reference files via the `read_file`, `search_files`, and `web_extract` tools.
+In **messaging platforms** (Telegram, Discord, etc.) there is no tab completion, but the gateway expands references in the message you send, resolved against the gateway's working directory (`terminal.cwd`). Only your own message, including text files you attach to it, is read for references. Text that surrounds your message in the turn stays literal: quoted replies, recent channel history, sender names, image descriptions, voice transcripts and attachment notes. So does text a platform adds to your message that you did not write: Slack link previews, the display names of people and user groups you mention on Slack, shared contacts (Telegram, WhatsApp), the name and address of a shared place (Telegram, WhatsApp, LINE) and LINE sticker keywords. A text file attached to someone else's message that you reply to, to a message you forward on Discord or Slack, or another member's file you share on Slack, is handed to the agent as a saved file rather than pasted into your message. Some platforms still put other people's text into your message itself, and references in it are read: forwarded messages (Discord, Slack, Telegram and WhatsApp; on Telegram and WhatsApp a forwarded text file's content is included), Slack message links you paste, and the earlier mail quoted in an email reply. The agent itself can still reference files via the `read_file`, `search_files`, and `web_extract` tools.
 
-## Interaction with Context Compression
+## [Interaction with Context Compression](#interaction-with-context-compression)Copy Anchor Link
 
 When conversation context is compressed, the expanded reference content is included in the compression summary. This means:
 
@@ -150,7 +158,9 @@ When conversation context is compressed, the expanded reference content is inclu
 -   If the conversation is later compressed, the file content is summarized (not preserved verbatim)
 -   For very large files, consider using line ranges (`@file:main.py:100-200`) to inject only relevant sections
 
-## Common Patterns
+## [Common Patterns](#common-patterns)Copy Anchor Link
+
+Copy Text
 
 ```
 # Code review workflow
@@ -168,7 +178,7 @@ Compare the approaches in @url:https://arxiv.org/abs/2301.00001
 and @url:https://arxiv.org/abs/2301.00002
 ```
 
-## Error Handling
+## [Error Handling](#error-handling)Copy Anchor Link
 
 Invalid references produce inline warnings rather than failures:
 
@@ -203,3 +213,19 @@ Warning: "path is a sensitive credential file"
 Path outside workspace
 
 Warning: "path is outside the allowed workspace"
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-references.md)
+
+[
+
+Context Files
+
+Previous Page
+
+](/docs/user-guide/features/context-files)[
+
+Mixture of Agents
+
+Next Page
+
+](/docs/user-guide/features/mixture-of-agents)

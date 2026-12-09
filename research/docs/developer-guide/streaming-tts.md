@@ -1,10 +1,12 @@
-# Streaming TTS
+# Streaming TTSCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/streaming-tts
 
+Developer GuideInternals
+
 Hermes can stream TTS audio as it arrives from the provider, instead of waiting for the full audio before playing. This is used by voice mode (CLI/TUI live conversation), the dashboard speak-stream WebSocket, and — via the gateway `StreamingTTSConsumer` — any platform adapter that opts into streaming audio. Voice replies start speaking after the first clause instead of after full generation + synthesis.
 
-## Architecture
+## [Architecture](#architecture)Copy Anchor Link
 
 The streaming pipeline has four parts:
 
@@ -15,7 +17,7 @@ The streaming pipeline has four parts:
 
 Providers with no chunked API still get per-_sentence_ playback via the proven sync `text_to_speech_tool` path, so edge (the default) is conversational too. All spoken text is cleaned by `speech.synthesis.text_normalize.prepare_spoken_text` (one cleaner, all paths).
 
-## How to pick a provider
+## [How to pick a provider](#how-to-pick-a-provider)Copy Anchor Link
 
 By default the dispatcher streams with the provider you already configured (`tts.provider`) when that provider has a chunked API — it never silently swaps your voice for a different provider just to get streaming.
 
@@ -23,6 +25,8 @@ To override, set `tts.streaming.provider` in your `config.yaml`:
 
 -   a provider name (`elevenlabs`, `gemini`, `openai`, `xai`) pins that streamer
 -   `auto` walks the priority list `elevenlabs → gemini → openai → xai` and uses the first one whose credentials resolve — an explicit opt-in to "best chunked voice available"
+
+Copy Text
 
 ```
 tts:
@@ -35,7 +39,7 @@ tts:
     voice: Kore
 ```
 
-## Capability matrix
+## [Capability matrix](#capability-matrix)Copy Anchor Link
 
 Provider
 
@@ -95,7 +99,7 @@ the plugin's own
 
 All credential lookups go through `resolve_provider_secret()` (config > env/.env > credential pool) — never bare env reads. Streamed bodies are capped at 16 MiB per sentence, mirroring the sync providers' bounded upstream-body invariant.
 
-## Adding a new streaming provider
+## [Adding a new streaming provider](#adding-a-new-streaming-provider)Copy Anchor Link
 
 1.  Subclass `StreamingTTSProvider` in `speech/synthesis/streaming.py`
 2.  Set `sample_rate` (and `channels` / `sample_width` if not int16 mono)
@@ -105,11 +109,11 @@ All credential lookups go through `resolve_provider_secret()` (config > env/.env
 
 The ABC enforces the contract; the registry makes the provider discoverable; the dispatcher (`stream_tts_to_speaker`) and the gateway consumer handle the sentence buffer, stop events, and audio sink for free.
 
-## Plugin providers
+## [Plugin providers](#plugin-providers)Copy Anchor Link
 
 A plugin `TTSProvider` (registered with `ctx.register_tts_provider()`) joins this path without core changes. It sets `streams_pcm = True` and a positive `stream_sample_rate`, and its `stream(text, format="pcm", voice=, model=, speed=)` yields int16 mono PCM. `resolve_streaming_provider` adapts it (`speech.synthesis.streaming._PluginPCMStreamer`) under the same routing rules as the sync dispatcher (`speech.synthesis.plugins`): built-in names never reach the registry, a same-named `type: command` provider wins, and the plugin gets the same `tts.voice` / `tts.model` / `tts.speed` as `synthesize()`. A configured plugin streams first. Under `tts.streaming.provider: auto` it is tried only after the built-in priority list. `streams_pcm`, `stream_sample_rate` and `is_available()` are read every time a streamer is resolved. If the rate is missing or the provider reports unavailable, Hermes keeps per-sentence synthesis. As with the built-in streamers, the speaker pipeline prefetches up to three sentences, so a plugin's `stream()` must tolerate concurrent calls (the sync path serializes `synthesize()`; this path does not).
 
-## Gateway streaming (platform adapters)
+## [Gateway streaming (platform adapters)](#gateway-streaming-platform-adapters)Copy Anchor Link
 
 `gateway/streaming_tts_consumer.py` bridges agent deltas to an adapter's streaming-audio seam. Adapters opt in by overriding, on `BasePlatformAdapter`:
 
@@ -117,3 +121,19 @@ A plugin `TTSProvider` (registered with `ctx.register_tts_provider()`) joins thi
 -   `begin_streaming_tts / write_streaming_tts / finish_streaming_tts / abort_streaming_tts`
 
 All default to unsupported/no-op, so existing adapters are untouched. When a turn's streaming audio completes, the whole-file auto-TTS reply for that turn is suppressed (no double playback); when streaming fails before any audio was audible, the gateway falls back to the legacy whole-file voice reply.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/streaming-tts.md)
+
+[
+
+Relay Shared Metrics
+
+Previous Page
+
+](/docs/developer-guide/relay-shared-metrics)[
+
+Billing Lifecycle (TUI)
+
+Next Page
+
+](/docs/developer-guide/billing-lifecycle)

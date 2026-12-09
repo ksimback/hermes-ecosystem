@@ -1,8 +1,12 @@
-# Plugin Catalog
+# Plugin CatalogCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog
 
+FeaturesCore
+
 The plugin catalog is a curated, human-reviewed directory of Hermes plugins you can install by name with a single command:
+
+Copy Text
 
 ```
 hermes plugins install <name>
@@ -14,7 +18,7 @@ The catalog complements — it does not replace — the existing [plugin system]
 
 During desktop onboarding, the setup guide can also offer catalog plugins and skills through an approval card. Each row installs into your `default` agent only when you click Install, at the same reviewed commit this page describes.
 
-## What's in an entry
+## [What's in an entry](#whats-in-an-entry)Copy Anchor Link
 
 Each catalog entry is a small YAML file in the [`plugin-catalog/`](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog) directory of the hermes-agent repository, declaring:
 
@@ -100,9 +104,9 @@ Up to 6 images shown as a gallery on the plugin page, same host rule as `image` 
 
 `readme`
 
-The plugin page renders the repository README (the entry's `subdir` first, else the repo root) by default. It is fetched **from the pinned commit** at docs build time — never from a branch — so the page shows the README the reviewer read and changes only when the pin does. Set `false` to hide it. GitHub and GitLab repos (optional, default `true`)
+The plugin page renders the repository README (the entry's `subdir` first, else the repo root) by default. It is fetched **from the pinned commit** — never from a branch — so the page shows the README the reviewer read and changes only when the pin does. Set `false` to hide it. GitHub and GitLab repos (optional, default `true`)
 
-## Trust model
+## [Trust model](#trust-model)Copy Anchor Link
 
 The catalog is designed so you know exactly what you're installing:
 
@@ -119,7 +123,9 @@ Catalog review is a point-in-time review
 
 A catalog entry means the pinned commit was looked at by a human, capability declarations were checked, and the repo met the submission bar. It is not a security audit, and it says nothing about other commits in the same repository. Review the code of anything you give credentials to.
 
-## Installing from the catalog
+## [Installing from the catalog](#installing-from-the-catalog)Copy Anchor Link
+
+Copy Text
 
 ```
 # Install a reviewed catalog entry by name (checks out the pinned SHA)
@@ -133,6 +139,8 @@ The install prompt shows the entry's capability summary — declared tools, hook
 
 The catalog name and the plugin's own manifest name can differ. Every later command (`enable`, `disable`, `show`, `capabilities`, `update`, `remove`) accepts either one: the catalog name resolves through the install record Hermes wrote when it cloned the entry, never through a file in the plugin's own repo. For example the `touchdesigner` entry (a portable Agent Plugins v1 package that bundles the twozero MCP server with the `touchdesigner-mcp` skill) installs as `td`, kept short so its generated MCP tool names stay under provider function-name limits:
 
+Copy Text
+
 ```
 hermes plugins install touchdesigner
 hermes plugins enable touchdesigner   # same as: hermes plugins enable td
@@ -142,30 +150,32 @@ In the Desktop app a package with both an agent half and a Desktop half (`deskto
 
 Portable packages can also carry a stdio MCP server. The `snyk` entry pins the Snyk CLI (`npx -y snyk@<version> mcp`) and bundles the `snyk-security-scan` skill, so one install gives Hermes code, dependency, container and IaC scanning plus the workflow for using it; the catalog name and manifest name match:
 
+Copy Text
+
 ```
 hermes plugins install snyk
 hermes plugins enable snyk
 ```
 
-### Platform plugins whose credentials are already set
+### [Platform plugins whose credentials are already set](#platform-plugins-whose-credentials-are-already-set)Copy Anchor Link
 
 When the gateway starts (or rescans a served agent after its `.env` changes), it looks for `category: platform` entries whose `capabilities.requires_env` variables are all set for that agent while the plugin is not installed. A `default: true` entry (official or verified) is installed then, so its adapter starts in the same gateway start. Any other entry is never installed unattended: the gateway logs, and the agent's next chat shows, one line naming `hermes plugins install <name>`. A plugin that was installed automatically once and then removed, or that `plugins.disabled` names, is left alone, and nothing is fetched where `security.allow_lazy_installs` is off.
 
-### Updating a catalog install
+### [Updating a catalog install](#updating-a-catalog-install)Copy Anchor Link
 
 `hermes plugins update <name>` never runs `git pull` for catalog installs — it compares your installed pin against the current catalog pin and, when the catalog moved (via a reviewed PR), prepares and dependency-validates the new SHA before publishing it. Your enabled/disabled state is preserved, and so are files the plugin's repo does not track (the `config.yaml` created from its `.example`, data files, `.env`). Symlinks among those untracked files are never followed into the new code: the update stops before publishing and names them, so replace each with a regular file. Dependency and cache directories (`.venv/`, `venv/`, `node_modules/`, tool caches) are not carried at all, links included; the updated plugin rebuilds its dependencies. For monorepo/subdirectory installs, which do not carry a local Git checkout, update preserves user-state files the new revision does not ship. Plugin code and control surfaces remain revision-owned and are not resurrected from the old install: source files (Python, JavaScript/TypeScript including `.mjs`/`.cjs`/`.jsx`/`.tsx`, shell, Ruby, Perl, PHP), the top-level `dashboard/`, `desktop/`, `skills/`, `sidecar/` and `node_modules/` directories, the plugin manifest, `mcp.json` and dependency metadata (`pyproject.toml`, `package.json`, lockfiles). If a user-state path conflicts with the new tree's file/directory layout, the update stops before publication so the installed copy — and the user's data — remain intact. Edits you made to _tracked_ files are not carried onto the new code; copies are saved under `~/.hermes/plugins-backup/<name>-<sha>/` and the update warns you. If the new pin renames the plugin's manifest, the old directory is removed and your enabled flag follows the new name. `hermes plugins list` shows catalog installs as `catalog:<tier>@<sha>` so you can see provenance at a glance.
 
 PM validates the dependencies of an active plugin before its new code replaces the installed version. A version, scan, dependency, or publication failure keeps the working code and dependency selection. Disabled plugins stay disabled. Provenance is recorded by the installer in `~/.hermes/plugins/.install-metadata.json`, outside the plugin's own tree — a repository cannot ship a file that makes it look like a reviewed catalog install. (The `.hermes-catalog.json` inside the plugin directory is a convenience copy only.) Installing a catalog entry with `--ref <sha>` records the SHA you actually checked out, so `list`, the Desktop Plugins tab and `update` all report it as off the reviewed pin. Custom Git plugins retain their recorded Git/feed update policy but use the same PM validation and publication path.
 
-### Names not in the catalog
+### [Names not in the catalog](#names-not-in-the-catalog)Copy Anchor Link
 
 A bare name that isn't a catalog entry is an error: there is no second, unreviewed name index. Install such plugins by `owner/repo` or Git URL instead (custom source, see below), or submit them to the catalog.
 
-### Live refresh
+### [Live refresh](#live-refresh)Copy Anchor Link
 
 The docs build publishes the catalog as one JSON document (`https://hermes-agent.nousresearch.com/docs/api/plugin-catalog.json`). `search`/`install`/`update` fetch it at most every six hours and cache it under `~/.hermes/cache/`, so new entries and removals reach installed clients without updating Hermes. Offline, the cached copy is used for up to 24 hours, then the copy shipped with your checkout takes over (a failed fetch is remembered for a minute, so `plugins list` and the dashboard's Plugins page pay at most one connection timeout, not one per installed plugin). When the cached document and your checkout disagree on an entry's pin, the newer of the two wins — a git checkout whose catalog was committed after the document was published (a fresh `hermes update`) installs its own pin, never the cached older one. Removals from the in-tree list and the live list are always both enforced, whatever the cache's age.
 
-### Custom git URLs are different
+### [Custom git URLs are different](#custom-git-urls-are-different)Copy Anchor Link
 
 `hermes plugins install <git-url>` still works for any repository, but it bypasses the catalog entirely:
 
@@ -175,16 +185,32 @@ The docs build publishes the catalog as one JSON document (`https://hermes-agent
 
 Use the git-URL path for your own plugins and repos you already trust; use the catalog for discovery.
 
-## Submitting a plugin to the catalog
+## [Submitting a plugin to the catalog](#submitting-a-plugin-to-the-catalog)Copy Anchor Link
 
 Submissions are pull requests that add one `plugin-catalog/<name>.yaml` file. The complete guidelines live in **[Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission)**: what to check before you submit, how the PR and review work, every admission rule, and how pin updates, delisting and removal work. That page mirrors the canonical rules in the [plugin-catalog README](https://github.com/NousResearch/hermes-agent/tree/main/plugin-catalog).
 
 In short, a listed plugin is submitted by its owner (or added in a reviewed maintainer sweep), lives in a public repository, pins an exact commit, passes `hermes plugins validate` in catalog CI, never updates itself, and extends Hermes only through public hooks and the Desktop SDK, never by patching core code or Desktop UI at runtime.
 
-## See also
+## [See also](#see-also)Copy Anchor Link
 
 -   [Plugins](/docs/user-guide/features/plugins) — the plugin system itself: manifest format, enabling, configuration
 -   [Built-in Plugins](/docs/user-guide/features/built-in-plugins) — plugins that ship with Hermes
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — write your own
 -   [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 -   [Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission) — admission rules and the submission guide
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
+
+[
+
+Built-in Plugins
+
+Previous Page
+
+](/docs/user-guide/features/built-in-plugins)[
+
+Scheduled Tasks (Cron)
+
+Next Page
+
+](/docs/user-guide/features/cron)

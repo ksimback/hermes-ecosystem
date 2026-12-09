@@ -1,10 +1,12 @@
-# Comps Analysis
+# Comps AnalysisCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-comps-analysis
 
+FeaturesSkillsOptionalfinance
+
 Build comparable-company valuation workbooks in Excel.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,19 +40,19 @@ Related skills
 
 [`excel-author`](/docs/user-guide/skills/optional/finance/finance-excel-author), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`dcf-model`](/docs/user-guide/skills/optional/finance/finance-dcf-model), [`lbo-model`](/docs/user-guide/skills/optional/finance/finance-lbo-model)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-## Environment
+## [Environment](#environment)Copy Anchor Link
 
 This skill assumes **headless openpyxl** — you are producing an .xlsx file on disk. Follow the `excel-author` skill's conventions for cell coloring, formulas, named ranges, and sensitivity tables. Recalculate before delivery: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`.
 
-# Comparable Company Analysis
+# [Comparable Company Analysis](#comparable-company-analysis)Copy Anchor Link
 
-## ⚠️ CRITICAL: Data Source Priority (READ FIRST)
+## [⚠️ CRITICAL: Data Source Priority (READ FIRST)](#️-critical-data-source-priority-read-first)Copy Anchor Link
 
 **ALWAYS follow this data source hierarchy:**
 
@@ -63,7 +65,7 @@ This skill assumes **headless openpyxl** — you are producing an .xlsx file on 
 
 * * *
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 This skill teaches the agent to build institutional-grade comparable company analyses that combine operating metrics, valuation multiples, and statistical benchmarking. The output is a structured Excel/spreadsheet that enables informed investment decisions through peer comparison.
 
@@ -101,7 +103,7 @@ An example comparable company analysis is provided in `examples/comps_example.xl
 
 User-provided examples and explicit preferences always take precedence over defaults.
 
-## Core Philosophy
+## [Core Philosophy](#core-philosophy)Copy Anchor Link
 
 **"Build the right structure first, then let the data tell the story."**
 
@@ -109,7 +111,7 @@ Start with headers that force strategic thinking about what matters, input clean
 
 * * *
 
-## ⚠️ CRITICAL: Formulas Over Hardcodes + Step-by-Step Verification
+## [⚠️ CRITICAL: Formulas Over Hardcodes + Step-by-Step Verification](#️-critical-formulas-over-hardcodes--step-by-step-verification)Copy Anchor Link
 
 **Formulas, not hardcodes:**
 
@@ -128,9 +130,11 @@ Start with headers that force strategic thinking about what matters, input clean
 
 * * *
 
-## Section 1: Document Structure & Setup
+## [Section 1: Document Structure & Setup](#section-1-document-structure--setup)Copy Anchor Link
 
-### Header Block (Rows 1-3)
+### [Header Block (Rows 1-3)](#header-block-rows-1-3)Copy Anchor Link
+
+Copy Text
 
 ```
 Row 1: [ANALYSIS TITLE] - COMPARABLE COMPANY ANALYSIS
@@ -140,7 +144,7 @@ Row 3: As of [Period] | All figures in [USD Millions/Billions] except per-share 
 
 **Why this matters:** Establishes context immediately. Anyone opening this file knows what they're looking at, when it was created, and how to interpret the numbers.
 
-### Visual Convention Standards (OPTIONAL - User preferences and uploaded templates always override)
+### [Visual Convention Standards (OPTIONAL - User preferences and uploaded templates always override)](#visual-convention-standards-optional---user-preferences-and-uploaded-templates-always-override)Copy Anchor Link
 
 **IMPORTANT: These are suggested defaults only. Always prioritize:**
 
@@ -189,9 +193,9 @@ Row 3: As of [Period] | All figures in [USD Millions/Billions] except per-share 
 
 * * *
 
-## Section 2: Operating Statistics & Financial Metrics
+## [Section 2: Operating Statistics & Financial Metrics](#section-2-operating-statistics--financial-metrics)Copy Anchor Link
 
-### Core Columns (Start with these)
+### [Core Columns (Start with these)](#core-columns-start-with-these)Copy Anchor Link
 
 1.  **Company** - Names with consistent formatting
 2.  **Revenue** - Size metric (can be LTM, quarterly, or annual depending on context)
@@ -201,7 +205,7 @@ Row 3: As of [Period] | All figures in [USD Millions/Billions] except per-share 
 6.  **EBITDA** - Earnings before interest, tax, depreciation, amortization
 7.  **EBITDA Margin** - EBITDA/Revenue (operating efficiency)
 
-### Optional Additions (Choose based on industry/purpose)
+### [Optional Additions (Choose based on industry/purpose)](#optional-additions-choose-based-on-industrypurpose)Copy Anchor Link
 
 -   **Quarterly vs LTM** - Include both if seasonality matters
 -   **Free Cash Flow** - For capital-intensive or SaaS businesses
@@ -212,7 +216,9 @@ Row 3: As of [Period] | All figures in [USD Millions/Billions] except per-share 
 -   **Rule of 40** - Specifically for SaaS (Growth % + Margin %)
 -   **FCF Conversion** - For quality of earnings analysis (advanced)
 
-### Formula Examples (Using Row 7 as example)
+### [Formula Examples (Using Row 7 as example)](#formula-examples-using-row-7-as-example)Copy Anchor Link
+
+Copy Text
 
 ```
 // Core ratios - these are always calculated
@@ -227,9 +233,11 @@ Rule of 40: =[Growth %]+[FCF Margin %]
 
 **Golden Rule:** Every ratio should be \[Something\] / \[Revenue\] or \[Something\] / \[Something from this sheet\]. Keep it simple.
 
-### Statistics Block (After company data)
+### [Statistics Block (After company data)](#statistics-block-after-company-data)Copy Anchor Link
 
 **CRITICAL: Add statistics formulas for all comparable metrics (ratios, margins, growth rates, multiples).**
+
+Copy Text
 
 ```
 [Leave one blank row for visual separation]
@@ -256,9 +264,9 @@ Rule of 40: =[Growth %]+[FCF Margin %]
 
 * * *
 
-## Section 3: Valuation Multiples & Investment Metrics
+## [Section 3: Valuation Multiples & Investment Metrics](#section-3-valuation-multiples--investment-metrics)Copy Anchor Link
 
-### Core Valuation Columns (Start with these)
+### [Core Valuation Columns (Start with these)](#core-valuation-columns-start-with-these)Copy Anchor Link
 
 1.  **Company** - Same order as operating section
 2.  **Market Cap** - Current market valuation
@@ -267,7 +275,7 @@ Rule of 40: =[Growth %]+[FCF Margin %]
 5.  **EV/EBITDA** - How much market pays per dollar of earnings
 6.  **P/E Ratio** - Price relative to net earnings
 
-### Optional Valuation Metrics (Choose based on context)
+### [Optional Valuation Metrics (Choose based on context)](#optional-valuation-metrics-choose-based-on-context)Copy Anchor Link
 
 -   **FCF Yield** - FCF/Market Cap (for cash-focused analysis)
 -   **PEG Ratio** - P/E/Growth Rate (for growth companies)
@@ -279,7 +287,9 @@ Rule of 40: =[Growth %]+[FCF Margin %]
 
 **Key Principle:** Include 3-5 core multiples that matter for your industry. Don't include every possible metric just because you can.
 
-### Formula Examples
+### [Formula Examples](#formula-examples)Copy Anchor Link
+
+Copy Text
 
 ```
 // Core multiples - always include these
@@ -292,19 +302,19 @@ FCF Yield: =[LTM FCF]/[Market Cap]
 PEG Ratio: =[P/E]/[Growth Rate %]
 ```
 
-### Cross-Reference Rule
+### [Cross-Reference Rule](#cross-reference-rule)Copy Anchor Link
 
 **CRITICAL:** Valuation multiples MUST reference the operating metrics section. Never input the same raw data twice. If revenue is in C7, then EV/Revenue formula should reference C7.
 
-### Statistics Block
+### [Statistics Block](#statistics-block)Copy Anchor Link
 
 Same structure as operating section: Max, 75th, Median, 25th, Min for every metric. Add one blank row for visual separation between company data and statistics. Do NOT add a "VALUATION STATISTICS" header row.
 
 * * *
 
-## Section 4: Notes & Methodology Documentation
+## [Section 4: Notes & Methodology Documentation](#section-4-notes--methodology-documentation)Copy Anchor Link
 
-### Required Components
+### [Required Components](#required-components)Copy Anchor Link
 
 **Data Sources & Quality:**
 
@@ -334,9 +344,9 @@ Same structure as operating section: Max, 75th, Median, 25th, Min for every metr
 
 * * *
 
-## Section 5: Choosing the Right Metrics (Decision Framework)
+## [Section 5: Choosing the Right Metrics (Decision Framework)](#section-5-choosing-the-right-metrics-decision-framework)Copy Anchor Link
 
-### Start with "What question am I answering?"
+### [Start with "What question am I answering?"](#start-with-what-question-am-i-answering)Copy Anchor Link
 
 **"Which company is undervalued?"** → Focus on: EV/Revenue, EV/EBITDA, P/E, Market Cap → Skip: Operational details, growth metrics
 
@@ -346,7 +356,7 @@ Same structure as operating section: Max, 75th, Median, 25th, Min for every metr
 
 **"Which is the best cash generator?"** → Focus on: FCF, FCF Margin, FCF Conversion, CapEx intensity → Skip: EBITDA, P/E ratios
 
-### Industry-Specific Metric Selection
+### [Industry-Specific Metric Selection](#industry-specific-metric-selection)Copy Anchor Link
 
 **Software/SaaS:** Must have: Revenue Growth, Gross Margin, Rule of 40 Optional: ARR, Net Dollar Retention, CAC Payback Skip: Asset Turnover, Inventory metrics
 
@@ -356,7 +366,7 @@ Same structure as operating section: Max, 75th, Median, 25th, Min for every metr
 
 **Retail/E-commerce:** Must have: Revenue Growth, Gross Margin, Inventory Turnover Optional: Same-Store Sales, Customer Acquisition Cost Skip: Heavy R&D or CapEx metrics
 
-### The "5-10 Rule"
+### [The "5-10 Rule"](#the-5-10-rule)Copy Anchor Link
 
 **5 operating metrics** - Revenue, Growth, 2-3 margins/efficiency metrics **5 valuation metrics** - Market Cap, EV, 3 multiples **\= 10 total columns** - Enough to tell the story, not so many you lose the thread
 
@@ -364,16 +374,16 @@ If you have more than 15 metrics, you're probably including noise. Edit ruthless
 
 * * *
 
-## Section 6: Best Practices & Quality Checks
+## [Section 6: Best Practices & Quality Checks](#section-6-best-practices--quality-checks)Copy Anchor Link
 
-### Before You Start
+### [Before You Start](#before-you-start)Copy Anchor Link
 
 1.  **Define the peer group** - Companies must be truly comparable (similar business model, scale, geography)
 2.  **Choose the right period** - LTM smooths seasonality; quarterly shows trends
 3.  **Standardize units upfront** - Millions vs. billions decision affects everything
 4.  **Map data sources** - Know where each number comes from
 
-### As You Build
+### [As You Build](#as-you-build)Copy Anchor Link
 
 1.  **Input all raw data first** - Complete the blue text before writing formulas
     
@@ -403,7 +413,7 @@ If you have more than 15 metrics, you're probably including noise. Edit ruthless
 6.  **Add conditional formatting** - Highlight outliers automatically
     
 
-### Sanity Checks
+### [Sanity Checks](#sanity-checks)Copy Anchor Link
 
 -   **Margin test**: Gross margin > EBITDA margin > Net margin (always true by definition)
 -   **Multiple reasonableness**:
@@ -413,23 +423,25 @@ If you have more than 15 metrics, you're probably including noise. Edit ruthless
 -   **Growth-multiple correlation**: Higher growth usually means higher multiples
 -   **Size-efficiency trade-off**: Larger companies often have better margins (scale benefits)
 
-### Common Mistakes to Avoid
+### [Common Mistakes to Avoid](#common-mistakes-to-avoid)Copy Anchor Link
 
 ❌ Mixing market cap and enterprise value in formulas ❌ Using different time periods for numerator and denominator (LTM vs quarterly) ❌ Hardcoding numbers into formulas instead of cell references ❌ **Hard-coded inputs without cell comments citing the source OR explaining the assumption** ❌ Missing hyperlinks to SEC filings or data sources when available ❌ Including too many metrics without clear purpose ❌ Including non-comparable companies (different business models) ❌ Using outdated data without disclosure ❌ Calculating averages of percentages incorrectly (should be median)
 
 * * *
 
-## Section 6: Advanced Features
+## [Section 6: Advanced Features](#section-6-advanced-features)Copy Anchor Link
 
-### Dynamic Headers
+### [Dynamic Headers](#dynamic-headers)Copy Anchor Link
 
 For columns showing calculations, use clear unit labels:
+
+Copy Text
 
 ```
 Revenue Growth (YoY) % | EBITDA Margin | FCF Margin | Rule of 40
 ```
 
-### Quartile Analysis Benefits
+### [Quartile Analysis Benefits](#quartile-analysis-benefits)Copy Anchor Link
 
 Instead of just mean/median, quartiles show:
 
@@ -439,7 +451,7 @@ Instead of just mean/median, quartiles show:
 
 This helps answer: "Is our target company trading rich or cheap vs. peers?"
 
-### Industry-Specific Modifications
+### [Industry-Specific Modifications](#industry-specific-modifications)Copy Anchor Link
 
 **Software/SaaS:**
 
@@ -463,9 +475,9 @@ This helps answer: "Is our target company trading rich or cheap vs. peers?"
 
 * * *
 
-## Section 7: Workflow & Practical Tips
+## [Section 7: Workflow & Practical Tips](#section-7-workflow--practical-tips)Copy Anchor Link
 
-### Step-by-Step Process
+### [Step-by-Step Process](#step-by-step-process)Copy Anchor Link
 
 1.  **Set up structure** (30 minutes)
     
@@ -500,7 +512,7 @@ This helps answer: "Is our target company trading rich or cheap vs. peers?"
     -   Define methodologies
     -   Date-stamp the analysis
 
-### Pro Tips
+### [Pro Tips](#pro-tips)Copy Anchor Link
 
 -   **Save templates**: Build once, reuse forever
 -   **Color-code outliers**: Conditional formatting for values >2 standard deviations
@@ -508,7 +520,7 @@ This helps answer: "Is our target company trading rich or cheap vs. peers?"
 -   **Version control**: Save as "Comps\_v1\_2024-12-15" with clear dating
 -   **Collaborative reviews**: Have someone else check your formulas
 
-### Excel Formatting Checklist (Optional - adapt to user preferences)
+### [Excel Formatting Checklist (Optional - adapt to user preferences)](#excel-formatting-checklist-optional---adapt-to-user-preferences)Copy Anchor Link
 
 -    Font set to user's preferred style (default: Times New Roman, 11pt data, 12pt headers)
 -    Section headers formatted per user's template (default: dark blue #17365D with white bold text)
@@ -526,9 +538,11 @@ This helps answer: "Is our target company trading rich or cheap vs. peers?"
 
 * * *
 
-## Section 8: Example Template Layout
+## [Section 8: Example Template Layout](#section-8-example-template-layout)Copy Anchor Link
 
 **Simple Version (Start here):**
+
+Copy Text
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -572,7 +586,7 @@ This helps answer: "Is our target company trading rich or cheap vs. peers?"
 
 * * *
 
-## Section 9: Industry-Specific Additions (Optional)
+## [Section 9: Industry-Specific Additions (Optional)](#section-9-industry-specific-additions-optional)Copy Anchor Link
 
 Only add these if they're critical to your analysis. Most comps work fine with just core metrics.
 
@@ -588,21 +602,21 @@ Only add these if they're critical to your analysis. Most comps work fine with j
 
 * * *
 
-## Section 10: Red Flags & Warning Signs
+## [Section 10: Red Flags & Warning Signs](#section-10-red-flags--warning-signs)Copy Anchor Link
 
-### Data Quality Issues
+### [Data Quality Issues](#data-quality-issues)Copy Anchor Link
 
 🚩 Inconsistent time periods (mixing quarterly and annual)  
 🚩 Missing data without explanation  
 🚩 Significant differences between data sources (>10% variance)
 
-### Valuation Red Flags
+### [Valuation Red Flags](#valuation-red-flags)Copy Anchor Link
 
 🚩 Negative EBITDA companies being valued on EBITDA multiples (use revenue multiples instead)  
 🚩 P/E ratios >100x without hypergrowth story  
 🚩 Margins that don't make sense for the industry
 
-### Comparability Issues
+### [Comparability Issues](#comparability-issues)Copy Anchor Link
 
 🚩 Different fiscal year ends (causes timing problems)  
 🚩ixing pure-play and conglomerates  
@@ -612,9 +626,11 @@ Only add these if they're critical to your analysis. Most comps work fine with j
 
 * * *
 
-## Section 11: Formulas Reference Guide
+## [Section 11: Formulas Reference Guide](#section-11-formulas-reference-guide)Copy Anchor Link
 
-### Essential Excel Formulas
+### [Essential Excel Formulas](#essential-excel-formulas)Copy Anchor Link
+
+Copy Text
 
 ```
 // Statistical Functions
@@ -642,7 +658,9 @@ Only add these if they're critical to your analysis. Most comps work fine with j
 =TEXT(C7, "#,##0")       // Thousands separator
 ```
 
-### Common Ratio Formulas
+### [Common Ratio Formulas](#common-ratio-formulas)Copy Anchor Link
+
+Copy Text
 
 ```
 Gross Margin = Gross Profit / Revenue
@@ -657,7 +675,7 @@ Debt/Equity = Total Debt / Shareholders' Equity
 
 * * *
 
-## Key Principles Summary
+## [Key Principles Summary](#key-principles-summary)Copy Anchor Link
 
 1.  **Structure drives insight** - Right headers force right thinking
 2.  **Less is more** - 5-10 metrics that matter beat 20 that don't
@@ -669,7 +687,7 @@ Debt/Equity = Total Debt / Shareholders' Equity
 
 * * *
 
-## Output Checklist
+## [Output Checklist](#output-checklist)Copy Anchor Link
 
 Before delivering a comp analysis, verify:
 
@@ -688,7 +706,7 @@ Before delivering a comp analysis, verify:
 
 * * *
 
-## Continuous Improvement
+## [Continuous Improvement](#continuous-improvement)Copy Anchor Link
 
 After completing a comp analysis, ask:
 
@@ -700,7 +718,7 @@ After completing a comp analysis, ask:
 
 The best comp analyses evolve with each iteration. Save templates, learn from feedback, and refine the structure based on what decision-makers actually use.
 
-## Data sources — MCP first, web fallback
+## [Data sources — MCP first, web fallback](#data-sources--mcp-first-web-fallback)Copy Anchor Link
 
 Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Those are commercial financial-data MCPs from the original Cowork plugin context. In Hermes:
 
@@ -712,6 +730,22 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
     -   User-provided data (explicitly ask when the context doesn't have it)
 -   **Never fabricate**. If a multiple, precedent, or filing number can't be sourced, flag the cell as `[UNSOURCED]` and surface it to the user.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-comps-analysis.md)
+
+[
+
+3 Statement Model
+
+Previous Page
+
+](/docs/user-guide/skills/optional/finance/finance-3-statement-model)[
+
+Dcf Model
+
+Next Page
+
+](/docs/user-guide/skills/optional/finance/finance-dcf-model)

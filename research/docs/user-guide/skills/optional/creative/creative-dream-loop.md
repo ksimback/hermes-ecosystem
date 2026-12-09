@@ -1,10 +1,12 @@
-# Dream Loop
+# Dream LoopCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-dream-loop
 
+FeaturesSkillsOptionalcreative
+
 Build stunning 3D scenes via a concept-art fidelity loop.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,24 +40,24 @@ Related skills
 
 [`p5js`](/docs/user-guide/skills/bundled/creative/creative-p5js), [`claude-design`](/docs/user-guide/skills/bundled/creative/creative-claude-design), [`manim-video`](/docs/user-guide/skills/bundled/creative/creative-manim-video)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Dream Loop Skill
+# [Dream Loop Skill](#dream-loop-skill)Copy Anchor Link
 
 An autonomous process for building extremely impressive visuals, especially 3D scenes (games, apps, usually browser three.js/WebGL): generate photorealistic concept art of the ideal result, build it, screenshot the live build, have a judge score screenshot vs concept against a gated ladder, and iterate until convergence. Goal: the most visually stunning result at an acceptable frame rate for the target platform (e.g. 60 fps browser, 120 fps modern mobile).
 
 This skill does NOT cover general web-app functionality, 2D UI design, or non-visual quality — only the visual-fidelity loop.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   User says "dream loop" or asks for a game/scene/app built to a very high level of graphical fidelity.
 -   Follow-up refinement passes on an existing visual product (see Follow-up loops below).
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **Concept art**: the `image_generate` tool. If unavailable, stop and ask the user for a concept image (or an image-generation API to connect to).
 -   **Screenshots**: `browser_exec` — serve the build locally (`python3 -m http.server --bind 127.0.0.1` for static builds), then `new_tab(url)`, `wait_for_load()`, `capture_screenshot()`.
@@ -64,7 +66,7 @@ This skill does NOT cover general web-app functionality, 2D UI design, or non-vi
 
 If you don't have the tools needed for the full loop, flag that to the user early and stop.
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 Stage
 
@@ -120,15 +122,15 @@ Address directives or exit per criteria
 
 —
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
-### 1\. The target concept
+### [1\. The target concept](#1-the-target-concept)Copy Anchor Link
 
 If the user provided a description of a game, scene, or app, proceed — don't ask for clarification unless it's too vague to generate concept art from. If they didn't, ask for it.
 
 Put working context/files in `.dream-loop/` and gitignore it (unless told otherwise).
 
-### 2\. Concept art
+### [2\. Concept art](#2-concept-art)Copy Anchor Link
 
 The concept is a realistic, high-quality, impressive target: the look of a current AAA game running in real time. Physically plausible materials (wet stone, brushed metal, cloth, glass) with real roughness and normal detail, correct proportions, atmosphere (fog, haze, rain, dust, volumetric light), cinematic lighting with a clear key and rich shadows. It should NOT be stylized or an artistic rendition — it should look like a true screenshot of the ideal result.
 
@@ -143,13 +145,13 @@ Prompt for "in-engine screenshot" more than "concept art" and discourage the noi
 
 If you generated the art (the user didn't supply it), pause and confirm it matches the user's vision before starting the build loop.
 
-### 3\. Time budget
+### [3\. Time budget](#3-time-budget)Copy Anchor Link
 
 If the user gives a time budget, record the start time and check the clock between rounds. Don't degrade visual fidelity to hit the budget — strive for the absolute best result, and don't rush work to the judge. Parallelize or distribute work (e.g. `delegate_task` for independent assets) to hit the time goal, but no shortcuts: it's better to hit the time limit with meaningful, beautiful progress than with something broadly complete but ugly.
 
 If no time budget is given, run until an exit criterion — but warn upfront that this may consume a lot of tokens.
 
-### 4\. Build loop
+### [4\. Build loop](#4-build-loop)Copy Anchor Link
 
 Look at the concept art and implement it in one go, making that first pass count across every tier of the score ladder: composition, textures, lighting, details. Sculpt and model assets carefully (or use external ones if allowed); don't settle for basic procedural elements and flat surfaces unless the art style calls for it. Write intermediate files/plans to `.dream-loop/`.
 
@@ -158,15 +160,15 @@ Look at the concept art and implement it in one go, making that first pass count
 -   Do not be lazy with key environmental details (scenery, flooring, buildings): simple shapes look blocky, shiny, flat, and fake. Tiny details and texturing matter and need custom sculpting.
 -   Use `image_generate` for textures, normal maps, skyboxes, etc. — better looking and faster than procedural ones.
 
-### 5\. Screenshot
+### [5\. Screenshot](#5-screenshot)Copy Anchor Link
 
 Serve the build (e.g. `python3 -m http.server --bind 127.0.0.1` in the build dir), then via `browser_exec`: `new_tab('http://127.0.0.1:8000')`, `wait_for_load()`, allow the scene to settle, `capture_screenshot()`. Target the same resolution and aspect ratio as the concept art so the comparison is fair. Save as `.dream-loop/round-N.png`.
 
-### 6\. Self-check before judging
+### [6\. Self-check before judging](#6-self-check-before-judging)Copy Anchor Link
 
 Each time, review the candidate screenshot yourself before submitting. Do not submit half-baked work. Compare screenshot and concept side by side and log an honest assessment of judge-readiness; only submit if confident you've significantly improved the score. Be rigorous and audit every pixel: big stuff (missing/incorrect objects, wrong scale, perspective, positioning) and small stuff (rendering glitches, flat untextured surfaces, ugly lighting, poor contrast, washed-out or oversaturated color, speckles, ugly shadows). Scan surface by surface, object by object, and list findings.
 
-### 7\. Judge
+### [7\. Judge](#7-judge)Copy Anchor Link
 
 Judging should ideally be done by a fresh subagent with a clean context each round (`delegate_task`), to keep it objective and cheap. Give the judge the latest screenshot, the concept, and (from round 2 on) the previous round's screenshot and verdict.
 
@@ -192,7 +194,7 @@ Judge prompt:
 > 
 > No non-actionable feedback ("this looks synthetic") — name the specific causes. Every directive must be actionable this round. Don't round up: if a gate isn't fully passed, the cap holds.
 
-### 8\. Exit criteria
+### [8\. Exit criteria](#8-exit-criteria)Copy Anchor Link
 
 -   **Score >= 8 and target FPS acceptable**: done. Show the user the latest screenshot; ask if they want more iterations.
 -   **Score >= 8 but FPS unacceptable**: optimize — lossless wins first, then minimal-visual-impact ones. Re-judge afterwards to confirm no regression.
@@ -200,11 +202,11 @@ Judge prompt:
 -   **Stalled** (already tried a big structural change, score flat 3 rounds, judge is nitpicking or demanding intractable things like raytracing on a GPU-less machine): stop, tell the user why you're blocked, give options.
 -   **Otherwise**: address all or most heavy-hitting gaps this round, not just the top one — rounds are expensive. Prioritize gaps that move the needle most (lighting, textures, mesh detail). Only revert if the score dropped a full point or more; small dips are judge noise, and reverting a whole round throws out good changes with bad. If one change clearly regressed, undo just that change. Loop.
 
-## Follow-up loops
+## [Follow-up loops](#follow-up-loops)Copy Anchor Link
 
 When building on an existing product (or the user re-invokes the skill for refinements), don't create new concept art in a vacuum — it may diverge from what exists. Instead capture a live screenshot of the current product and prompt `image_generate` to render the best possible version of it (current screenshot → AAA-graphics version of the same shot), then use that as the target. Multiple screens can run parallel judge loops if asked, at higher token cost.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   Overbaked or oversimplified concept art (see failure modes) — fix the concept before building against it.
 -   Submitting half-baked screenshots to the judge; the self-check gate exists for a reason.
@@ -213,7 +215,7 @@ When building on an existing product (or the user re-invokes the skill for refin
 -   Judging both images in one `vision_analyze` call — it takes one image; composite them first.
 -   Screenshotting before the scene loads/settles — add a wait after `wait_for_load()` for asset streaming and animation warm-up.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -   `.dream-loop/concept.png` exists and passed the failure-mode review (and user confirmation, if generated).
 -   Each round has a screenshot, a logged self-assessment, and a judge verdict with score + tier + directives.
@@ -222,3 +224,19 @@ When building on an existing product (or the user re-invokes the skill for refin
 * * *
 
 Adapted from [dream-loop](https://github.com/achimala/dream-loop) by Anshu Chimala (MIT). Upstream license vendored as `LICENSE.txt`.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
+
+[
+
+Draw Your Font
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-draw-your-font)[
+
+Excalidraw
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-excalidraw)

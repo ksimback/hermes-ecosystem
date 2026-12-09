@@ -1,10 +1,12 @@
-# Osint Investigation
+# Osint InvestigationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-osint-investigation
 
+FeaturesSkillsOptionalresearch
+
 Follow the money via public records and sanctions data.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,13 +40,13 @@ Related skills
 
 [`domain-intel`](/docs/user-guide/skills/optional/research/research-domain-intel), [`arxiv`](/docs/user-guide/skills/bundled/research/research-arxiv)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# OSINT Investigation — Public Records Cross-Reference
+# [OSINT Investigation — Public Records Cross-Reference](#osint-investigation--public-records-cross-reference)Copy Anchor Link
 
 Investigative framework for public-records OSINT: government contracts, corporate filings, lobbying, sanctions, offshore leaks, property records, court records, web archives, knowledge bases, and global news. Resolve entities across heterogeneous sources, build cross-links with explicit confidence, run statistical timing tests, and produce structured evidence chains.
 
@@ -52,7 +54,7 @@ Investigative framework for public-records OSINT: government contracts, corporat
 
 Adapted from the MIT-licensed ShinMegamiBoson/OpenPlanter project; expanded to cover identity / property / litigation / archives / news sources that the original didn't address.
 
-## When to use this skill
+## [When to use this skill](#when-to-use-this-skill)Copy Anchor Link
 
 Use when the user asks for:
 
@@ -74,13 +76,15 @@ Do NOT use this skill for:
 -   social-media profile discovery → `sherlock` skill (optional)
 -   US **federal** campaign finance — FEC is intentionally NOT covered here (the API is unreliable for ad-hoc contributor-name queries on the free DEMO\_KEY tier). For federal donations, point users at [https://www.fec.gov/data/](https://www.fec.gov/data/) directly.
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 The agent runs scripts via the `terminal` tool. `SKILL_DIR` is the directory holding this SKILL.md.
 
-### 1\. Identify which sources apply
+### [1\. Identify which sources apply](#1-identify-which-sources-apply)Copy Anchor Link
 
 Read the data-source wiki entries to plan the investigation: list them with `search_files` (`target="files"`, `pattern="*.md"`, `path="SKILL_DIR/references/sources/"`), then `read_file` the ones the case needs:
+
+Copy Text
 
 ```
 # Federal financial / regulatory
@@ -103,11 +107,13 @@ Each entry follows a 9-section template: summary, access, schema, coverage, cros
 
 The **cross-reference potential** section maps join keys between sources — read those first to pick the right pair.
 
-### 2\. Acquire data
+### [2\. Acquire data](#2-acquire-data)Copy Anchor Link
 
 Each source has a stdlib-only fetch script in `SKILL_DIR/scripts/`:
 
 **Federal financial / regulatory**
+
+Copy Text
 
 ```
 # SEC EDGAR filings (corporate disclosures)
@@ -133,6 +139,8 @@ python SKILL_DIR/scripts/fetch_icij_offshore.py --entity "EXAMPLE CORP" \
 ```
 
 **Identity / property / litigation / archives / news**
+
+Copy Text
 
 ```
 # NYC property records (deeds, mortgages, liens) — ACRIS via Socrata
@@ -170,9 +178,11 @@ When a private individual won't be in a source (e.g. SEC EDGAR for a non-public-
 
 Rate-limit notes are in each source's wiki entry. Default fetchers sleep politely between paginated requests. **API keys raise rate limits** for sources that support them (`SEC_USER_AGENT`, `SENATE_LDA_TOKEN`, `OPENCORPORATES_API_TOKEN`, `COURTLISTENER_TOKEN`). All scripts surface 429 responses immediately with the upstream's quota message so the user knows to slow down or supply a key.
 
-### 3\. Resolve entities across sources
+### [3\. Resolve entities across sources](#3-resolve-entities-across-sources)Copy Anchor Link
 
 Normalize names and find matches between two CSV files:
+
+Copy Text
 
 ```
 # Match lobbying clients (Senate LDA) against contract recipients (USAspending)
@@ -210,9 +220,11 @@ low
 
 Output `cross_links.csv` columns: `match_type, confidence, left_name, right_name, left_normalized, right_normalized, left_row, right_row`.
 
-### 4\. Statistical timing correlation (optional)
+### [4\. Statistical timing correlation (optional)](#4-statistical-timing-correlation-optional)Copy Anchor Link
 
 Test whether two time series cluster suspiciously close together — e.g. lobbying filings near contract awards — using a permutation test:
+
+Copy Text
 
 ```
 python SKILL_DIR/scripts/timing_analysis.py \
@@ -228,7 +240,9 @@ python SKILL_DIR/scripts/timing_analysis.py \
 
 The script's column flags are intentionally generic — the original tool was written for donations vs awards, but it works for any (event, payee) time series joined through cross-links. Null hypothesis: event timing is independent of award dates. One-tailed p-value = fraction of permutations with mean nearest-award distance ≤ observed. Minimum 3 events per (payer, vendor) pair to run the test.
 
-### 5\. Build the findings JSON (evidence chain)
+### [5\. Build the findings JSON (evidence chain)](#5-build-the-findings-json-evidence-chain)Copy Anchor Link
+
+Copy Text
 
 ```
 python SKILL_DIR/scripts/build_findings.py \
@@ -239,7 +253,7 @@ python SKILL_DIR/scripts/build_findings.py \
 
 Every finding has `id, title, severity, confidence, summary, evidence[], sources[]`. Each evidence item points back to a specific row in a source CSV. The user (or a follow-up agent) can verify every claim against its source.
 
-## Confidence and evidence discipline
+## [Confidence and evidence discipline](#confidence-and-evidence-discipline)Copy Anchor Link
 
 This is the load-bearing rule of the skill. Tell the user:
 
@@ -249,9 +263,11 @@ This is the load-bearing rule of the skill. Tell the user:
 -   Statistical significance ≠ wrongdoing. p < 0.05 means the timing pattern is unlikely under the null. It does not establish corruption.
 -   All data sources here are public records. They may still contain inaccuracies, stale info, or redactions (GDPR, sealed records).
 
-## Adding a new data source
+## [Adding a new data source](#adding-a-new-data-source)Copy Anchor Link
 
 Use the template:
+
+Copy Text
 
 ```
 cp SKILL_DIR/templates/source-template.md \
@@ -260,16 +276,32 @@ cp SKILL_DIR/templates/source-template.md \
 
 Fill in all 9 sections. Write a `fetch_<source>.py` script in `scripts/` that uses stdlib only and writes a normalized CSV. Update the source list in the "When to use" section above.
 
-## Tools and their limits
+## [Tools and their limits](#tools-and-their-limits)Copy Anchor Link
 
 -   `entity_resolution.py` does NOT use external fuzzy libraries (no rapidfuzz, no jellyfish). Token-bag matching is the upper bound here. If you need Levenshtein, transliteration, or phonetic matching, pip-install separately.
 -   `timing_analysis.py` uses Python's `random` for permutations. For reproducibility, pass `--seed N`.
 -   `fetch_*.py` scripts use `urllib.request` and respect `Retry-After`. Heavy bulk usage may still violate ToS — read each source's legal section first.
 
-## Legal note
+## [Legal note](#legal-note)Copy Anchor Link
 
 All Phase-1 sources are public records. Bulk acquisition is permitted under their respective access terms (FOIA, public records law, ICIJ explicit publication, OFAC public data). However:
 
 -   Some sources rate-limit aggressively. Respect their headers.
 -   Some redact registrant info (GDPR on WHOIS, sealed filings).
 -   Cross-referencing public records to identify private individuals can have ethical implications. The skill produces evidence chains, not accusations.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
+
+[
+
+Llm Wiki
+
+Previous Page
+
+](/docs/user-guide/skills/optional/research/research-llm-wiki)[
+
+Parallel Cli
+
+Next Page
+
+](/docs/user-guide/skills/optional/research/research-parallel-cli)

@@ -1,10 +1,12 @@
-# Persistent Memory
+# Persistent MemoryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/memory
 
+FeaturesCore
+
 Hermes Agent has bounded, curated memory that persists across sessions. This lets it remember your preferences, your projects, your environment, and things it has learned.
 
-## How It Works
+## [How It Works](#how-it-works)Copy Anchor Link
 
 Two files make up the agent's memory:
 
@@ -36,9 +38,11 @@ info
 
 Character limits keep memory focused. Memory does **not** auto-compact: when a write would exceed the limit, the `memory` tool returns an error instead of silently dropping entries. The agent then makes room itself — consolidating or removing entries in the same turn before retrying (see [What Happens When Memory is Full](#what-happens-when-memory-is-full)). Note that `patch` is also bound by the limit: a patch that lengthens an entry can still overflow, so the new text must be shortened (or another entry removed) to fit.
 
-## How Memory Appears in the System Prompt
+## [How Memory Appears in the System Prompt](#how-memory-appears-in-the-system-prompt)Copy Anchor Link
 
 At the start of every session, memory entries are loaded from disk and rendered into the system prompt as a frozen block:
+
+Copy Text
 
 ```
 ══════════════════════════════════════════════
@@ -60,7 +64,7 @@ The format includes:
 
 **Frozen snapshot pattern:** The system prompt injection is captured once at session start and never changes mid-session. This is intentional — it preserves the LLM's prefix cache for performance. When the agent adds/removes memory entries during a session, the changes are persisted to disk immediately but won't appear in the system prompt until the next session starts. Tool responses always show the live state.
 
-## Memory Needs Session Boundaries
+## [Memory Needs Session Boundaries](#memory-needs-session-boundaries)Copy Anchor Link
 
 The whole memory system is built around the moment a session **ends**: `MEMORY.md` and `USER.md` carry the essentials into the next session, and `session_search` fills the gaps once the old context is gone. Inside a single session none of that machinery has a reason to run — everything important is still in the live context, so the agent rarely consults `session_search` and mostly compacts memory entries instead of curating them.
 
@@ -68,11 +72,13 @@ This matters on messaging platforms (Telegram, Discord, etc.), where a chat is d
 
 **Practice:** run `/new` at natural boundaries — a finished task, a change of topic, the start of a day. Each boundary is when memory pays off: the agent re-reads the updated `MEMORY.md`/`USER.md` snapshot, starts from a cheap short context, and reaches for `session_search` when it actually needs history. On the CLI this mostly takes care of itself (every invocation is a new session); on gateways the boundary is yours to create.
 
-## Troubleshooting: "I told it to remember, and the next session it forgot"
+## [Troubleshooting: "I told it to remember, and the next session it forgot"](#troubleshooting-i-told-it-to-remember-and-the-next-session-it-forgot)Copy Anchor Link
 
 The most common report looks like this: you tell the agent where something lives (an Obsidian vault, a project directory, a server), it answers "Done, I'll remember that", and a fresh session has no idea what you mean. Work through these in order — the first one explains the large majority of cases.
 
 1.  **Check whether the write actually happened.** Memory only persists when the model _calls the `memory` tool_; a sentence like "I've added that to my memory" is just text. Open the file and look for the entry:
+    
+    Copy Text
     
     ```
     cat ~/.hermes/memories/MEMORY.md
@@ -92,7 +98,7 @@ The most common report looks like this: you tell the agent where something lives
 
 Two things that do **not** make the agent remember: variables in `.env` (those are credentials and settings, not memory) and facts mentioned in passing without asking for them to be saved. For a location the agent needs on every run of a recurring task, a [skill](/docs/user-guide/features/skills) is often the better home than a memory entry — it loads only when relevant and does not compete for the 2,200-character budget.
 
-## Memory Tool Actions
+## [Memory Tool Actions](#memory-tool-actions)Copy Anchor Link
 
 The agent uses the `memory` tool with these actions:
 
@@ -104,15 +110,19 @@ There is no `read` action — memory content is automatically injected into the 
 
 Every tool call requires a top-level `target`: `"memory"` for agent notes or `"user"` for the user profile. A batch uses that one target for every operation:
 
+Copy Text
+
 ```
 {"target": "user", "operations": [{"action": "add", "content": "User prefers metric units"}]}
 ```
 
 Missing or null targets, and a target inside an operation that differs from the top-level one, return an error before writing or staging approval. Correct the payload and retry; use separate calls to update both stores.
 
-### Substring Matching
+### [Substring Matching](#substring-matching)Copy Anchor Link
 
 The `patch` and `remove` actions use short unique substring matching — you don't need the full entry text. The `old_text` parameter just needs to be a unique substring that identifies exactly one entry:
+
+Copy Text
 
 ```
 # If memory contains "User prefers dark mode in all editors"
@@ -128,9 +138,9 @@ If the substring matches multiple entries, an error is returned asking for a mor
 
 There is no `replace` action. It overwrote the whole matched entry, and models used it as a find-and-swap, which wiped the other facts in multi-fact entries. A `replace` call now returns an error pointing at `patch`; writes staged for approval before this change still apply as staged.
 
-## Two Targets Explained
+## [Two Targets Explained](#two-targets-explained)Copy Anchor Link
 
-### `memory` — Agent's Personal Notes
+### [`memory` — Agent's Personal Notes](#memory--agents-personal-notes)Copy Anchor Link
 
 For information the agent needs to remember about the environment, workflows, and lessons learned:
 
@@ -140,7 +150,7 @@ For information the agent needs to remember about the environment, workflows, an
 -   Completed task diary entries
 -   Skills and techniques that worked
 
-### `user` — User Profile
+### [`user` — User Profile](#user--user-profile)Copy Anchor Link
 
 For information about the user's identity, preferences, and communication style:
 
@@ -150,9 +160,9 @@ For information about the user's identity, preferences, and communication style:
 -   Workflow habits
 -   Technical skill level
 
-## What to Save vs Skip
+## [What to Save vs Skip](#what-to-save-vs-skip)Copy Anchor Link
 
-### Save These (Proactively)
+### [Save These (Proactively)](#save-these-proactively)Copy Anchor Link
 
 The agent saves automatically — you don't need to ask. It saves when it learns:
 
@@ -163,7 +173,7 @@ The agent saves automatically — you don't need to ask. It saves when it learns
 -   **Completed work:** "Migrated database from MySQL to PostgreSQL on 2026-01-15" → save to `memory`
 -   **Explicit requests:** "Remember that my API key rotation happens monthly" → save to `memory`
 
-### Skip These
+### [Skip These](#skip-these)Copy Anchor Link
 
 -   **Trivial/obvious info:** "User asked about Python" — too vague to be useful
 -   **Easily re-discovered facts:** "Python 3.12 supports f-string nesting" — can web search this
@@ -171,7 +181,7 @@ The agent saves automatically — you don't need to ask. It saves when it learns
 -   **Session-specific ephemera:** Temporary file paths, one-off debugging context
 -   **Information already in context files:** SOUL.md and AGENTS.md content
 
-## Capacity Management
+## [Capacity Management](#capacity-management)Copy Anchor Link
 
 Memory has strict character limits to keep system prompts bounded:
 
@@ -193,9 +203,11 @@ user
 
 5-10 entries
 
-### What Happens When Memory is Full
+### [What Happens When Memory is Full](#what-happens-when-memory-is-full)Copy Anchor Link
 
 When you try to add an entry that would exceed the limit, the tool returns an error:
+
+Copy Text
 
 ```
 {
@@ -210,9 +222,11 @@ The agent then reissues one `operations` batch that frees at least the stated nu
 
 **Best practice:** When memory is above 80% capacity (visible in the system prompt header), consolidate entries before adding new ones. For example, merge three separate "project uses X" entries into one comprehensive project description entry.
 
-### Practical Examples of Good Memory Entries
+### [Practical Examples of Good Memory Entries](#practical-examples-of-good-memory-entries)Copy Anchor Link
 
 **Compact, information-dense entries work best:**
+
+Copy Text
 
 ```
 # Good: Packs multiple related facts
@@ -232,15 +246,15 @@ On January 5th, 2026, the user asked me to look at their project which is
 located at ~/code/api. I discovered it uses Go version 1.22 and...
 ```
 
-## Duplicate Prevention
+## [Duplicate Prevention](#duplicate-prevention)Copy Anchor Link
 
 The memory system automatically rejects exact duplicate entries. If you try to add content that already exists, it returns success with a "no duplicate added" message.
 
-## Security Scanning
+## [Security Scanning](#security-scanning)Copy Anchor Link
 
 Memory entries are scanned for injection and exfiltration patterns before being accepted, since they're injected into the system prompt. Content matching threat patterns (prompt injection, credential exfiltration, SSH backdoors) or containing invisible Unicode characters is blocked.
 
-## Session Search
+## [Session Search](#session-search)Copy Anchor Link
 
 Beyond MEMORY.md and USER.md, the agent can search its past conversations using the `session_search` tool:
 
@@ -249,13 +263,15 @@ Beyond MEMORY.md and USER.md, the agent can search its past conversations using 
 -   The agent can find things it discussed weeks ago, even if they're not in its active memory
 -   The agent can also scroll forward/backward inside any session it finds
 
+Copy Text
+
 ```
 hermes sessions list    # Browse past sessions
 ```
 
 See [Session Search Tool](/docs/user-guide/sessions#session-search-tool) for the three calling shapes (discovery / scroll / browse) and the response format.
 
-### session\_search vs memory
+### [session\_search vs memory](#session_search-vs-memory)Copy Anchor Link
 
 Feature
 
@@ -301,7 +317,7 @@ On-demand (searched when needed)
 
 **Memory** is for critical facts that should always be in context. **Session search** is for "did we discuss X last week?" queries where the agent needs to recall specifics from past conversations.
 
-## Learning Journey (`/journey`)
+## [Learning Journey (`/journey`)](#learning-journey-journey)Copy Anchor Link
 
 The learning journey is a timeline view of everything Hermes has learned — saved skills and memory entries plotted over time (oldest at top, newest at bottom), with a playable "constellation" scrubber that replays the build-up. The same graph data drives three surfaces:
 
@@ -331,7 +347,9 @@ Open the node's content (a skill's `SKILL.md` or the memory chunk) in `$EDITOR`.
 
 The same `list` / `delete <id>` / `edit <id>` subcommands work from the in-chat `/journey` command on the CLI, and the desktop panel offers edit/delete on nodes directly.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
+
+Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -348,13 +366,13 @@ Setting **both** `memory_enabled` and `user_profile_enabled` to `false` turns th
 
 With only `memory_enabled: false` (user profile still on), the tool stays — it backs the profile store — but the system prompt swaps the full memory guidance for a narrower profile-only block. The tool schema advertises only the `user` target, and direct or staged writes to disabled `MEMORY.md` are rejected. The inverse configuration advertises only `memory` and rejects `USER.md` writes.
 
-### External recall size
+### [External recall size](#external-recall-size)Copy Anchor Link
 
 External memory providers return their full prefetched context by default, up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000 characters); recall above that still spills so a runaway provider can't overflow the context window. `memory.prefetch_spill_enabled: true` opts the active agent into replacing oversized recall with a head/tail preview and a file path. This can reduce replayed context, but the relevance-ranked middle is no longer immediately visible to the model. Prefer your provider's own recall budget when available.
 
 The opt-in uses the shared `hooks.output_spill` threshold, preview lengths, and directory; `hooks.output_spill.enabled: false` still disables it. Normal plugin hooks continue to spill by default, independently of the memory opt-in. Settings are captured at provider registration: restart Hermes after changing them. See [oversized prefetch results](/docs/developer-guide/memory-provider-plugin#oversized-prefetch-results) for the configuration details.
 
-## Controlling memory writes (`write_approval`)
+## [Controlling memory writes (`write_approval`)](#controlling-memory-writes-write_approval)Copy Anchor Link
 
 By default the agent saves memory freely — including from the background self-improvement review that runs after a turn. If you'd rather approve saves first, set `memory.write_approval: true`. It's a simple on/off gate applied to **both** foreground turns and the background review:
 
@@ -374,6 +392,8 @@ Require approval before anything is saved. In the interactive CLI, foreground wr
 
 Review staged writes from the CLI or any messaging platform:
 
+Copy Text
+
 ```
 /memory pending             # list staged memory writes (auto ones tagged [auto])
 /memory approve <id>        # apply one (or 'all')
@@ -387,9 +407,11 @@ The gate covers writes made through the `memory` tool. It is not a file-system l
 
 A staged `patch` or `remove` (the background review stages these even with the gate off) records the full entry it targets, and `/memory pending` shows it. Approval applies to exactly that entry: if it changed after the write was staged, the write is refused and stays pending for you to reject. A `replace`/`patch`/`remove` staged before this pinning existed has no verifiable target and is refused too: reject it and recreate the change. `/memory approve` lists the full text of every entry it overwrote or removed.
 
-## Background review notifications (`display.memory_notifications`)
+## [Background review notifications (`display.memory_notifications`)](#background-review-notifications-displaymemory_notifications)Copy Anchor Link
 
 After a turn, the background self-improvement review may quietly save a memory or update a skill. This is Hermes' consent-aware learning loop: repeated corrections and durable workflow lessons become compact memory entries or procedural skills, while `write_approval` can stage those writes for review before they affect future sessions. By default it surfaces a short `💾 Memory updated` line in chat so you know it happened. Control how chatty that is:
+
+Copy Text
 
 ```
 display:
@@ -416,9 +438,11 @@ Includes a compact preview of what changed, e.g. `💾 Memory ➕ User prefers t
 
 Successful skill batches name each applied operation in both `on` and `verbose` mode, including supporting-file writes/removals and skill deletion. Staged writes awaiting approval and rolled-back batches are not reported as completed changes. Batch summaries use the applied results rather than assuming requested writes ran.
 
-## Running the review on a cheaper model (`auxiliary.background_review`)
+## [Running the review on a cheaper model (`auxiliary.background_review`)](#running-the-review-on-a-cheaper-model-auxiliarybackground_review)Copy Anchor Link
 
 The review runs on your **main chat model** by default, replaying the conversation — which is already warm in the prompt cache, so it's cheap cache reads. On an expensive main model you can run the review on a cheaper model instead:
+
+Copy Text
 
 ```
 auxiliary:
@@ -431,7 +455,7 @@ When you point it at a model **different** from your main one, the review runs t
 
 Leave it at `auto` (or set it to your main model) and nothing changes — the review keeps running on the main model with the full warm-cache replay.
 
-### Same-model review reasoning
+### [Same-model review reasoning](#same-model-review-reasoning)Copy Anchor Link
 
 A review using the same model as the parent **always inherits the parent's reasoning effort**. Setting `auxiliary.background_review.reasoning_effort` does not override it, whether the route is `auto` or explicitly selects the parent provider/model.
 
@@ -439,9 +463,11 @@ Reasoning settings, the system prompt, the full conversation snapshot, and tool 
 
 To reduce review work without changing the main conversation's effort, adjust `memory.nudge_interval` / `skills.creation_nudge_interval`, disable automatic reviews as described below, or route reviews to a different model. A different-model route uses a digest and does not share the parent's warm prefix; on that route `auxiliary.background_review.reasoning_effort` IS honored (unset = the routed provider's default). A one-time warning is printed when the key is set but the review stays on the main model. These frequency and routing controls do not decouple same-model reasoning.
 
-### Disabling automatic reviews (`enabled`)
+### [Disabling automatic reviews (`enabled`)](#disabling-automatic-reviews-enabled)Copy Anchor Link
 
 The review fork can burn a meaningful share of total tokens on busy hosts. Operators can disable it without zeroing nudge intervals:
+
+Copy Text
 
 ```
 auxiliary:
@@ -451,9 +477,11 @@ auxiliary:
 
 With `enabled: false`, automatic post-turn forks do not spawn; manual `/refine` still works, with or without focus text.
 
-### Capping review cost (`max_input_tokens`)
+### [Capping review cost (`max_input_tokens`)](#capping-review-cost-max_input_tokens)Copy Anchor Link
 
 The review loop replays the conversation on every provider request it makes, so a single review can multiply input tokens across its tool iterations. `max_input_tokens` caps the SUM of replayed input tokens for one review; the loop stops before crossing it. `<= 0` means unlimited.
+
+Copy Text
 
 ```
 auxiliary:
@@ -465,9 +493,11 @@ When the key is unset, the budget is derived from the review model's resolved co
 
 Fork usage is persisted in `session_model_usage` with `task='background_review'` and a completion line is written to `agent.log` (`Background review complete: thread=bg-review calls=… in=… out=… result=…`).
 
-### Allowing a narrowly scoped extra review tool (`extra_tools`)
+### [Allowing a narrowly scoped extra review tool (`extra_tools`)](#allowing-a-narrowly-scoped-extra-review-tool-extra_tools)Copy Anchor Link
 
 Background review can use memory, skill-management, and read-only file tools by default. If an agent provides another tool that is safe for unattended review, opt it in by name:
+
+Copy Text
 
 ```
 auxiliary:
@@ -478,9 +508,11 @@ auxiliary:
 
 The tool must already be available to the parent agent; this setting only adds it to the review fork's runtime whitelist. It does not enable arbitrary tools, and tools not listed here remain denied. Keep the list narrow and prefer tools that stage a proposal for human review rather than applying external or destructive changes directly. The default is an empty list.
 
-### Local models: reviews wait for an idle GPU (`defer`)
+### [Local models: reviews wait for an idle GPU (`defer`)](#local-models-reviews-wait-for-an-idle-gpu-defer)Copy Anchor Link
 
 On a cloud provider the review finishes in seconds and runs alongside whatever you do next. When the review's runtime is the **managed local llama-server** (Settings → Local models), the same fork occupies the GPU your next prompt needs — for minutes on a large model — and sending a new prompt cancels it, discarding the learning. So on the managed local runtime, reviews are **deferred by default**: queued at turn end and executed once the machine has been quiet for a short settle window. Nothing about the review itself changes — same model, same full-transcript replay, same writes — only the execution moment moves.
+
+Copy Text
 
 ```
 auxiliary:
@@ -503,9 +535,11 @@ Old behavior everywhere: spawn immediately at turn end, even on the managed loca
 
 Queued reviews coalesce per session (a newer turn's snapshot replaces the older one — the review replays the whole conversation, so nothing is lost), a review preempted by a new prompt is re-queued instead of discarded, and a review that has waited longer than `defer_max_age_s` runs even if the machine never goes idle. Explicit `/refine` always runs immediately. The queue is in-memory: reviews still pending when the app exits are dropped, same as an in-flight fork would have been.
 
-## Controlling skill writes (`skills.write_approval`)
+## [Controlling skill writes (`skills.write_approval`)](#controlling-skill-writes-skillswrite_approval)Copy Anchor Link
 
 Skills use the same on/off gate, but the review UX differs because a `SKILL.md` is far too large to read in a chat bubble:
+
+Copy Text
 
 ```
 skills:
@@ -513,6 +547,8 @@ skills:
 ```
 
 When `write_approval: true`, skill writes (the `skill_manage` actions create / edit / patch / write\_file / remove\_file / delete) always **stage** regardless of origin. Like the memory gate, it covers writes made through the `skill_manage` tool, not direct edits of skill files by the generic file tools or the terminal. You review the one-line gist inline, but the full diff stays out-of-band:
+
+Copy Text
 
 ```
 /skills pending             # list staged skill writes + a one-line gist each
@@ -524,11 +560,13 @@ When `write_approval: true`, skill writes (the `skill_manage` actions create / e
 
 On a messaging platform, approve a skill from its gist + metadata, or open `/skills diff` on the CLI / dashboard / the staged file under `~/.hermes/pending/skills/<id>.json` when you want to read the whole change. Full details in [Gating agent skill writes](/docs/user-guide/features/skills#gating-agent-skill-writes-skillswrite_approval).
 
-## External Memory Providers
+## [External Memory Providers](#external-memory-providers)Copy Anchor Link
 
 For deeper, persistent memory that goes beyond MEMORY.md and USER.md, external memory provider plugins such as Honcho, Hindsight, Supermemory, Mem0, OpenViking and Holographic (plus the unsupported Hermes Labs ByteRover and RetainDB plugins) are available from the [plugin catalog](/docs/user-guide/features/plugins) via `hermes plugins install <name>`.
 
 External providers run **alongside** built-in memory (never replacing it) and add capabilities like knowledge graphs, semantic search, automatic fact extraction, and cross-session user modeling.
+
+Copy Text
 
 ```
 hermes memory setup      # pick a provider and configure it
@@ -536,3 +574,19 @@ hermes memory status     # check what's active
 ```
 
 See the [Memory Providers](/docs/user-guide/features/memory-providers) guide for full details on each provider, setup instructions, and comparison.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory.md)
+
+[
+
+Curator
+
+Previous Page
+
+](/docs/user-guide/features/curator)[
+
+Memory Providers
+
+Next Page
+
+](/docs/user-guide/features/memory-providers)

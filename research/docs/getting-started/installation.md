@@ -1,6 +1,8 @@
-# Installation
+# InstallationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/installation
+
+Getting Started
 
 Get Hermes Agent up and running in under two minutes!
 
@@ -8,9 +10,9 @@ Platform Support
 
 For the full platform support matrix (which OSes, distribution methods, and platform-gated features are supported), see **[Platform Support](/docs/getting-started/platform-support)**.
 
-## Quick Install
+## [Quick Install](#quick-install)Copy Anchor Link
 
-### Desktop packages on macOS, Windows, and Linux
+### [Desktop packages on macOS, Windows, and Linux](#desktop-packages-on-macos-windows-and-linux)Copy Anchor Link
 
 Download the macOS or Windows package from the [Hermes website](https://hermesagent.com/). Linux AppImages are built on canary and opt-in `--with linux` stable releases, but no download page lists them yet. Until one does, install Hermes on Linux with [`install.sh`](#linux--macos--wsl2), or build an AppImage yourself with `scripts/build-bundle.sh` (see the [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md)). A local build is a one-off commit build: its CLI command is `hermes-<short-sha>`, and it does not update itself.
 
@@ -30,19 +32,23 @@ Desktop bundle OS requirements and fallbacks
 -   **Windows Desktop Bundle (Microsoft Store & `.appinstaller` MSIX):** requires **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64. On Windows 10 or Windows 11 earlier than 22H2, use the [Windows source installer (`install.ps1`)](#windows-native) below or [WSL2](/docs/user-guide/windows-wsl-quickstart).
 -   **Linux Desktop AppImage:** requires **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** on `x86_64` (CUDA/ROCm local engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** on `arm64`, with FUSE (`libfuse2` / FUSE 3) or `--appimage-extract-and-run`. Under `--appimage-extract-and-run` the app runs from a temporary extraction that is deleted when it quits (unless `NO_CLEANUP` is set), so CLI links and the background gateway stop working then. Older glibc systems, musl distros, and headless servers use [`install.sh`](#linux--macos--wsl2) below.
 
-### Without Hermes Desktop:
+### [Without Hermes Desktop:](#without-hermes-desktop)Copy Anchor Link
 
 For a command-line only install without Hermes Desktop, run:
 
-#### Linux / macOS / WSL2
+#### [Linux / macOS / WSL2](#linux--macos--wsl2)Copy Anchor Link
+
+Copy Text
 
 ```
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-#### Windows (native)
+#### [Windows (native)](#windows-native)Copy Anchor Link
 
 Run in powershell:
+
+Copy Text
 
 ```
 iex (irm https://hermesagent.com/install.ps1) 
@@ -50,15 +56,17 @@ iex (irm https://hermesagent.com/install.ps1)
 
 If you want to install & run Hermes Desktop after a command-line only install, simply run
 
+Copy Text
+
 ```
 hermes desktop
 ```
 
-### Android / Termux
+### [Android / Termux](#android--termux)Copy Anchor Link
 
 Use the [Termux APT package](/docs/getting-started/termux) on aarch64 Android devices. Configure its signed repository before running `pkg install hermes-agent`. The desktop/server scripts are not the Termux installation path.
 
-### What the source installer does
+### [What the source installer does](#what-the-source-installer-does)Copy Anchor Link
 
 The scripts clone the source, bootstrap uv, and delegate dependency preparation to PM. PM provides pinned Python, Node.js, npm, pnpm, ripgrep, and FFmpeg. The source installation selects the `all` Python extra, not every optional extra. PM also installs the browser and computer-use tools by default: a pinned Chromium (Chrome for Testing) that Hermes launches for local browsing, and `cua-driver` (the computer-use driver, on macOS, Windows and glibc Linux). If a download fails, the install still completes and prints the command to retry. The browser driver behind `browser_exec` (browser-harness, the engine of the Browser Use CLI) is a regular Python dependency, so every install, the Desktop app included, already has it. Where PM has no Chromium build (Android/Termux, musl Linux), Hermes uses a system `chromium` on `PATH` instead. Other optional tools use their feature-specific installation paths.
 
@@ -70,7 +78,7 @@ The scripts create a launcher and prepare the data directory. Interactive runs a
 
 On a terminal the scripts show one status line per step and write the output of git, uv and the builds to `logs/install.log` under the Hermes data directory; a failed step prints its last lines and the log path. CI (`CI` or `GITHUB_ACTIONS` set), redirected output, `--verbose` / `-Verbose` or `HERMES_INSTALL_VERBOSE=1` stream everything instead.
 
-#### Install layout
+#### [Install layout](#install-layout)Copy Anchor Link
 
 Method
 
@@ -132,9 +140,11 @@ Symlinks in `$PREFIX/bin/`
 
 PM's tool store and per-install Python generations have separate lifetimes. See [Package management](/docs/reference/package-management) for their locations. Do not remove the data root to repair an application installation.
 
-### After Installation
+### [After Installation](#after-installation)Copy Anchor Link
 
 Reload your shell and start chatting:
+
+Copy Text
 
 ```
 source ~/.bashrc   # or: source ~/.zshrc
@@ -142,6 +152,8 @@ hermes             # Start chatting!
 ```
 
 To reconfigure individual settings later, use the dedicated commands:
+
+Copy Text
 
 ```
 hermes model          # Choose your LLM provider and model
@@ -156,6 +168,8 @@ Fastest path: Nous Portal
 
 One subscription covers 300+ models plus the [Tool Gateway](/docs/user-guide/features/tool-gateway) (web search, image generation, TTS, cloud browser). Skip the per-tool key juggling:
 
+Copy Text
+
 ```
 hermes setup --portal
 ```
@@ -168,7 +182,7 @@ You don't need to rebuild your setup from scratch. Restore a full backup with `h
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 For the POSIX source script, provide Git, curl, tar, and SHA-256 utilities. Windows can bootstrap its pinned Git for Windows archive when Git is absent. The script always downloads its verified uv pin; a uv already on your PATH is never used.
 
@@ -184,13 +198,13 @@ Nix is **no longer an explicitly supported install path** (best-effort only). If
 
 * * *
 
-## Manual / Developer Installation
+## [Manual / Developer Installation](#manual--developer-installation)Copy Anchor Link
 
 For a source checkout, start with the [PM developer workflow](/docs/reference/package-management#developer-workflow). It covers activation, daily commands, dependency refresh, and current bootstrap limits. [Development Setup](/docs/developer-guide/contributing#development-setup) covers the separate test environment and checks.
 
 * * *
 
-## Non-Sudo / System Service User Installs
+## [Non-Sudo / System Service User Installs](#non-sudo--system-service-user-installs)Copy Anchor Link
 
 Run the source installer as the intended service user. Its home, tool store, configuration, and launcher must belong to that user.
 
@@ -198,11 +212,15 @@ Run the source installer as the intended service user. Its home, tool store, con
     
 2.  As the service user, run the regular installer:
     
+    Copy Text
+    
     ```
     curl -fsSL https://hermesagent.com/install.sh | bash
     ```
     
 3.  Add the actual launcher directory to the service user's shell environment:
+    
+    Copy Text
     
     ```
     export PATH="$HOME/.local/bin:$PATH"
@@ -212,16 +230,18 @@ Run the source installer as the intended service user. Its home, tool store, con
     
 5.  For a Linux user service that must survive logout, enable lingering as an administrator:
     
+    Copy Text
+    
     ```
     sudo loginctl enable-linger SERVICE_USER
     ```
     
 
-The current source installer does not run Playwright's `--with-deps` step. Apart from Node.js's `libatomic` (see Prerequisites), it does not install system packages. PM manages tool binaries; the administrator supplies system libraries. A service user without sudo gets the exact `libatomic` command to ask an administrator to run. See [Browser automation](/docs/user-guide/features/browser) and [Messaging Gateway](/docs/user-guide/messaging/).
+The current source installer does not run Playwright's `--with-deps` step. Apart from Node.js's `libatomic` (see Prerequisites), it does not install system packages. PM manages tool binaries; the administrator supplies system libraries. A service user without sudo gets the exact `libatomic` command to ask an administrator to run. See [Browser automation](/docs/user-guide/features/browser) and [Messaging Gateway](/docs/user-guide/messaging).
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -241,7 +261,7 @@ Run `hermes config check` then `hermes config migrate`
 
 For more diagnostics, run `hermes doctor` — it will tell you exactly what's missing and how to fix it.
 
-### Symlinked home directories and external storage
+### [Symlinked home directories and external storage](#symlinked-home-directories-and-external-storage)Copy Anchor Link
 
 Hermes supports a symlinked `HERMES_HOME` and symlinked home subdirectories, including `hooks`, `skills`, `sessions`, and `logs`. During home initialization, existing directory links are preserved, and permissions on linked directories (and descendants such as `logs/curator`) are left to their owner.
 
@@ -249,6 +269,22 @@ If a link target is missing, inaccessible, or not a directory, initialization st
 
 `hermes doctor` reports these failures as storage problems, not invalid YAML. Keep your existing `config.yaml`; running `hermes setup` is not the repair for an unavailable directory. This is a directory-availability check, not a mount monitor: an existing directory cannot establish that the intended volume is mounted.
 
-## Install method auto-detection
+## [Install method auto-detection](#install-method-auto-detection)Copy Anchor Link
 
 The update owner depends on the running installation, not only its data home. Source checkouts use the managed Git update path. Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism. `hermes doctor` reports installation provenance. See [Updating & Uninstalling](/docs/getting-started/updating) before changing package-owned files.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
+
+[
+
+Hermes Agent Quickstart
+
+Previous Page
+
+](/docs/getting-started/quickstart)[
+
+Platform Support
+
+Next Page
+
+](/docs/getting-started/platform-support)

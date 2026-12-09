@@ -1,10 +1,12 @@
-# Page Agent
+# Page AgentCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-page-agent
 
+FeaturesSkillsOptionalweb-development
+
 Embed an in-page natural-language GUI copilot in web apps.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,17 +36,17 @@ Tags
 
 `web`, `javascript`, `agent`, `browser`, `gui`, `alibaba`, `embed`, `copilot`, `saas`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# page-agent
+# [page-agent](#page-agent-1)Copy Anchor Link
 
 alibaba/page-agent ([https://github.com/alibaba/page-agent](https://github.com/alibaba/page-agent), 17k+ stars, MIT) is an in-page GUI agent written in TypeScript. It lives inside a webpage, reads the DOM as text (no screenshots, no multi-modal LLM), and executes natural-language instructions like "click the login button, then fill username as John" against the current page. Pure client-side — the host site just includes a script and passes an OpenAI-compatible LLM endpoint.
 
-## When to use this skill
+## [When to use this skill](#when-to-use-this-skill)Copy Anchor Link
 
 Load this skill when a user wants to:
 
@@ -54,23 +56,25 @@ Load this skill when a user wants to:
 -   **Demo or evaluate page-agent** against a local (Ollama) or hosted (Qwen, OpenAI, OpenRouter) LLM
 -   **Build interactive training / product demos** — let an AI walk a user through "how to submit an expense report" live in the real UI
 
-## When NOT to use this skill
+## [When NOT to use this skill](#when-not-to-use-this-skill)Copy Anchor Link
 
 -   User wants **Hermes itself to drive a browser** → use Hermes' built-in `browser_exec` tool (local Chromium or a cloud browser). page-agent is the _opposite_ direction.
 -   User wants **cross-tab automation without embedding** → use Playwright, browser-use, or the page-agent Chrome extension
 -   User needs **visual grounding / screenshots** → page-agent is text-DOM only; use a multimodal browser agent instead
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Node 22.13+ or 24+, npm 10+ (docs claim 11+ but 10.9 works fine)
 -   An OpenAI-compatible LLM endpoint: Qwen (DashScope), OpenAI, Ollama, OpenRouter, or anything speaking `/v1/chat/completions`
 -   Browser with devtools (for debugging)
 
-## Path 1 — 30-second demo via CDN (no install)
+## [Path 1 — 30-second demo via CDN (no install)](#path-1--30-second-demo-via-cdn-no-install)Copy Anchor Link
 
 Fastest way to see it work. Uses alibaba's free testing LLM proxy — **for evaluation only**, subject to their terms.
 
 Add to any HTML page (or paste into the devtools console as a bookmarklet):
+
+Copy Text
 
 ```
 <script src="https://cdn.jsdelivr.net/npm/page-agent@1.8.0/dist/iife/page-agent.demo.js" crossorigin="true"></script>
@@ -80,19 +84,25 @@ A panel appears. Type an instruction. Done.
 
 Bookmarklet form (drop into bookmarks bar, click on any page):
 
+Copy Text
+
 ```
 javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/page-agent@1.8.0/dist/iife/page-agent.demo.js';document.head.appendChild(s);})();
 ```
 
-## Path 2 — npm install into your own web app (production use)
+## [Path 2 — npm install into your own web app (production use)](#path-2--npm-install-into-your-own-web-app-production-use)Copy Anchor Link
 
 Inside an existing web project (React / Vue / Svelte / plain):
+
+Copy Text
 
 ```
 npm install page-agent
 ```
 
 Wire it up with your own LLM endpoint — **never ship the demo CDN to real users**:
+
+Copy Text
 
 ```
 import { PageAgent } from 'page-agent'
@@ -151,9 +161,11 @@ OpenRouter
 
 **Security.** Don't put your `apiKey` in client-side code for a real deployment — proxy LLM calls through your backend and point `baseURL` at your proxy. The demo CDN exists because alibaba runs that proxy for evaluation.
 
-## Path 3 — clone the source repo (contributing, or hacking on it)
+## [Path 3 — clone the source repo (contributing, or hacking on it)](#path-3--clone-the-source-repo-contributing-or-hacking-on-it)Copy Anchor Link
 
 Use this when the user wants to modify page-agent itself, test it against arbitrary sites via a local IIFE bundle, or develop the browser extension.
+
+Copy Text
 
 ```
 git clone https://github.com/alibaba/page-agent.git
@@ -163,6 +175,8 @@ npm ci              # exact lockfile install (or `npm i` to allow updates)
 
 Create `.env` in the repo root with an LLM endpoint. Example:
 
+Copy Text
+
 ```
 LLM_MODEL_NAME=gpt-4o-mini
 LLM_API_KEY=sk-...
@@ -171,6 +185,8 @@ LLM_BASE_URL=https://api.openai.com/v1
 
 Ollama flavor:
 
+Copy Text
+
 ```
 LLM_BASE_URL=http://localhost:11434/v1
 LLM_API_KEY=NA
@@ -178,6 +194,8 @@ LLM_MODEL_NAME=qwen3:14b
 ```
 
 Common commands:
+
+Copy Text
 
 ```
 npm start           # docs/website dev server
@@ -189,6 +207,8 @@ npm run build:ext   # build the extension
 
 **Test on any website** using the local IIFE bundle. Add this bookmarklet:
 
+Copy Text
+
 ```
 javascript:(function(){var s=document.createElement('script');s.src=`http://localhost:5174/page-agent.demo.js?t=${Math.random()}`;s.onload=()=>console.log('PageAgent ready!');document.head.appendChild(s);})();
 ```
@@ -197,7 +217,7 @@ Then: `npm run dev:demo`, click the bookmarklet on any page, and the local build
 
 **Warning:** your `.env` `LLM_API_KEY` is inlined into the IIFE bundle during dev builds. Don't share the bundle. Don't commit it. Don't paste the URL into Slack. (Verified: grepping the public dev bundle returns the literal values from `.env`.)
 
-## Repo layout (Path 3)
+## [Repo layout (Path 3)](#repo-layout-path-3)Copy Anchor Link
 
 Monorepo with npm workspaces. Key packages:
 
@@ -255,7 +275,7 @@ Chrome/Firefox extension
 
 Docs + landing site
 
-## Verifying it works
+## [Verifying it works](#verifying-it-works)Copy Anchor Link
 
 After Path 1 or Path 2:
 
@@ -270,7 +290,7 @@ After Path 3:
 2.  `curl -I http://localhost:5174/page-agent.demo.js` returns `HTTP/1.1 200 OK` with `Content-Type: application/javascript`
 3.  Click the bookmarklet on any site; panel appears
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Demo CDN in production** — don't. It's rate-limited, uses alibaba's free proxy, and their terms forbid production use.
 -   **API key exposure** — any key passed to `new PageAgent({apiKey: ...})` ships in your JS bundle. Always proxy through your own backend for real deployments.
@@ -280,8 +300,24 @@ After Path 3:
 -   **Node version** — the repo declares `^22.13.0 || >=24`. Node 20 will fail `npm ci` with engine errors.
 -   **npm 10 vs 11** — docs say npm 11+; npm 10.9 actually works fine.
 
-## Reference
+## [Reference](#reference)Copy Anchor Link
 
 -   Repo: [https://github.com/alibaba/page-agent](https://github.com/alibaba/page-agent)
 -   Docs: [https://alibaba.github.io/page-agent/](https://alibaba.github.io/page-agent/)
 -   License: MIT (built on browser-use's DOM processing internals, Copyright 2024 Gregor Zunic)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
+
+[
+
+Har Derived Api Client
+
+Previous Page
+
+](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)[
+
+Publish Site
+
+Next Page
+
+](/docs/user-guide/skills/optional/web-development/web-development-publish-site)

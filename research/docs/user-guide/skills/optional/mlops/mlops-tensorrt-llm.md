@@ -1,10 +1,12 @@
-# Tensorrt Llm
+# Tensorrt LlmCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm
 
+FeaturesSkillsOptionalmlops
+
 High-throughput LLM inference on NVIDIA GPUs.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Tags
 
 `Inference Serving`, `TensorRT-LLM`, `NVIDIA`, `Inference Optimization`, `High Throughput`, `Low Latency`, `Production`, `FP8`, `INT4`, `In-Flight Batching`, `Multi-GPU`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# TensorRT-LLM
+# [TensorRT-LLM](#tensorrt-llm-1)Copy Anchor Link
 
 NVIDIA's open-source library for optimizing LLM inference with high performance on NVIDIA GPUs.
 
-## When to use TensorRT-LLM
+## [When to use TensorRT-LLM](#when-to-use-tensorrt-llm)Copy Anchor Link
 
 **Use TensorRT-LLM when:**
 
@@ -70,9 +72,11 @@ NVIDIA's open-source library for optimizing LLM inference with high performance 
 -   Need edge deployment without NVIDIA GPUs
 -   Want simpler GGUF quantization format
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
-### Installation
+### [Installation](#installation)Copy Anchor Link
+
+Copy Text
 
 ```
 # Docker (recommended) — images are on NGC (nvcr.io), not Docker Hub.
@@ -86,7 +90,9 @@ pip install tensorrt_llm
 # Requires CUDA 13.2.1, TensorRT 10.x, Python 3.10-3.12
 ```
 
-### Basic inference
+### [Basic inference](#basic-inference)Copy Anchor Link
+
+Copy Text
 
 ```
 from tensorrt_llm import LLM, SamplingParams
@@ -109,7 +115,9 @@ for output in outputs:
     print(output.text)
 ```
 
-### Serving with trtllm-serve
+### [Serving with trtllm-serve](#serving-with-trtllm-serve)Copy Anchor Link
+
+Copy Text
 
 ```
 # Start server (automatic model download and compilation)
@@ -130,9 +138,9 @@ curl -X POST http://localhost:8000/v1/chat/completions \
   }'
 ```
 
-## Key features
+## [Key features](#key-features)Copy Anchor Link
 
-### Performance optimizations
+### [Performance optimizations](#performance-optimizations)Copy Anchor Link
 
 -   **In-flight batching**: Dynamic batching during generation
 -   **Paged KV cache**: Efficient memory management
@@ -140,22 +148,24 @@ curl -X POST http://localhost:8000/v1/chat/completions \
 -   **Quantization**: FP8, INT4, FP4 for 2-4× faster inference
 -   **CUDA graphs**: Reduced kernel launch overhead
 
-### Parallelism
+### [Parallelism](#parallelism)Copy Anchor Link
 
 -   **Tensor parallelism (TP)**: Split model across GPUs
 -   **Pipeline parallelism (PP)**: Layer-wise distribution
 -   **Expert parallelism**: For Mixture-of-Experts models
 -   **Multi-node**: Scale beyond single machine
 
-### Advanced features
+### [Advanced features](#advanced-features)Copy Anchor Link
 
 -   **Speculative decoding**: Faster generation with draft models
 -   **LoRA serving**: Efficient multi-adapter deployment
 -   **Disaggregated serving**: Separate prefill and generation
 
-## Common patterns
+## [Common patterns](#common-patterns)Copy Anchor Link
 
-### Quantized model (FP8)
+### [Quantized model (FP8)](#quantized-model-fp8)Copy Anchor Link
+
+Copy Text
 
 ```
 from tensorrt_llm import LLM
@@ -171,7 +181,9 @@ llm = LLM(
 outputs = llm.generate(["Summarize this article..."])
 ```
 
-### Multi-GPU deployment
+### [Multi-GPU deployment](#multi-gpu-deployment)Copy Anchor Link
+
+Copy Text
 
 ```
 # Tensor parallelism across 8 GPUs
@@ -182,7 +194,9 @@ llm = LLM(
 )
 ```
 
-### Batch inference
+### [Batch inference](#batch-inference)Copy Anchor Link
+
+Copy Text
 
 ```
 # Process 100 prompts efficiently
@@ -196,7 +210,7 @@ outputs = llm.generate(
 # Automatic in-flight batching for maximum throughput
 ```
 
-## Performance benchmarks
+## [Performance benchmarks](#performance-benchmarks)Copy Anchor Link
 
 **Meta Llama 3-8B** (H100 GPU):
 
@@ -209,7 +223,7 @@ outputs = llm.generate(
 -   FP8 quantization: 2× faster than FP16
 -   Memory: 50% reduction with FP8
 
-## Supported models
+## [Supported models](#supported-models)Copy Anchor Link
 
 -   **LLaMA family**: Llama 2, Llama 3, CodeLlama
 -   **GPT family**: GPT-2, GPT-J, GPT-NeoX
@@ -219,14 +233,30 @@ outputs = llm.generate(
 -   **Vision**: LLaVA, Phi-3-vision
 -   **100+ models** on HuggingFace
 
-## References
+## [References](#references)Copy Anchor Link
 
 -   **[Optimization Guide](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/tensorrt-llm/references/optimization.md)** - Quantization, batching, KV cache tuning
 -   **[Multi-GPU Setup](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/tensorrt-llm/references/multi-gpu.md)** - Tensor/pipeline parallelism, multi-node
 -   **[Serving Guide](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/tensorrt-llm/references/serving.md)** - Production deployment, monitoring, autoscaling
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   **Docs**: [https://nvidia.github.io/TensorRT-LLM/](https://nvidia.github.io/TensorRT-LLM/)
 -   **GitHub**: [https://github.com/NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
 -   **Models**: [https://huggingface.co/models?library=tensorrt\_llm](https://huggingface.co/models?library=tensorrt_llm)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
+
+[
+
+Slime
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-slime)[
+
+Torchtitan
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)

@@ -1,10 +1,12 @@
-# Songsee
+# SongseeCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/media/media-songsee
 
+FeaturesSkillsOptionalmedia
+
 Audio spectrograms/features (mel, chroma, MFCC) via CLI.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,19 +36,21 @@ Tags
 
 `Audio`, `Visualization`, `Spectrogram`, `Music`, `Analysis`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# songsee
+# [songsee](#songsee-1)Copy Anchor Link
 
 Generate spectrograms and multi-panel audio feature visualizations from audio files.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 Requires [Go](https://go.dev/doc/install):
+
+Copy Text
 
 ```
 go install github.com/steipete/songsee/cmd/songsee@latest
@@ -54,7 +58,9 @@ go install github.com/steipete/songsee/cmd/songsee@latest
 
 Optional: `ffmpeg` for formats beyond WAV/MP3.
 
-## Quick Start
+## [Quick Start](#quick-start)Copy Anchor Link
+
+Copy Text
 
 ```
 # Basic spectrogram
@@ -73,7 +79,7 @@ songsee track.mp3 --start 12.5 --duration 8 -o slice.jpg
 cat track.mp3 | songsee - --format png -o out.png
 ```
 
-## Visualization Types
+## [Visualization Types](#visualization-types)Copy Anchor Link
 
 Use `--viz` with comma-separated values:
 
@@ -119,7 +125,7 @@ Spectral flux (onset detection)
 
 Multiple `--viz` types render as a grid in a single image.
 
-## Common Flags
+## [Common Flags](#common-flags)Copy Anchor Link
 
 Flag
 
@@ -157,8 +163,24 @@ Output format: `jpg` or `png`
 
 Output file path
 
-## Notes
+## [Notes](#notes)Copy Anchor Link
 
 -   WAV and MP3 are decoded natively; other formats require `ffmpeg`
 -   Output images can be inspected with `vision_analyze` for automated audio analysis
 -   Useful for comparing audio outputs, debugging synthesis, or documenting audio processing pipelines
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-songsee.md)
+
+[
+
+Gif Search
+
+Previous Page
+
+](/docs/user-guide/skills/optional/media/media-gif-search)[
+
+Accelerate
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-accelerate)

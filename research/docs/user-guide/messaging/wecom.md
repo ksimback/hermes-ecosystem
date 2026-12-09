@@ -1,6 +1,8 @@
-# WeCom (Enterprise WeChat)
+# WeCom (Enterprise WeChat)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/wecom
+
+Messaging PlatformsChinese platforms
 
 Hermes Labs plugin
 
@@ -8,7 +10,9 @@ WeCom is now a Hermes Labs plugin: built by Nous Research, not supported, and li
 
 The [WeCom](https://work.weixin.qq.com/) (Enterprise WeChat) gateway platform is no longer part of Hermes core. It ships as the `wecom` Hermes Labs plugin in [NousResearch/hermes-labs-plugins](https://github.com/NousResearch/hermes-labs-plugins/tree/main/wecom), which carries the full setup guide. The same plugin serves both WeCom modes: the AI Bot WebSocket gateway (this page) and the [self-built app callback](/docs/user-guide/messaging/wecom-callback).
 
-## Install
+## [Install](#install)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes plugins install wecom
@@ -25,3 +29,19 @@ Nothing to do for an agent whose `config.yaml` is from before the move. Every su
 An agent that sets WeCom up after upgrading (credentials, or only `enabled: true`) gets nothing installed: Hermes Labs code is installed only when you ask, so the agent and gateway print one line naming `hermes plugins install wecom`. Run it, and answer yes when it asks to enable the plugin (the default is no; `hermes plugins enable wecom` turns it on later). The dashboard and Desktop Channels pages do not offer Hermes Labs platforms in their list of platforms to add, but once the plugin is enabled and loaded WeCom appears there and is configured like any other channel.
 
 "From before the move" means the agent's `config.yaml` carries a schema stamp below 55 (`_config_version`), or recorded WeCom use when it reached 55. An agent with WeCom settings only in `.env` and no stamped `config.yaml` looks exactly like a new setup, so it is told the command instead: if you ran WeCom that way before upgrading, run `hermes plugins install wecom` once.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/wecom.md)
+
+[
+
+Feishu / Lark
+
+Previous Page
+
+](/docs/user-guide/messaging/feishu)[
+
+WeCom Callback (Self-Built App)
+
+Next Page
+
+](/docs/user-guide/messaging/wecom-callback)

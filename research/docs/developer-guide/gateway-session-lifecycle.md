@@ -1,10 +1,12 @@
-# Session Lifecycle
+# Session LifecycleCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-session-lifecycle
 
+Developer GuideArchitecture
+
 > **Audience:** Gateway developers and maintainers **Source files:** `gateway/session.py` (~1200 lines + `session_*.py` siblings), `gateway/run.py` (~5500 lines facade + `run_*.py` phases), `gateway/config.py` **Last updated:** 2026-06-16
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 A **session** represents a continuous conversation between the agent and one or more users on a messaging platform. The session lifecycle governs when conversations persist, when they reset, how they survive gateway restarts, and how messages queue during concurrent operations.
 
@@ -15,11 +17,11 @@ The session system lives primarily in two modules:
 
 * * *
 
-## 1\. SessionSource — Message Origin Descriptor
+## [1\. SessionSource — Message Origin Descriptor](#1-sessionsource--message-origin-descriptor)Copy Anchor Link
 
 `SessionSource` is a frozen record of _where a message came from_. It is attached to every incoming `MessageEvent` and used for routing, isolation, and context injection.
 
-### Fields
+### [Fields](#fields)Copy Anchor Link
 
 Field
 
@@ -149,18 +151,18 @@ ID of the triggering message. Used for pin/reply/react operations and Discord ID
 
 True when adapter granted access via a platform role (not individual user ID).
 
-### Key Methods
+### [Key Methods](#key-methods)Copy Anchor Link
 
 -   **`description`** (property: `str`) — Human-readable summary e.g. `"DM with Alice"`, `"group: My Group, thread: 12345"`.
 -   **`to_dict()` / `from_dict()`** — Serialization round-trip for persistence in `sessions.json`.
 
 * * *
 
-## 2\. SessionEntry — Active Session Record
+## [2\. SessionEntry — Active Session Record](#2-sessionentry--active-session-record)Copy Anchor Link
 
 `SessionEntry` is the per-session metadata record stored in memory and persisted to `{sessions_dir}/sessions.json`. Each entry maps a `session_key` to its current `session_id`.
 
-### Fields
+### [Fields](#fields-1)Copy Anchor Link
 
 Field
 
@@ -298,7 +300,7 @@ Cost tracking status label.
 
 Last API-reported prompt token count. Used for accurate compression pre-check.
 
-### Boolean Flags (State Machine)
+### [Boolean Flags (State Machine)](#boolean-flags-state-machine)Copy Anchor Link
 
 SessionEntry has several boolean flags that form a simple state machine governing session behavior on the next access.
 
@@ -382,7 +384,9 @@ Why resume was marked: `"restart_timeout"`, `"shutdown_timeout"`, `"restart_inte
 
 Timestamp of the last resume-pending marking.
 
-### State Transition Logic (get\_or\_create\_session)
+### [State Transition Logic (get\_or\_create\_session)](#state-transition-logic-get_or_create_session)Copy Anchor Link
+
+Copy Text
 
 ```
                     ┌──────────┐
@@ -427,11 +431,13 @@ Timestamp of the last resume-pending marking.
 
 * * *
 
-## 3\. SessionStore — Storage and Operations
+## [3\. SessionStore — Storage and Operations](#3-sessionstore--storage-and-operations)Copy Anchor Link
 
 `SessionStore` is the main storage layer. It maintains an in-memory dict (`_entries`) persisted to `sessions.json`, with SQLite (the storage interface's `sessions` and `messages` repositories) as the canonical store for session metadata and message transcripts.
 
-### Constructor
+### [Constructor](#constructor)Copy Anchor Link
+
+Copy Text
 
 ```
 SessionStore(sessions_dir: Path, config: GatewayConfig, has_active_processes_fn=None)
@@ -441,7 +447,7 @@ SessionStore(sessions_dir: Path, config: GatewayConfig, has_active_processes_fn=
 -   `config` — `GatewayConfig` instance for routing and housekeeping settings.
 -   `has_active_processes_fn` — Optional callback keyed by `session_key` to check for running background processes. Sessions with active processes are protected from routing-entry pruning.
 
-### Operations (Methods)
+### [Operations (Methods)](#operations-methods)Copy Anchor Link
 
 Method
 
@@ -511,13 +517,15 @@ Load all messages from a session's SQLite transcript.
 
 Back up `n` user turns via soft-delete (keeps audit trail); thin wrapper over the store's `messages.rewind_user_turn` (`persistence/sqlite/conversation/_store/rewind.py`), the one rewind shared with CLI `/undo`/`/retry` and the TUI. Returns `{rewound_count, turns_undone, target_text}`.
 
-### Internal Helpers
+### [Internal Helpers](#internal-helpers)Copy Anchor Link
 
 -   `_ensure_loaded()` / `_ensure_loaded_locked()` — Load `sessions.json` into `_entries` dict.
 -   `_save()` — Atomic write to `sessions.json` via temp file + `atomic_replace`.
 -   `_generate_session_key(source)` — Delegates to `build_session_key()` with config params.
 
-### Storage Layout
+### [Storage Layout](#storage-layout)Copy Anchor Link
+
+Copy Text
 
 ```
 {sessions_dir}/
@@ -530,17 +538,19 @@ The canonical transcript store is SQLite through the storage interface (`persist
 
 * * *
 
-## 4\. SessionKey Generation Rules
+## [4\. SessionKey Generation Rules](#4-sessionkey-generation-rules)Copy Anchor Link
 
 Session keys are deterministic strings that identify a conversation lane. They are generated by `build_session_key(source, group_sessions_per_user, thread_sessions_per_user)`.
 
-### Key Format
+### [Key Format](#key-format)Copy Anchor Link
+
+Copy Text
 
 ```
 agent:main:{platform}:{chat_type}[:{chat_id}][:{thread_id}][:{participant_id}]
 ```
 
-### DM Rules
+### [DM Rules](#dm-rules)Copy Anchor Link
 
 Scenario
 
@@ -571,7 +581,7 @@ WhatsApp DM (canonicalized)
 -   Without `chat_id`, falls back to `user_id_alt` or `user_id` as participant\_id.
 -   Without any identifier, all DMs on that platform collapse to one shared session.
 
-### Group/Channel Rules
+### [Group/Channel Rules](#groupchannel-rules)Copy Anchor Link
 
 Scenario
 
@@ -609,17 +619,19 @@ WhatsApp group (canonicalized)
 -   `participant_id` = `user_id_alt` or `user_id` (in that priority).
 -   WhatsApp identifiers are canonicalized to handle JID/LID alias flips.
 
-### Special Case: WhatApp
+### [Special Case: WhatApp](#special-case-whatapp)Copy Anchor Link
 
 WhatsApp phone numbers go through `canonical_whatsapp_identifier()` which strips the `@s.whatsapp.net` suffix and normalizes to E.164 format. This prevents session fragmentation when the bridge returns different alias forms of the same phone number.
 
 * * *
 
-## 5\. Multi-User Isolation Strategy
+## [5\. Multi-User Isolation Strategy](#5-multi-user-isolation-strategy)Copy Anchor Link
 
 Multi-user isolation determines whether multiple users in the same chat share a conversation or each get their own private session.
 
-### Decision Logic (`is_shared_multi_user_session`)
+### [Decision Logic (`is_shared_multi_user_session`)](#decision-logic-is_shared_multi_user_session)Copy Anchor Link
+
+Copy Text
 
 ```
 def is_shared_multi_user_session(source, *, group_sessions_per_user, thread_sessions_per_user):
@@ -630,7 +642,7 @@ def is_shared_multi_user_session(source, *, group_sessions_per_user, thread_sess
     return not group_sessions_per_user       # Groups: isolated unless shared
 ```
 
-### Summary
+### [Summary](#summary)Copy Anchor Link
 
 Chat Type
 
@@ -656,13 +668,13 @@ Shared (all participants see same context)
 
 `thread_sessions_per_user` (default: False)
 
-### Impact on System Prompt
+### [Impact on System Prompt](#impact-on-system-prompt)Copy Anchor Link
 
 When `shared_multi_user_session=True`, the system prompt omits a fixed user name and instead states: _"Multi-user {thread|session} — messages are prefixed with \[sender name\]. Multiple users may participate."_ Individual sender names are prefixed on each user message by the gateway at runtime, preserving prompt caching (the system prompt doesn't change per-turn).
 
 * * *
 
-## 6\. Explicit Conversation Boundaries
+## [6\. Explicit Conversation Boundaries](#6-explicit-conversation-boundaries)Copy Anchor Link
 
 Inactivity and wall-clock time never rotate a conversation. `/new` and `/reset` create an explicit boundary; context compression continues to manage long histories. Legacy timer configuration is ignored.
 
@@ -670,11 +682,13 @@ Explicit suspension still creates a boundary on the next inbound turn. Recovery 
 
 * * *
 
-## 7\. Restart Recovery Flow
+## [7\. Restart Recovery Flow](#7-restart-recovery-flow)Copy Anchor Link
 
 The restart recovery system ensures that in-flight sessions are preserved across gateway restarts, crashes, and drain timeouts. It is the solution to issue #7536.
 
-### Startup Recovery Sequence
+### [Startup Recovery Sequence](#startup-recovery-sequence)Copy Anchor Link
+
+Copy Text
 
 ```
 Gateway starts
@@ -716,7 +730,7 @@ Gateway starts
 └───────────────────────────────┘
 ```
 
-### Crash recovery (`_recover_unclean_sessions`)
+### [Crash recovery (`_recover_unclean_sessions`)](#crash-recovery-_recover_unclean_sessions)Copy Anchor Link
 
 Called on gateway startup when no `.clean_shutdown` marker exists (a crash or unexpected exit). It acts only on durable active-turn markers, never on recency: a chat that was merely active shortly before the crash finished its turn and is not answered again.
 
@@ -729,11 +743,11 @@ The marker's start time is stored as aware UTC and compared as epoch seconds, so
 
 A turn already in the ledger is redelivered by the ledger sweep, which also clears any `resume_pending` for that session, so it is never both delivered and re-answered.
 
-### Stuck-Loop Detection (`_suspend_stuck_loop_sessions`)
+### [Stuck-Loop Detection (`_suspend_stuck_loop_sessions`)](#stuck-loop-detection-_suspend_stuck_loop_sessions)Copy Anchor Link
 
 Counts consecutive restarts via a JSON file (`{HERMES_HOME}/restart_counts.json`). If a session has been active across 3+ consecutive restarts, it's auto-suspended so the user gets a clean slate.
 
-### Drain-Timeout Marking
+### [Drain-Timeout Marking](#drain-timeout-marking)Copy Anchor Link
 
 On graceful shutdown/restart, the drain system calls `mark_resume_pending()` for any session that was mid-turn when the drain timeout fired. Reasons:
 
@@ -743,7 +757,7 @@ On graceful shutdown/restart, the drain system calls `mark_resume_pending()` for
 
 All three reasons are in `_AUTO_RESUME_REASONS` and eligible for startup auto-resume.
 
-### Auto-Resume on Next Access
+### [Auto-Resume on Next Access](#auto-resume-on-next-access)Copy Anchor Link
 
 When `get_or_create_session()` encounters `resume_pending=True`:
 
@@ -752,7 +766,7 @@ When `get_or_create_session()` encounters `resume_pending=True`:
 3.  The marking is not cleared here — it survives until the next successful turn completes (`clear_resume_pending()` is called from the gateway after `run_conversation()` returns a real response).
 4.  If the resumed turn is interrupted again, the `resume_pending` flag remains set, and the next restart will retry. The stuck-loop counter handles terminal escalation (3 retries → suspended).
 
-### Clean Shutdown Marker (`.clean_shutdown`)
+### [Clean Shutdown Marker (`.clean_shutdown`)](#clean-shutdown-marker-clean_shutdown)Copy Anchor Link
 
 Written at the end of a graceful shutdown. On next startup:
 
@@ -763,14 +777,16 @@ This prevents unwanted auto-resets after `hermes update`, `hermes gateway restar
 
 * * *
 
-## 8\. Message Queuing Flow
+## [8\. Message Queuing Flow](#8-message-queuing-flow)Copy Anchor Link
 
 The message queuing system handles two scenarios:
 
 1.  **Interrupt follow-ups** — When a user sends multiple messages while the agent is processing, subsequent messages are queued as single-slot pending messages.
 2.  **`/queue` FIFO** — Explicit `/queue` commands that must each produce their own full agent turn, in order, without merging.
 
-### Data Structures
+### [Data Structures](#data-structures)Copy Anchor Link
+
+Copy Text
 
 ```
 adapter._pending_messages: Dict[session_key, MessageEvent]
@@ -782,7 +798,9 @@ SessionState.conversation.queued_events: List[MessageEvent]  (one per session_ke
         slot is occupied. Promoted one-at-a-time after each drain.
 ```
 
-### Enqueue (`_enqueue_fifo`)
+### [Enqueue (`_enqueue_fifo`)](#enqueue-_enqueue_fifo)Copy Anchor Link
+
+Copy Text
 
 ```
 _enqueue_fifo(session_key, event, adapter)
@@ -797,7 +815,7 @@ _enqueue_fifo(session_key, event, adapter)
 Append to the session's queued_events (overflow tail)
 ```
 
-### Dequeue / Promotion (`_promote_queued_event`)
+### [Dequeue / Promotion (`_promote_queued_event`)](#dequeue--promotion-_promote_queued_event)Copy Anchor Link
 
 Called at the drain site after the slot was consumed. If there's an overflow item:
 
@@ -805,23 +823,23 @@ Called at the drain site after the slot was consumed. If there's an overflow ite
 -   When `pending_event` exists, stage overflow head in the slot for the next recursion.
 -   If no adapter available, push back to the session's `queued_events` (don't silently drop).
 
-### Queue Depth
+### [Queue Depth](#queue-depth)Copy Anchor Link
 
 `_queue_depth(session_key, adapter)` returns `len(overflow) + (1 if slot occupied else 0)`.
 
-### Clearing
+### [Clearing](#clearing)Copy Anchor Link
 
 Queued events for a session are cleared on `/new` and `/reset` (via `_handle_reset_command`). `/stop` drops the single-slot follow-up the user sent during the interrupted turn. An **internal** wake parked in either store (an async-delegation completion notice, a kanban/cron `notify+wake`) survives all three commands: `_interrupt_and_clear_session` leaves it in the slot (promoting it out of the overflow when a discarded human follow-up held the slot) so the post-command drain starts it right away instead of the session idling until the next user message. Whether a wake pinned to a session that `/new` just closed may still run is decided at processing time (`_resolve_async_delegation_session`, fail-closed).
 
 Both commands also end the session's **background delegations** (`agent.subagents.background. interrupt_for_session`, selected by routing key and by the spawner's durable session id): `_interrupt_and_clear_session` fans the stop out for the busy path, and `_handle_stop_command` does the same for an idle session whose dispatching turn already ended (replying "Stopped" rather than "No active task to stop"). The turn's own hard interrupt never reaches those units — they are detached from `_active_children` at dispatch — so without the fan-out they run to completion and wake the chat minutes later. Each stopped unit still finalizes normally and re-enters as its completion notice with `status="interrupted"` and the child's partial output. `/new` and `/reset` already did this in `_handle_reset_command`; the shared helper's earlier call is idempotent there (a hard interrupt requested twice is one stop).
 
-### FIFO Invariant
+### [FIFO Invariant](#fifo-invariant)Copy Anchor Link
 
 Each `/queue` invocation produces exactly one full agent turn, in FIFO order, with no merging. The single-slot `_pending_messages` + overflow `queued_events` design ensures that repeated sends during an active turn don't cause out-of-order processing.
 
 * * *
 
-## 9\. Session Context Injection
+## [9\. Session Context Injection](#9-session-context-injection)Copy Anchor Link
 
 `SessionContext` is built from a `SessionSource` and `GatewayConfig` and injected into the agent's system prompt. It tells the agent:
 
@@ -830,7 +848,9 @@ Each `/queue` invocation produces exactly one full agent turn, in FIFO order, wi
 -   Where it can deliver scheduled task outputs
 -   Whether this is a shared multi-user session
 
-### Construction (`build_session_context`)
+### [Construction (`build_session_context`)](#construction-build_session_context)Copy Anchor Link
+
+Copy Text
 
 ```
 def build_session_context(source, config, session_entry=None) -> SessionContext
@@ -841,7 +861,7 @@ def build_session_context(source, config, session_entry=None) -> SessionContext
 3.  Determines `shared_multi_user_session` via `is_shared_multi_user_session()`.
 4.  Attaches session metadata (key, id, timestamps) if `session_entry` is provided.
 
-### PII Redaction (`build_session_context_prompt`)
+### [PII Redaction (`build_session_context_prompt`)](#pii-redaction-build_session_context_prompt)Copy Anchor Link
 
 The dynamic system prompt section (`## Current Session Context`) can optionally redact personally identifiable information before sending to the LLM:
 
@@ -853,7 +873,7 @@ Redaction applies only to the system prompt text. Routing, session keys, and ada
 
 * * *
 
-## 10\. Background Housekeeping
+## [10\. Background Housekeeping](#10-background-housekeeping)Copy Anchor Link
 
 The `_session_housekeeping_watcher` periodically sweeps idle cached agents, sheds cache entries under memory pressure, and prunes old routing entries hourly. It never ends a transcript because of inactivity or the time of day.
 
@@ -861,11 +881,11 @@ TTL, LRU and pressure eviction commit the live transcript to memory providers be
 
 * * *
 
-## 11\. Agent Cache
+## [11\. Agent Cache](#11-agent-cache)Copy Anchor Link
 
 The gateway maintains an LRU cache of `AIAgent` instances keyed by `session_key` to preserve prompt caching across turns.
 
-### Cache Properties
+### [Cache Properties](#cache-properties)Copy Anchor Link
 
 -   **Max size:** 128 entries (`agent.agent_cache.max_size`, default `_AGENT_CACHE_MAX_SIZE`).
 -   **Eviction policy:** Least-recently-used (LRU via `OrderedDict`).
@@ -873,7 +893,7 @@ The gateway maintains an LRU cache of `AIAgent` instances keyed by `session_key`
 -   **Memory budget:** `agent.agent_cache.memory_high_mb` (default `auto`) — see below.
 -   **Lock:** `_agent_cache_lock` (threading) for thread safety.
 
-### Memory-Pressure Eviction
+### [Memory-Pressure Eviction](#memory-pressure-eviction)Copy Anchor Link
 
 A cached agent pins `_session_messages`, the full live transcript including tool outputs — tens of MB on a session with 100+ tool calls. The entry cap and the idle TTL are both blind to that: a gateway serving many chats keeps every warm transcript resident (agents that took a turn within the TTL are never idle-swept), so RSS climbs until the cgroup throttles and SIGTERM can no longer flush inside systemd's stop timeout (#80764).
 
@@ -887,7 +907,9 @@ Three classes of session are never shed:
 
 `memory_high_mb: auto` derives the budget from the cgroup limit the gateway runs under (`memory.high`, then `memory.max`, then cgroup v1), falling back to total RAM when uncapped. Set a number to pin it, or `0`/`off` to disable the pass entirely. Helpers live in `gateway/agent_cache_pressure.py`.
 
-### Cache Lifecycle
+### [Cache Lifecycle](#cache-lifecycle)Copy Anchor Link
+
+Copy Text
 
 ```
 Message arrives
@@ -910,13 +932,13 @@ run_conversation()  →  agent processes message
 Housekeeping soft-releases idle agents without ending transcripts
 ```
 
-### Cleanup Flow
+### [Cleanup Flow](#cleanup-flow)Copy Anchor Link
 
 Resource eviction removes the cached agent and commits memory before soft-releasing clients. Full `_cleanup_agent_resources(agent)` teardown is reserved for actual conversation boundaries and shutdown.
 
 * * *
 
-## Appendix: Key Configuration
+## [Appendix: Key Configuration](#appendix-key-configuration)Copy Anchor Link
 
 Config Key
 
@@ -1006,10 +1028,26 @@ Cap on sessions shed per pressure pass
 
 MRU sessions the pressure pass never touches
 
-## State database and FTS recovery
+## [State database and FTS recovery](#state-database-and-fts-recovery)Copy Anchor Link
 
 The canonical transcript lives in the `sessions` and `messages` tables. FTS5 tables and their sync triggers are derived indexes that can be detached and rebuilt without deleting canonical messages. See [State DB recovery](/docs/developer-guide/state-db-recovery) for the bounded live failure mode and the explicit repair procedure.
 
-### Conversation lifetime
+### [Conversation lifetime](#conversation-lifetime)Copy Anchor Link
 
 No idle or daily reset settings are supported. Explicit `/new` and `/reset`, compaction, suspension and crash recovery retain their separate lifecycle roles.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-session-lifecycle.md)
+
+[
+
+Gateway Internals
+
+Previous Page
+
+](/docs/developer-guide/gateway-internals)[
+
+Gateway local sessions
+
+Next Page
+
+](/docs/developer-guide/gateway-local-sessions)

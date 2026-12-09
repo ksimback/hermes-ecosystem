@@ -1,4 +1,4 @@
-# Hermes Agent
+# Hermes AgentCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs
 
@@ -22,27 +22,31 @@ View on GitHub
 
 ](https://github.com/NousResearch/hermes-agent)
 
-## Install
+## [Install](#install)Copy Anchor Link
 
-### Windows or macOS
+### [Windows or macOS](#windows-or-macos)Copy Anchor Link
 
 To easily install the command-line and desktop applications, [download the Hermes Desktop installer](https://hermesagent.com/) from our website and run it.
 
-### Without Hermes Desktop:
+### [Without Hermes Desktop:](#without-hermes-desktop)Copy Anchor Link
 
 For a command-line only install without Hermes Desktop, run:
 
 For aarch64 Android devices, use the separate [Termux APT guide](/docs/getting-started/termux).
 
-#### Linux / macOS / WSL2
+#### [Linux / macOS / WSL2](#linux--macos--wsl2)Copy Anchor Link
+
+Copy Text
 
 ```
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-#### Windows (native)
+#### [Windows (native)](#windows-native)Copy Anchor Link
 
 Run in powershell:
+
+Copy Text
 
 ```
 iex (irm https://hermesagent.com/install.ps1)
@@ -54,11 +58,11 @@ Fastest path to a working agent
 
 After installing, run `hermes setup --portal` — one OAuth covers a model plus all four Tool Gateway tools (web search, image generation, TTS, browser). See [Nous Portal](/docs/integrations/nous-portal).
 
-## What is Hermes Agent?
+## [What is Hermes Agent?](#what-is-hermes-agent)Copy Anchor Link
 
 It's not a coding copilot tethered to an IDE or a chatbot wrapper around a single API. It's an **autonomous agent** that gets more capable the longer it runs. It lives wherever you put it — a $5 VPS, a GPU cluster, or serverless infrastructure (Daytona, Modal) that costs nearly nothing when idle. Talk to it from Telegram while it works on a cloud VM you never SSH into yourself. It's not tied to your laptop.
 
-## Quick Links
+## [Quick Links](#quick-links)Copy Anchor Link
 
 🚀 **[Installation](/docs/getting-started/installation)**
 
@@ -76,7 +80,7 @@ Find the right docs for your experience level
 
 Config file, providers, models, and options
 
-💬 **[Messaging Gateway](/docs/user-guide/messaging/)**
+💬 **[Messaging Gateway](/docs/user-guide/messaging)**
 
 Set up Telegram, Discord, Slack, WhatsApp, Teams, or more
 
@@ -136,7 +140,7 @@ How it works under the hood
 
 Common questions and solutions
 
-## Key Features
+## [Key Features](#key-features)Copy Anchor Link
 
 -   **A closed learning loop** — Agent-curated memory with periodic nudges, autonomous skill creation, skill self-improvement during use, FTS5 cross-session recall with LLM summarization, and [Honcho](https://github.com/plastic-labs/honcho) dialectic user modeling
 -   **Runs anywhere, not just your laptop** — 6 built-in terminal backends (local, Docker, SSH, Daytona, Modal, Vercel Sandbox) plus plugin backends such as Singularity. Daytona and Modal offer serverless persistence — your environment hibernates when idle, costing nearly nothing
@@ -150,11 +154,13 @@ Common questions and solutions
 -   **MCP support** — Connect to any MCP server for extended tool capabilities
 -   **Research-ready** — Batch processing, trajectory export, RL training with Atropos. Built by [Nous Research](https://nousresearch.com) — the lab behind Hermes, Nomos, and Psyche models
 
-## For LLMs and coding agents
+## [For LLMs and coding agents](#for-llms-and-coding-agents)Copy Anchor Link
 
 Machine-readable entry points to this documentation:
 
--   **[`/llms.txt`](/docs/llms.txt)** — curated index of every doc page with short descriptions. ~17 KB, safe to load into an LLM context.
--   **[`/llms-full.txt`](/docs/llms-full.txt)** — every doc page concatenated into a single markdown file for one-shot ingestion. ~1.8 MB.
+-   **[`/llms.txt`](pathname:///docs/llms.txt)** — curated index of every doc page with short descriptions. ~17 KB, safe to load into an LLM context.
+-   **[`/llms-full.txt`](pathname:///docs/llms-full.txt)** — every doc page concatenated into a single markdown file for one-shot ingestion. ~1.8 MB.
 
 Both files also resolve at `/docs/llms.txt` and `/docs/llms-full.txt`. Generated fresh on every deploy.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/index.mdx)

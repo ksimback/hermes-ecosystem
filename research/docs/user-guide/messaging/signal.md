@@ -1,6 +1,8 @@
-# Signal Setup
+# Signal SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/signal
+
+Messaging PlatformsPopular
 
 Hermes connects to Signal through the [signal-cli](https://github.com/AsamK/signal-cli) daemon running in HTTP mode. The adapter streams messages in real-time via SSE (Server-Sent Events) and sends responses via JSON-RPC.
 
@@ -12,13 +14,15 @@ The Signal adapter uses `httpx` (already a core Hermes dependency) for all commu
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **signal-cli** — Java-based Signal client ([GitHub](https://github.com/AsamK/signal-cli))
 -   **Java 17+** runtime — required by signal-cli
 -   **A phone number** with Signal installed (for linking as a secondary device)
 
-### Installing signal-cli
+### [Installing signal-cli](#installing-signal-cli)Copy Anchor Link
+
+Copy Text
 
 ```
 # macOS
@@ -38,9 +42,11 @@ signal-cli is **not** in apt or snap repositories. The Linux install above downl
 
 * * *
 
-## Step 1: Link Your Signal Account
+## [Step 1: Link Your Signal Account](#step-1-link-your-signal-account)Copy Anchor Link
 
 Signal-cli works as a **linked device** — like WhatsApp Web, but for Signal. Your phone stays the primary device.
+
+Copy Text
 
 ```
 # Generate a linking URI (displays a QR code or link)
@@ -54,7 +60,9 @@ signal-cli link -n "HermesAgent"
 
 * * *
 
-## Step 2: Start the signal-cli Daemon
+## [Step 2: Start the signal-cli Daemon](#step-2-start-the-signal-cli-daemon)Copy Anchor Link
+
+Copy Text
 
 ```
 # Replace +1234567890 with your Signal phone number (E.164 format)
@@ -67,6 +75,8 @@ Keep this running in the background. You can use `systemd`, `tmux`, `screen`, or
 
 Verify it's running:
 
+Copy Text
+
 ```
 curl http://127.0.0.1:8080/api/v1/check
 # Should return: {"versions":{"signal-cli":...}}
@@ -74,9 +84,11 @@ curl http://127.0.0.1:8080/api/v1/check
 
 * * *
 
-## Step 3: Configure Hermes
+## [Step 3: Configure Hermes](#step-3-configure-hermes)Copy Anchor Link
 
 The easiest way:
+
+Copy Text
 
 ```
 hermes gateway setup
@@ -90,9 +102,11 @@ Select **Signal** from the platform menu. The wizard will:
 4.  Ask for your account phone number
 5.  Configure allowed users and access policies
 
-### Manual Configuration
+### [Manual Configuration](#manual-configuration)Copy Anchor Link
 
 Add to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 # Required
@@ -109,6 +123,8 @@ SIGNAL_HOME_CHANNEL=+1234567890                  # Default delivery target for c
 
 Then start the gateway:
 
+Copy Text
+
 ```
 hermes gateway              # Foreground
 hermes gateway install      # Install as a user service
@@ -117,9 +133,9 @@ sudo hermes gateway install --system   # Linux only: boot-time system service
 
 * * *
 
-## Access Control
+## [Access Control](#access-control)Copy Anchor Link
 
-### DM Access
+### [DM Access](#dm-access)Copy Anchor Link
 
 DM access follows the same pattern as all other Hermes platforms:
 
@@ -127,7 +143,7 @@ DM access follows the same pattern as all other Hermes platforms:
 2.  **No allowlist set** → unknown users get a DM pairing code (approve via `hermes pairing approve signal CODE`)
 3.  **`SIGNAL_ALLOW_ALL_USERS=true`** → anyone can message (use with caution)
 
-### Group Access
+### [Group Access](#group-access)Copy Anchor Link
 
 Group access is controlled by the `SIGNAL_GROUP_ALLOWED_USERS` env var:
 
@@ -149,9 +165,9 @@ The bot responds in any group it's a member of.
 
 * * *
 
-## Features
+## [Features](#features)Copy Anchor Link
 
-### Attachments
+### [Attachments](#attachments)Copy Anchor Link
 
 The adapter supports sending and receiving media in both directions.
 
@@ -178,7 +194,7 @@ warning
 
 **Signal servers will rate-limit attachment uploads**, the adapter uses a scheduler for multiple image sending that batches images in groups of 32 and throttles uploads to match the Signal server policy.
 
-### Native Formatting, Reply Quotes, and Reactions
+### [Native Formatting, Reply Quotes, and Reactions](#native-formatting-reply-quotes-and-reactions)Copy Anchor Link
 
 Signal messages render with **native formatting** instead of literal markdown characters. The adapter converts markdown (`**bold**`, `*italic*`, `` `code` ``, `~~strike~~`, `||spoiler||`, headings) into Signal `bodyRanges` so the text shows up with real styling on the recipient's client rather than as visible `**` / `` ` `` characters.
 
@@ -188,28 +204,28 @@ Signal messages render with **native formatting** instead of literal markdown ch
 
 None of this requires additional config — it ships on by default in recent signal-cli builds. If your `signal-cli` version is too old, Hermes falls back to plaintext delivery and logs a one-time warning.
 
-### Long Messages
+### [Long Messages](#long-messages)Copy Anchor Link
 
 Signal caps a single message at **8,000 characters**. Hermes splits longer responses into numbered chunks (`(1/3)`, `(2/3)`, …) automatically instead of truncating them. This applies to every delivery path — live conversation replies, cron job deliveries, `hermes send`, and MCP `send_message` calls — and native formatting (bold, italic, code, spoilers) is preserved across chunk boundaries.
 
-### Typing Indicators
+### [Typing Indicators](#typing-indicators)Copy Anchor Link
 
 The bot sends typing indicators while processing messages, refreshing every 8 seconds.
 
-### Tool Progress Display
+### [Tool Progress Display](#tool-progress-display)Copy Anchor Link
 
 Signal does not support editing already-sent messages. Hermes therefore suppresses gateway tool-progress bubbles on Signal, even when `/verbose` is enabled and saves a non-`off` mode for the platform.
 
 You can still see tool activity in the CLI, and final Signal replies can include normal assistant output. If you need live per-tool progress in chat, use a messaging platform with message editing support.
 
-### Phone Number Redaction
+### [Phone Number Redaction](#phone-number-redaction)Copy Anchor Link
 
 All phone numbers are automatically redacted in logs:
 
 -   `+15551234567` → `+155****4567`
 -   This applies to both Hermes gateway logs and the global redaction system
 
-### Note to Self (Single-Number Setup)
+### [Note to Self (Single-Number Setup)](#note-to-self-single-number-setup)Copy Anchor Link
 
 If you run signal-cli as a **linked secondary device** on your own phone number (rather than a separate bot number), you can interact with Hermes through Signal's "Note to Self" feature.
 
@@ -223,7 +239,7 @@ Just send a message to yourself from your phone — signal-cli picks it up and H
 
 **No extra configuration needed.** This works automatically as long as `SIGNAL_ACCOUNT` matches your phone number.
 
-### Health Monitoring
+### [Health Monitoring](#health-monitoring)Copy Anchor Link
 
 The adapter monitors the SSE connection and automatically reconnects if:
 
@@ -232,7 +248,7 @@ The adapter monitors the SSE connection and automatically reconnects if:
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -268,7 +284,7 @@ Ensure only one signal-cli instance is listening on your phone number
 
 * * *
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
@@ -282,7 +298,7 @@ warning
 
 * * *
 
-## Environment Variables Reference
+## [Environment Variables Reference](#environment-variables-reference)Copy Anchor Link
 
 Variable
 
@@ -339,3 +355,19 @@ No
 —
 
 Default delivery target for cron jobs
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/signal.md)
+
+[
+
+WhatsApp Business (Cloud API)
+
+Previous Page
+
+](/docs/user-guide/messaging/whatsapp-cloud)[
+
+Email
+
+Next Page
+
+](/docs/user-guide/messaging/email)

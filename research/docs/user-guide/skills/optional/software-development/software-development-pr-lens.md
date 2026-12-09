@@ -1,10 +1,12 @@
-# Pr Lens
+# Pr LensCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-pr-lens
 
+FeaturesSkillsOptionalsoftware-development
+
 Draw code changes as animated architecture/data-flow SVGs.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,29 +36,29 @@ Tags
 
 `diagrams`, `pull-requests`, `code-review`, `svg`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# PR Lens Skill
+# [PR Lens Skill](#pr-lens-skill)Copy Anchor Link
 
 PR Lens draws code as visually rich animated diagrams: diffs, architecture, data flows. You describe the diff or codebase as one JSON document (lanes, nodes, edges, ordered flows) and the CLI renders it as animated SVGs. There is no findings lens — PR Lens is a comprehension layer, not a review bot. There is no field for a bug, risk, or security note, and a document that invents one is rejected.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   Asked to diagram, visualise, or explain a code change or a system.
 -   A pull request should carry an architecture or data-flow diagram.
 -   Keywords: PR Lens, diagram, architecture, data flow, visualise, pull request.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Node.js with `npx` (the CLI runs via `npx @coldtea/pr-lens-cli@latest`; no install step).
 -   `gh` (GitHub CLI) — optional, only for attaching diagrams to PRs.
 -   Optional canvas publishing calls the third-party service prlens.dev (see step 4b).
 
-## How to Run
+## [How to Run](#how-to-run)Copy Anchor Link
 
 Run all commands with the terminal tool from the repository root.
 
@@ -66,6 +68,8 @@ Run all commands with the terminal tool from the repository root.
     
 3.  **Validate, and fix.**
     
+    Copy Text
+    
     ```
     npx @coldtea/pr-lens-cli@latest validate .pr-lens/graph.json
     ```
@@ -73,6 +77,8 @@ Run all commands with the terminal tool from the repository root.
     Fix every failure and run it again. Do not render an invalid document; do not "work around" a failure by deleting the element it names.
     
 4.  **Render.**
+    
+    Copy Text
     
     ```
     npx @coldtea/pr-lens-cli@latest render .pr-lens/graph.json --theme light
@@ -83,6 +89,8 @@ Run all commands with the terminal tool from the repository root.
 
 4b. **Canvas push — OPTIONAL, opt-in.** Only when the user explicitly asks for a shareable link. This publishes `.pr-lens/drawn.graph.json` to the third-party service prlens.dev:
 
+Copy Text
+
 ```
 npx @coldtea/pr-lens-cli@latest canvas push
 ```
@@ -90,6 +98,8 @@ npx @coldtea/pr-lens-cli@latest canvas push
 It prints three links. Give the user the **view link** (`https://prlens.dev/c/{id}`): the full-screen diagram, every view on one page, no login. The **edit link** (ending in `#w=…`) lets its holder overwrite the canvas — it is a secret: leave it out of the reply unless asked, never paste it anywhere public. The embed link serves the top view as an SVG for a README. Pushing the same file again updates the same canvas, so "rename that node" is: edit, validate, render, push — the link stays the same. If the push fails, say so and tell the user where the local SVGs are and which is the top view.
 
 5.  **Attach to a PR, when there is one.** Upstream documents `gh pr create/edit/comment --attach <path>`, but `--attach` arrived in GitHub CLI 2.99 — check `gh --version` first (e.g. gh 2.97 does NOT have it). With gh ≥ 2.99: write the body with a Markdown image `![alt](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/software-development/pr-lens/.pr-lens/<view>.svg)` (an HTML `<img>` is left as written and the file appended at the bottom instead; alt text is the one-line caption a reader without images gets), then repeat `--attach <path>` per referenced diagram:
+    
+    Copy Text
     
     ```
     gh pr create --title "…" --body-file .pr-lens/body.md --attach .pr-lens/overview-light-<hash>.svg
@@ -102,6 +112,8 @@ It prints three links. Give the user the **view link** (`https://prlens.dev/c/{i
     -   Note the local `.pr-lens/` path in the PR body so reviewers can rebuild.
     
     Once published somewhere durable, let the CLI compose the comment markdown:
+    
+    Copy Text
     
     ```
     npx @coldtea/pr-lens-cli@latest comment \
@@ -117,7 +129,7 @@ It prints three links. Give the user the **view link** (`https://prlens.dev/c/{i
 6.  **Optional automation:** `npx @coldtea/pr-lens-cli@latest analyze --base <ref>` does steps 1–2 by asking a provider (Gemini, OpenAI, or any `/chat/completions` endpoint) with a key of your own. That is the only path here that needs one; normally you author the document yourself.
     
 
-## What makes a document worth reading
+## [What makes a document worth reading](#what-makes-a-document-worth-reading)Copy Anchor Link
 
 -   **Include what did not change.** Unchanged neighbours a change touches are the context; mark them `delta: "unchanged"`.
 -   **Lanes are the reader's mental model** (a runtime, a tier, a boundary), not the folder tree.
@@ -128,7 +140,7 @@ It prints three links. Give the user the **view link** (`https://prlens.dev/c/{i
 -   **Walkthroughs** (2–12 steps, aim 3–7): write one for anything non-trivial. Each step = one change (added/removed/moved), headline change first, overview last. Headings ≤48 chars built from change words; bodies ≤140 chars on behaviour, required. Write for a smart twelve-year-old; no "leverages"/"orchestrates". Keep consecutive steps on the same stage. The walkthrough field needs CLI ≥ 0.4.0 (contract 0.1.1).
 -   **Fixing a wrong map:** never edit the generated document — write corrections into `.github/pr-lens.yml` (see `references/config.md`), then validate it: `npx @coldtea/pr-lens-cli@latest validate .github/pr-lens.yml`. Prefer path globs over `id:` matches.
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 Command
 
@@ -176,7 +188,7 @@ two nodes, edges or views sharing an id
 
 `schemaVersion` is not the contract version installed
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   Six rules are parser-only, not in the JSON Schema (referential integrity, inverted line ranges, disagreeing `self` endpoints, identical patch commits, too many views for a manifest, flow-step focus on the wrong stage) — always run `validate`, structured output alone is not enough.
 -   Do not commit anything in `.pr-lens/`; it is regenerated and gitignored by the CLI.
@@ -185,9 +197,11 @@ two nodes, edges or views sharing an id
 -   A stored map never carries a walkthrough; a walkthrough tells the story of one change.
 -   `pr-lens render` reports corrections in `.github/pr-lens.yml` that matched nothing — that is drift worth fixing, not an error.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 Smoke test (live-verified 2026-09-12 with `@coldtea/pr-lens-cli` via npx, node on Linux):
+
+Copy Text
 
 ```
 cp references/example.graph.json ~/.hermes/cache/scratch/prlens-smoke/ && cd ~/.hermes/cache/scratch/prlens-smoke
@@ -202,3 +216,19 @@ Expect exit 0 on both and four `*-light-<hash>.svg` files plus `manifest.json` a
 * * *
 
 Adapted from [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) (packages/agent-skill, pinned 0993b4d), MIT License, Copyright (c) 2026 Coldtea AI. See LICENSE.txt.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md)
+
+[
+
+Node Inspect Debugger
+
+Previous Page
+
+](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)[
+
+Python Debugpy
+
+Next Page
+
+](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)

@@ -1,12 +1,14 @@
-# Opencode
+# OpencodeCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode
+
+FeaturesSkillsOptionalautonomous-ai-agents
 
 Delegate coding to OpenCode CLI (features, PR review).
 
 Want the full side-by-side? Read [Hermes Agent vs OpenCode](https://hermesagent.com/compare/opencode).
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -40,24 +42,24 @@ Related skills
 
 [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`codex`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# OpenCode CLI
+# [OpenCode CLI](#opencode-cli)Copy Anchor Link
 
 Use [OpenCode](https://opencode.ai) as an autonomous coding worker orchestrated by Hermes terminal/process tools. OpenCode is a provider-agnostic, open-source AI coding agent with a TUI and CLI.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   User explicitly asks to use OpenCode
 -   You want an external coding agent to implement/refactor/review code
 -   You need long-running coding sessions with progress checks
 -   You want parallel task execution in isolated workdirs/worktrees
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   OpenCode installed: `npm i -g opencode-ai@latest` or `brew install anomalyco/tap/opencode`
 -   Auth configured: `opencode auth login` or set provider env vars (OPENROUTER\_API\_KEY, etc.)
@@ -65,9 +67,11 @@ Use [OpenCode](https://opencode.ai) as an autonomous coding worker orchestrated 
 -   Git repository for code tasks (recommended)
 -   `pty=true` for interactive TUI sessions
 
-## Binary Resolution (Important)
+## [Binary Resolution (Important)](#binary-resolution-important)Copy Anchor Link
 
 Shell environments may resolve different OpenCode binaries. If behavior differs between your terminal and Hermes, check:
+
+Copy Text
 
 ```
 terminal(command="which -a opencode")
@@ -76,13 +80,17 @@ terminal(command="opencode --version")
 
 If needed, pin an explicit binary path:
 
+Copy Text
+
 ```
 terminal(command="$HOME/.opencode/bin/opencode run '...'", workdir="~/project", pty=true)
 ```
 
-## One-Shot Tasks
+## [One-Shot Tasks](#one-shot-tasks)Copy Anchor Link
 
 Use `opencode run` for bounded, non-interactive tasks:
+
+Copy Text
 
 ```
 terminal(command="opencode run 'Add retry logic to API calls and update tests'", workdir="~/project")
@@ -90,11 +98,15 @@ terminal(command="opencode run 'Add retry logic to API calls and update tests'",
 
 Attach context files with `-f`:
 
+Copy Text
+
 ```
 terminal(command="opencode run 'Review this config for security issues' -f config.yaml -f .env.example", workdir="~/project")
 ```
 
 Show model thinking with `--thinking`:
+
+Copy Text
 
 ```
 terminal(command="opencode run 'Debug why tests fail in CI' --thinking", workdir="~/project")
@@ -102,13 +114,17 @@ terminal(command="opencode run 'Debug why tests fail in CI' --thinking", workdir
 
 Force a specific model:
 
+Copy Text
+
 ```
 terminal(command="opencode run 'Refactor auth module' --model openrouter/anthropic/claude-sonnet-4", workdir="~/project")
 ```
 
-## Interactive Sessions (Background)
+## [Interactive Sessions (Background)](#interactive-sessions-background)Copy Anchor Link
 
 For iterative work requiring multiple exchanges, start the TUI in background:
+
+Copy Text
 
 ```
 terminal(command="opencode", workdir="~/project", background=true, pty=true)
@@ -132,7 +148,7 @@ process(action="kill", session_id="<id>")
 
 **Important:** Do NOT use `/exit` — it is not a valid OpenCode command and will open an agent selector dialog instead. Use Ctrl+C (`\x03`) or `process(action="kill")` to exit.
 
-### TUI Keybindings
+### [TUI Keybindings](#tui-keybindings)Copy Anchor Link
 
 Key
 
@@ -170,16 +186,18 @@ Open editor
 
 Exit OpenCode
 
-### Resuming Sessions
+### [Resuming Sessions](#resuming-sessions)Copy Anchor Link
 
 After exiting, OpenCode prints a session ID. Resume with:
+
+Copy Text
 
 ```
 terminal(command="opencode -c", workdir="~/project", background=true, pty=true)  # Continue last session
 terminal(command="opencode -s ses_abc123", workdir="~/project", background=true, pty=true)  # Specific session
 ```
 
-## Common Flags
+## [Common Flags](#common-flags)Copy Anchor Link
 
 Flag
 
@@ -229,7 +247,7 @@ Name the session
 
 Connect to a running opencode server
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 1.  Verify tool readiness:
     -   `terminal(command="opencode --version")`
@@ -241,9 +259,11 @@ Connect to a running opencode server
 6.  Exit with `process(action="write", data="\x03")` or `process(action="kill")`.
 7.  Summarize file changes, test results, and next steps back to user.
 
-## PR Review Workflow
+## [PR Review Workflow](#pr-review-workflow)Copy Anchor Link
 
 OpenCode has a built-in PR command:
+
+Copy Text
 
 ```
 terminal(command="opencode pr 42", workdir="~/project", pty=true)
@@ -251,13 +271,17 @@ terminal(command="opencode pr 42", workdir="~/project", pty=true)
 
 Or review in a temporary clone for isolation:
 
+Copy Text
+
 ```
 terminal(command="REVIEW=$(mktemp -d) && git clone https://github.com/user/repo.git $REVIEW && cd $REVIEW && opencode run 'Review this PR vs main. Report bugs, security risks, test gaps, and style issues.' -f $(git diff origin/main --name-only | head -20 | tr '\n' ' ')", pty=true)
 ```
 
-## Parallel Work Pattern
+## [Parallel Work Pattern](#parallel-work-pattern)Copy Anchor Link
 
 Use separate workdirs/worktrees to avoid collisions:
+
+Copy Text
 
 ```
 terminal(command="opencode run 'Fix issue #101 and commit'", workdir="~/.hermes/cache/scratch/issue-101", background=true, pty=true)
@@ -265,9 +289,11 @@ terminal(command="opencode run 'Add parser regression tests and commit'", workdi
 process(action="list")
 ```
 
-## Session & Cost Management
+## [Session & Cost Management](#session--cost-management)Copy Anchor Link
 
 List past sessions:
+
+Copy Text
 
 ```
 terminal(command="opencode session list")
@@ -275,12 +301,14 @@ terminal(command="opencode session list")
 
 Check token usage and costs:
 
+Copy Text
+
 ```
 terminal(command="opencode stats")
 terminal(command="opencode stats --days 7 --models anthropic/claude-sonnet-4")
 ```
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   Interactive `opencode` (TUI) sessions require `pty=true`. The `opencode run` command does NOT need pty.
 -   `/exit` is NOT a valid command — it opens an agent selector. Use Ctrl+C to exit the TUI.
@@ -290,9 +318,11 @@ terminal(command="opencode stats --days 7 --models anthropic/claude-sonnet-4")
 -   Avoid sharing one working directory across parallel OpenCode sessions.
 -   Enter may need to be pressed twice to submit in the TUI (once to finalize text, once to send).
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 Smoke test:
+
+Copy Text
 
 ```
 terminal(command="opencode run 'Respond with exactly: OPENCODE_SMOKE_OK'")
@@ -304,7 +334,7 @@ Success criteria:
 -   Command exits without provider/model errors
 -   For code tasks: expected files changed and tests pass
 
-## Rules
+## [Rules](#rules)Copy Anchor Link
 
 1.  Prefer `opencode run` for one-shot automation — it's simpler and doesn't need pty.
 2.  Use interactive background mode only when iteration is needed.
@@ -312,3 +342,19 @@ Success criteria:
 4.  For long tasks, provide progress updates from `process` logs.
 5.  Report concrete outcomes (files changed, tests, remaining risks).
 6.  Exit interactive sessions with Ctrl+C or kill, never `/exit`.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
+
+[
+
+Grok
+
+Previous Page
+
+](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)[
+
+Openhands
+
+Next Page
+
+](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)

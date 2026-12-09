@@ -1,8 +1,10 @@
-# Updating & Uninstalling
+# Updating & UninstallingCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/updating
 
-## Updating
+Getting Started
+
+## [Updating](#updating)Copy Anchor Link
 
 Choose the update method for the installation that is running:
 
@@ -46,11 +48,15 @@ Termux APT
 
 For a managed source installation:
 
+Copy Text
+
 ```
 hermes update
 ```
 
 A source checkout of the official repository tracks the **stable** channel: the latest published `vX.Y.Z` GitHub release (never a draft, prerelease or canary tag), checked out at its exact commit. `hermes update` and the Desktop update button move only from one release to the next, never commit by commit. Forks and mirrors keep tracking their `main` branch. The update prepares dependencies through PM and reports configuration changes and process-restart results.
+
+Copy Text
 
 ```
 hermes update --set-channel main     # follow every commit on main instead
@@ -62,13 +68,13 @@ The choice is stored per install under `update.installs` in the root `config.yam
 
 The installers (`install.sh`, `install.ps1` and Hermes-Setup) put a new install on the latest stable release too. Re-running one over an install that never chose a channel moves it onto that release only when the release descends from its checkout. Any other checkout (one that followed `main`, or one already past the release) stays where it is, and `hermes update` decides that move: it refuses a release that predates the session stores the checkout already uses. Over an install that chose a channel other than `main`, a rerun keeps its checkout where it is: only `hermes update` moves it. To install the tip of `main` instead, pass `--channel main` (`-Channel main` for `install.ps1`, or set `HERMES_INSTALL_CHANNEL=main` before an `irm | iex` one-liner); the installer saves that choice the way `hermes update --set-channel main` does. An explicit `--commit` pin still applies. Windows Store, MSIX and bundled desktop installs are unaffected; their channel is baked into the package (see below).
 
-### Bundled desktop updates
+### [Bundled desktop updates](#bundled-desktop-updates)Copy Anchor Link
 
 Packaged desktop bundles require **macOS 13 Ventura or later on Apple Silicon (`arm64`)** (`Hermes Agent.app`), **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64 (both Microsoft Store and `.appinstaller` MSIX), or **Linux** AppImage on **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** for `x86_64` (CUDA/ROCm local inference engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** for `arm64`. Intel Macs, macOS 12 or earlier, and older/musl Linux systems use the CLI / source installer (`install.sh`); Windows 10 and Windows 11 earlier than 22H2 use `install.ps1` or [WSL2](/docs/user-guide/windows-wsl-quickstart).
 
 On Windows, the sideload app checks the registered App Installer source. Apply downloads the `.appinstaller` descriptor and stages the MSIX package before stopping app-owned backends, then hands off to Windows to register and relaunch the updated version. A detached waiter attempts automatic relaunch after the package version changes. A waiter-registration failure produces a manual-reopen warning.
 
-#### Background update pre-staging
+#### [Background update pre-staging](#background-update-pre-staging)Copy Anchor Link
 
 On Linux AppImage, macOS Squirrel/Zip, and Windows `.appinstaller` MSIX installs, Hermes pre-downloads and pre-stages available updates in the background by default while the app stays interactive, never restarting on its own. Once staging finishes, the update button switches from **Update now** to **Restart to update**. Microsoft Store installs and source checkouts do not use background pre-staging.
 
@@ -98,9 +104,11 @@ tip
 
 `hermes update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `hermes config check` to see missing options, then `hermes config migrate` to interactively add them.
 
-### Passive update notices
+### [Passive update notices](#passive-update-notices)Copy Anchor Link
 
 Pinned or noninteractive installations can disable passive CLI version and banner update checks:
+
+Copy Text
 
 ```
 hermes config set updates.check false
@@ -108,7 +116,7 @@ hermes config set updates.check false
 
 This suppresses both cached update notices and passive update-check network requests. The default is `true`. Explicit `hermes update --check` and `hermes update` still work; this setting does not control the Desktop application's updater.
 
-### What happens during an update
+### [What happens during an update](#what-happens-during-an-update)Copy Anchor Link
 
 For an admitted source checkout, `hermes update` runs these phases:
 
@@ -121,7 +129,7 @@ For an admitted source checkout, `hermes update` runs these phases:
 7.  **Gateway auto-restart**: before any gateway starts, the update rewrites each agent's gateway service definition (systemd unit, stopped launchd job's plist, Windows launcher scripts) that no longer matches the updated install. On Linux and macOS, gateways paused for the update are started again as soon as the dependencies are prepared and those definitions rewritten, before the product builds; on Windows they restart after the builds. Any other running gateway is refreshed after the update completes. Service-managed gateways (systemd on Linux, launchd on macOS) restart through the service manager. Manual gateways are relaunched when Hermes can map their PID to an agent. Manually launched `hermes serve` / `hermes dashboard` backends are different: the updater leaves them running and asks their owner to restart them. See [Manual backend restart reminders](#manual-backend-restart-reminders). Backends owned by a running Desktop app remain the app's responsibility.
 8.  **Multiplex migration (multi-agent installs)** — once the fleet is verified on the new code, an install with two or more agents that still run **one gateway per agent** is folded into a single multiplexed default gateway when nothing blocks it (same as `hermes gateway migrate --multiplex --yes`); if a blocker exists (a bot token shared by two agents, a secondary agent binding a port with no `/p/<profile>/` ingress) the update prints the blockers with their fixes and changes nothing. Single-agent installs are never touched. See [Migrating from per-agent gateways](/docs/user-guide/multi-profile-gateways#migrating-from-per-profile-gateways).
 
-### Gateway downtime during an update
+### [Gateway downtime during an update](#gateway-downtime-during-an-update)Copy Anchor Link
 
 On Linux and macOS, `hermes update` stops every gateway running from this install right before it first changes the checkout, and starts exactly that set again on the new code once the dependencies are prepared (before the web UI, TUI and Desktop builds, which can take minutes). Your bots are offline for that window: typically the git update plus the dependency sync. Before this, a gateway kept running old code while git rewrote the files under it, and any module it imported lazily in that window came from the new code.
 
@@ -136,7 +144,7 @@ On Linux and macOS, `hermes update` stops every gateway running from this instal
 
 Windows already paused its gateways before the update (they lock files the dependency sync replaces) and restarts them once the update completes, after the builds.
 
-### Upgrading to the gateway-owned session runtime
+### [Upgrading to the gateway-owned session runtime](#upgrading-to-the-gateway-owned-session-runtime)Copy Anchor Link
 
 From this release one gateway per host owns every local session (CLI, TUI, Desktop, API, ACP, cron, agent chat). What an existing install sees on its first update:
 
@@ -145,7 +153,7 @@ From this release one gateway per host owns every local session (CLI, TUI, Deskt
 -   **Work interrupted by the cutover restart is never replayed.** On the first gateway start, an input that was mid-turn (`started`) and any managed worker that was running become `unknown`; queued inputs behind it wait. Inspect the session, then acknowledge with `/discard <admission_id>` in `hermes chat` (or the Desktop/TUI equivalent), or from a script with `hermes sessions discard <session> --yes`, before later inputs run. A cron delivery a gateway had claimed but not finished is likewise fenced `unknown` and recorded `delivery_failed`.
 -   **Rolling back is unsupported once the new gateway has written `state.db`.** See [Rolling back to an older release](#rolling-back-to-an-older-release).
 
-### Rolling back to an older release
+### [Rolling back to an older release](#rolling-back-to-an-older-release)Copy Anchor Link
 
 An older release cannot run on a `state.db` the gateway runtime has written. Each place that could do it refuses instead of corrupting history:
 
@@ -161,9 +169,11 @@ To go back anyway, restore the state from before the update instead of running t
 
 Sessions and messages created after the update are not in that snapshot.
 
-### Why the gateway restart can take a while
+### [Why the gateway restart can take a while](#why-the-gateway-restart-can-take-a-while)Copy Anchor Link
 
 The restart happens when the gateway is idle: the running gateway keeps serving normally (new turns, background-process notices and background-subagent completions all still run) and exits at the first moment no work is in flight (chat turns, cron jobs, API runs, background subagents, notify-watched background processes). Live work is never interrupted on a timer: every `agent.restart_after_turn_timeout` seconds (30 minutes by default) the gateway logs a warning naming what it is still waiting on and keeps waiting; only a forced restart stops it. While that wait is in progress the updater prints, every 30 seconds, what the gateway is still holding for — for example:
+
+Copy Text
 
 ```
   → hermes-gateway: draining (up to 1875s)...
@@ -181,13 +191,13 @@ Wedged work does not hold the restart: a chat turn idle past `agent.gateway_time
 
 Work that outlives the gateway does not hold the restart either: a cron run already handed to a worker in its own systemd scope (`systemd-run --user --scope`, the normal case on a systemd install) keeps running when the gateway stops, and its result is delivered from the durable queue by whichever gateway comes up next — so the restart proceeds instead of waiting up to the full cap. A worker that could not get its own scope (no reachable user D-Bus session, see `cron.require_restart_safe_scope`) stays in the gateway's cgroup and is still awaited, because the restart would kill it mid-run.
 
-### Missing Windows updater files
+### [Missing Windows updater files](#missing-windows-updater-files)Copy Anchor Link
 
 If the maintained updater script is missing (for example after antivirus quarantine), the legacy update forwarder fails instead of reporting a successful hand-off. Repair the installation and review the security software's quarantine report before retrying; do not disable antivirus protection. Before reporting success, the maintained updater checks the CLI import, Windows executable header, ASAR header and packaged main entry, readable renderer HTML with a local module entry, initial module files, and current build stamp. These are minimum artifact checks, not a full dependency audit or an application/backend launch test. Missing Python is reported before waiting for Desktop shutdown; dependency repair is still allowed to run as part of the update. Electron checks maintained handoff prerequisites before stopping backends when that layout is present; genuine legacy-flat updater layouts remain supported, so not every missing updater file is detected before backend shutdown.
 
 On Windows, a Desktop reopened during packaging is stopped again immediately before the staged build is promoted. This cleanup is restricted to executables inside that checkout's Desktop release tree; unrelated installations are not stopped. A remaining lock still makes staged promotion fail rather than bypassing the rename error.
 
-### Fetch fails with `not a git repository`
+### [Fetch fails with `not a git repository`](#fetch-fails-with-not-a-git-repository)Copy Anchor Link
 
 `hermes update` stops with "This Hermes checkout's git data is damaged" when the install's `.git` folder is still there but git no longer accepts it: a lost or empty `HEAD`, or a `.git` file pointing at a folder that is gone. A killed update, a crash mid-write, or a sync or antivirus tool touching `.git` can leave it that way. No update can fetch on such a checkout. Gateways the update paused are started again on the unchanged code, since nothing was written.
 
@@ -200,17 +210,21 @@ A checkout installed somewhere else needs its directory passed again (`bash -s -
 
 Once Hermes works again you can delete the `.broken-*` folder.
 
-### Fetch fails with `should_include_obj should only be called on existing objects`
+### [Fetch fails with `should_include_obj should only be called on existing objects`](#fetch-fails-with-should_include_obj-should-only-be-called-on-existing-objects)Copy Anchor Link
 
 Git 2.53 and newer can crash while fetching into a partial clone when some of its pack files lack a `.promisor` marker. That happens when a filtered fetch turned a full or shallow clone into a partial one, or when markers were lost. `hermes update` marks those packs and retries the fetch once, and an installer rerun marks them before it fetches. An install whose own updater predates that fix can't fetch it: rerun the installer, or mark the packs by hand (with Hermes closed) and update again.
 
 The checkout is `hermes-agent` under your Hermes home (`~/.hermes`, or `HERMES_HOME` when set; on Windows `%LOCALAPPDATA%\hermes` unless `HERMES_HOME` is set).
+
+Copy Text
 
 ```
 # macOS / Linux
 repo="${HERMES_HOME:-$HOME/.hermes}/hermes-agent"
 for p in "$repo"/.git/objects/pack/pack-*.pack; do [ -e "${p%.pack}.promisor" ] || : > "${p%.pack}.promisor"; done
 ```
+
+Copy Text
 
 ```
 # Windows
@@ -223,17 +237,21 @@ Get-ChildItem "$repo\.git\objects\pack\pack-*.pack" | ForEach-Object {
 
 The checkout stays a partial clone. Don't remove `remote.origin.promisor` / `partialclonefilter` to get past the crash: objects that only release tags or update backups reach were never downloaded, so a non-partial checkout then fails `git gc` with `bad tree object`. If you already did, fetch the missing objects and check that none are left before turning automatic cleanup back on:
 
+Copy Text
+
 ```
 git -C "$repo" rev-list --objects --missing=print --all | grep '^?' | cut -c2- | git -C "$repo" fetch -q --no-tags --stdin origin
 git -C "$repo" rev-list --objects --missing=error --all >/dev/null && echo complete
 ```
+
+Copy Text
 
 ```
 git -C $repo rev-list --objects --missing=print --all | Where-Object { $_.StartsWith('?') } | ForEach-Object { $_.Substring(1) } | git -C $repo fetch -q --no-tags --stdin origin
 git -C $repo rev-list --objects --missing=error --all | Out-Null; $LASTEXITCODE   # 0 = complete
 ```
 
-### `.git` keeps growing in a partial clone
+### [`.git` keeps growing in a partial clone](#git-keeps-growing-in-a-partial-clone)Copy Anchor Link
 
 The installer's checkout is a blobless partial clone: every commit and directory listing is local, and git downloads file contents on demand, each on-demand download written as its own small pack. Installers from late September 2026 made treeless (`--filter=tree:0`) clones instead. git asks for a missing tree without saying which ones it already has, so a treeless checkout downloaded complete directory snapshots again on every checkout and path-filtered history walk. `hermes update` converts such a checkout once, as its first step after pulling the new code and before the dependency work: one `git fetch --refetch --filter=blob:none` brings every commit and tree (about 120 MB), and later updates stop re-downloading them. Re-running the installer over such a checkout converts it the same way. If that fetch fails, the update prints a warning, carries on, and retries the conversion next time.
 
@@ -244,6 +262,8 @@ A Hermes Desktop built before the conversion existed runs path-filtered history 
 3.  Run `hermes update`. It converts the checkout first, then cleans the pack pile down over this and later updates as described below.
 
 If `hermes update` itself cannot start, the conversion by hand is:
+
+Copy Text
 
 ```
 git -C "$repo" fetch --refetch --filter=blob:none origin
@@ -281,9 +301,11 @@ that can run for many minutes):
 git -C "$repo" -c gc.writeCommitGraph=false gc --auto
 ```
 
-### Updating against a non-default branch: `--branch`
+### [Updating against a non-default branch: `--branch`](#updating-against-a-non-default-branch---branch)Copy Anchor Link
 
 `--branch NAME` is a one-run override that updates against a branch tip instead of the selected channel:
+
+Copy Text
 
 ```
 hermes update --branch release-candidate
@@ -292,7 +314,7 @@ hermes update --check --branch experimental   # preview behindness only
 
 If your local checkout is on a different branch, Hermes auto-stashes any uncommitted work, switches HEAD to the target branch, and then pulls. Branches that don't exist locally are auto-tracked from `origin/<name>` (`git checkout -B <name> origin/<name>`). Branches that don't exist anywhere fail cleanly — your stashed changes are restored before exit so you're never stranded in a weird state. The `main`\-only fork-upstream sync logic is automatically skipped on non-`main` branches.
 
-### Checkout parked on a feature branch
+### [Checkout parked on a feature branch](#checkout-parked-on-a-feature-branch)Copy Anchor Link
 
 If the source checkout was left sitting on a feature branch (by tooling, a worktree experiment, or a manual checkout), `hermes update` switches it back to the update target automatically whenever the working tree is clean:
 
@@ -303,17 +325,19 @@ If you _deliberately_ run a custom branch (local patches maintained on top of ma
 
 When the parked branch has **uncommitted changes** (dirty tree), Hermes does **not** touch it. The code update is marked **SKIPPED** with a loud warning naming the branch, how far behind `origin/main` it is, and the exact commands to resolve — instead of pretending the update succeeded. The completion line always shows the actual branch and HEAD (`✓ Update complete! [main @ 30fcf9580]`) so drift is visible at a glance. Set `updates.auto_switch_parked_branch: false` in `config.yaml` to disable the auto-switch entirely (the skip warning still fires).
 
-### Local commits on the target branch
+### [Local commits on the target branch](#local-commits-on-the-target-branch)Copy Anchor Link
 
 Commits made directly on the update target (`main`) stop fast-forwards once upstream moves, and the checkout cannot tell them apart from an upstream force-push, so the update resets `main` to `origin/main`. Before the reset it saves the old HEAD as `refs/hermes-update-backups/diverged-main-<stamp>-<sha>` and prints that ref along with how many commits leave the branch. `git log origin/main..<ref>` lists them; `git branch <name> <ref>` or `git cherry-pick` brings them back. Re-running the installer over an existing checkout (`install.sh` / `install.ps1`, which desktop bootstrap does) writes the same refs. Whenever `hermes update` writes one, it keeps the ten newest per kind and drops any older than 30 days. To carry patches across updates, keep them on a custom branch with `updates.parked_branch_strategy: update_in_place` instead.
 
-### Local changes on non-interactive updates
+### [Local changes on non-interactive updates](#local-changes-on-non-interactive-updates)Copy Anchor Link
 
 When you run `hermes update` in a terminal, Hermes stashes any uncommitted source-tree changes, pulls, then **asks** whether to restore them — exactly as it always has. Nothing changes for interactive updates.
 
 The autostash only ever covers _source-tree_ changes. On a **flat install** — where the git checkout root is also `$HERMES_HOME` (for example an install made with `HERMES_INSTALL_DIR=$HERMES_HOME`, or one created by an older installer) — the agent's runtime state (`state.db` and its WAL/SHM sidecars, `state-snapshots/`, `backups/`, `sessions/`, `cron/jobs.json`, the `cron/*.db` stores, `config.yaml`, `auth.json`, `memories/`, lock/pid files, …) lives inside the checkout as untracked files. Those paths are git-ignored, so the autostash never touches them and the running gateway keeps its database through the update. If you keep other untracked files in a flat install's root, move them out of the checkout or add them to `.git/info/exclude`; anything untracked and not ignored is swept into the autostash like a source edit.
 
 When the update runs **without a terminal** — from the desktop/chat app's "Update" button or a gateway-triggered update — there's no prompt to answer. The `updates.non_interactive_local_changes` setting decides what happens to your stashed changes:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -329,6 +353,8 @@ In the desktop app this is **Settings → Advanced → In-App Update Local Chang
 
 **Desktop updates never auto-restore.** The desktop updater invokes `hermes update --keep-stash`: local source edits are still stashed so the update can proceed, but they are **not** re-applied afterward — they stay parked in `git stash` and the update log prints the exact `git stash apply <ref>` command to bring them back. This prevents local edits from silently riding along across desktop updates and breaking the freshly updated install. (`non_interactive_local_changes: discard` still wins if you've opted into discarding.) To restore parked changes manually:
 
+Copy Text
+
 ```
 cd ~/.hermes/hermes-agent   # or your install root
 git stash list --format='%gd %H %s'   # find the hermes-update-autostash entry
@@ -337,23 +363,23 @@ git stash apply stash@{0}
 
 You can pass `--keep-stash` to a terminal `hermes update` too if you want the same never-reapply behavior interactively.
 
-### Preview-only: `hermes update --check`
+### [Preview-only: `hermes update --check`](#preview-only-hermes-update---check)Copy Anchor Link
 
 `hermes update --check` compares the checkout with the selected channel's target (the latest stable release by default, `origin/main` on the main channel) without applying code, installing dependencies, or restarting gateways. The comparison can fetch Git metadata; it is not a promise of zero filesystem writes. Package-owned installs report their external update method.
 
-### Fleet preview: `hermes update --plan`
+### [Fleet preview: `hermes update --plan`](#fleet-preview-hermes-update---plan)Copy Anchor Link
 
 Before updating a machine that runs several agents or services, run `hermes update --plan`. It prints the install kind, running Hermes services across agents, their supervisors and running code versions, and the restart mechanism for each service. Manually launched `hermes serve` / `hermes dashboard` backends appear with their recorded bind endpoint, but restart is deferred to their owner; the updater does not stop or relaunch them. Image- or package-managed installs report the external update command instead. The plan is read-only and safe on a live fleet.
 
 The same inventory is embedded in every real update's receipt (`~/.hermes/logs/update_receipts/`), so after an update you can compare what the updater saw against what it did.
 
-### Update receipts and the fleet version check
+### [Update receipts and the fleet version check](#update-receipts-and-the-fleet-version-check)Copy Anchor Link
 
 Every `hermes update` run writes a machine-readable receipt to `~/.hermes/logs/update_receipts/` (last 20 kept; `latest-update.json` always points at the most recent update, while `latest.json` names the newest receipt of any kind, a PM sync included): the pre-update fleet plan, each step taken, anything skipped and why, the gateway restart outcome, and the final fleet version matrix. The SQLite runtime repair is one of those steps (`sqlite_runtime_repair`): a failed repair records the actual reason (for example the `uv sync` error) and the SQLite version pair, a deferred or not-applicable repair lands in the skips with its reason. After the restart phase the updater compares each live gateway's running code against the freshly updated checkout and prints a per-agent matrix — a gateway still serving pre-update code is reported loudly with the exact restart command and recorded as a `gateway_restart` follow-up in the receipt; the code is already in place, so the update still exits 0, and every later command warns until the fleet serves the new code, so a mixed-version fleet is never silently healthy. Both `--plan` and the fleet check ask each running gateway directly over its local control socket (`gateway.sock` in the agent's data directory, a named pipe on Windows) when available, so version and supervisor information comes from the gateway itself; gateways from older versions are still discovered through their state files as before.
 
 A multiplexed default gateway is one process serving several agents, so it appears once in the matrix and vouches for every agent in its `served_profiles` record. The same coverage clears the "A previous `hermes update` pulled new code but did not restart running gateways" hint: once that gateway (or, after a manual `git pull`, every gateway an update restarted) runs the current code, `hermes gateway restart` is enough — the hint no longer waits for the next `hermes update` to write a fresh receipt. The same is true of the restart obligation left by an update that died before recording which gateways it owed (or by an older updater that never recorded them): once every live gateway runs the current checkout, the obligation is retired and the hint stops. On a host that runs no gateway at all (the Desktop app alone), it is retired once no agent has a gateway that went away without a clean stop and every running backend is restarted by its own supervisor or has its own reminder. That obligation is recorded once per HOST, in the cross-agent rendezvous directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`) as `host-update-restart-<install key>.json` (one per installation, so a second Hermes checkout for the same user keeps its own; an older release's unkeyed `host-update-restart.json` is honoured and cleared only by an installation that has no record of its own, so another checkout still on that release keeps its debt), so every agent's CLI sees the same one: `hermes -p coder update` and `hermes -p writer update` restart the shared multiplexed gateway once between them, not once each. An obligation left behind by an older per-agent updater (`fleet_restart_pending` in one agent's Hermes home) is still read and cleared. An update whose pre-update plan found no gateway at all owes nothing and leaves no breadcrumb. A backend supervised by Desktop, systemd or launchd is restarted by its supervisor and never blocks this settlement; only a manual backend whose reminder could not be saved keeps the obligation open.
 
-### Manual backend restart reminders
+### [Manual backend restart reminders](#manual-backend-restart-reminders)Copy Anchor Link
 
 After updating, ask the owner of each manually launched backend to relaunch `hermes serve` or `hermes dashboard`; reconnect Desktop for an SSH backend. Restarting gateways alone does not refresh these processes.
 
@@ -363,11 +389,11 @@ Reminders live in `serve_restart_pending/` under the active Hermes home, separat
 
 If saving fails, Hermes warns and carries the unsaved obligation into later receipts for retry. Check storage permissions and free space, and restart the backend as instructed. If both reminder and receipt storage fail, durable retention cannot be guaranteed.
 
-### Automated updates from inside the gateway: `--no-gateway-restart`
+### [Automated updates from inside the gateway: `--no-gateway-restart`](#automated-updates-from-inside-the-gateway---no-gateway-restart)Copy Anchor Link
 
 An update launched _by_ the gateway (a cron job, the Desktop updater, any automation that is a child of the gateway process) cannot survive its own fleet restart: the gateway drains on `SIGUSR1` and systemd's `KillMode=mixed` then kills everything left in the cgroup, updater included. `hermes update --no-gateway-restart` runs the full pipeline (pull, dependencies, Node workspaces, web UI, maintenance) and skips only the restart and fleet verification; on Linux and macOS it also skips the pause before the checkout changes, so nothing is stopped. The pending-restart marker is kept, so the next CLI start warns and the next normal `hermes update` (or `hermes gateway restart`) catches the fleet up. Pair it with a separate restart step, for example a timer 10–15 minutes after the update job. The receipt records the deferral; a stale fleet caused only by the deferral does not make the update `partial`.
 
-### Interrupted gateway restarts
+### [Interrupted gateway restarts](#interrupted-gateway-restarts)Copy Anchor Link
 
 If an earlier update pulled code but did not finish restarting the fleet, the next `hermes update` retries even when the checkout is already current. An empty process scan does not prove recovery: failed systemd units and installed launchd jobs may have no live PID. If discovery or restart fails, or a requested service cannot be verified active, the marker stays pending: the update still exits 0 (the new code is in place), prints a `⚠` line and a `gateway_restart` follow-up in its receipt, every CLI start warns about the owed restart, and the next `hermes update` retries it. Recover the affected services with the printed commands, or rerun `hermes update`.
 
@@ -377,15 +403,19 @@ A pending restart marker records its own pre-update runtime inventory and target
 
 Legacy markers without an inventory, and malformed or unsupported inventories, cannot be automatically cleared by startup or catch-up reconciliation. Restarting all visible gateways is not enough to establish what that update owed. The warning remains until a later update completes with a new marker containing its own inventory and settles successfully.
 
-### Full pre-update backup: `--backup`
+### [Full pre-update backup: `--backup`](#full-pre-update-backup---backup)Copy Anchor Link
 
 For high-value agents (production gateways, shared team installs) you can opt into a full pre-pull backup of `HERMES_HOME` (config, auth, sessions, skills, pairing):
+
+Copy Text
 
 ```
 hermes update --backup
 ```
 
 Or make it the default for every run:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -405,7 +435,7 @@ Moving to a new machine instead?
 
 Update backups protect an in-place update. If you're migrating your whole setup to different hardware, use `hermes backup` + `hermes import` instead — see [Exporting Hermes to another machine](/docs/reference/faq#exporting-hermes-to-another-machine) and [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export).
 
-### Windows process ownership and dependency changes
+### [Windows process ownership and dependency changes](#windows-process-ownership-and-dependency-changes)Copy Anchor Link
 
 Windows can hold executable and native-extension files open while processes run. PM therefore prepares dependency generations separately instead of replacing imported libraries in place. A running process keeps its current imports until it restarts.
 
@@ -413,7 +443,7 @@ Follow any blocker diagnostic for the specific process and installation. Do not 
 
 On Windows, `--force` also lets the update proceed when another `hermes.exe` is detected, and `--force-venv` mutates the venv while other processes hold it. Neither is a normal update instruction or a guarantee that an OS file lock can be bypassed. Inspect `hermes update --plan`, the update log, and `hermes pm status` before retrying a failed update.
 
-### Recommended Post-Update Validation
+### [Recommended Post-Update Validation](#recommended-post-update-validation)Copy Anchor Link
 
 After a source update, run the following diagnostics. For a bundled app, use its About page and backend health instead of Git commands inside the package.
 
@@ -427,12 +457,14 @@ Dirty working tree after update
 
 If `git status --short` shows unexpected changes after `hermes update`, stop and inspect them before continuing. This usually means local modifications were reapplied on top of the updated code, or a dependency step refreshed lockfiles.
 
-### If your terminal disconnects mid-update
+### [If your terminal disconnects mid-update](#if-your-terminal-disconnects-mid-update)Copy Anchor Link
 
 `hermes update` protects itself against accidental terminal loss:
 
 -   The update ignores `SIGHUP`, so closing your SSH session or terminal window no longer kills it mid-install. `pip` and `git` child processes inherit this protection, so the Python environment cannot be left half-installed by a dropped connection.
 -   All output is mirrored to `~/.hermes/logs/update.log` while the update runs. If your terminal disappears, reconnect and inspect the log to see whether the update finished and whether the gateway restart succeeded:
+
+Copy Text
 
 ```
 tail -f ~/.hermes/logs/update.log
@@ -442,7 +474,7 @@ tail -f ~/.hermes/logs/update.log
 
 You no longer need to wrap `hermes update` in `screen` or `tmux` to survive a terminal drop.
 
-### When an update or launch refuses instead of guessing
+### [When an update or launch refuses instead of guessing](#when-an-update-or-launch-refuses-instead-of-guessing)Copy Anchor Link
 
 A few situations stop with a message rather than carry on, because carrying on could leave a half-updated checkout or a gateway running old code:
 
@@ -451,7 +483,9 @@ A few situations stop with a message rather than carry on, because carrying on c
 -   **Desktop builds need a writable `.git`.** Building Hermes Desktop from a checkout with `hermes desktop` takes the same checkout lock as `hermes update` (which needs it too), kept in the checkout's git directory. If that directory is not writable for your user (for example a checkout owned by another account), the build refuses with `.../.git/hermes-update.lock is not writable` instead of building alongside a possible update. Fix the ownership or permissions of `.git`. On macOS/Linux, a lock file left read-only by a `sudo hermes update` is still usable.
 -   **Restart record not writable.** `hermes update` records the owed gateway restart before it moves the checkout, in the host state directory (`$HERMES_GATEWAY_LOCK_DIR`, else `$XDG_STATE_HOME/hermes/gateway-locks`). If that directory cannot be written, the record goes into the current agent's Hermes home instead. Only that agent reads it, so the update goes ahead only on an install with no other agent. If other agents exist, or the agent list cannot be read, the update refuses before moving anything. Make the state directory writable and run it again.
 
-### Checking your current version
+### [Checking your current version](#checking-your-current-version)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes --version
@@ -459,9 +493,11 @@ hermes --version
 
 Compare against the latest release at the [GitHub releases page](https://github.com/NousResearch/hermes-agent/releases).
 
-### Updating from Messaging Platforms
+### [Updating from Messaging Platforms](#updating-from-messaging-platforms)Copy Anchor Link
 
 You can also update directly from Telegram, Discord, Slack, WhatsApp, or Teams by sending:
+
+Copy Text
 
 ```
 /update
@@ -469,7 +505,7 @@ You can also update directly from Telegram, Discord, Slack, WhatsApp, or Teams b
 
 This pulls the latest code, updates dependencies, and restarts running gateways. The bot will briefly go offline during the restart (typically 5–15 seconds) and then resume.
 
-### Manual source maintenance and rollback
+### [Manual source maintenance and rollback](#manual-source-maintenance-and-rollback)Copy Anchor Link
 
 Use the [source-install guide](/docs/user-guide/switching-to-source) for an independent development checkout. Commit or otherwise preserve local work before changing its Git revision. Stop the services you own before replacing the code that those services run.
 
@@ -479,7 +515,7 @@ A code checkout alone is not a data rollback. Newer releases can migrate configu
 
 Package-owned installations use their package manager's rollback or reinstall procedure. Do not run Git or pip inside a signed app or an immutable image.
 
-### Python 3.14 and older interpreters
+### [Python 3.14 and older interpreters](#python-314-and-older-interpreters)Copy Anchor Link
 
 Hermes runs only on **Python 3.14**. `pyproject.toml` still declares `requires-python = ">=3.11,<3.15"`, but every runtime dependency carries a `python_version >= '3.14'` marker. The wider range exists for one reason: a source install whose venv predates the PM migration (Python 3.11–3.13) must be able to check out the new code and run `hermes update` once more. That update hands off to a fresh completion process, PM provisions the pinned 3.14 interpreter from `pm/lock.json`, builds the dependency environment on it, and repoints the launchers. After that the old interpreter is no longer used.
 
@@ -489,13 +525,15 @@ What this means outside `hermes update`:
 -   A Nix build outside the repo flake sees the same marker-gated dependency set and needs a 3.14 interpreter.
 -   A `hermes` launcher that still points at a pre-migration venv should be repaired with `hermes update` (or `python -m pm.cli install` from the checkout), not by reinstalling into the old venv.
 
-### Image-managed installs (Docker): the provenance marker
+### [Image-managed installs (Docker): the provenance marker](#image-managed-installs-docker-the-provenance-marker)Copy Anchor Link
 
 Published Docker images bake a small read-only marker (`/etc/hermes/image-provenance.json`) that authoritatively identifies the filesystem as image-managed. `hermes update`, `hermes update --check`, and the dashboard's Update button all consult it before touching anything: on an image-managed install they refuse cleanly (exit code 2), print the actual update command (`docker pull nousresearch/hermes-agent:latest`), and write a `refused` receipt so fleet tooling can see the attempt happened. The marker wins even when a source checkout is bind-mounted into the container — the refusal is based on what the running filesystem _is_, not what it looks like. A damaged marker still refuses (fail-closed). Nix- and apt-managed installs refuse through the same gate using the existing detection.
 
-### Note for Nix users
+### [Note for Nix users](#note-for-nix-users)Copy Anchor Link
 
 Nix is no longer an explicitly supported install path (best-effort only) — see [Nix Setup](/docs/getting-started/nix-setup). If you installed via Nix flake, updates are managed through the Nix package manager:
+
+Copy Text
 
 ```
 # Update the flake input
@@ -507,6 +545,8 @@ nix profile upgrade hermes-agent
 
 Nix installations are immutable — rollback is handled by Nix's generation system:
 
+Copy Text
+
 ```
 nix profile rollback
 ```
@@ -515,7 +555,9 @@ See [Nix Setup](/docs/getting-started/nix-setup) for more details.
 
 * * *
 
-## Uninstalling
+## [Uninstalling](#uninstalling)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes uninstall
@@ -531,7 +573,9 @@ Moving to a new machine rather than leaving?
 
 Run `hermes backup` before you remove the installation. The full archive includes credentials but excludes downloaded runtimes, dependency environments, caches, and browser profiles. Review its skipped-file report before you delete source data. `hermes profile export` packs one agent without credentials. See [`hermes backup` vs `hermes profile export`](/docs/reference/faq#hermes-backup-vs-hermes-profile-export).
 
-### Manual Uninstall
+### [Manual Uninstall](#manual-uninstall)Copy Anchor Link
+
+Copy Text
 
 ```
 rm -f ~/.local/bin/hermes
@@ -543,8 +587,26 @@ info
 
 If you installed the gateway as a system service, stop and disable it first:
 
+Copy Text
+
 ```
 hermes gateway stop
 # Linux: systemctl --user disable hermes-gateway
 # macOS: launchctl remove ai.hermes.gateway
 ```
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
+
+[
+
+Nix & NixOS Setup
+
+Previous Page
+
+](/docs/getting-started/nix-setup)[
+
+Learning Path
+
+Next Page
+
+](/docs/getting-started/learning-path)

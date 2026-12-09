@@ -1,6 +1,8 @@
-# CLI Symbols Glossary
+# CLI Symbols GlossaryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/cli-symbols
+
+Reference
 
 The Hermes terminal interfaces speak a compact visual language: dots, chevrons, braille spinners, and status glyphs. This page is the decoder ring. It covers the [TUI](/docs/user-guide/tui) (where most of these render) and notes the pieces shared with the [Classic CLI](/docs/user-guide/cli).
 
@@ -8,7 +10,7 @@ Skins can restyle some of these
 
 Glyphs marked _themeable_ below are brand defaults — a [skin](/docs/user-guide/features/skins) can override them (for example `tool_prefix` and the prompt symbol). Everything else is fixed in the renderer.
 
-## Transcript symbols
+## [Transcript symbols](#transcript-symbols)Copy Anchor Link
 
 What you see in the conversation flow while the agent works.
 
@@ -64,7 +66,7 @@ Markdown task-list items (open / done) and plain list bullets.
 
 Collapsed `<details>` summary inside rendered markdown.
 
-## Status-bar symbols
+## [Status-bar symbols](#status-bar-symbols)Copy Anchor Link
 
 The single line at the bottom of the TUI. Segments appear only when relevant and drop off first on narrow terminals.
 
@@ -140,7 +142,7 @@ N background terminal processes tracked in this session.
 
 Open TUI sessions in this process — click to open the session switcher.
 
-## Notices
+## [Notices](#notices)Copy Anchor Link
 
 Short-lived status-bar notices carry their own leading glyph, set by severity:
 
@@ -164,7 +166,7 @@ Warning (also used for credit warnings).
 
 Error notice.
 
-## Approval and confirmation prompts
+## [Approval and confirmation prompts](#approval-and-confirmation-prompts)Copy Anchor Link
 
 Symbol
 
@@ -186,7 +188,7 @@ Sudo password prompt (input is masked).
 
 Credential/secret input prompt (input is masked).
 
-## Subagents overlay (`/agents`)
+## [Subagents overlay (`/agents`)](#subagents-overlay-agents)Copy Anchor Link
 
 Symbol
 
@@ -228,7 +230,7 @@ N currently-active agents in a rollup row.
 
 Activity sparkline — recent event volume per branch.
 
-## Session switcher (`Ctrl+X`)
+## [Session switcher (`Ctrl+X`)](#session-switcher-ctrlx)Copy Anchor Link
 
 Symbol
 
@@ -254,7 +256,7 @@ Working.
 
 The composer in that session holds an unsent draft.
 
-## Pickers and hubs
+## [Pickers and hubs](#pickers-and-hubs)Copy Anchor Link
 
 Symbol
 
@@ -284,7 +286,7 @@ More rows above/below the visible window of a list.
 
 Scrollbar thumb on scrollable overlays.
 
-## Goals
+## [Goals](#goals)Copy Anchor Link
 
 Goal lifecycle notices (from [goals](/docs/user-guide/features/goals)) lead with their state:
 
@@ -304,8 +306,24 @@ Goal continuing — another iteration was scheduled.
 
 Goal paused.
 
-## See also
+## [See also](#see-also)Copy Anchor Link
 
 -   [TUI](/docs/user-guide/tui) — status line, details modes, busy-indicator styles
 -   [Classic CLI](/docs/user-guide/cli) — shared keybindings and slash commands
 -   [Skins & Themes](/docs/user-guide/features/skins) — which glyphs and colors you can customize
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-symbols.md)
+
+[
+
+Optional Skills Catalog
+
+Previous Page
+
+](/docs/reference/optional-skills-catalog)[
+
+FAQ & Troubleshooting
+
+Next Page
+
+](/docs/reference/faq)

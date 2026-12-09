@@ -1,10 +1,12 @@
-# Meme Generation
+# Meme GenerationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-meme-generation
 
+FeaturesSkillsOptionalcreative
+
 Create meme PNGs from templates with Pillow text overlay.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,27 +40,27 @@ Related skills
 
 [`ascii-art`](/docs/user-guide/skills/optional/creative/creative-ascii-art)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Meme Generation
+# [Meme Generation](#meme-generation-1)Copy Anchor Link
 
 Generate actual meme images from a topic. Picks a template, writes captions, and renders a real .png file with text overlay.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   User asks you to make or generate a meme
 -   User wants a meme about a specific topic, situation, or frustration
 -   User says "meme this" or similar
 
-## Available Templates
+## [Available Templates](#available-templates)Copy Anchor Link
 
 The script supports **any of the ~100 popular imgflip templates** by name or ID, plus 10 curated templates with hand-tuned text positioning.
 
-### Curated Templates (custom text placement)
+### [Curated Templates (custom text placement)](#curated-templates-custom-text-placement)Copy Anchor Link
 
 ID
 
@@ -148,22 +150,26 @@ robin, batman
 
 shutting down bad ideas
 
-### Dynamic Templates (from imgflip API)
+### [Dynamic Templates (from imgflip API)](#dynamic-templates-from-imgflip-api)Copy Anchor Link
 
 Any template not in the curated list can be used by name or imgflip ID. These get smart default text positioning (top/bottom for 2-field, evenly spaced for 3+). Search with:
+
+Copy Text
 
 ```
 python "$SKILL_DIR/scripts/generate_meme.py" --search "disaster"
 ```
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
-### Mode 1: Classic Template (default)
+### [Mode 1: Classic Template (default)](#mode-1-classic-template-default)Copy Anchor Link
 
 1.  Read the user's topic and identify the core dynamic (chaos, dilemma, preference, irony, etc.)
 2.  Pick the template that best matches. Use the "Best for" column, or search with `--search`.
 3.  Write short captions for each field (8-12 words max per field, shorter is better).
 4.  Find the skill's script directory:
+    
+    Copy Text
     
     ```
     SKILL_DIR=$(dirname "$(find ~/.hermes/skills -path '*/meme-generation/SKILL.md' 2>/dev/null | head -1)")
@@ -171,13 +177,15 @@ python "$SKILL_DIR/scripts/generate_meme.py" --search "disaster"
     
 5.  Run the generator:
     
+    Copy Text
+    
     ```
     python "$SKILL_DIR/scripts/generate_meme.py" <template_id> ~/.hermes/cache/scratch/meme.png "caption 1" "caption 2" ...
     ```
     
 6.  Return the image with `MEDIA:~/.hermes/cache/scratch/meme.png`
 
-### Mode 2: Custom AI Image (when image\_generate is available)
+### [Mode 2: Custom AI Image (when image\_generate is available)](#mode-2-custom-ai-image-when-image_generate-is-available)Copy Anchor Link
 
 Use this when no classic template fits, or when the user wants something original.
 
@@ -188,11 +196,15 @@ Use this when no classic template fits, or when the user wants something origina
     
     -   **Overlay** (text directly on image, white with black outline):
         
+        Copy Text
+        
         ```
         python "$SKILL_DIR/scripts/generate_meme.py" --image /path/to/scene.png ~/.hermes/cache/scratch/meme.png "top text" "bottom text"
         ```
         
     -   **Bars** (black bars above/below with white text — cleaner, always readable):
+        
+        Copy Text
         
         ```
         python "$SKILL_DIR/scripts/generate_meme.py" --image /path/to/scene.png --bars ~/.hermes/cache/scratch/meme.png "top text" "bottom text"
@@ -202,6 +214,8 @@ Use this when no classic template fits, or when the user wants something origina
     Use `--bars` when the image is busy/detailed and text would be hard to read on top of it.
 5.  **Verify with vision** (if `vision_analyze` is available): Check the result looks good:
     
+    Copy Text
+    
     ```
     vision_analyze(image_url="~/.hermes/cache/scratch/meme.png", question="Is the text legible and well-positioned? Does the meme work visually?")
     ```
@@ -209,9 +223,11 @@ Use this when no classic template fits, or when the user wants something origina
     If the vision model flags issues (text hard to read, bad placement, etc.), try the other mode (switch between overlay and bars) or regenerate the scene.
 6.  Return the image with `MEDIA:~/.hermes/cache/scratch/meme.png`
 
-## Examples
+## [Examples](#examples)Copy Anchor Link
 
 **"debugging production at 2 AM":**
+
+Copy Text
 
 ```
 python generate_meme.py this-is-fine ~/.hermes/cache/scratch/meme.png "SERVERS ARE ON FIRE" "This is fine"
@@ -219,25 +235,31 @@ python generate_meme.py this-is-fine ~/.hermes/cache/scratch/meme.png "SERVERS A
 
 **"choosing between sleep and one more episode":**
 
+Copy Text
+
 ```
 python generate_meme.py drake ~/.hermes/cache/scratch/meme.png "Getting 8 hours of sleep" "One more episode at 3 AM"
 ```
 
 **"the stages of a Monday morning":**
 
+Copy Text
+
 ```
 python generate_meme.py expanding-brain ~/.hermes/cache/scratch/meme.png "Setting an alarm" "Setting 5 alarms" "Sleeping through all alarms" "Working from bed"
 ```
 
-## Listing Templates
+## [Listing Templates](#listing-templates)Copy Anchor Link
 
 To see all available templates:
+
+Copy Text
 
 ```
 python generate_meme.py --list
 ```
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   Keep captions SHORT. Memes with long text look terrible.
 -   Match the number of text arguments to the template's field count.
@@ -245,7 +267,7 @@ python generate_meme.py --list
 -   Do not generate hateful, abusive, or personally targeted content.
 -   The script caches template images in `scripts/.cache/` after first download.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 The output is correct if:
 
@@ -253,3 +275,19 @@ The output is correct if:
 -   Text is legible (white with black outline) on the template
 -   The joke lands — caption matches the template's intended structure
 -   File can be delivered via MEDIA: path
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
+
+[
+
+Kanban Video Orchestrator
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)[
+
+Mono Color
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-mono-color)

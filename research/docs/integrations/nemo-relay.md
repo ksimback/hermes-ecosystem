@@ -1,6 +1,8 @@
-# NeMo Relay
+# NeMo RelayCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/integrations/nemo-relay
+
+Integrations
 
 [NeMo Relay](https://docs.nvidia.com/nemo/relay/v0.11.1/about-nemo-relay/overview) lets you follow a Hermes conversation through its model requests, tool calls, and delegated agents. You can see which commands ran, what they returned, which model requests were retried, and where the run spent its time.
 
@@ -14,7 +16,7 @@ Different from Hermes Relay
 
 NeMo Relay handles agent observability and middleware. [Hermes Relay](/docs/user-guide/messaging/relay) connects a Hermes gateway to messaging platforms.
 
-## What gets recorded
+## [What gets recorded](#what-gets-recorded)Copy Anchor Link
 
 Relay records work that passes through Hermes's `AIAgent` conversation path. That includes conversations from the CLI, TUI, Desktop, dashboard, ACP, messaging gateway, API server, scheduled and batch jobs, and the Python library when they use that path.
 
@@ -56,7 +58,7 @@ Calls made through Hermes tools, with their arguments and results. These are ord
 
 The available fields depend on the provider, codec, plugins, and export format. OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages use [provider-aware codecs](https://docs.nvidia.com/nemo/relay/v0.11.1/integrate-into-frameworks/provider-codecs). Other routes use a generic JSON projection and may lack normalized model fields.
 
-### Reading one run
+### [Reading one run](#reading-one-run)Copy Anchor Link
 
 Suppose you ask Hermes to investigate a failing test. In the trace, look for:
 
@@ -67,13 +69,13 @@ Suppose you ask Hermes to investigate a failing test. In the trace, look for:
 
 This lets you distinguish a slow provider request from a slow tool, or a successful tool run from a model request that needed several attempts.
 
-### What is not automatically recorded
+### [What is not automatically recorded](#what-is-not-automatically-recorded)Copy Anchor Link
 
 Relay does not capture every part of Hermes or your machine. Slash commands, message delivery, voice transcription, and scheduler bookkeeping are outside this conversation path. A call to an external MCP server records the Hermes-level request and result, not the server's internal tools, subprocesses, or network activity.
 
 Streaming chunk marks contain receipt metadata, not every raw text fragment. Resource measurements are optional: the resource-metrics plugin adds host/process readings, not automatic per-tool or per-sandbox accounting. See [available plugins](#available-relay-plugins).
 
-## Choose an output
+## [Choose an output](#choose-an-output)Copy Anchor Link
 
 You can export the same run in more than one format from one observability component. The formats serve different purposes and do not preserve every detail in the same way.
 
@@ -105,9 +107,9 @@ Viewing timing, failures, and nested calls in Phoenix or another observability b
 
 The [Quick Start](#quick-start-write-a-local-trace) writes ATOF. The examples below add [Phoenix](#arize-phoenix), [other OpenTelemetry collectors](#other-opentelemetry-collectors), or [ATIF](#atif-trajectories).
 
-## Quick Start: write a local trace
+## [Quick Start: write a local trace](#quick-start-write-a-local-trace)Copy Anchor Link
 
-### Before you start
+### [Before you start](#before-you-start)Copy Anchor Link
 
 Complete the normal Hermes setup and confirm that you can run a conversation with your model provider.
 
@@ -133,9 +135,11 @@ Intel Macs and Android/Termux are not supported by this integration. A missing R
 
 Run `hermes doctor` to check whether Relay configuration already applies to the machine. Hermes reads Relay's user and system files; the optional override below replaces only the user file. An enabled observability component can also pick up inherited OTLP endpoint settings. Review [configuration](#how-configuration-is-applied) before assuming a test will export only to a local file.
 
-### 1\. Create the configuration file
+### [1\. Create the configuration file](#1-create-the-configuration-file)Copy Anchor Link
 
 Save the following as `relay-plugins.toml` in the directory where you will start Hermes:
+
+Copy Text
 
 ```
 version = 1
@@ -162,9 +166,11 @@ This writes [ATOF events](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-p
 
 `enable_full_payloads = false` reduces repeated model history; it does **not** remove prompts, responses, tool arguments, or tool results. Treat the file as sensitive.
 
-### 2\. Select the file and run Hermes
+### [2\. Select the file and run Hermes](#2-select-the-file-and-run-hermes)Copy Anchor Link
 
 On macOS or Linux:
+
+Copy Text
 
 ```
 export HERMES_NEMO_RELAY_PLUGINS_TOML="$PWD/relay-plugins.toml"
@@ -173,6 +179,8 @@ hermes chat --oneshot -q "Use the terminal tool to run pwd, then report the resu
 
 On Windows PowerShell:
 
+Copy Text
+
 ```
 $env:HERMES_NEMO_RELAY_PLUGINS_TOML = Join-Path (Get-Location) "relay-plugins.toml"
 hermes chat --oneshot -q "Use the terminal tool to run pwd, then report the result."
@@ -180,9 +188,11 @@ hermes chat --oneshot -q "Use the terminal tool to run pwd, then report the resu
 
 The override applies to Hermes processes started from that shell. For regular use, configure Relay's user file instead, or set the override in the environment that starts your Hermes service. Restart Hermes after changing Relay configuration.
 
-### 3\. Check the output
+### [3\. Check the output](#3-check-the-output)Copy Anchor Link
 
 On macOS or Linux:
+
+Copy Text
 
 ```
 wc -l ./hermes-relay/events.jsonl
@@ -190,6 +200,8 @@ tail -n 1 ./hermes-relay/events.jsonl | python3 -m json.tool
 ```
 
 On Windows PowerShell:
+
+Copy Text
 
 ```
 (Get-Content .\hermes-relay\events.jsonl).Count
@@ -202,13 +214,15 @@ If no file appears, run `hermes doctor` and check `hermes logs --level WARNING`.
 
 Removing the override restores normal Relay discovery; it does **not** turn off a user or system exporter. To stop exporting, update the configuration that enabled the destination and restart Hermes. `OTEL_SDK_DISABLED=true` disables Relay's OTLP exporters, but not ATOF or ATIF.
 
-## Export to a collector
+## [Export to a collector](#export-to-a-collector)Copy Anchor Link
 
 Keep a local ATOF file while setting up a remote destination. It helps distinguish a Hermes recording problem from an exporter or collector problem.
 
-### Arize Phoenix
+### [Arize Phoenix](#arize-phoenix)Copy Anchor Link
 
 Start a local Phoenix instance using [Phoenix's installation instructions](https://arize.com/docs/phoenix/self-hosting). For a local Docker test:
+
+Copy Text
 
 ```
 docker run -d --rm --name hermes-relay-phoenix \
@@ -217,6 +231,8 @@ docker run -d --rm --name hermes-relay-phoenix \
 ```
 
 Add this block under the existing observability component in `relay-plugins.toml`:
+
+Copy Text
 
 ```
 [components.config.opentelemetry]
@@ -236,7 +252,7 @@ Start a fresh Hermes process and complete a request. Open [http://127.0.0.1:6006
 
 This example binds Phoenix to your machine and has no authentication. Use your collector's authentication and deployment instructions for shared installations. The Relay [OpenInference reference](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/openinference) covers the exported fields.
 
-### Other OpenTelemetry collectors
+### [Other OpenTelemetry collectors](#other-opentelemetry-collectors)Copy Anchor Link
 
 Relay offers three OpenTelemetry trace projections. A projection chooses how Relay's events become spans and attributes; it is not another file format.
 
@@ -260,9 +276,11 @@ Choose a projection supported by your collector. Different projections must use 
 
 With Relay's observability component enabled, standard OTLP endpoint environment variables can configure automatic export without an explicit endpoint block. Explicitly configured endpoints and automatic exporters can coexist. Review inherited endpoint and header variables before adding another destination. See [OpenTelemetry configuration](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/opentelemetry).
 
-### ATIF trajectories
+### [ATIF trajectories](#atif-trajectories)Copy Anchor Link
 
 To write completed trajectories, add:
+
+Copy Text
 
 ```
 [components.config.atif]
@@ -277,7 +295,7 @@ filename_template = "trajectory-{session_id}.json"
 
 The filename uses a Relay trajectory identifier, not necessarily the ID shown by `hermes sessions`. If you need to join ATIF files to traces, use Relay's [correlation reference](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/about#correlating-trajectories-and-traces).
 
-## Available Relay plugins
+## [Available Relay plugins](#available-relay-plugins)Copy Anchor Link
 
 Relay plugins are separate from [Hermes plugins](/docs/user-guide/features/plugins). Configure them in Relay's `plugins.toml`, not with `hermes plugins enable`. The following components are included in the Relay Python package used by Hermes:
 
@@ -327,13 +345,15 @@ Yes; policy checks can affect live execution.
 
 For an observability setup, start with `observability`, add `pii_redaction` if needed, and then consider pricing or resource measurements. Execution-changing plugins need testing with your actual provider and tools. Observability redaction does not sanitize response-cache contents.
 
-## Configure Relay plugins
+## [Configure Relay plugins](#configure-relay-plugins)Copy Anchor Link
 
 The examples below extend the Quick Start's `relay-plugins.toml`. For the other components, follow the configuration links in the catalogue. Relay's [configuration reference](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/plugin-configuration-files) describes the file structure.
 
-### Redact common values from exports
+### [Redact common values from exports](#redact-common-values-from-exports)Copy Anchor Link
 
 Add a second component to the same file:
+
+Copy Text
 
 ```
 [[components]]
@@ -362,9 +382,11 @@ detector = "api_key"
 
 This redacts detected emails and API keys from copied observability data. It does not redact the live tool or model payload, and it does not cover every kind of sensitive data. See [PII redaction](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/pii-redaction/configuration) for detectors and configuration.
 
-### Load a dynamic plugin
+### [Load a dynamic plugin](#load-a-dynamic-plugin)Copy Anchor Link
 
 Install the plugin and its dependencies using its author's instructions, then add its manifest to the Relay configuration:
+
+Copy Text
 
 ```
 [[plugins.dynamic]]
@@ -381,7 +403,7 @@ Enforcement coverage
 
 Hermes can continue without Relay plugins after initialization fails. It also skips managed recording and middleware for a later overlapping turn in one session, or a model/tool call nested inside an active managed callback. Do not treat this integration as the only security boundary when every operation must be checked.
 
-## How configuration is applied
+## [How configuration is applied](#how-configuration-is-applied)Copy Anchor Link
 
 -   Without an override, Relay reads its user file and then its system file.
 -   With `HERMES_NEMO_RELAY_PLUGINS_TOML`, the selected file replaces the user file. The system file still takes precedence.
@@ -392,9 +414,11 @@ Hermes can continue without Relay plugins after initialization fails. It also sk
 
 Run `hermes doctor` to inspect the effective file paths and validation findings. See [Relay's configuration reference](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/plugin-configuration-files) for discovery locations and merge rules.
 
-## Continuous gateway sessions
+## [Continuous gateway sessions](#continuous-gateway-sessions)Copy Anchor Link
 
 A gateway session can stay open for days. To close session-level spans and trajectories periodically, configure segmentation in Hermes's `config.yaml`:
+
+Copy Text
 
 ```
 gateway:
@@ -406,7 +430,7 @@ gateway:
 
 Set `on_compaction: true` to rotate the Relay session scope after compaction, or set `max_turns` to a positive number to rotate after that many completed turns. Rotation happens at a turn boundary and does not reset the Hermes conversation. The defaults above leave segmentation disabled.
 
-## Data and privacy
+## [Data and privacy](#data-and-privacy)Copy Anchor Link
 
 ATOF, ATIF, and OpenTelemetry can include prompts, responses, tool arguments and results, working directories, metadata, and error details. Review the destination and the data before exporting.
 
@@ -416,9 +440,11 @@ ATOF, ATIF, and OpenTelemetry can include prompts, responses, tool arguments and
 -   Configure and test an observability sanitizer when needed. It changes the exported copy, not data sent to models or tools.
 -   A normal shutdown lets Relay finish queued work. A crash or forced exit can lose buffered records. Each remote exporter has its own delivery behavior.
 
-### Shared metrics are separate
+### [Shared metrics are separate](#shared-metrics-are-separate)Copy Anchor Link
 
 Hermes's optional [shared metrics](/docs/developer-guide/relay-shared-metrics) collect bounded usage counters rather than full conversations. Collection and remote sending have separate settings:
+
+Copy Text
 
 ```
 telemetry:
@@ -429,11 +455,13 @@ telemetry:
 
 This example enables local collection, not remote sending by the shared-metrics sender. `send: false` does not disable Relay exporters, including automatic export from inherited OTLP settings. Configuring a Relay exporter does not enable shared metrics. When both are enabled, shared-metrics records can also reach Relay's configured subscribers. Dedicated skill lifecycle and load counters belong to this optional mode; normal skill-tool arguments and results remain ordinary tool data.
 
-## Migrate an older setup
+## [Migrate an older setup](#migrate-an-older-setup)Copy Anchor Link
 
 The former Hermes `observability/nemo_relay` plugin and the old `HERMES_NEMO_RELAY_ATOF_*` / `HERMES_NEMO_RELAY_ATIF_*` exporter variables are no longer the configuration path.
 
 `hermes update` migrates supported legacy exporter variables in Hermes's `.env`. To run the migration yourself:
+
+Copy Text
 
 ```
 hermes migrate relay
@@ -443,7 +471,7 @@ Use `hermes migrate relay --all-profiles` for all agent homes. Unless an explici
 
 Remove the former Hermes plugin entry from `plugins.enabled` as well; the exporter migration does not do that for you. For manual migration, move exporter settings into `plugins.toml`. The [built-in plugin migration note](/docs/user-guide/features/built-in-plugins#nemo-relay-native-integration-migration-note) includes a complete migrated configuration.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Symptom
 
@@ -483,10 +511,26 @@ Inspect user/system configuration and inherited `OTEL_EXPORTER_OTLP_*ENDPOINT` v
 
 For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo/relay/v0.11.1/reference/operational-logging) before starting a fresh Hermes process. Relay's operational logs are separate from its exported OpenTelemetry logs.
 
-## Related documentation
+## [Related documentation](#related-documentation)Copy Anchor Link
 
 -   [Relay observability](https://docs.nvidia.com/nemo/relay/v0.11.1/configure-plugins/observability/about)
 -   [Relay plugin development](https://docs.nvidia.com/nemo/relay/v0.11.1/build-plugins/about)
 -   [Hermes environment variables](/docs/reference/environment-variables#nemo-relay)
 -   [Hermes sessions](/docs/user-guide/sessions)
 -   [Hermes delegation](/docs/user-guide/features/delegation)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nemo-relay.md)
+
+[
+
+Buzz Integration
+
+Previous Page
+
+](/docs/integrations/buzz)[
+
+MCP (Model Context Protocol)
+
+Next Page
+
+](/docs/user-guide/features/mcp)

@@ -1,6 +1,8 @@
-# State database and FTS recovery
+# State database and FTS recoveryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/state-db-recovery
+
+Developer GuideArchitecture
 
 For the user-facing walkthrough (what to stop, what the files beside `state.db` are, why maintenance commands refuse while a writer is live) see [Session storage recovery](/docs/user-guide/session-storage-recovery).
 
@@ -11,7 +13,7 @@ For the user-facing walkthrough (what to stop, what the files beside `state.db` 
 
 The derived indexes may be detached temporarily. They must not turn a live message write or search into an unbounded full-transcript rebuild.
 
-## Live behavior when FTS is corrupt
+## [Live behavior when FTS is corrupt](#live-behavior-when-fts-is-corrupt)Copy Anchor Link
 
 If an FTS write or search reports the corruption error class, the SQLite store:
 
@@ -22,7 +24,7 @@ If an FTS write or search reports the corruption error class, the SQLite store:
 
 The failing live operation never runs `FTS5('rebuild')`. Existing recovery ownership remains unchanged: a later open of the store may rebuild under the cross-process admission lock and foreign-holder guard. If that guarded rebuild cannot run, FTS remains detached, canonical writes stay available, and `hermes doctor` reports the explicit repair command.
 
-## Live behavior when the file itself is corrupt
+## [Live behavior when the file itself is corrupt](#live-behavior-when-the-file-itself-is-corrupt)Copy Anchor Link
 
 If a live write reports bare `SQLITE_CORRUPT` / `SQLITE_NOTADB` (`database disk image is malformed`, `file is not a database`) with no FTS provenance, the damage is in a canonical B-tree, the schema, or the freelist. The store then quarantines that handle (`StoreQuarantined`; `StateDbCorruptError` inside the SQLite backend):
 
@@ -35,6 +37,8 @@ Stopping the writes is the protection. In the field, a handle that kept writing 
 
 The gateway and the agent flush path treat the quarantine like a replaced file: pending transcripts go to `sessions/<id>.jsonl` and the gateway `pending_messages/` spool instead of the retry queue, and the FTS one-shot rebuild never runs on the damaged file. The quarantine is per process — the shared handle stays poisoned for every holder until the process restarts on a repaired or restored file. Do not run `hermes doctor --fix` while the gateway is still up. Next steps:
 
+Copy Text
+
 ```
 hermes gateway stop
 HERMES_HOME="$HOME/.hermes" hermes sessions recover --source "$HOME/.hermes/state.db" --inspect-only
@@ -44,9 +48,11 @@ HERMES_HOME="$HOME/.hermes" hermes sessions recover --source "$HOME/.hermes/stat
 
 or restore the newest snapshot from `state-snapshots/`.
 
-## Explicit repair
+## [Explicit repair](#explicit-repair)Copy Anchor Link
 
 Stop every process that can open the agent's database before repairing it. Keep them stopped for the complete repair and verification window.
+
+Copy Text
 
 ```
 hermes gateway stop
@@ -57,6 +63,8 @@ HERMES_HOME="$HOME/.hermes" hermes sessions repair
 `sessions repair` creates a SQLite backup by default and performs structural work through the repository's guarded snapshot-and-promotion path. Do not copy `state.db`, `state.db-wal`, and `state.db-shm` independently with `cp`; those files are one live SQLite image.
 
 After repair, verify the health probe, stale marker, trigger set, and canonical row counts before restarting the gateway:
+
+Copy Text
 
 ```
 HERMES_HOME="$HOME/.hermes" hermes sessions repair --check-only
@@ -72,3 +80,19 @@ sqlite3 "$HOME/.hermes/state.db" \
 ```
 
 The marker query should return no row, the expected FTS triggers should be present, and canonical row counts must not decrease. If repair fails, preserve both the live database and the reported backup; never delete canonical rows to make a derived-index error disappear.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
+
+[
+
+Session Storage
+
+Previous Page
+
+](/docs/developer-guide/session-storage)[
+
+Provider Runtime Resolution
+
+Next Page
+
+](/docs/developer-guide/provider-runtime)

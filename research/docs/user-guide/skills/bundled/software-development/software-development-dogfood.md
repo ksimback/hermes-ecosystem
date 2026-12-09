@@ -1,10 +1,12 @@
-# Dogfood
+# DogfoodCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-dogfood
 
+FeaturesSkillsBundledsoftware-development
+
 Exploratory QA of web apps: find bugs, evidence, reports.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,24 +36,24 @@ Tags
 
 `qa`, `testing`, `browser`, `web`, `dogfood`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Dogfood: Systematic Web Application QA Testing
+# [Dogfood: Systematic Web Application QA Testing](#dogfood-systematic-web-application-qa-testing)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 This skill guides you through systematic exploratory QA testing of web applications with `browser_exec`. You will navigate the application, interact with elements, capture evidence of issues, and produce a structured bug report.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   The `browser` toolset must be enabled (`browser_exec`). `browser_exec` runs Python with pre-imported helpers (`new_tab`, `goto_url`, `wait_for_load`, `page_info`, `js`, `fill_input`, `click_at_xy`, `capture_screenshot`, `cdp`); browser state persists across calls, Python variables do not.
 -   A target URL and testing scope from the user
 
-## Inputs
+## [Inputs](#inputs)Copy Anchor Link
 
 The user provides:
 
@@ -59,13 +61,15 @@ The user provides:
 2.  **Scope** — what areas/features to focus on (or "full site" for comprehensive testing)
 3.  **Output directory** (optional) — where to save screenshots and the report (default: `./dogfood-output`)
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
 Follow this 5-phase systematic workflow:
 
-### Phase 1: Plan
+### [Phase 1: Plan](#phase-1-plan)Copy Anchor Link
 
 1.  Create the output directory structure:
+
+Copy Text
 
 ```
 {output_dir}/
@@ -81,11 +85,13 @@ Follow this 5-phase systematic workflow:
     -   Forms and interactive elements
     -   Edge cases (empty states, error pages, 404s)
 
-### Phase 2: Explore
+### [Phase 2: Explore](#phase-2-explore)Copy Anchor Link
 
 Batch each step's actions into one `browser_exec` call. For each page or feature in your plan:
 
 1.  **Navigate with a console hook installed.** Register the hook on the tab before navigating so errors thrown during page load are captured too:
+    
+    Copy Text
     
     ```
     # Open page with console-error capture
@@ -105,6 +111,8 @@ Batch each step's actions into one `browser_exec` call. For each page or feature
     Re-register the hook at the start of any later call that navigates. Silent JS errors are high-value findings.
     
 2.  **Read the page structure** — list visible interactive elements with their viewport centres (use `cdp('Accessibility.getFullAXTree')` and filter in Python when you need roles/names):
+    
+    Copy Text
     
     ```
     # List interactive elements
@@ -131,7 +139,7 @@ Batch each step's actions into one `browser_exec` call. For each page or feature
     -   Visual changes: `capture_screenshot()` and compare with the previous one
     -   Expected vs actual behavior (`page_info()`, or `js()` reading the relevant element)
 
-### Phase 3: Collect Evidence
+### [Phase 3: Collect Evidence](#phase-3-collect-evidence)Copy Anchor Link
 
 For every issue found:
 
@@ -150,7 +158,7 @@ For every issue found:
     -   Severity: Critical / High / Medium / Low
     -   Category: Functional / Visual / Accessibility / Console / UX / Content
 
-### Phase 4: Categorize
+### [Phase 4: Categorize](#phase-4-categorize)Copy Anchor Link
 
 1.  Review all collected issues.
 2.  De-duplicate — merge issues that are the same bug manifesting in different places.
@@ -158,7 +166,7 @@ For every issue found:
 4.  Sort by severity (Critical first, then High, Medium, Low).
 5.  Count issues by severity and category for the executive summary.
 
-### Phase 5: Report
+### [Phase 5: Report](#phase-5-report)Copy Anchor Link
 
 Generate the final report using the template at `templates/dogfood-report-template.md`.
 
@@ -179,7 +187,7 @@ The report must include:
 
 Save the report to `{output_dir}/report.md`.
 
-## Tools Reference
+## [Tools Reference](#tools-reference)Copy Anchor Link
 
 All browser actions are `browser_exec` calls; these are the helpers and idioms used above.
 
@@ -227,7 +235,7 @@ JS console errors
 
 hook via `cdp('Page.addScriptToEvaluateOnNewDocument', source=HOOK)`, read with \`js('window.\_\_qa\_errors
 
-## Tips
+## [Tips](#tips)Copy Anchor Link
 
 -   **Always read `window.__qa_errors` after navigating and after significant interactions.** Silent JS errors are among the most valuable findings.
 -   **Batch each sub-procedure into one `browser_exec` call** (navigate, wait, extract, act, check errors) — fewer round-trips, and the hook stays in place.
@@ -238,3 +246,19 @@ hook via `cdp('Page.addScriptToEvaluateOnNewDocument', source=HOOK)`, read with 
 -   **Check responsive behavior** by noting any layout issues visible in screenshots.
 -   **Don't forget edge cases**: empty states, very long text, special characters, rapid clicking.
 -   When reporting screenshots to the user, include `MEDIA:<screenshot_path>` so they can see the evidence inline.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
+
+[
+
+Codebase Inspection
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)[
+
+Github
+
+Next Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-github)

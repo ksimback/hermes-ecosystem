@@ -1,10 +1,12 @@
-# Songwriting And Ai Music
+# Songwriting And Ai MusicCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music
 
+FeaturesSkillsBundledcreative
+
 Songwriting craft and Suno AI music prompts.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -30,21 +32,23 @@ Platforms
 
 linux, macos, windows
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Songwriting & AI Music Generation
+# [Songwriting & AI Music Generation](#songwriting--ai-music-generation)Copy Anchor Link
 
 Everything here is a GUIDELINE, not a rule. Art breaks rules on purpose. Use what serves the song. Ignore what doesn't.
 
 * * *
 
-## 1\. Song Structure (Pick One or Invent Your Own)
+## [1\. Song Structure (Pick One or Invent Your Own)](#1-song-structure-pick-one-or-invent-your-own)Copy Anchor Link
 
 Common skeletons — mix, modify, or throw out as needed:
+
+Copy Text
 
 ```
 ABABCB  Verse/Chorus/Verse/Chorus/Bridge/Chorus    (most pop/rock)
@@ -66,7 +70,7 @@ You don't need all of these. Some great songs are just one section that evolves.
 
 * * *
 
-## 2\. Rhyme, Meter, and Sound
+## [2\. Rhyme, Meter, and Sound](#2-rhyme-meter-and-sound)Copy Anchor Link
 
 RHYME TYPES (from tight to loose):
 
@@ -89,7 +93,7 @@ METER: The rhythm of stressed vs unstressed syllables.
 
 * * *
 
-## 3\. Emotional Arc and Dynamics
+## [3\. Emotional Arc and Dynamics](#3-emotional-arc-and-dynamics)Copy Anchor Link
 
 Think of a song as a journey, not a flat road.
 
@@ -106,7 +110,7 @@ The most powerful dynamic trick: CONTRAST.
 
 * * *
 
-## 4\. Writing Lyrics That Work
+## [4\. Writing Lyrics That Work](#4-writing-lyrics-that-work)Copy Anchor Link
 
 SHOW, DON'T TELL (usually):
 
@@ -137,7 +141,7 @@ AVOID (unless you're doing it on purpose):
 
 * * *
 
-## 5\. Parody and Adaptation
+## [5\. Parody and Adaptation](#5-parody-and-adaptation)Copy Anchor Link
 
 When rewriting an existing song with new lyrics:
 
@@ -167,11 +171,13 @@ KEEP SOME ORIGINALS: Leaving a few original lines or structures intact adds reco
 
 * * *
 
-## 6\. Suno AI Prompt Engineering
+## [6\. Suno AI Prompt Engineering](#6-suno-ai-prompt-engineering)Copy Anchor Link
 
-### Style/Genre Description Field
+### [Style/Genre Description Field](#stylegenre-description-field)Copy Anchor Link
 
 FORMULA (adapt as needed): Genre + Mood + Era + Instruments + Vocal Style + Production + Dynamics
+
+Copy Text
 
 ```
 BAD:  "sad rock song"
@@ -182,6 +188,8 @@ GOOD: "Cinematic orchestral spy thriller, 1960s Cold War era, smoky
 ```
 
 DESCRIBE THE JOURNEY, not just the genre:
+
+Copy Text
 
 ```
 "Begins as a haunting whisper over sparse piano. Gradually layers
@@ -199,7 +207,7 @@ TIPS:
 -   Unexpected genre combos can be gold: "bossa nova trap", "Appalachian gothic", "chiptune jazz"
 -   Build a vocal PERSONA, not just a gender: "A weathered torch singer with a smoky alto, slight rasp, who starts vulnerable and builds to devastating power"
 
-### Metatags (place in \[brackets\] inside lyrics field)
+### [Metatags (place in \[brackets\] inside lyrics field)](#metatags-place-in-brackets-inside-lyrics-field)Copy Anchor Link
 
 STRUCTURE: \[Intro\] \[Verse\] \[Verse 1\] \[Pre-Chorus\] \[Chorus\] \[Post-Chorus\] \[Hook\] \[Bridge\] \[Interlude\] \[Instrumental\] \[Instrumental Break\] \[Guitar Solo\] \[Breakdown\] \[Build-up\] \[Outro\] \[Silence\] \[End\]
 
@@ -215,7 +223,7 @@ SFX: \[Vinyl Crackle\] \[Rain\] \[Applause\] \[Static\] \[Thunder\]
 
 Put tags in BOTH style field AND lyrics for reinforcement. Keep to 5-8 tags per section max — too many confuses the AI. Don't contradict yourself (\[Calm\] + \[Aggressive\] in same section).
 
-### Custom Mode
+### [Custom Mode](#custom-mode)Copy Anchor Link
 
 -   Always use Custom Mode for serious work (separate Style + Lyrics)
 -   Lyrics field limit: ~3,000 chars (~40-60 lines)
@@ -223,7 +231,7 @@ Put tags in BOTH style field AND lyrics for reinforcement. Keep to 5-8 tags per 
 
 * * *
 
-## 7\. Phonetic Tricks for AI Singers
+## [7\. Phonetic Tricks for AI Singers](#7-phonetic-tricks-for-ai-singers)Copy Anchor Link
 
 AI vocalists don't read — they pronounce. Help them:
 
@@ -250,7 +258,7 @@ ALWAYS:
 
 * * *
 
-## 8\. Workflow
+## [8\. Workflow](#8-workflow)Copy Anchor Link
 
 1.  Write the concept/hook first — what's the emotional core?
 2.  If adapting, map the original structure (syllables, rhyme, stress)
@@ -267,7 +275,7 @@ EXPECT: ~3-5 generations per 1 good result. Revision is normal. Style can drift 
 
 * * *
 
-## 9\. Lessons Learned
+## [9\. Lessons Learned](#9-lessons-learned)Copy Anchor Link
 
 -   Describing the dynamic ARC in the style field matters way more than just listing genres. "Whisper to roar to whisper" gives Suno a performance map.
 -   Keeping some original lines intact in a parody adds recognizability and emotional weight — the audience feels the ghost of the original.
@@ -278,7 +286,7 @@ EXPECT: ~3-5 generations per 1 good result. Revision is normal. Style can drift 
 
 * * *
 
-## 10\. Local / Open-Source Music Generation
+## [10\. Local / Open-Source Music Generation](#10-local--open-source-music-generation)Copy Anchor Link
 
 For local, GPU-based generation instead of Suno, two optional skills cover this (heavy dependencies, so not installed by default):
 
@@ -286,3 +294,19 @@ For local, GPU-based generation instead of Suno, two optional skills cover this 
 -   **audiocraft** — Meta's MusicGen (instrumental text-to-music) and AudioGen (sound effects): `hermes skills install official/creative/audiocraft-audio-generation`
 
 The lyric-writing and prompting craft in this skill applies to heartmula too — its input format is lyrics with bracketed structure tags plus comma-separated style tags.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
+
+[
+
+Popular Web Designs
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)[
+
+Sdlc Review
+
+Next Page
+
+](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)

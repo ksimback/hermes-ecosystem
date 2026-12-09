@@ -1,10 +1,12 @@
-# Memento Flashcards
+# Memento FlashcardsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards
 
+FeaturesSkillsOptionalproductivity
+
 Spaced-repetition flashcards: create, review, quiz, export.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,15 +36,15 @@ Tags
 
 `Education`, `Flashcards`, `Spaced Repetition`, `Learning`, `Quiz`, `YouTube`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Memento Flashcards — Spaced-Repetition Flashcard Skill
+# [Memento Flashcards — Spaced-Repetition Flashcard Skill](#memento-flashcards--spaced-repetition-flashcard-skill)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 Memento gives you a local, file-based flashcard system with spaced-repetition scheduling. Users can chat with their flashcards by answering in free text and having the agent grade the response before scheduling the next review. Use it whenever the user wants to:
 
@@ -58,7 +60,7 @@ User-facing response style for Memento Flashcards:
 -   Use plain text only. Do not use Markdown formatting in replies to the user.
 -   Keep review and quiz feedback brief and neutral. Avoid extra praise, pep, or long explanations.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 Use this skill when the user wants to:
 
@@ -69,7 +71,7 @@ Use this skill when the user wants to:
 
 Do not use this skill for general Q&A, coding help, or non-memory tasks.
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 User intent
 
@@ -115,9 +117,11 @@ Call `memento_cards.py delete --id ID`
 
 Call `memento_cards.py delete-collection --collection NAME`
 
-## Card Storage
+## [Card Storage](#card-storage)Copy Anchor Link
 
 Cards are stored in a JSON file at:
+
+Copy Text
 
 ```
 ~/.hermes/skills/productivity/memento-flashcards/data/cards.json
@@ -127,11 +131,11 @@ Cards are stored in a JSON file at:
 
 The file is created automatically on first use.
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
-### Creating Cards from Facts
+### [Creating Cards from Facts](#creating-cards-from-facts)Copy Anchor Link
 
-### Activation Rules
+### [Activation Rules](#activation-rules)Copy Anchor Link
 
 Not every factual statement should become a flashcard. Use this three-tier check:
 
@@ -142,6 +146,8 @@ Not every factual statement should become a flashcard. Use this three-tier check
 When activation is confirmed (tier 1 directly, tier 2 after confirmation), generate a flashcard:
 
 **Step 1:** Turn the statement into a Q/A pair. Use this format internally:
+
+Copy Text
 
 ```
 Turn the factual statement into a front-back pair.
@@ -159,6 +165,8 @@ Rules:
 
 **Step 2:** Call the script to store the card:
 
+Copy Text
+
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py add \
   --question "What year did World War 2 end?" \
@@ -170,7 +178,7 @@ If the user doesn't specify a collection, use `"General"` as the default.
 
 The script outputs JSON confirming the created card.
 
-### Manual Card Creation
+### [Manual Card Creation](#manual-card-creation)Copy Anchor Link
 
 When the user explicitly asks to create a flashcard, ask them for:
 
@@ -180,15 +188,19 @@ When the user explicitly asks to create a flashcard, ask them for:
 
 Then call `memento_cards.py add` as above.
 
-### Reviewing Due Cards
+### [Reviewing Due Cards](#reviewing-due-cards)Copy Anchor Link
 
 When the user wants to review, fetch all due cards:
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py due
 ```
 
 This returns a JSON array of cards where `next_review_at <= now`. If a collection filter is needed:
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py due --collection "History"
@@ -222,6 +234,8 @@ Here is an example of the EXACT interaction pattern you must follow. The user an
 4.  Then call the rate command: correct→easy, partial→good, incorrect→hard.
 5.  Then show the next question.
 
+Copy Text
+
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py rate \
   --id CARD_ID --rating easy --user-answer "what the user said"
@@ -233,7 +247,7 @@ If no cards are due, tell the user: "No cards due for review right now. Check ba
 
 **Retire override:** At any point the user can say "retire this card" to permanently remove it from reviews. Use `--rating retire` for this.
 
-### Spaced Repetition Algorithm
+### [Spaced Repetition Algorithm](#spaced-repetition-algorithm)Copy Anchor Link
 
 The rating determines the next review interval:
 
@@ -281,13 +295,15 @@ reset to 0
 -   **retired**: card won't appear in reviews (user has mastered it or manually retired it)
 -   Three consecutive "easy" ratings automatically retire a card
 
-### YouTube Quiz Generation
+### [YouTube Quiz Generation](#youtube-quiz-generation)Copy Anchor Link
 
 When the user sends a YouTube URL and wants a quiz:
 
 **Step 1:** Extract the video ID from the URL (e.g. `dQw4w9WgXcQ` from `https://www.youtube.com/watch?v=dQw4w9WgXcQ`).
 
 **Step 2:** Fetch the transcript:
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/youtube_quiz.py fetch VIDEO_ID
@@ -296,6 +312,8 @@ python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/youtube_quiz.py
 This returns `{"title": "...", "transcript": "..."}` or an error.
 
 If the script reports `missing_dependency`, use `terminal` with a PM-prepared Hermes checkout to prepare the declared `youtube` extra, then reactivate:
+
+Copy Text
 
 ```
 python -c "import pm; pm.sync_venv(['youtube'], explicit=True)"
@@ -306,6 +324,8 @@ python -c "import youtube_transcript_api; print(youtube_transcript_api.__file__)
 Follow the isolated development-home setup in [Package Management](https://hermesagent.com/docs/reference/package-management#developer-workflow) before preparation. Retry `youtube_quiz.py` with that Python and the actual skill directory returned by `skill_view`. For a remote or sandbox terminal, prepare an independent helper environment on that host. Never pip-install into Hermes's selected environment.
 
 **Step 3:** Generate 5 quiz questions from the transcript. Use these rules:
+
+Copy Text
 
 ```
 You are creating a 5-question quiz for a podcast episode.
@@ -336,6 +356,8 @@ Use the first 15,000 characters of the transcript as context. Generate the quest
 
 **Step 5:** Store quiz cards:
 
+Copy Text
+
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py add-quiz \
   --video-id "VIDEO_ID" \
@@ -353,6 +375,8 @@ The script deduplicates by `video_id` — if cards for that video already exist,
 4.  **IMPORTANT: You MUST reply to the user with feedback before doing anything else.** Show the grade, the correct answer, and when the card is next due. Do NOT silently skip to the next question. Keep it short and plain-text. Example: "Not quite. Answer: {answer}. Next review tomorrow."
 5.  **After showing feedback**, call the rate command and then show the next question in the same message:
 
+Copy Text
+
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py rate \
   --id CARD_ID --rating easy --user-answer "what the user said"
@@ -360,9 +384,11 @@ python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.p
 
 6.  Repeat. Every answer MUST receive visible feedback before the next question.
 
-### Export/Import CSV
+### [Export/Import CSV](#exportimport-csv)Copy Anchor Link
 
 **Export:**
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py export \
@@ -373,6 +399,8 @@ Produces a 3-column CSV: `question,answer,collection` (no header row).
 
 **Import:**
 
+Copy Text
+
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py import \
   --file ~/flashcards.csv \
@@ -381,7 +409,9 @@ python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.p
 
 Reads a CSV with columns: question, answer, and optionally collection (column 3). If the collection column is missing, uses the `--collection` argument.
 
-### Statistics
+### [Statistics](#statistics)Copy Anchor Link
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py stats
@@ -395,7 +425,7 @@ Returns JSON with:
 -   `due_now`: cards due for review right now
 -   `collections`: breakdown by collection name
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Never edit `cards.json` directly** — always use the script subcommands to avoid corruption
 -   **Transcript failures** — some YouTube videos have no English transcript or have transcripts disabled; inform the user and suggest another video
@@ -403,9 +433,11 @@ Returns JSON with:
 -   **Large imports** — CSV imports with thousands of rows work fine but the JSON output may be verbose; summarize the result for the user
 -   **Video ID extraction** — support both `youtube.com/watch?v=ID` and `youtu.be/ID` URL formats
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 Verify the helper scripts directly:
+
+Copy Text
 
 ```
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py stats
@@ -415,6 +447,8 @@ python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.p
 
 If you are testing from the repo checkout, run:
 
+Copy Text
+
 ```
 scripts/run_tests.sh tests/skills/test_memento_cards.py tests/skills/test_youtube_quiz.py -q
 ```
@@ -423,3 +457,19 @@ Agent-level verification:
 
 -   Start a review and confirm feedback is plain text, brief, and always includes the correct answer before the next card
 -   Run a YouTube quiz flow and confirm each answer receives visible feedback before the next question
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-memento-flashcards.md)
+
+[
+
+Live Dashboard
+
+Previous Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)[
+
+Property Listings
+
+Next Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-property-listings)

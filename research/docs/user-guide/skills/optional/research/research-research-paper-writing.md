@@ -1,10 +1,12 @@
-# Research Paper Writing
+# Research Paper WritingCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-research-paper-writing
 
+FeaturesSkillsOptionalresearch
+
 Write ML papers for NeurIPS/ICML/ICLR: design→submit.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -42,17 +44,19 @@ Related skills
 
 [`arxiv`](/docs/user-guide/skills/bundled/research/research-arxiv), [`subagent-driven-development`](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Research Paper Writing Pipeline
+# [Research Paper Writing Pipeline](#research-paper-writing-pipeline)Copy Anchor Link
 
 End-to-end pipeline for producing publication-ready ML/AI research papers targeting **NeurIPS, ICML, ICLR, ACL, AAAI, and COLM**. This skill covers the full research lifecycle: experiment design, execution, monitoring, analysis, paper writing, review, revision, and submission.
 
 This is **not a linear pipeline** — it is an iterative loop. Results trigger new experiments. Reviews trigger new analysis. The agent must handle these feedback loops.
+
+Copy Text
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -76,7 +80,7 @@ This is **not a linear pipeline** — it is an iterative loop. Results trigger n
 
 * * *
 
-## When To Use This Skill
+## [When To Use This Skill](#when-to-use-this-skill)Copy Anchor Link
 
 Use this skill when:
 
@@ -90,7 +94,7 @@ Use this skill when:
 -   **Designing human evaluations** for NLP, HCI, or alignment research
 -   **Preparing post-acceptance deliverables** — posters, talks, code releases
 
-## Core Philosophy
+## [Core Philosophy](#core-philosophy)Copy Anchor Link
 
 1.  **Be proactive.** Deliver complete drafts, not questions. Scientists are busy — produce something concrete they can react to, then iterate.
 2.  **Never hallucinate citations.** AI-generated citations have ~40% error rate. Always fetch programmatically. Mark unverifiable citations as `[CITATION NEEDED]`.
@@ -98,7 +102,7 @@ Use this skill when:
 4.  **Experiments serve claims.** Every experiment must explicitly state which claim it supports. Never run experiments that don't connect to the paper's narrative.
 5.  **Commit early, commit often.** Every completed experiment batch, every paper draft update — commit with descriptive messages. Git log is the experiment history.
 
-### Proactivity and Collaboration
+### [Proactivity and Collaboration](#proactivity-and-collaboration)Copy Anchor Link
 
 **Default: Be proactive. Draft first, ask with the draft.**
 
@@ -158,11 +162,13 @@ Yes
 
 * * *
 
-## Phase 0: Project Setup
+## [Phase 0: Project Setup](#phase-0-project-setup)Copy Anchor Link
 
 **Goal**: Establish the workspace, understand existing work, identify the contribution.
 
-### Step 0.1: Explore the Repository
+### [Step 0.1: Explore the Repository](#step-01-explore-the-repository)Copy Anchor Link
+
+Copy Text
 
 ```
 # Understand project structure
@@ -179,9 +185,11 @@ Look for:
 -   `.bib` files — existing citations
 -   Draft documents or notes
 
-### Step 0.2: Organize the Workspace
+### [Step 0.2: Organize the Workspace](#step-02-organize-the-workspace)Copy Anchor Link
 
 Establish a consistent workspace structure:
+
+Copy Text
 
 ```
 workspace/
@@ -193,7 +201,9 @@ workspace/
   human_eval/          # Human evaluation materials (if needed)
 ```
 
-### Step 0.3: Set Up Version Control
+### [Step 0.3: Set Up Version Control](#step-03-set-up-version-control)Copy Anchor Link
+
+Copy Text
 
 ```
 git init  # if not already
@@ -203,12 +213,14 @@ git checkout -b paper-draft  # or main
 
 **Git discipline**: Every completed experiment batch gets committed with a descriptive message. Example:
 
+Copy Text
+
 ```
 Add Monte Carlo constrained results (5 runs, Sonnet 4.6, policy memo task)
 Add Haiku baseline comparison: autoreason vs refinement baselines at cheap model tier
 ```
 
-### Step 0.4: Identify the Contribution
+### [Step 0.4: Identify the Contribution](#step-04-identify-the-contribution)Copy Anchor Link
 
 Before writing anything, articulate:
 
@@ -218,9 +230,11 @@ Before writing anything, articulate:
 
 > Propose to the scientist: "Based on my understanding, the main contribution is: \[one sentence\]. The key results show \[Y\]. Is this the framing you want?"
 
-### Step 0.5: Create a TODO List
+### [Step 0.5: Create a TODO List](#step-05-create-a-todo-list)Copy Anchor Link
 
 Use the `todo` tool to create a structured project plan:
+
+Copy Text
 
 ```
 Research Paper TODO:
@@ -237,9 +251,11 @@ Research Paper TODO:
 
 Update this throughout the project. It serves as the persistent state across sessions.
 
-### Step 0.6: Estimate Compute Budget
+### [Step 0.6: Estimate Compute Budget](#step-06-estimate-compute-budget)Copy Anchor Link
 
 Before running experiments, estimate total cost and time:
+
+Copy Text
 
 ```
 Compute Budget Checklist:
@@ -250,6 +266,8 @@ Compute Budget Checklist:
 ```
 
 Track actual spend as experiments run:
+
+Copy Text
 
 ```
 # Simple cost tracker pattern
@@ -273,7 +291,7 @@ def log_cost(experiment: str, model: str, input_tokens: int, output_tokens: int,
 
 **When budget is tight**: Run pilot experiments (1-2 seeds, subset of tasks) before committing to full sweeps. Use cheaper models for debugging pipelines, then switch to target models for final runs.
 
-### Step 0.7: Multi-Author Coordination
+### [Step 0.7: Multi-Author Coordination](#step-07-multi-author-coordination)Copy Anchor Link
 
 Most papers have 3-10 authors. Establish workflows early:
 
@@ -303,6 +321,8 @@ Best of both — live collab with version history
 
 **Section ownership**: Assign each section to one primary author. Others comment but don't edit directly. Prevents merge conflicts and style inconsistency.
 
+Copy Text
+
 ```
 Author Coordination Checklist:
 - [ ] Agree on section ownership (who writes what)
@@ -322,24 +342,28 @@ Author Coordination Checklist:
 
 * * *
 
-## Phase 1: Literature Review
+## [Phase 1: Literature Review](#phase-1-literature-review)Copy Anchor Link
 
 **Goal**: Find related work, identify baselines, gather citations.
 
-### Step 1.1: Identify Seed Papers
+### [Step 1.1: Identify Seed Papers](#step-11-identify-seed-papers)Copy Anchor Link
 
 Start from papers already referenced in the codebase:
+
+Copy Text
 
 ```
 search_files(pattern="arxiv|doi|cite", path=".", file_glob="*.md")   # repeat for *.bib, *.py
 search_files(pattern="*.bib", target="files", path=".")
 ```
 
-### Step 1.2: Search for Related Work
+### [Step 1.2: Search for Related Work](#step-12-search-for-related-work)Copy Anchor Link
 
 **Load the `arxiv` skill** for structured paper discovery: `skill_view("arxiv")`. It provides arXiv REST API search, Semantic Scholar citation graphs, author profiles, and BibTeX generation.
 
 Use `web_search` for broad discovery, `web_extract` for fetching specific papers:
+
+Copy Text
 
 ```
 # Via web_search:
@@ -352,6 +376,8 @@ web_extract("https://arxiv.org/abs/2303.17651")
 
 Additional search queries to try:
 
+Copy Text
+
 ```
 Search queries:
 - "[main technique] + [application domain]"
@@ -362,13 +388,17 @@ Search queries:
 
 **Recommended**: Install **Exa MCP** for real-time academic search:
 
+Copy Text
+
 ```
 claude mcp add exa -- npx -y mcp-remote "https://mcp.exa.ai/mcp"
 ```
 
-### Step 1.2b: Deepen the Search (Breadth-First, Then Depth)
+### [Step 1.2b: Deepen the Search (Breadth-First, Then Depth)](#step-12b-deepen-the-search-breadth-first-then-depth)Copy Anchor Link
 
 A flat search (one round of queries) typically misses important related work. Use an iterative **breadth-then-depth** pattern inspired by deep research pipelines:
+
+Copy Text
 
 ```
 Iterative Literature Search:
@@ -397,11 +427,13 @@ Round 3 (Targeted): Fill specific gaps
 
 **For agent-based workflows**: Delegate each round's queries in parallel via `delegate_task`. Collect results, deduplicate, then generate the next round's queries from the combined learnings.
 
-### Step 1.3: Verify Every Citation
+### [Step 1.3: Verify Every Citation](#step-13-verify-every-citation)Copy Anchor Link
 
 **NEVER generate BibTeX from memory. ALWAYS fetch programmatically.**
 
 For each citation, follow the mandatory 5-step process:
+
+Copy Text
 
 ```
 Citation Verification (MANDATORY per citation):
@@ -412,6 +444,8 @@ Citation Verification (MANDATORY per citation):
 5. ADD → Add verified BibTeX to bibliography
 If ANY step fails → mark as [CITATION NEEDED], inform scientist
 ```
+
+Copy Text
 
 ```
 # Fetch BibTeX via DOI
@@ -428,6 +462,8 @@ def doi_to_bibtex(doi: str) -> str:
 
 If you cannot verify a citation:
 
+Copy Text
+
 ```
 \cite{PLACEHOLDER_author2024_verify_this}  % TODO: Verify this citation exists
 ```
@@ -436,7 +472,7 @@ If you cannot verify a citation:
 
 See [references/citation-workflow.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/references/citation-workflow.md) for complete API documentation and the full `CitationManager` class.
 
-### Step 1.4: Organize Related Work
+### [Step 1.4: Organize Related Work](#step-14-organize-related-work)Copy Anchor Link
 
 Group papers by methodology, not paper-by-paper:
 
@@ -444,11 +480,11 @@ Group papers by methodology, not paper-by-paper:
 
 * * *
 
-## Phase 2: Experiment Design
+## [Phase 2: Experiment Design](#phase-2-experiment-design)Copy Anchor Link
 
 **Goal**: Design experiments that directly support paper claims. Every experiment must answer a specific question.
 
-### Step 2.1: Map Claims to Experiments
+### [Step 2.1: Map Claims to Experiments](#step-21-map-claims-to-experiments)Copy Anchor Link
 
 Create an explicit mapping:
 
@@ -478,7 +514,7 @@ Convergence rate comparison
 
 **Rule**: If an experiment doesn't map to a claim, don't run it.
 
-### Step 2.2: Design Baselines
+### [Step 2.2: Design Baselines](#step-22-design-baselines)Copy Anchor Link
 
 Strong baselines are what separates accepted papers from rejected ones. Reviewers will ask: "Did they compare against X?"
 
@@ -489,7 +525,7 @@ Standard baseline categories:
 -   **Ablation baselines**: Your method minus one component
 -   **Compute-matched baselines**: Same compute budget, different allocation
 
-### Step 2.3: Define Evaluation Protocol
+### [Step 2.3: Define Evaluation Protocol](#step-23-define-evaluation-protocol)Copy Anchor Link
 
 Before running anything, specify:
 
@@ -498,11 +534,13 @@ Before running anything, specify:
 -   **Statistical tests**: What tests will establish significance
 -   **Sample sizes**: How many runs/problems/tasks
 
-### Step 2.4: Write Experiment Scripts
+### [Step 2.4: Write Experiment Scripts](#step-24-write-experiment-scripts)Copy Anchor Link
 
 Follow these patterns from successful research pipelines:
 
 **Incremental saving** — save results after each step for crash recovery:
+
+Copy Text
 
 ```
 # Save after each problem/task
@@ -515,6 +553,8 @@ with open(result_path, 'w') as f:
 ```
 
 **Artifact preservation** — save all intermediate outputs:
+
+Copy Text
 
 ```
 results/<experiment>/
@@ -530,6 +570,8 @@ results/<experiment>/
 
 **Separation of concerns** — keep generation, evaluation, and visualization separate:
 
+Copy Text
+
 ```
 run_experiment.py              # Core experiment runner
 run_baselines.py               # Baseline comparison
@@ -540,7 +582,7 @@ make_charts.py                 # Visualization
 
 See [references/experiment-patterns.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete design patterns, cron monitoring, and error recovery.
 
-### Step 2.5: Design Human Evaluation (If Applicable)
+### [Step 2.5: Design Human Evaluation (If Applicable)](#step-25-design-human-evaluation-if-applicable)Copy Anchor Link
 
 Many NLP, HCI, and alignment papers require human evaluation as primary or complementary evidence. Design this before running automated experiments — human eval often has longer lead times (IRB approval, annotator recruitment).
 
@@ -590,6 +632,8 @@ Prolific for quality; MTurk for scale; internal for domain expertise
 
 **Annotation guideline checklist:**
 
+Copy Text
+
 ```
 - [ ] Clear task description with examples (good AND bad)
 - [ ] Decision criteria for ambiguous cases
@@ -612,13 +656,15 @@ See [references/human-evaluation.md](https://github.com/NousResearch/hermes-agen
 
 * * *
 
-## Phase 3: Experiment Execution & Monitoring
+## [Phase 3: Experiment Execution & Monitoring](#phase-3-experiment-execution--monitoring)Copy Anchor Link
 
 **Goal**: Run experiments reliably, monitor progress, recover from failures.
 
-### Step 3.1: Launch Experiments
+### [Step 3.1: Launch Experiments](#step-31-launch-experiments)Copy Anchor Link
 
 Use `nohup` for long-running experiments:
+
+Copy Text
 
 ```
 nohup python run_experiment.py --config config.yaml > logs/experiment_01.log 2>&1 &
@@ -627,9 +673,11 @@ echo $!  # Record the PID
 
 **Parallel execution**: Run independent experiments simultaneously, but be aware of API rate limits. 4+ concurrent experiments on the same API will slow each down.
 
-### Step 3.2: Set Up Monitoring (Cron Pattern)
+### [Step 3.2: Set Up Monitoring (Cron Pattern)](#step-32-set-up-monitoring-cron-pattern)Copy Anchor Link
 
 For long-running experiments, set up periodic status checks. The cron prompt should follow this template:
+
+Copy Text
 
 ```
 Monitor Prompt Template:
@@ -644,7 +692,7 @@ Monitor Prompt Template:
 
 **Silent mode**: If nothing has changed since the last check, respond with `[SILENT]` to suppress notification to the user. Only report when there's news.
 
-### Step 3.3: Handle Failures
+### [Step 3.3: Handle Failures](#step-33-handle-failures)Copy Anchor Link
 
 Common failure modes and recovery:
 
@@ -680,9 +728,11 @@ Fix ID and re-run
 
 **Key**: Scripts should always check for existing results and skip completed work. This makes re-runs safe and efficient.
 
-### Step 3.4: Commit Completed Results
+### [Step 3.4: Commit Completed Results](#step-34-commit-completed-results)Copy Anchor Link
 
 After each experiment batch completes:
+
+Copy Text
 
 ```
 git add -A
@@ -690,9 +740,11 @@ git commit -m "Add <experiment name>: <key finding in 1 line>"
 git push
 ```
 
-### Step 3.5: Maintain an Experiment Journal
+### [Step 3.5: Maintain an Experiment Journal](#step-35-maintain-an-experiment-journal)Copy Anchor Link
 
 Git commits track what happened, but not the **exploration tree** — the decisions about what to try next based on what you learned. Maintain a structured experiment journal that captures this tree:
+
+Copy Text
 
 ```
 // experiment_journal.jsonl — append one entry per experiment attempt
@@ -718,6 +770,8 @@ Git commits track what happened, but not the **exploration tree** — the decisi
 
 **Snapshot code per experiment**: Copy the experiment script after each run:
 
+Copy Text
+
 ```
 cp experiment.py results/exp_003/experiment_snapshot.py
 ```
@@ -726,17 +780,19 @@ This enables exact reproduction even after subsequent code changes.
 
 * * *
 
-## Phase 4: Result Analysis
+## [Phase 4: Result Analysis](#phase-4-result-analysis)Copy Anchor Link
 
 **Goal**: Extract findings, compute statistics, identify the story.
 
-### Step 4.1: Aggregate Results
+### [Step 4.1: Aggregate Results](#step-41-aggregate-results)Copy Anchor Link
 
 Write analysis scripts that:
 
 1.  Load all result files from a batch
 2.  Compute per-task and aggregate metrics
 3.  Generate summary tables
+
+Copy Text
 
 ```
 # Standard analysis pattern
@@ -756,7 +812,7 @@ for strategy, tasks in results.items():
     print(f"{strategy}: mean={np.mean(scores):.1f}, std={np.std(scores):.1f}")
 ```
 
-### Step 4.2: Statistical Significance
+### [Step 4.2: Statistical Significance](#step-42-statistical-significance)Copy Anchor Link
 
 Always compute:
 
@@ -767,7 +823,7 @@ Always compute:
 
 See [references/experiment-patterns.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/references/experiment-patterns.md) for complete implementations of McNemar's test, bootstrapped CIs, and Cohen's h.
 
-### Step 4.3: Identify the Story
+### [Step 4.3: Identify the Story](#step-43-identify-the-story)Copy Anchor Link
 
 After analysis, explicitly answer:
 
@@ -776,7 +832,7 @@ After analysis, explicitly answer:
 3.  **What failed?** Failed experiments can be the most informative. Honest reporting of failures strengthens the paper.
 4.  **What follow-up experiments are needed?** Results often raise new questions.
 
-#### Handling Negative or Null Results
+#### [Handling Negative or Null Results](#handling-negative-or-null-results)Copy Anchor Link
 
 When your hypothesis was wrong or results are inconclusive, you have three options:
 
@@ -820,7 +876,7 @@ Don't force a paper that isn't there
 
 **Venues that explicitly welcome negative results**: NeurIPS (Datasets & Benchmarks track), TMLR, ML Reproducibility Challenge, workshops at major conferences. Some workshops specifically call for negative results.
 
-### Step 4.4: Create Figures and Tables
+### [Step 4.4: Create Figures and Tables](#step-44-create-figures-and-tables)Copy Anchor Link
 
 **Figures**:
 
@@ -836,6 +892,8 @@ Don't force a paper that isn't there
 -   Include direction symbols (higher/lower better)
 -   Consistent decimal precision
 
+Copy Text
+
 ```
 \usepackage{booktabs}
 \begin{tabular}{lcc}
@@ -848,7 +906,7 @@ Baseline & 85.2 & 45ms \\
 \end{tabular}
 ```
 
-### Step 4.5: Decide: More Experiments or Write?
+### [Step 4.5: Decide: More Experiments or Write?](#step-45-decide-more-experiments-or-write)Copy Anchor Link
 
 Situation
 
@@ -874,11 +932,13 @@ All experiments done but some failed
 
 Note failures, move to Phase 5
 
-### Step 4.6: Write the Experiment Log (Bridge to Writeup)
+### [Step 4.6: Write the Experiment Log (Bridge to Writeup)](#step-46-write-the-experiment-log-bridge-to-writeup)Copy Anchor Link
 
 Before moving to paper writing, create a structured experiment log that bridges results to prose. This is the single most important connective tissue between experiments and the writeup — without it, the writing agent has to re-derive the story from raw result files.
 
 **Create `experiment_log.md`** with the following structure:
+
+Copy Text
 
 ```
 # Experiment Log
@@ -919,11 +979,11 @@ Before moving to paper writing, create a structured experiment log that bridges 
 
 * * *
 
-## Iterative Refinement: Strategy Selection
+## [Iterative Refinement: Strategy Selection](#iterative-refinement-strategy-selection)Copy Anchor Link
 
 Any output in this pipeline — paper drafts, experiment scripts, analysis — can be iteratively refined. The autoreason research provides empirical evidence for when each refinement strategy works and when it fails. Use this section to choose the right approach.
 
-### Quick Decision Table
+### [Quick Decision Table](#quick-decision-table)Copy Anchor Link
 
 Your Situation
 
@@ -979,9 +1039,11 @@ Very weak model (Llama 8B class)
 
 Model too weak for diverse candidates. Invest in generation quality.
 
-### The Generation-Evaluation Gap
+### [The Generation-Evaluation Gap](#the-generation-evaluation-gap)Copy Anchor Link
 
 **Core insight**: Autoreason's value depends on the gap between a model's generation capability and its self-evaluation capability.
+
+Copy Text
 
 ```
 Model Tier        │ Generation │ Self-Eval │ Gap    │ Autoreason Value
@@ -995,7 +1057,7 @@ Frontier (S4.6)   │ Excellent  │ Good      │ Small  │ Only with constrai
 
 This gap is structural, not temporary. As costs drop, today's frontier becomes tomorrow's mid-tier. The sweet spot moves but never disappears.
 
-### Autoreason Loop (Summary)
+### [Autoreason Loop (Summary)](#autoreason-loop-summary)Copy Anchor Link
 
 Each pass produces three candidates from fresh, isolated agents:
 
@@ -1013,7 +1075,7 @@ Each pass produces three candidates from fresh, isolated agents:
 -   Conservative tiebreak: incumbent wins ties
 -   Every role is a fresh agent with no shared context
 
-### Applying to Paper Drafts
+### [Applying to Paper Drafts](#applying-to-paper-drafts)Copy Anchor Link
 
 When refining the paper itself through autoreason:
 
@@ -1021,7 +1083,7 @@ When refining the paper itself through autoreason:
 -   **Use 3 working judges minimum**: A broken judge parser doesn't add noise — it prevents equilibrium entirely.
 -   **Scope constrain the revision**: "Address these specific weaknesses" not "improve the paper."
 
-### Failure Modes
+### [Failure Modes](#failure-modes)Copy Anchor Link
 
 Failure
 
@@ -1063,21 +1125,23 @@ See [references/autoreason-methodology.md](https://github.com/NousResearch/herme
 
 * * *
 
-## Phase 5: Paper Drafting
+## [Phase 5: Paper Drafting](#phase-5-paper-drafting)Copy Anchor Link
 
 The complete drafting procedure (section-by-section order, LaTeX scaffolding, figure/table conventions, abstract and intro formulas, related-work positioning) lives in `references/phase5-paper-drafting.md` — load it with `read_file` when you reach this phase. Pair it with `references/writing-guide.md` for prose-level style rules.
 
-## Phase 6: Self-Review & Revision
+## [Phase 6: Self-Review & Revision](#phase-6-self-review--revision)Copy Anchor Link
 
 **Goal**: Simulate the review process before submission. Catch weaknesses early.
 
-### Step 6.1: Simulate Reviews (Ensemble Pattern)
+### [Step 6.1: Simulate Reviews (Ensemble Pattern)](#step-61-simulate-reviews-ensemble-pattern)Copy Anchor Link
 
 Generate reviews from multiple perspectives. The key insight from automated research pipelines (notably SakanaAI's AI-Scientist): **ensemble reviewing with a meta-reviewer produces far more calibrated feedback than a single review pass.**
 
 **Step 1: Generate N independent reviews** (N=3-5)
 
 Use different models or temperature settings. Each reviewer sees only the paper, not other reviews. **Default to negative bias** — LLMs have well-documented positivity bias in evaluation.
+
+Copy Text
 
 ```
 You are an expert reviewer for [VENUE]. You are critical and thorough.
@@ -1110,6 +1174,8 @@ Provide your review as structured JSON:
 
 Feed all N reviews to a meta-reviewer:
 
+Copy Text
+
 ```
 You are an Area Chair at [VENUE]. You have received [N] independent reviews
 of a paper. Your job is to:
@@ -1136,9 +1202,11 @@ Each reviewer can refine their review after seeing the meta-review. Use an early
 
 **Few-shot calibration**: If available, include 1-2 real published reviews from the target venue as examples. This dramatically improves score calibration. See [references/reviewer-guidelines.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/references/reviewer-guidelines.md) for example reviews.
 
-### Step 6.1b: Visual Review Pass (VLM)
+### [Step 6.1b: Visual Review Pass (VLM)](#step-61b-visual-review-pass-vlm)Copy Anchor Link
 
 Text-only review misses an entire class of problems: figure quality, layout issues, visual consistency. If you have access to a vision-capable model, run a separate **visual review** on the compiled PDF:
+
+Copy Text
 
 ```
 You are reviewing the visual presentation of this research paper PDF.
@@ -1155,9 +1223,11 @@ For each issue, specify the page number and exact location.
 
 This catches problems that text-based review cannot: a plot with illegible axis labels, a figure placed 3 pages from its first reference, inconsistent color palettes between Figure 2 and Figure 5, or a table that's clearly wider than the column width.
 
-### Step 6.1c: Claim Verification Pass
+### [Step 6.1c: Claim Verification Pass](#step-61c-claim-verification-pass)Copy Anchor Link
 
 After simulated reviews, run a separate verification pass. This catches factual errors that reviewers might miss:
+
+Copy Text
 
 ```
 Claim Verification Protocol:
@@ -1169,7 +1239,7 @@ Claim Verification Protocol:
 
 For agent-based workflows: delegate verification to a **fresh sub-agent** that receives only the paper text and the raw result files. The fresh context prevents confirmation bias — the verifier doesn't "remember" what the results were supposed to be.
 
-### Step 6.2: Prioritize Feedback
+### [Step 6.2: Prioritize Feedback](#step-62-prioritize-feedback)Copy Anchor Link
 
 After collecting reviews, categorize:
 
@@ -1193,7 +1263,7 @@ Fix if time allows
 
 Note for future work
 
-### Step 6.3: Revision Cycle
+### [Step 6.3: Revision Cycle](#step-63-revision-cycle)Copy Anchor Link
 
 For each critical/high issue:
 
@@ -1203,11 +1273,13 @@ For each critical/high issue:
 4.  Update the paper
 5.  Re-check against the reviewer's concern
 
-### Step 6.4: Rebuttal Writing
+### [Step 6.4: Rebuttal Writing](#step-64-rebuttal-writing)Copy Anchor Link
 
 When responding to actual reviews (post-submission), rebuttals are a distinct skill from revision:
 
 **Format**: Point-by-point. For each reviewer concern:
+
+Copy Text
 
 ```
 > R1-W1: "The paper lacks comparison with Method X."
@@ -1229,9 +1301,11 @@ Method X in Table 3 (revised). Our method outperforms X by 3.2pp on [metric]
 
 **What NOT to do**: "We respectfully disagree" without evidence. "This is out of scope" without explanation. Ignoring a weakness by only responding to strengths.
 
-### Step 6.5: Paper Evolution Tracking
+### [Step 6.5: Paper Evolution Tracking](#step-65-paper-evolution-tracking)Copy Anchor Link
 
 Save snapshots at key milestones:
+
+Copy Text
 
 ```
 paper/
@@ -1244,11 +1318,11 @@ paper/
 
 * * *
 
-## Phase 7: Submission Preparation
+## [Phase 7: Submission Preparation](#phase-7-submission-preparation)Copy Anchor Link
 
 **Goal**: Final checks, formatting, and submission.
 
-### Step 7.1: Conference Checklist
+### [Step 7.1: Conference Checklist](#step-71-conference-checklist)Copy Anchor Link
 
 Every venue has mandatory checklists. Complete them carefully — incomplete checklists can result in desk rejection.
 
@@ -1260,9 +1334,11 @@ See [references/checklists.md](https://github.com/NousResearch/hermes-agent/blob
 -   ACL mandatory limitations section
 -   Universal pre-submission checklist
 
-### Step 7.2: Anonymization Checklist
+### [Step 7.2: Anonymization Checklist](#step-72-anonymization-checklist)Copy Anchor Link
 
 Double-blind review means reviewers cannot know who wrote the paper. Check ALL of these:
+
+Copy Text
 
 ```
 Anonymization Checklist:
@@ -1280,7 +1356,9 @@ Anonymization Checklist:
 
 **Common mistakes**: Git commit messages visible in supplementary code, watermarked figures from institutional tools, acknowledgments left in from a previous draft, arXiv preprint posted before anonymity period.
 
-### Step 7.3: Formatting Verification
+### [Step 7.3: Formatting Verification](#step-73-formatting-verification)Copy Anchor Link
+
+Copy Text
 
 ```
 Pre-Submission Format Check:
@@ -1294,9 +1372,11 @@ Pre-Submission Format Check:
 - [ ] Required sections present (limitations, broader impact, etc.)
 ```
 
-### Step 7.4: Pre-Compilation Validation
+### [Step 7.4: Pre-Compilation Validation](#step-74-pre-compilation-validation)Copy Anchor Link
 
 Run these automated checks **before** attempting `pdflatex`. Catching errors here is faster than debugging compiler output.
+
+Copy Text
 
 ```
 # 1. Lint with chktex (catches common LaTeX mistakes)
@@ -1341,7 +1421,9 @@ for label, count in dupes.items():
 
 Fix any warnings before proceeding. For agent-based workflows: feed chktex output back to the agent with instructions to make minimal fixes.
 
-### Step 7.5: Final Compilation
+### [Step 7.5: Final Compilation](#step-75-final-compilation)Copy Anchor Link
+
+Copy Text
 
 ```
 # Clean build
@@ -1365,7 +1447,7 @@ ls -la main.pdf
 -   "File not found" → wrong figure path or missing .sty file
 -   "Citation undefined" → .bib entry missing or bibtex not run
 
-### Step 7.6: Conference-Specific Requirements
+### [Step 7.6: Conference-Specific Requirements](#step-76-conference-specific-requirements)Copy Anchor Link
 
 Venue
 
@@ -1395,9 +1477,11 @@ Strict style file — no modifications whatsoever
 
 Frame contribution for language model community
 
-### Step 7.7: Conference Resubmission & Format Conversion
+### [Step 7.7: Conference Resubmission & Format Conversion](#step-77-conference-resubmission--format-conversion)Copy Anchor Link
 
 When converting between venues, **never copy LaTeX preambles between templates**:
+
+Copy Text
 
 ```
 # 1. Start fresh with target template
@@ -1451,9 +1535,11 @@ When cutting pages: move proofs to appendix, condense related work, combine tabl
 
 **After rejection**: Address reviewer concerns in the new version, but don't include a "changes" section or reference the previous submission (blind review).
 
-### Step 7.8: Camera-Ready Preparation (Post-Acceptance)
+### [Step 7.8: Camera-Ready Preparation (Post-Acceptance)](#step-78-camera-ready-preparation-post-acceptance)Copy Anchor Link
 
 After acceptance, prepare the camera-ready version:
+
+Copy Text
 
 ```
 Camera-Ready Checklist:
@@ -1469,7 +1555,7 @@ Camera-Ready Checklist:
 - [ ] Upload supplementary materials (code, data, appendix) to venue portal
 ```
 
-### Step 7.9: arXiv & Preprint Strategy
+### [Step 7.9: arXiv & Preprint Strategy](#step-79-arxiv--preprint-strategy)Copy Anchor Link
 
 Posting to arXiv is standard practice in ML but has important timing and anonymity considerations.
 
@@ -1545,6 +1631,8 @@ Search, recommendation
 -   **v2**: Post-acceptance with camera-ready corrections (add "accepted at \[Venue\]" to abstract)
 -   Don't post v2 during the review period with changes that clearly respond to reviewer feedback
 
+Copy Text
+
 ```
 # Check if your paper's title is already taken on arXiv
 # (before choosing a title)
@@ -1557,11 +1645,13 @@ for r in results: print(f'  {r.title} ({r.published.year})')
 "
 ```
 
-### Step 7.10: Research Code Packaging
+### [Step 7.10: Research Code Packaging](#step-710-research-code-packaging)Copy Anchor Link
 
 Releasing clean, runnable code significantly increases citations and reviewer trust. Package code alongside the camera-ready submission.
 
 **Repository structure:**
+
+Copy Text
 
 ```
 your-method/
@@ -1582,6 +1672,8 @@ your-method/
 
 **README template for research code:**
 
+Copy Text
+
 ```
 # [Paper Title]
 
@@ -1600,6 +1692,8 @@ To reproduce Figure 2: `python scripts/make_figure2.py`
 
 **Pre-release checklist:**
 
+Copy Text
+
 ```
 - [ ] Code runs from a clean clone (test on fresh machine or Docker)
 - [ ] All dependencies pinned to specific versions
@@ -1613,6 +1707,8 @@ To reproduce Figure 2: `python scripts/make_figure2.py`
 
 **Anonymous code for submission** (before acceptance):
 
+Copy Text
+
 ```
 # Use Anonymous GitHub for double-blind review
 # https://anonymous.4open.science/
@@ -1621,11 +1717,11 @@ To reproduce Figure 2: `python scripts/make_figure2.py`
 
 * * *
 
-## Phase 8: Post-Acceptance Deliverables
+## [Phase 8: Post-Acceptance Deliverables](#phase-8-post-acceptance-deliverables)Copy Anchor Link
 
 **Goal**: Maximize the impact of your accepted paper through presentation materials and community engagement.
 
-### Step 8.1: Conference Poster
+### [Step 8.1: Conference Poster](#step-81-conference-poster)Copy Anchor Link
 
 Most conferences require a poster session. Poster design principles:
 
@@ -1657,7 +1753,7 @@ Reuse paper figures at higher resolution. Enlarge key result.
 
 **Production**: Order 2+ weeks before the conference. Fabric posters are lighter for travel. Many conferences now support virtual/digital posters too.
 
-### Step 8.2: Conference Talk / Spotlight
+### [Step 8.2: Conference Talk / Spotlight](#step-82-conference-talk--spotlight)Copy Anchor Link
 
 If awarded an oral or spotlight presentation:
 
@@ -1693,7 +1789,7 @@ Adapt based on workshop audience — may need more background.
 -   Include a "takeaway" slide at the end (single sentence contribution)
 -   Prepare backup slides for anticipated questions
 
-### Step 8.3: Blog Post / Social Media
+### [Step 8.3: Blog Post / Social Media](#step-83-blog-post--social-media)Copy Anchor Link
 
 An accessible summary significantly increases impact:
 
@@ -1705,11 +1801,11 @@ An accessible summary significantly increases impact:
 
 * * *
 
-## Workshop & Short Papers
+## [Workshop & Short Papers](#workshop--short-papers)Copy Anchor Link
 
 Workshop papers and short papers (e.g., ACL short papers, Findings papers) follow the same pipeline but with different constraints and expectations.
 
-### Workshop Papers
+### [Workshop Papers](#workshop-papers)Copy Anchor Link
 
 Property
 
@@ -1760,7 +1856,7 @@ Significant advance with strong evidence
 -   Position piece or opinion on a timely topic
 -   Replication study or reproducibility report
 
-### ACL Short Papers & Findings
+### [ACL Short Papers & Findings](#acl-short-papers--findings)Copy Anchor Link
 
 ACL venues have distinct submission types:
 
@@ -1792,11 +1888,11 @@ Solid work that narrowly missed main conference
 
 * * *
 
-## Paper Types Beyond Empirical ML
+## [Paper Types Beyond Empirical ML](#paper-types-beyond-empirical-ml)Copy Anchor Link
 
 The main pipeline above targets empirical ML papers. Other paper types require different structures and evidence standards. See [references/paper-types.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/references/paper-types.md) for detailed guidance on each type.
 
-### Theory Papers
+### [Theory Papers](#theory-papers)Copy Anchor Link
 
 **Structure**: Introduction → Preliminaries (definitions, notation) → Main Results (theorems) → Proof Sketches → Discussion → Full Proofs (appendix)
 
@@ -1816,7 +1912,7 @@ The main pipeline above targets empirical ML papers. Other paper types require d
 -   Use `\begin{proof}...\end{proof}` environments
 -   Number assumptions and reference them in theorems: "Under Assumptions 1-3, ..."
 
-### Survey / Tutorial Papers
+### [Survey / Tutorial Papers](#survey--tutorial-papers)Copy Anchor Link
 
 **Structure**: Introduction → Taxonomy / Organization → Detailed Coverage → Open Problems → Conclusion
 
@@ -1828,7 +1924,7 @@ The main pipeline above targets empirical ML papers. Other paper types require d
 -   Value comes from connections between works that individual papers don't make
 -   Best venues: TMLR (survey track), JMLR, Foundations and Trends in ML, ACM Computing Surveys
 
-### Benchmark Papers
+### [Benchmark Papers](#benchmark-papers)Copy Anchor Link
 
 **Structure**: Introduction → Task Definition → Dataset Construction → Baseline Evaluation → Analysis → Intended Use & Limitations
 
@@ -1840,7 +1936,7 @@ The main pipeline above targets empirical ML papers. Other paper types require d
 -   Must demonstrate the benchmark measures what you claim it measures (construct validity)
 -   Best venues: NeurIPS Datasets & Benchmarks track, ACL (resource papers), LREC-COLING
 
-### Position Papers
+### [Position Papers](#position-papers)Copy Anchor Link
 
 **Structure**: Introduction → Background → Thesis / Argument → Supporting Evidence → Counterarguments → Implications
 
@@ -1853,11 +1949,11 @@ The main pipeline above targets empirical ML papers. Other paper types require d
 
 * * *
 
-## Hermes Agent Integration
+## [Hermes Agent Integration](#hermes-agent-integration)Copy Anchor Link
 
 This skill is designed for the Hermes agent. It uses Hermes tools, delegation, scheduling, and memory for the full research lifecycle.
 
-### Related Skills
+### [Related Skills](#related-skills)Copy Anchor Link
 
 Compose this skill with other Hermes skills for specific phases:
 
@@ -1905,7 +2001,7 @@ Phase 4 (Analysis): Jupyter live kernel for interactive analysis and visualizati
 
 **This skill supersedes `ml-paper-writing`** — it contains all of ml-paper-writing's content plus the full experiment/analysis pipeline and autoreason methodology.
 
-### Hermes Tools Reference
+### [Hermes Tools Reference](#hermes-tools-reference)Copy Anchor Link
 
 Tool
 
@@ -1959,9 +2055,11 @@ Ask the user targeted questions when blocked (venue choice, contribution framing
 
 Notify the user when experiments complete or drafts are ready even if they're not in chat — schedule the check as a cron job with a messaging `deliver:` target (the agent no longer has a `send_message` tool; outbound delivery is handled by cron/`hermes send`).
 
-### Tool Usage Patterns
+### [Tool Usage Patterns](#tool-usage-patterns)Copy Anchor Link
 
 **Experiment monitoring** (most common):
+
+Copy Text
 
 ```
 terminal("ps aux | grep <pattern>")
@@ -1973,6 +2071,8 @@ terminal("ps aux | grep <pattern>")
 ```
 
 **Parallel section drafting** (using delegation):
+
+Copy Text
 
 ```
 delegate_task("Draft the Methods section based on these experiment scripts and configs. 
@@ -1990,6 +2090,8 @@ Each delegate runs as a **fresh subagent** with no shared context — provide al
 
 **Citation verification** (using execute\_code):
 
+Copy Text
+
 ```
 # In execute_code:
 from semanticscholar import SemanticScholar
@@ -2005,9 +2107,11 @@ for paper in results:
         print(bibtex)
 ```
 
-### State Management with `memory` and `todo`
+### [State Management with `memory` and `todo`](#state-management-with-memory-and-todo)Copy Anchor Link
 
 **`memory` tool** — persist key decisions (bounded: ~2200 chars for MEMORY.md):
+
+Copy Text
 
 ```
 memory("add", "Paper: autoreason. Venue: NeurIPS 2025 (9 pages). 
@@ -2020,6 +2124,8 @@ Update memory after major decisions or phase transitions. This persists across s
 
 **`todo` tool** — track granular progress:
 
+Copy Text
+
 ```
 todo("add", "Design constrained task experiments for Sonnet 4.6")
 todo("add", "Run Haiku baseline comparison")
@@ -2030,6 +2136,8 @@ todo("update", id=1, status="completed")
 
 **Session startup protocol:**
 
+Copy Text
+
 ```
 1. todo("list")                           # Check current task list
 2. memory("read")                         # Recall key decisions
@@ -2039,9 +2147,11 @@ todo("update", id=1, status="completed")
 6. Report status to user, ask for direction
 ```
 
-### Cron Monitoring with `cronjob`
+### [Cron Monitoring with `cronjob`](#cron-monitoring-with-cronjob)Copy Anchor Link
 
 Use the `cronjob` tool to schedule periodic experiment checks:
+
+Copy Text
 
 ```
 cronjob("create", {
@@ -2061,6 +2171,8 @@ cronjob("create", {
 
 **Deadline tracking**:
 
+Copy Text
+
 ```
 cronjob("create", {
   "schedule": "0 9 * * *",  # Daily at 9am
@@ -2071,7 +2183,7 @@ cronjob("create", {
 })
 ```
 
-### Communication Patterns
+### [Communication Patterns](#communication-patterns)Copy Anchor Link
 
 **When to notify the user** (via your direct/final response, or a cron `deliver:` target for unattended runs):
 
@@ -2088,6 +2200,8 @@ cronjob("create", {
 
 **Report format** — always include structured data:
 
+Copy Text
+
 ```
 ## Experiment: <name>
 Status: Complete / Running / Failed
@@ -2100,7 +2214,7 @@ Key finding: <one sentence>
 Next step: <what happens next>
 ```
 
-### Decision Points Requiring Human Input
+### [Decision Points Requiring Human Input](#decision-points-requiring-human-input)Copy Anchor Link
 
 Use `clarify` for targeted questions when genuinely blocked:
 
@@ -2132,7 +2246,7 @@ Before final submission
 
 * * *
 
-## Reviewer Evaluation Criteria
+## [Reviewer Evaluation Criteria](#reviewer-evaluation-criteria)Copy Anchor Link
 
 Understanding what reviewers look for helps focus effort:
 
@@ -2169,7 +2283,7 @@ See [references/reviewer-guidelines.md](https://github.com/NousResearch/hermes-a
 
 * * *
 
-## Common Issues and Solutions
+## [Common Issues and Solutions](#common-issues-and-solutions)Copy Anchor Link
 
 Issue
 
@@ -2225,7 +2339,7 @@ See Phase 4.3 on handling negative results. Consider workshops, TMLR, or reframi
 
 * * *
 
-## Reference Documents
+## [Reference Documents](#reference-documents)Copy Anchor Link
 
 Document
 
@@ -2267,13 +2381,13 @@ Human evaluation design, annotation guidelines, agreement metrics, crowdsourcing
 
 Theory papers (proof writing, theorem structure), survey papers, benchmark papers, position papers
 
-### LaTeX Templates
+### [LaTeX Templates](#latex-templates)Copy Anchor Link
 
 Templates in `templates/` for: **NeurIPS 2025**, **ICML 2026**, **ICLR 2026**, **ACL**, **AAAI 2026**, **COLM 2025**.
 
 See [templates/README.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/research/research-paper-writing/templates/README.md) for compilation instructions.
 
-### Key External Sources
+### [Key External Sources](#key-external-sources)Copy Anchor Link
 
 **Writing Philosophy:**
 
@@ -2286,3 +2400,19 @@ See [templates/README.md](https://github.com/NousResearch/hermes-agent/blob/main
 **APIs:** [Semantic Scholar](https://api.semanticscholar.org/api-docs/) | [CrossRef](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | [arXiv](https://info.arxiv.org/help/api/basics.html)
 
 **Venues:** [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | [ICML](https://icml.cc/Conferences/2025/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | [ACL](https://github.com/acl-org/acl-style-files)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md)
+
+[
+
+Qmd
+
+Previous Page
+
+](/docs/user-guide/skills/optional/research/research-qmd)[
+
+Rss Feeds
+
+Next Page
+
+](/docs/user-guide/skills/optional/research/research-rss-feeds)

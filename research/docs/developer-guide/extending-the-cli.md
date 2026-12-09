@@ -1,10 +1,12 @@
-# Extending the CLI
+# Extending the CLICopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/extending-the-cli
 
+Developer GuideExtending
+
 Hermes exposes protected extension hooks on `HermesCLI` so wrapper CLIs can add widgets, keybindings, and layout customizations without overriding the `run()` method or the TUI construction in `hermes_cli/cli_tui_mixin.py` (where these hooks are defined; `HermesCLI` in `cli.py` mixes it in). This keeps your extension decoupled from internal changes.
 
-## Extension points
+## [Extension points](#extension-points)Copy Anchor Link
 
 There are five extension seams available:
 
@@ -46,7 +48,9 @@ You need custom colors or styling (pre-existing hook)
 
 The first three are new protected hooks. The last two already existed.
 
-## Quick start: a wrapper CLI
+## [Quick start: a wrapper CLI](#quick-start-a-wrapper-cli)Copy Anchor Link
+
+Copy Text
 
 ```
 #!/usr/bin/env python3
@@ -99,16 +103,20 @@ if __name__ == "__main__":
 
 Run it from your source checkout after selecting an isolated development home with the [PM developer workflow](/docs/reference/package-management#developer-workflow):
 
+Copy Text
+
 ```
 source ./activate
 python my_cli.py
 ```
 
-## Hook reference
+## [Hook reference](#hook-reference)Copy Anchor Link
 
-### `_get_extra_tui_widgets()`
+### [`_get_extra_tui_widgets()`](#_get_extra_tui_widgets)Copy Anchor Link
 
 Returns a list of prompt\_toolkit widgets to insert into the TUI layout. Widgets appear **between the spacer and the status bar** — above the input area but below the main output.
+
+Copy Text
 
 ```
 def _get_extra_tui_widgets(self) -> list:
@@ -116,6 +124,8 @@ def _get_extra_tui_widgets(self) -> list:
 ```
 
 Each widget should be a prompt\_toolkit container (e.g., `Window`, `ConditionalContainer`, `HSplit`). Use `ConditionalContainer` or `filter=Condition(...)` to make widgets toggleable.
+
+Copy Text
 
 ```
 from prompt_toolkit.layout import ConditionalContainer, Window, FormattedTextControl
@@ -130,9 +140,11 @@ def _get_extra_tui_widgets(self):
     ]
 ```
 
-### `_register_extra_tui_keybindings(kb, *, input_area)`
+### [`_register_extra_tui_keybindings(kb, *, input_area)`](#_register_extra_tui_keybindingskb--input_area)Copy Anchor Link
 
 Called after Hermes registers its own keybindings and before the layout is built. Add your keybindings to `kb`.
+
+Copy Text
 
 ```
 def _register_extra_tui_keybindings(self, kb, *, input_area):
@@ -143,6 +155,8 @@ Parameters:
 
 -   **`kb`** — The `KeyBindings` instance for the prompt\_toolkit application
 -   **`input_area`** — The main `TextArea` widget, if you need to read or manipulate user input
+
+Copy Text
 
 ```
 def _register_extra_tui_keybindings(self, kb, *, input_area):
@@ -159,9 +173,11 @@ def _register_extra_tui_keybindings(self, kb, *, input_area):
 
 **Avoid conflicts** with built-in keybindings: `Enter` (submit), `Escape Enter` (newline), `Ctrl-C` (interrupt), `Ctrl-D` (exit), `Tab` (auto-suggest accept). Function keys F2+ and Ctrl-combinations are generally safe.
 
-### `_build_tui_layout_children(**widgets)`
+### [`_build_tui_layout_children(**widgets)`](#_build_tui_layout_childrenwidgets)Copy Anchor Link
 
 Override this only when you need full control over widget ordering. Most extensions should use `_get_extra_tui_widgets()` instead.
+
+Copy Text
 
 ```
 def _build_tui_layout_children(self, *, sudo_widget, secret_widget,
@@ -172,6 +188,8 @@ def _build_tui_layout_children(self, *, sudo_widget, secret_widget,
 ```
 
 The default implementation returns (any `None` widgets are filtered out):
+
+Copy Text
 
 ```
 [
@@ -194,7 +212,7 @@ The default implementation returns (any `None` widgets are filtered out):
 ]
 ```
 
-## Layout diagram
+## [Layout diagram](#layout-diagram)Copy Anchor Link
 
 The default layout from top to bottom:
 
@@ -207,10 +225,26 @@ The default layout from top to bottom:
 7.  **Voice status** — recording indicator
 8.  **Completions menu** — autocomplete suggestions
 
-## Tips
+## [Tips](#tips)Copy Anchor Link
 
 -   **Invalidate the display** after state changes: call `self._invalidate()` to trigger a prompt\_toolkit redraw.
 -   **Access agent state**: `self.agent`, `self.model`, `self.conversation_history` are all available.
 -   **Custom styles**: Override `_build_tui_style_dict()` and add entries for your custom style classes.
 -   **Slash commands**: Override `process_command()`, handle your commands, and call `super().process_command(cmd)` for everything else.
 -   **Don't override `run()`** unless absolutely necessary — the extension hooks exist specifically to avoid that coupling.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/extending-the-cli.md)
+
+[
+
+Creating Skills
+
+Previous Page
+
+](/docs/developer-guide/creating-skills)[
+
+Tools Runtime
+
+Next Page
+
+](/docs/developer-guide/tools-runtime)

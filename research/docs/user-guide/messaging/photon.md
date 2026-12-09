@@ -1,6 +1,8 @@
-# Photon iMessage
+# Photon iMessageCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/photon
+
+Messaging PlatformsOther
 
 Connect Hermes to **iMessage** through [Photon](https://photon.codes/), a managed service that handles the Apple line allocation and abuse-prevention layer so you don't have to run your own Mac relay.
 
@@ -10,7 +12,7 @@ Free to start
 
 Photon's shared-line pool is free. No subscription is required to send your first iMessage from Hermes — just a phone number we can bind to your account.
 
-## Architecture
+## [Architecture](#architecture)Copy Anchor Link
 
 Photon is a **persistent-connection** channel, like Discord or Slack — **no webhook, no public URL, no signing secret to manage.**
 
@@ -21,7 +23,7 @@ The `spectrum-ts` SDK holds a long-lived **gRPC stream** to Photon for both dire
 
 The Python plugin starts, supervises, and shuts down the sidecar automatically.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   A Photon account — sign up at [app.photon.codes](https://app.photon.codes/)
 -   Node.js: Hermes uses its managed Node when available. `hermes pm install node` provisions the pin; the adapter can fall back to PATH.
@@ -29,15 +31,19 @@ The Python plugin starts, supervises, and shuts down the sidecar automatically.
 
 That's it — there is no public URL or tunnel to set up.
 
-## First-time setup
+## [First-time setup](#first-time-setup)Copy Anchor Link
 
 Either run the unified gateway wizard and pick **Photon iMessage**:
+
+Copy Text
 
 ```
 hermes gateway setup
 ```
 
 …or run the Photon setup directly (the wizard calls the same flow):
+
+Copy Text
 
 ```
 # Device-code login + project + user + sidecar deps, all in one
@@ -55,11 +61,13 @@ The setup, in order:
 
 Runtime credentials are written to `~/.hermes/.env` (`PHOTON_PROJECT_ID` = the Spectrum project id, `PHOTON_PROJECT_SECRET`), the same place every other channel keeps its token. Management metadata (device token, dashboard project id) lives in `~/.hermes/auth.json` under `credential_pool.photon` / `credential_pool.photon_project`.
 
-## Authorizing users
+## [Authorizing users](#authorizing-users)Copy Anchor Link
 
 Photon uses the same authorization model as every other Hermes channel. Choose one approach:
 
 **DM pairing (default).** When an unknown number messages your Photon line, Hermes replies with a pairing code. Approve it with:
+
+Copy Text
 
 ```
 hermes pairing approve photon <CODE>
@@ -69,11 +77,15 @@ Use `hermes pairing list` to see pending codes and approved users.
 
 **Pre-authorize specific numbers** (in `~/.hermes/.env`):
 
+Copy Text
+
 ```
 PHOTON_ALLOWED_USERS=+15551234567,+15559876543
 ```
 
 **Open access** (dev only, in `~/.hermes/.env`):
+
+Copy Text
 
 ```
 PHOTON_ALLOW_ALL_USERS=true
@@ -81,9 +93,11 @@ PHOTON_ALLOW_ALL_USERS=true
 
 When `PHOTON_ALLOWED_USERS` is set, unknown senders are silently ignored rather than offered a pairing code (the allowlist signals you deliberately restricted access).
 
-### Require mentions in group chats
+### [Require mentions in group chats](#require-mentions-in-group-chats)Copy Anchor Link
 
 By default Hermes responds to every authorized DM and group message. To make group chats opt-in, enable mention gating (DMs still always work):
+
+Copy Text
 
 ```
 gateway:
@@ -94,6 +108,8 @@ gateway:
 ```
 
 With `require_mention: true`, group-chat messages are ignored unless they match a wake-word pattern. The defaults match `Hermes` and `@Hermes agent` variants. For a custom agent name, set regex patterns:
+
+Copy Text
 
 ```
 gateway:
@@ -106,7 +122,9 @@ gateway:
 
 Both keys also accept env vars (`PHOTON_REQUIRE_MENTION`, `PHOTON_MENTION_PATTERNS`). This is the same mention-gating model the BlueBubbles iMessage channel uses.
 
-## Start the gateway
+## [Start the gateway](#start-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway start
@@ -114,19 +132,25 @@ hermes gateway start
 
 You'll see something like:
 
+Copy Text
+
 ```
 [photon] connected — sidecar on 127.0.0.1:8789, streaming inbound over gRPC
 ```
 
 Send an iMessage to your assigned number and Hermes will reply.
 
-## Status & troubleshooting
+## [Status & troubleshooting](#status--troubleshooting)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes photon status
 ```
 
 Prints saved credentials, sidecar health, your registered number, and the assigned iMessage line Hermes uses. When a Photon token and dashboard project are available, `status` refreshes missing number rows from the dashboard without provisioning new lines.
+
+Copy Text
 
 ```
 Photon iMessage status
@@ -148,7 +172,7 @@ Common issues:
 -   **`No iMessage line assigned yet`** — Spectrum is enabled but no line has been provisioned; re-run `hermes photon setup` or check the [dashboard](https://app.photon.codes/).
 -   **Sidecar won't start** — confirm `node --version` is 18.17+ and that `hermes photon install-sidecar` completed without errors.
 
-## Limits today
+## [Limits today](#limits-today)Copy Anchor Link
 
 -   **Inbound attachments are metadata-only.** Inbound events carry the filename + MIME type; the agent sees a marker but can't yet read the bytes. The SDK exposes attachment bytes via `content.read()`, so this is a sidecar follow-up.
 -   **Outbound attachments are supported.** Hermes sends images, voice notes, video, and documents through spectrum-ts' `attachment()` / `voice()` content builders via the sidecar's `/send-attachment` endpoint. Captions arrive as a separate iMessage bubble after the media.
@@ -159,7 +183,7 @@ Common issues:
 -   **Cron and standalone sends need the gateway running.** Out-of-process senders (cron jobs, `hermes send`, the dashboard) reuse the sidecar the gateway spawned — they read its port/token from `<hermes-home>/photon-sidecar.json`, written once the sidecar passes its health check and removed when it stops. If a standalone send reports the gateway appears to be down, start (or restart) the gateway first.
 -   **Shared/free-tier lines can't initiate conversations with new targets.** Photon-side policy: a shared line can only message a number after that number has texted the line first. A cron/standalone send to a brand-new recipient will be rejected by Photon even when Hermes is set up correctly — either have the recipient message the line once, or move to a dedicated line.
 
-## Env vars
+## [Env vars](#env-vars)Copy Anchor Link
 
 Variable
 
@@ -238,3 +262,19 @@ Override the dashboard / device-login host
 `spectrum.photon.codes`
 
 Override the Spectrum API host
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
+
+[
+
+Buzz
+
+Previous Page
+
+](/docs/user-guide/messaging/buzz)[
+
+Google Chat
+
+Next Page
+
+](/docs/user-guide/messaging/google_chat)

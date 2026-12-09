@@ -1,6 +1,8 @@
-# PM audit remediation status
+# PM audit remediation statusCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/pm-audit-status
+
+Developer GuidePackaging & Releases
 
 This is a historical audit record, not a current-head release status page. Counts and native receipts below apply only to the revisions they name. Subsequent work adds shared bundle assembly, signed-package E2E, the stable release gate, Termux APT distribution, and Python 3.14. Those changes do not retroactively extend earlier test receipts.
 
@@ -8,7 +10,7 @@ For current implementation contracts, use [Package management](/docs/reference/p
 
 This change integrates repairs from the aggregate branch audit. It is not a release certificate. The audit compared `49945b14029e09fef608db9ede899377cdb54e11` with merge base `433f7196760e5d76f77ea6d5464ee7f1b602a4ee`.
 
-## Runtime repairs after the documentation audit
+## [Runtime repairs after the documentation audit](#runtime-repairs-after-the-documentation-audit)Copy Anchor Link
 
 The audit found a Python-layout mismatch in Electron, a fixed Python family in Nix, contradictory cryptography requirements, and failures in clean Windows setup. The follow-up changes the owning implementations:
 
@@ -21,7 +23,7 @@ The audit found a Python-layout mismatch in Electron, a fixed Python family in N
 
 A native Windows check started with an empty tool store in a disposable home. Setup completed, PM published a dependency generation, and PowerShell activation ran the store interpreter and source CLI. A separate PM installation passed its real dependency check. These checks do not prove signed-package installation, updates, or Nix builds. The broader PM plugin/config YAML coupling remains unchanged. The [developer workflow](/docs/reference/package-management#developer-workflow) distinguishes runtime activation from independent test and editor environments.
 
-## Implemented repairs
+## [Implemented repairs](#implemented-repairs)Copy Anchor Link
 
 Findings
 
@@ -85,7 +87,7 @@ Wire the boot and plugin-cadence paths to their existing owners.
 
 Implementation does not mean that every platform acceptance test is complete. The updater, backup, setup, voice-text helpers, and several plugins now use one implementation per reconciled concern. Runtime paths have a shared owner in `pm/environments.py`.
 
-## Closure implementation
+## [Closure implementation](#closure-implementation)Copy Anchor Link
 
 Contract
 
@@ -119,7 +121,7 @@ Test integrity
 
 TCC behavior uses actual host markers. Installer source-grep assertions were removed. Runtime and installer behavior tests remain.
 
-## Verified execution
+## [Verified execution](#verified-execution)Copy Anchor Link
 
 -   The latest complete native-Windows Python run reported 44,557 passed, one failed, and 1,404 skipped tests across 3,746 files. Python source hashes stayed unchanged throughout the run. It also reported one pass-on-retry HTTP test. The install-ID race and HTTP test were then fixed. Their two files passed 35 tests without retries. This is not a complete final-tree suite pass.
     
@@ -142,7 +144,7 @@ TCC behavior uses actual host markers. Installer source-grep assertions were rem
 
 These receipts cover different layers. Thin-package deployment and unpacked runtime startup do not prove bundled installation or App Installer-triggered relaunch. No tests sent an LLM request as evidence of this acceptance pass.
 
-## Merge-ready closeout
+## [Merge-ready closeout](#merge-ready-closeout)Copy Anchor Link
 
 The branch includes upstream `5bd439d3ed4ae5f099857813383389dcd0ab4369`. The following limits from the earlier audit are resolved:
 
@@ -153,7 +155,7 @@ The branch includes upstream `5bd439d3ed4ae5f099857813383389dcd0ab4369`. The fol
 -   Service runtime selection uses the shared selected-environment resolver. PM facts supply managed Node paths. Native fixtures use disposable homes.
 -   The Windows updater uses its registered App Installer source unless an explicit feed override is configured. It downloads the descriptor before teardown and opens the local file. It does not require the disabled `ms-appinstaller:` protocol.
 
-## Non-E2E closeout
+## [Non-E2E closeout](#non-e2e-closeout)Copy Anchor Link
 
 The full CI workflow on `a27cd5902a446eb4f1e457e09904d75edc616c2e` completed successfully:
 
@@ -167,13 +169,13 @@ The other test repairs distinguish worker scheduling from the behavior under tes
 
 The browser BOM regression failed before the read fix and passed after it. Its file passed 79 tests with two host skips. The full Windows-footgun and plugin-compat checks passed.
 
-## Bundle acceptance (separate workstream)
+## [Bundle acceptance (separate workstream)](#bundle-acceptance-separate-workstream)Copy Anchor Link
 
 The actual bundled Windows ARM64 MSIX built from `07ee9299790e5635fd917da1769f969f14fc8030` installed in a disposable Windows Sandbox as version `0.17.0.0`. Its registered app presented the UI, About identified the embedded runtime, and its own packaged backend answered HTTP 200. The unsigned build artifact's SHA-256 is `31d3dfb53977e0e8fd662d0ef2475a7be92a31a49d6e514ceed812099867f304`. Test signing and trust were confined to the guest.
 
 The guest was terminated before update/relaunch verification completed. There is no automatic-update acceptance claim. This artifact also predates subsequent upstream integration and the compute-host fix. Bundle E2E work belongs to the existing install/update test family, not a second local Sandbox pipeline.
 
-## Remaining gates
+## [Remaining gates](#remaining-gates)Copy Anchor Link
 
 -   Final-head native CI must confirm the latest fixes without retry-only failures.
 -   Maintainers must decide the `needs-decision` disposition and apply `ci-reviewed` after review. Manual CI skips PR-only review gates.
@@ -184,3 +186,19 @@ PR #95281 was closed as superseded by #102765, following the triage request for 
 [Verified CI at a27cd5902a](https://github.com/NousResearch/hermes-agent/actions/runs/34059149746). The exact-head validation uses the same workflow on an upstream validation branch. Earlier GitHub graph failures reported `resource_exhausted: gitmon refuses to schedule us: fail-fast:network`.
 
 The external audit directory contains original findings, exact test selections, per-run logs, source snapshots, and review adjudication. Host application, certificate trust, and production services remained unchanged during that audit. That audit did not publish a release; this is not a statement about later runs.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
+
+[
+
+macOS bundle updates
+
+Previous Page
+
+](/docs/developer-guide/macos-bundle-updates)[
+
+CLI Commands Reference
+
+Next Page
+
+](/docs/reference/cli-commands)

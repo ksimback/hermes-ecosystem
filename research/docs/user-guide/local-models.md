@@ -1,4 +1,4 @@
-# Local Models
+# Local ModelsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/local-models
 
@@ -6,7 +6,7 @@ Hermes can run open models entirely on your own machine. It downloads and manage
 
 Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded.
 
-## Desktop availability and downloads
+## [Desktop availability and downloads](#desktop-availability-and-downloads)Copy Anchor Link
 
 Local Models is on by default in the desktop app on macOS, Windows, and Linux (x64 and arm64), on every release channel. On other platforms, launch the app with `--local` to show it. A runtime can already be bundled; its absence triggers the managed-tool install path, not an arbitrary latest llama.cpp download.
 
@@ -16,7 +16,7 @@ PM downloads every engine component, including CUDA runtime DLLs, from the URLs 
 
 Partial downloads use PM's writable `cache/partials` area, outside a signed app package. Range-capable hosts resume missing bytes. Hosts without Range support restart the current file. Completed files are reused.
 
-## Getting started
+## [Getting started](#getting-started)Copy Anchor Link
 
 1.  Open **Settings → Providers → Local Models** (or choose **Run models locally** during onboarding).
 2.  Click **Install runtime**. Hermes downloads the official llama.cpp build for your hardware (a few hundred MB), verifies it, and keeps it updated.
@@ -27,7 +27,7 @@ That's the whole flow. The server starts and stops with Hermes, restarts survive
 
 From a terminal, `hermes model` → **Local models** runs the same setup: it lists the catalog priced for your machine (★ marks the recommendation), installs the pinned engine, downloads the model with live progress, starts the server, and makes the model your default. Models already on disk are offered too. Ctrl+C pauses a download; choosing the model again resumes it.
 
-## How Hermes picks what to download
+## [How Hermes picks what to download](#how-hermes-picks-what-to-download)Copy Anchor Link
 
 Every model in the catalog is priced against **your machine** before you download anything. Each row shows:
 
@@ -41,7 +41,7 @@ Models that don't fit stay visible with the reason, so you always know what a ha
 
 Hermes recommends the highest-quality model that runs entirely in GPU or unified memory at a predicted 20 tokens per second or more. A machine's maker can set a different default, and Hermes recommends that model whenever it fits. When no model reaches the floor, Hermes recommends none, and you can still choose any model that fits.
 
-## How memory management works
+## [How memory management works](#how-memory-management-works)Copy Anchor Link
 
 Local models live or die by memory placement, so Hermes manages it end-to-end and exposes no knobs:
 
@@ -51,11 +51,11 @@ Local models live or die by memory placement, so Hermes manages it end-to-end an
 -   **Conversation compression follows a growth check.** If a larger window cannot fit, generation is too slow, or the native maximum is reached, Hermes compresses instead of claiming a window the server did not receive.
 -   Idle models are unloaded after 15 minutes to free GPU memory; they reload automatically on the next message.
 
-## The status bar
+## [The status bar](#the-status-bar)Copy Anchor Link
 
 Right-click the status bar and enable **System resources** to see live GPU utilization, GPU memory, and RAM while local models run. The context meter always reflects the window the model is actually running with.
 
-## Finding more models
+## [Finding more models](#finding-more-models)Copy Anchor Link
 
 The catalog is a curated starting point, not a boundary. The **Find more models** section on the same page searches all of Hugging Face:
 
@@ -63,13 +63,15 @@ The catalog is a curated starting point, not a boundary. The **Find more models*
 -   Anything you download behaves exactly like a catalog model — Hermes reads the model file itself to pick its context window and memory placement. The only difference: community models don't carry our "validated" testing badge.
 -   Already have a `.gguf` file on disk? **Add model file** links it into your library without copying it (the original stays where it is), and it's usable immediately.
 
-## Using your own llama-server
+## [Using your own llama-server](#using-your-own-llama-server)Copy Anchor Link
 
 If a llama-server is already running on your machine, Hermes detects it and uses it instead of starting its own. Point a custom endpoint at any OpenAI-compatible server for full manual control — the managed runtime is a default, not a requirement. You can enter the server root (for example `http://127.0.0.1:8080`) or the full `/v1` URL: the endpoint test tries both and saves the variant that actually served `/models`, so chat requests go to the same prefix the model list came from. For manual setups (Ollama, MLX, custom builds, headless CLI machines), see [Run Hermes Locally with Ollama](/docs/guides/local-ollama-setup) and [Run Local LLMs on Mac](/docs/guides/local-llm-on-mac).
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 The managed runtime is controlled by the `local_runtime` section of `config.yaml`. The desktop UI writes these values for you; they're documented for CLI and headless use:
+
+Copy Text
 
 ```
 local_runtime:
@@ -81,6 +83,8 @@ local_runtime:
 ```
 
 Running `llama-server` yourself on a fixed port works with the same `model.provider: llamacpp` selection — either list the port in `local_runtime.detect_ports`, or define the endpoint explicitly under `providers:` (an explicit entry wins over server detection):
+
+Copy Text
 
 ```
 providers:
@@ -95,10 +99,12 @@ Engine versions come only from PM's lockfile, not a `local_runtime.tag` override
 
 Models live in the machine-shared `models/` directory. Engine binaries live in PM's store; `runtimes/llamacpp/` holds mutable presets and server state. Selecting a local model as your main model uses the standard `model.provider: llamacpp` + `model.default` settings.
 
-## Requirements and limits
+## [Requirements and limits](#requirements-and-limits)Copy Anchor Link
 
 -   **Windows:** CUDA on supported NVIDIA targets, Vulkan on x64, or CPU. **Linux:** CUDA on x64 and arm64 NVIDIA (needs a CUDA 13 driver), Vulkan, or CPU. **macOS:** Metal or CPU. HIP/ROCm is an explicit choice on supported x64 targets. Unsupported backend/target pairs fail before any download.
 -   `backend: auto` prefers CUDA for NVIDIA and Vulkan for AMD and Intel GPUs, then falls back to the builds listed above for your platform (CPU when no GPU is found). The CUDA build runs RTX 30, 40 and 50 series cards on any CUDA 13 driver. An older NVIDIA GPU (RTX 20, GTX 16, T4, A100, H100) needs a driver at least as new as the build's CUDA toolkit; on an older driver `auto` uses Vulkan, and updating the driver brings CUDA back. `auto` also uses Vulkan with a driver from before CUDA 13, and with a GTX 10 series or older card, which the CUDA build does not support. `backend: cuda` is used as given. Behind a Vulkan or HIP engine, a discrete card is sized from its own memory (system RAM is spill space) and each launch subtracts what other programs hold on it; an integrated GPU shares system RAM and is sized from that. Quickstart installs the engine before choosing the model, so the pick reflects the card.
 -   A GPU with 8 GB+ of memory runs the small catalog models comfortably; 16 GB+ runs the 27–35B models at high quality.
 -   Model completeness is checked against the server's response, not catalog size estimates. Interrupted transfers retain partials for resume; incomplete files are not published. Engine archives are SHA-256 verified before use.
 -   Deleting a model removes every file it staged, including vision adapters and speculative-decoding companions.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/local-models.md)

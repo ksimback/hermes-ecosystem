@@ -1,6 +1,8 @@
-# Classic gateway client (initial migration)
+# Classic gateway client (initial migration)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-classic-cli
+
+Developer GuideArchitecture
 
 Normal `hermes --cli`, `hermes chat`, `hermes chat -q '…' -Q`, and top-level `hermes -z '…'` use the gateway authority. Direct `cli.main` chat launches also hand off before constructing a local agent. Local bootstrap uses the canonical ensure lifecycle and a single-use private control ticket, not service installation. An explicit `HERMES_TUI_GATEWAY_URL` remains remote-only: failed connection or authentication never launches a local replacement.
 
@@ -10,7 +12,7 @@ The client prints the persisted `Session:` ID to stderr. Resume with `hermes --c
 
 One-shot stdout ends with the final reply. Without `-Q`, a resumed session first prints its stored history (`user:` / `assistant:` lines), and the reply is followed by the `Resume this session with:` block (see Launch options); `-Q` prints the reply alone. Exit status is 0 for a completed admission, 1 for failed execution/connection, 2 for unsupported frontend options, 3 for a pending control that requires interactive reattachment or a turn lost in a gateway crash (clear it with `hermes sessions discard <id> --yes`), and 130 for a keyboard detach. A pending control does not imply cancellation. `-z` no longer implicitly bypasses approval policy.
 
-## Launch options
+## [Launch options](#launch-options)Copy Anchor Link
 
 The gateway advertises its accepted creation parameters through `runtime.describe` (`session_create.parameters`, from `gateway.session_policy.CREATE_FIELDS`). The client sends a creation option only when it is advertised; a requested option an older gateway does not advertise is refused (`Gateway does not support creation options: …`). Caller cwd is sent when advertised; an old gateway lacking cwd support prints a warning that it uses its configured execution directory, while explicit `--in` rejects. A resume may repeat the exact creation flags the session was frozen with (scripts re-run one command line); any flag that would change the frozen route rejects.
 
@@ -62,7 +64,7 @@ Nothing to create by name
 
 `--compact` is not a `hermes chat` option (argparse rejects it); a direct `cli.main` hand-off refuses it and names `display.compact`.
 
-## Current parity limits — not full classic CLI parity
+## [Current parity limits — not full classic CLI parity](#current-parity-limits--not-full-classic-cli-parity)Copy Anchor Link
 
 Full legacy presentation, slash registry parity, interactive history editing, auto-reconnect, lost-ACK durable client journals, remote login bootstrap, cold-owner resume and native Windows/macOS QA remain outstanding. The client preserves an explicit remote URL's existing authentication mechanism; it does not acquire or mint remote credentials.
 
@@ -70,9 +72,27 @@ Full legacy presentation, slash registry parity, interactive history editing, au
 
 For two-checkout compatibility testing, load the narrowly scoped pytest option plugin and specify the disposable gateway peer's checkout (the normal runner's hermetic environment deliberately removes arbitrary environment overrides):
 
+Copy Text
+
 ```
 scripts/run_tests.sh -j 1 --file-retries 0 tests/hermes_cli/test_gateway_chat_native.py \
   -p tests.hermes_cli.gateway_client_options --client-test-runtime-root=/path/to/runtime-checkout
 ```
 
 The receipt explicitly reports `caller_cwd_effect_verified`. On a cwd-capable runtime the native client submits model/toolsets/cwd and the real terminal writes its actual execution directory into an owned temporary receipt. On an older runtime, explicit `--in` must reject without that effect. Do not count the latter as cwd parity. Both client and daemon use isolated test homes; this option does not install a service or alter the selected checkout.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-classic-cli.md)
+
+[
+
+Gateway local sessions
+
+Previous Page
+
+](/docs/developer-guide/gateway-local-sessions)[
+
+Gateway command parity
+
+Next Page
+
+](/docs/developer-guide/gateway-command-parity)

@@ -1,10 +1,12 @@
-# Faiss
+# FaissCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-faiss
 
+FeaturesSkillsOptionalmlops
+
 Fast vector similarity search at billion scale.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Tags
 
 `RAG`, `FAISS`, `Similarity Search`, `Vector Search`, `Facebook AI`, `GPU Acceleration`, `Billion-Scale`, `K-NN`, `HNSW`, `High Performance`, `Large Scale`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# FAISS - Efficient Similarity Search
+# [FAISS - Efficient Similarity Search](#faiss---efficient-similarity-search)Copy Anchor Link
 
 Facebook AI's library for billion-scale vector similarity search.
 
-## When to use FAISS
+## [When to use FAISS](#when-to-use-faiss)Copy Anchor Link
 
 **Use FAISS when:**
 
@@ -71,9 +73,11 @@ Facebook AI's library for billion-scale vector similarity search.
 -   **Weaviate**: Need full database features
 -   **Annoy**: Simpler, fewer features
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
-### Installation
+### [Installation](#installation)Copy Anchor Link
+
+Copy Text
 
 ```
 # CPU only
@@ -83,7 +87,9 @@ pip install faiss-cpu
 pip install faiss-gpu
 ```
 
-### Basic usage
+### [Basic usage](#basic-usage)Copy Anchor Link
+
+Copy Text
 
 ```
 import faiss
@@ -107,9 +113,11 @@ print(f"Nearest neighbors: {indices}")
 print(f"Distances: {distances}")
 ```
 
-## Index types
+## [Index types](#index-types)Copy Anchor Link
 
-### 1\. Flat (exact search)
+### [1\. Flat (exact search)](#1-flat-exact-search)Copy Anchor Link
+
+Copy Text
 
 ```
 # L2 (Euclidean) distance
@@ -121,7 +129,9 @@ index = faiss.IndexFlatIP(d)
 # Slowest, most accurate
 ```
 
-### 2\. IVF (inverted file) - Fast approximate
+### [2\. IVF (inverted file) - Fast approximate](#2-ivf-inverted-file---fast-approximate)Copy Anchor Link
+
+Copy Text
 
 ```
 # Create quantizer
@@ -142,7 +152,9 @@ index.nprobe = 10
 distances, indices = index.search(query, k)
 ```
 
-### 3\. HNSW (Hierarchical NSW) - Best quality/speed
+### [3\. HNSW (Hierarchical NSW) - Best quality/speed](#3-hnsw-hierarchical-nsw---best-qualityspeed)Copy Anchor Link
+
+Copy Text
 
 ```
 # HNSW index
@@ -156,7 +168,9 @@ index.add(vectors)
 distances, indices = index.search(query, k)
 ```
 
-### 4\. Product Quantization - Memory efficient
+### [4\. Product Quantization - Memory efficient](#4-product-quantization---memory-efficient)Copy Anchor Link
+
+Copy Text
 
 ```
 # PQ reduces memory by 16-32×
@@ -169,7 +183,9 @@ index.train(vectors)
 index.add(vectors)
 ```
 
-## Save and load
+## [Save and load](#save-and-load)Copy Anchor Link
+
+Copy Text
 
 ```
 # Save index
@@ -182,7 +198,9 @@ index = faiss.read_index("large.index")
 distances, indices = index.search(query, k)
 ```
 
-## GPU acceleration
+## [GPU acceleration](#gpu-acceleration)Copy Anchor Link
+
+Copy Text
 
 ```
 # Single GPU
@@ -196,7 +214,9 @@ index_gpu = faiss.index_cpu_to_all_gpus(index_cpu)
 # 10-100× faster than CPU
 ```
 
-## LangChain integration
+## [LangChain integration](#langchain-integration)Copy Anchor Link
+
+Copy Text
 
 ```
 from langchain_community.vectorstores import FAISS
@@ -219,7 +239,9 @@ vectorstore = FAISS.load_local(
 results = vectorstore.similarity_search("query", k=5)
 ```
 
-## LlamaIndex integration
+## [LlamaIndex integration](#llamaindex-integration)Copy Anchor Link
+
+Copy Text
 
 ```
 from llama_index.vector_stores.faiss import FaissVectorStore
@@ -232,7 +254,7 @@ faiss_index = faiss.IndexFlatL2(d)
 vector_store = FaissVectorStore(faiss_index=faiss_index)
 ```
 
-## Best practices
+## [Best practices](#best-practices)Copy Anchor Link
 
 1.  **Choose right index type** - Flat for <10K, IVF for 10K-1M, HNSW for quality
 2.  **Normalize for cosine** - Use IndexFlatIP with normalized vectors
@@ -242,7 +264,7 @@ vector_store = FaissVectorStore(faiss_index=faiss_index)
 6.  **Monitor memory** - PQ for large datasets
 7.  **Batch queries** - Better GPU utilization
 
-## Performance
+## [Performance](#performance)Copy Anchor Link
 
 Index Type
 
@@ -294,8 +316,24 @@ Low
 
 90-95%
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   **GitHub**: [https://github.com/facebookresearch/faiss](https://github.com/facebookresearch/faiss) ⭐ 31,700+
 -   **Wiki**: [https://github.com/facebookresearch/faiss/wiki](https://github.com/facebookresearch/faiss/wiki)
 -   **License**: MIT
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-faiss.md)
+
+[
+
+Evaluating Llms Harness
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)[
+
+Flash Attention
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)

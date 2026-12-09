@@ -1,6 +1,8 @@
-# Automate Anything with Cron
+# Automate Anything with CronCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/automate-with-cron
+
+Guides & Tutorials
 
 The [daily briefing bot tutorial](/docs/guides/daily-briefing-bot) covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
 
@@ -17,7 +19,7 @@ Don't need the LLM? You have two zero-token options.
 
 * * *
 
-## Pattern 1: Website Change Monitor
+## [Pattern 1: Website Change Monitor](#pattern-1-website-change-monitor)Copy Anchor Link
 
 Watch a URL for changes and get notified only when something is different.
 
@@ -25,11 +27,15 @@ The `script` parameter is the secret weapon here. A Python script runs before ea
 
 Create the monitoring script:
 
+Copy Text
+
 ```
 mkdir -p ~/.hermes/scripts
 ```
 
 ~/.hermes/scripts/watch-site.py
+
+Copy Text
 
 ```
 import hashlib, json, os, urllib.request
@@ -64,6 +70,8 @@ else:
 
 Set up the cron job:
 
+Copy Text
+
 ```
 /cron add "every 1h" "If the script output says CHANGE DETECTED, summarize what changed on the page and why it might matter. If it says NO_CHANGE, respond with just [SILENT]." --script ~/.hermes/scripts/watch-site.py --name "Pricing monitor" --deliver telegram
 ```
@@ -78,9 +86,11 @@ Keeping failure notices out of shared channels
 
 * * *
 
-## Pattern 2: Weekly Report
+## [Pattern 2: Weekly Report](#pattern-2-weekly-report)Copy Anchor Link
 
 Compile information from multiple sources into a formatted summary. This runs once a week and delivers to your home channel.
+
+Copy Text
 
 ```
 /cron add "0 9 * * 1" "Generate a weekly report covering:
@@ -95,6 +105,8 @@ Keep it under 500 words — highlight only what matters." --name "Weekly AI dige
 
 From the CLI:
 
+Copy Text
+
 ```
 hermes cron create "0 9 * * 1" \
   "Generate a weekly report covering the top AI news, trending ML GitHub repos, and most-discussed HN posts. Format with sections, include links, keep under 500 words." \
@@ -106,9 +118,11 @@ The `0 9 * * 1` is a standard cron expression: 9:00 AM every Monday.
 
 * * *
 
-## Pattern 3: GitHub Repository Watcher
+## [Pattern 3: GitHub Repository Watcher](#pattern-3-github-repository-watcher)Copy Anchor Link
 
 Monitor a repository for new issues, PRs, or releases.
+
+Copy Text
 
 ```
 /cron add "every 6h" "Check the GitHub repository NousResearch/hermes-agent for:
@@ -130,11 +144,13 @@ Notice how the prompt includes the exact `gh` commands. The cron agent has no co
 
 * * *
 
-## Pattern 4: Data Collection Pipeline
+## [Pattern 4: Data Collection Pipeline](#pattern-4-data-collection-pipeline)Copy Anchor Link
 
 Scrape data at regular intervals, save to files, and detect trends over time. This pattern combines a script (for collection) with the agent (for analysis).
 
 ~/.hermes/scripts/collect-prices.py
+
+Copy Text
 
 ```
 import json, os, urllib.request
@@ -165,6 +181,8 @@ for r in recent[-6:]:
     print(f"  {r['timestamp']}: BTC=${r['prices']['bitcoin']['usd']}, ETH=${r['prices']['ethereum']['usd']}")
 ```
 
+Copy Text
+
 ```
 /cron add "every 1h" "Analyze the price data from the script output. Report:
 1. Current prices
@@ -182,9 +200,11 @@ The script does the mechanical collection; the agent adds the reasoning layer.
 
 * * *
 
-## Pattern 5: Multi-Skill Workflow
+## [Pattern 5: Multi-Skill Workflow](#pattern-5-multi-skill-workflow)Copy Anchor Link
 
 Chain skills together for complex scheduled tasks. Skills are loaded in order before the prompt executes.
+
+Copy Text
 
 ```
 # Use the arxiv skill to find papers, then the obsidian skill to save notes
@@ -195,6 +215,8 @@ Chain skills together for complex scheduled tasks. Skills are loaded in order be
 ```
 
 From the tool directly:
+
+Copy Text
 
 ```
 cronjob(
@@ -211,7 +233,9 @@ Skills are loaded in order — `arxiv` first (teaches the agent how to search pa
 
 * * *
 
-## Managing Your Jobs
+## [Managing Your Jobs](#managing-your-jobs)Copy Anchor Link
+
+Copy Text
 
 ```
 # List all active jobs
@@ -237,7 +261,7 @@ Skills are loaded in order — `arxiv` first (teaches the agent how to search pa
 
 * * *
 
-## Delivery Targets
+## [Delivery Targets](#delivery-targets)Copy Anchor Link
 
 The `--deliver` flag controls where results go:
 
@@ -301,7 +325,7 @@ Bot Chat (named)
 
 Another local agent's Bot Chat
 
-### Bot Chat delivery
+### [Bot Chat delivery](#bot-chat-delivery)Copy Anchor Link
 
 `bot-chat` targets deliver the job's output **into an agent's canonical "Bot Chat" session as a real message** — the bot receives it like any other message, acts on anything that needs action, and responds in that chat. This is the target to use when you want a bot to _see and react to_ scheduled output instead of just having it archived in Run history.
 
@@ -314,7 +338,7 @@ Things to know:
 
 * * *
 
-## Tips
+## [Tips](#tips)Copy Anchor Link
 
 **Make prompts self-contained.** The agent in a cron job has no memory of your conversations. Include URLs, repo names, format preferences, and delivery instructions directly in the prompt.
 
@@ -329,3 +353,19 @@ Things to know:
 * * *
 
 _For the complete cron reference — all parameters, edge cases, and internals — see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron)._
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
+
+[
+
+Use Voice Mode with Hermes
+
+Previous Page
+
+](/docs/guides/use-voice-mode-with-hermes)[
+
+Script-Only Cron Jobs (No LLM)
+
+Next Page
+
+](/docs/guides/cron-script-only)

@@ -1,10 +1,12 @@
-# Llama Cpp
+# Llama CppCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp
 
+FeaturesSkillsOptionalmlops
+
 llama.cpp local GGUF inference + HF Hub model discovery.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Tags
 
 `llama.cpp`, `GGUF`, `Quantization`, `Hugging Face Hub`, `CPU Inference`, `Apple Silicon`, `Edge Deployment`, `AMD GPUs`, `Intel GPUs`, `NVIDIA`, `URL-first`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# llama.cpp + GGUF
+# [llama.cpp + GGUF](#llamacpp--gguf)Copy Anchor Link
 
 Use this skill for local GGUF inference, quant selection, or Hugging Face repo discovery for llama.cpp.
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 -   Run local models on CPU, Apple Silicon, CUDA, ROCm, or Intel GPUs
 -   Find the right GGUF for a specific Hugging Face repo
@@ -57,7 +59,7 @@ Use this skill for local GGUF inference, quant selection, or Hugging Face repo d
 -   Enumerate available `.gguf` files and sizes for a repo
 -   Decide between Q4/Q5/Q6/IQ variants for the user's RAM or VRAM
 
-## Model Discovery workflow
+## [Model Discovery workflow](#model-discovery-workflow)Copy Anchor Link
 
 Prefer URL workflows before asking for `hf`, Python, or custom scripts.
 
@@ -85,18 +87,24 @@ Prefer URL workflows before asking for `hf`, Python, or custom scripts.
     -   exact-file fallback: `llama-server --hf-repo <repo> --hf-file <filename.gguf>`
 7.  Only suggest conversion from Transformers weights if the repo does not already expose GGUF files.
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
-### Install llama.cpp
+### [Install llama.cpp](#install-llamacpp)Copy Anchor Link
+
+Copy Text
 
 ```
 # macOS / Linux (simplest)
 brew install llama.cpp
 ```
 
+Copy Text
+
 ```
 winget install llama.cpp
 ```
+
+Copy Text
 
 ```
 git clone https://github.com/ggml-org/llama.cpp
@@ -105,19 +113,25 @@ cmake -B build
 cmake --build build --config Release
 ```
 
-### Run directly from the Hugging Face Hub
+### [Run directly from the Hugging Face Hub](#run-directly-from-the-hugging-face-hub)Copy Anchor Link
+
+Copy Text
 
 ```
 llama-cli -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0
 ```
 
+Copy Text
+
 ```
 llama-server -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q8_0
 ```
 
-### Run an exact GGUF file from the Hub
+### [Run an exact GGUF file from the Hub](#run-an-exact-gguf-file-from-the-hub)Copy Anchor Link
 
 Use this when the tree API shows custom file naming or the exact HF snippet is missing.
+
+Copy Text
 
 ```
 llama-server \
@@ -126,7 +140,9 @@ llama-server \
     -c 4096
 ```
 
-### OpenAI-compatible server check
+### [OpenAI-compatible server check](#openai-compatible-server-check)Copy Anchor Link
+
+Copy Text
 
 ```
 curl http://localhost:8080/v1/chat/completions \
@@ -138,11 +154,13 @@ curl http://localhost:8080/v1/chat/completions \
   }'
 ```
 
-## Python bindings (llama-cpp-python)
+## [Python bindings (llama-cpp-python)](#python-bindings-llama-cpp-python)Copy Anchor Link
 
 `pip install llama-cpp-python` (CUDA: `CMAKE_ARGS="-DGGML_CUDA=on" pip install llama-cpp-python --force-reinstall --no-cache-dir`; Metal: `CMAKE_ARGS="-DGGML_METAL=on" ...`).
 
-### Basic generation
+### [Basic generation](#basic-generation)Copy Anchor Link
+
+Copy Text
 
 ```
 from llama_cpp import Llama
@@ -158,7 +176,9 @@ out = llm("What is machine learning?", max_tokens=256, temperature=0.7)
 print(out["choices"][0]["text"])
 ```
 
-### Chat + streaming
+### [Chat + streaming](#chat--streaming)Copy Anchor Link
+
+Copy Text
 
 ```
 llm = Llama(
@@ -182,7 +202,9 @@ for chunk in llm("Explain quantum computing:", max_tokens=256, stream=True):
     print(chunk["choices"][0]["text"], end="", flush=True)
 ```
 
-### Embeddings
+### [Embeddings](#embeddings)Copy Anchor Link
+
+Copy Text
 
 ```
 llm = Llama(model_path="./model-q4_k_m.gguf", embedding=True, n_gpu_layers=35)
@@ -192,6 +214,8 @@ print(f"Embedding dimension: {len(vec)}")
 
 You can also load a GGUF straight from the Hub:
 
+Copy Text
+
 ```
 llm = Llama.from_pretrained(
     repo_id="bartowski/Llama-3.2-3B-Instruct-GGUF",
@@ -200,7 +224,7 @@ llm = Llama.from_pretrained(
 )
 ```
 
-## Choosing a quant
+## [Choosing a quant](#choosing-a-quant)Copy Anchor Link
 
 Use the Hub page first, generic heuristics second.
 
@@ -211,7 +235,7 @@ Use the Hub page first, generic heuristics second.
 -   For multimodal repos, mention `mmproj-*.gguf` separately. The projector is not the main model file.
 -   Do not normalize repo-native labels. If the page says `UD-Q4_K_M`, report `UD-Q4_K_M`.
 
-## Extracting available GGUFs from a repo
+## [Extracting available GGUFs from a repo](#extracting-available-ggufs-from-a-repo)Copy Anchor Link
 
 When the user asks what GGUFs exist, return:
 
@@ -232,9 +256,11 @@ Use the tree API for this step:
 
 For a repo like `unsloth/Qwen3.6-35B-A3B-GGUF`, the local-app page can show quant chips such as `UD-Q4_K_M`, `UD-Q5_K_M`, `UD-Q6_K`, and `Q8_0`, while the tree API exposes exact file paths such as `Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` and `Qwen3.6-35B-A3B-Q8_0.gguf` with byte sizes. Use the tree API to turn a quant label into an exact filename.
 
-## Search patterns
+## [Search patterns](#search-patterns)Copy Anchor Link
 
 Use these URL shapes directly:
+
+Copy Text
 
 ```
 https://huggingface.co/models?apps=llama.cpp&sort=trending
@@ -245,9 +271,11 @@ https://huggingface.co/api/models/<repo>/tree/main?recursive=true
 https://huggingface.co/<repo>/tree/main
 ```
 
-## Output format
+## [Output format](#output-format)Copy Anchor Link
 
 When answering discovery requests, prefer a compact structured result like:
+
+Copy Text
 
 ```
 Repo: <repo>
@@ -261,7 +289,7 @@ Source URLs:
 - <tree API URL>
 ```
 
-## References
+## [References](#references)Copy Anchor Link
 
 -   **[hub-discovery.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/llama-cpp/references/hub-discovery.md)** - URL-only Hugging Face workflows, search patterns, GGUF extraction, and command reconstruction
 -   **[advanced-usage.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/llama-cpp/references/advanced-usage.md)** — speculative decoding, batched inference, grammar-constrained generation, LoRA, multi-GPU, custom builds, benchmark scripts
@@ -270,7 +298,7 @@ Source URLs:
 -   **[optimization.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/llama-cpp/references/optimization.md)** — CPU threading, BLAS, GPU offload heuristics, batch tuning, benchmarks
 -   **[troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/llama-cpp/references/troubleshooting.md)** — install/convert/quantize/inference/server issues, Apple Silicon, debugging
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   **GitHub**: [https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
 -   **Hugging Face GGUF + llama.cpp docs**: [https://huggingface.co/docs/hub/gguf-llamacpp](https://huggingface.co/docs/hub/gguf-llamacpp)
@@ -280,3 +308,19 @@ Source URLs:
 -   **Example tree API**: [https://huggingface.co/api/models/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main?recursive=true](https://huggingface.co/api/models/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main?recursive=true)
 -   **Example llama.cpp search**: [https://huggingface.co/models?num\_parameters=min:0,max:24B&apps=llama.cpp&sort=trending](https://huggingface.co/models?num_parameters=min:0,max:24B&apps=llama.cpp&sort=trending)
 -   **License**: MIT
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
+
+[
+
+Lambda Labs
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)[
+
+Modal
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-modal)

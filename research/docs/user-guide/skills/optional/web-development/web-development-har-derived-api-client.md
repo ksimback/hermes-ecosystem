@@ -1,10 +1,12 @@
-# Har Derived Api Client
+# Har Derived Api ClientCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client
 
+FeaturesSkillsOptionalweb-development
+
 Record a site's XHR into a HAR, derive an HTTP client.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,13 +36,13 @@ Tags
 
 `Browser`, `HAR`, `API`, `Reverse-Engineering`, `Playwright`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# HAR-Derived API Client
+# [HAR-Derived API Client](#har-derived-api-client-1)Copy Anchor Link
 
 Drive a website once with a real browser while recording its network traffic to a HAR file, then distill that HAR into the site's private JSON API so you can call it directly with plain HTTP — far cheaper and faster than browser-controlling the page on every request. Credit: trick by Jared Longster, popularized by Dax (thdxr). This captures and replays; it does NOT bypass auth, solve CAPTCHAs, or defeat bot-detection — if the site needs a logged-in session, you carry its headers/cookies forward, you don't forge them.
 
@@ -48,7 +50,7 @@ The scripts are stdlib-plus-Playwright: capture needs Playwright, derivation is 
 
 Covers **every Hermes browser pathway**: the default local Chromium that `browser_exec` drives, plus the cloud/remote backends (Browserbase, Browser-Use, Firecrawl) and any `/browser connect` CDP endpoint. There are two capture scripts — one for a browser you launch, one for a browser you attach to over CDP — because HAR recording works differently in each case (see How to Run).
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   "Build a CLI/client for <website>" — derive its API instead of scripting clicks.
 -   "This site has no public API but the page clearly fetches JSON."
@@ -56,7 +58,7 @@ Covers **every Hermes browser pathway**: the default local Chromium that `browse
 -   Reverse-engineering an autocomplete, search, feed, or checkout XHR.
 -   You captured a session on a cloud backend (Browserbase / Browser-Use / Firecrawl) or via `/browser connect` and want the API without re-renting the browser.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Playwright + a browser binary (capture step only):
     -   `pip install playwright` then `playwright install chromium --no-shell`
@@ -65,7 +67,7 @@ Covers **every Hermes browser pathway**: the default local Chromium that `browse
 -   No API keys. Any keys/tokens the client needs are the ones the HAR captured.
 -   For the CDP path (`har_capture_cdp.py`): a reachable CDP endpoint. On Hermes, run `/browser connect` to print the active endpoint, or read `BROWSER_CDP_URL` / `browser.cdp_url` in config. Cloud backends expose it as `cdpUrl`/`connectUrl`.
 
-## How to Run
+## [How to Run](#how-to-run)Copy Anchor Link
 
 Scripts under this skill's `scripts/`, invoked through the `terminal` tool. **Pick the capturer by pathway** — this is the part that trips people up:
 
@@ -101,6 +103,8 @@ Then, for either path:
 
 Resolve paths against this skill's directory. Canonical loop:
 
+Copy Text
+
 ```
 # 1a. Capture, LOCAL browser (Hermes launched it)
 python3 scripts/har_capture.py "https://SITE/" out.har \
@@ -118,7 +122,9 @@ python3 scripts/har_to_client.py out.har --host SITE --max-body 400
 # 3. Replay — write a tiny client from the printed endpoint (see Procedure)
 ```
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
+
+Copy Text
 
 ```
 har_capture.py <url> <out.har> [--wait S] [--headed] [--action SPEC ...]
@@ -137,7 +143,7 @@ har_to_client.py <in.har> [--host SUBSTR] [--include-static] [--max-body N]
   prints "### Replay hints": the browser User-Agent, cookie/auth presence
 ```
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 0.  **Pick the capturer by pathway** (see How to Run table). Launched-locally → `har_capture.py`; reached over CDP → `har_capture_cdp.py`. On Hermes, `/browser connect` tells you the CDP endpoint when a cloud/remote backend is active.
 1.  **Find the interaction.** Open the site with `browser_exec` (`new_tab(url)` + `wait_for_load()`, or a `--headed` capture) to see which selector to type into / click via `js()`, and confirm a JSON XHR fires: `js("performance.getEntriesByType('resource').filter(e => ['xmlhttprequest','fetch'].includes(e.initiatorType)).map(e => e.name)")`.
@@ -148,6 +154,8 @@ har_to_client.py <in.har> [--host SUBSTR] [--include-static] [--max-body N]
 6.  **(Optional) Wrap as a CLI** — a small `argparse` script over the derived call, e.g. `search.py "frank herbert"`.
 
 Worked example (Wikipedia search-title, derived + replayed live):
+
+Copy Text
 
 ```
 import requests
@@ -162,7 +170,7 @@ for p in r.json()["pages"]:
     print(p["title"], "-", p.get("description"))
 ```
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Default library User-Agent gets 403.** Many sites (Wikipedia, Cloudflare-fronted APIs) reject `python-requests/x.y`. Always send the browser UA from the replay hints. This is the #1 reason a derived client fails when the browser succeeded.
 -   **A failed `--action` aborts before the HAR flushes** — you get no file. If capture errors on a selector, the run produced nothing; fix the selector (use `--headed` to watch) and rerun. Don't debug a missing HAR.
@@ -175,9 +183,11 @@ for p in r.json()["pages"]:
 -   **Headless-Chrome UA is a weak tell.** Local headless capture yields a `HeadlessChrome/...` User-Agent; some sites sniff the "Headless" token. Cloud backends (Browserbase/Browser-Use) send a real desktop-Chrome UA, so a client derived from a cloud capture replays more reliably. If a headless-derived client 403s where the browser didn't, swap the "Headless" UA for a normal Chrome UA string before assuming the endpoint changed.
 -   **CDP capture doesn't close the browser.** `har_capture_cdp.py` attaches to a browser it doesn't own and leaves it running — correct for cloud/remote sessions Hermes manages. Don't add a close; let the owning backend tear it down.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 End-to-end proof against a live site with no API key:
+
+Copy Text
 
 ```
 python3 scripts/har_capture.py "https://en.wikipedia.org/wiki/Main_Page" ~/.hermes/cache/scratch/wiki.har \
@@ -186,3 +196,19 @@ python3 scripts/har_to_client.py ~/.hermes/cache/scratch/wiki.har --host wikiped
 ```
 
 Expect the derivation to print `GET https://en.wikipedia.org/w/rest.php/v1/search/title` with `q` and `limit` params and a JSON `pages` response — then replay it with the Procedure snippet and confirm matching titles come back over plain HTTP.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
+
+[
+
+Cloudflare Temporary Deploy
+
+Previous Page
+
+](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)[
+
+Page Agent
+
+Next Page
+
+](/docs/user-guide/skills/optional/web-development/web-development-page-agent)

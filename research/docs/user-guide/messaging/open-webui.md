@@ -1,10 +1,20 @@
-# Open WebUI Integration
+# Open WebUI IntegrationCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui
 
+Messaging PlatformsOther
+
 [Open WebUI](https://github.com/open-webui/open-webui) (126k★) is the most popular self-hosted chat interface for AI. With Hermes Agent's built-in API server, you can use Open WebUI as a polished web frontend for your agent — complete with conversation management, user accounts, and a modern chat interface.
 
-## Architecture
+## [Architecture](#architecture)Copy Anchor Link
+
+```
+flowchart LR
+    A["Open WebUI<br/>browser UI<br/>port 3000"]
+    B["hermes-agent<br/>gateway API server<br/>port 8642"]
+    A -->|POST /v1/chat/completions| B
+    B -->|SSE streaming response| A
+```
 
 Open WebUI connects to Hermes Agent's API server just like it would connect to OpenAI. Hermes handles the requests with its full toolset — terminal, file operations, web search, memory, skills — and returns the final response.
 
@@ -16,9 +26,11 @@ For example, if a laptop points Open WebUI or another OpenAI-compatible client a
 
 Open WebUI talks to Hermes server-to-server, so you do not need `API_SERVER_CORS_ORIGINS` for this integration.
 
-## Quick Setup
+## [Quick Setup](#quick-setup)Copy Anchor Link
 
-### 1\. Enable the API server
+### [1\. Enable the API server](#1-enable-the-api-server)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes config set API_SERVER_ENABLED true
@@ -27,11 +39,15 @@ hermes config set API_SERVER_KEY your-secret-key
 
 `hermes config set` auto-routes the flag to `config.yaml` and the secret to `~/.hermes/.env`. If the gateway is already running, restart it so the change takes effect:
 
+Copy Text
+
 ```
 hermes gateway stop && hermes gateway
 ```
 
-### 2\. Start Hermes Agent gateway
+### [2\. Start Hermes Agent gateway](#2-start-hermes-agent-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway
@@ -39,11 +55,15 @@ hermes gateway
 
 You should see:
 
+Copy Text
+
 ```
 [API Server] API server listening on http://127.0.0.1:8642
 ```
 
-### 3\. Verify the API server is reachable
+### [3\. Verify the API server is reachable](#3-verify-the-api-server-is-reachable)Copy Anchor Link
+
+Copy Text
 
 ```
 curl -s http://127.0.0.1:8642/health
@@ -55,7 +75,9 @@ curl -s -H "Authorization: Bearer your-secret-key" http://127.0.0.1:8642/v1/mode
 
 If `/health` fails, the gateway didn't pick up `API_SERVER_ENABLED=true` — restart it. If `/v1/models` returns `401`, your `Authorization` header doesn't match `API_SERVER_KEY`.
 
-### 4\. Start Open WebUI
+### [4\. Start Open WebUI](#4-start-open-webui)Copy Anchor Link
+
+Copy Text
 
 ```
 docker run -d -p 3000:8080 \
@@ -73,13 +95,15 @@ docker run -d -p 3000:8080 \
 
 First launch takes 15–30 seconds: Open WebUI downloads sentence-transformer embedding models (~150MB) the first time it starts. Wait for `docker logs open-webui` to settle before opening the UI.
 
-### 5\. Open the UI
+### [5\. Open the UI](#5-open-the-ui)Copy Anchor Link
 
 Go to **[http://localhost:3000](http://localhost:3000)**. Create your admin account (the first user becomes admin). You should see your agent in the model dropdown (listed under its name, or **hermes-agent** for the default agent). Start chatting!
 
-## Docker Compose Setup
+## [Docker Compose Setup](#docker-compose-setup)Copy Anchor Link
 
 For a more permanent setup, create a `docker-compose.yml`:
+
+Copy Text
 
 ```
 services:
@@ -103,11 +127,13 @@ volumes:
 
 Then:
 
+Copy Text
+
 ```
 docker compose up -d
 ```
 
-## Configuring via the Admin UI
+## [Configuring via the Admin UI](#configuring-via-the-admin-ui)Copy Anchor Link
 
 If you prefer to configure the connection through the UI instead of environment variables:
 
@@ -128,7 +154,7 @@ warning
 
 Environment variables only take effect on Open WebUI's **first launch**. After that, connection settings are stored in its internal database. To change them later, use the Admin UI or delete the Docker volume and start fresh.
 
-## API Type: Chat Completions vs Responses
+## [API Type: Chat Completions vs Responses](#api-type-chat-completions-vs-responses)Copy Anchor Link
 
 Open WebUI supports two API modes when connecting to a backend:
 
@@ -150,11 +176,11 @@ Recommended. Works out of the box.
 
 For server-side conversation state via `previous_response_id`.
 
-### Using Chat Completions (recommended)
+### [Using Chat Completions (recommended)](#using-chat-completions-recommended)Copy Anchor Link
 
 This is the default and requires no extra configuration. Open WebUI sends standard OpenAI-format requests and Hermes Agent responds accordingly. Each request includes the full conversation history.
 
-### Using Responses API
+### [Using Responses API](#using-responses-api)Copy Anchor Link
 
 To use the Responses API mode:
 
@@ -169,7 +195,7 @@ note
 
 Open WebUI currently manages conversation history client-side even in Responses mode — it sends the full message history in each request rather than using `previous_response_id`. The main advantage of Responses mode today is the structured event stream: text deltas, `function_call`, and `function_call_output` items arrive as OpenAI Responses SSE events instead of Chat Completions chunks.
 
-## How It Works
+## [How It Works](#how-it-works)Copy Anchor Link
 
 When you send a message in Open WebUI:
 
@@ -188,9 +214,9 @@ Tool Progress
 
 With streaming enabled (the default), you'll see brief inline indicators as tools run — the tool emoji and its key argument. These appear in the response stream before the agent's final answer, giving you visibility into what's happening behind the scenes.
 
-## Configuration Reference
+## [Configuration Reference](#configuration-reference)Copy Anchor Link
 
-### Hermes Agent (API server)
+### [Hermes Agent (API server)](#hermes-agent-api-server)Copy Anchor Link
 
 Variable
 
@@ -222,7 +248,7 @@ _(required)_
 
 Bearer token for auth. Match `OPENAI_API_KEY`.
 
-### Open WebUI
+### [Open WebUI](#open-webui)Copy Anchor Link
 
 Variable
 
@@ -236,9 +262,9 @@ Hermes Agent's API URL (include `/v1`)
 
 Must be non-empty. Match your `API_SERVER_KEY`.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### No models appear in the dropdown
+### [No models appear in the dropdown](#no-models-appear-in-the-dropdown)Copy Anchor Link
 
 -   **Check the URL has `/v1` suffix**: `http://host.docker.internal:8642/v1` (not just `:8642`)
 -   **Verify the gateway is running**: `curl http://localhost:8642/health` should return `{"status": "ok"}`
@@ -246,15 +272,15 @@ Must be non-empty. Match your `API_SERVER_KEY`.
 -   **Docker networking**: From inside Docker, `localhost` means the container, not your host. Use `host.docker.internal` or `--network=host`.
 -   **Empty Ollama backend shadowing the picker**: If you omitted `ENABLE_OLLAMA_API=false`, Open WebUI shows an empty Ollama section above your Hermes models. Restart the container with `-e ENABLE_OLLAMA_API=false` or disable Ollama in **Admin Settings → Connections**.
 
-### Connection test passes but no models load
+### [Connection test passes but no models load](#connection-test-passes-but-no-models-load)Copy Anchor Link
 
 This is almost always the missing `/v1` suffix. Open WebUI's connection test is a basic connectivity check — it doesn't verify model listing works.
 
-### Response takes a long time
+### [Response takes a long time](#response-takes-a-long-time)Copy Anchor Link
 
 Hermes Agent may be executing multiple tool calls (reading files, running commands, searching the web) before producing its final response. This is normal for complex queries. The response appears all at once when the agent finishes.
 
-### "Invalid API key" errors
+### ["Invalid API key" errors](#invalid-api-key-errors)Copy Anchor Link
 
 Make sure your `OPENAI_API_KEY` in Open WebUI matches the `API_SERVER_KEY` in Hermes Agent.
 
@@ -262,13 +288,15 @@ warning
 
 Open WebUI persists OpenAI-compatible connection settings in its own database after first launch. If you accidentally saved a wrong key in the Admin UI, fixing the environment variables alone is not enough — update or delete the saved connection in **Admin Settings → Connections**, or reset the Open WebUI data directory / database.
 
-## Multi-User Setup with Agents
+## [Multi-User Setup with Agents](#multi-user-setup-with-profiles)Copy Anchor Link
 
 To run separate Hermes instances per user — each with their own config, memory, and skills — use [agents](/docs/user-guide/profiles). Each agent runs its own API server on a different port and automatically advertises the agent name as the model in Open WebUI.
 
-### 1\. Create agents and configure API servers
+### [1\. Create agents and configure API servers](#1-create-profiles-and-configure-api-servers)Copy Anchor Link
 
 `API_SERVER_*` are env vars, not YAML config keys, so write them to each agent's `.env`. Pick ports outside the default-platform range (`8644` is the webhook adapter, `8645` is wecom-callback, `8646` is msgraph-webhook), e.g. `8650+`:
+
+Copy Text
 
 ```
 hermes profile create alice
@@ -286,14 +314,16 @@ API_SERVER_KEY=bob-secret
 EOF
 ```
 
-### 2\. Start each gateway
+### [2\. Start each gateway](#2-start-each-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes -p alice gateway &
 hermes -p bob gateway &
 ```
 
-### 3\. Add connections in Open WebUI
+### [3\. Add connections in Open WebUI](#3-add-connections-in-open-webui)Copy Anchor Link
 
 In **Admin Settings** → **Connections** → **OpenAI API** → **Manage**, add one connection per agent:
 
@@ -321,13 +351,17 @@ Custom Model Names
 
 The model name defaults to the agent name. To override it, set `API_SERVER_MODEL_NAME` in the agent's `.env`:
 
+Copy Text
+
 ```
 hermes -p alice config set API_SERVER_MODEL_NAME "Alice's Agent"
 ```
 
-## Linux Docker (no Docker Desktop)
+## [Linux Docker (no Docker Desktop)](#linux-docker-no-docker-desktop)Copy Anchor Link
 
 On Linux without Docker Desktop, `host.docker.internal` doesn't resolve by default. Options:
+
+Copy Text
 
 ```
 # Option 1: Add host mapping
@@ -339,3 +373,19 @@ docker run --network=host -e OPENAI_API_BASE_URL=http://localhost:8642/v1 ...
 # Option 3: Use Docker bridge IP
 docker run -e OPENAI_API_BASE_URL=http://172.17.0.1:8642/v1 ...
 ```
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/open-webui.md)
+
+[
+
+IRC
+
+Previous Page
+
+](/docs/user-guide/messaging/irc)[
+
+Hermes Relay
+
+Next Page
+
+](/docs/user-guide/messaging/relay)

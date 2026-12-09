@@ -1,10 +1,12 @@
-# Package management
+# Package managementCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/package-management
 
+ReferenceCommand Reference
+
 `hermes pm` manages Hermes tool binaries and Python dependency environments. It is not the application updater. Use the installation's [update method](/docs/getting-started/updating) to update Hermes itself.
 
-## Pins, installed state, and runtime selection
+## [Pins, installed state, and runtime selection](#pins-installed-state-and-runtime-selection)Copy Anchor Link
 
 Each file has a separate role:
 
@@ -46,7 +48,7 @@ Historical updaters can still execute old Python code after replacing the source
 
 Current source updates hand the selected checkout to a fresh completion owner. Its bootstrap Python disables site-package initialization before asking PM to sync the recorded extras and enabled plugins. The selected Python then owns frontend builds, agent/configuration maintenance, gateway restarts and runtime verification. Git, already-current retries and ZIP fallback use this same path. The original command keeps the update lock while waiting; a missing or failed completion result cannot report success. Correlated PM failures remain in the update receipt, and interrupted restarts retain their fleet obligation. Dependency or build failures never retry through pip or a source re-download. Use `hermes pm repair` for damaged dependency files. See the developer [source completion ownership note](/docs/developer-guide/source-update-completion).
 
-## Source installs and packaged builds
+## [Source installs and packaged builds](#source-installs-and-packaged-builds)Copy Anchor Link
 
 Source installers provision the required tools plus Python. They select the `all` Python extra. Named optional tools install when requested.
 
@@ -62,7 +64,7 @@ A packaged application's base payload is immutable. Hermes runs its backend from
 
 Termux uses a separate bionic build and a sealed APT package. Docker bakes its runtime into the image and disables on-demand dependency installation. Nix provides its runtime through derivations. See the [Termux](/docs/getting-started/termux), [Docker](/docs/user-guide/docker), and [Nix](/docs/getting-started/nix-setup) guides for their limits.
 
-## Writable state
+## [Writable state](#writable-state)Copy Anchor Link
 
 The platform default data root is `~/.hermes` on POSIX and `%LOCALAPPDATA%\hermes` on Windows. `HERMES_HOME` and agents can change which data root a process uses.
 
@@ -110,7 +112,7 @@ A launch writes its leases and locks beside the generations, never inside them. 
 
 Downloads share a lock per partial URL. A failed or paused transfer cannot publish a partial destination, and garbage collection cannot delete a live transfer's files. Resume reuses ranges only when their recorded length, validator, and optional hash still match. Without a strong ETag or pinned hash, an interrupted transfer restarts instead of mixing different versions. The small `.locks/` files remain after completion so waiting processes use the same lock.
 
-## Optional Python dependencies and plugins
+## [Optional Python dependencies and plugins](#optional-python-dependencies-and-plugins)Copy Anchor Link
 
 A built-in feature requests a project extra through `pm.ensure_import`. Directory plugins declare Python requirements in `pyproject.toml`. Without an authored project file, PM combines the legacy `pip_dependencies` and `python_dependencies` lists from `plugin.yaml` or `plugin.yml`. An old PM-generated project file does not override those lists. Consent, dependency membership, and currency checks use the same declaration reader.
 
@@ -124,9 +126,11 @@ Ordinary Hermes application updates preserve user plugin directories. Explicit p
 
 The first PM generation that replaces a pre-PM `venv/` or `.venv` also carries the extras that venv held (Matrix, FAL, ...), so features that worked keep working. Those extras are carried, not requested: if one no longer builds (a native package such as Matrix's `python-olm` whose compiler or CMake is missing), the update installs everything else, prints which extra it left out, and records that beside the install's dependency state, so a later scan of the old venv does not carry it again. `hermes pm install --extra NAME` adds it back once the build is fixed. A carried extra that fails only for the moment (a download or a missing tool) is never dropped: the update fails before it publishes anything, so the next update scans the old venv again and retries it. An extra you request yourself still fails the install when it cannot build. Only a venv that holds Hermes and that PM did not build counts as the old install. Every environment PM builds carries `hermes-pm-built = true` in its `pyvenv.cfg`, on any interpreter (`pm.build_env --python` included); one built before that key existed runs PM's own Python (its `pyvenv.cfg` `home` is in PM's tool store). Neither is ever carried, and neither is an empty `uv venv`. Any other in-tree `venv/` or `.venv/` with Hermes installed is read, a developer venv built by hand with `uv` included.
 
-### Lazy-install policy
+### [Lazy-install policy](#lazy-install-policy)Copy Anchor Link
 
 `security.allow_lazy_installs` controls on-demand installation. Already installed dependencies remain usable when this setting is false.
+
+Copy Text
 
 ```
 hermes config set security.allow_lazy_installs false
@@ -136,7 +140,7 @@ Explicit install commands are distinct from on-demand installation. However, a b
 
 PM is a dependency manager, not a sandbox for plugin code. Installing a plugin requires trust in that plugin and its dependencies.
 
-## Optional security tools
+## [Optional security tools](#optional-security-tools)Copy Anchor Link
 
 PM owns the pinned `bws` and `iron-proxy` packages in `pm/security_packages.py`. Their versions, artifact URLs, and SHA-256 hashes come from `pm/lock.json`. Downloads and publication use the shared tool store, not private installers under `$HERMES_HOME/bin`.
 
@@ -144,11 +148,11 @@ For iron-proxy, PM also acquires pinned signature files and checks that the rele
 
 `bws` and iron-proxy honor an executable on `PATH` before checking PM selection. Lazy installation obeys PM policy. Explicit install commands check and repair managed entries, including requests with `--force`.
 
-## Developer workflow
+## [Developer workflow](#developer-workflow)Copy Anchor Link
 
 Activation asks PM to prepare or sync the toolchain for a source checkout, then makes it available in the shell. It does not select your editor's Python interpreter or redirect an installed desktop app to this checkout.
 
-### Prepare a checkout
+### [Prepare a checkout](#prepare-a-checkout)Copy Anchor Link
 
 Use an ordinary terminal outside the packaged Hermes app. Leave any existing Python virtual environment first. On Windows, use native PowerShell with Git. On ARM64, PM prepares Visual Studio C++ tools, Clang, native Rust, and static OpenSSL development libraries before every dependency build from a checkout: setup, `activate.ps1`, `install.ps1`, `hermes update`, and repair alike. It reuses existing installations and installs missing prerequisites. Missing Visual Studio components need administrator rights: an interactive install asks through a UAC prompt, while CI, ssh and scheduled runs need an Administrator PowerShell. OpenSSL uses vcpkg's `arm64-windows-static-md` triplet. A damaged shared installation produces a repair error, not automatic deletion. Compiler and OpenSSL environment variables apply only to PM's dependency build, never to your shell.
 
@@ -160,6 +164,8 @@ The pinned Linux Python records `clang`/`clang++` as `CC`/`CXX` and the same tem
 
 Clone the repository and select your branch before preparing dependencies:
 
+Copy Text
+
 ```
 git clone https://github.com/NousResearch/hermes-agent.git
 cd hermes-agent
@@ -169,6 +175,8 @@ For isolated development, select a separate data home before the first PM comman
 
 Bash, from the repository root:
 
+Copy Text
+
 ```
 export HERMES_HOME="$HOME/hermes-dev-data"
 export HERMES_RUNTIME_DIR="$HERMES_HOME/tools"
@@ -176,6 +184,8 @@ source ./activate
 ```
 
 PowerShell, from the repository root:
+
+Copy Text
 
 ```
 $env:HERMES_HOME = Join-Path $HOME 'hermes-dev-data'
@@ -197,7 +207,7 @@ PM's CLI and worker activate `truststore` before importing their HTTPS clients. 
 
 Native bundles and Docker images stage this same PM lock through the shared runtime builder. Termux supplies its verified offline wheelhouse to that builder. Nix builds the PM lock as a separate derivation. Packaged workers use only their recorded PM dependency directory, never the application's libraries.
 
-### Activate an existing installation
+### [Activate an existing installation](#activate-an-existing-installation)Copy Anchor Link
 
 In each new shell, restore your development-home values and enter the checkout. Then activate it; there is no separate setup command to remember:
 
@@ -233,11 +243,15 @@ After sync, activation prepends installed PM tools to `PATH` and sets `PYTHONPAT
 
 To run one command or script in that environment without activating a shell, prefix it with `scripts/run-in-hermes-env`. It applies the same environment to that command only, syncing first when there is none to inherit or the inherited one is stale, and leaves your shell untouched. `scripts/run_tests.sh` re-runs itself this way, and the repo's Python scripts hand themselves to it from their shebang.
 
+Copy Text
+
 ```
 scripts/run-in-hermes-env python scripts/release.py --help
 ```
 
 Verify the interpreter and source before doing work:
+
+Copy Text
 
 ```
 python -c "import sys, pm; print(sys.executable); print(pm.__file__)"
@@ -249,9 +263,11 @@ hermes --version
 
 `python` must resolve to the PM store interpreter. `pm.__file__` must point into this checkout. Dependencies come from the selected environment, which can live outside the repository. A missing import means setup or selection needs attention, even if `source ./activate` itself returned successfully.
 
-### Work on this source tree
+### [Work on this source tree](#work-on-this-source-tree)Copy Anchor Link
 
 `hermes` is this worktree's CLI while the shell is inside it. Outside the worktree the function refuses, so it cannot run another checkout's tree or fall through to an installed command:
+
+Copy Text
 
 ```
 hermes setup
@@ -263,6 +279,8 @@ python -m pm.cli status
 These commands use the selected development home. A source-file edit is visible to the next process. Restart the affected CLI, gateway, or backend after edits. Reinstalling every dependency is unnecessary for a Python-only source change.
 
 For the JavaScript workspaces, run `pnpm install --frozen-lockfile` once at the repository root, then run the relevant workspace command. For example:
+
+Copy Text
 
 ```
 pnpm --dir ui-tui run build
@@ -279,9 +297,11 @@ In the repository root and the JS workspace folders, npm refuses every command t
 
 The website is a separate npm project: `npm ci --prefix website`, then `npm run build:fast --prefix website` (`just docs-install`, `just docs-build`). PM activation supplies tools, not these `node_modules` directories or built assets. Native desktop builds have additional requirements in the [desktop build guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md).
 
-### Refresh dependencies without changing branches
+### [Refresh dependencies without changing branches](#refresh-dependencies-without-changing-branches)Copy Anchor Link
 
 After a branch or lockfile change, source the activation script again to sync and select the new dependencies (`source ./activate` in Bash or `. .\activate.ps1` in PowerShell). To sync without activating a shell:
+
+Copy Text
 
 ```
 python -m pm.cli install
@@ -291,6 +311,8 @@ After a standalone sync, reactivate the environment. Restart affected processes.
 
 Managed tool names and Python extra names are different interfaces:
 
+Copy Text
+
 ```
 python -m pm.cli install chromium
 python -c "from pm import sync_venv; sync_venv(['anthropic'], explicit=True)"
@@ -298,11 +320,13 @@ python -c "from pm import sync_venv; sync_venv(['anthropic'], explicit=True)"
 
 The first command installs a tool. The second adds a declared runtime extra to this installation's existing Python selection. Extras accumulate through PM sync. The `dev` and `test` dependency groups belong only to the separate test environment, not the selected application venv. After changing extras, reactivate before starting another Python process.
 
-### Syncing after you edit pyproject.toml
+### [Syncing after you edit pyproject.toml](#syncing-after-you-edit-pyprojecttoml)Copy Anchor Link
 
 1.  Edit `pyproject.toml`. Pin every dependency as the [Dependency Pinning Policy](https://github.com/NousResearch/hermes-agent/blob/main/pm/AGENTS.md#dependency-pinning-policy) requires. Express platform limits with PEP 508 markers, or gate a whole extra in `[tool.hermes.extras-platforms]`.
     
 2.  Relock:
+    
+    Copy Text
     
     ```
     hermes pm lock
@@ -317,11 +341,13 @@ The first command installs a tool. The second adds a declared runtime extra to t
 
 For JS dependencies, update the owning package manifest and lock. Do not edit PM facts or generated workspaces, and do not install packages directly into a selected generation.
 
-### Test and editor environments
+### [Test and editor environments](#test-and-editor-environments)Copy Anchor Link
 
 `source ./activate` (or `. .\activate.ps1` in PowerShell) and both direct `setup-hermes` scripts prepare an isolated test interpreter from the locked `dev` and `test` dependency groups. `scripts/run_tests.sh` uses that interpreter, re-activating if the checkout or its dependency inputs changed. The application venv, installers, and bundles select neither group. The developer default covers `[all]`; to change test coverage, pass `--test-extras=anthropic` to POSIX activation or `-TestExtras anthropic` to PowerShell; those arguments select runtime extras _in the test interpreter only_.
 
 In an isolated environment where activation is unavailable (for example, a Nix dev shell), a caller can explicitly supply `HERMES_PYTHON` with pytest, or build an independent disposable environment:
+
+Copy Text
 
 ```
 python -m pm.build_env --source . --out .venv --group dev --group test
@@ -331,7 +357,7 @@ The output must not exist. To regenerate it, stop its processes and intentionall
 
 For editor debugging, select that independent interpreter, set the working directory to this checkout, and launch `hermes` as the script. Keep its `HERMES_HOME` separate from production. Terminal activation does not configure an editor that was already running. Do not point an editor at a transient PM generation or a signed application's Python executable.
 
-### Python operation interfaces
+### [Python operation interfaces](#python-operation-interfaces)Copy Anchor Link
 
 Use the public `pm` module for Python dependency work:
 
@@ -381,7 +407,9 @@ Ask a ready PM worker whether application dependencies are current. Return false
 
 For application environment builds, PM must already be able to start in the invoking Python. These builds are not an interpreter bootstrap. They do not modify a running application's imports or replace its selected environment. Nix's declarative uv2nix builds remain Nix-owned: `nix develop` still builds its dependencies with uv2nix, then re-homes that venv onto the interpreter `pm/lock.json` pins (uv2nix cannot build against a tarball interpreter). The shell's uv, node, npm, ripgrep and ffmpeg are the lock's builds too. Package-manager commands for unrelated projects or agent sandboxes do not manage Hermes itself.
 
-## Commands
+## [Commands](#commands)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes pm --help
@@ -437,7 +465,7 @@ Remove unreferenced tool-store entries, eligible download partials, unused lease
 
 `pm env` excludes inherited process variables, including credentials. Its output can still reveal local installation paths; review it before sharing.
 
-### Maintainer commands
+### [Maintainer commands](#maintainer-commands)Copy Anchor Link
 
 These commands change dependency inputs or stage build artifacts. They are not substitutes for an installed application's update mechanism.
 
@@ -489,7 +517,7 @@ The Nix flake pins the pnpm store that `pnpm-lock.yaml` resolves to with one fix
 
 The complete desktop builder also builds the JavaScript surfaces, generates launchers, and invokes native packaging. Maintainers can read [Building the Desktop Installers](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/BUILDING.md).
 
-## Network retries
+## [Network retries](#network-retries)Copy Anchor Link
 
 PM retries transient HTTP failures during tool downloads, artifact hashing and version lookups. Probes and non-resumable transfers get at most four attempts. Their backoff waits are 1, 2 and 4 seconds. A `Retry-After` header can extend these waits up to 30 seconds. Resumable transfers renew their retry budget when they save new progress; four failures without new progress stop retries. With a pinned mirror available, waits above 30 seconds switch to that mirror. The last source honors `Retry-After` up to five minutes and stops for longer waits. Each retry logs its cause, delay and consecutive failures without progress.
 
@@ -497,7 +525,7 @@ Retryable HTTP statuses are 408, 429, 500, 502, 503 and 504. Connection resets, 
 
 PM does not retry bad hashes, certificate failures, local filesystem errors or other permanent failures. A successful probe followed by a range GET 403 or 404 retains the CDN fallback: one serial attempt at the missing ranges. Extraction, verification and publication are not repeated. Python and JavaScript package requests remain under uv and pnpm's own retry policies.
 
-## Release age and package mirrors
+## [Release age and package mirrors](#release-age-and-package-mirrors)Copy Anchor Link
 
 Every Python package Hermes itself depends on must be at least three days old when Hermes locks it (uv's `exclude-newer`, enforced by CI's lock check), so a freshly published, possibly compromised release cannot reach `uv.lock`. Users install from that lock, and installing or enabling a plugin never re-checks dates, so package mirrors that publish no upload times work. The one exemption is CA trust stores (`certifi`): a release that distrusts a compromised CA is locked the day it ships, since waiting keeps the bad root trusted. Set a mirror with `index-url` in `pip.conf`, which Hermes passes to uv, or with `UV_INDEX_URL`.
 
@@ -509,7 +537,7 @@ JavaScript workspace dependencies follow the same rule through `minimumReleaseAg
 
 PM's own npm-hosted tools (pnpm and npm) are pinned to `registry.npmjs.org` URLs in `pm/lock.json`, but PM downloads them from your npm registry: `npm_config_registry`, else `registry=` in the npmrc that `npm_config_userconfig` names, else `$HERMES_HOME/npmrc` when it exists, else `~/.npmrc`. That registry may be plain `http://` (a LAN Verdaccio or Nexus). The bytes must match the lock's SHA256 before PM uses them, a plain-http download over 256 MiB is abandoned, and a plain-http redirect must stay on the registry's host. When the registry is unreachable, lacks the file, sends too much or redirects elsewhere, PM falls back to its own pinned HTTPS archive. Every other download stays HTTPS-only.
 
-## Diagnostics
+## [Diagnostics](#diagnostics)Copy Anchor Link
 
 -   **Slow Python dependency builds:** PM's streamed uv commands enable verbose output. Bundle and build logs show package activity and build-backend stdout/stderr while the build runs, not only after failure.
 -   **Missing or outdated tool:** read `hermes pm doctor`, then use an explicit PM install on a writable installation.
@@ -520,3 +548,19 @@ PM's own npm-hosted tools (pnpm and npm) are pinned to `registry.npmjs.org` URLs
 -   **Interrupted dependency install:** startup requests the same PM repair before dependency activation. Automatic attempts are bounded; `pm repair` retries explicitly. A failed repair preserves the previous selection and its retry marker.
 -   **Damaged Python executable or application source:** repair or reinstall through the package owner. PM cannot run without those files. Signed payload files are never modified by dependency repair.
 -   **Unknown package or extra:** use the declared name. `pm install` takes package names, not Python extra names or pip specifications.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/package-management.md)
+
+[
+
+CLI Commands Reference
+
+Previous Page
+
+](/docs/reference/cli-commands)[
+
+Slash Commands Reference
+
+Next Page
+
+](/docs/reference/slash-commands)

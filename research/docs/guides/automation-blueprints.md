@@ -1,6 +1,8 @@
-# Automation Blueprints
+# Automation BlueprintsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/automation-blueprints
+
+Guides & Tutorials
 
 Copy-paste blueprints for common automation patterns. Each blueprint uses Hermes's built-in [cron scheduler](/docs/user-guide/features/cron) for time-based triggers and [webhook platform](/docs/user-guide/messaging/webhooks) for event-driven triggers.
 
@@ -38,13 +40,15 @@ All three support delivery to Telegram, Discord, Slack, SMS, email, GitHub comme
 
 * * *
 
-## Development Workflow
+## [Development Workflow](#development-workflow)Copy Anchor Link
 
-### Nightly Backlog Triage
+### [Nightly Backlog Triage](#nightly-backlog-triage)Copy Anchor Link
 
 Label, prioritize, and summarize new issues every night. Delivers a digest to your team channel.
 
 **Trigger:** Schedule (nightly)
+
+Copy Text
 
 ```
 hermes cron create "0 2 * * *" \
@@ -63,13 +67,15 @@ Format as a clean digest. If no new issues, respond with [SILENT]." \
   --deliver telegram
 ```
 
-### Automatic PR Code Review
+### [Automatic PR Code Review](#automatic-pr-code-review)Copy Anchor Link
 
 Review every pull request automatically when it's opened. Posts a review comment directly on the PR.
 
 **Trigger:** GitHub webhook
 
 **Option A — Dynamic subscription (CLI):**
+
+Copy Text
 
 ```
 hermes webhook subscribe github-pr-review \
@@ -97,6 +103,8 @@ Post a concise review. If the PR is a trivial docs/typo change, say so briefly."
 
 **Option B — Static route (config.yaml):**
 
+Copy Text
+
 ```
 platforms:
   webhook:
@@ -123,11 +131,13 @@ platforms:
 
 Then in GitHub: **Settings → Webhooks → Add webhook** → Payload URL: `http://your-server:8644/webhooks/github-pr-review`, Content type: `application/json`, Secret: `github-webhook-secret`, Events: **Pull requests**.
 
-### Docs Drift Detection
+### [Docs Drift Detection](#docs-drift-detection)Copy Anchor Link
 
 Weekly scan of merged PRs to find API changes that need documentation updates.
 
 **Trigger:** Schedule (weekly)
+
+Copy Text
 
 ```
 hermes cron create "0 9 * * 1" \
@@ -147,11 +157,13 @@ Report any gaps where code changed but docs didn't. If everything is in sync, re
   --deliver telegram
 ```
 
-### Dependency Security Audit
+### [Dependency Security Audit](#dependency-security-audit)Copy Anchor Link
 
 Daily scan for known vulnerabilities in project dependencies.
 
 **Trigger:** Schedule (daily)
+
+Copy Text
 
 ```
 hermes cron create "0 6 * * *" \
@@ -159,7 +171,7 @@ hermes cron create "0 6 * * *" \
 
 1. Locate the hermes-agent checkout and its pyproject.toml and uv.lock. Do not activate or mutate Hermes's dependency environment.
 2. Scan uv.lock with an independently installed scanner that supports that lock format (check its --help). Preserve the complete findings and errors. If no scanner is available, report the blocker; do not install one into Hermes.
-3. Run: npm audit --json in website/ if it exists. Preserve stderr and distinguish findings from a failed scan.
+3. Run: npm audit --json in apps/docs/ if it exists. Preserve stderr and distinguish findings from a failed scan.
 4. Check for any CVEs with CVSS score >= 7.0
 
 If vulnerabilities found:
@@ -174,13 +186,15 @@ If no vulnerabilities, respond with [SILENT]." \
 
 * * *
 
-## DevOps & Monitoring
+## [DevOps & Monitoring](#devops--monitoring)Copy Anchor Link
 
-### Deploy Verification
+### [Deploy Verification](#deploy-verification)Copy Anchor Link
 
 Trigger smoke tests after every deployment. Your CI/CD pipeline POSTs to the webhook when a deploy completes.
 
 **Trigger:** API call (webhook)
+
+Copy Text
 
 ```
 hermes webhook subscribe deploy-verify \
@@ -203,6 +217,8 @@ If healthy, keep it brief. If degraded or failed, provide detailed diagnostics."
 
 Your CI/CD pipeline triggers it:
 
+Copy Text
+
 ```
 BODY='{"service":"api","environment":"prod","version":"2.1.0","deployer":"ci","health_url":"https://api.example.com/health"}'
 TS=$(date +%s)
@@ -214,11 +230,13 @@ curl -X POST http://your-server:8644/webhooks/deploy-verify \
   -d "$BODY"
 ```
 
-### Alert Triage
+### [Alert Triage](#alert-triage)Copy Anchor Link
 
 Correlate monitoring alerts with recent changes to draft a response. Works with Datadog, PagerDuty, Grafana, or any alerting system that can POST JSON.
 
 **Trigger:** API call (webhook)
+
+Copy Text
 
 ```
 hermes webhook subscribe alert-triage \
@@ -241,13 +259,15 @@ Be concise. This goes to the on-call channel." \
   --deliver slack
 ```
 
-### Uptime Monitor
+### [Uptime Monitor](#uptime-monitor)Copy Anchor Link
 
 Check endpoints every 30 minutes. Only notify when something is down.
 
 **Trigger:** Schedule (every 30 min)
 
 ~/.hermes/scripts/check-uptime.py
+
+Copy Text
 
 ```
 import urllib.request, json, time
@@ -279,6 +299,8 @@ else:
     print("NO_ISSUES")
 ```
 
+Copy Text
+
 ```
 hermes cron create "every 30m" \
   "If the script reports OUTAGE DETECTED, summarize which services are down and suggest likely causes. If NO_ISSUES, respond with [SILENT]." \
@@ -289,13 +311,15 @@ hermes cron create "every 30m" \
 
 * * *
 
-## Research & Intelligence
+## [Research & Intelligence](#research--intelligence)Copy Anchor Link
 
-### Competitive Repository Scout
+### [Competitive Repository Scout](#competitive-repository-scout)Copy Anchor Link
 
 Monitor competitor repos for interesting PRs, features, and architectural decisions.
 
 **Trigger:** Schedule (daily)
+
+Copy Text
 
 ```
 hermes cron create "0 8 * * *" \
@@ -324,11 +348,13 @@ If there are findings, organize by repo with brief analysis of each item." \
   --deliver telegram
 ```
 
-### AI News Digest
+### [AI News Digest](#ai-news-digest)Copy Anchor Link
 
 Weekly roundup of AI/ML developments.
 
 **Trigger:** Schedule (weekly)
+
+Copy Text
 
 ```
 hermes cron create "0 9 * * 1" \
@@ -349,11 +375,13 @@ Keep each item to 1-2 sentences. Include links. Total under 600 words." \
   --deliver telegram
 ```
 
-### Paper Digest with Notes
+### [Paper Digest with Notes](#paper-digest-with-notes)Copy Anchor Link
 
 Daily arXiv scan that saves summaries to your note-taking system.
 
 **Trigger:** Schedule (daily)
+
+Copy Text
 
 ```
 hermes cron create "0 8 * * *" \
@@ -365,13 +393,15 @@ hermes cron create "0 8 * * *" \
 
 * * *
 
-## GitHub Event Automations
+## [GitHub Event Automations](#github-event-automations)Copy Anchor Link
 
-### Issue Auto-Labeling
+### [Issue Auto-Labeling](#issue-auto-labeling)Copy Anchor Link
 
 Automatically label and respond to new issues.
 
 **Trigger:** GitHub webhook
+
+Copy Text
 
 ```
 hermes webhook subscribe github-issues \
@@ -395,11 +425,13 @@ If this is a label or assignment change, respond with [SILENT]." \
   --deliver github_comment
 ```
 
-### CI Failure Analysis
+### [CI Failure Analysis](#ci-failure-analysis)Copy Anchor Link
 
 Analyze CI failures and post diagnostics on the PR.
 
 **Trigger:** GitHub webhook
+
+Copy Text
 
 ```
 # config.yaml route
@@ -430,11 +462,13 @@ platforms:
             pr_number: "{check_run.pull_requests.0.number}"
 ```
 
-### Auto-Port Changes Across Repos
+### [Auto-Port Changes Across Repos](#auto-port-changes-across-repos)Copy Anchor Link
 
 When a PR merges in one repo, automatically port the equivalent change to another.
 
 **Trigger:** GitHub webhook
+
+Copy Text
 
 ```
 hermes webhook subscribe auto-port \
@@ -461,13 +495,15 @@ If action is not 'closed' or not merged, respond with [SILENT]." \
 
 * * *
 
-## Business Operations
+## [Business Operations](#business-operations)Copy Anchor Link
 
-### Stripe Payment Monitoring
+### [Stripe Payment Monitoring](#stripe-payment-monitoring)Copy Anchor Link
 
 Track payment events and get summaries of failures.
 
 **Trigger:** API call (webhook)
+
+Copy Text
 
 ```
 hermes webhook subscribe stripe-payments \
@@ -493,11 +529,13 @@ Keep responses concise for the ops channel." \
   --deliver slack
 ```
 
-### Daily Revenue Summary
+### [Daily Revenue Summary](#daily-revenue-summary)Copy Anchor Link
 
 Compile key business metrics every morning.
 
 **Trigger:** Schedule (daily)
+
+Copy Text
 
 ```
 hermes cron create "0 8 * * *" \
@@ -516,13 +554,15 @@ Deliver as a clean, scannable message." \
 
 * * *
 
-## Multi-Skill Workflows
+## [Multi-Skill Workflows](#multi-skill-workflows)Copy Anchor Link
 
-### Security Audit Pipeline
+### [Security Audit Pipeline](#security-audit-pipeline)Copy Anchor Link
 
 Combine multiple skills for a comprehensive weekly security review.
 
 **Trigger:** Schedule (weekly)
+
+Copy Text
 
 ```
 hermes cron create "0 3 * * 0" \
@@ -544,11 +584,13 @@ If nothing found, report a clean bill of health." \
   --deliver telegram
 ```
 
-### Content Pipeline
+### [Content Pipeline](#content-pipeline)Copy Anchor Link
 
 Research, draft, and prepare content on a schedule.
 
 **Trigger:** Schedule (weekly)
+
+Copy Text
 
 ```
 hermes cron create "0 10 * * 3" \
@@ -570,9 +612,9 @@ Keep the outline to ~300 words. This is a starting point, not a finished post." 
 
 * * *
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
-### Cron Schedule Syntax
+### [Cron Schedule Syntax](#cron-schedule-syntax)Copy Anchor Link
 
 Expression
 
@@ -606,7 +648,7 @@ Every Sunday at 3:00 AM
 
 Every 6 hours
 
-### Delivery Targets
+### [Delivery Targets](#delivery-targets)Copy Anchor Link
 
 Target
 
@@ -656,7 +698,7 @@ Specific thread
 
 Telegram forum topic
 
-### Webhook Template Variables
+### [Webhook Template Variables](#webhook-template-variables)Copy Anchor Link
 
 Variable
 
@@ -686,12 +728,30 @@ Full JSON payload (truncated at 4000 chars)
 
 GitHub user who triggered the event
 
-### The \[SILENT\] Pattern
+### [The \[SILENT\] Pattern](#the-silent-pattern)Copy Anchor Link
 
 When a cron job's response contains `[SILENT]`, delivery is suppressed. Use this to avoid notification spam on quiet runs:
+
+Copy Text
 
 ```
 If nothing noteworthy happened, respond with [SILENT].
 ```
 
 This means you only get notified when the agent has something to report.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automation-blueprints.md)
+
+[
+
+Script-Only Cron Jobs (No LLM)
+
+Previous Page
+
+](/docs/guides/cron-script-only)[
+
+Cron Troubleshooting
+
+Next Page
+
+](/docs/guides/cron-troubleshooting)

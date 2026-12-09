@@ -1,10 +1,14 @@
-# Public Subagent Lifecycle API
+# Public Subagent Lifecycle APICopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/subagent-lifecycle-api
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 Plugins can launch and supervise fresh Hermes child sessions without importing `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields. The service resolves its parent from the current agent turn, so it works in CLI, gateway, non-interactive, and kanban-worker sessions. Launching outside an active agent turn fails closed with `No active Hermes parent session`. The facade also works when a plugin runs under `plugins.isolation: host`.
 
 Requests accept `goal`, `context`, `role`, `model`, `provider`, `allowed_toolsets`, `blocked_tools`, `working_directory`, `parent_session_id`, `correlation_id`, `metadata`, and `timeout_seconds`, subject to the restrictions below.
+
+Copy Text
 
 ```
 from agent.subagent_lifecycle import SubagentLaunchRequest
@@ -37,8 +41,24 @@ This API is lifecycle-managed asynchronous execution. Child construction and com
 
 Requests are fail-closed: goal/context/metadata sizes are capped, unknown or parent-broadening toolsets are rejected (plugin-registered toolsets count as known), and per-tool blocks, working-directory overrides, and per-launch timeouts are explicitly rejected until Hermes can support them without weakening isolation. Use `allowed_toolsets` to narrow a child; Hermes's existing unsafe-tool block remains enforced.
 
-## Routing
+## [Routing](#routing)Copy Anchor Link
 
 Children follow the `delegation` config (`provider`, `model`, `base_url`, `api_key`, `api_mode`, `request_overrides`) exactly as `delegate_task` children do. The request's `model` overrides the configured model. Its optional `provider` names a configured provider for this launch, with precedence request > delegation config > parent; the selected provider supplies its own credential bundle. An unresolvable provider raises `SubagentLifecycleError` before launch. Core does not expose `provider` to the model: the plugin chooses it, for example from operator config.
 
 The lifecycle API does not consult `delegation.backend`: the plugin that launches a child already chooses its route. To change how `delegate_task` routes the model's subagents, write a [delegation provider plugin](/docs/developer-guide/delegation-provider-plugin).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/subagent-lifecycle-api.md)
+
+[
+
+Middleware
+
+Previous Page
+
+](/docs/developer-guide/middleware)[
+
+Desktop Plugin SDK
+
+Next Page
+
+](/docs/developer-guide/desktop-plugin-sdk)

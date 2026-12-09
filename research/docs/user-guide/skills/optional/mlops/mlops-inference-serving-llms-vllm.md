@@ -1,10 +1,12 @@
-# Serving Llms Vllm
+# Serving Llms VllmCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm
 
+FeaturesSkillsOptionalmlops
+
 vLLM: high-throughput LLM serving, OpenAI API, quantization.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,29 +40,33 @@ Tags
 
 `vLLM`, `Inference Serving`, `PagedAttention`, `Continuous Batching`, `High Throughput`, `Production`, `OpenAI API`, `Quantization`, `Tensor Parallelism`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# vLLM - High-Performance LLM Serving
+# [vLLM - High-Performance LLM Serving](#vllm---high-performance-llm-serving)Copy Anchor Link
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports OpenAI-compatible endpoints, quantization (GPTQ/AWQ/FP8), and tensor parallelism.
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
 vLLM achieves 24x higher throughput than standard transformers through PagedAttention (block-based KV cache) and continuous batching (mixing prefill/decode requests).
 
 **Installation**:
+
+Copy Text
 
 ```
 pip install vllm
 ```
 
 **Basic offline inference**:
+
+Copy Text
 
 ```
 from vllm import LLM, SamplingParams
@@ -73,6 +79,8 @@ print(outputs[0].outputs[0].text)
 ```
 
 **OpenAI-compatible server**:
+
+Copy Text
 
 ```
 vllm serve meta-llama/Meta-Llama-3-8B-Instruct
@@ -88,11 +96,13 @@ print(client.chat.completions.create(
 "
 ```
 
-## Common workflows
+## [Common workflows](#common-workflows)Copy Anchor Link
 
-### Workflow 1: Production API deployment
+### [Workflow 1: Production API deployment](#workflow-1-production-api-deployment)Copy Anchor Link
 
 Copy this checklist and track progress:
+
+Copy Text
 
 ```
 Deployment Progress:
@@ -106,6 +116,8 @@ Deployment Progress:
 **Step 1: Configure server settings**
 
 Choose configuration based on your model size:
+
+Copy Text
 
 ```
 # For 7B-13B models on single GPU
@@ -134,6 +146,8 @@ vllm serve meta-llama/Meta-Llama-3-8B-Instruct \
 
 Run load test before production:
 
+Copy Text
+
 ```
 # Install load testing tool
 pip install locust
@@ -148,6 +162,8 @@ Verify TTFT (time to first token) < 500ms and throughput > 100 req/sec.
 
 vLLM exposes Prometheus metrics at `/metrics` on the API port (default 8000):
 
+Copy Text
+
 ```
 curl http://localhost:8000/metrics | grep vllm
 ```
@@ -161,6 +177,8 @@ Key metrics to monitor:
 **Step 4: Deploy to production**
 
 Use Docker for consistent deployment:
+
+Copy Text
 
 ```
 # Run vLLM in Docker
@@ -180,11 +198,13 @@ Check that deployment meets targets:
 -   GPU utilization > 80%
 -   No OOM errors in logs
 
-### Workflow 2: Offline batch inference
+### [Workflow 2: Offline batch inference](#workflow-2-offline-batch-inference)Copy Anchor Link
 
 For processing large datasets without server overhead.
 
 Copy this checklist:
+
+Copy Text
 
 ```
 Batch Processing:
@@ -196,6 +216,8 @@ Batch Processing:
 
 **Step 1: Prepare input data**
 
+Copy Text
+
 ```
 # Load prompts from file
 prompts = []
@@ -206,6 +228,8 @@ print(f"Loaded {len(prompts)} prompts")
 ```
 
 **Step 2: Configure LLM engine**
+
+Copy Text
 
 ```
 from vllm import LLM, SamplingParams
@@ -229,6 +253,8 @@ sampling = SamplingParams(
 
 vLLM automatically batches requests for efficiency:
 
+Copy Text
+
 ```
 # Process all prompts in one call
 outputs = llm.generate(prompts, sampling)
@@ -238,6 +264,8 @@ outputs = llm.generate(prompts, sampling)
 ```
 
 **Step 4: Process results**
+
+Copy Text
 
 ```
 # Extract generated text
@@ -260,9 +288,11 @@ with open("results.jsonl", "w") as f:
 print(f"Processed {len(results)} prompts")
 ```
 
-### Workflow 3: Quantized model serving
+### [Workflow 3: Quantized model serving](#workflow-3-quantized-model-serving)Copy Anchor Link
 
 Fit large models in limited GPU memory.
+
+Copy Text
 
 ```
 Quantization Setup:
@@ -282,12 +312,16 @@ Quantization Setup:
 
 Use pre-quantized models from HuggingFace:
 
+Copy Text
+
 ```
 # Search for AWQ models
 # Example: TheBloke/Llama-2-70B-AWQ
 ```
 
 **Step 3: Launch with quantization flag**
+
+Copy Text
 
 ```
 # Using pre-quantized model
@@ -303,12 +337,14 @@ vllm serve TheBloke/Llama-2-70B-AWQ \
 
 Test outputs match expected quality:
 
+Copy Text
+
 ```
 # Compare quantized vs non-quantized responses
 # Verify task-specific performance unchanged
 ```
 
-## When to use vs alternatives
+## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
 
 **Use vLLM when:**
 
@@ -325,11 +361,13 @@ Test outputs match expected quality:
 -   **TensorRT-LLM**: NVIDIA-only, need absolute maximum performance
 -   **Text-Generation-Inference**: Already in HuggingFace ecosystem
 
-## Common issues
+## [Common issues](#common-issues)Copy Anchor Link
 
 **Issue: Out of memory during model loading**
 
 Reduce memory usage:
+
+Copy Text
 
 ```
 vllm serve MODEL \
@@ -339,6 +377,8 @@ vllm serve MODEL \
 
 Or use quantization:
 
+Copy Text
+
 ```
 vllm serve MODEL --quantization awq
 ```
@@ -347,11 +387,15 @@ vllm serve MODEL --quantization awq
 
 Enable prefix caching for repeated prompts:
 
+Copy Text
+
 ```
 vllm serve MODEL --enable-prefix-caching
 ```
 
 For long prompts, enable chunked prefill:
+
+Copy Text
 
 ```
 vllm serve MODEL --enable-chunked-prefill
@@ -361,6 +405,8 @@ vllm serve MODEL --enable-chunked-prefill
 
 Use `--trust-remote-code` for custom models:
 
+Copy Text
+
 ```
 vllm serve MODEL --trust-remote-code
 ```
@@ -368,6 +414,8 @@ vllm serve MODEL --trust-remote-code
 **Issue: Low throughput (<50 req/sec)**
 
 Increase concurrent sequences:
+
+Copy Text
 
 ```
 vllm serve MODEL --max-num-seqs 512
@@ -379,18 +427,22 @@ Check GPU utilization with `nvidia-smi` - should be >80%.
 
 Verify tensor parallelism uses power of 2 GPUs:
 
+Copy Text
+
 ```
 vllm serve MODEL --tensor-parallel-size 4  # Not 3
 ```
 
 Enable speculative decoding for faster generation (pass config as JSON; `--speculative-model` was removed in favor of `--speculative-config`):
 
+Copy Text
+
 ```
 vllm serve MODEL \
   --speculative-config '{"model": "DRAFT_MODEL", "num_speculative_tokens": 5, "method": "draft_model"}'
 ```
 
-## Advanced topics
+## [Advanced topics](#advanced-topics)Copy Anchor Link
 
 **Server deployment patterns**: See [references/server-deployment.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/server-deployment.md) for Docker, Kubernetes, and load balancing configurations.
 
@@ -400,7 +452,7 @@ vllm serve MODEL \
 
 **Troubleshooting**: See [references/troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/inference/serving-llms-vllm/references/troubleshooting.md) for detailed error messages, debugging steps, and performance diagnostics.
 
-## Hardware requirements
+## [Hardware requirements](#hardware-requirements)Copy Anchor Link
 
 -   **Small models (7B-13B)**: 1x A10 (24GB) or A100 (40GB)
 -   **Medium models (30B-40B)**: 2x A100 (40GB) with tensor parallelism
@@ -408,9 +460,25 @@ vllm serve MODEL \
 
 Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   Official docs: [https://docs.vllm.ai](https://docs.vllm.ai)
 -   GitHub: [https://github.com/vllm-project/vllm](https://github.com/vllm-project/vllm)
 -   Paper: "Efficient Memory Management for Large Language Model Serving with PagedAttention" (SOSP 2023)
 -   Community: [https://discuss.vllm.ai](https://discuss.vllm.ai)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
+
+[
+
+Segment Anything Model
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)[
+
+Simpo
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-simpo)

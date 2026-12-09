@@ -1,10 +1,12 @@
-# Tldraw Offline
+# Tldraw OfflineCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-tldraw-offline
 
+FeaturesSkillsOptionalcreative
+
 Drive and script tldraw offline canvases with an agent.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,24 +36,24 @@ Tags
 
 `tldraw`, `canvas`, `whiteboard`, `document-script`, `diagramming`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# tldraw offline Skill
+# [tldraw offline Skill](#tldraw-offline-skill)Copy Anchor Link
 
 Work with the tldraw offline desktop app (offline.tldraw.com): read the open canvas, make edits, and write **document scripts** — JavaScript embedded in a `.tldraw` file that runs on load and gives the file durable behavior. The app runs a **local HTTP API** (default `localhost:7236`) that a coding agent drives with plain `curl` from its terminal — this is exactly how the app's own homepage demo (Codex editing a canvas live) works. The agent does NOT use computer-use / GUI clicking, and does NOT hand-edit the `.tldraw` file directly. Keep tldraw offline open while you work.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   The user has tldraw offline open and asks you to build or modify a canvas (diagrams, wireframes, layouts).
 -   You want to add durable behavior to a drawing (reactive shapes, interactive buttons, animation, connection logic) via an embedded document script.
 
 Do NOT hand-place shapes to imitate a drawing — write the code that generates them. Agents are far better at scripting the canvas than at drawing on it.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **tldraw offline installed and running**, with a document open. Releases: [https://github.com/tldraw/tldraw-offline/releases/latest](https://github.com/tldraw/tldraw-offline/releases/latest) (macOS DMG, Windows x64/Arm64, Linux `x86_64`/`arm64` AppImage or amd64/arm64 `.deb`).
 -   **Agent skills installed in the app**: `Develop → Install Agent Skills`. The app writes its own tldraw skill into `~/.codex/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, and `~/.gemini/skills/` — teaching that agent the `curl` recipes below. (This Hermes skill mirrors that guidance for Hermes.)
@@ -59,11 +61,13 @@ Do NOT hand-place shapes to imitate a drawing — write the code that generates 
 -   **Re-read port + token on EVERY shell call.** Each terminal call is a fresh shell, so an `export`ed token does not persist — "export once and reuse" sends an empty token and 401s. Read both inline at the top of each call: `PORT=$(jq -r .port <server.json>); TOKEN=$(jq -r .token <server.json>)`.
 -   No account or network needed for local editing.
 
-## How to Run
+## [How to Run](#how-to-run)Copy Anchor Link
 
 Two distinct workflows. Pick by whether the change must survive a reload.
 
 **A. One-off canvas edits (`/exec`)** — layout, generating shapes, cleanup. This is a live edit, not saved script:
+
+Copy Text
 
 ```
 BASE=http://localhost:7236
@@ -80,6 +84,8 @@ curl -s "$BASE/api/doc/$DOC/exec" -X POST -H 'content-type: application/json' \
 
 **B. Durable behavior (`script/main.js`)** — reactive/interactive logic that must survive reload. Edit the file on disk; the app's watcher applies it:
 
+Copy Text
+
 ```
 # get the live script file path for the doc
 curl -s "$BASE/api/doc/$DOC/script-workspace" -X POST \
@@ -91,9 +97,11 @@ curl -s "$BASE/api/doc/$DOC/script-status" -H "Authorization: Bearer $TOKEN"
 
 The ready-to-adapt document script is `scripts/main.js`.
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 The document-script contract (verified against the app's bundled `script-context.d.ts`):
+
+Copy Text
 
 ```
 import { createShapeId, toRichText } from 'tldraw'   // primitives: import, not globals
@@ -116,7 +124,7 @@ export default function ({ editor, helpers, signal }) {
 -   `ctx.signal` — `AbortSignal`; attach every listener/interval teardown to it.
 -   `config.js` (separate file) registers custom shape/tool/component utils and runs before mount; `main.js` runs against the mounted editor and reruns on save.
 
-## Interactive UI (clickable buttons that drive state)
+## [Interactive UI (clickable buttons that drive state)](#interactive-ui-clickable-buttons-that-drive-state)Copy Anchor Link
 
 Drawn shapes can behave like a real app — the thing a static whiteboard can't do. Full example: `scripts/counter.js` (a number display + MINUS/RESET/PLUS buttons).
 
@@ -126,6 +134,8 @@ Verification boundary — read this before claiming interaction works or doesn't
 -   **Driving the canvas with computer-use needs FOREGROUND delivery, not background.** cua-driver's default `background` delivery returns `background_unavailable` against Electron's occluded renderer — but that is the first rung, not a wall. cua-driver returns an `escalation: "foreground"` hint; set `delivery_mode: "foreground"` (pair with `bring_to_front`) and its X11 XTest path (`x11_xtest_fg`) clicks land — this dismisses the "Run Script" consent dialog and clicks the canvas. Verified by the Cua team on this exact v1.11.0 AppImage (Linux/X11). Do NOT conclude "Electron rejects synthetic clicks" and give up in background mode — climb to foreground. (The real product path is still `/exec`, not clicks; this note is for computer-use-driven testing.)
 
 The pattern:
+
+Copy Text
 
 ```
 export default function ({ editor, helpers, signal }) {
@@ -156,7 +166,7 @@ export default function ({ editor, helpers, signal }) {
 -   **Detach the listener on `signal` abort.** Skipping this is not cosmetic: on the next save the old `onEvent` stays attached alongside the new one, so every click fires twice and a counter jumps by 2 instead of 1.
 -   For continuous motion use `editor.on('tick', fn)`; for a moving anchor with attached pieces use `helpers.onShapeTranslate(id, fn, { signal })`.
 
-### Shipping a self-running scripted `.tldraw`
+### [Shipping a self-running scripted `.tldraw`](#shipping-a-self-running-scripted-tldraw)Copy Anchor Link
 
 A `.tldraw` is a zip of `metadata.json` + `session.json` + `db.sqlite` + `assets/`
 
@@ -165,7 +175,7 @@ A `.tldraw` is a zip of `metadata.json` + `session.json` + `db.sqlite` + `assets
 -   `metadata.json` must carry a `script` manifest: `{ "sha256": "<digest>" }`, where the digest is `sha256` over each sorted `script/` path as `` `${path}\0${sha256hex(bytes)}\n` ``. A mismatch is rejected as tampered.
 -   Pre-trust the digest by adding it to `~/.tldraw/script-trust.json` (`{ "trusted": ["<digest>"] }`, or `$TLDRAW_SCRIPT_TRUST`). The app skips consent when `isScriptTrusted(digest)` is true.
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 1.  Read the current token/port from `server.json`. Find the target doc with `api.getFocusedDoc()` (or `api.getDocs()`); name it explicitly if several are open.
 2.  For layout/generation, use `/exec`. For durable behavior, edit `script/main.js` via `/script-workspace`.
@@ -174,7 +184,7 @@ A `.tldraw` is a zip of `metadata.json` + `session.json` + `db.sqlite` + `assets
 5.  For reactivity, `editor.store.listen(cb)` and tear it down on `signal` abort. For interaction, `editor.on('event', h)` (hit-test `pointer_down` in page coords); for animation, `editor.on('tick', h)`.
 6.  For a single moving anchor + attached internals, prefer `helpers.onShapeTranslate(anchorId, fn, { signal })` over a broad store listener — a broad listener can turn your own writes into feedback loops.
 
-## Shape props (validated against tldraw SDK v5 schema)
+## [Shape props (validated against tldraw SDK v5 schema)](#shape-props-validated-against-tldraw-sdk-v5-schema)Copy Anchor Link
 
 `editor.createShape` / `createShapeIfMissing` accept partial props (shape utils fill defaults). When building **raw records** for a file snapshot, every prop below is required (run `scripts/validate_shapes.mjs`):
 
@@ -200,7 +210,7 @@ Required props
 
 `richText` must be `toRichText('...')` — a bare string is rejected. `color` enum: `black grey light-violet violet blue light-blue yellow orange green light-green light-red red white`. `font` enum: `draw sans serif mono`.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **`store.listen` fires on the tick AFTER a commit, not synchronously.** If you write a shape and immediately read state expecting the listener to have run, it hasn't. Verified live: an in-turn read shows 0 fires; after one `setTimeout` tick it shows 1. Same reason the app notes `editor.dispatch` is async — await a tick before verifying.
 -   **`ctx`, not globals.** The entry is `export default function ({ editor, helpers, signal })`. There is no bare `editor` global in a document script. `createShapeId` / `toRichText` / `Vec` come from `import ... from 'tldraw'`.
@@ -213,8 +223,24 @@ Required props
 -   **The API needs the bearer token** from `server.json`; the port can be non-default (`server.listen(0)` picks one) — always read the file, don't hardcode `7236`.
 -   **Only `tldraw` / `react` / `react-dom` import** — not a Node project.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -   **Shape schema (offline, no app):** `node scripts/validate_shapes.mjs` — builds the real tldraw schema and validates note/text/frame. Passing prints `3/3`.
 -   **Live canvas edits:** after `/exec`, read back with `/api/search` → `api.getShapes(docId)` (returns `{ page, viewport, shapes }`) and `api.getBindings(docId)` (array). Confirm expected shapes/bindings exist. Grab `api.getScreenshot(docId)` (returns `{ filePath, ... }`) and inspect the PNG/JPEG with `vision_analyze`.
 -   **Durable script applied:** `GET /api/doc/:id/script-status`. Success is `state: "applied"` (`currentDiskDigest === lastAppliedDigest === manifestSha256`, `pendingApply === false`, `lastApplyError === null`). If it stays `"pending"` after a short retry, report that instead of claiming success; `"error"` means the apply failed — read `errorLogPath`.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
+
+[
+
+System Atlas
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-system-atlas)[
+
+Unreal Mcp
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)

@@ -1,6 +1,8 @@
-# Gateway command parity (local sessions)
+# Gateway command parity (local sessions)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-command-parity
+
+Developer GuideArchitecture
 
 Every local client (classic CLI, Ink TUI, Desktop, ACP) attaches to the one gateway that owns the session. A slash command either runs in the client against a canonical verb (`session.mutate`, `session.create`, `prompt.receipt`, ...), or goes to the owner as `slash.exec`, where `gateway/session_commands.py` runs only the reviewed reads below and refuses the rest (`unsupported_command`). The classic CLI (`hermes chat`) is main's `HermesCLI` with a gateway-backed agent and session store: its column names the main handler it runs in-process (turns, tools and session writes go to the gateway through `hermes_cli/gateway_agent.py` / `gateway_session_store.py`). The `--stream-json` / safe-mode transport client keeps its own narrower routes (`hermes_cli/gateway_chat_commands.py`).
 
@@ -1213,3 +1215,19 @@ action: yolo
 slash.exec
 
 per-session setting (gateway handler)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-command-parity.md)
+
+[
+
+Classic gateway client
+
+Previous Page
+
+](/docs/developer-guide/gateway-classic-cli)[
+
+Multiplexing Gateway Internals
+
+Next Page
+
+](/docs/developer-guide/multiplexing-gateway)

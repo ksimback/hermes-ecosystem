@@ -1,10 +1,12 @@
-# Troubleshooting: "My Agent Feels Dumber"
+# Troubleshooting: "My Agent Feels Dumber"Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality
 
+Guides & Tutorials
+
 Sometimes Hermes seems less sharp than it was yesterday, or forgets something you told it twenty minutes ago. This is almost never mysterious — there's usually one specific, checkable cause. Work through this checklist in order: the steps are sorted by how often each one turns out to be the answer.
 
-## 1\. Check which model the session is actually using
+## [1\. Check which model the session is actually using](#1-check-which-model-the-session-is-actually-using)Copy Anchor Link
 
 **Symptom:** Answers are shallower, code quality dropped, reasoning feels off — across the board.
 
@@ -18,13 +20,15 @@ Sometimes Hermes seems less sharp than it was yesterday, or forgets something yo
 
 If the model is wrong, `/model <name>` fixes it for this session; add `--global` to persist the change to `config.yaml`. Note that a mid-session switch resets the prompt cache, so the next turn re-reads the conversation at full input price — on a long session it can be cheaper to start fresh on the right model.
 
-## 2\. Check context usage
+## [2\. Check context usage](#2-check-context-usage)Copy Anchor Link
 
 **Symptom:** The session started strong but responses are slowing down, getting truncated, or losing track of earlier details.
 
 **Check:** Run `/usage` to see token usage and context window state, or `/context` for a visual breakdown of what's occupying the window (system prompt, tool definitions, skills, memory, conversation) versus free space.
 
 **What it means:** Extended conversations accumulate messages and tool outputs, approaching context limits. When you notice degradation in a long session:
+
+Copy Text
 
 ```
 # Compress the conversation (summarizes history, preserves key context)
@@ -40,13 +44,15 @@ tip
 
 Use `/compress` regularly during long sessions rather than waiting for problems, and `/usage` periodically to see where you stand.
 
-## 3\. Verify the detected context length
+## [3\. Verify the detected context length](#3-verify-the-detected-context-length)Copy Anchor Link
 
 **Symptom:** Context problems appear surprisingly early — the first long conversation already hits limits, or compression fires far sooner than the model's advertised window should allow.
 
 **Check:** Look at the CLI startup line — it shows the detected context length (e.g., `📊 Context limit: 128000 tokens`). You can also check with `/usage` during a session.
 
 **What it means:** Hermes may have auto-detected the wrong context length for your model. Set it explicitly:
+
+Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -56,6 +62,8 @@ model:
 ```
 
 Or for custom endpoints, per-model on the provider entry:
+
+Copy Text
 
 ```
 providers:
@@ -70,7 +78,7 @@ Ollama users: if you set a custom `num_ctx`, set the matching context length in 
 
 See [Context Length Detection](/docs/integrations/providers#context-length-detection) for how auto-detection works and all override options.
 
-## 4\. "I told it something and it forgot" — the frozen memory snapshot
+## [4\. "I told it something and it forgot" — the frozen memory snapshot](#4-i-told-it-something-and-it-forgot--the-frozen-memory-snapshot)Copy Anchor Link
 
 **Symptom:** You asked Hermes to remember something during this session, it confirmed the save, but later in the _same_ session it doesn't seem to know it.
 
@@ -84,7 +92,7 @@ Frozen snapshot in practice: "remember X" during a session means X is guaranteed
 
 See [Persistent Memory](/docs/user-guide/features/memory#how-memory-appears-in-the-system-prompt) for the full mechanics.
 
-## 5\. Memory is bounded and curated — not a transcript
+## [5\. Memory is bounded and curated — not a transcript](#5-memory-is-bounded-and-curated--not-a-transcript)Copy Anchor Link
 
 **Symptom:** Hermes doesn't recall a detail from a session last week, even though you discussed it at length.
 
@@ -96,7 +104,7 @@ For "did we discuss X last week?" recall, the agent has a separate mechanism: `s
 
 You can also help directly: say "remember this for next time" after a productive session, or "clean up your memory" when it's near capacity so the agent consolidates entries. See [Memory & Skills tips](/docs/guides/tips#memory--skills) and [Capacity Management](/docs/user-guide/features/memory#capacity-management).
 
-## 6\. Check that skills and tools are loaded
+## [6\. Check that skills and tools are loaded](#6-check-that-skills-and-tools-are-loaded)Copy Anchor Link
 
 **Symptom:** Hermes used to handle a specific workflow expertly and now approaches it naively, or says it can't do something it did before.
 
@@ -109,7 +117,7 @@ You can also help directly: say "remember this for next time" after a productive
 
 **What it means:** Skills are the agent's procedural knowledge — multi-step workflows and tool-specific instructions. If a skill is missing or a toolset was trimmed (e.g., a session started with `hermes chat -t "terminal"` to reduce prompt weight), the agent genuinely has less to work with in that session. Re-enable tools with `/tools enable`, or invoke the skill explicitly by name (`/github-pr-workflow`) to confirm it loads.
 
-## 7\. Compression side-effects
+## [7\. Compression side-effects](#7-compression-side-effects)Copy Anchor Link
 
 **Symptom:** After a long session (or right after running `/compress`), Hermes remembers the broad strokes but has lost fine detail from earlier in the conversation.
 
@@ -128,7 +136,7 @@ See [Context Compression](/docs/user-guide/configuration#context-compression) fo
 
 * * *
 
-## Quick reference
+## [Quick reference](#quick-reference)Copy Anchor Link
 
 Symptom
 
@@ -177,3 +185,19 @@ Lost old detail after long session
 `/usage`, `/context`
 
 Compression summarized older history
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/troubleshooting-agent-quality.md)
+
+[
+
+Cron Troubleshooting
+
+Previous Page
+
+](/docs/guides/cron-troubleshooting)[
+
+Working with Skills
+
+Next Page
+
+](/docs/guides/work-with-skills)

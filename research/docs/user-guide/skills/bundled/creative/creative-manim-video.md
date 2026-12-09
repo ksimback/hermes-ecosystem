@@ -1,10 +1,12 @@
-# Manim Video
+# Manim VideoCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-manim-video
 
+FeaturesSkillsBundledcreative
+
 Manim CE animations: 3Blue1Brown math/algo videos.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,19 +36,19 @@ Tags
 
 `Manim`, `Animation`, `Math`, `Video`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Manim Video Production Pipeline
+# [Manim Video Production Pipeline](#manim-video-production-pipeline)Copy Anchor Link
 
-## When to use
+## [When to use](#when-to-use)Copy Anchor Link
 
 Use when users request: animated explanations, math animations, concept visualizations, algorithm walkthroughs, technical explainers, 3Blue1Brown style videos, or any programmatic animation with geometric/mathematical content. Creates 3Blue1Brown-style explainer videos, algorithm visualizations, equation derivations, architecture diagrams, and data stories using Manim Community Edition.
 
-## Creative Standard
+## [Creative Standard](#creative-standard)Copy Anchor Link
 
 This is educational cinema. Every frame teaches. Every animation reveals structure.
 
@@ -62,11 +64,11 @@ This is educational cinema. Every frame teaches. Every animation reveals structu
 
 **Cohesive visual language.** All scenes share a color palette, consistent typography sizing, matching animation speeds. A technically correct video where every scene uses random different colors is an aesthetic failure.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 Run `scripts/setup.sh` to verify all dependencies. Requires: Python 3.10+, Manim Community Edition v0.20+ (`pip install manim`), LaTeX (`texlive-full` on Linux, `mactex` on macOS), and ffmpeg. Reference docs tested against Manim CE v0.20.1.
 
-## Modes
+## [Modes](#modes)Copy Anchor Link
 
 Mode
 
@@ -132,7 +134,7 @@ Rotating surfaces, parametric curves, spatial geometry
 
 `references/camera-and-3d.md`
 
-## Stack
+## [Stack](#stack)Copy Anchor Link
 
 Single Python script per project. No browser, no Node.js, no GPU required.
 
@@ -166,7 +168,9 @@ ElevenLabs / Qwen3-TTS (optional)
 
 Narration voiceover
 
-## Pipeline
+## [Pipeline](#pipeline)Copy Anchor Link
+
+Copy Text
 
 ```
 PLAN --> CODE --> RENDER --> STITCH --> AUDIO (optional) --> REVIEW
@@ -179,7 +183,9 @@ PLAN --> CODE --> RENDER --> STITCH --> AUDIO (optional) --> REVIEW
 5.  **AUDIO** (optional) — Add voiceover and/or background music via ffmpeg. See `references/rendering.md`
 6.  **REVIEW** — Render preview stills, verify against plan, adjust
 
-## Project Structure
+## [Project Structure](#project-structure)Copy Anchor Link
+
+Copy Text
 
 ```
 project-name/
@@ -191,9 +197,9 @@ project-name/
     videos/script/480p15/
 ```
 
-## Creative Direction
+## [Creative Direction](#creative-direction)Copy Anchor Link
 
-### Color Palettes
+### [Color Palettes](#color-palettes)Copy Anchor Link
 
 Palette
 
@@ -255,7 +261,7 @@ Systems, architecture
 
 Minimalist
 
-### Animation Speed
+### [Animation Speed](#animation-speed)Copy Anchor Link
 
 Context
 
@@ -299,7 +305,7 @@ FadeOut cleanup
 
 3.0s
 
-### Typography Scale
+### [Typography Scale](#typography-scale)Copy Anchor Link
 
 Role
 
@@ -337,9 +343,11 @@ Caption
 
 Subtitles, fine print
 
-### Fonts
+### [Fonts](#fonts)Copy Anchor Link
 
 **Use monospace fonts for all text.** Manim's Pango renderer produces broken kerning with proportional fonts at all sizes. See `references/visual-design.md` for full recommendations.
+
+Copy Text
 
 ```
 MONO = "Menlo"  # define once at top of file
@@ -351,7 +359,7 @@ MathTex(r"\nabla L")                                            # math (uses LaT
 
 Minimum `font_size=18` for readability.
 
-### Per-Scene Variation
+### [Per-Scene Variation](#per-scene-variation)Copy Anchor Link
 
 Never use identical config for all scenes. For each scene:
 
@@ -360,15 +368,17 @@ Never use identical config for all scenes. For each scene:
 -   **Different animation entry** — vary between Write, FadeIn, GrowFromCenter, Create
 -   **Different visual weight** — some scenes dense, others sparse
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
-### Step 1: Plan (plan.md)
+### [Step 1: Plan (plan.md)](#step-1-plan-planmd)Copy Anchor Link
 
 Before any code, write `plan.md`. See `references/scene-planning.md` for the comprehensive template.
 
-### Step 2: Code (script.py)
+### [Step 2: Code (script.py)](#step-2-code-scriptpy)Copy Anchor Link
 
 One class per scene. Every scene is independently renderable.
+
+Copy Text
 
 ```
 from manim import *
@@ -396,35 +406,45 @@ Key patterns:
 -   **`self.camera.background_color`** set in every scene
 -   **Clean exits** — FadeOut all mobjects at scene end: `self.play(FadeOut(Group(*self.mobjects)))`
 
-### Step 3: Render
+### [Step 3: Render](#step-3-render)Copy Anchor Link
+
+Copy Text
 
 ```
 manim -ql script.py Scene1_Introduction Scene2_CoreConcept  # draft
 manim -qh script.py Scene1_Introduction Scene2_CoreConcept  # production
 ```
 
-### Step 4: Stitch
+### [Step 4: Stitch](#step-4-stitch)Copy Anchor Link
 
 `write_file` `concat.txt`:
+
+Copy Text
 
 ```
 file 'media/videos/script/480p15/Scene1_Introduction.mp4'
 file 'media/videos/script/480p15/Scene2_CoreConcept.mp4'
 ```
 
+Copy Text
+
 ```
 ffmpeg -y -f concat -safe 0 -i concat.txt -c copy final.mp4
 ```
 
-### Step 5: Review
+### [Step 5: Review](#step-5-review)Copy Anchor Link
+
+Copy Text
 
 ```
 manim -ql --format=png -s script.py Scene2_CoreConcept  # preview still
 ```
 
-## Critical Implementation Notes
+## [Critical Implementation Notes](#critical-implementation-notes)Copy Anchor Link
 
-### Raw Strings for LaTeX
+### [Raw Strings for LaTeX](#raw-strings-for-latex)Copy Anchor Link
+
+Copy Text
 
 ```
 # WRONG: MathTex("\frac{1}{2}")
@@ -432,26 +452,32 @@ manim -ql --format=png -s script.py Scene2_CoreConcept  # preview still
 MathTex(r"\frac{1}{2}")
 ```
 
-### buff >= 0.5 for Edge Text
+### [buff >= 0.5 for Edge Text](#buff--05-for-edge-text)Copy Anchor Link
+
+Copy Text
 
 ```
 label.to_edge(DOWN, buff=0.5)  # never < 0.5
 ```
 
-### FadeOut Before Replacing Text
+### [FadeOut Before Replacing Text](#fadeout-before-replacing-text)Copy Anchor Link
+
+Copy Text
 
 ```
 self.play(ReplacementTransform(note1, note2))  # not Write(note2) on top
 ```
 
-### Never Animate Non-Added Mobjects
+### [Never Animate Non-Added Mobjects](#never-animate-non-added-mobjects)Copy Anchor Link
+
+Copy Text
 
 ```
 self.play(Create(circle))  # must add first
 self.play(circle.animate.set_color(RED))  # then animate
 ```
 
-## Performance Targets
+## [Performance Targets](#performance-targets)Copy Anchor Link
 
 Quality
 
@@ -487,7 +513,7 @@ Speed
 
 Always iterate at `-ql`. Only render `-qh` for final output.
 
-## References
+## [References](#references)Copy Anchor Link
 
 File
 
@@ -551,14 +577,14 @@ Pre-code, pre-render, post-render checklists, spatial layout, color, tempo
 
 * * *
 
-## Creative Divergence (use only when user requests experimental/creative/unique output)
+## [Creative Divergence (use only when user requests experimental/creative/unique output)](#creative-divergence-use-only-when-user-requests-experimentalcreativeunique-output)Copy Anchor Link
 
 If the user asks for creative, experimental, or unconventional explanatory approaches, select a strategy and reason through it BEFORE designing the animation.
 
 -   **SCAMPER** — when the user wants a fresh take on a standard explanation
 -   **Assumption Reversal** — when the user wants to challenge how something is typically taught
 
-### SCAMPER Transformation
+### [SCAMPER Transformation](#scamper-transformation)Copy Anchor Link
 
 Take a standard mathematical/technical visualization and transform it:
 
@@ -568,9 +594,25 @@ Take a standard mathematical/technical visualization and transform it:
 -   **Modify**: exaggerate a parameter to show why it matters (10x the learning rate, 1000x the sample size)
 -   **Eliminate**: remove all notation — explain purely through animation and spatial relationships
 
-### Assumption Reversal
+### [Assumption Reversal](#assumption-reversal)Copy Anchor Link
 
 1.  List what's "standard" about how this topic is visualized (left-to-right, 2D, discrete steps, formal notation)
 2.  Pick the most fundamental assumption
 3.  Reverse it (right-to-left derivation, 3D embedding of a 2D concept, continuous morphing instead of steps, zero notation)
 4.  Explore what the reversal reveals that the standard approach hides
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-manim-video.md)
+
+[
+
+Humanizer
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/creative/creative-humanizer)[
+
+P5Js
+
+Next Page
+
+](/docs/user-guide/skills/bundled/creative/creative-p5js)

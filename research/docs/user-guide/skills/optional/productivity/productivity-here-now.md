@@ -1,10 +1,12 @@
-# Here.Now
+# Here NowCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-here-now
 
+FeaturesSkillsOptionalproductivity
+
 Publish sites to {slug}.here.now and store files in Drives.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,13 +36,13 @@ Tags
 
 `here.now`, `herenow`, `publish`, `deploy`, `hosting`, `static-site`, `web`, `share`, `URL`, `drive`, `storage`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# here.now
+# [here.now](#herenow)Copy Anchor Link
 
 here.now lets agents publish websites and store private files in cloud Drives.
 
@@ -49,7 +51,7 @@ Use here.now for two jobs:
 -   **Sites**: publish websites and files at `{slug}.here.now`.
 -   **Drives**: store private agent files in cloud folders.
 
-## Current docs
+## [Current docs](#current-docs)Copy Anchor Link
 
 **Before answering questions about here.now capabilities, features, or workflows, read the current docs:**
 
@@ -79,7 +81,7 @@ Topics that require current docs (do not rely on local skill text alone):
 
 If the docs fetch fails or times out, continue with the local skill and live API/script output. Prefer live API behavior for active operations.
 
-## Requirements
+## [Requirements](#requirements)Copy Anchor Link
 
 -   Required binaries: `curl`, `file`, `jq`
 -   Optional environment variable: `$HERENOW_API_KEY`
@@ -89,7 +91,9 @@ If the docs fetch fails or times out, continue with the local skill and live API
     -   `${HERMES_SKILL_DIR}/scripts/publish.sh` for publishing sites
     -   `${HERMES_SKILL_DIR}/scripts/drive.sh` for private Drive storage
 
-## Create a site
+## [Create a site](#create-a-site)Copy Anchor Link
+
+Copy Text
 
 ```
 PUBLISH="${HERMES_SKILL_DIR}/scripts/publish.sh"
@@ -106,7 +110,9 @@ Without an API key this creates an **anonymous site** that expires in 24 hours. 
 
 You can also publish raw files without any HTML. Single files get a rich auto-viewer (images, PDF, video, audio). Multiple files get an auto-generated directory listing with folder navigation and an image gallery.
 
-## Update an existing site
+## [Update an existing site](#update-an-existing-site)Copy Anchor Link
+
+Copy Text
 
 ```
 PUBLISH="${HERMES_SKILL_DIR}/scripts/publish.sh"
@@ -117,11 +123,13 @@ The script auto-loads the `claimToken` from `.herenow/state.json` when updating 
 
 Authenticated updates require a saved API key.
 
-## Use a Drive
+## [Use a Drive](#use-a-drive)Copy Anchor Link
 
 Use a Drive when the user wants private cloud storage for agent files: documents, context, memory, plans, assets, media, research, code, and anything else that should persist without being published as a website.
 
 Every signed-in account has a default Drive named `My Drive`.
+
+Copy Text
 
 ```
 DRIVE="${HERMES_SKILL_DIR}/scripts/drive.sh"
@@ -134,7 +142,7 @@ bash "$DRIVE" share "My Drive" --perms write --prefix notes/ --ttl 7d
 
 Use scoped Drive tokens for agent-to-agent handoff. If you receive a `herenow_drive` share block, use its `token` as `Authorization: Bearer <token>` against `api_base`, respect `pathPrefix` when present, and preserve ETags on writes. A `pathPrefix` of `null` means full-Drive access. If the skill is available, prefer `drive.sh`; otherwise call the listed API operations directly.
 
-## API key storage
+## [API key storage](#api-key-storage)Copy Anchor Link
 
 The publish script reads the API key from these sources (first match wins):
 
@@ -144,6 +152,8 @@ The publish script reads the API key from these sources (first match wins):
 
 To store a key, write it to the credentials file:
 
+Copy Text
+
 ```
 mkdir -p ~/.herenow && echo "{API_KEY}" > ~/.herenow/credentials && chmod 600 ~/.herenow/credentials
 ```
@@ -152,12 +162,14 @@ mkdir -p ~/.herenow && echo "{API_KEY}" > ~/.herenow/credentials && chmod 600 ~/
 
 Never commit credentials or local state files (`~/.herenow/credentials`, `.herenow/state.json`) to source control.
 
-## Getting an API key
+## [Getting an API key](#getting-an-api-key)Copy Anchor Link
 
 To upgrade from anonymous (24h) to permanent sites:
 
 1.  Ask the user for their email address.
 2.  Request a one-time sign-in code:
+
+Copy Text
 
 ```
 curl -sS https://here.now/api/auth/agent/request-code \
@@ -168,6 +180,8 @@ curl -sS https://here.now/api/auth/agent/request-code \
 3.  Tell the user: "Check your inbox for a sign-in code from here.now and paste it here."
 4.  Verify the code and get the API key:
 
+Copy Text
+
 ```
 curl -sS https://here.now/api/auth/agent/verify-code \
   -H "content-type: application/json" \
@@ -176,13 +190,17 @@ curl -sS https://here.now/api/auth/agent/verify-code \
 
 5.  Save the returned `apiKey` yourself (do not ask the user to do this):
 
+Copy Text
+
 ```
 mkdir -p ~/.herenow && echo "{API_KEY}" > ~/.herenow/credentials && chmod 600 ~/.herenow/credentials
 ```
 
-## State file
+## [State file](#state-file)Copy Anchor Link
 
 After every site create/update, the script writes to `.herenow/state.json` in the working directory:
+
+Copy Text
 
 ```
 {
@@ -199,7 +217,7 @@ After every site create/update, the script writes to `.herenow/state.json` in th
 
 Before creating or updating sites, you may check this file to find prior slugs. Treat `.herenow/state.json` as internal cache only. Never present this local file path as a URL, and never use it as source of truth for auth mode, expiry, or claim URL.
 
-## What to tell the user
+## [What to tell the user](#what-to-tell-the-user)Copy Anchor Link
 
 For published sites:
 
@@ -215,7 +233,7 @@ For Drives:
 -   Tell the user Drive contents are private unless shared with a scoped token.
 -   When sharing access with another agent, prefer a scoped token with a narrow `pathPrefix` and short TTL.
 
-## publish.sh options
+## [publish.sh options](#publishsh-options)Copy Anchor Link
 
 Flag
 
@@ -265,10 +283,26 @@ Enable SPA routing (serve index.html for unknown paths)
 
 Allow others to fork this site
 
-## Beyond publish.sh
+## [Beyond publish.sh](#beyond-publishsh)Copy Anchor Link
 
 For Drive operations, use `drive.sh` or the Drive API. For broader account and site management — delete, metadata, passwords, payments, domains, handles, links, variables, proxy routes, forking, duplication, and more — see the current docs:
 
 → **[https://here.now/docs](https://here.now/docs)**
 
 Full docs: [https://here.now/docs](https://here.now/docs)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
+
+[
+
+Decision Questionnaire
+
+Previous Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)[
+
+Live Dashboard
+
+Next Page
+
+](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)

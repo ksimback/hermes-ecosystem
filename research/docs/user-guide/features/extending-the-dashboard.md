@@ -1,6 +1,8 @@
-# Extending the Dashboard
+# Extending the DashboardCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/extending-the-dashboard
+
+FeaturesManagement
 
 Deprecated — slated for removal
 
@@ -26,7 +28,7 @@ Themes and plugins are independent but synergistic. A theme can stand alone (jus
 
 * * *
 
-## Table of contents
+## [Table of contents](#table-of-contents)Copy Anchor Link
 
 -   [Themes](#themes)
     -   [Quick start — your first theme](#quick-start--your-first-theme)
@@ -56,15 +58,19 @@ Themes and plugins are independent but synergistic. A theme can stand alone (jus
 
 * * *
 
-## Themes
+## [Themes](#themes)Copy Anchor Link
 
 Themes are YAML files stored in `~/.hermes/dashboard-themes/`. The file name doesn't matter (the theme's `name:` field is what the system uses), but convention is `<name>.yaml`. Every field is optional — missing keys fall back to the built-in `default` theme, so a theme can be as small as one color.
 
-### Quick start — your first theme
+### [Quick start — your first theme](#quick-start--your-first-theme)Copy Anchor Link
+
+Copy Text
 
 ```
 mkdir -p ~/.hermes/dashboard-themes
 ```
+
+Copy Text
 
 ```
 # ~/.hermes/dashboard-themes/neon.yaml
@@ -81,11 +87,11 @@ Refresh the dashboard. Click the palette icon in the header and pick **Neon**. T
 
 That's the whole onboarding: one file, two colors. Everything below is optional refinement.
 
-### Palette, typography, layout
+### [Palette, typography, layout](#palette-typography-layout)Copy Anchor Link
 
 These three blocks are the heart of a theme. Each is independent — override one, leave the others.
 
-#### Palette (3-layer)
+#### [Palette (3-layer)](#palette-3-layer)Copy Anchor Link
 
 The palette is a triplet of color layers plus a warm-glow vignette color and a noise-grain multiplier. The dashboard's design-system cascade derives every shadcn-compatible token (card, popover, muted, border, primary, destructive, ring, etc.) from this triplet via CSS `color-mix()`. Overriding three colors cascades into the whole UI.
 
@@ -115,6 +121,8 @@ Top-layer highlight. The default theme sets this to white at alpha 0 (invisible)
 
 Each layer accepts either `{hex: "#RRGGBB", alpha: 0.0–1.0}` or a bare hex string (alpha defaults to 1.0).
 
+Copy Text
+
 ```
 palette:
   background:
@@ -128,7 +136,7 @@ palette:
   noiseOpacity: 0.7
 ```
 
-#### Typography
+#### [Typography](#typography)Copy Anchor Link
 
 Key
 
@@ -178,6 +186,8 @@ string
 
 Default letter-spacing. E.g. `"0"`, `"0.01em"`, `"-0.01em"`.
 
+Copy Text
+
 ```
 typography:
   fontSans: '"Orbitron", "Eurostile", "Impact", sans-serif'
@@ -189,13 +199,13 @@ typography:
   letterSpacing: "0.04em"
 ```
 
-##### Changing the font from the UI (no YAML)
+##### [Changing the font from the UI (no YAML)](#changing-the-font-from-the-ui-no-yaml)Copy Anchor Link
 
 The theme picker in the dashboard header has a **Font** section below the theme list. Pick any font there and it overrides the body font of whatever theme is active — the choice is independent of the theme and persists across theme switches (stored in `config.yaml` under `dashboard.font`). Choose **Theme default** to clear the override and fall back to the active theme's own `fontSans`.
 
 The picker offers a curated catalog (system stacks plus a set of Google-Fonts families across sans / serif / mono). It deliberately does **not** accept a free-text font URL — the font's stylesheet is injected as a `<link>`, so the catalog keeps the injected origins fixed. For a fully custom face, set `fontSans` + `fontUrl` in a theme YAML as shown above. The theme's `fontMono` (code blocks, terminal) is always left untouched by the UI override.
 
-#### Layout
+#### [Layout](#layout)Copy Anchor Link
 
 Key
 
@@ -215,13 +225,15 @@ Corner-radius token. Maps to `--radius` and cascades into `--radius-sm/md/lg/xl`
 
 Spacing multiplier applied as the `--spacing-mul` CSS var. `compact = 0.85×`, `comfortable = 1.0×` (default), `spacious = 1.2×`. Scales Tailwind's base spacing, so padding, gap, and space-between utilities all shift proportionally.
 
+Copy Text
+
 ```
 layout:
   radius: "0"
   density: compact
 ```
 
-### Layout variants
+### [Layout variants](#layout-variants)Copy Anchor Link
 
 `layoutVariant` picks the overall shell layout. Defaults to `"standard"` when absent.
 
@@ -241,15 +253,19 @@ Left sidebar rail (260px) + main content. Populated by plugins via the `sidebar`
 
 Drops the max-width clamp so pages can use the full viewport width.
 
+Copy Text
+
 ```
 layoutVariant: cockpit
 ```
 
 The current variant is exposed as `document.documentElement.dataset.layoutVariant`, so raw CSS in `customCSS` can target it via `:root[data-layout-variant="cockpit"] ...`.
 
-### Theme assets (images as CSS vars)
+### [Theme assets (images as CSS vars)](#theme-assets-images-as-css-vars)Copy Anchor Link
 
 Ship artwork URLs with a theme. Each named slot becomes a CSS var (`--theme-asset-<name>`) that the built-in shell and any plugin can read. The `bg` slot is automatically wired into the backdrop; other slots are plugin-facing.
+
+Copy Text
 
 ```
 assets:
@@ -273,15 +289,19 @@ Every asset is also emitted as `--theme-asset-<name>-raw` (the unwrapped URL), i
 
 Plugins read these with plain CSS or JS:
 
+Copy Text
+
 ```
 // In a plugin slot
 const hero = getComputedStyle(document.documentElement)
   .getPropertyValue("--theme-asset-hero").trim();
 ```
 
-### Component chrome overrides
+### [Component chrome overrides](#component-chrome-overrides)Copy Anchor Link
 
 `componentStyles` restyles individual shell components without writing CSS selectors. Each bucket's entries become CSS vars (`--component-<bucket>-<kebab-property>`) that the shell's shared components read. So `card:` overrides apply to every `<Card>`, `header:` to the app bar, etc.
+
+Copy Text
 
 ```
 componentStyles:
@@ -305,9 +325,11 @@ Supported buckets: `card`, `header`, `footer`, `sidebar`, `tab`, `progress`, `ba
 
 Property names use camelCase (`clipPath`) and are emitted as kebab (`clip-path`). Values are plain CSS strings — anything CSS accepts (`clip-path`, `border-image`, `background`, `box-shadow`, `animation`, ...).
 
-### Color overrides
+### [Color overrides](#color-overrides)Copy Anchor Link
 
 Most themes won't need this — the 3-layer palette derives every shadcn token. Use `colorOverrides` when you want a specific accent the derivation won't produce (a softer destructive red for a pastel theme, a specific success green for a brand).
+
+Copy Text
 
 ```
 colorOverrides:
@@ -323,9 +345,11 @@ Supported keys: `card`, `cardForeground`, `popover`, `popoverForeground`, `prima
 
 Each key maps 1:1 to the `--color-<kebab>` CSS var (e.g. `primaryForeground` → `--color-primary-foreground`). Any key set here wins over the palette cascade for the active theme only — switching to another theme clears the overrides.
 
-### Raw `customCSS`
+### [Raw `customCSS`](#raw-customcss)Copy Anchor Link
 
 For selector-level chrome that `componentStyles` can't express — pseudo-elements, animations, media queries, theme-scoped overrides — drop raw CSS into `customCSS`:
+
+Copy Text
 
 ```
 customCSS: |
@@ -345,7 +369,7 @@ customCSS: |
 
 The CSS is injected as a single scoped `<style data-hermes-theme-css>` tag on theme apply and cleaned up on theme switch. **Capped at 32 KiB per theme.**
 
-### Built-in themes
+### [Built-in themes](#built-in-themes)Copy Anchor Link
 
 Each built-in ships its own palette, typography, and layout — switching produces visible changes beyond color alone.
 
@@ -415,9 +439,11 @@ Fraunces (serif) + DM Mono, 16px
 
 Themes that reference Google Fonts (all except Hermes Teal) load the stylesheet on demand — the first time you switch to them a `<link>` tag is injected into `<head>`.
 
-### Full theme YAML reference
+### [Full theme YAML reference](#full-theme-yaml-reference)Copy Anchor Link
 
 Every knob in one file — copy and trim what you don't need:
+
+Copy Text
 
 ```
 # ~/.hermes/dashboard-themes/ocean.yaml
@@ -480,21 +506,25 @@ Refresh the dashboard after creating the file. Switch themes live from the heade
 
 * * *
 
-## Plugins
+## [Plugins](#plugins)Copy Anchor Link
 
 A dashboard plugin is a directory with a `manifest.json`, a pre-built JS bundle, and optionally a CSS file and a Python file with FastAPI routes. Plugins live next to other Hermes plugins in `~/.hermes/plugins/<name>/` — the dashboard extension is a `dashboard/` subfolder inside that plugin directory, so one plugin can extend both the CLI/gateway and the dashboard from a single install.
 
 Plugins don't bundle React or UI components. They use the **Plugin SDK** exposed on `window.__HERMES_PLUGIN_SDK__`. This keeps plugin bundles tiny (typically a few KB) and avoids version conflicts.
 
-### Quick start — your first plugin
+### [Quick start — your first plugin](#quick-start--your-first-plugin)Copy Anchor Link
 
 Create the directory structure:
+
+Copy Text
 
 ```
 mkdir -p ~/.hermes/plugins/my-plugin/dashboard/dist
 ```
 
 Write the manifest:
+
+Copy Text
 
 ```
 // ~/.hermes/plugins/my-plugin/dashboard/manifest.json
@@ -512,6 +542,8 @@ Write the manifest:
 ```
 
 Write the JS bundle (a plain IIFE — no build step needed):
+
+Copy Text
 
 ```
 // ~/.hermes/plugins/my-plugin/dashboard/dist/index.js
@@ -545,7 +577,9 @@ Skip React.createElement
 
 If you prefer JSX, use any bundler (esbuild, Vite, rollup) with React as an external and IIFE output. The only hard requirement is that the final file is a single JS file loadable via `<script>`. React is never bundled; it comes from `SDK.React`.
 
-### Directory layout
+### [Directory layout](#directory-layout)Copy Anchor Link
+
+Copy Text
 
 ```
 ~/.hermes/plugins/my-plugin/
@@ -567,7 +601,9 @@ A single plugin directory can carry three orthogonal extensions:
 
 None of them are required; include only the layers you need.
 
-### Manifest reference
+### [Manifest reference](#manifest-reference)Copy Anchor Link
+
+Copy Text
 
 ```
 {
@@ -673,7 +709,7 @@ No
 
 Path to a Python file with FastAPI routes. Mounted at `/api/plugins/<name>/`.
 
-#### Available icons
+#### [Available icons](#available-icons)Copy Anchor Link
 
 Plugins use Lucide icon names. The dashboard maps these by name — unknown names silently fall back to `Puzzle`.
 
@@ -681,9 +717,11 @@ Currently mapped: `Activity`, `BarChart3`, `Clock`, `Code`, `Database`, `Eye`, `
 
 Need a different icon? Open a PR to `web/src/App.tsx`'s `ICON_MAP` — pure additive change.
 
-### The Plugin SDK
+### [The Plugin SDK](#the-plugin-sdk)Copy Anchor Link
 
 Everything a plugin needs is on `window.__HERMES_PLUGIN_SDK__`. Plugins should never import React directly.
+
+Copy Text
 
 ```
 const SDK = window.__HERMES_PLUGIN_SDK__;
@@ -728,7 +766,9 @@ SDK.utils.isoTimeAgo         // "5m ago" from ISO string
 SDK.useI18n                  // i18n hook for multi-language plugins
 ```
 
-#### Calling your plugin's backend
+#### [Calling your plugin's backend](#calling-your-plugins-backend)Copy Anchor Link
+
+Copy Text
 
 ```
 SDK.fetchJSON("/api/plugins/my-plugin/data")
@@ -738,7 +778,9 @@ SDK.fetchJSON("/api/plugins/my-plugin/data")
 
 `fetchJSON` injects the session auth token, surfaces errors as thrown exceptions, and parses JSON automatically. `fetchJSON` and `authedFetch` only call this dashboard's own origin: an absolute URL to another host is rejected rather than sent the session token, so fetch third-party URLs (CDN assets, a game server) with plain `fetch`.
 
-#### Calling built-in Hermes endpoints
+#### [Calling built-in Hermes endpoints](#calling-built-in-hermes-endpoints)Copy Anchor Link
+
+Copy Text
 
 ```
 // Agent status
@@ -750,18 +792,20 @@ SDK.api.getSessions(10).then((resp) => console.log(resp.sessions.length));
 
 See [Web Dashboard → REST API](/docs/user-guide/features/web-dashboard#rest-api) for the full list.
 
-### Shell slots
+### [Shell slots](#shell-slots)Copy Anchor Link
 
 Slots let a plugin inject components into named locations of the app shell — the cockpit sidebar, the header, the footer, an overlay layer — without claiming a whole tab. Multiple plugins can populate the same slot; they render stacked in registration order.
 
 Register from inside the plugin bundle:
+
+Copy Text
 
 ```
 window.__HERMES_PLUGINS__.registerSlot("my-plugin", "sidebar", MySidebar);
 window.__HERMES_PLUGINS__.registerSlot("my-plugin", "header-left", MyCrest);
 ```
 
-#### Slot catalogue
+#### [Slot catalogue](#slot-catalogue)Copy Anchor Link
 
 **Shell-wide slots** (render anywhere in the app chrome):
 
@@ -853,6 +897,8 @@ Top / bottom of `/chat` (only active when embedded chat is enabled).
 
 Example — add a banner card to the top of the Sessions page:
 
+Copy Text
+
 ```
 function PinnedSessionsBanner() {
   return React.createElement(Card, null,
@@ -868,13 +914,15 @@ Combine page-scoped slots with `tab.hidden: true` if your plugin only augments e
 
 The shell only renders `<PluginSlot name="..." />` for the slots above. Additional names are accepted by the registry for nested plugin UIs — a plugin can expose its own slots via `SDK.components.PluginSlot`.
 
-#### Re-registration and HMR
+#### [Re-registration and HMR](#re-registration-and-hmr)Copy Anchor Link
 
 If the same `(plugin, slot)` pair is registered twice, the later call replaces the earlier one — this matches how React HMR expects plugin re-mounts to behave.
 
-### Replacing built-in pages (`tab.override`)
+### [Replacing built-in pages (`tab.override`)](#replacing-built-in-pages-taboverride)Copy Anchor Link
 
 Setting `tab.override` to a built-in route path makes the plugin's component replace that page instead of adding a new tab. Useful when a theme wants a custom home page (`/`) but wants to keep the rest of the dashboard intact.
+
+Copy Text
 
 ```
 {
@@ -899,7 +947,7 @@ Only one plugin can override a given path. If two plugins claim the same overrid
 
 If you only need to add a card or toolbar to an existing page without taking it over, use [page-scoped slots](#augmenting-built-in-pages-page-scoped-slots) instead.
 
-### Augmenting built-in pages (page-scoped slots)
+### [Augmenting built-in pages (page-scoped slots)](#augmenting-built-in-pages-page-scoped-slots)Copy Anchor Link
 
 Full replacement via `tab.override` is heavy — your plugin now owns the entire page, including any future updates we ship to it. Most of the time you just want to add a banner, card, or toolbar to an existing page. That's what **page-scoped slots** are for.
 
@@ -908,6 +956,8 @@ Every built-in page exposes `<page>:top` and `<page>:bottom` slots rendered at t
 Available slots: `sessions:*`, `analytics:*`, `logs:*`, `cron:*`, `skills:*`, `config:*`, `env:*`, `docs:*`, `chat:*` (each with `:top` and `:bottom`). See the full catalogue in [Shell slots → Slot catalogue](#slot-catalogue).
 
 Minimal example — pin a banner to the top of the Sessions page:
+
+Copy Text
 
 ```
 // ~/.hermes/plugins/session-notes/dashboard/manifest.json
@@ -919,6 +969,8 @@ Minimal example — pin a banner to the top of the Sessions page:
   "entry": "dist/index.js"
 }
 ```
+
+Copy Text
 
 ```
 // ~/.hermes/plugins/session-notes/dashboard/dist/index.js
@@ -951,9 +1003,11 @@ Key points:
 
 A reference plugin (`example-dashboard` in [`hermes-example-plugins`](https://github.com/NousResearch/hermes-example-plugins/tree/main/example-dashboard)) ships a live demo that injects a banner into `sessions:top` — install it to see the pattern end-to-end.
 
-### Slot-only plugins (`tab.hidden`)
+### [Slot-only plugins (`tab.hidden`)](#slot-only-plugins-tabhidden)Copy Anchor Link
 
 When `tab.hidden: true`, the plugin registers its component (for direct URL visits) and any slots, but never adds a tab to the navigation. Used by plugins that only exist to inject into slots — a header crest, a sidebar HUD, an overlay.
+
+Copy Text
 
 ```
 {
@@ -971,9 +1025,11 @@ When `tab.hidden: true`, the plugin registers its component (for direct URL visi
 
 The bundle still calls `register()` with a placeholder component (good practice in case someone hits the URL directly) and then `registerSlot()` to do the real work.
 
-### Backend API routes
+### [Backend API routes](#backend-api-routes)Copy Anchor Link
 
 Plugins can register FastAPI routes by setting `api` in the manifest. Create the file and export a `router`:
+
+Copy Text
 
 ```
 # ~/.hermes/plugins/my-plugin/dashboard/plugin_api.py
@@ -997,13 +1053,15 @@ Routes are mounted under `/api/plugins/<name>/`, so the above becomes:
 
 Plugin API routes sit behind the dashboard's normal auth gate — unauthenticated requests get a `401` before the plugin route runs, and requests to a disabled plugin's routes are rejected at request time. Still, **don't expose the dashboard on a public interface with `--host 0.0.0.0` if you run untrusted plugins** — an authenticated session can reach their routes too.
 
-#### Don't block the event loop
+#### [Don't block the event loop](#dont-block-the-event-loop)Copy Anchor Link
 
 With the default `plugins.isolation: in_process`, API handlers run on the gateway's event loop, the same loop that answers every other dashboard, Desktop and chat request. A handler that blocks (`time.sleep`, a synchronous HTTP client, a long file scan) holds all of them until it returns: a handler sleeping 3 s delays an unrelated `/api/status` by seconds and can time out Desktop's connection. Use `async def` with async I/O, or move blocking work off the loop with `await asyncio.to_thread(...)` (a plain `def` handler also runs in a worker thread). `plugins.isolation: host` runs the handlers in a separate process ([plugin host](/docs/user-guide/features/plugins#running-plugins-out-of-process-pluginsisolation)): a slow handler there delays only that agent's hosted plugin requests, and one with no answer after 60 s gets HTTP 504.
 
-#### Accessing Hermes internals
+#### [Accessing Hermes internals](#accessing-hermes-internals)Copy Anchor Link
 
 Backend routes run inside the dashboard process, so they can import from the hermes-agent codebase directly. Session history is read through the storage interface (`persistence_assembly`, see [Session Storage](/docs/developer-guide/session-storage#common-operations)); a reader handle never creates or migrates the store, and a plain `def` route keeps the read off the event loop:
+
+Copy Text
 
 ```
 from fastapi import APIRouter
@@ -1023,9 +1081,11 @@ async def config_snapshot():
     return {"model": cfg.get("model", {})}
 ```
 
-### Custom CSS per plugin
+### [Custom CSS per plugin](#custom-css-per-plugin)Copy Anchor Link
 
 If your plugin needs styles beyond Tailwind classes and inline `style=`, add a CSS file and reference it in the manifest:
+
+Copy Text
 
 ```
 {
@@ -1034,6 +1094,8 @@ If your plugin needs styles beyond Tailwind classes and inline `style=`, add a C
 ```
 
 The file is injected as a `<link>` tag on plugin load. Use specific class names to avoid conflicts with the dashboard's styles, and reference the dashboard's CSS vars to stay theme-aware:
+
+Copy Text
 
 ```
 /* dist/style.css */
@@ -1050,7 +1112,7 @@ The file is injected as a `<link>` tag on plugin load. Use specific class names 
 
 The dashboard exposes every shadcn token as `--color-*` plus theme extras (`--theme-asset-*`, `--component-<bucket>-*`, `--radius`, `--spacing-mul`). Reference those and your plugin automatically reskins with the active theme.
 
-### Plugin discovery & reload
+### [Plugin discovery & reload](#plugin-discovery--reload)Copy Anchor Link
 
 The dashboard scans three directories for `dashboard/manifest.json`:
 
@@ -1094,6 +1156,8 @@ On a gateway serving several agents, a request for an agent other than the one t
 
 Discovery results are cached per dashboard process. After adding a new plugin, either:
 
+Copy Text
+
 ```
 # Force a rescan without restart
 curl http://127.0.0.1:9119/api/dashboard/plugins/rescan
@@ -1101,7 +1165,7 @@ curl http://127.0.0.1:9119/api/dashboard/plugins/rescan
 
 …or restart `hermes dashboard`.
 
-#### Plugin load lifecycle
+#### [Plugin load lifecycle](#plugin-load-lifecycle)Copy Anchor Link
 
 1.  Dashboard loads. `main.tsx` exposes the SDK on `window.__HERMES_PLUGIN_SDK__` and the registry on `window.__HERMES_PLUGINS__`.
 2.  `App.tsx` calls `usePlugins()` → fetches `GET /api/dashboard/plugins`.
@@ -1115,7 +1179,7 @@ If a plugin's script fails to load (404, syntax error, exception during IIFE), t
 
 * * *
 
-## Combined theme + plugin demo
+## [Combined theme + plugin demo](#combined-theme--plugin-demo)Copy Anchor Link
 
 The [`strike-freedom-cockpit`](https://github.com/NousResearch/hermes-example-plugins/tree/main/strike-freedom-cockpit) plugin (companion repo `hermes-example-plugins`) is a complete reskin demo. It pairs a theme YAML with a slot-only plugin to produce a cockpit-style HUD without forking the dashboard.
 
@@ -1129,6 +1193,8 @@ The [`strike-freedom-cockpit`](https://github.com/NousResearch/hermes-example-pl
 -   The plugin reads theme-supplied artwork via CSS vars, so swapping themes changes the hero/crest without plugin code changes.
 
 **Install:**
+
+Copy Text
 
 ```
 git clone https://github.com/NousResearch/hermes-example-plugins.git
@@ -1147,9 +1213,9 @@ Read the plugin source (`strike-freedom-cockpit/dashboard/dist/index.js` in the 
 
 * * *
 
-## API reference
+## [API reference](#api-reference)Copy Anchor Link
 
-### Theme endpoints
+### [Theme endpoints](#theme-endpoints)Copy Anchor Link
 
 Endpoint
 
@@ -1169,7 +1235,7 @@ PUT
 
 Set active theme. Body: `{"name": "midnight"}`. Persists to `config.yaml` under `dashboard.theme`.
 
-### Plugin endpoints
+### [Plugin endpoints](#plugin-endpoints)Copy Anchor Link
 
 Endpoint
 
@@ -1201,7 +1267,7 @@ Serve static assets from a plugin's `dashboard/` directory. Path traversal is bl
 
 Plugin-registered backend routes.
 
-### SDK on `window`
+### [SDK on `window`](#sdk-on-window)Copy Anchor Link
 
 Global
 
@@ -1229,7 +1295,7 @@ Register into a named shell slot.
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 **My theme doesn't appear in the picker.** Check that the file is in `~/.hermes/dashboard-themes/` and ends in `.yaml` or `.yml`. Refresh the page. Run `curl http://127.0.0.1:9119/api/dashboard/themes` — your theme should be in the response. If the YAML has a parse error, the dashboard logs to `errors.log` under `~/.hermes/logs/`.
 
@@ -1255,3 +1321,19 @@ Register into a named shell slot.
 **Theme customCSS gets truncated.** The `customCSS` block is capped at 32 KiB per theme. Split large stylesheets across multiple themes, or switch to a plugin that injects a full stylesheet via its `css` field (no size cap).
 
 **I want to ship a plugin on PyPI.** Dashboard plugins are installed by directory layout, not by pip entry point. The cleanest distribution path today is a git repo the user clones into `~/.hermes/plugins/`. A pip-based installer for dashboard plugins is not currently wired up.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/extending-the-dashboard.md)
+
+[
+
+Web Dashboard (Deprecated)
+
+Previous Page
+
+](/docs/user-guide/features/web-dashboard)[
+
+API Server
+
+Next Page
+
+](/docs/user-guide/features/api-server)

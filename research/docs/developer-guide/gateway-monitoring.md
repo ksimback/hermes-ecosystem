@@ -1,12 +1,14 @@
-# Gateway Monitoring
+# Gateway MonitoringCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-monitoring
+
+Developer GuideInternals
 
 Service health monitoring plus structured operational diagnostics for the Hermes gateway daemon, exported over OTLP/HTTP to an operator-configured endpoint (OpenTelemetry Collector, DataDog, or any OTLP receiver).
 
 This plane is content-free by construction. It exports gateway and cron lifecycle state, platform connector health, and content-free warning/error diagnostics. It never exports prompts, messages, tool arguments or results, job names, destinations, schedules, raw errors, session history, usage analytics, audit logs, or detailed execution traces. Run/model/tool trajectory capture is a separate plane served by Hermes's native NeMo Relay SDK integration and explicitly configured Relay subscribers or exporters.
 
-## What gets exported
+## [What gets exported](#what-gets-exported)Copy Anchor Link
 
 Signal
 
@@ -67,7 +69,9 @@ Signals carry `service.name`, version, supervision mode, and a stable one-way ha
 
 The OOM-kill scopes come from the kernel's `oom_kill` counters (cgroup v2 `memory.events`, `/proc/vmstat`), compared only when the dead life's last heartbeat is from that same life and at most 15 minutes old. A systemd unit or container restart recreates the cgroup with its counter at 0, so after a supervisor restart the comparison is usually host-scoped (`oom_kill_host`); `oom_kill_cgroup` applies only when the gateway restarts inside a surviving cgroup. The value only changes on the next boot. Nothing is exported when a watchdog fires: the process hard-exits right after and the emitter is asynchronous, so the record would never leave; the next boot's `previous_exit` carries it. `memory_pressure` reads `unknown` when the heartbeat is older than 150 s.
 
-## Enabling
+## [Enabling](#enabling)Copy Anchor Link
+
+Copy Text
 
 ```
 # config.yaml
@@ -83,6 +87,8 @@ monitoring:
 
 Check the posture any time:
 
+Copy Text
+
 ```
 hermes monitoring status
 ```
@@ -91,9 +97,11 @@ The OpenTelemetry SDK belongs to the `otlp` extra and installs on first use when
 
 Works identically under systemd/launchd/s6 supervision, containers, tmux, or a plain `hermes gateway run`: the exporter lives in the gateway process, so no sidecar, agent, or collector is required on the host.
 
-## Collecting into DataDog
+## [Collecting into DataDog](#collecting-into-datadog)Copy Anchor Link
 
 Run a customer-owned OpenTelemetry Collector and forward:
+
+Copy Text
 
 ```
 # otel-collector config
@@ -114,11 +122,13 @@ service:
 
 Point `monitoring.export.otlp.endpoint` at the collector. Alerts belong on `hermes.gateway.up`, `hermes.platform.up`, and `hermes.platform.degraded`.
 
-## Generic fleet queries and alerts
+## [Generic fleet queries and alerts](#generic-fleet-queries-and-alerts)Copy Anchor Link
 
 The exact syntax depends on the customer's observability backend. The examples below use PromQL-style expressions and intentionally avoid vendor-specific routing, destinations, or customer inventory.
 
 Group fleet views by the opaque `service.instance.id` resource attribute. A process that has died cannot emit its own zero, so every deployment needs both explicit-state and missing-series detection.
+
+Copy Text
 
 ```
 # Explicit gateway failure.
@@ -153,6 +163,8 @@ Collectors that front the exporter with a metric-name allowlist must add `hermes
 
 Cron execution lifecycle records arrive as `hermes.cron_execution` spans. Alert or derive events from bounded attributes such as:
 
+Copy Text
+
 ```
 hermes.status = failed|unknown
 hermes.delivery_outcome = failed|not_configured
@@ -170,7 +182,7 @@ Recommended operator views:
 
 Keep alert thresholds and routing in deployment-owned configuration. Do not add job names, prompts, outputs, schedules, destinations, raw errors, agent names, or account identity merely to make a dashboard easier to read.
 
-## Release-validation scenarios
+## [Release-validation scenarios](#release-validation-scenarios)Copy Anchor Link
 
 Before accepting a deployment, force and verify all five cases through the real collector and backend:
 
@@ -184,7 +196,9 @@ Hermes Agent-owned Relay transport health remains in scope. A separate gateway o
 
 For every scenario, verify the signal and alert clear on recovery, other boxes remain unaffected, collector failure stays fail-open, and decoded metrics, spans, logs, and resource attributes remain content-free.
 
-## Local smoke test (no Docker)
+## [Local smoke test (no Docker)](#local-smoke-test-no-docker)Copy Anchor Link
+
+Copy Text
 
 ```
 # terminal 1: capture collector on :4318
@@ -199,26 +213,26 @@ python scripts/observability/gateway_health_export_probe.py \
 # exit 0 prints: {"requests": 6, "paths": ["/v1/logs", "/v1/metrics", "/v1/traces"]}
 ```
 
-## Maintaining and extending this plane
+## [Maintaining and extending this plane](#maintaining-and-extending-this-plane)Copy Anchor Link
 
 This plane is a **fixed, enumerated, content-free vocabulary** by design. Adding a signal is not just "emit a new metric" — every new name and attribute must be declared in each layer that enforces the bounded vocabulary, or it is silently dropped downstream. Follow the checklist for the change you are making. The golden rule: **a new signal that is emitted but not declared in every layer looks like a code bug but is a vocabulary-registration bug — nothing errors, the signal just never arrives.**
 
-### Content-free invariant (applies to every change)
+### [Content-free invariant (applies to every change)](#content-free-invariant-applies-to-every-change)Copy Anchor Link
 
 Before adding anything, confirm it cannot carry content. Numbers, booleans, ages, durations, monotonic counts, and one-way hashes are safe. **Never** add an attribute that can hold a job name, prompt, output, schedule, destination, raw exception text, file path, agent name, account id, or free-form string. When you must key a record to a job/entity, hash it (`sha256(...)[:24]`, see `_job_key` in `agent/monitoring/cron_health.py`) — never emit the raw id. All string attributes that could touch user input must pass through `redaction.redact_for_export` and be truncated (see `_span_attrs` in `agent/monitoring/otlp_exporter.py`).
 
-### Adding a new gauge/metric
+### [Adding a new gauge/metric](#adding-a-new-gaugemetric)Copy Anchor Link
 
 1.  Emit it in the snapshot builder (`agent/monitoring/gateway_health.py` `build_gateway_health_snapshot`, `cron_health.py` `build_cron_health_snapshot`, or a sibling reader wired into `_read_runtime_snapshot` in `gateway_health_export.py`). Best-effort: never let a reader raise into the collection loop — wrap it and log a **content-free WARNING with the exception TYPE name only** (the pattern the cron and background-work readers use), so a future regression is visible instead of silently dropping the signal.
 2.  Register the dotted metric name in the observable-gauge `metric_names` list in `gateway_health_export.py::_start_metric_provider`. **A gauge that is emitted in the snapshot but not registered here is never observed.**
 3.  Add the export-table row and an alert example in this file.
 4.  If the deployment fronts the exporter with an OpenTelemetry Collector that uses a metric-name allowlist (a `filter/...` processor with `name != "..."` guards), add the new name there too — otherwise the collector drops it before the backend. This is not repo code, but it is the single most common reason a correctly-emitted new metric never appears; call it out in the PR so the deploying operator updates their collector config.
 
-### Adding a new subsystem (a new family of signals)
+### [Adding a new subsystem (a new family of signals)](#adding-a-new-subsystem-a-new-family-of-signals)Copy Anchor Link
 
 Mirror the cron pattern (`cron_health.py` + its wiring): put the read/projection logic in its own module, expose one `build_<subsystem>_health_snapshot()` that returns bounded `GatewayMetric`s (and events if any), and extend it into `_read_runtime_snapshot` with the same best-effort try/except-WARNING guard. Then do the "adding a metric" checklist for each new name, and the "adding an attribute" checklist for each new event attribute. Add a release-validation scenario below for the subsystem's failure mode.
 
-### Extending the error-class / status / source / state vocabularies
+### [Extending the error-class / status / source / state vocabularies](#extending-the-error-class--status--source--state-vocabularies)Copy Anchor Link
 
 These are the closed enums that keep the plane bounded. Extend the SET, then the classifier, never one without the other:
 
@@ -227,13 +241,15 @@ These are the closed enums that keep the plane bounded. Extend the SET, then the
 
 Rules: keep the vocabulary SMALL and operationally meaningful (an error class should map to an operator action, not to an exception subclass); a new bucket must match on a stable keyword, not on message text that could vary; update the `hermes.error_class = ...` list in this file's alert section and the enum's unit test so the contract is asserted, not frozen as a count.
 
-### Adding a content-free attribute to an existing event/span
+### [Adding a content-free attribute to an existing event/span](#adding-a-content-free-attribute-to-an-existing-eventspan)Copy Anchor Link
 
 Add the key to the emitter's per-kind `keep_by_kind` allowlist in `agent/monitoring/otlp_exporter.py::_span_attrs` (unlisted keys are dropped), run it through redaction if it is ever string-shaped, and — as with metrics — if the deployment's collector has a span-attribute `keep_keys(...)` allowlist, add the attribute there too or it is stripped in transit.
 
-### Verify the whole chain, not just emission
+### [Verify the whole chain, not just emission](#verify-the-whole-chain-not-just-emission)Copy Anchor Link
 
 Emitting is necessary but not sufficient. Confirm the signal survives all the way to the backend, because the enums, the `metric_names` registration, the emitter attribute allowlist, and any collector allowlist each drop unlisted values with no error:
+
+Copy Text
 
 ```
 hermes monitoring status                 # posture
@@ -244,7 +260,7 @@ python scripts/observability/gateway_health_export_probe.py \
 
 Decode the captured OTLP payload and assert the new name/attribute is present AND that no content leaked. When a real collector sits in front, add its allowlist entries and re-verify against the backend, not just the local capture.
 
-## Status reports to a deployment URL
+## [Status reports to a deployment URL](#status-reports-to-a-deployment-url)Copy Anchor Link
 
 Separate from the OTLP export above, and off unless the hosting deployment turns it on. A deployment that wants to know its gateway is alive without polling it stamps `GATEWAY_STATUS_REPORT_URL` into the gateway's launch environment. The gateway then POSTs a small report to that URL about every two minutes (`beat`). When it suspends its own machine under scale-to-zero, it starts one more (`goodbye`) just before it asks for the suspend, and does not wait for it. No beat follows a goodbye for up to a minute, so a late beat cannot contradict it while the machine goes down. A gateway whose suspend was not accepted, or that sees its wall clock jump as it does when its machine resumes, sends its next beat without waiting out the minute.
 
@@ -302,6 +318,22 @@ The release version, as `/api/status` shows it; absent when it could not be read
 
 The contract and its test vectors are in `tests/fixtures/status_report/v1/`; the code is `gateway/status_report/`.
 
-## Boundaries and roadmap
+## [Boundaries and roadmap](#boundaries-and-roadmap)Copy Anchor Link
 
 The `hermes monitoring` CLI intentionally exposes `status` only. This first release covers only Hermes Agent-owned service-health and operational-diagnostic signals, including Hermes Agent-owned Relay transport health. Team Gateway's authoritative shared connector/platform state is explicitly out of scope, as are product analytics, audit/quality reporting, and detailed execution traces. Shared client usage metrics and enterprise trace telemetry are being designed on the NeMo Relay integration with their own consent, policy, and export boundaries; this monitoring plane stays narrow so an operator can enable it without touching any content-bearing signal. The telemetry surface may be reorganized as that lands.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-monitoring.md)
+
+[
+
+Egress proxy internals
+
+Previous Page
+
+](/docs/developer-guide/egress-internals)[
+
+Relay ↔ Connector Contract
+
+Next Page
+
+](/docs/developer-guide/relay-connector-contract)

@@ -1,10 +1,12 @@
-# Merger Model
+# Merger ModelCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-merger-model
 
+FeaturesSkillsOptionalfinance
+
 Build M&A accretion/dilution workbooks in Excel.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,23 +40,23 @@ Related skills
 
 [`excel-author`](/docs/user-guide/skills/optional/finance/finance-excel-author), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`dcf-model`](/docs/user-guide/skills/optional/finance/finance-dcf-model), [`3-statement-model`](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-## Environment
+## [Environment](#environment)Copy Anchor Link
 
 This skill assumes **headless openpyxl** — you are producing an .xlsx file on disk. Follow the `excel-author` skill's conventions for cell coloring, formulas, named ranges, and sensitivity tables. Recalculate before delivery: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`.
 
-# Merger Model
+# [Merger Model](#merger-model-1)Copy Anchor Link
 
 Build accretion/dilution analysis for M&A transactions. Models pro forma EPS impact, synergy sensitivities, and purchase price allocation. Use when evaluating a potential acquisition, preparing merger consequences analysis for a pitch, or advising on deal terms.
 
-## Workflow
+## [Workflow](#workflow)Copy Anchor Link
 
-### Step 1: Gather Inputs
+### [Step 1: Gather Inputs](#step-1-gather-inputs)Copy Anchor Link
 
 **Acquirer:**
 
@@ -79,7 +81,7 @@ Build accretion/dilution analysis for M&A transactions. Models pro forma EPS imp
 -   Transaction fees and financing costs
 -   Expected close date
 
-### Step 2: Purchase Price Analysis
+### [Step 2: Purchase Price Analysis](#step-2-purchase-price-analysis)Copy Anchor Link
 
 Item
 
@@ -99,7 +101,7 @@ EV / EBITDA implied
 
 P/E implied
 
-### Step 3: Sources & Uses
+### [Step 3: Sources & Uses](#step-3-sources--uses)Copy Anchor Link
 
 Sources
 
@@ -127,7 +129,7 @@ Financing fees
 
 **Total**
 
-### Step 4: Pro Forma EPS (Accretion / Dilution)
+### [Step 4: Pro Forma EPS (Accretion / Dilution)](#step-4-pro-forma-eps-accretion--dilution)Copy Anchor Link
 
 Calculate year-by-year (Year 1-3):
 
@@ -157,7 +159,7 @@ Pro forma shares
 
 **Accretion / (Dilution) %**
 
-### Step 5: Sensitivity Analysis
+### [Step 5: Sensitivity Analysis](#step-5-sensitivity-analysis)Copy Anchor Link
 
 **Accretion/Dilution vs. Synergies and Offer Premium:**
 
@@ -195,11 +197,11 @@ Year 1
 
 Year 2
 
-### Step 6: Breakeven Synergies
+### [Step 6: Breakeven Synergies](#step-6-breakeven-synergies)Copy Anchor Link
 
 Calculate the minimum synergies needed for the deal to be EPS-neutral in Year 1.
 
-### Step 7: Output
+### [Step 7: Output](#step-7-output)Copy Anchor Link
 
 -   Excel workbook with:
     -   Assumptions tab
@@ -210,7 +212,7 @@ Calculate the minimum synergies needed for the deal to be EPS-neutral in Year 1.
     -   Breakeven analysis
 -   One-page merger consequences summary for pitch book
 
-## Important Notes
+## [Important Notes](#important-notes)Copy Anchor Link
 
 -   Always show both GAAP and adjusted (cash) EPS where relevant
 -   Stock deals: use acquirer's current price for exchange ratio, note dilution from new shares
@@ -219,7 +221,7 @@ Calculate the minimum synergies needed for the deal to be EPS-neutral in Year 1.
 -   Don't forget foregone interest income on cash used and new interest expense on debt raised
 -   Tax rate on synergies and interest adjustments should match the acquirer's marginal rate
 
-## Data sources — MCP first, web fallback
+## [Data sources — MCP first, web fallback](#data-sources--mcp-first-web-fallback)Copy Anchor Link
 
 Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Those are commercial financial-data MCPs from the original Cowork plugin context. In Hermes:
 
@@ -231,6 +233,22 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
     -   User-provided data (explicitly ask when the context doesn't have it)
 -   **Never fabricate**. If a multiple, precedent, or filing number can't be sourced, flag the cell as `[UNSOURCED]` and surface it to the user.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-merger-model.md)
+
+[
+
+Lbo Model
+
+Previous Page
+
+](/docs/user-guide/skills/optional/finance/finance-lbo-model)[
+
+Polymarket
+
+Next Page
+
+](/docs/user-guide/skills/optional/finance/finance-polymarket)

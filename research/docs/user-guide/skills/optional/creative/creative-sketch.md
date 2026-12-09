@@ -1,10 +1,12 @@
-# Sketch
+# SketchCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-sketch
 
+FeaturesSkillsOptionalcreative
+
 Throwaway HTML mockups: 2-3 design variants to compare.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,38 +40,40 @@ Related skills
 
 [`spike`](/docs/user-guide/skills/bundled/software-development/software-development-spike), [`claude-design`](/docs/user-guide/skills/bundled/creative/creative-claude-design), [`popular-web-designs`](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Sketch
+# [Sketch](#sketch-1)Copy Anchor Link
 
 Use this skill when the user wants to **see a design direction before committing** to one — exploring a UI/UX idea as disposable HTML mockups. The point is to generate 2-3 interactive variants so the user can compare visual directions side-by-side, not to produce shippable code.
 
 Load this when the user says things like "sketch this screen", "show me what X could look like", "compare layout A vs B", "give me 2-3 takes on this UI", "let me see some variants", "mockup this before I build".
 
-## When NOT to use this
+## [When NOT to use this](#when-not-to-use-this)Copy Anchor Link
 
 -   User wants a production component — use `claude-design` or build it properly
 -   User wants a polished one-off HTML artifact (landing page, deck) — `claude-design`
 -   User wants a diagram — `excalidraw`, `architecture-diagram`
 -   The design is already locked — just build it
 
-## If the user has the full GSD system installed
+## [If the user has the full GSD system installed](#if-the-user-has-the-full-gsd-system-installed)Copy Anchor Link
 
 If `gsd-sketch` shows up as a sibling skill (installed via `npx get-shit-done-cc --hermes`), you can use **`gsd-sketch`** for the fuller workflow: persistent `.planning/sketches/` with MANIFEST, frontier mode analysis, consistency audits across past sketches, and integration with the rest of GSD. This skill is the lightweight standalone version — one-off sketching without the state machinery.
 
 > **Note:** The upstream GSD project ([gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done)) is **archived / no longer maintained** on GitHub. The npm package (`get-shit-done-cc`) still installs, but treat it as an archived community project — this standalone `sketch` skill is the maintained path and needs nothing extra.
 
-## Core method
+## [Core method](#core-method)Copy Anchor Link
+
+Copy Text
 
 ```
 intake  →  variants  →  head-to-head  →  pick winner (or iterate)
 ```
 
-### 1\. Intake (skip if the user already gave you enough)
+### [1\. Intake (skip if the user already gave you enough)](#1-intake-skip-if-the-user-already-gave-you-enough)Copy Anchor Link
 
 Before generating variants, get three things — one question at a time, not all at once:
 
@@ -79,7 +83,7 @@ Before generating variants, get three things — one question at a time, not all
 
 Reflect each answer briefly before the next question. If the user already gave you all three upfront, skip straight to variants.
 
-### 2\. Variants (2-3, never 1, rarely 4+)
+### [2\. Variants (2-3, never 1, rarely 4+)](#2-variants-2-3-never-1-rarely-4)Copy Anchor Link
 
 Produce **2-3 variants** in one go. Each variant is a complete, standalone HTML file. Don't describe variants — build them. The point is comparison.
 
@@ -95,6 +99,8 @@ Pick one axis and pull apart from it. Two variants that differ only in accent co
 
 **Variant naming:** describe the stance, not the number.
 
+Copy Text
+
 ```
 sketches/
 ├── 001-calm-editorial/
@@ -108,7 +114,7 @@ sketches/
     └── README.md
 ```
 
-### 3\. Make them real HTML
+### [3\. Make them real HTML](#3-make-them-real-html)Copy Anchor Link
 
 Each variant is a **single self-contained HTML file**:
 
@@ -122,6 +128,8 @@ Open it in a browser. If it looks broken, fix it before showing the user.
 
 **Verify variants visually — use Hermes' `browser_exec`.** Don't just write HTML and hope it renders; load each variant and look at it:
 
+Copy Text
+
 ```
 browser_exec(code='''
 # Checking sketch 001 renders cleanly
@@ -134,6 +142,8 @@ capture_screenshot()
 Look at the attached screenshot and ask: does this layout look clean and readable, any visible bugs (overlapping text, unstyled elements, broken images)? (non-vision models: `vision_analyze` the printed path with that question). It catches layout bugs that pure source inspection misses (e.g. a font import that silently failed, a flex container that collapsed). Fix and reload (`goto_url(...)` with the same URL) until each variant looks right.
 
 **Default CSS reset + system font stack** for fast starts:
+
+Copy Text
 
 ```
 <style>
@@ -149,9 +159,11 @@ Look at the attached screenshot and ask: does this layout look clean and readabl
 </style>
 ```
 
-### 4\. Variant README
+### [4\. Variant README](#4-variant-readme)Copy Anchor Link
 
 Each variant's `README.md` answers:
+
+Copy Text
 
 ```
 ## Variant: {stance name}
@@ -173,9 +185,11 @@ One sentence on the principle driving this variant.
 - The kind of user or use case this variant actually serves
 ```
 
-### 5\. Head-to-head
+### [5\. Head-to-head](#5-head-to-head)Copy Anchor Link
 
 After all variants are built, present them as a comparison. Don't just list — **opinionate**:
+
+Copy Text
 
 ```
 ## Three takes on the home screen
@@ -192,9 +206,11 @@ After all variants are built, present them as a comparison. Don't just list — 
 
 Let the user pick a winner, or combine two into a hybrid, or ask for another round.
 
-## Theming (when the project has a visual identity)
+## [Theming (when the project has a visual identity)](#theming-when-the-project-has-a-visual-identity)Copy Anchor Link
 
 If the user has an existing theme (colors, fonts, tokens), put shared tokens in `sketches/themes/tokens.css` and `@import` them in each variant. Keep tokens minimal:
+
+Copy Text
 
 ```
 /* sketches/themes/tokens.css */
@@ -211,7 +227,7 @@ If the user has an existing theme (colors, fonts, tokens), put shared tokens in 
 
 Don't over-tokenize a throwaway sketch — three colors and one font is usually enough.
 
-## Interactivity bar
+## [Interactivity bar](#interactivity-bar)Copy Anchor Link
 
 A sketch is interactive enough when the user can:
 
@@ -221,7 +237,7 @@ A sketch is interactive enough when the user can:
 
 More than that is over-engineering a throwaway. Less than that is a screenshot.
 
-## Frontier mode (picking what to sketch next)
+## [Frontier mode (picking what to sketch next)](#frontier-mode-picking-what-to-sketch-next)Copy Anchor Link
 
 If sketches already exist and the user says "what should I sketch next?":
 
@@ -233,7 +249,7 @@ If sketches already exist and the user says "what should I sketch next?":
 
 Propose 2-4 named candidates. Let the user pick.
 
-## Output
+## [Output](#output)Copy Anchor Link
 
 -   Create `sketches/` (or `.planning/sketches/` if the user is using GSD conventions) in the repo root
 -   One subdir per variant: `NNN-stance-name/index.html` + `README.md`
@@ -241,6 +257,8 @@ Propose 2-4 named candidates. Let the user pick.
 -   Keep variants disposable — a sketch that you felt the need to preserve should be promoted into real project code, not curated as an asset
 
 **Typical tool sequence for one variant:**
+
+Copy Text
 
 ```
 terminal("mkdir -p sketches/001-calm-editorial")
@@ -252,6 +270,22 @@ browser_exec(code='new_tab("file:///abs/path/sketches/001-calm-editorial/index.h
 
 Repeat for each variant, then present the comparison table.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 Adapted from the GSD (Get Shit Done) project's `/gsd-sketch` workflow — MIT © 2025 Lex Christopherson ([gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done)). The upstream GSD repo is now **archived/unmaintained** on GitHub; the `get-shit-done-cc` npm package still installs (`npx get-shit-done-cc --hermes --global`) and ships persistent sketch state, theme/variant pattern references, and consistency-audit workflows, but treat it as an archived community project.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-sketch.md)
+
+[
+
+Simple English
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-simple-english)[
+
+Social Media Content Calendar
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)

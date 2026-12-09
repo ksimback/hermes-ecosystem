@@ -1,6 +1,8 @@
-# WhatsApp Setup
+# WhatsApp SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp
+
+Messaging PlatformsPopular
 
 Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This works by emulating a WhatsApp Web session — **not** through the official WhatsApp Business API. No Meta developer account or Business verification is required.
 
@@ -26,7 +28,7 @@ WhatsApp Web Protocol Updates
 
 WhatsApp periodically updates their Web protocol, which can temporarily break compatibility with third-party bridges. When this happens, Hermes will update the bridge dependency. If the bot stops working after a WhatsApp update, pull the latest Hermes version first. A 405 reconnect loop means WhatsApp refused the WhatsApp Web build, not that the account logged out: see [WhatsApp Web version](#whatsapp-web-version) before re-pairing.
 
-## Multiple agents
+## [Multiple agents](#multiple-profiles)Copy Anchor Link
 
 The host multiplexer can serve a separate paired WhatsApp session for each agent. Run `hermes -p work whatsapp` to pair a secondary agent, then enable WhatsApp for that agent. An enabled agent without `creds.json` is skipped with the `whatsapp_unpaired` status and its pairing command.
 
@@ -35,6 +37,8 @@ An explicit `platforms.whatsapp.extra.bridge_port` takes precedence. Otherwise, 
 A secondary adopts a bridge already running on its port only when its own session pidfile identifies that process (pid, kernel start time, and the port it was started on), which is what a gateway crash leaves behind. An unhealthy one is reaped by that same identity and restarted. Any other process bound on the port is a fatal error for that agent only. Set `platforms.whatsapp.extra.bridge_port` to a distinct free port, or stop the process holding it. Other agents continue running. `hermes gateway status --profile work` reports the agent's own WhatsApp adapter rather than shared ingress.
 
 Agents that each run their own gateway, rather than one multiplexed gateway, all use port 3000 unless configured otherwise. Give each one a distinct port in that agent's `config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -47,11 +51,11 @@ A gateway identifies a running bridge by the session directory the bridge report
 
 A bridge left running by a crashed gateway is adopted only when it was started with the settings this gateway would start one with: DM and group policy, allowlists, mode, reply prefix, read receipts and the other bridge settings, plus the bridge's `package.json`. Otherwise it is restarted, without re-pairing. A bridge with no such record (one started by an older Hermes) is restarted once.
 
-### Bridge API authentication
+### [Bridge API authentication](#bridge-api-authentication)Copy Anchor Link
 
 The bridge listens on loopback only, but loopback does not identify the caller: any process on the same machine could otherwise read every inbound message (`GET /messages`) or send as you (`POST /send`). Each session therefore has a secret, `platforms/whatsapp/session/.bridge-token` (owner-only, created by the gateway on first start), and the bridge requires it as a bearer token on every route. Before adopting a bridge that is already running, the gateway first sends a challenge to `GET /auth-proof` and adopts the listener only when it proves it holds the secret, so an impostor that bound the port first never learns the token. A listener that fails the proof (another agent's bridge, which holds its own token, or an impostor) is never stopped by port: once this session's own bridge has been stopped by its pidfile, a listener still holding the port fails WhatsApp with `whatsapp_bridge_foreign_session`. Every newly spawned bridge gets a fresh secret. Cron and `hermes send` deliveries read the same file; they never create it, and a session that has not yet been started by the gateway reports `No WhatsApp bridge token`. A bridge launched by hand without `HERMES_WHATSAPP_BRIDGE_TOKEN` refuses to serve.
 
-## Two Modes
+## [Two Modes](#two-modes)Copy Anchor Link
 
 Mode
 
@@ -73,7 +77,7 @@ Quick setup, single user, testing
 
 * * *
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   **Node.js v20+** and **npm** — the WhatsApp bridge runs as a Node.js process
 -   **A phone with WhatsApp** installed (for scanning the QR code)
@@ -82,7 +86,9 @@ Ordinary QR pairing does not need a browser. Accounts that require passkey verif
 
 * * *
 
-## Step 1: Run the Setup Wizard
+## [Step 1: Run the Setup Wizard](#step-1-run-the-setup-wizard)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes whatsapp
@@ -104,9 +110,11 @@ The wizard will:
 
 Once paired, the wizard confirms the connection and exits. Your session is saved automatically.
 
-### Accounts requiring a passkey
+### [Accounts requiring a passkey](#accounts-requiring-a-passkey)Copy Anchor Link
 
 If WhatsApp requests a passkey after the QR scan, run the interactive setup with the path to your installed Chrome or Edge executable:
+
+Copy Text
 
 ```
 hermes whatsapp --passkey-browser "/absolute/path/to/browser"
@@ -124,7 +132,7 @@ If the QR code looks garbled, make sure your terminal is at least 60 columns wid
 
 * * *
 
-## Step 2: Getting a Second Phone Number (Bot Mode)
+## [Step 2: Getting a Second Phone Number (Bot Mode)](#step-2-getting-a-second-phone-number-bot-mode)Copy Anchor Link
 
 For bot mode, you need a phone number that isn't already registered with WhatsApp. Three options:
 
@@ -160,9 +168,11 @@ After getting the number:
 
 * * *
 
-## Step 3: Configure Hermes
+## [Step 3: Configure Hermes](#step-3-configure-hermes)Copy Anchor Link
 
 Add the following to your `~/.hermes/.env` file:
+
+Copy Text
 
 ```
 # Required
@@ -181,6 +191,8 @@ Setting `WHATSAPP_ALLOWED_USERS=*` allows **all** senders (equivalent to `WHATSA
 
 Optional behavior settings in `~/.hermes/config.yaml`:
 
+Copy Text
+
 ```
 unauthorized_dm_behavior: pair
 
@@ -191,11 +203,13 @@ whatsapp:
 -   `unauthorized_dm_behavior: pair` is the global default. Unknown DM senders get a pairing code.
 -   `whatsapp.unauthorized_dm_behavior: ignore` makes WhatsApp stay silent for unauthorized DMs, which is usually the better choice for a private number.
 
-### Group chats (bot mode)
+### [Group chats (bot mode)](#group-chats-bot-mode)Copy Anchor Link
 
 Groups are gated by **group policy**, not by the DM allowlist. `WHATSAPP_GROUP_POLICY` / `whatsapp.group_policy` defaults to `pairing`, which forwards nothing from groups. `allowlist` plus `WHATSAPP_GROUP_ALLOWED_USERS` / `whatsapp.group_allow_from` (comma-separated **group JIDs**, e.g. `120363001234567890@g.us`) admits the listed groups; `open` admits every group the bot is a member of. The sender is then checked like any other gateway principal: with `WHATSAPP_ALLOWED_USERS` set, a participant must be on it (or paired) — a sender WhatsApp addresses by LID matches through the phone number Baileys supplies alongside it, so a first contact with no `lid-mapping` file yet is not dropped; with no sender allowlist, `allowlist` trusts the group-JID list alone and admits every participant of a listed group, while `open` still needs the participant paired or `WHATSAPP_ALLOW_ALL_USERS=true`. By default the bot answers every admitted group message; set `require_mention: true` / `WHATSAPP_REQUIRE_MENTION=true` to answer only @mentions, replies to the bot, or `/commands` (groups in `free_response_chats` are exempt). Regex wake words go in `mention_patterns`. A captionless voice note can only match them with `voice_mention_patterns: true`, which transcribes the group voice note first (off by default: every unaddressed voice note then goes to your speech-to-text provider; the turn reuses that transcript).
 
 Then start the gateway:
+
+Copy Text
 
 ```
 hermes gateway              # Foreground
@@ -207,7 +221,7 @@ The gateway starts the WhatsApp bridge automatically using the saved session.
 
 * * *
 
-## Session Persistence
+## [Session Persistence](#session-persistence)Copy Anchor Link
 
 The Baileys bridge saves its session under `~/.hermes/platforms/whatsapp/session`. This means:
 
@@ -218,9 +232,11 @@ The Baileys bridge saves its session under `~/.hermes/platforms/whatsapp/session
 
 * * *
 
-## Re-pairing
+## [Re-pairing](#re-pairing)Copy Anchor Link
 
 If the session breaks (phone reset, WhatsApp update, manually unlinked), you'll see connection errors in the gateway logs. To fix it:
+
+Copy Text
 
 ```
 hermes whatsapp
@@ -230,7 +246,7 @@ This generates a fresh QR code. Scan it again and the session is re-established.
 
 * * *
 
-## WhatsApp Web version
+## [WhatsApp Web version](#whatsapp-web-version)Copy Anchor Link
 
 The bridge connects as a WhatsApp Web client and has to present a WhatsApp Web build that WhatsApp still accepts. By default it looks the build up on every connect: it asks both Baileys' published version and web.whatsapp.com and uses the newer one. When neither answers, it reuses the newest build it already saw in this run, and before any answer it falls back to the build bundled with Baileys, which WhatsApp is the most likely to refuse.
 
@@ -240,6 +256,8 @@ When WhatsApp refuses the build, the connection closes with **405**. A 405 is no
 -   **Pairing** (`hermes whatsapp`, dashboard): stops at once with WhatsApp's close code and the build it tried, instead of waiting for a QR that never comes.
 
 If automatic resolution keeps getting 405, update Hermes first (`hermes update`). As an emergency control you can pin the build in the agent's `config.yaml`:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml (or ~/.hermes/profiles/<name>/config.yaml)
@@ -255,13 +273,15 @@ whatsapp:
 
 * * *
 
-## Voice Messages
+## [Voice Messages](#voice-messages)Copy Anchor Link
 
 Hermes supports voice on WhatsApp:
 
 -   **Incoming:** Voice messages (`.ogg` opus) are automatically transcribed using the configured STT provider: local `faster-whisper`, Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`)
 -   **Outgoing:** TTS responses are sent as MP3 audio file attachments
 -   Agent responses are prefixed with "☤ **Hermes Agent**" by default. You can customize or disable this in `config.yaml`:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -275,21 +295,23 @@ When `send_read_receipts` is `true`, the adapter marks policy-accepted inbound m
 
 Delivery and read status of the messages Hermes sends is logged to `gateway.log`, one line per status change (`server_ack`, `delivered`, `read`, `played`, or `error` with WhatsApp's error code). In groups, each recipient's receipt is its own line with `recipient=`. Messages typed by a person on the linked phone are not logged.
 
+Copy Text
+
 ```
 [WhatsApp] WhatsApp delivery status: message=3EB0A1 chat=15551234567@s.whatsapp.net status=read at=1760000000
 ```
 
 * * *
 
-## Message Formatting & Delivery
+## [Message Formatting & Delivery](#message-formatting--delivery)Copy Anchor Link
 
 WhatsApp supports **streaming (progressive) responses** — the bot edits its message in real-time as the AI generates text, just like Discord and Telegram. Internally, WhatsApp is classified as a TIER\_MEDIUM platform for delivery capabilities.
 
-### Chunking
+### [Chunking](#chunking)Copy Anchor Link
 
 Long responses are automatically split into multiple messages at **4,096 characters** per chunk (WhatsApp's practical display limit). You don't need to configure anything — the gateway handles splitting and sends chunks sequentially.
 
-### WhatsApp-Compatible Markdown
+### [WhatsApp-Compatible Markdown](#whatsapp-compatible-markdown)Copy Anchor Link
 
 Standard Markdown in AI responses is automatically converted to WhatsApp's native formatting:
 
@@ -325,11 +347,11 @@ Inline URL
 
 Code blocks and inline code are preserved as-is since WhatsApp supports triple-backtick formatting natively.
 
-### Tool Progress
+### [Tool Progress](#tool-progress)Copy Anchor Link
 
 When the agent calls tools (web search, file operations, etc.), WhatsApp displays real-time progress indicators showing which tool is running. This is enabled by default — no configuration needed.
 
-### Native Polls, Clarify-as-Poll, and Locations
+### [Native Polls, Clarify-as-Poll, and Locations](#native-polls-clarify-as-poll-and-locations)Copy Anchor Link
 
 The Baileys-bridge adapter (bot mode) supports several native WhatsApp message types:
 
@@ -339,9 +361,11 @@ The Baileys-bridge adapter (bot mode) supports several native WhatsApp message t
 
 All of this works out of the box in bot (Baileys) mode; no configuration needed.
 
-### Message Batching (Debounce)
+### [Message Batching (Debounce)](#message-batching-debounce)Copy Anchor Link
 
 WhatsApp delivers each message individually, so a rapid burst (forwarded batches, paste-splits, multi-line text) would otherwise trigger a separate agent invocation per fragment — wasting tokens and producing several disjointed replies. The adapter buffers successive text messages from the same chat and dispatches them as one combined request after a short quiet period (default **0.3s**, extended to **1s** for very long fragments; capped at 2s / 4s). Tune via `config.yaml`:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -355,15 +379,17 @@ gateway:
 
 Set `text_batch_delay_seconds: 0` to dispatch each message immediately (disables batching).
 
-### Quoted Replies
+### [Quoted Replies](#quoted-replies)Copy Anchor Link
 
 Replying to (quoting) an earlier message gives the agent the quoted text as context. Quoting an image, voice note, video or document also attaches that file to the turn, so "what is this?" under a quoted image works — whether the attachment came from another person or from the bot itself (a cron-delivered chart, a generated image). WhatsApp only ships a thumbnail stub with a quote, so the file is resolved from the bridge's download cache (inbound media, in-memory for the bridge's lifetime) or from a local index of the bot's own sends (last 1000 messages); quotes of anything older arrive without the attachment.
 
 * * *
 
-## Customer-facing bot
+## [Customer-facing bot](#customer-facing-bot)Copy Anchor Link
 
 Defaults assume the people on the allowlist are you and your team. If the bot number answers customers (`WHATSAPP_ALLOWED_USERS=*`, `WHATSAPP_ALLOW_ALL_USERS=true`, or a list of customer numbers), everyone on the allowlist is trusted the same way, so harden the gateway before going live:
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -396,7 +422,7 @@ platforms:
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -440,7 +466,7 @@ The socket is up but the paired session no longer decrypts what contacts send (r
 
 **macOS: "Node.js not installed" but node works in terminal**
 
-launchd services don't inherit your shell PATH. Run `hermes gateway install` to re-snapshot your current PATH into the plist, then `hermes gateway start`. See the [Gateway Service docs](/docs/user-guide/messaging/#macos-launchd) for details.
+launchd services don't inherit your shell PATH. Run `hermes gateway install` to re-snapshot your current PATH into the plist, then `hermes gateway start`. See the [Gateway Service docs](/docs/user-guide/messaging#macos-launchd) for details.
 
 **Messages not being received**
 
@@ -452,13 +478,15 @@ Set `whatsapp.unauthorized_dm_behavior: ignore` in `~/.hermes/config.yaml` if yo
 
 * * *
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
 **Configure access control** before going live. Set `WHATSAPP_ALLOWED_USERS` with specific phone numbers (including country code, without the `+`), use `*` to allow everyone, or set `WHATSAPP_ALLOW_ALL_USERS=true`. Without any of these, the gateway **denies all incoming messages** as a safety measure.
 
 By default, unauthorized DMs still receive a pairing code reply. If you want a private WhatsApp number to stay completely silent to strangers, set:
+
+Copy Text
 
 ```
 whatsapp:
@@ -470,3 +498,19 @@ whatsapp:
 -   Use a **dedicated phone number** for the bot to isolate risk from your personal account
 -   If you suspect compromise, unlink the device from WhatsApp → Settings → Linked Devices
 -   Phone numbers in logs are partially redacted, but review your log retention policy
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp.md)
+
+[
+
+Slack
+
+Previous Page
+
+](/docs/user-guide/messaging/slack)[
+
+WhatsApp Business (Cloud API)
+
+Next Page
+
+](/docs/user-guide/messaging/whatsapp-cloud)

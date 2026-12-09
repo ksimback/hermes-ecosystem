@@ -1,6 +1,8 @@
-# TUI & Desktop from Worktrees
+# TUI & Desktop from WorktreesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/worktree-ui-dev
+
+Developer Guide
 
 The Python core runs fine from any [git worktree](/docs/user-guide/git-worktrees) — `cd` in and `hermes` just works. The two TypeScript surfaces do not: `ui-tui/` and `apps/desktop/` each need a populated `node_modules`, and a fresh `pnpm install` per worktree is slow and repeats for every branch you have checked out.
 
@@ -8,9 +10,18 @@ The Python core runs fine from any [git worktree](/docs/user-guide/git-worktrees
 
 They're developer conveniences, not shipped commands. Drop them in `~/.zshrc`; adapt paths to taste.
 
-## The deps-sharing model
+## [The deps-sharing model](#the-deps-sharing-model)Copy Anchor Link
 
 One checkout is the **deps checkout** — the one place you actually run `pnpm install`. Every other worktree links against it, and only re-installs locally when its lockfile diverges (a branch that bumps a dependency must not silently run against stale packages).
+
+```
+flowchart TD
+    A[htui / hgui in a worktree] --> B{pnpm-lock.yaml<br/>matches deps checkout?}
+    B -- yes --> C[symlink node_modules<br/>from deps checkout]
+    B -- no --> D[local pnpm install<br/>in this worktree]
+    C --> E[launch surface]
+    D --> E
+```
 
 Two env vars name the canonical checkout:
 
@@ -28,9 +39,11 @@ Where the desktop deps (`apps/desktop/node_modules`) live. Defaults to `HERMES_M
 
 Neither is read by Hermes itself — they're private to these helpers. The variables Hermes _does_ read are covered in [Environment Variables](/docs/reference/environment-variables).
 
-## `htui` — TUI from the worktree
+## [`htui` — TUI from the worktree](#htui--tui-from-the-worktree)Copy Anchor Link
 
 The Ink TUI has a dev path already: `hermes --tui --dev` runs the TypeScript sources via `tsx` instead of the prebuilt bundle. `htui` is a one-liner over it that also points the run at the current worktree's `ui-tui/`:
+
+Copy Text
 
 ```
 htui() {
@@ -47,11 +60,13 @@ htui() {
 
 `HERMES_TUI_DIR` points Hermes at a _prebuilt_ bundle (Nix, system packages), which has no source to hot-reload. If it's set in your shell, `hermes --tui --dev` exits with an error. Run `unset HERMES_TUI_DIR` before `htui`.
 
-## `hgui` — desktop app from the worktree
+## [`hgui` — desktop app from the worktree](#hgui--desktop-app-from-the-worktree)Copy Anchor Link
 
 The desktop app needs dependencies at both the repo root and `apps/desktop/`, a Vite server, and a Python backend. The stock `pnpm run dev` pins Vite to `5174`; Electron also defaults to CDP port `9222` and takes a single-instance lock on its user-data directory. Changing only the Vite port is not enough to run two desktops.
 
 This **zsh** example gives each launch an explicit slot (`HGUI_SLOT`, default `0`). Use a different slot in each terminal. It uses the [shared helpers](#shared-helpers) below and requires `lsof`:
+
+Copy Text
 
 ```
 hgui() (
@@ -97,6 +112,8 @@ hgui() (
 ```
 
 For example, after setting `HERMES_MAIN_CHECKOUT` and sourcing the helpers:
+
+Copy Text
 
 ```
 # Terminal 1: main checkout
@@ -154,9 +171,11 @@ The default `HERMES_HOME` is shared: sessions, configuration, credentials, and a
 
 Quit the app normally or press Ctrl-C in its launching terminal. `concurrently -k` manages its own child commands, and Electron owns its backend shutdown. Do not add a global `killport`, `pkill electron`, or a sweep of all `serve`/`dashboard --port 0` processes: those can terminate another instance. Remove the old `_hermes_gui_cleanup` trap if replacing an earlier version of this helper.
 
-## Shared helpers
+## [Shared helpers](#shared-helpers)Copy Anchor Link
 
 Both functions resolve the enclosing checkout and link deps the same way:
+
+Copy Text
 
 ```
 # The enclosing worktree, verified as a real Hermes checkout.
@@ -178,10 +197,26 @@ Why link only when locks match
 
 A symlink to a divergent `node_modules` is worse than no install — the worktree would build against packages its own lockfile never declared. Byte-comparing `pnpm-lock.yaml` is the cheap, exact guard: same lock ⇒ safe to borrow; different lock ⇒ `pnpm install --frozen-lockfile` locally. Vite realpaths symlinks before enforcing `server.fs.allow`, which is why `apps/desktop/vite.config.ts` whitelists the real `node_modules` location.
 
-## See also
+## [See also](#see-also)Copy Anchor Link
 
 -   [Git Worktrees](/docs/user-guide/git-worktrees) — the isolation model these helpers build on
 -   [TUI](/docs/user-guide/tui) — `hermes --tui --dev` and the `HERMES_TUI_DIR` prebuild path
 -   [Desktop App](/docs/user-guide/desktop) — building from source and the backend resolution ladder
 -   [`apps/desktop/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/apps/desktop/README.md) — dev server, sandbox script, and packaging
 -   [Environment Variables](/docs/reference/environment-variables) — every `HERMES_*` variable Hermes reads
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/worktree-ui-dev.md)
+
+[
+
+Contributing
+
+Previous Page
+
+](/docs/developer-guide/contributing)[
+
+Architecture
+
+Next Page
+
+](/docs/developer-guide/architecture)

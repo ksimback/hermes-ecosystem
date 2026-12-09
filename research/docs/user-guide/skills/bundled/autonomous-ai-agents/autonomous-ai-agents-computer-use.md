@@ -1,10 +1,12 @@
-# Computer Use
+# Computer UseCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use
 
+FeaturesSkillsBundledautonomous-ai-agents
+
 Drive the desktop background-first; escalate on signal.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,13 +36,13 @@ Tags
 
 `computer-use`, `desktop`, `automation`, `gui`, `cross-platform`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Computer Use (universal, any-model, cross-platform)
+# [Computer Use (universal, any-model, cross-platform)](#computer-use-universal-any-model-cross-platform)Copy Anchor Link
 
 You have a `computer_use` tool that drives the user's desktop in the **background** — your actions do NOT move the user's cursor, steal keyboard focus, or switch virtual desktops / Spaces. The user can keep typing in their editor while you click around in a browser in another window. This is the opposite of pyautogui-style automation.
 
@@ -48,15 +50,19 @@ Everything here works with any tool-capable model — Claude, GPT, Gemini, or an
 
 Hermes drives [cua-driver](https://github.com/trycua/cua) under the hood. This skill teaches the Hermes `computer_use` **action vocabulary**, which is NOT the driver's raw MCP vocabulary. Call the actions documented below and never the driver's tools by name: `capture` is a Hermes action that maps to the driver's `get_window_state`; `element=N` is a Hermes argument that the wrapper translates into the driver's `element_token` handle. If you see a driver-side error mentioning `snapshot_id`, `element_token`, or "no reviewed risk classification", you (or a stale description) called the raw driver vocabulary — go back to the actions below.
 
-## The canonical workflow
+## [The canonical workflow](#the-canonical-workflow)Copy Anchor Link
 
 **Step 1 — Capture first.** Almost every task starts with:
+
+Copy Text
 
 ```
 computer_use(action="capture", mode="som", app="<the app you're driving>")
 ```
 
 Returns a screenshot plus an indexed element list like:
+
+Copy Text
 
 ```
 #1  AXButton 'Back' @ (12, 80, 28, 28) [Chrome]
@@ -71,6 +77,8 @@ The role names match the host platform's accessibility framework (`AXButton` on 
 
 **Step 2 — Click by element index.** This is the single most important habit:
 
+Copy Text
+
 ```
 computer_use(action="click", element=7)
 ```
@@ -79,11 +87,13 @@ Much more reliable than pixel coordinates for every model. Claude was trained on
 
 **Step 3 — Verify.** After any state-changing action, re-capture. You can save a round-trip by asking for the post-action capture inline:
 
+Copy Text
+
 ```
 computer_use(action="click", element=7, capture_after=True)
 ```
 
-## Capture modes
+## [Capture modes](#capture-modes)Copy Anchor Link
 
 `mode`
 
@@ -113,7 +123,9 @@ Current drivers always return the screenshot AND the tree in one call; `mode` de
 
 **No vision model?** If your main model can't read images (or the provider rejects image tool results), Hermes routes the screenshot through the auxiliary vision model and you get a text description instead of pixels. Configure `auxiliary.vision` in `config.yaml` to pick that model, or use `mode="ax"` and drive by element index without a screenshot at all.
 
-## Actions
+## [Actions](#actions)Copy Anchor Link
+
+Copy Text
 
 ```
 capture           mode=som|vision|ax   app=…  (default: current app)
@@ -136,7 +148,7 @@ All actions accept optional `capture_after=True` to get a follow-up screenshot i
 
 The input actions (`click`, `double_click`, `right_click`, `middle_click`, `drag`, `scroll`, `type`, `key`) also accept `delivery_mode`. The optional `bring_to_front=True` request invokes a separately approved standalone focus tool before foreground input; it is never an input-action property.
 
-## The verify → escalate ladder (background-first)
+## [The verify → escalate ladder (background-first)](#the-verify--escalate-ladder-background-first)Copy Anchor Link
 
 cua-driver delivers input in the **background** by default (no focus steal), but that is the first rung, not the only one. Every input action returns a structured verdict; read it and climb only when the driver tells you to.
 
@@ -155,6 +167,8 @@ Walk it in order:
 4.  **Foreground.** After `effect:"suspected_noop"`, `code:"background_unavailable"`, or a verified pixel no-op, re-issue the SAME action with `delivery_mode="foreground"`. This briefly raises the window and restores focus after; pair with `bring_to_front=True` for a short sequence to avoid per-call flashes. It needs its own approval (it's a visible focus change) and is only appropriate when the user isn't actively working. Classic cases: Electron/Chromium consent dialogs (e.g. tldraw offline's "Run Script"), DirectInput games, raw-input canvases.
 5.  **Keystrokes verified-lost on a KDE/Qt editor → use the app's own I/O.** Some Qt text components (KTextEditor: Kate, KWrite, KDevelop) discard SYNTHETIC X keystrokes entirely — foreground `type` reports ok ("Typed N characters into the focused widget", `effect:"unverifiable"`) but a fresh AX capture shows the text never arrived, and raw XTest fails identically (proven live, Aug 2026 — it is the toolkit, not the driver; the same foreground route works on kcalc/Chrome). After ONE such verified-lost round trip, stop retrying input rungs: write the file with terminal/file tools and let the editor reload it, or drive the app's DBus/CLI interface. Never loop the ladder against a surface that verifiably swallows synthetic input.
 
+Copy Text
+
 ```
 computer_use(action="click", element=7)
 # → {effect: "suspected_noop", escalation: {recommended: "foreground", ...}}
@@ -164,11 +178,11 @@ computer_use(action="click", element=7, delivery_mode="foreground")
 
 **Escalate to foreground as a REACTION to a returned signal, never as a prediction** from the app being Electron/Chromium/GTK. A confirmed effect is done and must not be duplicated. Different controls in the same app behave differently. Do NOT silently retry the same rung, and do NOT conclude "cua-driver can't drive this app" — climb the ladder. If `delivery_mode="foreground"` returns `code:"foreground_unsupported"`, the live action schema lacks that property; choose another verified rung without inferring support from the executable's reported version.
 
-## Page content is a separate toolset
+## [Page content is a separate toolset](#page-content-is-a-separate-toolset)Copy Anchor Link
 
 `computer_use` is desktop-only: it does not expose a typed route for browser page content (no `cua_browser_*` actions). For reading or acting on a page's DOM — navigation, clicking a link by text, typed input into a form field — use the separate `browser_exec` tool (Python CDP helpers driving a headless Chromium); its own schema documents the current contract. Reserve `computer_use` for browser _chrome_ (the address bar, permission prompts, extension popups, native dialogs) and anything else on screen that isn't page content.
 
-### Key shortcuts vary per platform
+### [Key shortcuts vary per platform](#key-shortcuts-vary-per-platform)Copy Anchor Link
 
 Use the host's idiomatic modifier:
 
@@ -216,16 +230,18 @@ App switcher
 
 When in doubt, capture and look for menu hints, or ask the user which shortcut to use.
 
-## Background rules (the whole point)
+## [Background rules (the whole point)](#background-rules-the-whole-point)Copy Anchor Link
 
 1.  **Never `raise_window=True`** unless the user explicitly asked you to bring a window to front. Input routing works without raising.
 2.  **Scope captures to an app** (`app="Chrome"`) — less noisy, fewer elements, doesn't leak other windows the user has open.
 3.  **Don't switch virtual desktops / Spaces.** cua-driver drives elements on any virtual desktop / Space regardless of which one is visible.
 4.  **The user can be on the same machine.** They might be typing in another window. Don't grab focus. Don't pop modals to the front.
 
-## Drag & drop
+## [Drag & drop](#drag--drop)Copy Anchor Link
 
 Prefer element indices:
+
+Copy Text
 
 ```
 computer_use(action="drag", from_element=3, to_element=17)
@@ -233,15 +249,19 @@ computer_use(action="drag", from_element=3, to_element=17)
 
 For a rubber-band selection on empty canvas, use coordinates:
 
+Copy Text
+
 ```
 computer_use(action="drag",
              from_coordinate=[100, 200],
              to_coordinate=[400, 500])
 ```
 
-## Scroll
+## [Scroll](#scroll)Copy Anchor Link
 
 Scroll the viewport under an element (most common):
+
+Copy Text
 
 ```
 computer_use(action="scroll", direction="down", amount=5, element=12)
@@ -249,21 +269,23 @@ computer_use(action="scroll", direction="down", amount=5, element=12)
 
 Or at a specific point:
 
+Copy Text
+
 ```
 computer_use(action="scroll", direction="down", amount=3, coordinate=[500, 400])
 ```
 
-## Managing what's focused
+## [Managing what's focused](#managing-whats-focused)Copy Anchor Link
 
 `list_apps` returns running apps with bundle IDs / process names, PIDs, and window counts. `focus_app` routes input to an app without raising it. You rarely need to focus explicitly — passing `app=...` to `capture` will target that app's frontmost window and every following input action goes to that same window (input actions ignore `app=`).
 
-## Delivering screenshots to the user
+## [Delivering screenshots to the user](#delivering-screenshots-to-the-user)Copy Anchor Link
 
 When the user is on a messaging platform (Telegram, Discord, etc.) and you took a screenshot they should see, save it somewhere durable and use `MEDIA:/absolute/path.png` in your reply. cua-driver's screenshots are PNG or JPEG bytes (mimeType is on the response); write them out with `write_file` or the terminal (`base64 -d`).
 
 On CLI, you can just describe what you see — the screenshot data stays in your conversation context.
 
-## Safety — these are hard rules
+## [Safety — these are hard rules](#safety--these-are-hard-rules)Copy Anchor Link
 
 -   **Never click permission dialogs, password prompts, payment UI, 2FA challenges, or anything the user didn't explicitly ask for.** Stop and ask instead.
 -   **Never type passwords, API keys, credit card numbers, or any secret.**
@@ -272,7 +294,7 @@ On CLI, you can just describe what you see — the screenshot data stays in your
 -   Don't interact with the user's browser tabs that are clearly personal (email, banking, Messages) unless that's the actual task.
 -   The agent cursor you see on screen (a tinted overlay following your moves) is YOUR run's cursor. It's a visual cue for the user that YOU are acting. The real OS cursor never moves.
 
-## Failure modes — what to do when things go sideways
+## [Failure modes — what to do when things go sideways](#failure-modes--what-to-do-when-things-go-sideways)Copy Anchor Link
 
 Symptom
 
@@ -318,15 +340,17 @@ Anything else weird
 
 **First action: ask the user to run `hermes computer-use doctor`.** It runs the cua-driver `health_report` MCP tool and prints a structured per-check matrix. Their output tells you (and them) exactly what's wrong
 
-## When NOT to use `computer_use`
+## [When NOT to use `computer_use`](#when-not-to-use-computer_use)Copy Anchor Link
 
 -   **Web automation you can do via the separate headless `browser_exec` tool** — it drives a real headless Chromium and are more reliable than driving the user's GUI browser. Reach for `computer_use` specifically when the task needs the user's actual native apps (Finder/Explorer/Files, Mail/ Outlook/Thunderbird, native chat clients, Figma, Logic, games, anything non-web).
 -   **File edits** — use `read_file` / `write_file` / `patch`, not `type` into an editor window.
 -   **Shell commands** — use `terminal`, not `type` into Terminal.app / Windows Terminal / gnome-terminal.
 
-## Going deeper — read the cua-driver skill pack
+## [Going deeper — read the cua-driver skill pack](#going-deeper--read-the-cua-driver-skill-pack)Copy Anchor Link
 
 Hermes intentionally keeps THIS skill focused on the Hermes-side `computer_use` action vocabulary. The platform-specific deep dives (macOS no-foreground contract, Windows UIA + Session 0, Linux AT-SPI + X11/Wayland nuances, recording trajectory + video, browser-page interaction, etc.) live in cua-driver's skill pack — same content the cua-driver team ships and maintains for every other agent harness.
+
+Copy Text
 
 ```
 cua-driver skills install
@@ -343,3 +367,19 @@ links the pack into `~/.hermes/skills/cua-driver` (Hermes is a detected agent; `
 -   `TESTS.md` — replay-by-trajectory workflow
 
 Those files describe the driver's OWN MCP tools (`get_window_state`, `element_token`, `snapshot_id`, …). Read them for platform context; keep calling the Hermes actions from this file — the wrapper does the translation.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
+
+[
+
+Codex
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)[
+
+Hermes Agent
+
+Next Page
+
+](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)

@@ -1,10 +1,12 @@
-# Test Driven Development
+# Test Driven DevelopmentCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development
 
+FeaturesSkillsBundledsoftware-development
+
 TDD: enforce RED-GREEN-REFACTOR, tests before code.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,15 +40,15 @@ Related skills
 
 [`systematic-debugging`](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging), [`subagent-driven-development`](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Test-Driven Development (TDD)
+# [Test-Driven Development (TDD)](#test-driven-development-tdd)Copy Anchor Link
 
-## Overview
+## [Overview](#overview)Copy Anchor Link
 
 Write the test first. Watch it fail. Write minimal code to pass.
 
@@ -54,7 +56,7 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 **Violating the letter of the rules is violating the spirit of the rules.**
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 **Always:**
 
@@ -71,7 +73,9 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
-## The Iron Law
+## [The Iron Law](#the-iron-law)Copy Anchor Link
+
+Copy Text
 
 ```
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
@@ -88,13 +92,15 @@ Write code before the test? Delete it. Start over.
 
 Implement fresh from tests. Period.
 
-## Red-Green-Refactor Cycle
+## [Red-Green-Refactor Cycle](#red-green-refactor-cycle)Copy Anchor Link
 
-### RED — Write Failing Test
+### [RED — Write Failing Test](#red--write-failing-test)Copy Anchor Link
 
 Write one minimal test showing what should happen.
 
 **Good test:**
+
+Copy Text
 
 ```
 def test_retries_failed_operations_3_times():
@@ -116,6 +122,8 @@ Clear name, tests real behavior, one thing.
 
 **Bad test:**
 
+Copy Text
+
 ```
 def test_retry_works():
     mock = MagicMock()
@@ -133,9 +141,11 @@ Vague name, tests mock not real code.
 -   Real code, not mocks (unless truly unavoidable)
 -   Name describes behavior, not implementation
 
-### Verify RED — Watch It Fail
+### [Verify RED — Watch It Fail](#verify-red--watch-it-fail)Copy Anchor Link
 
 **MANDATORY. Never skip.**
+
+Copy Text
 
 ```
 # Use terminal tool to run the specific test
@@ -152,11 +162,13 @@ Confirm:
 
 **Test errors?** Fix the error, re-run until it fails correctly.
 
-### GREEN — Minimal Code
+### [GREEN — Minimal Code](#green--minimal-code)Copy Anchor Link
 
 Write the simplest code to pass the test. Nothing more.
 
 **Good:**
+
+Copy Text
 
 ```
 def add(a, b):
@@ -164,6 +176,8 @@ def add(a, b):
 ```
 
 **Bad:**
+
+Copy Text
 
 ```
 def add(a, b):
@@ -183,9 +197,11 @@ Don't add features, refactor other code, or "improve" beyond the test.
 
 We'll fix it in REFACTOR.
 
-### Verify GREEN — Watch It Pass
+### [Verify GREEN — Watch It Pass](#verify-green--watch-it-pass)Copy Anchor Link
 
 **MANDATORY.**
+
+Copy Text
 
 ```
 # Run the specific test
@@ -205,7 +221,7 @@ Confirm:
 
 **Other tests fail?** Fix regressions now.
 
-### REFACTOR — Clean Up
+### [REFACTOR — Clean Up](#refactor--clean-up)Copy Anchor Link
 
 After green only:
 
@@ -218,15 +234,17 @@ Keep tests green throughout. Don't add behavior.
 
 **If tests fail during refactor:** Undo immediately. Take smaller steps.
 
-### Repeat
+### [Repeat](#repeat)Copy Anchor Link
 
 Next failing test for next behavior. One cycle at a time.
 
-## Avoid Horizontal Slices
+## [Avoid Horizontal Slices](#avoid-horizontal-slices)Copy Anchor Link
 
 Do **not** write all tests first and then all implementation. That is horizontal slicing: RED becomes "write a pile of imagined tests" and GREEN becomes "make the pile pass." It produces brittle tests because the tests are designed before the implementation has taught you what behavior and interface actually matter.
 
 Use vertical tracer bullets instead:
+
+Copy Text
 
 ```
 WRONG:
@@ -241,7 +259,7 @@ RIGHT:
 
 A tracer bullet is one end-to-end behavior slice. It proves the path works, teaches you about the interface, and keeps each next test grounded in what you just learned.
 
-## Why Order Matters
+## [Why Order Matters](#why-order-matters)Copy Anchor Link
 
 **"I'll write tests after to verify it works"**
 
@@ -291,7 +309,7 @@ No. Tests-after answer "What does this do?" Tests-first answer "What should this
 
 Tests-after are biased by your implementation. You test what you built, not what's required. Tests-first force edge case discovery before implementing.
 
-## Common Rationalizations
+## [Common Rationalizations](#common-rationalizations)Copy Anchor Link
 
 Excuse
 
@@ -341,7 +359,7 @@ Manual doesn't prove edge cases. You'll re-test every change.
 
 You're improving it. Add tests for the code you touch.
 
-## Red Flags — STOP and Start Over
+## [Red Flags — STOP and Start Over](#red-flags--stop-and-start-over)Copy Anchor Link
 
 If you catch yourself doing any of these, delete the code and restart with TDD:
 
@@ -360,7 +378,7 @@ If you catch yourself doing any of these, delete the code and restart with TDD:
 
 **All of these mean: Delete code. Start over with TDD.**
 
-## Verification Checklist
+## [Verification Checklist](#verification-checklist)Copy Anchor Link
 
 Before marking work complete:
 
@@ -375,7 +393,7 @@ Before marking work complete:
 
 Can't check all boxes? You skipped TDD. Start over.
 
-## When Stuck
+## [When Stuck](#when-stuck)Copy Anchor Link
 
 Problem
 
@@ -397,11 +415,13 @@ Test setup huge
 
 Extract helpers. Still complex? Simplify the design.
 
-## Hermes Agent Integration
+## [Hermes Agent Integration](#hermes-agent-integration)Copy Anchor Link
 
-### Running Tests
+### [Running Tests](#running-tests)Copy Anchor Link
 
 Use the `terminal` tool to run tests at each step:
+
+Copy Text
 
 ```
 # RED — verify failure
@@ -414,9 +434,11 @@ terminal("pytest tests/test_feature.py::test_name -v")
 terminal("pytest tests/ -q")
 ```
 
-### With delegate\_task
+### [With delegate\_task](#with-delegate_task)Copy Anchor Link
 
 When dispatching subagents for implementation, enforce TDD in the goal:
+
+Copy Text
 
 ```
 delegate_task(
@@ -437,20 +459,22 @@ delegate_task(
 )
 ```
 
-### With systematic-debugging
+### [With systematic-debugging](#with-systematic-debugging)Copy Anchor Link
 
 Bug found? Write failing test reproducing it. Follow TDD cycle. The test proves the fix and prevents regression.
 
 Never fix bugs without a test.
 
-## Testing Anti-Patterns
+## [Testing Anti-Patterns](#testing-anti-patterns)Copy Anchor Link
 
 -   **Testing mock behavior instead of real behavior** — mocks should verify interactions, not replace the system under test
 -   **Testing implementation details** — test behavior/results, not internal method calls
 -   **Happy path only** — always test edge cases, errors, and boundaries
 -   **Brittle tests** — tests should verify behavior, not structure; refactoring shouldn't break them
 
-## Final Rule
+## [Final Rule](#final-rule)Copy Anchor Link
+
+Copy Text
 
 ```
 Production code → test exists and failed first
@@ -458,3 +482,19 @@ Otherwise → not TDD
 ```
 
 No exceptions without the user's explicit permission.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
+
+[
+
+Systematic Debugging
+
+Previous Page
+
+](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)[
+
+Blocked Page Recovery
+
+Next Page
+
+](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)

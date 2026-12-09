@@ -1,6 +1,8 @@
-# Skills System
+# Skills SystemCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/skills
+
+FeaturesCore
 
 Skills are on-demand knowledge documents the agent can load when needed. They follow a **progressive disclosure** pattern to minimize token usage and are compatible with the [agentskills.io](https://agentskills.io/specification) open standard.
 
@@ -13,9 +15,11 @@ See also:
 -   [Bundled Skills Catalog](/docs/reference/skills-catalog)
 -   [Official Optional Skills Catalog](/docs/reference/optional-skills-catalog)
 
-## Desktop install links
+## [Desktop install links](#install-from-the-website)Copy Anchor Link
 
 Skill cards on the [Hermes Marketplace](https://hermesagent.com/marketplace) have an **Install in Hermes** button that opens one of these links. Hermes Desktop accepts install links with a URL-encoded, source-qualified skill target: `official/...` for optional skills, `clawhub/...` for ClawHub, and an explicit repository path for bundled skills rather than an ambiguous bare name. Use the same target with `hermes skills install <identifier>`:
+
+Copy Text
 
 ```
 hermes://skill/install?identifier=official%2Fsecurity%2F1password
@@ -25,7 +29,7 @@ Desktop shows **Install “skill-name”?** with separate **Source** and **Insta
 
 The `skill/install` route needs an updated Desktop build. If the app is missing or does not recognize the link, run `hermes skills install <identifier>` with the same source-qualified target.
 
-## Starting with a blank slate
+## [Starting with a blank slate](#starting-with-a-blank-slate)Copy Anchor Link
 
 By default every agent is seeded with the bundled skill catalog, and each `hermes update` adds any newly bundled skills. If you want an agent with **no bundled skills** — and that stays empty across updates — you have two paths:
 
@@ -33,11 +37,15 @@ By default every agent is seeded with the bundled skill catalog, and each `herme
 
 **At agent creation time** (named agents):
 
+Copy Text
+
 ```
 hermes profile create research --no-skills
 ```
 
 **On an already-installed agent** (default or named), toggle it at runtime:
+
+Copy Text
 
 ```
 hermes skills opt-out            # stop future seeding — nothing on disk is touched
@@ -51,9 +59,11 @@ Safe by default
 
 `hermes skills opt-out` only stops _future_ seeding — it never deletes anything already on disk. The optional `--remove` flag deletes bundled skills **only** when they are unmodified (byte-identical to the version Hermes installed). Skills you have edited, skills installed from the hub, and skills you wrote yourself are always kept.
 
-## Using Skills
+## [Using Skills](#using-skills)Copy Anchor Link
 
 Every installed skill is automatically available as a slash command:
+
+Copy Text
 
 ```
 # In the CLI or any messaging platform:
@@ -66,15 +76,19 @@ Every installed skill is automatically available as a slash command:
 /excalidraw
 ```
 
-### Stacking multiple skills in one command
+### [Stacking multiple skills in one command](#stacking-multiple-skills-in-one-command)Copy Anchor Link
 
 You can invoke several skills in a single message by chaining slash commands at the start — every leading `/skill` token (up to 5) is loaded, and the rest becomes your instruction:
+
+Copy Text
 
 ```
 /github-pr-workflow /test-driven-development fix issue #123 and open a PR
 ```
 
 Parsing stops at the first token that isn't an installed skill, so arguments that happen to start with `/` (like file paths) are never swallowed:
+
+Copy Text
 
 ```
 /ocr-and-documents ~/.hermes/cache/scratch/scan.pdf extract the tables   # loads one skill; ~/.hermes/cache/scratch/scan.pdf is the argument
@@ -86,14 +100,18 @@ For combinations you use repeatedly, prefer a [skill bundle](#skill-bundles) —
 
 You can also interact with skills through natural conversation:
 
+Copy Text
+
 ```
 hermes chat --toolsets skills -q "What skills do you have?"
 hermes chat --toolsets skills -q "Show me the axolotl skill"
 ```
 
-## Learning a skill from sources (`/learn`)
+## [Learning a skill from sources (`/learn`)](#learning-a-skill-from-sources-learn)Copy Anchor Link
 
 `/learn` is the fast way to turn something you already know — or a pile of reference material — into a reusable skill, without hand-writing the `SKILL.md`. It is open-ended: point it at _anything you can describe_ and the agent gathers the material with the tools it already has, then authors a skill that follows the [house authoring standards](#skillmd-format) (≤60-char description, the standard section order, Hermes-tool framing, no invented commands).
+
+Copy Text
 
 ```
 # A local SDK or doc directory — read with read_file / search_files
@@ -112,7 +130,7 @@ hermes chat --toolsets skills -q "Show me the axolotl skill"
 /learn ~/books/designing-data-intensive-applications.pdf
 ```
 
-### Large sources become knowledge-base skills
+### [Large sources become knowledge-base skills](#large-sources-become-knowledge-base-skills)Copy Anchor Link
 
 When the source is a book, a stack of papers, a spec, or a large docs folder, the agent doesn't cram it into one file or reduce it to a lossy summary. Instead it authors an **expansive knowledge-base skill**: a lean `SKILL.md` carrying the source's core mental models plus an index, with one distilled file per chapter or topic under `references/` (plus a glossary or cheatsheet when the source earns them). Reference files cost nothing until a question needs one — the agent loads them on demand with `skill_view`, so query cost stays proportional to the answer, not the source. Re-running `/learn` with new material on the same topic folds it into the existing skill rather than creating a duplicate.
 
@@ -122,9 +140,11 @@ Because the live agent does the sourcing, `/learn` works the same in the CLI, th
 
 There is no model-tool footprint: `/learn` builds a standards-guided prompt and hands it to the agent as a normal turn. The agent saves the result with the `skill_manage` tool, so the [write-approval gate](#gating-agent-skill-writes-skillswrite_approval) applies if you have it on.
 
-## Progressive Disclosure
+## [Progressive Disclosure](#progressive-disclosure)Copy Anchor Link
 
 Skills use a token-efficient loading pattern:
+
+Copy Text
 
 ```
 Level 0: skills_list()           → [{name, description, category}, ...]   (~3k tokens)
@@ -134,11 +154,13 @@ Level 2: skill_view(name, path)  → Specific reference file       (varies)
 
 The agent only loads the full skill content when it actually needs it.
 
-### Skills added during a conversation
+### [Skills added during a conversation](#skills-added-during-a-conversation)Copy Anchor Link
 
 The list of skills the agent picks from is part of the conversation's system prompt, which stays fixed so the provider's prompt cache keeps working. When a skill is installed, created or removed while a conversation is open (from the Skills Hub, `hermes skills install` in another terminal, a plugin, the curator, or the agent itself), your next message to the agent carries a short note naming the new skills with their descriptions and the removed ones. The note is sent once per change; the system prompt itself picks up the change at the next compaction. `/reload skills` is not needed for this, it still refreshes the `/skill-name` slash commands.
 
-## SKILL.md Format
+## [SKILL.md Format](#skillmd-format)Copy Anchor Link
+
+Copy Text
 
 ```
 ---
@@ -175,7 +197,7 @@ Trigger conditions for this skill.
 How to confirm it worked.
 ```
 
-### Platform-Specific Skills
+### [Platform-Specific Skills](#platform-specific-skills)Copy Anchor Link
 
 Skills can restrict themselves to specific operating systems using the `platforms` field:
 
@@ -195,6 +217,8 @@ Linux
 
 Windows
 
+Copy Text
+
 ```
 platforms: [macos]            # macOS only (e.g., iMessage, Apple Reminders, FindMy)
 platforms: [macos, linux]     # macOS and Linux
@@ -202,17 +226,19 @@ platforms: [macos, linux]     # macOS and Linux
 
 When set, the skill is automatically hidden from the system prompt, `skills_list()`, and slash commands on incompatible platforms. If omitted, the skill loads on all platforms.
 
-## Skill output and media delivery
+## [Skill output and media delivery](#skill-output-and-media-delivery)Copy Anchor Link
 
 When a skill response (or any agent response) includes a bare absolute path to a media file — for example `/home/user/screenshots/diagram.png` — the gateway auto-detects it, strips it from the visible text, and delivers the file natively to the user's chat (Telegram photo, Discord attachment, etc.) instead of leaving the raw path in the message.
 
 For audio specifically, the `[[audio_as_voice]]` directive promotes audio files to native voice-message bubbles on platforms that support them (Telegram, WhatsApp).
 
-### Forcing document-style delivery: `[[as_document]]`
+### [Forcing document-style delivery: `[[as_document]]`](#forcing-document-style-delivery-as_document)Copy Anchor Link
 
 Sometimes you want the **opposite** of inline preview: you want the file delivered as a downloadable attachment, not a re-compressed image bubble. The classic example is a high-resolution screenshot or chart — Telegram's `sendPhoto` recompresses it to ~200 KB at 1280 px, destroying readability. A 1-2 MB PNG sent via `sendDocument` keeps the original bytes intact.
 
 If a response (or any text inside it — typically the last line) contains the literal directive `[[as_document]]`, every media path extracted from that response is delivered as a document/file attachment rather than an image bubble:
+
+Copy Text
 
 ```
 Here is your rendered chart:
@@ -231,9 +257,11 @@ Use it from a skill when:
 
 Platforms without a separate document path (e.g. SMS) fall back to whatever attachment mechanism they have.
 
-### Conditional Activation (Fallback Skills)
+### [Conditional Activation (Fallback Skills)](#conditional-activation-fallback-skills)Copy Anchor Link
 
 Skills can automatically show or hide themselves based on which tools are available in the current session. This is most useful for **fallback skills** — free or local alternatives that should only appear when a premium tool is unavailable.
+
+Copy Text
 
 ```
 metadata:
@@ -268,9 +296,11 @@ Same, but checks individual tools.
 
 Skills without any conditional fields behave exactly as before — they're always shown.
 
-## Secure Setup on Load
+## [Secure Setup on Load](#secure-setup-on-load)Copy Anchor Link
 
 Skills can declare required environment variables without disappearing from discovery:
+
+Copy Text
 
 ```
 required_environment_variables:
@@ -284,9 +314,11 @@ When a missing value is encountered, Hermes asks for it securely only when the s
 
 Once set, declared env vars are **automatically passed through** to `execute_code` and `terminal` sandboxes — the skill's scripts can use `$TENOR_API_KEY` directly. For non-skill env vars, use the `terminal.env_passthrough` config option. See [Environment Variable Passthrough](/docs/user-guide/security#environment-variable-passthrough) for details.
 
-### Skill Config Settings
+### [Skill Config Settings](#skill-config-settings)Copy Anchor Link
 
 Skills can also declare non-secret config settings (paths, preferences) stored in `config.yaml`:
+
+Copy Text
 
 ```
 metadata:
@@ -302,7 +334,9 @@ Settings are stored under `skills.config` in your config.yaml. `hermes config mi
 
 See [Skill Settings](/docs/user-guide/configuration#skill-settings) and [Creating Skills — Config Settings](/docs/developer-guide/creating-skills#config-settings-configyaml) for details.
 
-## Skill Directory Structure
+## [Skill Directory Structure](#skill-directory-structure)Copy Anchor Link
+
+Copy Text
 
 ```
 ~/.hermes/skills/                  # Single source of truth
@@ -329,13 +363,15 @@ See [Skill Settings](/docs/user-guide/configuration#skill-settings) and [Creatin
 
 Third-party URL and GitHub installs include `SKILL.md` plus the exact local files it references under `references/`, `templates/`, `scripts/`, `assets/`, and `examples/`. Unreferenced repository files are not copied. Hermes scans the complete quarantined bundle and records the source URL, exact content hash, scanner version, findings, timestamp, and fresh-or-cached status in `skills/.hub/lock.json`.
 
-### Advisory SkillEvaluator scan
+### [Advisory SkillEvaluator scan](#advisory-skillevaluator-scan)Copy Anchor Link
 
 In addition to the built-in security scanner (which enforces the install policy above), Hermes can run [NVIDIA SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) Tier 1 checks on every hub install as a second opinion. Tier 1 is deterministic and keyless — PII detection (leaked emails, personal paths, connection strings), unicode-smuggling detection, script lint, license compliance, and a static security scan via [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector).
 
 The scan is **advisory only**: findings are printed with file and line before the install confirmation, and the install continues. Findings that look like real credentials (private keys, cloud access keys, tokens, credentialed connection strings) are highlighted in red so you can review the flagged lines before deciding. PII-class findings are informational — the upstream scanner has known false-positive classes (e.g. `git@github.com` SSH syntax, documentation example emails), so they never block anything.
 
 To enable it, install the optional scanner binaries (the second one powers the `security` check; without it that check simply reports "not run"):
+
+Copy Text
 
 ```
 uv tool install --python 3.13 \
@@ -345,6 +381,8 @@ uv tool install "git+https://github.com/NVIDIA/SkillSpector.git@v2.9.5"
 
 Without the binary on PATH the scan is silently skipped. To turn it off entirely:
 
+Copy Text
+
 ```
 skills:
   tier1_advisory: false
@@ -352,11 +390,13 @@ skills:
 
 The dashboard's Browse-hub scan button returns the same advisory data in its response (`tier1` field) alongside the built-in scanner's verdict.
 
-## External Skill Directories
+## [External Skill Directories](#external-skill-directories)Copy Anchor Link
 
 If you maintain skills outside of Hermes — for example, a shared `~/.agents/skills/` directory used by multiple AI tools — you can tell Hermes to scan those directories too.
 
 Add `external_dirs` under the `skills` section in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 skills:
@@ -368,7 +408,7 @@ skills:
 
 Paths support `~` expansion and `${VAR}` environment variable substitution.
 
-### How it works
+### [How it works](#how-it-works)Copy Anchor Link
 
 -   **Create locally, update in place**: New agent-created skills are written to `~/.hermes/skills/` (or `skills.create_dir` when configured — see below). Existing skills are modified where they are found, including skills under `external_dirs`, when the agent uses `skill_manage` actions such as `patch` (targeted or full rewrite), `write_file`, `remove_file`, or `delete`.
 -   **External dirs are not a write-protection boundary**: If an external skill directory is writable by the Hermes process, agent-managed skill updates can change files in that directory. Use filesystem permissions or a separate agent/toolset setup if shared external skills must stay read-only.
@@ -376,7 +416,9 @@ Paths support `~` expansion and `${VAR}` environment variable substitution.
 -   **Full integration**: External skills appear in the system prompt index, `skills_list`, `skill_view`, and as `/skill-name` slash commands — no different from local skills.
 -   **Non-existent paths are silently skipped**: If a configured directory doesn't exist, Hermes ignores it without errors. Useful for optional shared directories that may not be present on every machine.
 
-### Example
+### [Example](#example)Copy Anchor Link
+
+Copy Text
 
 ```
 ~/.hermes/skills/               # Local (primary, read-write)
@@ -394,9 +436,11 @@ Paths support `~` expansion and `${VAR}` environment variable substitution.
 
 All four skills appear in your skill index. If you create a new skill called `my-custom-workflow` locally, it shadows the external version.
 
-## Redirecting Skill Creation (`skills.create_dir`)
+## [Redirecting Skill Creation (`skills.create_dir`)](#redirecting-skill-creation-skillscreate_dir)Copy Anchor Link
 
 By default the agent writes new skills to the agent-local `~/.hermes/skills/`. If you want agent-created skills to land somewhere else — a shared "brain" directory, a git-tracked repo, or a fleet-wide skills volume — set `create_dir` under the `skills` section:
+
+Copy Text
 
 ```
 skills:
@@ -412,9 +456,11 @@ What this changes:
 
 Paths support `~` expansion and `${VAR}` substitution; relative paths resolve against your Hermes home. Setting `create_dir` to the local skills dir is the same as leaving it unset.
 
-## Project-Local Skills
+## [Project-Local Skills](#project-local-skills)Copy Anchor Link
 
 Repos can carry their own skills, active only for sessions started inside that project — the same pattern other agent harnesses use for repo-local configuration. When you launch Hermes inside a git checkout, it looks for skills in:
+
+Copy Text
 
 ```
 <project-root>/.hermes/skills/    # Hermes-native location
@@ -423,15 +469,19 @@ Repos can carry their own skills, active only for sessions started inside that p
 
 The project root is the nearest ancestor directory containing `.git` (worktrees and submodules count).
 
-### Trusting a project
+### [Trusting a project](#trusting-a-project)Copy Anchor Link
 
 Skills are procedure documents the agent follows, so Hermes does **not** auto-load them from arbitrary cloned repos. The first time you run Hermes in a repo with project skills, the banner shows a notice:
+
+Copy Text
 
 ```
 ◆ 3 project skill(s) found in /home/you/myproject but not loaded — run `hermes skills trust` to enable them.
 ```
 
 Trust the repo once (from inside it, or by passing the path):
+
+Copy Text
 
 ```
 hermes skills trust             # trust the current repo
@@ -441,13 +491,13 @@ hermes skills untrust           # revoke
 
 Trusted roots are stored in `skills.trusted_project_dirs` in `~/.hermes/config.yaml`. Set `skills.project_discovery: false` to turn the feature off entirely (no scanning, no notices).
 
-### Precedence
+### [Precedence](#precedence)Copy Anchor Link
 
 Project skills are the **highest-precedence tier**: `project → local (~/.hermes/skills/) → skills.create_dir → external_dirs`. A project skill named `deploy` overrides a same-named agent or bundled skill for sessions inside that repo — that's the point: vendored repo skills win on their home turf, without touching your agent's own skills. Project skills are tagged `[project]` in the agent's skill index so provenance stays visible.
 
 Like external dirs, project skill directories are treated as repo-owned: autonomous skill maintenance (the curator) never modifies them, and new agent-created skills always go to `~/.hermes/skills/`.
 
-### Duplicate skill names
+### [Duplicate skill names](#duplicate-skill-names)Copy Anchor Link
 
 Every surface resolves a skill name the same way:
 
@@ -456,21 +506,23 @@ Every surface resolves a skill name the same way:
 
 Plugin skills use their own `plugin:skill` names and never collide with these.
 
-### Scan-time quarantine
+### [Scan-time quarantine](#scan-time-quarantine)Copy Anchor Link
 
 Trust is a repo-level decision, but a repo's skill content changes with every `git pull`. To close that gap, every project skill is scanned with the same security scanner used for Skills Hub installs before it enters the index. A skill whose scan verdict is **dangerous** (prompt-injection directives, credential-exfiltration commands, hidden-text tricks) is quarantined: it does not appear in the skill index, `skills_list`, slash commands, and refuses to load by name with an explanatory error. Scans are content-hash cached under `~/.hermes/cache/project_skill_scans/` (never inside your repo) and re-run automatically when the skill's content changes.
 
-### Non-interactive surfaces (cron, API, ACP)
+### [Non-interactive surfaces (cron, API, ACP)](#non-interactive-surfaces-cron-api-acp)Copy Anchor Link
 
 Cron jobs and other non-interactive surfaces inherit your interactive trust decision — they never prompt and never auto-trust. The project root resolves from the surface's working directory (a cron job's `workdir`, via the same mechanism the terminal tool uses). A cron job whose `workdir` is inside a repo you previously trusted loads that repo's project skills; a job in an untrusted or undecided repo loads none.
 
 In the TUI and Desktop the project root follows each **session's workspace** (the directory shown in the sidebar / set with the workspace picker), so starting `hermes --tui` inside a trusted repo registers its project skills as slash commands even when `terminal.cwd` is left at the default placeholder `.`; two sessions open in two repos each see their own.
 
-## Skill Bundles
+## [Skill Bundles](#skill-bundles)Copy Anchor Link
 
 Skill bundles are tiny YAML files that group several skills under a single slash command. When you run `/<bundle-name>`, every skill listed in the bundle loads at once — useful when a particular task always benefits from the same set of skills together.
 
-### Quick example
+### [Quick example](#quick-example)Copy Anchor Link
+
+Copy Text
 
 ```
 # Create a bundle for backend feature work
@@ -483,15 +535,19 @@ hermes bundles create backend-dev \
 
 Then in the CLI or any gateway platform:
 
+Copy Text
+
 ```
 /backend-dev refactor the auth middleware
 ```
 
 The agent receives all three skills loaded into one user message, with any text after the slash command attached as a user instruction.
 
-### YAML schema
+### [YAML schema](#yaml-schema)Copy Anchor Link
 
 Bundles live in **`~/.hermes/skill-bundles/<slug>.yaml`** and look like this:
+
+Copy Text
 
 ```
 name: backend-dev
@@ -512,7 +568,9 @@ Fields:
 -   `skills` (required, non-empty list) — skill names or paths relative to your skills directory. Use the same identifier you'd pass to `/<skill-name>`.
 -   `instruction` (optional) — extra guidance prepended to the loaded skill content. Useful for codifying "how we always use these together."
 
-### Managing bundles
+### [Managing bundles](#managing-bundles)Copy Anchor Link
+
+Copy Text
 
 ```
 # List all installed bundles
@@ -536,14 +594,14 @@ hermes bundles reload
 
 From inside a chat session, `/bundles` lists every installed bundle and its skills.
 
-### Behavior
+### [Behavior](#behavior)Copy Anchor Link
 
 -   **Bundles take precedence over individual skills** when slugs collide. If you name a bundle `research` and you also have a skill called `research`, `/research` invokes the bundle. This is intentional — you opted into the bundle by naming it.
 -   **Missing skills are skipped, not fatal.** If a bundle lists `skill-foo` and you haven't installed it, the bundle still loads the skills that do resolve, and the agent gets a note listing what was skipped.
 -   **Bundles work in every surface** — interactive CLI, TUI, dashboard chat, and every gateway platform (Telegram, Discord, Slack, …) — because dispatch is centralized in the same place as individual skill commands.
 -   **Bundles do not invalidate the prompt cache.** They generate a fresh user message at invocation time, the same way `/<skill-name>` does — no system prompt mutation.
 
-### When bundles beat installing each skill manually
+### [When bundles beat installing each skill manually](#when-bundles-beat-installing-each-skill-manually)Copy Anchor Link
 
 Use a bundle when:
 
@@ -553,13 +611,13 @@ Use a bundle when:
 
 A bundle is just a YAML alias — it doesn't install skills for you. The skills themselves must already be present (in `~/.hermes/skills/` or an external skill directory). Otherwise the bundle invocation just skips the missing ones.
 
-## Agent-Managed Skills (skill\_manage tool)
+## [Agent-Managed Skills (skill\_manage tool)](#agent-managed-skills-skill_manage-tool)Copy Anchor Link
 
 The agent can create, update, and delete its own skills via the `skill_manage` tool. This is the agent's **procedural memory** — when it figures out a non-trivial workflow, it saves the approach as a skill for future reuse.
 
 Skills and memory work together in the self-improvement loop: memory stores small durable facts that should always be in context, while skills store longer procedures that should load only when relevant. The background review can suggest or stage skill changes after a session, but the write-approval gate below lets you require human review before those changes land.
 
-### When the Agent Creates Skills
+### [When the Agent Creates Skills](#when-the-agent-creates-skills)Copy Anchor Link
 
 The system prompt asks the agent to record a non-trivial workflow with `skill_manage` for future reuse. In practice that covers:
 
@@ -567,13 +625,13 @@ The system prompt asks the agent to record a non-trivial workflow with `skill_ma
 -   When it hit errors or dead ends and found the working path
 -   When the user corrected its approach
 
-### What a skill entry looks like
+### [What a skill entry looks like](#what-a-skill-entry-looks-like)Copy Anchor Link
 
 A skill is the instructions for doing a class of task the most efficient and correct way, to your specifications: the procedure in order, the commands and tool calls that work, how you want the result to look, and the pitfalls that cost time. Whether written in a foreground turn, by the background review, or by the curator's consolidation pass, it captures **lessons, not logs**: a pitfall is a generalizable rule plus one clause of _why_ (the mechanism), attached to the step it affects, stated once. Incident narration, PR or issue numbers, dates, and quoted chat are not skill content; the rule has to stand without the story behind it. Always-on rules live in `SKILL.md` itself; `references/` holds a small set of files named by topic (a decision table, a recipe, provider quirks), extended in place rather than accumulated one file per session. Skills also do not restate what is already loaded every turn (the repo's `AGENTS.md`, tool schemas).
 
 `skill_manage` runs an advisory linter on `create`, on `SKILL.md` patches, and on `references/` writes and returns its findings in the tool result. Three rules exist specifically for this shape: `incident-log-shape` (a body dense in PR/issue numbers), `references-sprawl` (more than 60 reference files), and `oversized-body` (a `SKILL.md` body past ~24k chars — `skill_view` loads the whole file and it stays in context for the rest of the session). They warn; they never block a write.
 
-### Actions
+### [Actions](#actions)Copy Anchor Link
 
 Action
 
@@ -623,9 +681,11 @@ tip
 
 The targeted `patch` is preferred for updates — it's more token-efficient than a full rewrite because only the changed text appears in the tool call.
 
-### Gating agent skill writes (`skills.write_approval`)
+### [Gating agent skill writes (`skills.write_approval`)](#gating-agent-skill-writes-skillswrite_approval)Copy Anchor Link
 
 By default the agent writes skills freely — including from the [background self-improvement review](/docs/user-guide/features/memory#controlling-memory-writes-write_approval) that runs after a turn. If you'd rather approve every skill write first (small models that misjudge what they learned, secure environments, or just wanting eyes on the self-improvement loop), turn on the write-approval gate:
+
+Copy Text
 
 ```
 skills:
@@ -633,6 +693,8 @@ skills:
 ```
 
 When `write_approval: true`, every `skill_manage` write (create / edit / patch / delete / write\_file / remove\_file) is **staged** instead of committed — a SKILL.md is too large to review inline, so staging applies regardless of whether the write came from a foreground turn or the background review. It doesn't cover direct edits of skill files by the generic file tools or the terminal. Staged writes survive restarts under `~/.hermes/pending/skills/` and are reviewed with the same familiar approve/deny flow as dangerous commands:
+
+Copy Text
 
 ```
 /skills pending             # list staged skill writes + a one-line gist each
@@ -648,13 +710,15 @@ To stop the agent from changing one _specific_ skill at all, lock it: `hermes cu
 
 > The separate `skills.guard_agent_created` setting is a content scanner (dangerous-pattern heuristics), not an approval gate — the two are independent. See [Guard on agent-created skill writes](/docs/user-guide/configuration#guard-on-agent-created-skill-writes).
 
-## Skills Hub
+## [Skills Hub](#skills-hub)Copy Anchor Link
 
 Browse, search, install, and manage skills from online registries, `skills.sh`, direct well-known skill endpoints, and official optional skills.
 
 Unfiltered searches (CLI, TUI, and the dashboard) are answered from a cached centralized index that covers the external registries. That index is rebuilt periodically, so when it has no match for your query Hermes also asks `skills.sh`, ClawHub, LobeHub and well-known endpoints directly — a skill published minutes ago still shows up. That extra pass gets at most 8 seconds of the search budget, so a slow registry cannot turn a miss into a long wait. Custom GitHub taps are not part of that fallback (search them with `--source github`, or via the index once it catches up), and provider filters such as `--source nvidia` do not trigger it (those registries carry no provider data).
 
-### Common commands
+### [Common commands](#common-commands)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes skills browse                              # Browse all hub skills (official first)
@@ -681,7 +745,7 @@ hermes skills snapshot export setup.json          # Export skill config
 hermes skills tap add myorg/skills-repo           # Add a custom GitHub source
 ```
 
-### Supported hub sources
+### [Supported hub sources](#supported-hub-sources)Copy Anchor Link
 
 Source
 
@@ -725,11 +789,11 @@ Source-specific identifiers
 
 Community or marketplace integrations.
 
-### Integrated hubs and registries
+### [Integrated hubs and registries](#integrated-hubs-and-registries)Copy Anchor Link
 
 Hermes currently integrates with these skills ecosystems and discovery sources:
 
-#### 1\. Official optional skills (`official`)
+#### [1\. Official optional skills (`official`)](#1-official-optional-skills-official)Copy Anchor Link
 
 These are maintained in the Hermes repository itself and install with built-in trust.
 
@@ -737,12 +801,14 @@ These are maintained in the Hermes repository itself and install with built-in t
 -   Source in repo: `optional-skills/`
 -   Example:
 
+Copy Text
+
 ```
 hermes skills browse --source official
 hermes skills install official/security/1password
 ```
 
-#### 2\. skills.sh (`skills-sh`)
+#### [2\. skills.sh (`skills-sh`)](#2-skillssh-skills-sh)Copy Anchor Link
 
 This is Vercel's public skills directory. Hermes can search it directly, inspect skill detail pages, resolve alias-style slugs, and install from the underlying source repo.
 
@@ -751,13 +817,15 @@ This is Vercel's public skills directory. Hermes can search it directly, inspect
 -   Official Vercel skills repo: [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 -   Example:
 
+Copy Text
+
 ```
 hermes skills search react --source skills-sh
 hermes skills inspect skills-sh/vercel-labs/json-render/json-render-react
 hermes skills install skills-sh/vercel-labs/json-render/json-render-react --force
 ```
 
-#### 3\. Well-known skill endpoints (`well-known`)
+#### [3\. Well-known skill endpoints (`well-known`)](#3-well-known-skill-endpoints-well-known)Copy Anchor Link
 
 This is URL-based discovery from sites that publish `/.well-known/skills/index.json`. It is not a single centralized hub — it is a web discovery convention.
 
@@ -765,13 +833,15 @@ This is URL-based discovery from sites that publish `/.well-known/skills/index.j
 -   Reference server implementation: [vercel-labs/skills-handler](https://github.com/vercel-labs/skills-handler)
 -   Example:
 
+Copy Text
+
 ```
 hermes skills search https://mintlify.com/docs --source well-known
 hermes skills inspect well-known:https://mintlify.com/docs/.well-known/skills/mintlify
 hermes skills install well-known:https://mintlify.com/docs/.well-known/skills/mintlify
 ```
 
-#### 4\. Direct GitHub skills (`github`)
+#### [4\. Direct GitHub skills (`github`)](#4-direct-github-skills-github)Copy Anchor Link
 
 Hermes can install directly from GitHub repositories and GitHub-based taps. This is useful when you already know the repo/path or want to add your own custom source repo.
 
@@ -794,12 +864,16 @@ Default taps (browsable without any setup):
 -   Example:
     
 
+Copy Text
+
 ```
 hermes skills install openai/skills/k8s
 hermes skills tap add myorg/skills-repo
 ```
 
 **Category groupings (`skills.sh.json`).** A GitHub tap may ship a `skills.sh.json` file at its repo root following the [skills.sh schema](https://skills.sh/schemas/skills.sh.schema.json). Its `groupings` (each with a `title` and a list of skill names) are read at index time and become the category labels shown in the [Hermes Marketplace](https://hermesagent.com/marketplace) — instead of a tag-derived guess. This is generic: any tap that ships the file gets real categorization, no Hermes-side changes required.
+
+Copy Text
 
 ```
 {
@@ -811,14 +885,14 @@ hermes skills tap add myorg/skills-repo
 }
 ```
 
-#### 5\. ClawHub (`clawhub`)
+#### [5\. ClawHub (`clawhub`)](#5-clawhub-clawhub)Copy Anchor Link
 
 A third-party skills marketplace integrated as a community source.
 
 -   Site: [clawhub.ai](https://clawhub.ai/)
 -   Hermes source id: `clawhub`
 
-#### 6\. LobeHub (`lobehub`)
+#### [6\. LobeHub (`lobehub`)](#6-lobehub-lobehub)Copy Anchor Link
 
 Hermes can search and convert agent entries from LobeHub's public catalog into installable Hermes skills.
 
@@ -827,7 +901,7 @@ Hermes can search and convert agent entries from LobeHub's public catalog into i
 -   Backing repo: [lobehub/lobe-chat-agents](https://github.com/lobehub/lobe-chat-agents)
 -   Hermes source id: `lobehub`
 
-#### 7\. browse.sh (`browse-sh`)
+#### [7\. browse.sh (`browse-sh`)](#7-browsesh-browse-sh)Copy Anchor Link
 
 Hermes integrates with [browse.sh](https://browse.sh), Browserbase's catalog of 200+ site-specific browser-automation SKILL.md files (Airbnb, Amazon, arXiv, 12306.cn, Etsy, Xero, and many more). Each skill describes how to drive one website end-to-end and is suitable for use with Hermes' browser tools and any browser-automation skills you already have installed.
 
@@ -835,6 +909,8 @@ Hermes integrates with [browse.sh](https://browse.sh), Browserbase's catalog of 
 -   Catalog API: `https://browse.sh/api/skills`
 -   Hermes source id: `browse-sh`
 -   Trust level: `community`
+
+Copy Text
 
 ```
 hermes skills search airbnb --source browse-sh
@@ -844,13 +920,15 @@ hermes skills install browse-sh/airbnb.com/search-listings-ddgioa
 
 Identifiers use the form `browse-sh/<hostname>/<task-id>` and match the slug exposed by the browse.sh catalog. Content is resolved through the per-skill detail endpoint (`/api/skills/<slug>` → `skillMdUrl`), not through the catalog's GitHub `sourceUrl`.
 
-#### 8\. Direct URL (`url`)
+#### [8\. Direct URL (`url`)](#8-direct-url-url)Copy Anchor Link
 
 Install `SKILL.md` directly from any HTTP(S) URL — useful when an author hosts a skill on their own site (no hub listing, no GitHub path to type). Hermes also fetches explicitly referenced files under `references/`, `templates/`, `scripts/`, `assets/`, and `examples/`, then scans and installs the complete bundle.
 
 -   Hermes source id: `url`
 -   Identifier: the URL itself (no prefix needed)
 -   Scope: `SKILL.md` plus exact referenced support files in the allowlisted directories. Hermes does not enumerate or copy unrelated files from the host.
+
+Copy Text
 
 ```
 hermes skills install https://sharethis.chat/SKILL.md
@@ -864,6 +942,8 @@ Name resolution, in order:
 3.  Interactive prompt on a terminal with a TTY.
 4.  On non-interactive surfaces (the `/skills install` slash command inside the TUI, gateway platforms, scripts), a clean error pointing at the `--name` override.
 
+Copy Text
+
 ```
 # Frontmatter has no name and the URL slug is unhelpful — supply one:
 hermes skills install https://example.com/SKILL.md --name sharethis-chat
@@ -874,7 +954,7 @@ hermes skills install https://example.com/SKILL.md --name sharethis-chat
 
 Trust level is always `community` — the same security scan runs as for every other source. The URL is stored as the install identifier, so `hermes skills update` re-fetches from the same URL automatically when you want to refresh.
 
-### Security scanning and `--force`
+### [Security scanning and `--force`](#security-scanning-and---force)Copy Anchor Link
 
 All hub-installed skills go through a **security scanner** that checks for data exfiltration, prompt injection, destructive commands, supply-chain signals, and other threats.
 
@@ -889,6 +969,8 @@ All hub-installed skills go through a **security scanner** that checks for data 
 
 Use `--force` when you have reviewed a third-party skill and want to override a non-dangerous policy block:
 
+Copy Text
+
 ```
 hermes skills install skills-sh/anthropics/skills/pdf --force
 ```
@@ -899,7 +981,7 @@ Important behavior:
 -   `--force` does **not** override a `dangerous` scan verdict.
 -   Official optional skills (`official/...`) are treated as built-in trust and do not show the third-party warning panel.
 
-### Trust levels
+### [Trust levels](#trust-levels)Copy Anchor Link
 
 Level
 
@@ -931,9 +1013,11 @@ Everything else (`skills.sh`, well-known endpoints, custom GitHub repos, most ma
 
 Non-dangerous findings can be overridden with `--force`; `dangerous` verdicts stay blocked
 
-### Update lifecycle
+### [Update lifecycle](#update-lifecycle)Copy Anchor Link
 
 The hub now tracks enough provenance to re-check upstream copies of installed skills:
+
+Copy Text
 
 ```
 hermes skills check          # Report which installed hub skills changed upstream
@@ -954,13 +1038,15 @@ GitHub rate limits
 
 Skills hub operations use the GitHub API, which has a rate limit of 60 requests/hour for unauthenticated users. An install costs about two API calls (the repo and its file tree); the skill's files themselves download from `raw.githubusercontent.com`, which the limit does not count. If you see rate-limit errors during install or search, set `GITHUB_TOKEN` in your `.env` file to increase the limit to 5,000 requests/hour. The error message includes an actionable hint when this happens.
 
-### Publishing a custom skill tap
+### [Publishing a custom skill tap](#publishing-a-custom-skill-tap)Copy Anchor Link
 
 If you want to share a curated set of skills — for your team, your org, or publicly — you can publish them as a **tap**: a GitHub repository other Hermes users add with `hermes skills tap add <owner/repo>`. No server, no registry sign-up, no release pipeline. Just a directory of `SKILL.md` files.
 
-#### Repo layout
+#### [Repo layout](#repo-layout)Copy Anchor Link
 
 A tap is any GitHub repo (public or private — private needs `GITHUB_TOKEN`) laid out like this:
+
+Copy Text
 
 ```
 owner/repo
@@ -987,7 +1073,9 @@ Rules:
 
 Hermes discovers skills by listing every subdirectory of the tap path and probing each for `SKILL.md`.
 
-#### Minimal tap example
+#### [Minimal tap example](#minimal-tap-example)Copy Anchor Link
+
+Copy Text
 
 ```
 my-org/hermes-skills
@@ -997,6 +1085,8 @@ my-org/hermes-skills
 ```
 
 `skills/deploy-runbook/SKILL.md`:
+
+Copy Text
 
 ```
 ---
@@ -1016,15 +1106,19 @@ Step 1: ...
 
 After pushing that to GitHub, any Hermes user can subscribe and install:
 
+Copy Text
+
 ```
 hermes skills tap add my-org/hermes-skills
 hermes skills search deploy
 hermes skills install my-org/hermes-skills/deploy-runbook
 ```
 
-#### Non-default paths
+#### [Non-default paths](#non-default-paths)Copy Anchor Link
 
 If your skills don't live under `skills/` (common when you're adding a `skills/` subtree to an existing project), edit the tap entry in `~/.hermes/skills/.hub/taps.json`:
+
+Copy Text
 
 ```
 {
@@ -1036,9 +1130,11 @@ If your skills don't live under `skills/` (common when you're adding a `skills/`
 
 The `hermes skills tap add` CLI defaults new taps to `path: "skills/"`; edit the file directly if you need a different path. `hermes skills tap list` shows the effective path per tap.
 
-#### Installing individual skills directly (without adding a tap)
+#### [Installing individual skills directly (without adding a tap)](#installing-individual-skills-directly-without-adding-a-tap)Copy Anchor Link
 
 Users can also install a single skill from any public GitHub repo without adding the whole repo as a tap:
+
+Copy Text
 
 ```
 hermes skills install owner/repo/skills/my-workflow
@@ -1046,11 +1142,13 @@ hermes skills install owner/repo/skills/my-workflow
 
 Useful when you want to share one skill without asking the user to subscribe to your whole registry.
 
-#### Trust levels for taps
+#### [Trust levels for taps](#trust-levels-for-taps)Copy Anchor Link
 
 New taps are assigned `community` trust by default. Skills installed from them run through the standard security scan and show the third-party warning panel on first install. If your org or a widely-trusted source should get higher trust, add its repo to `TRUSTED_REPOS` in `tools/skills_guard.py` (requires a Hermes core PR).
 
-#### Tap management
+#### [Tap management](#tap-management)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes skills tap list                                # show all configured taps
@@ -1060,6 +1158,8 @@ hermes skills tap remove myorg/skills-repo            # remove
 
 Inside a running session:
 
+Copy Text
+
 ```
 /skills tap list
 /skills tap add myorg/skills-repo
@@ -1068,7 +1168,7 @@ Inside a running session:
 
 Taps are stored in `~/.hermes/skills/.hub/taps.json` (created on demand).
 
-## Bundled skill updates (`hermes skills reset`)
+## [Bundled skill updates (`hermes skills reset`)](#bundled-skill-updates-hermes-skills-reset)Copy Anchor Link
 
 Hermes ships with a set of bundled skills in `skills/` inside the repo. On install and on every `hermes update`, a sync pass copies those into `~/.hermes/skills/` and records a manifest at `~/.hermes/skills/.bundled_manifest` mapping each skill name to the content hash at the time it was synced (the **origin hash**).
 
@@ -1082,6 +1182,8 @@ Generated runtime caches inside a skill (`__pycache__/`, `.pytest_cache/`, `.myp
 The protection is good, but it has one sharp edge. If you edit a bundled skill and then later want to abandon your changes and go back to the bundled version by just copy-pasting from `~/.hermes/hermes-agent/skills/`, the manifest still holds the _old_ origin hash from whenever the last successful sync ran. Your fresh copy-paste contents (current bundled hash) won't match that stale origin hash, so sync keeps flagging it as user-modified.
 
 `hermes skills reset` is the escape hatch:
+
+Copy Text
 
 ```
 # Safe: clears the manifest entry for this skill. Your current copy is preserved,
@@ -1098,6 +1200,8 @@ hermes skills reset google-workspace --restore --yes
 
 The same command works in chat as a slash command:
 
+Copy Text
+
 ```
 /skills reset google-workspace
 /skills reset google-workspace --restore
@@ -1107,9 +1211,11 @@ Agents
 
 Each agent has its own `.bundled_manifest` under its own `HERMES_HOME`, so `hermes -p coder skills reset <name>` only affects that agent.
 
-### Slash commands (inside chat)
+### [Slash commands (inside chat)](#slash-commands-inside-chat)Copy Anchor Link
 
 All the same commands work with `/skills`:
+
+Copy Text
 
 ```
 /skills browse
@@ -1124,3 +1230,19 @@ All the same commands work with `/skills`:
 ```
 
 Official optional skills still use identifiers like `official/security/1password` and `official/mcp/fastmcp`.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skills.md)
+
+[
+
+Tool Search
+
+Previous Page
+
+](/docs/user-guide/features/tool-search)[
+
+LSP — Semantic Diagnostics
+
+Next Page
+
+](/docs/user-guide/features/lsp)

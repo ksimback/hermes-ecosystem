@@ -1,6 +1,8 @@
-# ACP Internals
+# ACP InternalsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals
+
+Developer GuideInternals
 
 The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server.
 
@@ -14,7 +16,9 @@ Key implementation files:
 -   `acp_adapter/tools.py`
 -   `acp_adapter/auth.py`
 
-## Boot flow
+## [Boot flow](#boot-flow)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes acp / hermes-acp / python -m acp_adapter
@@ -28,13 +32,13 @@ hermes acp / hermes-acp / python -m acp_adapter
 
 Stdout is reserved for ACP JSON-RPC transport. Human-readable logs go to stderr.
 
-### Gateway terminal projection
+### [Gateway terminal projection](#gateway-terminal-projection)Copy Anchor Link
 
 `acp_adapter/gateway_server.py` waits for the completion of the exact submitted admission. A cancelled admission returns `stopReason: cancelled`; a failed admission raises an ACP request error rather than reporting `end_turn`. Ordinary completion still returns `end_turn`. Cancellation while waiting for the model suppresses the local `Operation interrupted: waiting for model response` status message; actual partial assistant text remains visible. Terminal outcomes come from the gateway's structured execution result, not from assistant prose or a session-wide cancellation flag.
 
-## Major components
+## [Major components](#major-components)Copy Anchor Link
 
-### `HermesACPAgent`
+### [`HermesACPAgent`](#hermesacpagent)Copy Anchor Link
 
 `acp_adapter/server.py` implements the ACP agent protocol.
 
@@ -46,7 +50,7 @@ Responsibilities:
 -   session model switching
 -   wiring sync AIAgent callbacks into ACP async notifications
 
-### `SessionManager`
+### [`SessionManager`](#sessionmanager)Copy Anchor Link
 
 `acp_adapter/session.py` tracks live ACP sessions.
 
@@ -69,7 +73,7 @@ The manager is thread-safe and supports:
 -   cleanup
 -   cwd updates
 
-### Event bridge
+### [Event bridge](#event-bridge)Copy Anchor Link
 
 `acp_adapter/events.py` converts AIAgent callbacks into ACP `session_update` events.
 
@@ -83,11 +87,13 @@ Every ACP tool call reaches a terminal status: `tool.completed` closes the call 
 
 Because `AIAgent` runs in a worker thread while ACP I/O lives on the main event loop, the bridge uses:
 
+Copy Text
+
 ```
 asyncio.run_coroutine_threadsafe(...)
 ```
 
-### Permission bridge
+### [Permission bridge](#permission-bridge)Copy Anchor Link
 
 `acp_adapter/permissions.py` adapts dangerous terminal approval prompts into ACP permission requests.
 
@@ -99,7 +105,7 @@ Mapping:
 
 Timeouts and bridge failures deny by default.
 
-### Tool rendering helpers
+### [Tool rendering helpers](#tool-rendering-helpers)Copy Anchor Link
 
 `acp_adapter/tools.py` maps Hermes tools to ACP tool kinds and builds editor-facing content.
 
@@ -110,7 +116,9 @@ Examples:
 -   `read_file` / `search_files` -> text previews
 -   large results -> truncated text blocks for UI safety
 
-## Session lifecycle
+## [Session lifecycle](#session-lifecycle)Copy Anchor Link
+
+Copy Text
 
 ```
 new_session(cwd)
@@ -132,7 +140,7 @@ prompt(..., session_id)
 
 A turn that ends in a terminal failure (provider refusal, non-retryable error, exhausted retries, interrupt before any reply) is closed by the core loop with a Hermes-authored assistant row ("Your request was not processed…" / "This turn did not complete…") so the durable transcript never ends on an open `user` row. Without it the next prompt would be merged into the failed request and replayed. Context-overflow failures are exempt: their repair is session rotation, not another row.
 
-### Cancelation
+### [Cancelation](#cancelation)Copy Anchor Link
 
 `cancel(session_id)`:
 
@@ -140,11 +148,11 @@ A turn that ends in a terminal failure (provider refusal, non-retryable error, e
 -   calls `agent.interrupt()` when available
 -   causes the prompt response to return `stop_reason="cancelled"`
 
-### Forking
+### [Forking](#forking)Copy Anchor Link
 
 `fork_session()` deep-copies message history into a new live session, preserving conversation state while giving the fork its own session ID and cwd.
 
-## Provider/auth behavior
+## [Provider/auth behavior](#providerauth-behavior)Copy Anchor Link
 
 ACP does not implement its own auth store.
 
@@ -155,13 +163,13 @@ Instead it reuses Hermes' runtime resolver:
 
 So ACP advertises and uses the currently configured Hermes provider/credentials. It also always advertises a terminal setup auth method (`hermes-setup`, args `--setup`) so first-run ACP clients can open Hermes' interactive model/provider configuration before starting a normal ACP session.
 
-## Working directory binding
+## [Working directory binding](#working-directory-binding)Copy Anchor Link
 
 ACP sessions carry an editor cwd.
 
 The session manager binds that cwd to the ACP session ID via task-scoped terminal/file overrides, so file and terminal tools operate relative to the editor workspace.
 
-## Duplicate same-name tool calls
+## [Duplicate same-name tool calls](#duplicate-same-name-tool-calls)Copy Anchor Link
 
 The event bridge tracks tool IDs FIFO per tool name, not just one ID per name. This is important for:
 
@@ -170,19 +178,35 @@ The event bridge tracks tool IDs FIFO per tool name, not just one ID per name. T
 
 Without FIFO queues, completion events would attach to the wrong tool invocation.
 
-## Approval callback restoration
+## [Approval callback restoration](#approval-callback-restoration)Copy Anchor Link
 
 ACP temporarily installs an approval callback on the terminal tool during prompt execution, then restores the previous callback afterward. This avoids leaving ACP session-specific approval handlers installed globally forever.
 
-## Current limitations
+## [Current limitations](#current-limitations)Copy Anchor Link
 
 -   ACP sessions are persisted to the shared `~/.hermes/state.db` (through `persistence_assembly.open_persistence`) and transparently restored across process restarts; they appear in `session_search`
 -   non-text prompt blocks are currently ignored for request text extraction
 -   editor-specific UX varies by ACP client implementation
 
-## Related files
+## [Related files](#related-files)Copy Anchor Link
 
 -   `tests/acp_adapter/` — ACP test suite
 -   `tools/toolsets.py` — `hermes-acp` toolset definition
 -   `hermes_cli/main.py` — `hermes acp` CLI subcommand
 -   `pyproject.toml` — `[acp]` optional dependency + `hermes-acp` script
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
+
+[
+
+Browser CDP Supervisor
+
+Previous Page
+
+](/docs/developer-guide/browser-supervisor)[
+
+Cron Internals
+
+Next Page
+
+](/docs/developer-guide/cron-internals)

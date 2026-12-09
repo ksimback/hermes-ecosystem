@@ -1,6 +1,8 @@
-# Slash Commands Reference
+# Slash Commands ReferenceCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/slash-commands
+
+ReferenceCommand Reference
 
 Hermes has two slash-command surfaces, both driven by a central `COMMAND_REGISTRY` in `hermes_cli/commands.py`:
 
@@ -9,7 +11,7 @@ Hermes has two slash-command surfaces, both driven by a central `COMMAND_REGISTR
 
 Installed skills are also exposed as dynamic slash commands on both surfaces. (`/plan` used to be one of these; it is now a built-in command — see the Session table below.) A skill whose name matches a built-in command (or one of its aliases) never gets its own `/<name>` — the built-in wins and the skill stays loadable via `/skill <name>`; `/skills list`, `/help skills` and the command palette mark such a skill with `slash command /<name> unavailable — name taken by built-in; use /skill <name>`.
 
-## Permissions and admin/user split
+## [Permissions and admin/user split](#permissions-and-adminuser-split)Copy Anchor Link
 
 Every messaging platform that supports a per-user allowlist (Telegram, Discord, Slack, Matrix, Mattermost, Signal, …) also supports a two-tier slash command split: **admins** get every registered command, **regular users** only get the names you list in `user_allowed_commands` (plus the always-allowed floor `/help` and `/whoami`). Configure `allow_admin_from` and `user_allowed_commands` (and the per-group equivalents `group_allow_admin_from` / `group_user_allowed_commands`) inside the platform's `extra:` block in `~/.hermes/config.yaml`.
 
@@ -26,11 +28,11 @@ See the per-platform docs for examples — the structure is identical across pla
 
 If `allow_admin_from` is unset for a scope, that scope stays in unrestricted backward-compat mode — every allowed user can run every command.
 
-## Interactive CLI slash commands
+## [Interactive CLI slash commands](#interactive-cli-slash-commands)Copy Anchor Link
 
 Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-insensitive.
 
-### Session
+### [Session](#session)Copy Anchor Link
 
 Command
 
@@ -176,7 +178,7 @@ Branch the current session into an independent copy (explore a different path). 
 
 Open the learning journey timeline of learned skills + memories. Works in the classic CLI, as a TUI overlay, and in the desktop app (Star Map panel). Not available on messaging platforms. See [Learning Journey](/docs/user-guide/features/memory#learning-journey-journey).
 
-### Configuration
+### [Configuration](#configuration)Copy Anchor Link
 
 Command
 
@@ -254,7 +256,7 @@ CLI-only: toggle `[HH:MM]` timestamps on messages and in `/history`.
 
 CLI-only: toggle the "Hey Hermes" wake word listener.
 
-### Tools & Skills
+### [Tools & Skills](#tools--skills)Copy Anchor Link
 
 Command
 
@@ -336,7 +338,7 @@ List installed plugins and their status; `update` updates every plugin that has 
 
 Toggle or adopt a [petdex](/docs/user-guide/features/pets) mascot. `/pet` toggles the pane, `/pet list` shows installed pets, `/pet <slug>` adopts a specific one, `/pet hatch <description>` generates a brand-new petdex pet from a text description, using the configured image backend (OpenRouter / Nous Portal).
 
-### Info
+### [Info](#info)Copy Anchor Link
 
 Command
 
@@ -406,7 +408,7 @@ Update Hermes Agent to the latest version.
 
 Show active agent name and home directory
 
-### Exit
+### [Exit](#exit)Copy Anchor Link
 
 Command
 
@@ -416,7 +418,7 @@ Description
 
 Exit the CLI (also: `/exit`).
 
-### Dynamic CLI slash commands
+### [Dynamic CLI slash commands](#dynamic-cli-slash-commands)Copy Anchor Link
 
 Command
 
@@ -430,9 +432,11 @@ Load any installed skill as an on-demand command. Example: `/youtube-content`, `
 
 Search, browse, inspect, install, audit, publish, and configure skills from registries and the official optional-skills catalog.
 
-### Quick Commands
+### [Quick Commands](#quick-commands)Copy Anchor Link
 
 User-defined quick commands map a short slash command to either a shell command or another slash command. Configure them in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 quick_commands:
@@ -451,13 +455,15 @@ Then type `/status`, `/deploy`, or `/inbox` in the CLI or a messaging platform. 
 
 String-only prompt shortcuts are not supported as quick commands. Put longer reusable prompts in a skill, or use `type: alias` to point at an existing slash command.
 
-### Custom model aliases
+### [Custom model aliases](#custom-model-aliases)Copy Anchor Link
 
 Define your own short names for models you use often, then reach them with `/model <alias>` in a running session, `hermes chat --model <alias>` at startup, or any messaging platform. Aliases work identically in these paths, on session-only (default) and `--global` switches.
 
 Two config formats are supported:
 
 **Full form** — pin an exact model, provider, and optionally a base URL. Put this in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 model_aliases:
@@ -482,12 +488,16 @@ An alias with its own `base_url` can carry that endpoint's credential via `api_k
 
 **Short form** — `provider/model` in one string. Set from the shell without editing YAML:
 
+Copy Text
+
 ```
 hermes config set model.aliases.fav anthropic/claude-opus-4.6
 hermes config set model.aliases.grok x-ai/grok-4
 ```
 
 Then in chat:
+
+Copy Text
 
 ```
 /model fav            # session-only
@@ -496,11 +506,11 @@ Then in chat:
 
 User aliases take precedence over built-in short names, so naming an alias `sonnet`, `kimi`, `opus`, etc. will shadow the built-in. Alias names are case-insensitive.
 
-### Alias Resolution
+### [Alias Resolution](#alias-resolution)Copy Anchor Link
 
 Commands support prefix matching: typing `/h` resolves to `/help`, `/mod` resolves to `/model`. When a prefix is ambiguous (matches multiple commands), the first match in registry order wins. Full command names and registered aliases always take priority over prefix matches.
 
-## Messaging slash commands
+## [Messaging slash commands](#messaging-slash-commands)Copy Anchor Link
 
 > **Slack thread commands (`!` prefix):** Slack itself blocks native slash commands inside message threads ("/queue is not supported in threads. Sorry!") and never delivers them to Hermes. Inside a Slack thread, use the `!` prefix instead — `!stop`, `!new`, `!status` — and the gateway dispatches it exactly like the slash form. `@Hermes !stop` and `@Hermes /stop` work in threads too. Only the first token is checked against the known command list, so messages like `!nice work` pass through to the agent unchanged. See [Using commands inside threads](/docs/user-guide/messaging/slack#using-commands-inside-threads-the-cmd-prefix) for details.
 
@@ -616,7 +626,7 @@ Show git changes in the working directory (fenced and truncated to platform mess
 
 `/bg <prompt>`
 
-Run a prompt in a separate background session. Results are delivered back to the same chat when the task finishes. See [Messaging Background Sessions](/docs/user-guide/messaging/#background-sessions).
+Run a prompt in a separate background session. Results are delivered back to the same chat when the task finishes. See [Messaging Background Sessions](/docs/user-guide/messaging#background-sessions).
 
 `/btw <question>`
 
@@ -758,7 +768,7 @@ Show messaging help; `/help <page>` browses all commands and skills page by page
 
 Invoke any installed skill by name.
 
-## Notes
+## [Notes](#notes)Copy Anchor Link
 
 -   `/skin`, `/backup`, bare `/reload` (`.env`), `/tools`, `/mcp`, `/toolsets`, `/browser`, `/config`, `/cron`, `/paste`, `/image`, `/statusbar`, `/plugins`, `/wake`, `/journey`, `/redraw`, `/clear`, `/history`, `/copy`, `/handoff`, `/prompt`, `/pet`, `/timestamps`, and `/quit` are **CLI-only** commands.
 -   `/skills` is **CLI-only for search/browse/install**; its write-approval review subcommands (`pending`, `approve`, `reject`, `diff`, `approval`) also work on messaging platforms when `skills.write_approval` is on. `/memory` works on **both** surfaces.
@@ -772,7 +782,7 @@ Invoke any installed skill by name.
 -   `/connectors` is **TUI-only**.
 -   In the TUI, bare `/resume` opens the session switcher (live sessions in this TUI process plus saved ones). `hermes --tui --resume <id-or-title>` opens a saved transcript at launch.
 
-## Confirmation prompts for destructive commands
+## [Confirmation prompts for destructive commands](#confirmation-prompts-for-destructive-commands)Copy Anchor Link
 
 The CLI prompts before running slash commands that throw away unsaved session state. The current destructive set is:
 
@@ -802,7 +812,7 @@ For each of these the CLI opens a three-choice modal: **Approve Once** (proceed 
 
 Set `approvals.destructive_slash_confirm: false` in `~/.hermes/config.yaml` to disable the prompts globally; set it back to `true` to re-enable. See [Security — Destructive slash command confirmation](/docs/user-guide/security#dangerous-command-approval) for context.
 
-## Renamed commands
+## [Renamed commands](#renamed-commands)Copy Anchor Link
 
 A renamed command runs nothing: typing the old name answers one line pointing at the new one. `_` and `-` are the same character in every command name (`/set_home` is `/set-home`), so underscore spellings are not listed.
 
@@ -901,3 +911,19 @@ New
 `/proactive`
 
 `/loop`
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
+
+[
+
+Package Management
+
+Previous Page
+
+](/docs/reference/package-management)[
+
+Agent Commands Reference
+
+Next Page
+
+](/docs/reference/profile-commands)

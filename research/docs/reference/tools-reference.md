@@ -1,6 +1,8 @@
-# Built-in Tools Reference
+# Built-in Tools ReferenceCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/tools-reference
+
+ReferenceTools & Skills Reference
 
 This page documents Hermes' built-in tools, grouped by toolset. Availability varies by platform, credentials, and enabled toolsets.
 
@@ -10,7 +12,7 @@ MCP Tools
 
 In addition to built-in tools, Hermes can load tools dynamically from MCP servers. MCP tools appear with the prefix `mcp__<server>__` (e.g., `mcp__github__create_issue` for the `github` MCP server). See [MCP Integration](/docs/user-guide/features/mcp) for configuration.
 
-## `browser` toolset
+## [`browser` toolset](#browser-toolset)Copy Anchor Link
 
 `browser_exec` and `browser_vault` drive the browser session — the Chromium Hermes launches, a cloud browser, or the browser attached with `/browser connect`. `browser_cdp` and `browser_dialog` are offered only while a CDP endpoint is configured (`/browser connect`, `BROWSER_CDP_URL` or `browser.cdp_url`) and act on that browser; they are absent for launched and cloud sessions. See [Browser Automation](/docs/user-guide/features/browser).
 
@@ -44,7 +46,7 @@ Use saved logins, passwords, cards, addresses and one-time codes on the current 
 
 —
 
-## `clarify` toolset
+## [`clarify` toolset](#clarify-toolset)Copy Anchor Link
 
 Tool
 
@@ -58,7 +60,7 @@ Ask the user one or more questions when you need clarification, feedback, or a d
 
 —
 
-### Asking multiple questions at once
+### [Asking multiple questions at once](#asking-multiple-questions-at-once)Copy Anchor Link
 
 The `clarify` tool takes a `questions` array (1–5 independent questions, each with its own `choices` and `multi_select`) so the agent can batch several clarification needs into a single prompt instead of asking sequentially. The result is `{responses, outcome}`: a `responses` array in the same order, each entry with the question text, `choices_offered`, a `status` (`answered`, `skipped` or `unanswered`) and `user_response` (null unless answered). `outcome` is `submitted`, `cancelled`, `timed_out` or `undelivered`.
 
@@ -70,7 +72,7 @@ Per-surface behavior:
 
 If the prompt times out part-way, answers the user already locked are kept: the tool result carries them with `"outcome": "timed_out"` and marks the rest `"status": "unanswered"`, so the agent can distinguish a deliberate skip from an absent user. On messaging platforms the result also carries a `"notice"` saying why the wait ended (`[user did not respond within Nm]`, or `[clarify prompt could not be delivered]` when the platform rejected the card — Hermes first retries the question as a plain numbered-list message, and only reports this when that fails too; `[clarify prompt could not be delivered: no chat surface]` when the run has no chat to prompt in), so an undelivered prompt is never reported as user inactivity.
 
-## `connections` toolset
+## [`connections` toolset](#connections-toolset)Copy Anchor Link
 
 One tool for both kinds of external app. A target is a managed connector (`"gmail"` or `{"name": "gmail"}`, authorized through the Nous gateway) or a local MCP server (`{"name": "linear", "mcp": true}`, an entry in `mcp_servers`).
 
@@ -88,7 +90,7 @@ Managed actions: `display` (desktop app only: a card of every hosted connector, 
 
 The deadline for one call is five minutes, fixed by the backend when the call starts; reopening the chat or restarting the desktop never extends it. The tool is present only when the Nous Portal has enabled connectors for the signed-in account (the `managed_tools` claim on its token). Other sessions do not see it.
 
-## `code_execution` toolset
+## [`code_execution` toolset](#code_execution-toolset)Copy Anchor Link
 
 Tool
 
@@ -102,7 +104,7 @@ Run a Python script that can call Hermes tools programmatically. Use this when y
 
 —
 
-## `cronjob` toolset
+## [`cronjob` toolset](#cronjob-toolset)Copy Anchor Link
 
 Tool
 
@@ -116,7 +118,7 @@ Unified scheduled-task manager. Use `action="create"`, `"list"`, `"update"`, `"p
 
 —
 
-## `delegation` toolset
+## [`delegation` toolset](#delegation-toolset)Copy Anchor Link
 
 Tool
 
@@ -130,7 +132,7 @@ Spawn isolated subagents. Each gets its own conversation, terminal session, and 
 
 —
 
-## `file` toolset
+## [`file` toolset](#file-toolset)Copy Anchor Link
 
 Tool
 
@@ -164,7 +166,7 @@ Write content to a file, completely replacing existing content. Use this instead
 
 For local files, a full unredacted read (including all pages of the same file version), a successful `write_file`, or your own `patch` of a file you had read in full supplies a whole-file baseline. Reading a smaller region afterward does not discard that baseline while the bytes remain unchanged. A file changed by another writer, an unread file, a file patched without a full read, or a view with hidden/redacted or clamped content still needs a full current read before replacement; `patch` remains available for targeted edits. Writes made through terminal commands or `execute_code` do not establish a `write_file` baseline.
 
-## `computer_use` toolset
+## [`computer_use` toolset](#computer_use-toolset)Copy Anchor Link
 
 Tool
 
@@ -190,7 +192,7 @@ note
 
 **Feishu / Lark tools** (`feishu_doc_read`, `feishu_drive_list_comments`, `feishu_drive_list_comment_replies`, `feishu_drive_reply_comment`, `feishu_drive_add_comment`, toolsets `feishu_doc` / `feishu_drive`) are no longer built-in. They come from the official `feishu` plugin (`hermes plugins install feishu`; agents that already used Feishu get it automatically on upgrade), offered to the model only once Feishu's App ID and App Secret are set. See [Feishu / Lark](/docs/user-guide/messaging/feishu).
 
-## `image_gen` toolset
+## [`image_gen` toolset](#image_gen-toolset)Copy Anchor Link
 
 Tool
 
@@ -204,7 +206,7 @@ Generate images from text prompts (text-to-image) or edit/transform an existing 
 
 FAL\_KEY / OPENAI\_API\_KEY / Codex OAuth / xAI OAuth / KREA\_API\_KEY
 
-## `kanban` toolset
+## [`kanban` toolset](#kanban-toolset)Copy Anchor Link
 
 Registered when the agent is either (a) spawned by the kanban dispatcher (`HERMES_KANBAN_TASK` env set) or (b) running under an agent whose config enables the `kanban` toolset. Task-scoped workers use lifecycle tools for their assigned task; orchestrator agents additionally get board-routing tools like `kanban_list` and `kanban_unblock`. See [Kanban Multi-Agent](/docs/user-guide/features/kanban) for the full workflow.
 
@@ -298,7 +300,7 @@ List the files attached to a task: id, filename, content\_type, size, uploader, 
 
 `HERMES_KANBAN_TASK` or `kanban` toolset
 
-## `project` toolset
+## [`project` toolset](#project-toolset)Copy Anchor Link
 
 Tools for driving desktop [Projects](/docs/user-guide/cli) — named, multi-folder workspaces. Registered when the `project` toolset is enabled (primarily the desktop app / dashboard surfaces).
 
@@ -314,7 +316,7 @@ One action enum for the three Project verbs: `create` makes a desktop Project (a
 
 —
 
-## `memory` toolset
+## [`memory` toolset](#memory-toolset)Copy Anchor Link
 
 Tool
 
@@ -328,7 +330,7 @@ Save important information to persistent memory that survives across sessions. Y
 
 —
 
-## `catalog` toolset
+## [`catalog` toolset](#catalog-toolset)Copy Anchor Link
 
 Enabled for sessions whose source is the desktop app, whichever backend it's connected to. CLI, TUI, `hermes -z`, cron, kanban and messaging sessions never get it, even when a config list names it. `all` does not include it. Remove it with `agent.disabled_toolsets: [catalog]`.
 
@@ -344,7 +346,7 @@ Desktop sessions only, deferred behind `tool_search` by default. `search` lists 
 
 —
 
-## `session_search` toolset
+## [`session_search` toolset](#session_search-toolset)Copy Anchor Link
 
 Tool
 
@@ -358,7 +360,7 @@ Search past sessions stored in the local session DB, or scroll inside one. FTS5-
 
 —
 
-## `skills` toolset
+## [`skills` toolset](#skills-toolset)Copy Anchor Link
 
 Tool
 
@@ -384,7 +386,7 @@ List available skills (name + description). Use skill\_view(name) to load full c
 
 —
 
-## `terminal` toolset
+## [`terminal` toolset](#terminal-toolset)Copy Anchor Link
 
 Tool
 
@@ -404,7 +406,7 @@ Execute shell commands on a Linux environment. Filesystem persists between calls
 
 —
 
-## `desktop_ui` toolset
+## [`desktop_ui` toolset](#desktop_ui-toolset)Copy Anchor Link
 
 Enabled for sessions whose source is the Hermes desktop app, on any backend it is connected to (local, SSH, URL, or Hermes Cloud). Absent from CLI, TUI, messaging, and cron sessions.
 
@@ -480,13 +482,15 @@ Set the Hermes desktop app's accent colour (a swatch id, `theme`, or `#rrggbb`),
 
 —
 
-### Tours
+### [Tours](#tours)Copy Anchor Link
 
 For a general look around the app, `gui_tour(action='start')` with no steps runs the desktop app's built-in tour. `preset='quick'` shows four essentials (sessions, composer, new session, model); `preset='full'` (the default) adds the stops for the current interface mode. Stops whose element is not on screen are skipped. The built-in tour runs only on `surface='app'`, and `preset` cannot be combined with `steps`.
 
 For a custom tour, the `gui_tour` tool discovers its own targets — call `action='targets'` and it returns every addressable element on screen with a selector, a label, and a `stable` flag. Stable selectors key off identity (`data-tour`, `id`, `data-testid`, `aria-label`) and survive a re-render; positional `nth-child` paths don't, so stable ones sort first and should be preferred.
 
 To give an element a durable handle of your own, mark it up:
+
+Copy Text
 
 ```
 <div data-tour="composer">…</div>
@@ -522,6 +526,8 @@ When adding a surface, tag its shared primitive the same way rather than tagging
 
 The same engine backs curated (non-agent) tours in the desktop app, so a feature can ship its own walkthrough:
 
+Copy Text
+
 ```
 import { startTour, showTourStep, stopTour } from '@/lib/tour'
 
@@ -532,6 +538,8 @@ startTour([
 ```
 
 A step can also move the app to where its target lives, and the tour puts things back when it ends:
+
+Copy Text
 
 ```
 startTour([
@@ -544,7 +552,7 @@ startTour([
 
 Pass `'preview'` as the second argument to run against the page in the preview pane instead of the app.
 
-### Tips
+### [Tips](#tips)Copy Anchor Link
 
 A tip is a tour step without the production: one bubble, one arrow, no scrim and nothing to page through. It's the right weight for a sentence that would be clearer with a finger on the thing it's about — "the model name is a button" — where dimming the whole app would not be.
 
@@ -554,7 +562,7 @@ The app can also show its own, walking a built-in catalog of app features in ord
 
 Both tips and tours are on by default and switched off in Settings → Appearance (`display.in_app_tips`, `display.in_app_tours`). Off covers Hermes as well as the app: the switch reaches the connected machine's config and the tool leaves the model's schema, so the agent is never told about a surface it isn't allowed to use. Like every schema change, that lands on the next session — a running conversation keeps the toolset it started with, and the app declines the call in the meantime.
 
-## `todo` toolset
+## [`todo` toolset](#todo-toolset)Copy Anchor Link
 
 Tool
 
@@ -568,7 +576,7 @@ Manage your task list for the current session. Use for complex tasks with 3+ ste
 
 —
 
-## `vision` toolset
+## [`vision` toolset](#vision-toolset)Copy Anchor Link
 
 Tool
 
@@ -582,7 +590,7 @@ Analyze images using AI vision. On vision-capable main models, returns the raw i
 
 —
 
-## `video` toolset
+## [`video` toolset](#video-toolset)Copy Anchor Link
 
 Opt-in toolset (not loaded in the default `hermes-cli` set). Add via `--toolsets video` or include `video` in your `toolsets:` config.
 
@@ -598,7 +606,7 @@ Analyze video content from a URL or file path — captions, scene breakdowns, ke
 
 —
 
-## `video_gen` toolset
+## [`video_gen` toolset](#video_gen-toolset)Copy Anchor Link
 
 Opt-in toolset (not loaded in the default `hermes-cli` set). Add via `--toolsets video_gen` or enable it in `hermes tools` → Video Generation, which also walks you through picking a backend.
 
@@ -635,7 +643,7 @@ Extend an existing video with xAI Imagine. Provider-specific (separate from `vid
 
 xAI Imagine credentials (SuperGrok OAuth or `XAI_API_KEY`)
 
-## `web` toolset
+## [`web` toolset](#web-toolset)Copy Anchor Link
 
 Tool
 
@@ -655,7 +663,7 @@ Extract content from web page URLs. Returns clean page content in markdown/text 
 
 EXA\_API\_KEY or PARALLEL\_API\_KEY or FIRECRAWL\_API\_KEY or TAVILY\_API\_KEY or PERPLEXITY\_API\_KEY or KEENABLE\_API\_KEY
 
-## `x_search` toolset
+## [`x_search` toolset](#x_search-toolset)Copy Anchor Link
 
 Tool
 
@@ -669,7 +677,7 @@ Search X (Twitter) posts, profiles, and threads using xAI's built-in `x_search` 
 
 XAI\_API\_KEY **or** xAI Grok OAuth (SuperGrok / Premium+) login
 
-## `tts` toolset
+## [`tts` toolset](#tts-toolset)Copy Anchor Link
 
 Tool
 
@@ -683,7 +691,7 @@ Convert text to speech audio. Returns a MEDIA: path that the platform delivers a
 
 —
 
-## `discord` toolset
+## [`discord` toolset](#discord-toolset)Copy Anchor Link
 
 Registered on the `hermes-discord` platform toolset (gateway only). Uses the same bot token as the messaging adapter.
 
@@ -699,7 +707,7 @@ Read and participate in a Discord server. Actions include `search_members`, `fet
 
 `DISCORD_BOT_TOKEN`
 
-## `discord_admin` toolset
+## [`discord_admin` toolset](#discord_admin-toolset)Copy Anchor Link
 
 Registered on the `hermes-discord` platform toolset. Moderation actions require the bot to hold the matching Discord permissions.
 
@@ -714,3 +722,19 @@ Requires environment
 Manage a Discord server via the REST API: list guilds/channels/roles, create/edit/delete channels, manage role grants, timeouts, kicks, and bans.
 
 `DISCORD_BOT_TOKEN` + bot permissions
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/tools-reference.md)
+
+[
+
+Model Catalog
+
+Previous Page
+
+](/docs/reference/model-catalog)[
+
+Toolsets Reference
+
+Next Page
+
+](/docs/reference/toolsets-reference)

@@ -1,10 +1,12 @@
-# Docker Management
+# Docker ManagementCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-docker-management
 
+FeaturesSkillsOptionaldevops
+
 Manage Docker containers, images, volumes, and Compose.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,17 +36,17 @@ Tags
 
 `docker`, `containers`, `devops`, `infrastructure`, `compose`, `images`, `volumes`, `networks`, `debugging`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Docker Management
+# [Docker Management](#docker-management-1)Copy Anchor Link
 
 Manage Docker containers, images, volumes, networks, and Compose stacks using standard Docker CLI commands. No additional dependencies beyond Docker itself.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 -   Run, stop, restart, remove, or inspect containers
 -   Build, pull, push, tag, or clean up Docker images
@@ -54,7 +56,7 @@ Manage Docker containers, images, volumes, networks, and Compose stacks using st
 -   Check Docker disk usage or free up space
 -   Review or optimize a Dockerfile
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   Docker Engine installed and running
 -   User added to the `docker` group (or use `sudo`)
@@ -62,11 +64,13 @@ Manage Docker containers, images, volumes, networks, and Compose stacks using st
 
 Quick check:
 
+Copy Text
+
 ```
 docker --version && docker compose version
 ```
 
-## Quick Reference
+## [Quick Reference](#quick-reference)Copy Anchor Link
 
 Task
 
@@ -112,9 +116,9 @@ Cleanup dangling
 
 `docker image prune && docker container prune`
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
-### 1\. Identify the domain
+### [1\. Identify the domain](#1-identify-the-domain)Copy Anchor Link
 
 Figure out which area the request falls into:
 
@@ -125,9 +129,11 @@ Figure out which area the request falls into:
 -   **Volumes & networks** → create, inspect, rm, prune, connect
 -   **Troubleshooting** → log analysis, exit codes, resource issues
 
-### 2\. Container operations
+### [2\. Container operations](#2-container-operations)Copy Anchor Link
 
 **Run a new container:**
+
+Copy Text
 
 ```
 # Detached service with port mapping
@@ -153,6 +159,8 @@ Key flags: `-d` detached, `-it` interactive+tty, `--rm` auto-remove, `-p` port (
 
 **Manage running containers:**
 
+Copy Text
+
 ```
 docker ps                        # running containers
 docker ps -a                     # all (including stopped)
@@ -165,6 +173,8 @@ docker container prune           # remove ALL stopped containers
 ```
 
 **Interact with containers:**
+
+Copy Text
 
 ```
 docker exec -it NAME /bin/sh          # shell access (use /bin/bash if available)
@@ -179,7 +189,9 @@ docker stats --no-stream               # resource usage snapshot
 docker top NAME                        # running processes
 ```
 
-### 3\. Image management
+### [3\. Image management](#3-image-management)Copy Anchor Link
+
+Copy Text
 
 ```
 # Build
@@ -205,7 +217,9 @@ docker image prune -a                  # remove ALL unused images (careful!)
 docker image prune -a --filter "until=168h"   # unused images older than 7 days
 ```
 
-### 4\. Docker Compose
+### [4\. Docker Compose](#4-docker-compose)Copy Anchor Link
+
+Copy Text
 
 ```
 # Start/stop
@@ -229,6 +243,8 @@ docker compose config                  # validate and view resolved config
 ```
 
 **Minimal compose.yml example:**
+
+Copy Text
 
 ```
 services:
@@ -261,7 +277,9 @@ volumes:
   pgdata:
 ```
 
-### 5\. Volumes and networks
+### [5\. Volumes and networks](#5-volumes-and-networks)Copy Anchor Link
+
+Copy Text
 
 ```
 # Volumes
@@ -281,9 +299,11 @@ docker network rm mynet                # remove network
 docker network prune                   # remove unused networks
 ```
 
-### 6\. Disk usage and cleanup
+### [6\. Disk usage and cleanup](#6-disk-usage-and-cleanup)Copy Anchor Link
 
 Always start with a diagnostic before cleaning:
+
+Copy Text
 
 ```
 # Check what's using space
@@ -304,7 +324,7 @@ docker system prune -a --volumes       # EVERYTHING — named volumes too
 
 **Warning:** Never run `docker system prune -a --volumes` without confirming with the user. This removes named volumes with potentially important data.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 Problem
 
@@ -360,7 +380,7 @@ No multi-stage build, no .dockerignore
 
 Use multi-stage builds, add `.dockerignore`
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 After any Docker operation, verify the result:
 
@@ -371,7 +391,7 @@ After any Docker operation, verify the result:
 -   **Compose stack healthy?** → `docker compose ps` (all services "running" or "healthy")
 -   **Disk freed?** → `docker system df` (compare before/after)
 
-## Dockerfile Optimization Tips
+## [Dockerfile Optimization Tips](#dockerfile-optimization-tips)Copy Anchor Link
 
 When reviewing or creating a Dockerfile, suggest these improvements:
 
@@ -382,3 +402,19 @@ When reviewing or creating a Dockerfile, suggest these improvements:
 5.  **Pin base image versions** — `node:20-alpine` not `node:latest`
 6.  **Run as non-root** — add `USER` instruction for security
 7.  **Use slim/alpine bases** — `python:3.12-slim` not `python:3.12`
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-docker-management.md)
+
+[
+
+Actual Setup
+
+Previous Page
+
+](/docs/user-guide/skills/optional/devops/devops-actual-setup)[
+
+Hermes S6 Container Supervision
+
+Next Page
+
+](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)

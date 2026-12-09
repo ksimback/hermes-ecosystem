@@ -1,10 +1,12 @@
-# Peft Fine Tuning
+# PeftCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-peft
 
+FeaturesSkillsOptionalmlops
+
 Fine-tune large LLMs with LoRA on limited GPU memory.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,17 +40,17 @@ Tags
 
 `Fine-Tuning`, `PEFT`, `LoRA`, `QLoRA`, `Parameter-Efficient`, `Adapters`, `Low-Rank`, `Memory Optimization`, `Multi-Adapter`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# PEFT (Parameter-Efficient Fine-Tuning)
+# [PEFT (Parameter-Efficient Fine-Tuning)](#peft-parameter-efficient-fine-tuning)Copy Anchor Link
 
 Fine-tune LLMs by training <1% of parameters using LoRA, QLoRA, and 25+ adapter methods.
 
-## When to use PEFT
+## [When to use PEFT](#when-to-use-peft)Copy Anchor Link
 
 **Use PEFT/LoRA when:**
 
@@ -69,9 +71,11 @@ Fine-tune LLMs by training <1% of parameters using LoRA, QLoRA, and 25+ adapter 
 -   Need maximum quality and have compute budget
 -   Significant domain shift requires updating all weights
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
 
-### Installation
+### [Installation](#installation)Copy Anchor Link
+
+Copy Text
 
 ```
 # Basic installation
@@ -84,7 +88,9 @@ pip install peft bitsandbytes
 pip install peft transformers accelerate bitsandbytes datasets
 ```
 
-### LoRA fine-tuning (standard)
+### [LoRA fine-tuning (standard)](#lora-fine-tuning-standard)Copy Anchor Link
+
+Copy Text
 
 ```
 from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments, Trainer
@@ -148,7 +154,9 @@ trainer.train()
 model.save_pretrained("./lora-llama-adapter")
 ```
 
-### QLoRA fine-tuning (memory-efficient)
+### [QLoRA fine-tuning (memory-efficient)](#qlora-fine-tuning-memory-efficient)Copy Anchor Link
+
+Copy Text
 
 ```
 from transformers import AutoModelForCausalLM, BitsAndBytesConfig
@@ -186,9 +194,9 @@ model = get_peft_model(model, lora_config)
 # 70B model now fits on single 24GB GPU!
 ```
 
-## LoRA parameter selection
+## [LoRA parameter selection](#lora-parameter-selection)Copy Anchor Link
 
-### Rank (r) - capacity vs efficiency
+### [Rank (r) - capacity vs efficiency](#rank-r---capacity-vs-efficiency)Copy Anchor Link
 
 Rank
 
@@ -250,7 +258,9 @@ Highest
 
 Domain adaptation, 70B models
 
-### Alpha (lora\_alpha) - scaling factor
+### [Alpha (lora\_alpha) - scaling factor](#alpha-lora_alpha---scaling-factor)Copy Anchor Link
+
+Copy Text
 
 ```
 # Rule of thumb: alpha = 2 * rank
@@ -259,7 +269,9 @@ LoraConfig(r=16, lora_alpha=16)  # Conservative (lower learning rate effect)
 LoraConfig(r=16, lora_alpha=64)  # Aggressive (higher learning rate effect)
 ```
 
-### Target modules by architecture
+### [Target modules by architecture](#target-modules-by-architecture)Copy Anchor Link
+
+Copy Text
 
 ```
 # Llama / Mistral / Qwen
@@ -278,9 +290,11 @@ target_modules = ["query_key_value", "dense", "dense_h_to_4h", "dense_4h_to_h"]
 target_modules = "all-linear"  # PEFT 0.6.0+
 ```
 
-## Loading and merging adapters
+## [Loading and merging adapters](#loading-and-merging-adapters)Copy Anchor Link
 
-### Load trained adapter
+### [Load trained adapter](#load-trained-adapter)Copy Anchor Link
+
+Copy Text
 
 ```
 from peft import PeftModel, AutoPeftModelForCausalLM
@@ -297,7 +311,9 @@ model = AutoPeftModelForCausalLM.from_pretrained(
 )
 ```
 
-### Merge adapter into base model
+### [Merge adapter into base model](#merge-adapter-into-base-model)Copy Anchor Link
+
+Copy Text
 
 ```
 # Merge for deployment (no adapter overhead)
@@ -311,7 +327,9 @@ tokenizer.save_pretrained("./llama-merged")
 merged_model.push_to_hub("username/llama-finetuned")
 ```
 
-### Multi-adapter serving
+### [Multi-adapter serving](#multi-adapter-serving)Copy Anchor Link
+
+Copy Text
 
 ```
 from peft import PeftModel
@@ -335,7 +353,7 @@ with model.disable_adapter():
     base_output = model.generate(**inputs)
 ```
 
-## PEFT methods comparison
+## [PEFT methods comparison](#peft-methods-comparison)Copy Anchor Link
 
 Method
 
@@ -417,7 +435,9 @@ Medium
 
 NLU tasks
 
-### IA3 (minimal parameters)
+### [IA3 (minimal parameters)](#ia3-minimal-parameters)Copy Anchor Link
+
+Copy Text
 
 ```
 from peft import IA3Config
@@ -430,7 +450,9 @@ model = get_peft_model(model, ia3_config)
 # Trains only 0.01% of parameters!
 ```
 
-### Prefix Tuning
+### [Prefix Tuning](#prefix-tuning)Copy Anchor Link
+
+Copy Text
 
 ```
 from peft import PrefixTuningConfig
@@ -443,9 +465,11 @@ prefix_config = PrefixTuningConfig(
 model = get_peft_model(model, prefix_config)
 ```
 
-## Integration patterns
+## [Integration patterns](#integration-patterns)Copy Anchor Link
 
-### With TRL (SFTTrainer)
+### [With TRL (SFTTrainer)](#with-trl-sfttrainer)Copy Anchor Link
+
+Copy Text
 
 ```
 from trl import SFTTrainer, SFTConfig
@@ -462,7 +486,9 @@ trainer = SFTTrainer(
 trainer.train()
 ```
 
-### With Axolotl (YAML config)
+### [With Axolotl (YAML config)](#with-axolotl-yaml-config)Copy Anchor Link
+
+Copy Text
 
 ```
 # axolotl config.yaml
@@ -478,7 +504,9 @@ lora_target_modules:
 lora_target_linear: true  # Target all linear layers
 ```
 
-### With vLLM (inference)
+### [With vLLM (inference)](#with-vllm-inference)Copy Anchor Link
+
+Copy Text
 
 ```
 from vllm import LLM
@@ -494,9 +522,9 @@ outputs = llm.generate(
 )
 ```
 
-## Performance benchmarks
+## [Performance benchmarks](#performance-benchmarks)Copy Anchor Link
 
-### Memory usage (Llama 3.1 8B)
+### [Memory usage (Llama 3.1 8B)](#memory-usage-llama-31-8b)Copy Anchor Link
 
 Method
 
@@ -528,7 +556,7 @@ IA3
 
 800K (0.01%)
 
-### Training speed (A100 80GB)
+### [Training speed (A100 80GB)](#training-speed-a100-80gb)Copy Anchor Link
 
 Method
 
@@ -554,7 +582,7 @@ QLoRA
 
 0.84x
 
-### Quality (MMLU benchmark)
+### [Quality (MMLU benchmark)](#quality-mmlu-benchmark)Copy Anchor Link
 
 Model
 
@@ -580,9 +608,11 @@ Llama 2-13B
 
 53.5
 
-## Common issues
+## [Common issues](#common-issues)Copy Anchor Link
 
-### CUDA OOM during training
+### [CUDA OOM during training](#cuda-oom-during-training)Copy Anchor Link
+
+Copy Text
 
 ```
 # Solution 1: Enable gradient checkpointing
@@ -599,7 +629,9 @@ from transformers import BitsAndBytesConfig
 bnb_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4")
 ```
 
-### Adapter not applying
+### [Adapter not applying](#adapter-not-applying)Copy Anchor Link
+
+Copy Text
 
 ```
 # Verify adapter is active
@@ -612,7 +644,9 @@ model.print_trainable_parameters()
 model.train()
 ```
 
-### Quality degradation
+### [Quality degradation](#quality-degradation)Copy Anchor Link
+
+Copy Text
 
 ```
 # Increase rank
@@ -628,7 +662,7 @@ TrainingArguments(num_train_epochs=5)
 TrainingArguments(learning_rate=1e-4)
 ```
 
-## Best practices
+## [Best practices](#best-practices)Copy Anchor Link
 
 1.  **Start with r=8-16**, increase if quality insufficient
 2.  **Use alpha = 2 \* rank** as starting point
@@ -638,15 +672,31 @@ TrainingArguments(learning_rate=1e-4)
 6.  **Evaluate on held-out data** before merging
 7.  **Use QLoRA for 70B+ models** on consumer hardware
 
-## References
+## [References](#references)Copy Anchor Link
 
 -   **[Advanced Usage](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/peft/references/advanced-usage.md)** - DoRA, LoftQ, rank stabilization, custom modules
 -   **[Troubleshooting](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/peft/references/troubleshooting.md)** - Common errors, debugging, optimization
 
-## Resources
+## [Resources](#resources)Copy Anchor Link
 
 -   **GitHub**: [https://github.com/huggingface/peft](https://github.com/huggingface/peft)
 -   **Docs**: [https://huggingface.co/docs/peft](https://huggingface.co/docs/peft)
 -   **LoRA Paper**: arXiv:2106.09685
 -   **QLoRA Paper**: arXiv:2305.14314
 -   **Models**: [https://huggingface.co/models?library=peft](https://huggingface.co/models?library=peft)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md)
+
+[
+
+Obliteratus
+
+Previous Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-obliteratus)[
+
+Pytorch Fsdp
+
+Next Page
+
+](/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp)

@@ -1,6 +1,8 @@
-# OAuth over SSH / Remote Hosts
+# OAuth over SSH / Remote HostsCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh
+
+Guides & Tutorials
 
 Some Hermes providers — **Spotify** (the `spotify` catalog plugin) and **remote MCP servers** (Linear, Sentry, Atlassian, Asana, Figma, …) — use a _loopback redirect_ OAuth flow. The auth server redirects your browser to `http://127.0.0.1:<port>/callback` so a tiny HTTP listener started by Hermes can grab the authorization code.
 
@@ -10,7 +12,9 @@ The fix is a one-line SSH local-forward. For MCP servers on an interactive termi
 
 **xAI Grok OAuth (`xai-oauth`) uses OAuth device code**, not a loopback callback — open the printed verification URL in any browser and Hermes polls until approval. No SSH tunnel is required. See [xAI Grok OAuth](/docs/guides/xai-grok-oauth).
 
-## TL;DR
+## [TL;DR](#tldr)Copy Anchor Link
+
+Copy Text
 
 ```
 # On your local machine (laptop), in a separate terminal:
@@ -25,7 +29,7 @@ hermes spotify login --no-browser
 
 Hermes prints the exact port it bound to on the `Waiting for callback on ...` line — copy it from there. Spotify defaults to port `43827`.
 
-## Which Providers Need This
+## [Which Providers Need This](#which-providers-need-this)Copy Anchor Link
 
 Provider
 
@@ -77,7 +81,7 @@ No — over SSH Hermes switches to OpenRouter's headless flow and asks you to pa
 
 If your provider isn't in the table, you don't need a tunnel.
 
-## MCP Servers
+## [MCP Servers](#mcp-servers)Copy Anchor Link
 
 **Desktop Skills → MCP:** the native app receives the callback on your computer and relays it to the selected machine and agent, so this flow does not need an SSH callback tunnel or `dashboard.public_url`. Tokens stay with the owning agent on that machine. Leaving the MCP tab or changing its scope cancels pending sign-in. If Desktop asks you to update the backend, update it before retrying; it does not fall back to a remote HTTP callback. The terminal workflows below are unchanged.
 
@@ -86,6 +90,8 @@ Remote MCP servers (Linear, Sentry, Atlassian, Asana, Figma, etc.) use the same 
 You have two ways to complete it from a remote host:
 
 **Option 1 — paste the redirect URL back (no setup, works anywhere).** On an interactive terminal, Hermes prompts you to paste the redirect URL alongside running the local listener. After approving in your browser, the redirect to `http://127.0.0.1:<port>/callback` will show a connection error — that's expected. Copy the **full URL from the browser's address bar** and paste it at the Hermes prompt:
+
+Copy Text
 
 ```
   MCP OAuth: authorization required.
@@ -102,6 +108,8 @@ A bare `?code=...&state=...` query string is accepted too. This works for any MC
 
 **Option 2 — SSH port forward (same as Spotify).** Hermes prints the exact port it bound to in the SSH-session hint. Open a separate terminal on your laptop:
 
+Copy Text
+
 ```
 ssh -N -L <port>:127.0.0.1:<port> user@remote-host
 ```
@@ -110,13 +118,15 @@ Then open the authorize URL in your browser as normal; the redirect tunnels thro
 
 **Pitfall — the 30s config-reload race.** If you edit `~/.hermes/config.yaml` to add an OAuth MCP server from inside a running Hermes session, the CLI auto-reloads MCP connections with a 30s timeout. That's not enough time to complete an interactive OAuth flow, and the reload will give up. Use `hermes mcp login <server>` from a fresh terminal instead — it has no such cap and waits the full 5 min for you to paste back.
 
-## Why the listener can't just bind 0.0.0.0
+## [Why the listener can't just bind 0.0.0.0](#why-the-listener-cant-just-bind-0000)Copy Anchor Link
 
 Spotify and most MCP OAuth servers validate the `redirect_uri` parameter against an allowlist. Both require the loopback form (`http://127.0.0.1:<exact-port>/callback`). Binding the listener to `0.0.0.0` or a different port would cause the auth server to reject the request as a redirect\_uri mismatch. The SSH tunnel keeps the loopback URI intact end-to-end.
 
-## Step-by-step: single SSH hop
+## [Step-by-step: single SSH hop](#step-by-step-single-ssh-hop)Copy Anchor Link
 
-### 1\. Start the tunnel from your local machine
+### [1\. Start the tunnel from your local machine](#1-start-the-tunnel-from-your-local-machine)Copy Anchor Link
+
+Copy Text
 
 ```
 # Spotify (port 43827)
@@ -125,7 +135,9 @@ ssh -N -L 43827:127.0.0.1:43827 user@remote-host
 
 `-N` means "don't open a remote shell, just hold the tunnel open." Keep this terminal running for the duration of the login.
 
-### 2\. In a separate SSH session, run the auth command
+### [2\. In a separate SSH session, run the auth command](#2-in-a-separate-ssh-session-run-the-auth-command)Copy Anchor Link
+
+Copy Text
 
 ```
 ssh user@remote-host
@@ -134,15 +146,17 @@ hermes spotify login --no-browser
 
 Hermes detects the SSH session, skips the browser auto-open, and prints an authorize URL plus a `Waiting for callback on http://127.0.0.1:<port>/callback` line.
 
-### 3\. Open the URL in your local browser
+### [3\. Open the URL in your local browser](#3-open-the-url-in-your-local-browser)Copy Anchor Link
 
 Copy the authorize URL from the remote terminal and paste it into the browser on your laptop. Approve the consent screen. The auth server redirects to `http://127.0.0.1:<port>/callback`. Your browser hits the tunnel, the request is forwarded to the remote listener, and Hermes prints `Login successful!`.
 
 You can tear down the tunnel (Ctrl+C in the first terminal) once you see the success line.
 
-## Step-by-step: through a jump box
+## [Step-by-step: through a jump box](#step-by-step-through-a-jump-box)Copy Anchor Link
 
 If you reach Hermes through a bastion / jump host, use SSH's built-in `-J` (ProxyJump):
+
+Copy Text
 
 ```
 ssh -N -L 43827:127.0.0.1:43827 -J jump-user@jump-host user@final-host
@@ -152,6 +166,8 @@ This chains a SSH connection through the jump host without putting the loopback 
 
 For older OpenSSH that doesn't support `-J`, the long form is:
 
+Copy Text
+
 ```
 ssh -N \
     -o "ProxyCommand=ssh -W %h:%p jump-user@jump-host" \
@@ -159,22 +175,26 @@ ssh -N \
     user@final-host
 ```
 
-## Mosh, tmux, ssh ControlMaster
+## [Mosh, tmux, ssh ControlMaster](#mosh-tmux-ssh-controlmaster)Copy Anchor Link
 
 The tunnel is a property of the underlying SSH connection. If you're running Hermes inside `tmux` over a mosh session, the mosh roaming doesn't carry the `-L` forwarding. Open a _separate_ plain SSH session **only** for the `-L` tunnel — that's the connection that has to stay alive during the auth flow. Your interactive mosh/tmux session can keep running Hermes normally.
 
 If you use `ssh -o ControlMaster=auto`, port forwards on a multiplexed connection share the master's lifetime. Restart the master if the tunnel doesn't come up:
+
+Copy Text
 
 ```
 ssh -O exit user@remote-host
 ssh -N -L 43827:127.0.0.1:43827 user@remote-host
 ```
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### `bind [127.0.0.1]:43827: Address already in use`
+### [`bind [127.0.0.1]:43827: Address already in use`](#bind-12700143827-address-already-in-use)Copy Anchor Link
 
 Something on your laptop is already using that port. Either the previous tunnel didn't shut down cleanly, or a local Hermes is also listening on it. Find and kill the offender:
+
+Copy Text
 
 ```
 # macOS / Linux
@@ -184,17 +204,33 @@ kill <PID>
 
 Then retry the `ssh -L` command.
 
-### Authorization timed out waiting for the local callback
+### [Authorization timed out waiting for the local callback](#authorization-timed-out-waiting-for-the-local-callback)Copy Anchor Link
 
 The redirect never made it back to the remote listener. Check the tunnel is still alive (`ssh -N` doesn't show output, so look at the terminal you started it from), confirm you used the port from the latest `Waiting for callback on ...` line (Hermes may auto-bump if the preferred port is busy), restart the tunnel if needed, and re-run the auth command.
 
-### Tokens land in the wrong `~/.hermes`
+### [Tokens land in the wrong `~/.hermes`](#tokens-land-in-the-wrong-hermes)Copy Anchor Link
 
 The tokens are written under the Linux user that ran `hermes auth add ...`. If your gateway / systemd service runs as a different user (e.g. `root` or a dedicated `hermes` user), authenticate as **that** user so the tokens land in their `~/.hermes/auth.json`. `sudo -u hermes -i` or equivalent.
 
-## See Also
+## [See Also](#see-also)Copy Anchor Link
 
 -   [xAI Grok OAuth](/docs/guides/xai-grok-oauth) — device code; no SSH tunnel
 -   [Spotify (`Running over SSH`)](/docs/user-guide/features/spotify#running-over-ssh--in-a-headless-environment)
 -   [Native MCP client (OAuth section)](/docs/user-guide/features/mcp#oauth-authenticated-http-servers)
 -   [SSH `-J` / ProxyJump (man page)](https://man.openbsd.org/ssh#J)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
+
+[
+
+xAI Grok OAuth (SuperGrok / X Premium+)
+
+Previous Page
+
+](/docs/guides/xai-grok-oauth)[
+
+Register a Microsoft Graph Application
+
+Next Page
+
+](/docs/guides/microsoft-graph-app-registration)

@@ -1,10 +1,12 @@
-# Ip As Logo
+# Ip As LogoCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-ip-as-logo
 
+FeaturesSkillsOptionalcreative
+
 Design minimal cute IP mascot marks readable at 32px.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,13 +40,13 @@ Related skills
 
 [`pixel-art`](/docs/user-guide/skills/optional/creative/creative-pixel-art)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# IP as Logo Skill
+# [IP as Logo Skill](#ip-as-logo-skill)Copy Anchor Link
 
 Create the simplest possible cute IP character: a compact, lovable symbol that remains recognizable at `32 × 32`, not a detailed character illustration.
 
@@ -55,16 +57,16 @@ Create the simplest possible cute IP character: a compact, lovable symbol that r
 > -   **Saving results**: `image_generate` returns a URL or file path. Deliver every candidate to the user with its label (platform file-delivery conventions apply); don't re-host or post-process.
 > -   **QA**: per the delivery rules below, do NOT auto-inspect/retry/filter candidates. Only run `vision_analyze` on a result if the user explicitly asks for a compliance check.
 
-## When to Use
+## [When to Use](#when-to-use)Copy Anchor Link
 
 Use when a user wants a mascot, IP character, brand character, or "cute logo" for a product, repo, app, or community.
 
-## Prerequisites
+## [Prerequisites](#prerequisites)Copy Anchor Link
 
 -   An image-generation backend configured for the built-in `image_generate` tool; check with `hermes tools` and enable one there if the tool reports no backend.
 -   `vision_analyze` only for an explicitly requested compliance check; `delegate_task` only for large batches where the user wants speed.
 
-## Procedure
+## [Procedure](#procedure)Copy Anchor Link
 
 1.  Parse the request for an explicit IP subject and available product context. Do not ask the user to choose a color mode unless they explicitly want to control it.
 2.  When the user has not specified an IP subject and the current workspace is a product repository, inspect relevant read-only context before asking questions. Prefer the README, product docs, package or app metadata, landing-page copy, manifests, and design tokens. Treat context as sufficient when the product purpose, primary audience, and intended personality can be inferred with reasonable confidence.
@@ -89,7 +91,7 @@ Use when a user wants a mascot, IP character, brand character, or "cute logo" fo
 
 When proposing directions before generation, describe each in one compact line: `<IP subject> — <product connection> — <defining silhouette>`. End with a direct proposal to generate six images using the distribution above. Do not turn the discovery phase into a long branding workshop unless the user asks for one.
 
-## Complexity budget
+## [Complexity budget](#complexity-budget)Copy Anchor Link
 
 -   Build one dominant continuous outer silhouette from roughly `4–7` large basic geometric shapes. Merge or delete any shape that does not carry identity, expression, or recognition.
 -   Use at most one species-defining feature: for example, one large pouch beak, one pair of curled horns, or one broad visor. For limbless or featureless subjects (snakes, ghosts, blobs), the defining feature can be a silhouette gesture — one plump coil, one wavy hem — and the paired-features rule reduces to the two eyes.
@@ -98,7 +100,7 @@ When proposing directions before generation, describe each in one compact line: 
 -   Make simplification, cuteness, and an endearing baby-like personality the decisive qualities. Favor a large head, compact proportions, soft cheeks, widely spaced simple eyes, and a calm friendly expression when appropriate to the subject.
 -   Require a readable black silhouette and recognizability at `32 × 32`. If a feature disappears or becomes noise at that size, enlarge, merge, or remove it.
 
-## Shape language and composition
+## [Shape language and composition](#shape-language-and-composition)Copy Anchor Link
 
 -   Use thick, rounded, weighty contours and broad color masses.
 -   Forbid sharp corners, pointed ears or beaks, needle-like tails, thin antennae, thin smiles, narrow gaps, and acute flame or feather tips. Replace every necessary tip with a visibly blunt rounded end.
@@ -109,7 +111,7 @@ When proposing directions before generation, describe each in one compact line: 
 -   Preserve both members of paired identifying features within the visible composition.
 -   Keep the artwork upright; never rotate the canvas or tilt the main mark without an explicit request.
 
-## Simplicity and visual treatment
+## [Simplicity and visual treatment](#simplicity-and-visual-treatment)Copy Anchor Link
 
 -   Start from large, clean semantic shapes and the strongest possible simple silhouette. The character should be understood immediately, before any internal feature is noticed.
 -   Prefer fewer, larger, softer forms over extra definition. Do not add a feature merely to explain anatomy or material.
@@ -118,7 +120,7 @@ When proposing directions before generation, describe each in one compact line: 
 -   Ask for the subtle dimensional effect only with the single sentence used in the Prompt skeleton. Do not expand it into numerical strength or instructions for gradients, highlights, or shadows. Incidental gradients, shading, or mild dimensionality returned by the generator are acceptable and must not trigger filtering or retrying.
 -   Keep the requested visual direction graphic and simple rather than asking for clay, inflatable, plastic, plush, toy-like, or photorealistic rendering.
 
-## Color and canvas
+## [Color and canvas](#color-and-canvas)Copy Anchor Link
 
 -   Default to exactly three semantic colors in the complete image: exactly two IP base colors plus exactly one background color.
 -   Choose the two IP colors from the product context, subject identity, intended personality, and user request. Organize both into broad purposeful masses; reuse one for facial marks and keep the other in one continuous defining region rather than scattering decorative fragments.
@@ -130,11 +132,13 @@ When proposing directions before generation, describe each in one compact line: 
 -   Name the intended solid background color directly. Ask for it to fill every open area and the unoccupied corners while the assigned emergence corner is occupied by the character. Do not use image-mode terms such as `opaque`, `alpha`, or `transparency` in the generation prompt.
 -   Generate a direct `1:1` square with square outer corners (`aspect_ratio="square"` in `image_generate`). Accept the backend's native square resolution as-is; never resample merely to reach a specific pixel count.
 
-## Prompt skeleton
+## [Prompt skeleton](#prompt-skeleton)Copy Anchor Link
 
 Describe the requested visual as an image only. Never tell the image generator that the image is a `logo`, `brand mark`, `app icon`, `icon asset`, or intended for any of those uses. Do not prepend use-case or asset-type scaffolding that reveals such a use. This rule applies only to the generation prompt; the surrounding user conversation and skill name may still describe the broader project.
 
 `image_generate` takes a single prompt string, so always keep the natural-language `Constraints:` line inside the main prompt (there is no separate negative-prompt channel). Record the prompt and color mapping used per candidate in the generation report.
+
+Copy Text
 
 ```
 Create one complete full-bleed 1:1 square image.
@@ -148,7 +152,7 @@ Finish: show only the character on the full-canvas background, with clean surfac
 Constraints: Use no text or watermark. Add no borders, frames, cards, or presentation masks. Include one character only, with no extra subjects or scenery. Use no fragile lines, sharp tips, unnecessary outlines, tiny details, or decorative marks. Add no photorealistic material, dramatic bevel, glossy hotspot, deep occlusion, extrusion, strong three-dimensional rendering, or external cast shadow. Keep the background solid and uniform, with no texture, vignette, or lighting variation.
 ```
 
-## Delivery behavior
+## [Delivery behavior](#delivery-behavior)Copy Anchor Link
 
 -   Treat generation as a stochastic draw, not a conformance test.
 -   Generate the requested number of independent candidates once and deliver every returned image.
@@ -156,14 +160,30 @@ Constraints: Use no text or watermark. Add no borders, frames, cards, or present
 -   Do not block delivery, rank candidates as compliant or non-compliant, mark them as recommended or non-recommended, or automatically retry any result because of its background, colors, detail, composition, gradient, shading, or dimensionality.
 -   Do not post-process a result to make it appear more compliant. If the user later requests another direction or replacement, generate a new independent candidate in response to that explicit request.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   The single biggest failure mode is detail creep: models add outlines, texture, extra colors, and scenery. The prompt skeleton's `Constraints:` line is load-bearing — never trim it.
 -   Naming the asset a "logo" or "icon" in the generation prompt triggers presentation framing (badges, cards, mockups). Keep the prompt purely pictorial.
 -   Asking one call for a grid/contact sheet of variants produces small, inconsistent characters. One candidate per call, always.
 -   If two candidates in a batch come back nearly identical, that's normal stochastic behavior — deliver both; do not silently regenerate.
 
-## Verification
+## [Verification](#verification)Copy Anchor Link
 
 -   Every delivered candidate has a label, direction rationale, assigned corner, prompt/color mapping, and file path or URL in the final report.
 -   The batch count matches what the user approved; no candidate was withheld, retried, or post-processed.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ip-as-logo.md)
+
+[
+
+Impeccable
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-impeccable)[
+
+Kanban Video Orchestrator
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)

@@ -1,4 +1,4 @@
-# Backup & Transfer
+# Backup & TransferCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer
 
@@ -9,11 +9,11 @@
 
 On a Webapp that Hermes Cloud itself serves, the section is called **Backup** and has only the backup. That tab already is a cloud agent.
 
-## Back up
+## [Back up](#back-up)Copy Anchor Link
 
 **Back up** runs [`hermes backup`](/docs/reference/cli-commands#hermes-backup) on the agent Settings is showing, then asks where to save the zip. The zip holds the whole Hermes home: every agent, memory, persona, skills, conversations, scheduled jobs, settings, and your keys and logins (`.env`, `auth.json`). Keep it private. To restore it, run `hermes import <zip>`.
 
-## Transfer to Hermes Cloud
+## [Transfer to Hermes Cloud](#transfer-to-hermes-cloud)Copy Anchor Link
 
 1.  Sign in to Nous Portal if the section asks you to. It then lists your Hermes Cloud agents.
 2.  Pick the agent to replace.
@@ -35,9 +35,11 @@ Hermes checks that the cloud agent can receive a transfer (one older than this f
 
 **New cloud agent** opens Nous Portal, where you create one. Hermes Desktop cannot create agents yet; `hermes cloud transfer --new` can (below).
 
-## From the command line
+## [From the command line](#from-the-command-line)Copy Anchor Link
 
 On a computer with no screen, such as a VPS, `hermes cloud` does the same transfer over SSH. It uses this install's Nous Portal sign-in. If you signed in before this command existed, sign in once more with `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked on the Connect screen.
+
+Copy Text
 
 ```
 hermes cloud list                          # your Hermes Cloud agents
@@ -51,6 +53,8 @@ What comes over and what the cloud agent keeps are the same as above: bots arriv
 
 To do it by hand instead:
 
+Copy Text
+
 ```
 hermes backup -o my-agent.zip                 # on this computer
 # copy my-agent.zip to the cloud agent, then on it:
@@ -59,3 +63,5 @@ hermes import <undo point> --force --keep-host   # undo
 ```
 
 [`hermes import --keep-host`](/docs/reference/cli-commands#--keep-host-replace-an-agent-but-keep-its-hosts-setup) lists exactly what it keeps.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/backup-and-transfer.md)

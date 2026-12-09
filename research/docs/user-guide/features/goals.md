@@ -1,12 +1,14 @@
-# Persistent Goals (/goal)
+# Persistent Goals (/goal)Copy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
+
+FeaturesAutomation
 
 `/goal` gives Hermes a standing objective that survives across turns. After every turn a lightweight judge model checks whether the goal is satisfied by the assistant's last response. If not, Hermes automatically feeds a continuation prompt back into the same session and keeps working — until the goal is achieved, you pause or clear it, or the turn budget runs out.
 
 It's our take on the **Ralph loop**, directly inspired by [Codex CLI 0.128.0's `/goal`](https://github.com/openai/codex) by Eric Traut (OpenAI). The core idea — keep a goal alive across turns and don't stop until it's achieved — is theirs. The implementation here is independent and adapted to Hermes' architecture.
 
-## When to use it
+## [When to use it](#when-to-use-it)Copy Anchor Link
 
 Use `/goal` for tasks where you want Hermes to iterate on its own without you re-prompting every turn:
 
@@ -17,7 +19,7 @@ Use `/goal` for tasks where you want Hermes to iterate on its own without you re
 
 Tasks where the agent does one turn and stops don't need `/goal`. Tasks where _you'd otherwise have to say "keep going" three times_ are where this shines.
 
-## Goals vs Kanban: which one do I want?
+## [Goals vs Kanban: which one do I want?](#goals-vs-kanban-which-one-do-i-want)Copy Anchor Link
 
 `/goal` and [Kanban](/docs/user-guide/features/kanban) both keep Hermes working without you re-prompting, so it's tempting to assume one flows into the other. It doesn't — the boundary is sharp:
 
@@ -45,7 +47,9 @@ note
 
 If you want work on the board, put it there yourself (`hermes kanban create …`) — `/goal` won't do it for you. The reverse is also true: pausing, resuming, or clearing a goal in this chat never creates, claims, or moves a kanban card.
 
-## Quick start
+## [Quick start](#quick-start)Copy Anchor Link
+
+Copy Text
 
 ```
 /goal Fix every failing test in tests/hermes_cli/ and make sure scripts/run_tests.sh passes for that directory
@@ -59,7 +63,7 @@ What you'll see:
 4.  **Loop fires if needed** — if `continue`, you'll see `↻ Continuing toward goal (1/20): <judge's reason>` and Hermes takes the next step automatically.
 5.  **Terminates** — eventually you see either `✓ Goal achieved: <reason>` or `⏸ Goal paused — N/20 turns used`.
 
-## Commands
+## [Commands](#commands)Copy Anchor Link
 
 Command
 
@@ -131,7 +135,7 @@ The classic CLI, TUI, Desktop, dashboard chat, and messaging gateway use one sha
 
 Messaging platforms retain their access rules: `/goal gate add` requires an explicitly configured gateway admin; listing, removing, and clearing gates remain available for recovery. Rendering and turn scheduling are surface-specific, but command parsing and persisted goal changes are shared.
 
-## Completion contracts
+## [Completion contracts](#completion-contracts)Copy Anchor Link
 
 A bare `/goal <text>` works fine, but a _vague_ goal makes for vague judging — the judge can only check what you told it to want. Codex's `/goal` guidance makes the same point: a durable objective works best when it names **what done means, how to prove it, what not to break, what's in scope, and when to stop**. Hermes adapts this as an optional **completion contract** layered on top of the existing goal loop.
 
@@ -163,9 +167,11 @@ The condition under which Hermes should stop and ask for input.
 
 When a contract is set, both prompts change: the **continuation prompt** tells the agent to target the verification surface and respect the constraints, and the **judge prompt** decides `done` _only when the verification criterion is met with concrete evidence_ (a command result, file excerpt, test output) — not a loose "looks done" claim. This directly tightens the most common `/goal` failure mode (premature completion or endless over-continuation on an underspecified objective).
 
-### Two ways to set a contract
+### [Two ways to set a contract](#two-ways-to-set-a-contract)Copy Anchor Link
 
 **1\. Let Hermes draft it** (recommended — adapted from Codex's "let the agent draft the goal" tip):
+
+Copy Text
 
 ```
 /goal draft Migrate the auth service from session cookies to JWT
@@ -174,6 +180,8 @@ When a contract is set, both prompts change: the **continuation prompt** tells t
 Hermes expands your one-liner into a full contract via the `goal_judge` auxiliary model, sets it, and shows you the result so you can review or tighten any field. If the aux model is unavailable, it falls back to a plain free-form goal — drafting never blocks setting a goal.
 
 **2\. Write it inline** with `field: value` lines:
+
+Copy Text
 
 ```
 /goal Migrate auth to JWT
@@ -187,7 +195,7 @@ The first non-field line(s) are the goal headline; recognized field prefixes (`v
 
 Use `/goal show` to review the active contract. Contracts persist in the session store's `state_meta` alongside the goal, so they survive `/resume`. Old goals from before this feature load unchanged (no contract). Contracts and `/goal add` criteria compose: subgoals fold into the contract as extra criteria the judge must also satisfy.
 
-## Adding criteria mid-goal: `/goal add`
+## [Adding criteria mid-goal: `/goal add`](#adding-criteria-mid-goal-goal-add)Copy Anchor Link
 
 While a goal is active you can append extra acceptance criteria with `/goal add <text>` without resetting the loop. Each call adds one numbered item to the goal's subgoal list; the **continuation prompt** the agent sees on the next turn includes the original goal plus an "Additional criteria the user added mid-loop" block, and the **judge prompt** is rewritten so the verdict must consider every subgoal — the goal isn't marked done until the original objective **and** every subgoal are met.
 
@@ -215,9 +223,11 @@ Subgoals are persisted alongside the goal in the session store's `state_meta`, s
 
 Use this when you start a loop ("fix the failing tests") and notice partway through that you also want it to "and add a regression test for the bug you just patched" — `/goal add a regression test` tightens the success criteria without breaking the running loop.
 
-## Quality gates
+## [Quality gates](#quality-gates)Copy Anchor Link
 
 A completion contract makes the judge stricter, but the judge is still an LLM reading prose. A **quality gate** is stronger: a deterministic shell command that must exit 0 before the goal can complete at all. Inspired by Prime-Agent's bounded autonomous mode (`--autonomous-gate`).
+
+Copy Text
 
 ```
 /goal Fix the flaky session tests
@@ -235,11 +245,13 @@ Gates persist with the goal in the session store's `state_meta` (they survive `/
 
 Gates and contracts compose: use a contract to shape _what the agent aims for_, and gates to make _"done" mechanically checkable_. When both are set, gates run first.
 
-### Freezing what a gate checks
+### [Freezing what a gate checks](#freezing-what-a-gate-checks)Copy Anchor Link
 
 A gate proves the goal is done only if the agent can't change the check itself. Without a freeze, an agent stuck on a failing test can edit the test until it passes (an assert weakened, the expectation rewritten to match the bug, a `conftest.py` that skips the file), and the gate goes green.
 
 `--freeze <path>` hashes the named files or directories when you add the gate:
+
+Copy Text
 
 ```
 /goal gate add --freeze tests/test_auth.py --freeze tests/fixtures scripts/run_tests.sh tests/test_auth.py
@@ -256,7 +268,7 @@ At each turn boundary the gate first re-hashes its frozen paths. If any byte cha
 -   To change a frozen file on purpose, `/goal gate remove` the gate and add it again. This takes a new snapshot.
 -   `/goal gate list` shows each gate's frozen paths. Freezes persist with the gate across `/resume` and context compression.
 
-## Parking on a background process: automatic, with a manual override
+## [Parking on a background process: automatic, with a manual override](#parking-on-a-background-process-automatic-with-a-manual-override)Copy Anchor Link
 
 Some goals are gated on something that takes minutes and runs on its own — CI on a pushed PR, a long build, a test matrix, a deploy, a rate-limit cooldown. Without help, the goal loop would re-poke the agent every turn into "is it done yet?" busy-work while it waits.
 
@@ -286,9 +298,9 @@ The barrier (pid- or time-based) is persisted with the goal in the session store
 
 Typical flow: the agent pushes a PR, starts a CI watcher with `terminal(background=true, notify_on_complete=true)`, and reports "watching CI." The judge sees the watcher process still running, returns `wait` on its pid, and the loop goes quiet — then picks back up the instant CI finishes and judges the goal against the actual result.
 
-## Behavior details
+## [Behavior details](#behavior-details)Copy Anchor Link
 
-### The judge
+### [The judge](#the-judge)Copy Anchor Link
 
 After every turn, Hermes calls an auxiliary model with:
 
@@ -298,13 +310,15 @@ After every turn, Hermes calls an auxiliary model with:
 
 The judge is deliberately conservative: it marks a goal `done` only when the response **explicitly** confirms the goal is complete, when the final deliverable is clearly produced. A goal the agent explains is **unachievable** (impossible, out of scope, needs user input) gets a `blocked` verdict instead — never `done`: the goal **pauses** with the judge's reason (`🚫 Goal judged unachievable — paused`), so you can re-scope it with `/goal <text>` or override with `/goal resume` rather than burning budget or having an impossible task waved through as complete.
 
-### Fail-open semantics
+### [Fail-open semantics](#fail-open-semantics)Copy Anchor Link
 
 If the judge errors (network blip, malformed response, unavailable aux client), Hermes treats the verdict as `continue` — a broken judge never wedges progress. The **turn budget** is the real backstop.
 
-### Turn budget
+### [Turn budget](#turn-budget)Copy Anchor Link
 
 Default is 20 continuation turns (`goals.max_turns` in `config.yaml`). When the budget is hit, Hermes auto-pauses and tells you exactly how to proceed:
+
+Copy Text
 
 ```
 ⏸ Goal paused — 20/20 turns used. Use /goal resume to keep going, or /goal clear to stop.
@@ -312,29 +326,31 @@ Default is 20 continuation turns (`goals.max_turns` in `config.yaml`). When the 
 
 `/goal resume` resets the counter to zero, so you can keep going in measured chunks.
 
-### User messages always preempt
+### [User messages always preempt](#user-messages-always-preempt)Copy Anchor Link
 
 Any real message you send while a goal is active takes priority over the continuation loop. On the CLI your message lands in `_pending_input` ahead of the queued continuation; on the gateway it goes through the adapter FIFO the same way. The judge runs again after your turn — so if your message happens to complete the goal, the judge will catch it and stop.
 
-### Mid-run safety (gateway)
+### [Mid-run safety (gateway)](#mid-run-safety-gateway)Copy Anchor Link
 
 While an agent is already running, `/goal status`, `/goal pause`, `/goal clear`, `/goal wait`, and `/goal unwait` are safe to run — they only touch control-plane state and don't interrupt the current turn. Setting a **new** goal mid-run (`/goal <new text>`) is rejected with a message telling you to `/stop` first, so the old continuation can't race the new one.
 
-### Continuation replies do not quote the goal message (gateway)
+### [Continuation replies do not quote the goal message (gateway)](#continuation-replies-do-not-quote-the-goal-message-gateway)Copy Anchor Link
 
 A continuation prompt is not a reply to the message that set the goal, so on platforms that quote a reply target (Telegram) its progress bubbles and final reply are posted to the chat/topic without quoting that original message. Only your own messages are answered as replies.
 
-### Persistence
+### [Persistence](#persistence)Copy Anchor Link
 
 Goal state lives in the session store's `state_meta` keyed by `goal:<session_id>`. That means `/resume` picks up right where you left off — set a goal, close your laptop, come back tomorrow, `/resume`, and the goal is still standing exactly as you left it (active, paused, or done).
 
-### Prompt cache
+### [Prompt cache](#prompt-cache)Copy Anchor Link
 
 The continuation prompt is a plain user-role message appended to history. It does **not** mutate the system prompt, swap toolsets, or touch the conversation in any way that invalidates Hermes' prompt cache. Running a 20-turn goal costs the same cache-wise as 20 turns of normal conversation.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
 
 Add to `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 goals:
@@ -344,9 +360,11 @@ goals:
   max_turns: 20
 ```
 
-### Choosing the judge model
+### [Choosing the judge model](#choosing-the-judge-model)Copy Anchor Link
 
 The judge uses the `goal_judge` auxiliary task. By default it resolves to your main model (see [Auxiliary Models](/docs/user-guide/configuration#auxiliary-models)). If you want to route the judge to a cheap fast model to keep costs down, add an override:
+
+Copy Text
 
 ```
 auxiliary:
@@ -357,7 +375,9 @@ auxiliary:
 
 The judge call is small (~200 output tokens) and runs once per turn, so a cheap fast model is usually the right call.
 
-## Example walkthrough
+## [Example walkthrough](#example-walkthrough)Copy Anchor Link
+
+Copy Text
 
 ```
 You: /goal Create four files ~/.hermes/cache/scratch/note_{1..4}.txt, one per turn, each containing its number as text
@@ -393,7 +413,7 @@ You: _
 
 Four turns, one `/goal` invocation, zero "keep going" prompts from you.
 
-## When the judge gets it wrong
+## [When the judge gets it wrong](#when-the-judge-gets-it-wrong)Copy Anchor Link
 
 No judge is perfect. Two failure modes to watch for:
 
@@ -403,6 +423,22 @@ No judge is perfect. Two failure modes to watch for:
 
 If you find a judge verdict unconvincing, the reason text in the `↻ Continuing toward goal` or `✓ Goal achieved` line tells you exactly what the judge saw. That's usually enough to diagnose whether the goal text was ambiguous or the model's response was.
 
-## Attribution
+## [Attribution](#attribution)Copy Anchor Link
 
 `/goal` is Hermes' take on the **Ralph loop** pattern. The user-facing design — keep a goal alive across turns, don't stop until it's achieved, with create/pause/resume/clear controls — was popularised and shipped in [Codex CLI 0.128.0](https://github.com/openai/codex) by Eric Traut on OpenAI's Codex team. Our implementation is independent (central `CommandDef` registry, session-store `state_meta` persistence, auxiliary-client judge, adapter-FIFO continuation on the gateway side) but the idea is theirs. Credit where credit's due.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/goals.md)
+
+[
+
+Kanban Multi-Gateway Deployment
+
+Previous Page
+
+](/docs/user-guide/features/kanban-multi-gateway)[
+
+Session Heartbeats
+
+Next Page
+
+](/docs/user-guide/features/heartbeat)

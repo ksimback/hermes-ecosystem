@@ -1,10 +1,12 @@
-# Blogwatcher
+# BlogwatcherCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-blogwatcher
 
+FeaturesSkillsOptionalresearch
+
 Monitor blogs and RSS/Atom feeds via blogwatcher-cli tool.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,17 +36,17 @@ Tags
 
 `RSS`, `Blogs`, `Feed-Reader`, `Monitoring`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# Blogwatcher
+# [Blogwatcher](#blogwatcher-1)Copy Anchor Link
 
 Track blog and RSS/Atom feed updates with the `blogwatcher-cli` tool. Supports automatic feed discovery, HTML scraping fallback, OPML import, and read/unread article management.
 
-## Working with Hermes tools (read this first)
+## [Working with Hermes tools (read this first)](#working-with-hermes-tools-read-this-first)Copy Anchor Link
 
 `blogwatcher-cli` is the feed database; Hermes tools do the automation around it:
 
@@ -54,7 +56,7 @@ Track blog and RSS/Atom feed updates with the `blogwatcher-cli` tool. Supports a
 -   **One-off read of a feed or a site's latest posts, nothing to install**: the bundled `rss-feeds` skill (`scripts/feed.py read URL`); blogwatcher earns its install when you track many feeds with read/unread state.
 -   **Company/competitor tracking with analysis and citations**: prefer the `competitor-news-monitor` skill; blogwatcher is the lighter raw-feed layer it can sit on.
 
-## Installation
+## [Installation](#installation)Copy Anchor Link
 
 Pick one method:
 
@@ -67,9 +69,11 @@ Pick one method:
 
 All releases: [https://github.com/JulienTant/blogwatcher-cli/releases](https://github.com/JulienTant/blogwatcher-cli/releases)
 
-### Docker with persistent storage
+### [Docker with persistent storage](#docker-with-persistent-storage)Copy Anchor Link
 
 By default the database lives at `~/.blogwatcher-cli/blogwatcher-cli.db`. In Docker this is lost on container restart. Use `BLOGWATCHER_DB` or a volume mount to persist it:
+
+Copy Text
 
 ```
 # Named volume (simplest)
@@ -79,9 +83,11 @@ docker run --rm -v blogwatcher-cli:/data -e BLOGWATCHER_DB=/data/blogwatcher-cli
 docker run --rm -v /path/on/host:/data -e BLOGWATCHER_DB=/data/blogwatcher-cli.db ghcr.io/julientant/blogwatcher-cli scan
 ```
 
-### Migrating from the original blogwatcher
+### [Migrating from the original blogwatcher](#migrating-from-the-original-blogwatcher)Copy Anchor Link
 
 If upgrading from `Hyaxia/blogwatcher`, move your database:
+
+Copy Text
 
 ```
 mv ~/.blogwatcher/blogwatcher.db ~/.blogwatcher-cli/blogwatcher-cli.db
@@ -89,9 +95,9 @@ mv ~/.blogwatcher/blogwatcher.db ~/.blogwatcher-cli/blogwatcher-cli.db
 
 The binary name changed from `blogwatcher` to `blogwatcher-cli`.
 
-## Common Commands
+## [Common Commands](#common-commands)Copy Anchor Link
 
-### Managing blogs
+### [Managing blogs](#managing-blogs)Copy Anchor Link
 
 -   Add a blog: `blogwatcher-cli add "My Blog" https://example.com`
 -   Add with explicit feed: `blogwatcher-cli add "My Blog" https://example.com --feed-url https://example.com/feed.xml`
@@ -100,7 +106,7 @@ The binary name changed from `blogwatcher` to `blogwatcher-cli`.
 -   Remove a blog: `blogwatcher-cli remove "My Blog" --yes`
 -   Import from OPML: `blogwatcher-cli import subscriptions.opml`
 
-### Scanning and reading
+### [Scanning and reading](#scanning-and-reading)Copy Anchor Link
 
 -   Scan all blogs: `blogwatcher-cli scan`
 -   Scan one blog: `blogwatcher-cli scan "My Blog"`
@@ -113,7 +119,7 @@ The binary name changed from `blogwatcher` to `blogwatcher-cli`.
 -   Mark all read: `blogwatcher-cli read-all`
 -   Mark all read for a blog: `blogwatcher-cli read-all --blog "My Blog" --yes`
 
-## Environment Variables
+## [Environment Variables](#environment-variables)Copy Anchor Link
 
 All flags can be set via environment variables with the `BLOGWATCHER_` prefix:
 
@@ -141,7 +147,9 @@ Skip confirmation prompts
 
 Default filter for articles by category
 
-## Example Output
+## [Example Output](#example-output)Copy Anchor Link
+
+Copy Text
 
 ```
 $ blogwatcher-cli blogs
@@ -153,6 +161,8 @@ Tracked blogs (1):
     Last scanned: 2026-04-03 10:30
 ```
 
+Copy Text
+
 ```
 $ blogwatcher-cli scan
 Scanning 1 blog(s)...
@@ -162,6 +172,8 @@ Scanning 1 blog(s)...
 
 Found 4 new article(s) total!
 ```
+
+Copy Text
 
 ```
 $ blogwatcher-cli articles
@@ -180,7 +192,7 @@ Unread articles (2):
        Categories: Comics
 ```
 
-## Notes
+## [Notes](#notes)Copy Anchor Link
 
 -   Auto-discovers RSS/Atom feeds from blog homepages when no `--feed-url` is provided.
 -   Falls back to HTML scraping if RSS fails and `--scrape-selector` is configured.
@@ -188,3 +200,19 @@ Unread articles (2):
 -   Import blogs in bulk from OPML files exported by Feedly, Inoreader, NewsBlur, etc.
 -   Database stored at `~/.blogwatcher-cli/blogwatcher-cli.db` by default (override with `--db` or `BLOGWATCHER_DB`).
 -   Use `blogwatcher-cli <command> --help` to discover all flags and options.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-blogwatcher.md)
+
+[
+
+Bioinformatics
+
+Previous Page
+
+](/docs/user-guide/skills/optional/research/research-bioinformatics)[
+
+Darwinian Evolver
+
+Next Page
+
+](/docs/user-guide/skills/optional/research/research-darwinian-evolver)

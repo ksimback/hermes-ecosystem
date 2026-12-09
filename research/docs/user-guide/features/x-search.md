@@ -1,12 +1,14 @@
-# X (Twitter) Search
+# X (Twitter) SearchCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/x-search
+
+FeaturesMedia & Web
 
 The `x_search` tool lets the agent search X (Twitter) posts, profiles, and threads directly. It's backed by xAI's built-in `x_search` tool on the Responses API at `https://api.x.ai/v1/responses` — Grok itself runs the search server-side and returns synthesized results with citations to the originating posts.
 
 **Use this instead of `web_search`** when you specifically want current discussion, reactions, or claims **on X**. For general web pages, keep using `web_search` / `web_extract`.
 
-## `x_search` vs `xurl`
+## [`x_search` vs `xurl`](#x_search-vs-xurl)Copy Anchor Link
 
 Hermes can expose two different X surfaces:
 
@@ -34,7 +36,7 @@ tip
 
 If you're paying Portal for an xAI model anyway, Live Search calls bill against the same xAI key configured for chat. See [Nous Portal](/docs/integrations/nous-portal).
 
-## Authentication
+## [Authentication](#authentication)Copy Anchor Link
 
 `x_search` registers when **either** xAI credential path is available:
 
@@ -60,9 +62,11 @@ Both hit the same endpoint with the same payload — the only difference is the 
 
 The tool's `check_fn` runs the xAI credential resolver every time the model's tool list is rebuilt. A `True` return means the bearer is fetchable AND non-empty AND (if it had expired) successfully refreshed. Revoked tokens with a failed refresh hide the tool from the schema; the model simply can't see it.
 
-## Enabling the tool
+## [Enabling the tool](#enabling-the-tool)Copy Anchor Link
 
 Auto-enables when xAI credentials (OAuth token or `XAI_API_KEY`) are present. Disable explicitly via `hermes tools` → Search → x\_search if you don't want this.
+
+Copy Text
 
 ```
 hermes tools
@@ -76,7 +80,9 @@ The picker offers two credential choices:
 
 Either choice satisfies the gating. You can pick whichever credentials you already have; the tool works identically with both. If both end up configured, OAuth is preferred at call time.
 
-## Configuration
+## [Configuration](#configuration)Copy Anchor Link
+
+Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -102,7 +108,7 @@ x_search:
 
 `reasoning_effort` is sent to the xAI Responses API as `reasoning: {effort: ...}`. Leave it unset for models that do not support configurable reasoning. Invalid values fail before an API request is made.
 
-## Tool parameters
+## [Tool parameters](#tool-parameters)Copy Anchor Link
 
 The agent calls `x_search` with these arguments:
 
@@ -164,7 +170,7 @@ The tool returns JSON with:
 -   `credential_source` — `"xai-oauth"` if OAuth resolved, `"xai"` if API key resolved
 -   `model`, `query`, `provider`, `tool`, `success`
 
-### Date validation
+### [Date validation](#date-validation)Copy Anchor Link
 
 `from_date` / `to_date` are validated client-side before the HTTP call:
 
@@ -175,7 +181,7 @@ The tool returns JSON with:
 
 Validation failures surface as a structured `{"error": "..."}` tool result, never as an HTTP call to xAI.
 
-## Example
+## [Example](#example)Copy Anchor Link
 
 Talking to the agent:
 
@@ -189,24 +195,24 @@ The agent will:
 
 If the next user request is "reply to the best one" or "like that post", the agent should switch to the `xurl` skill, confirm the exact target post, and use the X API action. `x_search` remains a discovery tool.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
-### "No xAI credentials available"
+### ["No xAI credentials available"](#no-xai-credentials-available)Copy Anchor Link
 
 The tool surfaces this when both auth paths fail. Either set `XAI_API_KEY` in `~/.hermes/.env` or run `hermes auth add xai-oauth` and complete the browser login. Then restart your session so the agent re-reads the tool registry.
 
-### "`x_search` is not enabled for this model"
+### ["`x_search` is not enabled for this model"](#x_search-is-not-enabled-for-this-model)Copy Anchor Link
 
 The configured `x_search.model` doesn't have access to the server-side `x_search` tool. Switch to `grok-4.5` (the default) or another Grok model that supports it. Check the [xAI documentation](https://docs.x.ai/) for the current list.
 
-### Tool doesn't appear in the schema
+### [Tool doesn't appear in the schema](#tool-doesnt-appear-in-the-schema)Copy Anchor Link
 
 Two possible causes:
 
 1.  **Toolset not enabled.** Run `hermes tools` and confirm `🐦 X (Twitter) Search` is checked.
 2.  **No xAI credentials.** The check\_fn returns False, so the schema stays hidden. Run `hermes auth status` to confirm xai-oauth login state, and check that `XAI_API_KEY` is set (if you're using the API-key path).
 
-### `degraded: true` — answer with no citations
+### [`degraded: true` — answer with no citations](#degraded-true--answer-with-no-citations)Copy Anchor Link
 
 When you used `allowed_x_handles`, `excluded_x_handles`, or a date range and the response comes back with `degraded: true`, xAI's X index returned no matching posts but Grok still produced a synthesized answer from its own training data. The answer is unsourced — do not treat it as a real X result.
 
@@ -216,9 +222,25 @@ Causes worth checking:
 -   **Date range too narrow** or sliding past today's posts; widen and retry.
 -   **xAI index gap.** Some active accounts intermittently fail to surface in `x_search` even when they post regularly. Retry after a few minutes, or use the `xurl` skill for direct X API reads when you need an exact handle's timeline.
 
-## See Also
+## [See Also](#see-also)Copy Anchor Link
 
 -   [xAI Grok OAuth (SuperGrok / Premium+)](/docs/guides/xai-grok-oauth) — the OAuth setup guide
 -   [xurl skill](/docs/user-guide/skills/bundled/social-media/social-media-xurl) — official X API CLI for authenticated account actions
 -   [Web Search & Extract](/docs/user-guide/features/web-search) — for general (non-X) web search
 -   [Tools Reference](/docs/reference/tools-reference) — full tool catalog
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/x-search.md)
+
+[
+
+Web Search
+
+Previous Page
+
+](/docs/user-guide/features/web-search)[
+
+Browser
+
+Next Page
+
+](/docs/user-guide/features/browser)

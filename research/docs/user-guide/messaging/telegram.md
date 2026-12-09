@@ -1,14 +1,16 @@
-# Telegram Setup
+# Telegram SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram
 
+Messaging PlatformsPopular
+
 Hermes Agent integrates with Telegram as a full-featured conversational bot. Once connected, you can chat with your agent from any device, send voice memos that get auto-transcribed, receive scheduled task results, and use the agent in group chats. The integration is built on [python-telegram-bot](https://python-telegram-bot.org/) and supports text, voice, images, and file attachments.
 
-## Quick setup (dashboard and desktop app)
+## [Quick setup (dashboard and desktop app)](#quick-setup-dashboard-and-desktop-app)Copy Anchor Link
 
 The **Messaging → Telegram** page in the [dashboard](/docs/user-guide/features/web-dashboard) and the [desktop app](/docs/user-guide/desktop) has a **Create with QR** button. Scan the code (or open the link) in Telegram; Hermes creates the bot for you, detects your Telegram user ID, writes `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_USERS` into your agent's `.env`, and restarts the gateway. If you prefer to create the bot yourself, follow the manual steps below.
 
-## Hermes Cloud with Team Gateway
+## [Hermes Cloud with Team Gateway](#hermes-cloud-with-team-gateway)Copy Anchor Link
 
 On a Hermes Cloud instance with Team Gateway on, Telegram (and Discord and Slack) reach your agent through a shared Hermes bot. A bot of your own does not run there: the gateway switches direct connections off at every start so the instance can sleep when idle. The Telegram card shows **Via Team Gateway** instead of **Create with QR**.
 
@@ -22,7 +24,7 @@ Otherwise the card links the account itself:
 
 The gateway must be running for the button to work, because it holds the Team Gateway connection. To run your own bot beside the shared one instead, set `GATEWAY_RELAY_ALLOW_DIRECT_PLATFORMS=true` in the instance's environment. That keeps a live Telegram connection open, so the instance never sleeps.
 
-## Step 1: Create a Bot via BotFather
+## [Step 1: Create a Bot via BotFather](#step-1-create-a-bot-via-botfather)Copy Anchor Link
 
 Every Telegram bot requires an API token issued by [@BotFather](https://t.me/BotFather), Telegram's official bot management tool.
 
@@ -32,6 +34,8 @@ Every Telegram bot requires an API token issued by [@BotFather](https://t.me/Bot
 4.  Choose a **username** — this must be unique and end in `bot` (e.g., `my_hermes_bot`)
 5.  BotFather replies with your **API token**. It looks like this:
 
+Copy Text
+
 ```
 123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
 ```
@@ -40,7 +44,7 @@ warning
 
 Keep your bot token secret. Anyone with this token can control your bot. If it leaks, revoke it immediately via `/revoke` in BotFather.
 
-## Step 2: Customize Your Bot (Optional)
+## [Step 2: Customize Your Bot (Optional)](#step-2-customize-your-bot-optional)Copy Anchor Link
 
 These BotFather commands improve the user experience. Message @BotFather and use:
 
@@ -72,17 +76,21 @@ tip
 
 For `/setcommands`, a useful starting set:
 
+Copy Text
+
 ```
 help - Show help information
 new - Start a new conversation
 sethome - Set this chat as the home channel
 ```
 
-### Online/Offline status indicator (Optional)
+### [Online/Offline status indicator (Optional)](#onlineoffline-status-indicator-optional)Copy Anchor Link
 
 Telegram bots have no real online/offline presence dot — that green dot is a _user-account_ feature, not something the Bot API exposes for bots. The closest surface is the bot's **short description** (the line shown under its name in the bot's profile).
 
 Enable `status_indicator` and Hermes sets that short description to **Online** when the gateway connects and **Offline** on a clean shutdown:
+
+Copy Text
 
 ```
 gateway:
@@ -102,11 +110,13 @@ Notes:
 -   Off by default, since it mutates the bot's global profile.
 -   Hermes saves the bot's own short description (the one set in @BotFather) before it first writes **Online**, and keeps that copy across restarts and crashes. Turn `status_indicator` off and the next connect puts your text back, unless you have set a new description in @BotFather since (yours is kept). Edit the description while the gateway is down and the new text is what Hermes saves. If Hermes cannot read and save your text at connect, it writes no status that run.
 
-### Cold-boot pending queue (Optional)
+### [Cold-boot pending queue (Optional)](#cold-boot-pending-queue-optional)Copy Anchor Link
 
 Messages sent while the gateway is off (a desktop shut down overnight, a restart, an update) wait in Telegram's Bot API queue for up to 24 hours. By default the adapter keeps that queue on a cold boot and answers the backlog in order once it starts; updates Hermes already handled before the restart are skipped by its persisted update receipts, so they are not answered twice.
 
 Set `drop_pending_on_cold_boot: true` to discard that backlog on startup instead (an always-on server where a restart means "start clean"):
+
+Copy Text
 
 ```
 platforms:
@@ -122,9 +132,11 @@ Notes:
 -   Conflict recovery (another poller holding the bot's `getUpdates` session) also preserves the queue: messages sent during a 409 conflict are delivered once polling resumes.
 -   After a crash, a preserved queue can redeliver an update the crashed instance partially processed. Telegram's offset usually prevents this, but time-sensitive commands sent during a long outage will run on boot.
 
-### Concurrent update handling
+### [Concurrent update handling](#concurrent-update-handling)Copy Anchor Link
 
 Updates from different chats are processed concurrently, so one slow turn (a long provider retry, a large download) no longer stalls every other chat. Updates from the same chat still run one after another, in arrival order. The cross-chat pool defaults to 32; an invalid value logs a warning and uses the default:
+
+Copy Text
 
 ```
 platforms:
@@ -133,9 +145,11 @@ platforms:
       max_concurrent_updates: 32   # 1 restores fully sequential processing
 ```
 
-### Albums (Optional)
+### [Albums (Optional)](#albums-optional)Copy Anchor Link
 
 Telegram delivers an album (several photos or files sent together) as one update per item. Hermes waits until every item that has arrived is downloaded, then sends the whole album to the agent as one message. It waits at most 8 seconds for a slow download before sending what it has. After the last item, it waits a short debounce (default 1.5 s, at most 10 s) for one sent later. Raise the debounce if your phone uploads album items far apart:
+
+Copy Text
 
 ```
 platforms:
@@ -146,7 +160,7 @@ platforms:
 
 A short text followed right away by a photo (a question, then the screenshot it is about) also reaches the agent as one message. If the photo starts arriving before the text has been sent on, the text waits up to 8 seconds for the photo's download and joins it.
 
-### Repeated inbound updates
+### [Repeated inbound updates](#repeated-inbound-updates)Copy Anchor Link
 
 Hermes suppresses repeated Telegram `update_id` values before message batching, command/media handling, observed group-history writes and plugin observers. The receiving adapter and numeric bot ID scope this check; it does not deduplicate by text or `message_id`. A genuine edit with a new update ID can still be processed.
 
@@ -159,11 +173,13 @@ This is bounded protection, not an exactly-once guarantee:
 
 For a suspected late replay, compare both occurrences' bot/agent, chat/topic, `update_id`, update kind, `message_id` and actual receive time. An edit can reuse `message_id`, and the message's sent timestamp is not its receive time.
 
-### Command menu priority and cap (Optional)
+### [Command menu priority and cap (Optional)](#command-menu-priority-and-cap-optional)Copy Anchor Link
 
 Hermes registers its command menu automatically when the Telegram gateway starts. The menu is built from the central slash-command registry plus eligible plugin/skill commands, then capped so Telegram accepts the payload reliably. The default cap is 60 commands — enough to keep all built-in commands plus common skill commands visible.
 
 If you have skill, plugin, or built-in commands that should stay visible in Telegram's `/` picker, prioritize them in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -187,9 +203,11 @@ Priority is applied to the **combined** candidate list (core commands, plugin co
 
 Telegram allows up to 100 BotCommands, but large command payloads can fail. Hermes defaults to 60 for reliability and clamps configured values to `1..100`; use `/help <page>` (e.g. `/help 2`) for the full command list.
 
-### Inline command picker: search every command (no cap)
+### [Inline command picker: search every command (no cap)](#inline-command-picker-search-every-command-no-cap)Copy Anchor Link
 
 The `/` menu is capped, but Telegram's **inline mode** is not. Once enabled, type `@yourbotname` followed by a search term in any chat to get a live, searchable picker over **every** Hermes command and installed skill — results are computed per keystroke and paginated, so nothing is ever trimmed:
+
+Copy Text
 
 ```
 @yourbotname plan            → tap the /plan result to send it
@@ -203,11 +221,11 @@ The first word filters the catalog; everything after it is carried into the sent
 
 Results are only served to users who pass your gateway allowlist — unauthorized users get an empty list, so your installed skill catalog is not exposed to strangers (inline queries can be sent from any chat, even ones the bot is not in).
 
-### Forum topics
+### [Forum topics](#forum-topics)Copy Anchor Link
 
 In Telegram supergroups with topics enabled, the command menu does **not** inherit from the global `AllGroupChats` scope — each forum supergroup needs its own chat-scoped command registration. Hermes handles this automatically: the first time a message arrives in a forum supergroup, the gateway lazily registers the same capped menu scoped to that chat (`BotCommandScopeChat`). This happens once per forum chat per gateway run and is transparent to users — the `/` menu appears in forum topics just like in regular groups, without any configuration.
 
-## Step 3: Privacy Mode (Critical for Groups)
+## [Step 3: Privacy Mode (Critical for Groups)](#step-3-privacy-mode-critical-for-groups)Copy Anchor Link
 
 Telegram bots have a **privacy mode** that is **enabled by default**. This is the single most common source of confusion when using bots in groups.
 
@@ -220,7 +238,7 @@ Telegram bots have a **privacy mode** that is **enabled by default**. This is th
 
 **With privacy mode OFF**, the bot receives every message in the group.
 
-### How to disable privacy mode
+### [How to disable privacy mode](#how-to-disable-privacy-mode)Copy Anchor Link
 
 1.  Message **@BotFather**
 2.  Send `/mybots`
@@ -235,9 +253,11 @@ tip
 
 An alternative to disabling privacy mode: promote the bot to **group admin**. Admin bots always receive all messages regardless of the privacy setting, and this avoids needing to toggle the global privacy mode.
 
-### Observe group chatter without auto-replying
+### [Observe group chatter without auto-replying](#observe-group-chatter-without-auto-replying)Copy Anchor Link
 
 For OpenClaw/Yuanbao-style group behavior, configure Telegram so the bot can **see** ordinary group messages but only **responds** when directly triggered:
+
+Copy Text
 
 ```
 telegram:
@@ -255,6 +275,8 @@ Observed context is text only. A photo, video or file sent without a trigger is 
 
 Equivalent environment variable:
 
+Copy Text
+
 ```
 TELEGRAM_ALLOWED_CHATS=-1001234567890
 TELEGRAM_GROUP_ALLOWED_CHATS=-1001234567890
@@ -263,7 +285,7 @@ TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES=true
 
 This requires Telegram to deliver ordinary group messages to the gateway, so disable BotFather privacy mode or promote the bot to group admin as described above.
 
-## Step 4: Find Your User ID
+## [Step 4: Find Your User ID](#step-4-find-your-user-id)Copy Anchor Link
 
 Hermes Agent uses numeric Telegram user IDs to control access. Your user ID is **not** your username — it's a number like `123456789`.
 
@@ -273,9 +295,11 @@ Hermes Agent uses numeric Telegram user IDs to control access. Your user ID is *
 
 Save this number; you'll need it for the next step.
 
-## Step 5: Configure Hermes
+## [Step 5: Configure Hermes](#step-5-configure-hermes)Copy Anchor Link
 
-### Option A: Interactive Setup (Recommended)
+### [Option A: Interactive Setup (Recommended)](#option-a-interactive-setup-recommended)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway setup
@@ -283,16 +307,20 @@ hermes gateway setup
 
 Select **Telegram** when prompted. The wizard asks for your bot token and allowed user IDs, then writes the configuration for you.
 
-### Option B: Manual Configuration
+### [Option B: Manual Configuration](#option-b-manual-configuration)Copy Anchor Link
 
 Add the following to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklMNOpqrSTUvwxYZ
 TELEGRAM_ALLOWED_USERS=123456789    # Comma-separated for multiple users
 ```
 
-### Start the Gateway
+### [Start the Gateway](#start-the-gateway)Copy Anchor Link
+
+Copy Text
 
 ```
 hermes gateway
@@ -300,7 +328,7 @@ hermes gateway
 
 The bot should come online within seconds. Send it a message on Telegram to verify.
 
-## Sending Generated Files from Docker-backed Terminals
+## [Sending Generated Files from Docker-backed Terminals](#sending-generated-files-from-docker-backed-terminals)Copy Anchor Link
 
 If your terminal backend is `docker`, keep in mind that Telegram attachments are sent by the **gateway process**, not from inside the container. That means the final `MEDIA:/...` path must be readable on the host where the gateway is running.
 
@@ -311,6 +339,8 @@ Common pitfall:
 -   Telegram delivery fails because `/workspace/report.txt` only exists inside the container, not on the host
 
 Recommended pattern:
+
+Copy Text
 
 ```
 terminal:
@@ -326,7 +356,7 @@ Then:
 
 If you already have a `docker_volumes:` section, add the new mount to the same list. YAML duplicate keys silently override earlier ones.
 
-### Supported `MEDIA:` file extensions
+### [Supported `MEDIA:` file extensions](#supported-media-file-extensions)Copy Anchor Link
 
 The gateway extracts `MEDIA:/path/to/file` tags from agent replies and ships the referenced file as a platform-native attachment. Supported extensions across all gateway platforms:
 
@@ -364,7 +394,7 @@ Video
 
 Anything on this list is delivered as a native attachment on platforms that support it (Telegram, Discord, Signal, Slack, WhatsApp, Feishu, Matrix, etc.); on platforms without native support it falls back to a link or plain-text indicator. The **bold** categories were added in the last few releases — if you were relying on the model saying `here is the file: /path/to/report.docx` instead, swap to `MEDIA:/path/to/report.docx` for native delivery.
 
-## Webhook Mode
+## [Webhook Mode](#webhook-mode)Copy Anchor Link
 
 By default, Hermes connects to Telegram using **long polling** — the gateway makes outbound requests to Telegram's servers to fetch new updates. This works well for local and always-on deployments.
 
@@ -398,9 +428,11 @@ Machine must stay running
 
 Machine can sleep between messages
 
-### Configuration
+### [Configuration](#configuration)Copy Anchor Link
 
 Add the following to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 TELEGRAM_WEBHOOK_URL=https://my-app.fly.dev/telegram
@@ -441,9 +473,11 @@ Local bind host for the webhook server. Default: unset → dual-stack bind on al
 
 When `TELEGRAM_WEBHOOK_URL` is set, the gateway starts an HTTP webhook server instead of polling. When unset, polling mode is used — no behavior change from previous versions.
 
-### Cloud deployment example (Fly.io)
+### [Cloud deployment example (Fly.io)](#cloud-deployment-example-flyio)Copy Anchor Link
 
 1.  Add the env vars to your Fly.io app secrets:
+
+Copy Text
 
 ```
 fly secrets set TELEGRAM_WEBHOOK_URL=https://my-app.fly.dev/telegram
@@ -451,6 +485,8 @@ fly secrets set TELEGRAM_WEBHOOK_SECRET=$(openssl rand -hex 32)
 ```
 
 2.  Expose the webhook port in your `fly.toml`:
+
+Copy Text
 
 ```
 [[services]]
@@ -464,17 +500,21 @@ fly secrets set TELEGRAM_WEBHOOK_SECRET=$(openssl rand -hex 32)
 
 3.  Deploy:
 
+Copy Text
+
 ```
 fly deploy
 ```
 
 The gateway log should show: `[telegram] Connected to Telegram (webhook mode)`.
 
-## Proxy Support
+## [Proxy Support](#proxy-support)Copy Anchor Link
 
 If Telegram's API is blocked or you need to route traffic through a proxy, set a Telegram-specific proxy URL. This takes priority over the generic `HTTPS_PROXY` / `HTTP_PROXY` env vars.
 
 **Option 1: config.yaml (recommended)**
+
+Copy Text
 
 ```
 telegram:
@@ -482,6 +522,8 @@ telegram:
 ```
 
 **Option 2: environment variable**
+
+Copy Text
 
 ```
 TELEGRAM_PROXY=socks5://127.0.0.1:1080
@@ -493,11 +535,13 @@ The proxy applies to both the main Telegram connection and the fallback IP trans
 
 If the fallback IP discovery path is unhealthy on your host, set `HERMES_TELEGRAM_DISABLE_FALLBACK_IPS=true` to keep cold connect on the plain `api.telegram.org` path. You can also bound DNS-over-HTTPS fallback discovery with `HERMES_TELEGRAM_FALLBACK_DISCOVERY_TIMEOUT` in seconds; the default is `5`.
 
-## Home Channel
+## [Home Channel](#home-channel)Copy Anchor Link
 
 Use the `/sethome` command in any Telegram chat (DM or group) to designate it as the **home channel**. Scheduled tasks (cron jobs) deliver their results to this channel.
 
 You can also set it manually in `~/.hermes/.env`:
+
+Copy Text
 
 ```
 TELEGRAM_HOME_CHANNEL=-1001234567890
@@ -508,9 +552,11 @@ tip
 
 Group chat IDs are negative numbers (e.g., `-1001234567890`). Your personal DM chat ID is the same as your user ID. An `@username` works only for a public channel or supergroup: Telegram answers "Chat not found" for a person's handle, so use the numeric ID for a DM home.
 
-### Cron deliveries in topic mode
+### [Cron deliveries in topic mode](#cron-deliveries-in-topic-mode)Copy Anchor Link
 
 If you have topic mode enabled in your bot DM, cron messages delivered to the root chat land in the system-only lobby — replying there opens no session and you see the "main chat is reserved for system commands" notice. Create a dedicated forum topic (e.g. `Cron`) and set:
+
+Copy Text
 
 ```
 TELEGRAM_CRON_THREAD_ID=<topic_thread_id>
@@ -518,19 +564,19 @@ TELEGRAM_CRON_THREAD_ID=<topic_thread_id>
 
 `TELEGRAM_CRON_THREAD_ID` overrides `TELEGRAM_HOME_CHANNEL_THREAD_ID` for cron deliveries only. Replies in that topic continue the topic's existing session.
 
-## Shared Contacts and Locations
+## [Shared Contacts and Locations](#shared-contacts-and-locations)Copy Anchor Link
 
 A contact card or location pin you share with the bot reaches the agent as a short text block (name, phone number and vCard for a contact; coordinates and venue for a location), so the agent can act on it.
 
 A **live location** reaches the agent once, when you start sharing it. Telegram then refreshes the position every few seconds to a minute, for as long as the share runs. A refresh becomes a new message to the agent only after you have moved about 75 m from the last position it was told about, or after 15 minutes at the same spot. GPS jitter while you stand still never starts a turn. A static pin (or a venue) always reaches the agent, even when you send the same spot twice.
 
-## Stickers
+## [Stickers](#stickers)Copy Anchor Link
 
 A static sticker reaches the agent as a short text note: its emoji, its pack name, and a one-to-two-sentence description written by your vision model (`auxiliary.vision`, which defaults to the main model). The description is cached per sticker (by Telegram's `file_unique_id`) in `sticker_cache.json` under the agent's Hermes home, so sending the same sticker again costs no vision call. If the vision call fails, the note falls back to the emoji alone. Animated and video stickers are not analyzed: the agent gets a note with their emoji only.
 
-## Voice Messages
+## [Voice Messages](#voice-messages)Copy Anchor Link
 
-### Incoming Voice (Speech-to-Text)
+### [Incoming Voice (Speech-to-Text)](#incoming-voice-speech-to-text)Copy Anchor Link
 
 Voice messages you send on Telegram are automatically transcribed by Hermes's configured STT provider and injected as text into the conversation.
 
@@ -538,9 +584,11 @@ Voice messages you send on Telegram are automatically transcribed by Hermes's co
 -   `groq` uses Groq Whisper and requires `GROQ_API_KEY`
 -   `openai` uses OpenAI Whisper and requires `VOICE_TOOLS_OPENAI_KEY`
 
-#### Skipping STT: pass the raw audio file to the agent
+#### [Skipping STT: pass the raw audio file to the agent](#skipping-stt-pass-the-raw-audio-file-to-the-agent)Copy Anchor Link
 
 If you'd rather have the **agent itself** handle audio — for diarization, a custom transcription tool, or just archiving the recording — set `stt.enabled: false` in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 stt:
@@ -548,6 +596,8 @@ stt:
 ```
 
 With STT disabled, the gateway still downloads the voice/audio attachment into Hermes's audio cache, but **does not transcribe it**. The agent receives the message with a marker like:
+
+Copy Text
 
 ```
 [The user sent a voice message: /home/<user>/.hermes/cache/audio/<hash>.ogg]
@@ -557,12 +607,14 @@ Your tools or skills can then read that path directly (e.g., hand it off to a lo
 
 This pairs naturally with the [local Bot API server](#large-files-20mb-via-local-bot-api-server) section below, which lifts Telegram's 20MB getFile ceiling to 2GB — useful when the recordings you want to process are longer than a couple of minutes.
 
-### Outgoing Voice (Text-to-Speech)
+### [Outgoing Voice (Text-to-Speech)](#outgoing-voice-text-to-speech)Copy Anchor Link
 
 When the agent generates audio via TTS, it's delivered as native Telegram **voice bubbles** — the round, inline-playable kind.
 
 -   **OpenAI and ElevenLabs** produce Opus natively — no extra setup needed
 -   **Edge TTS** (the default free provider) outputs MP3 and requires **ffmpeg** to convert to Opus:
+
+Copy Text
 
 ```
 # Ubuntu/Debian
@@ -578,7 +630,7 @@ MP3 and M4A files go out as Telegram audio tracks. Their captions get the same m
 
 Configure the TTS provider in your `config.yaml` under the `tts.provider` key.
 
-## Large Files (>20MB) via Local Bot API Server
+## [Large Files (>20MB) via Local Bot API Server](#large-files-20mb-via-local-bot-api-server)Copy Anchor Link
 
 Telegram's **public** Bot API caps `getFile` downloads at **20 MB**, so any voice note, audio file, video, or document larger than that is silently rejected by Hermes with a "too large" reply. The documented way around this is to run a **local** [telegram-bot-api](https://github.com/tdlib/telegram-bot-api) daemon — the same server software Telegram uses, but running on your network. A local server raises the file ceiling to **2 GB** and Hermes auto-lifts its own internal cap when it sees a custom `base_url` configured.
 
@@ -588,7 +640,7 @@ This unlocks workflows like:
 -   Uploading large videos for vision-tool processing
 -   Archiving raw audio for offline pipelines like diarization, alignment, or training data
 
-### Step 1: Obtain Telegram API credentials
+### [Step 1: Obtain Telegram API credentials](#step-1-obtain-telegram-api-credentials)Copy Anchor Link
 
 The local server talks directly to Telegram's MTProto layer (not the public Bot API), so it needs **MTProto credentials**:
 
@@ -596,9 +648,11 @@ The local server talks directly to Telegram's MTProto layer (not the public Bot 
 2.  Create a new application (any name and short description will do).
 3.  Copy the `api_id` and `api_hash` — both are required.
 
-### Step 2: Run the telegram-bot-api server
+### [Step 2: Run the telegram-bot-api server](#step-2-run-the-telegram-bot-api-server)Copy Anchor Link
 
 The community-maintained [`aiogram/telegram-bot-api`](https://hub.docker.com/r/aiogram/telegram-bot-api) Docker image is the easiest path. A minimal `docker-compose.yaml` (use `--local` mode to enable the higher limits):
+
+Copy Text
 
 ```
 services:
@@ -618,6 +672,8 @@ services:
 
 Bring it up:
 
+Copy Text
+
 ```
 docker compose up -d tg-bot-api
 docker logs --tail 20 tg-bot-api
@@ -627,9 +683,11 @@ Security
 
 The local Bot API server takes your bot token in the URL path (e.g. `/bot<TOKEN>/getMe`) with **no additional auth**. Anyone who can reach the port can fully control your bot — read every message it can see, send messages as it, etc. Bind the container to `127.0.0.1` and/or front it with a reverse proxy on a private network. **Never expose port 8081 to the public internet.**
 
-### Step 3: Log the bot out of the public API (one-time)
+### [Step 3: Log the bot out of the public API (one-time)](#step-3-log-the-bot-out-of-the-public-api-one-time)Copy Anchor Link
 
 A bot can only be active on **one** Bot API server at a time. If your bot was already running against `api.telegram.org` (which it almost certainly was), you must explicitly log it out there before the local server will accept it:
+
+Copy Text
 
 ```
 curl "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/logOut"
@@ -640,14 +698,18 @@ This is a one-shot migration step — you don't repeat it on every restart. Tele
 
 Verify the local server can talk to Telegram on the bot's behalf:
 
+Copy Text
+
 ```
 curl "http://127.0.0.1:8081/bot<YOUR_BOT_TOKEN>/getMe"
 # expected response: {"ok":true,"result":{"id":...,"is_bot":true,...}}
 ```
 
-### Step 4: Point Hermes at the local server
+### [Step 4: Point Hermes at the local server](#step-4-point-hermes-at-the-local-server)Copy Anchor Link
 
 Add the URLs under `platforms.telegram.extra` in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -672,12 +734,14 @@ When `base_url` is set, Hermes:
 
 Restart the gateway and look for a confirmation log line:
 
+Copy Text
+
 ```
 hermes gateway restart
 grep -E "Using custom Telegram base_url|Using Telegram local_mode" ~/.hermes/logs/gateway.log | tail
 ```
 
-### Step 5: `local_mode` — file access on disk
+### [Step 5: `local_mode` — file access on disk](#step-5-local_mode--file-access-on-disk)Copy Anchor Link
 
 The local server has **two ways** to deliver files:
 
@@ -691,6 +755,8 @@ To make the disk-read path work, set `local_mode: true` in the config above **an
 
 If `local_mode: true` is set but Hermes can't `stat` the returned file path (permissions or wrong mount), python-telegram-bot silently falls back to an HTTP `getFile` against the local server — which in `--local` mode responds with `404 Not Found`. The symptom shows up in `gateway.log` as:
 
+Copy Text
+
 ```
 [Telegram] Failed to cache voice: Not Found
 telegram.error.InvalidToken: Not Found
@@ -699,6 +765,8 @@ telegram.error.InvalidToken: Not Found
 If you see that, the cap-lift is working but the file-share isn't. Verify `ls -la /var/lib/telegram-bot-api/<TOKEN>/voice/` from the Hermes host as the user the gateway runs as, and confirm a single file is `cat`\-able without a permission error.
 
 **Storage mounted at a different path.** When Hermes runs in another container or on another host and the server's data directory is mounted somewhere else (for example the compose file's `./tg-bot-api-data`), tell Hermes where it is:
+
+Copy Text
 
 ```
 platforms:
@@ -710,9 +778,11 @@ platforms:
 
 The server reports its own path (`/var/lib/telegram-bot-api/<TOKEN>/videos/file_7.MOV`, sometimes behind `base_file_url`). Hermes takes the part after the token directory and reads `<local_bot_api_root>/<TOKEN>/videos/file_7.MOV`, or `<local_bot_api_root>/videos/file_7.MOV` when you mounted the token directory itself. That is two file checks with no directory scan, and a path containing `..` is never followed. If neither file exists, the normal download runs as before.
 
-### Step 6: Test it
+### [Step 6: Test it](#step-6-test-it)Copy Anchor Link
 
 Send the bot a voice note or audio file that's bigger than 20 MB. Tail the gateway log:
+
+Copy Text
 
 ```
 tail -f ~/.hermes/logs/gateway.log | grep -iE "telegram|cache"
@@ -720,7 +790,7 @@ tail -f ~/.hermes/logs/gateway.log | grep -iE "telegram|cache"
 
 You should see a `[Telegram] Cached user voice at /home/<user>/.hermes/cache/audio/...` line and **no** "too large" rejection. Combined with `stt.enabled: false` (above), the path to the original audio file then lands in the agent's inbound message for downstream processing.
 
-## Group Chat Usage
+## [Group Chat Usage](#group-chat-usage)Copy Anchor Link
 
 Hermes Agent works in Telegram group chats with a few considerations:
 
@@ -739,9 +809,9 @@ Hermes Agent works in Telegram group chats with a few considerations:
 -   Use `telegram.free_response_chats` / `telegram.free_response_topics` to bypass `require_mention` for a whole chat or a single forum topic only.
 -   If `telegram.require_mention` is left unset or false, Hermes keeps the previous open-group behavior and responds to normal group messages it can see
 
-### Letting the bot stay silent in a group
+### [Letting the bot stay silent in a group](#letting-the-bot-stay-silent-in-a-group)Copy Anchor Link
 
-A bot that reads every group message can answer exactly `[SILENT]` (or another [silence token](/docs/user-guide/messaging/#intentional-silence-tokens)) when a message doesn't need it. Whether that silence stands depends on who the message addresses:
+A bot that reads every group message can answer exactly `[SILENT]` (or another [silence token](/docs/user-guide/messaging#intentional-silence-tokens)) when a message doesn't need it. Whether that silence stands depends on who the message addresses:
 
 Group message
 
@@ -765,11 +835,13 @@ Replaced by the notice
 
 A message still gets the notice while the bot's own identity is unknown, or when it replies to a message whose author is unknown or that was posted as a chat (a linked channel's post, an anonymous admin). A voice note, video note or audio file without a caption also gets the notice, because its words are not in the message text. A forum topic's root message is not a reply to another member.
 
-### Multiple Hermes bots in one group
+### [Multiple Hermes bots in one group](#multiple-hermes-bots-in-one-group)Copy Anchor Link
 
 If you run several Hermes agents in the same Telegram group, create one Telegram bot token per agent and start one gateway per agent. Do not reuse the same bot token in multiple running gateways; Telegram will reject concurrent polling for the same token.
 
 Recommended group config:
+
+Copy Text
 
 ```
 telegram:
@@ -784,6 +856,8 @@ Two Hermes bots that answer each other's quote-replies can still loop forever wi
 
 A bot-to-bot loop guard also meters every chat where bot-authored messages are admitted (`TELEGRAM_ALLOW_BOTS` set to `mentions` or `all`). Once 20 bot messages land in one chat inside 5 minutes, further bot messages in that chat are dropped for 10 minutes and one warning is logged; human messages are never counted or dropped. Settings live in `config.yaml`:
 
+Copy Text
+
 ```
 gateway:
   bot_loop_guard:
@@ -797,6 +871,8 @@ A legitimate high-volume bot posting more than 20 messages into one chat in 5 mi
 
 The same block also ends a bot-to-bot exchange long before that budget. Your message starts an exchange. After it, each bot message is one hop, and past `max_hops` (default 4) further bot messages start no turn. A bot repeating the same text in one exchange counts once. With `bot_replies_expect_reply: false` (the default), Hermes does not answer a bot that is answering Hermes's own reply. Hermes also never sends its runtime notices to a bot: busy and interrupt acknowledgements, progress and status lines, the "not processed" and retry hints, and model-fallback notices. A bot gets only the model's reply.
 
+Copy Text
+
 ```
 gateway:
   bot_loop_guard:
@@ -809,6 +885,8 @@ Group conversation text and media captions keep every mention when the message n
 Set `exclusive_bot_mentions: false` only for legacy groups where explicit mentions should not override reply and wake-word triggers.
 
 To operate several agents, run the gateway command once per agent. For example:
+
+Copy Text
 
 ```
 # default profile
@@ -824,7 +902,7 @@ hermes -p research gateway stop
 
 For a small fixed fleet, use a shell loop or script that calls `hermes gateway <action>` for the default agent and `hermes -p <profile> gateway <action>` for each named agent. This is more reliable than assuming a single process-level command controls every named agent on every service manager.
 
-### Troubleshooting: works in DMs but not groups
+### [Troubleshooting: works in DMs but not groups](#troubleshooting-works-in-dms-but-not-groups)Copy Anchor Link
 
 If the bot responds in a private chat but stays silent in a group, check these gates in order:
 
@@ -836,9 +914,11 @@ If the bot responds in a private chat but stays silent in a group, check these g
 
 Negative chat IDs are normal for Telegram groups and supergroups. If you use chat-scoped authorization, put those IDs in `TELEGRAM_GROUP_ALLOWED_CHATS`, not the sender-user allowlist.
 
-### Example group trigger configuration
+### [Example group trigger configuration](#example-group-trigger-configuration)Copy Anchor Link
 
 Add this to `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 telegram:
@@ -853,7 +933,7 @@ telegram:
 
 This example allows all the usual direct triggers plus messages that begin with `chompy`, even if they do not use an `@mention`. Messages in Telegram topics `31` and `42` are always ignored before the mention and free-response checks run.
 
-### Notes on `mention_patterns`
+### [Notes on `mention_patterns`](#notes-on-mention_patterns)Copy Anchor Link
 
 -   Patterns use Python regular expressions
 -   Matching is case-insensitive
@@ -862,11 +942,11 @@ This example allows all the usual direct triggers plus messages that begin with 
 -   Invalid regex patterns are ignored with a warning in the gateway logs rather than crashing the bot
 -   If you want a pattern to match only at the start of a message, anchor it with `^`
 
-## Private Chat Topics (Bot API 9.4)
+## [Private Chat Topics (Bot API 9.4)](#private-chat-topics-bot-api-94)Copy Anchor Link
 
 Telegram Bot API 9.4 (February 2026) introduced **Private Chat Topics** — bots can create forum-style topic threads directly in 1-on-1 DM chats, no supergroup needed. This lets you run multiple isolated workspaces within your existing DM with Hermes.
 
-### Use case
+### [Use case](#use-case)Copy Anchor Link
 
 If you work on several long-running projects, topics keep their context separate:
 
@@ -878,6 +958,8 @@ Each topic gets its own conversation session, history, and context — completel
 
 With BotFather **Threaded Mode** on, Telegram also stamps a thread id on ordinary DM messages (a reply inside a thread, or a client that opens a new thread per question), and by default each of those threads is its own session too. If one DM keeps fanning out into parallel sessions you didn't ask for, set `platforms.telegram.extra.dm_threads: shared`: the whole DM becomes one session (one history, one turn at a time), and replies still go back to the thread each message came from. Topics declared in `extra.dm_topics` and `/topic` multi-session lanes stay isolated either way. The default, `per_thread`, keeps one session per thread; any other value logs a warning and is treated as `per_thread`.
 
+Copy Text
+
 ```
 platforms:
   telegram:
@@ -885,7 +967,7 @@ platforms:
       dm_threads: shared   # per_thread (default) | shared
 ```
 
-### Configuration
+### [Configuration](#configuration-1)Copy Anchor Link
 
 Prerequisites
 
@@ -898,6 +980,8 @@ Before adding topics to your config, the bot owner must **enable Threaded Mode**
 There is no "Topics" toggle in the DM chat itself — a bot DM is not a group, so the group-forum toggle described in some older guides does not apply here. Without Threaded Mode, Hermes will log `The chat is not a forum` on startup and skip topic creation. See [Prerequisites](#prerequisites) below for the same steps with more detail.
 
 Add topics under `platforms.telegram.extra.dm_topics` in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -953,7 +1037,7 @@ No
 
 Auto-populated after topic creation — don't set manually
 
-### How it works
+### [How it works](#how-it-works)Copy Anchor Link
 
 1.  On gateway startup, Hermes calls `createForumTopic` for each topic that doesn't have a `thread_id` yet
 2.  The `thread_id` is saved back to `config.yaml` automatically. Restarts, reconnects and adapter rebuilds after a network failure reuse it instead of creating the topic again
@@ -965,9 +1049,11 @@ Read-state limitation
 
 Telegram private DM topics have a Bot API read-state limitation. Hermes can receive messages from a user-created topic and route replies back into that topic, but normal bot accounts don't expose a reliable API for marking the topic copy of an incoming user message as read. Telegram may show the root "All Messages" chat and the topic with different unread/read indicators. This is expected Telegram behaviour, not necessarily a Hermes processing failure.
 
-### Root DM handling
+### [Root DM handling](#root-dm-handling)Copy Anchor Link
 
 By default, messages sent to the root DM (outside any topic) are processed normally. Set `ignore_root_dm: true` to turn the root DM into a lobby — normal messages are silently ignored for users who have DM topics configured, while system commands (`/start`, `/help`, `/status`, etc.) still work.
+
+Copy Text
 
 ```
 platforms:
@@ -982,7 +1068,7 @@ platforms:
 
 The check is **per-chat**: only users with at least one entry in `dm_topics` will have their root DM affected. Users without configured topics are unaffected.
 
-### Skill binding
+### [Skill binding](#skill-binding)Copy Anchor Link
 
 Topics with a `skill` field automatically load that skill when a new session starts in the topic. This works exactly like typing `/skill-name` at the start of a conversation — the skill content is injected into the first message, and subsequent messages see it in the conversation history.
 
@@ -992,11 +1078,11 @@ tip
 
 Topics created outside of the config (e.g., by manually calling the Telegram API) are discovered automatically when a `forum_topic_created` service message arrives. You can also add topics to the config while the gateway is running — they'll be picked up on the next cache miss.
 
-## Multi-session DM mode (`/topic`)
+## [Multi-session DM mode (`/topic`)](#multi-session-dm-mode-topic)Copy Anchor Link
 
 A ChatGPT-style multi-session DM — one bot, many parallel conversations. Unlike the operator-curated `extra.dm_topics` above, this mode is **user-driven**: no config, no pre-declared topic names. The end user flips it on with `/topic`, then taps the Telegram **+** button to create as many topics as they want, each one a fully independent Hermes session.
 
-### `/topic` subcommands
+### [`/topic` subcommands](#topic-subcommands)Copy Anchor Link
 
 Form
 
@@ -1042,7 +1128,7 @@ Restore a previous Telegram session into the current topic
 
 Only authorized users (allowlist via `TELEGRAM_ALLOWED_USERS` / platform auth config) can run `/topic`. An unauthorized sender gets a refusal instead of activation.
 
-### DM Topics vs Multi-session DM mode
+### [DM Topics vs Multi-session DM mode](#dm-topics-vs-multi-session-dm-mode)Copy Anchor Link
 
 `extra.dm_topics` (config-driven)
 
@@ -1086,7 +1172,7 @@ Persistence
 
 Both features can coexist on the same bot — you'd run `/topic` from a user's DM, and `extra.dm_topics` continues to manage operator-declared topics for other chats.
 
-### Prerequisites
+### [Prerequisites](#prerequisites)Copy Anchor Link
 
 In **@BotFather**, open your bot → **Bot Settings → Threads Settings**:
 
@@ -1095,9 +1181,11 @@ In **@BotFather**, open your bot → **Bot Settings → Threads Settings**:
 
 When the user first runs `/topic`, Hermes calls `getMe` to verify both flags. If either is off, Hermes sends a screenshot of the BotFather Threads Settings page and explains what to toggle — no activation happens until prerequisites are met.
 
-### Activation flow
+### [Activation flow](#activation-flow)Copy Anchor Link
 
 From the root DM, send:
+
+Copy Text
 
 ```
 /topic
@@ -1111,7 +1199,7 @@ Hermes will:
 
 After activation, the **root DM is a lobby**: normal prompts are rejected with guidance pointing at **All Messages**. System commands (`/status`, `/resume`, `/usage`, `/help`, etc.) still work in the root.
 
-### Creating a new topic (end-user flow)
+### [Creating a new topic (end-user flow)](#creating-a-new-topic-end-user-flow)Copy Anchor Link
 
 1.  Open the bot DM in Telegram
 2.  Tap **All Messages** at the top of the bot interface, then send any message
@@ -1120,11 +1208,13 @@ After activation, the **root DM is a lobby**: normal prompts are rejected with g
 
 Every topic gets its own conversation history, model state, tool execution, and session ID. The isolation key is `agent:main:telegram:dm:{chat_id}:{thread_id}` — identical to the config-driven DM topics isolation.
 
-### Messages sent in the root DM
+### [Messages sent in the root DM](#messages-sent-in-the-root-dm)Copy Anchor Link
 
 Some Telegram clients deliver a message typed in the root DM (General / **All Messages**) without a `message_thread_id`. By default Hermes treats such a message as a continuation and answers it in your **most recently active topic** (lobby recovery).
 
 To get a fresh session for every root-DM message instead, turn on `dm_topic_auto_transfer`:
+
+Copy Text
 
 ```
 gateway:
@@ -1136,11 +1226,13 @@ gateway:
 
 With it on, a plain message in the root DM makes Hermes create a new topic (named "Hermes Chat" until the auto-title renames it), start a new session there, and post the reply inside that topic. Slash commands typed in the root DM stay lobby commands and never create a topic. If creating the topic fails (for example Threaded Mode was switched off in BotFather), Hermes falls back to the default behaviour and answers in your most recently active topic. The key only matters while `/topic` mode is on. The top-level `telegram.extra.dm_topic_auto_transfer` key (shown in Desktop Settings) works too.
 
-### Auto-renamed topics
+### [Auto-renamed topics](#auto-renamed-topics)Copy Anchor Link
 
 When Hermes generates a session title for a topic (via the auto-title pipeline, after the first exchange), the Telegram topic itself is renamed to match — e.g. "New Topic" becomes "Database migration plan". The rename is best-effort: failures are logged but don't break the session.
 
 To disable this and keep your manually-chosen topic names untouched, set:
+
+Copy Text
 
 ```
 gateway:
@@ -1152,13 +1244,15 @@ gateway:
 
 When this flag is on, Hermes still generates an internal session title (used by `hermes sessions`, the TUI, etc.) but never edits the Telegram topic name. Useful when you organise topics by hand under BotFather Threaded Mode and don't want every first reply to overwrite the title.
 
-### `/new` inside a topic
+### [`/new` inside a topic](#new-inside-a-topic)Copy Anchor Link
 
 Resets the current topic's session (new session ID, fresh history) without touching other topics. Hermes replies with a reminder that for parallel work, creating another topic (via **All Messages**) is usually what you want.
 
-### Restoring a previous session
+### [Restoring a previous session](#restoring-a-previous-session)Copy Anchor Link
 
 Inside a topic, send:
+
+Copy Text
 
 ```
 /topic <session-id>
@@ -1173,11 +1267,11 @@ Hermes confirms with the session title and replays the last assistant message fo
 
 To discover session IDs, send `/topic` (no argument) in the root DM — Hermes lists the user's unlinked Telegram sessions.
 
-### `/topic` inside a topic (no argument)
+### [`/topic` inside a topic (no argument)](#topic-inside-a-topic-no-argument)Copy Anchor Link
 
 Shows the current topic's binding: session title, session ID, and hints for `/new` vs creating another topic.
 
-### Under the hood
+### [Under the hood](#under-the-hood)Copy Anchor Link
 
 -   Activation persists to `telegram_dm_topic_mode(profile_name, chat_id, user_id, enabled, ...)` in `state.db`. Primary key is `(profile_name, chat_id)` so multiplexed / agent-routed bots sharing one `state.db` do not clobber each other when the same Telegram user DMs multiple bots (private `chat_id` is the user id and is identical across bots).
 -   Each topic binding persists to `telegram_dm_topic_bindings(profile_name, chat_id, thread_id, session_id, ...)` with PK `(profile_name, chat_id, thread_id)` and `ON DELETE CASCADE` on `session_id` — pruning a session automatically clears its topic binding
@@ -1194,11 +1288,13 @@ Shows the current topic's binding: session title, session ID, and hints for `/ne
 -   `/topic` itself is gated by the bot's user authorization check — unauthorized DMs get a refusal instead of activation
 -   When Telegram rejects a topic with `message thread not found` (the topic was deleted, or topics were turned off in the Telegram client), Hermes retries the same topic once, then delivers the reply to the root chat without its reply anchor and drops that topic's binding. A reply whose anchor message was deleted keeps its topic and only loses the anchor. A send to a topic Hermes just created by name fails instead, so the topic is recreated rather than the reply landing in the root. Removing the chat's last binding turns topic mode off, so the root DM works as a normal chat again
 
-### Disabling multi-session mode
+### [Disabling multi-session mode](#disabling-multi-session-mode)Copy Anchor Link
 
 Send `/topic off` in the root DM. Hermes flips the row off for **this agent's** namespace, clears that agent's `(thread_id → session_id)` bindings for the chat, and the root DM reverts to a normal Hermes chat. Existing topics in Telegram aren't deleted — they just stop being gated as independent sessions. Re-run `/topic` later to turn it back on.
 
 If you need to clean up by hand (e.g. a bulk reset across many chats), scope rows by `profile_name` (use `default` for single-agent installs):
+
+Copy Text
 
 ```
 sqlite3 ~/.hermes/state.db \
@@ -1208,15 +1304,15 @@ sqlite3 ~/.hermes/state.db \
      WHERE profile_name = 'default' AND chat_id = '<your_chat_id>';"
 ```
 
-### Downgrading Hermes
+### [Downgrading Hermes](#downgrading-hermes)Copy Anchor Link
 
 If you downgrade to a Hermes version that predates `/topic`, the feature simply stops working — the `telegram_dm_topic_mode` and `telegram_dm_topic_bindings` tables remain in `state.db` but are ignored by older code. DMs revert to the native per-thread isolation (each `message_thread_id` still gets its own session via `build_session_key`), so your existing Telegram topics keep working as parallel sessions. The root DM is no longer a lobby — messages there go into the agent like they used to. Re-upgrading reactivates multi-session mode exactly where it was.
 
-## Group Forum Topic Skill Binding
+## [Group Forum Topic Skill Binding](#group-forum-topic-skill-binding)Copy Anchor Link
 
 Supergroups with **Topics mode** enabled (also called "forum topics") already get session isolation per topic — each `thread_id` maps to its own conversation. But you may want to **auto-load a skill** when messages arrive in a specific group topic, just like DM topic skill binding works.
 
-### Use case
+### [Use case](#use-case-1)Copy Anchor Link
 
 A team supergroup with forum topics for different workstreams:
 
@@ -1224,9 +1320,11 @@ A team supergroup with forum topics for different workstreams:
 -   **Research** topic → auto-loads the `arxiv` skill
 -   **General** topic → no skill, general-purpose assistant
 
-### Configuration
+### [Configuration](#configuration-2)Copy Anchor Link
 
 Add topic bindings under `platforms.telegram.extra.group_topics` in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -1278,14 +1376,14 @@ No
 
 Skill to auto-load on new sessions in this topic
 
-### How it works
+### [How it works](#how-it-works-1)Copy Anchor Link
 
 1.  When a message arrives in a mapped group topic, Hermes looks up the `chat_id` and `thread_id` in `group_topics` config
 2.  If a matching entry has a `skill` field, that skill is auto-loaded for the session — identical to DM topic skill binding
 3.  Topics without a `skill` key get session isolation only (existing behavior, unchanged)
 4.  Unmapped `thread_id` values or `chat_id` values fall through silently — no error, no skill
 
-### Differences from DM Topics
+### [Differences from DM Topics](#differences-from-dm-topics)Copy Anchor Link
 
 DM Topics
 
@@ -1331,13 +1429,13 @@ tip
 
 To find a topic's `thread_id`, open the topic in Telegram Web or Desktop and look at the URL: `https://t.me/c/1234567890/5` — the last number (`5`) is the `thread_id`. The `chat_id` for supergroups is the group ID prefixed with `-100` (e.g., group `1234567890` becomes `-1001234567890`).
 
-## Recent Bot API Features
+## [Recent Bot API Features](#recent-bot-api-features)Copy Anchor Link
 
 -   **Bot API 9.4 (Feb 2026):** Private Chat Topics — bots can create forum topics in 1-on-1 DM chats via `createForumTopic`. Hermes uses this for two distinct features: operator-curated [Private Chat Topics](#private-chat-topics-bot-api-94) (config-driven, fixed topic list) and user-driven [Multi-session DM mode](#multi-session-dm-mode-topic) (activated by `/topic`, unlimited user-created topics).
 -   **Privacy policy:** Telegram now requires bots to have a privacy policy. Set one via BotFather with `/setprivacy_policy`, or Telegram may auto-generate a placeholder. This is particularly important if your bot is public-facing.
 -   **Bot API 9.5 (Mar 2026): Native streaming via `sendMessageDraft`.** Hermes uses Telegram's native streaming-draft API for private chats under the default `auto` transport (groups and group forum topics always use the `editMessageText` path; private-chat topics try drafts too and fall back to edits if Telegram rejects them). If the draft preview visibly collapses and re-renders on your Telegram client, set `transport: edit` (see below).
 
-### Streaming transport (`gateway.streaming.transport`)
+### [Streaming transport (`gateway.streaming.transport`)](#streaming-transport-gatewaystreamingtransport)Copy Anchor Link
 
 When streaming is enabled (`gateway.streaming.enabled: true`), Hermes picks one of four transports:
 
@@ -1363,6 +1461,8 @@ Disable streaming entirely (final reply only, no progressive updates).
 
 In `~/.hermes/config.yaml`:
 
+Copy Text
+
 ```
 gateway:
   streaming:
@@ -1382,6 +1482,8 @@ gateway:
 
 **Preview text growing in place (`plain_drafts`).** By default the draft preview is rendered with the same MarkdownV2 formatting as the final reply, which means text already on screen can re-render as a code block or bold span closes. Set `telegram.extra.plain_drafts: true` (`gateway.platforms.telegram.extra.plain_drafts` in the nested form) to stream the preview as raw text instead: every frame then only adds characters to the previous one, so Telegram animates just the new text. The final reply keeps its normal formatting either way, and `plain_drafts` takes precedence over `rich_drafts` for the preview.
 
+Copy Text
+
 ```
 gateway:
   platforms:
@@ -1390,7 +1492,7 @@ gateway:
         plain_drafts: true   # default false
 ```
 
-## Rendering: Rich Messages, Tables and Link Previews
+## [Rendering: Rich Messages, Tables and Link Previews](#rendering-rich-messages-tables-and-link-previews)Copy Anchor Link
 
 **Rich Messages (Bot API 10.1).** Final replies that contain constructs the legacy MarkdownV2 path degrades — tables, task lists, collapsible `<details>`, and block math — are sent with Telegram's native [`sendRichMessage`](https://core.telegram.org/bots/api#sendrichmessage) using the agent's **raw markdown**, so they render natively with no client-side flattening. In DMs, the default `rich_drafts: false` keeps the streaming preview plain — it uses Telegram's ephemeral draft transport with legacy rendering (tables and other rich-only constructs stay as raw markdown in the preview) — then persists the completed response with `sendRichMessage`. Setting `rich_drafts: true` makes the live preview use `sendRichMessageDraft` too. Edit-based streams can finalize an existing preview in place through `editMessageText`'s `rich_message` parameter. Ordinary replies (plain prose, bold/italic, simple lists) stay on the MarkdownV2 path for consistent font weight and spacing across clients.
 
@@ -1406,6 +1508,8 @@ A rich-eligible message longer than the 32,768-character rich text limit is sent
 LaTeX symbol macros in prose (`\rightarrow`, `\leq`, `\alpha`, ...) are shown as the symbols they name (→, ≤, α), and an inline `$x \leq y$` drops its dollar signs once it is plain text, since MarkdownV2 cannot typeset math. Code spans, code blocks, file paths and unknown macros keep their backslashes. On the rich path the same mapping applies only outside math spans, which Telegram typesets itself.
 
 Rich messages are **opt-in**. The default stays on the legacy MarkdownV2 path because current Telegram clients can make Bot API rich messages difficult to copy as plain text, which is especially painful for command snippets and mobile handoffs. To enable native rendering for tables/task lists/details/math:
+
+Copy Text
 
 ```
 gateway:
@@ -1425,6 +1529,8 @@ CJK text (Chinese, Japanese, Korean, and rare Han extensions) stays on the legac
 
 **Link previews.** Telegram auto-generates link previews for URLs in bot messages. If you'd rather suppress those (long `/tools` output, agent reply that mentions ten links, etc.):
 
+Copy Text
+
 ```
 gateway:
   platforms:
@@ -1436,6 +1542,8 @@ gateway:
 When enabled, Hermes attaches Telegram's `LinkPreviewOptions(is_disabled=True)` to every outgoing message, including the streaming preview edits and the final edit of a streamed reply (edits that resolve a button prompt, such as an approval card, don't carry it yet), and falls back to the legacy `disable_web_page_preview` parameter on older `python-telegram-bot` versions.
 
 **Reply anchor on split replies.** With the default `reply_to_mode: first`, the first part of a reply quotes the message it answers. Some Telegram Desktop/TDLib clients render that first part as an unsupported message when the reply is split into several parts. To send split replies without the quote (single-message replies keep it, and DM topics always keep it because the topic is routed by it):
+
+Copy Text
 
 ```
 gateway:
@@ -1449,12 +1557,14 @@ This covers split MarkdownV2 replies and split Rich Messages. A streamed reply (
 
 **Long replies and flood control.** A reply longer than Telegram's 4,096-character limit is sent as numbered parts (`(1/3)`, `(2/3)`, …). A part boundary that falls inside bold, italic, underline, strikethrough or spoiler text closes the style at the end of one part and reopens it at the start of the next, so both parts keep the formatting. Sends to one chat are delivered one reply at a time, so a scheduled report and a DM answer landing together cannot interleave their parts, and a file upload cannot land between two parts of the text it accompanies. If Telegram's flood control refuses a part mid-way, Hermes resumes from the refused part once the penalty passes instead of re-sending the parts already on screen, and while a chat is inside a known penalty window further sends to it fail closed locally (no extra requests that would lengthen the penalty). That window survives a gateway restart: it is saved per bot in the agent home (`telegram_flood_cooldown_<bot id>.json`), so a restart during a ban does not fire straight back into it. A penalty longer than the gateway's inline wait cap is handed to the delivery ledger, which redelivers the reply with a "part of it may already have arrived above" note. File attachments (documents, photos, videos, voice) follow the same rule: a short penalty is waited out and the upload retried; a longer one schedules a single native re-upload once the window has passed, and you only see the "Couldn't deliver the file attachment" notice if that re-upload is refused too. An upload that never reached Telegram (a connect or pool failure) or that Telegram answered with its own 5xx error is retried up to three times with a short backoff. If all three fail, you get the "Couldn't deliver the file attachment" notice. An upload that may already be in the chat (the connection dropped or timed out after the file was sent) is never re-sent and posts no failure notice; it is reported as unconfirmed, so the `send_message` tool and cron delivery do not re-send it either.
 
-## Group Allowlisting
+## [Group Allowlisting](#group-allowlisting)Copy Anchor Link
 
 Telegram groups and forum chats have two orthogonal gates you can configure:
 
 -   **Sender user IDs** (`group_allow_from` / `TELEGRAM_GROUP_ALLOWED_USERS`) — sender-scoped allowlist that applies only to group/forum messages. Use this when you want specific users to be able to invoke the bot in groups without adding them to `TELEGRAM_ALLOWED_USERS` (which would also give them DM access).
 -   **Chat IDs** (`group_allowed_chats` / `TELEGRAM_GROUP_ALLOWED_CHATS`) — chat-scoped allowlist. Any member of these groups/forums can interact with the bot. Useful for team/support bots where group membership itself is the access signal.
+
+Copy Text
 
 ```
 gateway:
@@ -1474,6 +1584,8 @@ gateway:
 
 Equivalent env vars:
 
+Copy Text
+
 ```
 TELEGRAM_ALLOWED_USERS="123456789"
 TELEGRAM_GROUP_ALLOWED_USERS="987654321"
@@ -1489,9 +1601,11 @@ Behavior:
 -   Edits to these lists in `config.yaml` apply to the next message with no gateway restart: a user you remove is refused from their next message or button tap. This holds for every agent a multiplexed gateway (`gateway.multiplex_profiles`) serves, including the host agent it was started with. A value set in `.env` or an external secret source still wins over `config.yaml`; one only inherited from the gateway's process environment does not.
 -   This layers on top of existing mention/pattern triggers and on top of `group_topics` + `ignored_threads`.
 
-### Migration from before PR #17686
+### [Migration from before PR #17686](#migration-from-before-pr-17686)Copy Anchor Link
 
 Prior to this split, `TELEGRAM_GROUP_ALLOWED_USERS` was the only knob and users put **chat IDs** in it. For backward compatibility, chat-ID-shaped values (starting with `-`) in `TELEGRAM_GROUP_ALLOWED_USERS` are still honored as chat IDs and a deprecation warning is logged once. Migration:
+
+Copy Text
 
 ```
 # Old (still works, but deprecated)
@@ -1501,11 +1615,13 @@ TELEGRAM_GROUP_ALLOWED_USERS="-1001234567890"
 TELEGRAM_GROUP_ALLOWED_CHATS="-1001234567890"
 ```
 
-### Guest @mention bypass (`guest_mode`)
+### [Guest @mention bypass (`guest_mode`)](#guest-mention-bypass-guest_mode)Copy Anchor Link
 
 In a typical setup, `group_allowed_chats` is a hard gate: messages from groups outside the list are silently dropped, even if a member explicitly @mentions the bot. That's the right default for support / team bots.
 
 For more casual setups — friend group chats where you want the bot **mostly silent** but **occasionally available on explicit ping** — enable `guest_mode`:
+
+Copy Text
 
 ```
 gateway:
@@ -1519,6 +1635,8 @@ gateway:
 
 Env equivalent:
 
+Copy Text
+
 ```
 TELEGRAM_GUEST_MODE=true
 ```
@@ -1531,9 +1649,11 @@ DMs and allowlisted groups behave exactly as before.
 
 Broadcast **channel** posts run the same `allowed_chats`, `require_mention` and topic gates as groups, but never get the guest bypass: anyone with posting rights in a channel could otherwise cross the allowlist. Add the channel's ID to `allowed_chats` and @mention the bot in a post to address it.
 
-## Slash Command Access Control
+## [Slash Command Access Control](#slash-command-access-control)Copy Anchor Link
 
 By default, every allowed user can run every slash command. To split your allowlist into **admins** (full slash command access) and **regular users** (only commands you explicitly enable), add `allow_admin_from` and `user_allowed_commands` to the platform's `extra` block:
+
+Copy Text
 
 ```
 gateway:
@@ -1576,7 +1696,7 @@ gateway:
 
 Use `/whoami` to see the active scope, your tier (admin / user / unrestricted), and which slash commands you can run.
 
-## Interactive Model Picker
+## [Interactive Model Picker](#interactive-model-picker)Copy Anchor Link
 
 When you send `/model` with no arguments in a Telegram chat, Hermes shows an interactive inline keyboard for switching models:
 
@@ -1589,11 +1709,11 @@ tip
 
 If you know the exact model name, type `/model <name>` directly to skip the picker. You can also type `/model <name> --global` to persist the change across sessions.
 
-## DNS-over-HTTPS Fallback IPs
+## [DNS-over-HTTPS Fallback IPs](#dns-over-https-fallback-ips)Copy Anchor Link
 
 In some restricted networks, `api.telegram.org` may resolve to an IP that is unreachable. The Telegram adapter includes a **fallback IP** mechanism that transparently retries connections against alternative IPs while preserving the correct TLS hostname and SNI.
 
-### How it works
+### [How it works](#how-it-works-2)Copy Anchor Link
 
 1.  If `TELEGRAM_FALLBACK_IPS` is set, those IPs are used directly.
 2.  Otherwise, the adapter automatically queries **Google DNS** and **Cloudflare DNS** via DNS-over-HTTPS (DoH) to discover alternative IPs for `api.telegram.org`.
@@ -1606,7 +1726,9 @@ Sends made outside the gateway process (`hermes send`, the `send_message` tool, 
 
 A media upload from a file on disk (gateway or standalone) gets read and write timeouts of 60s plus the time the file takes at 128 KB/s. Gateway uploads also get a wall-clock cap of 300s plus 1.5x that time (at most one hour). `hermes send` and the `send_message` tool are bounded only by those per-request timeouts. Standalone cron delivery keeps its `cron.standalone_send_timeout_seconds` cap (60s by default), widened by 1.5x the upload time when the delivery carries files, and a cron delivery through the live gateway widens `cron.media_send_timeout_seconds` the same way. A large file on a slow uplink, or through a self-hosted Bot API server that only answers once it has forwarded the file, then waits for Telegram's answer instead of reporting a failure for a file that lands minutes later.
 
-### Configuration
+### [Configuration](#configuration-3)Copy Anchor Link
+
+Copy Text
 
 ```
 # Explicit fallback IPs (comma-separated)
@@ -1614,6 +1736,8 @@ TELEGRAM_FALLBACK_IPS=149.154.167.220,149.154.167.221
 ```
 
 Or in `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -1627,11 +1751,11 @@ tip
 
 You usually don't need to configure this manually. The auto-discovery via DoH handles most restricted-network scenarios. The `TELEGRAM_FALLBACK_IPS` env var is only needed if DoH is also blocked on your network. If IPv6 is broken on the host, you can also set `network.force_ipv4: true` in `config.yaml` to skip AAAA lookups process-wide.
 
-## Proxy Support
+## [Proxy Support](#proxy-support-1)Copy Anchor Link
 
 If your network requires an HTTP proxy to reach the internet (common in corporate environments), the Telegram adapter automatically reads standard proxy environment variables and routes all connections through the proxy.
 
-### Supported variables
+### [Supported variables](#supported-variables)Copy Anchor Link
 
 The adapter checks these environment variables in order, using the first one that is set:
 
@@ -1640,9 +1764,11 @@ The adapter checks these environment variables in order, using the first one tha
 3.  `ALL_PROXY`
 4.  `https_proxy` / `http_proxy` / `all_proxy` (lowercase variants)
 
-### Configuration
+### [Configuration](#configuration-4)Copy Anchor Link
 
 Set the proxy in your environment before starting the gateway:
+
+Copy Text
 
 ```
 export HTTPS_PROXY=http://proxy.example.com:8080
@@ -1650,6 +1776,8 @@ hermes gateway
 ```
 
 Or add it to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 HTTPS_PROXY=http://proxy.example.com:8080
@@ -1661,11 +1789,13 @@ note
 
 This covers the custom fallback transport layer that Hermes uses for Telegram connections. The standard `httpx` client used elsewhere already respects proxy env vars natively.
 
-### TLS handshake failures with OpenSSL 3.5
+### [TLS handshake failures with OpenSSL 3.5](#tls-handshake-failures-with-openssl-35)Copy Anchor Link
 
 If Telegram repeatedly reconnects with an empty `httpx.ConnectError` or an `SSL: UNEXPECTED_EOF_WHILE_READING`, while curl works through the same proxy, the network path may reject OpenSSL 3.5's larger post-quantum TLS ClientHello. This symptom alone is not proof: compare the default handshake with X25519 before enabling the workaround.
 
 To use classic X25519 key exchange only for Telegram, add to `config.yaml` and restart the gateway:
+
+Copy Text
 
 ```
 platforms:
@@ -1676,7 +1806,7 @@ platforms:
 
 This covers both Bot API requests and long polling, including proxy and fallback-IP connections, the TLS handshake with an `https://` proxy itself, DNS-over-HTTPS fallback-IP discovery, and one-shot sends (cron, `send_message`). TLS 1.3, hostname checks, and certificate verification remain enabled; the platform trust store and `SSL_CERT_FILE` are still used. The tradeoff is opting out of post-quantum key exchange for Telegram. Other platforms and model-provider clients keep their existing TLS settings. The default is `false`; remove the setting or set it to `false` to restore OpenSSL's default groups. A value other than true/false is ignored with a warning in the gateway log. See also [the related OpenSSL 3.5 report](https://github.com/NousResearch/hermes-agent/issues/106384).
 
-## Message Reactions
+## [Message Reactions](#message-reactions)Copy Anchor Link
 
 The bot can add emoji reactions to messages as visual processing feedback:
 
@@ -1686,12 +1816,16 @@ The bot can add emoji reactions to messages as visual processing feedback:
 
 Reactions are **disabled by default**. Enable them in `config.yaml`:
 
+Copy Text
+
 ```
 telegram:
   reactions: true
 ```
 
 Or via environment variable:
+
+Copy Text
 
 ```
 TELEGRAM_REACTIONS=true
@@ -1705,9 +1839,11 @@ tip
 
 If the bot doesn't have permission to add reactions in a group, the reaction calls fail silently and message processing continues normally.
 
-## Typing Indicator
+## [Typing Indicator](#typing-indicator)Copy Anchor Link
 
 While a turn runs, the bot shows "typing…" by calling `sendChatAction` every few seconds. Some Telegram clients move the view while that indicator is on, so your last message can appear to jump up the chat until the reply arrives ([#40885](https://github.com/NousResearch/hermes-agent/issues/40885)). To turn the indicator off for Telegram:
+
+Copy Text
 
 ```
 gateway:
@@ -1719,9 +1855,11 @@ gateway:
 
 With it off, the bot makes no `sendChatAction` calls at all. Replies, progress messages and reactions still work as before.
 
-## Per-Channel Prompts
+## [Per-Channel Prompts](#per-channel-prompts)Copy Anchor Link
 
 Assign ephemeral system prompts to specific Telegram groups or forum topics. The prompt is injected at runtime on every turn — never persisted to transcript history — so changes take effect immediately.
+
+Copy Text
 
 ```
 telegram:
@@ -1742,7 +1880,7 @@ Keys are chat IDs (groups/supergroups) or forum topic IDs. For forum groups, top
 
 Numeric YAML keys are automatically normalized to strings.
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -1780,7 +1918,7 @@ Webhook not receiving updates
 
 Verify `TELEGRAM_WEBHOOK_URL` is publicly reachable (test with `curl`). Ensure your platform/reverse proxy routes inbound HTTPS traffic from the URL's port to the local listen port configured by `TELEGRAM_WEBHOOK_PORT` (they do not need to be the same number). Ensure SSL/TLS is active — Telegram only sends to HTTPS URLs. Check firewall rules.
 
-## Exec Approval
+## [Exec Approval](#exec-approval)Copy Anchor Link
 
 When the agent tries to run a potentially dangerous command, it asks you for approval in the chat:
 
@@ -1788,7 +1926,7 @@ When the agent tries to run a potentially dangerous command, it asks you for app
 
 Reply "yes"/"y" to approve or "no"/"n" to deny.
 
-## Interactive Prompts (clarify)
+## [Interactive Prompts (clarify)](#interactive-prompts-clarify)Copy Anchor Link
 
 When the agent calls the `clarify` tool — to ask which approach you prefer, get post-task feedback, or check before a non-trivial decision — Telegram renders the question with **inline keyboard buttons**:
 
@@ -1804,7 +1942,7 @@ Configure the response timeout via `agent.clarify_timeout` in `~/.hermes/config.
 
 If Telegram cannot render the button card (the Bot API rejects it, or the send fails after its 15-second acknowledgement window), Hermes re-asks the same question as a plain numbered-list message and your typed reply (a number or the option text) is taken as the answer. When even that cannot be delivered, the agent is released at once with `[clarify prompt could not be delivered]` instead of waiting out the timeout and mistaking the silence for you not answering.
 
-## Push notification volume
+## [Push notification volume](#push-notification-volume)Copy Anchor Link
 
 Telegram fires a push notification on every message the bot sends. For long agent turns that emit tool-progress bubbles, streaming updates, and status callbacks, this gets noisy fast. The Telegram adapter has two notification modes:
 
@@ -1822,6 +1960,8 @@ Every outgoing message fires a push notification. Legacy behavior; opt in if you
 
 Configure in `~/.hermes/config.yaml`:
 
+Copy Text
+
 ```
 display:
   platforms:
@@ -1831,6 +1971,8 @@ display:
 
 Env override (handy for quick A/B testing):
 
+Copy Text
+
 ```
 HERMES_TELEGRAM_NOTIFICATIONS=all
 ```
@@ -1839,15 +1981,15 @@ Unknown values log a warning and fall back to `important`.
 
 `hermes send`, the `send_message` tool and standalone cron delivery follow the same mode. Under `important` their messages arrive silently, except cron briefs, which ring by default (`cron.delivery.notify`, as in the gateway lane).
 
-## Status messages edited in place
+## [Status messages edited in place](#status-messages-edited-in-place)Copy Anchor Link
 
 The Telegram adapter routes recurring agent status callbacks (e.g. "Compressing context…", "Calling tool…") through `send_or_update_status()`, which keeps a `{(chat_id, status_key) → message_id}` cache and **edits the existing bubble** on subsequent emits instead of appending a new one each time. Distinct `status_key` values get their own messages; distinct chats never collide. If the edit fails (e.g. the user deleted the message, or it's older than Telegram allows for edits), the cache entry is dropped and the next emit posts a fresh message and re-caches its ID. No config required — this is the default Telegram behavior. Other adapters that don't implement `send_or_update_status` fall through to plain `send()` unchanged.
 
-## Pin incoming user message during agent turn
+## [Pin incoming user message during agent turn](#pin-incoming-user-message-during-agent-turn)Copy Anchor Link
 
 When a user sends a message that triggers an agent turn, the Telegram adapter pins that incoming message for the duration of the turn and unpins it when the response is finished — a lightweight visual indicator that the bot is actively working on the message rather than ignoring it. The pin uses `disable_notification=true` to avoid extra pings. No config required.
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
@@ -1855,4 +1997,20 @@ Always set `TELEGRAM_ALLOWED_USERS` to restrict who can interact with your bot. 
 
 Never share your bot token publicly. If compromised, revoke it immediately via BotFather's `/revoke` command.
 
-For more details, see the [Security documentation](/docs/user-guide/security). You can also use [DM pairing](/docs/user-guide/messaging/#dm-pairing-alternative-to-allowlists) for a more dynamic approach to user authorization.
+For more details, see the [Security documentation](/docs/user-guide/security). You can also use [DM pairing](/docs/user-guide/messaging#dm-pairing-alternative-to-allowlists) for a more dynamic approach to user authorization.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
+
+[
+
+Messaging Gateway
+
+Previous Page
+
+](/docs/user-guide/messaging)[
+
+Discord
+
+Next Page
+
+](/docs/user-guide/messaging/discord)

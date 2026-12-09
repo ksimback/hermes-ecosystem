@@ -1,6 +1,8 @@
-# Public plugin API
+# Public plugin APICopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/public-api
+
+Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
 
 These are the Hermes modules and names a plugin may import. `hermes plugins validate` reads the same list (`hermes_cli/data/plugin_api.json`) and warns, without failing, on any other import of a Hermes module (catalog rule 9: public surfaces only). Imports of the standard library, third-party packages, the plugin's own modules, and imports under `if TYPE_CHECKING:` are never flagged.
 
@@ -1307,3 +1309,19 @@ plugins/index.md § Read the root Hermes home's config
 `RootConfigUnavailable`
 
 plugins/index.md § Read the root Hermes home's config
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)
+
+[
+
+Catalog submission
+
+Previous Page
+
+](/docs/developer-guide/plugins/catalog-submission)[
+
+Creating Skills
+
+Next Page
+
+](/docs/developer-guide/creating-skills)

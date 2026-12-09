@@ -1,10 +1,12 @@
-# Context Files
+# Context FilesCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files
 
+FeaturesCore
+
 Hermes Agent automatically discovers and loads context files that shape how it behaves. Some are project-local and discovered from your working directory. `SOUL.md` is now global to the Hermes instance and is loaded from `HERMES_HOME` only.
 
-## Supported Context Files
+## [Supported Context Files](#supported-context-files)Copy Anchor Link
 
 File
 
@@ -60,13 +62,15 @@ Only **one** project context type is loaded per session (first match wins): `.he
 
 If an `AGENTS.override.md` exists next to an `AGENTS.md`, the override is loaded **instead of** the committed file — keep a personal (usually gitignored) `AGENTS.override.md` when you want different instructions than the ones checked into the repo, without editing the tracked `AGENTS.md`.
 
-## AGENTS.md
+## [AGENTS.md](#agentsmd)Copy Anchor Link
 
 `AGENTS.md` is the primary project context file. It tells the agent how your project is structured, what conventions to follow, and any special instructions.
 
-### Directory Chain (git root → working directory)
+### [Directory Chain (git root → working directory)](#directory-chain-git-root--working-directory)Copy Anchor Link
 
 When your working directory sits inside a git repository, Hermes loads a **merged chain** of `AGENTS.md` files at session start: the git-root `AGENTS.md` first, then the `AGENTS.md` in every intermediate directory down to your working directory. Deeper files appear later in the prompt, so more specific guidance takes precedence. Each file gets its own provenance header (e.g. `## ../../AGENTS.md`), and identical copies along the chain are deduplicated.
+
+Copy Text
 
 ```
 monorepo/                   (git root, cwd = packages/webapp/)
@@ -79,9 +83,11 @@ monorepo/                   (git root, cwd = packages/webapp/)
 
 Outside a git repository, only the working directory itself is checked — parents are never consulted, so an `AGENTS.md` planted in `/tmp` or `$HOME` can't leak into unrelated sessions.
 
-### Progressive Subdirectory Discovery
+### [Progressive Subdirectory Discovery](#progressive-subdirectory-discovery)Copy Anchor Link
 
 At session start, Hermes loads the `AGENTS.md` from your working directory into the system prompt. As the agent navigates into subdirectories during the session (via `read_file`, `terminal`, `search_files`, etc.), it **progressively discovers** context files in those directories and injects them into the conversation at the moment they become relevant.
+
+Copy Text
 
 ```
 my-project/
@@ -105,7 +111,9 @@ info
 
 Subdirectory context files go through the same [security scan](#security-prompt-injection-protection) as startup context files. Malicious files are blocked.
 
-### Example AGENTS.md
+### [Example AGENTS.md](#example-agentsmd)Copy Anchor Link
+
+Copy Text
 
 ```
 # Project Context
@@ -130,7 +138,7 @@ This is a Next.js 14 web application with a Python FastAPI backend.
 - Frontend port is 3000, backend is 8000, DB is 5432
 ```
 
-## SOUL.md
+## [SOUL.md](#soulmd)Copy Anchor Link
 
 `SOUL.md` controls the agent's personality, tone, and communication style. See the [Personality](/docs/user-guide/features/personality) page for full details.
 
@@ -147,15 +155,15 @@ Important details:
 -   If the file is empty, nothing from `SOUL.md` is added to the prompt
 -   If the file has content, the content is injected verbatim after scanning and truncation
 
-## .cursorrules
+## [.cursorrules](#cursorrules)Copy Anchor Link
 
 Hermes is compatible with Cursor IDE's `.cursorrules` file and `.cursor/rules/*.mdc` rule modules. If these files exist in your project root and no higher-priority context file (`.hermes.md`, `AGENTS.md`, or `CLAUDE.md`) is found, they're loaded as the project context.
 
 This means your existing Cursor conventions automatically apply when using Hermes.
 
-## How Context Files Are Loaded
+## [How Context Files Are Loaded](#how-context-files-are-loaded)Copy Anchor Link
 
-### At startup (system prompt)
+### [At startup (system prompt)](#at-startup-system-prompt)Copy Anchor Link
 
 Context files are loaded by `build_context_files_prompt()` in `agent/prompt_builder.py`:
 
@@ -166,7 +174,7 @@ Context files are loaded by `build_context_files_prompt()` in `agent/prompt_buil
 5.  **Assembly** — all sections are combined under a `# Project Context` header
 6.  **Injection** — the assembled content is added to the system prompt
 
-### During the session (progressive discovery)
+### [During the session (progressive discovery)](#during-the-session-progressive-discovery)Copy Anchor Link
 
 `SubdirectoryHintTracker` in `agent/subdirectory_hints.py` watches tool call arguments for file paths:
 
@@ -178,6 +186,8 @@ Context files are loaded by `build_context_files_prompt()` in `agent/prompt_buil
 6.  **Injection** — appended to the tool result, so the model sees it in context naturally
 
 The final prompt section looks roughly like:
+
+Copy Text
 
 ```
 # Project Context
@@ -197,7 +207,7 @@ The following project context files have been loaded and should be followed:
 
 Notice that SOUL content is inserted directly, without extra wrapper text.
 
-## Security: Prompt Injection Protection
+## [Security: Prompt Injection Protection](#security-prompt-injection-protection)Copy Anchor Link
 
 All context files are scanned for potential prompt injection before being included. The scanner checks for:
 
@@ -212,6 +222,8 @@ All context files are scanned for potential prompt injection before being includ
 
 If any threat pattern is detected in a project context file (`.hermes.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`), the file is blocked:
 
+Copy Text
+
 ```
 [BLOCKED: AGENTS.md contained potential prompt injection (prompt_injection). Content not loaded.]
 ```
@@ -222,7 +234,7 @@ warning
 
 This scanner protects against common injection patterns, but it's not a substitute for reviewing context files in shared repositories. Always validate AGENTS.md content in projects you didn't author.
 
-## Size Limits
+## [Size Limits](#size-limits)Copy Anchor Link
 
 Limit
 
@@ -250,11 +262,13 @@ Truncation marker
 
 When a file exceeds the configured limit, the truncation message reads:
 
+Copy Text
+
 ```
 [...truncated AGENTS.md: kept 14000+4000 of 25000 chars. Use file tools to read the full file.]
 ```
 
-## Tips for Effective Context Files
+## [Tips for Effective Context Files](#tips-for-effective-context-files)Copy Anchor Link
 
 Best practices for AGENTS.md
 
@@ -265,9 +279,11 @@ Best practices for AGENTS.md
 5.  **List key paths and ports** — the agent uses these for terminal commands
 6.  **Update as the project evolves** — stale context is worse than no context
 
-### Per-Subdirectory Context
+### [Per-Subdirectory Context](#per-subdirectory-context)Copy Anchor Link
 
 For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
+
+Copy Text
 
 ```
 <!-- frontend/AGENTS.md -->
@@ -279,6 +295,8 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 - Run tests with `pnpm test`
 ```
 
+Copy Text
+
 ```
 <!-- backend/AGENTS.md -->
 # Backend Context
@@ -288,3 +306,19 @@ For monorepos, put subdirectory-specific instructions in nested AGENTS.md files:
 - All endpoints need OpenAPI docstrings
 - Database models are in `models/`, schemas in `schemas/`
 ```
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
+
+[
+
+Honcho Memory
+
+Previous Page
+
+](/docs/user-guide/features/honcho)[
+
+Context References
+
+Next Page
+
+](/docs/user-guide/features/context-references)

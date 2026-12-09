@@ -1,6 +1,8 @@
-# Session storage recovery
+# Session storage recoveryCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery
+
+Using Hermes
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`. Several Hermes processes can share that file safely — the gateway, the Desktop app, the dashboard, cron, and CLI commands all write through SQLite's own locking.
 
@@ -10,9 +12,11 @@ One thing is not safe: **rewriting the store while another process is writing to
 
 This page is the guide that message links to. Nothing is lost when you see it; the refusal exists precisely so nothing gets lost.
 
-## The fix in three steps
+## [The fix in three steps](#the-fix-in-three-steps)Copy Anchor Link
 
 1.  **Quit every Hermes process on that agent.** Desktop app, gateway, dashboard, cron:
+    
+    Copy Text
     
     ```
     hermes gateway stop          # add -p <profile> for a named profile
@@ -21,6 +25,8 @@ This page is the guide that message links to. Nothing is lost when you see it; t
     then quit the Desktop app from its menu and stop any dashboard (`hermes dashboard --stop`) or custom service you run. Restarting _one_ of them is not enough — a single process left holding the old log keeps every new one refusing.
     
 2.  **Ask doctor who is still holding the log.**
+    
+    Copy Text
     
     ```
     hermes doctor                # add -p <profile> for a named profile
@@ -31,16 +37,18 @@ This page is the guide that message links to. Nothing is lost when you see it; t
 3.  **Start Hermes again** (one process first — the gateway or the Desktop app) and send your message once more. Your conversation resumes from where it stopped.
     
 
-## Do not
+## [Do not](#do-not)Copy Anchor Link
 
 -   **Do not run `hermes doctor --fix` while the processes are running.** Doctor refuses the checkpoint while it can see a process holding the retired log, but on a host where it cannot inspect processes the fix path is exactly the second writer that caused the problem.
 -   **Do not delete `state.db-wal` or `state.db-shm`.** The log holds committed conversations that are not yet in `state.db`. Deleting it is the one action that turns a refusal into real data loss.
 -   **Do not copy `state.db` alone.** The three files are one image. Use a snapshot (`hermes backup`) or `hermes sessions recover`, never `cp state.db somewhere/`.
 -   **Do not ask the agent to fix it.** The agent's own session is in the same store; it will hit the same refusal.
 
-## Maintenance commands refuse while someone is writing
+## [Maintenance commands refuse while someone is writing](#maintenance-commands-refuse-while-someone-is-writing)Copy Anchor Link
 
 `hermes sessions optimize`, `hermes sessions optimize-storage` and `hermes sessions prune` rewrite the store (VACUUM, a full-text index rebuild, bulk deletes). Running one of them under a live gateway is how a fleet of agents ends up in the refusal above, so they now check first and refuse while another process holds the database:
+
+Copy Text
 
 ```
 Refusing `hermes sessions optimize-storage`: another process is using ~/.hermes/state.db.
@@ -56,7 +64,7 @@ Override with --force if you accept the risk.
 
 `hermes sessions prune` is the exception while the gateway is running: the gateway owns `state.db`, so prune shows its preview from a read-only view and the gateway itself deletes the selected sessions (skipping any with a turn still running). It refuses as above only when no gateway is running and some other process holds the database.
 
-## Files you may find beside `state.db`
+## [Files you may find beside `state.db`](#files-you-may-find-beside-statedb)Copy Anchor Link
 
 File or directory
 
@@ -94,12 +102,30 @@ Quick snapshots `hermes update` and `hermes backup` take.
 
 Restore with every Hermes process stopped; see [`hermes backup`](/docs/reference/cli-commands#hermes-backup).
 
-## When the three steps do not work
+## [When the three steps do not work](#when-the-three-steps-do-not-work)Copy Anchor Link
 
 If every Hermes process is stopped, `hermes doctor` no longer lists a holder, and the gateway still refuses to write when you start it, the file itself may be damaged. Stop everything again and inspect without writing:
+
+Copy Text
 
 ```
 hermes sessions recover --source ~/.hermes/state.db --inspect-only
 ```
 
 `--inspect-only` never modifies the file. If it reports the store as recoverable, follow the command it prints, or restore the newest snapshot from `state-snapshots/`. The mechanics behind all of this are in the developer guide: [State DB recovery](/docs/developer-guide/state-db-recovery) and [Session storage](/docs/developer-guide/session-storage).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
+
+[
+
+Sessions
+
+Previous Page
+
+](/docs/user-guide/sessions)[
+
+Agents: Running Multiple Agents
+
+Next Page
+
+](/docs/user-guide/profiles)

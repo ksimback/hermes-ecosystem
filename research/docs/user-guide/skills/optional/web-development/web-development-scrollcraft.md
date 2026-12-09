@@ -1,10 +1,12 @@
-# Scrollcraft
+# ScrollcraftCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-scrollcraft
 
+FeaturesSkillsOptionalweb-development
+
 Premium scroll-driven landing pages; scroll = timeline.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -34,13 +36,13 @@ Tags
 
 `web-development`, `landing-page`, `scrollytelling`, `animation`, `design`, `frontend`
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# scrollcraft
+# [scrollcraft](#scrollcraft-1)Copy Anchor Link
 
 Scroll is the only input every visitor already knows. This skill treats it as a timeline: the wheel is a scrubber, the page is a film with real text on top, and each section behaves differently enough that the visitor keeps going.
 
@@ -48,7 +50,7 @@ Scroll is the only input every visitor already knows. This skill treats it as a 
 
 Use for: "scrollytelling", "scroll animation site", "a site where scrolling plays a video", "Apple-style landing page", "3D scroll world", "make my brand a scroll experience", "this looks like a template", or any request for a site that should feel like an experience rather than a document.
 
-## What this is not
+## [What this is not](#what-this-is-not)Copy Anchor Link
 
 It is not "generate a flythrough and drop text on it." That produces one device applied to a whole page, recognisable at a glance. Four spine rules:
 
@@ -57,7 +59,7 @@ It is not "generate a flythrough and drop text on it." That produces one device 
 3.  **No continuous chain** unless the brief is literally "one continuous journey" (then see [references/worldflight.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/worldflight.md)).
 4.  **A different world is not a different page.** Structure is a separate axis; decide it deliberately. Read [references/uniqueness.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).
 
-## Step 0: The interview
+## [Step 0: The interview](#step-0-the-interview)Copy Anchor Link
 
 **Always ask the user in chat before building anything.** Real questions, asked and answered in the conversation, written down — not a brief inferred from the brand name. Eight questions in one pass:
 
@@ -72,9 +74,11 @@ It is not "generate a flythrough and drop text on it." That produces one device 
 
 Write the answers verbatim into `<workspace>/builds/<name>/BRIEF.md` (use write\_file) before any act planning. BRIEF.md must contain the eight answers, the feeling curve (one line per act: emotion, then cause), the peak (as the sentence a visitor would say to a friend), the completed "It's the site where \_\_\_" sentence, and any authored silence. If the user is genuinely unreachable in a fully autonomous run, self-author BRIEF.md, mark it `Self-authored, not interviewed`, and say so in the report.
 
-## Bootstrap
+## [Bootstrap](#bootstrap)Copy Anchor Link
 
 Run the preflight rather than checking by hand (it catches a stripped ffmpeg that reports missing filters as syntax errors):
+
+Copy Text
 
 ```
 node <skill>/scripts/doctor.mjs
@@ -85,11 +89,11 @@ Workspace resolution order: `SCROLLCRAFT_HOME` env var; nearest `.scrollcraft.js
 
 Copy `engine/scrollcraft.js` and `engine/scrollcraft.css` into the build folder. **Never edit the engine per-project.** Theme with tokens; write your own markup. Bespoke behaviour is bespoke JS in the page, driven off `--sc-p` and your own `data-sc-*` attributes.
 
-## Step 1: The brief, journey first
+## [Step 1: The brief, journey first](#step-1-the-brief-journey-first)Copy Anchor Link
 
 Ask the subject open, in plain prose. Then ask only what Step 0 did not cover: what is this and who is it for; the one sentence the page installs; the one next action (one label, used everywhere); what they already have; art direction from [references/worlds.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/worlds.md). Then write the **journey**: four to seven beats, each a shift in what the visitor knows or feels. Beats are the spine; a section serving no beat is cut. Confirm the journey with the user before generating assets — assets are the expensive part.
 
-## Step 2: Grammar, gate, then score
+## [Step 2: Grammar, gate, then score](#step-2-grammar-gate-then-score)Copy Anchor Link
 
 Full detail in [references/uniqueness.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/uniqueness.md).
 
@@ -100,7 +104,7 @@ Full detail in [references/uniqueness.md](https://github.com/NousResearch/hermes
 
 Checks before building: grammar bans hold; 4+ device families; no device twice in a row; at most two `scrub` acts; no two adjacent acts with the same feeling; one peak with the largest span; total page length 8–14 viewport-heights.
 
-## Step 3: Assets
+## [Step 3: Assets](#step-3-assets)Copy Anchor Link
 
 Full pipeline, prompt scaffolds and model notes: [references/assets.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/assets.md).
 
@@ -111,6 +115,8 @@ Full pipeline, prompt scaffolds and model notes: [references/assets.md](https://
 
 **Optional upstream path — kie.ai** (vendored verbatim as [scripts/kie.mjs](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/scripts/kie.mjs)): photoreal stills and camera-move clips. Requires the `KIE_AI_API_KEY` environment variable (export it in your shell; there is no bundled env file in this port). Check balance with `node <skill>/scripts/kie.mjs probe`; a still costs cents, a 5s clip more.
 
+Copy Text
+
 ```
 node <skill>/scripts/kie.mjs still "<style preamble>\n\n<scene>" out/01-hero.png --ar 16:9
 node <skill>/scripts/kie.mjs shot  "<camera move>" out/01-hero.png out/01.mp4 --dur 5
@@ -120,9 +126,11 @@ bash  <skill>/scripts/encode.sh out/01.mp4 assets/01-m.mp4 mobile
 
 **Encode for scrubbing, not playback.** `encode.sh` sets a dense GOP because seeking walks from the previous keyframe; a normal web encode scrubs like mud. It also strips audio.
 
-## Step 4: Build the page
+## [Step 4: Build the page](#step-4-build-the-page)Copy Anchor Link
 
 Write real HTML — real `<h1>`, real `<p>`, real reading order. The engine reads `data-sc-*` attributes off your markup and drives it; it never generates DOM. Start from [references/template.html](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/template.html). Device patterns: [references/devices.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/devices.md). Spacing, type, depth, colour: [references/taste.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/taste.md) — read it before writing markup. Theme by overriding tokens, six values and two fonts:
+
+Copy Text
 
 ```
 :root {
@@ -134,9 +142,11 @@ Write real HTML — real `<h1>`, real `<p>`, real reading order. The engine read
 }
 ```
 
-## Step 5: Verify by scrolling it
+## [Step 5: Verify by scrolling it](#step-5-verify-by-scrolling-it)Copy Anchor Link
 
 Not optional. Every scroll position is a different frame; failures live between the two you looked at. Full procedure: [references/verify.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/verify.md).
+
+Copy Text
 
 ```
 cd <build project> && npm i playwright-core     # once
@@ -150,18 +160,34 @@ The harness walks each act at six positions, waits for scrub video to settle, re
 
 A green run does not cover a real phone (video decoder, autoplay policy, Low Power Mode). On any reported mobile defect, deploy [references/device-diag.html](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/web-development/scrollcraft/references/device-diag.html) beside the site on the first round and let the device answer.
 
-## Hard rules (ship-blockers)
+## [Hard rules (ship-blockers)](#hard-rules-ship-blockers)Copy Anchor Link
 
 No clay diorama default; no "scroll to explore" cues or animated mouse icons; no `01 / 06` section counters; at most one eyebrow per three sections; no visible em dashes; vary the copy anchor; no device twice in a row; never build before the interview; one engineered peak, not zero or three; the close resolves instead of fading to a footer; curve before devices; one bespoke signature move; 4-of-6 fingerprint clearance against every row; never edit the engine; no full-frame dark overlay for contrast (scrim only where text sits); no text baked into images; no invented statistics; no `transition: all` or animating width/height/top/left (`transform`/`opacity`; `clip-path` for wipes); no gradient text or neon glow; no audio on scrub clips; never ship without Step 5.
 
-## Output
+## [Output](#output)Copy Anchor Link
 
 The build folder including BRIEF.md, then a short report: grammar and why the other seven lost, signature move, fingerprint gate result per row, journey, feeling curve and peak, feel-check diff, score table, what you generated, what you verified with screenshots, and what you could not verify. Append the build's row to `<workspace>/FINGERPRINTS.md`.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   `scripts/shoot.mjs` needs Playwright (`npm install playwright` or `playwright-core` plus a Chrome install). Hermes' `browser_exec` tool is the lighter alternative for scroll-screenshot verification: serve the build, scroll in steps, capture screenshots, and inspect them yourself.
 -   `scripts/kie.mjs` needs `KIE_AI_API_KEY` and paid credit; prefer `image_generate` or user assets when the budget is unclear.
 -   `encode.sh` and `doctor.mjs` expect a full ffmpeg build; distro-stripped ffmpeg reports missing filters as command syntax errors — run `scripts/doctor.mjs` first.
 -   Upstream script invocations above are copied from upstream docs and unverified by this port beyond `node --check` syntax validation — trust `--help`/source if drifted.
 -   The upstream repo ships worked examples and a change log that are not vendored in this port; see the upstream repository if you want them.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
+
+[
+
+Publish Site
+
+Previous Page
+
+](/docs/user-guide/skills/optional/web-development/web-development-publish-site)[
+
+Messaging Gateway
+
+Next Page
+
+](/docs/user-guide/messaging)

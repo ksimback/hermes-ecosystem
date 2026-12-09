@@ -1,6 +1,8 @@
-# Microsoft Teams Setup
+# Microsoft Teams SetupCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams
+
+Messaging PlatformsMicrosoft 365
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -10,7 +12,7 @@ Need meeting summaries from Microsoft Graph events rather than normal bot conver
 
 > Run `hermes gateway setup` and pick **Microsoft Teams** for a guided walk-through.
 
-## How the Bot Responds
+## [How the Bot Responds](#how-the-bot-responds)Copy Anchor Link
 
 Context
 
@@ -36,13 +38,17 @@ Without resource-specific consent (RSC) Teams only delivers messages that @menti
 
 For source or local installs, include the Teams extra so the bundled adapter can import the Microsoft Teams SDK:
 
+Copy Text
+
 ```
 python -c "import pm; pm.sync_venv(['teams'], explicit=True)"
 ```
 
-## Step 1: Install the Teams CLI
+## [Step 1: Install the Teams CLI](#step-1-install-the-teams-cli)Copy Anchor Link
 
 The `@microsoft/teams.cli` automates bot registration — no Azure portal needed.
+
+Copy Text
 
 ```
 npm install -g @microsoft/teams.cli@preview
@@ -51,15 +57,19 @@ teams login
 
 To verify your login and find your own AAD object ID (needed for `TEAMS_ALLOWED_USERS`):
 
+Copy Text
+
 ```
 teams status --verbose
 ```
 
 * * *
 
-## Step 2: Expose the Webhook Port
+## [Step 2: Expose the Webhook Port](#step-2-expose-the-webhook-port)Copy Anchor Link
 
 Teams cannot deliver messages to `localhost`. For local development, use any tunnel tool to get a public HTTPS URL. The default port is `3978` — change it with `TEAMS_PORT` if needed.
+
+Copy Text
 
 ```
 # devtunnel (Microsoft)
@@ -82,7 +92,9 @@ For production, point your bot's endpoint at your server's public domain instead
 
 * * *
 
-## Step 3: Create the Bot
+## [Step 3: Create the Bot](#step-3-create-the-bot)Copy Anchor Link
+
+Copy Text
 
 ```
 teams app create \
@@ -94,9 +106,11 @@ The CLI outputs your `CLIENT_ID`, `CLIENT_SECRET`, and `TENANT_ID`, plus an inst
 
 * * *
 
-## Step 4: Configure Environment Variables
+## [Step 4: Configure Environment Variables](#step-4-configure-environment-variables)Copy Anchor Link
 
 Add to `~/.hermes/.env`:
+
+Copy Text
 
 ```
 # Required
@@ -111,9 +125,11 @@ TEAMS_ALLOWED_USERS=<your-aad-object-id>
 
 * * *
 
-## Step 5: Start the Gateway
+## [Step 5: Start the Gateway](#step-5-start-the-gateway)Copy Anchor Link
 
 **Docker** (must run from the directory that contains `docker-compose.yml` — usually your cloned `hermes-agent` repo, not `~`):
+
+Copy Text
 
 ```
 cd /path/to/hermes-agent
@@ -122,6 +138,8 @@ HERMES_UID=$(id -u) HERMES_GID=$(id -g) docker compose up -d gateway
 
 **Native / systemd install** (typical `hermes` one-liner installer under `~/.hermes/hermes-agent`):
 
+Copy Text
+
 ```
 hermes gateway restart
 # or foreground: hermes gateway run
@@ -129,11 +147,15 @@ hermes gateway restart
 
 The Teams SDK is optional. When policy permits, the gateway requests the `teams` extra through PM on first start. PM prepares a complete environment instead of modifying the running interpreter. To request the extra explicitly from the prepared source checkout:
 
+Copy Text
+
 ```
 python -c "import pm; pm.sync_venv(['teams'], explicit=True)"
 ```
 
 The default webhook port is `3978` (override with `TEAMS_PORT`). Check that it's running:
+
+Copy Text
 
 ```
 curl http://localhost:3978/health   # should return: ok
@@ -145,13 +167,17 @@ hermes gateway status -l
 
 Look for:
 
+Copy Text
+
 ```
 [teams] Webhook server listening on * (all interfaces, IPv4+IPv6):3978/api/messages
 ```
 
 * * *
 
-## Step 6: Install the App in Teams
+## [Step 6: Install the App in Teams](#step-6-install-the-app-in-teams)Copy Anchor Link
+
+Copy Text
 
 ```
 teams app get <teamsAppId> --install-link
@@ -161,9 +187,9 @@ Open the printed link in your browser — it opens directly in the Teams client.
 
 * * *
 
-## Configuration Reference
+## [Configuration Reference](#configuration-reference)Copy Anchor Link
 
-### Environment Variables
+### [Environment Variables](#environment-variables)Copy Anchor Link
 
 Variable
 
@@ -205,9 +231,11 @@ Webhook port (default: `3978`)
 
 Set `true` to answer only @mentions / replies to the bot in channels and group chats (default: `false`; for apps with RSC message-read consent)
 
-### config.yaml
+### [config.yaml](#configyaml)Copy Anchor Link
 
 Alternatively, configure via `~/.hermes/config.yaml`:
+
+Copy Text
 
 ```
 platforms:
@@ -223,9 +251,9 @@ platforms:
 
 * * *
 
-## Features
+## [Features](#features)Copy Anchor Link
 
-### Interactive Approval Cards
+### [Interactive Approval Cards](#interactive-approval-cards)Copy Anchor Link
 
 When the agent needs to run a potentially dangerous command, it sends an Adaptive Card with four buttons instead of asking you to type `/approve`:
 
@@ -236,11 +264,13 @@ When the agent needs to run a potentially dangerous command, it sends an Adaptiv
 
 Clicking a button resolves the approval inline and replaces the card with the decision.
 
-### Meeting Summary Delivery (Teams Meeting Pipeline)
+### [Meeting Summary Delivery (Teams Meeting Pipeline)](#meeting-summary-delivery-teams-meeting-pipeline)Copy Anchor Link
 
 When the [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin is installed (`hermes plugins install teams-pipeline --enable`; see [Teams Meetings](/docs/user-guide/messaging/teams-meetings)), this adapter also handles outbound delivery of meeting summaries — one Teams integration surface, not two. After a meeting's transcript is summarized, the writer posts the summary into your chosen Teams target.
 
 Pipeline summary delivery is configured under the `teams` platform entry alongside the bot config:
+
+Copy Text
 
 ```
 platforms:
@@ -282,9 +312,11 @@ If the `teams-pipeline` plugin is **not** installed and enabled, these settings 
 
 * * *
 
-## Production Deployment
+## [Production Deployment](#production-deployment)Copy Anchor Link
 
 For a permanent server, terminate TLS at a reverse proxy and forward requests to the plain HTTP Hermes listener, normally `http://127.0.0.1:3978`. Register the proxy's public HTTPS endpoint with Teams:
+
+Copy Text
 
 ```
 teams app create \
@@ -294,6 +326,8 @@ teams app create \
 
 If you've already created the bot and just need to update the endpoint:
 
+Copy Text
+
 ```
 teams app update --id <teamsAppId> --endpoint "https://your-domain.com/api/messages"
 ```
@@ -302,7 +336,7 @@ Make sure the public HTTPS endpoint is reachable from the internet and uses a va
 
 * * *
 
-## Troubleshooting
+## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
 Problem
 
@@ -354,7 +388,7 @@ The SDK failed to authenticate. Double-check your credentials and that the tenan
 
 * * *
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 warning
 
@@ -366,7 +400,23 @@ Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the A
 -   The bot only accepts messages from users in `TEAMS_ALLOWED_USERS`; unauthorized messages are silently dropped
 -   Your public endpoint (`/api/messages`) is authenticated by the Teams Bot Framework — requests without valid JWTs are rejected
 
-## Related Docs
+## [Related Docs](#related-docs)Copy Anchor Link
 
 -   [Teams Meetings](/docs/user-guide/messaging/teams-meetings)
 -   [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
+
+[
+
+SMS (Twilio)
+
+Previous Page
+
+](/docs/user-guide/messaging/sms)[
+
+Teams Meetings
+
+Next Page
+
+](/docs/user-guide/messaging/teams-meetings)

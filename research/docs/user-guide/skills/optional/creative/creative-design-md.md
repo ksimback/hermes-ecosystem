@@ -1,10 +1,12 @@
-# Design Md
+# Design MdCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-design-md
 
+FeaturesSkillsOptionalcreative
+
 Author/validate/export Google's DESIGN.md token spec files.
 
-## Skill metadata
+## [Skill metadata](#skill-metadata)Copy Anchor Link
 
 Source
 
@@ -38,13 +40,13 @@ Related skills
 
 [`popular-web-designs`](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs), [`claude-design`](/docs/user-guide/skills/bundled/creative/creative-claude-design), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw), [`architecture-diagram`](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
 
-## Reference: full SKILL.md
+## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# DESIGN.md Skill
+# [DESIGN.md Skill](#designmd-skill)Copy Anchor Link
 
 DESIGN.md is Google's open spec (Apache-2.0, `google-labs-code/design.md`) for describing a visual identity to coding agents. One file combines:
 
@@ -53,7 +55,7 @@ DESIGN.md is Google's open spec (Apache-2.0, `google-labs-code/design.md`) for d
 
 Tokens give exact values. Prose tells agents _why_ those values exist and how to apply them. The CLI (`npx @google/design.md`) lints structure + WCAG contrast, diffs versions for regressions, and exports to Tailwind or W3C DTCG JSON.
 
-## When to use this skill
+## [When to use this skill](#when-to-use-this-skill)Copy Anchor Link
 
 -   User asks for a DESIGN.md file, design tokens, or a design system spec
 -   User wants consistent UI/brand across multiple projects or tools
@@ -63,7 +65,9 @@ Tokens give exact values. Prose tells agents _why_ those values exist and how to
 
 For purely visual inspiration or layout examples, use `popular-web-designs` instead. For _process and taste_ when designing a one-off HTML artifact from scratch (prototype, deck, landing page, component lab), use `claude-design`. This skill is for the _formal spec file_ itself.
 
-## File anatomy
+## [File anatomy](#file-anatomy)Copy Anchor Link
+
+Copy Text
 
 ```
 ---
@@ -121,7 +125,7 @@ Public Sans for everything except small all-caps labels...
 `button-primary` is the only high-emphasis action on a page...
 ```
 
-## Token types
+## [Token types](#token-types)Copy Anchor Link
 
 Type
 
@@ -155,7 +159,7 @@ see above
 
 Component property whitelist: `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. Variants (hover, active, pressed) are **separate component entries** with related key names (`button-primary-hover`), not nested.
 
-## Canonical section order
+## [Canonical section order](#canonical-section-order)Copy Anchor Link
 
 Sections are optional, but present ones should appear in this order. The linter flags out-of-order sections (`section-order`, warning) and duplicate headings — consumers per the spec reject duplicates, so fix both before returning the file.
 
@@ -170,7 +174,7 @@ Sections are optional, but present ones should appear in this order. The linter 
 
 Unknown sections are preserved, not errored. Unknown token names are accepted if the value type is valid. Unknown component properties produce a warning.
 
-## Workflow: authoring a new DESIGN.md
+## [Workflow: authoring a new DESIGN.md](#workflow-authoring-a-new-designmd)Copy Anchor Link
 
 1.  **Ask the user** (or infer) the brand tone, accent color, and typography direction. If they provided a site, image, or vibe, translate it to the token shape above.
 2.  **Write `DESIGN.md`** in their project root using `write_file`. Always include `name:` and `colors:`; other sections optional but encouraged.
@@ -178,9 +182,11 @@ Unknown sections are preserved, not errored. Unknown token names are accepted if
 4.  **Lint it** (see below). Fix any broken references or WCAG failures before returning.
 5.  **If the user has an existing project**, also write Tailwind or DTCG exports next to the file (`tailwind.theme.json`, `tokens.json`).
 
-## Workflow: lint / diff / export
+## [Workflow: lint / diff / export](#workflow-lint--diff--export)Copy Anchor Link
 
 The CLI is `@google/design.md` (Node). Use `npx` — no global install needed.
+
+Copy Text
 
 ```
 # Validate structure + token references + WCAG contrast
@@ -206,7 +212,7 @@ All commands accept `-` for stdin. `lint` returns exit 1 on errors (warnings alo
 
 On Windows, the `design.md` bin name can collide with the `.md` file association (silent no-op or the file opens in an editor). Use the dot-free alias: `npx -y -p @google/design.md designmd lint DESIGN.md`.
 
-### Lint rule reference (the 9 rules, as of CLI 0.3.0)
+### [Lint rule reference (the 9 rules, as of CLI 0.3.0)](#lint-rule-reference-the-9-rules-as-of-cli-030)Copy Anchor Link
 
 -   `broken-ref` (error) — `{colors.missing}` points at a non-existent token
 -   `contrast-ratio` (warning) — component `textColor` vs `backgroundColor` below WCAG AA (4.5:1)
@@ -219,7 +225,7 @@ On Windows, the `design.md` bin name can collide with the `.md` file association
 
 When the user cares about accessibility, call this out explicitly in your summary — WCAG findings are the most load-bearing reason to use the CLI.
 
-## Pitfalls
+## [Pitfalls](#pitfalls)Copy Anchor Link
 
 -   **Don't nest component variants.** `button-primary.hover` is wrong; `button-primary-hover` as a sibling key is right.
 -   **Hex colors must be quoted strings.** YAML will otherwise choke on `#` or truncate values like `#1A1C1E` oddly.
@@ -229,8 +235,24 @@ When the user cares about accessibility, call this out explicitly in your summar
 -   **`version: alpha` is the current spec version** (as of Jul 2026, CLI 0.3.0). The spec is marked alpha — watch for breaking changes.
 -   **Token references resolve by dotted path.** `{colors.primary}` works; `{primary}` does not.
 
-## Spec source of truth
+## [Spec source of truth](#spec-source-of-truth)Copy Anchor Link
 
 -   Repo: [https://github.com/google-labs-code/design.md](https://github.com/google-labs-code/design.md) (Apache-2.0)
 -   CLI: `@google/design.md` on npm
 -   License of generated DESIGN.md files: whatever the user's project uses; the spec itself is Apache-2.0.
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
+
+[
+
+Creative Ideation
+
+Previous Page
+
+](/docs/user-guide/skills/optional/creative/creative-creative-ideation)[
+
+Draw Your Font
+
+Next Page
+
+](/docs/user-guide/skills/optional/creative/creative-draw-your-font)

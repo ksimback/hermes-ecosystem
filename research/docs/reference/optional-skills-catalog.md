@@ -1,14 +1,20 @@
-# Optional Skills Catalog
+# Optional Skills CatalogCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/optional-skills-catalog
 
+FeaturesSkills
+
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:
+
+Copy Text
 
 ```
 hermes skills install official/<category>/<skill>
 ```
 
 For example:
+
+Copy Text
 
 ```
 hermes skills install official/blockchain/solana
@@ -19,11 +25,13 @@ Each skill below links to a dedicated page with its full definition, setup, and 
 
 To uninstall:
 
+Copy Text
+
 ```
 hermes skills uninstall <skill-name>
 ```
 
-## autonomous-ai-agents
+## [autonomous-ai-agents](#autonomous-ai-agents)Copy Anchor Link
 
 Skill
 
@@ -57,7 +65,7 @@ Delegate coding to OpenCode CLI (features, PR review).
 
 Delegate coding to OpenHands CLI (model-agnostic, LiteLLM).
 
-## blockchain
+## [blockchain](#blockchain)Copy Anchor Link
 
 Skill
 
@@ -75,7 +83,7 @@ Hyperliquid market data, account history, trade review.
 
 Query Solana wallets, tokens, txs, and NFTs in USD.
 
-## communication
+## [communication](#communication)Copy Anchor Link
 
 Skill
 
@@ -85,7 +93,7 @@ Description
 
 1-3-1 decision briefs: problem, three options, one pick.
 
-## creative
+## [creative](#creative)Copy Anchor Link
 
 Skill
 
@@ -215,7 +223,7 @@ Drive and script tldraw offline canvases with an agent.
 
 Automate Unreal Engine editor scenes, actors, and renders.
 
-## data-science
+## [data-science](#data-science)Copy Anchor Link
 
 Skill
 
@@ -225,7 +233,7 @@ Description
 
 Iterative Python via live Jupyter kernel (hamelnb).
 
-## devops
+## [devops](#devops)Copy Anchor Link
 
 Skill
 
@@ -259,7 +267,7 @@ Generate a bash wizard guiding a human through manual setup.
 
 Poll RSS, JSON APIs, and GitHub with watermark dedup.
 
-## dogfood
+## [dogfood](#dogfood)Copy Anchor Link
 
 Skill
 
@@ -269,7 +277,7 @@ Description
 
 Roleplay a hostile user to find and triage UX pain points.
 
-## email
+## [email](#email)Copy Anchor Link
 
 Skill
 
@@ -279,7 +287,7 @@ Description
 
 Use when an agent needs AgentMail CLI email inboxes.
 
-## finance
+## [finance](#finance)Copy Anchor Link
 
 Skill
 
@@ -321,7 +329,7 @@ Build PowerPoint decks headless with python-pptx.
 
 Stock quotes, history, search, compare, crypto via Yahoo.
 
-## gaming
+## [gaming](#gaming)Copy Anchor Link
 
 Skill
 
@@ -335,7 +343,7 @@ Host modded Minecraft servers (CurseForge, Modrinth).
 
 Play Pokemon via headless emulator + RAM reads.
 
-## health
+## [health](#health)Copy Anchor Link
 
 Skill
 
@@ -349,7 +357,7 @@ Workout planning, macros, and body metrics via wger/USDA.
 
 Use live BCI cognitive and mood state from NeuroSkill.
 
-## mcp
+## [mcp](#mcp)Copy Anchor Link
 
 Skill
 
@@ -367,7 +375,7 @@ Manual OAuth for remote MCP servers on headless gateways.
 
 List, auth, and call MCP servers/tools from the terminal.
 
-## media
+## [media](#media)Copy Anchor Link
 
 Skill
 
@@ -381,7 +389,7 @@ Search/download GIFs from Tenor via curl + jq.
 
 Audio spectrograms/features (mel, chroma, MFCC) via CLI.
 
-## mlops
+## [mlops](#mlops)Copy Anchor Link
 
 Skill
 
@@ -479,7 +487,7 @@ Pretrain LLMs at scale with PyTorch 4D parallelism.
 
 Unsloth: 2-5x faster LoRA/QLoRA fine-tuning, less VRAM.
 
-## payments
+## [payments](#payments)Copy Anchor Link
 
 Skill
 
@@ -493,7 +501,7 @@ Agent payments via Stripe Link — cards, SPT, approvals.
 
 Provision SaaS services + sync creds via Stripe Projects.
 
-## productivity
+## [productivity](#productivity)Copy Anchor Link
 
 Skill
 
@@ -539,7 +547,7 @@ Query and edit a SiYuan knowledge base via its API.
 
 Provision Twilio numbers, SMS/MMS, and AI outbound calls.
 
-## research
+## [research](#research)Copy Anchor Link
 
 Skill
 
@@ -597,7 +605,7 @@ Read RSS, Atom, JSON feeds; discover feeds behind a page.
 
 Scrape sites with stealth browsing and Cloudflare bypass.
 
-## security
+## [security](#security)Copy Anchor Link
 
 Skill
 
@@ -627,7 +635,7 @@ Remove your info from data-broker sites, by name or phone.
 
 Authorized web pentest: recon, proof-based exploits, report.
 
-## smart-home
+## [smart-home](#smart-home)Copy Anchor Link
 
 Skill
 
@@ -637,7 +645,7 @@ Description
 
 Control Philips Hue lights, scenes, rooms via OpenHue CLI.
 
-## social-media
+## [social-media](#social-media)Copy Anchor Link
 
 Skill
 
@@ -647,7 +655,7 @@ Description
 
 Read Reddit: subreddits, search, threads, users. No browser.
 
-## software-development
+## [software-development](#software-development)Copy Anchor Link
 
 Skill
 
@@ -693,7 +701,7 @@ Debug REST/GraphQL APIs: status codes, auth, schemas, repro.
 
 Execute plans via delegate\_task subagents (2-stage review).
 
-## web-development
+## [web-development](#web-development)Copy Anchor Link
 
 Skill
 
@@ -721,7 +729,7 @@ Premium scroll-driven landing pages; scroll = timeline.
 
 * * *
 
-## Contributing Optional Skills
+## [Contributing Optional Skills](#contributing-optional-skills)Copy Anchor Link
 
 To add a new optional skill to the repository:
 
@@ -729,3 +737,19 @@ To add a new optional skill to the repository:
 2.  Add a `SKILL.md` with standard frontmatter (name, description, version, author)
 3.  Include any supporting files in `references/`, `templates/`, or `scripts/` subdirectories
 4.  Submit a pull request — the skill will appear in this catalog and get its own docs page once merged
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
+
+[
+
+Bundled Skills Catalog
+
+Previous Page
+
+](/docs/reference/skills-catalog)[
+
+Apple Notes
+
+Next Page
+
+](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
