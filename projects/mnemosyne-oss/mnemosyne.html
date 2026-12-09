@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mnemosyne-oss/mnemosyne — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. The README describes integrations through MCP, direct Python…">
+<meta name="description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, an MCP server, or…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta property="og:description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. The README describes integrations through MCP, direct Python…">
+<meta property="og:description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, an MCP server, or…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta name="twitter:description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. The README describes integrations through MCP, direct Python…">
+<meta name="twitter:description" content="Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, an MCP server, or…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=mnemosyne&amp;subtitle=Zero-cloud+AI+memory+that+works+everywhere.+SQLite-backed.+One+pure-Python+dependency.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne#software",
   "name": "mnemosyne",
-  "description": "Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. The README describes integrations through MCP, direct Python SDK access, and platform-specific methods, as well as optional vector search.",
+  "description": "Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, an MCP server, or integrations documented for several agent platforms.",
   "url": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne",
   "codeRepository": "https://github.com/mnemosyne-oss/mnemosyne",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "mnemosyne-oss",
     "url": "https://github.com/mnemosyne-oss"
   },
-  "dateModified": "2026-12-08T15:10:21.000Z",
+  "dateModified": "2026-12-09T05:17:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3776
+    "userInteractionCount": 3779
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. The README describes integrations through MCP, direct Python SDK access, and platform-specific methods, as well as optional vector search.</p>
+    <p class="summary-text">Mnemosyne is a Python memory layer for AI agents, using SQLite and requiring no external services. It can be used through a Python SDK, an MCP server, or integrations documented for several agent platforms.</p>
     <ul class="summary-highlights">
-      <li>Stores memory in a SQLite database.</li>
-      <li>Supports MCP clients and a Python SDK.</li>
-      <li>Optional vector search is available.</li>
+      <li>Install with pip as mnemosyne-memory.</li>
+      <li>Supports memory storage and recall through its Python SDK.</li>
+      <li>MCP server supports stdio, SSE, and Streamable HTTP.</li>
     </ul>
   </div>
 </section>
@@ -393,6 +393,10 @@ mnemosyne import backup.json
 # Sync (bidirectional memory sync between instances)
 mnemosyne sync --db-path /path/to/mnemosyne.db --remote https://my-vps:8765
 </code></pre>
+<p><code>mnemosyne diagnose</code> reports working-memory rows without a stored compatibility
+embedding separately from <code>vec_working</code> index coverage. <code>--repair-vec-working</code>
+copies existing embeddings into the index; it does not create embeddings for
+vectorless rows.</p>
 <p>Human-readable <code>recall</code> output reads the current full content of selected
 working-memory, episodic-memory and MEMORIA hits. Ranking and scores stay the
 same; public <code>recall()</code> results, JSON output and cached payloads retain their
@@ -921,11 +925,11 @@ mnemosyne sync-status --remote https://my-vps:8765
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.2K</div>
+        <div class="stars">★ 70.3K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 66.8K</div>
+        <div class="stars">★ 66.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

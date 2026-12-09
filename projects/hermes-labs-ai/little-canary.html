@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/little-canary — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then inspecting the model’s response for behavioral changes.…">
+<meta name="description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta property="og:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then inspecting the model’s response for behavioral changes.…">
+<meta property="og:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then inspecting the model’s response for behavioral changes.…">
+<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=little-canary&amp;subtitle=Preflight+screening+for+suspected+prompt+injection+in+AI+agent+inputs.+Reports+a+verdict+and+shows+which+checks+ran%2C+failed%2C+or+were+skipped.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary#software",
   "name": "little-canary",
-  "description": "Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then inspecting the model’s response for behavioral changes. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural checks for known suspicious patterns.",
+  "description": "Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG, or BLOCK for a host to enforce, and also offers structural checks for known suspicious patterns. The package includes an offline demo and supports live screening with a local model through Ollama.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary",
   "codeRepository": "https://github.com/hermes-labs-ai/little-canary",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-08T04:08:26.000Z",
+  "dateModified": "2026-12-09T03:21:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then inspecting the model’s response for behavioral changes. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural checks for known suspicious patterns.</p>
+    <p class="summary-text">Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG, or BLOCK for a host to enforce, and also offers structural checks for known suspicious patterns. The package includes an offline demo and supports live screening with a local model through Ollama.</p>
     <ul class="summary-highlights">
-      <li>StructuralFilter checks text in-process without a model or network call.</li>
-      <li>An offline demo runs without extra dependencies.</li>
-      <li>The README publishes evaluation corpora and benchmark methods.</li>
+      <li>Canary model has no tools or credentials</li>
+      <li>StructuralFilter checks for known suspicious patterns</li>
+      <li>Includes offline demo and Ollama-based live screening</li>
     </ul>
   </div>
 </section>
@@ -439,6 +439,7 @@ Failed canary coverage can include a <code>coverage_reason</code> in the layer r
 <td>Yes — raises the framework’s middleware failure before the call</td>
 </tr>
 </tbody></table>
+<p>For an offline walkthrough in a host that supports Agent Skills, install the <a href="https://www.skills.sh/hermes-labs-ai/little-canary/little-canary">Little Canary skill from skills.sh</a>. The skill walks through the analyzer replay. The native <a href="https://github.com/hermes-labs-ai/little-canary/tree/main/plugins/pi">Pi extension</a> adds screening at Pi's input event.</p>
 <h4>Gemini CLI install</h4>
 <p>Start the local service above in blocking mode, then install this repository as a Gemini CLI extension:</p>
 <pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/little-canary

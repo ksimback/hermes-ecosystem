@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain provides AI agents with shared, cited memory stored as plain Markdown. Agents can retrieve linked pages using keyword search and a typed knowledge graph…">
+<meta name="description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or the CLI. Its default keyless mode uses keyword search and a…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain provides AI agents with shared, cited memory stored as plain Markdown. Agents can retrieve linked pages using keyword search and a typed knowledge graph…">
+<meta property="og:description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or the CLI. Its default keyless mode uses keyword search and a…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain provides AI agents with shared, cited memory stored as plain Markdown. Agents can retrieve linked pages using keyword search and a typed knowledge graph…">
+<meta name="twitter:description" content="GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or the CLI. Its default keyless mode uses keyword search and a…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain provides AI agents with shared, cited memory stored as plain Markdown. Agents can retrieve linked pages using keyword search and a typed knowledge graph through MCP or the CLI; synthesis requires a connected agent or chat API key.",
+  "description": "GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or the CLI. Its default keyless mode uses keyword search and a typed knowledge graph; synthesis requires a connected agent or chat API key.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-12-08T18:57:32.000Z",
+  "dateModified": "2026-12-09T11:41:07.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 34068
+    "userInteractionCount": 34093
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain provides AI agents with shared, cited memory stored as plain Markdown. Agents can retrieve linked pages using keyword search and a typed knowledge graph through MCP or the CLI; synthesis requires a connected agent or chat API key.</p>
+    <p class="summary-text">GBrain gives AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or the CLI. Its default keyless mode uses keyword search and a typed knowledge graph; synthesis requires a connected agent or chat API key.</p>
     <ul class="summary-highlights">
-      <li>Stores notes as Markdown with wikilinks and frontmatter.</li>
-      <li>Offers retrieval through MCP or the CLI.</li>
-      <li>Free to self-host under the MIT license.</li>
+      <li>Markdown notes support wikilinks and frontmatter.</li>
+      <li>Offers self-hosted and managed options.</li>
+      <li>Rust engine is experimental and off by default.</li>
     </ul>
   </div>
 </section>
@@ -409,8 +409,9 @@ gbrain setup claude-code --instructions-only
 <ul>
 <li><strong>Markdown on disk, index in Postgres/PGLite:</strong> Plain Markdown files rebuild the index and Git-backed writes commit back to disk; database-only pages need a DB backup (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/memory-boundaries.md">memory boundaries</a>). Local PGLite is single-writer—use Postgres or a shared HTTP server for concurrent clients (<a href="https://github.com/garrytan/gbrain/blob/main/docs/ENGINES.md">engines</a>).</li>
 <li><strong>Permissions:</strong> HTTP MCP enforces per-member permissions on remote callers (<a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/brains-and-sources.md#what-confines-remote-callers-and-what-does-not">sharing boundaries</a>).</li>
-<li><strong>Privacy &amp; data flow:</strong> Keyless retrieval makes zero model calls, and telemetry is off by default (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/telemetry.md">telemetry</a>). Adding an embedding or chat key sends indexed text—including default local session archiving (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/conversation-archive.md">conversation archive</a>)—to your configured provider.</li>
 </ul>
+<h3>Privacy</h3>
+<p>Usage telemetry is <strong>off unless you opt in</strong>: gbrain asks once on setup, and <code>gbrain telemetry off</code> or <code>GBRAIN_TELEMETRY=off</code> turns it off anytime (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/telemetry.md">docs/guides/telemetry.md</a>). The background release check is on in <code>notify</code> mode (<code>gbrain config set self_upgrade.mode off</code> disables it). Keyless retrieval makes zero model calls; adding an embedding or chat key sends indexed text—including the default local conversation archive (<code>gbrain transcripts archive off</code> disables it)—to your configured provider (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/memory-boundaries.md">memory boundaries</a>, <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/conversation-archive.md">conversation archive</a>).</p>
 <h3>Docs</h3>
 <ul>
 <li><strong>Install &amp; operations:</strong> <a href="https://github.com/garrytan/gbrain/blob/main/docs/INSTALL.md">Install &amp; upgrades</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/ENGINES.md">Engines &amp; Postgres migration</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/STABILITY.md">Release stability</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/authorization-upgrade.md">Authorization upgrade</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/troubleshooting.md">Troubleshooting</a></li>
@@ -435,11 +436,11 @@ gbrain setup claude-code --instructions-only
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.2K</div>
+        <div class="stars">★ 70.3K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 66.8K</div>
+        <div class="stars">★ 66.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

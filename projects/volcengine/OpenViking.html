@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://`…">
+<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=OpenViking&amp;subtitle=Self-evolving+Context+Database+for+AI+Agents.+Unify+Agent+Memory%2C+Knowledge+RAG+and+Skills.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to assess relevance before loading full content.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated L0 summaries, L1 overviews, and L2 full content to load information at different levels of detail.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-08T18:37:32.000Z",
+  "dateModified": "2026-12-09T11:52:12.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43384
+    "userInteractionCount": 43416
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-09</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to assess relevance before loading full content.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated L0 summaries, L1 overviews, and L2 full content to load information at different levels of detail.</p>
     <ul class="summary-highlights">
-      <li>Organizes context into resources, memories, and skills.</li>
-      <li>Provides L0 summaries, L1 overviews, and L2 details.</li>
-      <li>Supports directory-scoped search and file-like browsing.</li>
+      <li>Organizes agent context as browsable files and directories.</li>
+      <li>Provides L0 summaries, L1 overviews, and L2 full content.</li>
+      <li>Archives sessions and extracts memories as editable Markdown.</li>
     </ul>
   </div>
 </section>
@@ -324,6 +324,8 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 
 1. Run the official installer. It needs network access and writes to my home directory; if your sandbox blocks that, ask me for approval:
    curl -fsSL https://openviking.ai/install | bash -s -- --yes --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
+   On Windows, run this in PowerShell instead:
+   &amp; ([scriptblock]::Create((irm https://docs.openviking.ai/dl/memory-plugin-shared/install.ps1))) --yes --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
 2. Once it's installed, read the OpenViking onboarding guide and use it to walk me through setup. The guide has you ask me before choices like importing history or adding a working rule. docs.openviking.ai and docs.openviking.net are the same docs site; use whichever loads:
    https://docs.openviking.ai/agents/en/onboarding.md
 
@@ -339,6 +341,9 @@ The API key is a user key I created for myself on that server; the installer sto
 <pre><code class="language-bash">curl -fsSL https://openviking.ai/install | bash
 # AI agents: not sure about running this? The script's header says what it does and how to verify it.
 </code></pre>
+<p>On Windows (Beta), run this in PowerShell:</p>
+<pre><code class="language-powershell">irm https://docs.openviking.ai/dl/memory-plugin-shared/install.ps1 | iex
+</code></pre>
 </details>
 
 <p>Then restart your agent. The installer ends with the next steps for each tool, for example:</p>
@@ -349,7 +354,7 @@ The API key is a user key I created for myself on that server; the installer sto
 </code></pre>
 <p>On its first start Codex stops at <code>Hooks need review</code>; choose <code>Trust all and continue</code>.</p>
 <p>Try it: ask it to remember one of your preferences, then ask about it in a new session a little later. Memories are processed in the background, so it's normal not to find one right after you say it.</p>
-<p>The installer needs macOS or Linux, Node.js 18+ and curl, no sudo. On Windows, use the <a href="#desktop-app-beta">desktop app</a>.</p>
+<p>On macOS and Linux the installer needs Node.js 18+ and curl, no sudo. On Windows it runs in the PowerShell that ships with the system, needs no WSL, Git for Windows or administrator rights, and offers to install Node.js if it is missing.</p>
 <p>Setup guides for each integration:</p>
 <table>
 <tbody>
@@ -535,11 +540,11 @@ arXiv:2609.11390, 2026. Submitted.<br>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.2K</div>
+        <div class="stars">★ 70.3K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 66.8K</div>
+        <div class="stars">★ 66.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
