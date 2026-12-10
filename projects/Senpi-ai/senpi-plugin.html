@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Senpi-ai/senpi-plugin — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid, including market signals, trader and wallet analysis, strategy…">
+<meta name="description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid market data, signals, trader and wallet analysis, strategies, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Senpi-ai/senpi-plugin">
 <meta property="og:title" content="Senpi-ai/senpi-plugin — Hermes Atlas">
-<meta property="og:description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid, including market signals, trader and wallet analysis, strategy…">
+<meta property="og:description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid market data, signals, trader and wallet analysis, strategies, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Senpi-ai/senpi-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Senpi-ai/senpi-plugin — Hermes Atlas">
-<meta name="twitter:description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid, including market signals, trader and wallet analysis, strategy…">
+<meta name="twitter:description" content="Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid market data, signals, trader and wallet analysis, strategies, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=senpi-plugin&amp;subtitle=Senpi+%E2%80%94+AI+Quant.+One+plugin+for+Claude+Code%2C+Claude%2C+ChatGPT%2C+Codex%2C+Cursor%2C+Grok%2C+Hermes+and+Muse%3A+research+Hyperliquid%2C+code+strategies+and+simulate+them+in+HyperSim+on+your+own&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Senpi-ai/senpi-plugin#software",
   "name": "senpi-plugin",
-  "description": "Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid, including market signals, trader and wallet analysis, strategy discovery, and portfolio review. It can also create and manage virtual-money simulations on HyperSim; it does not place real trades or move funds.",
+  "description": "Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid market data, signals, trader and wallet analysis, strategies, and portfolio history. It can also run strategy simulations with virtual money on HyperSim; it does not place real trades or move funds.",
   "url": "https://hermesatlas.com/projects/Senpi-ai/senpi-plugin",
   "codeRepository": "https://github.com/Senpi-ai/senpi-plugin",
   "applicationCategory": "BusinessApplication",
@@ -46,7 +46,7 @@
     "name": "Senpi-ai",
     "url": "https://github.com/Senpi-ai"
   },
-  "dateModified": "2026-12-09T20:43:30.000Z",
+  "dateModified": "2026-12-09T23:07:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid, including market signals, trader and wallet analysis, strategy discovery, and portfolio review. It can also create and manage virtual-money simulations on HyperSim; it does not place real trades or move funds.</p>
+    <p class="summary-text">Senpi is a plugin that connects AI assistants to Senpi research tools for Hyperliquid market data, signals, trader and wallet analysis, strategies, and portfolio history. It can also run strategy simulations with virtual money on HyperSim; it does not place real trades or move funds.</p>
     <ul class="summary-highlights">
-      <li>Provides market research, trader analysis, and strategy catalog tools.</li>
-      <li>Runs and manages HyperSim simulations with virtual money.</li>
-      <li>Account tools require sign-in and read the connected account.</li>
+      <li>Provides market research, signals, and trader analysis tools.</li>
+      <li>Runs and monitors strategy simulations using virtual money.</li>
+      <li>Requires Senpi sign-in for account-specific tools.</li>
     </ul>
   </div>
 </section>
@@ -303,9 +303,8 @@ codex mcp login senpi-agent
 hermes plugins enable senpi-agent
 </code></pre>
 <p>The first call of any tool opens the Senpi sign-in in your browser. Approve it, then run <code>/reload-mcp</code> or start a new session so the tools load.</p>
-<p>Server only, without the skills: add <code>https://mcp.senpi.ai/mcp</code> as <code>senpi-agent</code> under <code>mcp_servers</code> in <code>~/.hermes/config.yaml</code>, with OAuth. Hermes's MCP catalog takes no new entries, so there is no <code>hermes mcp install senpi</code>.</p>
 <p>The plugin declares its server <code>trust: untrusted</code>, so Hermes itself asks before any tool call that can change something, such as starting or stopping a simulation.</p>
-<p>Server only, without the skills: add <code>https://mcp.senpi.ai/mcp</code> under <code>mcp_servers</code> in <code>~/.hermes/config.yaml</code> with OAuth. Five tools on this server change something (they start, stop or resume simulations, or upload or test a strategy package); every other tool is read-only.</p>
+<p>Server only, without the skills: add <code>https://mcp.senpi.ai/mcp</code> as <code>senpi-agent</code> under <code>mcp_servers</code> in <code>~/.hermes/config.yaml</code>, with OAuth. Hermes's MCP catalog takes no new entries, so there is no <code>hermes mcp install senpi</code>. Five tools on this server change something (they start, stop or resume simulations, or upload or test a strategy package); every other tool is read-only.</p>
 <h4>Muse</h4>
 <p>Add a custom connector with the URL <code>https://mcp.senpi.ai/mcp</code>. When Muse asks for a client ID, enter <code>senpi-muse</code>. Then sign in to Senpi.</p>
 <h4>Anything else that speaks MCP</h4>

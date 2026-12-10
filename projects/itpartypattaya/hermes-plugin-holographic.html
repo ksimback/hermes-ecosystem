@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-09T21:23:37.000Z",
+  "dateModified": "2026-12-10T01:16:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -143,7 +143,7 @@
   <div>
     <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts in a SQLite database.</li>
+      <li>Stores facts locally in SQLite.</li>
       <li>Supports FTS5 search and trust scoring.</li>
       <li>Optional online search by meaning.</li>
     </ul>
@@ -676,6 +676,18 @@ human's "no longer true", "that was wrong" or "forget it" to a dream question be
 here, and after a <code>forget</code> the dream removes its own copies of the fact (cache, diary lines, its cron logs) by the
 tombstone's id. Use hermes-dreaming 2.4.0 or later with this release: cron jobs may write facts only from 0.8.0 on
 (<code>cron_writes</code>).</p>
+<h4>Fact bridge with holographic-memory (in progress, 0.48.0)</h4>
+<p><a href="https://github.com/itpartypattaya/holographic-memory">holographic-memory</a> (<code>holomem</code>) is the same kind of memory for
+Claude Code, Codex and other agents on a person's computer. <code>bridge/1</code> (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/bridge.md">docs/bridge.md</a>, the same
+text in both repositories) is a protocol for passing chosen facts between the two, on one machine or over <code>ssh</code>.
+0.48.0 carries the store side of it here (<code>bridge.py</code>: store identity, receipts without fact text, <code>add</code>, <code>link</code>,
+<code>lookup</code>); <strong>nothing is wired to a tool or a command yet</strong>, so no fact leaves the store and none arrives. Opening a
+store adds nothing to it until the bridge first contacts it.</p>
+<p>What it is built to do, by the specification: a fact goes across only after a person approves it; a change of a passed
+fact reaches its copy, and so does <code>forget</code>, whichever side it is made on; facts that come from the computer go to a
+store of their own, shown to their owner in private chats only (never in a group or a topic of one), with search by
+meaning, the spare and reserve embedding endpoints and external rerank off for them; every operation leaves a receipt
+that holds no fact text, so a repeated or interrupted run writes nothing twice.</p>
 <h4>Memory map (experimental)</h4>
 <p><code>memory_map.py</code> exports one store as a read-only JSON snapshot a person can read: the facts with who said them and
 how much they are trusted, people and topics, contradictions and which side search leans on, the week's changes,
@@ -720,17 +732,7 @@ greetings) works.</li>
 <li><strong>Which language</strong>: the script decides for Arabic, Devanagari and Bengali; Cyrillic text is Russian unless its
 letters and function words say Ukrainian or Belarusian (see below, 0.33.1). Latin text is English, Spanish,
 French, Portuguese, Indonesian, German, Italian, Turkish, Polish or Dutch by the function words it uses ("the", "el",
-"le", "o", "yang", "der", "il", "bir", "się", "het"). Text with none of them is stemmed in English, Spanish, French,
-Portuguese, Indonesian and German, and in Turkish, Polish or Dutch only when it has their letters (<code>ı ğ ş</code>; <code>ą ę ł ń ś ź ż ć</code>; <code>ij</code>): Polish stems of English words join unrelated ones (<code>army</code> / <code>arm</code>, <code>apply</code> / <code>apple</code>), so a
-one-word Polish or Italian question gets its stems only with a function word or such a letter. A word is dropped
-as a function word only when the other words show that language, or when it is the only sign of it in a sentence of
-four words or more: "son" alone, or in "where does my son study", is a search word; in "il boit son café" it is
-French "his". With no other evidence the English list applies, as it did to all Latin text before 0.5.0. Function
-words of the four newer languages that are also everyday words, names or abbreviations elsewhere (Italian <code>come</code>,
-<code>dove</code>, <code>per</code>; Turkish <code>kim</code>, <code>ben</code>; Polish <code>bo</code>; Dutch <code>door</code>, <code>met</code>, <code>van</code>, <code>wat</code>) do not tell the language and are
-dropped only where that language alone fits the other words: "Ana come carne" stays Spanish, "Kim Lane lives in Oslo"
-keeps <code>kim</code>. Italian <code>mia</code> (my) is not on the list: it is a common name. 0.33.1: Turkish <code>ve</code> (and), its commonest
-word, no longer votes for Italian (except before a clitic, `</li>
+"le", "o", "yang", "der", "il", "bir", "się", "het"). Text with none of them is stemmed in En</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -750,7 +752,7 @@ word, no longer votes for Italian (except before a clitic, `</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 68.3K</div>
+        <div class="stars">★ 68.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -770,7 +772,7 @@ word, no longer votes for Italian (except before a clitic, `</li>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 327</div>
+        <div class="stars">★ 328</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
