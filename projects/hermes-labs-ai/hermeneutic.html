@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
+<meta name="description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, preserving the correction as source evidence. After a…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
+<meta property="og:description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, preserving the correction as source evidence. After a…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After…">
+<meta name="twitter:description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, preserving the correction as source evidence. After a…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After confirmation, a host can retrieve lessons for later instructions; the fresh agent checks the source and scope before acting, while the current instruction takes precedence.",
+  "description": "Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, preserving the correction as source evidence. After a candidate is confirmed, a fresh agent session can retrieve it by instruction and project scope; the host checks applicability and supplies the context to the agent.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-09T16:23:41.000Z",
+  "dateModified": "2026-12-10T17:57:33.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic derives reviewable lesson candidates from an agent’s original correction and instruction, preserving the correction verbatim with provenance. After confirmation, a host can retrieve lessons for later instructions; the fresh agent checks the source and scope before acting, while the current instruction takes precedence.</p>
+    <p class="summary-text">Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, preserving the correction as source evidence. After a candidate is confirmed, a fresh agent session can retrieve it by instruction and project scope; the host checks applicability and supplies the context to the agent.</p>
     <ul class="summary-highlights">
-      <li>Supports mining Codex, Claude Code, and OpenAI message files.</li>
-      <li>Lessons can be inspected, confirmed, retrieved, and revoked.</li>
-      <li>The README describes the workflow as a preview with bounded synthetic evidence.</li>
+      <li>Preserves correction provenance for inspection.</li>
+      <li>Supports confirming, retrieving, and revoking lessons.</li>
+      <li>Retrieved context does not guarantee changed behavior.</li>
     </ul>
   </div>
 </section>
@@ -191,28 +191,33 @@ Stable <strong>0.1.15</strong> remains available. The lesson workflow is a previ
 bounded synthetic host evidence, not a demonstrated general improvement.</p>
 <p>This packaged fictional episode needs no personal logs, model, account, or
 server. Preserve the original correction and derive its candidate:</p>
-<pre><code class="language-sh">demo_dir="$(mktemp -d)"
+<pre><code class="language-sh">demo_dir="$(mktemp -d "${TMPDIR:-/tmp}/hermeneutic-demo.XXXXXX")"
 demo_dir="$(cd "$demo_dir" &amp;&amp; pwd -P)"
 hermeneutic demo --scenario dishes --out "$demo_dir/sessions"
 hermeneutic mine "$demo_dir/sessions" --format openai --glob '*.json' \
   --out "$demo_dir/triples.jsonl"
 hermeneutic learn --triples "$demo_dir/triples.jsonl" --evidence triple-id-1 \
-  --scope home/kitchen --memory "$demo_dir/lessons.json"
-hermeneutic lessons --memory "$demo_dir/lessons.json"
+  --scope home/kitchen --memory "$demo_dir/lessons.json" &gt;/dev/null
+hermeneutic lessons --memory "$demo_dir/lessons.json" | python -m json.tool
 </code></pre>
 <p>The second shell line resolves the temporary directory to its physical path;
 lesson inputs reject symlink path components. <code>learn</code> uses the original
 correction as a verbatim candidate and the original instruction as its lexical
 cue. It retains provenance and fingerprints. Candidates do not contribute
 context until confirmed.</p>
-<p>Inspect the candidate and its original episode. Copy its printed lesson ID
-into the confirmation command; no rewriting of the correction is required:</p>
-<pre><code class="language-sh">hermeneutic confirm LESSON-ID --memory "$demo_dir/lessons.json"
-hermeneutic context 'Wash the dishes after supper.' --scope home/kitchen \
-  --memory "$demo_dir/lessons.json"
+<p>In <code>lessons</code>, check that the candidate's <code>status</code> is <code>candidate</code>, its <code>scope</code>
+is <code>home/kitchen</code>, and <code>provenance.episode.user_correction</code> mentions the dirty
+plates on the table. Then confirm the ID for this packaged example. For your
+own corrections, use the <code>id</code> of the candidate you inspected:</p>
+<pre><code class="language-sh">hermeneutic confirm lesson-6623732f3fb451793386613d \
+  --memory "$demo_dir/lessons.json" &gt;/dev/null &amp;&amp;
+  hermeneutic context 'Wash the dishes after supper.' --scope home/kitchen \
+    --memory "$demo_dir/lessons.json" | python -m json.tool
 </code></pre>
-<p>The later instruction contains no reminder about table plates. Give the
-returned context and that instruction to a fresh agent. It must inspect the
+<p>The result should contain one entry in <code>matches</code> with <code>status: active</code> and
+<code>provenance.evidence: triple-id-1</code>. Its <code>lesson</code> contains the table-plates
+correction, which the later instruction leaves implicit. Give the returned
+<code>context</code> and that instruction to a fresh agent. It must inspect the
 attributed correction, check that the home/kitchen scope still applies, and
 include collecting the dirty table plates in its action. Printing a matching
 lesson alone does not demonstrate action transfer. The
@@ -356,7 +361,7 @@ real-language coverage or justify enforcement.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 453</div>
+        <div class="stars">★ 452</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
@@ -380,7 +385,7 @@ real-language coverage or justify enforcement.</p>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
       </a>
       <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 92</div>
+        <div class="stars">★ 93</div>
         <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
       </a>
       <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">

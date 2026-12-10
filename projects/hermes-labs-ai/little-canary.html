@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/little-canary — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
+<meta name="description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for signs that the input changed…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta property="og:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
+<meta property="og:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for signs that the input changed…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG,…">
+<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for signs that the input changed…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=little-canary&amp;subtitle=Preflight+screening+for+suspected+prompt+injection+in+AI+agent+inputs.+Reports+a+verdict+and+shows+which+checks+ran%2C+failed%2C+or+were+skipped.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary#software",
   "name": "little-canary",
-  "description": "Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG, or BLOCK for a host to enforce, and also offers structural checks for known suspicious patterns. The package includes an offline demo and supports live screening with a local model through Ollama.",
+  "description": "Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for signs that the input changed its behavior. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also runs structural checks for known attack patterns.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary",
   "codeRepository": "https://github.com/hermes-labs-ai/little-canary",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-09T03:21:55.000Z",
+  "dateModified": "2026-12-10T21:53:12.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Little Canary screens untrusted text by sending it to a powerless canary model and checking the response for signs of changed behavior. It returns PASS, FLAG, or BLOCK for a host to enforce, and also offers structural checks for known suspicious patterns. The package includes an offline demo and supports live screening with a local model through Ollama.</p>
+    <p class="summary-text">Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for signs that the input changed its behavior. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also runs structural checks for known attack patterns.</p>
     <ul class="summary-highlights">
-      <li>Canary model has no tools or credentials</li>
-      <li>StructuralFilter checks for known suspicious patterns</li>
-      <li>Includes offline demo and Ollama-based live screening</li>
+      <li>Includes a structural-only filter that runs without a model or network.</li>
+      <li>Supports live canary screening with a local Ollama model.</li>
+      <li>Publishes evaluation corpora and a benchmarks guide.</li>
     </ul>
   </div>
 </section>
@@ -273,6 +273,11 @@ VERDICT    BLOCK
 REPLAY     VERIFIED
 </code></pre>
 <p>The offline replay verifies the analyzer against a packaged recorded capture — it makes no model call and no network call.</p>
+<p>For a fresh recorded contrast with an explicit miss, see the
+<a href="https://github.com/hermes-labs-ai/little-canary/blob/main/examples/schema_probe/README.md">schema probe example</a>: the behavioral layer
+detected one attack that structural filtering missed, while both layers missed
+an original schema-shaped attack. It includes all three repeats, clean controls,
+offline replay and a command to run the local model yourself.</p>
 <h4>Screen in code without a model</h4>
 <p><code>StructuralFilter</code> checks text for known suspicious patterns in-process: no model, no Ollama, no network call.</p>
 <pre><code class="language-python">from little_canary import StructuralFilter
@@ -510,7 +515,7 @@ for verification, catalog discovery, model selection, and hook limits.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 453</div>
+        <div class="stars">★ 452</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
@@ -534,7 +539,7 @@ for verification, catalog discovery, model selection, and hook limits.</p>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
       </a>
       <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 92</div>
+        <div class="stars">★ 93</div>
         <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
       </a>
       <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">

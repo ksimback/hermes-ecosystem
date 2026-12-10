@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-10T01:16:15.000Z",
+  "dateModified": "2026-12-10T18:20:38.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
       <li>Stores facts locally in SQLite.</li>
-      <li>Supports FTS5 search and trust scoring.</li>
+      <li>Supports FTS5 search and entity resolution.</li>
       <li>Optional online search by meaning.</li>
     </ul>
   </div>
@@ -676,64 +676,75 @@ human's "no longer true", "that was wrong" or "forget it" to a dream question be
 here, and after a <code>forget</code> the dream removes its own copies of the fact (cache, diary lines, its cron logs) by the
 tombstone's id. Use hermes-dreaming 2.4.0 or later with this release: cron jobs may write facts only from 0.8.0 on
 (<code>cron_writes</code>).</p>
-<h4>Fact bridge with holographic-memory (in progress, 0.48.0)</h4>
+<h4>Fact bridge with holographic-memory (0.49.0)</h4>
 <p><a href="https://github.com/itpartypattaya/holographic-memory">holographic-memory</a> (<code>holomem</code>) is the same kind of memory for
-Claude Code, Codex and other agents on a person's computer. <code>bridge/1</code> (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/bridge.md">docs/bridge.md</a>, the same
-text in both repositories) is a protocol for passing chosen facts between the two, on one machine or over <code>ssh</code>.
-0.48.0 carries the store side of it here (<code>bridge.py</code>: store identity, receipts without fact text, <code>add</code>, <code>link</code>,
-<code>lookup</code>); <strong>nothing is wired to a tool or a command yet</strong>, so no fact leaves the store and none arrives. Opening a
-store adds nothing to it until the bridge first contacts it.</p>
-<p>What it is built to do, by the specification: a fact goes across only after a person approves it; a change of a passed
-fact reaches its copy, and so does <code>forget</code>, whichever side it is made on; facts that come from the computer go to a
-store of their own, shown to their owner in private chats only (never in a group or a topic of one), with search by
-meaning, the spare and reserve embedding endpoints and external rerank off for them; every operation leaves a receipt
-that holds no fact text, so a repeated or interrupted run writes nothing twice.</p>
-<h4>Memory map (experimental)</h4>
-<p><code>memory_map.py</code> exports one store as a read-only JSON snapshot a person can read: the facts with who said them and
-how much they are trusted, people and topics, contradictions and which side search leans on, the week's changes,
-forgotten facts as a number and a date, and what the nightly review asks about this store. The
-<a href="https://github.com/itpartypattaya/hermes-dashboard">hermes-dashboard</a> "Memory map" tab draws it. Nothing calls it
-unless you do (<code>python &lt;plugin dir&gt;/memory_map.py --store PATH --json</code>); the provider is unchanged by it.</p>
-<p><strong>Experimental</strong>: the format and the rules may change. Its output is personal data — keep any page made from it
-behind a password. What it shows and hides, and its limits (a closed word list for "person", "search leans on" only
-for a question that fits both facts equally, the night's files outside the database snapshot, a picture that ages
-until the next rebuild, at most 1000 facts and 300 names by default — <code>--max-facts</code> / <code>--max-entities</code>, <code>0</code> for no
-limit): <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/memory-map.md">docs/memory-map.md</a>.</p>
-<p>How to see it:</p>
+Claude Code, Codex and other agents on your computer. The bridge lets <strong>chosen</strong> facts pass between the two memories
+and keeps the copies in step: a change reaches the copy, and so does <code>forget</code>, whichever side it is made on. Nothing
+passes on its own: you approve each fact (or a whole topic) first, and approving is not saying that the fact is true.
+The protocol (<code>bridge/1</code>) is in <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/bridge.md">docs/bridge.md</a>, the same text in both repositories.</p>
+<p>The bridge is off until you configure a pair. Opening a store adds nothing to it until the bridge first contacts it.</p>
+<p><strong>Two set-ups are supported.</strong></p>
+<ol>
+<li>Hermes and Claude Code / Codex on one computer.</li>
+<li>Hermes on a server (a VPS), Claude Code / Codex on your computer. The computer reaches the server by <code>ssh</code> with a
+key, with no password prompt.</li>
+</ol>
+<p>Hermes on the computer with the agents on a server, or both on one server, is not supported yet.</p>
+<p><strong>Setting it up</strong></p>
+<ol>
+<li><p>Install the plugin (see <a href="#install">Install</a>) and use the version with the bridge. On a server, do this on the server.</p>
+</li>
+<li><p>On the computer, install holographic-memory and run <code>holomem bridge setup</code>. It asks where Hermes runs (or takes
+flags) and <strong>prints</strong> what to do next; it writes nothing itself. What it prints: the block for Hermes's
+<code>config.yaml</code> (step 3), for set-up 2 an <code>ssh</code> test line, and one JSON file per direction to give to
+<code>holomem bridge pair-add &lt;pair&gt; --config &lt;file&gt;.json</code>. "Both ways" are two pairs, <code>&lt;name&gt;-in</code> (Hermes to the
+computer) and <code>&lt;name&gt;-out</code> (the computer to Hermes). The Hermes side uses the same pair names.</p>
+</li>
+<li><p>In Hermes's <code>config.yaml</code>, add the pairs under the plugin's section and restart the gateway:</p>
+<pre><code class="language-yaml">plugins:
+  hermes-memory-store:
+    bridge_received:
+      my-bridge-out:             # the computer sends here: holographic-bridge/my-bridge-out.db
+        owner_platform: telegram
+        owner_user_id: "&lt;user id&gt;"   # you, as the gateway names the author of a message
+        owner_profile: default       # optional: only this Hermes profile
+        dm_chat_id: "&lt;user id&gt;"      # optional: your DM with the agent (default: owner_user_id)
+        inbox_chats: []              # optional: other private chats of yours; never a group or a topic
+      my-bridge-in:              # Hermes sends from here
+        owner_platform: telegram
+        owner_user_id: "&lt;user id&gt;"
+        send_from: [profile]         # optional: the stores Hermes sends from (only `profile` in v1)
+</code></pre>
+<p>Without <code>send_from</code> the pair only receives and the tool <code>fact_bridge</code> does not exist. With only one direction, one
+pair is enough.</p>
+</li>
+<li><p>On the computer: <code>holomem bridge sync &lt;pair&gt; --dry-run</code> shows what a run would do and changes nothing;
+<code>holomem bridge sync &lt;pair&gt;</code> runs it. Put the runs on a schedule (Task Scheduler, cron) to keep the copies in step.
+For set-up 2, the endpoint on the server is <code>python &lt;plugin dir&gt;/bridge_endpoint.py endpoint --hermes-home &lt;home&gt; --db &lt;store&gt;</code>; <code>holomem bridge setup</code> writes the exact line, and so does the <code>ssh</code> test.</p>
+</li>
+</ol>
+<p><strong>Approving what goes to the computer.</strong> Facts of the profile store wait for your answer; nothing leaves before it.
+Your agent picks first, so you are asked once about what is worth sending (0.50.0):</p>
 <ul>
-<li><strong>In hermes-dashboard</strong> (a page behind basic-auth, rebuilt by its cron): turn on its <code>views.memory_map</code> and point
-<code>memory_map.plugin_dir</code> / <code>memory_map.store</code> at this plugin and the store — step by step in the dashboard's README,
-"Memory map (experimental)".</li>
-<li><strong>Your own page or tool</strong>: run the exporter and draw the JSON; every key is described in
-<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/memory-map.md#the-json-schema_version-1">docs/memory-map.md</a>. Draw only what it gives — the privacy rules are
-applied by the exporter, so a renderer must not open the database itself — and escape every text (they are what
-people told the agent).</li>
-<li>A ready-made standalone HTML file and a <code>fact_store</code> action that builds it are not in this release.</li>
+<li>The nightly dream of <a href="https://github.com/itpartypattaya/hermes-dreaming">hermes-dreaming</a> counts the waiting facts
+and tells you how many wait. In your DM with the agent, ask it to show them (the dream's word is «мост»,
+<em>bridge</em>; the older «обмен» works too): it calls <code>fact_bridge</code> (<code>show</code>) and gets every waiting fact at once (up
+to 50). It keeps back on its own the technical and unimportant ones (its own work and setup, transient or outdated
+notes, duplicates) with <code>exclude</code>, and reads you only what is left, with numbers, saying how many it kept back.
+It may keep a fact back without you, never send one.</li>
+<li>You answer once, in your own words: <strong>all</strong>; <strong>all but 3</strong> (or several numbers); <strong>none</strong>; <strong>never such</strong> (a rule
+for a topic you name: facts of that name or category are not asked about again). The agent applies it with
+<code>fact_bridge</code> <code>resolve</code> to exactly the facts that were shown, as they were shown; what it kept back stays back.</li>
+<li>The answer must come in a <strong>later message</strong> than the one that showed the batch. In the same message <code>resolve</code> is
+refused, so the model cannot show a batch and approve it on its own.</li>
+<li>A fact changed after it was shown is neither sent nor kept back: it comes back as a new question. An ended fact
+travels as its dates only; its text leaves only if that version was approved.</li>
+<li>Changed your mind: ask to undo that batch. <code>undo</code> takes back its "none", "all but" and "never such", and what the
+agent kept back; its facts wait again. A fact already sent is taken back by <code>forget</code>.</li>
+<li>Only the owner can do any of this, and only in the DM with the agent: a group, a topic, another person, a bot, a
+cron job or a subagent get <code>not_owner</code> and nothing is shown or changed.</li>
 </ul>
-<h3>Languages</h3>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/main/diagram/languages.svg" alt="How a word is matched across languages: words, language, function words, keys, match; examples in twenty-four of the
-twenty-eight languages that match (Ukrainian and Belarusian stems, Amharic plurals, Hausa hooked letters, German
-compounds, Russian and English spellings of one word, Traditional and Simplified Chinese, Japanese spelling variants) and
-examples that do not" loading="lazy" decoding="async"></p>
-<p>A word matches another when they share its plain form or its stem in the language of the text:</p>
-<ul>
-<li><strong>Stems</strong>: Snowball for English, Russian, Spanish, French, Portuguese, Indonesian, German, Hindi, Italian, Turkish,
-Polish and Dutch, with two plural rules it lacks (Portuguese <code>ação</code> / <code>ações</code>, Spanish <code>lápiz</code> / <code>lápices</code>); for
-Arabic, Larkey's light stemmer (the one Lucene ships) next to Snowball's, plus the word without a glued conjunction or
-preposition before an alef (<code>لإيرما</code>, "for Irma"; <code>ولإيرما</code>, "and for Irma"); for Bengali, a light suffix stripper
-(Snowball has none) that leaves at least three letters, so <code>মাটি</code> (soil) is not <code>মা</code> (mother); for Amharic,
-Ukrainian and Belarusian, light stemmers of the plugin's own (see below). Italian, Turkish,
-Polish and Dutch words (0.11.0) are stemmed as written and folded: Snowball's Turkish and Polish read the letters
-folding drops (<code>çocuğun</code> is <code>çocuk</code>, <code>domów</code> is <code>dom</code>), and a word typed without its marks still meets one typed with
-them. Turkish also gets the noun without the <code>s</code> of a possessive that Snowball leaves (<code>kedisi</code> → <code>kedi</code>); Dutch keeps
-a <code>ge-</code> that Snowball takes off (<code>gezin</code>, family, is not <code>zin</code>, sense). Polish needs snowballstemmer 3.1 or newer
-(current Hermes installs 3.1.1); with 2.x Polish words compare as written and the rest of Polish (function words,
-greetings) works.</li>
-<li><strong>Which language</strong>: the script decides for Arabic, Devanagari and Bengali; Cyrillic text is Russian unless its
-letters and function words say Ukrainian or Belarusian (see below, 0.33.1). Latin text is English, Spanish,
-French, Portuguese, Indonesian, German, Italian, Turkish, Polish or Dutch by the function words it uses ("the", "el",
-"le", "o", "yang", "der", "il", "bir", "się", "het"). Text with none of them is stemmed in En</li>
-</ul>
+<p>Approving only lets the computer take the approved versions: the sending itself is the next <code>holomem bridge sync</code>.</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
 
@@ -752,11 +763,11 @@ French, Portuguese, Indonesian, German, Italian, Turkish, Polish or Dutch by the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 68.5K</div>
+        <div class="stars">★ 69.6K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.3K</div>
+        <div class="stars">★ 1.4K</div>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">

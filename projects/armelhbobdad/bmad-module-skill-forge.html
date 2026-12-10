@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows range from a quick…">
+<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can generate, test, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows range from a quick…">
+<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can generate, test, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows range from a quick…">
+<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can generate, test, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows range from a quick skill without a brief or provenance map to workflows that compile, test, and export skills; some instructions cite source lines or documentation URLs.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can generate, test, and export skills, with source references such as file lines at a pinned commit or documentation URLs when available.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-01T13:24:03.000Z",
+  "dateModified": "2026-12-10T22:34:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-01</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -147,11 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows range from a quick skill without a brief or provenance map to workflows that compile, test, and export skills; some instructions cite source lines or documentation URLs.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can generate, test, and export skills, with source references such as file lines at a pinned commit or documentation URLs when available.</p>
     <ul class="summary-highlights">
-      <li>Offers quick, automatic, and step-by-step workflows</li>
-      <li>Can test and export skills in specified workflows</li>
-      <li>Supports source-line or documentation-URL citations</li>
+      <li>Supports repository and documentation inputs.</li>
+      <li>Offers quick, automated, and step-by-step workflows.</li>
+      <li>Can test skills and record provenance.</li>
     </ul>
   </div>
 </section>
@@ -210,6 +210,7 @@ results = await cognee.search(
 <pre><code class="language-bash">npx bmad-module-skill-forge install
 </code></pre>
 <p>You'll be asked for a project name, where to save skills and workspace files, which IDEs you use, and whether to install learning material. When the install completes, open your IDE and start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. The installer prints the exact command for each IDE you picked. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for other install methods.</p>
+<p>SKF 12 installs with its own installer (or, on a BMAD v6 project, through BMAD's installer); installing it with <code>npx skills add</code> or as a Claude Code plugin is not supported in 12.x.</p>
 <h3>Quick Start</h3>
 <ol>
 <li><strong>Set up your environment:</strong> <code>@Ferris SF</code> <em>(Setup Forge)</em> detects your tools and sets your capability tier</li>
@@ -330,7 +331,7 @@ results = await cognee.search(
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/architecture/">Architecture</a></strong>: Runtime flow, 7 tools, workspace artifacts, security, and the design decisions behind them</li>
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/">Skill Model</a></strong>: Capability tiers, confidence tiers, output format, dual-output strategy, ownership model</li>
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/agents/">Agents</a></strong>: Ferris, the single AI agent that runs every SKF workflow</li>
-<li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/bmad-synergy/">BMAD Synergy</a></strong>: How SKF pairs with the BMAD Method's four phases and its optional modules: Test Architect (TEA), BMAD Builder (BMB), Game Dev Studio (GDS) and Creative Intelligence Suite (CIS)</li>
+<li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/bmad-synergy/">BMAD Synergy</a></strong>: How SKF pairs with the BMAD Method's agents and its optional modules: Test Architect (TEA), Toolsmith, Creative and, on BMAD v6, Game Dev Studio (GDS)</li>
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/troubleshooting/">Troubleshooting</a></strong>: Common errors (forge setup, skill briefs, tier confidence, run locks, campaigns) and how to resolve them</li>
 </ul>
 <h3>Acknowledgements</h3>
@@ -405,11 +406,11 @@ results = await cognee.search(
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.3K</div>
+        <div class="stars">★ 37.4K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
-        <div class="stars">★ 6.6K</div>
+        <div class="stars">★ 6.7K</div>
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
@@ -433,7 +434,7 @@ results = await cognee.search(
         <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
       </a>
       <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 160</div>
+        <div class="stars">★ 161</div>
         <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
       </a>
     </div>

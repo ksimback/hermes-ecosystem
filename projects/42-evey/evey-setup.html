@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>42-evey/evey-setup — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Evey Setup is a bootstrapping tool designed to quickly deploy a complete autonomous AI agent stack based on hermes-agent. It uses a series of bash scripts to…">
+<meta name="description" content="Evey Setup provides scripts to install and configure a hermes-agent stack with model routing, optional GPU inference, services, and community plugins. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/42-evey/evey-setup">
 <meta property="og:title" content="42-evey/evey-setup — Hermes Atlas">
-<meta property="og:description" content="Evey Setup is a bootstrapping tool designed to quickly deploy a complete autonomous AI agent stack based on hermes-agent. It uses a series of bash scripts to…">
+<meta property="og:description" content="Evey Setup provides scripts to install and configure a hermes-agent stack with model routing, optional GPU inference, services, and community plugins. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/42-evey/evey-setup">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="42-evey/evey-setup — Hermes Atlas">
-<meta name="twitter:description" content="Evey Setup is a bootstrapping tool designed to quickly deploy a complete autonomous AI agent stack based on hermes-agent. It uses a series of bash scripts to…">
+<meta name="twitter:description" content="Evey Setup provides scripts to install and configure a hermes-agent stack with model routing, optional GPU inference, services, and community plugins. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=evey-setup&amp;subtitle=Get+a+hermes-agent+stack+running+in+minutes.+Free+models%2C+29+plugins%2C+zero+cost.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/42-evey/evey-setup#software",
   "name": "evey-setup",
-  "description": "Evey Setup is a bootstrapping tool designed to quickly deploy a complete autonomous AI agent stack based on hermes-agent. It uses a series of bash scripts to automate the installation of Docker containers, model routing, and community plugins. The system integrates a variety of services including LiteLLM for model proxying, Ollama for local inference, and Qdrant for vector memory. Users can choose between three deployment tiers—Base, Services, or Full—to balance resource usage with available fun",
+  "description": "Evey Setup provides scripts to install and configure a hermes-agent stack with model routing, optional GPU inference, services, and community plugins. It offers base, services, and full deployment tiers, plus interactive and non-interactive setup and verification scripts.",
   "url": "https://hermesatlas.com/projects/42-evey/evey-setup",
   "codeRepository": "https://github.com/42-evey/evey-setup",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "42-evey",
     "url": "https://github.com/42-evey"
   },
-  "dateModified": "2026-10-24T17:00:19.000Z",
+  "dateModified": "2026-12-10T22:38:51.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-10-24</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Evey Setup is a bootstrapping tool designed to quickly deploy a complete autonomous AI agent stack based on hermes-agent. It uses a series of bash scripts to automate the installation of Docker containers, model routing, and community plugins. The system integrates a variety of services including LiteLLM for model proxying, Ollama for local inference, and Qdrant for vector memory. Users can choose between three deployment tiers—Base, Services, or Full—to balance resource usage with available functionality.</p>
+    <p class="summary-text">Evey Setup provides scripts to install and configure a hermes-agent stack with model routing, optional GPU inference, services, and community plugins. It offers base, services, and full deployment tiers, plus interactive and non-interactive setup and verification scripts.</p>
     <ul class="summary-highlights">
-      <li>Automated installation of hermes-agent and 12+ supporting services</li>
-      <li>Three scalable deployment tiers from minimum viable to production stack</li>
-      <li>Support for 29 community plugins across six functional categories</li>
+      <li>Includes LiteLLM, Ollama, and optional supporting services.</li>
+      <li>Offers plugin selection across six categories.</li>
+      <li>Requires Docker Compose v2, Git, and an OpenRouter API key.</li>
     </ul>
   </div>
 </section>
@@ -326,7 +326,7 @@ bash configure.sh --yes
 <h4>Phase 3: Plugins</h4>
 <pre><code class="language-bash">bash install-plugins.sh
 </code></pre>
-<p>Interactive (or --plugins all|core,extra...) category menu. Select which plugin groups to install (core, observability, social, memory, quality, extra). Clones from the plugin repository and copies selected plugins into the agent data directory. (Host-specific plugins are opt-in via selection.)</p>
+<p>Interactive (or --plugins all|core,extra...) category menu. Select which plugin groups to install (core, observability, social, memory, quality, extra). Clones from the plugin repository, copies the selected plugins into the agent data directory and enables each one with <code>hermes plugins enable</code> inside the <code>hermes-agent</code> container. If that container is not running, the plugins are copied but stay disabled, and the script prints the command to enable them. (Host-specific plugins are opt-in via selection.)</p>
 <h4>Phase 4: Configuration</h4>
 <pre><code class="language-bash">bash configure.sh
 </code></pre>
@@ -380,12 +380,14 @@ bash configure.sh --yes
 </tr>
 </tbody></table>
 <h4>Models</h4>
-<p>The default setup uses entirely free models:</p>
+<p>The default setup uses entirely free models. <code>setup.sh</code> writes them to <code>config/litellm.yaml</code> under these names:</p>
 <ul>
-<li><strong>Brain</strong>: MiMo-V2-Pro via OpenRouter (free, 1M context)</li>
-<li><strong>Fallbacks</strong>: Nemotron Ultra 253B, Llama 3.3 70B, Step Flash, Qwen Coder, Gemma 27B, Mistral Small, GLM-4.5 Air (all free)</li>
-<li><strong>Local</strong>: Ollama with hermes3:8b and qwen3.5:4b (pull after install)</li>
+<li><strong>Brain</strong> (<code>brain</code>): MiMo-V2-Pro via OpenRouter (free, 1M context)</li>
+<li><strong>Fallbacks for the brain</strong> (<code>fallback-large</code>, <code>fallback-medium</code>): Nemotron Ultra 253B, Llama 3.3 70B (both free)</li>
+<li><strong>Other brain choices in <code>configure.sh</code></strong> (<code>nemotron-free</code>, <code>llama70b-free</code>, <code>step-flash-free</code>): Nemotron 3 Super 120B, Llama 3.3 70B, Step 3.5 Flash (all free). <code>nemotron-free</code> is also the agent's <code>fallback_model</code></li>
+<li><strong>Local</strong> (<code>local</code> and <code>hermes3-8b</code>, <code>qwen35-4b</code>): Ollama with hermes3:8b and qwen3.5:4b. The installer does not download them, so pull both after install. The agent config uses <code>qwen35-4b</code> for compression, cheap routing and background tasks</li>
 </ul>
+<p><code>templates/litellm.yaml</code> is a larger reference config (8 OpenRouter models and 2 local ones). The installer does not copy it; take entries from it as you need them.</p>
 <p>Daily cost: <strong>$0</strong>.</p>
 <hr>
 <h3>Plugins</h3>
@@ -418,7 +420,7 @@ bash configure.sh --yes
 </tr>
 <tr>
 <td><strong>Memory</strong></td>
-<td>memory-adaptive, consolidate, learner, habits</td>
+<td>memory-adaptive, memory-consolidate, learner, habits</td>
 <td>Persistent memory management</td>
 </tr>
 <tr>
@@ -451,7 +453,8 @@ docker compose ps                              # all services
 bash verify.sh                                 # full wiring doctor + auto autonomy on PASS
 
 # Models
-docker exec hermes-ollama ollama pull hermes3:8b    # pull a local model
+docker exec hermes-ollama ollama pull hermes3:8b    # local brain (local, hermes3-8b)
+docker exec hermes-ollama ollama pull qwen3.5:4b    # helper model (qwen35-4b)
 docker exec hermes-ollama ollama list               # list local models
 </code></pre>
 <hr>
@@ -484,6 +487,8 @@ docker exec hermes-ollama ollama list               # list local models
 <h4>Plugins not loading</h4>
 <ul>
 <li>Plugins go in <code>data/hermes/plugins/</code></li>
+<li>A copied plugin stays off until it is enabled: <code>docker exec hermes-agent hermes plugins enable &lt;name&gt;</code> (<code>install-plugins.sh</code> does this when the agent is running)</li>
+<li>Check each plugin's load state: <code>docker exec hermes-agent hermes plugins list</code></li>
 <li>Restart the agent after installing: <code>docker compose restart hermes-agent</code></li>
 <li>Check plugin README files for any required config.yaml changes</li>
 </ul>
@@ -516,21 +521,32 @@ docker exec hermes-ollama ollama list               # list local models
 <hr>
 <h3>Project Structure</h3>
 <pre><code>evey-setup/
+  install.sh               # Runs the 4 phases in sequence
   setup.sh                 # Phase 1: prerequisites, scaffold, secrets, config files
   setup-services.sh        # Phase 2: tier selection, docker-compose, start containers
   install-plugins.sh       # Phase 3: interactive plugin installer by category
   configure.sh             # Phase 4: brain model, compression, cron, personality wizard
+  verify.sh                # Wiring doctor: PASS/FAIL per check, enables autonomy on PASS
+  customize.sh             # Rebrand the stack to another owner identity (docs/CUSTOMIZE.md)
   lib/
     common.sh              # Shared helpers (colors, logging, key generation, port checks)
+    identity.sh            # Engine behind customize.sh (scan, classify, rewrite, ledger, verify)
+  docs/
+    CUSTOMIZE.md           # How customize.sh works
+  tests/
+    run.sh                 # Runs every test, offline: bash tests/run.sh
   templates/
     docker-compose.base.yml       # 3 services (agent + LiteLLM + Ollama)
     docker-compose.services.yml   # 7 services (+ MQTT, SearXNG, Qdrant, ntfy)
     docker-compose.full.yml       # 12+ services (+ n8n, Langfuse, Uptime Kuma)
-    litellm.yaml                  # Full model routing config (8 free + 2 local models)
+    litellm.yaml                  # Reference model routing (8 OpenRouter + 2 local models); not installed
     config.yaml                   # Agent configuration template
     soul.md                       # Agent personality template
+    identity.seed.toml            # The identity tokens customize.sh looks for
+    identity.toml.example         # Commented target identity for customize.sh
     .env.template                 # Environment variable reference
     .gitignore                    # Safe gitignore defaults
+  CLAUDE.md                # Notes for a Claude Code session working on the stack
   README.md
   LICENSE
 </code></pre>
@@ -557,7 +573,7 @@ docker exec hermes-ollama ollama list               # list local models
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 916</div>
+        <div class="stars">★ 917</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">

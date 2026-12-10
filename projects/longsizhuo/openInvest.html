@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>longsizhuo/openInvest — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="openInvest is an investment decision engine that works with existing AI agents through Hosted MCP or local setups. It uses isolated LLM roles, cross-challenge…">
+<meta name="description" content="openInvest is an investment decision engine designed to work with personal AI agents. It provides portfolio ledger and bookkeeping tools, portfolio analysis,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/longsizhuo/openInvest">
 <meta property="og:title" content="longsizhuo/openInvest — Hermes Atlas">
-<meta property="og:description" content="openInvest is an investment decision engine that works with existing AI agents through Hosted MCP or local setups. It uses isolated LLM roles, cross-challenge…">
+<meta property="og:description" content="openInvest is an investment decision engine designed to work with personal AI agents. It provides portfolio ledger and bookkeeping tools, portfolio analysis,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/longsizhuo/openInvest">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="longsizhuo/openInvest — Hermes Atlas">
-<meta name="twitter:description" content="openInvest is an investment decision engine that works with existing AI agents through Hosted MCP or local setups. It uses isolated LLM roles, cross-challenge…">
+<meta name="twitter:description" content="openInvest is an investment decision engine designed to work with personal AI agents. It provides portfolio ledger and bookkeeping tools, portfolio analysis,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=openInvest&amp;subtitle=Research-grade+investment+decision+engine+for+AI+agents%3A+isolated+multi-agent+committee%2C+auditable+verdicts%2C+backtests+with+lookahead+protection%2C+published+negative+results&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/longsizhuo/openInvest#software",
   "name": "openInvest",
-  "description": "openInvest is an investment decision engine that works with existing AI agents through Hosted MCP or local setups. It uses isolated LLM roles, cross-challenge review, and a CIO verdict, and stores decision records in Git-backed Markdown files. Trade execution is disabled by default.",
+  "description": "openInvest is an investment decision engine designed to work with personal AI agents. It provides portfolio ledger and bookkeeping tools, portfolio analysis, and a multi-stage investment committee with auditable decision records. It can connect through Hosted MCP or run locally.",
   "url": "https://hermesatlas.com/projects/longsizhuo/openInvest",
   "codeRepository": "https://github.com/longsizhuo/openInvest",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "longsizhuo",
     "url": "https://github.com/longsizhuo"
   },
-  "dateModified": "2026-12-09T12:28:41.000Z",
+  "dateModified": "2026-12-10T23:05:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">openInvest is an investment decision engine that works with existing AI agents through Hosted MCP or local setups. It uses isolated LLM roles, cross-challenge review, and a CIO verdict, and stores decision records in Git-backed Markdown files. Trade execution is disabled by default.</p>
+    <p class="summary-text">openInvest is an investment decision engine designed to work with personal AI agents. It provides portfolio ledger and bookkeeping tools, portfolio analysis, and a multi-stage investment committee with auditable decision records. It can connect through Hosted MCP or run locally.</p>
     <ul class="summary-highlights">
-      <li>Separates macro, quant, and risk analysis across LLM stages.</li>
-      <li>Records portfolio state and decisions in Markdown files.</li>
-      <li>Supports optional paper and Interactive Brokers trade execution.</li>
+      <li>Shares a ledger and decision trail across agents with Hosted MCP.</li>
+      <li>Includes portfolio tracking, performance analytics, and rebalancing tools.</li>
+      <li>Supports committee-based review and auditable decision records.</li>
     </ul>
   </div>
 </section>
@@ -241,6 +241,131 @@ claude mcp add openinvest -e INVEST_HOME=~/openInvest -- uvx openinvest-mcp
 <p>Fork this repository as <strong>Private</strong> (workflow commits holdings and verdicts back to the repo—a public fork will leak your financial data). Initialize <code>memory/</code> locally (<code>git add -f memory/</code>), add <code>LLM_API_KEY</code> (or <code>DEEPSEEK_API_KEY</code>), <code>EMAIL_SENDER</code>, <code>EMAIL_PASSWORD</code>, and <code>DIGEST_EMAIL_TO</code> to repository Secrets, then enable the <code>daily-report</code> workflow (runs daily at 10:00 CST).</p>
 </details>
 
+<h4>Mode Comparison: CLI vs Local MCP vs Hosted MCP</h4>
+<blockquote>
+<p><strong>Why Hosted MCP?</strong></p>
+<ul>
+<li><strong>One ledger across multiple agents &amp; devices</strong>: Connect Claude Code, Codex, Cursor, ChatGPT, and desktop/web clients to the exact same live holdings, cash ledger, and decision audit trail—no manual file syncing.</li>
+<li><strong>Zero self-hosting overhead</strong>: No Python/uv environment, local database maintenance, or backup scripts to manage; your ledger lives in an isolated volume with automated R2 backups.</li>
+<li><strong>Managed extras out of the box</strong>: Built-in OAuth 2.1 login &amp; web portal (revoke any client anytime), server-warmed read-only Chronos-Bolt risk ranges attached automatically with zero local PyTorch setup, and zero extra LLM API keys required (runs on your own agent's reasoning).</li>
+</ul>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th align="center">CLI</th>
+<th align="center">Local MCP</th>
+<th align="center">Hosted MCP</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Multi-agent / multi-device shared ledger (zero self-hosting &amp; auto backups)</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td align="center">✅</td>
+<td>Hosted MCP exclusive: share one live ledger across all your agents</td>
+</tr>
+<tr>
+<td>Zero local install / OAuth 2.1 login / Web portal</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td align="center">✅</td>
+<td>Google / GitHub sign-in, PAT support, one-click client revocation</td>
+</tr>
+<tr>
+<td>Ledger setup &amp; strategy config (<code>setup_ledger</code>, <code>set_allocations</code>, <code>track_asset</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Hosted initializes via <code>/connect/</code> or <code>setup_ledger</code> in chat</td>
+</tr>
+<tr>
+<td>Bookkeeping &amp; cashflows (buy/sell, deposits, dividends, fees, splits, fund orders)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Hosted writes enforce idempotency keys against duplicate retries</td>
+</tr>
+<tr>
+<td>Portfolio status, quotes, what-if, discipline &amp; rebalancing (<code>rebalance_plan</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Same deterministic calculation engine across all modes</td>
+</tr>
+<tr>
+<td>One-shot action plan &amp; behavioral alpha (<code>user_action_plan</code>, <code>user_alpha_scoreboard</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Surfaces target drift and read-only risk ranges</td>
+</tr>
+<tr>
+<td>4-stage committee &amp; fact verification (<code>prepare_committee</code> + <code>submit_committee</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Hosted reuses your agent's LLM—no extra API key needed</td>
+</tr>
+<tr>
+<td>Chronos-Bolt read-only risk ranges (auto-attached, zero config)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Hosted warms popular tickers after market close; zero local PyTorch</td>
+</tr>
+<tr>
+<td>Performance analytics, correlation &amp; compact brief (<code>performance</code>, <code>correlate</code>, <code>portfolio_brief</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Account returns and drawdown, pairwise daily-return correlation, and an offline ledger digest</td>
+</tr>
+<tr>
+<td>Bulk import of external holdings (<code>import_holdings</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Paste CSV or provide structured rows. The MCP tool previews by default</td>
+</tr>
+<tr>
+<td>Delete mis-entered holding row (<code>delete_holding</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td>Preview the ledger correction with <code>confirm=false</code>. Deletion requires <code>confirm=true</code></td>
+</tr>
+<tr>
+<td>News collection &amp; local FinBERT scoring (<code>collect_news</code>, <code>ingest_event</code>)</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">❌</td>
+<td>Hosted omits per-user scrapers (shared public news pool planned)</td>
+</tr>
+<tr>
+<td>Research bundle publishing &amp; preview (<code>research_bundle publish/preview</code>)</td>
+<td align="center">✅</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td>MCP consumes signed refs only (Hosted exposes <code>cache_research_bundle</code>)</td>
+</tr>
+<tr>
+<td>Paper / IBKR automated execution (<code>autopilot_daily</code>, <code>ibkr_autopilot</code>)</td>
+<td align="center">✅</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td>Hosted MCP is decision-support only; never holds broker credentials</td>
+</tr>
+<tr>
+<td>System ops, config &amp; background scheduler (<code>config</code>, <code>maintenance</code>, <code>service</code>)</td>
+<td align="center">✅</td>
+<td align="center">❌</td>
+<td align="center">❌</td>
+<td>Host/operator responsibilities managed by the hosted control plane</td>
+</tr>
+</tbody></table>
 <hr>
 <h3>Architecture</h3>
 <p>Instead of simulating a debate in a single prompt, <code>core/committee/</code> enforces an <strong>Information Isolation Contract</strong> across four independent LLM stages:</p>

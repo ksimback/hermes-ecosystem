@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/caduceus — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited…">
+<meta name="description" content="Caduceus is a Hermes plugin that imports DNA data, health records, and Apple Health exports into a SQLite vault on the user’s machine. It provides cited…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/caduceus">
 <meta property="og:title" content="electricsheephq/caduceus — Hermes Atlas">
-<meta property="og:description" content="Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited…">
+<meta property="og:description" content="Caduceus is a Hermes plugin that imports DNA data, health records, and Apple Health exports into a SQLite vault on the user’s machine. It provides cited…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/caduceus">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/caduceus — Hermes Atlas">
-<meta name="twitter:description" content="Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited…">
+<meta name="twitter:description" content="Caduceus is a Hermes plugin that imports DNA data, health records, and Apple Health exports into a SQLite vault on the user’s machine. It provides cited…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=caduceus&amp;subtitle=Health+answers+that+cite+your+own+DNA%2C+Apple+Health+and+records%2C+plus+new+research%2C+from+a+vault+on+your+machine.&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/caduceus#software",
   "name": "caduceus",
-  "description": "Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited answers drawing on those files and published research, and can create a health brief and watch for new research on the user’s gene–drug pairs.",
+  "description": "Caduceus is a Hermes plugin that imports DNA data, health records, and Apple Health exports into a SQLite vault on the user’s machine. It provides cited answers drawing on those data and published research, creates health reports, and can watch for new research on the user’s gene–drug pairs.",
   "url": "https://hermesatlas.com/projects/electricsheephq/caduceus",
   "codeRepository": "https://github.com/electricsheephq/caduceus",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-05T14:55:19.000Z",
+  "dateModified": "2026-12-10T17:18:20.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -117,7 +117,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -134,11 +134,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited answers drawing on those files and published research, and can create a health brief and watch for new research on the user’s gene–drug pairs.</p>
+    <p class="summary-text">Caduceus is a Hermes plugin that imports DNA data, health records, and Apple Health exports into a SQLite vault on the user’s machine. It provides cited answers drawing on those data and published research, creates health reports, and can watch for new research on the user’s gene–drug pairs.</p>
     <ul class="summary-highlights">
-      <li>Imports DNA, Apple Health, and health records into a local vault</li>
-      <li>Answers cite data sources and published research</li>
-      <li>Creates clinician briefs and watches for new research</li>
+      <li>Imports supported DNA, Apple Health, and health-record files.</li>
+      <li>Stores data in a local SQLite vault.</li>
+      <li>Creates cited answers and clinician-facing health briefs.</li>
     </ul>
   </div>
 </section>
@@ -353,6 +353,9 @@ record; it refuses, writing nothing, when the history can't be rebuilt exactly.<
 <li>A vault holds one person. A second DNA file is compared with the first on shared markers, and if it looks like a
 different person, you are told, and answers carry a warning. Keep each person in their own Hermes profile.</li>
 </ul>
+<p><strong>Caduceus never syncs by itself.</strong> Live-sync data (Health Auto Export's MCP server, Conduit and Oura) arrives only
+when you or your agent call <code>caduceus_capture op=sync</code>, or from a schedule you create; exported files arrive with
+<code>caduceus_capture op=import</code>. Answers read what is already stored, so ask for a sync before a morning summary or check-in.</p>
 <h4>Health Auto Export</h4>
 <p>For a <strong>JSON export</strong>, use Manual Export in Health Auto Export (HAE), or an automation that saves JSON files to a
 folder, then import the file with <code>caduceus_capture op=import</code>. <code>.hae</code> AutoSync files are HAE's private format and
@@ -385,8 +388,14 @@ Caduceus reads the data already in Hermes, so the phone can be offline during th
 settings govern who can read the data. Conduit's subagent restriction applies to the sync call itself.</p>
 <h4>Oura Ring</h4>
 <p>Register an app in the <a href="https://developer.ouraring.com/">Oura developer portal</a> with the redirect URI
-<code>http://localhost:8765/callback</code>. Set <code>oura_client_id</code> in the plugin settings. Put the client secret in the Hermes
-process environment as <code>OURA_CLIENT_SECRET</code> or in the macOS Keychain under that service name. Run
+<code>http://localhost:8765/callback</code>. Give Caduceus the client ID in the <code>oura_client_id</code> setting, as the <code>OURA_CLIENT_ID</code>
+secret in Hermes (the profile's <code>.env</code>), or in the macOS Keychain under the service named in the
+<code>oura_client_id_keychain_service</code> setting (default <code>OURA_CLIENT_ID</code>). Put the client secret in Hermes as the
+<code>OURA_CLIENT_SECRET</code> secret, or in the macOS Keychain under the service named in the <code>oura_keychain_service</code> setting
+(default <code>OURA_CLIENT_SECRET</code>). Caduceus reads the <code>OURA_CLIENT_ID</code> and <code>OURA_CLIENT_SECRET</code> secrets through Hermes's
+profile-scoped secret reader and Keychain items directly, and sends the client secret only to Oura's token endpoint.
+Keychain items belong to your macOS account, not to a Hermes profile: if
+several profiles on one Mac use Oura, give each its own service names in these settings. Run
 <code>/caduceus oura connect</code>, then open the link and approve access. Check the connection with <code>/caduceus oura status</code>.
 If Hermes runs on another machine and the callback page doesn't load, copy the full address and run
 <code>/caduceus oura finish &lt;address&gt;</code>.</p>
@@ -464,7 +473,7 @@ and public marker and article IDs, never genotypes, to Europe PMC and NCBI; the 
 like any message;
 no telemetry. The Conduit sync reads health data the Conduit app already stored in this Hermes profile, through Conduit's own tool, and sends nothing out.
 Oura sync is off until you run <code>/caduceus oura connect</code>. It sends your access token and date ranges to Oura's API
-(api.ouraring.com) and stores the replies in your vault on this machine. It sends your client credentials only to Oura's token endpoint.
+(api.ouraring.com) and stores the replies in your vault on this machine. It sends your Oura app's client secret only to Oura's token endpoint (on ouraring.com); the client ID, which is public, is also part of the consent link.
 Includes a report-a-problem skill: the agent drafts a bug report, asks you to
 check it holds no health data, and files it to this repository with <code>gh</code> only after you
 approve the draft.</p>

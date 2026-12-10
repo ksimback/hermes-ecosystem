@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>chenwei791129/hermes-usage-hook — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Usage Hook appends a line showing rate-limit usage to each reply when it recognizes a supported provider from the reply’s model name. It supports Codex…">
+<meta name="description" content="Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/chenwei791129/hermes-usage-hook">
 <meta property="og:title" content="chenwei791129/hermes-usage-hook — Hermes Atlas">
-<meta property="og:description" content="Hermes Usage Hook appends a line showing rate-limit usage to each reply when it recognizes a supported provider from the reply’s model name. It supports Codex…">
+<meta property="og:description" content="Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/chenwei791129/hermes-usage-hook">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="chenwei791129/hermes-usage-hook — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Usage Hook appends a line showing rate-limit usage to each reply when it recognizes a supported provider from the reply’s model name. It supports Codex…">
+<meta name="twitter:description" content="Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-usage-hook&amp;subtitle=Hermes+Agent+footer+hook%3A+append+your+AI+provider%27s+rate-limit+usage+%28Codex%2C+MiniMax%2C+%E2%80%A6%29+under+each+reply.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/chenwei791129/hermes-usage-hook#software",
   "name": "hermes-usage-hook",
-  "description": "Hermes Usage Hook appends a line showing rate-limit usage to each reply when it recognizes a supported provider from the reply’s model name. It supports Codex and MiniMax, skips the footer if fetching usage fails, and requires the relevant provider credentials.",
+  "description": "Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax, skips the footer if usage retrieval fails or the provider’s required credentials are unavailable, and provides installer and Hermes plugin-manager installation options.",
   "url": "https://hermesatlas.com/projects/chenwei791129/hermes-usage-hook",
   "codeRepository": "https://github.com/chenwei791129/hermes-usage-hook",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "chenwei791129",
     "url": "https://github.com/chenwei791129"
   },
-  "dateModified": "2026-12-05T00:34:52.000Z",
+  "dateModified": "2026-12-10T07:57:40.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-05</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Usage Hook appends a line showing rate-limit usage to each reply when it recognizes a supported provider from the reply’s model name. It supports Codex and MiniMax, skips the footer if fetching usage fails, and requires the relevant provider credentials.</p>
+    <p class="summary-text">Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax, skips the footer if usage retrieval fails or the provider’s required credentials are unavailable, and provides installer and Hermes plugin-manager installation options.</p>
     <ul class="summary-highlights">
-      <li>Shows usage for available 5-hour and weekly windows.</li>
-      <li>Supports Codex and MiniMax model names.</li>
-      <li>Failed usage fetches do not break replies.</li>
+      <li>Detects Codex and MiniMax from the reply’s model name</li>
+      <li>Shows usage for available 5-hour and weekly windows</li>
+      <li>Skips the footer when usage retrieval fails</li>
     </ul>
   </div>
 </section>
@@ -265,7 +265,7 @@ identifier <strong>must name that subdirectory</strong>:</p>
 <code>https://github.com/chenwei791129/hermes-usage-hook.git#plugin</code> are equivalent.</p>
 <p>Always include <code>/plugin</code>: Hermes does not automatically select the plugin
 subdirectory. Omitting it installs the <strong>whole repository</strong>, including tests
-and specs. If you previously installed without the subdirectory, remove that
+and development docs. If you previously installed without the subdirectory, remove that
 installation and reinstall with the identifier above.</p>
 <p>This path installs the default branch's latest commit, not the latest release.
 The branch segment in a GitHub <code>tree</code> URL is ignored; use the installer above
@@ -294,6 +294,12 @@ footer is skipped:</p>
 </ul>
 <p>See <a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/plugin/after-install.md"><code>plugin/after-install.md</code></a> for the full setup
 notes, including optional Codex auto reset.</p>
+<h3>Development documentation</h3>
+<ul>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/CONTEXT.md">Domain vocabulary</a></li>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/docs/behavior.md">Current behavior and known limitations</a></li>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/AGENTS.md#%E6%96%87%E4%BB%B6%E5%88%86%E5%B7%A5">Architecture decision index</a></li>
+</ul>
 <h3>License</h3>
 <p>MIT</p>
 
@@ -308,7 +314,7 @@ notes, including optional Codex auto reset.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 453</div>
+        <div class="stars">★ 452</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
@@ -332,7 +338,7 @@ notes, including optional Codex auto reset.</p>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
       </a>
       <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 92</div>
+        <div class="stars">★ 93</div>
         <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
       </a>
       <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">

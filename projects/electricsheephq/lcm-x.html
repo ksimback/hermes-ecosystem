@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-09T20:12:48.000Z",
+  "dateModified": "2026-12-10T23:09:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-10</span>
   </div>
 
   <div class="actions">
@@ -144,8 +144,8 @@
     <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a local store.</li>
-      <li>Builds depth-aware summary nodes into a hierarchical DAG.</li>
-      <li>Provides agent tools for searching and recalling compacted material.</li>
+      <li>Uses a DAG of depth-aware summary nodes.</li>
+      <li>Includes tools for searching and expanding recalled context.</li>
     </ul>
   </div>
 </section>
@@ -955,7 +955,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_BACKGROUND_LEAF_PREP_MAX_CALLS</code></td>
 <td><code>8</code></td>
-<td>The background preparation's own spend guard: summariser calls per window (it also waits while the foreground guard has fewer than 2 calls left, and uses its own <code>prep:</code> circuit keys)</td>
+<td>The background preparation's own spend guard: summariser calls per window (it also waits while the foreground guard has fewer than 2 calls left, and uses its own <code>prep:</code> circuit keys). At the limit preparation holds back and starts no backoff (#3443): the held job returns, and once the oldest call has left the window the next job can prepare again (the other admission checks still apply), so an idle session prepares nothing until its next turn. The <code>lcm_status</code> tool counts each job it holds back as <code>held_by_spend_guard</code> (under <code>background_leaf_prep</code>), and one INFO line per window says it is holding back</td>
 </tr>
 <tr>
 <td><code>LCM_BACKGROUND_LEAF_PREP_WINDOW_S</code></td>
@@ -1000,14 +1000,9 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_EMBEDDING_AUTO_CATCHUP_ENABLED</code></td>
 <td><code>true</code></td>
-<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles use single-pass maintenance and cloud chunks require manual backfill</td>
+<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles</td>
 </tr>
 </tbody></table>
-<p>When <code>LCM_FRESH_TAIL_MAX_TOKENS</code> is above <code>0</code>, the protected suffix must satisfy
-both the message-count and token bounds. While <code>LCM_FRESH_TAIL_COUNT</code> is nonzero
-the newest message is never dropped (<code>0</code> keeps no fresh tail), and a boundary
-that would begin inside an assistant tool-call/result group is moved back to that
-assistant even when doing so exce</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>
 
@@ -1026,11 +1021,11 @@ assistant even when doing so exce</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 68.5K</div>
+        <div class="stars">★ 69.6K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.3K</div>
+        <div class="stars">★ 1.4K</div>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
