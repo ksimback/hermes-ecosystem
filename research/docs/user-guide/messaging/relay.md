@@ -128,6 +128,12 @@ env / `config.yaml`
 
 Optional wake-poke target for idle/suspended gateways.
 
+`GATEWAY_RELAY_DISPLAY_NAME` / `gateway.relay_display_name`
+
+env / `config.yaml`
+
+Name the connector shows for this gateway. Defaults to the skin's agent name.
+
 `GATEWAY_RELAY_PLATFORMS`
 
 env
