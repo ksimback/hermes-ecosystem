@@ -615,6 +615,8 @@ hermes gateway status       # Check default service status
 hermes gateway status --system         # Linux only: inspect the system service explicitly
 ```
 
+When the system service runs as another account than the one running the command (for example `sudo hermes gateway status --system` for a service that runs as you), status skips the checks that read that account's profile configs (duplicate credentials, other profiles' gateways, standalone profiles); run `hermes gateway status` as that account for them. Installing such a unit, or `uninstall --decline`, does not record `gateway.service_install_choice` in that account's config either.
+
 ### [Stack dump on demand (`SIGUSR2`)](#stack-dump-on-demand-sigusr2)Copy Anchor Link
 
 On Linux and macOS, `kill -USR2 <gateway pid>` appends a dump of every thread's stack to `~/.hermes/logs/gateway_faulthandler.log` and the gateway keeps running — use it to see what a stalled or misbehaving gateway is doing without restarting it.
