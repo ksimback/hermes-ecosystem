@@ -2366,7 +2366,7 @@ Fired by
 
 `pre_approval_request` / `post_approval_response`
 
-`approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/file_tools_write_guards.py`
+`approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/builtin/files/guards.py`
 
 `on_human_input_request` / `on_human_input_resolved`
 
@@ -3001,6 +3001,30 @@ Copy Text
 -   **`plugins.isolation: host`:** handlers run in the plugin host process, and both emit calls are forwarded to the gateway process, looked up in the host's agent. There `emit_plugin_session_event` is sent as the plugin whose code made the call: it returns `False` and sends nothing when `plugin_id` is not that plugin's own or the code is from a load that has since unloaded (a task left running across a reload too), and it may do the same from a thread you started (the host may not know which plugin it belongs to), so use `ctx.emit_to_session` there. In-process the helper takes `plugin_id` as given.
 -   **Where it works:** on a gateway that owns sessions (its session authority, as on the shared `hermes gateway run` gateway that attached frontends use). A backend without one answers the method with `-32601`. In a process without one (`hermes chat`, cron, a `dashboard.turn_isolation` compute child) `emit_to_session` returns `False`.
 -   **Detect it first.** An owner that serves plugin methods lists `plugin-rpc-v1` in `runtime.describe`'s `capabilities`. With it, `-32601` means that plugin method is not loaded (the plugin is disabled, not installed, or has no such method). Without `plugin-rpc-v1`, clients must not assume plugin RPC is supported (an older owner may still serve it without listing the capability). The contract declares the namespace once as `plugin.{plugin_id}.{name}` (`CanonicalRpcNamespaces` in the generated TypeScript, `x-canonical-namespaces` in the OpenRPC document): params are an open object with an optional `session_id`, and the result is whatever JSON your handler returns.
+
+### [Asking your desktop half](#asking-your-desktop-half)Copy Anchor Link
+
+The reverse direction: a tool (or any code running for a session) asks the desktop half of the same plugin to act and waits for its answer. `ctx.request_client(session_id, name, payload=None, *, timeout=60)` sends a `plugin.request` server request to the windows viewing `session_id`, one at a time until one answers, so the handler runs in at most one window; the desktop half answers it with `ctx.onRequest(name, handler)` ([Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk#plugin-requests)).
+
+Copy Text
+
+```
+from hermes_cli.plugin_rpc import PluginClientRequestError
+
+def canvas_tool(args, *, session_id=None, **_):
+    try:
+        result = ctx.request_client(session_id, "canvas.run", {"script": args["script"]}, timeout=120)
+    except PluginClientRequestError as exc:
+        return json.dumps({"error": str(exc), "reason": exc.reason})
+    return json.dumps(result)
+```
+
+-   It returns the JSON value the handler returned, or raises `PluginClientRequestError`: `reason == "unanswered"` when no window answered (none attached, every attached one declined or has the desktop half off, the turn was stopped, or `timeout` passed; once every viewer declined it raises at once) and `reason == "failed"` when the handler threw (the message is its error). There is no fallback value. Under `plugins.isolation: host` the same class and `reason` reach your code.
+-   It blocks the calling thread; call it from a tool handler or a worker thread, never from the gateway loop. A stop (Ctrl+C, the Stop button) ends the wait at once. `timeout` is in seconds, at most 600.
+-   `name` is a bare dotted name like `register_rpc`'s, `payload` any JSON value. Your plugin id is stamped on the request, so it reaches only your own desktop half.
+-   The session is looked up like `emit_to_session`'s (the conversation id or its agent's current id), on a gateway that owns sessions; with no window to ask (a `hermes chat` terminal declines, cron, a `dashboard.turn_isolation` compute child) the call raises `reason == "unanswered"` at once.
+-   The request is never replayed to a window that reconnects, so one call never runs the handler twice.
+-   The payload and the answer travel as plain JSON, `plugins.isolation: host` included: a dict whose keys look like the host wire's own tags (`__record__`) arrives unchanged.
 
 **Security.** A plugin method gets the same gate as a plugin slash command on that gateway: the connection needs the `session:control` capability, and a call that names a `session_id` must pass that session's authorization (the right agent, the owner of a local session, a superseded conversation is read-only). Beyond that, any client the gateway authenticated can call any plugin method with any params. Hermes does not check callers per method (`SECURITY.md` §2.6, rule 4): treat a plugin method like a plugin tool, validate its params, and never expose through it more than the plugin's own data and actions.
 

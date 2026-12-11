@@ -1010,6 +1010,12 @@ plugins/index.md § platform plugins: read session identity through the task-loc
 
 plugin-llm-access.md § From the plugin's frontend: a plugin RPC method (`force=True` where secrets must never leave)
 
+`hermes_cli.plugin_rpc`
+
+`PluginClientRequestError`
+
+developer-guide/plugins/index.md § Asking your desktop half (ctx.request\_client)
+
 `hermes_cli.plugin_session`
 
 `session_client`
