@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DougTrajano/pydantic-ai-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="pydantic-ai-skills is a companion package for pydantic-ai-harness that enables remote skill registries and bundled-file execution for Pydantic AI agents. It…">
+<meta name="description" content="pydantic-ai-skills adds Agent Skills support to Pydantic AI, building on Pydantic AI harness for skill discovery, validation, and instruction rendering. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/DougTrajano/pydantic-ai-skills">
 <meta property="og:title" content="DougTrajano/pydantic-ai-skills — Hermes Atlas">
-<meta property="og:description" content="pydantic-ai-skills is a companion package for pydantic-ai-harness that enables remote skill registries and bundled-file execution for Pydantic AI agents. It…">
+<meta property="og:description" content="pydantic-ai-skills adds Agent Skills support to Pydantic AI, building on Pydantic AI harness for skill discovery, validation, and instruction rendering. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/DougTrajano/pydantic-ai-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DougTrajano/pydantic-ai-skills — Hermes Atlas">
-<meta name="twitter:description" content="pydantic-ai-skills is a companion package for pydantic-ai-harness that enables remote skill registries and bundled-file execution for Pydantic AI agents. It…">
+<meta name="twitter:description" content="pydantic-ai-skills adds Agent Skills support to Pydantic AI, building on Pydantic AI harness for skill discovery, validation, and instruction rendering. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=pydantic-ai-skills&amp;subtitle=This+package+implements+Agent+Skills+%28https%3A%2F%2Fagentskills.io%29+support+with+progressive+disclosure+for+Pydantic+AI.+Supports+filesystem+and+programmatic+skills.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/DougTrajano/pydantic-ai-skills#software",
   "name": "pydantic-ai-skills",
-  "description": "pydantic-ai-skills is a companion package for pydantic-ai-harness that enables remote skill registries and bundled-file execution for Pydantic AI agents. It implements progressive disclosure, allowing agents to load full instructions, reference documents, and scripts only when a specific task requires them.",
+  "description": "pydantic-ai-skills adds Agent Skills support to Pydantic AI, building on Pydantic AI harness for skill discovery, validation, and instruction rendering. It supports skills from local libraries and remote registries, and provides tools to read skill resources and run bundled scripts.",
   "url": "https://hermesatlas.com/projects/DougTrajano/pydantic-ai-skills",
   "codeRepository": "https://github.com/DougTrajano/pydantic-ai-skills",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "DougTrajano",
     "url": "https://github.com/DougTrajano"
   },
-  "dateModified": "2026-12-11T13:03:12.000Z",
+  "dateModified": "2026-12-11T18:56:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">pydantic-ai-skills is a companion package for pydantic-ai-harness that enables remote skill registries and bundled-file execution for Pydantic AI agents. It implements progressive disclosure, allowing agents to load full instructions, reference documents, and scripts only when a specific task requires them.</p>
+    <p class="summary-text">pydantic-ai-skills adds Agent Skills support to Pydantic AI, building on Pydantic AI harness for skill discovery, validation, and instruction rendering. It supports skills from local libraries and remote registries, and provides tools to read skill resources and run bundled scripts.</p>
     <ul class="summary-highlights">
-      <li>Supports remote skill registries via Git and S3 sources.</li>
-      <li>Provides tools for reading bundled resources and executing scripts.</li>
-      <li>Includes sandboxed execution to isolate untrusted scripts from the host.</li>
+      <li>Loads skills from Git, S3, or custom sources.</li>
+      <li>Supports Python-defined programmatic skills.</li>
+      <li>Can run skill scripts with a pluggable executor.</li>
     </ul>
   </div>
 </section>
@@ -172,25 +172,22 @@ paying for space in the prompt.</p>
 <p>📖 <strong><a href="https://dougtrajano.github.io/pydantic-ai-skills">Full documentation</a></strong> — including
 <a href="https://dougtrajano.github.io/pydantic-ai-skills/quick-start/#video-tutorials">video tutorials</a>.</p>
 <h3>How This Relates to <code>pydantic-ai-harness</code></h3>
-<p><a href="https://github.com/pydantic/pydantic-ai-harness"><code>pydantic-ai-harness</code></a> ships a <code>Skills</code> capability
-that reads <code>SKILL.md</code> packages from local directories and turns each into a deferred Pydantic AI
-capability. It stops there by design — it
-<a href="https://github.com/pydantic/pydantic-ai-harness/tree/main/pydantic_ai_harness/skills">does not enumerate, read, or execute bundled files</a>,
-and it has no notion of a remote source.</p>
-<p><code>pydantic-ai-skills</code> is the companion that fills those gaps. It <strong>requires harness and delegates to
-it</strong>, so <code>SKILL.md</code> parsing, validation, the catalog and instruction rendering are all upstream's,
-and adds:</p>
+<p><a href="https://github.com/pydantic/pydantic-ai-harness"><code>pydantic-ai-harness</code></a> loads local <code>SKILL.md</code>
+packages as deferred Pydantic AI capabilities. Recent versions can also read bundled text files
+with <code>Skills(..., read_files=True)</code>. When a skill is in the run's workspace, harness resolves
+<code>${SKILL_DIR}</code> and <code>${CLAUDE_SKILL_DIR}</code> there. An agent with <code>Shell</code> can run scripts in that
+workspace, but <code>Skills</code> does not execute scripts itself. See
+<a href="https://github.com/pydantic/pydantic-ai/blob/main/docs/harness/skills.md#bundled-files">harness's bundled files documentation</a>.</p>
+<p><code>pydantic-ai-skills</code> builds on harness for discovery, validation, and instruction rendering. It adds:</p>
 <ul>
-<li><strong>Remote registries</strong> — Git and S3 sources, with composition (filter, prefix, rename, merge).</li>
-<li><strong>Bundled files</strong> — <code>read_skill_resource</code> and <code>run_skill_script</code>, so a skill that ships a
-reference document or a script (including those in
-<a href="https://github.com/anthropics/skills">Anthropic's skills repository</a>) runs as written.</li>
-<li><strong>Sandboxed execution</strong> — keep untrusted scripts off the host.</li>
-<li><strong><code>${SKILL_DIR}</code> resolution</strong> — harness leaves the placeholder in place; this substitutes the path.</li>
-<li><strong>Programmatic skills</strong> — skills defined in Python, in the same catalog.</li>
+<li><strong>Remote registries</strong>: load skills from Git or S3, and filter, prefix, rename, or merge them.</li>
+<li><strong>Skill-scoped file tools</strong>: read resources with <code>read_skill_resource</code> and run scripts with
+<code>run_skill_script</code>, without giving the agent a general-purpose shell. The script executor is
+pluggable and can run in a sandbox.</li>
+<li><strong>Programmatic skills</strong>: put skills defined in Python in the same catalog.</li>
 </ul>
-<p>If your skills are instructions and nothing else, use harness directly — it is a smaller dependency
-and identical behaviour. Feature-by-feature:
+<p>For local skills that only need instructions and text references, use harness directly. For a
+feature-by-feature breakdown, see the
 <a href="https://dougtrajano.github.io/pydantic-ai-skills/comparison/">comparison</a>.</p>
 <blockquote>
 <p><strong>Upgrading from v1?</strong> v2 is a clean break: <code>SkillsToolset</code>, <code>SkillsDirectory</code>, <code>reload()</code> and the
@@ -325,7 +322,7 @@ which provided foundational ideas and patterns for agent skills and progressive 
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 3.3K</div>
+        <div class="stars">★ 3.4K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
       <a class="related-row" href="/projects/Agents365-ai/drawio-skill">

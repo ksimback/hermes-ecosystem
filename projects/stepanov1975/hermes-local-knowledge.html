@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/stepanov1975/hermes-local-knowledge#software",
   "name": "hermes-local-knowledge",
-  "description": "Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search for artifacts, retrieve them, inspect graph neighbors, record feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.",
+  "description": "Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search, retrieve, and traverse artifacts, record lookup feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.",
   "url": "https://hermesatlas.com/projects/stepanov1975/hermes-local-knowledge",
   "codeRepository": "https://github.com/stepanov1975/hermes-local-knowledge",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "stepanov1975",
     "url": "https://github.com/stepanov1975"
   },
-  "dateModified": "2026-12-11T11:50:15.000Z",
+  "dateModified": "2026-12-11T21:01:54.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search for artifacts, retrieve them, inspect graph neighbors, record feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.</p>
+    <p class="summary-text">Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search, retrieve, and traverse artifacts, record lookup feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.</p>
     <ul class="summary-highlights">
       <li>Registers five tools in the local_knowledge toolset.</li>
-      <li>Indexes configured local sources and selected Hermes runtime artifacts.</li>
-      <li>Provides feedback and usage-report tools.</li>
+      <li>Indexes configured local sources and selected Hermes runtime sources.</li>
+      <li>Provides feedback and usage-reporting tools.</li>
     </ul>
   </div>
 </section>
@@ -289,7 +289,6 @@ hermes plugins enable local_knowledge
 <p>Put non-secret settings in <code>$HERMES_HOME/config.yaml</code>:</p>
 <pre><code class="language-yaml">local_knowledge:
   source_root: ~/repos/local-operations
-  state_dir: ~/.hermes/local_knowledge
   # Optional: use a deployed custom proactive skill instead of the bundled copy.
   # router_skill_path: skills/note-taking/local-knowledge-router/SKILL.md
   custom_skill_dirs: [custom_skills]
@@ -417,7 +416,10 @@ hermes plugins enable local_knowledge
 </tr>
 </tbody></table>
 <p>All nested <code>okf</code> keys also accept their flat <code>okf_*</code> form. YAML lists are preferred in <code>config.yaml</code>; comma-separated or bracket-list strings written by <code>hermes config set</code> are normalized.</p>
-<p>Each invocation follows Hermes' context-local active profile, including hosts that keep multiple profile managers in one process. By default, each profile therefore uses its own config, runtime artifacts, index, telemetry, and learned feedback under <code>$HERMES_HOME/local_knowledge</code>. A shared <code>source_root</code> is safe when profiles should search the same curated tree, but keep <code>state_dir</code> profile-specific unless combined telemetry and feedback are explicitly intended. Process-level <code>LOCAL_KNOWLEDGE_ROOT</code> and <code>LOCAL_KNOWLEDGE_STATE_DIR</code> overrides still apply to every profile in that process.</p>
+<h4>Multiple agents</h4>
+<p>Set <code>source_root</code> to share a curated source tree, and leave <code>state_dir</code> and <code>hermes_home</code> unset. Each profile uses its own runtime artifacts and builds its own index under its active <code>$HERMES_HOME/local_knowledge</code> on first lookup. Usage, feedback, and generated tool notes stay separate, even when one gateway serves multiple profiles.</p>
+<p>On Hermes versions that copy installed plugins on a config clone, use <strong>Clone from agent</strong> or <code>hermes profile create &lt;name&gt; --clone</code> to inherit the plugin and <code>source_root</code> without copying generated state. An agent created from scratch must have the plugin installed and enabled in its profile; installing the directory plugin in one profile does not install it in every new profile.</p>
+<p>Only set <code>state_dir</code> for a profile-specific placement override. Cloning copies explicit paths, including the <code>index_dir</code> alias. A process-wide <code>LOCAL_KNOWLEDGE_STATE_DIR</code> can also point multiple profiles at one directory. Sharing writable state can replace one profile's cron, MCP, or skill inventory with another's and mix feedback and tool-note queues. <code>hermes -p &lt;name&gt; local-knowledge doctor</code> checks for matching paths in saved profile configs under the same Hermes root, using the current process environment (it does not load other profiles' <code>.env</code> files). The check is advisory: it does not change config or move data. Back up existing state before removing an old override if you want to retain it.</p>
 <p>When <code>source_root</code> is omitted, runtime skills, cron jobs, and MCP configuration are still indexed from <code>$HERMES_HOME</code>, but arbitrary root-level Markdown is not included by default. Generated state belongs outside a source repository and must not be committed.</p>
 <h3>Verified-routing shadow mode (off by default)</h3>
 <p>An optional shadow lane captures task-linked searches with separate immediate lookup intent, investigates selected current Markdown/script sources, and verifies useful evidence coverage against the complete baseline. Candidates are leads, not a mandatory reading list; source availability is selection advice. Exact bounded excerpts carry whole-file hashes and line provenance but do not claim complete content inspection. <strong>Search results never change.</strong> Exact recurrence has a cheap freshness/contract gate; a bounded detached-worker applicability check can label paraphrases or changed answer quantities as asynchronous <strong>would-reuse</strong> when the same sources cover them. Lexical shortlisting is not the semantic verdict, and neither path demonstrates savings.</p>
@@ -552,7 +554,7 @@ git diff --check
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 70.5K</div>
+        <div class="stars">★ 70.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -572,7 +574,7 @@ git diff --check
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 329</div>
+        <div class="stars">★ 327</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
