@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel#software",
   "name": "agentiker-code-intel",
-  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes tools for symbol lookup, references, dependency analysis, refactoring, and diagnostics.",
+  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes features such as symbol lookup, references, dependency analysis, diagnostics, and dry-run refactoring.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-code-intel",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-11T13:11:13.000Z",
+  "dateModified": "2026-12-11T14:13:22.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">330·repos</span>
-    <span id="meta-version">hermes·v1.0.0</span>
+    <span id="meta-version">hermes·v1.0.2</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes tools for symbol lookup, references, dependency analysis, refactoring, and diagnostics.</p>
+    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes features such as symbol lookup, references, dependency analysis, diagnostics, and dry-run refactoring.</p>
     <ul class="summary-highlights">
-      <li>Offers 70 tools, with selectable profiles.</li>
-      <li>Includes LSP features with AST fallbacks for some tools.</li>
-      <li>Can build a persistent project knowledge graph in SQLite.</li>
+      <li>Provides 70 code intelligence tools.</li>
+      <li>Supports nine languages, including Python, Go, and Rust.</li>
+      <li>Can build a persistent SQLite Knowledge Graph.</li>
     </ul>
   </div>
 </section>
@@ -269,9 +269,9 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 <h3>🛠 Tools</h3>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.6.118-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-5200%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.6.118</p>
-<p><strong>Tests:</strong> 5200 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.6.119-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-5222%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.6.119</p>
+<p><strong>Tests:</strong> 5222 tests</p>
 <p><strong>Tools (70):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -598,22 +598,9 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.6.118] — 2026-12-10</h3>
-<p>Fixwelle 4 der Bughunt-Runde 43 — P3-Sammelposten und die drei P2-Reste.
-Bericht: <code>references/bughunt-runde43.md</code>.</p>
-<p>Dry-Run sagt jetzt dasselbe wie der Apply:</p>
-<ul>
-<li><strong><code>batch_refactor</code></strong> zeigte im Dry-Run <code>new: ""</code> — als wuerde geloescht. Das
-Rewrite-Template wird nun in beiden Zweigen als <code>new</code> gesetzt und mit
-<code>new_is_template: true</code> markiert (R43-f843f807).</li>
-<li><strong><code>insert_before</code>/<code>insert_after</code></strong> gaben im Dry-Run den Roh-code aus statt des
-eingerueckten Blocks, den der Apply schreibt, und liefen vor der
-Syntaxpruefung — ein kaputter Block meldete <code>ok</code>, der Apply verweigerte.
-Beide zeigen jetzt <code>insertion</code> = geschriebener Text (plus <code>raw_code</code>) und
-verweigern wie der Apply (R43-778ca5a6).</li>
-<li><strong><code>insert_after</code></strong> haengte am Dateiende zwei Schlussumbrueche an
-(R43-f06dd036).</li>
-</ul>
+<h3>[0.6.119] — 2026-12-11</h3>
+<p>Fixwelle 1 der Bughunt-Runde 44 — die drei P1.
+Bericht: <code>references/bughunt-runde44.md</code>, Nachstellung: <code>scratch/r44-code-intel/verifiziert.md</code>.</p>
 
 
 <h3>⚠️ Limitations</h3>

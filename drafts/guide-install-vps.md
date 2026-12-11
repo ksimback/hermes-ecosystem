@@ -1,6 +1,6 @@
 # How to Install Hermes Agent on a VPS (Always-On Server Setup)
 
-The VPS/server install guide. Live version: https://hermesatlas.com/guide/install/vps/ — facts sourced from the official docs. Current release is v1.0.0 (as of 2026-12-08).
+The VPS/server install guide. Live version: https://hermesatlas.com/guide/install/vps/ — facts sourced from the official docs. Current release is v1.0.2 (as of 2026-12-11).
 
 ## TL;DR
 
@@ -8,7 +8,7 @@ A **$5 VPS (1 CPU, 1 GB RAM)** is enough to run Hermes as an always-on agent —
 
 **Connect over SSH, not your provider's browser console** — official docs warn that browser-based VPS consoles (Hetzner Cloud and others) mis-transmit characters like `:` and `@`, silently corrupting `docker run -v/-e` arguments and pasted API keys.
 
-This guide covers Hermes Agent **v1.0.0**.
+This guide covers Hermes Agent **v1.0.2**.
 
 ## Sizing
 
