@@ -43,8 +43,6 @@
       "roboticforce/sugar": "Sugar is a local-first Hermes memory provider with project- and global-level SQLite recall, checkpoints, and memory mirroring. Its SQLite queue supports priorities, dependencies, hold and release, and retries; a dashboard shows agent activity, task history, and reported spend.",
       "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal of a long Claude Code or Codex session from its first user turn, helping users restate that goal before continuing. It offers goals, first-sentence, and full extraction modes, plus a Hermes Agent pre_llm_call hook and a portable skill/plugin surface for Claude Code, Codex CLI, and Gemini CLI.",
       "moorcheh-ai/memanto": "Memanto makes agent memory searchable immediately after a write, without an LLM call. It also preserves history when newer knowledge supersedes older information and supports local use with optional hosted sync.",
-      "plur-ai/plur": "Plur stores shared memory in plain-text YAML using its open engram format. It shares memory across sessions and MCP tools, with local search and a keyword fallback.",
-      "agentscope-ai/ReMe": "ReMe turns conversations into searchable Markdown memory, using frontmatter and wikilinks for durable notes. It connects with Hermes over HTTP or an embedded backend and also provides workspace access through CLI, HTTP, MCP, and Python APIs.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne provides memory storage and recall for Hermes agents through a Python SDK, installable as mnemosyne-memory. Its MCP server supports stdio, SSE, and Streamable HTTP.",
       "unibaseio/membase": "Membase provides hosted and local memory options, with support for adding and searching facts and documents. Its Hermes offering includes scoped recall, explicit saves, and opt-in user-turn capture, alongside Python and TypeScript clients, a CLI, and an MCP server.",
       "vectorize-io/hindsight": "Hindsight provides long-term agent memory through retain, recall, and reflect workflows. It offers Python, Node.js, and Go clients, hosted or self-hosted deployment, and connections to multiple LLM providers.",
@@ -57,9 +55,12 @@
       "itpartypattaya/hermes-dreaming": "Hermes Dreaming is a skill and plugin for scheduled, deterministic memory consolidation and human-guided fact cleanup. It corroborates facts mentioned by humans on distinct days, screens candidates for secrets, prompt injection, and expired events, and records candidates with their provenance in a diary.",
       "stepanov1975/hermes-local-knowledge": "Hermes Local Knowledge indexes configured local sources and selected Hermes runtime artifacts to support local capability discovery and routing. Its plugin registers five tools in the local_knowledge toolset, including tools for feedback and usage reports.",
       "ClaudioDrews/memory-os": "Memory OS indexes Hermes conversation history in Qdrant and combines persistent memory with structured facts that use trust scoring. It runs locally and adds fabric recall and an auto-curated wiki to its seven-layer memory system.",
-      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin with an embedded backend that needs no separate server. Its recall results explain why each memory was retrieved, while canonicalization and contradiction tracking help manage duplicate or conflicting entries."
+      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin with an embedded backend that needs no separate server. Its recall results explain why each memory was retrieved, while canonicalization and contradiction tracking help manage duplicate or conflicting entries.",
+      "agentscope-ai/ReMe": "ReMe turns conversations into durable, searchable Markdown memory, with frontmatter and wikilinks. Its daily notes and long-term knowledge features, plus HTTP and embedded-backend integrations with Hermes, make it a file-native option for persistent recall.",
+      "plur-ai/plur": "Plur provides shared memory across MCP tools and sessions using an open YAML format that people can inspect, edit, or delete directly. Its local search can fall back to keyword search, making it a straightforward shared-memory option for multi-agent systems.",
+      "blok-hamster/hermes-plugin-openloft-memory": "OpenLoft Memory recalls stored information before each Hermes turn and ingests new information afterward, with ingestion running in the background. The plugin uses only Python’s standard library; its forgetting behavior invalidates retrieval without erasing stored records."
     },
-    "generatedAt": "2026-12-11T03:47:40.947Z",
+    "generatedAt": "2026-12-11T13:16:25.131Z",
     "version": 1
   },
   "top-skills": {
@@ -162,9 +163,9 @@
       "rlaope/oh-my-hermes": "oh-my-hermes provides Hermes Agent with a coding harness, long-term memory system, optimized subagents, and automatic model routing. It runs ready graph nodes in parallel with separate write scopes, routes work lanes by category through configurable model chains, and reviews and ranks memory candidates for recall in the next session.",
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents work with shared context, files, apps, and tasks. It supports references to conversations, files, app outputs, and tasks, and describes coordinating agent work in parallel or in sequence.",
       "regents-ai/keyfleet": "Keyfleet supports collaboration between people and AI agents, with tasks in its ActiveGraph workflow grounded in evidence and independent peer review. It also includes smart contracts and a Marimo notebook worker, distinguishing it with a combination of reviewed task work and contract-based features.",
-      "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client where a commander LLM dispatches sub-agents in parallel or in series. Projects retain goals, rules, memory, and files across conversations, while agents can self-evolve through reflection and skill crystallization; it also includes 16 built-in specialist agents and supports automatically advancing to-dos and scheduled automations."
+      "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in specialist agents, scheduled automations, and automatic to-do progression; agents can also improve through reflection and skill crystallization, while data stays on your computer unless you choose to sync or share it."
     },
-    "generatedAt": "2026-12-10T23:11:07.529Z",
+    "generatedAt": "2026-12-11T13:16:28.116Z",
     "version": 1
   },
   "developer-tools": {
@@ -190,10 +191,10 @@
       "Sahil-SS9/hermes-project-stewardship": "Hermes Project Stewardship helps agent fleets manage projects by checking project evidence before proposing changes and turning backlog gaps into initiatives. It includes dashboards, Kanban boards, workflows, and an approval inbox, with autonomy policies that can narrow bots’ existing permissions.",
       "Javis603/token-monitor": "Token Monitor is a real-time widget that tracks token usage, costs, and rate limits across 56+ AI coding tools, including Hermes Agent, Claude Code, and Codex. It adds historical trends, usage breakdowns, and multi-device sync for developers monitoring activity across tools and devices.",
       "42-evey/evey-setup": "evey-setup helps developers get a hermes-agent stack running with LiteLLM, Ollama, and optional supporting services. It offers plugin selection across six categories and requires Docker Compose v2, Git, and an OpenRouter API key.",
-      "hashgraph-online/hol-guard": "HOL Guard reviews AI agent actions before they run, with policy-based options to allow, block, or request approval. It covers risks including tool use, secret access, prompt injection, packages, MCP servers, plugins, and skills; optional Guard Cloud adds shared history and team policy.",
-      "hermes-labs-ai/lintlang": "Lintlang is a local, deterministic linter for agent instructions, tool definitions, and supported prompt code, with a Hermes Agent plugin that checks changed files at pre_verify. It runs without model calls or network access and can report advisory findings or fail CI at configurable thresholds."
+      "hermes-labs-ai/lintlang": "Lintlang is a local, deterministic linter for agent instructions, tool definitions, and supported prompt code, with a Hermes Agent plugin that checks changed files at pre_verify. It runs without model calls or network access and can report advisory findings or fail CI at configurable thresholds.",
+      "hashgraph-online/hol-guard": "hol-guard is an open-source runtime security tool for AI agents that detects secret exposure, destructive operations, prompt injection, and supply-chain risks. Its CLI and local dashboard support approvals and decision history, while optional Guard Cloud adds shared history, team policy, and fleet management."
     },
-    "generatedAt": "2026-12-11T03:47:43.911Z",
+    "generatedAt": "2026-12-11T13:16:32.031Z",
     "version": 1
   },
   "workspaces-and-guis": {

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bielcarpi/hermes-live-voice — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Live Voice adds continuous voice conversation to Hermes Dashboard Chat while Hermes handles tasks in the background. It supports OpenAI Realtime, Gemini…">
+<meta name="description" content="Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini…">
 <link rel="canonical" href="https://hermesatlas.com/projects/bielcarpi/hermes-live-voice">
 <meta property="og:title" content="bielcarpi/hermes-live-voice — Hermes Atlas">
-<meta property="og:description" content="Hermes Live Voice adds continuous voice conversation to Hermes Dashboard Chat while Hermes handles tasks in the background. It supports OpenAI Realtime, Gemini…">
+<meta property="og:description" content="Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/bielcarpi/hermes-live-voice">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bielcarpi/hermes-live-voice — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Live Voice adds continuous voice conversation to Hermes Dashboard Chat while Hermes handles tasks in the background. It supports OpenAI Realtime, Gemini…">
+<meta name="twitter:description" content="Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-live-voice&amp;subtitle=Self-hosted+realtime+voice+gateway+for+Hermes+Agent.+Keep+talking+while+Hermes+runs+background+tasks+through+local%2C+Gemini+Live%2C+and+OpenAI+Realtime+adapters.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/bielcarpi/hermes-live-voice#software",
   "name": "hermes-live-voice",
-  "description": "Hermes Live Voice adds continuous voice conversation to Hermes Dashboard Chat while Hermes handles tasks in the background. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon, with a gateway that keeps task progress and results on disk.",
+  "description": "Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon, with task progress and results retained across voice disconnects and gateway restarts.",
   "url": "https://hermesatlas.com/projects/bielcarpi/hermes-live-voice",
   "codeRepository": "https://github.com/bielcarpi/hermes-live-voice",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "bielcarpi",
     "url": "https://github.com/bielcarpi"
   },
-  "dateModified": "2026-12-08T20:05:01.000Z",
+  "dateModified": "2026-12-11T09:32:17.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 102
+    "userInteractionCount": 103
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">329·repos</span>
+    <span id="meta-count">330·repos</span>
     <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,11 +120,11 @@
   <p class="project-desc">Self-hosted realtime voice gateway for Hermes Agent. Keep talking while Hermes runs background tasks through local, Gemini Live, and OpenAI Realtime adapters.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 102</span>
+    <span class="stars">★ 103</span>
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-11</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Live Voice adds continuous voice conversation to Hermes Dashboard Chat while Hermes handles tasks in the background. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon, with a gateway that keeps task progress and results on disk.</p>
+    <p class="summary-text">Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon, with task progress and results retained across voice disconnects and gateway restarts.</p>
     <ul class="summary-highlights">
-      <li>Voice conversations can continue while background tasks run.</li>
+      <li>Voice runs in the Hermes Dashboard browser Chat.</li>
       <li>Supports OpenAI Realtime, Gemini Live, and local speech.</li>
-      <li>Tasks and results persist across voice disconnects and gateway restarts.</li>
+      <li>Background tasks continue after voice disconnects.</li>
     </ul>
   </div>
 </section>
@@ -211,6 +211,7 @@ hermes dashboard
 <p>The voice provider handles speech and turn-taking. Hermes owns the conversation, memory, tools, and task execution. A small gateway between them keeps task progress and results on disk.</p>
 <p>Good to know:</p>
 <ul>
+<li>Voice runs in the Hermes Dashboard in your browser, not yet in Hermes Desktop or the Webapp. Hermes 1.0 deprecates the Dashboard but still ships it; Desktop support is the next priority.</li>
 <li>Voice attaches to a saved chat. Hermes's plugin SDK can't reach an unsaved chat yet, and voice turns appear in the transcript when you reopen the conversation.</li>
 <li>Tasks run one at a time by default.</li>
 <li>If Hermes Agent itself restarts, work in progress is lost. Those tasks show as <code>unknown</code> instead of a guessed result.</li>

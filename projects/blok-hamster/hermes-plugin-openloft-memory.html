@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>blok-hamster/hermes-plugin-openloft-memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
+<meta name="description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<link rel="canonical" href="https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory">
+<meta property="og:title" content="blok-hamster/hermes-plugin-openloft-memory — Hermes Atlas">
+<meta property="og:description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-openloft-memory&amp;subtitle=OpenLoft+Memory+for+Hermes+Agent+%E2%80%94+persistent+long-term+memory%3A+recall+before+every+turn%2C+ingest+after+every+turn%2C+loft_*+memory+tools.+Zero-dependency+memory+provider+plugin.&amp;kind=project+%C2%B7+memory">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="blok-hamster/hermes-plugin-openloft-memory — Hermes Atlas">
+<meta name="twitter:description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-openloft-memory&amp;subtitle=OpenLoft+Memory+for+Hermes+Agent+%E2%80%94+persistent+long-term+memory%3A+recall+before+every+turn%2C+ingest+after+every+turn%2C+loft_*+memory+tools.+Zero-dependency+memory+provider+plugin.&amp;kind=project+%C2%B7+memory">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-plugin-openloft-memory" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory#software",
+  "name": "hermes-plugin-openloft-memory",
+  "description": "OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five `loft_*` tools for recall, curation, forgetting, stats, and search, and supports hosted or self-hosted backends.",
+  "url": "https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory",
+  "codeRepository": "https://github.com/blok-hamster/hermes-plugin-openloft-memory",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "blok-hamster",
+    "url": "https://github.com/blok-hamster"
+  },
+  "dateModified": "2026-11-23T20:37:33.000Z",
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">330·repos</span>
+    <span id="meta-version">hermes·v1.0.0</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/lists/best-memory-providers">memory &amp; context</a><span class="sep">/</span>hermes-plugin-openloft-memory
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">blok-hamster</span><span class="slash">/</span>hermes-plugin-openloft-memory
+  </h1>
+  <p class="project-desc">OpenLoft Memory for Hermes Agent — persistent long-term memory: recall before every turn, ingest after every turn, loft_* memory tools. Zero-dependency memory provider plugin.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 0</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-11-23</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/blok-hamster/hermes-plugin-openloft-memory" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five `loft_*` tools for recall, curation, forgetting, stats, and search, and supports hosted or self-hosted backends.</p>
+    <ul class="summary-highlights">
+      <li>Recall is injected before each turn; ingestion runs in the background.</li>
+      <li>The client uses only Python’s standard library.</li>
+      <li>Forgetting invalidates retrieval but does not erase stored records.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <h2>OpenLoft Memory — a Hermes memory provider plugin</h2>
+<p>Persistent, graph-backed long-term memory for <strong>any</strong> <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a>
+deployment, backed by OpenLoft Memory. Recall is injected before every turn,
+turns are ingested after every turn, and the agent gets five <code>loft_*</code> memory
+tools. Works with the hosted service or a self-hosted memory backend.</p>
+<p>Zero Python dependencies — the client is pure stdlib, so the plugin installs
+with no dependency consent step anywhere.</p>
+<h3>What the agent gets</h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Automatic recall</td>
+<td>Relevant memory injected as context before every LLM turn (fail-open: an unavailable backend degrades to "no memories", never a failed turn)</td>
+</tr>
+<tr>
+<td>Automatic ingest</td>
+<td>Every completed turn is persisted on a background thread; extraction runs server-side; at most one ingest in flight, queued turns never block the agent</td>
+</tr>
+<tr>
+<td><code>loft_recall(query)</code></td>
+<td>On-demand read-only retrieval</td>
+</tr>
+<tr>
+<td><code>loft_remember(text)</code></td>
+<td>Explicit curation ("remember that I prefer dark mode")</td>
+</tr>
+<tr>
+<td><code>loft_forget(entity_or_id)</code></td>
+<td><strong>Temporal invalidation</strong> — the fact stops being retrieved; the write-ahead log retains it. This is <strong>not</strong> erasure</td>
+</tr>
+<tr>
+<td><code>loft_stats()</code></td>
+<td>Turn number plus hot/cold/event counts for this agent's store</td>
+</tr>
+<tr>
+<td><code>loft_search(query)</code></td>
+<td>Scored vector search over stored records</td>
+</tr>
+</tbody></table>
+<p>Facts decay on a curve and consolidation folds duplicates server-side — fading
+is a designed property (OpenLoft's NM-AFC engine), not data loss.</p>
+<p>Only one external memory provider may be active per agent (<code>memory.provider</code>).</p>
+<h3>Install</h3>
+<pre><code class="language-bash"># drop-in install (catalog listing is a separate human-reviewed track)
+git clone https://github.com/blok-hamster/hermes-plugin-openloft-memory \
+      "$HOME/.hermes/plugins/openloft-memory"
+
+hermes plugins enable openloft-memory   # prompts for OPENLOFT_MEMORY_API_KEY
+hermes openloft-memory health
+</code></pre>
+<p>Get a key first:</p>
+<ul>
+<li><p><strong>Hosted</strong>: OpenLoft dashboard → Memory → Connections → mint. The secret is
+shown exactly once. (<code>https://www.openloft.xyz/memory/connections</code>)
+Check the service is live for your account before first use.</p>
+</li>
+<li><p><strong>Self-hosted</strong>: run the OpenLoft memory service, then mint from the same
+dashboard when it is wired through the platform backend, or generate a
+service key directly:</p>
+<pre><code class="language-bash">python -c "from app.auth import generate_key; print(generate_key('my_tenant'))"
+</code></pre>
+</li>
+</ul>
+<p>The key embeds the tenant (<code>nmafc_&lt;tenant&gt;.&lt;secret&gt;</code>); nothing a request header
+says can switch tenants after that.</p>
+<p>Then select the provider:</p>
+<pre><code class="language-bash">hermes memory setup        # or the Desktop → Capabilities → Memory panel
+</code></pre>
+<h3>Configuration</h3>
+<p>Stored as the plugin's own flat JSON (the same file the Desktop panel edits):
+<code>$HERMES_HOME/openloft-memory/config.json</code>. The key itself is a secret: it is
+stored as <code>OPENLOFT_MEMORY_API_KEY</code> in the profile <code>.env</code> and read at runtime
+through <code>agent.secret_scope.get_secret()</code> — never from raw environment
+variables, so profile isolation holds under multiplexed gateways.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>base_url</code></td>
+<td><code>https://api.openloft.xyz/api/memory</code></td>
+<td>Hosted edge. Self-hosted: <code>http://&lt;host&gt;:8100/v1/memory</code></td>
+</tr>
+<tr>
+<td><code>api_key</code></td>
+<td>—</td>
+<td><code>nmafc_&lt;tenant&gt;.&lt;secret&gt;</code>; the key carries the tenant</td>
+</tr>
+<tr>
+<td><code>agent_id</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code> → <code>OPENLOFT_MEMORY_AGENT_ID</code> env → Hermes profile name → <code>hermes</code>. One agent id = one memory pool</td>
+</tr>
+<tr>
+<td><code>conversation_scope</code></td>
+<td><code>agent</code></td>
+<td><code>agent</code> (recommended, survives session-id rotation) | <code>session</code> (one pool per Hermes session — fragments when sessions rotate) | <code>shared</code> (the tenant's pre-agent store)</td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td><code>8</code></td>
+<td>Recall breadth</td>
+</tr>
+<tr>
+<td><code>inject_budget</code></td>
+<td><code>6000</code></td>
+<td>Max chars of recalled context injected per turn</td>
+</tr>
+<tr>
+<td><code>ingest_enabled</code></td>
+<td><code>true</code></td>
+<td>Persist turns. Non-primary agent contexts (cron, subagents) are skipped unless <code>ingest_nonprimary</code> is set</td>
+</tr>
+<tr>
+<td><code>toolset_enabled</code></td>
+<td><code>true</code></td>
+<td>Expose the <code>loft_*</code> tools</td>
+</tr>
+<tr>
+<td><code>warm_next_turn</code></td>
+<td><code>true</code></td>
+<td>Cheap background recall after each turn to keep the backend's store instance warm</td>
+</tr>
+<tr>
+<td><code>pre_compress_archive</code></td>
+<td><code>false</code></td>
+<td><strong>Phase 3</strong>: archive transcript evidence before context compression via <code>on_pre_compress</code>, idempotent by content digest; forced when Hermes sets <code>require_checkpoint</code> (<code>compression.checkpoint_required: true</code>)</td>
+</tr>
+<tr>
+<td><code>memory_write_mirror</code></td>
+<td><code>false</code></td>
+<td><strong>Phase 3</strong>: mirror explicit MEMORY.md / USER.md writes into OpenLoft via <code>on_memory_write</code>; destructive writes are skipped when no <code>previous_content</code> is seen</td>
+</tr>
+</tbody></table>
+<h4>Agent ID &amp; Conversation ID</h4>
+<p>These two values determine where memories are stored in the OpenLoft substrate.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>agent_id</code></td>
+<td><code>auto</code></td>
+<td>Resolves to: config → <code>OPENLOFT_MEMORY_AGENT_ID</code> env → Hermes profile name → <code>hermes</code>. One agent id = one isolated memory pool. Change it to isolate memories between different agents/users.</td>
+</tr>
+<tr>
+<td><code>conversation_scope</code></td>
+<td><code>agent</code></td>
+<td><code>agent</code> (recommended) uses one pool per agent, immune to session rotation. <code>session</code> uses one pool per Hermes session — memories fragment if the session id rotates. <code>shared</code> uses the tenant's pre-agent store, visible to all agents.</td>
+</tr>
+</tbody></table>
+<p><strong>Change <code>agent_id</code>:</strong></p>
+<pre><code class="language-bash"># Option A: Environment variable (takes effect immediately)
+export OPENLOFT_MEMORY_AGENT_ID="my-agent"
+
+# Option B: Via Hermes setup (persisted)
+hermes memory setup   # select openloft-memory, set agent_id
+</code></pre>
+<p><strong>Change <code>conversation_scope</code>:</strong></p>
+<pre><code class="language-bash">hermes memory setup   # select openloft-memory, set conversation_scope to session or shared
+</code></pre>
+<p><strong>Defaults:</strong> <code>agent_id</code> resolves to <code>hermes</code> and <code>conversation_scope</code> is <code>agent</code> — all memories go into the default pool for the <code>hermes</code> agent. This works out of the box for single-agent setups.</p>
+<h3>Self-hosting</h3>
+<p>Point <code>base_url</code> at your memory service (<code>http://&lt;host&gt;:8100/v1/memory</code>) and
+mint keys per tenant. One caveat for self-hosted operators: the service's
+<code>POST /forget</code> currently passes <code>record_id</code>/<code>entity_name</code> to the engine without
+the charset allowlist its <code>GET /records/{id}</code> routes use — this plugin's client
+refuses values outside <code>[A-Za-z0-9_-]</code> before the wires as defense-in-depth.
+Patching the route to call <code>_path_value()</code> closes it server-side (see the
+memory service repo's <code>INTEGRATION.md</code>, open item 6).</p>
+<h3>Disclosure</h3>
+<p>Things you would want to know before installing:</p>
+<ul>
+<li><strong>Network calls</strong>: every memory operation talks HTTPS to your configured
+backend — the hosted OpenLoft service by default (<code>api.openloft.xyz</code>), or
+your own server. No other third-party endpoints are contacted.</li>
+<li><strong>Conversation content leaves the machine</strong>: completed turns (user and
+assistant text; Hermes may pass tool calls and tool results in the same
+turn's transcript) are sent to that backend for extraction and storage. If
+your workspace content appears in tool output, it can appear in memory.
+Set <code>ingest_enabled: false</code> to keep writes off while keeping the tools.</li>
+<li><strong>Stored credential</strong>: <code>OPENLOFT_MEMORY_API_KEY</code> is stored via Hermes and
+treated like a password.</li>
+<li><strong>Usage metering</strong>: the hosted service meters usage per tenant, server-side.
+The plugin sends no telemetry of its own.</li>
+<li><strong>Forgetting is invalidation, not deletion</strong>: <code>loft_forget</code> and future
+retention semantics keep server-side logs; retention arises from decay.</li>
+</ul>
+<h3>Design notes</h3>
+<ul>
+<li><strong>Reads fail open, writes fail visible.</strong> A recall that hits an unreachable
+backend returns nothing (your turn continues without injected memory — every
+error is logged). Tool calls and ingest report their errors so you can act.</li>
+<li><strong>The recall budget is bounded</strong>: per-socket timeouts (<code>recall</code> 8s) and a
+6,000-char injection cap, head/tail-trimmed.</li>
+<li><strong>Profile isolation by construction</strong>: every client/store binding is made in
+<code>initialize()</code> per instance; background threads are spawned through
+Hermes' <code>spawn_context_thread</code> (contextvars-bound), never a bare thread.</li>
+<li><strong>Identity mapping works anywhere</strong>: agent id resolves from config → env →
+the active Hermes profile name → <code>hermes</code>; conversation ids are sanitized
+into the substrate's <code>[A-Za-z0-9_-]</code> charset with a None-omission for the
+default pool.</li>
+<li><strong>Phase 3 hardening hooks</strong> (stub-verified; Hermes verification pending the
+1.9 session):<ul>
+<li><code>on_pre_compress(messages, *, require_checkpoint=False)</code> — digests the
+transcript (SHA-256), persists it via <code>remember</code> only when
+<code>pre_compress_archive</code> or <code>require_checkpoint</code> is set, and skips identical
+digests (client-side idempotency). Compression never blocks on it.</li>
+<li><code>on_memory_write(action, target, content, metadata=None)</code> — mirrors
+MEMORY.md / USER.md edits into OpenLoft when <code>memory_write_mirror</code> is set;
+destructive writes (edit/delete/replace) are skipped unless
+<code>previous_content</code> is present.</li>
+<li>Timing: every client call logs duration (ms) and outcome (ok /
+rate-limited / error).</li>
+</ul>
+</li>
+</ul>
+<h3>Development</h3>
+<pre><code class="language-bash">python3 -m pip install pytest        # stdlib-only suite; hermes-dependent tests skip
+python3 -m pytest tests/ -q
+
+# inside a Hermes environment:
+hermes plugins doctor . --ci
+hermes plugins validate . --install-deps    # the same check catalog CI runs
+
+# contract suite against the REAL memory service (boots it right here with
+# deterministic provider fakes at the engine boundary — no model downloads,
+# no keys in your tree):
+../backend/memory-service/.venv-test/bin/python scripts/run_contract_suite.py
+# options: --port 8123 --watch   (keep serving to curl by hand)
+</code></pre>
+<h3>License</h3>
+<p>MIT — see <code>LICENSE</code>.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in memory &amp; context</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/mem0ai/mem0">
+        <div class="stars">★ 70.3K</div>
+        <div class="name"><span class="org">mem0ai /</span> mem0</div>
+      </a>
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 70.3K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
+      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      </a>
+      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
+        <div class="stars">★ 392</div>
+        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      </a>
+      <a class="related-row" href="/projects/yoloshii/ClawMem">
+        <div class="stars">★ 214</div>
+        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      </a>
+      <a class="related-row" href="/projects/Signet-AI/signetai">
+        <div class="stars">★ 322</div>
+        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      </a>
+      <a class="related-row" href="/projects/plur-ai/plur">
+        <div class="stars">★ 329</div>
+        <div class="name"><span class="org">plur-ai /</span> plur</div>
+      </a>
+      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
+        <div class="stars">★ 52</div>
+        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      </a>
+    </div>
+    <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
