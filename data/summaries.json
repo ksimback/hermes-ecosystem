@@ -1450,14 +1450,14 @@
     "auditedAt": "2026-07-14T21:37:29.864Z"
   },
   "yantrikos/yantrikdb-hermes-plugin": {
-    "summary": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend as the default. It canonicalizes duplicate memories, tracks conflicts, and attaches scoring reasons to recalled results; it also supports memory maintenance and a self-directing gap-to-task loop.",
+    "summary": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and recall results that include reasons; it can also run maintenance and surface knowledge gaps, tasks, and an agenda.",
     "highlights": [
-      "Default backend runs in-process without a separate server.",
+      "Default embedded backend requires no separate server.",
       "Recall results include a why_retrieved reason.",
-      "Tracks conflicts and canonicalizes duplicate memories."
+      "Tracks contradictions and canonicalizes duplicate memories."
     ],
-    "readmeHash": "9b7ff0ac5e5b337b123c1bbc778ce942b6b3d67120d02907bea3cb04fd3d720a",
-    "generatedAt": "2026-12-09T11:52:25.586Z",
+    "readmeHash": "c79b2b4a5299496dc4681a31b107a358250e94d7be232946f121495998af2a96",
+    "generatedAt": "2026-12-11T03:47:18.142Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2448,14 +2448,14 @@
     "auditedAt": "2026-11-23T19:34:32.002Z"
   },
   "IVRZ-da/agentiker-code-intel": {
-    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes tools for symbol lookup, references, refactoring, dependency analysis, and project metrics.",
+    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. It supports nine listed languages and includes tools for symbol lookup, references, dependency analysis, refactoring, and diagnostics.",
     "highlights": [
-      "Provides 70 tools across search, editing, and LSP profiles.",
-      "Supports C, C++, Go, Java, JavaScript, Python, Rust, TSX, and TypeScript.",
-      "AST-based refactoring tools use dry-run by default."
+      "Offers 70 tools, with selectable profiles.",
+      "Includes LSP features with AST fallbacks for some tools.",
+      "Can build a persistent project knowledge graph in SQLite."
     ],
-    "readmeHash": "a0409e60f7c880f14a2a0e9da3ad933649bc91540bba9a7889a1a9af22030190",
-    "generatedAt": "2026-12-10T23:10:29.554Z",
+    "readmeHash": "c389248b23f4bb6c941ac79f49b733ff61247f98acebb0b2cee9bcaab4c72848",
+    "generatedAt": "2026-12-11T03:47:22.682Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2542,14 +2542,14 @@
     "audit": "pass"
   },
   "ClaudioDrews/memory-os": {
-    "summary": "Memory OS adds long-term memory to Hermes Agent using seven memory layers, structured facts with trust scoring, semantic search across conversations, and a self-curating wiki. Its memory infrastructure runs on the user's machine and supports multiple LLM providers.",
+    "summary": "Memory OS adds seven memory layers to Hermes Agent, including structured facts, semantic search across conversations, and an auto-curated wiki. Its memory infrastructure runs on the user's machine and supports any LLM provider; it injects relevant context into sessions.",
     "highlights": [
-      "Provides automatic context injection and semantic search.",
-      "Supports local embedding endpoints and multiple LLM providers.",
-      "Includes a wiki ingestion and curation pipeline."
+      "Indexes Hermes conversation history in Qdrant.",
+      "Supports structured facts with trust scoring.",
+      "Runs memory infrastructure locally."
     ],
-    "readmeHash": "940e0f6f89ab50c55eb6409abc469a413ce724daffbe9583d561c5c2309c304c",
-    "generatedAt": "2026-12-10T23:10:35.109Z",
+    "readmeHash": "10dc1d87b0a173eff1d6f1bd796198a36f958c19ccf9f84d0dfba32249102849",
+    "generatedAt": "2026-12-11T03:47:23.621Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2721,14 +2721,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and schemas for issues such as ambiguous tools, missing bounds, and schema gaps, and can emit JSON, SARIF, and GitLab Code Quality reports.",
+    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
     "highlights": [
-      "Scans supported agent instruction files and tool definitions.",
-      "Findings include specific fixes and line references when available.",
+      "Scans instruction files, tool definitions, and supported prompt code.",
+      "Runs without model calls or network access.",
       "Supports advisory findings and configurable CI failure thresholds."
     ],
-    "readmeHash": "b5dfda89551c2373659de9b38a4d541a49a445e15b3833b1c8d00be015da8c8d",
-    "generatedAt": "2026-12-10T23:10:18.084Z",
+    "readmeHash": "ede0977172c03c184cce35a294e886e430cfcf4ccf082ceace0dfc08749d1f46",
+    "generatedAt": "2026-12-11T03:47:11.968Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3790,18 +3790,17 @@
     "auditedAt": "2026-10-26T14:38:54.100Z"
   },
   "hashgraph-online/hol-guard": {
-    "summary": "HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.",
+    "summary": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy; it includes a CLI and local dashboard.",
     "highlights": [
-      "Manage protection and approvals with a CLI and local dashboard.",
-      "Optional Guard Cloud adds shared history, team policy, and fleet management.",
-      "Coverage depends on the events each agent exposes."
+      "Reviews agent actions before execution",
+      "Supports policy-based allow, block, or approval decisions",
+      "Optional Guard Cloud adds shared history and team policy"
     ],
-    "readmeHash": "5d47260f02463b7e04557780502e3179e1e74c5c2df514b3e5b8032c20bd3a5b",
-    "generatedAt": "2026-12-02T03:06:29.509Z",
+    "readmeHash": "bab2afc7348fbdd039104608a8fbf715df9243af2395f900c126fce8f694a484",
+    "generatedAt": "2026-12-11T03:47:31.770Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:06:31.434Z"
+    "audit": "pass"
   },
   "rafreid/keryx": {
     "summary": "Keryx is a live, read-only dashboard for viewing activity recorded by Hermes Agent. It reads the agent’s files and presents them in a 3D force graph, with panels for sessions, tasks, analytics and logs.",
@@ -4501,5 +4500,18 @@
     "version": 1,
     "audit": "pass",
     "auditedAt": "2026-12-07T21:07:12.641Z"
+  },
+  "sobadgirl/DayDayOS": {
+    "summary": "DayDayOS is a browser-based workspace client for Hermes Agent that connects to local or remote Hermes backends. It brings BOT management, single and group chats, project workspaces, and local file editing and previews into one interface.",
+    "highlights": [
+      "Manage BOTs, skills, memories, scheduled tasks, and connections.",
+      "Organize conversations and projects with a three-column workspace.",
+      "Edit Markdown and .base views; preview or edit other file formats."
+    ],
+    "readmeHash": "722c7ff77fc02365ea7b3555e6755c425365a091fbc71e20659d30f0e77cab1e",
+    "generatedAt": "2026-12-11T03:47:36.723Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
   }
 }

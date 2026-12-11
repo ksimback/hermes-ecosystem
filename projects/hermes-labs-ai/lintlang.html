@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and…">
+<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and…">
+<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and…">
+<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Static+analysis+for+AI+agent+configs%2C+tool+descriptions%2C+and+system+prompts+%E2%80%94+catches+vague+tool+descriptions%2C+missing+stop+conditions%2C+and+schema+gaps+before+they+reach+runtime.+Z&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and schemas for issues such as ambiguous tools, missing bounds, and schema gaps, and can emit JSON, SARIF, and GitLab Code Quality reports.",
+  "description": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-10T22:11:46.000Z",
+  "dateModified": "2026-12-11T03:17:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">328·repos</span>
+    <span id="meta-count">329·repos</span>
     <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-10</span>
+    <span><span class="meta-label">updated</span>2026-12-11</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported instruction files, tool definitions, and schemas for issues such as ambiguous tools, missing bounds, and schema gaps, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
+    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks supported files for issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, and can emit JSON, SARIF, and GitLab Code Quality reports.</p>
     <ul class="summary-highlights">
-      <li>Scans supported agent instruction files and tool definitions.</li>
-      <li>Findings include specific fixes and line references when available.</li>
+      <li>Scans instruction files, tool definitions, and supported prompt code.</li>
+      <li>Runs without model calls or network access.</li>
       <li>Supports advisory findings and configurable CI failure thresholds.</li>
     </ul>
   </div>
@@ -254,6 +254,13 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
 <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/integrations.md#native-host-integrations">Claude Code project subagents</a>
 that have a name and description in YAML front matter, including nested
 files in <code>.claude/agents/</code>.</p>
+<h4>Install the Codex skill</h4>
+<p>From your Git project, use GitHub CLI 2.97.0 or later to add the pinned LintLang
+skill to Codex:</p>
+<pre><code class="language-bash">gh skill install hermes-labs-ai/lintlang lintlang --pin v0.9.0 --agent codex --scope project
+</code></pre>
+<p>The skill gives Codex project-local instructions for running LintLang and
+reviewing findings. Use one of the commands above to run the scanner.</p>
 <h3>Put it in CI</h3>
 <p><a href="https://lintlang.ai/playground#advisory-check">Build an advisory GitHub Actions workflow</a>
 for one instruction file your agent already reads. Enter its path once, then
@@ -340,7 +347,7 @@ before committing it.</p>
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 646</div>
+        <div class="stars">★ 647</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">

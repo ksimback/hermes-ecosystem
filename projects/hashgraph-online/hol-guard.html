@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hashgraph-online/hol-guard — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It…">
+<meta name="description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It…">
+<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It…">
+<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hol-guard&amp;subtitle=Open-source+antivirus+and+firewall+for+AI+agents%3A+block+risky+tools%2C+secret+access%2C+prompt+injection%2C+malicious+packages%2C+MCP+servers%2C+plugins%2C+and+skills+at+runtime.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hashgraph-online/hol-guard#software",
   "name": "hol-guard",
-  "description": "HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.",
+  "description": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy; it includes a CLI and local dashboard.",
   "url": "https://hermesatlas.com/projects/hashgraph-online/hol-guard",
   "codeRepository": "https://github.com/hashgraph-online/hol-guard",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2026-12-10T23:19:19.000Z",
+  "dateModified": "2026-12-11T03:47:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1144
+    "userInteractionCount": 1143
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">328·repos</span>
+    <span id="meta-count">329·repos</span>
     <span id="meta-version">hermes·v1.0.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-10</span>
+    <span><span class="meta-label">updated</span>2026-12-11</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI agent actions, including shell commands, file access, package installs, and MCP tool calls. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.</p>
+    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy; it includes a CLI and local dashboard.</p>
     <ul class="summary-highlights">
-      <li>Manage protection and approvals with a CLI and local dashboard.</li>
-      <li>Optional Guard Cloud adds shared history, team policy, and fleet management.</li>
-      <li>Coverage depends on the events each agent exposes.</li>
+      <li>Reviews agent actions before execution</li>
+      <li>Supports policy-based allow, block, or approval decisions</li>
+      <li>Optional Guard Cloud adds shared history and team policy</li>
     </ul>
   </div>
 </section>
@@ -368,7 +368,7 @@ plugin-scanner verify .
 <pre><code class="language-bash">plugin-scanner scan . --format sarif --output plugin-scanner.sarif
 plugin-scanner scan . --fail-on-severity high
 </code></pre>
-<p>Quality grades use the checks applicable to each package. Trust scoring has separate provenance and weights; see the <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/skill-trust-local.md">skill</a>, <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/mcp-trust-draft.md">MCP</a>, and <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/plugin-trust-draft.md">plugin</a> scoring references.</p>
+<p>Quality grades use the checks applicable to each package. See <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/scanner-score-methodology.md">how to read the scanner's security score</a> and the separate <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/skill-trust-local.md">skill</a>, <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/mcp-trust-draft.md">MCP</a>, and <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/plugin-trust-draft.md">plugin</a> trust scores.</p>
 <p><a id="ci-and-automation"></a></p>
 <h4>Package a plugin for every runtime</h4>
 <p><code>hol-guard plugin</code> is the Plugin Kit. Point it at one plugin source, such as a Claude Code plugin, Codex plugin, Gemini CLI extension, MCP Registry <code>server.json</code> or a folder of skills, and it checks the source and writes a ready-to-load copy for each agent runtime that can use it. It runs locally, reads only the folder you name and makes no network calls.</p>
@@ -822,7 +822,7 @@ uv build
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 646</div>
+        <div class="stars">★ 647</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
