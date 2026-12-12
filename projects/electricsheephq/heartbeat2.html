@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers for an agent between user messages. It runs checks without a…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers for an agent between user messages. It runs checks without a…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers for an agent between user messages. It runs checks without a…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and watcher conditions without running the model until work is due, and provides commands to inspect upcoming items and their trigger history.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers for an agent between user messages. It runs checks without a model call until work is due or a watcher condition is met, and supports daily turn and message limits, quiet hours, and optional priced-spend limits.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-08T16:52:49.000Z",
+  "dateModified": "2026-12-12T22:22:21.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 172
+    "userInteractionCount": 173
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Give your Hermes agent a working life between messages: wakes, watchers and roles, within daily turn and message caps.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 172</span>
+    <span class="stars">★ 173</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that lets an agent handle ongoing roles, scheduled follow-ups, and watchers between user messages. It checks schedules and watcher conditions without running the model until work is due, and provides commands to inspect upcoming items and their trigger history.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers for an agent between user messages. It runs checks without a model call until work is due or a watcher condition is met, and supports daily turn and message limits, quiet hours, and optional priced-spend limits.</p>
     <ul class="summary-highlights">
-      <li>Supports roles with a charter, notebook, and agent-set rhythm.</li>
-      <li>Watches files, processes, URLs, read-only commands, and Hermes events.</li>
-      <li>Daily turn and message limits, quiet hours, and optional spend limits.</li>
+      <li>Watch files, processes, URLs, commands, and Hermes events.</li>
+      <li>View upcoming work and trigger history with `/pulse`.</li>
+      <li>Roles keep a charter, notebook, and self-set rhythm.</li>
     </ul>
   </div>
 </section>
@@ -361,6 +361,14 @@
 </ol>
 <p>A role can name another role in the same chat with <code>handoff_to</code>: when it ends a turn with <code>progress</code> or <code>done</code> and a summary, the next role is brought forward within its usual limits and gets that result as work input. For example, research can hand off to drafting; an empty <code>handoff_to</code> clears the link.</p>
 <p>Optional: set <strong>Own time</strong> (<code>own_time_hours</code>, for example 6) to give the agent regular turns with no assigned task. On Discord, WhatsApp or Matrix, set <code>display.platforms.&lt;platform&gt;.tool_progress: off</code> so silent turns don't post progress bubbles.</p>
+<p>Once own time is active, ask the agent for an <strong>own-time span</strong>, or let it open one during its own-time turn. By default a span lasts up to an hour with at most four turns, at least 15 minutes apart. It uses the same wake and counts against your daily turn and priced-spend limits. The opening receipt reports any limits that shortened the request. HeartBeat leaves room for later wakes when a span opens. Follow-ups the agent creates during the span use the usual budgets, so they can still use that room. Ordinary own-time scheduling resumes after the span closes. Resting still uses a model turn and appears in the ledger. An own-time <code>no_change</code> does not build an idle streak, and low activity alone does not pause own time.</p>
+<p>The <strong>bridge</strong> keeps one active thread and a shelf across your profile's own-time turns. It is off in every chat until an owner sends <code>/pulse private here</code> there. For a messaging DM, the sender must pass Hermes slash admission and belong to its enabled <code>allow_admin_from</code> list, or the same platform's enabled <code>group_allow_admin_from</code> when the DM list is off. Telegram groups and topics use the group admin proof for <code>/pulse allow here</code>. Each topic is marked separately. Local Desktop and TUI chats cannot be marked private yet (#319).</p>
+<p>In private own-time turns, the agent can use <code>pulse(action="bridge", op="set")</code> to keep a title, an optional pointer and where it stopped. It can shelve, switch, finish or list threads. Workspace pointers are checked without reading the file. HeartBeat adds bridge context to the model's sidecar on plain-text own-time turns. If that context would exceed Hermes's per-hook output limit (<code>hooks.output_spill.max_chars</code>, default 10000), HeartBeat leaves it out for that turn rather than let Hermes truncate it or write it to a spill file.</p>
+<p>The agent can <strong>tuck a postcard</strong> during private own time. Up to three arrive, oldest first, in the model's sidecar on the next eligible plain-text owner turn in any marked chat, even if own time is off there. Only mention a card if the moment fits. A turn that ends successfully after a model request marks its cards shown. Unshown cards archive after seven days, and any live reservation stays with its turn. Each chat can tuck up to five. In private own time, <code>bridge list</code> shows that chat's tucked cards and a page of shown and archived cards. Use <code>before=&lt;last id&gt;</code> for the next page. <code>withdraw</code> takes a card out of circulation.</p>
+<p>HeartBeat skips delivery for a carried-over gateway steer, a stall notice or a selected held report with outcome <code>blocked</code> or <code>needs_attention</code>. An idle gateway <code>/steer</code>, an owner message queued behind a wake and a carried-over local steer look like ordinary owner turns. Local Desktop and TUI chats are ineligible while private marking there is unavailable.</p>
+<p>Use <code>bridge import</code> in private own time to read a workspace file up to 64 KiB with <code>split=rule</code> (exact <code>---</code> lines), <code>heading</code> (<code>## </code> headings), or <code>paragraph</code> (blank lines). It accepts up to 200 cards of up to 1,000 characters, skips duplicates within the chat, and defaults to <code>state=archived</code>. A <code>tucked</code> import must fit the five-card cap. The receipt contains counts, and the original file stays in place for you to remove yourself.</p>
+<p>HeartBeat keeps bridge and postcard text out of wake text, status, desk and logs. The agent's <code>set</code> and <code>tuck</code> arguments and bridge <code>list</code> results are in the turn transcript and can be visible in Desktop technical mode. The agent can repeat the text in its reply, so mark only chats whose readers may see it. Hermes JSON/JSONL session exports and the raw Desktop session API include the sidecar. Memory providers that receive full message rows may receive it too. Full Hermes backups and named-profile exports include the plaintext <code>pulse.db</code>. Quick snapshots and default-profile exports omit that database.</p>
+<p>A lowered span limit applies from the next turn. A turn already handed to Hermes may still run.</p>
 <p>All other settings are in <strong>Settings ▸ Plugins</strong> in Hermes Desktop or in <code>config.yaml</code>.
 At start a rejected setting falls back to its default; on a live change it keeps
 its last good value, and your other changes still apply. <code>/pulse status</code> and
@@ -409,6 +417,14 @@ pulse tool results name the ignored setting.</p>
 <tr>
 <td><code>/pulse owntime on|off</code></td>
 <td>Own time in this chat or topic, while <code>own_time_hours</code> is set. Messaging direct chats have it until you turn it off; a Desktop/TUI chat, group or topic only once you turn it on there</td>
+</tr>
+<tr>
+<td><code>/pulse span</code> · <code>/pulse span end</code></td>
+<td>See the current own-time window, turn start times, next turn, today's span count and the last close reason. Ending the span cancels queued turns. An in-flight turn can finish</td>
+</tr>
+<tr>
+<td><code>/pulse private here</code> · <code>/pulse private off here</code></td>
+<td>Owner only. Enable or disable use of the profile bridge in this messaging chat or Telegram topic. <code>/pulse revoke here</code> clears the mark in the revoked scope</td>
 </tr>
 <tr>
 <td><code>/pulse run &lt;id&gt;</code></td>
@@ -575,6 +591,24 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>0 = off. The agent gets a turn of its own this often to work on its roles, follow things up, reflect or rest. It runs in your messaging direct chats, and, in each allowed group or topic where you send <code>/pulse owntime on</code>. Desktop and TUI chats also require <code>/pulse owntime on</code> in that chat: each new conversation has its own context, key and budgets. It's off in groups and topics until you turn it on (also in a Matrix direct room, where Hermes can't tell one person from a few); <code>/pulse owntime off</code> turns it off anywhere. Each is a full model turn; quiet hours hold its messages, not its work.</td>
 </tr>
 <tr>
+<td>Own-time span length (minutes)</td>
+<td><code>own_time_span_minutes</code></td>
+<td>60</td>
+<td>0–180 minutes. Set 0 to turn spans off.</td>
+</tr>
+<tr>
+<td>Turns per own-time span</td>
+<td><code>own_time_span_turns</code></td>
+<td>4</td>
+<td>1–8 turns. The window, minimum interval, wake spacing and available daily turns can lower the count.</td>
+</tr>
+<tr>
+<td>Own-time spans per day</td>
+<td><code>own_time_spans_per_day</code></td>
+<td>2</td>
+<td>0–6 spans per chat, counted on the local day they open.</td>
+</tr>
+<tr>
 <td>Own time note</td>
 <td><code>own_time_note</code></td>
 <td>blank</td>
@@ -590,7 +624,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Own time playbox</td>
 <td><code>own_time_playbox</code></td>
 <td>blank</td>
-<td>Up to 5 comma-separated paths, each up to 200 characters. HeartBeat only names them in the own-time note.</td>
+<td>Up to 5 comma-separated paths, each up to 200 characters. The pointer check skips these paths and the own-time note only lists them. Neither opens or stats these paths from the playbox setting. <code>bridge op=import</code> reads the one file the agent names, including a file inside the playbox.</td>
 </tr>
 <tr>
 <td>Daily priced-spend limit for the agent's own turns (USD)</td>
@@ -873,83 +907,9 @@ for the agent's own turns. <code>/pulse status</code> and <code>/pulse ledger</c
 </li>
 <li><p>Only you turn it on or off (<code>/pulse warm off</code>); the agent can't. When the route doesn't report the cache lifetime,
 HeartBeat uses the longest gap it has seen stay warm on that route. Claude caches last 5 minutes or 1 hour, so once a Claude
-route has stayed warm past 15 minutes HeartBeat counts on the hour, even on a route new after a model switch (a shorter
-warm gap can be timing skew on a 5-minute cache), and a shorter
-cold miss (a compaction or a rebuilt system prompt changes the prompt) doesn't stop keep-warm. Two pings in a row whose first model call finds the cache cold do, until a reply on that route reuses the
-cache after more than 15 minutes or you run <code>/pulse warm on</code> again. On other models' routes, a cold miss shorter than the
-longest warm gap stops it. <code>/pulse warm</code>,
-<code>/pulse status</code>, <code>/pulse list</code> and the agent's list say why no ping is due. When keep-warm has been unable to ping for two
-hours because the cache lifetime is unknown or short, caching is off, or two pings in a row found it cold, the agent tells
-you once, on the next message you send (not while HeartBeat is off in the chat). A model switch starts the two hours again
-for the new model. A small context or your rest is not a reason in itself, since keep-warm wouldn't ping then anyway, but
-time you spend resting still counts toward the two hours.</p>
-</li>
-<li><p>Hermes has no per-turn output cap for plugins, so the ping asks for a one-word reply rather than enforcing it.</p>
-</li>
-<li><p>Hermes builds that include its own prompt-cache warmer (NousResearch/hermes-agent#156455, merged after Hermes 0.23.2) keep
-most chats' caches warm by themselves, and HeartBeat can't yet see that schedule. In a chat that warmer handles, turn
-<code>/pulse warm off</code>, so the chat doesn't run two warmers that each bill their pings. Keep it on where Hermes doesn't warm: it
-skips requests it can't replay, such as Claude with a fixed thinking budget (<code>budget_tokens</code>) and mixture-of-agents routes.
-HeartBeat will step aside on its own once Hermes lets plugins read the warm schedule (#23).</p>
+route has stayed warm past 15 minutes HeartBeat counts on the</p>
 </li>
 </ul>
-<h3>Security and privacy</h3>
-<p>Disclosure — wakes and watchers run full turns on the conversation's own model, billed like any message; command watchers run allowlisted read-only commands without an approval prompt; URL watchers make the GET requests you configured; state stays in the profile's plugin-data; no telemetry. Command environments use Hermes' sanitizer on an allowlisted base and carry no provider, bot or GitHub tokens unless you name one for an allowed command in <code>probe_command_env</code>; gh uses its own hosts.yml or keyring. URL watchers always block cloud metadata, and block private/local addresses unless <code>url_allow_private</code> is enabled, checking every hop at connect time. File watchers honor Hermes read blocks at arm/update and every check, including rotation. Helpers run in the watcher's profile scope.</p>
-<p>Command watchers:</p>
-<ul>
-<li>use an allowlisted environment that does not pass proxy or custom-CA variables yet, unless you grant them in <code>probe_command_env</code>;</li>
-<li>run only argv prefixes from your allowlist. The default is <code>gh pr view/checks</code>, <code>gh run view/list</code>, <code>git ls-remote/status/log</code>;</li>
-<li>run with no shell and no terminal;</li>
-<li>refuse output, config, editor, browser and mutating flags and verbs, including gh <code>--jq</code>/<code>-q</code> and <code>--template</code>/<code>-t</code>;</li>
-<li>have the whole process group killed after 30 seconds.</li>
-</ul>
-<p>The argv guard is not a sandbox: only allow programs you trust to be read-only. URL watchers refuse credentials in the URL and send no cookies, auth headers or proxy settings. Wake turns keep the conversation's normal tools and permissions. Full threat model and limits: <a href="https://github.com/electricsheephq/heartbeat2/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-<p>The default command allowlist still permits <code>gh -R HOST/...</code> and <code>git ls-remote &lt;url&gt;</code> to reach any host the machine can reach; the current release keeps this exception.</p>
-<h3>Roadmap</h3>
-<p>The <a href="https://github.com/electricsheephq/heartbeat2/issues/139">roadmap tracker</a> lists each milestone and what it covers.</p>
-<ul>
-<li><a href="https://github.com/electricsheephq/heartbeat2/milestone/13">v0.5: beyond developer tools</a>: owner-authenticated per-chat grants (#97), first when features resume</li>
-<li><a href="https://github.com/electricsheephq/heartbeat2/milestone/8">Backlog: maintenance intake</a></li>
-<li><a href="https://github.com/electricsheephq/heartbeat2/milestone/6">Research / blocked</a></li>
-</ul>
-<h3>Compatibility and known issues</h3>
-<h4>Where wakes run</h4>
-<table>
-<thead>
-<tr>
-<th>Conversation</th>
-<th>Support</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Messaging DMs</td>
-<td>Hermes ≥ 0.21.6, with injection consent</td>
-</tr>
-<tr>
-<td>Messaging groups and topics</td>
-<td>Exact Telegram grants with <code>dm_only</code> on, recognized messaging groups and topics with it off</td>
-</tr>
-<tr>
-<td>Desktop and TUI</td>
-<td>Hermes 0.23+ with local-session plugin injection and consent</td>
-</tr>
-<tr>
-<td>CLI</td>
-<td>Refused; plugin turns are not shown</td>
-</tr>
-<tr>
-<td>API server</td>
-<td>Refused; plugin turns are dropped</td>
-</tr>
-<tr>
-<td>Cron</td>
-<td>Refused</td>
-</tr>
-</tbody></table>
-<p>Wakes can't run in the Hermes CLI: it doesn't show plugin turns. Use the Desktop app, the TUI or a messaging chat.</p>
-<p>Wakes can't run in API-server sessions yet: Hermes drops plugin turns there. Arm it from the Desktop app, the TUI or a messaging chat.</p>
-<p>This Hermes version can't deliver wakes to app sessions. Update Hermes, or use a messaging chat.</p>
-<p>The last message applies to Desktop/TUI hosts without local-session injection support. `</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 

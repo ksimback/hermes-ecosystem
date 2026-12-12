@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ottosulin/hwiki — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Markdown wiki memory provider for Hermes with local SQLite FTS5 recall and append-only memory notes.">
+<meta name="description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It injects recalled notes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ottosulin/hwiki">
 <meta property="og:title" content="ottosulin/hwiki — Hermes Atlas">
-<meta property="og:description" content="Markdown wiki memory provider for Hermes with local SQLite FTS5 recall and append-only memory notes.">
+<meta property="og:description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It injects recalled notes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ottosulin/hwiki">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ottosulin/hwiki — Hermes Atlas">
-<meta name="twitter:description" content="Markdown wiki memory provider for Hermes with local SQLite FTS5 recall and append-only memory notes.">
+<meta name="twitter:description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It injects recalled notes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hwiki&amp;subtitle=Markdown+wiki+Hermes+memory+provider+inspired+by+Karpathy%27s+LLM+wiki&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ottosulin/hwiki#software",
   "name": "hwiki",
-  "description": "Markdown wiki memory provider for Hermes with local SQLite FTS5 recall and append-only memory notes.",
+  "description": "hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It injects recalled notes before turns and stores automatic new facts as dated bullets in a memory folder, while also providing tools to read, search, and edit wiki pages.",
   "url": "https://hermesatlas.com/projects/ottosulin/hwiki",
   "codeRepository": "https://github.com/ottosulin/hwiki",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "ottosulin",
     "url": "https://github.com/ottosulin"
   },
-  "dateModified": "2026-10-12T12:42:33.000Z",
+  "dateModified": "2026-12-12T11:52:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 11
+    "userInteractionCount": 12
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Markdown wiki Hermes memory provider inspired by Karpathy's LLM wiki</p>
 
   <div class="meta-row">
-    <span class="stars">★ 11</span>
+    <span class="stars">★ 12</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-10-12</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Markdown wiki memory provider for Hermes with local SQLite FTS5 recall and append-only memory notes.</p>
+    <p class="summary-text">hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It injects recalled notes before turns and stores automatic new facts as dated bullets in a memory folder, while also providing tools to read, search, and edit wiki pages.</p>
     <ul class="summary-highlights">
-      <li>Obsidian-compatible Markdown pages and wikilinks</li>
-      <li>Local heading-level FTS5 retrieval</li>
-      <li>New facts staged in a dedicated memory directory</li>
+      <li>Uses heading-scoped SQLite FTS5 search.</li>
+      <li>Automatic writes are confined to the memory folder.</li>
+      <li>Supports optional qmd search with FTS5 fallback.</li>
     </ul>
   </div>
 </section>
@@ -237,25 +237,42 @@ JSON
 <li><strong>Recall:</strong> heading-scoped chunks from SQLite FTS5 (BM25). Sub-10 ms on a
 2,000-page wiki. Optional <a href="https://github.com/tobi/qmd">qmd</a> hybrid semantic
 search, with automatic fallback to FTS5 if qmd is missing or slow.</li>
-<li><strong>Writes:</strong> append-only to <code>memory_dir</code>, de-duplicated, with a secret guard that
-refuses API keys, tokens and private keys.</li>
-<li><strong>Untrusted sources:</strong> put third-party documents in <code>raw/</code>. They never reach
-auto-injected context, which is where prompt-injection attacks are most
-dangerous. Summarise them into <code>wiki/</code> yourself.</li>
+<li><strong>Writes, two classes.</strong> <em>Automatic</em> writes (built-in memory mirroring, quick
+fact capture) are append-only to <code>memory_dir</code>, de-duplicated, with a secret guard
+that refuses API keys, tokens and private keys. <em>Deliberate</em> edits go through
+<code>wiki_memory_edit</code>: an explicit call that may touch any curated page, guarded by
+exact-match anchors, atomic writes, mode preservation, a per-wiki lock, an
+<code>expect_sha256</code> check and a <code>dry_run</code> preview.</li>
+<li><strong>Untrusted sources:</strong> put third-party documents in <code>raw/</code>. Any <code>raw</code> directory,
+at any depth, is never indexed, never recalled, never readable and never writable.
+They never reach auto-injected context, which is where prompt-injection attacks are
+most dangerous. Summarise them into <code>wiki/</code> yourself.</li>
 <li><strong>Background agents are read-only:</strong> in cron, subagent and flush contexts the
-write tool is not offered, so automated runs cannot pollute your wiki.</li>
+write and edit tools are not offered, so automated runs cannot pollute your wiki.</li>
 </ul>
 <h3>About agent's access to the wiki</h3>
-<p>The write tool is intentionally simple, and currently there is no replace tool. Replace tool
-is something to be considered later. This restricted set of tools now intentional to support 
-cases where you do not want to give the agent unrestricted access to the wiki files.</p>
-<p><strong>In practice in many use cases the agent should have access</strong> (running on same filesystem or wiki
-directory is mounted to the sandbox container) <strong>to the wiki files</strong>. This is the way I use this. 
-By giving the agent <em>also</em> unrestricted access gives it most freedom to keep wiki pages up to date, 
-save multiple documents from research etc. Plugin tool interfaces will always have friction compared
-to agent being able to use grep, sed and other command line tools. However, the search tool will
-outperform grep when amount of pages grows for recall, and also prevents polluting the results with 
-hits from saved raw materials.</p>
+<p>The restricted tool set is intentional: it exists for cases where you do not want to
+give the agent unrestricted access to the wiki files, and for those cases it still
+holds — automatic writes stay in the memory zone, background contexts are read-only,
+and <code>raw/</code> is closed at any depth.</p>
+<p><strong>Editing curated pages is no longer the gap it was.</strong> There is now a
+<code>wiki_memory_edit</code> tool (replace, insert, set_section, set_frontmatter, create,
+rewrite, move, delete, batch), so keeping pages up to date does not require handing
+the agent <code>grep</code> and <code>sed</code>. It is deliberately stricter than a shell script rather
+than looser: exact-match anchors that must be unique, an atomic mode-preserving
+write, a per-wiki lock over the whole read-modify-write cycle, a secret scan on
+inserted text, an <code>expect_sha256</code> guard against editing a page that changed since it
+was read, and <code>dry_run</code> to preview the diff. Every call returns that diff.</p>
+<p><strong>In practice in many use cases the agent should have access</strong> (running on the same
+filesystem, or the wiki directory mounted into the sandbox) <strong>to the wiki files</strong>.
+Giving the agent <em>also</em> unrestricted access gives it the most freedom to keep wiki
+pages up to date, save multiple documents from research, and so on. Plugin tool
+interfaces will always have some friction compared with <code>grep</code>, <code>sed</code> and the other
+command line tools. The trade is worth naming though: tool-mediated edits are
+attributable and reviewable — each one arrives with a diff, a lock, a secret scan and
+a mode check — while a shell one-liner has none of those. The search tool will also
+outperform grep as the page count grows, and it keeps results free of hits from saved
+raw material.</p>
 <h3>Agent tools</h3>
 <table>
 <thead>
@@ -270,11 +287,19 @@ hits from saved raw materials.</p>
 </tr>
 <tr>
 <td><code>wiki_memory_read</code></td>
-<td>Full page by path, slug or <code>[[wikilink]]</code>, with links and backlinks</td>
+<td>Whole page by path, slug or <code>[[wikilink]]</code>, with links, backlinks and the sha256 that edits require</td>
+</tr>
+<tr>
+<td><code>wiki_memory_list</code></td>
+<td>Page inventory with frontmatter filters (glob / spine / type / status / updated_since)</td>
 </tr>
 <tr>
 <td><code>wiki_memory_write</code></td>
 <td>Append a dated fact to a page in the memory zone</td>
+</tr>
+<tr>
+<td><code>wiki_memory_edit</code></td>
+<td>Edit any curated page: replace, insert, set_section, set_frontmatter, create, rewrite, move, delete, batch</td>
 </tr>
 <tr>
 <td><code>wiki_memory_status</code></td>
@@ -312,12 +337,17 @@ hermes hwiki migrate --dry-run   # import facts from the holographic provider
 <tr>
 <td><code>memory_dir</code></td>
 <td><code>wiki/memory</code></td>
-<td>The only folder the agent may write to</td>
+<td>The only folder <em>automatic</em> writes may touch</td>
 </tr>
 <tr>
 <td><code>untrusted_dirs</code></td>
 <td><code>["raw"]</code></td>
-<td>Never indexed, recalled or readable</td>
+<td>Never indexed, recalled, readable or writable - at any depth</td>
+</tr>
+<tr>
+<td><code>exclude</code></td>
+<td><code>["logs/**"]</code></td>
+<td>Never indexed (runtime output is not knowledge)</td>
 </tr>
 <tr>
 <td><code>prefetch_limit</code></td>
@@ -345,8 +375,9 @@ the machine. The optional qmd backend runs local models.</li>
 <li><strong>Data locations:</strong> your wiki folder (which you choose) plus
 <code>$HERMES_HOME/hwiki.json</code> and <code>$HERMES_HOME/hwiki-index.sqlite</code> (disposable,
 rebuilt on demand).</li>
-<li>Writes are confined to <code>memory_dir</code>, path traversal is rejected, and search
-input is treated as data, never as query syntax.</li>
+<li>Automatic writes are confined to <code>memory_dir</code>; deliberate edits are anchored,
+atomic, mode-preserving and hashed. Path traversal is rejected, the untrusted zone
+is unwritable, and search input is treated as data, never as query syntax.</li>
 </ul>
 <p>Details: <a href="https://github.com/ottosulin/hwiki/blob/main/docs/security.md">docs/security.md</a>. Design rationale and benchmarks:
 <a href="https://github.com/ottosulin/hwiki/blob/main/docs/design.md">docs/design.md</a>.</p>
@@ -376,7 +407,7 @@ hermes plugins validate .            # Hermes catalog admission checks
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 71.1K</div>
+        <div class="stars">★ 72.0K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

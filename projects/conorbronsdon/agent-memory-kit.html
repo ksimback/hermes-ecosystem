@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-memory-kit — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory. Its `/dream` curator checks for stale information and store…">
+<meta name="description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta property="og:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory. Its `/dream` curator checks for stale information and store…">
+<meta property="og:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta name="twitter:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory. Its `/dream` curator checks for stale information and store…">
+<meta name="twitter:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-memory-kit&amp;subtitle=The+curation+pass+for+agent+memory%3A+a+thin%2C+file-based+loop+that+finds+rot+and+contradictions+and+proposes+evidence-cited+diffs+you+review.+Markdown+in%2C+JSON+out%2C+no+database.+The+&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit#software",
   "name": "agent-memory-kit",
-  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory. Its `/dream` curator checks for stale information and store issues, then proposes evidence-cited diffs for review; a separate `/dream-apply` command is listed for applying proposals.",
+  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale information and store inconsistencies, then propose evidence-cited changes for human review.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-11-26T05:41:57.000Z",
+  "dateModified": "2026-12-12T22:05:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-26</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory. Its `/dream` curator checks for stale information and store issues, then proposes evidence-cited diffs for review; a separate `/dream-apply` command is listed for applying proposals.</p>
+    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale information and store inconsistencies, then propose evidence-cited changes for human review.</p>
     <ul class="summary-highlights">
-      <li>Includes `rot` and `lint` curator prompts.</li>
-      <li>Uses plain markdown and JSON, without a database.</li>
-      <li>The memory directory is a git repository.</li>
+      <li>Includes rot and lint curators.</li>
+      <li>Stores memory as Markdown and tracks changes with Git.</li>
+      <li>Designed for Claude Code or agents that run prompts as procedures.</li>
     </ul>
   </div>
 </section>
@@ -250,6 +250,10 @@ cd agent-memory-kit
   commands installed to: /home/you/my-context/.claude/commands
   wrote: prompts/rot.md
   wrote: prompts/lint.md
+  wrote: .agent-memory-kit/memory-format.md
+  wrote: .agent-memory-kit/curation.md
+  wrote: .agent-memory-kit/check-memory.sh
+  wrote: .agent-memory-kit/check-proposals.py
   wrote: memory/MEMORY.md
   wrote: memory/ARCHIVE.md
   wrote: memory/archive/.gitkeep
@@ -258,7 +262,7 @@ cd agent-memory-kit
 
 Done. Next:
   1. Fill in CONTEXT.md (who you are + routing) and state/current.md.
-  2. If memory lives outside this repo, export AGENT_MEMORY_DIR=/home/you/my-context/memory
+  2. If memory lives outside this repo, export AGENT_MEMORY_DIR='/home/you/my-context/memory'
   3. Open your agent here and run /start. Close with /end. Curate with /dream.
 
 Try it now: run /dream against the seeded memory to see an empty-but-valid pass.
@@ -275,9 +279,19 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 <li>Copy <code>commands/*.md</code> into your project's <code>.claude/commands/</code> (or <code>~/.claude/commands/</code> for global).</li>
 <li>Copy <code>prompts/*.md</code> (the curator prompts) into the project root's <code>prompts/</code> (where <code>/dream</code> reads them).</li>
 <li>Scaffold your context from <code>context-starter/</code> (see <a href="#quickstart">Quickstart</a>).</li>
+<li>Copy <code>docs/memory-format.md</code>, <code>docs/curation.md</code> and <code>check-memory.sh</code> into <code>.agent-memory-kit/</code> in the context root.</li>
 <li>Point the kit at a memory directory (see <a href="#memory-directory-resolution">Memory directory resolution</a>).</li>
 </ol>
 <p>Portable beyond Claude Code: the commands are plain markdown instruction files. Any agent runner that can execute a prompt-as-procedure can run them.</p>
+<h3>Check a proposed edit before review</h3>
+<p>With Python 3.9+ you can check the fictional lint pass from the kit root.</p>
+<pre><code class="language-bash">python3 check-proposals.py examples/lint-pass/proposals.json --memory-dir examples/lint-pass/memory
+</code></pre>
+<p>This checks 15 proposals against their original files, including a deletion,
+a resumed archive and flags that make no edits. Omit <code>--memory-dir</code> to check
+structure alone. The <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/curation.md#checking-a-pass">review guide</a> covers
+limitations. The helper runs offline, prints no excerpts and writes nothing.
+Installation and manual review still work without Python.</p>
 <h3>Quickstart</h3>
 <pre><code>your-context-repo/
 ├── CONTEXT.md              # who you are + routing rules (your agent reads this first)
@@ -286,7 +300,7 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 ├── sessions/
 │   └── YYYY-MM-DD.md        # append-only episodic log, written by /end
 └── memory/                 # durable, cross-session facts (its own git repo)
-    ├── MEMORY.md           # the index, loaded every session (cap ~100 lines)
+    ├── MEMORY.md           # the index, loaded every session (target 100 lines)
     ├── ARCHIVE.md          # tombstone rows for retired memories
     ├── {topic}.md          # live detail files, loaded on demand
     └── archive/            # retired files, stamped `archived: YYYY-MM-DD`
@@ -295,8 +309,18 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 <pre><code class="language-bash">cd memory &amp;&amp; git init &amp;&amp; git add -A &amp;&amp; git commit -m "seed memory"
 </code></pre>
 <p>The tree above shows <code>ARCHIVE.md</code> and <code>archive/</code>, but <code>context-starter/</code> does not include them. <code>/dream-apply</code> creates <code>archive/</code> and appends the first row to <code>ARCHIVE.md</code> the first time it retires a memory, so neither is needed up front.</p>
+<h3>Check the memory index</h3>
+<p>From the installed context root, run <code>sh .agent-memory-kit/check-memory.sh</code>.
+Optionally pass a memory directory as the first argument to override discovery.
+The checker prints counts and the first affected line without printing private
+text. It returns 0 within the automatic load limits, 1 for a possible cutoff
+and 2 for a missing index or invalid invocation.</p>
+<p>The kit recommends 100 lines. The Claude Code auto-memory estimate uses
+200 lines or 25,000 on-disk bytes, whichever binds first. This conservative
+estimate counts both bytes of a CRLF newline. Other runners may read the
+whole file explicitly.</p>
 <h3>Memory directory resolution</h3>
-<p>The dream commands resolve the memory dir in this order:</p>
+<p>The session and dream commands resolve the memory dir in this order:</p>
 <ol>
 <li><code>$AGENT_MEMORY_DIR</code> if set</li>
 <li><code>./memory/</code> if it exists in the repo</li>
@@ -308,6 +332,7 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 <li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/philosophy.md"><code>docs/philosophy.md</code></a>: capture vs. curate vs. recall, and why curation is the missing one.</li>
 <li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/memory-format.md"><code>docs/memory-format.md</code></a>: the file format, frontmatter, the four memory types, links, the index/detail split, the budget cap.</li>
 <li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/curation.md"><code>docs/curation.md</code></a>: the curator architecture, inputs, evidence-gated proposals, human-reviewed apply, git-on-memory.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/lessons-from-anthropic-dreaming.md">Lessons from Anthropic's dreaming research</a> reviews cadence, evidence, capture tags and who can correct a note.</li>
 <li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>: what this kit adopts from Richmond Alake's <code>memorizz</code>, and where it diverges.</li>
 </ul>
 <h3>Lineage</h3>
@@ -335,7 +360,7 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 71.1K</div>
+        <div class="stars">★ 72.0K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

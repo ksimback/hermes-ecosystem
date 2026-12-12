@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/demo-gif-skill — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="demo-gif is a skill for Claude Code and agents compatible with agentskills.io that creates reproducible demo GIFs and embeds them in a repository’s README. It…">
+<meta name="description" content="demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs for project READMEs. It chooses a recording method…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill">
 <meta property="og:title" content="conorbronsdon/demo-gif-skill — Hermes Atlas">
-<meta property="og:description" content="demo-gif is a skill for Claude Code and agents compatible with agentskills.io that creates reproducible demo GIFs and embeds them in a repository’s README. It…">
+<meta property="og:description" content="demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs for project READMEs. It chooses a recording method…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/demo-gif-skill — Hermes Atlas">
-<meta name="twitter:description" content="demo-gif is a skill for Claude Code and agents compatible with agentskills.io that creates reproducible demo GIFs and embeds them in a repository’s README. It…">
+<meta name="twitter:description" content="demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs for project READMEs. It chooses a recording method…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=demo-gif-skill&amp;subtitle=Claude+Code+skill%3A+add+a+reproducible+demo+GIF+to+any+repo%27s+README+%28vhs%2C+Playwright%2C+ffmpeg%2C+gifsicle%29&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,18 +35,19 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill#software",
   "name": "demo-gif-skill",
-  "description": "demo-gif is a skill for Claude Code and agents compatible with agentskills.io that creates reproducible demo GIFs and embeds them in a repository’s README. It selects a recording approach for terminal, web app, or library demos, then renders and optimizes the GIF; the project is in maintenance mode, with security fixes but no planned new features.",
+  "description": "demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs for project READMEs. It chooses a recording method for terminal, web, or library demos, generates and renders a script, optimizes the GIF, and embeds it with alt text.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill",
   "codeRepository": "https://github.com/conorbronsdon/demo-gif-skill",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
     "@type": "Organization",
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-12T00:50:58.000Z",
+  "dateModified": "2026-12-12T22:17:46.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -120,7 +121,7 @@
 
   <div class="meta-row">
     <span class="stars">★ 9</span>
-    
+    <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
     <span><span class="meta-label">updated</span>2026-12-12</span>
@@ -140,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">demo-gif is a skill for Claude Code and agents compatible with agentskills.io that creates reproducible demo GIFs and embeds them in a repository’s README. It selects a recording approach for terminal, web app, or library demos, then renders and optimizes the GIF; the project is in maintenance mode, with security fixes but no planned new features.</p>
+    <p class="summary-text">demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs for project READMEs. It chooses a recording method for terminal, web, or library demos, generates and renders a script, optimizes the GIF, and embeds it with alt text.</p>
     <ul class="summary-highlights">
       <li>Uses vhs tape files for terminal demos and Playwright scripts for web demos.</li>
-      <li>Optimizes GIFs toward a file size under 8 MB.</li>
-      <li>Includes Codex plugin packaging and example recording scripts.</li>
+      <li>Includes a Python checker for GIF and README checks.</li>
+      <li>The project is in maintenance mode; security fixes continue.</li>
     </ul>
   </div>
 </section>
@@ -203,6 +204,23 @@ cp -r demo-gif-skill /path/to/your-project/.claude/skills/demo-gif
 <li><strong>Optimization:</strong> <a href="https://www.lcdf.org/gifsicle/">gifsicle</a> for the final size pass. Optional: <a href="https://gif.ski/">gifski</a> as an alternative GIF encoder for image-heavy content.</li>
 </ul>
 <p>None of these are bundled. The skill tells you what's missing and how to install it if a command fails.</p>
+<h3>Verify an existing demo</h3>
+<p>Run this from the repository root. Pass the actual GIF and README paths.</p>
+<pre><code class="language-sh">python3 scripts/check_demo.py docs/demo.gif --readme README.md --decode
+</code></pre>
+<p>The Python 3 checker reports dimensions, bytes, frame count, encoded duration
+and the loop extension (zero requests infinite looping). Use <code>--decode</code> for a
+full FFmpeg decode and a comparison between decoded and declared frame counts.
+Without it, the script checks container structure only.
+The optional README check recognizes relative HTML images and Markdown
+images with inline paths or single-line reference definitions. For example,
+<code>![Run the CLI][demo]</code> can point to <code>[demo]: &lt;docs/demo file.gif&gt;</code>. Every
+matching image needs nonempty alt text. Review multiline Markdown, nested
+image descriptions and generated markup manually.</p>
+<p>Exit 0 means the requested checks passed. Exit 1 flags a failed check, including
+a single frame or a file of 8,000,000 bytes or more. Exit 2 means invalid input
+or an unavailable check. Duration and loop suggestions are advisory. Always
+review playback at display width and check the description against the demo.</p>
 <h3>What's in here</h3>
 <pre><code>demo-gif-skill/
 ├── SKILL.md                    # the skill itself — core flow and decision logic
@@ -210,6 +228,7 @@ cp -r demo-gif-skill /path/to/your-project/.claude/skills/demo-gif
 │   └── plugin.json             # Codex plugin manifest (see "Codex plugin packaging")
 ├── skills/
 │   └── demo-gif/SKILL.md       # plugin discovery adapter; defers to the root SKILL.md
+├── scripts/check_demo.py       # container, README and optional decode checks
 ├── references/
 │   ├── tape-cookbook.md        # full vhs .tape command reference + patterns
 │   └── web-capture.md          # Playwright recording + ffmpeg GIF conversion recipes
@@ -257,7 +276,7 @@ changes to your files.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.4K</div>
+        <div class="stars">★ 37.5K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">

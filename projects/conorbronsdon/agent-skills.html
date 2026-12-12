@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="A collection of Markdown skills that teach coding agents specific workflows. The README lists skills for session management, code review, reconciling parallel…">
+<meta name="description" content="A collection of markdown-based skills that teach coding agents specific workflows, including session management, code review, reconciliation, and worktree…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-skills">
 <meta property="og:title" content="conorbronsdon/agent-skills — Hermes Atlas">
-<meta property="og:description" content="A collection of Markdown skills that teach coding agents specific workflows. The README lists skills for session management, code review, reconciling parallel…">
+<meta property="og:description" content="A collection of markdown-based skills that teach coding agents specific workflows, including session management, code review, reconciliation, and worktree…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-skills — Hermes Atlas">
-<meta name="twitter:description" content="A collection of Markdown skills that teach coding agents specific workflows. The README lists skills for session management, code review, reconciling parallel…">
+<meta name="twitter:description" content="A collection of markdown-based skills that teach coding agents specific workflows, including session management, code review, reconciliation, and worktree…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-skills&amp;subtitle=Production-tested+agent+skills+for+Claude+Code%2C+Codex%2C+Cursor%2C+and+OpenCode+%E2%80%94+session+management%2C+multi-session+reconciliation%2C+worktree+recovery%2C+PR+review%2C+and+skill+scaffolding.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-skills#software",
   "name": "agent-skills",
-  "description": "A collection of Markdown skills that teach coding agents specific workflows. The README lists skills for session management, code review, reconciling parallel sessions, recovering orphaned worktrees, and other tasks; it says the skills work with Claude Code and can be installed for Codex, Cursor, and OpenCode.",
+  "description": "A collection of markdown-based skills that teach coding agents specific workflows, including session management, code review, reconciliation, and worktree recovery. Skills work with Claude Code and can be installed into Codex, Cursor, and OpenCode; the project is in maintenance mode, with security fixes but no planned new features.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-skills",
   "codeRepository": "https://github.com/conorbronsdon/agent-skills",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-12T00:51:07.000Z",
+  "dateModified": "2026-12-12T22:16:00.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">A collection of Markdown skills that teach coding agents specific workflows. The README lists skills for session management, code review, reconciling parallel sessions, recovering orphaned worktrees, and other tasks; it says the skills work with Claude Code and can be installed for Codex, Cursor, and OpenCode.</p>
+    <p class="summary-text">A collection of markdown-based skills that teach coding agents specific workflows, including session management, code review, reconciliation, and worktree recovery. Skills work with Claude Code and can be installed into Codex, Cursor, and OpenCode; the project is in maintenance mode, with security fixes but no planned new features.</p>
     <ul class="summary-highlights">
-      <li>Includes a bundled installer with install, diff, and update commands.</li>
-      <li>Skills can be installed at project or user level.</li>
-      <li>The project is in maintenance mode; security fixes continue.</li>
+      <li>Includes nine skills listed in the main manifest.</li>
+      <li>Provides an installer for installing, updating, and checking skills.</li>
+      <li>Eight additional workflows use a separate installer.</li>
     </ul>
   </div>
 </section>
@@ -172,6 +172,7 @@
 
 <hr>
 <p>These are patterns I built for my own daily work and generalized for anyone to use. They work with Claude Code out of the box, install into Codex, Cursor, and OpenCode with one flag (see <a href="#other-agents">Other agents</a>), and follow the <a href="https://agentskills.io">agentskills.io</a> standard where applicable. The through-line is trust infrastructure for agents — mostly its proportionate-review leg: review scaled to what a mistake would cost, from a quick drift check after parallel sessions to a full adversarial multi-agent pass before a high-stakes merge.</p>
+<p><a href="https://github.com/conorbronsdon/agent-skills/blob/main/docs/drift.md">Skill tests and upstream drift checks</a> run on pull requests and weekly.</p>
 <h3>Field skills</h3>
 <p><a href="https://github.com/conorbronsdon/agent-skills/blob/main/field-skills/README.md">Eight additional workflows</a> cover interview prep, content repurposing, fact checking, decision reviews, repository health, context diagnostics, skill audits and behavior tests. They use a separate installer and are outside the nine-skill ClawHub manifest. Preview the destination with <code>python3 field-skills/install.py /path/to/project/.agents/skills --dry-run</code>.</p>
 <h3>At a Glance</h3>
@@ -291,12 +292,23 @@ cp -r ssot-check your-project/.claude/skills/ssot-check
 </code></pre>
 <p>That's the whole installation: the directory name becomes the command, supporting files (<code>patterns/</code>, <code>examples/</code>) ride along, and edits hot-reload within a session. Install to <code>~/.claude/skills/</code> instead to make a skill available across all your projects.</p>
 <p>Or use the bundled installer, which also handles updates and drift checks against your installed copies:</p>
-<pre><code class="language-bash">./install.sh install ssot-check ~/my-project     # copy in
+<pre><code class="language-bash">./install.sh --dry-run install ssot-check ~/my-project
+./install.sh install ssot-check ~/my-project     # copy in
+./install.sh status ~/my-project                 # check every installed collection skill
 ./install.sh diff    ssot-check ~/my-project     # what changed upstream since you installed?
 CONFIRM_UPDATE=yes ./install.sh update ssot-check ~/my-project     # refresh
 TARGET_SCOPE=user ./install.sh install reconcile # install to the user-level skills dir
 </code></pre>
 <p>Diff exits 0 for identical copies and 1 for differences. An update that changes files requires <code>CONFIRM_UPDATE=yes</code> after reviewing the diff. The previous directory is kept next to the skills root. Its path is printed during the update.</p>
+<p>Use <code>--dry-run</code> before <code>install</code>, <code>update</code> or <code>uninstall</code> to preview without writing.
+A confirmed <code>uninstall</code> moves the directory to a backup outside the skills root,
+including any local additions. Restore it by moving the printed backup back to
+its original path once the destination is vacant.</p>
+<p><code>status</code> checks installed copies of this collection, including companion files.
+It ignores unrelated and uninstalled skills. Exit 0 means no differences
+found, 1 indicates changed copies, and 2 indicates a comparison or path
+problem. For a user installation, omit the project argument and use
+<code>TARGET_SCOPE=user ./install.sh status</code>.</p>
 <h4>Other agents</h4>
 <p>The procedures use Markdown. Some frontmatter and invocation options are specific to Claude Code. Installing a directory alone does not guarantee runtime compatibility. The installer knows where each agent looks:</p>
 <pre><code class="language-bash">./install.sh agents                                    # show the target directories
@@ -365,7 +377,7 @@ AGENT=codex ./install.sh install ssot-check ~/my-project
 <p>Use after merging worktree branches, after crashes, or whenever something feels off.</p>
 <h4><a href="ssot-check/">SSOT Check</a></h4>
 <p>Drift auditor for facts that are canonical in one file but hand-copied into others (episode counts, prices, subscriber numbers, versions). Discover mode scans the repo for drift-prone values and proposes a <code>.ssot.yaml</code> manifest mapping each fact to its canonical file and known copies, with regex capture groups so values can be extracted and compared. Check mode reads the manifest, verifies every copy against the canonical value, and reports IN SYNC / DRIFTED / CANONICAL MOVED / UNVERIFIED with <code>file:line</code> evidence and proposed diffs. Never auto-applies fixes. Reads cross-repo copies (a landing page in a sibling clone) without writing to those repos, and ends with a one-line summary built for a pre-commit habit.</p>
-<p>Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at <a href="https://github.com/conorbronsdon/ssot-check">ssot-check</a>: a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.</p>
+<p>Use before commits that touch docs, after updating any canonical number, or on any repo with a "grep for other files with this number" rule that people forget to follow. A separate, tool-backed take on the same problem lives at <a href="https://github.com/conorbronsdon/context-drift">context-drift</a>: a deterministic stdlib CLI with a pre-commit hook and a GitHub Action. The two have diverged and neither tracks the other — pick the CLI when you want reproducible, CI-enforceable checks, and this skill when you want the model to do the curation and interpretation.</p>
 <h4><a href="recover/">Recover</a></h4>
 <p>Scan for orphaned worktrees and stale branches left behind by crashed or abandoned sessions. Read-only by default — reports findings and waits for your approval before any cleanup.</p>
 <h4><a href="skill-creator/">Skill Creator</a></h4>
@@ -412,7 +424,7 @@ done
 <li><strong><a href="https://github.com/conorbronsdon/agent-workspace">agent-workspace</a></strong> — Session management, reconcile, and recover as one package with a configurable state layout</li>
 <li><strong><a href="https://github.com/conorbronsdon/agent-skill-builder">agent-skill-builder</a></strong> — Standalone home of the skill-creator here: adds a machine-checkable validator and weekly spec-drift CI</li>
 <li><strong><a href="https://github.com/conorbronsdon/eval-integrity">eval-integrity</a></strong> — The benchmark audit as 36 scoreable sub-checks, with a JSON result schema and fixtures</li>
-<li><strong><a href="https://github.com/conorbronsdon/ssot-check">ssot-check</a></strong> — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action</li>
+<li><strong><a href="https://github.com/conorbronsdon/context-drift">context-drift</a></strong> — The drift auditor as a deterministic CLI, pre-commit hook, and GitHub Action</li>
 </ul>
 <p>Skills built standalone:</p>
 <ul>
@@ -447,7 +459,7 @@ done
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.4K</div>
+        <div class="stars">★ 37.5K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">

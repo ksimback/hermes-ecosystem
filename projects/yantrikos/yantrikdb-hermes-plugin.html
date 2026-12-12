@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yantrikos/yantrikdb-hermes-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and…">
+<meta name="description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and…">
+<meta property="og:description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and…">
+<meta name="twitter:description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=yantrikdb-hermes-plugin&amp;subtitle=YantrikDB+memory+provider+for+NousResearch%2Fhermes-agent+%E2%80%94+self-maintaining+memory+with+benchmarked+recall%2C+self-tuning+ranking%2C+contradiction+tracking%2C+proactive+hygiene%2C+and+expla&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin#software",
   "name": "yantrikdb-hermes-plugin",
-  "description": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and recall results that include reasons; it can also run maintenance and surface knowledge gaps, tasks, and an agenda.",
+  "description": "YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate canonicalization, contradiction tracking, and maintenance features such as consolidation and forgetting.",
   "url": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin",
   "codeRepository": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yantrikos",
     "url": "https://github.com/yantrikos"
   },
-  "dateModified": "2026-12-11T01:44:20.000Z",
+  "dateModified": "2026-12-12T16:33:36.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-11</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default. It supports canonicalization, contradiction tracking, and recall results that include reasons; it can also run maintenance and surface knowledge gaps, tasks, and an agenda.</p>
+    <p class="summary-text">YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate canonicalization, contradiction tracking, and maintenance features such as consolidation and forgetting.</p>
     <ul class="summary-highlights">
       <li>Default embedded backend requires no separate server.</li>
-      <li>Recall results include a why_retrieved reason.</li>
-      <li>Tracks contradictions and canonicalizes duplicate memories.</li>
+      <li>Recall results include reasons for retrieval.</li>
+      <li>Includes contradiction tracking and memory maintenance.</li>
     </ul>
   </div>
 </section>
@@ -172,7 +172,7 @@
 <p>This repository <strong>is</strong> the canonical distribution. Per Hermes maintainer guidance, new memory providers aren't being merged upstream — the recommended pattern is standalone plugins that users install via <code>pip</code> and register with their Hermes home directory. That keeps the version cadence, CI gating, issue triage, and review cycle on the plugin author's side, so fixes ship the same day they're ready instead of waiting on upstream review bandwidth.</p>
 <p><img src="https://raw.githubusercontent.com/yantrikos/yantrikdb-hermes-plugin/main/assets/demos/self-directing/demo.gif" alt="Self-directing memory loop: gap → task → agenda → learn → close" loading="lazy" decoding="async"></p>
 <h3>Quick install</h3>
-<pre><code class="language-bash">pip install yantrikdb-hermes-plugin   # ~23 MB download, no torch; same Python env as Hermes
+<pre><code class="language-bash">pip install yantrikdb-hermes-plugin   # ~53 MB download, no torch (model2vec is a hard dep since v0.28.0); same Python env as Hermes
 yantrikdb-hermes install              # registers the plugin with Hermes
 hermes memory setup                   # → select "yantrikdb"
 </code></pre>
@@ -529,7 +529,7 @@ EOF
 <td>graph edges from <code>relate()</code> boost related memories</td>
 </tr>
 </tbody></table>
-<p>Thirteen tools exposed to the agent by default: <code>yantrikdb_remember</code>, <code>_recall</code>, <code>_links</code>, <code>_forget</code>, <code>_think</code>, <code>_conflicts</code>, <code>_resolve_conflict</code>, <code>_relate</code>, <code>_stats</code>, plus the trigger-lifecycle consumers <code>_pending_triggers</code>, <code>_acknowledge_trigger</code>, <code>_dismiss_trigger</code>, <code>_act_on_trigger</code> (v0.4.13+). Three additional <strong>opt-in</strong> skill tools (v0.3.0+): <code>_skill_search</code>, <code>_skill_define</code>, <code>_skill_outcome</code> — see <a href="#skills-opt-in-v030">Skills</a> below.</p>
+<p>Nine tools exposed to the agent by default — the <code>core</code> profile (see <a href="#context-cost">Context cost</a> below for the full accounting): <code>yantrikdb_remember</code>, <code>_recall</code>, <code>_forget</code>, <code>_reject_recalled</code>, <code>_links</code>, <code>_relate</code>, <code>_conflicts</code>, <code>_resolve_conflict</code>, <code>_tasks</code>. Nothing else loses functionality by staying out of <code>core</code>: <code>_think</code> runs automatically at session end, conflicts/hygiene surface in the system prompt regardless of profile, and <code>_stats</code>, <code>_get_memory</code>, <code>_correct</code>, and the trigger-lifecycle tools (<code>_pending_triggers</code>, <code>_acknowledge_trigger</code>, <code>_dismiss_trigger</code>, <code>_act_on_trigger</code>, v0.4.13+) are one <code>YANTRIKDB_TOOL_PROFILE=full</code> away. Three additional <strong>opt-in</strong> skill tools (v0.3.0+): <code>_skill_search</code>, <code>_skill_define</code>, <code>_skill_outcome</code> — see <a href="#skills-opt-in-v030">Skills</a> below.</p>
 <h4>Tool response envelope (v0.4.16+)</h4>
 <p>Every tool response carries the same four envelope fields so an LLM later asked "what did I just do?" can't confabulate success on a silent failure:</p>
 <pre><code class="language-json">{
@@ -808,7 +808,7 @@ turn a correction into a no-op.</p>
 <tr>
 <td><code>pip install</code> footprint</td>
 <td>wheel + requests</td>
-<td>wheel + yantrikdb + requests (~23 MB download, no torch); grows to ~53 MB once <code>model2vec</code> lands as a hard dependency in the next release (merged to <code>main</code>, unreleased — #92)</td>
+<td>wheel + yantrikdb + requests + <code>model2vec</code> (~53 MB download, no torch) — <code>model2vec</code> became a hard dependency in v0.28.0 (#92)</td>
 </tr>
 </tbody></table>
 <p>Even embedded p99 tail latency is faster than HTTP p50 — bad-case embedded beats typical-case HTTP. Long-running soak validation is in progress upstream (<a href="https://github.com/yantrikos/yantrikdb">yantrikos/yantrikdb saga task #2</a>); these numbers are 100-iteration micro-benchmarks, not 24-hour production traces.</p>
@@ -938,19 +938,9 @@ YANTRIKDB_INTEGRATION_TOKEN=ydb_... \
 <td>Multiplexed gateway keeps each profile's settings separate</td>
 </tr>
 <tr>
-<td>v0.27.1</td>
-<td>2026-10-05</td>
-<td>Embedder ImportErrors name <code>sys.executable</code>/<code>sys.path</code></td>
-</tr>
-<tr>
-<td>v0.28.0</td>
-<td>2026-11-03</td>
-<td>Correction chains, historical recall, <code>yantrikdb_links</code>; <code>model2vec</code> hard dependency; android/emscripten-safe extra</td>
-</tr>
-<tr>
-<td>v0.29.0</td>
-<td>2026-11-28</td>
-<td>Engine 0.24.x; recall labels reach the engine; write provenance; empty-scope warning; `YAN</td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody></table>
 <hr>
@@ -971,7 +961,7 @@ YANTRIKDB_INTEGRATION_TOKEN=ydb_... \
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 71.1K</div>
+        <div class="stars">★ 72.0K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

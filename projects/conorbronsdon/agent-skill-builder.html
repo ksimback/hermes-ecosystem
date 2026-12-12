@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-skill-builder — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It provides separate runtime validators, review and migration…">
+<meta name="description" content="agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It includes separate validators for both profiles,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder">
 <meta property="og:title" content="conorbronsdon/agent-skill-builder — Hermes Atlas">
-<meta property="og:description" content="agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It provides separate runtime validators, review and migration…">
+<meta property="og:description" content="agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It includes separate validators for both profiles,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-skill-builder — Hermes Atlas">
-<meta name="twitter:description" content="agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It provides separate runtime validators, review and migration…">
+<meta name="twitter:description" content="agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It includes separate validators for both profiles,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-skill-builder&amp;subtitle=A+skill+that+builds+agent+skills+%E2%80%94+and+doesn%27t+rot.+Spec-current+frontmatter+plus+a+validator+that+fails+on+drift.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder#software",
   "name": "agent-skill-builder",
-  "description": "agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It provides separate runtime validators, review and migration modes, and a weekly workflow that checks Claude Code frontmatter fields for changes.",
+  "description": "agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It includes separate validators for both profiles, plus a weekly workflow that checks Claude Code frontmatter fields for changes.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder",
   "codeRepository": "https://github.com/conorbronsdon/agent-skill-builder",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-12T00:51:12.000Z",
+  "dateModified": "2026-12-12T21:30:43.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It provides separate runtime validators, review and migration modes, and a weekly workflow that checks Claude Code frontmatter fields for changes.</p>
+    <p class="summary-text">agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It includes separate validators for both profiles, plus a weekly workflow that checks Claude Code frontmatter fields for changes.</p>
     <ul class="summary-highlights">
       <li>Supports new, review, and migration modes.</li>
-      <li>Validator reports PASS or FAIL with CI-friendly exit codes.</li>
-      <li>Project is in maintenance mode; new features are not planned.</li>
+      <li>Validator checks structure, links, arguments, and safety-related issues.</li>
+      <li>Maintenance mode: stable, with security fixes; no new features planned.</li>
     </ul>
   </div>
 </section>
@@ -199,6 +199,19 @@ cp -r agent-skill-builder your-project/.claude/skills/agent-skill-builder
 python3 scripts/validate_skill.py --profile agentskills path/to/skill-dir
 </code></pre>
 <p>The Claude Code profile understands invocation controls, arguments, forked contexts, current boolean aliases, dynamic injection, and the 1,536-character listing cap. The portable profile enforces required <code>name</code> and <code>description</code> fields, name-directory matching, portable fields, string-to-string <code>metadata</code> maps, and the 1,024-character description cap.</p>
+<p>The parser supports common skill frontmatter including inline comments, folded
+and literal text, and block or single-line flow metadata maps. Duplicate keys
+and malformed maps are reported. Use a full YAML parser for advanced YAML
+features. The link check covers single-line Markdown destinations and reference
+definitions outside fenced examples and inline code.</p>
+<p>Top-level <code>version</code> produces a migration warning in both profiles. Use a
+quoted string under <code>metadata.version</code> for portable packages. By default
+warnings allow a successful exit. Use <code>--strict</code> to fail on any warning.
+For a machine-readable report add <code>--json</code>. The report names the profile,
+counts failed directories and lists each path with its errors and warnings.
+Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
+<pre><code class="language-bash">python3 scripts/validate_skill.py --profile agentskills --strict --json examples/portable-skill
+</code></pre>
 <p>For portable releases, also run the upstream validator when available:</p>
 <pre><code class="language-bash">skills-ref validate path/to/skill-dir
 </code></pre>
@@ -239,7 +252,7 @@ python3 scripts/validate_skill.py --profile agentskills path/to/skill-dir
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.4K</div>
+        <div class="stars">★ 37.5K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">

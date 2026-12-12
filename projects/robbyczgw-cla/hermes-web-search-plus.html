@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>robbyczgw-cla/hermes-web-search-plus — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Web Search Plus is a Hermes plugin that adds tools for web search and clean page extraction. It connects multiple search services, can try another provider…">
+<meta name="description" content="Web Search Plus is a Hermes plugin with tools for searching the web and extracting content from URLs. It supports provider selection and automatic routing,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/robbyczgw-cla/hermes-web-search-plus">
 <meta property="og:title" content="robbyczgw-cla/hermes-web-search-plus — Hermes Atlas">
-<meta property="og:description" content="Web Search Plus is a Hermes plugin that adds tools for web search and clean page extraction. It connects multiple search services, can try another provider…">
+<meta property="og:description" content="Web Search Plus is a Hermes plugin with tools for searching the web and extracting content from URLs. It supports provider selection and automatic routing,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/robbyczgw-cla/hermes-web-search-plus">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="robbyczgw-cla/hermes-web-search-plus — Hermes Atlas">
-<meta name="twitter:description" content="Web Search Plus is a Hermes plugin that adds tools for web search and clean page extraction. It connects multiple search services, can try another provider…">
+<meta name="twitter:description" content="Web Search Plus is a Hermes plugin with tools for searching the web and extracting content from URLs. It supports provider selection and automatic routing,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-web-search-plus&amp;subtitle=Give+your+Hermes+agent+the+web+as+real+sources%2C+never+a+made-up+answer+%E2%80%94+multi-provider+search+and+extraction+with+an+optional+local%2C+key-free+DonSeTch+option.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/robbyczgw-cla/hermes-web-search-plus#software",
   "name": "hermes-web-search-plus",
-  "description": "Web Search Plus is a Hermes plugin that adds tools for web search and clean page extraction. It connects multiple search services, can try another provider when one fails or returns no results, and works with one configured provider.",
+  "description": "Web Search Plus is a Hermes plugin with tools for searching the web and extracting content from URLs. It supports provider selection and automatic routing, with setup and status commands for configuring and checking providers.",
   "url": "https://hermesatlas.com/projects/robbyczgw-cla/hermes-web-search-plus",
   "codeRepository": "https://github.com/robbyczgw-cla/hermes-web-search-plus",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "robbyczgw-cla",
     "url": "https://github.com/robbyczgw-cla"
   },
-  "dateModified": "2026-12-10T11:06:03.000Z",
+  "dateModified": "2026-12-12T11:52:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-10</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Web Search Plus is a Hermes plugin that adds tools for web search and clean page extraction. It connects multiple search services, can try another provider when one fails or returns no results, and works with one configured provider.</p>
+    <p class="summary-text">Web Search Plus is a Hermes plugin with tools for searching the web and extracting content from URLs. It supports provider selection and automatic routing, with setup and status commands for configuring and checking providers.</p>
     <ul class="summary-highlights">
-      <li>Adds `web_search_plus` and `web_extract_plus` tools.</li>
-      <li>Returns source links and page content.</li>
-      <li>Supports local options including SearXNG and Keenable.</li>
+      <li>Provides separate search and URL-extraction tools.</li>
+      <li>Supports provider configuration and automatic routing.</li>
+      <li>Requires Python 3.10 or later.</li>
     </ul>
   </div>
 </section>
@@ -157,84 +157,30 @@
   <section class="readme" data-nosnippet>
     <h2>Web Search Plus — Hermes Plugin</h2>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/robbyczgw-cla/hermes-web-search-plus/main/docs/assets/web-search-plus-v5-hero.jpg" alt="Web Search Plus 5.0: one search, every source. Picks a provider by query type and falls back fast." width="100%">
-</p>
-
-<p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22d3ee.svg"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-34d399.svg">
   <img alt="Hermes Plugin" src="https://img.shields.io/badge/Hermes-plugin-a78bfa.svg">
 </p>
 
-<p><strong>Give your Hermes agent better web search and clean page reading.</strong> Web Search Plus connects several search services behind one simple setup. It returns the original links and pages, can try another service when one fails, and works with just one configured provider.</p>
-<p>It adds two Hermes tools:</p>
-<ul>
-<li><code>web_search_plus</code> — search the web and return useful sources</li>
-<li><code>web_extract_plus</code> — read and clean the pages you already have</li>
-</ul>
-<p>Run Hermes from your phone? See <a href="https://hermesui.xyz">HUI+</a>.</p>
-<blockquote>
-<p>Ported from <a href="https://github.com/robbyczgw-cla/web-search-plus-plugin">web-search-plus-plugin</a> for the <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> plugin API.</p>
-</blockquote>
-<p>Current release: <strong>v5.2.0</strong>. Version history: <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md">Changelog</a>.</p>
-<h4>What's new in 5.2</h4>
-<ul>
-<li><strong>5.2.0:</strong> ready for Hermes v1.0.0: native <code>wsp</code> backend declares static capabilities for the Desktop/Webapp Tools UI, strict and 50% leaner tool schemas (<code>additionalProperties: false</code>), Secret-in-URL extraction guard, multi-profile onboarding hint isolation, unified <code>hermes web-search-plus doctor</code>, and a consistent fallback/<code>auto_routed</code> contract. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V520.md">5.2.0 release notes</a>.</li>
-</ul>
-<h4>What's new in 5.1</h4>
-<ul>
-<li><strong>5.1.10:</strong> ready for Hermes v0.23: settings with non-ASCII text survive any locale (thanks to @pompousman), <code>status</code> no longer recommends a tool-search setting Hermes does not have, and <code>config show</code> agrees with <code>hermes plugins config</code>. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V5110.md">5.1.10 release notes</a>.</li>
-<li><strong>5.1.9:</strong> settings mean what they say: <code>set-auto-allow</code> alone adds a provider to automatic search, <code>status</code> names placeholder keys and says when nothing runs automatically, and the self-hosted profile picks up a SearXNG URL set with <code>hermes config set</code>. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V519.md">5.1.9 release notes</a>.</li>
-<li><strong>5.1.8:</strong> status, setup, the tools and the engine agree on whether a provider can run, and say why not with the command that fixes it. Under Hermes, keyless setup no longer reports success for a setting Hermes ignores. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V518.md">5.1.8 release notes</a>.</li>
-<li><strong>5.1.7:</strong> failed page extractions say why (page not found, site refused, unreachable, provider does not support the site), a missing page no longer triggers paid fallbacks, and Firecrawl is no longer blocked after a site it does not support. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V517.md">5.1.7 release notes</a>.</li>
-<li><strong>5.1.6:</strong> better sources. Google <code>goto</code> redirect links (Serper passes them through for most results since Google's mid-2026 change) are dropped instead of shown, SerpBase returns working links, broken URLs are filtered out, and security and shopping searches start with Brave. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V516.md">5.1.6 release notes</a>.</li>
-<li><strong>5.1.5:</strong> the DonSeTch provider works on Windows (thanks to @pompousman) and is tested with DonSeTch 4.10.2. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V515.md">5.1.5 release notes</a>.</li>
-<li><strong>5.1.4:</strong> the DonSeTch provider works with DonSeTch 4.7.1 and newer again (tested 4.10.1). Thanks to @friday-cp for the report. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V514.md">5.1.4 release notes</a>.</li>
-<li><strong>5.1.3:</strong> upgrading from 5.0 no longer loses your key silently (<code>status</code> and the tools say where the old <code>.env</code> is and what to run), and <code>status</code> explains how to make Hermes' own <code>web_search</code> use your keys (<code>hermes config set web.search_backend wsp</code>). See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V513.md">5.1.3 release notes</a>.</li>
-<li><strong>5.1.2:</strong> batch extraction keeps the pages it already fetched when a provider hits a rate limit mid-batch, every requested URL gets an answer, multi-line snippets can no longer pass for the next result, and the search header ends with machine-readable <code>results=</code>, <code>elapsed_ms=</code> and <code>fallback_from=</code> bits. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V512.md">5.1.2 release notes</a>.</li>
-<li><strong>5.1.1:</strong> refused URLs stay out of Hermes' keyless rescue, provider keys stay in the active profile, and extraction returns one result per requested URL. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V511.md">5.1.1 release notes</a>.</li>
-<li><strong>Keys come through Hermes.</strong> Web Search Plus reads provider keys from your active Hermes profile and no longer reads <code>.env</code> files itself. Store keys with <code>hermes config set BRAVE_API_KEY &lt;key&gt;</code> or in Hermes Desktop (Settings &gt; Plugins &gt; Web Search Plus). Keys kept only in the plugin folder's <code>.env</code> or <code>~/.hermes/plugins/.env</code> must move: see <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md#breaking-changes">Breaking changes in 5.1</a>. <code>hermes web-search-plus status</code> now points at such a leftover <code>.env</code>. To let Hermes' own <code>web_search</code> use your keys, run <code>hermes config set web.search_backend wsp</code> (see <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/NATIVE_BACKEND.md">Native Hermes backend</a>).</li>
-<li><strong>Setup runs inside Hermes.</strong> <code>hermes web-search-plus status</code> and <code>hermes web-search-plus setup</code> show which keys the active profile sees and print the <code>hermes config set</code> command for each missing one.</li>
-<li><strong>Research mode says why a provider was skipped</strong>, for example "Out of credits", instead of "did not return a payload".</li>
-</ul>
-<h4>What's new in 5.0</h4>
-<ul>
-<li><strong>Faster.</strong> Measured on 294 live queries, the median search takes 565 ms instead of 930 ms, and the slowest one 2.1 s instead of 22 s. When a provider fails or answers empty, the next one starts at once; when it hangs, the next one starts after its usual (p75) latency, at least 2.5 s and at most 10 s.</li>
-<li><strong>Better results.</strong> Two blind judges compared 4.3.5 and 5.0 answer by answer and preferred 5.0 in about two thirds of the queries, in all eight query types.</li>
-<li><strong>Shorter answers.</strong> Results are about 35 % shorter for the agent; the source a query asks for is found as often as before.</li>
-<li><strong>Searches in the query's language.</strong> A clearly German or French query is searched in German or French, unless you set a language yourself.</li>
-<li><strong>Simpler setup.</strong> Setup starts with the four providers automatic routing uses most: Brave, Serper, Exa and Linkup. Without a key, it asks (in a terminal, default no) whether to start on Keenable's free public tier so search works right away.</li>
-</ul>
-<p>5.0 changes how automatic routing chooses providers: with a Brave key, most searches now go to Brave. Code that imports engine modules directly has to change its imports. Prefer your own order? <code>hermes web-search-plus config set-order exa,serper,brave</code> uses it for every query. Details: <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md#breaking-changes-1">Breaking changes in 5.0</a>.</p>
-<hr>
 <h3>Why use it</h3>
-<ul>
-<li><strong>One setup, many search services.</strong> Pick one provider to start and add more only when you need them.</li>
-<li><strong>Real sources.</strong> Results point back to the pages they came from instead of hiding the web behind a generated answer.</li>
-<li><strong>Fewer dead ends.</strong> If one service is unavailable or returns nothing, Web Search Plus tries another.</li>
-<li><strong>Search and page reading together.</strong> Find useful pages, then turn them into clean text for your agent.</li>
-<li><strong>Optional details when you need them.</strong> Quality reports show which service answered and why.</li>
-<li><strong>Local options.</strong> SearXNG, Keenable and the optional DonSeTch provider reduce your dependence on paid APIs.</li>
-</ul>
-<hr>
+<p><strong>Give your Hermes agent better web search and clean page reading.</strong> Use <code>web_search_plus</code> to find sources and <code>web_extract_plus</code> to read a URL. Start with one provider. Add another if you want automatic fallback.</p>
+<p><a href="#quick-start">Setup</a> · <a href="#the-two-tools">Tool examples</a> · <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/NATIVE_BACKEND.md">Native Hermes backend</a> · <a href="https://github.com/robbyczgw-cla/web-search-plus-mcp">MCP for other apps</a></p>
+<p>Current release: <strong>v6.0.0</strong>. <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V600.md">Release notes</a> · <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md">Changelog</a></p>
 <h3>Quick Start</h3>
-<pre><code class="language-bash"># 1) Install and enable the plugin
-hermes plugins install robbyczgw-cla/hermes-web-search-plus --enable
-
-# 2) See which keys are missing; setup prints the command for each one
+<p>Install the plugin and check which provider keys your active Hermes profile can see.</p>
+<pre><code class="language-bash">hermes plugins install robbyczgw-cla/hermes-web-search-plus --enable
 hermes web-search-plus setup
-
-# 3) Store at least one key in your Hermes profile (or use Hermes Desktop:
-#    Settings &gt; Plugins &gt; Web Search Plus, which keeps it out of shell history)
-hermes config set BRAVE_API_KEY &lt;key&gt;
-hermes web-search-plus status
-
-# 4) Restart Hermes once so the new tools are registered
-# CLI: exit and start `hermes` again
-# Gateway: /restart
 </code></pre>
-<p>A new or changed key applies from your next message on the gateway (Telegram, Discord, API); in the interactive CLI run <code>/reload</code> first. To switch a provider off, set its key to an empty value (<code>hermes config set BRAVE_API_KEY ""</code>): <code>hermes config unset</code> removes the line, but a key Hermes does not know by name stays active until Hermes restarts.</p>
-<p>Web Search Plus supports 15 search and 9 extraction providers; you do <strong>not</strong> need them all. One search key enables <code>web_search_plus</code>, one extraction key enables <code>web_extract_plus</code>. Automatic routing tries Brave first, including security and shopping, and Exa first for docs and academic queries. Serper remains a fallback candidate; <code>hermes web-search-plus status</code> shows which query types fall back because a key is missing. <code>hermes web-search-plus setup --preset all</code> lists every provider. Hermes stores the keys in the active profile; never commit them to a repository.</p>
+<p>In Hermes Desktop, open <strong>Settings → Plugins → Web Search Plus</strong> and save a provider key. Brave supports search. Exa and Tavily support both search and page reading. For CLI setup, follow the command printed by <code>setup</code> and replace <code>&lt;key&gt;</code> with your key. Keep keys out of shared terminal history.</p>
+<pre><code class="language-bash">hermes web-search-plus status
+</code></pre>
+<p>Check that your provider is ready. Restart the CLI or send <code>/restart</code> to the gateway once after installation. Try asking Hermes to <strong>use web_search_plus to find the Python asyncio documentation and return the official link</strong>.</p>
+<h4>Provider settings</h4>
+<ul>
+<li><strong>Change a key.</strong> The gateway picks it up on your next message. In the interactive CLI, run <code>/reload</code>. To switch a provider off immediately, set an empty value with <code>hermes config set BRAVE_API_KEY ""</code> and reload. After <code>hermes config unset</code>, an unrecognized key can stay active until Hermes restarts.</li>
+<li><strong>Choose a provider.</strong> Run <code>hermes web-search-plus setup --preset all</code> for all 15 search and 9 extraction providers. Automatic routing tries Brave first for most searches, including security and shopping, and Exa first for documentation and academic queries. Serper can cover fallback.</li>
+<li><strong>Check routing.</strong> Run <code>hermes web-search-plus status</code> to see which queries need a fallback. Keys belong in the active Hermes profile. Keep them out of source control.</li>
+</ul>
 <p>Optional Jev stays off unless you pass <code>--jev</code>:</p>
 <pre><code class="language-bash">hermes config set TYPESAFE_API_KEY &lt;key&gt;
 hermes web-search-plus setup --preset lean --jev
@@ -269,8 +215,10 @@ hermes web-search-plus status
 <h4><code>web_search_plus</code></h4>
 <p>Use it for current information, source discovery, or opt-in multi-provider research.</p>
 <pre><code class="language-python">web_search_plus(query="Hermes Agent latest release")
+web_search_plus(query="Python asyncio TaskGroup official documentation", count=3, detail="links")
 web_search_plus(query="compare recent open-source agent frameworks", mode="research", quality_report=True)
 </code></pre>
+<p><code>detail="links"</code> keeps titles, URLs, available dates and the search header. It omits snippets and page excerpts. Omit <code>detail</code> for the usual output. Both views can use the same cached search. Research mode still performs its usual work even when excerpts are hidden.</p>
 <h4><code>web_extract_plus</code></h4>
 <p>Use it when you already have URLs and want clean page content.</p>
 <pre><code class="language-python">web_extract_plus(urls=["https://example.com"])
@@ -323,7 +271,46 @@ python3 -m compileall -q __init__.py search.py setup.py scripts tests
 <hr>
 <h3>License</h3>
 <p>MIT — see <a href="LICENSE">LICENSE</a>.</p>
+<details>
+<summary>Release highlights and upgrade notes</summary>
+
+<h4>What's new in 6.0</h4>
+<ul>
+<li>Request <code>detail="links"</code> to collect citations without snippets. Normal searches can reuse a concurrent cache fill. Documentation searches give more weight to the named project's reference pages. <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V600.md#upgrading-from-520">Upgrade from 5.2.0</a></li>
+</ul>
+<h4>What's new in 5.2</h4>
+<ul>
+<li><strong>5.2.0:</strong> ready for Hermes v1.0.0: native <code>wsp</code> backend declares static capabilities for the Desktop/Webapp Tools UI, strict and 50% leaner tool schemas (<code>additionalProperties: false</code>), Secret-in-URL extraction guard, multi-profile onboarding hint isolation, unified <code>hermes web-search-plus doctor</code>, and a consistent fallback/<code>auto_routed</code> contract. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V520.md">5.2.0 release notes</a>.</li>
+</ul>
+<h4>What's new in 5.1</h4>
+<ul>
+<li><strong>5.1.10:</strong> ready for Hermes v0.23: settings with non-ASCII text survive any locale (thanks to @pompousman), <code>status</code> no longer recommends a tool-search setting Hermes does not have, and <code>config show</code> agrees with <code>hermes plugins config</code>. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V5110.md">5.1.10 release notes</a>.</li>
+<li><strong>5.1.9:</strong> settings mean what they say: <code>set-auto-allow</code> alone adds a provider to automatic search, <code>status</code> names placeholder keys and says when nothing runs automatically, and the self-hosted profile picks up a SearXNG URL set with <code>hermes config set</code>. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V519.md">5.1.9 release notes</a>.</li>
+<li><strong>5.1.8:</strong> status, setup, the tools and the engine agree on whether a provider can run, and say why not with the command that fixes it. Under Hermes, keyless setup no longer reports success for a setting Hermes ignores. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V518.md">5.1.8 release notes</a>.</li>
+<li><strong>5.1.7:</strong> failed page extractions say why (page not found, site refused, unreachable, provider does not support the site), a missing page no longer triggers paid fallbacks, and Firecrawl is no longer blocked after a site it does not support. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V517.md">5.1.7 release notes</a>.</li>
+<li><strong>5.1.6:</strong> better sources. Google <code>goto</code> redirect links (Serper passes them through for most results since Google's mid-2026 change) are dropped instead of shown, SerpBase returns working links, broken URLs are filtered out, and security and shopping searches start with Brave. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V516.md">5.1.6 release notes</a>.</li>
+<li><strong>5.1.5:</strong> the DonSeTch provider works on Windows (thanks to @pompousman) and is tested with DonSeTch 4.10.2. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V515.md">5.1.5 release notes</a>.</li>
+<li><strong>5.1.4:</strong> the DonSeTch provider works with DonSeTch 4.7.1 and newer again (tested 4.10.1). Thanks to @friday-cp for the report. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V514.md">5.1.4 release notes</a>.</li>
+<li><strong>5.1.3:</strong> upgrading from 5.0 no longer loses your key silently (<code>status</code> and the tools say where the old <code>.env</code> is and what to run), and <code>status</code> explains how to make Hermes' own <code>web_search</code> use your keys (<code>hermes config set web.search_backend wsp</code>). See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V513.md">5.1.3 release notes</a>.</li>
+<li><strong>5.1.2:</strong> batch extraction keeps the pages it already fetched when a provider hits a rate limit mid-batch, every requested URL gets an answer, multi-line snippets can no longer pass for the next result, and the search header ends with machine-readable <code>results=</code>, <code>elapsed_ms=</code> and <code>fallback_from=</code> bits. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V512.md">5.1.2 release notes</a>.</li>
+<li><strong>5.1.1:</strong> refused URLs stay out of Hermes' keyless rescue, provider keys stay in the active profile, and extraction returns one result per requested URL. See the <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/RELEASE_NOTES_V511.md">5.1.1 release notes</a>.</li>
+<li><strong>Keys come through Hermes.</strong> Web Search Plus reads provider keys from your active Hermes profile and no longer reads <code>.env</code> files itself. Store keys with <code>hermes config set BRAVE_API_KEY &lt;key&gt;</code> or in Hermes Desktop (Settings &gt; Plugins &gt; Web Search Plus). Keys kept only in the plugin folder's <code>.env</code> or <code>~/.hermes/plugins/.env</code> must move: see <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md#breaking-changes">Breaking changes in 5.1</a>. <code>hermes web-search-plus status</code> now points at such a leftover <code>.env</code>. To let Hermes' own <code>web_search</code> use your keys, run <code>hermes config set web.search_backend wsp</code> (see <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/docs/NATIVE_BACKEND.md">Native Hermes backend</a>).</li>
+<li><strong>Setup runs inside Hermes.</strong> <code>hermes web-search-plus status</code> and <code>hermes web-search-plus setup</code> show which keys the active profile sees and print the <code>hermes config set</code> command for each missing one.</li>
+<li><strong>Research mode says why a provider was skipped</strong>, for example "Out of credits", instead of "did not return a payload".</li>
+</ul>
+<h4>What's new in 5.0</h4>
+<ul>
+<li><strong>Faster.</strong> Measured on 294 live queries, the median search takes 565 ms instead of 930 ms, and the slowest one 2.1 s instead of 22 s. When a provider fails or answers empty, the next one starts at once; when it hangs, the next one starts after its usual (p75) latency, at least 2.5 s and at most 10 s.</li>
+<li><strong>Better results.</strong> Two blind judges compared 4.3.5 and 5.0 answer by answer and preferred 5.0 in about two thirds of the queries, in all eight query types.</li>
+<li><strong>Shorter answers.</strong> Results are about 35 % shorter for the agent; the source a query asks for is found as often as before.</li>
+<li><strong>Searches in the query's language.</strong> A clearly German or French query is searched in German or French, unless you set a language yourself.</li>
+<li><strong>Simpler setup.</strong> Setup starts with the four providers automatic routing uses most: Brave, Serper, Exa and Linkup. Without a key, it asks (in a terminal, default no) whether to start on Keenable's free public tier so search works right away.</li>
+</ul>
+<p>5.0 changes how automatic routing chooses providers: with a Brave key, most searches now go to Brave. Code that imports engine modules directly has to change its imports. Prefer your own order? <code>hermes web-search-plus config set-order exa,serper,brave</code> uses it for every query. Details: <a href="https://github.com/robbyczgw-cla/hermes-web-search-plus/blob/main/CHANGELOG.md#breaking-changes-1">Breaking changes in 5.0</a>.</p>
+</details>
+
 <h3>Related</h3>
+<p>Ported from <a href="https://github.com/robbyczgw-cla/web-search-plus-plugin">web-search-plus-plugin</a> for the <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> plugin API.</p>
 <ul>
 <li><a href="https://hermesui.xyz">HUI+ · Hermes UI+</a> — phone, web and desktop app for your own Hermes: approve commands from your phone and act on answers (checklists, choices, forms) instead of reading them</li>
 <li><a href="https://github.com/robbyczgw-cla/web-search-plus-plugin">web-search-plus-plugin</a> — TypeScript/OpenClaw version</li>
