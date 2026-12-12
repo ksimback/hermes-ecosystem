@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hashgraph-online/hol-guard — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="HOL Guard is a local-first security layer for AI agents that reviews exposed shell commands, file access, package installs, and MCP tool calls before they run.…">
+<meta name="description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta property="og:description" content="HOL Guard is a local-first security layer for AI agents that reviews exposed shell commands, file access, package installs, and MCP tool calls before they run.…">
+<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta name="twitter:description" content="HOL Guard is a local-first security layer for AI agents that reviews exposed shell commands, file access, package installs, and MCP tool calls before they run.…">
+<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hol-guard&amp;subtitle=Save+up+to+70%25+on+your+token+spend+and+secure+your+AI+Agent+with+an+open-source+antivirus+and+firewall+for+AI+agents%3A+block+risky+tools%2C+secret+access%2C+prompt+injection%2C+malicious+&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hashgraph-online/hol-guard#software",
   "name": "hol-guard",
-  "description": "HOL Guard is a local-first security layer for AI agents that reviews exposed shell commands, file access, package installs, and MCP tool calls before they run. It detects secret exposure, destructive operations, prompt injection, and supply-chain risks, then allows, blocks, or requests approval according to policy; a CLI and local dashboard let users manage protection and review decisions.",
+  "description": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.",
   "url": "https://hermesatlas.com/projects/hashgraph-online/hol-guard",
   "codeRepository": "https://github.com/hashgraph-online/hol-guard",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2026-12-11T23:50:32.000Z",
+  "dateModified": "2026-12-12T09:49:49.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1143
+    "userInteractionCount": 1144
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-11</span>
+    <span><span class="meta-label">updated</span>2026-12-12</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HOL Guard is a local-first security layer for AI agents that reviews exposed shell commands, file access, package installs, and MCP tool calls before they run. It detects secret exposure, destructive operations, prompt injection, and supply-chain risks, then allows, blocks, or requests approval according to policy; a CLI and local dashboard let users manage protection and review decisions.</p>
+    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.</p>
     <ul class="summary-highlights">
-      <li>Reviews agent actions before they run</li>
-      <li>Supports local use without an account</li>
-      <li>Optional Guard Cloud adds shared history and team policy</li>
+      <li>Provides a CLI and local dashboard for managing protection and approvals.</li>
+      <li>Can run locally without an account.</li>
+      <li>Optional Guard Cloud adds shared history, team policy, and fleet management.</li>
     </ul>
   </div>
 </section>
@@ -381,7 +381,12 @@ hol-guard plugin init --name my-plugin   # scaffold a new plugin in an empty fol
 </code></pre>
 <p>Runtimes: <code>claude-code</code>, <code>codex</code>, <code>gemini-cli</code>, <code>cursor</code>, <code>vscode</code>, <code>opencode</code>, <code>mcp-registry</code>, <code>agent-skills</code> and <code>agent-plugins</code>. See <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/plugin-kit.md">the Plugin Kit guide</a>.</p>
 <h4>GitHub Actions</h4>
-<p>Add the scanner to a repository that ships an MCP server, plugin, or Agent Skill. The workflow uses read-only permissions and writes the results to the job summary. It fails on high or critical findings. Set <code>min_score</code> if your team also wants a numeric score threshold.</p>
+<p>From your repository root, run <code>plugin-scanner init-ci</code> and commit <code>.github/workflows/plugin-scanner.yml</code>.
+The starter reports findings in the job summary on pull requests and supports manual runs. It uses read-only
+permissions. Run <code>plugin-scanner init-ci --stdout</code> to preview it. To fail the job on high or critical findings,
+set <code>fail_on_severity: high</code>.</p>
+<p>The example below also runs on push and fails on high or critical findings. Set <code>min_score</code> if your team
+also wants a numeric score threshold.</p>
 <pre><code class="language-yaml">name: Plugin security
 on: [push, pull_request]
 
