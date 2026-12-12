@@ -114,13 +114,13 @@ Spawn isolated subagent instances for parallel work.
 
 `discord`
 
-Core Discord text/embed/DM actions (gateway-only). Active on the `hermes-discord` toolset.
+Core Discord text/embed/DM actions (gateway-only). Active on the `hermes-discord` toolset. Not a user switch: `hermes tools` and the Desktop/dashboard toolset lists leave it out.
 
 `discord_admin`
 
 `discord_admin`
 
-Discord moderation (bans, role changes, channel management). Active on the `hermes-discord` toolset; requires the bot to hold the relevant Discord permissions.
+Discord moderation (bans, role changes, channel management). Active on the `hermes-discord` toolset; requires the bot to hold the relevant Discord permissions. Not a user switch, like `discord`.
 
 `file`
 
@@ -138,7 +138,7 @@ Background desktop control via cua-driver — does not steal cursor/focus. Works
 
 (varies)
 
-Runtime tools exposed by the active context-engine plugin (empty until a plugin populates it).
+Runtime tools exposed by the active context-engine plugin (empty until a plugin populates it). On whenever `context.engine` names a plugin engine; it is not a switch, so choose the engine instead (`hermes plugins`, or the agent's Memory & Context page in Desktop).
 
 `image_gen`
 

@@ -125,8 +125,8 @@ Previous Page
 
 ](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)[
 
-Google Workspace
+Maps
 
 Next Page
 
-](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
+](/docs/user-guide/skills/bundled/productivity/productivity-maps)

@@ -38,7 +38,7 @@ Tags
 
 Related skills
 
-[`google-workspace`](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
+[`google-workspace`](/docs/user-guide/skills/optional/productivity/productivity-google-workspace)
 
 ## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 

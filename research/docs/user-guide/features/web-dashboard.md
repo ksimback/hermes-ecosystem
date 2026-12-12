@@ -832,7 +832,7 @@ Diagnostics (backgrounded)
 
 `POST /api/ops/debug-share`
 
-Upload the allowlisted debug summary (no log lines or message text) to a public paste and return the URL (synchronous). Body: `{consent: true, redact?, lines?}`; without `"consent": true` it returns `400` and uploads nothing
+`hermes debug share --nous` for the scoped profile: upload the redacted report and full logs privately to Nous diagnostics storage (never a public paste) and return `{destination: "nous", view_url, upload_id, expires_at}` (synchronous). Body: `{nous_consent: true, lines?}`; without `"nous_consent": true` (including a legacy `consent: true`) it returns `400` and uploads nothing
 
 `PUT /api/webhooks/{name}/enabled`
 

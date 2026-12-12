@@ -212,12 +212,6 @@ Extract cited obligations, deadlines, tasks from documents.
 
 `productivity/document-to-action-items`
 
-[`google-workspace`](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
-
-Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
-
-`productivity/google-workspace`
-
 [`maps`](/docs/user-guide/skills/bundled/productivity/productivity-maps)
 
 Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.

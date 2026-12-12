@@ -258,6 +258,10 @@ Solution
 
 Ensure signal-cli daemon is running: `signal-cli --account +YOUR_NUMBER daemon --http 127.0.0.1:8080`
 
+**HTTP rejection through an SSH loopback tunnel**
+
+Use the same explicit port for the local forward, the remote loopback listener, and Hermes' Signal HTTP URL (`SIGNAL_HTTP_URL`), for example `ssh -L 18080:127.0.0.1:18080 ...`, `daemon --http 127.0.0.1:18080` and `SIGNAL_HTTP_URL=http://127.0.0.1:18080`. signal-cli 0.14.4 validates an explicit HTTP authority port against the daemon's listener port. If the port is occupied locally, choose another port on both ends rather than overriding the Host header or widening the listener's bind address.
+
 **Messages not received**
 
 Check that `SIGNAL_ALLOWED_USERS` includes the sender's number in E.164 format (with `+` prefix)

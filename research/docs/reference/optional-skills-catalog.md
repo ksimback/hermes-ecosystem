@@ -519,6 +519,10 @@ Fetch Canvas LMS courses and assignments via API token.
 
 Turn an unanswerable decision into a questionnaire doc.
 
+[**google-workspace**](/docs/user-guide/skills/optional/productivity/productivity-google-workspace)
+
+Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
+
 [**here-now**](/docs/user-guide/skills/optional/productivity/productivity-here-now)
 
 Publish sites to {slug}.here.now and store files in Drives.

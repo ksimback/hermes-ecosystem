@@ -136,8 +136,8 @@ Previous Page
 
 ](/docs/user-guide/skills/optional/productivity/productivity-canvas)[
 
-Here Now
+Google Workspace
 
 Next Page
 
-](/docs/user-guide/skills/optional/productivity/productivity-here-now)
+](/docs/user-guide/skills/optional/productivity/productivity-google-workspace)

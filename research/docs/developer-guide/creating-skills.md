@@ -307,7 +307,7 @@ When to use which
 
 Use `required_environment_variables` for simple API keys and tokens (strings stored in `~/.hermes/.env`). Use `required_credential_files` for OAuth token files, client secrets, service account JSON, certificates, or any credential that's a file on disk.
 
-See the `skills/productivity/google-workspace/SKILL.md` for a complete example using both.
+See the `optional-skills/productivity/google-workspace/SKILL.md` for a complete example using both.
 
 ## [Skill Guidelines](#skill-guidelines)Copy Anchor Link
 

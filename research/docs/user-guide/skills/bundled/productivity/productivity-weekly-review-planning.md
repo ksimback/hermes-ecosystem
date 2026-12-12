@@ -38,7 +38,7 @@ Tags
 
 Related skills
 
-[`obsidian`](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian), [`google-workspace`](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace), [`email-inbox-triage`](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
+[`obsidian`](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian), [`email-inbox-triage`](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
 
 ## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
@@ -58,7 +58,7 @@ Run a bounded weekly reset across the user's chosen systems. This is a concrete 
 -   "Find stale projects and waiting items."
 -   A cron tick fires for a scheduled weekly review.
 
-Don't use for: daily briefs (see the `google-workspace` daily-brief reference) or single-inbox triage (`email-inbox-triage`).
+Don't use for: daily briefs or single-inbox triage (`email-inbox-triage`).
 
 ## [Procedure](#procedure)Copy Anchor Link
 
@@ -68,7 +68,7 @@ Confirm timezone, review period, planning horizon, authoritative task/project st
 
 ### [2\. Review calendar evidence](#2-review-calendar-evidence)Copy Anchor Link
 
-Load `google-workspace` or the relevant calendar connector. Inspect the completed week for meetings and commitments, then the next 1-2 weeks for deadlines, travel, preparation, and capacity. Capture follow-ups implied by past events and conflicts ahead. Done when both retrospective and horizon are covered.
+Use the hosted Google Calendar/Outlook connector or the optional `google-workspace` skill. Inspect the completed week for meetings and commitments, then the next 1-2 weeks for deadlines, travel, preparation, and capacity. Capture follow-ups implied by past events and conflicts ahead. Done when both retrospective and horizon are covered.
 
 ### [3\. Clear capture inboxes](#3-clear-capture-inboxes)Copy Anchor Link
 

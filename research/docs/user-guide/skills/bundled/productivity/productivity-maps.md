@@ -230,11 +230,11 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 
 [
 
-Google Workspace
+Document To Action Items
 
 Previous Page
 
-](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)[
+](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)[
 
 Meeting Action Items
 

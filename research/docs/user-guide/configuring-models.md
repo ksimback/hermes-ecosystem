@@ -130,7 +130,7 @@ MCP tool routing. Usually fine at `auto`.
 
 **Voice Chat**
 
-Spoken voice-chat replies. Unset model and effort follow the live session; optionally select a faster model or explicit effort. GPT-Live voice chat ignores this slot. See [Voice chat model](/docs/user-guide/features/voice-mode#voice-chat-model).
+Spoken voice-chat replies. Point it at a faster model than your main one; reasoning is off on voice turns by default (`""` inherits the session's thinking, which keeps Anthropic's cache shared with typed turns). GPT-Live, Grok and Gemini live voice never use this model, but their task delegations take its reasoning effort. See [Voice chat model](/docs/user-guide/features/voice-mode#voice-chat-model).
 
 **Triage Specifier**
 

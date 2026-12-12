@@ -38,7 +38,7 @@ Tags
 
 Related skills
 
-[`teams-meeting-pipeline`](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline), [`google-workspace`](/docs/user-guide/skills/bundled/productivity/productivity-google-workspace)
+[`teams-meeting-pipeline`](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)
 
 ## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 

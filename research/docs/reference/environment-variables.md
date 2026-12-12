@@ -1128,7 +1128,7 @@ Allow any Discord user to trigger the bot (dev only).
 
 `DISCORD_ALLOWED_ROLES`
 
-Comma-separated Discord role IDs allowed to use the bot (OR with `DISCORD_ALLOWED_USERS`). Auto-enables the Members intent. Useful when moderation teams churn — role grants propagate automatically.
+Comma-separated Discord role IDs allowed to use the bot in the originating guild (OR with `DISCORD_ALLOWED_USERS`). Auto-enables the Members intent. Role-based authorization in DMs is disabled unless `discord.dm_role_auth_guild` is set in `config.yaml`; user allowlist entries and approved Hermes pairings authorize independently.
 
 `DISCORD_ALLOWED_CHANNELS`
 
