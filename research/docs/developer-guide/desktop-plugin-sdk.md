@@ -760,6 +760,36 @@ browser-toggle
 
 `sessionId` in the table is the id the plugin's UI is bound to; for a composer slot render it is `host.state.focusedSessionId.get()`.
 
+**A surface of your own that takes typing.** A plugin pane with its own input (the group rooms are one) holds the app's active-composer key while the user works in it. Requests aimed at "the active composer" then reach that input instead of the chat beside it in a split: Escape-to-stop, type-to-focus, the focus and dictation keys, `host.composer` verbs addressed to `null`, and unfocused image pastes.
+
+Copy Text
+
+```
+import { DictationStrip, useActiveComposerClaim, useSurfaceDictation } from '@hermes/plugin-sdk'
+
+// owner: the connection and profile your surface belongs to (recording, STT settings, transcription)
+const dictation = useSurfaceDictation({ focusInput, onTranscript: text => append(text), owner })
+
+const { holds } = useActiveComposerClaim(surfaceRef, {
+  target: 'my-plugin:room-1',
+  focus: typeChar => { input.focus(); if (typeChar) append(typeChar) },
+  insert: (text, mode) => { append(text); return true },
+  draft: { read: () => draft, write: text => { setDraft(text); return true } },
+  dictate: dictation.dictate,
+  escape: true, // your own Escape handler stops or dismisses
+  available: feature => !locked // withdraw a feature for a moment
+})
+
+{dictation.status !== 'idle' && (
+  <DictationStrip activity={dictation.activity} cancel={dictation.cancel}
+    onStop={dictation.dictate} onStopAndSend={dictation.stopAndSend} />
+)}
+```
+
+A click or focus inside `surfaceRef` claims the key, and one anywhere else hands it back. A dialog, menu, popover or the command palette opened over the surface does not count as leaving it. It also lapses while the element is unmounted or in a hidden pane. Each handler you pass is a feature the key covers. A feature you leave out, or that `available` withdraws, goes on to the chat that held the key before the claim, so nothing aimed at the active composer lands nowhere. Voice conversations, submits, ref chips, the model menu, screenshots, approval keys and the HUD always go to that chat. `holds()` tells whether the user's last click or focus was inside the surface. Work that settles later, such as a transcript, should move focus back only while it holds. `useSurfaceDictation` runs the composer's own recorder and transcription. Without `onTranscriptAndSend`, the strip's ↑ lands the words through `onTranscript`. Render `DictationStrip` whenever its `status` is not `idle` so the open mic stays visible.
+
+For your own key handlers, `OVERLAY_SURFACE_SELECTOR` is the selector the app uses to stand down while a dialog, menu, listbox or popper layer is open, `isEditableTarget` tells a text field from other targets, and `isImeComposing` flags a key that belongs to an IME composition.
+
 ### [Session rows — decorations + the session list API](#session-rows--decorations--the-session-list-api)Copy Anchor Link
 
 `SESSION_ROW_AREAS` (`leading`, `trailing`) let a plugin decorate sidebar session rows. Register a `data` contribution whose `render({ sessionId })` returns a small element (a badge, a swatch, a tag) or `null` for rows you don't own — registering costs nothing on every other row:
@@ -2204,7 +2234,7 @@ UI kit
 
 Helpers
 
-`cn`, `icons`, `haptic`, `useI18n`, `profileColor`, `profileColorSoft`, `relativeTime`, `fmtDateTime`, `fmtDayTime`, `coarseElapsed`, `evaluateRuntimeReadiness`, `catalogProviderMatches`, `PROFILE_ID_ARG_RE` (the profile-id grammar)
+`cn`, `icons`, `haptic`, `useActiveComposerClaim` (with the `ComposerFeature` / `ComposerInsertMode` types), `useSurfaceDictation`, `DictationStrip`, `OVERLAY_SURFACE_SELECTOR`, `isEditableTarget`, `isImeComposing`, `useI18n` (strings plus language-config `isLoadingConfig` / `configLoadError`), `useI18nConfigStatus` (just those two status fields), `profileColor`, `profileColorSoft`, `relativeTime`, `fmtDateTime`, `fmtDayTime`, `coarseElapsed`, `evaluateRuntimeReadiness`, `catalogProviderMatches`, `PROFILE_ID_ARG_RE` (the profile-id grammar)
 
 The canonical, always-current export list is `apps/desktop/src/sdk/index.ts`.
 

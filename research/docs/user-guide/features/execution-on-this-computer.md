@@ -69,6 +69,14 @@ Commands run as you, with your environment, in your home folder by default. Each
 -   If the Desktop app is closed or disconnected, the agent's calls with `device="user"` fail with a clear "not connected" error; nothing falls back to running on the agent's machine.
 -   Hermes's dangerous-command approvals are judged on the command text before it is sent, exactly as for the agent's own machine.
 
+## [Connector files on your computer](#connector-files-on-your-computer)Copy Anchor Link
+
+Ask the agent to "save the attachment to `./invoices` on my computer" or "attach `./report.pdf` from my computer". For supported tools, the agent sets `device="user"`. A relative path starts in the chat's working directory on your computer. The Hermes CLI on that computer must support `hermes connector-transfer`.
+
+For downloads, `pull_to` names a folder. An attachment can go into an existing folder without replacing a file. A whole directory needs a missing or empty folder. To download a second copy, choose another folder. Hermes does not keep a sync record.
+
+If you decline, disconnect, or lack a compatible CLI, the transfer stops. Hermes does not retry on the agent's machine. Without `device="user"`, connectors use the agent's local files or a mounted Docker path. Automatic downloads on a local agent go to `downloads/connectors` under its profile and expire after seven days.
+
 ## [Computer use on your computer](#computer-use-on-your-computer)Copy Anchor Link
 
 When the Desktop app finds [cua-driver](/docs/user-guide/features/computer-use) on your computer, `computer_use` gains the same `device` parameter: `computer_use(action="capture", device="user")` takes a screenshot of your screen, and clicks, typing and scrolling land there. Each `computer_use` call is one action under your setting (one card with **Ask every time**).

@@ -75,6 +75,7 @@ provides_locales:
 
 -   **`pl.yaml` (core)** mirrors the structure of the bundled `locales/en.yaml`. Nested YAML flattens to dotted keys (`approval.denied`, `gateway.goal_cleared`). Copy `en.yaml`, translate the values, delete what you do not want to override.
 -   **`pl.tui.yaml` / `pl.desktop.yaml`** mirror the English catalogs of the TUI and Desktop apps. The key sets are exported to `locales/_keys.tui.json` and `locales/_keys.desktop.json` in the Hermes repo, which is what the validator checks against.
+-   The redesigned Desktop interface keeps some of its wording outside the catalog, one area at a time. `pl.desktop.yaml` translates it under `redesign.<area>.*` (for example `redesign.settingsHome.sections.account.title` or `redesign.connections.page.title`). These keys are in `_keys.desktop.json` too. A list entry takes its position as the last key segment (`redesign.pinnedEmpty.0`).
 -   YAML values must be **text**. A number, list, `true`/`false` or empty value is rejected.
 -   Never use YAML reserved words (`on`, `off`, `yes`, `no`) as keys.
 

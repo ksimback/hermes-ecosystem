@@ -1154,7 +1154,7 @@ control
 
 HermesCLI.\_handle\_voice\_command
 
-config.get, slash.exec; sidecar: voice.toggle; `tts` refused
+canonical route
 
 unavailable: composer-voice
 
