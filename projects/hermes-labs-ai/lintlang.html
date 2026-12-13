@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds,…">
+<meta name="description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds,…">
+<meta property="og:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds,…">
+<meta name="twitter:description" content="LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Static+analysis+for+AI+agent+configs%2C+tool+descriptions%2C+and+system+prompts+%E2%80%94+catches+vague+tool+descriptions%2C+missing+stop+conditions%2C+and+schema+gaps+before+they+reach+runtime.+Z&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, with suggested fixes and file locations.",
+  "description": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions, schemas, and selected prompt code for issues such as ambiguous tools, missing bounds, and schema gaps, and reports findings with suggested fixes.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-13T03:01:07.000Z",
+  "dateModified": "2026-12-13T06:04:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">330·repos</span>
+    <span id="meta-count">331·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, with suggested fixes and file locations.</p>
+    <p class="summary-text">LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions, schemas, and selected prompt code for issues such as ambiguous tools, missing bounds, and schema gaps, and reports findings with suggested fixes.</p>
     <ul class="summary-highlights">
-      <li>Scans supported instruction files and tool definitions.</li>
+      <li>Scans supported agent instruction files and tool definitions.</li>
       <li>Runs without model calls or network access.</li>
-      <li>Includes a command-line interface and VS Code extension.</li>
+      <li>Offers a Hermes Agent plugin for checks at pre_verify.</li>
     </ul>
   </div>
 </section>
@@ -174,6 +174,8 @@
 <p><strong>Start with the files your agent reads.</strong> Discovery selects supported instruction files such as <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>SKILL.md</code>, and common MCP configs. Name a file directly to check other supported inputs, including tool definitions in JSON or YAML and prompt code in Python.</p>
 <pre><code class="language-bash">uvx lintlang scan --discover .
 </code></pre>
+<p><strong>Adding a CI check?</strong> Read the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/compatibility.md">scan and upgrade contracts</a>
+for exit codes, inspection gaps, baselines and machine-readable reports.</p>
 <p><strong>Using VS Code?</strong> <a href="https://marketplace.visualstudio.com/items?itemName=hermes-labs-ai.lintlang">Install LintLang from the Marketplace</a>
 and <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/integrations/vscode/README.md#setup">connect the local CLI</a>
 to check unsaved edits in a named instruction file. Run <strong>LintLang: Scan Active Instruction File</strong> from the Command Palette.</p>
@@ -229,6 +231,7 @@ Run the original, load the example fix, then scan again to compare the findings.
 <p>Each result says what LintLang inspected. Content with no recognized agent-facing structures is reported as <code>SKIPPED</code>, never <code>PASS</code>. Tool comparisons are within one parsed input; a directory scan does not combine tools from separate files into one selection namespace.</p>
 <p>For exact extraction rules and detector behavior, see the <a href="https://lintlang.ai/llms-full.txt">technical reference</a>.</p>
 <h3>Quickstart</h3>
+<p>For Hermes Agent, follow the <a href="https://github.com/hermes-labs-ai/lintlang/tree/main/integrations/hermes-agent">native plugin setup</a> to check changed agent instructions and configuration at <code>pre_verify</code>.</p>
 <p>Requires Python 3.10+.</p>
 <p>Run once without installing:</p>
 <pre><code class="language-bash">uvx lintlang scan --discover .
@@ -247,6 +250,14 @@ lintlang scan --discover .
 <pre><code class="language-bash">brew install hermes-labs-ai/tap/lintlang
 lintlang scan --discover .
 </code></pre>
+<p>The CLI writes redirected output and diagnostics in UTF-8, including on Windows with a legacy code page or a different <code>PYTHONIOENCODING</code> setting. Read captured output as UTF-8.</p>
+<p>Preview an exact single-file rewrite with <code>lintlang scan AGENTS.md --fix --dry-run</code>.
+To save the original bytes before applying the rewrite, use <code>--fix --backup</code>.
+The source must be writable. The backup goes to <code>AGENTS.md.lintlang.bak</code> and an
+existing backup is never overwritten. On macOS and Linux the filesystem must
+support private files and either hard links or an exclusive rename that refuses an existing destination. A failed backup leaves the
+source untouched. If replacement fails after the backup succeeds, inspect both
+files before retrying.</p>
 <p>Findings are advisory by default.</p>
 <p>Block on HIGH or CRITICAL findings:</p>
 <pre><code class="language-bash">lintlang scan . --fail-on fail
@@ -259,12 +270,15 @@ See the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/gitla
 <p>From a current source checkout, <code>lintlang scan --discover</code> also selects
 <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/integrations.md#native-host-integrations">Claude Code project subagents</a>
 that have a name and description in YAML front matter, including nested
-files in <code>.claude/agents/</code>.</p>
+files in <code>.claude/agents/</code>. It also selects legacy <code>.windsurfrules</code> files at any
+depth. Discovery uses exact, case-sensitive names. Explicit file and directory
+scans match supported extensions case-insensitively, so malformed <code>.JSON</code> and
+<code>.YAML</code> files report parsing errors.</p>
 <h4>Install the Pi skill</h4>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/ab8f631a4857836cd64589f19cac65d468114b6a/skills/lintlang/SKILL.md">Read the skill source</a>
 or <a href="https://lintlang.ai/playground#github=hermes-labs-ai/lintlang/blob/ab8f631a4857836cd64589f19cac65d468114b6a/skills/lintlang/SKILL.md">review this SKILL.md in your browser</a>
 before installing. Choose one scope.</p>
-<p>Once npm lists version 0.9.1, install the <a href="https://www.npmjs.com/package/@hermes-labs/lintlang-pi">Pi package</a>.
+<p>Install the <a href="https://www.npmjs.com/package/@hermes-labs/lintlang-pi">Pi package</a>.
 The <a href="https://github.com/hermes-labs-ai/lintlang/releases/tag/v0.9.1">v0.9.1 GitHub release</a>
 also contains the updated Git-backed skill.</p>
 <pre><code class="language-bash">pi install npm:@hermes-labs/lintlang-pi@0.9.1

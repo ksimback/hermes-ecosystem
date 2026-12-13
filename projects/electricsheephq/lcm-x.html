@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides recall tools to search, inspect, and expand compacted material.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-13T04:41:50.000Z",
+  "dateModified": "2026-12-13T06:07:35.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">330·repos</span>
+    <span id="meta-count">331·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides recall tools to search, inspect, and expand compacted material.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a local store.</li>
+      <li>Preserves raw messages in a plugin-local SQLite store.</li>
       <li>Builds depth-aware summaries into a hierarchical DAG.</li>
-      <li>Includes tools for recalling compacted conversation details.</li>
+      <li>Includes tools to search and recover compacted details.</li>
     </ul>
   </div>
 </section>
@@ -568,7 +568,9 @@ imports one lazily. See
 <code>LCM_ENABLE_SLASH_COMMAND=true</code> in the old runtime's launch environment,
 restart that runtime so <code>/lcm</code> is registered, then run <code>/lcm backup</code>.
 Otherwise stop every SQLite writer and copy that configured database with its
-WAL/SHM companions as one cold set. Check out the exact stable tag/SHA, restart
+WAL/SHM companions as one cold set. While Hermes runs, a script or plugin inside
+a Hermes process must not open, copy or hash these files itself
+(<a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operator-guide.md#while-hermes-runs-leave-the-stores-files-alone">why</a>). Check out the exact stable tag/SHA, restart
 Hermes, and verify the loaded path, version, database path, schema 5, and the
 tools advertised by that release and its enabled flags. No manual core migration
 is required for the upgrade itself. Existing cloud vectors from a pre-v0.23.1 identity require privacy-policy warmup, an
@@ -997,10 +999,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <p>When <code>LCM_FRESH_TAIL_MAX_TOKENS</code> is above <code>0</code>, the protected suffix must satisfy
 both the message-count and token bounds. While <code>LCM_FRESH_TAIL_COUNT</code> is nonzero
 the newest message is never dropped (<code>0</code> keeps no fresh tail), and a boundary
-that would begin inside an assistant tool-call/result group is moved back to that
-assistant even when doing so exceeds a configured bound.</p>
-<h4>Filtering and storage settings</h4>
-<p>Recall experiments can opt into a different rec</p>
+that would begin inside an assista</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>
 

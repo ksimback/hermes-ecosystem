@@ -2715,14 +2715,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a local static linter for AI-agent instructions, tool definitions, schemas, and skills. It reports issues such as ambiguous tools, missing bounds, schema gaps, and conflicting output formats, with suggested fixes and file locations.",
+    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions, schemas, and selected prompt code for issues such as ambiguous tools, missing bounds, and schema gaps, and reports findings with suggested fixes.",
     "highlights": [
-      "Scans supported instruction files and tool definitions.",
+      "Scans supported agent instruction files and tool definitions.",
       "Runs without model calls or network access.",
-      "Includes a command-line interface and VS Code extension."
+      "Offers a Hermes Agent plugin for checks at pre_verify."
     ],
-    "readmeHash": "8ed44bf51607405b29ced280713c0653997ce3943d53408f8b5bec3054da7b03",
-    "generatedAt": "2026-12-13T04:46:06.664Z",
+    "readmeHash": "1f847557a5f829f2643d1f17d868953e11aad4293e3f524534a2a2f325b74778",
+    "generatedAt": "2026-12-13T06:15:07.118Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4104,14 +4104,14 @@
     "auditedAt": "2026-11-09T07:52:00.487765+00:00"
   },
   "electricsheephq/lcm-x": {
-    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides recall tools to search, inspect, and expand compacted material.",
+    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.",
     "highlights": [
-      "Preserves raw messages in a local store.",
+      "Preserves raw messages in a plugin-local SQLite store.",
       "Builds depth-aware summaries into a hierarchical DAG.",
-      "Includes tools for recalling compacted conversation details."
+      "Includes tools to search and recover compacted details."
     ],
-    "readmeHash": "792fd75f47081def4b75a81e9398bcf8f8deb59fa27a888f6c9dd6a180db2efb",
-    "generatedAt": "2026-12-13T04:46:25.372Z",
+    "readmeHash": "59f96c3d17321869de092c04ea2ec7e7934dac789ef074dd6aead18da97ddd41",
+    "generatedAt": "2026-12-13T06:15:21.828Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4505,6 +4505,19 @@
     ],
     "readmeHash": "962d861b90b81916604db09418e4602aaad5a1543437149d276e18b5d1a6a6ae",
     "generatedAt": "2026-12-11T13:16:19.695Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
+  },
+  "Atlara/hermes-atlara-provider": {
+    "summary": "Atlara provider for Hermes Agent lets users select Atlara models or specify another Atlara model ID, including `auto`. Chat requests use the Atlara API or a URL set with `ATLARA_BASE_URL`; the plugin also fetches and caches the public model catalogue.",
+    "highlights": [
+      "Install with `hermes plugins install atlara-provider`.",
+      "Reads the API key from `ATLARA_API_KEY`.",
+      "Registers one provider and no other plugin components."
+    ],
+    "readmeHash": "eecf7cd994f4377ba5f4f49797622a2ed2288d3a5be1f9d1f2d4723a3c7cdd9f",
+    "generatedAt": "2026-12-13T06:15:25.179Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
