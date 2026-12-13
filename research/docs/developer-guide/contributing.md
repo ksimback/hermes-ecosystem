@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/contributing
 
-Developer Guide
+Copy MarkdownOpen in AI
 
 Thank you for contributing to Hermes Agent! This guide covers setting up your dev environment, understanding the codebase, and getting your PR merged.
 
@@ -479,18 +479,6 @@ When you ask Hermes to review a PR in a repository that has `.agents/checks/`, t
 
 By contributing, you agree that your contributions will be licensed under the [MIT License](https://github.com/NousResearch/hermes-agent/blob/main/LICENSE).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/contributing.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/contributing.md)
 
-[
-
-Operate the Teams Meeting Pipeline
-
-Previous Page
-
-](/docs/guides/operate-teams-meeting-pipeline)[
-
-TUI & Desktop from Worktrees
-
-Next Page
-
-](/docs/developer-guide/worktree-ui-dev)
+Last updated on

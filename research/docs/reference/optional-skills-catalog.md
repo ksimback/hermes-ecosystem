@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/optional-skills-catalog
 
-FeaturesSkills
+Copy MarkdownOpen in AI
 
 Optional skills ship with hermes-agent under `optional-skills/` but are **not active by default**. Install them explicitly:
 
@@ -742,18 +742,6 @@ To add a new optional skill to the repository:
 3.  Include any supporting files in `references/`, `templates/`, or `scripts/` subdirectories
 4.  Submit a pull request — the skill will appear in this catalog and get its own docs page once merged
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
 
-[
-
-Bundled Skills Catalog
-
-Previous Page
-
-](/docs/reference/skills-catalog)[
-
-Apple Notes
-
-Next Page
-
-](/docs/user-guide/skills/bundled/apple/apple-apple-notes)
+Last updated on

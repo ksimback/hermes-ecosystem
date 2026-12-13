@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets/onepassword
 
-Using HermesSecrets
+Copy MarkdownOpen in AI
 
 Resolve provider API keys from [1Password](https://1password.com/) at process startup instead of storing them in plaintext inside `~/.hermes/.env`. You keep your keys as 1Password items and reference them by `op://vault/item/field`; rotating a credential becomes a single change in 1Password.
 
@@ -281,18 +281,6 @@ Successful, complete pulls are cached in-process and on disk at `<hermes_home>/o
 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or anywhere you want centralized rotation and revocation across multiple Hermes installations.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
 
-[
-
-Bitwarden Secrets Manager
-
-Previous Page
-
-](/docs/user-guide/secrets/bitwarden)[
-
-Egress proxy
-
-Next Page
-
-](/docs/user-guide/egress)
+Last updated on

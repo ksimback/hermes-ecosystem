@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets
 
-Using HermesSecrets
+Copy MarkdownOpen in AI
 
 Hermes can pull API keys from external secret managers at process startup instead of storing them in `~/.hermes/.env`. The bootstrap token for the secret manager lives in `.env`; every other provider key (OpenAI, Anthropic, OpenRouter, etc.) can stay in the manager and rotate centrally.
 
@@ -64,18 +64,6 @@ Third-party secret managers ship as standalone plugins, not core PRs. A backend 
 
 The bundled set is deliberately closed (same policy as memory providers): Bitwarden and 1Password ship in-tree. Everything else — Infisical, Proton Pass, HashiCorp Vault, AWS Secrets Manager, OS keystores — belongs in plugin repos; share them in the Nous Research Discord (`#plugins-skills-and-skins`).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/index.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/index.md)
 
-[
-
-Configuring Models
-
-Previous Page
-
-](/docs/user-guide/configuring-models)[
-
-Bitwarden Secrets Manager
-
-Next Page
-
-](/docs/user-guide/secrets/bitwarden)
+Last updated on

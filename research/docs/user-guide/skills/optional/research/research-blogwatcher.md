@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-blogwatcher
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Monitor blogs and RSS/Atom feeds via blogwatcher-cli tool.
 
@@ -201,18 +201,6 @@ Unread articles (2):
 -   Database stored at `~/.blogwatcher-cli/blogwatcher-cli.db` by default (override with `--db` or `BLOGWATCHER_DB`).
 -   Use `blogwatcher-cli <command> --help` to discover all flags and options.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-blogwatcher.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-blogwatcher.md)
 
-[
-
-Bioinformatics
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-bioinformatics)[
-
-Darwinian Evolver
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-darwinian-evolver)
+Last updated on

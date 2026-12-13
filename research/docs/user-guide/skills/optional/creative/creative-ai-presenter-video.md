@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-ai-presenter-video
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Make a verified AI presenter video from script + image.
 
@@ -169,18 +169,6 @@ Use this skill for new presenter videos AND for continuing, revising, captioning
 
 Validated hands-on (Aug 2026): `init_job.py` → `job.json` with correct state machine; `preflight.py` correctly blocked on unreviewed inputs, flipped to `ok: true` after review booleans, and kept `remote_ready: false` until `input.remote_upload_approved`; `finalize_delivery.sh` on a synthetic 5s 1080×1920 render produced decode-verified master (631kbit/s) + share encodes, delivery-report JSON, and a 9-frame contact sheet, exit 0.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ai-presenter-video.md)
 
-[
-
-One Three One Rule
-
-Previous Page
-
-](/docs/user-guide/skills/optional/communication/communication-one-three-one-rule)[
-
-Anatomy
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-anatomy)
+Last updated on

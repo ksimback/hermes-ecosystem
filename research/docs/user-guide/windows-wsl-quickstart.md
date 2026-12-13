@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes Agent now supports **both** native Windows and WSL2. This page covers the WSL2 path; for the native PowerShell install see the dedicated **[Windows (Native) Guide](/docs/user-guide/windows-native)**.
 
@@ -389,18 +389,6 @@ Or install `ntpdate` and run it at login.
 -   **[MCP guide → WSL → Windows Chrome](/docs/guides/use-mcp-with-hermes#wsl2-bridge-hermes-in-wsl-to-windows-chrome)** — controlling your signed-in Windows Chrome from Hermes in WSL.
 -   **[Tool Gateway](/docs/user-guide/features/tool-gateway)** and **[Web Dashboard](/docs/user-guide/features/web-dashboard)** — the long-lived services you'll most often want to expose from WSL to the rest of your network.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-wsl-quickstart.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-wsl-quickstart.md)
 
-[
-
-Windows (Native)
-
-Previous Page
-
-](/docs/user-guide/windows-native)[
-
-Switching to a Source Install
-
-Next Page
-
-](/docs/user-guide/switching-to-source)
+Last updated on

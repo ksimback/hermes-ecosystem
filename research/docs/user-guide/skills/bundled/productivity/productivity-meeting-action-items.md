@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Turn meeting notes into cited decisions, owners, tickets.
 
@@ -140,18 +140,6 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 -    No ticket, task, or message was published without explicit approval.
 -    Every approved write was read back from the provider.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-meeting-action-items.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-meeting-action-items.md)
 
-[
-
-Maps
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-maps)[
-
-Microsoft Office
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)
+Last updated on

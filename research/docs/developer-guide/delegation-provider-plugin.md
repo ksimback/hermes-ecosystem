@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/delegation-provider-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model, provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can also add per-task parameters to the `delegate_task` schema, such as an enum of agent names or of titled model options, so the model picks a route per task.
 
@@ -194,18 +194,6 @@ Every argument and return value is plain JSON, so a provider runs unchanged unde
 
 Load the plugin through the real discovery path against a temporary `HERMES_HOME` whose `config.yaml` sets `plugins.enabled`, `delegation.backend` and `delegation.backends.<name>`, then assert on behaviour: the `delegate_task` definition from `tools.registry.registry.get_definitions({"delegate_task"})` carries your parameter, and `agent.subagents.spawn.delegate_task(...)` hands each child the route you chose. `tests/tools/test_delegation_backends.py` in the Hermes repo is a complete example.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/delegation-provider-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/delegation-provider-plugin.md)
 
-[
-
-Terminal Environment Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/terminal-environment-plugin)[
-
-Application declarations
-
-Next Page
-
-](/docs/developer-guide/plugins/application-declarations)
+Last updated on

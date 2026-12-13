@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-unreal-mcp
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Automate Unreal Engine editor scenes, actors, and renders.
 
@@ -193,18 +193,6 @@ Setup, runtime, and workflow pitfalls with fixes — read before your first sess
 -    Deliverables exist on disk (screenshot/render paths confirmed) and are reported to the user with absolute paths
 -    Editor left in a clean state: no pending modal, no unsaved surprise, user told exactly what was created/changed and where
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
 
-[
-
-Tldraw Offline
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)[
-
-Jupyter Notebook
-
-Next Page
-
-](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)
+Last updated on

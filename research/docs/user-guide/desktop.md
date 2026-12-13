@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/desktop
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 The Hermes desktop app is a native app built around the **same** agent you get from the CLI and the gateway: same config, same API keys, same sessions, same skills, same memory. It drives the same Hermes Agent core through a graphical workspace. Everything you configure in the terminal carries over, and everything you do in the app shows up back in the CLI.
 
@@ -591,7 +591,7 @@ Under **Settings → Machines → Saved connections**, the registry manages a na
 -   Cloud entries come from the Hermes Cloud sign-in/discovery flow above, not from a hand-typed URL.
 -   The list and its credentials live in your Hermes home, shared by the native app and the [Webapp](#reach-your-other-gateways-from-one-webapp): `gateway-connections.json` (connections, including session tokens and extra headers) and `gateway-connection-tokens.json` (sign-in credentials). Both are owner-only (0600) files holding the secrets as plain text, so the Webapp's server can read them; the OS keychain option does not apply to them. See [Security notes](/docs/user-guide/multi-connection-desktop#security-notes).
 
-Side-by-side routing is live: each registered machine dials its own backends and sockets on demand (keyed per connection + agent), the plugin SDK exposes the union agent roster (`host.agents()` / `host.ensureAgent()`), and **Update all instances** on the Machines page dispatches `hermes update` to every eligible machine at once — Hermes Cloud entries are skipped (the platform updates them), and each instance reports its own result.
+Side-by-side routing is live: each registered machine dials its own backends and sockets on demand (keyed per connection + agent), the plugin SDK exposes the union agent roster (`host.agents()` / `host.ensureAgent()`), and **Update all instances** on the Machines page dispatches `hermes update` to every eligible machine that is behind (each Machines row shows its own version and update) — Hermes Cloud entries are skipped (the platform updates them), and each instance reports its own result.
 
 The remote backend is the running Hermes gateway
 
@@ -800,7 +800,7 @@ ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ \
 
 **Other native downloads (e.g. the `get-windows` prebuilt on Windows) that need a mirror:** put the npm keys in `$HERMES_HOME/npmrc` (`%LOCALAPPDATA%\hermes\npmrc` on Windows, `~/.hermes/npmrc` elsewhere) — for example `node_get_windows_binary_host_mirror=https://<mirror>/sindresorhus/get-windows/releases/download/`. Every dependency install and build the updater spawns (desktop, web and TUI builds) points `NPM_CONFIG_USERCONFIG` at that file when it exists (pnpm reads its registry and auth from it) and hands its other keys to the build's child processes as `npm_config_<key>` environment variables (the `get-windows` prebuilt is fetched by node-pre-gyp, which `stage-native-deps.mjs` runs during the build), so the config survives `hermes update`. Credentials (`_authToken`, `_auth`, `_password` and any other `_`\-key or `//host/:` key), scoped keys (`@scope:registry`), `otp`, `key`, `cert` and `key[]=` array lines are never handed to install scripts. Hermes's own npm downloads (pinned tool archives, `hermes pm update` lookups) use the `registry=` from the same file. When this file exists it replaces `~/.npmrc` for those builds and downloads (npm's userconfig rule; the two are not merged), so copy any `registry=` or auth line you need from `~/.npmrc` into it; `~/.npmrc` may be missed because the desktop hand-off inherits the GUI's environment. An `NPM_CONFIG_USERCONFIG` you set yourself is never overridden. The pnpm and npm executables that Hermes installs for those builds come from the same `registry=` (or `npm_config_registry`), which may be a plain-`http://` LAN mirror; see [Release age and package mirrors](/docs/reference/package-management#release-age-and-package-mirrors).
 
-**If `get-windows` is missing or half-installed:** the build no longer fails — it prints `[stage-native-deps] get-windows not installed ... read_window_below will be unavailable in this build` and ships without the `read_window_below` tool. When the package directory exists but is not loadable (a Windows in-place update interrupted by a running Hermes window, `TAR_ENTRY_ERROR` in the install log), the same warning names the directory, and the next `hermes desktop --force-build` or update removes it before its pnpm install so the package is re-extracted — close every Hermes window and gateway first so the extract is not interrupted again. A package whose native binding or macOS helper is missing is likewise shipped without window enumeration rather than failing the build.
+**If `get-windows` is missing or half-installed:** on Windows the build still finishes. It prints `[stage-native-deps] get-windows not installed ... read_window_below will be unavailable in this build` and ships without the `read_window_below` tool. When the package directory exists but is not loadable (a Windows in-place update interrupted by a running Hermes window, `TAR_ENTRY_ERROR` in the install log), the same warning names the directory, and the next `hermes desktop --force-build` or update removes it before its pnpm install so the package is re-extracted. Close every Hermes window and gateway first so the extract is not interrupted again. A Windows package whose native binding is missing is likewise shipped without window enumeration. On macOS and Linux nothing holds the package open during an update, so a missing `get-windows` (or its macOS `main` helper) means the dependency install is broken: the build fails with the same repair hint, `hermes update` records the Desktop build as owed, and the previous build stays in place. Fix the install with `hermes desktop --force-build`.
 
 To clear a corrupt cached zip by hand:
 
@@ -901,18 +901,6 @@ One-time note: changing the signing identity (including the first update after t
 -   [Configuration](/docs/user-guide/configuration) — config that the desktop app reads and writes
 -   [Windows (Native)](/docs/user-guide/windows-native) — native Windows install path
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/desktop.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/desktop.md)
 
-[
-
-TUI
-
-Previous Page
-
-](/docs/user-guide/tui)[
-
-Webapp Authentication
-
-Next Page
-
-](/docs/user-guide/features/webapp-auth)
+Last updated on

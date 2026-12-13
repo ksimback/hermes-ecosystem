@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/skills
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Skills are on-demand knowledge documents the agent can load when needed. They follow a **progressive disclosure** pattern to minimize token usage and are compatible with the [agentskills.io](https://agentskills.io/specification) open standard.
 
@@ -1231,18 +1231,6 @@ Copy Text
 
 Official optional skills still use identifiers like `official/security/1password` and `official/mcp/fastmcp`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skills.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skills.md)
 
-[
-
-Tool Search
-
-Previous Page
-
-](/docs/user-guide/features/tool-search)[
-
-LSP — Semantic Diagnostics
-
-Next Page
-
-](/docs/user-guide/features/lsp)
+Last updated on

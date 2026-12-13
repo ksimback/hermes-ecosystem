@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams-meetings
 
-Messaging PlatformsMicrosoft 365
+Copy MarkdownOpen in AI
 
 Use the Teams meeting pipeline when you want Hermes to ingest Microsoft Graph meeting events, fetch transcripts first, fall back to recordings plus STT when needed, and deliver a structured summary to downstream sinks.
 
@@ -296,18 +296,6 @@ Re-check `delivery_mode`, target IDs, and Teams auth config
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
 -   [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams-meetings.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams-meetings.md)
 
-[
-
-Microsoft Teams
-
-Previous Page
-
-](/docs/user-guide/messaging/teams)[
-
-Microsoft Graph Webhook Listener
-
-Next Page
-
-](/docs/user-guide/messaging/msgraph-webhook)
+Last updated on

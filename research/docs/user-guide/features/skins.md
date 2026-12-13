@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/skins
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Skins control the **visual presentation** of the Hermes CLI: banner colors, spinner faces and verbs, response-box labels, branding text, and the tool activity prefix.
 
@@ -596,18 +596,6 @@ Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [ag
 -   Skin changes via `/skin` are session-only. To make a skin your permanent default, set it in `config.yaml`.
 -   The `banner_logo` and `banner_hero` fields support Rich console markup (e.g., `[bold #FF0000]text[/]`) for colored ASCII art.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skins.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skins.md)
 
-[
-
-Personality & SOUL.md
-
-Previous Page
-
-](/docs/user-guide/features/personality)[
-
-Language Packs
-
-Next Page
-
-](/docs/user-guide/features/language-packs)
+Last updated on

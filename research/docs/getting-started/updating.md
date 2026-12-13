@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/updating
 
-Getting Started
+Copy MarkdownOpen in AI
 
 ## [Updating](#updating)Copy Anchor Link
 
@@ -595,18 +595,6 @@ hermes gateway stop
 # macOS: launchctl remove ai.hermes.gateway
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/updating.md)
 
-[
-
-Nix & NixOS Setup
-
-Previous Page
-
-](/docs/getting-started/nix-setup)[
-
-Learning Path
-
-Next Page
-
-](/docs/getting-started/learning-path)
+Last updated on

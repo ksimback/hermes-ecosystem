@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/memory-provider-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
@@ -672,18 +672,6 @@ For wrapper-style providers that keep their runtime in a sidecar venv outside He
 -   **Sidecar isolation.** A plugin root with no dependency surface never joins the pm workspace dependency union; a resync or venv rebuild neither provisions deps for it nor touches its tree.
 -   **Conflicts.** For native shared-venv plugins, an unsatisfiable dependency union fails loudly: the candidate plugin stays unenabled and unimported (the admission authority refuses before publishing config, reporting the plugin identity plus the resolver's reason, with a re-enable/retry path and a machine-readable pm receipt). Dependency resolution does not automatically disable other plugins or run a bisect. Explicit plugin updates, removal, and independent security gates are separate operations.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/memory-provider-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/memory-provider-plugin.md)
 
-[
-
-Desktop Plugin SDK
-
-Previous Page
-
-](/docs/developer-guide/desktop-plugin-sdk)[
-
-Context Engine Plugins
-
-Next Page
-
-](/docs/developer-guide/context-engine-plugin)
+Last updated on

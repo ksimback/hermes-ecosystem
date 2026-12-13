@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex
 
-FeaturesSkillsBundledautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Delegate coding to OpenAI Codex CLI (features, PRs).
 
@@ -204,18 +204,6 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 6.  **Don't interfere** — monitor with `poll`/`log`, be patient with long-running tasks
 7.  **Parallel is fine** — run multiple Codex processes at once for batch work
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md)
 
-[
-
-Claude Code
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)[
-
-Computer Use
-
-Next Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 Inspect codebases w/ pygount: LOC, languages, ratios.
 
@@ -162,18 +162,6 @@ Special pseudo-languages:
 3.  **JSON files show low code counts** — pygount may count JSON lines conservatively. For accurate JSON line counts, use `wc -l` directly.
 4.  **Large monorepos** — for very large repos, consider using `--suffix` to target specific languages rather than scanning everything.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-codebase-inspection.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-codebase-inspection.md)
 
-[
-
-Xurl
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/social-media/social-media-xurl)[
-
-Dogfood
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)
+Last updated on

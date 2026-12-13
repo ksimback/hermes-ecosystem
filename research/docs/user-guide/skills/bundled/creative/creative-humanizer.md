@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-humanizer
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 Humanize text: strip AI-isms and add real voice.
 
@@ -721,18 +721,6 @@ Original author: Siqi Chen ([@blader](https://github.com/blader)). Original repo
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-humanizer.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-humanizer.md)
 
-[
-
-Claude Design
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-claude-design)[
-
-Manim Video
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-manim-video)
+Last updated on

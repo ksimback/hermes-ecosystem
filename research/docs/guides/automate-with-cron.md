@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/automate-with-cron
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 The [daily briefing bot tutorial](/docs/guides/daily-briefing-bot) covers the basics. This guide goes further — five real-world automation patterns you can adapt for your own workflows.
 
@@ -354,18 +354,6 @@ Things to know:
 
 _For the complete cron reference — all parameters, edge cases, and internals — see [Scheduled Tasks (Cron)](/docs/user-guide/features/cron)._
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/automate-with-cron.md)
 
-[
-
-Use Voice Mode with Hermes
-
-Previous Page
-
-](/docs/guides/use-voice-mode-with-hermes)[
-
-Script-Only Cron Jobs (No LLM)
-
-Next Page
-
-](/docs/guides/cron-script-only)
+Last updated on

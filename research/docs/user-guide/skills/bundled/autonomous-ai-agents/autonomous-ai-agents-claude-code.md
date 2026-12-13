@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code
 
-FeaturesSkillsBundledautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Delegate coding to Claude Code CLI (features, PRs).
 
@@ -1381,18 +1381,6 @@ Strip credentials from sub-processes for security
 9.  **Don't kill slow sessions** — Claude may be doing multi-step work; check progress instead
 10.  **Use `--allowedTools`** — restrict capabilities to what the task actually needs
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md)
 
-[
-
-Imessage
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/apple/apple-imessage)[
-
-Codex
-
-Next Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)
+Last updated on

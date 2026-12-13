@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-parallel-cli
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Agent-native web search, deep research, and enrichment.
 
@@ -494,18 +494,6 @@ parallel-cli config auto-update-check off
 -   Do not silently choose Parallel when Hermes native tools are already sufficient.
 -   Remember this is a vendor workflow that usually requires account auth and paid usage beyond the free tier.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)
 
-[
-
-Osint Investigation
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-osint-investigation)[
-
-Qmd
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-qmd)
+Last updated on

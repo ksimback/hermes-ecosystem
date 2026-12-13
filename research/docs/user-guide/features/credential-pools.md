@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-pools
 
-Integrations
+Copy MarkdownOpen in AI
 
 Credential pools let you register multiple API keys or OAuth tokens for the same provider. When one key hits a rate limit or billing quota, Hermes automatically rotates to the next healthy key — keeping your session alive without switching providers.
 
@@ -508,18 +508,6 @@ credential_pool_strategies:
   anthropic: least_used
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
 
-[
-
-Fallback Providers
-
-Previous Page
-
-](/docs/user-guide/features/fallback-providers)[
-
-Run Nemotron 3 Ultra free in Hermes Agent
-
-Next Page
-
-](/docs/guides/run-nemotron-3-ultra-free)
+Last updated on

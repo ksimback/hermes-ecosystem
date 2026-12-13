@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-live-dashboard
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Build self-updating dashboards from live sources.
 
@@ -144,18 +144,6 @@ Done when the user has either seen the rendered page or been told exactly where 
 -    The change log replays the dashboard's history from the state file alone.
 -    The dashboard was shown in the preview pane (desktop) or its path reported (elsewhere).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-live-dashboard.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-live-dashboard.md)
 
-[
-
-Here Now
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-here-now)[
-
-Memento Flashcards
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)
+Last updated on

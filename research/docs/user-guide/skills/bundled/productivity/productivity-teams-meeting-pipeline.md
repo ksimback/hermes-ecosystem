@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Teams meeting summaries, job replay, Graph subscriptions.
 
@@ -162,18 +162,6 @@ Point the user to these when they need more depth than this skill covers:
 -   Operator runbook (renewal automation, troubleshooting, go-live checklist): `/docs/guides/operate-teams-meeting-pipeline`
 -   Webhook listener setup: `/docs/user-guide/messaging/msgraph-webhook`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md)
 
-[
-
-Product Price Monitor
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)[
-
-Weekly Review Planning
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)
+Last updated on

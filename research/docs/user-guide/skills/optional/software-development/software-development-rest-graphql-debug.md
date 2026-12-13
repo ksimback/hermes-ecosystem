@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Debug REST/GraphQL APIs: status codes, auth, schemas, repro.
 
@@ -600,18 +600,6 @@ Missing required field `email`. Server validation rejects before processing.
 -   `systematic-debugging` — once the failing API layer is isolated, root-cause your code
 -   `test-driven-development` — write the regression test before shipping the fix
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md)
 
-[
-
-Python Debugpy
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)[
-
-Subagent Driven Development
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
+Last updated on

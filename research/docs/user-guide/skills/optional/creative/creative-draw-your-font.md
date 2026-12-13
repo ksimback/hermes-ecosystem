@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-draw-your-font
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Turn a handwriting photo into an installable TTF font.
 
@@ -181,18 +181,6 @@ Read it and give an honest, kind read: a score out of 10 for body-text use, the 
 
 Segmentation found far too many / too few blobs, grey guide lines surviving, shadow blobs, faint ballpoint strokes → see `references/troubleshooting.md`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-draw-your-font.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-draw-your-font.md)
 
-[
-
-Design Md
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-design-md)[
-
-Dream Loop
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-dream-loop)
+Last updated on

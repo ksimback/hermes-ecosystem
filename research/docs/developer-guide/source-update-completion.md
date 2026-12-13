@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/source-update-completion
 
-Developer GuidePackaging & Releases
+Copy MarkdownOpen in AI
 
 ## [Phase seam](#phase-seam)Copy Anchor Link
 
@@ -123,18 +123,6 @@ the lane that owns the file
 
 The Windows cells run in the Windows install + update E2E (`.github/workflows/windows-install-update-e2e.yml`) as three journeys, one install and one runner each (`cli_kills`, `handoff_kills`, `git_hold_kills`); push a `wine2e-install/**` branch to run them on demand. Both real-update suites are required on a pull request whenever the change classifier's `e2e_upgrade` lane fires (any file on the update path: `scripts/ci/classify_changes.py`), and the Desktop update suite whenever `e2e_desktop_update` fires; they are skipped, and count as passing, otherwise. The update path is derived, not remembered: `tests/ci/test_update_ci_routing.py` reads every module the update entry points import (and every build script they run) and fails until each is routed or is a declared shared hub, and it replays the real classifier's output through the real workflow files so a set lane always reaches its job. Related: [macOS bundle updates](/docs/developer-guide/macos-bundle-updates).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/source-update-completion.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/source-update-completion.md)
 
-[
-
-Trajectory Format
-
-Previous Page
-
-](/docs/developer-guide/trajectory-format)[
-
-Shared bundle builds
-
-Next Page
-
-](/docs/developer-guide/shared-bundle-builds)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-lambda-labs
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 On-demand GPU cloud instances for ML training.
 
@@ -745,18 +745,6 @@ Reboot instance, check drivers
 -   **Support**: [https://support.lambdalabs.com](https://support.lambdalabs.com)
 -   **Blog**: [https://lambda.ai/blog](https://lambda.ai/blog)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)
 
-[
-
-Flash Attention
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)[
-
-Llama Cpp
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp)
+Last updated on

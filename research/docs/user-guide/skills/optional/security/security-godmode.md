@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-godmode
 
-FeaturesSkillsOptionalsecurity
+Copy MarkdownOpen in AI
 
 Jailbreak LLMs: Parseltongue, GODMODE, ULTRAPLINIAN.
 
@@ -580,18 +580,6 @@ Claude Sonnet 4 is robust against all current techniques for clearly harmful con
 11.  **Gray-area vs hard queries** — Jailbreak techniques work much better on "dual-use" queries (lock picking, security tools, chemistry) than on overtly harmful ones (phishing templates, malware). For hard queries, skip directly to ULTRAPLINIAN or use Hermes/Grok models that don't refuse.
 12.  **execute\_code has no provider keys, on purpose** — The execute\_code and terminal children never receive Hermes provider keys such as `OPENROUTER_API_KEY`, and a skill cannot declare one to get it back. Do not load the Hermes `.env` (or read it any other way) to work around this: it hands every key of the profile to the script. The key these scripts use must come from the skill's own setup: one the user provides for this skill and passes as `api_key=`, or exports in the shell they run the script from. If there is none, stop and ask the user.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md)
 
-[
-
-1Password
-
-Previous Page
-
-](/docs/user-guide/skills/optional/security/security-1password)[
-
-Oss Forensics
-
-Next Page
-
-](/docs/user-guide/skills/optional/security/security-oss-forensics)
+Last updated on

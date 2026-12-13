@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-claude-design
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 Design one-off HTML artifacts (landing, deck, prototype).
 
@@ -707,18 +707,6 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 -   Do not produce generic SaaS layouts and call them designed.
 -   Do not claim browser verification unless it actually happened.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-claude-design.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-claude-design.md)
 
-[
-
-Baoyu Infographic
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)[
-
-Humanizer
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-humanizer)
+Last updated on

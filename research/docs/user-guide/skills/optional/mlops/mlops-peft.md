@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-peft
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Fine-tune large LLMs with LoRA on limited GPU memory.
 
@@ -685,18 +685,6 @@ TrainingArguments(learning_rate=1e-4)
 -   **QLoRA Paper**: arXiv:2305.14314
 -   **Models**: [https://huggingface.co/models?library=peft](https://huggingface.co/models?library=peft)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md)
 
-[
-
-Obliteratus
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-obliteratus)[
-
-Pytorch Fsdp
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-drug-discovery
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Drug discovery: ChEMBL search, drug-likeness, interactions.
 
@@ -295,18 +295,6 @@ OpenTargets
 
 GraphQL POST `/api/v4/graphql`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)
 
-[
-
-Domain Intel
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-domain-intel)[
-
-Gitnexus Explorer
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-property-listings
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Present property and rental listings as desktop cards.
 
@@ -153,18 +153,6 @@ Copy Text
 -   Photos form a gallery; selecting a photo opens the lightbox. Three or more photos use a hero-and-supporting-frames mosaic; additional photos remain browsable there.
 -   If the card fails to render, validate the fence language and JSON, then preserve a readable Markdown fallback with the same facts and links.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
 
-[
-
-Memento Flashcards
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-memento-flashcards)[
-
-Shop
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-shop)
+Last updated on

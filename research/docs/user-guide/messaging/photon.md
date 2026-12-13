@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/photon
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Connect Hermes to **iMessage** through [Photon](https://photon.codes/), a managed service that handles the Apple line allocation and abuse-prevention layer so you don't have to run your own Mac relay.
 
@@ -263,18 +263,6 @@ Override the dashboard / device-login host
 
 Override the Spectrum API host
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/photon.md)
 
-[
-
-Buzz
-
-Previous Page
-
-](/docs/user-guide/messaging/buzz)[
-
-Google Chat
-
-Next Page
-
-](/docs/user-guide/messaging/google_chat)
+Last updated on

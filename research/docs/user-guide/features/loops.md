@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/loops
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 `/loop` re-runs a prompt (or a slash command) on a recurring cadence **inside your current session**. Each wakeup is a real agent turn: Hermes reads the current state fresh — the latest CI result, the newest queue depth, the file as it is now — does the work, reports back, and goes quiet until the next tick.
 
@@ -250,18 +250,6 @@ One objective, iterate until done
 
 Unattended, long-horizon schedules
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
 
-[
-
-Session Heartbeats
-
-Previous Page
-
-](/docs/user-guide/features/heartbeat)[
-
-Code Execution
-
-Next Page
-
-](/docs/user-guide/features/code-execution)
+Last updated on

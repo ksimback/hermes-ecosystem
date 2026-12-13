@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/homeassistant
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Hermes Agent integrates with [Home Assistant](https://www.home-assistant.io/) through the official **`homeassistant` plugin** from the [plugin catalog](/docs/user-guide/features/plugins). The plugin is maintained by Nous Research in [NousResearch/hermes-official-plugins](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) and is not part of Hermes core. It provides two things:
 
@@ -383,18 +383,6 @@ Agent automatically:
 
 **REST auth failing (`401 Unauthorized`).** The token must be a _Long-Lived Access Token_ created from your HA user profile page (**Profile → Security → Long-lived access tokens**). Short-lived UI session tokens won't work. Also verify the base URL includes the scheme and port (e.g. `http://homeassistant.local:8123`) and is reachable from the host running Hermes — `curl -H "Authorization: Bearer <token>" <url>/api/` should return `{"message": "API running."}`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
 
-[
-
-A2A (Agent-to-Agent)
-
-Previous Page
-
-](/docs/user-guide/messaging/a2a)[
-
-Mattermost
-
-Next Page
-
-](/docs/user-guide/messaging/mattermost)
+Last updated on

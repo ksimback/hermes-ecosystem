@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-research-dspy
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 DSPy: declarative LM programs, auto-optimize prompts, RAG.
 
@@ -739,18 +739,6 @@ Medium-High
 -   `references/optimizers.md` - Optimization algorithms (BootstrapFewShot, MIPRO, BootstrapFinetune)
 -   `references/examples.md` - Real-world examples (RAG, agents, classifiers)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-research-dspy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-research-dspy.md)
 
-[
-
-Chroma
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-chroma)[
-
-Evaluating Llms Harness
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)
+Last updated on

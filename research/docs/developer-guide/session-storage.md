@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 Hermes Agent uses a SQLite database (`~/.hermes/state.db`) to persist session metadata, full message history, and model configuration across CLI and gateway sessions. This replaces the earlier per-session JSONL file approach.
 
@@ -601,18 +601,6 @@ Default path: `get_hermes_home() / "state.db"` — `~/.hermes/state.db` for the 
 
 The database file, WAL file (`state.db-wal`), and shared-memory file (`state.db-shm`) are all created in the same directory.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)
 
-[
-
-Completion backlogs
-
-Previous Page
-
-](/docs/developer-guide/completion-backlog-delivery)[
-
-State DB Recovery
-
-Next Page
-
-](/docs/developer-guide/state-db-recovery)
+Last updated on

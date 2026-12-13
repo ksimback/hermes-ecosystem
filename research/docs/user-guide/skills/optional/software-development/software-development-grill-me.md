@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-grill-me
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Adversarial plan interview before implementation.
 
@@ -131,18 +131,6 @@ Do not act on the plan until the user confirms shared understanding.
 -    Produced a clear summary of all decisions and open items
 -    Confirmed user alignment before stopping
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-grill-me.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-grill-me.md)
 
-[
-
-Code Wiki
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)[
-
-Hermes Agent Skill Authoring
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)
+Last updated on

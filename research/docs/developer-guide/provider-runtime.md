@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/provider-runtime
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 Hermes has a shared provider runtime resolver used across:
 
@@ -213,18 +213,6 @@ Fallback behavior is exercised across several suites:
 -   [ACP Internals](/docs/developer-guide/acp-internals)
 -   [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)
 
-[
-
-State DB Recovery
-
-Previous Page
-
-](/docs/developer-guide/state-db-recovery)[
-
-Config Backend Seam
-
-Next Page
-
-](/docs/developer-guide/config-backend)
+Last updated on

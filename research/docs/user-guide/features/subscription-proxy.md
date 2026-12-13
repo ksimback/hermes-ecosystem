@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/subscription-proxy
 
-FeaturesManagement
+Copy MarkdownOpen in AI
 
 The subscription proxy is a local HTTP server that lets external apps — OpenViking, Karakeep, Open WebUI, anything that speaks OpenAI-compatible chat completions — use your Hermes-managed provider subscription as their LLM endpoint. The proxy attaches the right credentials (refreshing them automatically) so the app never needs a static API key.
 
@@ -221,18 +221,6 @@ No transformation. No logging of request bodies. No agent loop. The proxy is a c
 
 The adapter system is pluggable. Adding a new provider (e.g. HuggingFace, Anthropic via OAuth) requires implementing `UpstreamAdapter` in `hermes_cli/proxy/adapters/<provider>.py` and registering it in `adapters/__init__.py`. Providers that aren't OpenAI-compatible at the protocol level (Anthropic Messages API, for example) would need a transformation layer, which is out of scope for the current shape.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
 
-[
-
-API Server
-
-Previous Page
-
-](/docs/user-guide/features/api-server)[
-
-Bundled Skills Catalog
-
-Next Page
-
-](/docs/reference/skills-catalog)
+Last updated on

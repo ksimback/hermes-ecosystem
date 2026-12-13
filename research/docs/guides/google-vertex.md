@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/google-vertex
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike [Hermes Agent with Gemini](/docs/guides/google-gemini) (which connects via your Google AI Ultra plan or a Gemini API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account.
 
@@ -200,18 +200,6 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 -   [AI Providers](/docs/integrations/providers)
 -   [Configuration](/docs/user-guide/configuration)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-vertex.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-vertex.md)
 
-[
-
-Hermes Agent with Gemini
-
-Previous Page
-
-](/docs/guides/google-gemini)[
-
-Microsoft Foundry
-
-Next Page
-
-](/docs/guides/azure-foundry)
+Last updated on

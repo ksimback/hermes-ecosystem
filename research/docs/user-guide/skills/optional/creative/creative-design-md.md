@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-design-md
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Author/validate/export Google's DESIGN.md token spec files.
 
@@ -241,18 +241,6 @@ When the user cares about accessibility, call this out explicitly in your summar
 -   CLI: `@google/design.md` on npm
 -   License of generated DESIGN.md files: whatever the user's project uses; the spec itself is Apache-2.0.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-design-md.md)
 
-[
-
-Creative Ideation
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-creative-ideation)[
-
-Draw Your Font
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-draw-your-font)
+Last updated on

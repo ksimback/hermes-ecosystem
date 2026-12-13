@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/python-library
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Hermes isn't just a CLI tool. You can import `AIAgent` directly and use it programmatically in your own Python scripts, web applications, or automation pipelines. This guide shows you how.
 
@@ -446,18 +446,6 @@ warning
 -   **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
 -   **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
 
-[
-
-Tutorial: Team Telegram Assistant
-
-Previous Page
-
-](/docs/guides/team-telegram-assistant)[
-
-Use MCP with Hermes
-
-Next Page
-
-](/docs/guides/use-mcp-with-hermes)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server
 
-FeaturesSkillsOptionalgaming
+Copy MarkdownOpen in AI
 
 Host modded Minecraft servers (CurseForge, Modrinth).
 
@@ -256,18 +256,6 @@ Copy Text
 -   Look for "Done (Xs)!" in the log = server is ready
 -   Test connection: player adds server IP in Multiplayer
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server.md)
 
-[
-
-Stocks
-
-Previous Page
-
-](/docs/user-guide/skills/optional/finance/finance-stocks)[
-
-Pokemon Player
-
-Next Page
-
-](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)
+Last updated on

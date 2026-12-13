@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-ascii-art
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 ASCII art: pyfiglet, cowsay, boxes, image-to-ascii.
 
@@ -432,18 +432,6 @@ When tools above don't have what's needed, generate ASCII art directly using the
 8.  **Something custom/creative** → LLM generation with Unicode palette
 9.  **Any tool not installed** → install it, or fall back to next option
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ascii-art.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ascii-art.md)
 
-[
-
-Archify
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-archify)[
-
-Auteur
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-auteur)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/egress-internals
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 This page covers the architecture of the egress credential-injection firewall (`hermes egress` / iron-proxy) from a contributor / plugin author's perspective. End-user setup + usage docs live at [Egress proxy](/docs/user-guide/egress/iron-proxy).
 
@@ -379,18 +379,6 @@ The CLI uses argparse, so `--help` is a good first probe for "did my new flag re
 -   CLI command reference: [`hermes egress`](https://hermesagent.com/docs/reference/cli-commands#hermes-egress)
 -   Sandbox-injected environment variables: [Egress proxy (sandbox-injected)](https://hermesagent.com/docs/reference/environment-variables#egress-proxy-sandbox-injected)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/egress-internals.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/egress-internals.md)
 
-[
-
-Chronos Managed-Cron Contract
-
-Previous Page
-
-](/docs/developer-guide/chronos-managed-cron-contract)[
-
-Gateway Monitoring
-
-Next Page
-
-](/docs/developer-guide/gateway-monitoring)
+Last updated on

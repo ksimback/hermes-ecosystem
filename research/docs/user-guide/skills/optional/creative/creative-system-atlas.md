@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-system-atlas
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Build explorable isometric architecture atlases as HTML.
 
@@ -160,18 +160,6 @@ Follow the order — each step was earned by a correction the first time round.
 -   `SYSTEM.md` carries the decisions table, the question index with IDs and states, and the "how this file is maintained" footer.
 -   Project memory records the atlas URL, docs paths, locked decisions with dates, what the user rejected and why, and the next step.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-system-atlas.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-system-atlas.md)
 
-[
-
-Social Media Content Calendar
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)[
-
-Tldraw Offline
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-tldraw-offline)
+Last updated on

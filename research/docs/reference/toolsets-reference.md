@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/toolsets-reference
 
-ReferenceTools & Skills Reference
+Copy MarkdownOpen in AI
 
 Toolsets are named bundles of tools that control what the agent can do. They're the primary mechanism for configuring tool availability per platform, per session, or per task.
 
@@ -379,18 +379,6 @@ The `hermes tools` command provides a curses-based UI for toggling individual to
 
 See also: [Tools Reference](/docs/reference/tools-reference) for the complete list of individual tools and their parameters.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)
 
-[
-
-Built-in Tools Reference
-
-Previous Page
-
-](/docs/reference/tools-reference)[
-
-Bundled Skills Catalog
-
-Next Page
-
-](/docs/reference/skills-catalog)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Fully sharded data-parallel training for large models.
 
@@ -119,18 +119,6 @@ To refresh this skill with updated documentation:
 1.  Re-run the scraper with the same configuration
 2.  The skill will be rebuilt with the latest information
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-fsdp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-fsdp.md)
 
-[
-
-Peft
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-peft)[
-
-Pytorch Lightning
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)
+Last updated on

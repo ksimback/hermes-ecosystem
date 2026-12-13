@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-architecture-diagram
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 Dark-themed SVG architecture/cloud/infra diagrams as HTML.
 
@@ -241,18 +241,6 @@ skill_view(name="architecture-diagram", file_path="templates/template.html")
 
 The template contains working examples of every component type (frontend, backend, database, cloud, security), arrow styles (standard, dashed, curved), security groups, region boundaries, and the legend — use it as your structural reference when generating diagrams.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-architecture-diagram.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-architecture-diagram.md)
 
-[
-
-Hermes Agent
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)[
-
-Ascii Video
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-ascii-video)
+Last updated on

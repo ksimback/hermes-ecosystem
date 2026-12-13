@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/vision
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 Hermes Agent supports **multimodal vision** — you can paste images from your clipboard directly into the CLI and ask the agent to analyze, describe, or work with them. Images are sent to the model as base64-encoded content blocks, so any vision-capable model can process them.
 
@@ -373,18 +373,6 @@ vision:
 -   Images outside the window, images sent as remote URLs (they can expire, which would fail every later turn), and retained files that are missing or changed keep the `[screenshot]` text.
 -   With `agent.image_input_mode: text`, or a model without native vision, nothing is re-sent. A value that is not a non-negative integer logs a warning and disables the replay.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/vision.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/vision.md)
 
-[
-
-Agent Screen
-
-Previous Page
-
-](/docs/user-guide/features/bot-screen)[
-
-Image Generation
-
-Next Page
-
-](/docs/user-guide/features/image-generation)
+Last updated on

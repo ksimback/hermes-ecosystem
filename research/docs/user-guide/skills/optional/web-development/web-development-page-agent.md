@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-page-agent
 
-FeaturesSkillsOptionalweb-development
+Copy MarkdownOpen in AI
 
 Embed an in-page natural-language GUI copilot in web apps.
 
@@ -306,18 +306,6 @@ After Path 3:
 -   Docs: [https://alibaba.github.io/page-agent/](https://alibaba.github.io/page-agent/)
 -   License: MIT (built on browser-use's DOM processing internals, Copyright 2024 Gregor Zunic)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
 
-[
-
-Har Derived Api Client
-
-Previous Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)[
-
-Publish Site
-
-Next Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-publish-site)
+Last updated on

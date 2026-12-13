@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Weekly reset: commitments, stalled work, next-week plan.
 
@@ -115,18 +115,6 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 -    No task, event, or note was mutated without approval; approved writes were read back.
 -    The plan names what was deferred, not just what was chosen.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md)
 
-[
-
-Teams Meeting Pipeline
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)[
-
-Arxiv
-
-Next Page
-
-](/docs/user-guide/skills/bundled/research/research-arxiv)
+Last updated on

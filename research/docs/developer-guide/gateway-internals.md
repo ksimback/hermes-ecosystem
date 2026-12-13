@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-internals
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 The messaging gateway is the long-running process that connects Hermes to 20+ external messaging platforms through a unified architecture.
 
@@ -755,18 +755,6 @@ Plugins that load after the adapters connected (install/enable from the CLI, Des
 -   [Agent Loop Internals](/docs/developer-guide/agent-loop)
 -   [Messaging Gateway (User Guide)](/docs/user-guide/messaging)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-internals.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-internals.md)
 
-[
-
-Micro-compaction
-
-Previous Page
-
-](/docs/developer-guide/micro-compaction)[
-
-Gateway Session Lifecycle
-
-Next Page
-
-](/docs/developer-guide/gateway-session-lifecycle)
+Last updated on

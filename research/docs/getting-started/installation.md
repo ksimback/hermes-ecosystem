@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/installation
 
-Getting Started
+Copy MarkdownOpen in AI
 
 Get Hermes Agent up and running in under two minutes!
 
@@ -273,18 +273,6 @@ If a link target is missing, inaccessible, or not a directory, initialization st
 
 The update owner depends on the running installation, not only its data home. Source checkouts use the managed Git update path. Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism. `hermes doctor` reports installation provenance. See [Updating & Uninstalling](/docs/getting-started/updating) before changing package-owned files.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
 
-[
-
-Hermes Agent Quickstart
-
-Previous Page
-
-](/docs/getting-started/quickstart)[
-
-Platform Support
-
-Next Page
-
-](/docs/getting-started/platform-support)
+Last updated on

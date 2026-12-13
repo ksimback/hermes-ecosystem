@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/tui
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 The TUI is the modern front-end for Hermes — a terminal UI backed by the same Python runtime as the [Classic CLI](/docs/user-guide/cli). Same agent, same sessions, same slash commands; a cleaner, more responsive surface for interacting with them.
 
@@ -389,18 +389,6 @@ If the TUI fails to launch (no Node, missing bundle, TTY issue), Hermes prints a
 -   [Voice Mode](/docs/user-guide/features/voice-mode) — works in both interfaces
 -   [Configuration](/docs/user-guide/configuration) — all config keys
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/tui.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/tui.mdx)
 
-[
-
-CLI Interface
-
-Previous Page
-
-](/docs/user-guide/cli)[
-
-Desktop & Webapp
-
-Next Page
-
-](/docs/user-guide/desktop)
+Last updated on

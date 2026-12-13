@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-accelerate
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Run PyTorch training across GPUs with minimal changes.
 
@@ -447,18 +447,6 @@ set_seed(42)
 -   Examples: [https://github.com/huggingface/accelerate/tree/main/examples](https://github.com/huggingface/accelerate/tree/main/examples)
 -   Used by: HuggingFace Transformers, TRL, PEFT, all HF libraries
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)
 
-[
-
-Songsee
-
-Previous Page
-
-](/docs/user-guide/skills/optional/media/media-songsee)[
-
-Axolotl
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-canvas
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Fetch Canvas LMS courses and assignments via API token.
 
@@ -155,18 +155,6 @@ Timeout errors
 
 Check network connectivity to your Canvas instance
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-canvas.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-canvas.md)
 
-[
-
-Box
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-box)[
-
-Decision Questionnaire
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)
+Last updated on

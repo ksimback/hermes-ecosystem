@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-tldraw-offline
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Drive and script tldraw offline canvases with an agent.
 
@@ -229,18 +229,6 @@ Required props
 -   **Live canvas edits:** after `/exec`, read back with `/api/search` → `api.getShapes(docId)` (returns `{ page, viewport, shapes }`) and `api.getBindings(docId)` (array). Confirm expected shapes/bindings exist. Grab `api.getScreenshot(docId)` (returns `{ filePath, ... }`) and inspect the PNG/JPEG with `vision_analyze`.
 -   **Durable script applied:** `GET /api/doc/:id/script-status`. Success is `state: "applied"` (`currentDiskDigest === lastAppliedDigest === manifestSha256`, `pendingApply === false`, `lastApplyError === null`). If it stays `"pending"` after a short retry, report that instead of claiming success; `"error"` means the apply failed — read `errorLogPath`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
 
-[
-
-System Atlas
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-system-atlas)[
-
-Unreal Mcp
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging
 
-Messaging Platforms
+Copy MarkdownOpen in AI
 
 Chat with Hermes from Telegram, Discord, Slack, WhatsApp, Signal, SMS, Email, Home Assistant, Mattermost, Matrix, DingTalk, Feishu/Lark, WeCom, Weixin, BlueBubbles (iMessage), QQ, Yuanbao, Microsoft Teams, LINE, ntfy, or your browser. The gateway is a single background process that connects to all your configured platforms, handles sessions, runs cron jobs, and delivers voice messages.
 
@@ -1708,18 +1708,6 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 -   [A2A (Agent-to-Agent) Setup](/docs/user-guide/messaging/a2a)
 -   [Webhooks](/docs/user-guide/messaging/webhooks)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/index.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/index.md)
 
-[
-
-Scrollcraft
-
-Previous Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)[
-
-Telegram
-
-Next Page
-
-](/docs/user-guide/messaging/telegram)
+Last updated on

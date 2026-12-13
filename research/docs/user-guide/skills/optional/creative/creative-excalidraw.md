@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-excalidraw
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
 
@@ -298,18 +298,6 @@ Light Teal
 -   For dark mode diagrams, see `references/dark-mode.md`
 -   For larger examples, see `references/examples.md`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-excalidraw.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-excalidraw.md)
 
-[
-
-Dream Loop
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-dream-loop)[
-
-Heartmula
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-heartmula)
+Last updated on

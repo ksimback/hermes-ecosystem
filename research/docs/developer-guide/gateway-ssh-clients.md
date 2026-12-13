@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-ssh-clients
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 This page is for authors of a client that reaches a Hermes host over SSH: it runs commands on the host, forwards the gateway's loopback port, and then talks to the gateway as a local client would. Two commands on the host give it everything it needs:
 
@@ -189,18 +189,6 @@ Tickets are credentials. The command writes them to its stdout only, never to st
 5.  **Keep one `hermes gateway tickets --serve --json` channel open** and, for HTTP, request one ticket per request, with the purpose and agent [that request needs](#profiles). A new SSH exec per ticket costs seconds; a request on an open channel does not.
 6.  **One path per connection.** Never mix the gateway path with your previous one in the same connection.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
 
-[
-
-Programmatic Integration
-
-Previous Page
-
-](/docs/developer-guide/programmatic-integration)[
-
-Adding Tools
-
-Next Page
-
-](/docs/developer-guide/adding-tools)
+Last updated on

@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/desktop-native-signin
 
+Copy MarkdownOpen in AI
+
 When the Hermes Desktop app connects to a **gated machine** (a hosted or self-hosted dashboard that sits behind an OAuth provider), it can sign in two ways:
 
 1.  **Native sign-in (RFC 8252)** — the app opens your **real system browser**, you approve in the browser you already trust, and the app receives tokens it stores as owner-only files in its user-data directory (optionally encrypted with your OS keychain — Settings → Machines). **No embedded webview, no browser session cookies.** This is the default whenever the machine supports it.
@@ -107,4 +109,6 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing `/a
 -   [Hermes Desktop](/docs/user-guide/desktop) — connection modes, including Hermes Cloud.
 -   [Webapp Authentication](/docs/user-guide/features/webapp-auth) — remote sign-in setup for the gateway Webapp.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/desktop-native-signin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/desktop-native-signin.md)
+
+Last updated on

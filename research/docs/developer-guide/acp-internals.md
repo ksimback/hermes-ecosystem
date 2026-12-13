@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server.
 
@@ -195,18 +195,6 @@ ACP temporarily installs an approval callback on the terminal tool during prompt
 -   `hermes_cli/main.py` — `hermes acp` CLI subcommand
 -   `pyproject.toml` — `[acp]` optional dependency + `hermes-acp` script
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
 
-[
-
-Browser CDP Supervisor
-
-Previous Page
-
-](/docs/developer-guide/browser-supervisor)[
-
-Cron Internals
-
-Next Page
-
-](/docs/developer-guide/cron-internals)
+Last updated on

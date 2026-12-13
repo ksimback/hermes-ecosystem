@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/provider-routing
 
-Integrations
+Copy MarkdownOpen in AI
 
 When using [OpenRouter](https://openrouter.ai) as your LLM provider, Hermes Agent supports **provider routing** — fine-grained control over which underlying AI providers handle your requests and how they're prioritized.
 
@@ -261,18 +261,6 @@ Provider Routing vs. Fallback Models
 
 Provider routing controls which **sub-providers behind OpenRouter** handle your requests. For automatic failover to an entirely different provider when your primary model fails, see [Fallback Providers](/docs/user-guide/features/fallback-providers).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/provider-routing.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/provider-routing.md)
 
-[
-
-ACP Host Integration
-
-Previous Page
-
-](/docs/user-guide/features/acp)[
-
-Fallback Providers
-
-Next Page
-
-](/docs/user-guide/features/fallback-providers)
+Last updated on

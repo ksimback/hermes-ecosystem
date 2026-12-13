@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/use-mcp-with-hermes
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -629,18 +629,6 @@ Not-great first servers:
 -   [FAQ](/docs/reference/faq)
 -   [Slash Commands](/docs/reference/slash-commands)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-mcp-with-hermes.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-mcp-with-hermes.md)
 
-[
-
-Using Hermes as a Python Library
-
-Previous Page
-
-](/docs/guides/python-library)[
-
-Manage Hermes Cloud with MCP
-
-Next Page
-
-](/docs/guides/manage-hermes-cloud-with-mcp)
+Last updated on

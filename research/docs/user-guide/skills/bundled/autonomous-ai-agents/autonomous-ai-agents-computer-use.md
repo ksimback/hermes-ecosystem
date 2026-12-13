@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use
 
-FeaturesSkillsBundledautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Drive the desktop background-first; escalate on signal.
 
@@ -368,18 +368,6 @@ links the pack into `~/.hermes/skills/cua-driver` (Hermes is a detected agent; `
 
 Those files describe the driver's OWN MCP tools (`get_window_state`, `element_token`, `snapshot_id`, …). Read them for platform context; keep calling the Hermes actions from this file — the wrapper does the translation.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
 
-[
-
-Codex
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex)[
-
-Hermes Agent
-
-Next Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server
 
-FeaturesManagement
+Copy MarkdownOpen in AI
 
 The API server exposes hermes-agent as an OpenAI-compatible HTTP endpoint. Any frontend that speaks the OpenAI format — Open WebUI, LobeChat, LibreChat, NextChat, ChatBox, and hundreds more — can connect to hermes-agent and use it as a backend.
 
@@ -944,18 +944,6 @@ The API server also serves as the backend for **gateway proxy mode**. When anoth
 
 See [Matrix Proxy Mode](/docs/user-guide/messaging/matrix#proxy-mode-e2ee-on-macos) for the full setup guide.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/api-server.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/api-server.md)
 
-[
-
-Extending the Dashboard (Deprecated)
-
-Previous Page
-
-](/docs/user-guide/features/extending-the-dashboard)[
-
-Subscription Proxy
-
-Next Page
-
-](/docs/user-guide/features/subscription-proxy)
+Last updated on

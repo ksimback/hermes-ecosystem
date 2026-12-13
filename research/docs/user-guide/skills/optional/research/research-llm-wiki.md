@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-llm-wiki
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Karpathy's LLM Wiki: build/query interlinked markdown KB.
 
@@ -524,18 +524,6 @@ This lets the agent write to `~/wiki` on a server while you browse the same vaul
 
 [llm-wiki-compiler](https://github.com/atomicmemory/llm-wiki-compiler) is a Node.js CLI that compiles sources into a concept wiki with the same Karpathy inspiration. It's Obsidian-compatible, so users who want a scheduled/CLI-driven compile pipeline can point it at the same vault this skill maintains. Trade-offs: it owns page generation (replaces the agent's judgment on page creation) and is tuned for small corpora. Use this skill when you want agent-in-the-loop curation; use llmwiki when you want batch compile of a source directory.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-llm-wiki.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-llm-wiki.md)
 
-[
-
-Gitnexus Explorer
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-gitnexus-explorer)[
-
-Osint Investigation
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-osint-investigation)
+Last updated on

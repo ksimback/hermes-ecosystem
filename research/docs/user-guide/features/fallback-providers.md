@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers
 
-Integrations
+Copy MarkdownOpen in AI
 
 Hermes Agent has three layers of resilience that keep your sessions running when providers hit issues:
 
@@ -882,18 +882,6 @@ Unpinned jobs inherit the configured `fallback_providers` chain; a job with its 
 
 Per-job `provider` / `model`, or `cron.model` / `cron.model_provider`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
 
-[
-
-Provider Routing
-
-Previous Page
-
-](/docs/user-guide/features/provider-routing)[
-
-Credential Pools
-
-Next Page
-
-](/docs/user-guide/features/credential-pools)
+Last updated on

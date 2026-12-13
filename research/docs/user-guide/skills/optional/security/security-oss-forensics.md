@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-oss-forensics
 
-FeaturesSkillsOptionalsecurity
+Copy MarkdownOpen in AI
 
 GitHub supply-chain forensics: recovery, IOCs, reporting.
 
@@ -470,18 +470,6 @@ If rate-limited mid-investigation, record the partial results in the evidence st
 -   [evidence-store.py](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — CLI tool for managing the evidence JSON store
 -   [forensic-report.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — Structured report template
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md)
 
-[
-
-Godmode
-
-Previous Page
-
-](/docs/user-guide/skills/optional/security/security-godmode)[
-
-Sherlock
-
-Next Page
-
-](/docs/user-guide/skills/optional/security/security-sherlock)
+Last updated on

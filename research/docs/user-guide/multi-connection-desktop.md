@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/multi-connection-desktop
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Register every Hermes backend you own — the local runtime, remote machines on your LAN or VPS, SSH hosts, and Hermes Cloud instances — in one desktop app, and use the agents on all of them side by side. Every registered machine is connected all the time: Desktop dials each one when it starts, keeps its connection open, and redials it if it drops, so there is no switching cost and background agents keep streaming whichever machine you are looking at.
 
@@ -143,9 +143,17 @@ With **All agents** selected, the Sessions list shows the sessions of every regi
 
 Direct agent mentions and delegation remain machine-local by default. Crossing a backend boundary changes filesystem, credentials, tools, and trust context, so cross-machine execution should be an explicit bridge rather than an accidental side effect of sharing one Desktop window.
 
+## [Seeing which machine is behind](#seeing-which-machine-is-behind)Copy Anchor Link
+
+Every row on **Settings → Machines** shows the Hermes version that machine is running (for example `v1.0.3`), read from the machine itself. A machine with an update waiting carries an **Update available (v1.0.2 → v1.0.3)** badge and its own **Update** button, so you can update just that one. A Hermes Cloud machine shows its version with **Updated by Hermes Cloud** and no button: the platform updates it. A machine Hermes cannot reach right now reads **Version unknown** rather than claiming it is up to date.
+
+These background checks never wake a machine: Hermes asks only machines it already has a connection open to, so it does not open an SSH tunnel or start a backend just to read a version. A machine you have not opened since launch reads **Version unknown** until you open it, or until **Update all** or its **Update** asks it directly. This device's row follows the app's own updater, which is what updates it.
+
+**Settings → About & Updates** lists every saved machine once, in the same order as Settings → Machines, whichever machine the window is on: each row shows the machine's name, its version and its status (**Up to date**, **Update available (v1.0.2 → v1.0.3)**, **Version unknown** or **Updated by Hermes Cloud**), and its own **Update** button when it is behind. The machine this window is on wears a **This window** tag; switching windows moves the tag, never the row. **This device** is the desktop app and the Hermes agent it runs: its version is the app's, and its **Update** is the app's own update, which brings the local agent current too (a packaged app ships the agent inside it; a source checkout's update runs `hermes update` on the tree the app is built from). Its row also keeps **What's new**. Above the list, **Check for updates** asks every machine again, and **Update all** updates every machine that is behind (the same plan as Settings → Machines). The update channel and background-download rows sit under **Updates** below the list. When an update waits on any saved machine — not only the one the window is on — the **Update available** row at the bottom of the left rail appears (hover it to see which machine) and opens Settings → Machines. When the window is on the machine that is behind, the updates window names it: _Cloud box: update available — Currently on v1.0.2. Updating installs v1.0.3._
+
 ## [Updating every instance at once](#updating-every-instance-at-once)Copy Anchor Link
 
-**Settings → Machines → Update all instances** (shown once more than one connection is registered) dispatches `hermes update` to every eligible connection in parallel:
+**Settings → Machines → Update all instances** (shown once more than one connection is registered) first asks every machine for its version, then lists each one with what will happen to it — `v1.0.2 → v1.0.3`, **Up to date**, or left as is when it could not be checked. Only the machines that are behind are updated; when none are, Hermes says so and updates nothing (or names each machine it could not check). Each machine gets one bounded check, so one that is asleep or offline does not hold up the rest. It dispatches `hermes update` to those connections in parallel:
 
 -   **Local** updates through the app's own update pipeline (the same flow as Settings → Updates).
 -   **Remote and SSH** connections are told to update themselves via their own backend — the update runs on _that_ machine. An SSH connection attached to the host's gateway is skipped with a note: Desktop does not stop or restart that gateway, so run `hermes update` on the host and Desktop reconnects when its gateway is back.
@@ -182,18 +190,6 @@ All four are feature-detected: on an older Desktop build they're absent and a pl
 -   **Duplicate device names** — not possible; names are enforced unique at save time. If a migrated name collided, it was suffixed (`Homelab 2`).
 -   **"Could not save the connection"** — most commonly a missing **Name**, a name already in use, or a malformed **Machine URL** / **SSH host**; the error message names the exact violation.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
 
-[
-
-Running Many Gateways at Once
-
-Previous Page
-
-](/docs/user-guide/multi-profile-gateways)[
-
-Git Worktrees
-
-Next Page
-
-](/docs/user-guide/git-worktrees)
+Last updated on

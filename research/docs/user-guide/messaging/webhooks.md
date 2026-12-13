@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/webhooks
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Receive events from external services (GitHub, GitLab, JIRA, Stripe, etc.) and trigger Hermes agent runs automatically. The webhook adapter runs an HTTP server that accepts POST requests, validates HMAC signatures, transforms payloads into agent prompts, and routes responses back to the source or to another configured platform.
 
@@ -947,18 +947,6 @@ Global HMAC secret (used as fallback when routes don't specify their own)
 
 _(none)_
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/webhooks.mdx)
 
-[
-
-Hermes Relay
-
-Previous Page
-
-](/docs/user-guide/messaging/relay)[
-
-Overview
-
-Next Page
-
-](/docs/integrations)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-tools
 
-Developer GuideExtending
+Copy MarkdownOpen in AI
 
 Before writing a tool, ask yourself: **should this be a [skill](/docs/developer-guide/creating-skills) instead?**
 
@@ -227,18 +227,6 @@ OPTIONAL_ENV_VARS = {
 -    Optional: Added to `toolset_distributions.py` for batch processing
 -    Tested with `hermes chat -q "Use the weather tool for London"`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
 
-[
-
-Gateway over SSH: client contract
-
-Previous Page
-
-](/docs/developer-guide/gateway-ssh-clients)[
-
-Adding Providers
-
-Next Page
-
-](/docs/developer-guide/adding-providers)
+Last updated on

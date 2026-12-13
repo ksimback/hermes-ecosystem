@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/web/web-blocked-page-recovery
 
-FeaturesSkillsBundledweb
+Copy MarkdownOpen in AI
 
 Use when a fetch fails: 403/429, paywall, WAF, bot wall.
 
@@ -175,18 +175,6 @@ Detection heuristics the script applies: body under a per-route byte floor; meta
 
 Generic "web proxy" relays are man-in-the-middle by construction. Never send cookies or Authorization headers through one, and don't use them for anything the user will rely on — provenance is unverifiable. Prefer archives, which at least timestamp their copies.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/web/web-blocked-page-recovery.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/web/web-blocked-page-recovery.md)
 
-[
-
-Test Driven Development
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)[
-
-Agent Merge Conflict Arbiter
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter)
+Last updated on

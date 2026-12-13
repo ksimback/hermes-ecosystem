@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 High-throughput LLM inference on NVIDIA GPUs.
 
@@ -245,18 +245,6 @@ outputs = llm.generate(
 -   **GitHub**: [https://github.com/NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)
 -   **Models**: [https://huggingface.co/models?library=tensorrt\_llm](https://huggingface.co/models?library=tensorrt_llm)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
 
-[
-
-Slime
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-slime)[
-
-Torchtitan
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)
+Last updated on

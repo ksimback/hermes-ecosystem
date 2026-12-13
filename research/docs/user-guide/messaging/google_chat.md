@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/google_chat
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Connect Hermes Agent to Google Chat as a bot. The integration uses Cloud Pub/Sub pull subscriptions for inbound events and the Chat REST API for outbound messages. Equivalent ergonomics to Slack Socket Mode or Telegram long-polling: your Hermes process does not need a public URL, a tunnel, or a TLS certificate. It connects, authenticates, and listens on a subscription — the same way a Telegram bot listens on a token.
 
@@ -350,18 +350,6 @@ The auth code is single-use and short-lived (typically a few minutes). Send `/se
 -   **Compliance**: if you plan to connect this bot to a regulated workspace (anything with a data-residency or AI-governance policy), get that approval before the first install.
 -   **User OAuth scope**: the per-user attachment flow requests _only_ `chat.messages.create` — the minimum that covers `media.upload` plus the follow-up `messages.create`. Tokens are persisted as plain JSON at `~/.hermes/google_chat_user_tokens/<sanitized_email>.json` (filesystem permissions are the protection — same model as the SA key file). Each token is owned by exactly one user; revoke is scoped to that user.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/google_chat.md)
 
-[
-
-Photon iMessage
-
-Previous Page
-
-](/docs/user-guide/messaging/photon)[
-
-LINE
-
-Next Page
-
-](/docs/user-guide/messaging/line)
+Last updated on

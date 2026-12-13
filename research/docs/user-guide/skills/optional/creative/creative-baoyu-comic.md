@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-baoyu-comic
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Knowledge comics (知识漫画): educational, biography, tutorial.
 
@@ -476,18 +476,6 @@ Remove files → renumber subsequent → update storyboard
 -   **Step 7.1 character sheet** - recommended for multi-page comics, optional for simple presets. The PNG is a review/regeneration aid; page prompts (written in Step 5) use the text descriptions in `characters/characters.md`, not the PNG. `image_generate` does not accept images as visual input
 -   **Strip secrets** — scan source content for API keys, tokens, or credentials before writing any output file
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md)
 
-[
-
-Baoyu Article Illustrator
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator)[
-
-Brag
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-brag)
+Last updated on

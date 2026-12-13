@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/cron-script-only
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Sometimes you already know exactly what message you want to send. You don't need an agent to reason about it — you just need a script to run on a timer, and its output (if any) to land in Telegram / Discord / Slack / Signal.
 
@@ -329,18 +329,6 @@ For critical system-health watchdogs that must fire _even when the gateway is do
 -   [Webhook Subscriptions](/docs/user-guide/messaging/webhooks) — fire-and-forget HTTP entry points for external schedulers.
 -   [Gateway Internals](/docs/developer-guide/gateway-internals) — delivery-router internals.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-script-only.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/cron-script-only.md)
 
-[
-
-Automate Anything with Cron
-
-Previous Page
-
-](/docs/guides/automate-with-cron)[
-
-Automation Blueprints
-
-Next Page
-
-](/docs/guides/automation-blueprints)
+Last updated on

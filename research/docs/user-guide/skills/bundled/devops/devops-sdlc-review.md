@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/devops/devops-sdlc-review
 
-FeaturesSkillsBundleddevops
+Copy MarkdownOpen in AI
 
 Review Kanban handoffs and route verified outcomes.
 
@@ -252,18 +252,6 @@ Before submitting the verdict, confirm:
 -    The summary contains concrete, non-secret evidence.
 -    No implementation files were edited by the reviewer.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/devops/devops-sdlc-review.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/devops/devops-sdlc-review.md)
 
-[
-
-Songwriting And Ai Music
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music)[
-
-Email Inbox Triage
-
-Next Page
-
-](/docs/user-guide/skills/bundled/email/email-email-inbox-triage)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/remote-config
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 **Remote config mode** replaces `config.yaml` with the config plane: each agent's config is the document the plane resolves for this Hermes instance and that agent. The plane layers it from global, tenant, group, owner, and instance settings, with the agent's own settings last. Administrators can lock keys at an upper level, and the agent cannot change a locked key.
 
@@ -79,18 +79,6 @@ These commands copy or edit `config.yaml` and are refused in remote mode:
 
 `hermes doctor` reports the backend instead of the file: the plane URL, the agent, the agent level's version, the number of locks, and when the config was last fetched.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/remote-config.md)
 
-[
-
-Managed Scope
-
-Previous Page
-
-](/docs/user-guide/managed-scope)[
-
-Configuring Models
-
-Next Page
-
-](/docs/user-guide/configuring-models)
+Last updated on

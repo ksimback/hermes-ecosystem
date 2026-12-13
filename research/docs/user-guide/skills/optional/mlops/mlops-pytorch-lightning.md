@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Clean training loops with built-in distributed support.
 
@@ -423,18 +423,6 @@ trainer = L.Trainer(accelerator='gpu', devices=1)
 -   Discord: [https://discord.gg/lightning-ai](https://discord.gg/lightning-ai)
 -   Used by: Kaggle winners, research labs, production teams
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md)
 
-[
-
-Pytorch Fsdp
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp)[
-
-Saelens
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-saelens)
+Last updated on

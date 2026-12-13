@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Turn an unanswerable decision into a questionnaire doc.
 
@@ -126,18 +126,6 @@ Every question gets an answer stub (`>`) directly beneath it.
 -    Questions single-idea, most-important-first, answer stubs present
 -    File written and absolute path reported to the user
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
 
-[
-
-Canvas
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-canvas)[
-
-Google Workspace
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-google-workspace)
+Last updated on

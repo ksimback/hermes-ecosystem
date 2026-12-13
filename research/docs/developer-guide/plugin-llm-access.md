@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugin-llm-access
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 `ctx.llm` is the supported way for a plugin to make an LLM call. Chat completion, structured extraction, sync, async, with or without images — same surface, same trust gate, same host-owned credentials.
 
@@ -790,18 +790,6 @@ Existing `ctx.*` methods extend an existing Hermes subsystem:
     -   [`plugin-llm-async-example`](https://github.com/NousResearch/hermes-example-plugins/tree/main/plugin-llm-async-example) — async with `asyncio.gather()`
 -   Auxiliary client (the engine under the hood): see [Provider Runtime](/docs/developer-guide/provider-runtime).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
 
-[
-
-Build a Plugin
-
-Previous Page
-
-](/docs/developer-guide/plugins)[
-
-Observer Hooks
-
-Next Page
-
-](/docs/developer-guide/observer-hooks)
+Last updated on

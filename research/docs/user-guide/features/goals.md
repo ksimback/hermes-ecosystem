@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/goals
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 `/goal` gives Hermes a standing objective that survives across turns. After every turn a lightweight judge model checks whether the goal is satisfied by the assistant's last response. If not, Hermes automatically feeds a continuation prompt back into the same session and keeps working — until the goal is achieved, you pause or clear it, or the turn budget runs out.
 
@@ -130,6 +130,8 @@ Remove the Nth gate (1-based).
 Remove all gates.
 
 The classic CLI, TUI, Desktop, dashboard chat, and messaging gateway use one shared `/goal` command handler. This includes draft/show, inline contracts, wait/unwait, quality gates, and the clear/stop/done aliases. Desktop goal controls use the same handler, too. ACP does not currently advertise or implement `/goal`.
+
+On Desktop, a finished goal's card gets a **✕ Dismiss goal** button right away. So does a goal that has had no turn for 6 hours while nothing is running and it is not waiting on a timer, process, or session; its card also shows how long it has been idle (`Goal paused · Turn 3/20 · idle 2d`). Dismissing is the same as `/goal clear`, without the "this cannot be undone" confirmation a live goal asks for.
 
 `/goal draft <text>` both creates the goal and starts its first turn, including when drafting is unavailable and Hermes falls back to a free-form goal. `draft` is a whole-word subcommand: `/goal drafting docs` keeps `drafting docs` as the literal objective without calling the draft model.
 
@@ -432,18 +434,6 @@ If you find a judge verdict unconvincing, the reason text in the `↻ Continuing
 
 `/goal` is Hermes' take on the **Ralph loop** pattern. The user-facing design — keep a goal alive across turns, don't stop until it's achieved, with create/pause/resume/clear controls — was popularised and shipped in [Codex CLI 0.128.0](https://github.com/openai/codex) by Eric Traut on OpenAI's Codex team. Our implementation is independent (central `CommandDef` registry, session-store `state_meta` persistence, auxiliary-client judge, adapter-FIFO continuation on the gateway side) but the idea is theirs. Credit where credit's due.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/goals.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/goals.md)
 
-[
-
-Kanban Multi-Gateway Deployment
-
-Previous Page
-
-](/docs/user-guide/features/kanban-multi-gateway)[
-
-Session Heartbeats
-
-Next Page
-
-](/docs/user-guide/features/heartbeat)
+Last updated on

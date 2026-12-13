@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent
 
-FeaturesSkillsBundledautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Use, configure, theme, extend, and orchestrate Hermes Agent.
 
@@ -368,18 +368,6 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 -   **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
 -   **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)
 
-[
-
-Computer Use
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)[
-
-Architecture Diagram
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)
+Last updated on

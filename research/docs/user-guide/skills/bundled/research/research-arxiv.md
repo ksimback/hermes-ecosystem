@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-arxiv
 
-FeaturesSkillsBundledresearch
+Copy MarkdownOpen in AI
 
 Search arXiv papers by keyword, author, category, or ID.
 
@@ -444,18 +444,6 @@ Papers can be withdrawn after submission. When this happens:
 -   Metadata fields may be incomplete
 -   Always check the summary before treating a result as a valid paper
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)
 
-[
-
-Weekly Review Planning
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-weekly-review-planning)[
-
-Competitor News Monitor
-
-Next Page
-
-](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)
+Last updated on

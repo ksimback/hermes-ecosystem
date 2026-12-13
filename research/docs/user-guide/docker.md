@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/docker
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 There are two distinct ways Docker intersects with Hermes Agent:
 
@@ -1317,18 +1317,6 @@ docker run -it --rm nousresearch/hermes-agent:latest --version   # Verify versio
 docker stats hermes                    # Resource usage
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/docker.md)
 
-[
-
-Git Worktrees
-
-Previous Page
-
-](/docs/user-guide/git-worktrees)[
-
-Security
-
-Next Page
-
-](/docs/user-guide/security)
+Last updated on

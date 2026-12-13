@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/slack
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Connect Hermes Agent to Slack as a bot using Socket Mode. Socket Mode uses WebSockets instead of public HTTP endpoints, so your Hermes instance doesn't need to be publicly accessible — it works behind firewalls, on your laptop, or on a private server.
 
@@ -1294,18 +1294,6 @@ warning
 -   Audit who has access to your Hermes config directory
 -   Socket Mode means no public endpoint is exposed — one less attack surface
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/slack.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/slack.md)
 
-[
-
-Discord
-
-Previous Page
-
-](/docs/user-guide/messaging/discord)[
-
-WhatsApp
-
-Next Page
-
-](/docs/user-guide/messaging/whatsapp)
+Last updated on

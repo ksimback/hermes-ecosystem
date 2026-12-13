@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Some Hermes providers — **Spotify** (the `spotify` catalog plugin) and **remote MCP servers** (Linear, Sentry, Atlassian, Asana, Figma, …) — use a _loopback redirect_ OAuth flow. The auth server redirects your browser to `http://127.0.0.1:<port>/callback` so a tiny HTTP listener started by Hermes can grab the authorization code.
 
@@ -219,18 +219,6 @@ The tokens are written under the Linux user that ran `hermes auth add ...`. If y
 -   [Native MCP client (OAuth section)](/docs/user-guide/features/mcp#oauth-authenticated-http-servers)
 -   [SSH `-J` / ProxyJump (man page)](https://man.openbsd.org/ssh#J)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
 
-[
-
-xAI Grok OAuth (SuperGrok / X Premium+)
-
-Previous Page
-
-](/docs/guides/xai-grok-oauth)[
-
-Register a Microsoft Graph Application
-
-Next Page
-
-](/docs/guides/microsoft-graph-app-registration)
+Last updated on

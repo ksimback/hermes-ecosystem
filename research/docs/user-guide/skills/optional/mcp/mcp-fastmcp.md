@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-fastmcp
 
-FeaturesSkillsOptionalmcp
+Copy MarkdownOpen in AI
 
 Build, test, and deploy Python MCP servers.
 
@@ -353,18 +353,6 @@ The server-building part may be correct while the Hermes config is not. Load the
 
 For CLI details, install targets, and deployment checks, read `references/fastmcp-cli.md`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-fastmcp.md)
 
-[
-
-Neuroskill Bci
-
-Previous Page
-
-](/docs/user-guide/skills/optional/health/health-neuroskill-bci)[
-
-Mcp Oauth Remote Gateway
-
-Next Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)
+Last updated on

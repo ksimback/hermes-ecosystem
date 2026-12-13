@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/sms
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -279,18 +279,6 @@ SMS_WEBHOOK_PORT=3001
 
 Update the webhook URL in Twilio Console to match.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/sms.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/sms.md)
 
-[
-
-Email
-
-Previous Page
-
-](/docs/user-guide/messaging/email)[
-
-Microsoft Teams
-
-Next Page
-
-](/docs/user-guide/messaging/teams)
+Last updated on

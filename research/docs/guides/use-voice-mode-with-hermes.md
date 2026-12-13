@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/use-voice-mode-with-hermes
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -561,18 +561,6 @@ That progression keeps the debugging surface small.
 -   [Telegram setup](/docs/user-guide/messaging/telegram)
 -   [Configuration](/docs/user-guide/configuration)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-voice-mode-with-hermes.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-voice-mode-with-hermes.md)
 
-[
-
-Use SOUL.md with Hermes
-
-Previous Page
-
-](/docs/guides/use-soul-with-hermes)[
-
-Automate Anything with Cron
-
-Next Page
-
-](/docs/guides/automate-with-cron)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-pdf
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 PDF files: create, read, merge, fill, OCR, edit text.
 
@@ -272,18 +272,6 @@ pypdf
 -   After encrypt: `--meta` shows `"encrypted": true` and opening without a password fails; after decrypt, text extraction matches the original.
 -   For anything visual (watermarks, flattened forms), render and inspect with `vision_analyze`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)
 
-[
-
-Microsoft Office
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)[
-
-Product Price Monitor
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor)
+Last updated on

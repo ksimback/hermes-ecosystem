@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 lm-eval-harness: benchmark LLMs (MMLU, GSM8K, etc.).
 
@@ -618,18 +618,6 @@ Without this flag lm-eval refuses to run the task rather than silently skipping 
 -   Task library: 60+ tasks including MMLU, GSM8K, HumanEval, TruthfulQA, HellaSwag, ARC, WinoGrande, etc.
 -   Leaderboard: [https://huggingface.co/spaces/HuggingFaceH4/open\_llm\_leaderboard](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard) (uses this harness)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md)
 
-[
-
-Dspy
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-research-dspy)[
-
-Faiss
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-faiss)
+Last updated on

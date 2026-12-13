@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/pipe-script-output
 
+Copy MarkdownOpen in AI
+
 `hermes send` is a small, scriptable CLI that pushes a message to any messaging platform Hermes is already configured for. Think of it as a cross-platform `curl` for notifications — you don't need a running gateway, you don't need an LLM, and you don't need to re-paste bot tokens into each of your scripts.
 
 Use it for:
@@ -319,4 +321,6 @@ Scheduled agent tasks
 -   [Gateway Internals](/docs/developer-guide/gateway-internals) — the delivery router that `hermes send` shares with cron delivery.
 -   [Messaging Platform Setup](/docs/user-guide/messaging) — one-time configuration for each platform.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)
+
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/dingtalk
 
-Messaging PlatformsChinese platforms
+Copy MarkdownOpen in AI
 
 Hermes Labs plugin
 
@@ -30,18 +30,6 @@ An agent that sets DingTalk up after upgrading gets nothing installed: Hermes La
 
 "From before the move" means the agent's `config.yaml` carries a schema stamp below 55 (`_config_version`), or recorded DingTalk use when it reached 55. An agent with DingTalk settings only in `.env` and no stamped `config.yaml` looks exactly like a new setup, so it is told the command instead: if you ran DingTalk that way before upgrading, run `hermes plugins install dingtalk` once.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/dingtalk.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/dingtalk.md)
 
-[
-
-Microsoft Graph Webhook Listener
-
-Previous Page
-
-](/docs/user-guide/messaging/msgraph-webhook)[
-
-Feishu / Lark
-
-Next Page
-
-](/docs/user-guide/messaging/feishu)
+Last updated on

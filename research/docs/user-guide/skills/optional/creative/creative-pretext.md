@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-pretext
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Build creative browser demos with DOM-free text layout.
 
@@ -332,18 +332,6 @@ Clone these for inspiration / patterns (all MIT-ish, linked from [pretext.cool](
 
 Official playground: [chenglou.me/pretext](https://chenglou.me/pretext/) — accordion, bubbles, dynamic-layout, editorial-engine, justification-comparison, masonry, markdown-chat, rich-note.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
 
-[
-
-Pixel Art
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-pixel-art)[
-
-Simple English
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-simple-english)
+Last updated on

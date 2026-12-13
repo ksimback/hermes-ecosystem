@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/learning-path
 
-Getting Started
+Copy MarkdownOpen in AI
 
 Hermes Agent can do a lot — CLI assistant, Telegram/Discord bot, task automation, RL training, and more. This page helps you figure out where to start and what to read based on your experience level and what you're trying to accomplish.
 
@@ -260,18 +260,6 @@ tip
 
 You don't need to read everything. Pick the path that matches your goal, follow the links in order, and you'll be productive quickly. You can always come back to this page to find your next step.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/learning-path.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/learning-path.md)
 
-[
-
-Updating & Uninstalling
-
-Previous Page
-
-](/docs/getting-started/updating)[
-
-Official Domains & Phishing Safety
-
-Next Page
-
-](/docs/getting-started/official-domains)
+Last updated on

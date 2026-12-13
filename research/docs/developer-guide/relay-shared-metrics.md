@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/relay-shared-metrics
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 Hermes includes NeMo Relay as a normal runtime dependency on platforms for which Relay publishes a native wheel. The shared-metrics integration is built into Hermes and does not require a Hermes observability plugin. Hermes remains importable without Relay on other native targets. Those targets use an explicit reduced-capability no-op host: Hermes execution remains available, while Relay scopes, middleware, plugins, and subscribers are unavailable. The `hermes-agent[nemo-relay]` extra remains as a no-op compatibility alias for existing installation commands.
 
@@ -1162,18 +1162,6 @@ The ingest contract says senders should delete a package from their outbox on `2
 
 The `install_id` field inside the package body is transmitted as the generator wrote it (rewritten from the row's frozen `sent_install_id`, which records the same value). No other payload field changes, nothing is added, and the service treats the whole body as opaque. Payload schema evolution therefore stays a sender-side concern, as before.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)
 
-[
-
-Relay ↔ Connector Contract
-
-Previous Page
-
-](/docs/developer-guide/relay-connector-contract)[
-
-Streaming TTS Internals
-
-Next Page
-
-](/docs/developer-guide/streaming-tts)
+Last updated on

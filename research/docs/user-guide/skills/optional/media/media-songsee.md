@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/media/media-songsee
 
-FeaturesSkillsOptionalmedia
+Copy MarkdownOpen in AI
 
 Audio spectrograms/features (mel, chroma, MFCC) via CLI.
 
@@ -169,18 +169,6 @@ Output file path
 -   Output images can be inspected with `vision_analyze` for automated audio analysis
 -   Useful for comparing audio outputs, debugging synthesis, or documenting audio processing pipelines
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-songsee.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-songsee.md)
 
-[
-
-Gif Search
-
-Previous Page
-
-](/docs/user-guide/skills/optional/media/media-gif-search)[
-
-Accelerate
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-accelerate)
+Last updated on

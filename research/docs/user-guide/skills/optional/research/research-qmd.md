@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-qmd
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Hybrid local search over notes, docs, and transcripts.
 
@@ -628,18 +628,6 @@ export QMD_EMBED_MODEL="your-multilingual-model"
 -   [GitHub: tobi/qmd](https://github.com/tobi/qmd)
 -   [QMD Changelog](https://github.com/tobi/qmd/blob/main/CHANGELOG.md)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
 
-[
-
-Parallel Cli
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-parallel-cli)[
-
-Research Paper Writing
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-research-paper-writing)
+Last updated on

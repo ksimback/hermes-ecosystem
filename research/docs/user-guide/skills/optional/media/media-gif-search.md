@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/media/media-gif-search
 
-FeaturesSkillsOptionalmedia
+Copy MarkdownOpen in AI
 
 Search/download GIFs from Tenor via curl + jq.
 
@@ -165,18 +165,6 @@ Tiny thumbnail
 -   For sending in chat, `tinygif` URLs are lighter weight
 -   GIF URLs can be used directly in markdown: `![alt](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/media/gif-search/url)`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-gif-search.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-gif-search.md)
 
-[
-
-Mcporter
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-mcporter)[
-
-Songsee
-
-Next Page
-
-](/docs/user-guide/skills/optional/media/media-songsee)
+Last updated on

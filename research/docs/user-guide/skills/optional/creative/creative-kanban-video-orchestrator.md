@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Plan and run multi-agent video production pipelines.
 
@@ -193,18 +193,6 @@ scripts/
   monitor.py                        ← polling + intervention helpers
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-kanban-video-orchestrator.md)
 
-[
-
-Ip As Logo
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)[
-
-Meme Generation
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-meme-generation)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/relay
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Experimental
 
@@ -187,18 +187,6 @@ Multi-platform fronting is supported: one gateway can front several platforms (e
 
 **A feature (buttons, media, threads…) silently degrades to plain text** — the connector for your platform did not advertise that operation in its handshake `supported_ops`. The gateway intentionally falls back to the text behavior rather than sending an op the connector can't handle.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
 
-[
-
-Open WebUI
-
-Previous Page
-
-](/docs/user-guide/messaging/open-webui)[
-
-Webhooks
-
-Next Page
-
-](/docs/user-guide/messaging/webhooks)
+Last updated on

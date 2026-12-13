@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes Agent automatically discovers and loads context files that shape how it behaves. Some are project-local and discovered from your working directory. `SOUL.md` is now global to the Hermes instance and is loaded from `HERMES_HOME` only.
 
@@ -307,18 +307,6 @@ Copy Text
 - Database models are in `models/`, schemas in `schemas/`
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
 
-[
-
-Honcho Memory
-
-Previous Page
-
-](/docs/user-guide/features/honcho)[
-
-Context References
-
-Next Page
-
-](/docs/user-guide/features/context-references)
+Last updated on

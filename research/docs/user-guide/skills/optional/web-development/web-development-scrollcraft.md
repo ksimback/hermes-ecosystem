@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-scrollcraft
 
-FeaturesSkillsOptionalweb-development
+Copy MarkdownOpen in AI
 
 Premium scroll-driven landing pages; scroll = timeline.
 
@@ -176,18 +176,6 @@ The build folder including BRIEF.md, then a short report: grammar and why the ot
 -   Upstream script invocations above are copied from upstream docs and unverified by this port beyond `node --check` syntax validation — trust `--help`/source if drifted.
 -   The upstream repo ships worked examples and a change log that are not vendored in this port; see the upstream repository if you want them.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-scrollcraft.md)
 
-[
-
-Publish Site
-
-Previous Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-publish-site)[
-
-Messaging Gateway
-
-Next Page
-
-](/docs/user-guide/messaging)
+Last updated on

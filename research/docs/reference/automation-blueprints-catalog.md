@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/automation-blueprints-catalog
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 Automation Blueprints are ready-to-run automations. Pick one, fill in a couple of fields, and Hermes schedules it as a cron job — no cron syntax required.
 
@@ -26,18 +26,6 @@ A job you create from a plugin blueprint is an ordinary cron job. Disabling the 
 
 A blueprint is just a skill with a `metadata.hermes.blueprint` block in its `SKILL.md` frontmatter. See [Creating Skills → Automation Blueprints](/docs/developer-guide/creating-skills) for the slot schema and how to publish one. Plugin authors can register one directly with `ctx.register_automation_blueprint()`; see [Build a Plugin → Add Automation Blueprints](/docs/developer-guide/plugins#add-automation-blueprints).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/automation-blueprints-catalog.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/automation-blueprints-catalog.mdx)
 
-[
-
-Scheduled Tasks (Cron)
-
-Previous Page
-
-](/docs/user-guide/features/cron)[
-
-Subagent Delegation
-
-Next Page
-
-](/docs/user-guide/features/delegation)
+Last updated on

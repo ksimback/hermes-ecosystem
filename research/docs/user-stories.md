@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-stories
 
+Copy MarkdownOpen in AI
+
 What the Hermes Agent community is actually building. Every tile below links to a real post, issue, video, or gist where someone describes how they use Hermes — scraped from X, GitHub, Reddit, Hacker News, YouTube, blogs, and podcasts.
 
 **440** stories**15** categories**11** sources
@@ -3534,12 +3536,6 @@ WorldofAI (YouTube) · 2026-05-20↗](https://www.youtube.com/watch?v=YBp_PXBbe8
 
 Built something with Hermes? [Add your story to this page](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/src/data/userStories.json) by editing `userStories.json`, or post it in the [Nous Research Discord](https://discord.gg/NousResearch) and we'll pick it up.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-stories.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-stories.mdx)
 
-[
-
-Hermes Agent Quickstart
-
-Next Page
-
-](/docs/getting-started/quickstart)
+Last updated on

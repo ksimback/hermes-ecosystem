@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/media/media-youtube-content
 
-FeaturesSkillsBundledmedia
+Copy MarkdownOpen in AI
 
 YouTube transcripts to summaries, threads, blogs.
 
@@ -125,18 +125,6 @@ Copy Text
 -   **No matching language**: retry without `--language` to fetch any available transcript, then note the actual language to the user.
 -   **Dependency missing**: repeat PM preparation and reactivation above, then verify the helper uses that Python. Do not repair the selected generation with pip.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/media/media-youtube-content.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/media/media-youtube-content.md)
 
-[
-
-Himalaya
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/email/email-himalaya)[
-
-Obsidian
-
-Next Page
-
-](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)
+Last updated on

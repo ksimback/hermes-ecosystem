@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Hermes Agent integrates with Telegram as a full-featured conversational bot. Once connected, you can chat with your agent from any device, send voice memos that get auto-transcribed, receive scheduled task results, and use the agent in group chats. The integration is built on [python-telegram-bot](https://python-telegram-bot.org/) and supports text, voice, images, and file attachments.
 
@@ -1999,18 +1999,6 @@ Never share your bot token publicly. If compromised, revoke it immediately via B
 
 For more details, see the [Security documentation](/docs/user-guide/security). You can also use [DM pairing](/docs/user-guide/messaging#dm-pairing-alternative-to-allowlists) for a more dynamic approach to user authorization.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
 
-[
-
-Messaging Gateway
-
-Previous Page
-
-](/docs/user-guide/messaging)[
-
-Discord
-
-Next Page
-
-](/docs/user-guide/messaging/discord)
+Last updated on

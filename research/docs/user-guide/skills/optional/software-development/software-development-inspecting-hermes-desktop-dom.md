@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Read the live Hermes desktop DOM/CSS over CDP.
 
@@ -165,18 +165,6 @@ The separate `--user-data-dir` dodges Electron's single-instance lock, so it can
 -   **`cdp.eval` returns the value; raw `Runtime.evaluate` double-nests it** (`.result.result.value`). Use the wrapper.
 -   **`import.meta.env.DEV` is `true` under `vite dev`** in this repo. The note in `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
 
-[
-
-Hermes Agent Skill Authoring
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring)[
-
-Node Inspect Debugger
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)
+Last updated on

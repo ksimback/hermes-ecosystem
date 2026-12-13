@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-research-paper-writing
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Write ML papers for NeurIPS/ICML/ICLR: design→submit.
 
@@ -2401,18 +2401,6 @@ See [templates/README.md](https://github.com/NousResearch/hermes-agent/blob/main
 
 **Venues:** [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | [ICML](https://icml.cc/Conferences/2025/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | [ACL](https://github.com/acl-org/acl-style-files)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-research-paper-writing.md)
 
-[
-
-Qmd
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-qmd)[
-
-Rss Feeds
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-rss-feeds)
+Last updated on

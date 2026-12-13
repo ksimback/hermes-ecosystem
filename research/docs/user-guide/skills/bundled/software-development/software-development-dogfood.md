@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-dogfood
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 Exploratory QA of web apps: find bugs, evidence, reports.
 
@@ -247,18 +247,6 @@ hook via `cdp('Page.addScriptToEvaluateOnNewDocument', source=HOOK)`, read with 
 -   **Don't forget edge cases**: empty states, very long text, special characters, rapid clicking.
 -   When reporting screenshots to the user, include `MEDIA:<screenshot_path>` so they can see the evidence inline.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-dogfood.md)
 
-[
-
-Codebase Inspection
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)[
-
-Github
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-github)
+Last updated on

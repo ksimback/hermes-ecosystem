@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/config-backend
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 Every read, stat, existence check and write of an agent's user `config.yaml` goes through `hermes_cli/config_backend.py`. The backend is chosen once per process from `HERMES_CONFIG_BACKEND`, never from a config value: `file` is the default, and `remote` is [Remote Config](/docs/user-guide/remote-config) (`plugins/config_backends/remote/`).
 
@@ -57,18 +57,6 @@ Related keys that must change together (a model switch's `model.*` keys, the TUI
 -   `scripts/check_config_yaml_writers.py` rejects a direct YAML dump of a config path.
 -   `scripts/check_config_yaml_readers.py` rejects a direct `open` / `read_text` / `stat` / `exists` / YAML load of a config path. A true false positive (another product's config file, or file tooling already gated on `supports_file_tooling()`) carries `# config-reader: ok — <why>` on the line.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
 
-[
-
-Provider Runtime Resolution
-
-Previous Page
-
-](/docs/developer-guide/provider-runtime)[
-
-Programmatic Integration
-
-Next Page
-
-](/docs/developer-guide/programmatic-integration)
+Last updated on

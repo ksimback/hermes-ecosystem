@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/apple/apple-imessage
 
-FeaturesSkillsBundledapple
+Copy MarkdownOpen in AI
 
 Send and receive iMessages/SMS via the imsg CLI on macOS.
 
@@ -141,18 +141,6 @@ imsg chats --limit 20 --json | jq '.[] | select(.displayName | contains("Mom"))'
 imsg send --to "+1555123456" --text "I'll be late"
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-imessage.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-imessage.md)
 
-[
-
-Findmy
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/apple/apple-findmy)[
-
-Claude Code
-
-Next Page
-
-](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code)
+Last updated on

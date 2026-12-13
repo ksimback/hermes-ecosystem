@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-inference-sh-cli
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Run 150+ AI apps (image, video, LLM) via inference.sh CLI.
 
@@ -204,18 +204,6 @@ infsh app list --search twitter
 -   `references/running-apps.md` — Running apps, input formats, output handling
 -   `references/cli-reference.md` — Complete CLI command reference
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)
 
-[
-
-Hermes S6 Container Supervision
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision)[
-
-Pinggy Tunnel
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)
+Last updated on

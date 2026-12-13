@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/msgraph-webhook
 
-Messaging PlatformsMicrosoft 365
+Copy MarkdownOpen in AI
 
 The `msgraph_webhook` gateway platform is an inbound event listener. It's how Hermes receives **change notifications** from Microsoft Graph — "a Teams meeting ended," "a new message landed in this chat," "this calendar event was updated." Different from the `teams` platform (which is a chat bot users type to) — this one is M365 telling Hermes something happened, not a person.
 
@@ -230,18 +230,6 @@ Source IP allowlist is too narrow. Widen the list to include the current Microso
 -   [Environment Variables → Microsoft Graph](/docs/reference/environment-variables#microsoft-graph-teams-meetings) — full env var list
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams) — the different platform that lets users chat with Hermes in Teams
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/msgraph-webhook.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/msgraph-webhook.md)
 
-[
-
-Teams Meetings
-
-Previous Page
-
-](/docs/user-guide/messaging/teams-meetings)[
-
-DingTalk
-
-Next Page
-
-](/docs/user-guide/messaging/dingtalk)
+Last updated on

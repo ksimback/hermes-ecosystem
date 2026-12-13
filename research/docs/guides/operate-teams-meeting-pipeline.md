@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/operate-teams-meeting-pipeline
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Use this guide after you have already installed the `teams-pipeline` catalog plugin (`hermes plugins install teams-pipeline --enable`) and enabled the feature from [Teams Meetings](/docs/user-guide/messaging/teams-meetings).
 
@@ -363,18 +363,6 @@ Do we need a fresh end-to-end verification run?
 -   [Teams Meetings setup](/docs/user-guide/messaging/teams-meetings)
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
 
-[
-
-Register a Microsoft Graph Application
-
-Previous Page
-
-](/docs/guides/microsoft-graph-app-registration)[
-
-Contributing
-
-Next Page
-
-](/docs/developer-guide/contributing)
+Last updated on

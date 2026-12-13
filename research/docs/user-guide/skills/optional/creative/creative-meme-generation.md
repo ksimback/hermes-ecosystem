@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-meme-generation
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Create meme PNGs from templates with Pillow text overlay.
 
@@ -276,18 +276,6 @@ The output is correct if:
 -   The joke lands — caption matches the template's intended structure
 -   File can be delivered via MEDIA: path
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
 
-[
-
-Kanban Video Orchestrator
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-kanban-video-orchestrator)[
-
-Mono Color
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-mono-color)
+Last updated on

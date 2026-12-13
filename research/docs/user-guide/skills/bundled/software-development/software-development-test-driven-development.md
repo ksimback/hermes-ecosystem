@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 TDD: enforce RED-GREEN-REFACTOR, tests before code.
 
@@ -483,18 +483,6 @@ Otherwise → not TDD
 
 No exceptions without the user's explicit permission.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
 
-[
-
-Systematic Debugging
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)[
-
-Blocked Page Recovery
-
-Next Page
-
-](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)
+Last updated on

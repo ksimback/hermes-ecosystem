@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins
 
-Developer GuideExtending
+Copy MarkdownOpen in AI
 
 This guide walks through building a complete Hermes plugin from scratch. By the end you'll have a working plugin with multiple tools, lifecycle hooks, shipped data files, and a bundled skill — everything the plugin system supports.
 
@@ -3961,18 +3961,6 @@ Copy Text
 "description": "Evaluate a mathematical expression. Use for arithmetic, trig, logarithms. Supports: +, -, *, /, **, sqrt, sin, cos, log, pi, e."
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/index.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/index.md)
 
-[
-
-Adding a Platform Adapter
-
-Previous Page
-
-](/docs/developer-guide/adding-platform-adapters)[
-
-Plugin LLM Access
-
-Next Page
-
-](/docs/developer-guide/plugin-llm-access)
+Last updated on

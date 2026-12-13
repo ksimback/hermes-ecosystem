@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -514,7 +514,7 @@ If the model emits tool-call-shaped text instead of a structured call, it usuall
 
 ### [STT (voice note transcription) returns empty / "could not transcribe"](#stt-voice-note-transcription-returns-empty--could-not-transcribe)Copy Anchor Link
 
-The default `stt.provider: local` requires `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. If you're a Nous subscriber, you can route STT through the managed gateway instead — select **Nous Subscription** for speech-to-text in `hermes tools`, or set it directly:
+Without a Nous Portal sign-in the default is Local Whisper, which installs faster-whisper on the first transcription; if that install is blocked (`security.allow_lazy_installs: false`), install it with `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. If you're a Nous subscriber, signing in makes the managed gateway the default; you can also pick it explicitly — select **Nous Subscription** for speech-to-text in `hermes tools`, or set it directly:
 
 Copy Text
 
@@ -643,18 +643,6 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 -   [WhatsApp (Baileys bridge) Setup](/docs/user-guide/messaging/whatsapp) — the alternative integration for personal projects.
 -   [Messaging Platforms overview](/docs/user-guide/messaging) — all messaging integrations at a glance.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
 
-[
-
-WhatsApp
-
-Previous Page
-
-](/docs/user-guide/messaging/whatsapp)[
-
-Signal
-
-Next Page
-
-](/docs/user-guide/messaging/signal)
+Last updated on

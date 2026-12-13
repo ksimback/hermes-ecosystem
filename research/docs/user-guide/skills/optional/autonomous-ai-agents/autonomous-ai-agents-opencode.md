@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Delegate coding to OpenCode CLI (features, PR review).
 
@@ -343,18 +343,6 @@ Success criteria:
 5.  Report concrete outcomes (files changed, tests, remaining risks).
 6.  Exit interactive sessions with Ctrl+C or kill, never `/exit`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
 
-[
-
-Grok
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)[
-
-Openhands
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)
+Last updated on

@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets/command
 
+Copy MarkdownOpen in AI
+
 Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [Bitwarden](/docs/user-guide/secrets/bitwarden) and [1Password](/docs/user-guide/secrets/onepassword), so you can enable any combination of sources simultaneously.
 
 ## [How it works](#how-it-works)Copy Anchor Link
@@ -94,4 +96,6 @@ Make the helper emit dotenv-shaped lines
 
 The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [secret-source plugin](/docs/developer-guide/secret-source-plugin) instead — plugins get caching, provenance labels, and typed config.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)
+
+Last updated on

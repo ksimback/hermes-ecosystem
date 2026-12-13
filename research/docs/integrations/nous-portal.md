@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/integrations/nous-portal
 
-Integrations
+Copy MarkdownOpen in AI
 
 [Nous Portal](https://portal.nousresearch.com) is Nous Research's unified subscription gateway and **the recommended way to run Hermes Agent**. One OAuth login replaces the juggling act of separate accounts, API keys, and billing relationships across every model lab, search API, image generator, and browser provider you'd otherwise need to wire up by hand. Comparing it with OpenRouter? [Nous Portal vs OpenRouter](https://portal.nousresearch.com/compare/openrouter) covers pricing, free models and plans with sources.
 
@@ -389,18 +389,6 @@ Check `hermes portal info` first — if it shows you're using a different provid
 -   **[OAuth over SSH](/docs/guides/oauth-over-ssh)** — Login from remote hosts or browser-only environments
 -   **[Agents](/docs/user-guide/profiles)** — Multiple Hermes agents sharing one Portal login
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nous-portal.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nous-portal.md)
 
-[
-
-Overview
-
-Previous Page
-
-](/docs/integrations)[
-
-AI Providers
-
-Next Page
-
-](/docs/integrations/providers)
+Last updated on

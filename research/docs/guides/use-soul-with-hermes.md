@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/use-soul-with-hermes
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 `SOUL.md` is the **primary identity** for your Hermes instance. It's the first thing in the system prompt — it defines who the agent is, how it speaks, and what it avoids.
 
@@ -294,18 +294,6 @@ Move project instructions into `AGENTS.md` and keep `SOUL.md` focused on identit
 -   [Configuration](/docs/user-guide/configuration)
 -   [Tips & Best Practices](/docs/guides/tips)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-soul-with-hermes.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-soul-with-hermes.md)
 
-[
-
-Manage Hermes Cloud with MCP
-
-Previous Page
-
-](/docs/guides/manage-hermes-cloud-with-mcp)[
-
-Use Voice Mode with Hermes
-
-Next Page
-
-](/docs/guides/use-voice-mode-with-hermes)
+Last updated on

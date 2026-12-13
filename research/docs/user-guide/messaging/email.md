@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/email
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Hermes can receive and reply to emails using standard IMAP and SMTP protocols. Send an email to the agent's address and it replies in-thread — no special client or bot API needed. Works with Gmail, Outlook, Yahoo, Fastmail, or any provider that supports IMAP/SMTP.
 
@@ -356,18 +356,6 @@ No
 
 Allow all senders (not recommended)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
 
-[
-
-Signal
-
-Previous Page
-
-](/docs/user-guide/messaging/signal)[
-
-SMS (Twilio)
-
-Next Page
-
-](/docs/user-guide/messaging/sms)
+Last updated on

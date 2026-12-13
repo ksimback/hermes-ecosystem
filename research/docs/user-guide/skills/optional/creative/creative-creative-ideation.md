@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-creative-ideation
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Generate ideas via named methods from creative practice.
 
@@ -348,18 +348,6 @@ For other methods, use the format the method specifies (TRIZ produces a contradi
 
 Constraint-dispatch core adapted from [wttdotm.com/prompts.html](https://wttdotm.com/prompts.html). Methods drawn from primary sources cited in each method file.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)
 
-[
-
-Concept Diagrams
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)[
-
-Design Md
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-design-md)
+Last updated on

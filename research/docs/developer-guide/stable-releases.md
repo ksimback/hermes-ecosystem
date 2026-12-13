@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/stable-releases
 
-Developer GuidePackaging & Releases
+Copy MarkdownOpen in AI
 
 `Stable Release` is the release gate. A successful builder alone is not a stable release. Stable releases use attempt refs as locks and final tags as publish receipts; neither tag is a workflow trigger. Canary builds have their own scheduled workflow.
 
@@ -384,18 +384,6 @@ Actions owns job ordering, runner selection, permissions and environments. Pytho
 
 Signing and publication credentials stay in their protected job environments. The source CI call does not inherit deployment secrets. Configure the existing release-signing and container-publish environments before running this pipeline.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/stable-releases.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/stable-releases.md)
 
-[
-
-Shared bundle builds
-
-Previous Page
-
-](/docs/developer-guide/shared-bundle-builds)[
-
-macOS bundle updates
-
-Next Page
-
-](/docs/developer-guide/macos-bundle-updates)
+Last updated on

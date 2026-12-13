@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-simpo
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Reference-free preference alignment, simpler than DPO.
 
@@ -296,18 +296,6 @@ gradient_checkpointing: true
 -   Models: [https://huggingface.co/princeton-nlp](https://huggingface.co/princeton-nlp)
 -   Alignment Handbook: [https://github.com/huggingface/alignment-handbook](https://github.com/huggingface/alignment-handbook)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md)
 
-[
-
-Serving Llms Vllm
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)[
-
-Slime
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-slime)
+Last updated on

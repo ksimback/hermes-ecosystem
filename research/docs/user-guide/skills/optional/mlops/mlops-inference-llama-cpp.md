@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 llama.cpp local GGUF inference + HF Hub model discovery.
 
@@ -309,18 +309,6 @@ Source URLs:
 -   **Example llama.cpp search**: [https://huggingface.co/models?num\_parameters=min:0,max:24B&apps=llama.cpp&sort=trending](https://huggingface.co/models?num_parameters=min:0,max:24B&apps=llama.cpp&sort=trending)
 -   **License**: MIT
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
 
-[
-
-Lambda Labs
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)[
-
-Modal
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-modal)
+Last updated on

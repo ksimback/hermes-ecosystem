@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/gaming/gaming-pokemon-player
 
-FeaturesSkillsOptionalgaming
+Copy MarkdownOpen in AI
 
 Play Pokemon via headless emulator + RAM reads.
 
@@ -275,18 +275,6 @@ Squirtle Lv6, Tackle + Tail Whip
 -   Save BEFORE risky encounters
 -   The tunnel URL changes each time you restart it
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-pokemon-player.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/gaming/gaming-pokemon-player.md)
 
-[
-
-Minecraft Modpack Server
-
-Previous Page
-
-](/docs/user-guide/skills/optional/gaming/gaming-minecraft-modpack-server)[
-
-Fitness Nutrition
-
-Next Page
-
-](/docs/user-guide/skills/optional/health/health-fitness-nutrition)
+Last updated on

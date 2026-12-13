@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/ntfy
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 [ntfy](https://ntfy.sh/) is a simple HTTP-based pub-sub notification service. It works with the free public server at `ntfy.sh` or any self-hosted instance, and supports any client that can make HTTP requests — phones, browsers, scripts, watches.
 
@@ -228,18 +228,6 @@ If you only want Hermes to _push_ notifications to ntfy (cron summaries, alerts)
 
 **Reconnects every 60s** — The stream keepalive default is 55s; ntfy may have intermittent network issues. The adapter applies exponential backoff (2 → 5 → 10 → 30 → 60s) and resets to 0 once a stream stays alive ≥60s.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/ntfy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/ntfy.md)
 
-[
-
-SimpleX Chat
-
-Previous Page
-
-](/docs/user-guide/messaging/simplex)[
-
-IRC
-
-Next Page
-
-](/docs/user-guide/messaging/irc)
+Last updated on

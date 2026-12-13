@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-p5js
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 p5.js sketches: gen art, shaders, interactive, 3D.
 
@@ -886,18 +886,6 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
     -   Far (abstract): prime numbers, asymptotic curves, the color of 3am
 3.  Develop the medium-distance associations — they're specific enough to visualize but unexpected enough to be interesting
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-p5js.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-p5js.md)
 
-[
-
-Manim Video
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-manim-video)[
-
-Popular Web Designs
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/signal
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Hermes connects to Signal through the [signal-cli](https://github.com/AsamK/signal-cli) daemon running in HTTP mode. The adapter streams messages in real-time via SSE (Server-Sent Events) and sends responses via JSON-RPC.
 
@@ -360,18 +360,6 @@ No
 
 Default delivery target for cron jobs
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/signal.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/signal.md)
 
-[
-
-WhatsApp Business (Cloud API)
-
-Previous Page
-
-](/docs/user-guide/messaging/whatsapp-cloud)[
-
-Email
-
-Next Page
-
-](/docs/user-guide/messaging/email)
+Last updated on

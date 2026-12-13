@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/webapp-auth
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 When the Hermes gateway serves the [Webapp](/docs/user-guide/desktop#use-the-desktop-workspace-from-a-browser) on loopback (`127.0.0.1`, `::1`, or `localhost`) with no `webapp.public_url`, `hermes webapp` opens it with a private one-use link — no sign-in gate is needed.
 
@@ -743,18 +743,6 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 
 After signing in through the browser (or with a token), `GET /api/auth/me` returns the verified session identity and provider name.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/webapp-auth.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/webapp-auth.md)
 
-[
-
-Desktop & Webapp
-
-Previous Page
-
-](/docs/user-guide/desktop)[
-
-Agents
-
-Next Page
-
-](/docs/user-guide/bot-mode)
+Last updated on

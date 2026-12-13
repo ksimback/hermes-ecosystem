@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-slime
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 RL post-training for LLMs with Megatron and SGLang.
 
@@ -582,18 +582,6 @@ Copy Text
 -   **Blog**: [https://lmsys.org/blog/2025-07-09-slime/](https://lmsys.org/blog/2025-07-09-slime/)
 -   **Examples**: See `examples/` directory for 14+ worked examples
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md)
 
-[
-
-Simpo
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-simpo)[
-
-Tensorrt Llm
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm)
+Last updated on

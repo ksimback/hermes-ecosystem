@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Neutral arbiter for merge conflicts between two agents.
 
@@ -154,18 +154,6 @@ Impartiality contract: never favor the side that spawned you; touch ONLY conflic
 -   Build/tests pass; both sides' intents are demonstrably present or the dropped one is explicitly named in the summary.
 -   The hand-back summary enumerates every hunk with class and rationale.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md)
 
-[
-
-Blocked Page Recovery
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery)[
-
-Antigravity Cli
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli)
+Last updated on

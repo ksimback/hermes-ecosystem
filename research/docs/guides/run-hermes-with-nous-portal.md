@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/run-hermes-with-nous-portal
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 This guide walks you through running Hermes Agent on a [Nous Portal](https://portal.nousresearch.com) subscription end to end — from signing up to verifying that every tool routes correctly. If you just want the overview of what the Portal is and what's in the subscription, see the [Nous Portal integration page](/docs/integrations/nous-portal). This page is the task script.
 
@@ -335,18 +335,6 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 -   **[OAuth over SSH](/docs/guides/oauth-over-ssh)** — Remote / headless login patterns
 -   **[Agents](/docs/user-guide/profiles)** — Share one Portal login across multiple Hermes configurations
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-hermes-with-nous-portal.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-hermes-with-nous-portal.md)
 
-[
-
-Run Nemotron 3 Ultra free in Hermes Agent
-
-Previous Page
-
-](/docs/guides/run-nemotron-3-ultra-free)[
-
-Tips & Best Practices
-
-Next Page
-
-](/docs/guides/tips)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-domain-intel
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Passive recon of subdomains, SSL certs, WHOIS, and DNS.
 
@@ -210,18 +210,6 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 
 _Contributed by [@FurkanL0](https://github.com/FurkanL0)_
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
 
-[
-
-Darwinian Evolver
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-darwinian-evolver)[
-
-Drug Discovery
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-drug-discovery)
+Last updated on

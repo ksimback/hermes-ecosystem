@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/terminal-environment-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Hermes runs shell commands through a pluggable set of **terminal backends**. The built-in backends (local, Docker, Modal, Daytona, Vercel Sandbox, SSH) live in the core repo under `terminal_backends/`. The official [Singularity/Apptainer plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity) is a complete worked example of this page. Third-party sandbox vendors integrate as **plugins** instead — a standalone plugin repo installed under `~/.hermes/plugins/`, registering a backend the user selects exactly like a built-in one via `terminal.backend` in `config.yaml`.
 
@@ -278,18 +278,6 @@ def stop_process(self, name, *, scope): ...                          # -> bool
 
 **Conformance.** `terminal_backends/conformance.py` holds the isolation checks Hermes runs against its recording stub backend (`tests/tools/test_sandbox_scope_conformance.py`): A's tools only address A's sandbox; a handle naming another agent is refused; no file tool or media read touches the host filesystem (checked with a planted host file and symlink, an audit hook and `stat`/`lstat`/`readlink` observation); a background process started by A, and its events, are invisible to B; an oversized result stays in the sandbox; running work keeps a sandbox alive and an idle one is suspended under its owner's scope; host-only tools are refused. Run the same checks against your provider.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
 
-[
-
-Browser Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/browser-provider-plugin)[
-
-Delegation provider plugins
-
-Next Page
-
-](/docs/developer-guide/delegation-provider-plugin)
+Last updated on

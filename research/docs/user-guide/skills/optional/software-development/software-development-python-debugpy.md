@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-python-debugpy
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Debug Python: pdb REPL + debugpy remote (DAP).
 
@@ -538,18 +538,6 @@ PYTHONFAULTHANDLER=1 python -m pdb -c continue path/to/entrypoint.py
 # On crash, pdb lands at the frame of the exception with full locals
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-python-debugpy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-python-debugpy.md)
 
-[
-
-Pr Lens
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)[
-
-Rest Graphql Debug
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)
+Last updated on

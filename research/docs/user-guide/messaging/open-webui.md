@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 [Open WebUI](https://github.com/open-webui/open-webui) (126k★) is the most popular self-hosted chat interface for AI. With Hermes Agent's built-in API server, you can use Open WebUI as a polished web frontend for your agent — complete with conversation management, user accounts, and a modern chat interface.
 
@@ -374,18 +374,6 @@ docker run --network=host -e OPENAI_API_BASE_URL=http://localhost:8642/v1 ...
 docker run -e OPENAI_API_BASE_URL=http://172.17.0.1:8642/v1 ...
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/open-webui.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/open-webui.md)
 
-[
-
-IRC
-
-Previous Page
-
-](/docs/user-guide/messaging/irc)[
-
-Hermes Relay
-
-Next Page
-
-](/docs/user-guide/messaging/relay)
+Last updated on

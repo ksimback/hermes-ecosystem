@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/desktop-plugin-sdk
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 The native [Hermes Desktop](/docs/user-guide/desktop) app is contribution-driven: every surface in the window — panes, routes, sidebar nav, status-bar items, palette entries, keybinds, themes — registers into one central registry. Core registers its surfaces exactly the way a plugin does, so the plugin story is the real one, not a bolted-on afterthought.
 
@@ -2256,18 +2256,6 @@ When an agent writes a desktop plugin, it should load the bundled **`hermes-desk
 
 **Colors look wrong after a theme switch.** You hardcoded a color. Replace it with a `var(--ui-*)` theme variable.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-plugin-sdk.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/desktop-plugin-sdk.md)
 
-[
-
-Subagent lifecycle API
-
-Previous Page
-
-](/docs/developer-guide/subagent-lifecycle-api)[
-
-Memory Provider Plugins
-
-Next Page
-
-](/docs/developer-guide/memory-provider-plugin)
+Last updated on

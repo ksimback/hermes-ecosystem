@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/cli
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes Agent's CLI is a full terminal user interface (TUI) — not a web UI. It features multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Built for people who live in the terminal.
 
@@ -851,18 +851,6 @@ Copy Text
 hermes chat --verbose
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/cli.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/cli.mdx)
 
-[
-
-Official Domains & Phishing Safety
-
-Previous Page
-
-](/docs/getting-started/official-domains)[
-
-TUI
-
-Next Page
-
-](/docs/user-guide/tui)
+Last updated on

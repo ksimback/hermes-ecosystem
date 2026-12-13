@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test
 
-FeaturesSkillsOptionaldogfood
+Copy MarkdownOpen in AI
 
 Roleplay a hostile user to find and triage UX pain points.
 
@@ -302,18 +302,6 @@ Chalk and talk, worksheets in ring binders
 -   Test on staging/deployed app, not local dev
 -   One persona, one session, one report
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test.md)
 
-[
-
-Watchers
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-watchers)[
-
-Agentmail
-
-Next Page
-
-](/docs/user-guide/skills/optional/email/email-agentmail)
+Last updated on

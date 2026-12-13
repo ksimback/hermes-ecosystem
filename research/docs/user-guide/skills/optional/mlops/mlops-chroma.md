@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-chroma
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Embedding database for RAG and semantic search.
 
@@ -496,18 +496,6 @@ Fast with proper indexing
 -   **Version**: 1.3.3+
 -   **License**: Apache 2.0
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-chroma.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-chroma.md)
 
-[
-
-Axolotl
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-training-axolotl)[
-
-Dspy
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-research-dspy)
+Last updated on

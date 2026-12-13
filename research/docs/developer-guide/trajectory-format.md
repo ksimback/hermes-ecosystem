@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 Hermes Agent saves conversation trajectories in ShareGPT-compatible JSONL format for use as training data, debugging artifacts, and reinforcement learning datasets.
 
@@ -242,18 +242,6 @@ The batch runner always saves trajectories (that's its primary purpose).
 
 Samples with zero reasoning across all turns are automatically discarded by the batch runner to avoid polluting training data with non-reasoning examples.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/trajectory-format.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/trajectory-format.md)
 
-[
-
-Billing Lifecycle (TUI)
-
-Previous Page
-
-](/docs/developer-guide/billing-lifecycle)[
-
-Source update completion ownership
-
-Next Page
-
-](/docs/developer-guide/source-update-completion)
+Last updated on

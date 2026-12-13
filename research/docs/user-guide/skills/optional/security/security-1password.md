@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-1password
 
-FeaturesSkillsOptionalsecurity
+Copy MarkdownOpen in AI
 
 Set up op CLI, sign in, and read or inject secrets.
 
@@ -205,18 +205,6 @@ For non-interactive use outside Hermes, authenticate with `OP_SERVICE_ACCOUNT_TO
 -   [https://developer.1password.com/docs/cli/](https://developer.1password.com/docs/cli/)
 -   [https://developer.1password.com/docs/service-accounts/](https://developer.1password.com/docs/service-accounts/)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
 
-[
-
-Scrapling
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-scrapling)[
-
-Godmode
-
-Next Page
-
-](/docs/user-guide/skills/optional/security/security-godmode)
+Last updated on

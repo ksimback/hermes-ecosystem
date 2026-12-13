@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-simple-english
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Rewrite text to ASD-STE100 Simplified Technical English.
 
@@ -743,18 +743,6 @@ This skill is an unofficial aid. It is not affiliated with or endorsed by ASD or
 -   `references/checklist.md` — full verification pass with searchable patterns, for check mode and final audits
 -   `references/use-cases.md` — long-form adaptations: error messages, runbooks, incident reports, commits, UI copy, i18n
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
 
-[
-
-Pretext
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-pretext)[
-
-Sketch
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-sketch)
+Last updated on

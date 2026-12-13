@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/quickstart
 
-Getting Started
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -718,18 +718,6 @@ Resume last session
 -   **[Tips & Best Practices](/docs/guides/tips)** — Power user tips
 -   **[Moving to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)** — `hermes backup` migrates your whole setup (or [a single agent](/docs/reference/faq#moving-a-single-profile-to-another-machine)); no need to rebuild from scratch
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/quickstart.mdx)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/quickstart.mdx)
 
-[
-
-User Stories & Use Cases
-
-Previous Page
-
-](/docs/user-stories)[
-
-Installation
-
-Next Page
-
-](/docs/getting-started/installation)
+Last updated on

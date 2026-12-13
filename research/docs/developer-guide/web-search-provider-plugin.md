@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Web-search provider plugins register a backend that services `web_search`, `web_extract`, and (optionally) deep-crawl tool calls. Built-in providers — Firecrawl, SearXNG, Tavily, Perplexity, Exa, Parallel, Keenable, Brave Search (free tier), xAI, and DDGS — all ship as plugins under `plugins/web/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
@@ -359,18 +359,6 @@ my-backend-web = "my_backend_web_package"
 -   [Plugins overview](/docs/user-guide/features/plugins) — all plugin types at a glance
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/web-search-provider-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/web-search-provider-plugin.md)
 
-[
-
-Video Generation Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/video-gen-provider-plugin)[
-
-Browser Provider Plugins
-
-Next Page
-
-](/docs/developer-guide/browser-provider-plugin)
+Last updated on

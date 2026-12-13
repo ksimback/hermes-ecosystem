@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/apple/apple-apple-notes
 
-FeaturesSkillsBundledapple
+Copy MarkdownOpen in AI
 
 Manage Apple Notes via memo CLI: create, search, edit.
 
@@ -136,18 +136,6 @@ memo notes -ex                    # Export to HTML/Markdown
 2.  Use the `memory` tool for agent-internal notes that don't need to sync
 3.  Use the `obsidian` skill for Markdown-native knowledge management
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-notes.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-notes.md)
 
-[
-
-Optional Skills Catalog
-
-Previous Page
-
-](/docs/reference/optional-skills-catalog)[
-
-Apple Reminders
-
-Next Page
-
-](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)
+Last updated on

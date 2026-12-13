@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway
 
-FeaturesSkillsOptionalmcp
+Copy MarkdownOpen in AI
 
 Manual OAuth for remote MCP servers on headless gateways.
 
@@ -358,18 +358,6 @@ On reload, Hermes sees `auth: oauth`, calls `HermesTokenStorage.get_tokens()`, f
 -   `native-mcp` — general guide to configuring MCP in Hermes. Authoritative config reference lives there.
 -   `mcporter` — the external CLI bridge, for ad-hoc MCP calls outside of Hermes' config.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway.md)
 
-[
-
-Fastmcp
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)[
-
-Mcporter
-
-Next Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-mcporter)
+Last updated on

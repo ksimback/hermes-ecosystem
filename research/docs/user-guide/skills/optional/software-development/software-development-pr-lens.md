@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-pr-lens
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Draw code changes as animated architecture/data-flow SVGs.
 
@@ -217,18 +217,6 @@ Expect exit 0 on both and four `*-light-<hash>.svg` files plus `manifest.json` a
 
 Adapted from [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) (packages/agent-skill, pinned 0993b4d), MIT License, Copyright (c) 2026 Coldtea AI. See LICENSE.txt.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md)
 
-[
-
-Node Inspect Debugger
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger)[
-
-Python Debugpy
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
+Last updated on

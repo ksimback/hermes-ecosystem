@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/computer-use
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 Hermes Agent can drive your desktop — clicking, typing, scrolling, dragging — in the **background** on **macOS, Windows, and Linux**. Your cursor doesn't move, keyboard focus doesn't change, and your virtual desktops / Spaces don't switch on you. You and the agent co-work on the same machine.
 
@@ -546,18 +546,6 @@ hermes computer-use permissions grant
 -   [cua-driver source (trycua/cua)](https://github.com/trycua/cua)
 -   [Browser automation](/docs/user-guide/features/browser) for cross-platform web tasks where you don't need to drive native apps.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/computer-use.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/computer-use.md)
 
-[
-
-Passwords & Logins
-
-Previous Page
-
-](/docs/user-guide/features/credential-vault)[
-
-Execution on This Computer
-
-Next Page
-
-](/docs/user-guide/features/execution-on-this-computer)
+Last updated on

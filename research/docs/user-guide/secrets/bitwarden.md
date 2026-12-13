@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets/bitwarden
 
-Using HermesSecrets
+Copy MarkdownOpen in AI
 
 Pull API keys from [Bitwarden Secrets Manager](https://bitwarden.com/products/secrets-manager/) at process startup instead of storing them in plaintext inside `~/.hermes/.env`. One bootstrap secret (a machine-account access token) replaces N per-provider keys, and rotating a credential becomes a single change in the Bitwarden web app.
 
@@ -278,18 +278,6 @@ Startup warnings now include a `→` remediation line telling you exactly which 
 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or any setup where you want centralized rotation and revocation across multiple Hermes installations.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
 
-[
-
-Secrets
-
-Previous Page
-
-](/docs/user-guide/secrets)[
-
-1Password
-
-Next Page
-
-](/docs/user-guide/secrets/onepassword)
+Last updated on

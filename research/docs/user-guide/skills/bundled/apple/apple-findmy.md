@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/apple/apple-findmy
 
-FeaturesSkillsBundledapple
+Copy MarkdownOpen in AI
 
 Track Apple devices/AirTags via FindMy.app on macOS.
 
@@ -173,18 +173,6 @@ Analyze each screenshot with vision to extract coordinates, then compile a route
 3.  For ongoing tracking, use a cronjob to periodically capture and log locations
 4.  Respect privacy — only track devices/items the user owns
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-findmy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-findmy.md)
 
-[
-
-Apple Reminders
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/apple/apple-apple-reminders)[
-
-Imessage
-
-Next Page
-
-](/docs/user-guide/skills/bundled/apple/apple-imessage)
+Last updated on

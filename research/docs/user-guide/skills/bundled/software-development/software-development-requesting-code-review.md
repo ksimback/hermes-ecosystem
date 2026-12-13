@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 Pre-commit review: security scan, quality gates, auto-fix.
 
@@ -333,18 +333,6 @@ element.textContent = userInput;
 -   **Lint tools not installed** — skip that check silently, don't fail
 -   **Auto-fix introduces new issues** — counts as a new failure, cycle continues
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-requesting-code-review.md)
 
-[
-
-Github
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-github)[
-
-Simplify Code
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code)
+Last updated on

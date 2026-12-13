@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/agent-loop
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 The core orchestration engine is the `AIAgent` class. `run_agent.py` is now a thin facade: the loop itself lives in `agent/conversation_loop.py`, each turn phase in `agent/turn_*.py` (iteration prep, API call, API error, overflow, truncation, recovery), constructor wiring in `agent/agent_init.py`, and everything from prompt assembly to tool dispatch to provider failover in focused `agent/*.py` modules mixed into `AIAgent`.
 
@@ -358,18 +358,6 @@ Tool schema collection, `handle_function_call()` dispatch
 -   [Tools Runtime](/docs/developer-guide/tools-runtime)
 -   [Architecture Overview](/docs/developer-guide/architecture)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/agent-loop.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/agent-loop.md)
 
-[
-
-Codebase Ownership Map
-
-Previous Page
-
-](/docs/developer-guide/codebase-ownership)[
-
-Prompt Assembly
-
-Next Page
-
-](/docs/developer-guide/prompt-assembly)
+Last updated on

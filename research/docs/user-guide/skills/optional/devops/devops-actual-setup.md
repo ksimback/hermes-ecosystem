@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-actual-setup
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Set up Actual Computer (actual.inc) inference in Hermes.
 
@@ -184,18 +184,6 @@ hermes status
 
 For other OpenAI-compatible clients (e.g. OpenCode), see `references/opencode.md`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-actual-setup.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-actual-setup.md)
 
-[
-
-Jupyter Notebook
-
-Previous Page
-
-](/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook)[
-
-Docker Management
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-docker-management)
+Last updated on

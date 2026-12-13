@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Context engine plugins replace the built-in `ContextCompressor` with an alternative strategy for managing conversation context. For example, a Lossless Context Management (LCM) engine that builds a knowledge DAG instead of lossy summarization.
 
@@ -355,18 +355,6 @@ When `compression.context_timeout_seconds > 0` (the default), Hermes runs the wh
 -   [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) — analogous single-select plugin system for memory
 -   [Plugins](/docs/user-guide/features/plugins) — general plugin system overview
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
 
-[
-
-Memory Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/memory-provider-plugin)[
-
-Secret Source Plugins
-
-Next Page
-
-](/docs/developer-guide/secret-source-plugin)
+Last updated on

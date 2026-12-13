@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/health/health-neuroskill-bci
 
-FeaturesSkillsOptionalhealth
+Copy MarkdownOpen in AI
 
 Use live BCI cognitive and mood state from NeuroSkill.
 
@@ -647,18 +647,6 @@ npx neuroskill label "breakthrough"
 -   [NeuroLoop CLI Companion](https://github.com/NeuroSkill-com/neuroloop) (GPLv3)
 -   [MIT Media Lab Project](https://www.media.mit.edu/projects/neuroskill/overview/)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-neuroskill-bci.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-neuroskill-bci.md)
 
-[
-
-Fitness Nutrition
-
-Previous Page
-
-](/docs/user-guide/skills/optional/health/health-fitness-nutrition)[
-
-Fastmcp
-
-Next Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-fastmcp)
+Last updated on

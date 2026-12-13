@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-polymarket
 
-FeaturesSkillsOptionalfinance
+Copy MarkdownOpen in AI
 
 Query Polymarket: markets, prices, orderbooks, history.
 
@@ -106,18 +106,6 @@ Generous — unlikely to hit for normal usage:
 -   Some new markets may have empty price history
 -   Geographic restrictions apply to trading but read-only data is globally accessible
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-polymarket.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-polymarket.md)
 
-[
-
-Merger Model
-
-Previous Page
-
-](/docs/user-guide/skills/optional/finance/finance-merger-model)[
-
-Pptx Author
-
-Next Page
-
-](/docs/user-guide/skills/optional/finance/finance-pptx-author)
+Last updated on

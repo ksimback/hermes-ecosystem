@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client
 
-FeaturesSkillsOptionalweb-development
+Copy MarkdownOpen in AI
 
 Record a site's XHR into a HAR, derive an HTTP client.
 
@@ -197,18 +197,6 @@ python3 scripts/har_to_client.py ~/.hermes/cache/scratch/wiki.har --host wikiped
 
 Expect the derivation to print `GET https://en.wikipedia.org/w/rest.php/v1/search/title` with `q` and `limit` params and a JSON `pages` response — then replay it with the Procedure snippet and confirm matching titles come back over plain HTTP.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
 
-[
-
-Cloudflare Temporary Deploy
-
-Previous Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)[
-
-Page Agent
-
-Next Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-page-agent)
+Last updated on

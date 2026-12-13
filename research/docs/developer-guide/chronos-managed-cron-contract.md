@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/chronos-managed-cron-contract
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 **Status:** authoritative wire spec for the Chronos cron provider. **Audience:** the NAS-side implementer of the `agent-cron` endpoints (`nous-account-service`) and anyone debugging the managed-cron path.
 
@@ -200,18 +200,6 @@ If `callback_url` / `portal_url` is blank or the agent has no Nous login, `is_av
 
 The inbound `/api/cron/fire` verifier is pluggable (`get_fire_verifier()`). If relay volume through NAS ever saturates, a direct scheduler→agent mode with a per-job NAS-minted cron-key can replace the NAS-JWT verifier with **no change to the webhook handler**. NAS-mediated (this contract) is the default.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
 
-[
-
-Cron Internals
-
-Previous Page
-
-](/docs/developer-guide/cron-internals)[
-
-Egress proxy internals
-
-Next Page
-
-](/docs/developer-guide/egress-internals)
+Last updated on

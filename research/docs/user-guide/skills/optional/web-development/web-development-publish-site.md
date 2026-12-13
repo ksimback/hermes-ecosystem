@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-publish-site
 
-FeaturesSkillsOptionalweb-development
+Copy MarkdownOpen in AI
 
 Versioned site deploys to GitHub/Cloudflare/Netlify Pages.
 
@@ -229,18 +229,6 @@ Do NOT report success from the deploy log alone. Before telling the user anythin
 
 Then report the live URL to the user, along with the deploy tag they can roll back to.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md)
 
-[
-
-Page Agent
-
-Previous Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-page-agent)[
-
-Scrollcraft
-
-Next Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-scrollcraft)
+Last updated on

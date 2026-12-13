@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-simplify-code
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 Parallel 4-agent cleanup of recent code changes.
 
@@ -172,18 +172,6 @@ Wait for all four to return (batch mode returns them together).
 
 If your install has the `subagent-driven-development` skill (optional), it covers the complementary case: parallel review _during_ implementation, per task. This skill is the standalone _after-the-fact_ cleanup pass. Use `requesting-code-review` for the pre-commit security/quality gate — that's the bug hunt; this is the cleanup.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
 
-[
-
-Requesting Code Review
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)[
-
-Spike
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-spike)
+Last updated on

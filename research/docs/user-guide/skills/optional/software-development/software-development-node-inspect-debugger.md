@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Debug Node.js via --inspect + Chrome DevTools Protocol CLI.
 
@@ -452,18 +452,6 @@ debug> bt
 # Now you see the stuck frame
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
 
-[
-
-Inspecting Hermes Desktop Dom
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)[
-
-Pr Lens
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-pr-lens)
+Last updated on

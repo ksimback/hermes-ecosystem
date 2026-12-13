@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-torchtitan
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Pretrain LLMs at scale with PyTorch 4D parallelism.
 
@@ -556,18 +556,6 @@ FSDP+TP+PP
 -   ICLR 2025: [https://iclr.cc/virtual/2025/poster/29620](https://iclr.cc/virtual/2025/poster/29620)
 -   PyTorch Forum: [https://discuss.pytorch.org/c/distributed/torchtitan/44](https://discuss.pytorch.org/c/distributed/torchtitan/44)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md)
 
-[
-
-Tensorrt Llm
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-tensorrt-llm)[
-
-Unsloth
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-training-unsloth)
+Last updated on

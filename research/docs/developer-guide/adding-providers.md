@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-providers
 
-Developer GuideExtending
+Copy MarkdownOpen in AI
 
 Hermes can already talk to any OpenAI-compatible endpoint through the custom provider path. Do not add a built-in provider unless you want first-class UX for that service:
 
@@ -470,18 +470,6 @@ If you are hunting for all the places a provider touches, search these symbols:
 -   [Architecture](/docs/developer-guide/architecture)
 -   [Contributing](/docs/developer-guide/contributing)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)
 
-[
-
-Adding Tools
-
-Previous Page
-
-](/docs/developer-guide/adding-tools)[
-
-Adding a Platform Adapter
-
-Next Page
-
-](/docs/developer-guide/adding-platform-adapters)
+Last updated on

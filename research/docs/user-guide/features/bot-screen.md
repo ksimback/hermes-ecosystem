@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/bot-screen
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 On a headless Linux machine (a server, a cloud VM, Hermes Cloud) each agent gets its **own desktop**: an Xfce screen the agent's `computer_use` and headed browser act on, streamed live into Hermes Desktop. Watch what the agent does, **take over** when it hits a login, 2FA prompt, CAPTCHA or payment step, then **hand control back** and let it continue with the session you just signed in to. The agent keeps working after you close the app or turn off your laptop; the screen lives on that machine, not on your laptop. If the gateway runs its `terminal` in a sandbox (`terminal.backend: docker`, `ssh`, or a streaming plugin backend such as `singularity`), the screen lives **inside that sandbox** instead, alongside the shell, so the agent's `computer_use` and browser never act outside the boundary you drew (see [Where the screen runs](#where-the-screen-runs)).
 
@@ -202,18 +202,6 @@ sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix  # no-tmp: ok —
 
 The mount comes back on the next WSL restart; repeat the two commands then.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
 
-[
-
-Execution on This Computer
-
-Previous Page
-
-](/docs/user-guide/features/execution-on-this-computer)[
-
-Vision & Image Paste
-
-Next Page
-
-](/docs/user-guide/features/vision)
+Last updated on

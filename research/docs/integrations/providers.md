@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/integrations/providers
 
-Integrations
+Copy MarkdownOpen in AI
 
 This page covers setting up inference providers for Hermes Agent — from cloud APIs like OpenRouter and Anthropic, to self-hosted endpoints like Ollama and vLLM, to advanced routing and fallback configurations. You need at least one provider configured to use Hermes.
 
@@ -2335,18 +2335,6 @@ Fallback is configured exclusively through `config.yaml` — or interactively vi
 -   [Configuration](/docs/user-guide/configuration) — General configuration (directory structure, config precedence, terminal backends, memory, compression, and more)
 -   [Environment Variables](/docs/reference/environment-variables) — Complete reference of all environment variables
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/providers.md)
 
-[
-
-Nous Portal
-
-Previous Page
-
-](/docs/integrations/nous-portal)[
-
-Buzz Integration
-
-Next Page
-
-](/docs/integrations/buzz)
+Last updated on

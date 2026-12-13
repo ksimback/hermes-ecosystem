@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-hyperframes
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Render MP4/WebM videos from HTML compositions.
 
@@ -271,18 +271,6 @@ If `hyperframes render` fails, run `npx hyperframes doctor` and attach its outpu
 -   [website-to-video.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/website-to-video.md) — 7-step capture-to-video workflow
 -   [troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw fix, env vars, common render errors
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md)
 
-[
-
-Heartmula
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-heartmula)[
-
-Impeccable
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-impeccable)
+Last updated on

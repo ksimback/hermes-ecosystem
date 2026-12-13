@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-sketch
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Throwaway HTML mockups: 2-3 design variants to compare.
 
@@ -274,18 +274,6 @@ Repeat for each variant, then present the comparison table.
 
 Adapted from the GSD (Get Shit Done) project's `/gsd-sketch` workflow — MIT © 2025 Lex Christopherson ([gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done)). The upstream GSD repo is now **archived/unmaintained** on GitHub; the `get-shit-done-cc` npm package still installs (`npx get-shit-done-cc --hermes --global`) and ships persistent sketch state, theme/variant pattern references, and consistency-audit workflows, but treat it as an archived community project.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-sketch.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-sketch.md)
 
-[
-
-Simple English
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-simple-english)[
-
-Social Media Content Calendar
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar)
+Last updated on

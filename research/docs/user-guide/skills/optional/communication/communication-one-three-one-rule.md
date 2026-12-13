@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/communication/communication-one-three-one-rule
 
-FeaturesSkillsOptionalcommunication
+Copy MarkdownOpen in AI
 
 1-3-1 decision briefs: problem, three options, one pick.
 
@@ -125,18 +125,6 @@ Agent:
 4.  Add unit tests mocking HTTP responses for each retry scenario.
 5.  Verify under load with a simple stress test against a flaky endpoint mock.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
 
-[
-
-Solana
-
-Previous Page
-
-](/docs/user-guide/skills/optional/blockchain/blockchain-solana)[
-
-Ai Presenter Video
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)
+Last updated on

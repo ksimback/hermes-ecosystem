@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer
 
+Copy MarkdownOpen in AI
+
 **Settings ▸ Backup & Transfer** in Hermes Desktop (and the Webapp) does two things:
 
 -   **Back up** saves your whole agent to one file.
@@ -64,4 +66,6 @@ hermes import <undo point> --force --keep-host   # undo
 
 [`hermes import --keep-host`](/docs/reference/cli-commands#--keep-host-replace-an-agent-but-keep-its-hosts-setup) lists exactly what it keeps.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/backup-and-transfer.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/backup-and-transfer.md)
+
+Last updated on

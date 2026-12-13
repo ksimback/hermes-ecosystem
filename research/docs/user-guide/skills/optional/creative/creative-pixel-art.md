@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-pixel-art
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Pixel art w/ era palettes (NES, Game Boy, PICO-8).
 
@@ -411,18 +411,6 @@ Quantizing AFTER downscale keeps dithering aligned with the final pixel grid. Qu
 
 Named hardware palettes and the procedural animation loops in `pixel_art_video.py` are ported from [pixel-art-studio](https://github.com/Synero/pixel-art-studio) (MIT). See `ATTRIBUTION.md` in this skill directory for details.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pixel-art.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pixel-art.md)
 
-[
-
-Mono Color
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-mono-color)[
-
-Pretext
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-pretext)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/state-db-recovery
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 For the user-facing walkthrough (what to stop, what the files beside `state.db` are, why maintenance commands refuse while a writer is live) see [Session storage recovery](/docs/user-guide/session-storage-recovery).
 
@@ -81,18 +81,6 @@ sqlite3 "$HOME/.hermes/state.db" \
 
 The marker query should return no row, the expected FTS triggers should be present, and canonical row counts must not decrease. If repair fails, preserve both the live database and the reported backup; never delete canonical rows to make a derived-index error disappear.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/state-db-recovery.md)
 
-[
-
-Session Storage
-
-Previous Page
-
-](/docs/developer-guide/session-storage)[
-
-Provider Runtime Resolution
-
-Next Page
-
-](/docs/developer-guide/provider-runtime)
+Last updated on

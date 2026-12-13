@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/platform-support
 
-Getting Started
+Copy MarkdownOpen in AI
 
 Hermes Agent maintains support for many platforms and distribution methods, but we can't support every possible install method.
 
@@ -89,18 +89,6 @@ These platforms and distribution methods are **not** supported. We suggest that 
 
 If you are using an unsupported distribution method, please read the [the installation guide](/docs/getting-started/installation) to learn how to switch to a supported one.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
 
-[
-
-Installation
-
-Previous Page
-
-](/docs/getting-started/installation)[
-
-Android / Termux
-
-Next Page
-
-](/docs/getting-started/termux)
+Last updated on

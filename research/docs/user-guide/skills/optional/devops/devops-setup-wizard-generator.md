@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Generate a bash wizard guiding a human through manual setup.
 
@@ -109,18 +109,6 @@ A wizard is ephemeral by default: save it to a scratch or `scripts/` path, delet
 -    Every `set_secret` name matches a CI `secrets.*` reference
 -    Library section untouched from the template
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-setup-wizard-generator.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-setup-wizard-generator.md)
 
-[
-
-Pinggy Tunnel
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel)[
-
-Watchers
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-watchers)
+Last updated on

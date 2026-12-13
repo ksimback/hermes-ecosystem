@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 Songwriting craft and Suno AI music prompts.
 
@@ -295,18 +295,6 @@ For local, GPU-based generation instead of Suno, two optional skills cover this 
 
 The lyric-writing and prompting craft in this skill applies to heartmula too — its input format is lyrics with bracketed structure tags plus comma-separated style tags.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
 
-[
-
-Popular Web Designs
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-popular-web-designs)[
-
-Sdlc Review
-
-Next Page
-
-](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)
+Last updated on

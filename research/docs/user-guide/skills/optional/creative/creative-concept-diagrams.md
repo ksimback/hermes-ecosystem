@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-concept-diagrams
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Generate flat, minimal educational SVG visuals as HTML.
 
@@ -758,18 +758,6 @@ Chemistry
 
 atoms, bonds, curved arrows, transition state, energy profile
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
 
-[
-
-Comfyui
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-comfyui)[
-
-Creative Ideation
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-creative-ideation)
+Last updated on

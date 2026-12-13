@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-pptx-author
 
-FeaturesSkillsOptionalfinance
+Copy MarkdownOpen in AI
 
 Build PowerPoint decks headless with python-pptx.
 
@@ -252,18 +252,6 @@ A typical banking pitch deck follows this structure. Not prescriptive, but usefu
 
 Conventions adapted from Anthropic's Claude for Financial Services plugin suite, Apache-2.0 licensed. Original: [https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-pptx-author.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-pptx-author.md)
 
-[
-
-Polymarket
-
-Previous Page
-
-](/docs/user-guide/skills/optional/finance/finance-polymarket)[
-
-Stocks
-
-Next Page
-
-](/docs/user-guide/skills/optional/finance/finance-stocks)
+Last updated on

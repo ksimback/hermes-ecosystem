@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/windows-native
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes runs natively on Windows 10 and Windows 11 — no WSL, no Cygwin, no Docker. This page is the deep dive: what works natively, what's WSL-only, what the installer actually does, and the Windows-specific knobs you might need to touch.
 
@@ -507,18 +507,6 @@ Consequence: any codepath that said "check if this PID is alive" via `os.kill(pi
 -   **[FAQ](/docs/reference/faq)** — common non-Windows-specific questions.
 -   **[Messaging Gateway](/docs/user-guide/messaging)** — running Telegram/Discord/Slack on Windows.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-native.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/windows-native.md)
 
-[
-
-Agents
-
-Previous Page
-
-](/docs/user-guide/bot-mode)[
-
-Windows (WSL2)
-
-Next Page
-
-](/docs/user-guide/windows-wsl-quickstart)
+Last updated on

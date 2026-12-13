@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-github
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 GitHub via gh CLI: PRs, issues, reviews, repos, auth.
 
@@ -95,18 +95,6 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py` (auth
 -   The workflow's own reference file defines done for that task.
 -   Cross-cutting: every claim about remote state (CI, merge, release, issue state) is backed by a fresh `gh` read, never memory.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-github.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-github.md)
 
-[
-
-Dogfood
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-dogfood)[
-
-Requesting Code Review
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-requesting-code-review)
+Last updated on

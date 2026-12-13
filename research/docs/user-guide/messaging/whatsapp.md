@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Hermes connects to WhatsApp through a built-in bridge based on **Baileys**. This works by emulating a WhatsApp Web session — **not** through the official WhatsApp Business API. No Meta developer account or Business verification is required.
 
@@ -499,18 +499,6 @@ whatsapp:
 -   If you suspect compromise, unlink the device from WhatsApp → Settings → Linked Devices
 -   Phone numbers in logs are partially redacted, but review your log retention policy
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp.md)
 
-[
-
-Slack
-
-Previous Page
-
-](/docs/user-guide/messaging/slack)[
-
-WhatsApp Business (Cloud API)
-
-Next Page
-
-](/docs/user-guide/messaging/whatsapp-cloud)
+Last updated on

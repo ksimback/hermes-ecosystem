@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/acp
 
-Integrations
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -423,18 +423,6 @@ or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) ca
 -   [Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 -   [Tools Runtime](/docs/developer-guide/tools-runtime)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/acp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/acp.md)
 
-[
-
-MCP (Model Context Protocol)
-
-Previous Page
-
-](/docs/user-guide/features/mcp)[
-
-Provider Routing
-
-Next Page
-
-](/docs/user-guide/features/provider-routing)
+Last updated on

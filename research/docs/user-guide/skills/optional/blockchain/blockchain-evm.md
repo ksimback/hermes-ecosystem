@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/blockchain/blockchain-evm
 
-FeaturesSkillsOptionalblockchain
+Copy MarkdownOpen in AI
 
 Read-only EVM client: wallets, tokens, gas across 8 chains.
 
@@ -341,18 +341,6 @@ python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py stats
 python ~/.hermes/skills/blockchain/evm/scripts/evm_client.py ens vitalik.eth
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-evm.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-evm.md)
 
-[
-
-Openhands
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands)[
-
-Hyperliquid
-
-Next Page
-
-](/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid)
+Last updated on

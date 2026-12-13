@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/irc
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 The IRC adapter connects Hermes to any IRC server and relays messages between an IRC channel (or direct messages) and the agent. It speaks the IRC protocol over Python's stdlib `asyncio` — **no external dependencies, no SDK, no daemon**. It works with public networks like [Libera.Chat](https://libera.chat/) and any self-hosted ircd.
 
@@ -138,18 +138,6 @@ Check status with `hermes gateway status` — IRC connection state is reported t
 -   Long agent replies are automatically split into multiple `PRIVMSG` lines to stay within the IRC line limit (`max_message_length`, default 450 bytes after protocol overhead).
 -   The adapter acquires a scoped credential lock per server+nick, so two Hermes agents won't fight over the same IRC identity.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
 
-[
-
-ntfy
-
-Previous Page
-
-](/docs/user-guide/messaging/ntfy)[
-
-Open WebUI
-
-Next Page
-
-](/docs/user-guide/messaging/open-webui)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Extract cited obligations, deadlines, tasks from documents.
 
@@ -115,18 +115,6 @@ Use the user's approved destination — Notion, a calendar, a spreadsheet via `x
 -    No external write happened without explicit approval, and every approved write was read back.
 -    The final response separates extracted facts, proposed tasks, assumptions, and blockers.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-document-to-action-items.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-document-to-action-items.md)
 
-[
-
-Obsidian
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)[
-
-Maps
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-maps)
+Last updated on

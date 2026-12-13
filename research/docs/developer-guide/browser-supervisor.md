@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/browser-supervisor
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 The CDP supervisor closes two long-standing gaps in Hermes' browser tooling:
 
@@ -190,18 +190,6 @@ On Browserbase, this is the only reliable path for iframe interaction — statel
 
 Unit tests (`tests/browser/test_browser_supervisor.py`) use an asyncio mock CDP server that speaks enough of the protocol to exercise all state transitions: attach, enable, navigate, dialog fire, dialog dismiss, frame attach/detach, child target attach, session teardown. Real-backend E2E (Browserbase + local Chromium-family browser) is manual — exercise via `/browser connect` to a live Chromium-family browser and run the dialog/frame test cases described above.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
 
-[
-
-Tools Runtime
-
-Previous Page
-
-](/docs/developer-guide/tools-runtime)[
-
-ACP Internals
-
-Next Page
-
-](/docs/developer-guide/acp-internals)
+Last updated on

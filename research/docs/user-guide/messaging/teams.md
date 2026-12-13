@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/teams
 
-Messaging PlatformsMicrosoft 365
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -405,18 +405,6 @@ Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the A
 -   [Teams Meetings](/docs/user-guide/messaging/teams-meetings)
 -   [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
 
-[
-
-SMS (Twilio)
-
-Previous Page
-
-](/docs/user-guide/messaging/sms)[
-
-Teams Meetings
-
-Next Page
-
-](/docs/user-guide/messaging/teams-meetings)
+Last updated on

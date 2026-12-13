@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/nix-setup
 
-Getting Started
+Copy MarkdownOpen in AI
 
 Tier 2 platform
 
@@ -2227,18 +2227,6 @@ Requires `nixos-rebuild switch` to update the per-user profile
 
 Rebuild and restart: `nixos-rebuild switch && systemctl restart hermes-agent`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
 
-[
-
-Android / Termux
-
-Previous Page
-
-](/docs/getting-started/termux)[
-
-Updating & Uninstalling
-
-Next Page
-
-](/docs/getting-started/updating)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-here-now
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Publish sites to {slug}.here.now and store files in Drives.
 
@@ -291,18 +291,6 @@ For Drive operations, use `drive.sh` or the Drive API. For broader account and s
 
 Full docs: [https://here.now/docs](https://here.now/docs)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
 
-[
-
-Google Workspace
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-google-workspace)[
-
-Live Dashboard
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-live-dashboard)
+Last updated on

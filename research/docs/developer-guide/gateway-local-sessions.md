@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/gateway-local-sessions
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 The composed gateway listener can create fresh local **CLI, TUI, or GUI-policy** sessions without starting `tui_gateway`'s separate agent runtime. The existing `GatewayRunner` / `TurnRunner` own execution, approval waiters, tool calls, session storage, and canonical event delivery.
 
@@ -75,18 +75,6 @@ Cross-subject local submissions carry a private, server-written agent/session/pr
 
 `tests/gateway/test_local_session_lineage.py` adds rollback and isolation invariants, plus three separate ordinary daemon processes. Its first-process fixture invokes the production agent rotation publication on the real cached AIAgent and the production SessionStore reset, then kills the daemon after a durable queued admission. Cold unmodified daemons preserve compressed history, reset's empty-history boundary, policy/cwd, admission identities and unknown-state blocking. Unrelated fork work and foreign receipts stay unclaimed. The model peer verifies recovered cwd in the actual prompt and frozen model/toolsets; this fixture does not execute a post-restart cwd tool effect, generate a compression summary, or exercise a native launcher. It proves the production publication/recovery boundary, not those separate surfaces.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
 
-[
-
-Gateway Session Lifecycle
-
-Previous Page
-
-](/docs/developer-guide/gateway-session-lifecycle)[
-
-Classic gateway client
-
-Next Page
-
-](/docs/developer-guide/gateway-classic-cli)
+Last updated on

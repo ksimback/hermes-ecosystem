@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-dream-loop
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Build stunning 3D scenes via a concept-art fidelity loop.
 
@@ -225,18 +225,6 @@ When building on an existing product (or the user re-invokes the skill for refin
 
 Adapted from [dream-loop](https://github.com/achimala/dream-loop) by Anshu Chimala (MIT). Upstream license vendored as `LICENSE.txt`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-dream-loop.md)
 
-[
-
-Draw Your Font
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-draw-your-font)[
-
-Excalidraw
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-excalidraw)
+Last updated on

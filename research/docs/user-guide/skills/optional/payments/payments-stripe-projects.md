@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/payments/payments-stripe-projects
 
-FeaturesSkillsOptionalpayments
+Copy MarkdownOpen in AI
 
 Provision SaaS services + sync creds via Stripe Projects.
 
@@ -170,18 +170,6 @@ stripe projects --version && stripe projects list
 
 Exit code 0 inside an initialized project means the plugin is healthy.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-projects.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-projects.md)
 
-[
-
-Stripe Link Cli
-
-Previous Page
-
-](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)[
-
-Box
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-box)
+Last updated on

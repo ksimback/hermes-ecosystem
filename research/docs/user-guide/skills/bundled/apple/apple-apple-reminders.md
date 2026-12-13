@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/apple/apple-apple-reminders
 
-FeaturesSkillsBundledapple
+Copy MarkdownOpen in AI
 
 Apple Reminders via remindctl: add, list, complete.
 
@@ -176,18 +176,6 @@ Accepted by `--due` and date filters:
 2.  Always confirm reminder content and due date before creating
 3.  Use `--json` for programmatic parsing
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-reminders.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-reminders.md)
 
-[
-
-Apple Notes
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/apple/apple-apple-notes)[
-
-Findmy
-
-Next Page
-
-](/docs/user-guide/skills/bundled/apple/apple-findmy)
+Last updated on

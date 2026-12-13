@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/tips
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 A quick-wins collection of practical tips that make you immediately more effective with Hermes Agent. Each section targets a different aspect — scan the headers and jump to what's relevant.
 
@@ -247,18 +247,6 @@ GATEWAY_ALLOWED_USERS=123456789,987654321
 
 _Have a tip that should be on this page? Open an issue or PR — community contributions are welcome._
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
 
-[
-
-Run Hermes Agent with Nous Portal
-
-Previous Page
-
-](/docs/guides/run-hermes-with-nous-portal)[
-
-Running Hermes on a Personal or Work Machine
-
-Next Page
-
-](/docs/guides/secure-hermes-on-a-work-machine)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -366,18 +366,6 @@ For a fully automated deployment on EC2 with CloudFormation:
 
 **[sample-hermes-agent-on-aws-with-bedrock](https://github.com/JiaDe-Wu/sample-hermes-agent-on-aws-with-bedrock)** — creates VPC, IAM role, EC2 instance, and configures Bedrock automatically. Deploy in any region with one click.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/aws-bedrock.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/aws-bedrock.md)
 
-[
-
-Migrate from OpenClaw
-
-Previous Page
-
-](/docs/guides/migrate-from-openclaw)[
-
-Hermes Agent with Gemini
-
-Next Page
-
-](/docs/guides/google-gemini)
+Last updated on

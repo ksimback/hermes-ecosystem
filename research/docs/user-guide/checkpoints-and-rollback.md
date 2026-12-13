@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/checkpoints-and-rollback
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes Agent can automatically snapshot your project before **destructive operations** and restore it with a single command. Checkpoints are **opt-in** as of v2 — most users never use `/rollback`, and the shadow-store storage is non-trivial over time, so the default is off.
 
@@ -367,18 +367,6 @@ to reclaim the space. Legacy archives are also swept by `auto_prune` after `rete
 
 For running multiple agents in parallel on the same repo, see the guide on [Git worktrees](/docs/user-guide/git-worktrees).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
 
-[
-
-Security
-
-Previous Page
-
-](/docs/user-guide/security)[
-
-Overview
-
-Next Page
-
-](/docs/user-guide/features/overview)
+Last updated on

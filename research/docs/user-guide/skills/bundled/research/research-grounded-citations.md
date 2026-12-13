@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-grounded-citations
 
-FeaturesSkillsBundledresearch
+Copy MarkdownOpen in AI
 
 Ground answers and documents in cited, verifiable sources.
 
@@ -274,18 +274,6 @@ python "$S" verify report.md --strict --min-coverage 0.5
 
 Green means: every `[n]` in the draft exists in the ledger, the Sources block lists exactly the cited ids with the ledger's URLs, and the cited share of source-bearing sentences meets the threshold. Read the warnings even when the exit code is 0 — uncited registered sources usually mean a claim lost its attribution during editing.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)
 
-[
-
-Competitor News Monitor
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/research/research-competitor-news-monitor)[
-
-Xurl
-
-Next Page
-
-](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
+Last updated on

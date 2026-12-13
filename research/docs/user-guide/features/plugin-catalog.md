@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/plugin-catalog
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 The plugin catalog is a curated, human-reviewed directory of Hermes plugins you can install by name with a single command:
 
@@ -199,18 +199,6 @@ In short, a listed plugin is submitted by its owner (or added in a reviewed main
 -   [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 -   [Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission) — admission rules and the submission guide
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
 
-[
-
-Built-in Plugins
-
-Previous Page
-
-](/docs/user-guide/features/built-in-plugins)[
-
-Scheduled Tasks (Cron)
-
-Next Page
-
-](/docs/user-guide/features/cron)
+Last updated on

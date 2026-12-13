@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-saelens
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Train sparse autoencoders to interpret model features.
 
@@ -601,18 +601,6 @@ cfg = LanguageModelSAERunnerConfig(
 )
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)
 
-[
-
-Pytorch Lightning
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-pytorch-lightning)[
-
-Segment Anything Model
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)
+Last updated on

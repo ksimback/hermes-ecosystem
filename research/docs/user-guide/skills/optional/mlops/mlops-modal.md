@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-modal
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Serverless GPU cloud for ML jobs and model APIs.
 
@@ -526,18 +526,6 @@ Increase `timeout`, add checkpointing
 -   **Pricing**: [https://modal.com/pricing](https://modal.com/pricing)
 -   **Discord**: [https://discord.gg/modal](https://discord.gg/modal)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md)
 
-[
-
-Llama Cpp
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp)[
-
-Nemo Curator
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-nemo-curator)
+Last updated on

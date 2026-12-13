@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/line
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Run Hermes Agent as a [LINE](https://line.me/) bot via the official LINE Messaging API. The adapter lives as a bundled platform plugin under `plugins/platforms/line/` — no core edits, just enable it like any other platform.
 
@@ -341,18 +341,6 @@ Reply when a button whose cached answer is gone is tapped
 -   **No Markdown rendering.** Bold (`**`), italics (`*`), code fences, and headings render as literal characters. The adapter strips them before sending; URLs are preserved (`[label](url)` becomes `label (url)`).
 -   **Loading indicator is DM-only.** LINE rejects the chat/loading API for groups and rooms, so the typing indicator only shows in 1:1 chats.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/line.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/line.md)
 
-[
-
-Google Chat
-
-Previous Page
-
-](/docs/user-guide/messaging/google_chat)[
-
-SimpleX Chat
-
-Next Page
-
-](/docs/user-guide/messaging/simplex)
+Last updated on

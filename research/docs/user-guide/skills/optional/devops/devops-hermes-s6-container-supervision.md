@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Modify or debug s6 services in the Hermes Docker image.
 
@@ -264,18 +264,6 @@ Check whether something is invoking `s6-svscanctl -t` or `/run/s6/basedir/bin/ha
 -   `hermes-agent-dev`: General hermes-agent codebase navigation
 -   `hermes-tool-quirks`: Specific Hermes-tool workarounds (sed/grep/etc.) — load when debugging the s6 stack's interaction with hermes built-in tools.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md)
 
-[
-
-Docker Management
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-docker-management)[
-
-Inference Sh Cli
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-inference-sh-cli)
+Last updated on

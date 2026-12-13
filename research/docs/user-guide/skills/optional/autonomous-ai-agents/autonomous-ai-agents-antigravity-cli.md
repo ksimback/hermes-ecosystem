@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Operate the Antigravity CLI (agy): plugins, auth, sandbox.
 
@@ -239,18 +239,6 @@ Confirm the install is real and usable, all through the `terminal` tool (read fi
 
 -   `references/cli-docs.md` — condensed notes from the getting-started, usage, and features docs.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-antigravity-cli.md)
 
-[
-
-Agent Merge Conflict Arbiter
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter)[
-
-Blackbox
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)
+Last updated on

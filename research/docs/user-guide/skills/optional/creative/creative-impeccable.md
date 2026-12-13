@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-impeccable
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Frontend design guidance, upstream-maintained (impeccable).
 
@@ -62,18 +62,6 @@ Copy Text
 
 Full documentation: [https://impeccable.style](https://impeccable.style)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-impeccable.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-impeccable.md)
 
-[
-
-Hyperframes
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-hyperframes)[
-
-Ip As Logo
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-ip-as-logo)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging
 
-FeaturesSkillsBundledsoftware-development
+Copy MarkdownOpen in AI
 
 4-phase root cause debugging: understand bugs before fixing.
 
@@ -514,18 +514,6 @@ From debugging sessions:
 
 **No shortcuts. No guessing. Systematic always wins.**
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
 
-[
-
-Spike
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-spike)[
-
-Test Driven Development
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 When you have many MCP servers or non-core plugin tools attached to a session, their JSON schemas can consume a substantial fraction of the context window on every turn — even when only a few of them are relevant to what the user actually asked for.
 
@@ -234,18 +234,6 @@ These come from the prompt-cache integrity invariant — they are inherent to an
 -   `tests/tools/test_tool_search.py` — the regression suite
 -   The `openclaw-tool-search-report` PDF in the original implementation PR for the research that shaped the design
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-search.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-search.md)
 
-[
-
-Document Extraction
-
-Previous Page
-
-](/docs/user-guide/features/document-extraction)[
-
-Skills System
-
-Next Page
-
-](/docs/user-guide/features/skills)
+Last updated on

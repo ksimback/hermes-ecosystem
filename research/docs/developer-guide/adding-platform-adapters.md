@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-platform-adapters
 
-Developer GuideExtending
+Copy MarkdownOpen in AI
 
 This guide covers adding a new messaging platform to the Hermes gateway. A platform adapter connects Hermes to an external messaging service (Telegram, Discord, WeCom, etc.) so users can interact with the agent through that service.
 
@@ -1215,18 +1215,6 @@ High
 
 Full-featured plugin adapter with scoped token lock
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-platform-adapters.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-platform-adapters.md)
 
-[
-
-Adding Providers
-
-Previous Page
-
-](/docs/developer-guide/adding-providers)[
-
-Build a Plugin
-
-Next Page
-
-](/docs/developer-guide/plugins)
+Last updated on

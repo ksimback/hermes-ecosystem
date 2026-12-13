@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-darwinian-evolver
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Evolve prompts/regex/SQL/code with Imbue's evolution loop.
 
@@ -251,18 +251,6 @@ echo "darwinian-evolver: OK"
 -   [Darwin Gödel Machines](https://arxiv.org/abs/2505.22954)
 -   [PromptBreeder](https://arxiv.org/abs/2309.16797)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-darwinian-evolver.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-darwinian-evolver.md)
 
-[
-
-Blogwatcher
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-blogwatcher)[
-
-Domain Intel
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-domain-intel)
+Last updated on

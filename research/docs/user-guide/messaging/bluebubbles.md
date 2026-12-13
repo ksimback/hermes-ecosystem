@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/bluebubbles
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 Connect Hermes to Apple iMessage via [BlueBubbles](https://bluebubbles.app/) — a free, open-source macOS server that bridges iMessage to any device.
 
@@ -355,18 +355,6 @@ One caveat: "basic messaging works without Private API" assumes BlueBubbles can 
 -   Install the Private API helper: [docs.bluebubbles.app](https://docs.bluebubbles.app/helper-bundle/installation)
 -   Basic messaging works without it — only reactions, typing, and read receipts require it
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/bluebubbles.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/bluebubbles.md)
 
-[
-
-Matrix
-
-Previous Page
-
-](/docs/user-guide/messaging/matrix)[
-
-Buzz
-
-Next Page
-
-](/docs/user-guide/messaging/buzz)
+Last updated on

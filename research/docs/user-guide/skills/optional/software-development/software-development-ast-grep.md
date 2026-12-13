@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-ast-grep
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 AST-aware structural code search and rewrite via ast-grep.
 
@@ -365,18 +365,6 @@ When summarizing for the user, **always include the count of files affected**, n
 -   **`--lang` is required for stdin.** When piping with `--stdin`, set `--lang` explicitly; `sg` cannot infer from extension.
 -   **Linux: prefer `ast-grep` over `sg`** because `sg` collides with `setgroups` from `util-linux`. The helper handles this; if you call `sg` directly, alias it: `alias sg=ast-grep`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-ast-grep.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-ast-grep.md)
 
-[
-
-Reddit Reading
-
-Previous Page
-
-](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)[
-
-Code Wiki
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-code-wiki)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 The **Agents** view turns your [Hermes agents](/docs/user-guide/profiles) into a roster of named teammates. Each agent has its own role, model, memory, skills, and avatar; agents run recurring routines, deliberate together in group chats, and message each other directly. Build a specialist agent once and it is there forever, one click away.
 
@@ -450,18 +450,6 @@ Create / inspect agents
 
 See [Agents](/docs/user-guide/profiles) for the underlying primitive and [Agent Commands](/docs/reference/profile-commands) for the full CLI reference.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/bot-mode.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/bot-mode.md)
 
-[
-
-Webapp Authentication
-
-Previous Page
-
-](/docs/user-guide/features/webapp-auth)[
-
-Windows (Native)
-
-Next Page
-
-](/docs/user-guide/windows-native)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-multi-gateway
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 Hermes supports multiple gateway processes running concurrently — one per agent (default, writer, admin, coder, researcher). Each gateway opens its own connection to platform APIs and delivers messages for its agent's subscribers.
 
@@ -61,18 +61,6 @@ that gateway's owned agents
 
 Non-dispatch gateways still deliver messages for their own platform adapters (Telegram, Discord, etc.). They do not dispatch tasks, and they skip boards that have no subscriptions owned by their agents.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-multi-gateway.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-multi-gateway.md)
 
-[
-
-Kanban worker lanes
-
-Previous Page
-
-](/docs/user-guide/features/kanban-worker-lanes)[
-
-Persistent Goals
-
-Next Page
-
-](/docs/user-guide/features/goals)
+Last updated on

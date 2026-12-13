@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/browser-provider-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Browser provider plugins register a **cloud browser backend**: when `browser.cloud_provider` selects it, `browser_exec` (and the CDP tools `browser_cdp`, `browser_dialog`, `browser_vault`) drive a remote browser session it creates instead of a local Chromium. Built-in providers — Browserbase, Browser Use, and Firecrawl — all ship as plugins under `plugins/browser/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
@@ -161,18 +161,6 @@ The three bundled providers under `plugins/browser/` are the canonical examples,
 -    `get_setup_schema()` exposes your env vars so `hermes tools` can configure the backend
 -    `plugin.yaml` declares `kind: backend` + `provides_browser_providers`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-provider-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-provider-plugin.md)
 
-[
-
-Web Search Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/web-search-provider-plugin)[
-
-Terminal Environment Provider Plugins
-
-Next Page
-
-](/docs/developer-guide/terminal-environment-plugin)
+Last updated on

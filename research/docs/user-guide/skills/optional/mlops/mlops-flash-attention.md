@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-flash-attention
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Speed up long-sequence transformer training and inference.
 
@@ -462,18 +462,6 @@ Flash Attention uses float16/bfloat16 for speed. Float32 not supported.
 -   GitHub: [https://github.com/Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)
 -   PyTorch docs: [https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled\_dot\_product\_attention.html](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-flash-attention.md)
 
-[
-
-Faiss
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-faiss)[
-
-Lambda Labs
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-lambda-labs)
+Last updated on

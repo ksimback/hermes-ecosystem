@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy
 
-FeaturesSkillsOptionalweb-development
+Copy MarkdownOpen in AI
 
 Deploy a Worker live, no account, via wrangler --temporary.
 
@@ -216,18 +216,6 @@ Allowed
 -   A second deploy reports `Account: <name> (reused)` and the live URL is unchanged.
 -   The parser script's self-test passes: `python scripts/parse_deploy_output.py --selftest`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md)
 
-[
-
-Subagent Driven Development
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)[
-
-Har Derived Api Client
-
-Next Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-har-derived-api-client)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-mono-color
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Generate one- or two-ink editorial print poster images.
 
@@ -212,18 +212,6 @@ References:
 
 Upstream example artwork is not included: `examples/` in the source repo is all-rights-reserved (see upstream ASSET-LICENSE.md); only MIT-licensed text and design-system catalogs are vendored here. Code and text are MIT (see `LICENSE.txt`).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-mono-color.md)
 
-[
-
-Meme Generation
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-meme-generation)[
-
-Pixel Art
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-pixel-art)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-training-unsloth
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Unsloth: 2-5x faster LoRA/QLoRA fine-tuning, less VRAM.
 
@@ -121,18 +121,6 @@ To refresh this skill with updated documentation:
 1.  Re-run the scraper with the same configuration
 2.  The skill will be rebuilt with the latest information
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-unsloth.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-unsloth.md)
 
-[
-
-Torchtitan
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-torchtitan)[
-
-Stripe Link Cli
-
-Next Page
-
-](/docs/user-guide/skills/optional/payments/payments-stripe-link-cli)
+Last updated on

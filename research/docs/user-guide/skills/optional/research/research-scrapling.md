@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-scrapling
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Scrape sites with stealth browsing and Cloudflare bypass.
 
@@ -445,18 +445,6 @@ spider.start()  # Ctrl+C to pause, re-run to resume from checkpoint
 -   **Legal**: always check robots.txt and website ToS before scraping. This library is for educational and research purposes
 -   **Python version**: requires Python 3.10+
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-scrapling.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-scrapling.md)
 
-[
-
-Rss Feeds
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-rss-feeds)[
-
-1Password
-
-Next Page
-
-](/docs/user-guide/skills/optional/security/security-1password)
+Last updated on

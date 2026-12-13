@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/session-storage-recovery
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes keeps every conversation in one SQLite file per agent, `state.db`, with two sidecar files SQLite manages itself: `state.db-wal` (the write-ahead log) and `state.db-shm`. Several Hermes processes can share that file safely — the gateway, the Desktop app, the dashboard, cron, and CLI commands all write through SQLite's own locking.
 
@@ -114,18 +114,6 @@ hermes sessions recover --source ~/.hermes/state.db --inspect-only
 
 `--inspect-only` never modifies the file. If it reports the store as recoverable, follow the command it prints, or restore the newest snapshot from `state-snapshots/`. The mechanics behind all of this are in the developer guide: [State DB recovery](/docs/developer-guide/state-db-recovery) and [Session storage](/docs/developer-guide/session-storage).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/session-storage-recovery.md)
 
-[
-
-Sessions
-
-Previous Page
-
-](/docs/user-guide/sessions)[
-
-Agents: Running Multiple Agents
-
-Next Page
-
-](/docs/user-guide/profiles)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/managed-scope
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 **Managed scope** lets an administrator push a baseline of configuration and secrets that a standard (non-root) user **cannot override**. It is intended for fleet/org deployments where IT needs to pin, for example, the model provider, a shared API base URL, or `security.redact_secrets: true` across every user on a machine.
 
@@ -152,18 +152,6 @@ The following are intentionally **out of scope for v1** and may come later:
 -   Remote / device-management (MDM) delivery.
 -   Tighter (group-scoped) permissions for managed secrets.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
 
-[
-
-Which File Does What?
-
-Previous Page
-
-](/docs/user-guide/which-file-does-what)[
-
-Remote Config
-
-Next Page
-
-](/docs/user-guide/remote-config)
+Last updated on

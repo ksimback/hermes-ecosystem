@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/switching-to-source
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 A source checkout and a packaged app are separate installations. A bundled app continues to use its own payload; it does not adopt a nearby checkout. Use a source-built desktop when you want the GUI to run modified code.
 
@@ -143,18 +143,6 @@ Deleting the source checkout does not remove the packaged app. It also does not 
 -   **Gateway already running:** inspect `hermes gateway status` for the selected agent. Stop the identified owner; do not kill unrelated processes.
 -   **Different skills after first run:** newer code can sync bundled skills into the data home. A source checkout is not a read-only view of that home.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
 
-[
-
-Windows (WSL2)
-
-Previous Page
-
-](/docs/user-guide/windows-wsl-quickstart)[
-
-Hermes Agent Configuration
-
-Next Page
-
-](/docs/user-guide/configuration)
+Last updated on

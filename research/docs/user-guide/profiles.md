@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/profiles
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Run multiple independent Hermes agents on the same machine — each with its own config, API keys, memory, sessions, skills, and gateway state.
 
@@ -434,18 +434,6 @@ hermes profile update research-bot
 
 Use an export file for a one-time handoff or a move; use a distribution for an agent you'll keep shipping. See **[Agent Distributions: Share a Whole Agent](/docs/user-guide/profile-distributions)** for both — the comparison table, authoring, publishing, update semantics, and the security model.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profiles.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profiles.md)
 
-[
-
-Session Storage Recovery
-
-Previous Page
-
-](/docs/user-guide/session-storage-recovery)[
-
-Agent Distributions: Share a Whole Agent
-
-Next Page
-
-](/docs/user-guide/profile-distributions)
+Last updated on

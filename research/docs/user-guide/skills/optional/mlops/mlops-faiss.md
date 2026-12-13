@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-faiss
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Fast vector similarity search at billion scale.
 
@@ -322,18 +322,6 @@ Low
 -   **Wiki**: [https://github.com/facebookresearch/faiss/wiki](https://github.com/facebookresearch/faiss/wiki)
 -   **License**: MIT
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-faiss.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-faiss.md)
 
-[
-
-Evaluating Llms Harness
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness)[
-
-Flash Attention
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-flash-attention)
+Last updated on

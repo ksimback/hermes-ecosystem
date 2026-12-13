@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-osint-investigation
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Follow the money via public records and sanctions data.
 
@@ -290,18 +290,6 @@ All Phase-1 sources are public records. Bulk acquisition is permitted under thei
 -   Some redact registrant info (GDPR on WHOIS, sealed filings).
 -   Cross-referencing public records to identify private individuals can have ethical implications. The skill produces evidence chains, not accusations.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
 
-[
-
-Llm Wiki
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-llm-wiki)[
-
-Parallel Cli
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-parallel-cli)
+Last updated on

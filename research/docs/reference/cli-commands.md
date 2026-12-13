@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/cli-commands
 
-ReferenceCommand Reference
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -4001,18 +4001,6 @@ Pull latest changes and reinstall dependencies.
 -   [Skills System](/docs/user-guide/features/skills)
 -   [Skins & Themes](/docs/user-guide/features/skins)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
 
-[
-
-PM audit remediation status
-
-Previous Page
-
-](/docs/developer-guide/pm-audit-status)[
-
-Package Management
-
-Next Page
-
-](/docs/reference/package-management)
+Last updated on

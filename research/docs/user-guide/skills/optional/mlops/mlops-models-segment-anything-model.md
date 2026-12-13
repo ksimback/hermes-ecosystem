@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 SAM: zero-shot image segmentation via points, boxes, masks.
 
@@ -659,18 +659,6 @@ Increase points\_per\_side
 -   **SAM 2 (Video)**: [https://github.com/facebookresearch/segment-anything-2](https://github.com/facebookresearch/segment-anything-2)
 -   **HuggingFace**: [https://huggingface.co/facebook/sam-vit-huge](https://huggingface.co/facebook/sam-vit-huge)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)
 
-[
-
-Saelens
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-saelens)[
-
-Serving Llms Vllm
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-gitnexus-explorer
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Serve an interactive codebase knowledge graph web UI.
 
@@ -268,18 +268,6 @@ rm -rf .claude/
 -   **Multiple repos.** `gitnexus serve` serves ALL indexed repos. Index several repos, start serve once, and the web UI lets you switch between them.
     
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-gitnexus-explorer.md)
 
-[
-
-Drug Discovery
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-drug-discovery)[
-
-Llm Wiki
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-llm-wiki)
+Last updated on

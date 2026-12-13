@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-sherlock
 
-FeaturesSkillsOptionalsecurity
+Copy MarkdownOpen in AI
 
 Find accounts for a username across 400+ platforms.
 
@@ -255,18 +255,6 @@ After running sherlock, verify:
 3.  Run: `sherlock --print-found --no-color --nsfw "alice" --timeout 90`
 4.  Present results
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)
 
-[
-
-Oss Forensics
-
-Previous Page
-
-](/docs/user-guide/skills/optional/security/security-oss-forensics)[
-
-Unbroker
-
-Next Page
-
-](/docs/user-guide/skills/optional/security/security-unbroker)
+Last updated on

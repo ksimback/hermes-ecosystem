@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-baoyu-article-illustrator
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Article illustrations: type × style × palette consistency.
 
@@ -361,18 +361,6 @@ Prompt templates
 6.  **`image_generate` returns a URL, not a local file** — always download via `terminal` (`curl`) before inserting local image paths into the article.
 7.  **No backend selection from the agent** — `image_generate` uses whatever model the user configured (default: FAL FLUX 2 Klein 9B). Don't write `"use <model> to generate this"` into prompts expecting it to route.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-article-illustrator.md)
 
-[
-
-Auteur
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-auteur)[
-
-Baoyu Comic
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-baoyu-comic)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/prompt-assembly
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 Hermes deliberately separates:
 
@@ -367,18 +367,6 @@ The architecture is intentionally optimized to:
 -   [Session Storage](/docs/developer-guide/session-storage)
 -   [Gateway Internals](/docs/developer-guide/gateway-internals)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/prompt-assembly.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/prompt-assembly.md)
 
-[
-
-Agent Loop Internals
-
-Previous Page
-
-](/docs/developer-guide/agent-loop)[
-
-Context Compression and Caching
-
-Next Page
-
-](/docs/developer-guide/context-compression-and-caching)
+Last updated on

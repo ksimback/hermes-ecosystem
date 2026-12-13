@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/profile-commands
 
-ReferenceCommand Reference
+Copy MarkdownOpen in AI
 
 This page covers all commands related to [Hermes agents](/docs/user-guide/profiles). For general CLI commands, see [CLI Commands Reference](/docs/reference/cli-commands).
 
@@ -740,18 +740,6 @@ After installation, tab completion works for:
 -   [CLI Commands Reference](/docs/reference/cli-commands)
 -   [FAQ — Agents section](/docs/reference/faq#profiles)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/profile-commands.md)
 
-[
-
-Slash Commands Reference
-
-Previous Page
-
-](/docs/reference/slash-commands)[
-
-Environment Variables
-
-Next Page
-
-](/docs/reference/environment-variables)
+Last updated on

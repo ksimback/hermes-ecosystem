@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/credential-vault
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 Say **"log into GitHub"** and the agent signs in for you. The first time it reaches a sign-in page it has no login for, it asks you, right there, in a masked prompt. After that it just works. Passwords are encrypted on this machine and injected straight into the page; the model never sees them.
 
@@ -159,18 +159,6 @@ Password-manager session tokens (1Password, Bitwarden) stay in Hermes' memory on
 
 Plugins are the boundary that matters: a third-party plugin that runs inside the Hermes process can do anything Hermes can, including filling a saved login. If you save logins and install plugins you have not reviewed, run them out of process with [`plugins.isolation: host`](/docs/user-guide/features/plugins#running-plugins-out-of-process-pluginsisolation). A plugin host still runs as your user and can read files you can read, so for a hard boundary give it a sandbox with `plugins.host.launcher`.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-vault.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-vault.md)
 
-[
-
-Browser
-
-Previous Page
-
-](/docs/user-guide/features/browser)[
-
-Computer Use
-
-Next Page
-
-](/docs/user-guide/features/computer-use)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-comfyui
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Generate images, video, and audio via diffusion workflows.
 
@@ -780,18 +780,6 @@ Use `python scripts/health_check.py` to run the whole list at once. Manual:
 -    `check_deps.py` reports `is_ready: true` (or only `node_check_skipped` on cloud free tier)
 -    Test run with a small workflow completes; outputs land in `--output-dir`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-comfyui.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-comfyui.md)
 
-[
-
-Brag Slim
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-brag-slim)[
-
-Concept Diagrams
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-concept-diagrams)
+Last updated on

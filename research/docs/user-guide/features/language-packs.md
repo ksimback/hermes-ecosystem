@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/language-packs
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes ships 17 UI languages (`display.language`). The list is **pluggable**: a language pack is a plugin (or a folder in your Hermes home) that adds a new language or overrides the wording of an existing one — for the Python side (CLI approval prompts, gateway replies, tool verbs, tips), the `hermes --tui` interface and the Desktop app, all from one pack.
 
@@ -133,18 +133,6 @@ The overlay applies to that agent only (`~/.hermes/profiles/<name>/locales/` for
 -   **A translated string still shows in English** — the key is not in the English catalog (run `hermes plugins validate`; unknown keys are listed), or the placeholder set differs from English.
 -   **Language listed but the TUI/Desktop is still English** — the pack has no `.tui.yaml` / `.desktop.yaml`; those surfaces render English plus whatever the pack provides. For the 16 bundled languages the TUI ships its own `locales/<lang>.tui.yaml` in the Hermes tree (the Desktop bundles its translations in-app), so a pack for one of those only needs the keys it wants to override.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
 
-[
-
-Skins & Themes
-
-Previous Page
-
-](/docs/user-guide/features/skins)[
-
-Plugins
-
-Next Page
-
-](/docs/user-guide/features/plugins)
+Last updated on

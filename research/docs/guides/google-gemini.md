@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/google-gemini
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Hermes Agent lets you run **Gemini models from Google** in two ways:
 
@@ -702,18 +702,6 @@ Upgrade Hermes and rerun `hermes model`. The native Gemini adapter sanitizes too
 -   [Fallback Providers](/docs/user-guide/features/fallback-providers)
 -   [AWS Bedrock](/docs/guides/aws-bedrock) — native cloud-provider integration using AWS credentials
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-gemini.md)
 
-[
-
-AWS Bedrock
-
-Previous Page
-
-](/docs/guides/aws-bedrock)[
-
-Google Vertex AI
-
-Next Page
-
-](/docs/guides/google-vertex)
+Last updated on

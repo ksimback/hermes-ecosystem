@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-product-price-monitor
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Watch product, flight, or listing prices; alert on target.
 
@@ -115,18 +115,6 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 -    Failed fetches never replaced last-known-good state.
 -    Alerts carry all-in price, source currency, timestamp, and source link.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-product-price-monitor.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-product-price-monitor.md)
 
-[
-
-Pdf
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-pdf)[
-
-Teams Meeting Pipeline
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline)
+Last updated on

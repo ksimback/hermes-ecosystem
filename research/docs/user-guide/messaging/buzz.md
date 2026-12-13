@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/buzz
 
-Messaging PlatformsOther
+Copy MarkdownOpen in AI
 
 The Buzz adapter connects Hermes to a [Buzz](https://github.com/block/buzz) community — Block's open-source human+agent collaboration platform built on the Nostr protocol — and relays messages between Buzz channels (or DMs) and the agent. Outbound traffic shells out to the `buzz` CLI binary ("JSON in, JSON out"); inbound uses a native Nostr WebSocket subscription (via the already-bundled `websockets` package) with CLI polling as fallback. **No extra Python packages are required** — just the `buzz` binary.
 
@@ -214,18 +214,6 @@ Check status with `hermes gateway status` — Buzz connection state is reported 
 -   New DM conversations are discovered automatically (every few poll sweeps).
 -   The private key is passed to the CLI via the subprocess environment — it never appears in argv or logs.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/buzz.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/buzz.md)
 
-[
-
-BlueBubbles (iMessage)
-
-Previous Page
-
-](/docs/user-guide/messaging/bluebubbles)[
-
-Photon iMessage
-
-Next Page
-
-](/docs/user-guide/messaging/photon)
+Last updated on

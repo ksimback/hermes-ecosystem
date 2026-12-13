@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching
 
-Developer GuideArchitecture
+Copy MarkdownOpen in AI
 
 Hermes Agent uses a dual compression system and Anthropic prompt caching to manage context window usage efficiently across long conversations.
 
@@ -698,18 +698,6 @@ Copy Text
 
 Intermediate context-pressure warnings have been removed (see the iteration-budget block in `agent/turn_iteration_prep.py`, which notes: "No intermediate pressure warnings — they caused models to 'give up' prematurely on complex tasks"). Compression fires when prompt tokens reach the configured `compression.threshold` (default 50%) with no prior warning step; gateway session hygiene fires as the secondary safety net at 85% of the model's context window.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-compression-and-caching.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-compression-and-caching.md)
 
-[
-
-Prompt Assembly
-
-Previous Page
-
-](/docs/developer-guide/prompt-assembly)[
-
-Micro-compaction
-
-Next Page
-
-](/docs/developer-guide/micro-compaction)
+Last updated on

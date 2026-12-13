@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/slash-commands
 
-ReferenceCommand Reference
+Copy MarkdownOpen in AI
 
 Hermes has two slash-command surfaces, both driven by a central `COMMAND_REGISTRY` in `hermes_cli/commands.py`:
 
@@ -912,18 +912,6 @@ New
 
 `/loop`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
 
-[
-
-Package Management
-
-Previous Page
-
-](/docs/reference/package-management)[
-
-Agent Commands Reference
-
-Next Page
-
-](/docs/reference/profile-commands)
+Last updated on

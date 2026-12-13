@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-rss-feeds
 
-FeaturesSkillsOptionalresearch
+Copy MarkdownOpen in AI
 
 Read RSS, Atom, JSON feeds; discover feeds behind a page.
 
@@ -130,18 +130,6 @@ Output fields per entry: `title`, `link`, `published` (UTC ISO 8601), `author`, 
 
 `python3 scripts/feed.py read https://github.com/NousResearch/hermes-agent/releases.atom --limit 1` prints one entry with a `releases/tag/` link and a `[atom]` format tag; `discover https://simonwillison.net/` prints an `/atom/` URL.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-rss-feeds.md)
 
-[
-
-Research Paper Writing
-
-Previous Page
-
-](/docs/user-guide/skills/optional/research/research-research-paper-writing)[
-
-Scrapling
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-scrapling)
+Last updated on

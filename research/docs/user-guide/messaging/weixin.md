@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/weixin
 
-Messaging PlatformsChinese platforms
+Copy MarkdownOpen in AI
 
 Hermes connects to [WeChat](https://weixin.qq.com/) (微信) personal accounts through Tencent's **iLink Bot API**. This is not WeCom (Enterprise WeChat); for that, see the [WeCom adapter](/docs/user-guide/messaging/wecom).
 
@@ -30,18 +30,6 @@ Upgrading from a release that bundled Weixin
 
 Nothing to do. `hermes update`, or the first start of each agent, installs the plugin from the catalog. Existing credentials, access policies and home channels keep working.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/weixin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/weixin.md)
 
-[
-
-WeCom Callback (Self-Built App)
-
-Previous Page
-
-](/docs/user-guide/messaging/wecom-callback)[
-
-QQ Bot
-
-Next Page
-
-](/docs/user-guide/messaging/qqbot)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-pinggy-tunnel
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Zero-install localhost tunnels over SSH via Pinggy.
 
@@ -392,18 +392,6 @@ kill "$SSH_PID" "$ORIGIN_PID"
 
 Expected: a `pinggy.link` URL and `HTTP/2 200` on the curl head.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-pinggy-tunnel.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-pinggy-tunnel.md)
 
-[
-
-Inference Sh Cli
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-inference-sh-cli)[
-
-Setup Wizard Generator
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator)
+Last updated on

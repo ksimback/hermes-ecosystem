@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/discord
 
-Messaging PlatformsPopular
+Copy MarkdownOpen in AI
 
 Hermes Agent integrates with Discord as a bot, letting you chat with your AI assistant through direct messages or server channels. The bot receives your messages, processes them through the Hermes Agent pipeline (including tool use, memory, and reasoning), and responds in real time. It supports text, voice messages, file attachments, and slash commands.
 
@@ -1400,18 +1400,6 @@ Leave `everyone` and `roles` at `false` unless you know exactly why you need the
 
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
 
-[
-
-Telegram
-
-Previous Page
-
-](/docs/user-guide/messaging/telegram)[
-
-Slack
-
-Next Page
-
-](/docs/user-guide/messaging/slack)
+Last updated on

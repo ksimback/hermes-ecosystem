@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/microsoft-graph-app-registration
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 The Teams meeting pipeline reads meeting transcripts, recordings, and related artifacts from Microsoft Graph using **app-only** (daemon) authentication — no user sign-in, no interactive consent per meeting. That requires an Azure AD application registration with admin-consented application permissions.
 
@@ -226,18 +226,6 @@ Once credentials verify cleanly, continue with:
 
 This credentials setup is a standalone prerequisite and is safe to complete in advance.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/microsoft-graph-app-registration.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/microsoft-graph-app-registration.md)
 
-[
-
-OAuth over SSH / Remote Hosts
-
-Previous Page
-
-](/docs/guides/oauth-over-ssh)[
-
-Operate the Teams Meeting Pipeline
-
-Next Page
-
-](/docs/guides/operate-teams-meeting-pipeline)
+Last updated on

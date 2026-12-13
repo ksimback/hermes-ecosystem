@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Execute plans via delegate\_task subagents (2-stage review).
 
@@ -414,18 +414,6 @@ When the orchestration involves significant context usage, long review loops, or
 
 Both references adapted from gsd-build/get-shit-done (MIT © 2025 Lex Christopherson).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-subagent-driven-development.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-subagent-driven-development.md)
 
-[
-
-Rest Graphql Debug
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-rest-graphql-debug)[
-
-Cloudflare Temporary Deploy
-
-Next Page
-
-](/docs/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy)
+Last updated on

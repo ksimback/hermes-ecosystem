@@ -2,6 +2,8 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/local-models
 
+Copy MarkdownOpen in AI
+
 Hermes can run open models entirely on your own machine. It downloads and manages the inference engine (llama.cpp), picks the right build of each model for your hardware, and handles memory so you never configure context sizes, GPU layers, or quantization. You pick a model; Hermes does the rest.
 
 Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded.
@@ -107,4 +109,6 @@ Models live in the machine-shared `models/` directory. Engine binaries live in P
 -   Model completeness is checked against the server's response, not catalog size estimates. Interrupted transfers retain partials for resume; incomplete files are not published. Engine archives are SHA-256 verified before use.
 -   Deleting a model removes every file it staged, including vision adapters and speculative-decoding companions.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/local-models.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/local-models.md)
+
+Last updated on

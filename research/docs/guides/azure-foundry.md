@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/azure-foundry
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -414,18 +414,6 @@ model:
 -   [AWS Bedrock](/docs/guides/aws-bedrock) — the other major cloud provider integration
 -   [Microsoft: Configure Entra ID for Foundry](https://learn.microsoft.com/azure/ai-foundry/foundry-models/how-to/configure-entra-id) — upstream documentation for the keyless path
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/azure-foundry.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/azure-foundry.md)
 
-[
-
-Google Vertex AI
-
-Previous Page
-
-](/docs/guides/google-vertex)[
-
-xAI Grok OAuth (SuperGrok / X Premium+)
-
-Next Page
-
-](/docs/guides/xai-grok-oauth)
+Last updated on

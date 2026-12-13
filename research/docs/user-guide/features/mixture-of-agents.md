@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/mixture-of-agents
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Mixture of Agents is a virtual model provider. Each named MoA preset appears as a selectable model under the `moa` provider.
 
@@ -29,7 +29,7 @@ MoA presets are selectable on **every Hermes surface**, because MoA is a normal 
 
 -   **CLI / gateway / TUI `/model`** — `/model <preset> --provider moa`, or `/model --provider moa` for the default preset. A bare `/model <preset>` also works when the name exactly matches a configured preset.
 -   **`hermes model`** and the **Dashboard model picker** — a `Mixture of Agents` provider row appears with your preset names as its models.
--   **Desktop GUI app** — the model dropdown shows an `MoA presets` section; selecting one (`MoA: <preset>`) switches the active model to that preset. The Desktop settings panel also creates and edits presets.
+-   **Desktop GUI app** — the model dropdown lists your presets under a `Mixture of Agents` provider, like any other provider; selecting one switches the active model to that preset. The Desktop settings panel also creates and edits presets.
 
 Configured presets therefore show up wherever you would pick any other model.
 
@@ -252,18 +252,6 @@ So MoA does not sacrifice prompt caching on either call type. Its only real cost
 -   MoA increases model-call count. A single model iteration can involve multiple reference calls plus the aggregator call.
 -   A preset can be a fallback entry (`fallback_providers: [{provider: moa, model: <preset>}]`). When the primary fails, Hermes activates the preset itself — references and aggregator, with `moa://local` as the virtual endpoint — the same way `/model <preset> --provider moa` does. The entry is skipped when the preset does not resolve or its aggregator has no credentials.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mixture-of-agents.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mixture-of-agents.md)
 
-[
-
-Context References
-
-Previous Page
-
-](/docs/user-guide/features/context-references)[
-
-Personality & SOUL.md
-
-Next Page
-
-](/docs/user-guide/features/personality)
+Last updated on

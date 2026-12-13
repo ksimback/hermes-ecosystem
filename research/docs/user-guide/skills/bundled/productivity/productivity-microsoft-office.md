@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Create, read, and edit Word, PowerPoint, and Excel files.
 
@@ -222,18 +222,6 @@ Check first with `command -v soffice || command -v libreoffice`. Fonts not on th
 -   Excel: `xlsx_read.py --formulas` lists written formulas; run `xlsx_recalc.py` when cached values matter.
 -   The bundled tests are the full contract: `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
 
-[
-
-Meeting Action Items
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)[
-
-Pdf
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
+Last updated on

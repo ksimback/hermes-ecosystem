@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/image-gen-provider-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Image-gen provider plugins register a backend that services every `image_generate` tool call — DALL·E, gpt-image, Grok, Flux, Imagen, Stable Diffusion, fal, Replicate, a local ComfyUI rig, anything. Built-in providers (OpenAI, OpenAI-Codex, xAI, FAL, Krea, DeepInfra, OpenRouter, Meta Model API) all ship as plugins. You can add a new one, or override a bundled one, by dropping a directory into `plugins/image_gen/<name>/`.
 
@@ -387,18 +387,6 @@ my-backend-imggen = "my_backend_imggen_package"
 -   [Plugins overview](/docs/user-guide/features/plugins) — all plugin types at a glance
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/image-gen-provider-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/image-gen-provider-plugin.md)
 
-[
-
-Model Provider Plugins
-
-Previous Page
-
-](/docs/developer-guide/model-provider-plugin)[
-
-Video Generation Provider Plugins
-
-Next Page
-
-](/docs/developer-guide/video-gen-provider-plugin)
+Last updated on

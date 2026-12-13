@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/lsp
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer, clangd, and ~20 more — as background subprocesses and feeds their semantic diagnostics into the post-write lint check used by `write_file` and `patch`. When the agent edits a file, it sees exactly the errors that edit introduced — not just syntax errors, but **type errors, undefined names, missing imports, and project-wide semantic issues** the language server detects.
 
@@ -520,18 +520,6 @@ A crashed server is added to the broken-set and won't be retried for the rest of
 
 By design, LSP only runs inside a git repository. If the project isn't yet initialized, run `git init` to enable LSP diagnostics. Otherwise the in-process syntax-only fallback applies.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)
 
-[
-
-Skills System
-
-Previous Page
-
-](/docs/user-guide/features/skills)[
-
-Curator
-
-Next Page
-
-](/docs/user-guide/features/curator)
+Last updated on

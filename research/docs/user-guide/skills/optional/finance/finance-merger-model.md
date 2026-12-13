@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-merger-model
 
-FeaturesSkillsOptionalfinance
+Copy MarkdownOpen in AI
 
 Build M&A accretion/dilution workbooks in Excel.
 
@@ -237,18 +237,6 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-merger-model.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-merger-model.md)
 
-[
-
-Lbo Model
-
-Previous Page
-
-](/docs/user-guide/skills/optional/finance/finance-lbo-model)[
-
-Polymarket
-
-Next Page
-
-](/docs/user-guide/skills/optional/finance/finance-polymarket)
+Last updated on

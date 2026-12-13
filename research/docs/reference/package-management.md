@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/package-management
 
-ReferenceCommand Reference
+Copy MarkdownOpen in AI
 
 `hermes pm` manages Hermes tool binaries and Python dependency environments. It is not the application updater. Use the installation's [update method](/docs/getting-started/updating) to update Hermes itself.
 
@@ -535,7 +535,7 @@ Ambient `UV_*` settings cannot redirect the project, interpreter or cache Hermes
 
 JavaScript workspace dependencies follow the same rule through `minimumReleaseAge` in `pnpm-workspace.yaml` (in minutes: `20160` is 14 days). When a range's only matches are younger than that, `hermes pm update --pnpm` stops and prints the entries that would let it through, for example `- pele@1.13.0 # <why it cannot wait>` (it lists them by repeating the update on a scratch copy of the manifests and lock). To exempt one, add it to `minimumReleaseAgeExclude` as that exact `name@version` (never a bare name or a glob, which would exempt every future release), with the reason as an inline comment on the same line, then run the update again. The update drops an entry once the lockfile no longer holds that version, in the same change as the lock. pnpm's own `minimumReleaseAgeExcludePrune` stays off, because it would rewrite `pnpm-workspace.yaml` on every install, users' builds included. CI enforces the policy when it installs `pnpm-lock.yaml`; source, bundle and Docker installs trust the committed lock.
 
-PM's own npm-hosted tools (pnpm and npm) are pinned to `registry.npmjs.org` URLs in `pm/lock.json`, but PM downloads them from your npm registry: `npm_config_registry`, else `registry=` in the npmrc that `npm_config_userconfig` names, else `$HERMES_HOME/npmrc` when it exists, else `~/.npmrc`. That registry may be plain `http://` (a LAN Verdaccio or Nexus). The bytes must match the lock's SHA256 before PM uses them, a plain-http download over 256 MiB is abandoned, and a plain-http redirect must stay on the registry's host. When the registry is unreachable, lacks the file, sends too much or redirects elsewhere, PM falls back to its own pinned HTTPS archive. Every other download stays HTTPS-only.
+PM's own npm-hosted tools (pnpm and npm) are pinned to `registry.npmjs.org` URLs in `pm/lock.json`, but PM downloads them from your npm registry: `npm_config_registry`, else `registry=` in the npmrc that `npm_config_userconfig` names, else `$HERMES_HOME/npmrc` when it exists, else `~/.npmrc`. That registry may be plain `http://` (a LAN Verdaccio or Nexus). The bytes must match the lock's SHA256 before PM uses them, a plain-http download over 256 MiB is abandoned, and a plain-http redirect must stay on the registry's host. When the registry is unreachable, lacks the file, sends too much or redirects elsewhere, PM falls back to its own pinned HTTPS archive. Every other download stays HTTPS-only. To refuse the plain-http registry too, set `security.require_https_downloads: true` in `config.yaml` (`hermes config set security.require_https_downloads true`): PM then fails the download with `refusing non-https url` instead of using it, so point `registry=` at an `https://` mirror.
 
 ## [Diagnostics](#diagnostics)Copy Anchor Link
 
@@ -549,18 +549,6 @@ PM's own npm-hosted tools (pnpm and npm) are pinned to `registry.npmjs.org` URLs
 -   **Damaged Python executable or application source:** repair or reinstall through the package owner. PM cannot run without those files. Signed payload files are never modified by dependency repair.
 -   **Unknown package or extra:** use the declared name. `pm install` takes package names, not Python extra names or pip specifications.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/package-management.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/package-management.md)
 
-[
-
-CLI Commands Reference
-
-Previous Page
-
-](/docs/reference/cli-commands)[
-
-Slash Commands Reference
-
-Next Page
-
-](/docs/reference/slash-commands)
+Last updated on

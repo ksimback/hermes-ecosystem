@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp
 
-Integrations
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -1158,18 +1158,6 @@ It used to be built in as `hermes mcp serve`. An MCP client configured with `"ar
 -   [Slash Commands](/docs/reference/slash-commands)
 -   [FAQ](/docs/reference/faq)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mcp.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/mcp.md)
 
-[
-
-NeMo Relay
-
-Previous Page
-
-](/docs/integrations/nemo-relay)[
-
-ACP Host Integration
-
-Next Page
-
-](/docs/user-guide/features/acp)
+Last updated on

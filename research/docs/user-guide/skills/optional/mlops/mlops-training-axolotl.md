@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-training-axolotl
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 Axolotl: YAML LLM fine-tuning (LoRA, DPO, GRPO).
 
@@ -235,18 +235,6 @@ To refresh this skill with updated documentation:
 1.  Re-run the scraper with the same configuration
 2.  The skill will be rebuilt with the latest information
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-axolotl.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-axolotl.md)
 
-[
-
-Accelerate
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-accelerate)[
-
-Chroma
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-chroma)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/wake-word
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 The wake word turns Hermes into a hands-free assistant across the CLI, TUI, and desktop app: with one setting on, Hermes listens in the background for a spoken trigger phrase. Say it, and Hermes starts a fresh session, opens the microphone, captures your command via the normal [voice pipeline](/docs/user-guide/features/voice-mode), and answers — exactly like "Hey Siri" or "Alexa". Use `surface` to pick which one listens.
 
@@ -296,18 +296,6 @@ hermes config set wake_word.input_device null
 -   **One mic at a time.** The detector releases the microphone while a command is recording and reclaims it once the turn ends, so it won't fight voice capture.
 -   **Privacy.** Hotword detection is local. Set `sensitivity` higher if you get false triggers, lower if it misses you.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
 
-[
-
-Voice Mode
-
-Previous Page
-
-](/docs/user-guide/features/voice-mode)[
-
-Web Search
-
-Next Page
-
-](/docs/user-guide/features/web-search)
+Last updated on

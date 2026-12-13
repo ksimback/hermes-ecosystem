@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard
 
-FeaturesManagement
+Copy MarkdownOpen in AI
 
 Deprecated — slated for removal
 
@@ -972,18 +972,6 @@ To build your own theme, add a plugin tab, inject into shell slots, or expose pl
 -   A full combined theme-plus-plugin walkthrough (Strike Freedom cockpit demo)
 -   Discovery, reload, and troubleshooting
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-dashboard.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-dashboard.md)
 
-[
-
-Deliverable Mode
-
-Previous Page
-
-](/docs/user-guide/features/deliverable-mode)[
-
-Extending the Dashboard (Deprecated)
-
-Next Page
-
-](/docs/user-guide/features/extending-the-dashboard)
+Last updated on

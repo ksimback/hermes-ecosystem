@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/security
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Hermes Agent is designed with a defense-in-depth security model. This page covers every security boundary — from command approval to container isolation to user authorization on messaging platforms.
 
@@ -1064,6 +1064,8 @@ auth:
 
 With the switch off Hermes never reads or refreshes those files: the `claude_code` credential-pool row disappears, `hermes auth list` prints one line saying so, and the log carries one INFO line per process. Only automatic adoption is affected — `hermes auth add openai-codex` still asks before importing an existing Codex CLI login. Automatic recovery also only repairs the credential Hermes already holds: a Codex CLI/Desktop login into a different ChatGPT workspace is refused with a warning (re-authenticate with `hermes auth add openai-codex`), and a login you complete while recovery is running is never overwritten. Add your own logins with `hermes auth add anthropic` / `hermes auth add openai-codex`.
 
+A provider plugin that drives Claude Code itself (for example the Claude Code subscription provider) takes over Claude Code's login while it is enabled: the built-in `anthropic` provider then stops borrowing it, so it no longer shows as signed in through that login or bills requests to it, and `hermes auth list` says which plugin uses it. To keep the built-in `anthropic` provider as well, give it a login of its own with `hermes auth add anthropic`; disabling the plugin brings the borrowing back.
+
 ### [What Each Sandbox Filters](#what-each-sandbox-filters)Copy Anchor Link
 
 Sandbox
@@ -1453,18 +1455,6 @@ Already installed dependencies remain usable. Explicit PM install commands are s
 
 For missing dependencies, use `hermes tools` and `hermes doctor` to identify the requirement. Do not run pip against a signed payload or the system Python. See [Package management](/docs/reference/package-management) for installation ownership, diagnostics, and command boundaries.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
 
-[
-
-Hermes Docker Setup
-
-Previous Page
-
-](/docs/user-guide/docker)[
-
-Checkpoints & Rollback
-
-Next Page
-
-](/docs/user-guide/checkpoints-and-rollback)
+Last updated on

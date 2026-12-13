@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring
 
-FeaturesSkillsOptionalsoftware-development
+Copy MarkdownOpen in AI
 
 Author in-repo SKILL.md files: frontmatter and structure.
 
@@ -267,18 +267,6 @@ A skill exists to make the agent's process more predictable — the agent reliab
 -    Docs regenerated with scope discipline; sidebar has exactly one entry for the slug
 -    `git add` + commit on the intended branch; PR opened
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md)
 
-[
-
-Grill Me
-
-Previous Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-grill-me)[
-
-Inspecting Hermes Desktop Dom
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom)
+Last updated on

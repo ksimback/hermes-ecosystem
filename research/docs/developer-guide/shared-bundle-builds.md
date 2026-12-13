@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/shared-bundle-builds
 
-Developer GuidePackaging & Releases
+Copy MarkdownOpen in AI
 
 Hermes separates dependency preparation, product builds, and distribution packaging. The compiler and agent-assembly interfaces live in [`scripts/build/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/scripts/build/README.md). These are current interfaces, not proof that every distribution passed native acceptance.
 
@@ -312,18 +312,6 @@ Focused helper tests cannot establish all of these requirements:
 
 Use the existing acceptance checks in `tests/install/BUNDLED_UPDATES.md`, `tests/docker/`, Nix checks, and `scripts/termux/check_deb.sh` plus `validate_installed.py`. Container acceptance does not substitute for Android device acceptance. No build-pass claim follows from this document.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)
 
-[
-
-Source update completion ownership
-
-Previous Page
-
-](/docs/developer-guide/source-update-completion)[
-
-Stable release admission and promotion
-
-Next Page
-
-](/docs/developer-guide/stable-releases)
+Last updated on

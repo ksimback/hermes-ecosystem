@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-google-workspace
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.
 
@@ -391,18 +391,6 @@ Copy Text
 $GSETUP --revoke
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-google-workspace.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-google-workspace.md)
 
-[
-
-Decision Questionnaire
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-decision-questionnaire)[
-
-Here Now
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-here-now)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/skills-catalog
 
-FeaturesSkills
+Copy MarkdownOpen in AI
 
 Hermes ships with a large built-in skill library copied into `~/.hermes/skills/` on install. Each skill below links to a dedicated page with its full definition, setup, and usage.
 
@@ -364,18 +364,6 @@ Use when a fetch fails: 403/429, paywall, WAF, bot wall.
 
 `web/blocked-page-recovery`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/skills-catalog.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/skills-catalog.md)
 
-[
-
-Subscription Proxy
-
-Previous Page
-
-](/docs/user-guide/features/subscription-proxy)[
-
-Optional Skills Catalog
-
-Next Page
-
-](/docs/reference/optional-skills-catalog)
+Last updated on

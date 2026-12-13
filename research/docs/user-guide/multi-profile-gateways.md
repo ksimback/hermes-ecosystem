@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 Operate multiple [agents](/docs/user-guide/profiles) — each with its own bot tokens, sessions, and memory — as managed services on a single machine. This page covers the operational concerns: starting them all together, viewing logs across agents, preventing the host from sleeping, and recovering from common launchd/systemd quirks.
 
@@ -1131,18 +1131,6 @@ hermes doctor                  # default profile
 hermes -p <profile> doctor     # one profile
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-profile-gateways.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-profile-gateways.md)
 
-[
-
-Agent Distributions: Share a Whole Agent
-
-Previous Page
-
-](/docs/user-guide/profile-distributions)[
-
-Connecting Desktop to Many Hermes Instances
-
-Next Page
-
-](/docs/user-guide/multi-connection-desktop)
+Last updated on

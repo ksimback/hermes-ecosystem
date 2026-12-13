@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/browser
 
-FeaturesMedia & Web
+Copy MarkdownOpen in AI
 
 The `browser` toolset gives the agent a real web browser. One tool does the driving — **`browser_exec`**, which runs model-written Python against the browser over the Chrome DevTools Protocol (CDP) — with three companion tools (`browser_cdp` and `browser_dialog` only while a CDP endpoint is configured, see [Companion tools](#companion-tools)):
 
@@ -590,18 +590,6 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 -   **Lightpanda** — no screenshots and one page per session.
 -   **No terminal, no browser** — `browser_exec` runs Python, so sessions without the `terminal` toolset don't get it.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
 
-[
-
-X (Twitter) Search
-
-Previous Page
-
-](/docs/user-guide/features/x-search)[
-
-Passwords & Logins
-
-Next Page
-
-](/docs/user-guide/features/credential-vault)
+Last updated on

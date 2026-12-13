@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 vLLM: high-throughput LLM serving, OpenAI API, quantization.
 
@@ -467,18 +467,6 @@ Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 -   Paper: "Efficient Memory Management for Large Language Model Serving with PagedAttention" (SOSP 2023)
 -   Community: [https://discuss.vllm.ai](https://discuss.vllm.ai)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
 
-[
-
-Segment Anything Model
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model)[
-
-Simpo
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-simpo)
+Last updated on

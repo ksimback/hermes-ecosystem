@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-ascii-video
 
-FeaturesSkillsBundledcreative
+Copy MarkdownOpen in AI
 
 ASCII video: convert video/audio to colored ASCII MP4/GIF.
 
@@ -471,18 +471,6 @@ If the user asks for creative, experimental, surprising, or unconventional outpu
 2.  Interpret the directive against the current ASCII animation challenge
 3.  Apply the lateral insight to the visual design before writing code
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-ascii-video.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-ascii-video.md)
 
-[
-
-Architecture Diagram
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram)[
-
-Baoyu Infographic
-
-Next Page
-
-](/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic)
+Last updated on

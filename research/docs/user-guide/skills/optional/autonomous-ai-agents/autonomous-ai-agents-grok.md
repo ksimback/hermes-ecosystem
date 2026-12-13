@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Delegate coding to xAI Grok Build CLI (features, PRs).
 
@@ -364,18 +364,6 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped `.grok/confi
 7.  **Verify auth before relying on it** — check `~/.grok/auth.json` or run a cheap `grok -p "Say ok."` smoke test; don't assume Hermes' xAI auth carries over.
 8.  **Report results to the user** — summarize what Grok changed and what's left.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md)
 
-[
-
-Dynamic Workflow
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow)[
-
-Opencode
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)
+Last updated on

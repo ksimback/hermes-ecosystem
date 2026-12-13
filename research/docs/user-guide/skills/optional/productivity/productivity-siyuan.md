@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-siyuan
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Query and edit a SiYuan knowledge base via its API.
 
@@ -450,18 +450,6 @@ mcp_servers:
       SIYUAN_URL: "http://127.0.0.1:6806"
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)
 
-[
-
-Shop
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-shop)[
-
-Telephony
-
-Next Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-telephony)
+Last updated on

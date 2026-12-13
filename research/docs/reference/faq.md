@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/faq
 
-Reference
+Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -1085,12 +1085,6 @@ If your issue isn't covered here:
 2.  **Ask the community:** [Nous Research Discord](https://discord.gg/nousresearch)
 3.  **File a bug report:** Include your OS, Python version (`python3 --version`), Hermes version (`hermes --version`), and the full error message
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/faq.md)
 
-[
-
-CLI Symbols Glossary
-
-Previous Page
-
-](/docs/reference/cli-symbols)
+Last updated on

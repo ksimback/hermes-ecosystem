@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-obliteratus
 
-FeaturesSkillsOptionalmlops
+Copy MarkdownOpen in AI
 
 OBLITERATUS: abliterate LLM refusals (diff-in-means).
 
@@ -611,18 +611,6 @@ OBLITERATUS can optionally contribute anonymized run data to a global research d
 -   **gguf** — Convert abliterated models to GGUF for llama.cpp
 -   **huggingface-tokenizers** — Work with model tokenizers
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)
 
-[
-
-Nemo Curator
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-nemo-curator)[
-
-Peft
-
-Next Page
-
-](/docs/user-guide/skills/optional/mlops/mlops-peft)
+Last updated on

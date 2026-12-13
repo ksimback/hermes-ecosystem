@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/pm-audit-status
 
-Developer GuidePackaging & Releases
+Copy MarkdownOpen in AI
 
 This is a historical audit record, not a current-head release status page. Counts and native receipts below apply only to the revisions they name. Subsequent work adds shared bundle assembly, signed-package E2E, the stable release gate, Termux APT distribution, and Python 3.14. Those changes do not retroactively extend earlier test receipts.
 
@@ -187,18 +187,6 @@ PR #95281 was closed as superseded by #102765, following the triage request for 
 
 The external audit directory contains original findings, exact test selections, per-run logs, source snapshots, and review adjudication. Host application, certificate trust, and production services remained unchanged during that audit. That audit did not publish a release; this is not a statement about later runs.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/pm-audit-status.md)
 
-[
-
-macOS bundle updates
-
-Previous Page
-
-](/docs/developer-guide/macos-bundle-updates)[
-
-CLI Commands Reference
-
-Next Page
-
-](/docs/reference/cli-commands)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 The `delegate_task` tool spawns child AIAgent instances with isolated context, inherited tool access, and their own terminal sessions. Each child gets a fresh conversation and works independently — only its final summary enters the parent's context.
 
@@ -863,18 +863,6 @@ tip
 
 The agent handles delegation automatically based on the task complexity. You don't need to explicitly ask it to delegate — it will do so when it makes sense.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/delegation.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/delegation.md)
 
-[
-
-Automation Blueprints Catalog
-
-Previous Page
-
-](/docs/reference/automation-blueprints-catalog)[
-
-Kanban (Multi-Agent Board)
-
-Next Page
-
-](/docs/user-guide/features/kanban)
+Last updated on

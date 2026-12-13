@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-archify
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Validated interactive HTML diagrams, upstream-maintained.
 
@@ -62,18 +62,6 @@ After install, the bundled `architecture-diagram` skill remains the zero-depende
 
 Full documentation: [https://github.com/tt-a1i/archify#readme](https://github.com/tt-a1i/archify#readme)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-archify.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-archify.md)
 
-[
-
-Anatomy
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-anatomy)[
-
-Ascii Art
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-ascii-art)
+Last updated on

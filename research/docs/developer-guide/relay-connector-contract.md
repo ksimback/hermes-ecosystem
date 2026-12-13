@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/relay-connector-contract
 
-Developer GuideInternals
+Copy MarkdownOpen in AI
 
 > **Status:** EXPERIMENTAL. This contract MAY CHANGE without a deprecation cycle until at least two real Class-1 platforms (Discord + Telegram) have validated it. Evolution during the experimental phase is **additive-only**, gated by `contract_version`. A breaking change updates both repos in lockstep.
 
@@ -743,18 +743,6 @@ Changes take effect on gateway restart; no connector involvement.
 -   A breaking change (renamed/removed field, changed semantics) requires a coordinated update of both repos and a version bump.
 -   The connector's first PR references the commit SHA of this file it implements against.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-connector-contract.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-connector-contract.md)
 
-[
-
-Gateway Monitoring
-
-Previous Page
-
-](/docs/developer-guide/gateway-monitoring)[
-
-Relay Shared Metrics
-
-Next Page
-
-](/docs/developer-guide/relay-shared-metrics)
+Last updated on

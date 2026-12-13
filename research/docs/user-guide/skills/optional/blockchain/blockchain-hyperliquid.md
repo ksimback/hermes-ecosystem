@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid
 
-FeaturesSkillsOptionalblockchain
+Copy MarkdownOpen in AI
 
 Hyperliquid market data, account history, trade review.
 
@@ -238,18 +238,6 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 
 Should print the top Hyperliquid perp markets by 24h notional volume.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-hyperliquid.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-hyperliquid.md)
 
-[
-
-Evm
-
-Previous Page
-
-](/docs/user-guide/skills/optional/blockchain/blockchain-evm)[
-
-Solana
-
-Next Page
-
-](/docs/user-guide/skills/optional/blockchain/blockchain-solana)
+Last updated on

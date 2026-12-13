@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/email/email-email-inbox-triage
 
-FeaturesSkillsBundledemail
+Copy MarkdownOpen in AI
 
 Triage an inbox: prioritize threads, draft replies safely.
 
@@ -150,18 +150,6 @@ Send, label, archive, or create follow-ups only within approval. For ambiguous s
 -    Every approved mutation was read back from the provider.
 -    The final response separates completed actions, drafts awaiting approval, and blockers.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-email-inbox-triage.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-email-inbox-triage.md)
 
-[
-
-Sdlc Review
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/devops/devops-sdlc-review)[
-
-Himalaya
-
-Next Page
-
-](/docs/user-guide/skills/bundled/email/email-himalaya)
+Last updated on

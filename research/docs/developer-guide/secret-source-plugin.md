@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/secret-source-plugin
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Copy MarkdownOpen in AI
 
 Secret sources resolve provider credentials from an external secret manager (a vault, a password manager, an OS keystore, a custom script) into environment variables at process startup — after `~/.hermes/.env` loads, before Hermes reads credentials. Bitwarden, 1Password, and a generic command-helper source ship in-tree; **every other backend is a plugin**. This guide covers building one.
 
@@ -268,18 +268,6 @@ Fetch exceeded its budget
 
 Anything else (bug, unexpected shape)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
 
-[
-
-Context Engine Plugins
-
-Previous Page
-
-](/docs/developer-guide/context-engine-plugin)[
-
-Browser Vault Plugins
-
-Next Page
-
-](/docs/developer-guide/browser-vault-plugin)
+Last updated on

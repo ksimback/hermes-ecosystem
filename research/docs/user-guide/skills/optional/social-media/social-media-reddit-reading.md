@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/social-media/social-media-reddit-reading
 
-FeaturesSkillsOptionalsocial-media
+Copy MarkdownOpen in AI
 
 Read Reddit: subreddits, search, threads, users. No browser.
 
@@ -199,18 +199,6 @@ Backend + rate limit
 
 `python3 scripts/reddit.py doctor` prints `anonymous_feed: ok` and an `x-ratelimit-reset` value; `sub announcements --limit 1` returns one entry with a `reddit.com/r/announcements/comments/` URL. With credentials set, `doctor` prints `active_backend: oauth` and `thread …` output shows numeric scores.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)
 
-[
-
-Openhue
-
-Previous Page
-
-](/docs/user-guide/skills/optional/smart-home/smart-home-openhue)[
-
-Ast Grep
-
-Next Page
-
-](/docs/user-guide/skills/optional/software-development/software-development-ast-grep)
+Last updated on

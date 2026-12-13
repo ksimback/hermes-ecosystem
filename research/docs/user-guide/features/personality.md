@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/personality
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes Agent's personality is fully customizable. `SOUL.md` is the **primary identity** — it's the first thing in the system prompt and defines who the agent is.
 
@@ -365,18 +365,6 @@ Conversational personality and CLI appearance are separate:
 
 For terminal appearance, see [Skins & Themes](/docs/user-guide/features/skins).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/personality.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/personality.md)
 
-[
-
-Mixture of Agents
-
-Previous Page
-
-](/docs/user-guide/features/mixture-of-agents)[
-
-Skins & Themes
-
-Next Page
-
-](/docs/user-guide/features/skins)
+Last updated on

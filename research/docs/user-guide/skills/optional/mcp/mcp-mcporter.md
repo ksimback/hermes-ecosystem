@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mcp/mcp-mcporter
 
-FeaturesSkillsOptionalmcp
+Copy MarkdownOpen in AI
 
 List, auth, and call MCP servers/tools from the terminal.
 
@@ -167,18 +167,6 @@ mcporter emit-ts <server> --mode types
 -   Ad-hoc servers (HTTP URL or `--stdio` command) work without any config — useful for one-off calls
 -   OAuth auth may require interactive browser flow — use `terminal(command="mcporter auth <server>", pty=true)` if needed
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcporter.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcporter.md)
 
-[
-
-Mcp Oauth Remote Gateway
-
-Previous Page
-
-](/docs/user-guide/skills/optional/mcp/mcp-mcp-oauth-remote-gateway)[
-
-Gif Search
-
-Next Page
-
-](/docs/user-guide/skills/optional/media/media-gif-search)
+Last updated on

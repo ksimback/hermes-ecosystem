@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/smart-home/smart-home-openhue
 
-FeaturesSkillsOptionalsmart-home
+Copy MarkdownOpen in AI
 
 Control Philips Hue lights, scenes, rooms via OpenHue CLI.
 
@@ -152,18 +152,6 @@ openhue set room "Living Room" --off
 -   Light and room names are case-sensitive — use `openhue get light` to check exact names
 -   Works great with cron jobs for scheduled lighting (e.g. dim at bedtime, bright at wake)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)
 
-[
-
-Web Pentest
-
-Previous Page
-
-](/docs/user-guide/skills/optional/security/security-web-pentest)[
-
-Reddit Reading
-
-Next Page
-
-](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading)
+Last updated on

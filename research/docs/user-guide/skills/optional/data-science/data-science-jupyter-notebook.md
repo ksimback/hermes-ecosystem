@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/data-science/data-science-jupyter-notebook
 
-FeaturesSkillsOptionaldata-science
+Copy MarkdownOpen in AI
 
 Iterative Python via live Jupyter kernel (hamelnb).
 
@@ -229,18 +229,6 @@ uv run "$SCRIPT" restart-run-all --path <notebook.ipynb> --save-outputs --compac
 
 The script has a 30-second default timeout per execution. For long-running operations, pass `--timeout 120`. Use generous timeouts (60+) for initial setup or heavy computation.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/data-science/data-science-jupyter-notebook.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/data-science/data-science-jupyter-notebook.md)
 
-[
-
-Unreal Mcp
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-unreal-mcp)[
-
-Actual Setup
-
-Next Page
-
-](/docs/user-guide/skills/optional/devops/devops-actual-setup)
+Last updated on

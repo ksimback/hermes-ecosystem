@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-brag-slim
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Launch video from a project or URL, upstream-maintained.
 
@@ -60,18 +60,6 @@ The following is the complete skill definition that Hermes loads when this skill
 
 Full documentation: [https://github.com/latent-spaces/brag#readme](https://github.com/latent-spaces/brag#readme)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)
 
-[
-
-Brag
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-brag)[
-
-Comfyui
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-comfyui)
+Last updated on

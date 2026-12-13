@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-telephony
 
-FeaturesSkillsOptionalproductivity
+Copy MarkdownOpen in AI
 
 Provision Twilio numbers, SMS/MMS, and AI outbound calls.
 
@@ -541,18 +541,6 @@ After setup, you should be able to do all of the following with just this skill:
 -   Vapi docs: [https://docs.vapi.ai/](https://docs.vapi.ai/)
 -   Bland.ai: [https://app.bland.ai/](https://app.bland.ai/)
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md)
 
-[
-
-Siyuan
-
-Previous Page
-
-](/docs/user-guide/skills/optional/productivity/productivity-siyuan)[
-
-Bioinformatics
-
-Next Page
-
-](/docs/user-guide/skills/optional/research/research-bioinformatics)
+Last updated on

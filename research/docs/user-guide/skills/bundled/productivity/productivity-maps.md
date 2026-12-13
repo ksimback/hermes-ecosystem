@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-maps
 
-FeaturesSkillsBundledproductivity
+Copy MarkdownOpen in AI
 
 Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.
 
@@ -226,18 +226,6 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 # Should return a list of restaurants within ~500m of Times Square
 ```
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
 
-[
-
-Document To Action Items
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-document-to-action-items)[
-
-Meeting Action Items
-
-Next Page
-
-](/docs/user-guide/skills/bundled/productivity/productivity-meeting-action-items)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/tools-reference
 
-ReferenceTools & Skills Reference
+Copy MarkdownOpen in AI
 
 This page documents Hermes' built-in tools, grouped by toolset. Availability varies by platform, credentials, and enabled toolsets.
 
@@ -723,18 +723,6 @@ Manage a Discord server via the REST API: list guilds/channels/roles, create/edi
 
 `DISCORD_BOT_TOKEN` + bot permissions
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/tools-reference.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/tools-reference.md)
 
-[
-
-Model Catalog
-
-Previous Page
-
-](/docs/reference/model-catalog)[
-
-Toolsets Reference
-
-Next Page
-
-](/docs/reference/toolsets-reference)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/social-media/social-media-xurl
 
-FeaturesSkillsBundledsocial-media
+Copy MarkdownOpen in AI
 
 X/Twitter via xurl CLI: raw post search, posting, DM, media.
 
@@ -679,18 +679,6 @@ Confirm on the "Keys and tokens" page; ID ends in `MTpjaQ`
 -   Upstream agent skill: [https://github.com/openclaw/openclaw/blob/main/skills/xurl/SKILL.md](https://github.com/openclaw/openclaw/blob/main/skills/xurl/SKILL.md)
 -   Hermes adaptation: reformatted for Hermes skill conventions; safety guardrails preserved verbatim.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/social-media/social-media-xurl.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/social-media/social-media-xurl.md)
 
-[
-
-Grounded Citations
-
-Previous Page
-
-](/docs/user-guide/skills/bundled/research/research-grounded-citations)[
-
-Codebase Inspection
-
-Next Page
-
-](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection)
+Last updated on

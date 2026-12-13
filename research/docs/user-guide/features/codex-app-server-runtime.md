@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/codex-app-server-runtime
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 Hermes can optionally hand `openai/*`, `openai-codex/*` and [named custom provider](#named-custom-providers) turns to the [Codex CLI app-server](https://github.com/openai/codex) instead of running its own tool loop. When enabled, terminal commands, file edits, sandboxing, and MCP tool calls all execute inside Codex's runtime — Hermes becomes the shell around it (sessions DB, slash commands, gateway, memory and skill review).
 
@@ -740,18 +740,6 @@ Copy Text
 
 For implementation details, see [PR #24182](https://github.com/NousResearch/hermes-agent/pull/24182) and the [Codex app-server protocol README](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/codex-app-server-runtime.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/codex-app-server-runtime.md)
 
-[
-
-Kanban (Multi-Agent Board)
-
-Previous Page
-
-](/docs/user-guide/features/kanban)[
-
-Kanban tutorial
-
-Next Page
-
-](/docs/user-guide/features/kanban-tutorial)
+Last updated on

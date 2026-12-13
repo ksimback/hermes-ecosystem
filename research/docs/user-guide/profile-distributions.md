@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions
 
-Using Hermes
+Copy MarkdownOpen in AI
 
 An **agent distribution** packages a complete Hermes agent — personality, skills, cron jobs, MCP connections, config — as a git repository. Anyone with access to the repo can install the whole agent with one command, update it in place, and keep their own memories, sessions, and API keys untouched.
 
@@ -878,18 +878,6 @@ The short version:
 -   [Personality & SOUL](/docs/user-guide/features/personality) — how SOUL fits into the agent
 -   [Skills catalog](/docs/reference/skills-catalog) — skills you can bundle
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
 
-[
-
-Agents: Running Multiple Agents
-
-Previous Page
-
-](/docs/user-guide/profiles)[
-
-Running Many Gateways at Once
-
-Next Page
-
-](/docs/user-guide/multi-profile-gateways)
+Last updated on

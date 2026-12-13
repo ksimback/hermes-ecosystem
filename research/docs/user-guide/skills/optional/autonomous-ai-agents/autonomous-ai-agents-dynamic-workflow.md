@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Plan-in-code fan-outs, adversarial verification, waves.
 
@@ -171,18 +171,6 @@ The one-shot recipe does not scale to a whole-codebase pass. What did:
 -   Every dropped claim has recorded counter-evidence; every surfaced claim went through refutation.
 -   Campaign: every branch at 0 unmerged commits, full suite on the integrated tree with reds triaged against bare main, live QA report per surface, token cost reported on the scoped slice before the full run.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-dynamic-workflow.md)
 
-[
-
-Blackbox
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox)[
-
-Grok
-
-Next Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/built-in-plugins
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes ships a small set of plugins bundled with the repository. They live under `<repo>/plugins/<name>/` and load automatically alongside user-installed plugins in `~/.hermes/plugins/`. They use the same plugin surface as third-party plugins — hooks, tools, slash commands — just maintained in-tree.
 
@@ -468,18 +468,6 @@ A plugin is a good candidate for bundling when:
 
 Counter-examples — things that should stay as user-installable plugins, not bundled: third-party integrations with API keys, niche workflows, large dependency trees, anything that would meaningfully change agent behaviour by default.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/built-in-plugins.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/built-in-plugins.md)
 
-[
-
-Plugins
-
-Previous Page
-
-](/docs/user-guide/features/plugins)[
-
-Plugin Catalog
-
-Next Page
-
-](/docs/user-guide/features/plugin-catalog)
+Last updated on

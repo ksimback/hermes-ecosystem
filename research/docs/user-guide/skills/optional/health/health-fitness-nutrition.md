@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/health/health-fitness-nutrition
 
-FeaturesSkillsOptionalhealth
+Copy MarkdownOpen in AI
 
 Workout planning, macros, and body metrics via wger/USDA.
 
@@ -435,18 +435,6 @@ offline
 
 `python scripts/body_calc.py`
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)
 
-[
-
-Pokemon Player
-
-Previous Page
-
-](/docs/user-guide/skills/optional/gaming/gaming-pokemon-player)[
-
-Neuroskill Bci
-
-Next Page
-
-](/docs/user-guide/skills/optional/health/health-neuroskill-bci)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/daily-briefing-bot
 
-Guides & Tutorials
+Copy MarkdownOpen in AI
 
 In this tutorial, you'll build a personal briefing bot that wakes up every morning, researches topics you care about, summarizes the findings, and delivers a concise briefing straight to your Telegram or Discord.
 
@@ -317,18 +317,6 @@ What else can you schedule?
 
 The briefing bot pattern works for anything: competitor monitoring, GitHub repo summaries, weather forecasts, portfolio tracking, server health checks, or even a daily joke. If you can describe it in a prompt, you can schedule it.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/daily-briefing-bot.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/daily-briefing-bot.md)
 
-[
-
-Run Local LLMs on Mac
-
-Previous Page
-
-](/docs/guides/local-llm-on-mac)[
-
-Tutorial: Team Telegram Assistant
-
-Next Page
-
-](/docs/guides/team-telegram-assistant)
+Last updated on

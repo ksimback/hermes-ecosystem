@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-anatomy
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 Explain an idea as an interactive isometric machine figure.
 
@@ -321,18 +321,6 @@ Read these as you need them:
 -   `references/walkthrough.md`: how the test rig was designed, step by step, from concept to code.
 -   `references/3d.md`: the optional 3D mode: groups and poses, live layers, convex parts and their rules, materials, free groups, hinge chains, painter's order, static clutter around a turntable, shaders that follow the turn, the orbit audit, browser checks, performance and limits.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-anatomy.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-anatomy.md)
 
-[
-
-Ai Presenter Video
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-ai-presenter-video)[
-
-Archify
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-archify)
+Last updated on

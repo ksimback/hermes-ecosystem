@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-heartmula
 
-FeaturesSkillsOptionalcreative
+Copy MarkdownOpen in AI
 
 HeartMuLa: Suno-like song generation from lyrics + tags.
 
@@ -279,18 +279,6 @@ Dtype for HeartCodec (fp32 recommended for quality)
 -   Paper: [https://arxiv.org/abs/2601.10547](https://arxiv.org/abs/2601.10547)
 -   License: Apache-2.0
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-heartmula.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-heartmula.md)
 
-[
-
-Excalidraw
-
-Previous Page
-
-](/docs/user-guide/skills/optional/creative/creative-excalidraw)[
-
-Hyperframes
-
-Next Page
-
-](/docs/user-guide/skills/optional/creative/creative-hyperframes)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins
 
-FeaturesCore
+Copy MarkdownOpen in AI
 
 Hermes has a plugin system for adding custom tools, hooks, and integrations without modifying core code.
 
@@ -1504,18 +1504,6 @@ Granting `mcp_allowlist` gives the plugin the same access to that MCP server as 
 
 See the **[full guide](/docs/developer-guide/plugins)** for handler contracts, schema format, hook behavior, error handling, and common mistakes.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugins.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugins.md)
 
-[
-
-Language Packs
-
-Previous Page
-
-](/docs/user-guide/features/language-packs)[
-
-Built-in Plugins
-
-Next Page
-
-](/docs/user-guide/features/built-in-plugins)
+Last updated on

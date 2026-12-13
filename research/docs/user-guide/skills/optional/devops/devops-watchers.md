@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-watchers
 
-FeaturesSkillsOptionaldevops
+Copy MarkdownOpen in AI
 
 Poll RSS, JSON APIs, and GitHub with watermark dedup.
 
@@ -161,18 +161,6 @@ All three scripts use the same template: load watermark, fetch, diff, save, emit
 3.  **Unbounded watermark growth.** The shared helper caps at 500 IDs. Raise it for high-churn feeds; lower it on constrained filesystems.
 4.  **Putting the state dir where the agent's sandbox can't write.** `$HERMES_HOME/watcher-state/` is always writable. Docker/Modal backends may not see arbitrary host paths.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-watchers.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-watchers.md)
 
-[
-
-Setup Wizard Generator
-
-Previous Page
-
-](/docs/user-guide/skills/optional/devops/devops-setup-wizard-generator)[
-
-Adversarial Ux Test
-
-Next Page
-
-](/docs/user-guide/skills/optional/dogfood/dogfood-adversarial-ux-test)
+Last updated on

@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills
 
-Developer GuideExtending
+Copy MarkdownOpen in AI
 
 Skills are the preferred way to add new capabilities to Hermes Agent. They're easier to create than tools, require no code changes to the agent, and can be shared with the community.
 
@@ -523,18 +523,6 @@ Hermes can now consume third-party skills from multiple external discovery model
 
 If you want your skills to be discoverable without a GitHub-specific installer, consider serving them from a well-known endpoint in addition to publishing them in a repo or marketplace.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/creating-skills.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/creating-skills.md)
 
-[
-
-Public plugin API
-
-Previous Page
-
-](/docs/developer-guide/plugins/public-api)[
-
-Extending the CLI
-
-Next Page
-
-](/docs/developer-guide/extending-the-cli)
+Last updated on

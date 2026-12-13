@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands
 
-FeaturesSkillsOptionalautonomous-ai-agents
+Copy MarkdownOpen in AI
 
 Delegate coding to OpenHands CLI (model-agnostic, LiteLLM).
 
@@ -232,18 +232,6 @@ If the JSONL stream ends with a `FinishAction` whose `action.message` mentions `
 -   [OpenHands CLI command reference](https://docs.openhands.dev/openhands/usage/cli/command-reference)
 -   Sibling skills: `claude-code` (Anthropic-only), `codex` (OpenAI-only), `opencode` (multi-provider via OpenCode), `hermes-agent` (Hermes subagents via `delegate_task`).
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands.md)
 
-[
-
-Opencode
-
-Previous Page
-
-](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)[
-
-Evm
-
-Next Page
-
-](/docs/user-guide/skills/optional/blockchain/blockchain-evm)
+Last updated on

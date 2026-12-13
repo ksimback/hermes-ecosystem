@@ -2,7 +2,7 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks
 
-FeaturesAutomation
+Copy MarkdownOpen in AI
 
 Hermes has four hook systems that run custom code at key lifecycle points:
 
@@ -4184,18 +4184,6 @@ Because `delivery_id` and `timestamp` live **inside the signed body**, a verifie
 
 `hermes hooks list` shows configured outbound targets alongside shell hooks, including whether each target is signed.
 
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/hooks.md)
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/hooks.md)
 
-[
-
-Code Execution
-
-Previous Page
-
-](/docs/user-guide/features/code-execution)[
-
-Batch Processing
-
-Next Page
-
-](/docs/user-guide/features/batch-processing)
+Last updated on
