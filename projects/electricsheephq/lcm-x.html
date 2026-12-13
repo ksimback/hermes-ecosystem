@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides recall tools to search, inspect, and expand compacted material.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-12T22:31:45.000Z",
+  "dateModified": "2026-12-13T04:41:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">330·repos</span>
-    <span id="meta-version">hermes·v1.0.2</span>
+    <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-12</span>
+    <span><span class="meta-label">updated</span>2026-12-13</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a plugin-local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides recall tools to search, inspect, and expand compacted material.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a local store.</li>
-      <li>Uses a DAG of depth-aware summary nodes.</li>
-      <li>Includes tools for searching and expanding recalled context.</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
+      <li>Includes tools for recalling compacted conversation details.</li>
     </ul>
   </div>
 </section>
@@ -359,13 +359,10 @@ semantic/hybrid modes and explicit Voyage, OpenAI-compatible or Ollama options).
 why, and <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/agent-config-profiles.md">Agent configuration profiles</a> for
 copy-paste setups per agent type. Externalization and temporal rollups are on by default.</p>
 <h3>Project status</h3>
-<p>The latest stable release is
-<a href="https://github.com/electricsheephq/lcm-x/releases/tag/v0.29.2"><code>v0.29.2</code></a>
-at <code>261d41ea928eec3dc5b8db13c70f044392adf124</code>, released 2026-11-09 (plugin <code>hermes-lcm-x</code>, engine <code>lcm-x</code>).
-Compaction retries past a contiguity stop at the scan limit and keeps its exit
-headroom, shutdown waits for a running compaction, and a profile's storage opens
-only when that profile is used. See <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/project-status.md">project status</a> for the release summary,
-the disclosed qualification decisions and current work.
+<p>The latest stable release is the one marked <strong>Latest</strong> on the
+<a href="https://github.com/electricsheephq/lcm-x/releases/latest">releases page</a> (plugin
+<code>hermes-lcm-x</code>, engine <code>lcm-x</code>). Its notes say what changed, what is still open and how
+to go back. See <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/project-status.md">project status</a> for how releases are made and qualified.
 It requires Hermes 0.21.3 or newer (#1080). It carries
 the v0.23.2 lossless
 default (durable sensitive-pattern redaction is opt-in; cloud-embedding privacy
@@ -377,21 +374,15 @@ default-off experimental features.</p>
 <p>Stable release identity and the continuing <code>main</code> development line are
 separate proof planes; do not describe an arbitrary <code>main</code> checkout as the
 installed stable product.</p>
-<p>v0.29.1 was cut from the <code>release/v0.29.x</code> maintenance branch, not from <code>main</code>; v0.29.x
-patch releases are cut from that branch. The <code>main</code> line carries the forward identity
-<code>hermes-lcm-x v0.30.0</code> — nothing lost — which the <code>v0.30.0-rc1</code> tag carries first.
-That tag is cut from <code>main</code>, while <code>v0.29.2</code> comes from <code>release/v0.29.x</code>.
-An identity is never a restamp of any past commit's own recorded identity
-(#385 fixed the earlier drift).
+<p>Releases are cut from a <code>release/*</code> branch, so the version a <code>main</code> checkout reports
+(<code>plugin.yaml</code>) can be older than the latest release. Verify a release by its tag and commit.
 The manifest declares 16 tools; runtime discovery advertises 13 by default.
 <code>LCM_ASSERTIONS_ENABLED</code> adds <code>lcm_query_state</code>, <code>LCM_ADAPTIVE_RETRIEVAL_ENABLED</code>
 adds <code>lcm_retrieve</code>, and <code>LCM_ENTITIES_ENABLED</code> adds <code>lcm_memory</code>: 16 with all three on,
 unless <code>LCM_DISABLED_TOOLS</code> hides tools.</p>
 <p>Every compaction LCM-X starts today runs on the turn thread, so the user waits
-for it. v0.25.0 makes a hidden backlog drain at turn pace (#597); v0.31.0
-removes the wait by preparing summaries in the background and publishing them
-at the threshold (#787). Recall is re-baselined on the shipped default
-configuration.
+for it. LCM-X can also prepare summaries in the background and publish them
+at the threshold (#787); this is off by default (<code>LCM_BACKGROUND_LEAF_PREP_ENABLED</code>).
 See <a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md">VISION.md</a>, the <a href="https://github.com/electricsheephq/lcm-x/blob/main/ROADMAP.md">roadmap</a>, the tracker
 <a href="https://github.com/electricsheephq/lcm-x/issues/658">#658</a>,
 <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/project-status.md">Current project state</a> and
@@ -1000,9 +991,16 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_EMBEDDING_AUTO_CATCHUP_ENABLED</code></td>
 <td><code>true</code></td>
-<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles</td>
+<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles use single-pass maintenance and cloud chunks require manual backfill</td>
 </tr>
 </tbody></table>
+<p>When <code>LCM_FRESH_TAIL_MAX_TOKENS</code> is above <code>0</code>, the protected suffix must satisfy
+both the message-count and token bounds. While <code>LCM_FRESH_TAIL_COUNT</code> is nonzero
+the newest message is never dropped (<code>0</code> keeps no fresh tail), and a boundary
+that would begin inside an assistant tool-call/result group is moved back to that
+assistant even when doing so exceeds a configured bound.</p>
+<h4>Filtering and storage settings</h4>
+<p>Recall experiments can opt into a different rec</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>
 
@@ -1021,7 +1019,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.0K</div>
+        <div class="stars">★ 72.1K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

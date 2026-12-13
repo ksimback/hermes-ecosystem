@@ -39,15 +39,12 @@
       "MemTensor/memmy-agent": "Memmy-Agent connects a shared memory service with Claude Code, Codex, OpenClaw, and other listed agents. The memory service can run without the Agent Runtime, and its CLI and TUI are available for Linux x64 and arm64.",
       "BetterDB-inc/monitor": "BetterDB Monitor includes a native Hermes long-term memory provider using Valkey vectors and configurable embeddings. The broader project also supports querying monitoring data across time ranges, capturing and exporting live traffic, and running with Docker, Kubernetes and Helm, or the CLI.",
       "roboticforce/sugar": "Sugar is a local-first Hermes memory provider with project- and global-level SQLite recall, checkpoints, and memory mirroring. Its SQLite queue supports priorities, dependencies, hold and release, and retries; a dashboard shows agent activity, task history, and reported spend.",
-      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal of a long Claude Code or Codex session from its first user turn, helping users restate that goal before continuing. It offers goals, first-sentence, and full extraction modes, plus a Hermes Agent pre_llm_call hook and a portable skill/plugin surface for Claude Code, Codex CLI, and Gemini CLI.",
       "moorcheh-ai/memanto": "Memanto makes agent memory searchable immediately after a write, without an LLM call. It also preserves history when newer knowledge supersedes older information and supports local use with optional hosted sync.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne provides memory storage and recall for Hermes agents through a Python SDK, installable as mnemosyne-memory. Its MCP server supports stdio, SSE, and Streamable HTTP.",
       "unibaseio/membase": "Membase provides hosted and local memory options, with support for adding and searching facts and documents. Its Hermes offering includes scoped recall, explicit saves, and opt-in user-turn capture, alongside Python and TypeScript clients, a CLI, and an MCP server.",
       "vectorize-io/hindsight": "Hindsight provides long-term agent memory through retain, recall, and reflect workflows. It offers Python, Node.js, and Go clients, hosted or self-hosted deployment, and connections to multiple LLM providers.",
       "volcengine/OpenViking": "OpenViking is an open-source context database and an official Hermes Agent memory provider, using viking:// URIs to organize knowledge, memories, and skills. Its tiered L0 summaries, L1 overviews, and L2 details let agents load context at different levels, while sessions can be archived and memories extracted as Markdown.",
-      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes Agent that imports and searches Markdown notes. It adds cited retrieval and typed graph links, with access through MCP and a CLI.",
       "topoteretes/cognee": "Cognee is an open-source memory platform for agents that builds searchable knowledge graphs from documents, code, and conversations. It supports persistent or session memory and can run with local models without an API key.",
-      "electricsheephq/lcm-x": "LCM-X is a Hermes context engine that preserves raw messages in a local store and organizes summaries as a depth-aware DAG. Its tools search and expand recalled context, keeping retrieval tied to its source messages.",
       "itpartypattaya/hermes-dreaming": "Hermes Dreaming is a skill and plugin for scheduled, deterministic memory consolidation and human-guided fact cleanup. It corroborates facts mentioned by humans on distinct days, screens candidates for secrets, prompt injection, and expired events, and records candidates with their provenance in a diary.",
       "ClaudioDrews/memory-os": "Memory OS indexes Hermes conversation history in Qdrant and combines persistent memory with structured facts that use trust scoring. It runs locally and adds fabric recall and an auto-curated wiki to its seven-layer memory system.",
       "agentscope-ai/ReMe": "ReMe turns conversations into durable, searchable Markdown memory, with frontmatter and wikilinks. Its daily notes and long-term knowledge features, plus HTTP and embedded-backend integrations with Hermes, make it a file-native option for persistent recall.",
@@ -58,9 +55,12 @@
       "vshulcz/deja-vu": "Deja-vu searches existing session history from 53 coding agents, including months of past work. It also helps transfer goals and open work between agents, and can sync encrypted session and memory data over SSH.",
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin whose default embedded backend needs no separate server. It distinguishes itself with retrieval reasons attached to each recall, alongside contradiction tracking and memory maintenance.",
       "ottosulin/hwiki": "hwiki gives Hermes a Markdown wiki memory provider, using heading-scoped SQLite FTS5 search to find notes. Automatic writes stay within the memory folder, and search can optionally use qmd with FTS5 as a fallback.",
-      "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based curation loop that finds stale or contradictory memory and proposes evidence-cited changes for review. It keeps memory in Markdown, tracks changes with Git, and is designed for Claude Code or agents that run prompts as procedures."
+      "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based curation loop that finds stale or contradictory memory and proposes evidence-cited changes for review. It keeps memory in Markdown, tracks changes with Git, and is designed for Claude Code or agents that run prompts as procedures.",
+      "garrytan/gbrain": "GBrain stores notes as plain Markdown with wikilinks and frontmatter, and provides local MCP and CLI access. A hosted service is also available at gbrain.io, giving it both local and hosted access options.",
+      "electricsheephq/lcm-x": "LCM-X preserves raw messages in a local store and builds depth-aware summaries into a hierarchical DAG. Its recall tools help recover compacted conversation details, making it a context-focused option for Hermes.",
+      "hermes-labs-ai/hermes-blind": "Hermes Blind extracts the initial user intent from Claude Code and Codex JSONL transcripts without a model or network request. It offers goals, first-sentence, and full extraction modes to help recover a session’s original aim before continuing."
     },
-    "generatedAt": "2026-12-12T22:29:53.115Z",
+    "generatedAt": "2026-12-13T04:46:32.541Z",
     "version": 1
   },
   "top-skills": {
@@ -119,9 +119,9 @@
       "conorbronsdon/agent-skills": "This collection includes nine skills listed in its main manifest, covering workflows such as session management, worktree recovery, PR review, and skill scaffolding. An installer supports installing, updating, and checking those skills, while eight additional workflows use a separate installer.",
       "conorbronsdon/demo-gif-skill": "This skill helps add reproducible demo GIFs to a repository README, using vhs tape files for terminal demos and Playwright scripts for web demos. A Python checker handles GIF and README checks; the project is in maintenance mode, with security fixes continuing.",
       "conorbronsdon/agent-skill-builder": "Agent Skill Builder supports creating skills, reviewing them, and migrating existing ones, with a validator that checks structure, links, arguments, and safety-related issues. Its focus on checking skills against the current specification makes it useful for keeping them from drifting; the project is in maintenance mode, with no new features planned.",
-      "tubeagentkit/youtube-transcript-skills": "This Agent Skill fetches YouTube transcripts, including timestamped or translated versions, and can search videos and browse channels and playlists. It uses the getyoutubetranscript.com public API and is listed for Claude Code, Cursor, Codex, and OpenClaw."
+      "tubeagentkit/youtube-transcript-skills": "This skill fetches YouTube transcripts and lets agents search videos and channels. It also supports browsing playlists and channels across multiple Agent Skills-compatible tools."
     },
-    "generatedAt": "2026-12-12T22:35:36.959Z",
+    "generatedAt": "2026-12-13T04:46:34.973Z",
     "version": 1
   },
   "deployment-options": {
@@ -160,12 +160,12 @@
       "100yenadmin/hermes-teammates": "hermes-teammates gives Hermes a fixed team of named teammates, each configurable with distinct instructions and toolsets. It tracks runs for follow-up across turns and sends completed Kanban cards to a review lane for approval.",
       "agent-of-empires/agent-of-empires": "Agent of Empires provides terminal and browser interfaces for managing multiple coding agents, including Hermes Agent alongside Claude Code, OpenCode, Codex, and Gemini. Sessions keep running in the background, and Docker is optional for sandboxing.",
       "builderz-labs/mission-control": "Mission Control is a self-hosted system for dispatching tasks, coordinating multi-agent workflows, and monitoring spend. It tracks tasks through execution, review, and completion, supports multiple agent runtimes with varying adapter depth, and provides REST, WebSocket, and server-sent events interfaces.",
-      "rlaope/oh-my-hermes": "oh-my-hermes provides Hermes Agent with a coding harness, long-term memory system, optimized subagents, and automatic model routing. It runs ready graph nodes in parallel with separate write scopes, routes work lanes by category through configurable model chains, and reviews and ranks memory candidates for recall in the next session.",
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents work with shared context, files, apps, and tasks. It supports references to conversations, files, app outputs, and tasks, and describes coordinating agent work in parallel or in sequence.",
       "regents-ai/keyfleet": "Keyfleet supports collaboration between people and AI agents, with tasks in its ActiveGraph workflow grounded in evidence and independent peer review. It also includes smart contracts and a Marimo notebook worker, distinguishing it with a combination of reviewed task work and contract-based features.",
-      "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in specialist agents, scheduled automations, and automatic to-do progression; agents can also improve through reflection and skill crystallization, while data stays on your computer unless you choose to sync or share it."
+      "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in specialist agents, scheduled automations, and automatic to-do progression; agents can also improve through reflection and skill crystallization, while data stays on your computer unless you choose to sync or share it.",
+      "rlaope/oh-my-hermes": "oh-my-hermes adds a coding harness, long-term memory system, optimized subagents, and automatic model routing for Hermes Agent. Its workflow runs ready graph nodes in parallel with separate write scopes, routes work categories through configurable model chains, and records written reasons when memory candidates are kept, refused, or deferred."
     },
-    "generatedAt": "2026-12-11T13:16:28.116Z",
+    "generatedAt": "2026-12-13T04:46:37.568Z",
     "version": 1
   },
   "developer-tools": {
@@ -181,7 +181,6 @@
       "observeco/observeco": "Observeco is a Hermes plugin that exports real-time telemetry from agent conversations for monitoring and recovery. It offers zero-token passive analysis or scheduled active probing, and uses local file changes to detect performance drift against config-aware baselines.",
       "handnewb/hermes-voice": "This project adds voice interaction to Hermes Agent, with adaptive turn-taking and barge-in capabilities. It supports 35 languages via Piper and 9 via Kokoro, and runs offline without API keys or accounts.",
       "runta-dev/clawshell": "ClawShell is a runtime security layer for OpenClaw and Hermes Agent that maps virtual keys to real credentials stored in protected Unix directories. It also scans and redacts PII in request and response bodies and filters email access by sender, making it a fit for developers handling sensitive data.",
-      "roli-lpci/rule-audit": "Rule Audit statically parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, and absolute-rule edge cases without LLM calls. It can produce Markdown, JSON, or summary reports, and its pre-commit hook lets teams audit prompt files before committing.",
       "liaohch3/claude-tap": "Claude Tap is a local trace viewer for inspecting API traffic from coding agents, including Hermes Agent, Claude Code, Codex, and Gemini CLI. It compares adjacent requests to surface changes in prompts, messages, tools, or parameters, while keeping traces local without requiring a hosted dashboard.",
       "33hodl/hermes-startup": "Hermes Startup is a skill for using Hermes Agent on a journey toward making a first dollar online: install it and start with `/startup`. The free journey does not make external writes by default, and consequential actions require an exact preview and explicit approval.",
       "colbymchenry/codegraph": "Codegraph is a 100% local, pre-indexed code knowledge graph for Hermes Agent and other listed coding agents. Its Rust kernel supports a workflow intended to reduce token usage and tool calls.",
@@ -192,9 +191,10 @@
       "42-evey/evey-setup": "evey-setup helps developers get a hermes-agent stack running with LiteLLM, Ollama, and optional supporting services. It offers plugin selection across six categories and requires Docker Compose v2, Git, and an OpenRouter API key.",
       "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across Hermes Agent and more than 56 other AI coding tools. It breaks usage down by tool, device, model, session, or project, with multi-device sync and support for macOS, Windows, and Linux x64.",
       "hashgraph-online/hol-guard": "HOL Guard is an open-source antivirus for AI agents that can block risky tools, secret access, prompt injection, malicious packages, MCP servers, plugins, and skills at runtime. Its CLI and local dashboard let developers manage protection and approvals without an account; optional Guard Cloud adds shared history, team policy, and fleet management.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with command-line scanning and a VS Code extension for checking unsaved edits. Its Hermes Agent plugin checks changed agent files at pre_verify, while optional orchestration checks identify opposite directives for the same action."
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed agent files at pre_verify, and it also provides a command-line interface and VS Code extension; checks run without model calls or network access.",
+      "roli-lpci/rule-audit": "rule-audit statically analyzes AI system prompts by parsing them into normative rules and reporting contradictions, coverage gaps, priority ambiguities, and absolute-rule edge cases. It makes prompt reviews available without LLM calls, accepts inline prompts or files, and can produce Markdown, JSON, or summary reports."
     },
-    "generatedAt": "2026-12-12T22:30:02.629Z",
+    "generatedAt": "2026-12-13T04:46:40.355Z",
     "version": 1
   },
   "workspaces-and-guis": {

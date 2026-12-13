@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>roli-lpci/rule-audit — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta name="description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
 <link rel="canonical" href="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:title" content="roli-lpci/rule-audit — Hermes Atlas">
-<meta property="og:description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta property="og:description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="roli-lpci/rule-audit — Hermes Atlas">
-<meta name="twitter:description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta name="twitter:description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=rule-audit&amp;subtitle=Static+analyzer+for+AI+system+prompts%3A+parses+a+prompt+into+normative+rules+and+reports+contradictions%2C+coverage+gaps%2C+priority+ambiguities%2C+and+absolute-rule+edge+cases+-+no+LLM+c&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/roli-lpci/rule-audit#software",
   "name": "rule-audit",
-  "description": "rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run as a CLI or pre-commit hook and is available as a plugin for Claude Code, Codex, Gemini CLI, and GitHub Copilot CLI.",
+  "description": "rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line or as a pre-commit hook, and provides plugins or extensions for several agent tools.",
   "url": "https://hermesatlas.com/projects/roli-lpci/rule-audit",
   "codeRepository": "https://github.com/roli-lpci/rule-audit",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "roli-lpci",
     "url": "https://github.com/roli-lpci"
   },
-  "dateModified": "2026-09-29T13:21:44.000Z",
+  "dateModified": "2026-12-13T01:34:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">330·repos</span>
-    <span id="meta-version">hermes·v1.0.2</span>
+    <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-09-29</span>
+    <span><span class="meta-label">updated</span>2026-12-13</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run as a CLI or pre-commit hook and is available as a plugin for Claude Code, Codex, Gemini CLI, and GitHub Copilot CLI.</p>
+    <p class="summary-text">rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line or as a pre-commit hook, and provides plugins or extensions for several agent tools.</p>
     <ul class="summary-highlights">
-      <li>Produces Markdown, JSON, or summary reports.</li>
-      <li>Pre-commit hook audits prompt files before commit.</li>
-      <li>Pure Python with no runtime dependencies.</li>
+      <li>Accepts prompts inline or from files.</li>
+      <li>Can output Markdown, JSON, or summary reports.</li>
+      <li>Includes plugins or extensions for agent tools.</li>
     </ul>
   </div>
 </section>
@@ -497,19 +497,36 @@ collect reports without failing. It does not make a security certification or
 replace testing against a live model.</p>
 <pre><code class="language-yaml">name: Prompt analysis
 on: [pull_request]
+permissions:
+  contents: read
 
 jobs:
   rule-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hermes-labs-ai/rule-audit@action-v0.1.0
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: roli-lpci/rule-audit@4198a2e0fa68e11322bacf4b99993d6e57dc1936 # action-v0.1.1
         with:
           path: "prompts/**/*.txt"
 </code></pre>
 <p>The caller must check out the repository before invoking the Action. The Action
 requires network access to install the pinned Rule Audit release from PyPI.
-The <code>files-scanned</code> output reports how many matching files were audited.</p>
+The <code>files-scanned</code> output reports how many matching files were audited.
+Use workspace-relative globs such as <code>prompts/**/*.txt</code>. The pinned Action
+verifies the Rule Audit <code>0.5.0</code> wheel digest and confines file selection to the
+workspace. Verification and dependency evidence are in the
+<a href="https://github.com/roli-lpci/rule-audit/releases/tag/action-v0.1.1">Action release</a>.</p>
+<h4>Package verification</h4>
+<p>PyPI publishes attestations for both Rule Audit <code>0.5.0</code> archives. Verify a
+wheel or source archive with <a href="https://pypi.org/project/pypi-attestations/">pypi-attestations</a>.
+Use the publisher identity recorded at release time, <code>hermes-labs-ai/rule-audit</code>.</p>
+<pre><code class="language-sh">pypi-attestations verify pypi --repository https://github.com/hermes-labs-ai/rule-audit pypi:rule_audit-0.5.0-py3-none-any.whl
+pypi-attestations verify pypi --repository https://github.com/hermes-labs-ai/rule-audit pypi:rule_audit-0.5.0.tar.gz
+</code></pre>
+<p>The CLI has no third-party runtime dependencies. See the <a href="https://github.com/roli-lpci/rule-audit/blob/main/SECURITY.md">security policy</a>
+for report content, runtime limits, and private disclosure.</p>
 <hr>
 <h3>More from Hermes Labs</h3>
 <ul>

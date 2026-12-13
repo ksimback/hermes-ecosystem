@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tubeagentkit/youtube-transcript-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="YouTube Transcript Agent Skill enables compatible AI agents to fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta name="description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta property="og:description" content="YouTube Transcript Agent Skill enables compatible AI agents to fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta property="og:description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta name="twitter:description" content="YouTube Transcript Agent Skill enables compatible AI agents to fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta name="twitter:description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=youtube-transcript-skills&amp;subtitle=YouTube+transcript+Agent+Skill+for+Claude+Code%2C+Cursor%2C+Codex+and+OpenClaw%3A+fetch+YouTube+video+transcripts%2C+search+videos%2C+browse+channels+and+playlists.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills#software",
   "name": "youtube-transcript-skills",
-  "description": "YouTube Transcript Agent Skill enables compatible AI agents to fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation for several agent tools and describes additional requests such as video details, comments, related videos, and channel statistics.",
+  "description": "YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation options, API key setup, and endpoints for transcripts, video and channel details, comments, and related videos.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-skills",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
-  "dateModified": "2026-12-12T22:34:32.000Z",
+  "dateModified": "2026-12-12T23:10:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">330·repos</span>
-    <span id="meta-version">hermes·v1.0.2</span>
+    <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YouTube Transcript Agent Skill enables compatible AI agents to fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation for several agent tools and describes additional requests such as video details, comments, related videos, and channel statistics.</p>
+    <p class="summary-text">YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation options, API key setup, and endpoints for transcripts, video and channel details, comments, and related videos.</p>
     <ul class="summary-highlights">
-      <li>Fetch transcripts, including timestamped or translated versions</li>
-      <li>Search YouTube and browse channels and playlists</li>
-      <li>Uses the getyoutubetranscript.com public API</li>
+      <li>Supports multiple Agent Skills-compatible tools.</li>
+      <li>Can search YouTube videos and channels.</li>
+      <li>Includes playlist and channel browsing.</li>
     </ul>
   </div>
 </section>
@@ -408,6 +408,11 @@ Set everything up for me, including getting an API key.
 <td><code>429 RATE_LIMITED</code></td>
 <td>Too many requests for your plan tier</td>
 <td>Back off — don't hammer it in a retry loop</td>
+</tr>
+<tr>
+<td><code>429 UPSTREAM_RATE_LIMITED</code></td>
+<td>Temporary capacity limit on our side, not your plan's limit</td>
+<td>Retry with back-off (no <code>Retry-After</code> header); not charged</td>
 </tr>
 <tr>
 <td><code>503 UPSTREAM_UNAVAILABLE</code></td>
