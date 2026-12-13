@@ -27,18 +27,17 @@
     "auditedAt": "2026-07-13T09:00:21.383Z"
   },
   "NousResearch/hermes-agent-self-evolution": {
-    "summary": "Hermes Agent Self-Evolution is a framework for the automatic improvement of Hermes Agent's capabilities. It utilizes DSPy and Genetic-Pareto Prompt Evolution (GEPA) to optimize skills, prompts, and code through reflective evolutionary search. The system analyzes execution traces to propose targeted mutations without requiring GPU training. All evolved variants are subject to strict guardrails, including test suites and size limits, before undergoing human review via pull requests.",
+    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA to evolve and evaluate Hermes Agent skill files through API calls, without GPU training. It builds evaluation datasets, checks candidate skills against constraints and holdout results, and writes outputs for review; applying a skill requires an improved run.",
     "highlights": [
-      "Optimizes skills and prompts using DSPy and GEPA",
-      "No GPU training required; operates via API calls",
-      "Strict guardrails including full test suites and size limits"
+      "Skill-file evolution is implemented; other optimization phases are planned.",
+      "Supports synthetic, session-history, and hand-written evaluation datasets.",
+      "Applies changes only when the run shows significant improvement."
     ],
-    "readmeHash": "ebecc0a1f483e655041b9aa531ef7535ee0165f7058b65420896d6e89c7acc92",
-    "generatedAt": "2026-06-23T07:46:45.233Z",
-    "model": "google/gemma-4-31b-it:free",
+    "readmeHash": "60a3c29415272df93c422c9a421e68e981f272e2e6f79c75e6bc5087becab917",
+    "generatedAt": "2026-12-13T21:31:48.916Z",
+    "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-07-13T09:00:33.245Z"
+    "audit": "pass"
   },
   "NousResearch/hermes-paperclip-adapter": {
     "summary": "The hermes-paperclip-adapter is a bridge that integrates Hermes Agent into the Paperclip company management system as a managed employee. It functions by wrapping the Hermes CLI, parsing raw terminal output into structured transcript entries and clean markdown for the Paperclip UI. This allows the agent to respond to task assignments and issue comments while utilizing its native suite of 30+ tools and persistent memory. The adapter also manages session state, skill synchronization, and multi-provider inference settings directly within the Paperclip environment.",
@@ -137,18 +136,17 @@
     "audit": "pass"
   },
   "conorbronsdon/avoid-ai-writing": {
-    "summary": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated prose. It offers rewrite, detect-only, in-place editing, and structure-audit modes, plus optional voice profiles.",
+    "summary": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers rewrite, detect, in-place edit, and structure-audit modes, with optional voice profiles and a bundled detector.",
     "highlights": [
-      "Supports four modes: rewrite, detect, edit, and structure.",
-      "Offers optional casual, professional, technical, warm, and blunt voice profiles.",
-      "Rules and bundled detector are calibrated for English."
+      "Detects patterns without rewriting content.",
+      "Can edit prose files in place with targeted changes.",
+      "Includes an offline browser-based writing playground."
     ],
-    "readmeHash": "b8d69c0f8023a134db31050e46735c0e258d700d0deeecc0257def222133c440",
-    "generatedAt": "2026-12-01T02:36:50.338Z",
+    "readmeHash": "5c74105dd60d8ece3c312c600ec66634ae376abdf448b5f1dcea8d64ae2812da",
+    "generatedAt": "2026-12-13T21:31:47.891Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:04:45.643Z"
+    "audit": "pass"
   },
   "wondelai/skills": {
     "summary": "Wondel.ai Agent Skills is a collection of 66 skills for Claude, Claude Code, Claude Cowork, Codex, Cursor, OpenClaw, and other agentskills.io-compatible agents. It includes 52 frameworks based on books and industry style guides, plus 14 metaskills that guide step-by-step journeys and save their state in a project's docs/ folder.",
@@ -314,14 +312,14 @@
     "auditedAt": "2026-07-14T21:27:37.781Z"
   },
   "armelhbobdad/bmad-module-skill-forge": {
-    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate, test, and export skills, with source citations when source material is available.",
+    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test skills, and links instructions to source lines at a pinned commit or to documentation URLs when source is unavailable.",
     "highlights": [
-      "Supports automatic, quick, and step-by-step skill creation workflows.",
-      "Citations can link instructions to source lines or documentation URLs.",
-      "Requires Node.js 22+, Python 3.11+, and uv."
+      "Offers automatic, quick, and step-by-step skill creation workflows.",
+      "Provides provenance citations for verified instructions.",
+      "Supports Linux, Windows, and macOS."
     ],
-    "readmeHash": "7dfc7f41895ff34c9fd36d061cfeb25e1ff2e0299d24163a4132634370f0d8f4",
-    "generatedAt": "2026-12-12T22:29:10.912Z",
+    "readmeHash": "1071a221f091043fdd879388dbc08954b903d1d916682de815c57d5144bfcc80",
+    "generatedAt": "2026-12-13T21:31:50.908Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -424,14 +422,14 @@
     "auditedAt": "2026-12-07T21:04:53.978Z"
   },
   "plur-ai/plur": {
-    "summary": "PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with local search that can fall back to keyword search when the search model is unavailable.",
+    "summary": "PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory across sessions and supported MCP tools, with local search that can use keyword matching or an optional downloaded embedding model.",
     "highlights": [
-      "Memories are plain YAML files users can inspect, edit, and delete.",
-      "Supports shared memory across MCP tools and sessions.",
-      "Search runs locally and can fall back to keyword search."
+      "Stores agent memories as editable YAML files on disk.",
+      "Supports sharing memory across sessions and MCP tools.",
+      "Search can run locally with keyword or embedding-based retrieval."
     ],
-    "readmeHash": "c90d47846fc88ff1771599305bf9300f485954cb04dfecfb09a99c866e137a28",
-    "generatedAt": "2026-12-11T13:15:48.041Z",
+    "readmeHash": "f0ee06cb75011e13c0a7e587530eb19e8c95445888bcc1a35564330ac539510e",
+    "generatedAt": "2026-12-13T21:31:54.077Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -701,14 +699,14 @@
     "auditedAt": "2026-07-13T09:04:39.116Z"
   },
   "junhoyeo/tokscale": {
-    "summary": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, and OpenCode.",
+    "summary": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, Gemini CLI, and others.",
     "highlights": [
-      "Tracks token consumption and costs.",
-      "Includes a visualization dashboard.",
-      "Supports multiple AI coding agents."
+      "Tracks token consumption and costs across multiple clients.",
+      "Includes a CLI and visualization dashboard.",
+      "Supports a range of AI coding agents."
     ],
-    "readmeHash": "87ee2745f42fa10be309487a560c2fc276ed6e80d14ff646f0e23cb0522d431d",
-    "generatedAt": "2026-12-07T21:09:37.724Z",
+    "readmeHash": "9c19c7131219723280205ec3fe7872a1c508b0d44394cd2213de27541b54f209",
+    "generatedAt": "2026-12-13T21:31:58.170Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2361,18 +2359,17 @@
     "audit": "pass"
   },
   "Capslockb/hermes-live-discord-agent-plugin": {
-    "summary": "Hermes Live is a self-hosted Hermes Agent plugin that connects Discord voice channels to the Google Gemini Multimodal Live API. It enables real-time voice conversation and supports optional tool integrations and notifications.",
+    "summary": "Hermes Live is a self-hosted Hermes Agent plugin that connects Discord voice channels with Google Gemini Multimodal Live for real-time, full-duplex voice conversations. It supports optional tool integrations, notifications, and transcript event records; the README notes that several optional features and control paths remain under development.",
     "highlights": [
-      "Full-duplex Discord voice input and output",
-      "Supports Gemini Multimodal Live sessions",
-      "Provides JSONL voice-event records"
+      "Connects Discord voice input and output to Gemini Multimodal Live.",
+      "Records transcript segments, tool calls, turns, and idle events.",
+      "Provides a loopback-only local control API."
     ],
-    "readmeHash": "dd5f8aa9cf8354a01c0ed6116d8059c42e14d80099303961f1614a3e506ba09e",
-    "generatedAt": "2026-08-04T00:59:26.248Z",
-    "model": "google/gemma-4-31b-it:free",
+    "readmeHash": "a06386045ccf23220c07bc3393454e16b0ac777ff61700a1680ea9017736261f",
+    "generatedAt": "2026-12-13T21:32:08.816Z",
+    "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-08-10T08:29:47.849Z"
+    "audit": "pass"
   },
   "indranilbanerjee/contentforge": {
     "summary": "ContentForge is an open-source content production plugin for marketing teams creating long-form content. Its 10-phase pipeline includes research, fact-checking, humanization, quality gates, and `.docx` output with C2PA provenance; it also supports content briefs, library audits, and translations that require user confirmation.",
@@ -2444,27 +2441,27 @@
     "auditedAt": "2026-11-23T19:34:32.002Z"
   },
   "IVRZ-da/agentiker-code-intel": {
-    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search, navigation, analysis, and editing tools. It combines tree-sitter, ast-grep, and LSP features, and supports C, C++, Go, Java, JavaScript, Python, Rust, TSX, and TypeScript.",
+    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search, navigation, analysis, and editing tools using tree-sitter, ast-grep, and an LSP bridge. Its tools include symbol extraction, definition and reference lookup, dependency analysis, and dry-run refactoring across nine listed languages.",
     "highlights": [
-      "Provides 70 tools across search, editing, analysis, and LSP profiles.",
-      "Can build a persistent SQLite knowledge graph for a project.",
-      "AST-based refactoring is dry-run by default."
+      "Provides 70 code intelligence tools.",
+      "Supports nine languages, including Python, Go, and Rust.",
+      "Can build a persistent SQLite Knowledge Graph."
     ],
-    "readmeHash": "858399d3a55b75e1b77f944a035a97bb25ec228766550813f61f8c61d85aea27",
-    "generatedAt": "2026-12-12T22:29:27.589Z",
+    "readmeHash": "9fc285bc059b3be7c580a80042c9942b4e44db51d9ff63897e1199637c26cbd3",
+    "generatedAt": "2026-12-13T21:32:09.399Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
   },
   "IVRZ-da/agentiker-plan-follow": {
-    "summary": "plan_follow is a Hermes plugin for creating and managing structured, multi-step plans. It supports task dependencies, parallel groups, review profiles, verification, archiving, due dates, session coordination, and Git-related tools.",
+    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, review gates, and verification. It also provides tools for plan archiving and restoration, due dates, cross-session coordination, and Git operations including branch management and pull request creation.",
     "highlights": [
-      "Includes tools for creating, tracking, and validating plans.",
-      "Offers review profiles and task verification.",
-      "Provides Git tools for branches, commits, and pull requests."
+      "Includes review profiles and task verification tools.",
+      "Supports plan templates and task decomposition.",
+      "Provides cross-session locks and notifications."
     ],
-    "readmeHash": "a33064de6be74e75bcf7022c3285b452bed53096759495076a7adfee3334ffe6",
-    "generatedAt": "2026-12-12T22:29:27.858Z",
+    "readmeHash": "c1aa7a531313c615da54c066392c562c250722d4ff53cd070bd956f8d9578130",
+    "generatedAt": "2026-12-13T21:32:09.604Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2647,14 +2644,14 @@
     "auditedAt": "2026-11-23T19:34:39.657Z"
   },
   "Javis603/token-monitor": {
-    "summary": "Token Monitor is a desktop app for viewing live token usage, AI tool limits, and session details across AI coding tools. It offers usage breakdowns and historical trends, with displays including a main window, menu bar or system tray, and multi-device sync.",
+    "summary": "Token Monitor is a desktop app for viewing live token usage and AI tool limits across more than 56 AI coding tools. It offers historical usage trends and breakdowns by tool, device, model, session, or project, with multi-device sync and several display options, including a main window, menu bar or system tray, and native macOS widgets.",
     "highlights": [
-      "Supports 56+ AI coding tools.",
-      "Breaks down usage by tool, device, model, session, or project.",
+      "Supports more than 56 AI coding tools.",
+      "Shows historical trends and usage breakdowns.",
       "Available for macOS, Windows, and Linux x64."
     ],
-    "readmeHash": "101a76def389f185b304bd2ae305c51eb315c3314d452bb65a3a03c0dfb8d903",
-    "generatedAt": "2026-12-12T09:49:41.295Z",
+    "readmeHash": "486eeed70180b68bb958d96d0b310cf13e5c5aac3d2489530760fff9aecf6b7f",
+    "generatedAt": "2026-12-13T21:32:13.685Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2715,14 +2712,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It scans supported instruction files, tool definitions, schemas, and selected prompt code for issues such as ambiguous tools, missing bounds, and schema gaps, and reports findings with suggested fixes.",
+    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks files such as prompts, skills, tool definitions, and schemas for issues including ambiguous tool choices, missing bounds, and schema gaps, and reports findings with suggested fixes.",
     "highlights": [
-      "Scans supported agent instruction files and tool definitions.",
-      "Runs without model calls or network access.",
-      "Offers a Hermes Agent plugin for checks at pre_verify."
+      "Scans agent instructions, tool definitions, and schemas.",
+      "Supports JSON, SARIF, and GitLab Code Quality reports.",
+      "Provides a VS Code extension for checking unsaved instruction-file edits."
     ],
-    "readmeHash": "1f847557a5f829f2643d1f17d868953e11aad4293e3f524534a2a2f325b74778",
-    "generatedAt": "2026-12-13T06:15:07.118Z",
+    "readmeHash": "b03ad92f75c004d5958edf27e2a17efa563b3b5e7ffbe83bccdcc366f59a9d26",
+    "generatedAt": "2026-12-13T21:31:59.405Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3400,14 +3397,14 @@
     "audit": "pass"
   },
   "hermes-labs-ai/hermeneutic": {
-    "summary": "Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person confirms a candidate, a host can retrieve it for a later task; the agent checks its source and applicability before acting, while the current instruction takes precedence when it conflicts with historical context.",
+    "summary": "Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original correction and instruction, requires confirmation before the candidate contributes context, and lets a host retrieve lessons by instruction and project scope.",
     "highlights": [
-      "Retains source corrections verbatim with provenance.",
-      "Candidates require confirmation before they contribute context.",
-      "Supports inspecting, scoping, confirming, and revoking lessons."
+      "Retains the source correction verbatim with provenance.",
+      "Supports inspecting, confirming, and revoking lessons.",
+      "Retrieved context requires host and agent applicability checks."
     ],
-    "readmeHash": "da5fe0ba65a4c26de8705bae554706521a694b96869823bc2f30ec6e950cbaca",
-    "generatedAt": "2026-12-13T04:46:17.856Z",
+    "readmeHash": "c90453129d64493bd82cd8f4141b7ff6e700e233dee50b758000065977a12f50",
+    "generatedAt": "2026-12-13T21:32:18.544Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3550,14 +3547,14 @@
     "auditedAt": "2026-10-26T14:38:34.453Z"
   },
   "wjgoarxiv/lithermes": {
-    "summary": "LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether required tests and other criteria are satisfied, and reports when work is not done. It can write handoff notes for later sessions and provides a goal and timeline pane in Hermes Desktop 0.23 or later.",
+    "summary": "LitHermes is an add-on for Hermes Agent that tracks task goals, checks whether tests and other criteria are satisfied before marking work done, and records a handoff note for the next session. It supports a short `lit` prompt workflow, a multi-step workflow for exploring, planning, building, reviewing, and handing off work, and a pane in Hermes Desktop 0.23 or later.",
     "highlights": [
-      "Tracks goals and checks before marking work done",
-      "Records test runs and flags stale receipts",
-      "Writes handoff notes for later sessions"
+      "Tracks goals and checks before declaring work done",
+      "Writes project handoff notes when sessions close",
+      "Includes a goal and timeline pane for Hermes Desktop"
     ],
-    "readmeHash": "437e0ce571bf5d85c902c82d54987ca78293bbdd2b17c931bd211cf7af01e739",
-    "generatedAt": "2026-12-11T13:16:07.850Z",
+    "readmeHash": "d9d226139dd8f5496f9f0a0e2b044ead4080d529b1d52a15c874d90523ec802d",
+    "generatedAt": "2026-12-13T21:32:22.030Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3777,14 +3774,14 @@
     "auditedAt": "2026-10-26T14:38:54.100Z"
   },
   "hashgraph-online/hol-guard": {
-    "summary": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects risks such as secret exposure, destructive operations, prompt injection, and supply-chain issues, then allows, blocks, or requests approval according to policy.",
+    "summary": "HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including shell commands, file access, package installs, and MCP tool calls—for risks, then allows, blocks, or requests approval according to policy.",
     "highlights": [
-      "Provides a CLI and local dashboard for managing protection and approvals.",
-      "Can run locally without an account.",
+      "Detects secret exposure, destructive operations, prompt injection, and supply-chain risks.",
+      "Includes a CLI and local dashboard for approvals and decision history.",
       "Optional Guard Cloud adds shared history, team policy, and fleet management."
     ],
-    "readmeHash": "1e8cda18fbe4c3eb90d2c8dd69c15c6ffdcdc358f51b509a531412ef52eea076",
-    "generatedAt": "2026-12-12T09:49:51.804Z",
+    "readmeHash": "9e6e4a2e95149c63c07fa80ee49a5ad6401d0c7448aaaf13429832c5fbecdedf",
+    "generatedAt": "2026-12-13T21:32:22.934Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3982,14 +3979,14 @@
     "auditedAt": "2026-12-07T21:06:43.442Z"
   },
   "itpartypattaya/hermes-plugin-holographic": {
-    "summary": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without API keys, network access, or model calls; search by meaning is an optional online feature.",
+    "summary": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.",
     "highlights": [
-      "Stores facts locally in SQLite.",
-      "Optional experience journal records recalled facts and task outcomes.",
-      "Graph expansion is available and off by default."
+      "Stores facts and their history in SQLite.",
+      "Optional graph expansion and local reranking.",
+      "Optional experience journal records task outcomes and explanations."
     ],
-    "readmeHash": "abac74ecdcd40ebe2acbe771430484ebc2dd48d906174ac63aa610baab80e155",
-    "generatedAt": "2026-12-11T23:50:12.966Z",
+    "readmeHash": "dc87772f9783b52e150e7a69d551eaf139a1e92b5eaa953ba3e00550138360b7",
+    "generatedAt": "2026-12-13T21:32:26.458Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4104,14 +4101,14 @@
     "auditedAt": "2026-11-09T07:52:00.487765+00:00"
   },
   "electricsheephq/lcm-x": {
-    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.",
+    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material for recall.",
     "highlights": [
       "Preserves raw messages in a plugin-local SQLite store.",
-      "Builds depth-aware summaries into a hierarchical DAG.",
-      "Includes tools to search and recover compacted details."
+      "Builds a hierarchical DAG of context summaries.",
+      "Provides agent tools for searching and expanding compacted material."
     ],
-    "readmeHash": "59f96c3d17321869de092c04ea2ec7e7934dac789ef074dd6aead18da97ddd41",
-    "generatedAt": "2026-12-13T06:15:21.828Z",
+    "readmeHash": "b917d48b27a9a7bc3a210bc7b0d3ee289d0d16f998fd8b52149f5f44b36923a2",
+    "generatedAt": "2026-12-13T21:32:27.279Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4130,14 +4127,14 @@
     "audit": "pass"
   },
   "BetterDB-inc/monitor": {
-    "summary": "BetterDB Monitor collects and stores Valkey and Redis monitoring data, including slowlogs, command patterns, client activity, and latency, for historical analysis. It supports on-demand traffic capture with filtering, replay, and JSON or CSV export, and can be run with Docker, a Kubernetes installation using Helm, or the CLI.",
+    "summary": "BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client activity, per-slot load, and anomaly signals, and can propose or run selected fixes with configurable limits and approval modes.",
     "highlights": [
-      "Query monitoring data across time ranges.",
-      "Capture and export live traffic.",
-      "Run with Docker, Kubernetes and Helm, or the CLI."
+      "Supports Valkey 8.x and 9.x, and Redis 6+.",
+      "Offers Docker, Kubernetes/Helm, and CLI setup.",
+      "Includes monitoring history with SQLite, PostgreSQL, or in-memory storage."
     ],
-    "readmeHash": "44b1d0d4b65d08115f7726661735a3d3fa39f55ca2b777e187d349449a3be22b",
-    "generatedAt": "2026-12-07T21:10:28.587Z",
+    "readmeHash": "117b095041142d85911863e06406f19c2f9d8be8b4ccac68060a212e0b39a6ff",
+    "generatedAt": "2026-12-13T21:32:27.941Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4280,14 +4277,14 @@
     "auditedAt": "2026-11-30T20:35:34.211Z"
   },
   "100yenadmin/fish-audio-hermes": {
-    "summary": "Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account status.",
+    "summary": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It supports expressive speech, voice search and creation, voice-note transcription, and live dictation, with setup and voice controls available through chat commands and Desktop.",
     "highlights": [
-      "Voice search, selection, cloning, and design",
-      "Speech-to-text and live dictation",
-      "Streaming voice replies in CLI and Desktop"
+      "Search, preview, and select community voices from chat.",
+      "Clone or design voices, with approval for chat-based cloning.",
+      "Live dictation and transcription tools include speaker turns and timestamps."
     ],
-    "readmeHash": "afff855805211b8e598edec5fdcbc8f22aea286f019dc7dbcea395dc84be869e",
-    "generatedAt": "2026-12-12T09:49:55.366Z",
+    "readmeHash": "a94c7e695eb7bdf0fbb64d878410672683ba4c4b6a741a09244bcbce42f88ca0",
+    "generatedAt": "2026-12-13T21:32:31.151Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4518,6 +4515,19 @@
     ],
     "readmeHash": "eecf7cd994f4377ba5f4f49797622a2ed2288d3a5be1f9d1f2d4723a3c7cdd9f",
     "generatedAt": "2026-12-13T06:15:25.179Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
+  },
+  "radres/hermes-plugin-call-me": {
+    "summary": "This Hermes plugin connects the agent to the /call-me phone app, letting approved phone numbers text the agent and receive replies. The agent can also call an allowed number, speak a message, and return the person's spoken answer as a transcript.",
+    "highlights": [
+      "Accepts messages only from numbers on the configured allowlist.",
+      "Supports calls, spoken replies, and voicemail transcripts.",
+      "Cron jobs can text the configured home number."
+    ],
+    "readmeHash": "1f43c353fead404db106919769e4dc2b3385a35649abf756911fcfb97b0e9fec",
+    "generatedAt": "2026-12-13T21:32:33.403Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

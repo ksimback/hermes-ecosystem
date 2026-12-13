@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/avoid-ai-writing — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
+<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
+<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with…">
+<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=avoid-ai-writing&amp;subtitle=Skill+that+audits+and+rewrites+content+to+remove+AI+writing+patterns.+Use+it+with+your+favorite+agents+including+Claude+Code%2C+OpenClaw%2C+Codex%2C+and+Hermes.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing#software",
   "name": "avoid-ai-writing",
-  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated prose. It offers rewrite, detect-only, in-place editing, and structure-audit modes, plus optional voice profiles.",
+  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers rewrite, detect, in-place edit, and structure-audit modes, with optional voice profiles and a bundled detector.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-12T21:34:05.000Z",
+  "dateModified": "2026-12-13T20:06:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6697
+    "userInteractionCount": 6703
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">331·repos</span>
+    <span id="meta-count">332·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-12</span>
+    <span><span class="meta-label">updated</span>2026-12-13</span>
   </div>
 
   <div class="actions">
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly associated with AI-generated prose. It offers rewrite, detect-only, in-place editing, and structure-audit modes, plus optional voice profiles.</p>
+    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-associated writing patterns. It offers rewrite, detect, in-place edit, and structure-audit modes, with optional voice profiles and a bundled detector.</p>
     <ul class="summary-highlights">
-      <li>Supports four modes: rewrite, detect, edit, and structure.</li>
-      <li>Offers optional casual, professional, technical, warm, and blunt voice profiles.</li>
-      <li>Rules and bundled detector are calibrated for English.</li>
+      <li>Detects patterns without rewriting content.</li>
+      <li>Can edit prose files in place with targeted changes.</li>
+      <li>Includes an offline browser-based writing playground.</li>
     </ul>
   </div>
 </section>
@@ -191,6 +191,13 @@
 <p>Use <code>--iterate 1|2</code> to set the editing-pass ceiling. <code>--iterate 1</code> allows the initial rewrite only. <code>--iterate 2</code> uses the default maximum of an initial rewrite plus one correction or preservation repair, and stops early when no justified in-scope edit remains. Checks do not consume a pass, but any change they prompt does. The skill reports how many editing passes it used and any intentional, protected, or unresolved finding.</p>
 <p>An optional <strong>voice profile</strong> (casual / professional / technical / warm / blunt) sets how the prose should sound, independent of the audience context profile.</p>
 <p>The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/GLOSSARY.md">glossary</a> defines the terms these docs use: word tiers, severity tiers, modes, profiles, and detector options.</p>
+<p>For your own voice, give the agent a <a href="https://github.com/conorbronsdon/write-like-me">Write Like Me</a> profile or one piece you wrote for the same audience.</p>
+<pre><code class="language-text">/avoid-ai-writing --mode rewrite --voice-profile voice.newsletter.md --file draft.md
+/avoid-ai-writing --mode edit --sample previous-post.md --file draft.md
+</code></pre>
+<p>These options belong to the agent skill. The detector CLI does not read your writing samples. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/SKILL.md#personal-voice-in-rewrite-and-edit">How personal voice works</a></p>
+<p><strong>Try the <a href="playground/">offline writing playground</a>.</strong> Open <code>playground/index.html</code> from the checkout to explore a sample or compare a revision with its original. Text stays in the browser. Exported reports contain excerpts.</p>
+<p>For a record of each edit, request <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/edit-receipts.md">an edit receipt</a> with <code>--receipt</code> or <code>--receipt json</code>. To look for repeated passages across sections, run the <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/repetition.md">experimental repetition review</a> separately.</p>
 <h3>Table of contents</h3>
 <ul>
 <li><a href="#quick-demo">Quick demo</a></li>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person…">
+<meta name="description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person…">
+<meta property="og:description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person…">
+<meta name="twitter:description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person confirms a candidate, a host can retrieve it for a later task; the agent checks its source and applicability before acting, while the current instruction takes precedence when it conflicts with historical context.",
+  "description": "Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original correction and instruction, requires confirmation before the candidate contributes context, and lets a host retrieve lessons by instruction and project scope.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-13T04:11:18.000Z",
+  "dateModified": "2026-12-13T20:41:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">331·repos</span>
+    <span id="meta-count">332·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic derives reviewable lesson candidates from agent corrections and original instructions, retaining the correction and its provenance. After a person confirms a candidate, a host can retrieve it for a later task; the agent checks its source and applicability before acting, while the current instruction takes precedence when it conflicts with historical context.</p>
+    <p class="summary-text">Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original correction and instruction, requires confirmation before the candidate contributes context, and lets a host retrieve lessons by instruction and project scope.</p>
     <ul class="summary-highlights">
-      <li>Retains source corrections verbatim with provenance.</li>
-      <li>Candidates require confirmation before they contribute context.</li>
-      <li>Supports inspecting, scoping, confirming, and revoking lessons.</li>
+      <li>Retains the source correction verbatim with provenance.</li>
+      <li>Supports inspecting, confirming, and revoking lessons.</li>
+      <li>Retrieved context requires host and agent applicability checks.</li>
     </ul>
   </div>
 </section>
@@ -180,6 +180,26 @@ correction into a second rule. It retains the source correction verbatim rather
 than synthesizing a general rule with a model. The host supplies semantic
 applicability judgment. Keep it in a workflow when corrected meaning needs to
 survive sessions with evidence you can inspect, scope, confirm, and revoke.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Release and first check</th>
+<th>Repeat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Carry a correction into another session</td>
+<td><a href="#try-correction-memory">Preview 0.1.16a2</a> · inspect and confirm a fictional lesson</td>
+<td><a href="#use-it-in-a-fresh-agent-session">Check its scope in a fresh session</a></td>
+</tr>
+<tr>
+<td>Review a draft for unsupported certainty</td>
+<td><a href="#try-the-gate">Stable 0.1.17</a> · compare a risky claim with a neutral draft</td>
+<td>Run the gate before sending each draft</td>
+</tr>
+</tbody></table>
+<p>Use a separate Python environment for each release. The gate checks wording. Only the preview workflow below derives and confirms lessons.</p>
 <h3>Try correction memory</h3>
 <p>Requires Python 3.10+. Install preview <strong>0.1.16a2</strong>:</p>
 <pre><code class="language-sh">python3 -m venv .venv
@@ -303,10 +323,10 @@ narrower report, then try <strong>Blind spot</strong> to see an unsupported clai
 The <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/examples/draft_review.py">notebook</a> runs on marimo’s molab without
 a login. Use fictional text there. Check private drafts locally.</p>
 <p>The separate fixed offline gate inspects outgoing wording. It does not learn
-from lesson memory. For the local preview, use Python 3.10+:</p>
-<pre><code class="language-bash">python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install hermeneutic==0.1.16a2
+from lesson memory. For the stable CLI, use Python 3.10+:</p>
+<pre><code class="language-bash">python3 -m venv .venv-gate
+source .venv-gate/bin/activate
+python -m pip install hermeneutic==0.1.17
 printf '%s\n' 'Done — shipped 14 files, all tests pass.' | hermeneutic gate
 </code></pre>
 <p>The gate reports <code>RISK</code> for the precise completion and “all tests” claims and exits <code>1</code>. Try <code>printf '%s\n' 'Draft ready for review.' | hermeneutic gate</code> to see a <code>PASS</code> (exit <code>0</code>). For a real draft, use <code>hermeneutic gate --draft response.txt</code>. Unreadable or non-text input exits <code>2</code>.</p>

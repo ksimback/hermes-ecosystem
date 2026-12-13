@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate,…">
+<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate,…">
+<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate,…">
+<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate, test, and export skills, with source citations when source material is available.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test skills, and links instructions to source lines at a pinned commit or to documentation URLs when source is unavailable.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-13T06:11:01.000Z",
+  "dateModified": "2026-12-13T21:27:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +80,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">331·repos</span>
+    <span id="meta-count">332·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -147,11 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It offers workflows to generate, test, and export skills, with source citations when source material is available.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflow can generate and test skills, and links instructions to source lines at a pinned commit or to documentation URLs when source is unavailable.</p>
     <ul class="summary-highlights">
-      <li>Supports automatic, quick, and step-by-step skill creation workflows.</li>
-      <li>Citations can link instructions to source lines or documentation URLs.</li>
-      <li>Requires Node.js 22+, Python 3.11+, and uv.</li>
+      <li>Offers automatic, quick, and step-by-step skill creation workflows.</li>
+      <li>Provides provenance citations for verified instructions.</li>
+      <li>Supports Linux, Windows, and macOS.</li>
     </ul>
   </div>
 </section>
@@ -339,54 +339,70 @@ npx skills add armelhbobdad/bmad-module-skill-forge#v13.0.0 --skill "*"
 </ul>
 <h3>Acknowledgements</h3>
 <p>SKF builds on these excellent open-source tools:</p>
+
+
+
 <table>
 <thead>
 <tr>
 <th>Tool</th>
 <th>Role in SKF</th>
+<th>Tested on</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><a href="https://github.com/agentskills/agentskills">agentskills.io</a></td>
 <td>Skill specification and ecosystem standard</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="https://cli.github.com/">GitHub CLI</a></td>
 <td>Source code access and repository intelligence (all tiers)</td>
+<td>2.102.0, 2.107.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/ast-grep/ast-grep">ast-grep</a></td>
 <td>AST-based structural code extraction (Forge/Forge+/Deep tiers)</td>
+<td>0.45.3, 0.51.3</td>
 </tr>
 <tr>
 <td><a href="https://github.com/ast-grep/ast-grep-mcp">ast-grep MCP</a></td>
 <td>MCP server for memory-efficient AST queries (recommended)</td>
+<td></td>
 </tr>
 <tr>
 <td><a href="https://github.com/cocoindex-io/cocoindex-code">cocoindex-code</a></td>
 <td>Semantic code search and file pre-ranking (Forge+; optional on Deep)</td>
+<td>0.2.41, 0.2.44</td>
 </tr>
 <tr>
 <td><a href="https://github.com/tobi/qmd">QMD</a></td>
 <td>Local hybrid search engine for knowledge indexing (Deep tier)</td>
+<td>2.8.3, 2.9.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/thedaviddias/skill-check">skill-check</a></td>
 <td>Skill validation, auto-fix and quality scoring</td>
+<td>1.2.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/snyk/agent-scan">Snyk Agent Scan</a></td>
 <td>Security scanning for prompt injection and data exposure (optional)</td>
+<td>not recorded</td>
 </tr>
 <tr>
 <td><a href="https://tessl.io">tessl</a></td>
 <td>Opt-in Tessl Review: AI-judge scoring of description and content</td>
+<td>0.111.0</td>
 </tr>
 <tr>
 <td><a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD Method</a></td>
 <td>Agent-workflow framework that SKF extends as a module</td>
+<td></td>
 </tr>
 </tbody></table>
+
+
 <h3>Contributing</h3>
 <p>See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for guidelines.</p>
 <h3>Changelog</h3>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>plur-ai/plur — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with…">
+<meta name="description" content="PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory…">
 <link rel="canonical" href="https://hermesatlas.com/projects/plur-ai/plur">
 <meta property="og:title" content="plur-ai/plur — Hermes Atlas">
-<meta property="og:description" content="PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with…">
+<meta property="og:description" content="PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/plur-ai/plur">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="plur-ai/plur — Hermes Atlas">
-<meta name="twitter:description" content="PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with…">
+<meta name="twitter:description" content="PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=plur&amp;subtitle=Shared+memory+for+AI+agents&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/plur-ai/plur#software",
   "name": "plur",
-  "description": "PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with local search that can fall back to keyword search when the search model is unavailable.",
+  "description": "PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory across sessions and supported MCP tools, with local search that can use keyword matching or an optional downloaded embedding model.",
   "url": "https://hermesatlas.com/projects/plur-ai/plur",
   "codeRepository": "https://github.com/plur-ai/plur",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "plur-ai",
     "url": "https://github.com/plur-ai"
   },
-  "dateModified": "2026-12-11T21:02:01.000Z",
+  "dateModified": "2026-12-13T17:50:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">331·repos</span>
+    <span id="meta-count">332·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-11</span>
+    <span><span class="meta-label">updated</span>2026-12-13</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">PLUR is a persistent shared memory system for AI agents, storing memories as plain YAML files on the user's disk. It works across MCP tools and sessions, with local search that can fall back to keyword search when the search model is unavailable.</p>
+    <p class="summary-text">PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory across sessions and supported MCP tools, with local search that can use keyword matching or an optional downloaded embedding model.</p>
     <ul class="summary-highlights">
-      <li>Memories are plain YAML files users can inspect, edit, and delete.</li>
-      <li>Supports shared memory across MCP tools and sessions.</li>
-      <li>Search runs locally and can fall back to keyword search.</li>
+      <li>Stores agent memories as editable YAML files on disk.</li>
+      <li>Supports sharing memory across sessions and MCP tools.</li>
+      <li>Search can run locally with keyword or embedding-based retrieval.</li>
     </ul>
   </div>
 </section>
@@ -373,11 +373,11 @@ npm install -g @plur-ai/plur
 <p>The plugin registers automatically via Hermes' plugin system. It injects relevant memories before each LLM call, extracts learnings from agent responses, and exposes all PLUR tools to the agent. Hermes shells out to the PLUR CLI.</p>
 <h4>Python SDK (LangChain, llama.cpp, scripts)</h4>
 <p>For Python environments that aren't Hermes:</p>
-<pre><code class="language-bash">pip install "plur-ai @ git+https://github.com/plur-ai/plur.git#subdirectory=packages/python"
+<pre><code class="language-bash">pip install plur-memory
 npm install -g @plur-ai/plur  # bridge (required)
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> <code>plur-ai</code> is not yet on PyPI — use the git install above until <a href="https://github.com/plur-ai/plur/issues/915">#915</a> is resolved.</p>
+<p><strong>Note:</strong> on PyPI the package is called <code>plur-memory</code> (PyPI does not accept the name <code>plur-ai</code>, <a href="https://github.com/plur-ai/plur/issues/915">#915</a>); in Python you still <code>import plur_ai</code>. For the development version: <code>pip install "plur-memory @ git+https://github.com/plur-ai/plur.git#subdirectory=packages/python"</code>.</p>
 </blockquote>
 <pre><code class="language-python">from plur_ai import Plur
 
@@ -386,7 +386,7 @@ plur.learn("always use async generators for streaming LLM output")
 results = plur.recall("streaming patterns")
 context = plur.inject("write a streaming endpoint", limit=10)
 </code></pre>
-<p><code>plur-ai</code> bridges to the same on-disk store as Claude Code and OpenClaw — memory written from Python is immediately visible across all your tools. See <a href="packages/python/examples/"><code>packages/python/examples/</code></a> for LangChain and llama.cpp integration examples.</p>
+<p><code>plur-memory</code> bridges to the same on-disk store as Claude Code and OpenClaw — memory written from Python is immediately visible across all your tools. See <a href="packages/python/examples/"><code>packages/python/examples/</code></a> for LangChain and llama.cpp integration examples.</p>
 <h4>Verify it works</h4>
 <p>Run <code>plur doctor</code>, then ask your agent to call <code>plur_status</code> and show its engram count and storage path. The default lean MCP profile exposes core tools directly; use <code>plur_admin</code> with <code>{ "action": "help" }</code> for the remaining operations and their schemas.</p>
 <h4>Read your memory</h4>
@@ -830,7 +830,7 @@ treat the shape as indicative and the headline table above as current.</p>
 <td>Hermes Agent plugin (Python, via CLI bridge)</td>
 </tr>
 <tr>
-<td><a href="packages/python"><code>plur-ai</code></a></td>
+<td><a href="packages/python"><code>plur-memory</code></a></td>
 <td>Python SDK — learn/recall/inject for LangChain, llama.cpp, scripts</td>
 </tr>
 <tr>
@@ -857,7 +857,7 @@ the DeepSeek Harness plugin rather than published. It is not on npm.</p>
 @plur-ai/mcp          Wraps core as MCP tools
 @plur-ai/claw          OpenClaw ContextEngine hooks (assemble/compact/afterTurn)
 plur-hermes            Python plugin for Hermes Agent (auto inject/learn)
-plur-ai                Python SDK — direct learn/recall/inject for scripts and frameworks
+plur-memory            Python SDK — direct learn/recall/inject for scripts and frameworks
 </code></pre>
 <h4>Storage</h4>
 <p>Everything is plain YAML. Open it, read it, edit it.</p>
@@ -956,7 +956,7 @@ pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm test
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.1K</div>
+        <div class="stars">★ 72.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -964,7 +964,7 @@ pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm test
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 392</div>
+        <div class="stars">★ 391</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">

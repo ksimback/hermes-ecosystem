@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/fish-audio-hermes — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice…">
+<meta name="description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta property="og:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice…">
+<meta property="og:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice…">
+<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fish-audio-hermes&amp;subtitle=Your+Hermes+agent+speaks+and+listens+with+Fish+Audio%3A+expressive+voices+in+80%2B+languages%2C+voice+design%2C+live+dictation.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes#software",
   "name": "fish-audio-hermes",
-  "description": "Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account status.",
+  "description": "Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It supports expressive speech, voice search and creation, voice-note transcription, and live dictation, with setup and voice controls available through chat commands and Desktop.",
   "url": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes",
   "codeRepository": "https://github.com/100yenadmin/fish-audio-hermes",
   "applicationCategory": "CommunicationApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-13T06:02:13.000Z",
+  "dateModified": "2026-12-13T17:47:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 360
+    "userInteractionCount": 362
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">331·repos</span>
+    <span id="meta-count">332·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,7 +120,7 @@
   <p class="project-desc">Your Hermes agent speaks and listens with Fish Audio: expressive voices in 80+ languages, voice design, live dictation.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 360</span>
+    <span class="stars">★ 362</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes CLI, supported messaging apps, and the Desktop app. It supports voice selection, cloning and design, speech-to-text, live dictation, and commands for setup and account status.</p>
+    <p class="summary-text">Fish Audio for Hermes is a plugin that connects Fish Audio speech and transcription features to Hermes CLI, supported messaging apps, and the Desktop app. It supports expressive speech, voice search and creation, voice-note transcription, and live dictation, with setup and voice controls available through chat commands and Desktop.</p>
     <ul class="summary-highlights">
-      <li>Voice search, selection, cloning, and design</li>
-      <li>Speech-to-text and live dictation</li>
-      <li>Streaming voice replies in CLI and Desktop</li>
+      <li>Search, preview, and select community voices from chat.</li>
+      <li>Clone or design voices, with approval for chat-based cloning.</li>
+      <li>Live dictation and transcription tools include speaker turns and timestamps.</li>
     </ul>
   </div>
 </section>
@@ -445,8 +445,9 @@ You can also switch before picking a voice.</li>
 <li>If you also want Fish to transcribe microphone input, open <strong>Voice settings</strong> and confirm <strong>Use Fish for dictation</strong>.
 This leaves disabled dictation off. Operator-managed settings stay locked.</li>
 <li>For voice conversations, check <strong>Hermes voice settings</strong>. <strong>Chained</strong> uses the speech and transcription
-providers. GPT-Live uses its own voice. A Fish preview tests only the sample. To check ordinary playback,
-try reading a short Hermes reply aloud, which can incur a charge.</li>
+providers. GPT-Live, Grok, Gemini and ElevenLabs use their own voices, and <strong>Auto</strong> (the default on new
+Hermes 1.0 profiles) uses GPT-Live, Grok or Gemini when one is set up. A Fish preview tests only the
+sample. To check ordinary playback, try reading a short Hermes reply aloud, which can incur a charge.</li>
 </ol>
 <p><img src="https://raw.githubusercontent.com/100yenadmin/fish-audio-hermes/main/docs/media/desktop-v1-settings.png" alt="Voice settings with separate speech and dictation controls, model, speed and voice names" loading="lazy" decoding="async"></p>
 <p>The Voices page follows Hermes Desktop's display language: English, Simplified Chinese (<code>zh</code>), Traditional Chinese
@@ -860,7 +861,7 @@ Fish Audio is a trademark of Hanabi AI Inc.</p>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
-        <div class="stars">★ 485</div>
+        <div class="stars">★ 486</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
