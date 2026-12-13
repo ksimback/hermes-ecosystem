@@ -27,14 +27,14 @@
     "auditedAt": "2026-07-13T09:00:21.383Z"
   },
   "NousResearch/hermes-agent-self-evolution": {
-    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA to evolve and evaluate Hermes Agent skill files through API calls, without GPU training. It builds evaluation datasets, checks candidate skills against constraints and holdout results, and writes outputs for review; applying a skill requires an improved run.",
+    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skill instructions through reflective search and evaluation. It builds evaluation datasets, checks candidate changes against constraints, and saves results; applying a skill requires a significantly improved run. The README also describes an experimental offline code-search feature that produces reports rather than automatic patches.",
     "highlights": [
-      "Skill-file evolution is implemented; other optimization phases are planned.",
-      "Supports synthetic, session-history, and hand-written evaluation datasets.",
-      "Applies changes only when the run shows significant improvement."
+      "Skill optimization is implemented; other optimization phases are planned.",
+      "Evaluation data can be synthetic, session-based, or golden.",
+      "Offline code search uses Lean and does not generate patches."
     ],
-    "readmeHash": "60a3c29415272df93c422c9a421e68e981f272e2e6f79c75e6bc5087becab917",
-    "generatedAt": "2026-12-13T21:31:48.916Z",
+    "readmeHash": "01a9d8a3a07c47c3625ab50679622f39d516f803112a75380668c36f0df361e9",
+    "generatedAt": "2026-12-13T22:05:05.836Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2712,14 +2712,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It checks files such as prompts, skills, tool definitions, and schemas for issues including ambiguous tool choices, missing bounds, and schema gaps, and reports findings with suggested fixes.",
+    "summary": "LintLang is a local, deterministic static linter for AI-agent instructions and tool interfaces. It reports issues such as ambiguous tool choices, schema gaps, and missing bounds, with file locations and suggested fixes. It can scan discovered or named files and output JSON, SARIF, or GitLab Code Quality reports.",
     "highlights": [
-      "Scans agent instructions, tool definitions, and schemas.",
-      "Supports JSON, SARIF, and GitLab Code Quality reports.",
-      "Provides a VS Code extension for checking unsaved instruction-file edits."
+      "Scans agent instructions, tool definitions, schemas, and supported Python literals",
+      "Includes a VS Code extension for checking unsaved instruction-file edits",
+      "Scans run without model calls or network access"
     ],
-    "readmeHash": "b03ad92f75c004d5958edf27e2a17efa563b3b5e7ffbe83bccdcc366f59a9d26",
-    "generatedAt": "2026-12-13T21:31:59.405Z",
+    "readmeHash": "28b4973daf9b89299367950088a857cbd80cd08328c1200ee76568464ea95567",
+    "generatedAt": "2026-12-13T22:05:12.802Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
