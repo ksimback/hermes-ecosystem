@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yantrikos/yantrikdb-hermes-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
+<meta name="description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default and an optional HTTP backend. It supports remembering and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
+<meta property="og:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default and an optional HTTP backend. It supports remembering and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate…">
+<meta name="twitter:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default and an optional HTTP backend. It supports remembering and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=yantrikdb-hermes-plugin&amp;subtitle=YantrikDB+memory+provider+for+NousResearch%2Fhermes-agent+%E2%80%94+self-maintaining+memory+with+benchmarked+recall%2C+self-tuning+ranking%2C+contradiction+tracking%2C+proactive+hygiene%2C+and+expla&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin#software",
   "name": "yantrikdb-hermes-plugin",
-  "description": "YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate canonicalization, contradiction tracking, and maintenance features such as consolidation and forgetting.",
+  "description": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default and an optional HTTP backend. It supports remembering and recalling information, returns scoring reasons with recall results, and includes features for canonicalization, contradiction tracking, and memory maintenance.",
   "url": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin",
   "codeRepository": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yantrikos",
     "url": "https://github.com/yantrikos"
   },
-  "dateModified": "2026-12-13T20:57:38.000Z",
+  "dateModified": "2026-12-14T05:09:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">332·repos</span>
+    <span id="meta-count">333·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-14</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YantrikDB is a memory provider plugin for Hermes Agent, with an in-process backend as the default. It supports memory recall with scoring reasons, duplicate canonicalization, contradiction tracking, and maintenance features such as consolidation and forgetting.</p>
+    <p class="summary-text">YantrikDB Hermes Plugin provides memory for Hermes Agent, with an embedded backend as the default and an optional HTTP backend. It supports remembering and recalling information, returns scoring reasons with recall results, and includes features for canonicalization, contradiction tracking, and memory maintenance.</p>
     <ul class="summary-highlights">
-      <li>Default embedded backend requires no separate server.</li>
-      <li>Recall results include reasons for retrieval.</li>
-      <li>Includes contradiction tracking and memory maintenance.</li>
+      <li>Embedded backend requires no separate server.</li>
+      <li>Recall results include a why_retrieved reason.</li>
+      <li>Includes contradiction tracking and canonicalization.</li>
     </ul>
   </div>
 </section>
@@ -726,6 +726,7 @@ turn a correction into a no-op.</p>
 </ul>
 <p><strong>How to re-run it</strong> — clone the repo, <code>scp tests/comparison/</code> to a Hermes-installed machine, <code>python3 runner_scale.py --all</code>. The harness will skip-with-honest-reason for any provider whose <code>is_available()</code> returns False (e.g. missing API key); for the ones that initialise, it produces a fresh <code>findings_scale.yaml</code>. Pull requests welcomed when accounts unlock more rows.</p>
 <p>Five lifecycle hooks: <code>on_session_end</code> auto-consolidates, <code>on_pre_compress</code> preserves high-salience memories through context compression, <code>on_memory_write</code> mirrors built-in <code>MEMORY.md</code> / <code>USER.md</code> additions, <strong><code>on_turn_start</code> (v0.10.0) adapts the prompt budget</strong> to the context Hermes reports as remaining — injecting less as the window fills, and exactly as much as before when the host says nothing — and <strong><code>on_delegation</code> (v0.10.0) persists what sub-agents found</strong> — Hermes calls it when a delegated child returns, and no other memory provider implements it, so elsewhere a sub-agent's finding dies with its session. Stored as an episodic memory in the parent's namespace, stamped with the child session id; bounded, fail-soft, disable with <code>YANTRIKDB_CAPTURE_DELEGATIONS=false</code>. The pre-compression gist write can be disabled with <code>YANTRIKDB_COMPRESSION_GIST=false</code>.</p>
+<p><strong>Secrets are scrubbed before anything is stored.</strong> Tokens, API keys, private key blocks, credentials in URLs, auth headers and secret-named assignments are replaced by typed placeholders such as <code>[REDACTED:github_token]</code> on every path that writes text: the user turn, extraction candidates, the conversation buffer, the compression gist, delegations, the <code>MEMORY.md</code> mirror, the automatic recall query (the engine keeps recall queries for knowledge-gap detection), and the write tools (<code>yantrikdb_remember</code>, <code>correct</code>, <code>resolve_conflict</code>, <code>tasks</code>, <code>skill_define</code>, and the <code>recall</code> query). Scrubbing cannot be turned off. It fails closed: if the scrubber errors, nothing is written and <code>yantrikdb_stats.write_outcomes</code> counts <code>&lt;path&gt;|failed|scrub-error</code>. <code>yantrikdb_remember</code> reports how many values it redacted, as a count. Long hex is ambiguous (a commit SHA and an old token look alike): <code>YANTRIKDB_SCRUB_HEX_MODE=cue</code> (default) keeps one next to a hash cue such as <code>commit</code> or <code>sha256:</code>, <code>strict</code> redacts all of them. Records written before this release are not rewritten.</p>
 <h3>Skills (opt-in, v0.3.0+)</h3>
 <p>Skills are <strong>procedural memory</strong>: reusable patterns the agent distills from observed success and pulls back next session. They live in YantrikDB's shared <code>skill_substrate</code> namespace alongside skills authored by other consumers (Lane B SDK, server handlers, WisePick). Hermes-authored skills are tagged <code>metadata.source=hermes</code> so any downstream consumer can filter them in or out cleanly.</p>
 <p><strong>Disabled by default.</strong> Adding the plugin to an existing Hermes install doesn't change the tool schema the model sees. Enable explicitly when you want the agentic skill loop:</p>
@@ -865,82 +866,7 @@ YANTRIKDB_INTEGRATION_TOKEN=ydb_... \
 <tbody><tr>
 <td>v0.1.0</td>
 <td>2026-04-14</td>
-<td>HTTP backend, 8 tools, 96 tests</td>
-</tr>
-<tr>
-<td>v0.2.0</td>
-<td>2026-05-09</td>
-<td>Embedded backend default, ~10 MB install, sub-ms recall</td>
-</tr>
-<tr>
-<td>v0.3.0</td>
-<td>2026-05-09</td>
-<td>Skill substrate bridge (opt-in)</td>
-</tr>
-<tr>
-<td>v0.3.1</td>
-<td>2026-05-09</td>
-<td>PyPI distribution + <code>yantrikdb-hermes</code> CLI installer</td>
-</tr>
-<tr>
-<td>v0.4.1</td>
-<td>2026-05-12</td>
-<td>Pluggable embedders (custom Python class via <code>YANTRIKDB_EMBEDDER_CLASS</code>)</td>
-</tr>
-<tr>
-<td>v0.4.2</td>
-<td>2026-05-12</td>
-<td>First-class <code>model2vec</code> + <code>sentence-transformers</code> loaders, auto-probed dim</td>
-</tr>
-<tr>
-<td>v0.5.0</td>
-<td>2026-05-31</td>
-<td>Active memory: the substrate stops waiting</td>
-</tr>
-<tr>
-<td>v0.6.0</td>
-<td>2026-06-05</td>
-<td>Benchmarked recall, self-tuning ranking, hygiene</td>
-</tr>
-<tr>
-<td>v0.7.0</td>
-<td>2026-06-29</td>
-<td>Gap-closers, conversation and task storage</td>
-</tr>
-<tr>
-<td>v0.8.0</td>
-<td>2026-07-13</td>
-<td>The self-directing substrate</td>
-</tr>
-<tr>
-<td>v0.9.0</td>
-<td>2026-07-17</td>
-<td>Idempotent writes, typed errors, contract gate</td>
-</tr>
-<tr>
-<td>v0.10.0</td>
-<td>2026-07-25</td>
-<td>The install is the product</td>
-</tr>
-<tr>
-<td>v0.13.0</td>
-<td>2026-08-05</td>
-<td>Built for fleets, not single agents</td>
-</tr>
-<tr>
-<td>v0.26.0</td>
-<td>2026-09-17</td>
-<td>Self-maintenance (<code>think()</code>) runs again on the default backend</td>
-</tr>
-<tr>
-<td>v0.27.0</td>
-<td>2026-09-19</td>
-<td>Multiplexed gateway keeps each profile's settings separate</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
+<td>HTTP backen</td>
 </tr>
 </tbody></table>
 <hr>
@@ -957,11 +883,11 @@ YANTRIKDB_INTEGRATION_TOKEN=ydb_... \
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.4K</div>
+        <div class="stars">★ 70.5K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.5K</div>
+        <div class="stars">★ 72.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -969,11 +895,11 @@ YANTRIKDB_INTEGRATION_TOKEN=ydb_... \
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
+        <div class="stars">★ 392</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 214</div>
+        <div class="stars">★ 215</div>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">

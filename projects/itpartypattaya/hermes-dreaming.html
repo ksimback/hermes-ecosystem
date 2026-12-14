@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. It checks conversation-derived candidates against stored memory, applies…">
+<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. Its script evaluates conversation-derived candidates against stored…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. It checks conversation-derived candidates against stored memory, applies…">
+<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. Its script evaluates conversation-derived candidates against stored…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. It checks conversation-derived candidates against stored memory, applies…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. Its script evaluates conversation-derived candidates against stored…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. It checks conversation-derived candidates against stored memory, applies screening and a wake gate, and presents proposals for the agent to handle through its regular memory tool; the script itself does not write memory.",
+  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. Its script evaluates conversation-derived candidates against stored memory, applies screening and a wake gate, and presents proposals for the agent to handle through its regular memory tool; the script itself does not write memory.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-13T17:17:23.000Z",
+  "dateModified": "2026-12-13T22:45:05.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">332·repos</span>
+    <span id="meta-count">333·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. It checks conversation-derived candidates against stored memory, applies screening and a wake gate, and presents proposals for the agent to handle through its regular memory tool; the script itself does not write memory.</p>
+    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. Its script evaluates conversation-derived candidates against stored memory, applies screening and a wake gate, and presents proposals for the agent to handle through its regular memory tool; the script itself does not write memory.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts mentioned by humans on distinct days.</li>
-      <li>Screens candidates for secrets, prompt injection, and expired events.</li>
-      <li>Records candidates and their provenance in a diary.</li>
+      <li>Corroborates facts using mentions on distinct days.</li>
+      <li>Records candidate provenance in memories/DREAMS.md.</li>
+      <li>Can skip waking the model on quiet nights.</li>
     </ul>
   </div>
 </section>
@@ -208,7 +208,9 @@ starts. A memory file close to its char limit counts as work (<code>memory_press
 writes silently, so otherwise nobody notices until facts stop being recorded.</li>
 <li><strong>A loss guard.</strong> If a large share of memory disappears overnight, or a long entry loses half of itself, the
 next report says so and names the entries that are gone. An entry the agent compressed, reworded, merged into
-another one or split in two is not a loss: its words and numbers are still in the entries it wrote.</li>
+another one or split in two is not a loss: its words and numbers are still in the entries it wrote. Neither is
+an entry moved out to a skill or a note under <code>skills/</code> or <code>notes/</code> (memory keeping a pointer): the diary
+says where it went, and nobody is woken for it.</li>
 <li><strong>Feedback to retrieval.</strong> A fact you rejected keeps its trust in the fact store, so the
 provider's prefetch goes on offering it. Such facts are listed with a ready
 <code>fact_feedback(unhelpful)</code> call, so a rejection teaches retrieval too.</li>
@@ -834,14 +836,9 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>judge.mode</code>, <code>judge.providers</code>, <code>judge.tau</code>, <code>judge.send_*</code>, <code>judge.max_attempts</code>, <code>judge.max_cost_usd</code></td>
-<td>the optional cloud judge: <code>off</code> (default) / <code>shadow</code> / <code>veto</code>; <code>jev</code> and / or <code>openai</code>, the first asked first; the veto threshold, 0.50–1 (default 0.50); what may be sent — <code>send_from</code> (<code>"trusted"</code> or chat ids), <code>send_sources</code>, <code>send_fact_stores</code>, <code>send_no_chat_sessions</code>; the night's limits (250 calls, $0.05). A section that breaks the schema turns the judge off and says why — see <a href="#optional-cloud-judge-off-by-default">Optional cloud judge</a></td>
+<td>the optional cloud judge: <code>off</code> (default) / <code>shadow</code> / <code>veto</code>; <code>jev</code> and / or <code>openai</code>, the first asked first; the veto threshold, 0.50–1 (default 0.50); what may be sent — <code>send_from</code> (<code>"trusted"</code> or chat ids), <code>send_sources</code>, <code>send_fact_stores</code>, <code>send_no_chat_sessions</code>; the night's limits (250 calls, $0.05). A section that breaks the schema turns the judge off and says why — see [Optional cloud judge](#optional-cl</td>
 </tr>
 </tbody></table>
-<h3>Safety and privacy</h3>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/files.png" alt="Files the skill reads and writes" loading="lazy" decoding="async"></p>
-<ul>
-<li><strong>Network:</strong> none by default. With the [cloud judge](#optional</li>
-</ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
 
@@ -856,11 +853,11 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.4K</div>
+        <div class="stars">★ 70.5K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.5K</div>
+        <div class="stars">★ 72.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -868,11 +865,11 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
+        <div class="stars">★ 392</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 214</div>
+        <div class="stars">★ 215</div>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
