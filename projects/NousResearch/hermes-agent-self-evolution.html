@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NousResearch/hermes-agent-self-evolution — Hermes Agent Core &amp; Official | Hermes Atlas</title>
-<meta name="description" content="Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills through model-based evaluation and evolutionary search. It can build…">
+<meta name="description" content="Hermes Agent Self-Evolution uses DSPy and GEPA to evolve and optimize Hermes Agent skills, tool descriptions, system prompts, and code. Runs use API calls to…">
 <link rel="canonical" href="https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution">
 <meta property="og:title" content="NousResearch/hermes-agent-self-evolution — Hermes Atlas">
-<meta property="og:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills through model-based evaluation and evolutionary search. It can build…">
+<meta property="og:description" content="Hermes Agent Self-Evolution uses DSPy and GEPA to evolve and optimize Hermes Agent skills, tool descriptions, system prompts, and code. Runs use API calls to…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NousResearch/hermes-agent-self-evolution — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills through model-based evaluation and evolutionary search. It can build…">
+<meta name="twitter:description" content="Hermes Agent Self-Evolution uses DSPy and GEPA to evolve and optimize Hermes Agent skills, tool descriptions, system prompts, and code. Runs use API calls to…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-self-evolution&amp;subtitle=%E2%9A%92+Evolutionary+self-improvement+for+Hermes+Agent+%E2%80%94+optimize+skills%2C+prompts%2C+and+code+using+DSPy+%2B+GEPA&amp;kind=project+%C2%B7+core">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution#software",
   "name": "hermes-agent-self-evolution",
-  "description": "Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills through model-based evaluation and evolutionary search. It can build evaluation datasets from synthetic, session, or golden examples, check candidate changes against constraints and a held-out set, and save results or apply an improved skill.",
+  "description": "Hermes Agent Self-Evolution uses DSPy and GEPA to evolve and optimize Hermes Agent skills, tool descriptions, system prompts, and code. Runs use API calls to generate and evaluate variants, apply constraints, and can write an improved skill back to its source.",
   "url": "https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution",
   "codeRepository": "https://github.com/NousResearch/hermes-agent-self-evolution",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "NousResearch",
     "url": "https://github.com/NousResearch"
   },
-  "dateModified": "2026-12-14T06:32:59.000Z",
+  "dateModified": "2026-12-14T22:24:47.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 5897
+    "userInteractionCount": 5942
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills through model-based evaluation and evolutionary search. It can build evaluation datasets from synthetic, session, or golden examples, check candidate changes against constraints and a held-out set, and save results or apply an improved skill.</p>
+    <p class="summary-text">Hermes Agent Self-Evolution uses DSPy and GEPA to evolve and optimize Hermes Agent skills, tool descriptions, system prompts, and code. Runs use API calls to generate and evaluate variants, apply constraints, and can write an improved skill back to its source.</p>
     <ul class="summary-highlights">
-      <li>No GPU training is required; optimization uses API calls.</li>
-      <li>Skill evaluation supports synthetic, session, and golden datasets.</li>
-      <li>Runs save evolved skills, diffs, metrics, and optimizer logs.</li>
+      <li>Supports synthetic, session-based, and golden evaluation datasets.</li>
+      <li>Checks skill changes against constraints and held-out examples.</li>
+      <li>Can create a pull request against hermes-agent.</li>
     </ul>
   </div>
 </section>
@@ -188,6 +188,7 @@ export HERMES_AGENT_REPO=~/.hermes/hermes-agent
 
 # Evolve a skill (synthetic eval data)
 python -m evolution.skills.evolve_skill \
+    --eval-model "${EVAL_MODEL:?choose the task model}" --optimizer-model "${OPTIMIZER_MODEL:?choose the reflection model}" \
     --skill github-code-review \
     --iterations 10 \
     --eval-source synthetic
@@ -195,12 +196,14 @@ python -m evolution.skills.evolve_skill \
 # Only for approved data: sends session text to model providers and stores local artifacts.
 # Includes Claude Code, Copilot and Hermes. Secret filtering is NOT anonymization.
 python -m evolution.skills.evolve_skill \
+    --eval-model "${EVAL_MODEL:?choose the task model}" --optimizer-model "${OPTIMIZER_MODEL:?choose the reflection model}" \
     --skill github-code-review \
     --iterations 10 \
     --eval-source sessiondb --allow-session-data
 
 # Re-use a saved dataset, or a hand-written golden set
 python -m evolution.skills.evolve_skill \
+    --eval-model "${EVAL_MODEL:?choose the task model}" --optimizer-model "${OPTIMIZER_MODEL:?choose the reflection model}" \
     --skill github-code-review \
     --eval-source golden --dataset-path datasets/skills/github-code-review
 </code></pre>
@@ -209,7 +212,8 @@ python -m evolution.skills.evolve_skill \
 <code>SKILL.md</code> / skill directory.</p>
 <h4>Models and providers</h4>
 <p>Models are <a href="https://docs.litellm.ai/docs/providers">LiteLLM model strings</a>.
-<code>--eval-model</code> runs the skill, judges responses and builds datasets;
+Live runs require both model flags. <code>--dry-run</code> needs neither and does not check model availability. Set <code>EVAL_MODEL</code> and <code>OPTIMIZER_MODEL</code> in the quick start to provider-qualified IDs you have provisioned. The separate external importer also requires <code>--model</code> for scoring, independently of session consent.</p>
+<p><code>--eval-model</code> runs the skill and supplies the default judge and dataset model;
 <code>--optimizer-model</code> writes GEPA's reflective edits and should be the stronger
 model. Any OpenAI-compatible endpoint works through LiteLLM's standard
 environment variables:</p>
@@ -271,8 +275,17 @@ overwrites the source <code>SKILL.md</code>, and only for an improved run.</li>
 <td>Skipped: too few examples (needs ≥2 train and ≥1 holdout)</td>
 </tr>
 </tbody></table>
+<p><code>python -m evolution.core.dataset_builder audit PATH</code> exits nonzero for repeated
+skill tasks even within one split. <code>repeated_tasks</code> gives one-based positions
+in the loaded splits, not source line numbers. The optimizer ignores case and
+punctuation around words when identifying repeats. If different answers share
+one visible task, include the missing evidence or remove the ambiguity; changing
+case IDs alone cannot distinguish the inputs.</p>
 <h4>Literal answers without a model judge</h4>
 <p>For tasks with one canonical answer, use <code>--eval-source golden --metric exact</code>.
+The default judge rejects golden datasets containing <code>exact:</code> or <code>json:</code> labels
+in any split before inference. Separate prose rubrics from these contracts;
+do not remove the prefixes to bypass the check. Exact runs cannot <code>--apply</code>.
 Every split must label <code>expected_behavior</code> as <code>exact:&lt;answer&gt;</code> (e.g. <code>exact:43</code>)
 or <code>json:&lt;object&gt;</code> (e.g. <code>json:{"path":"demo.txt","offset":1}</code>). JSON compares
 keys and typed values, not formatting or key order. Arrays remain ordered. Reject
@@ -395,7 +408,7 @@ Nested skill headers, removal of over half the body and edits to lines starting 
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/NousResearch/hermes-agent">
-        <div class="stars">★ 271.8K</div>
+        <div class="stars">★ 272.3K</div>
         <div class="name"><span class="org">NousResearch /</span> hermes-agent</div>
       </a>
       <a class="related-row" href="/projects/NousResearch/Hermes-Function-Calling">

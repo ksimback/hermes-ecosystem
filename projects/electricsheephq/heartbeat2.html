@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers. It runs checks in plain code and starts an agent turn when…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between user messages. It uses code checks to decide when…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers. It runs checks in plain code and starts an agent turn when…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between user messages. It uses code checks to decide when…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers. It runs checks in plain code and starts an agent turn when…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between user messages. It uses code checks to decide when…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers. It runs checks in plain code and starts an agent turn when work is due or a watcher condition is met, using the conversation’s model and settings for turn and message limits.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between user messages. It uses code checks to decide when work is due, and runs each wake as a turn in the associated chat and its model, subject to configured turn, message, and spending limits.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-13T17:52:27.000Z",
+  "dateModified": "2026-12-14T13:55:31.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-14</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watchers. It runs checks in plain code and starts an agent turn when work is due or a watcher condition is met, using the conversation’s model and settings for turn and message limits.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between user messages. It uses code checks to decide when work is due, and runs each wake as a turn in the associated chat and its model, subject to configured turn, message, and spending limits.</p>
     <ul class="summary-highlights">
-      <li>Watch files, processes, URLs, commands, and Hermes events.</li>
-      <li>View upcoming work and trigger history with `/pulse`.</li>
-      <li>Configure daily turn and message limits.</li>
+      <li>Schedules reminders, recurring checks, and role work.</li>
+      <li>Watches files, processes, URLs, commands, and Hermes events.</li>
+      <li>Provides `/pulse` commands to inspect activity and upcoming work.</li>
     </ul>
   </div>
 </section>
@@ -362,7 +362,7 @@
 <p>A role can name another role in the same chat with <code>handoff_to</code>: when it ends a turn with <code>progress</code> or <code>done</code> and a summary, the next role is brought forward within its usual limits and gets that result as work input. For example, research can hand off to drafting; an empty <code>handoff_to</code> clears the link.</p>
 <p>Optional: set <strong>Own time</strong> (<code>own_time_hours</code>, for example 6) to give the agent regular turns with no assigned task. On Discord, WhatsApp or Matrix, set <code>display.platforms.&lt;platform&gt;.tool_progress: off</code> so silent turns don't post progress bubbles.</p>
 <p>Once own time is active, ask the agent for an <strong>own-time span</strong>, or let it open one during its own-time turn. By default a span lasts up to an hour with at most four turns, at least 15 minutes apart. It uses the same wake and counts against your daily turn and priced-spend limits. The opening receipt reports any limits that shortened the request. HeartBeat leaves room for later wakes when a span opens. Follow-ups the agent creates during the span use the usual budgets, so they can still use that room. Ordinary own-time scheduling resumes after the span closes. Resting still uses a model turn and appears in the ledger. An own-time <code>no_change</code> does not build an idle streak, and low activity alone does not pause own time.</p>
-<p>The <strong>bridge</strong> keeps one active thread and a shelf across your profile's own-time turns. It is off in every chat until an owner sends <code>/pulse private here</code> there. For a messaging DM, the sender must pass Hermes slash admission and belong to its enabled <code>allow_admin_from</code> list, or the same platform's enabled <code>group_allow_admin_from</code> when the DM list is off. Telegram groups and topics use the group admin proof for <code>/pulse allow here</code>. Each topic is marked separately. Mark only chats where you are the only other person: in a group or topic marked private, a message from any member Hermes authorizes counts as yours and can bring in the private thread and postcards, including cards tucked in another private chat. Unmarking a chat stops new private context there. It doesn't withdraw its cards (#330) or remove private text already in that chat's session history, which Hermes keeps as usual and can replay on later turns of the same session. Local Desktop and TUI chats cannot be marked private yet (#319).</p>
+<p>The <strong>bridge</strong> keeps one active thread and a shelf across your profile's own-time turns. It is off in every chat until an owner sends <code>/pulse private here</code> there. For a messaging DM, the sender must pass Hermes slash admission and belong to its enabled <code>allow_admin_from</code> list, or the same platform's enabled <code>group_allow_admin_from</code> when the DM list is off. Telegram groups and topics use the group admin proof for <code>/pulse allow here</code>. Each topic is marked separately, and needs <code>/pulse private here alone</code>: your word that nobody else is in the group. Private groups need Hermes v1.0.2 or later, and groups marked in 0.6.0 or 0.6.1 need the new command. Mark only chats where you are the only other person. HeartBeat turns private mode off in a group or topic when it sees a message from anyone who isn't on the group admin list, but that is best effort: it can't see who reads the chat, Hermes doesn't show it every message, and messages from other bots don't count (#330). Unmarking a chat stops new private context there. It doesn't withdraw its cards (#330) or remove private text already in that chat's session history, which Hermes keeps as usual and can replay on later turns of the same session. Local Desktop and TUI chats cannot be marked private yet (#319).</p>
 <p>In private own-time turns, the agent can use <code>pulse(action="bridge", op="set")</code> to keep a title, an optional pointer and where it stopped. It can shelve, switch, finish or list threads. Workspace pointers are checked without reading the file. HeartBeat adds bridge context to the model's sidecar on plain-text own-time turns. If that context would exceed Hermes's per-hook output limit (<code>hooks.output_spill.max_chars</code>, default 10000), HeartBeat leaves it out for that turn rather than let Hermes truncate it or write it to a spill file.</p>
 <p>The agent can <strong>tuck a postcard</strong> during private own time. Up to three arrive, oldest first, in the model's sidecar on the next eligible plain-text owner turn in any marked chat, even if own time is off there. Only mention a card if the moment fits. A turn that ends successfully after a model request marks its cards shown. Unshown cards archive after seven days, and any live reservation stays with its turn. Each chat can tuck up to five. In private own time, <code>bridge list</code> shows that chat's tucked cards and a page of shown and archived cards. Use <code>before=&lt;last id&gt;</code> for the next page. <code>withdraw</code> takes a card out of circulation.</p>
 <p>HeartBeat skips delivery for a carried-over gateway steer, a stall notice or a selected held report with outcome <code>blocked</code> or <code>needs_attention</code>. An idle gateway <code>/steer</code>, an owner message queued behind a wake and a carried-over local steer look like ordinary owner turns. Local Desktop and TUI chats are ineligible while private marking there is unavailable.</p>
@@ -412,7 +412,7 @@ pulse tool results name the ignored setting.</p>
 </tr>
 <tr>
 <td><code>/pulse list</code> · <code>/pulse why &lt;id&gt;</code></td>
-<td>Active, proposed and paused items plus the 10 most recently created finished ones; <code>/pulse list all</code> shows everything. Why lists the last 10 trigger keys, states, reasons, matched/created and held-since times, and delivered yes/no</td>
+<td>Active, proposed and paused items plus the 10 most recently created finished ones; <code>/pulse list all</code> shows everything. Why lists the last 10 trigger keys, states, reasons, matched/created and held-since times, and delivered yes or no, with the reason when the chat refused the reply</td>
 </tr>
 <tr>
 <td><code>/pulse owntime on|off</code></td>
@@ -424,7 +424,7 @@ pulse tool results name the ignored setting.</p>
 </tr>
 <tr>
 <td><code>/pulse private here</code> · <code>/pulse private off here</code></td>
-<td>Owner only. Enable or disable use of the profile bridge in this messaging chat or Telegram topic. Mark only chats where you are the only other person (#330). <code>/pulse revoke here</code> clears the mark in the revoked scope</td>
+<td>Owner only. Enable or disable use of the profile bridge in this messaging chat. In a Telegram group or topic, use <code>/pulse private here alone</code>, and only if nobody else is in the group (#330). <code>/pulse revoke here</code> clears the mark in the revoked scope</td>
 </tr>
 <tr>
 <td><code>/pulse run &lt;id&gt;</code></td>
@@ -896,13 +896,7 @@ turn ("reply [SILENT]", no tools) that reads the cache and keeps it alive, so th
 <li><p>The ratio holds at any prompt size, because both costs scale with the prompt. That is why keep-warm skips small prompts (<code>keep_warm_min_tokens</code>), where a cold start is cheap anyway, and pauses after <code>keep_warm_idle_hours</code> without your messages, when the cache is unlikely to be used again.
 Prices differ by model and change over time; <code>/pulse ledger</code> shows the pings' own cost on its own row.</p>
 </li>
-<li><p>It pings only where a ping can pay off: on routes whose cache lasts 30 minutes or more, while the chat's prompt is at least
-<code>keep_warm_min_tokens</code>, and while you've written in the last <code>keep_warm_idle_hours</code>. When you come back, it starts again.</p>
-</li>
-<li><p>Any real turn in the chat (yours or a wake's) moves the next ping out, so an active chat gets no pings. It never pings a cache
-that has already gone cold.</p>
-</li>
-<li><p>Pings</p>
+<li><p>It pings only where a ping can pay off: on routes whose cache lasts 30 m</p>
 </li>
 </ul>
 <hr>
@@ -919,7 +913,7 @@ that has already gone cold.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 452</div>
+        <div class="stars">★ 453</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
@@ -943,7 +937,7 @@ that has already gone cold.</p>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
       </a>
       <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 94</div>
+        <div class="stars">★ 95</div>
         <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
       </a>
       <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">

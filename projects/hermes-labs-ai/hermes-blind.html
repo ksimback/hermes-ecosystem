@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermes-blind — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first real user turn into an inspectable Markdown recovery anchor.…">
+<meta name="description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta property="og:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first real user turn into an inspectable Markdown recovery anchor.…">
+<meta property="og:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first real user turn into an inspectable Markdown recovery anchor.…">
+<meta name="twitter:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-blind&amp;subtitle=Recovers+the+original+goal+of+a+long+Claude+Code+or+Codex+session+from+its+first+user+turn%2C+so+you+can+restate+it+before+continuing+%E2%80%94+plus+a+prompt+wrapper+that+adds+evidence+and+h&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind#software",
   "name": "hermes-blind",
-  "description": "Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first real user turn into an inspectable Markdown recovery anchor. It offers extraction modes, session discovery, and options to provide the anchor to an agent, including a Hermes Agent hook; it also includes an evidence-bound prompt wrapper for evaluation workflows.",
+  "description": "Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, adding evidence and uncertainty constraints without calling a model.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind",
   "codeRepository": "https://github.com/hermes-labs-ai/hermes-blind",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-13T01:31:57.000Z",
+  "dateModified": "2026-12-14T07:03:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-14</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first real user turn into an inspectable Markdown recovery anchor. It offers extraction modes, session discovery, and options to provide the anchor to an agent, including a Hermes Agent hook; it also includes an evidence-bound prompt wrapper for evaluation workflows.</p>
+    <p class="summary-text">Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, adding evidence and uncertainty constraints without calling a model.</p>
     <ul class="summary-highlights">
-      <li>Extracts initial user intent without using a model or network request</li>
-      <li>Supports Claude Code and Codex JSONL transcripts</li>
-      <li>Offers goals, first-sentence, and full extraction modes</li>
+      <li>Supports goals, first-sentence, and full extraction modes</li>
+      <li>Can discover recent local sessions or use a specified transcript</li>
+      <li>Works with Claude Code, Codex CLI, and Gemini CLI</li>
     </ul>
   </div>
 </section>
@@ -216,8 +216,21 @@ first user request as a Markdown anchor. Use the transcript path to pick the
 exact session:</p>
 <pre><code class="language-bash">hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9 --out recovery.md
 </code></pre>
-<p>Replace <code>9</code> with the turn you want to label in the anchor. Review
-<code>recovery.md</code> before reusing it in another session or sharing it.</p>
+<p>Replace <code>9</code> with the turn you want to label in the anchor. Check
+<code>stated_goal</code> against the first human request before reusing it.</p>
+<p><strong>Using Codex with AGENTS.md?</strong> In three Codex CLI 0.162.1 examples,
+the 0.4.1 release selected a workspace heading, included an attachment
+path, or missed a request starting with <code>&lt;plan&gt;</code>. If the anchor is wrong,
+keep it private and check the transcript directly.</p>
+<p>To try the fix without replacing your installation, use
+<a href="https://docs.astral.sh/uv/">uv</a> with this pinned source revision.
+The first run downloads and builds the package. Processing stays local.</p>
+<pre><code class="language-bash">uvx --from 'hermes-blind @ https://github.com/hermes-labs-ai/hermes-blind/archive/c6367d2a44eedad9ca6e147846e15b5cc82c5afd.zip' \
+  hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9
+</code></pre>
+<p>The command prints the anchor in your terminal. This revision uses Codex’s
+per-part labels when available. In older logs without labels, a pasted copy
+of a complete workspace instruction block can look identical to injected context.</p>
 <p>From the project directory for an active Claude Code or Codex session:</p>
 <pre><code class="language-bash">hermes-blind apply   --latest   --format auto   --turn 9   --out recovery.md
 </code></pre>
@@ -388,7 +401,7 @@ python -m hermes_blind.evidence --latest
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.7K</div>
+        <div class="stars">★ 73.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -404,7 +417,7 @@ python -m hermes_blind.evidence --latest
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
+        <div class="stars">★ 323</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

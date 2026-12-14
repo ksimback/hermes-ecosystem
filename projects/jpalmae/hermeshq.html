@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>jpalmae/hermeshq — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="HermesHQ is a Docker-based control plane designed to orchestrate and manage multiple Hermes Agent instances through a centralized web application. It provides…">
+<meta name="description" content="HermesHQ is a self-hosted web application for running Hermes Agent and Pi agents. It provides tools to design agents, manage relationships and shared tasks,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/jpalmae/hermeshq">
 <meta property="og:title" content="jpalmae/hermeshq — Hermes Atlas">
-<meta property="og:description" content="HermesHQ is a Docker-based control plane designed to orchestrate and manage multiple Hermes Agent instances through a centralized web application. It provides…">
+<meta property="og:description" content="HermesHQ is a self-hosted web application for running Hermes Agent and Pi agents. It provides tools to design agents, manage relationships and shared tasks,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/jpalmae/hermeshq">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="jpalmae/hermeshq — Hermes Atlas">
-<meta name="twitter:description" content="HermesHQ is a Docker-based control plane designed to orchestrate and manage multiple Hermes Agent instances through a centralized web application. It provides…">
+<meta name="twitter:description" content="HermesHQ is a self-hosted web application for running Hermes Agent and Pi agents. It provides tools to design agents, manage relationships and shared tasks,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeshq&amp;subtitle=HermesHQ+is+a+Docker-first+control+plane+for+running+and+operating+multiple+Hermes+Agent+instances+from+one+web+application.&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/jpalmae/hermeshq#software",
   "name": "hermeshq",
-  "description": "HermesHQ is a Docker-based control plane designed to orchestrate and manage multiple Hermes Agent instances through a centralized web application. It provides an operational layer for the Hermes runtime, featuring task dispatch, multi-agent delegation, and administrative controls such as RBAC and permission policies.",
+  "description": "HermesHQ is a self-hosted web application for running Hermes Agent and Pi agents. It provides tools to design agents, manage relationships and shared tasks, and inspect runs, schedules, approvals, and activity. The README documents installation with Docker and a one-line installer.",
   "url": "https://hermesatlas.com/projects/jpalmae/hermeshq",
   "codeRepository": "https://github.com/jpalmae/hermeshq",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "jpalmae",
     "url": "https://github.com/jpalmae"
   },
-  "dateModified": "2026-12-14T02:27:59.000Z",
+  "dateModified": "2026-12-14T15:39:04.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +80,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HermesHQ is a Docker-based control plane designed to orchestrate and manage multiple Hermes Agent instances through a centralized web application. It provides an operational layer for the Hermes runtime, featuring task dispatch, multi-agent delegation, and administrative controls such as RBAC and permission policies.</p>
+    <p class="summary-text">HermesHQ is a self-hosted web application for running Hermes Agent and Pi agents. It provides tools to design agents, manage relationships and shared tasks, and inspect runs, schedules, approvals, and activity. The README documents installation with Docker and a one-line installer.</p>
     <ul class="summary-highlights">
-      <li>Orchestrates multiple managed agents with separate workspaces and identities.</li>
-      <li>Provides per-agent Telegram and WhatsApp communication channels.</li>
-      <li>Enforces granular tool, path, and network permission policies.</li>
+      <li>Design agents with the V2 Builder.</li>
+      <li>View agent relationships and task dependencies.</li>
+      <li>Inspect runs, schedules, approvals, and activity.</li>
     </ul>
   </div>
 </section>
@@ -154,453 +154,146 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/readme-hero-dark.png" alt="HermesHQ dark hero" loading="lazy" decoding="async"></p>
-<h2>HermesHQ</h2>
-<p>HermesHQ is a Docker-first control plane for running and operating multiple <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> instances from one web application.</p>
-<blockquote>
-<p>[!WARNING]
-HermesHQ is under active development. Expect ongoing changes, rough edges, and occasional bugs while the product continues to evolve.</p>
-</blockquote>
-<p>It keeps Hermes as the real execution engine, then adds the operational layer around it:</p>
-<ul>
-<li>managed agents with separate workspaces and <code>HERMES_HOME</code></li>
-<li>web UI, RBAC, users, and assigned-agent scope</li>
-<li>task dispatch, schedules, runtime ledger, and activity stream</li>
-<li>hierarchy-aware inter-agent delegation</li>
-<li>per-agent Telegram and WhatsApp channels</li>
-<li><strong>Hermes Desktop integration</strong> — connect the official <a href="https://github.com/NousResearch/hermes-agent">Hermes Desktop</a> app to any managed agent, or enroll user machines so agents run on them as native Hermes profiles with central policy control</li>
-<li><strong>permission policies</strong> — granular tool/path/command/network rules with chaining (deny-wins), enforced on server tasks and on enrolled Desktop devices</li>
-<li><strong>full traceability</strong> — Desktop turns are recorded as tasks and activity entries, same as Telegram/WhatsApp consumption</li>
-<li>enterprise MCP access for Claude Code, Codex, Claude Desktop and other external AI clients</li>
-<li>provider presets, secrets vault, runtime profiles, and managed integrations, including AWS Bedrock and generic OpenAI-compatible endpoints</li>
-</ul>
-<p>Project landing page: <a href="https://jpalmae.github.io/hermeshq/">jpalmae.github.io/hermeshq</a><br>Controlled demo page: <a href="https://jpalmae.github.io/hermeshq/demo.html">jpalmae.github.io/hermeshq/demo.html</a></p>
-<a href="https://jpalmae.github.io/hermeshq/demo.html">
-  <img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/hermeshq-demo-preview.gif" alt="HermesHQ demo preview" width="100%">
-</a>
-
-<p>Click the preview above to open the demo page with player controls, or open the raw video directly: <a href="./frontend/public/manual/hermeshq-demo.mp4">HermesHQ demo video</a></p>
-<h3>Hermes Agent vs HermesHQ</h3>
-<p>HermesHQ does not replace <code>hermes-agent</code>; it orchestrates it.</p>
-<p>If you install and run <code>hermes-agent</code> directly on your machine, you get the Hermes runtime by itself:</p>
-<ul>
-<li>local CLI/TUI usage</li>
-<li>one local <code>HERMES_HOME</code></li>
-<li>direct prompt, tool, and plugin handling</li>
-<li>local sessions and config managed by the operator</li>
-</ul>
-<p>HermesHQ uses that same Hermes runtime underneath, but wraps it in a control plane:</p>
-<ul>
-<li>managed agents with separate workspaces and <code>HERMES_HOME</code></li>
-<li>web UI, RBAC, users, and assigned-agent scope</li>
-<li>task dispatch, schedules, runtime ledger</li>
-<li>inter-agent comms and hierarchy-aware delegation</li>
-<li>per-agent Telegram and WhatsApp channels</li>
-<li>Hermes Desktop access: remote bridge sessions and enrolled local runtimes (user machines, macOS and Windows) under the same policy system</li>
-<li>permission policies with chaining, applied to every execution surface including enrolled devices</li>
-<li>enterprise MCP credentials for exposing selected agents to external AI clients</li>
-<li>provider presets, secrets vault, and managed integrations, including AWS Bedrock and generic OpenAI-compatible endpoints</li>
-<li>runtime profiles and capability visibility</li>
-</ul>
-<p>In short:</p>
-<ul>
-<li><code>hermes-agent</code> alone = execution engine used directly</li>
-<li>HermesHQ = control plane plus managed multi-agent runtime built on top of Hermes</li>
-</ul>
-<h3>License</h3>
-<p>HermesHQ follows the same license as <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a>: MIT.</p>
-<h3>What It Looks Like</h3>
-<p>Default UI, without customer-specific branding:</p>
-<h4>Dashboard</h4>
-<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/dashboard.png" alt="HermesHQ dashboard" loading="lazy" decoding="async"></p>
-<h4>Agent Detail</h4>
-<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/agent-detail.png" alt="HermesHQ agent detail" loading="lazy" decoding="async"></p>
-<h4>Comms</h4>
-<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/comms.png" alt="HermesHQ comms" loading="lazy" decoding="async"></p>
-<h4>Integrations</h4>
-<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/integrations.png" alt="HermesHQ integrations" loading="lazy" decoding="async"></p>
-<h4>Settings</h4>
-<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/settings.png" alt="HermesHQ settings" loading="lazy" decoding="async"></p>
-<h3>Why HermesHQ</h3>
-<p>Hermes works well as a local runtime. HermesHQ adds the things teams usually need once they move from one agent to an actual operational setup:</p>
-<ul>
-<li>multiple agents with separate identity, prompts, skills, integrations, and channels</li>
-<li>central task dispatch and scheduled execution</li>
-<li>runtime traceability through ledger and activity events</li>
-<li>hierarchy-aware delegation and callbacks</li>
-<li>per-user access scope and admin controls</li>
-<li>Docker-based deployment, backup, and restore</li>
-</ul>
-<h3>Core Capabilities</h3>
-<h4>Runtime and Operations</h4>
-<ul>
-<li>strict local agent runtime via <code>hermes-agent</code></li>
-<li>runtime profiles for <code>standard</code>, <code>technical</code>, and <code>security</code></li>
-<li>task submission, cancellation, and scheduled runs</li>
-<li>TUI/PTY support for allowed profiles</li>
-<li>runtime ledger and activity stream</li>
-<li>real WebSocket event stream</li>
-</ul>
-<h4>Multi-Agent Control Plane</h4>
-<ul>
-<li>agent CRUD and local node bootstrap</li>
-<li>inter-agent comms with hierarchy-aware delegation rules</li>
-<li>delegate result callbacks back to the parent agent</li>
-<li>per-agent Telegram and WhatsApp channels with activity traceability</li>
-<li>assigned-agent scope for non-admin users</li>
-<li>enterprise MCP access with scoped credentials, per-agent allowlists, revocation, expiry and audit logs</li>
-</ul>
-<h4>Configuration and Governance</h4>
-<ul>
-<li>JWT auth</li>
-<li>admin/user RBAC</li>
-<li>self-service profile and password changes</li>
-<li>per-user theme override</li>
-<li>per-user language override with instance default</li>
-<li>secrets vault</li>
-<li>editable provider registry and presets, including AWS Bedrock (<code>aws_sdk</code>) and OpenAI-compatible API endpoints</li>
-<li>managed integration package catalog with install/uninstall and per-agent tests</li>
-</ul>
-<h4>Enterprise MCP Access</h4>
-<p>Admins can expose selected HermesHQ agents to MCP-capable clients without giving those clients full platform access.</p>
-<ol>
-<li>Open <code>Settings -&gt; External access</code>.</li>
-<li>Create an MCP credential, select the allowed agents, choose scopes, and optionally set expiry.</li>
-<li>Copy the token shown once.</li>
-<li>Point the client to the HermesHQ MCP endpoint <code>/mcp</code> with <code>Authorization: Bearer &lt;token&gt;</code>.</li>
-</ol>
-<p>For stdio-only clients such as some Claude Code or Codex setups, use the bridge script:</p>
-<pre><code class="language-bash">HERMESHQ_URL=https://your-hermeshq.example.com \
-HERMESHQ_MCP_TOKEN=hq_mcp_xxx \
-python3 scripts/hermeshq-mcp-stdio.py
-</code></pre>
-<p>The initial MCP toolset includes <code>list_agents</code>, <code>invoke_agent</code>, and <code>get_agent_task</code>.</p>
-<h4>UX</h4>
-<ul>
-<li>dashboard, agents, tasks, comms, users, settings, schedules</li>
-<li>English and Spanish UI</li>
-<li>in-app manual</li>
-<li>runtime capability visibility in <code>Settings</code> and per-agent <code>Integrations</code></li>
-<li>global Hermes TUI skin upload for admins</li>
-</ul>
-<h3>One-Line Install</h3>
-<p>HermesHQ installs and runs with Docker by default.</p>
-<p>The installer:</p>
-<ul>
-<li>installs Docker automatically on supported Linux hosts if it is missing</li>
-<li>enables the Docker service and adds the current user to the <code>docker</code> group</li>
-<li>downloads the current <code>main</code> branch tarball</li>
-<li>installs into <code>~/hermeshq</code></li>
-<li>preserves an existing <code>.env</code> if present</li>
-<li>preserves <code>.cloudflared.env</code> if present</li>
-<li>generates a new <code>.env</code> with bootstrap credentials on first install</li>
-<li>prints the final admin credentials at the end of the run</li>
-<li>rolls back a failed fresh install instead of leaving containers and images behind</li>
-<li>runs <code>docker compose up --build -d</code></li>
-</ul>
-<h4>Prerequisites</h4>
-<ul>
-<li><code>curl</code></li>
-<li><code>tar</code></li>
-<li><code>python3</code></li>
-</ul>
-<p>Docker is installed automatically on supported Linux hosts. On non-Linux systems, install Docker first.</p>
-<h4>Install</h4>
+    <h2>HermesHQ</h2>
+<p>HermesHQ is a self-hosted web application for running <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> and Pi agents. Use <strong>V2</strong> to design an agent, delegate work, resolve a blocked task and check what was actually delivered.</p>
+<p><a href="#one-line-install">Install</a> · <a href="https://jpalmae.github.io/hermeshq/#screens">Screenshots</a> · <a href="https://jpalmae.github.io/hermeshq/demo.html">Video examples</a> · <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/BUILDER.md">AI Builder</a> · <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/OPERATIONS.md">Operations</a> · <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/MCP_INTEGRATION.md">MCP</a> · <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/TEST_PLAN.md">Test plan</a></p>
+<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/v2/en/dependencies.webp" alt="V2 dependency map: the outline is ready, the time needs a decision and the invitation is waiting" loading="lazy" decoding="async"></p>
+<p><strong>Español:</strong> Entra en <code>/v2/manual</code> para ver la guía completa. En <strong>Mi cuenta</strong> puedes cambiar el idioma. Los <a href="https://jpalmae.github.io/hermeshq/demo.html">videos de ejemplo</a> tienen subtítulos en español e inglés.</p>
+<h3>See it in action</h3>
+<p>The videos were recorded in Chrome on a test installation. The sample agents and channels have Spanish names. Choose <strong>CC</strong> for English or Spanish captions. Processing waits have been shortened.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://jpalmae.github.io/hermeshq/demo.html#builder">Create an agent · 41 s</a></td>
+<td>Select a provider, edit a draft, create Alba and verify her first response.</td>
+</tr>
+<tr>
+<td><a href="https://jpalmae.github.io/hermeshq/demo.html#hierarchy">Change a supervisor · 28 s</a></td>
+<td>Move a card, then deliberately change who supervises the agent.</td>
+</tr>
+<tr>
+<td><a href="https://jpalmae.github.io/hermeshq/demo.html#traffic">Trace a delegation · 30 s</a></td>
+<td>Follow a request and its return message. Check the linked run.</td>
+</tr>
+<tr>
+<td><a href="https://jpalmae.github.io/hermeshq/demo.html#board">Unblock work · 43 s</a></td>
+<td>Post a decision, unblock the task and read the dependent task’s result.</td>
+</tr>
+</tbody></table>
+<h3>One-line install</h3>
+<p>On a <strong>fresh host</strong> with <code>curl</code>, <code>tar</code> and Python 3:</p>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/jpalmae/hermeshq/main/install.sh | bash
 </code></pre>
-<p>If the server has multiple interfaces, pass the public host or DNS name explicitly:</p>
-<pre><code class="language-bash">HERMESHQ_HOST=your-server-ip-or-dns curl -fsSL https://raw.githubusercontent.com/jpalmae/hermeshq/main/install.sh | bash
+<p>The installer can install Docker on supported Linux hosts. Elsewhere, install Docker with Compose first. It downloads <code>main</code> into <code>~/hermeshq</code>, estimates resources, generates <code>.env</code> and prints the initial administrator credentials. Save them privately. To supply an explicit host or plan capacity, pass variables to <strong>bash</strong>:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/jpalmae/hermeshq/main/install.sh | HERMESHQ_HOST=hq.example.org PLANNED_AGENTS=5 bash
 </code></pre>
-<h4>Useful Installer Overrides</h4>
-<ul>
-<li><code>INSTALL_DIR=/srv/hermeshq</code></li>
-<li><code>BRANCH=main</code></li>
-<li><code>HERMESHQ_HOST=your-server-ip-or-dns</code></li>
-<li><code>ADMIN_USERNAME=admin</code></li>
-<li><code>ADMIN_PASSWORD=YourPassword123!</code></li>
-<li><code>FRONTEND_PORT=3420</code></li>
-<li><code>BACKEND_PORT=8000</code></li>
-<li><code>SKIP_START=1</code></li>
-</ul>
-<h4>What You Get</h4>
-<ul>
-<li>frontend: <code>http://&lt;host&gt;:3420</code></li>
-<li>backend: <code>http://&lt;host&gt;:8000</code></li>
-<li>Docker-managed PostgreSQL and persistent workspaces</li>
-<li>final admin credentials printed at the end of install</li>
-<li>automatic rollback cleanup on failed first-time installs</li>
-</ul>
-<h3>Run With Docker Manually</h3>
-<pre><code class="language-bash">cp .env.example .env
-# Set JWT_SECRET, FERNET_KEY, ADMIN_PASSWORD and RUNTIME_RUNNER_TOKEN.
-docker compose up --build -d
+<p>Use <code>INSTALL_DIR</code> for another directory or <code>SKIP_START=1</code> to inspect the generated setup before starting. An existing <code>.env</code> and <code>.cloudflared.env</code> are preserved. For a running deployment, follow the <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/OPERATIONS.md#upgrade-and-rollback">upgrade and rollback procedure</a>.</p>
+<h4>Run with Docker manually</h4>
+<pre><code class="language-bash">git clone https://github.com/jpalmae/hermeshq.git
+cd hermeshq
+cp .env.example .env
 </code></pre>
-<p>Generate the runner credential with <code>openssl rand -hex 32</code>. Production tasks
-run in ephemeral containers, while native messaging gateways use isolated
-long-lived containers. Each receives only its own workspace, a private network,
-a read-only root filesystem, resource limits, and allowlisted outbound access.
-Add custom model-provider domains through <code>RUNTIME_EGRESS_ALLOWLIST</code>.</p>
-<p>Default URLs:</p>
-<ul>
-<li>frontend: <code>http://localhost:3420</code></li>
-<li>backend: <code>http://localhost:8000</code></li>
-</ul>
-<h3>Local Development</h3>
-<h4>Backend</h4>
-<pre><code class="language-bash">cd backend
-uv venv .venv
-uv pip install --python .venv/bin/python -r requirements.txt
-uv pip install --python .venv/bin/python git+https://github.com/NousResearch/hermes-agent.git
-.venv/bin/python -m uvicorn hermeshq.main:app --reload
+<p>Set independent persistent values for <code>POSTGRES_PASSWORD</code>, <code>JWT_SECRET</code>, <code>FERNET_KEY</code>, <code>ADMIN_PASSWORD</code> and <code>RUNTIME_RUNNER_TOKEN</code>. Use a Fernet key (32 random bytes encoded as URL-safe base64) and a 32–256 character URL-safe runner token. Keep <code>DEBUG=false</code> and <code>COOKIE_SECURE=true</code> in production. Configure HTTPS, public origin and <code>CORS_ORIGINS_JSON</code> for remote use.</p>
+<pre><code class="language-bash">docker compose up --build -d
+docker compose ps
+curl -fsS http://localhost:3420/api/health
 </code></pre>
-<p>API default URL: <code>http://localhost:8000</code></p>
-<p>Default login:</p>
-<ul>
-<li>username: <code>admin</code></li>
-<li>password: <code>admin123</code></li>
-</ul>
-<h4>Frontend</h4>
-<pre><code class="language-bash">cd frontend
-npm install
-npm run dev
-</code></pre>
-<p>Frontend dev URL: <code>http://localhost:5173</code></p>
-<h3>Managed Integrations</h3>
-<p>HermesHQ supports managed integration packages that are separate from the core runtime.</p>
-<p>Admins can:</p>
-<ul>
-<li>upload <code>.tar.gz</code> integration packages from <code>Settings -&gt; Integrations</code></li>
-<li>install or uninstall them globally</li>
-<li>enable and configure them per agent</li>
-<li>run per-agent connection tests</li>
-</ul>
-<p>Bundled managed integrations now also include voice presets:</p>
-<ul>
-<li><code>voice-edge</code>: local STT with <code>faster-whisper</code> plus Spanish/English TTS through <code>edge-tts</code></li>
-<li><code>voice-local</code>: local STT with <code>faster-whisper</code> plus fully local Piper TTS when <code>piper-tts</code> is installed in the runtime</li>
-</ul>
-<p>When enabled on an agent, these integrations write <code>stt:</code> and <code>tts:</code> blocks directly into the agent <code>HERMES_HOME/config.yaml</code>.</p>
-<p>Typical Spanish configuration:</p>
-<pre><code class="language-yaml">stt:
-  enabled: true
-  model: small
-  language: es
-
-tts:
-  enabled: true
-  voice: es-MX-JorgeNeural
-</code></pre>
-<p>Typical English configuration:</p>
-<pre><code class="language-yaml">stt:
-  enabled: true
-  model: small
-  language: en
-
-tts:
-  enabled: true
-  voice: en-US-GuyNeural
-</code></pre>
-<p>Operational notes:</p>
-<ul>
-<li><code>voice-edge</code> is available out of the box in the HermesHQ backend image because it now includes <code>faster-whisper</code> and <code>edge-tts</code></li>
-<li><code>voice-local</code> still requires <code>piper-tts</code> in the runtime environment; HermesHQ checks for that with <code>Test connection</code></li>
-<li><code>edge-tts</code> does not require an API key, but it is not fully offline in the same sense as Piper</li>
-</ul>
-<p>HermesHQ also includes an <code>Integration Factory</code> for administrators and <code>HQ Operator</code>.</p>
-<ul>
-<li>create a draft package scaffold from <code>Settings -&gt; Factory</code></li>
-<li>edit <code>manifest.yaml</code>, plugin files, health checks, and companion skill content in-browser</li>
-<li>validate the draft before publication</li>
-<li>publish the draft directly into <code>Managed Integrations</code>, where it becomes installable and usable by <code>standard</code> agents once enabled per agent</li>
-</ul>
-<p>This turns <code>HQ Operator</code> into a practical builder/publisher for reusable capabilities instead of leaving every new skill or plugin as a one-off technical artifact.</p>
-<h4>Integration Factory Flow</h4>
-<p>Typical flow:</p>
+<p>Open <a href="http://localhost:3420">localhost:3420</a> on the host or use your HTTPS origin. The UI proxies API and WebSocket traffic. The default Compose stack includes the frontend, backend, PostgreSQL, runtime runner and egress proxy. The backend and database do not need public ports.</p>
+<h3>First run</h3>
 <ol>
-<li>open <code>Settings -&gt; Factory</code></li>
-<li>create a draft with a unique <code>slug</code>, human-readable <code>name</code>, description, and template</li>
-<li>review and edit the generated files:<ul>
-<li><code>manifest.yaml</code></li>
-<li><code>plugin/__init__.py</code></li>
-<li><code>plugin/plugin.yaml</code></li>
-<li>optional <code>healthcheck.py</code></li>
-<li>optional <code>actions.py</code></li>
-<li>optional <code>skill/SKILL.md</code></li>
-</ul>
-</li>
-<li>use <code>Validate</code> to check:<ul>
-<li>package structure</li>
-<li>manifest/profile declarations</li>
-<li>plugin metadata</li>
-<li>Python syntax for every <code>*.py</code> file</li>
-</ul>
-</li>
-<li>use <code>Publish</code> when validation is clean</li>
-<li>go to <code>Settings -&gt; Integrations</code> and confirm the package is now in the managed catalog</li>
-<li>enable that integration per agent from <code>Agent -&gt; Integrations</code></li>
-<li>complete required fields and secrets, then run <code>Test connection</code></li>
+<li>Sign in with the generated account. Change its password under <strong>My account</strong>. A normal sign-in opens <code>/v2</code>; local sign-in also restores a requested in-app link. Complete the email code if MFA is enabled. Use <strong>Forgot password</strong> for local recovery or your organization’s identity service for SSO.</li>
+<li>Check <strong>Nodes</strong>. Under <strong>Settings → Secrets</strong>, store a credential. In <strong>Providers</strong> select the correct preset, endpoint, active model and secret reference. Check model access under <strong>Network egress</strong>.</li>
+<li>Open <strong>Builder</strong> as an administrator. Choose a chat-completions provider or use the configured instance default. Describe a goal, select an example or dictate a request. Review the transcript before sending. The selected model also powers the new agent.</li>
+<li>Review the name, instructions, engine, profile, policy, node and connectors. Deselect unnecessary connectors. Start with <code>standard</code> and the installation network list. Choose <strong>Create Agent</strong>. The manual form is available under <strong>Agents → New agent</strong>.</li>
+<li>Check <strong>Diagnostics → Test model</strong> for <code>MODEL_OK</code> with the current configuration. In <strong>Conversation</strong>, ask: “Twelve of sixteen seats are booked. What percentage is full and how many seats are left?” Verify <strong>75% and four seats</strong> in the run.</li>
 </ol>
-<p>Important behavior:</p>
+<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/v2/en/builder.webp" alt="V2 Builder with provider selection, six starting examples and voice controls" loading="lazy" decoding="async"></p>
+<p>Changing the provider requires a fresh draft review. If a model returns HTTP 410, select an available provider and resend. Reloading the same tab restores saved edits; after 30 idle minutes or a backend restart, send another message to resume the draft. <strong>New session</strong> clears it. Keep credentials in Secrets.</p>
+<h3>Map and shared board</h3>
+<p>Open <code>/v2/map</code>, expand the map in <strong>Overview</strong> or <strong>Board</strong>, or open <strong>Relationships</strong> on an agent. Search and filter by team, engine, state or channel. Select a card to inspect related work. A user sees only authorized agents and channels.</p>
+<table>
+<thead>
+<tr>
+<th>Map</th>
+<th>Meaning</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="frontend/public/manual/v2/en/hierarchy.webp">Hierarchy</a></td>
+<td>Configured supervisor → agent</td>
+<td>Drag to save a personal browser layout. Admins use <strong>Edit hierarchy → Save supervisor</strong> for real changes. Cycles are rejected. Saving restarts the agent’s active messaging channels.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/traffic.webp">Communication</a></td>
+<td>Sender → recipient, up to 300 recent visible messages</td>
+<td>Inspect direct messages, broadcasts, delegations and results. Use <strong>Comms</strong> to open the run behind a delegation.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/dependencies.webp">Dependencies</a></td>
+<td>Prerequisite → dependent task, up to 200 tasks, open first</td>
+<td>Dashed lines indicate unmet requirements. Separate ready, waiting and blocked work. Open the selected task on the board.</td>
+</tr>
+</tbody></table>
+<p><strong>Try the workshop example.</strong> Create an empty channel with an available agent and a user. Ask task #1 for a 30-minute workshop outline. Make #2 depend on #1 and ask it to block until someone chooses a time. Make #3 depend on #2 and ask for an invitation using that time. Enter prerequisite numbers from your own channel. Post “10:00 in the morning” on #2, then select <strong>Unblock</strong>. Verify the submission and the invitation on #3. A comment alone does not resume work.</p>
+<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/v2/en/board.webp" alt="V2 board showing the time decision, its thread and the waiting invitation" loading="lazy" decoding="async"></p>
+<h3>Where to check a result</h3>
+<table>
+<thead>
+<tr>
+<th>V2 screen</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="frontend/public/manual/v2/en/dashboard.webp">Overview</a> <code>/v2</code></td>
+<td>Fleet health and success rate: full successes divided by finished successes, partials and failures. Cancelled, queued and running work is excluded.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/runs.webp">Runs</a> <code>/v2/tasks</code></td>
+<td>Prompt, origin, timestamps, output files, tool results and end reason. A board request can have multiple execution attempts.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/schedules.webp">Schedules</a> <code>/v2/schedules</code></td>
+<td>Preview triggers in the chosen time zone. Check version, prompt, output format, notifications and history.</td>
+</tr>
+<tr>
+<td>Approvals <code>/v2/approvals</code></td>
+<td>Approve or reject specific actions, review proposed schedules and reconcile uncertain outcomes before retrying.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/audit.webp">Activity</a> <code>/v2/audit</code></td>
+<td>Trace run events, telemetry and administrative changes. Agent <strong>Deliveries</strong> shows notification history and the recorded destination. <code>ack</code> means connector pickup only.</td>
+</tr>
+<tr>
+<td><a href="frontend/public/manual/v2/en/diagnostics.webp">Diagnostics</a></td>
+<td>Compare configuration, calls observed in the last 20 finished runs and actual results. Test again after configuration changes.</td>
+</tr>
+</tbody></table>
+<h3>Runtime profiles and permissions</h3>
+<p>HermesHQ adds workspaces, access control, scheduling, messaging and supervision around the underlying engines. Select Hermes or Pi independently from the profile and policy. Manage <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/hermes-versioning.md">Hermes versions</a> in the catalog and test a pinned agent before changing the default.</p>
 <ul>
-<li>publishing keeps the draft record, so you can continue iterating and republish later</li>
-<li>published drafts become uploaded managed integrations</li>
-<li>standard users still do not author code; they consume approved integrations after an admin enables them</li>
-<li><code>HQ Operator</code> exposes matching administrative tools for the same lifecycle: list, create, edit files, validate, publish, and delete drafts</li>
+<li><code>standard</code> restricts terminal and process use. Higher-privilege profiles such as <code>technical</code> and <code>security</code> are explicit choices.</li>
+<li>Under <strong>Settings → Permission policies</strong>, review tool, path, command, approval and network rules. Choose inheritance, an open public network with exceptions or a closed domain list. Denials win and closed lists intersect by domain coverage.</li>
+<li>Under <strong>Agent → Permissions</strong>, simulate a tool or destination and check the actual loaded capabilities. The installation list remains the network default. Settings changes expose the saved and proxy revisions.</li>
+<li>Enrolled devices use a local profile. Assign a policy before enrollment, follow the per-device activation steps and verify offline tool blocking. Existing clients with older modes need a local update, synchronization and restart.</li>
 </ul>
-<p>HermesHQ also supports uploaded <code>standard</code>-compatible integrations built as real plugins instead of shell wrappers. A practical example is <code>gamma-app</code>, which can be uploaded as an integration package and then enabled on administrative agents to create presentations, documents, webpages, and social content through Gamma's public API.</p>
-<p>This separation is intentional:</p>
-<ul>
-<li>skills describe behavior</li>
-<li>integration packages install real plugins/tools</li>
-<li>runtime profiles decide which capabilities are allowed</li>
-</ul>
-<p>Typical package requirements:</p>
-<ul>
-<li><code>manifest.yaml</code> with slug, version, supported profiles, fields, and actions</li>
-<li><code>plugin/</code> with <code>__init__.py</code> and <code>plugin.yaml</code></li>
-<li>optional <code>healthcheck.py</code> and <code>actions.py</code></li>
-<li>optional <code>skill/</code> companion content for agent guidance</li>
-<li>secrets referenced through HermesHQ <code>Settings -&gt; Secrets</code>, not hardcoded into the package</li>
-</ul>
-<h3>Runtime Profiles</h3>
-<p>Agents now declare a <code>runtime profile</code>:</p>
-<ul>
-<li><code>standard</code></li>
-<li><code>technical</code></li>
-<li><code>security</code></li>
-</ul>
-<p>In the current phase:</p>
-<ul>
-<li><code>standard</code> blocks TUI access</li>
-<li><code>standard</code> blocks terminal/process usage in task execution</li>
-<li>built-in capabilities are visible in <code>Settings -&gt; Runtime built-ins</code></li>
-<li>each agent shows effective capabilities in <code>Agent -&gt; Integrations</code></li>
-</ul>
-<p>This is already real enforcement for <code>standard</code> versus technical/security agents, even though the deeper execution-plane split is still a later phase.</p>
-<h3>Hermes Agent Versions</h3>
-<p>HermesHQ can manage multiple Hermes Agent builds side by side and assign them per agent or as the instance default.</p>
-<p><code>Settings -&gt; Hermes Versions</code> now has two paths:</p>
-<ul>
-<li><code>Upstream releases</code>: HermesHQ queries the real upstream Hermes repository and lists actual tags plus the package version detected from each release</li>
-<li><code>Manual catalog entry</code>: still available for advanced cases, but the backend now validates the <code>release_tag</code> against upstream before saving</li>
-</ul>
-<p>Recommended flow:</p>
-<ol>
-<li>open <code>Settings -&gt; Hermes Versions</code></li>
-<li>use <code>Refresh upstream tags</code></li>
-<li>review the real upstream list</li>
-<li>click <code>Add to catalog</code> on the release you want</li>
-<li>use <code>Install</code> to materialize it under <code>/app/workspaces/_hermes_versions/&lt;version&gt;</code></li>
-<li>optionally set it as the instance default or pin it on specific agents</li>
-</ol>
-<p>Important behavior:</p>
-<ul>
-<li>HermesHQ now treats the upstream Hermes repo as the source of truth for release tags</li>
-<li><code>release_tag</code> is validated before save and before install, so broken tags fail early instead of failing only during <code>git checkout</code></li>
-<li>when HermesHQ can detect a package version from upstream metadata, it proposes that as the catalog version automatically</li>
-<li>if the catalog label differs from the runtime version detected after install, HermesHQ surfaces a warning so rollout decisions are made against the real runtime version</li>
-</ul>
-<h3>Backup and Restore</h3>
-<p>HermesHQ now has a first-class instance backup flow in <code>Settings -&gt; General -&gt; Backup &amp; Restore</code>.</p>
-<p>From the UI, an admin can:</p>
-<ul>
-<li>create a passphrase-encrypted backup archive</li>
-<li>optionally include activity logs, task/conversation history, terminal transcripts, and messaging session stores</li>
-<li>validate a backup archive before import</li>
-<li>restore the archive in:<ul>
-<li><code>replace</code> mode for disaster recovery into a fresh instance</li>
-<li><code>merge</code> mode to upsert the backup into the current instance</li>
-</ul>
-</li>
-</ul>
-<p>The backup archive includes:</p>
-<ul>
-<li>instance settings and branding metadata</li>
-<li>provider catalog and Hermes version catalog</li>
-<li>users, agent assignments, and encrypted secrets</li>
-<li>agents, messaging channels, scheduled tasks, templates, and integration drafts</li>
-<li>branding assets, TUI skins, agent/user assets, uploaded integration packages</li>
-<li>agent workspaces and managed <code>HERMES_HOME</code> state</li>
-</ul>
-<p>Restore behavior:</p>
-<ul>
-<li>secrets are decrypted only with the backup passphrase</li>
-<li>restored agents and messaging channels are normalized back to <code>stopped</code></li>
-<li>HermesHQ then re-syncs restored agent installations</li>
-<li>if managed Hermes runtime versions are in the catalog, HermesHQ attempts to reinstall them on the target server</li>
-</ul>
-<p>The older shell scripts still exist as a lower-level fallback:</p>
-<ul>
-<li><a href="https://github.com/jpalmae/hermeshq/blob/main/scripts/backup-instance.sh"><code>scripts/backup-instance.sh</code></a></li>
-<li><a href="https://github.com/jpalmae/hermeshq/blob/main/scripts/restore-instance.sh"><code>scripts/restore-instance.sh</code></a></li>
-</ul>
-<p>Those scripts capture PostgreSQL, <code>/app/workspaces</code>, <code>.env</code>, and <code>.cloudflared.env</code> for Docker-first server migration scenarios.</p>
-<h3>Operational Notes</h3>
-<ul>
-<li>The Docker stack uses PostgreSQL 16 and the backend connects through <code>asyncpg</code>.</li>
-<li><code>docker-compose.yml</code> reads ports, admin bootstrap credentials, PostgreSQL credentials, CORS origins, and frontend API base from <code>.env</code>.</li>
-<li>The frontend falls back to the current browser hostname for API and WebSocket calls if <code>VITE_API_BASE_URL</code> is not explicitly set.</li>
-<li>Production builds should normally leave <code>VITE_API_BASE_URL</code> empty so the frontend uses the safe <code>/api</code> reverse-proxy path.</li>
-<li>HermesHQ now refuses frontend builds that try to bake <code>localhost</code>, <code>127.0.0.1</code>, <code>::1</code>, or <code>0.0.0.0</code> into <code>VITE_API_BASE_URL</code>. Use <code>ALLOW_LOCAL_API_BASE=true</code> only for an intentional local-only build.</li>
-<li>Task execution is strict: if <code>hermes-agent</code> is missing, the agent has no valid credentials, or the provider rejects the request, the task is marked <code>failed</code>.</li>
-<li>Telegram bot tokens should be attached to only one active HermesHQ instance at a time. Running the same bot in two environments causes Telegram polling conflicts.</li>
-<li>UI localization affects the application chrome only. It does not rewrite backend error payloads, Hermes TUI output, or model-generated content already stored in tasks/logs.</li>
-</ul>
-<h3>Included In This Cut</h3>
-<h4>Backend</h4>
-<ul>
-<li>JWT auth</li>
-<li>per-user theme preference override</li>
-<li>per-user language preference override</li>
-<li>instance-wide default language</li>
-<li>self-service profile and password change for the current user</li>
-<li>admin/user RBAC with assigned-agent scope</li>
-<li>local node bootstrap</li>
-<li>agent CRUD</li>
-<li>per-agent avatar upload</li>
-<li>task submission/cancellation</li>
-<li>strict local agent runtime via <code>hermes-agent</code></li>
-<li>activity feed</li>
-<li>WebSocket event stream</li>
-<li>inter-agent comms with hierarchy-aware delegation rules</li>
-<li>secrets vault</li>
-<li>provider registry with editable presets</li>
-<li>runtime profiles for standard, technical, and security agents</li>
-<li>managed integration package catalog with install/uninstall and per-agent tests</li>
-<li>templates</li>
-<li>scheduled tasks</li>
-<li>workspace explorer APIs</li>
-<li>local PTY WebSocket</li>
-<li>installed skill deletion per agent</li>
-</ul>
-<h4>Frontend</h4>
-<ul>
-<li>English/Spanish UI localization</li>
-<li>login screen</li>
-<li>dashboard overview</li>
-<li>agents list/detail</li>
-<li>tasks board</li>
-<li>nodes</li>
-<li>comms</li>
-<li>settings</li>
-<li>in-app user manual with screenshots</li>
-<li>self-service <code>My Account</code></li>
-<li>users and assignments</li>
-<li>workspace editor</li>
-<li>PTY terminal pane</li>
-<li>per-agent integrations section with declarative config forms</li>
-<li>per-agent Telegram and WhatsApp channel management</li>
-<li>Telegram and WhatsApp message traceability in agent activity logs</li>
-<li>per-user operator avatar</li>
-<li>instance-wide Hermes TUI skin upload for admins</li>
-</ul>
-<h3>UI Fonts</h3>
-<p>The UI loads these Google Fonts globally:</p>
-<ul>
-<li><code>Doto</code></li>
-<li><code>Space Grotesk</code></li>
-<li><code>Space Mono</code></li>
-</ul>
+<p><img src="https://raw.githubusercontent.com/jpalmae/hermeshq/main/frontend/public/manual/v2/en/permissions.webp" alt="V2 permissions showing a simulated domain check" loading="lazy" decoding="async"></p>
+<h3>Managed integrations</h3>
+<p>Install the package in <strong>Settings → Integrations</strong>, enable it for an agent, fill required fields and secret references, then test a real operation. <strong>Factory</strong> lets administrators scaffold, validate and publish a package. Include <code>manifest.yaml</code>, <code>plugin/__init__.py</code> and <code>plugin/plugin.yaml</code>; add health checks, actions and a companion skill as needed.</p>
+<p>Use <strong>Channels</strong> for Telegram, linked WhatsApp, Kapso, Teams, Google Chat and SixAgentic. Configure channel identities separately from board membership. Voice uses Whisper for transcription and Edge TTS or a locally installed Piper voice for synthesis. Review Microsoft 365 consent in <strong>My account</strong> and scopes under agent <strong>Integrations</strong>.</p>
+<p>For external clients, see the <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/MCP_INTEGRATION.md">MCP guide</a>. Create a scoped credential for specific agents in <strong>Settings → External access</strong>. Public chat uses separate keys. Use the in-app guide for Cloud tenants, templates, device enrollment and channel setup.</p>
+<h3>Backup and restore</h3>
+<p><strong>Settings → General</strong> exports a portable ZIP with passphrase-protected secrets. Choose optional history, validate the ZIP and review counts before merge or replace. The host scripts use a separate <code>.tar.gz</code> with PostgreSQL, workspaces and environment files. Keep both formats private. Follow the <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/OPERATIONS.md#back-up-and-restore">backup and restore runbook</a> and rehearse on an isolated host before replacing data.</p>
+<h3>Development</h3>
+<p>Use <code>unstable</code> for feature work. Follow <a href="https://github.com/jpalmae/hermeshq/blob/main/AGENTS.md">AGENTS.md</a> for setup and the <a href="https://github.com/jpalmae/hermeshq/blob/main/frontend/README.md">frontend guide</a> for API configuration, checks and OpenAPI generation. Run backend tests with <code>python -m pytest tests/ -q</code> from <code>backend</code> against disposable PostgreSQL. The <a href="https://github.com/jpalmae/hermeshq/blob/main/docs/TEST_PLAN.md">functional plan</a> covers clean installations, browsers, both engines and release checks.</p>
+<h3>License</h3>
+<p>HermesHQ follows the MIT license of <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a>.</p>
 
   </section>
 </details>

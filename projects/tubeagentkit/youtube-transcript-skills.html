@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tubeagentkit/youtube-transcript-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta name="description" content="An Agent Skill that lets compatible AI agents fetch YouTube transcripts, search videos and channels, browse channel content and playlists, and retrieve video…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta property="og:description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta property="og:description" content="An Agent Skill that lets compatible AI agents fetch YouTube transcripts, search videos and channels, browse channel content and playlists, and retrieve video…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta name="twitter:description" content="YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content…">
+<meta name="twitter:description" content="An Agent Skill that lets compatible AI agents fetch YouTube transcripts, search videos and channels, browse channel content and playlists, and retrieve video…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=youtube-transcript-skills&amp;subtitle=YouTube+transcript+Agent+Skill+for+Claude+Code%2C+Cursor%2C+Codex+and+OpenClaw%3A+fetch+YouTube+video+transcripts%2C+search+videos%2C+browse+channels+and+playlists.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills#software",
   "name": "youtube-transcript-skills",
-  "description": "YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation options, API key setup, and endpoints for transcripts, video and channel details, comments, and related videos.",
+  "description": "An Agent Skill that lets compatible AI agents fetch YouTube transcripts, search videos and channels, browse channel content and playlists, and retrieve video and channel details through the getyoutubetranscript.com API. The README documents installation for several agent tools and says the skill guides users through obtaining and saving an API key on first use.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-skills",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
-  "dateModified": "2026-12-14T06:14:07.000Z",
+  "dateModified": "2026-12-14T08:07:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YouTube Transcript Agent Skill helps compatible AI agents fetch YouTube transcripts, search videos and channels, and browse channel and playlist content through the getyoutubetranscript.com public API. The README documents installation options, API key setup, and endpoints for transcripts, video and channel details, comments, and related videos.</p>
+    <p class="summary-text">An Agent Skill that lets compatible AI agents fetch YouTube transcripts, search videos and channels, browse channel content and playlists, and retrieve video and channel details through the getyoutubetranscript.com API. The README documents installation for several agent tools and says the skill guides users through obtaining and saving an API key on first use.</p>
     <ul class="summary-highlights">
-      <li>Supports multiple Agent Skills-compatible tools.</li>
-      <li>Can search YouTube videos and channels.</li>
-      <li>Includes playlist and channel browsing.</li>
+      <li>Fetch transcripts and search YouTube videos or channels</li>
+      <li>Browse channel uploads, Shorts, livestreams, playlists, and posts</li>
+      <li>Retrieve video details, comments, and channel statistics</li>
     </ul>
   </div>
 </section>
@@ -169,10 +169,16 @@
 <h3>Install</h3>
 <pre><code class="language-bash">npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-transcript
 </code></pre>
-<p><strong>ClawHub (OpenClaw/ClawdBot/Moltbot):</strong></p>
-<pre><code class="language-bash">npx clawhub@latest install tubeagentkit/youtube-transcript
+<p><strong>OpenClaw (from <a href="https://clawhub.ai/tubeagentkit/skills/youtube-transcript">ClawHub</a>):</strong></p>
+<pre><code class="language-bash">openclaw skills install @tubeagentkit/youtube-transcript
 </code></pre>
+<p>Older setups (ClawdBot/Moltbot) can use the ClawHub CLI instead: <code>npx clawhub@latest install tubeagentkit/youtube-transcript</code>.</p>
 <p><strong>Agensi marketplace:</strong> also listed at <a href="https://www.agensi.io/skills/youtube-transcript-transcripts-search-channel-data">agensi.io</a> (free).</p>
+<h4>Joint skill with Kling AI</h4>
+<p><a href="https://github.com/tubeagentkit/youtube-transcript-skills/blob/main/skills/youtube-tutorial-to-kling-visual/SKILL.md">youtube-tutorial-to-kling-visual</a> turns a concept from your own YouTube tutorial into an original image or short explainer clip. The transcript stays on our side; only the brief you approve is sent to Kling.</p>
+<pre><code class="language-bash">npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-tutorial-to-kling-visual
+</code></pre>
+<p>It needs the Kling AI Global plugin: setup guide at <a href="https://kling.ai/app/mcp/guide">kling.ai/app/mcp/guide</a>, plugin and skills at <a href="https://github.com/klingai-tech/claude-plugin">klingai-tech/claude-plugin</a>.</p>
 <p><strong>Manual (git clone):</strong></p>
 <pre><code class="language-bash">git clone https://github.com/tubeagentkit/youtube-transcript-skills.git
 cp -r youtube-transcript-skills/skills/youtube-transcript ~/.claude/skills/
@@ -472,7 +478,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.5K</div>
+        <div class="stars">★ 37.6K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
@@ -480,7 +486,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 3.4K</div>
+        <div class="stars">★ 3.5K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
       <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">

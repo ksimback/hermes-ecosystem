@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-context-os — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Context OS keeps durable project context and workflows in plain Markdown in a Git-backed repository. Its adapters let supported coding agents use shared…">
+<meta name="description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:title" content="conorbronsdon/agent-context-os — Hermes Atlas">
-<meta property="og:description" content="Context OS keeps durable project context and workflows in plain Markdown in a Git-backed repository. Its adapters let supported coding agents use shared…">
+<meta property="og:description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-context-os — Hermes Atlas">
-<meta name="twitter:description" content="Context OS keeps durable project context and workflows in plain Markdown in a Git-backed repository. Its adapters let supported coding agents use shared…">
+<meta name="twitter:description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-context-os&amp;subtitle=Portable%2C+evolving+agent+context+and+workflow+layer+that+works+across+Claude+Code%2C+Codex%2C+Hermes+Agent%2C+OpenClaw%2C+Cursor%2C+Devin+and+other+compatible+coding+agents.+All+backed+by+Gi&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os#software",
   "name": "agent-context-os",
-  "description": "Context OS keeps durable project context and workflows in plain Markdown in a Git-backed repository. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.",
+  "description": "Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os",
   "codeRepository": "https://github.com/conorbronsdon/agent-context-os",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-08T06:19:33.000Z",
+  "dateModified": "2026-12-14T18:34:02.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-08</span>
+    <span><span class="meta-label">updated</span>2026-12-14</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Context OS keeps durable project context and workflows in plain Markdown in a Git-backed repository. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.</p>
+    <p class="summary-text">Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.</p>
     <ul class="summary-highlights">
-      <li>Includes adapters for Claude Code, Codex, OpenClaw, and other agents.</li>
-      <li>Supports reviewable memory proposals, handoffs, and decision logs.</li>
-      <li>Integrations are documented and remain opt-in.</li>
+      <li>Imports selected chats, instructions, memory exports, and documents.</li>
+      <li>Includes adapters for Claude Code, Codex, and other listed agents.</li>
+      <li>Keeps integrations opt-in; nothing is enabled automatically.</li>
     </ul>
   </div>
 </section>
@@ -619,7 +619,7 @@ root before a nested Git boundary.</p>
 <p>Each fact should have one canonical home. <code>ROUTING.md</code> points an agent to the right file instead of copying the same context across prompts.</p>
 <h3>Skills and memory</h3>
 <p>A skill is a Markdown workflow for a task you repeat. Provider-neutral skills belong in <code>.agents/skills/&lt;name&gt;/SKILL.md</code>. Claude Code can add a thin adapter under <code>.claude/commands/</code>; Codex discovers the repository skill directly. <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/first-skill.md">Build a first portable skill</a> after the core loop is working, or follow <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/projects/README.md">the portable skill structure</a> for a shared workflow.</p>
-<p>Claude Code auto-memory is a separate, host-specific layer. The repository includes a typed <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/auto-memory.md">auto-memory specification</a> and the <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/dream-architecture.md"><code>/dream</code> curator</a>, which creates proposals before anything writes back. Shared continuity still belongs in <code>state/</code> and <code>sessions/</code> so another supported agent can use it.</p>
+<p>Claude Code auto-memory is a separate, host-specific layer. Context OS owns state, routing and session handoffs; it does not curate memory. A fact that a repository file states stays in that file, and anything else an agent should carry between sessions belongs to a memory tool that points at those files instead of copying them. <a href="https://github.com/conorbronsdon/tendmemory">tendmemory</a> is a planned companion for that job. It is in design, has no release date and runs nothing yet. Until a replacement has been tested, the repository keeps its typed <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/auto-memory.md">auto-memory specification</a> and the <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/dream-architecture.md"><code>/dream</code> curator</a>, which creates proposals before anything writes back, and changes them only to fix them. Shared continuity still belongs in <code>state/</code> and <code>sessions/</code> so another supported agent can use it. See <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/memory-across-agents.md#memory-tools">memory across agents</a>.</p>
 <h3>Safety and validation</h3>
 <ul>
 <li>Review generated context before writing or committing it.</li>
@@ -766,7 +766,7 @@ behavior of an installed agent version or an external service.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.7K</div>
+        <div class="stars">★ 73.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -782,7 +782,7 @@ behavior of an installed agent version or an external service.</p>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
+        <div class="stars">★ 323</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

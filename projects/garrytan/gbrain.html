@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain provides AI agents with shared, cited memory stored in plain Markdown, using linked pages and frontmatter to create typed graph relationships. It…">
+<meta name="description" content="GBrain gives AI agents shared, cited memory stored as plain Markdown, with retrieval through MCP or its CLI. It supports local keyword and graph retrieval…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain provides AI agents with shared, cited memory stored in plain Markdown, using linked pages and frontmatter to create typed graph relationships. It…">
+<meta property="og:description" content="GBrain gives AI agents shared, cited memory stored as plain Markdown, with retrieval through MCP or its CLI. It supports local keyword and graph retrieval…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain provides AI agents with shared, cited memory stored in plain Markdown, using linked pages and frontmatter to create typed graph relationships. It…">
+<meta name="twitter:description" content="GBrain gives AI agents shared, cited memory stored as plain Markdown, with retrieval through MCP or its CLI. It supports local keyword and graph retrieval…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain provides AI agents with shared, cited memory stored in plain Markdown, using linked pages and frontmatter to create typed graph relationships. It supports local keyword and graph retrieval, with optional hybrid search, and can be accessed through MCP or a CLI; a hosted option is also available.",
+  "description": "GBrain gives AI agents shared, cited memory stored as plain Markdown, with retrieval through MCP or its CLI. It supports local keyword and graph retrieval without API keys by default, as well as Postgres and a hosted service; synthesis uses a connected agent or a chat API key.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-12-14T06:27:45.000Z",
+  "dateModified": "2026-12-14T22:28:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 34321
+    "userInteractionCount": 34346
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain provides AI agents with shared, cited memory stored in plain Markdown, using linked pages and frontmatter to create typed graph relationships. It supports local keyword and graph retrieval, with optional hybrid search, and can be accessed through MCP or a CLI; a hosted option is also available.</p>
+    <p class="summary-text">GBrain gives AI agents shared, cited memory stored as plain Markdown, with retrieval through MCP or its CLI. It supports local keyword and graph retrieval without API keys by default, as well as Postgres and a hosted service; synthesis uses a connected agent or a chat API key.</p>
     <ul class="summary-highlights">
-      <li>Stores notes as plain Markdown with wikilinks and frontmatter.</li>
-      <li>Offers local MCP and CLI access.</li>
-      <li>Hosted service is available at gbrain.io.</li>
+      <li>Stores notes as plain Markdown with linked, typed graph edges.</li>
+      <li>Provides MCP and CLI access to local or hosted memory.</li>
+      <li>Default local retrieval uses keywords and a typed knowledge graph.</li>
     </ul>
   </div>
 </section>
@@ -158,6 +158,9 @@
     <h1><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/gbrain-wordmark-light.svg"><img src="https://raw.githubusercontent.com/garrytan/gbrain/main/docs/images/brand/gbrain-wordmark.svg" alt="GBrain" height="52"></picture></h1>
 
 <p><strong>GBrain gives your AI agents shared, cited memory over plain Markdown.</strong> Save a decision in Claude Code and retrieve it in Codex, Cursor, or ChatGPT over MCP or the CLI.</p>
+<blockquote>
+<p><strong>When a decision changes, can your agent find the correction?</strong> In our <a href="https://github.com/garrytan/gbrain-evals/blob/cd05f6734fbc660307729f6b9e31c799287a9583/docs/benchmarks/2026-12-14-learn-scale-v2.md">2,160-trial synthetic benchmark</a>, on the 36-task evaluation over 100,000 synthetic records, each of three models scored <strong>18 of 36 (50.0%)</strong> with keyword search. Marking outdated records and following citations to corrections in an isolated retrieval harness raised each model to <strong>34 of 36 (94.4%, +44.4 percentage points)</strong>. We tested a research prototype harness, not a released version of GBrain.</p>
+</blockquote>
 <p><strong>Every time AI gets smarter, your entire past should become more useful.</strong></p>
 <p>A research paper you saved three years ago. An experiment that failed. A conversation you had with a customer before you understood what they were asking for. Good retrieval gives the latest models access to knowledge you’ve spent a lifetime accumulating.</p>
 <p>Your knowledge should compound independently of which AI you use. That’s why GBrain is open source. You own your notes, you can inspect how they’re retrieved, and you’re free to change models without starting over.</p>
@@ -434,7 +437,7 @@ gbrain setup claude-code --instructions-only
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 72.7K</div>
+        <div class="stars">★ 73.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -450,7 +453,7 @@ gbrain setup claude-code --instructions-only
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
+        <div class="stars">★ 323</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

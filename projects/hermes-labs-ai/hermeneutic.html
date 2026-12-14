@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
+<meta name="description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
+<meta property="og:description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original…">
+<meta name="twitter:description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original correction and instruction, requires confirmation before the candidate contributes context, and lets a host retrieve lessons by instruction and project scope.",
+  "description": "Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session can retrieve it by instruction and project scope; the fresh agent checks whether it applies before acting. The README describes this lesson workflow as a preview and says no automatic global host hook is installed.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-13T20:41:55.000Z",
+  "dateModified": "2026-12-14T15:44:05.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">333·repos</span>
+    <span id="meta-count">334·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-14</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic is a preview tool for retaining attributed corrections so agents can consider them in later tasks. It derives a candidate from the original correction and instruction, requires confirmation before the candidate contributes context, and lets a host retrieve lessons by instruction and project scope.</p>
+    <p class="summary-text">Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session can retrieve it by instruction and project scope; the fresh agent checks whether it applies before acting. The README describes this lesson workflow as a preview and says no automatic global host hook is installed.</p>
     <ul class="summary-highlights">
-      <li>Retains the source correction verbatim with provenance.</li>
-      <li>Supports inspecting, confirming, and revoking lessons.</li>
-      <li>Retrieved context requires host and agent applicability checks.</li>
+      <li>Preserves correction provenance and fingerprints.</li>
+      <li>Requires signed approval before lessons become active.</li>
+      <li>Supports lesson inspection, retrieval, and revocation.</li>
     </ul>
   </div>
 </section>
@@ -158,7 +158,7 @@
     <div align="center">
 
 <h2>Hermeneutic</h2>
-<img src="https://raw.githubusercontent.com/hermes-labs-ai/hermeneutic/v0.1.16a2/assets/hermeneutic-banner.jpg" alt="Hermeneutic — understanding in between" width="900">
+<img src="https://raw.githubusercontent.com/hermes-labs-ai/hermeneutic/v0.1.18a1/assets/hermeneutic-banner.jpg" alt="Hermeneutic — understanding in between" width="900">
 
 <p><strong>Carry the meaning of a correction into the next task.</strong></p>
 <p>Preview: attributed, scoped correction memory for coding agents.</p>
@@ -171,15 +171,14 @@ correct it: the dirty plates on the table belong to that task too. Later, a
 fresh agent receives “wash the dishes after supper.” You should not have to
 teach the same scope correction again.</p>
 <p>Hermeneutic derives a reviewable lesson candidate from the original correction
-and instruction. Inspect that attributed source and confirm it for the project's
+and instruction. A human reviewer signs the candidate for the project's
 scope. A fresh agent can then retrieve it for a later instruction, check whether
 it applies, and change the relevant action. The current instruction controls
 when it conflicts with historical context.</p>
-<p>You correct the agent once; the default path does not ask you to rewrite that
-correction into a second rule. It retains the source correction verbatim rather
-than synthesizing a general rule with a model. The host supplies semantic
-applicability judgment. Keep it in a workflow when corrected meaning needs to
-survive sessions with evidence you can inspect, scope, confirm, and revoke.</p>
+<p>By default, Hermeneutic copies the correction into a candidate without using
+a model to write a rule. A missing ending could change when the lesson
+applies. Clipped corrections and old excerpts of uncertain length stay out of
+lesson context, even with an explicit interpretation. See <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/lesson-memory.md#bounds-and-local-storage">excerpt limits and compatibility</a>.</p>
 <table>
 <thead>
 <tr>
@@ -190,7 +189,7 @@ survive sessions with evidence you can inspect, scope, confirm, and revoke.</p>
 </thead>
 <tbody><tr>
 <td>Carry a correction into another session</td>
-<td><a href="#try-correction-memory">Preview 0.1.16a2</a> · inspect and confirm a fictional lesson</td>
+<td><a href="#try-correction-memory">Preview 0.1.18a1</a> · inspect and confirm a fictional lesson</td>
 <td><a href="#use-it-in-a-fresh-agent-session">Check its scope in a fresh session</a></td>
 </tr>
 <tr>
@@ -201,10 +200,11 @@ survive sessions with evidence you can inspect, scope, confirm, and revoke.</p>
 </tbody></table>
 <p>Use a separate Python environment for each release. The gate checks wording. Only the preview workflow below derives and confirms lessons.</p>
 <h3>Try correction memory</h3>
-<p>Requires Python 3.10+. Install preview <strong>0.1.16a2</strong>:</p>
+<p>Install preview <strong>0.1.18a1</strong> with Python 3.10+. Approval also requires
+OpenSSH <code>ssh-keygen</code> with <code>-Y sign</code> and <code>-Y verify</code> support.</p>
 <pre><code class="language-sh">python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install hermeneutic==0.1.16a2
+python -m pip install hermeneutic==0.1.18a1
 </code></pre>
 <p>The exact version pin selects this prerelease; no <code>--pre</code> flag is needed.
 The <a href="https://pypi.org/project/hermeneutic/">stable release</a> is available separately. The lesson workflow is a preview with
@@ -227,10 +227,22 @@ cue. It retains provenance and fingerprints. Candidates do not contribute
 context until confirmed.</p>
 <p>In <code>lessons</code>, check that the candidate's <code>status</code> is <code>candidate</code>, its <code>scope</code>
 is <code>home/kitchen</code>, and <code>provenance.episode.user_correction</code> mentions the dirty
-plates on the table. Then confirm the ID for this packaged example. For your
-own corrections, use the <code>id</code> of the candidate you inspected:</p>
-<pre><code class="language-sh">hermeneutic confirm lesson-6623732f3fb451793386613d \
-  --memory "$demo_dir/lessons.json" &gt;/dev/null &amp;&amp;
+plates on the table. For <strong>this fictional demo only</strong>, run the following
+as the reviewer in a private shell. Choose a passphrase when prompted.
+For a real deployment, <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/lesson-memory.md#reviewer-setup">separate the reviewer from the agent</a>
+and keep the key outside the host.</p>
+<pre><code class="language-sh">ssh-keygen -t ed25519 -f "$demo_dir/demo-key"
+printf 'reviewer %s\n' "$(cat "$demo_dir/demo-key.pub")" &gt; "$demo_dir/lessons.json.reviewers"
+hermeneutic review lesson-6623732f3fb451793386613d \
+  --memory "$demo_dir/lessons.json" &gt; "$demo_dir/request"
+python -m json.tool "$demo_dir/request"
+</code></pre>
+<p>Check the proposed action, memory path, scope, lesson, task cue and source.
+If you approve, sign the original request file and apply the signature.
+Use the ID from <code>lessons</code> for any other example.</p>
+<pre><code class="language-sh">ssh-keygen -Y sign -n hermeneutic -f "$demo_dir/demo-key" "$demo_dir/request"
+hermeneutic confirm lesson-6623732f3fb451793386613d \
+  --signature "$demo_dir/request.sig" --memory "$demo_dir/lessons.json" &gt;/dev/null &amp;&amp;
   hermeneutic context 'Wash the dishes after supper.' --scope home/kitchen \
     --memory "$demo_dir/lessons.json" | python -m json.tool
 </code></pre>
@@ -246,8 +258,8 @@ comparison, false-transfer checks, and revocation.</p>
 <p>The default selector uses conservative lexical overlap with the source
 instruction, not arbitrary paraphrase understanding. For example, “wash up
 after supper” can abstain without an explicit host-supplied cue. The host can
-supply a richer interpretation and examples with <code>--lesson</code> and <code>--when</code>, but
-that is an optional interpretation step. Sparse cues can return a <code>weak_match</code>
+propose a richer interpretation and examples with <code>--lesson</code> and <code>--when</code>.
+These candidates also require signed approval. Sparse cues can return a <code>weak_match</code>
 that needs particular scrutiny. A matching cue is still only a candidate for
 applicability. For a standing instruction that needs no
 provenance, a maintained AGENTS.md rule can be simpler.</p>
@@ -256,8 +268,8 @@ provenance, a maintained AGENTS.md rule can be simpler.</p>
 <ol>
 <li>Preserve the original episode with <code>mine</code> or another supported source.</li>
 <li>Call <code>learn</code> with its evidence ID and integration-owned project scope.
-Inspect the source-derived candidate, then confirm it. Optional explicit
-interpretation is available when the source needs clarification.</li>
+Have a human reviewer inspect and sign the proposal. The trusted host
+applies the signature. Supplying <code>--lesson</code> still requires signed approval.</li>
 <li>Before a later task, call <code>context</code> with the new instruction and the same
 project scope. Supply that context to the fresh agent.</li>
 <li>Have the agent check the source and applicability, then act under the current
@@ -270,10 +282,12 @@ overclaiming in that report; it does not prove the action occurred.</li>
 run <code>hermeneutic context '&lt;current instruction&gt;' --scope &lt;project&gt; --memory /private/lessons.json</code> and inspect applicable sources. It should not repeat the
 lesson itself. No automatic global host hook is installed.</p>
 <p>Use <code>hermeneutic lessons --memory /private/lessons.json</code> to inspect saved lessons,
-<code>hermeneutic revoke LESSON-ID --memory /private/lessons.json</code> to retire one, and
-<code>context ... --disabled</code> for a no-memory comparison. See the
+<code>hermeneutic revoke LESSON-ID --memory /private/lessons.json</code> to retire a
+value in that scope, and <code>context ... --disabled</code> for a no-memory comparison. See the
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/lesson-memory.md">lesson-memory contract</a> for the Python API, matching,
-provenance, limits, and failure behavior.</p>
+provenance, limits, and failure behavior. The
+<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/atlas-reassessment.md">Atlas replay</a> compares approval, revocation
+and incomplete-source handling against two earlier revisions.</p>
 <p>The initial <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/lesson-transfer/fresh-agent-results.json">frozen Codex comparison</a>
 completed its positive tasks 3/3 with memory and 3/3 without it: no measured
 uplift. Its controls recorded no extra actions; the host rejected a retrieved
@@ -386,7 +400,7 @@ real-language coverage or justify enforcement.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 452</div>
+        <div class="stars">★ 453</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
@@ -410,7 +424,7 @@ real-language coverage or justify enforcement.</p>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
       </a>
       <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 94</div>
+        <div class="stars">★ 95</div>
         <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
       </a>
       <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
