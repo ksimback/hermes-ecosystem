@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyArgo/hermes-omniscience — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
+<meta name="description" content="Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event…">
+<link rel="canonical" href="https://hermesatlas.com/projects/KeyArgo/hermes-omniscience">
+<meta property="og:title" content="KeyArgo/hermes-omniscience — Hermes Atlas">
+<meta property="og:description" content="Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/KeyArgo/hermes-omniscience">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-omniscience&amp;subtitle=See+what+your+Hermes+agent+is+doing%2C+live.+Every+step+on+a+map%2C+with+replay.+Local%2C+private%2C+read-only.&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeyArgo/hermes-omniscience — Hermes Atlas">
+<meta name="twitter:description" content="Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-omniscience&amp;subtitle=See+what+your+Hermes+agent+is+doing%2C+live.+Every+step+on+a+map%2C+with+replay.+Local%2C+private%2C+read-only.&amp;kind=project+%C2%B7+plugins">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-omniscience" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/KeyArgo/hermes-omniscience#software",
+  "name": "hermes-omniscience",
+  "description": "Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event gaps in a graph. It supports live viewing and deterministic replay, with metadata-only recording and controls to pause or delete a chat’s recording.",
+  "url": "https://hermesatlas.com/projects/KeyArgo/hermes-omniscience",
+  "codeRepository": "https://github.com/KeyArgo/hermes-omniscience",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "KeyArgo",
+    "url": "https://github.com/KeyArgo"
+  },
+  "dateModified": "2026-12-15T05:20:43.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 9
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">337·repos</span>
+    <span id="meta-version">hermes·v1.0.4</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-omniscience
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">KeyArgo</span><span class="slash">/</span>hermes-omniscience
+  </h1>
+  <p class="project-desc">See what your Hermes agent is doing, live. Every step on a map, with replay. Local, private, read-only.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 9</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-15</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/KeyArgo/hermes-omniscience" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://keyargo.github.io/hermes-suite/omniscience.html" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event gaps in a graph. It supports live viewing and deterministic replay, with metadata-only recording and controls to pause or delete a chat’s recording.</p>
+    <ul class="summary-highlights">
+      <li>Includes map, timeline, usage, and other views.</li>
+      <li>Viewer binds to 127.0.0.1 and opens the database read-only.</li>
+      <li>Exports CSV data and previewable redacted JSON bundles.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <p align="center">
+  <img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/assets/brand/mark.svg" width="88" height="88" alt="Omniscience">
+</p>
+
+<h1 align="center">Omniscience</h1>
+
+<p align="center"><em>See what your Hermes agent is doing, live. Every step on a map, with replay. Local and private.</em></p>
+
+<p align="center">
+  <a href="https://github.com/KeyArgo/hermes-omniscience/actions/workflows/tests.yml"><img alt="CI" src="https://github.com/KeyArgo/hermes-omniscience/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="TESTING.md"><img alt="Tests" src="https://img.shields.io/badge/tests-1400%20passing-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/NousResearch/hermes-agent/pull/154025"><img alt="Hermes plugin catalog: live" src="https://img.shields.io/badge/plugin%20catalog-live-2ea44f?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/license-MIT-2f6bff?style=flat-square"></a>
+  <a href="https://github.com/NousResearch/hermes-agent"><img alt="Hermes Agent" src="https://img.shields.io/badge/Hermes%20Agent-%E2%89%A5%200.23.0-7c3aed?style=flat-square"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows-555?style=flat-square">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab?style=flat-square">
+  <a href="https://github.com/KeyArgo/hermes-omniscience/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/KeyArgo/hermes-omniscience?style=flat-square&amp;color=f5b301"></a>
+</p>
+
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/media/omniscience-demo.gif" alt="Omniscience inside Hermes Desktop watching a real agent session: the live map, then the timeline" width="900">
+  <br><sub><b>Omniscience inside Hermes Desktop</b>, watching a real agent session. <a href="https://x.com/MHArgonaut/status/2120633813705363663">Watch the full demo ▶</a></sub>
+</p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/media/omni-map.gif" alt="Omniscience: each message with its model calls and tools on the map, then the timeline" width="100%">
+<br><sub><b>The map and the timeline.</b> Each message with its model calls and tools, then the same run in time order.</sub></p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#testing">Testing</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+<h3>What it is</h3>
+<p>Omniscience is a Hermes Agent plugin that records what the agent does, as it happens, and draws it as a graph you can read at a glance. Sessions, turns, model calls, tool calls, helper agents and lost-event gaps all sit on one canvas. You watch a long run live instead of scrolling a log, then scrub back through the same graph to the step where something went wrong.</p>
+<h3>Why it's different</h3>
+<p>The graph is live and the replay is deterministic. Other tools import a finished trace or report on cost after the fact. Omniscience maps the run as it unfolds, then lets you rewind that same graph, step by step, with the same layout every time. It stores metadata only: names, timings, sizes and statuses, never prompts, arguments or outputs.</p>
+<h3>Features</h3>
+<ul>
+<li><strong>Live execution graph.</strong> Sessions, turns, model requests, tools, helper agents and <code>GAP</code> markers for lost events, updated from the recorder's SQLite file over a local WebSocket.</li>
+<li><strong>Deterministic replay.</strong> Drag the replay bar to any step and the graph is rebuilt from the rows up to that point. Nothing is re-run.</li>
+<li><strong>Fold busy turns.</strong> A long turn folds into one box such as "60 model calls · 4 tools"; open it when you need the detail.</li>
+<li><strong>Plain-English triage.</strong> A verdict line, "Where the time went", <strong>Things worth a look</strong>, a failure stepper, and explanations built only from recorded fields.</li>
+<li><strong>Five main views</strong> — List, Map, Time, Tokens, Usage — plus Flame, Tools, Context, Helpers, Coverage, Latency, Concerns and Privacy.</li>
+<li><strong>Usage page.</strong> Tokens per call, cache share, model and provider tables, compactions and Hermes' own cost estimate, clearly labelled as an estimate. <code>/omni tokens</code> prints the short version in chat.</li>
+<li><strong>In-chat turn summary.</strong> A short digest at the end of each turn, on by default, with <code>brief</code>, <code>standard</code> and <code>full</code> detail levels.</li>
+<li><strong><code>/omni</code> command.</strong> Triage the current chat, show usage, pause recording for this chat (<code>/omni off</code>), resume it, or delete its recording (<code>/omni forget confirm</code>).</li>
+<li><strong>Privacy controls.</strong> Recording can be paused per chat; the viewer has a privacy page and can flag a sensitive tool run into a standalone dossier.</li>
+<li><strong>Export and bundles.</strong> CSV exports of steps, chats and models; a redacted JSON problem bundle you can preview before writing.</li>
+<li><strong>Local by default.</strong> The viewer binds <code>127.0.0.1</code>, opens the database read-only, and uses a per-launch key. No cloud service, no telemetry endpoint.</li>
+<li><strong>Never blocks the agent.</strong> Hooks copy metadata onto a bounded queue of 10,000 events; a background thread writes batches to SQLite. Drops are counted, not hidden.</li>
+<li><strong>Hermes dashboard tab.</strong> <code>dashboard/</code> mounts the same live view inside the Hermes dashboard when the plugin is enabled.</li>
+<li><strong>History import.</strong> Chats that ran before the plugin was enabled are imported from Hermes' own state database, metadata only.</li>
+</ul>
+<h3>Screenshots</h3>
+<table>
+  <tbody><tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/hero.png" alt="Map view with a session, two turns, model calls, tools and a helper agent" width="100%">
+      <br><sub><b>Map.</b> The execution graph, with helper agents nested under the turn that started them.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/list.png" alt="List view showing model calls and tool rows in order" width="100%">
+      <br><sub><b>List.</b> One row per step in order, with durations, token counts and error types.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/desktop-briefing.png" alt="The briefing explaining each failure and what to do next" width="100%"><br><sub><b>Briefing.</b> Each failure in plain English, and what to do next.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/desktop-concerns.png" alt="Concerns view listing what slowed the run down" width="100%"><br><sub><b>Concerns.</b> What slowed things down, in plain English.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/desktop-usage.png" alt="Usage page with tokens, cache share and estimated cost across agents" width="100%"><br><sub><b>Usage.</b> Tokens, cache share and Hermes' cost estimate across your agents.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/desktop-privacy.png" alt="Privacy view listing every browser and network action" width="100%"><br><sub><b>Privacy.</b> Every time the agent drove a browser or reached the network.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/main/docs/screenshots/timeline.png" alt="Time view showing every model call and tool as a bar" width="100%">
+      <br><sub><b>Time.</b> Every step as a bar as long as it took; waits and gaps stay visible.</sub>
+    </td>
+  </tr>
+</tbody></table>
+
+<h3>Install</h3>
+<pre><code class="language-bash">hermes plugins install KeyArgo/hermes-omniscience --yes-deps --enable
+</code></pre>
+<p>Then restart the Hermes gateway once so it loads the plugin. Omniscience never restarts it for you.</p>
+<p>Requirements:</p>
+<ul>
+<li>Hermes Agent <strong>v0.23.0 or newer</strong> (<code>requires_hermes: "&gt;=0.23.0"</code> in <code>plugin.yaml</code>).</li>
+<li>FastAPI and uvicorn for the bundled viewer; Hermes already ships both.</li>
+<li>A WebSocket library (<code>websockets</code> or <code>uvicorn[standard]</code>) for the live feed; the top bar shows <strong>OFFLINE</strong> without one.</li>
+<li>Node and npm only if you want to rebuild the web UI from <code>web/</code>.</li>
+</ul>
+<p>The plugin starts its viewer on <code>127.0.0.1:8797</code> the first time it loads, answering this computer only, behind a per-launch key that <code>/omni</code> and the dashboard page pass along for you. Recording continues even when the viewer is down.</p>
+<h3>Quick start</h3>
+<p>No Hermes needed. This serves the bundled viewer against generated demo data.</p>
+<pre><code class="language-bash">git clone https://github.com/KeyArgo/hermes-omniscience
+cd hermes-omniscience
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements-dev.txt
+PYTHONPATH=viewer_app python3 -m omniscience_viewer --demo
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8797">http://127.0.0.1:8797</a>. <code>--demo</code> writes a temporary events database and does not touch <code>~/.hermes</code>.</p>
+<p>To run the viewer against a real Hermes recording instead, omit <code>--demo</code>; it reads
+<code>$HERMES_HOME/plugin-data/omniscience/events.db</code> (normally <code>~/.hermes/plugin-data/omniscience/events.db</code>).
+More launch flags and the Windows steps are in <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/INSTALL.md">docs/INSTALL.md</a>.</p>
+<h3>How it works</h3>
+<pre><code class="language-mermaid">flowchart LR
+    H["Hermes observer hooks"] --&gt; R["register() in __init__.py"]
+    R --&gt; S["sanitize.py&lt;br/&gt;allowlist + redaction"]
+    S --&gt; Q["bounded queue&lt;br/&gt;10,000 events"]
+    Q --&gt; W["writer thread&lt;br/&gt;batches of 500 / 250 ms"]
+    W --&gt; D[("events.db&lt;br/&gt;SQLite WAL, mode 0600")]
+    D --&gt;|"read-only"| V["viewer&lt;br/&gt;FastAPI on 127.0.0.1:8797"]
+    V --&gt; B["browser&lt;br/&gt;React + React Flow"]
+    V --&gt; X["/api/v1/* and WS /api/v1/live"]
+    B --&gt; G["reduce.ts&lt;br/&gt;events to nodes and edges"]
+    G --&gt; P["deterministic replay&lt;br/&gt;reduce events[0..k]"]
+</code></pre>
+<p>The plugin runs inside Hermes and does no network work on the hook path. Each callback copies a small allowlisted set of fields and pushes an event onto a bounded queue; a daemon thread writes batches to a local SQLite database. The viewer is a separate process that opens that database read-only and serves the React UI plus a REST and WebSocket API. The browser reduces the event rows into nodes and edges with a pure function, so replay at step <em>k</em> is just the same reduction over the first <em>k</em> rows. Lost events appear as <code>GAP</code> markers rather than disappearing.</p>
+<p>Named modules: <code>__init__.py</code>, <code>sanitize.py</code>, <code>store.py</code>, <code>schema.py</code> for recording; <code>viewer/omniscience_viewer/app.py</code> and <code>db.py</code> for the API; <code>web/src/graph/reduce.ts</code> for the graph; <code>demo/synth.py</code> for demo data. The full picture, including the event contract and on-disk locations, is in <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>.</p>
+<h3>Documentation</h3>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/README.md">docs/README.md</a></td>
+<td>Index of every guide in <code>docs/</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a></td>
+<td>Components, data flow, event contract, on-disk data</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/INSTALL.md">docs/INSTALL.md</a></td>
+<td>Install, upgrade, uninstall, viewer flags</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a></td>
+<td>Every environment variable and stored setting</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a></td>
+<td>Repository layout, suites, CI and documentation stamps</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/USAGE.md">docs/USAGE.md</a></td>
+<td>A walkthrough of the viewer and the <code>/omni</code> command</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/REFERENCE.md">docs/REFERENCE.md</a></td>
+<td>Hooks, events, HTTP routes, CLI, rules and config keys</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/TROUBLESHOOTING.md">docs/TROUBLESHOOTING.md</a></td>
+<td>Real failure modes and what to do</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/USER-GUIDE.md">docs/USER-GUIDE.md</a></td>
+<td>How to read the viewer in depth</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/UI-GUIDE.md">docs/UI-GUIDE.md</a></td>
+<td>A guide to every control on the screen</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/FAQ.md">docs/FAQ.md</a></td>
+<td>Short answers to the first questions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/COVERAGE.md">docs/COVERAGE.md</a></td>
+<td>Which Hermes hooks are recorded, and which are not</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/HERMES_INTEGRATION.md">docs/HERMES_INTEGRATION.md</a></td>
+<td>Verified hook payloads and Hermes version compatibility</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/SECURITY.md">docs/SECURITY.md</a></td>
+<td>Threat model, collection policy, what leaves the machine</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/SECURITY-AUDIT.md">docs/SECURITY-AUDIT.md</a></td>
+<td>A module-by-module security audit</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a></td>
+<td>Design decisions and their reasoning</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/ROADMAP.md">docs/ROADMAP.md</a></td>
+<td>What is built, what is next, what is parked</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/DEMO.md">docs/DEMO.md</a></td>
+<td>A 90-second demo script</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/VERSIONING.md">docs/VERSIONING.md</a></td>
+<td>Version scheme and the documentation currency rule</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/BUG-LOG.md">docs/BUG-LOG.md</a></td>
+<td>Known defects and examined non-defects</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/DOC-INDEX.md">docs/DOC-INDEX.md</a></td>
+<td>Generated index with the build stamp of each guide</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/dev/REGRESSION_TESTING.md">docs/dev/REGRESSION_TESTING.md</a></td>
+<td>Regression and performance requirements</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/TESTING.md">TESTING.md</a></td>
+<td>How to run each suite, counts, and what CI runs</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/VERIFY.md">VERIFY.md</a></td>
+<td>A short install verification</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/LIMITS.md">LIMITS.md</a></td>
+<td>What the plugin deliberately does not do</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/CHANGELOG.md">CHANGELOG.md</a></td>
+<td>Release history</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></td>
+<td>Dev setup, tests, commit style, PR flow</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a></td>
+<td>Contributor Covenant 2.1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/SECURITY.md">SECURITY.md</a></td>
+<td>How to report a vulnerability privately</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a></td>
+<td>Third-party projects this repo uses</td>
+</tr>
+</tbody></table>
+<h3>Privacy &amp; security</h3>
+<ul>
+<li><strong>Stored:</strong> IDs, timestamps, durations, model and provider names, token counts, statuses, error types, tool names, argument names and character counts.</li>
+<li><strong>Not stored:</strong> prompts, conversation history, assistant text, tool argument values, tool results, request or response bodies, headers, environment values, credentials. Error messages are kept only as a length.</li>
+<li><strong>Free text that is kept</strong> (such as an error reason) is truncated and passed through pattern-based redaction. Pattern matching can miss an unusual secret, so it is not the only protection you should rely on.</li>
+<li><strong>Network calls:</strong> the recorder makes none and the viewer serves loopback only. The written diagnosis (<code>/omni insight</code>) runs inside Hermes through the SDK's <code>ctx.llm</code> facade, on the model you already use; the viewer reads only the saved report and holds no key. The one opt-in network feature is the <strong>DGX Sparks</strong> usage source, which polls TensorFold counters you configure in <code>OMNISCIENCE_TENSORFOLD_HOSTS</code>.</li>
+<li><strong>Background processes:</strong> the viewer runs only while the Omniscience pane is open (or a browser tab has it), and closes itself after ten quiet minutes; it is not started at Hermes boot unless <code>OMNISCIENCE_VIEWER_AUTOSTART=1</code> is set. The plugin may import earlier chat metadata from Hermes' <code>state.db</code> once (metadata only).</li>
+<li><strong>Shell commands:</strong> the plugin launches the viewer with the current Python interpreter. The optional brake is an operator-run shell script, <code>scripts/brake.sh</code>, which changes Hermes' own run-API settings; Omniscience never runs it for you.</li>
+<li><strong>Data location:</strong> <code>$HERMES_HOME/plugin-data/omniscience/</code>. Deleting that folder deletes every event it recorded.</li>
+</ul>
+<p>Full detail: <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/SECURITY.md">docs/SECURITY.md</a> and <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/docs/COVERAGE.md">docs/COVERAGE.md</a>. Report vulnerabilities through GitHub's private advisory form, as described in <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+<h3>Testing</h3>
+<pre><code class="language-bash">PYTHONPATH=viewer python3 -m pytest tests -q -p no:cacheprovider   # Python
+cd web &amp;&amp; npm test                                                  # front end
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Command</th>
+<th>Result (measured 2026-11-11)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python (plugin, viewer, contract, e2e, QA)</td>
+<td><code>PYTHONPATH=viewer python3 -m pytest tests -q -p no:cacheprovider</code></td>
+<td><strong>805 passed</strong></td>
+</tr>
+<tr>
+<td>Front end (vitest)</td>
+<td><code>cd web &amp;&amp; npm test</code></td>
+<td><strong>595 passed</strong></td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td><strong>1400 passed</strong></td>
+</tr>
+</tbody></table>
+<p>CI (<code>.github/workflows/tests.yml</code>) runs the Python suite on Ubuntu, macOS and Windows, for Python 3.11 and 3.12, with <code>PYTHONPATH=viewer</code>. The counts above were measured locally on Linux with Python 3.13; the macOS and Windows jobs are the CI evidence for those platforms. Two extra guard workflows check the viewer's polling interval. Details and the exact output are in <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/TESTING.md">TESTING.md</a>.</p>
+<h3>Limits</h3>
+<ul>
+<li>It records Hermes sessions only. A different harness would need its own recorder writing the same schema.</li>
+<li>Tool starts are not seen, only tool ends, so a tool that hangs forever does not appear until it finishes.</li>
+<li>Events can be dropped under heavy load. The writer keeps a <code>GAP</code> marker so loss is visible rather than hidden.</li>
+<li>The viewer is loopback only by design; there is no remote access mode. It opens the recording
+read-only. Its few write actions save files in Omniscience's own data folder (settings, privacy
+flags, problem bundles you preview first, which usage sources are on).</li>
+</ul>
+<p>The full list is in <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/LIMITS.md">LIMITS.md</a>.</p>
+<h3>How it compares</h3>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What it does</th>
+<th>Where Omniscience differs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>agent-run-debugger</td>
+<td>Imports one trace, gives a timeline, failure points and an inert replay</td>
+<td>Omniscience is live and shows an execution graph; replay rewinds that graph</td>
+</tr>
+<tr>
+<td>olympus</td>
+<td>Dashboard of every agent and profile, live run list, anomaly flags</td>
+<td>Olympus is a fleet list; Omniscience is a per-run topology map</td>
+</tr>
+<tr>
+<td>session-lens</td>
+<td>Per-session cost, full trace, recurring failures, model comparison</td>
+<td>Session-lens is desktop reporting; Omniscience is a live graph and scrubber</td>
+</tr>
+<tr>
+<td>hermes-telemetry</td>
+<td>Tokens, cost and latency into local SQLite, with commands</td>
+<td>Metrics only, no graph interface</td>
+</tr>
+<tr>
+<td>langfuse, OTel exporters</td>
+<td>Send traces to a Langfuse or OTLP backend</td>
+<td>Omniscience needs no server; export is optional</td>
+</tr>
+</tbody></table>
+<p>These tools overlap on parts of observability. The distinct piece here is the live session-to-turns-to-model-calls-to-tools-to-subagents graph with deterministic, scrubbable replay. If you already run Langfuse or need fleet-wide dashboards, keep them.</p>
+<h3>Contributing</h3>
+<p>Bug reports, small focused fixes and new ideas are welcome. See <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, the <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>, and the issue and pull-request templates in <code>.github/</code>.</p>
+<h3>License</h3>
+<p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
+<h3>Acknowledgements</h3>
+<p>Omniscience is built for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>. It uses FastAPI and uvicorn, React, React Flow (<code>@xyflow/react</code>), dagre, Vite and Vitest, and is tested with pytest, Hypothesis and httpx. See <a href="https://github.com/KeyArgo/hermes-omniscience/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a>.</p>
+<p align="center">
+  Built by <a href="https://github.com/KeyArgo">KeyArgo</a> · InovinLabs
+</p>
+
+<blockquote>
+<p>⭐ <strong>Enjoying Omniscience?</strong> Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.</p>
+</blockquote>
+<h3>More from the InovinLabs Hermes Suite</h3>
+<p>All six plugins are live in the official Nous Hermes Plugin Catalog — local-first, privacy-first, zero telemetry. Browse the full hub at <strong><a href="https://keyargo.github.io/hermes-suite/">keyargo.github.io/hermes-suite</a></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What it does</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/omniscience.html">Omniscience</a></strong></td>
+<td>Local LLM tracing, live execution graph &amp; deterministic replay</td>
+<td><code>hermes plugins install omniscience</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/revamp.html">REVamp</a></strong></td>
+<td>Winamp-style music, audiobook &amp; radio player with MilkDrop</td>
+<td><code>hermes plugins install revamp</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/aura.html">Aura</a></strong></td>
+<td>YouTube film pane &amp; 140-preset MilkDrop / Butterchurn visualizer</td>
+<td><code>hermes plugins install aura</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/music-studio.html">Music Studio</a></strong></td>
+<td>AI music generator &amp; songwriting studio (ACE-Step / MiniMax)</td>
+<td><code>hermes plugins install hermes-music-studio</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/hail-hermes.html">Hail Hermes</a></strong></td>
+<td>Push-to-talk voice assistant &amp; Wear OS smartwatch companion</td>
+<td><code>hermes plugins install hail-hermes</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/game-center.html">Game Center</a></strong></td>
+<td>Refereed chess, go, checkers, blackjack &amp; more inside Desktop</td>
+<td><code>hermes plugins install hermes-gameshelf</code></td>
+</tr>
+</tbody></table>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in plugins &amp; extensions</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
+        <div class="stars">★ 454</div>
+        <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 561</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
+        <div class="stars">★ 50</div>
+        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
+        <div class="stars">★ 18</div>
+        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
+        <div class="stars">★ 14</div>
+        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      </a>
+      <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
+        <div class="stars">★ 311</div>
+        <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
+      </a>
+      <a class="related-row" href="/projects/briancaffey/hermes-otel">
+        <div class="stars">★ 96</div>
+        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
+      </a>
+      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
+        <div class="stars">★ 42</div>
+        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

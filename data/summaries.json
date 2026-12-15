@@ -28,14 +28,14 @@
     "auditedAt": "2026-07-13T09:00:21.383Z"
   },
   "NousResearch/hermes-agent-self-evolution": {
-    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA or MIPROv2 to optimize Hermes Agent skills, tool descriptions, system prompts, and code. Skill runs evaluate candidates against datasets, apply constraint checks, and compare results on held-out examples; an improved run can be used to produce a pull request against hermes-agent.",
+    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills against constraints and a held-out evaluation, then saves results; applying changes overwrites the source skill only when the run is judged improved.",
     "highlights": [
-      "Supports synthetic, sessiondb, and golden evaluation data.",
-      "Checks skill candidates against constraints and held-out examples.",
-      "Uses API calls; no GPU training is required."
+      "Supports synthetic, session-based, and golden evaluation datasets.",
+      "Evaluates changes on held-out examples with a paired permutation test.",
+      "No GPU training is required; runs use API calls."
     ],
-    "readmeHash": "e325cb706ed61d243719b81bbf37060df80f479c6de84ae2ad235e3fe52637eb",
-    "generatedAt": "2026-12-15T04:12:39.207Z",
+    "readmeHash": "9a8e1454810b1715d4059f98ec98f303a5d2ba682959a1e5f2b0a855a2ca4425",
+    "generatedAt": "2026-12-15T18:26:58.832Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -1302,18 +1302,17 @@
     "audit": "pass"
   },
   "plastic-labs/honcho": {
-    "summary": "Honcho is memory infrastructure for stateful agents. It stores conversations, events, documents, and tool traces, processes them in the background to update peer representations, and provides context, search results, or natural-language answers to use with models and agent frameworks. It can be used as a managed service, run locally, or self-hosted as a FastAPI server.",
+    "summary": "Honcho is memory infrastructure for stateful agents. It stores conversations and events, processes them in the background to update peer representations, and provides APIs to query context, search results, representations, or natural-language answers. The project includes a FastAPI server, Python and TypeScript SDKs, and a CLI, with managed, local, and self-hosted options described in the README.",
     "highlights": [
-      "Python and TypeScript SDKs are available.",
-      "Supports MCP and several coding-agent integrations.",
-      "Includes a CLI for local use and deployment inspection."
+      "Tracks peers, sessions, and messages over time.",
+      "Offers Python and TypeScript SDKs and a CLI.",
+      "Supports managed, local, and self-hosted use."
     ],
-    "readmeHash": "af3bdcb879f6446b998b36c1906716aedaf931cac290cfad49ddfc7719aa1a2a",
-    "generatedAt": "2026-12-02T03:06:04.260Z",
+    "readmeHash": "7f1369fa6bf78abf386330f8e35ba6e0dc88e9f23e8257b21a2b85af1e442196",
+    "generatedAt": "2026-12-15T18:27:10.109Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:05:16.491Z"
+    "audit": "pass"
   },
   "adnw-vinc/hermes-nextcloud": {
     "summary": "This project is a Hermes Agent skill that enables direct interaction with self-hosted Nextcloud instances for personal data management. It interfaces with Nextcloud using WebDAV, CalDAV, CardDAV, and the Notes API to perform operations without requiring a browser or third-party sync services. Users can manage files, edit notes, schedule calendar events, track tasks, and search contacts through a command-line interface. The skill prioritizes security by utilizing Nextcloud App Passwords and storing credentials in a restricted local environment file.",
@@ -3274,18 +3273,17 @@
     "auditedAt": "2026-10-19T15:04:40.177Z"
   },
   "vshulcz/deja-vu": {
-    "summary": "deja-vu indexes local transcripts from 54 coding agents and makes past sessions searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports handoffs between agents, encrypted SSH sync between machines, and recovery and attribution of recorded code edits.",
+    "summary": "deja-vu indexes existing coding-agent session transcripts on disk and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports handoffs between agents, encrypted SSH sync between machines, and recovery and attribution of recorded code edits.",
     "highlights": [
-      "Searches existing session history without API keys.",
+      "Searches existing transcripts across 55 coding agents.",
       "Transfers goals and open work between agents.",
       "Syncs encrypted session data over SSH."
     ],
-    "readmeHash": "9fcf6717db7740381706602425c5be5775b1b349f23088150d37b7101409916b",
-    "generatedAt": "2026-12-14T22:30:03.463Z",
+    "readmeHash": "ecf08bb4179985e2528fe6a32069e1ac4314f1ae73c4c8b062b617cd06655d37",
+    "generatedAt": "2026-12-15T18:27:19.644Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-15T04:09:27.973Z"
+    "audit": "pass"
   },
   "Hiutaky/token-saver": {
     "summary": "Token Saver is a Hermes Agent plugin that calculates the hypothetical cost of local AI inference based on live OpenRouter pricing. It tracks token usage from local providers like Ollama and LM Studio to visualize simulated savings through a web dashboard, TUI widget, and slash commands.",
@@ -4625,6 +4623,19 @@
     ],
     "readmeHash": "a11bb29c32414c69f2d478fdfb1ee2482e7d020943f1cf3539fbe9a5308109bb",
     "generatedAt": "2026-12-15T15:07:17.127Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
+  },
+  "KeyArgo/hermes-omniscience": {
+    "summary": "Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event gaps in a graph. It supports live viewing and deterministic replay, with metadata-only recording and controls to pause or delete a chat’s recording.",
+    "highlights": [
+      "Includes map, timeline, usage, and other views.",
+      "Viewer binds to 127.0.0.1 and opens the database read-only.",
+      "Exports CSV data and previewable redacted JSON bundles."
+    ],
+    "readmeHash": "61de0bb37004156d474619e7aedd1af4f838c82edf3b0c1b32c2bf71b1db9fe1",
+    "generatedAt": "2026-12-15T18:27:30.602Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
