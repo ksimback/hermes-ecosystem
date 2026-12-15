@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BetterDB-inc/monitor — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client…">
+<meta name="description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:title" content="BetterDB-inc/monitor — Hermes Atlas">
-<meta property="og:description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client…">
+<meta property="og:description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BetterDB-inc/monitor — Hermes Atlas">
-<meta name="twitter:description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client…">
+<meta name="twitter:description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=monitor&amp;subtitle=The+Valkey+and+Redis+monitor+that+fixes+what+it+finds.+Detects+the+problem%2C+proposes+the+fix%2C+and+runs+it+after+you+approve+or+on+its+own+within+limits+you+set.+Then+measures+wheth&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/BetterDB-inc/monitor#software",
   "name": "monitor",
-  "description": "BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client activity, per-slot load, and anomaly signals, and can propose or run selected fixes with configurable limits and approval modes.",
+  "description": "BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It retains monitoring data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation. It can be run with Docker, Kubernetes and Helm, or the CLI.",
   "url": "https://hermesatlas.com/projects/BetterDB-inc/monitor",
   "codeRepository": "https://github.com/BetterDB-inc/monitor",
   "applicationCategory": "UtilitiesApplication",
@@ -46,7 +46,7 @@
     "name": "BetterDB-inc",
     "url": "https://github.com/BetterDB-inc"
   },
-  "dateModified": "2026-12-14T16:55:41.000Z",
+  "dateModified": "2026-12-15T14:12:34.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">335·repos</span>
-    <span id="meta-version">hermes·v1.0.3</span>
+    <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis. It preserves operational data such as slowlogs, command patterns, client activity, per-slot load, and anomaly signals, and can propose or run selected fixes with configurable limits and approval modes.</p>
+    <p class="summary-text">BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It retains monitoring data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation. It can be run with Docker, Kubernetes and Helm, or the CLI.</p>
     <ul class="summary-highlights">
       <li>Supports Valkey 8.x and 9.x, and Redis 6+.</li>
-      <li>Offers Docker, Kubernetes/Helm, and CLI setup.</li>
-      <li>Includes monitoring history with SQLite, PostgreSQL, or in-memory storage.</li>
+      <li>Offers hot-shard rebalancing and placement automation.</li>
+      <li>Provides Docker, Helm, and CLI setup options.</li>
     </ul>
   </div>
 </section>
@@ -272,7 +272,7 @@ betterdb --help                    # all options
 </ul>
 <h4>Plugs into everything</h4>
 <ul>
-<li><strong>MCP server</strong> - 70+ tools for Claude Code, Cursor, or any MCP client via <a href="packages/mcp"><code>@betterdb/mcp</code></a>. Query your database and diagnostics in plain language, and review, approve, or roll back slot moves.</li>
+<li><strong>MCP server</strong> - 80+ tools for Claude Code, Cursor, or any MCP client via <a href="packages/mcp"><code>@betterdb/mcp</code></a>. Query your database and diagnostics in plain language, and review, approve, or roll back slot moves.</li>
 <li><strong>Prometheus endpoint</strong> - 100+ <code>betterdb_*</code> metrics. See <a href="https://github.com/BetterDB-inc/monitor/blob/main/docs/prometheus-metrics.md">docs/prometheus-metrics.md</a>.</li>
 <li><strong>OpenTelemetry</strong> - ingest OTLP traces, and mirror metrics and events to any OTLP backend. See <a href="https://github.com/BetterDB-inc/monitor/blob/main/docs/opentelemetry.md">docs/opentelemetry.md</a>.</li>
 <li><strong>REST API</strong> - everything in the UI is an API call, documented via OpenAPI.</li>
@@ -816,7 +816,7 @@ pnpm docker:publish    # multi-arch build &amp; push (requires buildx)
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.4K</div>
+        <div class="stars">★ 73.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

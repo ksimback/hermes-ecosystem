@@ -47,13 +47,13 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2026-12-15T07:01:37.000Z",
+  "dateModified": "2026-12-15T14:15:07.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1148
+    "userInteractionCount": 1149
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">335·repos</span>
-    <span id="meta-version">hermes·v1.0.3</span>
+    <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -179,6 +179,11 @@
 <p><a href="#install-hol-guard">Get started</a> · <a href="#supported-ai-agents">Supported agents</a> · <a href="#plugin-scanner">Plugin scanner</a> · <a href="#documentation">Documentation</a> · <a href="#contribute-a-new-extension">Contribute an extension</a> · <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/adapter-contributions.md">Contribute an adapter</a> · <a href="#development">Development</a></p>
 
 <h4>Sponsors</h4>
+<h5>Platinum sponsors</h5>
+<p align="center">
+<a href="https://www.godaddy.com/"><img src="https://raw.githubusercontent.com/hashgraph-online/hol-guard/6d144296a3731812ffbd9ba210abaf00b6e2de39/assets/godaddy-sponsor-platinum.svg" alt="GoDaddy" width="240" height="96"></a>
+</p>
+
 <h5>Gold sponsors</h5>
 <p align="center">
 <a href="https://www.yanez.ai/"><img src="https://raw.githubusercontent.com/hashgraph-online/hol-guard/4783ec9c93e4aa9ee19b558bd1902157bcddae28/assets/yanez-sponsor-gold.svg" alt="Yanez" width="240" height="68"></a>&nbsp;&nbsp;&nbsp;<a href="https://seltz.ai/?utm_source=hol-newsletter&amp;utm_medium=newsletter&amp;utm_campaign=the-stack-2026-11-09&amp;utm_content=banner"><img src="https://raw.githubusercontent.com/hashgraph-online/hol-guard/de9ab0eb38707c53ffb56ab7d8bf41a115584488/assets/seltz-sponsor-gold.svg" alt="Seltz" width="240" height="72"></a>
@@ -381,12 +386,10 @@ hol-guard plugin init --name my-plugin   # scaffold a new plugin in an empty fol
 </code></pre>
 <p>Runtimes: <code>claude-code</code>, <code>codex</code>, <code>gemini-cli</code>, <code>cursor</code>, <code>vscode</code>, <code>opencode</code>, <code>mcp-registry</code>, <code>agent-skills</code> and <code>agent-plugins</code>. See <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/plugin-kit.md">the Plugin Kit guide</a>.</p>
 <h4>GitHub Actions</h4>
-<p>From your repository root, run <code>plugin-scanner init-ci</code> and commit <code>.github/workflows/plugin-scanner.yml</code>.
-The starter reports findings in the job summary on pull requests and supports manual runs. It uses read-only
-permissions. Run <code>plugin-scanner init-ci --stdout</code> to preview it. To fail the job on high or critical findings,
-set <code>fail_on_severity: high</code>.</p>
-<p>The example below also runs on push and fails on high or critical findings. Set <code>min_score</code> if your team
-also wants a numeric score threshold.</p>
+<p>Run <code>plugin-scanner init-ci</code> from the repository root and commit <code>.github/workflows/plugin-scanner.yml</code>.
+Use <code>plugin-scanner init-ci --stdout</code> to preview the read-only workflow. It reports findings in the
+job summary for pull requests and manual runs.</p>
+<p>This example checks pushes and pull requests. It fails on high or critical findings. Use <code>min_score</code> for a score threshold.</p>
 <pre><code class="language-yaml">name: Plugin security
 on: [push, pull_request]
 
@@ -398,7 +401,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
-      - uses: hashgraph-online/ai-plugin-scanner-action@66a786b6ae4d10838e8e019102e2313e59909e28 # v1.2.824
+        with:
+          persist-credentials: false
+      - uses: hashgraph-online/ai-plugin-scanner-action@5dcda50129c310b1c3c6865e57c1904e45d5cd14 # v1.2.827
         with:
           plugin_dir: "."
           fail_on_severity: high
@@ -839,7 +844,7 @@ uv build
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 649</div>
+        <div class="stars">★ 650</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">

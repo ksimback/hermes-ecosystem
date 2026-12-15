@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model and can check individual files,…">
+<meta name="description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan individual or discovered…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model and can check individual files,…">
+<meta property="og:description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan individual or discovered…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model and can check individual files,…">
+<meta name="twitter:description" content="LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan individual or discovered…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Linter+for+AI+agent+instructions%2C+system+prompts+and+MCP+tool+definitions.+Scans+AGENTS.md%2C+CLAUDE.md+and+SKILL.md.+Flags+unbounded+retries%2C+vague+tool+descriptions+and+schema+gaps&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model and can check individual files, discover files in a project, and compare instructions across files for conflicts or repeated directives.",
+  "description": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan individual or discovered files, compare instructions across files for conflicts and repeated directives, and report findings with rule codes and suggested fixes.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-15T06:20:53.000Z",
+  "dateModified": "2026-12-15T13:18:59.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">335·repos</span>
-    <span id="meta-version">hermes·v1.0.3</span>
+    <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model and can check individual files, discover files in a project, and compare instructions across files for conflicts or repeated directives.</p>
+    <p class="summary-text">LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan individual or discovered files, compare instructions across files for conflicts and repeated directives, and report findings with rule codes and suggested fixes.</p>
     <ul class="summary-highlights">
-      <li>Scans files with a command-line interface.</li>
-      <li>Checks for cross-file instruction conflicts and repeated directives.</li>
-      <li>Offers a VS Code extension for scanning an active instruction file.</li>
+      <li>Scans files locally without a model.</li>
+      <li>Checks for conflicts and repeated directives across files.</li>
+      <li>Offers a CLI, VS Code extension, and Claude integrations.</li>
     </ul>
   </div>
 </section>
@@ -334,6 +334,16 @@ Use <code>--allow-uninspected</code> only when you can accept <code>SKIPPED</cod
 <p>With <a href="https://docs.astral.sh/uv/">uv</a> installed, run this from your project root.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover .
 </code></pre>
+<p>If two files each claim highest priority, try the
+<a href="https://github.com/hermes-labs-ai/lintlang/blob/main/llms-full.txt#L135">opt-in priority check</a>
+from a source checkout if your installed CLI lacks <code>--priority-claims</code>.
+To catch a rule disappearing from every instruction file, try the
+<a href="https://github.com/hermes-labs-ai/lintlang/blob/main/llms-full.txt#L172">required directive example</a>
+with <code>--require-directive</code> from the source checkout.
+The <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#check-instructions-across-files">GitHub Action guide</a>
+includes a pinned preview step for running all four checks in your repository.
+In a current source checkout, repeat <code>--path</code> to
+<a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#generate-a-workflow-for-several-paths">generate one workflow for multiple files</a>.</p>
 <p><a href="https://docs.astral.sh/uv/reference/cli/#uv-tool-run--isolated"><code>--isolated</code></a>
 uses a separate environment even when you have a copy installed with
 <code>uv tool install</code>. It also avoids waiting for uv's installed tools lock during
@@ -578,7 +588,7 @@ directories.</p>
         <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 649</div>
+        <div class="stars">★ 650</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
       <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
