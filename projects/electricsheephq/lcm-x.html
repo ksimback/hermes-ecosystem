@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in a local SQLite-backed store and keeps the active prompt bounded by compacting older…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in a local SQLite-backed store and keeps the active prompt bounded by compacting older…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in a local SQLite-backed store and keeps the active prompt bounded by compacting older…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in a local SQLite-backed store and keeps the active prompt bounded by compacting older context into a summary DAG. It provides tools for agents to search, inspect, and recover details from compacted messages.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material to recover details.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-15T04:08:37.000Z",
+  "dateModified": "2026-12-15T06:54:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">334·repos</span>
+    <span id="meta-count">335·repos</span>
     <span id="meta-version">hermes·v1.0.3</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in a local SQLite-backed store and keeps the active prompt bounded by compacting older context into a summary DAG. It provides tools for agents to search, inspect, and recover details from compacted messages.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material to recover details.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a local store.</li>
-      <li>Compacts older context into a summary DAG.</li>
-      <li>Provides tools to search and recover details.</li>
+      <li>Preserves raw messages in a plugin-local SQLite store.</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
+      <li>Provides agent tools for recall after compaction.</li>
     </ul>
   </div>
 </section>
@@ -527,10 +527,10 @@ release proof.</p>
 best-effort git identity:
 <code>plugin_git_commit</code>, <code>plugin_git_branch</code>, and <code>plugin_git_dirty</code>.</p>
 <p>If startup logs say LCM tools are available through <code>context-engine schemas</code> or
-mention the <code>Path B fallback</code>, that is expected on older Hermes hosts such as
-Hermes Agent v0.16. The 13 default <code>lcm_*</code> tools and any flag-enabled tools
-remain available through the context-engine path; standalone plugin-registry registration is not required
-there.</p>
+mention the <code>Path B fallback</code>, that is expected: it is the normal path on every
+supported Hermes (1.0.3 and later), none of which advertises the registry route.
+The 13 default <code>lcm_*</code> tools and any flag-enabled tools are served through the
+context-engine path; standalone plugin-registry registration is not required.</p>
 <h4>Update it</h4>
 <p>If you cloned directly into the plugin directory:</p>
 <pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm-x" &amp;&amp; git pull --ff-only
@@ -996,7 +996,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_EMBEDDING_AUTO_CATCHUP_ENABLED</code></td>
 <td><code>true</code></td>
-<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catch-up is inactive, registered summary profiles use s</td>
+<td>Register missing or changed cloud profiles and catch up in bounded background passes. When catc</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1017,7 +1017,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.3K</div>
+        <div class="stars">★ 73.4K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -1033,7 +1033,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 323</div>
+        <div class="stars">★ 324</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
