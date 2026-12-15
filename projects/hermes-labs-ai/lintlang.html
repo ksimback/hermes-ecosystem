@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model, reports findings with rule codes and suggested fixes, and can compare files for direct instruction conflicts.",
+  "description": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model, reports findings with rule codes and suggested fixes, and can compare files for conflicting or repeated directives.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-15T01:04:48.000Z",
+  "dateModified": "2026-12-15T02:26:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model, reports findings with rule codes and suggested fixes, and can compare files for direct instruction conflicts.</p>
+    <p class="summary-text">LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model, reports findings with rule codes and suggested fixes, and can compare files for conflicting or repeated directives.</p>
     <ul class="summary-highlights">
-      <li>Scans individual files or compares multiple instruction files.</li>
-      <li>Offers a CLI, browser playground, and VS Code extension.</li>
-      <li>Includes integrations for Codex and Claude Code.</li>
+      <li>Scans individual files or compares multiple files.</li>
+      <li>Can run from the command line or VS Code.</li>
+      <li>Supports checks for instructions, prompts, and tool definitions.</li>
     </ul>
   </div>
 </section>
@@ -199,6 +199,20 @@ use <code>uvx --isolated lintlang scan --discover . --orchestration</code>.</p>
 <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/compatibility.md#compare-files-after-a-bundled-audit">check the scanner version and replay the comparison</a>.</p>
 <p>See <a href="https://github.com/hermes-labs-ai/lintlang#install-the-codex-skill">Codex</a> or <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/integrations/claude-code/README.md#install-in-claude-code-from-the-marketplace">Claude Code</a>
 for an on-demand audit of local files.</p>
+<p><strong>Which instructions do several agents share?</strong> Try this example from the
+root of a source checkout. The published 0.10.0 CLI lacks this flag.</p>
+<pre><code class="language-bash">uvx --isolated --from . lintlang scan --repeated-directives samples/fixtures/repeated-directives/*.md
+</code></pre>
+<p>All three files pass. One <code>O2</code> (INFO) lists the redaction rule at
+<code>handoff.md:7</code>, <code>intake.md:5</code> and <code>review.md:5</code>. Keep all three copies if each
+agent reads only its own file. If all three load a shared policy, consider
+maintaining the rule there. LintLang leaves the files unchanged.</p>
+<p>When a directive line appears in at least three files, <code>O2</code> lists its first
+occurrence in each file under the first path in sorted order. Paths that
+resolve to the same file count once. List markers and outer whitespace can
+differ. Wording, case, punctuation and internal whitespace must match.
+The same exclusions as <code>O1</code> apply, including fenced code and block quotes.
+Add <code>--orchestration</code> to check for conflicts in the same run.</p>
 <p><strong>Did Codex get the whole file?</strong> A nested <code>AGENTS.md</code> can pass a scan
 and still be cut short at startup. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/codex-instruction-overrides.md#when-codex-misses-the-end-of-agentsmd">Check the combined size and find where
 the instructions stop</a>.</p>
