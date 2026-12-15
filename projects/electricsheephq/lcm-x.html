@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material to recover details.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-15T18:15:24.000Z",
+  "dateModified": "2026-12-15T19:33:07.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">337·repos</span>
+    <span id="meta-count">338·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material to recover details.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a plugin-local SQLite store.</li>
-      <li>Builds hierarchical summary nodes as context is compacted.</li>
-      <li>Provides agent tools for recall from compacted material.</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
+      <li>Provides tools to recall compacted conversation details.</li>
     </ul>
   </div>
 </section>
@@ -984,19 +984,14 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td>SQLite database path. Empty config resolves to <code>HERMES_HOME/lcm.db</code>; plugin installs or operators may set this env var to another profile-scoped path such as <code>${HOME}/.hermes/hermes-lcm.db</code>.</td>
 </tr>
 <tr>
+<td><code>LCM_ALLOW_SHARED_DATABASE</code></td>
+<td>false</td>
+<td>Allow a profile to deliberately open a database outside its own default path, even if the store has another profile's stamp.</td>
+</tr>
+<tr>
 <td><code>LCM_FTS_INTEGRITY_CHECK_INTERVAL_HOURS</code></td>
 <td><code>24</code></td>
-<td>Minimum hours between startup FTS5 deep integrity-checks (O(index size)). <code>0</code> checks every startup; a negative value never checks on startup. Structural checks always run regardless.</td>
-</tr>
-<tr>
-<td><code>LCM_ENABLE_SLASH_COMMAND</code></td>
-<td><code>false</code></td>
-<td>Enable the optional <code>/lcm</code> operator command surface</td>
-</tr>
-<tr>
-<td><code>LCM_EMBEDDING_AUTO_CATCHUP_ENABLED</code></td>
-<td><code>true</code></td>
-<td>Register missing</td>
+<td>Minimum hours between startup FTS5 deep integrity-checks (O(index size)). <code>0</code> checks every startup; a negative value never checks on startup. Structural checks always run regardle</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1017,7 +1012,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.6K</div>
+        <div class="stars">★ 73.7K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

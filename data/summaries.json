@@ -2320,13 +2320,14 @@
     "auditedAt": "2026-12-15T04:08:55.167Z"
   },
   "longsizhuo/openInvest": {
-    "summary": "openInvest provides an investment decision engine for existing AI agents, which handle conversation, memory, and user context. It offers a verifiable investment committee, long-horizon backtesting, and Git-backed audit records, with a hosted MCP option for connecting agents.",
+    "summary": "openInvest is an investment decision engine that connects to personal AI agents through Hosted MCP or local options. It provides portfolio ledger tools, a multi-stage investment committee process, and Git-backed decision records; the README also describes long-horizon backtesting.",
     "highlights": [
-      "Connects existing agents through Hosted MCP.",
-      "Provides long-horizon backtesting and Git-backed audit records."
+      "Connects with AI agents through Hosted MCP or local options",
+      "Supports portfolio bookkeeping, analysis, and rebalancing",
+      "Records decisions in an auditable trail"
     ],
-    "readmeHash": "30e700878df7abbd15789ec46259e8a4d6bf46989c7dab561e8031592175dfd6",
-    "generatedAt": "2026-12-15T04:13:05.345Z",
+    "readmeHash": "dbd4b880d4ccca72e124e081607707640c2092be632bff4610eac9fe40e22fe8",
+    "generatedAt": "2026-12-15T19:45:41.714Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3930,18 +3931,17 @@
     "auditedAt": "2026-11-09T17:54:14.906Z"
   },
   "faxforagents/hermes-integration": {
-    "summary": "Fax for Agents for Hermes Agent contains a workflow skill, portable MCP configuration, and hosted OAuth catalog drafts for sending and receiving faxes with approval controls. The README reports that hosted OAuth sign-in completed on Hermes 0.22.7; portable loading was tested, but a live stdio connection inside Hermes has not been run.",
+    "summary": "Fax for Agents provides fax tools for Hermes Agent, including a workflow skill, portable MCP configuration, and hosted OAuth catalog drafts. The README documents hosted OAuth setup and a portable stdio option; it notes that a live stdio connection inside Hermes has not yet been run.",
     "highlights": [
+      "Supports hosted OAuth and portable stdio connection paths.",
       "Includes a workflow skill and portable MCP configuration.",
-      "Hosted OAuth sign-in completed on Hermes 0.22.7.",
-      "Portable loading passed isolated tests."
+      "Portable configuration targets Hermes 0.22.7 or later and Node.js 20 or later."
     ],
-    "readmeHash": "647eac1d95312c68b9450ccea51b0721447f59baaa4ab5f9e5142deb542b0450",
-    "generatedAt": "2026-11-30T20:38:51.515Z",
+    "readmeHash": "c64013a0465a3a59e8ba543f2ffa087cc1c3750c573cc6edf27031bf24acda9f",
+    "generatedAt": "2026-12-15T19:45:52.513Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:06:39.869Z"
+    "audit": "pass"
   },
   "shreyas-kamat/iris": {
     "summary": "Iris is an open-source phone app for connecting to and controlling your own Hermes Agent through its dashboard. It supports chat, voice calls, conversation management, and server features such as scheduled jobs and tasks when available; it also includes an offline demo.",
@@ -4136,14 +4136,14 @@
     "auditedAt": "2026-11-09T07:52:00.487765+00:00"
   },
   "electricsheephq/lcm-x": {
-    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical DAG of summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material to recover details.",
+    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.",
     "highlights": [
       "Preserves raw messages in a plugin-local SQLite store.",
-      "Builds hierarchical summary nodes as context is compacted.",
-      "Provides agent tools for recall from compacted material."
+      "Builds depth-aware summaries into a hierarchical DAG.",
+      "Provides tools to recall compacted conversation details."
     ],
-    "readmeHash": "48f43989824d90a2668ac5742c7d1c982af7e58983b7a4cdfd3b7012ba1d2f10",
-    "generatedAt": "2026-12-15T14:14:54.346Z",
+    "readmeHash": "30956976f219a88207089eac2389c72ca5bfa300ad52e0b03ec5db8c50f5d71c",
+    "generatedAt": "2026-12-15T19:45:53.232Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4602,14 +4602,14 @@
     "audit": "pass"
   },
   "bluechatbox/hermes-bluechatbox": {
-    "summary": "This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports text, attachments, voice notes, reactions, buttons, and optional streaming, and includes commands to connect, check status, or disconnect.",
+    "summary": "This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and optional end-to-end encryption; the README also describes side chats and cron-job delivery.",
     "highlights": [
-      "Agents can send and receive text, photos, files, and voice notes.",
-      "Long tasks can show a task card with a Stop button.",
-      "Side chats can use separate Hermes sessions."
+      "Connect and manage the agent with Hermes commands.",
+      "Messages and supported media work in both directions.",
+      "Optional MLS-based end-to-end encryption is controlled in Chat Info."
     ],
-    "readmeHash": "8a3d6350c5a410cae301f5cf1f4fc9cd260fd048932b9579b691aa8425664566",
-    "generatedAt": "2026-12-15T07:01:39.527Z",
+    "readmeHash": "78f7aaa6c99b9bfb89d74f9a124f3138e16800d32036b8c1cf7092ab085bb5d3",
+    "generatedAt": "2026-12-15T19:45:59.479Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4628,14 +4628,27 @@
     "audit": "pass"
   },
   "KeyArgo/hermes-omniscience": {
-    "summary": "Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event gaps in a graph. It supports live viewing and deterministic replay, with metadata-only recording and controls to pause or delete a chat’s recording.",
+    "summary": "Omniscience is a Hermes Agent plugin that records agent activity as it happens and displays sessions, turns, model calls, tools, helper agents, and lost-event gaps in a graph. It supports live viewing and deterministic replay, stores metadata rather than prompts or outputs, and includes chat commands, usage views, and privacy controls.",
     "highlights": [
-      "Includes map, timeline, usage, and other views.",
-      "Viewer binds to 127.0.0.1 and opens the database read-only.",
-      "Exports CSV data and previewable redacted JSON bundles."
+      "Replay recorded steps without rerunning them.",
+      "View the graph locally over a WebSocket.",
+      "Pause recording per chat or delete its recording."
     ],
-    "readmeHash": "61de0bb37004156d474619e7aedd1af4f838c82edf3b0c1b32c2bf71b1db9fe1",
-    "generatedAt": "2026-12-15T18:27:30.602Z",
+    "readmeHash": "d0be03d15e8322658d8c7efe0c0aeb8060a488154c906792c31fe1b7fc5b4a12",
+    "generatedAt": "2026-12-15T19:45:59.149Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
+  },
+  "MakersMCP/makersmcp": {
+    "summary": "MakersMCP serves a set of open-source kits for image, video, sound, and design tasks through one MCP server. It can run on a local machine or as a hosted service, and the README lists integrations with several MCP clients.",
+    "highlights": [
+      "Includes kits for brand and font information, screenshots, video, music, and voice.",
+      "Each kit can also work independently as a CLI and agent skill.",
+      "Local use requires Node 22 or newer."
+    ],
+    "readmeHash": "e41429309968bb83bea7d4dc9b0f2271c8a13be40608e53035c04704f6d7206f",
+    "generatedAt": "2026-12-15T19:46:02.348Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

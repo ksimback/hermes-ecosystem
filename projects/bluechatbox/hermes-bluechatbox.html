@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bluechatbox/hermes-bluechatbox — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports…">
+<meta name="description" content="This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:title" content="bluechatbox/hermes-bluechatbox — Hermes Atlas">
-<meta property="og:description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports…">
+<meta property="og:description" content="This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bluechatbox/hermes-bluechatbox — Hermes Atlas">
-<meta name="twitter:description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports…">
+<meta name="twitter:description" content="This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-bluechatbox&amp;subtitle=Chat+with+your+Hermes+Agent+from+the+BlueChatBox+app+%28iPhone%2C+Android%2C+Mac%2C+web%29&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox#software",
   "name": "hermes-bluechatbox",
-  "description": "This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports text, attachments, voice notes, reactions, buttons, and optional streaming, and includes commands to connect, check status, or disconnect.",
+  "description": "This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and optional end-to-end encryption; the README also describes side chats and cron-job delivery.",
   "url": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox",
   "codeRepository": "https://github.com/bluechatbox/hermes-bluechatbox",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "bluechatbox",
     "url": "https://github.com/bluechatbox"
   },
-  "dateModified": "2026-12-13T02:27:45.000Z",
+  "dateModified": "2026-12-15T19:42:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">337·repos</span>
+    <span id="meta-count">338·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">This Hermes plugin connects an agent to a BlueChatBox account so you can chat through the BlueChatBox app on iPhone, Android, Mac, or the web. It supports text, attachments, voice notes, reactions, buttons, and optional streaming, and includes commands to connect, check status, or disconnect.</p>
+    <p class="summary-text">This Hermes plugin connects an agent to BlueChatBox as a contact in a one-to-one chat. It supports text, photos, files, voice notes, buttons, reactions, and optional end-to-end encryption; the README also describes side chats and cron-job delivery.</p>
     <ul class="summary-highlights">
-      <li>Agents can send and receive text, photos, files, and voice notes.</li>
-      <li>Long tasks can show a task card with a Stop button.</li>
-      <li>Side chats can use separate Hermes sessions.</li>
+      <li>Connect and manage the agent with Hermes commands.</li>
+      <li>Messages and supported media work in both directions.</li>
+      <li>Optional MLS-based end-to-end encryption is controlled in Chat Info.</li>
     </ul>
   </div>
 </section>
@@ -157,6 +157,7 @@
   <section class="readme" data-nosnippet>
     <h2>BlueChatBox for Hermes Agent</h2>
 <p>Chat with your Hermes agent from the BlueChatBox app on iPhone, Android, Mac and the web.</p>
+<p>End-to-end encryption, built on MLS, the IETF standard used by modern secure messengers. Turn it on in Chat Info.</p>
 <p>Your agent gets its own BlueChatBox account. You approve it from your phone, and it becomes your
 contact: a 1-1 chat where you message it like a friend, with photos, files and voice notes in both
 directions. It can also message you first, for example with the results of a scheduled job.</p>
@@ -225,6 +226,17 @@ get Move / Stay here buttons first; Chat Info lets you allow it or turn it off.<
 get Hermes's progress messages: <code>hermes config set display.platforms.bluechatbox.tool_progress all</code>
 (or <code>verbose</code>); to keep just the plain dots: <code>... live_status off</code>.</li>
 <li>Tested with Hermes v0.19.0 and v0.23.5.</li>
+</ul>
+<h3>End-to-end encryption</h3>
+<p>When you turn on end-to-end encryption for your agent's chat in BlueChatBox (Chat Info), messages between you and your agent are encrypted on your devices and on the computer running Hermes, and only those can decrypt them. The switch is yours in the app; the plugin follows it and can't turn it on or off.</p>
+<ul>
+<li><strong>One switch for all your chats with your agent:</strong> turning it on or off applies to the main chat and every side chat, including new ones.</li>
+<li><strong>Encrypted:</strong> message text, photos and files, buttons and task cards, and side-chat titles.</li>
+<li><strong>Not hidden from the server:</strong> who talks to whom and when, and how big messages and files are.</li>
+<li><strong>Your agent's AI provider still sees what your agent reads</strong>, as with any channel: encryption protects the chat, not what Hermes sends to its model.</li>
+<li>Encryption uses MLS (RFC 9420) through <a href="https://github.com/awslabs/mls-rs">mls-rs</a>, from the <a href="https://pypi.org/project/bluechatbox-mls/"><code>bluechatbox-mls</code></a> package, which Hermes installs with the plugin. It's built and published by the open-source <a href="https://github.com/bluechatbox/bluechatbox-mls">bluechatbox/bluechatbox-mls</a> repository, and each file has a signed build attestation (<code>gh attestation verify &lt;wheel&gt; --repo bluechatbox/bluechatbox-mls</code>). It has builds for macOS (Apple silicon and Intel) and Linux (x86_64 and ARM). On other computers the plugin works as before, without encryption.</li>
+<li>The plugin keeps its encryption keys in <code>~/.hermes/plugin-data/bluechatbox/e2e/</code> (readable only by you). Delete that folder and the agent becomes a new device; your app adds it back the next time you open the chat (older messages stay unreadable to it).</li>
+<li>The gateway handles encryption. Cron jobs that send to an encrypted chat go through the gateway, so keep it running.</li>
 </ul>
 <h3>Privacy and security</h3>
 <ul>
