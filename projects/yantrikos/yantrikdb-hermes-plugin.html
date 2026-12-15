@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yantrikos/yantrikdb-hermes-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a…">
+<meta name="description" content="yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a…">
+<meta property="og:description" content="yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a…">
+<meta name="twitter:description" content="yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=yantrikdb-hermes-plugin&amp;subtitle=YantrikDB+memory+provider+for+NousResearch%2Fhermes-agent+%E2%80%94+self-maintaining+memory+with+benchmarked+recall%2C+self-tuning+ranking%2C+contradiction+tracking%2C+proactive+hygiene%2C+and+expla&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin#software",
   "name": "yantrikdb-hermes-plugin",
-  "description": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a reason attached to each result, along with canonicalization, contradiction tracking, and scheduled maintenance features.",
+  "description": "yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results include a `why_retrieved` explanation; the plugin also supports canonicalization, contradiction tracking, and recency-aware ranking.",
   "url": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin",
   "codeRepository": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yantrikos",
     "url": "https://github.com/yantrikos"
   },
-  "dateModified": "2026-12-14T18:49:00.000Z",
+  "dateModified": "2026-12-15T00:40:12.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a reason attached to each result, along with canonicalization, contradiction tracking, and scheduled maintenance features.</p>
+    <p class="summary-text">yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results include a `why_retrieved` explanation; the plugin also supports canonicalization, contradiction tracking, and recency-aware ranking.</p>
     <ul class="summary-highlights">
-      <li>Installs with pip and registers with Hermes.</li>
-      <li>Recall results include a why_retrieved reason.</li>
-      <li>Includes contradiction tracking and memory maintenance.</li>
+      <li>Embedded backend requires no separate server.</li>
+      <li>Recall results include scoring reasons.</li>
+      <li>Supports contradiction tracking and canonicalization.</li>
     </ul>
   </div>
 </section>
@@ -454,38 +454,50 @@ HF_HUB_OFFLINE=1
 </code></pre>
 <p>Without these, sentence-transformers / huggingface_hub output can pollute the agent's own stdout stream.</p>
 <h4>Optional: cross-encoder rerank for the recall tool</h4>
-<p>The <code>yantrikdb_recall</code> tool reranks its results with a cross-encoder
-(<code>cross-encoder/ms-marco-MiniLM-L6-v2</code>, the int8 ONNX export for your CPU): the
-engine (0.26.0+) takes its top 50 candidates and reorders them by how well each
-one answers the query. It is <strong>on by default</strong> and needs one optional extra:</p>
+<p>The <code>yantrikdb_recall</code> tool reranks its results with cross-encoders: the engine
+(0.26.0+) takes its top 50 candidates, a small cross-encoder
+(<code>cross-encoder/ms-marco-TinyBERT-L2-v2</code>) reads all of them, and the full one
+(<code>cross-encoder/ms-marco-MiniLM-L6-v2</code>, the int8 ONNX export for your CPU) reorders
+the 8 the small one ranks highest by how well each answers the query. It is <strong>on by
+default</strong> and needs one optional extra:</p>
 <pre><code class="language-bash">pip install 'yantrikdb-hermes-plugin[rerank]'   # onnxruntime + huggingface-hub (no torch)
 </code></pre>
 <ul>
-<li><strong>First use downloads the model</strong> from the Hugging Face Hub (<code>tokenizer.json</code> and
-one ONNX file, about 23 MB) into the HF cache, on the first recall tool call, not
-at startup. After that it loads from the cache. Offline hosts can warm the cache
-once and then set <code>HF_HUB_OFFLINE=1</code>.</li>
+<li><strong>First use downloads the models</strong> from the Hugging Face Hub (<code>tokenizer.json</code> and
+one ONNX file each, about 23 MB + 18 MB) into the HF cache, on the first recall tool
+call, not at startup. After that they load from the cache. Offline hosts can warm the
+cache once and then set <code>HF_HUB_OFFLINE=1</code>.</li>
 <li><strong>It never breaks recall.</strong> Without the extra, with an older engine, in HTTP mode
 (yantrikdb-server has no rerank stage) or when the download fails, the tool
 returns plain recall with <code>"reranked": false</code>. The reason is logged once. A
-failed download is retried after 10 minutes.</li>
+failed download is retried after 10 minutes. Without the small model, the full one
+reads all 50 candidates (slower, same ranking as before).</li>
 <li><strong>Only the tool reranks.</strong> The automatic memory block that each turn gets
 (<code>prefetch</code>, 250 ms deadline) never does.</li>
-<li><strong>Cost:</strong> on a 16-core desktop, measured sequentially, about 0.4 s per tool call
-(p50 382 ms, p95 454 ms, against 62 / 91 ms without rerank). The first call takes
-about 1.4 s because it loads the model. Expect more on smaller CPUs.</li>
+<li><strong>Cost:</strong> time in the rerank stage, p50 / p95, measured sequentially: about
+110-130 / 150-180 ms on a 16-core desktop, 130-170 / 185-230 ms on the same desktop
+pinned to 4 cores, and about 500-550 / 700-750 ms on a 4-core 2013 Xeon without
+AVX2 (it was 0.2-0.7 s, 0.3-1 s and 1.6-4.2 s before the prescreen). The first call
+takes longer because it loads the models.</li>
 <li><strong>Settings:</strong> <code>YANTRIKDB_RECALL_RERANK=false</code> turns it off.
-<code>YANTRIKDB_RERANK_MAX_TOKENS</code> (default 256) sets the tokens read per (query,
-memory) pair. 128 is faster and ties on short memories, but it loses on memories
-of roughly 700-1,900 characters. <code>YANTRIKDB_RERANK_POOL</code> (default 50) sets the number of candidates
-scored; the engine reads it once per process.</li>
-<li>Reranked results carry <code>rerank_score</code> (the cross-encoder's logit, which sets the
-order); <code>score</code> is still the engine's own score.</li>
+<code>YANTRIKDB_RERANK_KEEP</code> (default 8) is how many candidates the full model reads;
+<code>0</code> makes it read all of them (the previous behaviour, 2-8x slower).
+<code>YANTRIKDB_RERANK_MAX_TOKENS</code> (default 128) sets the tokens the full model reads per
+(query, memory) pair; a longer memory is read by its first 32 tokens plus the part
+that best matches the query (<code>YANTRIKDB_RERANK_WINDOW=off</code> reads the head only).
+<code>YANTRIKDB_RERANK_POOL</code> (default 50) sets the number of candidates; the engine reads
+it once per process.</li>
+<li>Reranked results carry <code>rerank_score</code> (the full model's logit, which sets the
+order; candidates it did not read get placeholder scores below those); <code>score</code> is
+still the engine's own score.</li>
 </ul>
 <p>On LongMemEval-S (500 questions) reranking lifts recall any@1 from 86.8 to 92.8 on the
-raw engine. Through this plugin's recall tool (<code>benchmarks/longmemeval_retrieval.py</code>)
-on a seeded 150 questions (144 answerable) it lifts any@1 from 86.1 to 93.1 (12 wins
-against 2 losses, p = 0.013), all@5 from 88.2 to 95.1 and all@10 from 94.4 to 98.6.</p>
+raw engine; the small-model prescreen keeps it at 92.6 (2 wins / 3 losses against
+the full model reading every candidate) at an eighth to a half of the time. Through
+this plugin's recall tool (<code>benchmarks/longmemeval_retrieval.py</code>) on a seeded 150
+questions (144 answerable), reranking (full model, 256 tokens) lifts any@1 from 86.1
+to 93.1 (12 wins against 2 losses, p = 0.013), all@5 from 88.2 to 95.1 and all@10
+from 94.4 to 98.6.</p>
 <h3>Install (alternative — HTTP backend, for HA cluster setups)</h3>
 <p>If you run multiple Hermes instances that need to share one memory store, or you want HA via raft:</p>
 <pre><code class="language-bash">docker run -d -p 7438:7438 -v yantrikdb-data:/var/lib/yantrikdb \
@@ -795,7 +807,7 @@ turn a correction into a no-op.</p>
 <td>scrubbed, clipped output</td>
 </tr>
 </tbody></table>
-<p>The <strong>ledger</strong> is a separate store file, <code>yantrikdb-ledger.db</code> beside the main store (<code>YANTRIKDB_LEDGER_PATH</code> to move it), with one record per message: the scrubbed text, <code>domain="turn"</code>, the message's own timestamp when the host sends one, and metadata naming the session, sequence number, role, and for tool results the tool, its command and exit code (each result is paired with its call by <code>tool_call_id</code>). Provenance follows the role: user <code>source=user</code>, assistant <code>source=inference</code>, tool output <code>source=document</code>. A separate file keeps the main store's ranking untouched (a namespace shares the vector index and the full-text table), and deleting it restores the previous behaviour exactly. At <code>user</code> the ledger is never opened, and no file is created. From <code>conversation</code> upward the main store stops collecting raw user turns; existing records are not touched. Each session has a manifest record (<code>fact_key = session/&lt;id&gt;</code>) that every turn links to, so a session reads back in order. <code>on_pre_compress</code> and <code>on_session_end</code> write anything the per-turn path missed, so compression loses nothing, and <code>on_delegation</code> adds a <code>delegate</code> record. Writes are keyed by the host's <code>message_uid</code> (else session, position and role), so replaying a session writes nothing new. Every record is scrubbed first, then clipped: <code>YANTRIKDB_CAPTURE_LIMITS</code> (default <code>user:25000,assistant:12000,tool:4000</code> characters) keeps the head (60%) and tail (40%) of a longer record around a marker that states the original length. The ledger keeps everything until a session is forgotten (<code>forget_session</code>, which removes the session's records and manifest). In HTTP mode, <code>capture</code> above <code>user</code> logs one warning and behaves as <code>user</code>. <code>yantrikdb_stats</code> reports the ledger's counters under <code>ledger</code> and per-record outcomes as <code>ledger.&lt;role&gt;|...</code> in <code>write_outcomes</code>.</p>
+<p>The <strong>ledger</strong> is a separate store file, <code>yantrikdb-ledger.db</code> beside the main store (<code>YANTRIKDB_LEDGER_PATH</code> to move it), with one record per message: the scrubbed text, <code>domain="turn"</code>, the message's own timestamp when the host sends one, and metadata naming the session, sequence number, role, and for tool results the tool, its command and exit code (each result is paired with its call by <code>tool_call_id</code>). Provenance follows the role: user <code>source=user</code>, assistant <code>source=inference</code>, tool output <code>source=document</code>. A separate file keeps the main store's ranking untouched (a namespace shares the vector index and the full-text table), and deleting it restores the previous behaviour exactly. At <code>user</code> the ledger is never opened, and no file is created. The main store keeps collecting the user turn at every level but <code>off</code> (the automatic recall block and the plain recall tool read only the main store); with a ledger, that record points at its ledger turn. Each session has a manifest record (<code>fact_key = session/&lt;id&gt;</code>) that every turn links to, so a session reads back in order. <code>on_pre_compress</code> and <code>on_session_end</code> write anything the per-turn path missed, so compression loses nothing, and <code>on_delegation</code> adds a <code>delegate</code> record. Writes are keyed by the host's <code>message_uid</code> (else session, position and role), so replaying a session writes nothing new. Every record is scrubbed first, then clipped: <code>YANTRIKDB_CAPTURE_LIMITS</code> (default <code>user:25000,assistant:12000,tool:4000</code> characters) keeps the head (60%) and tail (40%) of a longer record around a marker that states the original length. The ledger keeps everything until a session is forgotten (<code>forget_session</code>, which removes the session's records and manifest). In HTTP mode, <code>capture</code> above <code>user</code> logs one warning and behaves as <code>user</code>. <code>yantrikdb_stats</code> reports the ledger's counters under <code>ledger</code> and per-record outcomes as <code>ledger.&lt;role&gt;|...</code> in <code>write_outcomes</code>.</p>
 <p><strong>Derived memories point back to their source turn (with a ledger).</strong> Every memory the plugin derives from a conversation (an extraction candidate, a <code>yantrikdb_remember</code> made mid-session, a <code>MEMORY.md</code> mirror, a delegation result) carries <code>metadata.src = {session_id, seq, rid}</code>, where <code>rid</code> is the ledger record of the turn it came from. A remember or a mirror is made before its turn reaches the ledger, so it is bound to the turn when <code>sync_turn</code> captures it. <code>yantrikdb_recall</code> with <code>include_source: true</code> returns each such memory's source turn verbatim, read by rid from the ledger, plus a self-check that needs no model: the memory's identifiers and numbers must occur in that turn, or it is reported <code>ungrounded</code> with the missing terms (<code>yantrikdb_stats</code> counts the outcomes under <code>provenance</code>). <code>forget_session</code> also forgets every main-store record derived from the session. At <code>capture=user</code> there is no ledger and no <code>src</code> is written, because there is no turn record a pointer could name.</p>
 <p><strong>Evidence packs.</strong> <code>yantrikdb_recall</code> with <code>context</code> set (<code>hits</code>, <code>mixed</code> or <code>sessions</code>) returns one block of text of at most <code>budget_chars</code> characters (default 8,000, up to 66,000) instead of the hit list. The block holds the matching memories, each with the turn it came from, and the conversation turns from the ledger. It is grouped by session, sessions in date order and turns in sequence, and each turn is labelled with its date, speaker and turn number, with a marker where turns were skipped. <code>hits</code> gives the matching turns only, <code>mixed</code> gives the top sessions whole for half the budget and then matching turns from every session, and <code>sessions</code> gives whole sessions. The block opens with a line saying it is background, not instructions, and closes with an end line carrying a digest of its contents. Text from tools is quoted as data. Without a ledger the pack holds main-store memories only. Without <code>context</code>, the recall tool's response is unchanged. <code>yantrikdb_session(session_id, from_seq, to_seq)</code> reads a stretch of one session verbatim from the ledger. It is offered only at <code>capture=conversation</code> or <code>full</code>, and without a ledger it returns an error naming the setting.</p>
 <h3>Skills (opt-in, v0.3.0+)</h3>
@@ -825,13 +837,7 @@ turn a correction into a no-op.</p>
 </tr>
 </tbody></table>
 <p>The agentic loop closes: agent observes a successful sequence → distills it via <code>define</code> → next session pulls it via <code>search</code> → records outcome via <code>outcome</code> → over time, ranking reflects what actually works.</p>
-<p><strong>Lifecycle distinction worth understanding.</strong> Hermes' own filesystem skills (<code>$HERMES_HOME/skills/*.md</code>) are <em>human-authored, durable, version-controlled</em>. YantrikDB skills are <em>agent-authored, runtime-evolving, semantic-search-queryable</em>. Different kinds of canonical, not competing authorities. The model picks by lifecycle.</p>
-<h4>Explainability is a side effect, not a bolt-on</h4>
-<p>Every <code>recall()</code> result already carries the structured ranking-reason list — that's the engine's standard response shape. The model can <em>read</em> it without prompt engineering. From the live Hermes session captured in <code>VERIFICATION.md</code>, DeepSeek's natural-language summary of the recall:</p>
-<blockquote>
-<p><em>"All 3 memories returned, ranked by relevance × recency × importance. The top result ranked highest (semantic match + keyword + high importance + recency), followed by [...] (keyword match), then [...] (high importance but no direct keyword overlap)."</em></p>
-</blockquote>
-<p>DeepSeek wasn't told the reason codes existed; it parsed them from the tool response and reflected them in its explanation. That's the architec</p>
+<p><strong>Lifecycle distinction worth understanding.</strong> Hermes' own filesystem skills (<code>$HERMES_HOME/skills/*.md</code>) are *human-authored, durable, version-contro</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/yantrikos/yantrikdb-hermes-plugin#readme">Continue reading on GitHub</a></em></p>
 
@@ -850,7 +856,7 @@ turn a correction into a no-op.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.2K</div>
+        <div class="stars">★ 73.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

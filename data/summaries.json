@@ -312,14 +312,14 @@
     "auditedAt": "2026-07-14T21:27:37.781Z"
   },
   "armelhbobdad/bmad-module-skill-forge": {
-    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its workflows can produce skills with source citations, test them, and export them; a quick path creates a best-effort skill without a provenance map.",
+    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its skills can include citations to source file lines at a pinned commit or to documentation URLs, and its workflows include automated and step-by-step options for creating, testing, and exporting skills.",
     "highlights": [
-      "Supports repository and documentation URLs as inputs",
-      "Offers automated and step-by-step skill creation workflows",
-      "Can test and export generated skills"
+      "Supports repository and documentation URLs",
+      "Links instructions to upstream sources",
+      "Offers automated and step-by-step workflows"
     ],
-    "readmeHash": "98817028e1cb6919d152ecbe018bd383d65dd1e847f8f9cab7c3de89dc336d11",
-    "generatedAt": "2026-12-14T22:29:26.586Z",
+    "readmeHash": "cc66c17dc415e7fcd9fd4b58d074db4748bb44d2f01617cddd25f6cd04f78068",
+    "generatedAt": "2026-12-15T02:10:04.264Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -1445,14 +1445,14 @@
     "auditedAt": "2026-07-14T21:37:29.864Z"
   },
   "yantrikos/yantrikdb-hermes-plugin": {
-    "summary": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It supports memory recall with a reason attached to each result, along with canonicalization, contradiction tracking, and scheduled maintenance features.",
+    "summary": "yantrikdb-hermes-plugin connects YantrikDB to Hermes Agent as a memory provider. Its default backend runs in-process, and the README says recall results include a `why_retrieved` explanation; the plugin also supports canonicalization, contradiction tracking, and recency-aware ranking.",
     "highlights": [
-      "Installs with pip and registers with Hermes.",
-      "Recall results include a why_retrieved reason.",
-      "Includes contradiction tracking and memory maintenance."
+      "Embedded backend requires no separate server.",
+      "Recall results include scoring reasons.",
+      "Supports contradiction tracking and canonicalization."
     ],
-    "readmeHash": "580502c851f3699ce1385fee36a280018be4bde91d8427d9106489aab683ac31",
-    "generatedAt": "2026-12-14T22:29:47.886Z",
+    "readmeHash": "92b27ff4c59a909c49a7f28169b430bec22ce979c355995d815c9acde32940f4",
+    "generatedAt": "2026-12-15T02:10:14.393Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2709,14 +2709,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans locally without a model, can compare instruction files for direct conflicts, and reports findings with rule codes and suggested fixes.",
+    "summary": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions. It scans files locally without a model, reports findings with rule codes and suggested fixes, and can compare files for direct instruction conflicts.",
     "highlights": [
-      "Scan a project or a specific file with the CLI.",
-      "Compare instruction files for direct opposites.",
-      "VS Code extension can scan unsaved edits in a named file."
+      "Scans individual files or compares multiple instruction files.",
+      "Offers a CLI, browser playground, and VS Code extension.",
+      "Includes integrations for Codex and Claude Code."
     ],
-    "readmeHash": "54d85f63d7592340fed1d34b440db7f165dd58df7b95dc5a906a468cad573385",
-    "generatedAt": "2026-12-14T22:29:34.613Z",
+    "readmeHash": "675181b3077f93338188ded40ae74b0018785b96e307f51333ea4aac2f621bb1",
+    "generatedAt": "2026-12-15T02:10:09.777Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3105,14 +3105,14 @@
     "audit": "pass"
   },
   "bielcarpi/hermes-live-voice": {
-    "summary": "Hermes Live Voice adds continuous voice conversations to the Hermes Dashboard Chat while Hermes works on background tasks. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon, with task progress and results retained across voice disconnects and gateway restarts.",
+    "summary": "Hermes Live Voice adds continuous voice conversations to Hermes Desktop and the Webapp while Hermes handles background tasks. It supports OpenAI Realtime, Gemini Live, and local speech on Apple Silicon; task progress and results are saved by its gateway.",
     "highlights": [
-      "Voice runs in the Hermes Dashboard browser Chat.",
-      "Supports OpenAI Realtime, Gemini Live, and local speech.",
-      "Background tasks continue after voice disconnects."
+      "Interrupt speech or pause the microphone.",
+      "View task progress and results in chat.",
+      "Local voice uses Hugging Face speech-to-speech."
     ],
-    "readmeHash": "ce257dd861ef4a2cf0ecdecc23deb18267d73146e5c88e3e61b33919e109c0cd",
-    "generatedAt": "2026-12-11T13:16:03.967Z",
+    "readmeHash": "fa4d98f3cdacef787d592030cccc17749163d7d3ffcee1a0985908f4b21e6006",
+    "generatedAt": "2026-12-15T02:10:21.883Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3393,27 +3393,27 @@
     "audit": "pass"
   },
   "hermes-labs-ai/hermeneutic": {
-    "summary": "Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session can retrieve it by instruction and project scope; the fresh agent checks whether it applies before acting. The README describes this lesson workflow as a preview and says no automatic global host hook is installed.",
+    "summary": "Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions, requires human approval before they become active, and provides matching lessons as context for a fresh agent to assess and use.",
     "highlights": [
-      "Preserves correction provenance and fingerprints.",
-      "Requires signed approval before lessons become active.",
-      "Supports lesson inspection, retrieval, and revocation."
+      "Candidates preserve correction provenance and require signed approval.",
+      "Lessons are retrieved using conservative lexical overlap and project scope.",
+      "Saved lessons can be inspected or revoked."
     ],
-    "readmeHash": "ebc6ef3dca119ab114f1c1830263ae858f8fc9e4b598abe067316494e2342170",
-    "generatedAt": "2026-12-14T22:30:05.343Z",
+    "readmeHash": "ca4f60ad17533bf5973e5b215ff196ab5797be5c68be47a615d34b1d0c4cde8d",
+    "generatedAt": "2026-12-15T02:10:24.178Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
   },
   "hermes-labs-ai/hermes-blind": {
-    "summary": "Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, adding evidence and uncertainty constraints without calling a model.",
+    "summary": "Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for reuse. It extracts the text deterministically without calling a model or external service, and also provides a prompt wrapper that adds evidence and uncertainty constraints for LLM evaluation workflows.",
     "highlights": [
-      "Supports goals, first-sentence, and full extraction modes",
-      "Can discover recent local sessions or use a specified transcript",
-      "Works with Claude Code, Codex CLI, and Gemini CLI"
+      "Supports Claude Code and Codex JSONL transcripts.",
+      "Offers goals, first-sentence, and full extraction modes.",
+      "Can discover recent sessions or use an explicit transcript path."
     ],
-    "readmeHash": "626ef2631306461e563f6cc424a2f7d2dd798aa9b3f87d51196dba8ac5df1c16",
-    "generatedAt": "2026-12-14T22:30:05.564Z",
+    "readmeHash": "e540e57fee7d87e77456112a2a6cdc42d117a9e1e38059a6e2220b31c8f63a6d",
+    "generatedAt": "2026-12-15T02:10:24.722Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3689,14 +3689,14 @@
     "audit": "pass"
   },
   "rlaope/oh-my-hermes": {
-    "summary": "oh-my-hermes is an operating layer for Hermes Agent that runs AI coworkers with their own skills and models in parallel. It provides graph-based task runs, model routing, on-demand specialist skills, optional language-server tools, reviewed long-term memory, and a terminal UI.",
+    "summary": "oh-my-hermes is an operating layer for Hermes Agent that runs parallel work lanes with category-specific model chains and skills. It provides graph-based runs, reviewed long-term memory, optional language-server tools, and a terminal interface; it does not patch or replace Hermes.",
     "highlights": [
       "Runs ready graph nodes in parallel with separate write scopes.",
-      "Routes work categories to configurable model chains.",
-      "Memory candidates are kept, refused, or deferred with written reasons."
+      "Routes lanes by work category and configurable model chains.",
+      "Reviews memory candidates and ranks recall for future sessions."
     ],
-    "readmeHash": "9bc492cc0236d5d1760ad60469b50df832c7f94b062e51f2e24fa9117bc78ad7",
-    "generatedAt": "2026-12-13T04:46:21.834Z",
+    "readmeHash": "3823cfdc7168c3204604eda29ed07c4e47434ee2d8c2399cc91f51263f07b94d",
+    "generatedAt": "2026-12-15T02:10:29.339Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

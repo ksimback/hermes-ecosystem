@@ -56,11 +56,11 @@
       "garrytan/gbrain": "GBrain stores notes as plain Markdown connected by typed graph edges, with memory available through MCP and a CLI for local or hosted use. Its default local retrieval combines keyword search with a typed knowledge graph.",
       "vshulcz/deja-vu": "Deja-vu searches coding-agent session history already stored on disk, without requiring API keys, so agents can draw on months of past work. It also transfers goals and open work between agents and can sync encrypted session data over SSH.",
       "electricsheephq/lcm-x": "LCM-X stores Hermes messages in a plugin-local SQLite database and builds depth-aware summaries in a hierarchical DAG. Its recall tools retrieve compacted material, making it a context engine for accessing earlier conversation details.",
-      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin that installs with pip and registers with Hermes. Each recall result includes a `why_retrieved` reason, alongside features for contradiction tracking and memory maintenance.",
       "conorbronsdon/agent-context-os": "Agent Context OS provides a Git-backed context and workflow layer for Claude Code, Codex, and compatible coding agents. It imports selected chats, instructions, memory exports, and documents, while keeping integrations opt-in rather than enabling them automatically.",
-      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal from a long Claude Code or Codex session so it can be restated before work continues. It can discover recent local sessions or use a specified transcript, with modes for goals, first-sentence, and full extraction; it also supports Gemini CLI."
+      "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin with an embedded backend that requires no separate server. Its recall results explain why each memory was retrieved, and the plugin supports canonicalization, contradiction tracking, and recency ranking.",
+      "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal from the first user turn of a long Claude Code or Codex session, helping users restate it before continuing. It supports goals, first-sentence, and full extraction modes, and can find recent sessions or read a transcript from an explicit path."
     },
-    "generatedAt": "2026-12-14T22:30:24.155Z",
+    "generatedAt": "2026-12-15T02:10:34.720Z",
     "version": 1
   },
   "top-skills": {
@@ -117,11 +117,11 @@
       "conorbronsdon/demo-gif-skill": "This skill helps add reproducible demo GIFs to a repository README, using vhs tape files for terminal demos and Playwright scripts for web demos. A Python checker handles GIF and README checks; the project is in maintenance mode, with security fixes continuing.",
       "conorbronsdon/agent-skill-builder": "Agent Skill Builder supports creating skills, reviewing them, and migrating existing ones, with a validator that checks structure, links, arguments, and safety-related issues. Its focus on checking skills against the current specification makes it useful for keeping them from drifting; the project is in maintenance mode, with no new features planned.",
       "conorbronsdon/avoid-ai-writing": "This project identifies detectable AI-writing patterns without rewriting the content, and can make targeted edits to prose files in place. Its structure review mode reports findings without assigning a score or rewriting, offering a separate way to assess how content is organized.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repository and documentation URLs into agentskills.io-compliant skills. It offers automated or step-by-step creation, plus ways to test and export the results, making it useful for building skills from existing project material.",
       "supernovae-st/nika": "Nika is a workflow language for AI that can check workflows without calling a model. Its Rust binary and TypeScript SDK support workflows run locally or through a provider API, giving Hermes Agent users a way to define and validate AI workflows.",
-      "tubeagentkit/youtube-transcript-skills": "This skill provides YouTube research tools for fetching transcripts and searching videos or channels. It also covers channel uploads, Shorts, livestreams, playlists, posts, video details, comments, and channel statistics, making it a broad option for gathering information from YouTube."
+      "tubeagentkit/youtube-transcript-skills": "This skill provides YouTube research tools for fetching transcripts and searching videos or channels. It also covers channel uploads, Shorts, livestreams, playlists, posts, video details, comments, and channel statistics, making it a broad option for gathering information from YouTube.",
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repository and documentation URLs into agentskills.io-compliant skills, linking instructions back to their upstream sources. It offers both automated and step-by-step workflows, making it useful for building skills from existing project knowledge."
     },
-    "generatedAt": "2026-12-14T22:30:27.367Z",
+    "generatedAt": "2026-12-15T02:10:37.637Z",
     "version": 1
   },
   "deployment-options": {
@@ -163,9 +163,9 @@
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents work with shared context, files, apps, and tasks. It supports references to conversations, files, app outputs, and tasks, and describes coordinating agent work in parallel or in sequence.",
       "regents-ai/keyfleet": "Keyfleet supports collaboration between people and AI agents, with tasks in its ActiveGraph workflow grounded in evidence and independent peer review. It also includes smart contracts and a Marimo notebook worker, distinguishing it with a combination of reviewed task work and contract-based features.",
       "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in specialist agents, scheduled automations, and automatic to-do progression; agents can also improve through reflection and skill crystallization, while data stays on your computer unless you choose to sync or share it.",
-      "rlaope/oh-my-hermes": "oh-my-hermes adds a coding harness, long-term memory system, optimized subagents, and automatic model routing for Hermes Agent. Its workflow runs ready graph nodes in parallel with separate write scopes, routes work categories through configurable model chains, and records written reasons when memory candidates are kept, refused, or deferred."
+      "rlaope/oh-my-hermes": "oh-my-hermes adds a coding harness, long-term memory system, optimized subagents, and automatic model routing packages for Hermes Agent. It runs ready graph nodes in parallel with separate write scopes, routes work by category through configurable model chains, and reviews and ranks memory candidates for recall in future sessions."
     },
-    "generatedAt": "2026-12-13T04:46:37.568Z",
+    "generatedAt": "2026-12-15T02:10:40.509Z",
     "version": 1
   },
   "developer-tools": {
@@ -192,9 +192,9 @@
       "Javis603/token-monitor": "token-monitor provides a real-time widget for token usage, costs, and rate limits, reading Hermes Agent state alongside data from other command-line tools. It also shows historical trends and usage breakdowns, supports more than 56 AI coding tools, and is available for macOS, Windows, and Linux x64.",
       "hashgraph-online/hol-guard": "hol-guard is an open-source runtime security tool for AI agents that detects risks such as secret exposure, destructive operations, prompt injection, and malicious packages. Its CLI and local dashboard support approvals and decision history, while an optional Guard Cloud adds shared history, team policy, and fleet management.",
       "junhoyeo/tokscale": "tokscale tracks token usage and costs across clients including Claude Code, OpenClaw, Hermes, Codex, and Gemini. Its terminal interface and visualization dashboard help developers review usage, and it can submit usage data to a leaderboard.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with a Hermes Agent plugin that checks changed agent files at pre_verify. Its CLI scans a project or a specific file and can compare instruction files for direct opposites; a VS Code extension can also scan unsaved edits in a named file."
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with a Hermes Agent plugin that checks changed agent files at pre_verify. Developers can scan individual files or compare multiple instruction files, using the CLI, browser playground, or VS Code extension; it also includes integrations for Codex and Claude Code."
     },
-    "generatedAt": "2026-12-14T22:30:36.469Z",
+    "generatedAt": "2026-12-15T02:10:42.966Z",
     "version": 1
   },
   "workspaces-and-guis": {

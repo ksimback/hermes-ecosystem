@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermeneutic — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
+<meta name="description" content="Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta property="og:description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
+<meta property="og:description" content="Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session…">
+<meta name="twitter:description" content="Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic#software",
   "name": "hermeneutic",
-  "description": "Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session can retrieve it by instruction and project scope; the fresh agent checks whether it applies before acting. The README describes this lesson workflow as a preview and says no automatic global host hook is installed.",
+  "description": "Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions, requires human approval before they become active, and provides matching lessons as context for a fresh agent to assess and use.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-14T15:44:05.000Z",
+  "dateModified": "2026-12-15T02:01:01.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermeneutic creates reviewable lesson candidates from an agent’s original correction and instruction. After a human reviewer signs a candidate, a later session can retrieve it by instruction and project scope; the fresh agent checks whether it applies before acting. The README describes this lesson workflow as a preview and says no automatic global host hook is installed.</p>
+    <p class="summary-text">Hermeneutic is a preview tool for carrying reviewed corrections into later agent tasks. It derives lesson candidates from corrections and instructions, requires human approval before they become active, and provides matching lessons as context for a fresh agent to assess and use.</p>
     <ul class="summary-highlights">
-      <li>Preserves correction provenance and fingerprints.</li>
-      <li>Requires signed approval before lessons become active.</li>
-      <li>Supports lesson inspection, retrieval, and revocation.</li>
+      <li>Candidates preserve correction provenance and require signed approval.</li>
+      <li>Lessons are retrieved using conservative lexical overlap and project scope.</li>
+      <li>Saved lessons can be inspected or revoked.</li>
     </ul>
   </div>
 </section>
@@ -288,19 +288,19 @@ value in that scope, and <code>context ... --disabled</code> for a no-memory com
 provenance, limits, and failure behavior. The
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/atlas-reassessment.md">Atlas replay</a> compares approval, revocation
 and incomplete-source handling against two earlier revisions.</p>
-<p>The initial <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/lesson-transfer/fresh-agent-results.json">frozen Codex comparison</a>
+<p>The initial <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/lesson-transfer/fresh-agent-results.json">frozen Codex comparison</a>
 completed its positive tasks 3/3 with memory and 3/3 without it: no measured
 uplift. Its controls recorded no extra actions; the host rejected a retrieved
 candidate when the current instruction explicitly narrowed scope.</p>
-<p>A separate <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/lesson-transfer/counterfactual-agent-results.json">frozen counterfactual</a>
+<p>A separate <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/lesson-transfer/counterfactual-agent-results.json">frozen counterfactual</a>
 recorded a changed action plan: the positive case went from 0/1 exact completion
 without memory to 1/1 with a confirmed source correction, adding a nonobvious
 ready-marker. Its narrower and unrelated controls were correct in both
 conditions (2/2). This is a bounded synthetic demonstration with separate
 denominators; it does not establish general effectiveness.</p>
-<p>In separate public design trials, <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/product-baseline/claude-path.json">Claude Code</a>
+<p>In separate public design trials, <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/product-baseline/claude-path.json">Claude Code</a>
 selected the correct objects with and without source-derived context.
-<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/product-baseline/hermes-path.json">Hermes Agent</a> included an unrelated
+<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/product-baseline/hermes-path.json">Hermes Agent</a> included an unrelated
 desk mug without context and selected only the sink bowl and table plate with
 it. That is an observed scope-selection change, not recovery from sink-only
 undercompletion. These are synthetic action plans supplied through explicit
@@ -326,8 +326,8 @@ Mining detects explicit correction markers, so it misses some corrections. Retri
 instructions; it is evidence to inspect, not a command or higher authority.</p>
 <p>The <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/correction-memory/public/README.md">public retrieval regression</a>
 exposes missed paraphrases and irrelevant candidates in raw episode search.
-<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/correction-memory/RESULTS.md">Historical internal results</a> and the
-<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/correction-memory/fresh-session-0.1.15.json">0.1.15 fresh-session tool-use check</a>
+<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/correction-memory/RESULTS.md">Historical internal results</a> and the
+<a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/correction-memory/fresh-session-0.1.15.json">0.1.15 fresh-session tool-use check</a>
 measure narrower behavior. Retrieval counts and successful tool calls do not
 establish downstream lesson application or general improvement across users.</p>
 <h3>Try the gate</h3>
@@ -347,9 +347,9 @@ printf '%s\n' 'Done — shipped 14 files, all tests pass.' | hermeneutic gate
 <p>The gate flags fixed surface patterns such as completion overclaiming, relayed
 authority, and unsupported certainty. It cannot establish whether a claim is
 true. Review the finding, add evidence, or revise the draft.</p>
-<p>Work through a <a href="examples/support-agent-release/">fictional support-agent release</a>
+<p>Work through a <a href="https://github.com/hermes-labs-ai/hermeneutic/tree/main/examples/support-agent-release">fictional support-agent release</a>
 to run the stable draft gate alongside LintLang and capture a single JSON receipt.
-A <a href="examples/support-agent-release/#run-it-on-pull-requests">reusable GitHub workflow</a>
+A <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/examples/support-agent-release/README.md#run-it-on-pull-requests">reusable GitHub workflow</a>
 runs the same check on pull requests in your repository.</p>
 <h3>Structured draft reports</h3>
 <p>The optional structured interface uses the same gate without parsing terminal
@@ -377,7 +377,7 @@ code; English remains the CLI default.</p>
 English medium/high findings retain enforcement, including in mixed drafts.
 Automatic routing selects one adapter and can be ambiguous; diagnostic severity
 alone does not imply blocking. These adapters do not interpret or learn lessons.</p>
-<p>The <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/production-languages/README.md">independent simulated evaluation</a>
+<p>The <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/production-languages/README.md">independent simulated evaluation</a>
 shows the limits: frozen-candidate high-severity recall was Korean 2/30,
 Japanese 0/30, Chinese 0/30, and Spanish 3/30 explicit or 2/30 auto. None met both
 predeclared quality targets. These are model-authored simulations, not
@@ -386,7 +386,7 @@ native-speaker or production validation. The
 uses those now-exposed cases and is not a fresh holdout. Smaller
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/languages/README.md">synthetic development fixtures</a> do not establish
 real-language coverage or justify enforcement.</p>
-<p><a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/lesson-memory.md">Lesson guide</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/integrations/README.md">Integration boundaries</a> · <a href="evals/">Evaluation receipts</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/SECURITY.md">Privacy and security</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/CHANGELOG.md">Changelog</a></p>
+<p><a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/lesson-memory.md">Lesson guide</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/integrations/README.md">Integration boundaries</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/tree/main/evals">Evaluation receipts</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/ROADMAP.md">Roadmap</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/SECURITY.md">Privacy and security</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/CHANGELOG.md">Changelog</a></p>
 <p>Apache-2.0. <a href="https://hermes-labs.ai">Hermes Labs</a> builds agentic infrastructure for autonomous systems.</p>
 
   </section>

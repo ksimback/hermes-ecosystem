@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/hermes-blind — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
+<meta name="description" content="Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta property="og:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
+<meta property="og:description" content="Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/hermes-blind — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery…">
+<meta name="twitter:description" content="Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-blind&amp;subtitle=Recovers+the+original+goal+of+a+long+Claude+Code+or+Codex+session+from+its+first+user+turn%2C+so+you+can+restate+it+before+continuing+%E2%80%94+plus+a+prompt+wrapper+that+adds+evidence+and+h&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind#software",
   "name": "hermes-blind",
-  "description": "Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, adding evidence and uncertainty constraints without calling a model.",
+  "description": "Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for reuse. It extracts the text deterministically without calling a model or external service, and also provides a prompt wrapper that adds evidence and uncertainty constraints for LLM evaluation workflows.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermes-blind",
   "codeRepository": "https://github.com/hermes-labs-ai/hermes-blind",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-14T07:03:09.000Z",
+  "dateModified": "2026-12-15T01:26:18.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Blind reads supported local Claude Code or Codex session transcripts and extracts the first user turn into a compact, inspectable Markdown recovery anchor. It also provides an evidence-bound prompt wrapper for evaluation workflows, adding evidence and uncertainty constraints without calling a model.</p>
+    <p class="summary-text">Hermes Blind recovers the first real user turn from supported local Claude Code or Codex session transcripts and generates an inspectable Markdown anchor for reuse. It extracts the text deterministically without calling a model or external service, and also provides a prompt wrapper that adds evidence and uncertainty constraints for LLM evaluation workflows.</p>
     <ul class="summary-highlights">
-      <li>Supports goals, first-sentence, and full extraction modes</li>
-      <li>Can discover recent local sessions or use a specified transcript</li>
-      <li>Works with Claude Code, Codex CLI, and Gemini CLI</li>
+      <li>Supports Claude Code and Codex JSONL transcripts.</li>
+      <li>Offers goals, first-sentence, and full extraction modes.</li>
+      <li>Can discover recent sessions or use an explicit transcript path.</li>
     </ul>
   </div>
 </section>
@@ -171,8 +171,8 @@
 <a href="https://pypi.org/project/hermes-blind/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/hermes-blind.svg"></a>
 <a href="https://pypi.org/project/hermes-blind/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/hermes-blind.svg"></a>
 <a href="https://github.com/hermes-labs-ai/hermes-blind/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hermes-labs-ai/hermes-blind/actions/workflows/ci.yml/badge.svg"></a>
-<a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-green.svg"></a>
-<a href="EVALUATION.md"><img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg"></a>
+<a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-green.svg"></a>
+<a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/EVALUATION.md"><img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg"></a>
 </p>
 
 </div>
@@ -372,8 +372,8 @@ python -m hermes_blind.evidence --latest
 <li><a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/INTENT.md">Intent and project framing</a></li>
 <li><a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/CHANGELOG.md">Changelog</a></li>
 <li><a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/CONTRIBUTING.md">Contributing</a></li>
-<li><a href="CITATION.cff">Citation metadata</a></li>
-<li><a href="LICENSE">License</a></li>
+<li><a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/CITATION.cff">Citation metadata</a></li>
+<li><a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE">License</a></li>
 </ul>
 <h3>More from Hermes Labs</h3>
 <ul>
@@ -383,7 +383,7 @@ python -m hermes_blind.evidence --latest
 <li><a href="https://github.com/hermes-labs-ai/hermeneutic">Hermeneutic</a> — Reuse correction evidence and gate recurring epistemic drift.</li>
 <li><a href="https://github.com/hermes-labs-ai/zer0dex">zer0dex</a> — Local agent recall without burdening the context window.</li>
 </ul>
-<p>Apache-2.0 License. See <a href="LICENSE">LICENSE</a>.</p>
+<p>Apache-2.0 License. See <a href="https://github.com/hermes-labs-ai/hermes-blind/blob/main/LICENSE">LICENSE</a>.</p>
 <p>To support Hermes Labs’ open-source maintenance, visit <a href="https://github.com/sponsors/hermes-labs-ai?metadata_source=hermes-blind-readme">GitHub Sponsors</a>.</p>
 
   </section>
@@ -401,7 +401,7 @@ python -m hermes_blind.evidence --latest
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.2K</div>
+        <div class="stars">★ 73.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
