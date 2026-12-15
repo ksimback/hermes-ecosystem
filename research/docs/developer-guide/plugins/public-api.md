@@ -254,6 +254,12 @@ whole module
 
 developer-guide / plugins docs
 
+`hermes_secret_port`
+
+whole module
+
+developer-guide / plugins docs
+
 `hermes_state`
 
 `AsyncSessionDB`

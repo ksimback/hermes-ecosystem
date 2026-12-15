@@ -307,6 +307,10 @@ Computational Physics
 
 Full list: [https://arxiv.org/category\_taxonomy](https://arxiv.org/category_taxonomy)
 
+## [Metadata lookup](#metadata-lookup)Copy Anchor Link
+
+For exact titles, first authors, submission dates and versioned IDs, use `python scripts/search_arxiv.py --id 1706.03762,1512.03385 --metadata` rather than guessing from memory. This returns one JSON object per paper in API order. Match by ID, not position. A missing requested ID yields a nonzero exit even if other rows printed. Omit `--metadata` for abstracts, categories, links and full author lists.
+
 ## [Helper Script](#helper-script)Copy Anchor Link
 
 The `scripts/search_arxiv.py` script handles XML parsing and provides clean output:

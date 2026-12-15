@@ -789,7 +789,7 @@ Observer
 
 Canonically at each turn finalization; CLI/TUI exits have additional reduced legacy shapes. Return ignored.
 
-Canonical: `session_id`, `task_id`, `turn_id`, `completed`, `failed`, `interrupted`, `turn_exit_reason`, `model`, `platform`; exit paths may add `reason`/`api_request_id` and omit fields.
+Canonical: `session_id`, `task_id`, `turn_id`, `completed`, `failed`, `interrupted`, `turn_exit_reason`, `model`, `platform`, plus `failure_class`, `failure_retryable`, `failure_resets_at`, `failure_attempts` (set only when the provider kept failing, else `null`); exit paths may add `reason`/`api_request_id` and omit fields.
 
 IDs, model/platform, and outcome; canonical payload has no message body.
 

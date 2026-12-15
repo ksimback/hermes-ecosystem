@@ -18,7 +18,7 @@ Path
 
 Version
 
-`2.0.0`
+`2.1.0`
 
 Author
 
@@ -38,7 +38,7 @@ Tags
 
 Related skills
 
-[`pdf`](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
+[`pdf`](/docs/user-guide/skills/bundled/productivity/productivity-pdf), [`grounded-citations`](/docs/user-guide/skills/bundled/research/research-grounded-citations)
 
 ## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
 
@@ -78,7 +78,7 @@ pitch decks, brand-template decks, chart refreshes, speaker notes, slide PNGs
 
 styled multi-sheet workbooks, formulas, charts, CSV conversion, row/column restructures
 
-Deeper notes: `references/revisions-and-comments.md` (Word review markup) and `references/restructuring.md` (Excel reference shifting).
+Deeper notes: `references/revisions-and-comments.md` (Word review markup), `references/restructuring.md` (Excel reference shifting) and `references/research-handoff.md` (cited report → Word/PDF).
 
 -   Not for `.doc`/`.ppt`/`.xls`: convert first with `soffice --headless --convert-to docx|pptx|xlsx old-file` when LibreOffice is installed.
 -   Not for `.odt`/`.odp`/`.ods`, or WYSIWYG layout work.
@@ -184,6 +184,14 @@ Review / check
 
 `xlsx_recalc.py`, `xlsx_to_csv.py`
 
+Cited report → md/docx/pdf
+
+`report_export.py`
+
+—
+
+—
+
 The per-format reference has the full flag table.
 
 ## [Procedure](#procedure)Copy Anchor Link
@@ -205,6 +213,14 @@ soffice --headless --convert-to csv --outdir out/ report.xlsx # first sheet only
 ```
 
 Check first with `command -v soffice || command -v libreoffice`. Fonts not on the host are substituted, so render-check decks before shipping. There is no pure-Python path to PDF for any of these formats: if `soffice` is missing, say so rather than approximating. For other sheets use `xlsx_to_csv.py --sheet NAME`.
+
+A Markdown report with `[n]` citations and a Sources block (the `grounded-citations` skill's output) goes through `report_export.py` instead: never `soffice` on the `.md`, which turns tables, links and citations into plain text. It publishes the selected, available formats from one snapshot after checking the Markdown copy, Word and PDF links, evidence quotes and chart counts. Use inline HTTP(S) links and relative image paths. Check `out_dir` and `unavailable` in the JSON result; add `--require-all` to refuse a partial set if a converter is missing:
+
+Copy Text
+
+```
+"$PY" scripts/report_export.py report.md --out-dir out/ --formats md,docx,pdf
+```
 
 ## [Pitfalls](#pitfalls)Copy Anchor Link
 
