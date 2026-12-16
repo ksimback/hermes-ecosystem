@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hashgraph-online/hol-guard — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including…">
+<meta name="description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta property="og:description" content="HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including…">
+<meta property="og:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hashgraph-online/hol-guard">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hashgraph-online/hol-guard — Hermes Atlas">
-<meta name="twitter:description" content="HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including…">
+<meta name="twitter:description" content="HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hol-guard&amp;subtitle=Save+up+to+70%25+on+your+token+spend+and+secure+your+AI+Agent+with+an+open-source+antivirus+and+firewall+for+AI+agents%3A+block+risky+tools%2C+secret+access%2C+prompt+injection%2C+malicious+&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hashgraph-online/hol-guard#software",
   "name": "hol-guard",
-  "description": "HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including shell commands, file access, package installs, and MCP tool calls—for risks, then allows, blocks, or requests approval according to policy.",
+  "description": "HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects secret exposure, destructive operations, prompt injection, and supply-chain risks, then allows, blocks, or requests approval according to policy; a CLI and local dashboard let users manage protection and review decisions.",
   "url": "https://hermesatlas.com/projects/hashgraph-online/hol-guard",
   "codeRepository": "https://github.com/hashgraph-online/hol-guard",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "hashgraph-online",
     "url": "https://github.com/hashgraph-online"
   },
-  "dateModified": "2026-12-16T02:31:06.000Z",
+  "dateModified": "2026-12-16T16:00:46.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1151
+    "userInteractionCount": 1153
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HOL Guard is a local-first security layer for AI agents, tools, plugins, skills, MCP servers, and package installs. It reviews exposed agent actions—including shell commands, file access, package installs, and MCP tool calls—for risks, then allows, blocks, or requests approval according to policy.</p>
+    <p class="summary-text">HOL Guard is a local-first security layer that reviews AI agent actions—including shell commands, file access, package installs, and MCP tool calls—before they run. It detects secret exposure, destructive operations, prompt injection, and supply-chain risks, then allows, blocks, or requests approval according to policy; a CLI and local dashboard let users manage protection and review decisions.</p>
     <ul class="summary-highlights">
-      <li>Detects secret exposure, destructive operations, prompt injection, and supply-chain risks.</li>
-      <li>Includes a CLI and local dashboard for approvals and decision history.</li>
-      <li>Optional Guard Cloud adds shared history, team policy, and fleet management.</li>
+      <li>Reviews agent actions before execution</li>
+      <li>Supports policy-based allow, block, or approval decisions</li>
+      <li>Includes a CLI and local dashboard</li>
     </ul>
   </div>
 </section>
@@ -545,6 +545,7 @@ The report summarizes HTTPS endpoints, supported bearer methods, and published s
 On HTTP 429, verification reports the rate limit and any valid <code>Retry-After</code> delay. It stops probing that origin for the rest of the run.
 See <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP authorization</a>.</li>
 <li><code>verify</code> skips stdio execution by default. Opt in with <code>--behavior</code> or <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/mcp-skill-verification.md">verify one MCP skill</a>.</li>
+<li>Filesystem MCP maintainers can <a href="https://github.com/hashgraph-online/hol-guard/blob/main/docs/trust/mcp-write-verification.md">check that a test write persisted</a> in a separate, opt-in Python test.</li>
 </ul>
 <p>See the <a href="https://developers.openai.com/codex/plugins">Codex plugin documentation</a> and <a href="https://modelcontextprotocol.io">Model Context Protocol specification</a> for upstream formats.</p>
 <h3>Config + Baseline Example</h3>

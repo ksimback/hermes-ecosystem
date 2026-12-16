@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-16T02:03:49.000Z",
+  "dateModified": "2026-12-16T15:16:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 903
+    "userInteractionCount": 905
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 903</span>
+    <span class="stars">★ 905</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -144,8 +144,8 @@
     <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchical summary DAG. It keeps active context bounded and provides tools to search, inspect, and expand compacted material for recall.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a plugin-local SQLite store.</li>
-      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
-      <li>Provides tools to recall compacted conversation details.</li>
+      <li>Builds depth-aware summaries and a hierarchical DAG.</li>
+      <li>Offers agent tools for searching and recovering detail.</li>
     </ul>
   </div>
 </section>
@@ -418,6 +418,7 @@ claim that Hermes core has no persisted record of pre-compression history.</p>
 <h4>Prerequisites</h4>
 <ul>
 <li>Hermes Agent 1.0.3 or later (<code>requires_hermes</code> in <code>plugin.yaml</code>); on an older Hermes, stay on LCM-X v0.32.x</li>
+<li>Not supported: Hermes' opt-in Codex app-server runtime (<code>model.openai_runtime: codex_app_server</code>, or <code>model.api_mode: codex_app_server</code>). Codex and GPT models work with LCM-X in Hermes' default runtime: unset <code>model.openai_runtime</code> or set it to <code>auto</code>, set <code>model.api_mode</code> to another mode or unset it, then start a new session (<a href="https://github.com/electricsheephq/lcm-x/issues/3653">#3653</a>)</li>
 <li>Python 3.11+</li>
 <li>No required third-party runtime dependencies</li>
 </ul>
@@ -984,14 +985,9 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td>SQLite database path. Empty config resolves to <code>HERMES_HOME/lcm.db</code>; plugin installs or operators may set this env var to another profile-scoped path such as <code>${HOME}/.hermes/hermes-lcm.db</code>.</td>
 </tr>
 <tr>
-<td><code>LCM_ALLOW_SHARED_DATABASE</code></td>
-<td>false</td>
-<td>Allow a profile to deliberately open a database outside its own default path, even if the store has another profile's stamp.</td>
-</tr>
-<tr>
-<td><code>LCM_FTS_INTEGRITY_CHECK_INTERVAL_HOURS</code></td>
-<td><code>24</code></td>
-<td>Minimum hours between startup FTS5 deep integrity-checks (O(index size)). <code>0</code> checks every startup; a negative value never checks on startup. Structural checks always run regardle</td>
+<td>`L</td>
+<td></td>
+<td></td>
 </tr>
 </tbody></table>
 <hr>
@@ -1008,11 +1004,11 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.5K</div>
+        <div class="stars">★ 70.6K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.7K</div>
+        <div class="stars">★ 73.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -1020,7 +1016,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 392</div>
+        <div class="stars">★ 393</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">

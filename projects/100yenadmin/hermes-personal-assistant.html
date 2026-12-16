@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-personal-assistant — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Personal Assistant is a Hermes plugin that carries context and follow-through across conversations and workflows. It prepares actions on real sites, presents…">
+<meta name="description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta property="og:description" content="Personal Assistant is a Hermes plugin that carries context and follow-through across conversations and workflows. It prepares actions on real sites, presents…">
+<meta property="og:description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta name="twitter:description" content="Personal Assistant is a Hermes plugin that carries context and follow-through across conversations and workflows. It prepares actions on real sites, presents…">
+<meta name="twitter:description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-personal-assistant&amp;subtitle=Your+Hermes+agent+runs+errands+on+the+real+sites%2C+fills+every+field%2C+and+stops+at+the+last+button+until+you+say+yes.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant#software",
   "name": "hermes-personal-assistant",
-  "description": "Personal Assistant is a Hermes plugin that carries context and follow-through across conversations and workflows. It prepares actions on real sites, presents an approval packet, and stops before the final action until you approve; it also supports workflows for calendars, inboxes, meetings, household administration, shopping, and travel.",
+  "description": "Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including calendar and meeting preparation, selected inbox tasks, household administration, shopping, and travel; for site-based errands, it prepares the action and stops at the final button for approval.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant",
   "codeRepository": "https://github.com/100yenadmin/hermes-personal-assistant",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-11-24T11:10:47.000Z",
+  "dateModified": "2026-12-16T09:32:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-11-24</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Personal Assistant is a Hermes plugin that carries context and follow-through across conversations and workflows. It prepares actions on real sites, presents an approval packet, and stops before the final action until you approve; it also supports workflows for calendars, inboxes, meetings, household administration, shopping, and travel.</p>
+    <p class="summary-text">Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including calendar and meeting preparation, selected inbox tasks, household administration, shopping, and travel; for site-based errands, it prepares the action and stops at the final button for approval.</p>
     <ul class="summary-highlights">
-      <li>Preserves action records, receipts, and reconciliation state.</li>
-      <li>Protected actions require workflow-specific confirmation and readback.</li>
-      <li>Daily Ops and conversation evidence delivery are optional.</li>
+      <li>Keeps durable action, receipt, and reconciliation records.</li>
+      <li>Supports calendar, inbox, household, shopping, and travel workflows.</li>
+      <li>Booking completion after approval has not been proven live.</li>
     </ul>
   </div>
 </section>
@@ -166,7 +166,7 @@
 <h3>Install</h3>
 <pre><code class="language-bash">hermes plugins install 100yenadmin/hermes-personal-assistant --ref 57f701e83ebb807be4d1429d7e35f02bdf5dd5d8 --enable --yes-deps
 </code></pre>
-<p>This installs the stable release v0.11.0, and <code>--enable</code> turns the plugin on; leave <code>--enable</code> off to install it disabled and inspect it first (see <a href="#installation-details">Installation details</a>). <code>--yes-deps</code> (Hermes 0.22 or newer) lets Hermes install the plugin's Python dependencies (listed in <code>plugin.yaml</code>) into your Hermes environment without asking again; leave it off to review them first. On Hermes 0.21, leave <code>--yes-deps</code> off: Hermes lists the dependencies and how to install them. No API key is needed to start. A cloud browser (Browserbase) and the optional phone and Daily Ops features need their own keys, described below. Restart your gateway (<code>hermes gateway restart</code>) and start a new chat.</p>
+<p>This installs the stable release v0.11.0 and enables the plugin. To inspect it first, use <a href="#installation-details">Installation details</a>. The v0.11.0 pin predates the removal of Python dependencies and uses <code>--yes-deps</code> on Hermes 0.22 or newer. On Hermes 0.21, omit that flag to see the pin's dependency instructions. No API key is needed to start. A cloud browser (Browserbase) and the optional phone and Daily Ops features need their own keys, described below. Restart your gateway (<code>hermes gateway restart</code>) and start a new chat.</p>
 <h3>Try it</h3>
 <ol>
 <li><strong>Install</strong> with the line above, then type <code>/pa setup</code> in a new chat. PA asks a few short questions about you, your preferences and what it may do on its own.</li>
@@ -424,12 +424,12 @@ and newsletter drafts in the owner's voice, held for approval; nothing posts aut
 <p>Read the manifest and <a href="https://github.com/100yenadmin/hermes-personal-assistant/blob/main/after-install.md"><code>after-install.md</code></a>. When you are ready, enable it:</p>
 <pre><code class="language-bash">hermes plugins enable personal-assistant
 </code></pre>
-<p>Without <code>--yes-deps</code>, Hermes 0.22 and newer ask before installing the declared Python dependencies; Hermes 0.21 lists them and how to install them. Restart or reload at a quiet moment, then check that the <code>pa</code> tool and the <code>personal-assistant:personal-assistant</code> skill are listed.</p>
+<p>The current PA source has no Python packages to install. Schema-validated actions use <code>jsonschema</code> from Hermes' <code>mcp</code> or <code>all</code> extra. Restart or reload at a quiet moment, then check that the <code>pa</code> tool and the <code>personal-assistant:personal-assistant</code> skill are listed.</p>
 <p>Pinned installs do not update on their own. To move to another release, run <code>hermes plugins install … --force --ref &lt;full commit&gt;</code>. Some Hermes versions replace the plugin folder, so copy PA's local configuration files out first and put them back afterwards (see <code>docs/release-process.md</code>). For an isolated loader check without touching a profile or provider, use <code>scripts/check_pa_native.py</code>.</p>
 <h3>Troubleshooting</h3>
 <ul>
 <li><strong><code>pa</code> is not listed after install.</strong> Run <code>hermes plugins list</code>. If PA shows as disabled, run <code>hermes plugins enable personal-assistant</code>, then restart the gateway and start a new chat.</li>
-<li><strong>The install stops at a dependency question.</strong> Add <code>--yes-deps</code> (Hermes 0.22 or newer), or answer yes, so Hermes can install the Python dependencies in <code>plugin.yaml</code>.</li>
+<li><strong>PA says an action needs <code>jsonschema</code>.</strong> Ask the person who runs Hermes to enable its <code>mcp</code> or <code>all</code> extra.</li>
 <li><strong>A site blocks the local browser or needs a sign-in.</strong> PA uses its Browserbase live view for owner handoffs when available. Set <code>BROWSERBASE_API_KEY</code> and <code>BROWSERBASE_PROJECT_ID</code> in the profile's secrets and put <code>agent-browser</code> on PATH (#39). Hermes v0.23 and later require a separate CLI install. In a <code>browser_exec</code> session without the PA lane, PA can use a private one-time-code prompt when available or guide you through checkout on your own device. <a href="https://github.com/100yenadmin/hermes-personal-assistant/blob/main/skills/browserbase-checkout-lane/SKILL.md#owner-handoff">Owner Handoff</a></li>
 <li><strong><code>hermes plugins validate</code> warns about <code>pa_delivery_ack</code>.</strong> That tool registers only when conversation delivery is turned on, so the warning is expected.</li>
 </ul>
@@ -481,7 +481,7 @@ them requires a separate migration rather than a documentation rename.</p>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 561</div>
+        <div class="stars">★ 560</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

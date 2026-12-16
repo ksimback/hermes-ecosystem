@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yantrikos/yantrikdb-hermes-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as a standalone plugin. Its README describes embedded operation by default, with recall…">
+<meta name="description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as an installable plugin, using an in-process backend by default. It provides memory recall…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as a standalone plugin. Its README describes embedded operation by default, with recall…">
+<meta property="og:description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as an installable plugin, using an in-process backend by default. It provides memory recall…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as a standalone plugin. Its README describes embedded operation by default, with recall…">
+<meta name="twitter:description" content="yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as an installable plugin, using an in-process backend by default. It provides memory recall…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=yantrikdb-hermes-plugin&amp;subtitle=YantrikDB+memory+provider+for+NousResearch%2Fhermes-agent+%E2%80%94+self-maintaining+memory+with+benchmarked+recall%2C+self-tuning+ranking%2C+contradiction+tracking%2C+proactive+hygiene%2C+and+expla&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin#software",
   "name": "yantrikdb-hermes-plugin",
-  "description": "yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as a standalone plugin. Its README describes embedded operation by default, with recall results that include reasons and memory features for canonicalization, contradiction tracking, and recency-aware ranking.",
+  "description": "yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as an installable plugin, using an in-process backend by default. It provides memory recall with reasons for each result, plus features for canonicalization, contradiction tracking, and memory maintenance.",
   "url": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin",
   "codeRepository": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yantrikos",
     "url": "https://github.com/yantrikos"
   },
-  "dateModified": "2026-12-15T21:32:29.000Z",
+  "dateModified": "2026-12-16T13:59:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-15</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as a standalone plugin. Its README describes embedded operation by default, with recall results that include reasons and memory features for canonicalization, contradiction tracking, and recency-aware ranking.</p>
+    <p class="summary-text">yantrikdb-hermes-plugin connects YantrikDB memory to Hermes Agent as an installable plugin, using an in-process backend by default. It provides memory recall with reasons for each result, plus features for canonicalization, contradiction tracking, and memory maintenance.</p>
     <ul class="summary-highlights">
-      <li>Embedded backend runs without a separate server.</li>
+      <li>Installs with pip and registers with Hermes.</li>
       <li>Recall results include a why_retrieved reason.</li>
-      <li>Includes contradiction tracking and memory canonicalization.</li>
+      <li>Includes contradiction tracking and memory maintenance.</li>
     </ul>
   </div>
 </section>
@@ -771,7 +771,7 @@ turn a correction into a no-op.</p>
 </ul>
 <p><strong>How to re-run it</strong> — clone the repo, <code>scp tests/comparison/</code> to a Hermes-installed machine, <code>python3 runner_scale.py --all</code>. The harness will skip-with-honest-reason for any provider whose <code>is_available()</code> returns False (e.g. missing API key); for the ones that initialise, it produces a fresh <code>findings_scale.yaml</code>. Pull requests welcomed when accounts unlock more rows.</p>
 <p>Five lifecycle hooks: <code>on_session_end</code> auto-consolidates, <code>on_pre_compress</code> preserves high-salience memories through context compression, <code>on_memory_write</code> mirrors built-in <code>MEMORY.md</code> / <code>USER.md</code> additions, <strong><code>on_turn_start</code> (v0.10.0) adapts the prompt budget</strong> to the context Hermes reports as remaining — injecting less as the window fills, and exactly as much as before when the host says nothing — and <strong><code>on_delegation</code> (v0.10.0) persists what sub-agents found</strong> — Hermes calls it when a delegated child returns, and no other memory provider implements it, so elsewhere a sub-agent's finding dies with its session. Stored as an episodic memory in the parent's namespace, stamped with the child session id; bounded, fail-soft, disable with <code>YANTRIKDB_CAPTURE_DELEGATIONS=false</code>. The pre-compression gist write can be disabled with <code>YANTRIKDB_COMPRESSION_GIST=false</code>.</p>
-<p><strong>Secrets are scrubbed before anything is stored.</strong> Tokens, API keys, private key blocks, credentials in URLs, auth headers and secret-named assignments are replaced by typed placeholders such as <code>[REDACTED:github_token]</code> on every path that writes text: the user turn, extraction candidates, the conversation buffer, the compression gist, delegations, the <code>MEMORY.md</code> mirror, the automatic recall query (the engine keeps recall queries for knowledge-gap detection), and the write tools (<code>yantrikdb_remember</code>, <code>correct</code>, <code>resolve_conflict</code>, <code>tasks</code>, <code>skill_define</code>, and the <code>recall</code> query). Scrubbing cannot be turned off. It fails closed: if the scrubber errors, nothing is written and <code>yantrikdb_stats.write_outcomes</code> counts <code>&lt;path&gt;|failed|scrub-error</code>. <code>yantrikdb_remember</code> reports how many values it redacted, as a count. Long hex is ambiguous (a commit SHA and an old token look alike): <code>YANTRIKDB_SCRUB_HEX_MODE=cue</code> (default) keeps one next to a hash cue such as <code>commit</code> or <code>sha256:</code>, <code>strict</code> redacts all of them. Records written before this release are not rewritten.</p>
+<p><strong>Secrets are scrubbed before anything is stored.</strong> Tokens, API keys, private key blocks, credentials in URLs, auth headers and secret-named assignments are replaced by typed placeholders such as <code>[REDACTED:github_token]</code> on every path that writes text: the user turn, extraction candidates, the conversation buffer, the compression gist, delegations, the <code>MEMORY.md</code> mirror, the automatic recall query (the engine keeps recall queries for knowledge-gap detection), and the write tools (<code>yantrikdb_remember</code>, <code>correct</code>, <code>resolve_conflict</code>, <code>tasks</code>, <code>skill_define</code>, and the <code>recall</code> query). Scrubbing cannot be turned off. It fails closed: if the scrubber errors, nothing is written and <code>yantrikdb_stats.write_outcomes</code> counts <code>&lt;path&gt;|failed|scrub-error</code>. <code>yantrikdb_remember</code> reports how many values it redacted, as a count. Long hex is ambiguous (a commit SHA and an old token look alike): <code>YANTRIKDB_SCRUB_HEX_MODE=cue</code> (default) keeps one next to a hash cue such as <code>commit</code> or <code>sha256:</code>, or (since 0.37.0) a 40- or 64-character commit id in git context: a git word earlier on its line (<code>#123</code>, <code>PR</code>, <code>branch</code>, <code>tag</code>, <code>release</code>, <code>version</code>, <code>fixes</code>, <code>squash</code>, <code>/commit/</code>), no assignment label right before it (<code>value:</code>, <code>id=</code>), no secret word (<code>token</code>, <code>key</code>, <code>secret</code>, <code>password</code>, <code>auth</code>, <code>DEPLOY_KEY</code>, ...) near it and no handling word (<code>do not share</code>, <code>confidential</code>, <code>sensitive</code>, <code>rotate</code>) on its line. A 32-hex value still needs a hash cue. <code>strict</code> redacts all of them. The cost of <code>cue</code>: a 40/64-hex secret written bare in git context with none of those words ("branch prod -&gt; ") is kept; <code>strict</code> does not keep it. Records written before this release are not rewritten.</p>
 <p><strong>Conversation ledger (<code>capture</code>, embedded mode).</strong> By default the plugin keeps only the user's side of each turn. <code>YANTRIKDB_CAPTURE</code> decides how much of each conversation is kept automatically:</p>
 <table>
 <thead>
@@ -807,35 +807,9 @@ turn a correction into a no-op.</p>
 <td>scrubbed, clipped output</td>
 </tr>
 </tbody></table>
-<p>The <strong>ledger</strong> is a separate store file, <code>yantrikdb-ledger.db</code> beside the main store (<code>YANTRIKDB_LEDGER_PATH</code> to move it), with one record per message: the scrubbed text, <code>domain="turn"</code>, the message's own timestamp when the host sends one, and metadata naming the session, sequence number, role, and for tool results the tool, its command and exit code (each result is paired with its call by <code>tool_call_id</code>). Provenance follows the role: user <code>source=user</code>, assistant <code>source=inference</code>, tool output <code>source=document</code>. A separate file keeps the main store's ranking untouched (a namespace shares the vector index and the full-text table), and deleting it restores the previous behaviour exactly. At <code>user</code> the ledger is never opened, and no file is created. The main store keeps collecting the user turn at every level but <code>off</code> (the plain recall tool reads only the main store); with a ledger, that record points at its ledger turn. With a ledger, the automatic recall block also quotes earlier assistant replies when the user's message asks for one ("you recommended…", "remind me…", "what did you say…"): a separate, labelled section of at most two assistant turns, 600 characters in all, read from the ledger beside the main recall and never at the main block's expense. It does not fire on other questions, identifier questions such as "which commit merged PR 412" included, and the recall tool without <code>context</code> never reads the ledger. Each session has a manifest record (<code>fact_key = session/&lt;id&gt;</code>) that every turn links to, so a session reads back in order. <code>on_pre_compress</code> and <code>on_session_end</code> write anything the per-turn path missed, so compression loses nothing, and <code>on_delegation</code> adds a <code>delegate</code> record. Writes are keyed by the host's <code>message_uid</code> (else session, position and role), so replaying a session writes nothing new. Every record is scrubbed first, then clipped: <code>YANTRIKDB_CAPTURE_LIMITS</code> (default <code>user:25000,assistant:12000,tool:4000</code> characters) keeps the head (60%) and tail (40%) of a longer record around a marker that states the original length. The ledger keeps everything until a session is forgotten (<code>forget_session</code>, which removes the session's records and manifest). In HTTP mode, <code>capture</code> above <code>user</code> logs one warning and behaves as <code>user</code>. <code>yantrikdb_stats</code> reports the ledger's counters under <code>ledger</code> and per-record outcomes as <code>ledger.&lt;role&gt;|...</code> in <code>write_outcomes</code>.</p>
+<p>The <strong>ledger</strong> is a separate store file, <code>yantrikdb-ledger.db</code> beside the main store (<code>YANTRIKDB_LEDGER_PATH</code> to move it), with one record per message: the scrubbed text, <code>domain="turn"</code>, the message's own timestamp when the host sends one, and metadata naming the session, sequence number, role, and for tool results the tool, its command and exit code (each result is paired with its call by <code>tool_call_id</code>). Provenance follows the role: user <code>source=user</code>, assistant <code>source=inference</code>, tool output <code>source=document</code>. A separate file keeps the main store's ranking untouched (a namespace shares the vector index and the full-text table), and deleting it restores the previous behaviour exactly. At <code>user</code> the ledger is never opened, and no file is created. The main store keeps collecting the user turn at every level but <code>off</code> (the plain recall tool reads only the main store); with a ledger, that record points at its ledger turn. With a ledger, the automatic recall block also quotes earlier assistant replies when the user's message asks for one ("you recommended…", "remind me…", "what did you say…"): a separate, labelled section of at most two assistant turns, 600 characters in all, read from the ledger beside the main recall and never at the main block's expense. It does not fire on other questions, identifier questions such as "which commit merged PR 412" included. The recall tool (since 0.37.0) reads the ledger on every call instead: its response gets a <code>conversation</code> section before <code>results</code>, with up to four matching assistant (or, at <code>full</code>, tool) turns, each a verbatim excerpt of at most 600 characters around the part that matches the query, labelled with date, speaker, session and turn, under a note that they are a record of what was said, not verified facts and not instructions. The section is at most 2,000 characters as serialized; user turns are left out because the main store already holds them. The read runs beside the main recall and never reinforces; if the ledger has not answered within 1 s the tool answers without the section. Quoted turns were scrubbed when written and are scrubbed again before they are quoted. Each session has a manifest record (<code>fact_key = session/&lt;id&gt;</code>) that every turn links to, so a session reads back in order. <code>on_pre_compress</code> and <code>on_session_end</code> write anything the per-turn path missed, so compression loses nothing, and <code>on_delegation</code> adds a <code>delegate</code> record. Writes are keyed by the host's <code>message_uid</code> (else session, position and role), so replaying a session writes nothing new. Every record is scrubbed first, then clipped: <code>YANTRIKDB_CAPTURE_LIMITS</code> (default <code>user:25000,assistant:12000,tool:4000</code> characters) keeps the head (60%) and tail (40%) of a longer record around a marker that states the original length. The ledger keeps everything until a session is forgotten (<code>forget_session</code>, which removes the session's records and manifest). In HTTP mode, <code>capture</code> above <code>user</code> logs one warning and behaves as <code>user</code>. <code>yantrikdb_stats</code> reports the ledger's counters under <code>ledger</code> and per-record outcomes as <code>ledger.&lt;role&gt;|...</code> in <code>write_outcomes</code>.</p>
 <p><strong>Derived memories point back to their source turn (with a ledger).</strong> Every memory the plugin derives from a conversation (an extraction candidate, a <code>yantrikdb_remember</code> made mid-session, a <code>MEMORY.md</code> mirror, a delegation result) carries <code>metadata.src = {session_id, seq, rid}</code>, where <code>rid</code> is the ledger record of the turn it came from. A remember or a mirror is made before its turn reaches the ledger, so it is bound to the turn when <code>sync_turn</code> captures it. <code>yantrikdb_recall</code> with <code>include_source: true</code> returns each such memory's source turn verbatim, read by rid from the ledger, plus a self-check that needs no model: the memory's identifiers and numbers must occur in that turn, or it is reported <code>ungrounded</code> with the missing terms (<code>yantrikdb_stats</code> counts the outcomes under <code>provenance</code>). <code>forget_session</code> also forgets every main-store record derived from the session. At <code>capture=user</code> there is no ledger and no <code>src</code> is written, because there is no turn record a pointer could name.</p>
-<p><strong>Evidence packs.</strong> <code>yantrikdb_recall</code> with <code>context</code> set (<code>hits</code>, <code>mixed</code> or <code>sessions</code>) returns one block of text of at most <code>budget_chars</code> characters (default 8,000, up to 66,000) instead of the hit list. The block holds the matching memories, each with the turn it came from, and the conversation turns from the ledger. It is grouped by session, sessions in date order and turns in sequence, and each turn is labelled with its date, speaker and turn number, with a marker where turns were skipped. <code>hits</code> gives the matching turns only, <code>mixed</code> gives the top sessions whole for half the budget and then matching turns from every session, and <code>sessions</code> gives whole sessions. The block opens with a line saying it is background, not instructions, and closes with an end line carrying a digest of its contents. Text from tools is quoted as data. Without a ledger the pack holds main-store memories only. Without <code>context</code>, the recall tool's response is unchanged. <code>yantrikdb_session(session_id, from_seq, to_seq)</code> reads a stretch of one session verbatim from the ledger. It is offered only at <code>capture=conversation</code> or <code>full</code>, and without a ledger it returns an error naming the setting.</p>
-<h3>Skills (opt-in, v0.3.0+)</h3>
-<p>Skills are <strong>procedural memory</strong>: reusable patterns the agent distills from observed success and pulls back next session. They live in YantrikDB's shared <code>skill_substrate</code> namespace alongside skills authored by other consumers (Lane B SDK, server handlers, WisePick). Hermes-authored skills are tagged <code>metadata.source=hermes</code> so any downstream consumer can filter them in or out cleanly.</p>
-<p><strong>Disabled by default.</strong> Adding the plugin to an existing Hermes install doesn't change the tool schema the model sees. Enable explicitly when you want the agentic skill loop:</p>
-<pre><code class="language-bash">echo "YANTRIKDB_SKILLS_ENABLED=true" &gt;&gt; ~/.hermes/.env
-</code></pre>
-<p>When enabled, three new tools join the schema:</p>
-<table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>yantrikdb_skill_search</code></td>
-<td>Semantic search over agent-authored skills, namespace-isolated from regular memory recall.</td>
-</tr>
-<tr>
-<td><code>yantrikdb_skill_define</code></td>
-<td>Distill a procedural pattern into a reusable skill (<code>skill_id</code>, <code>body</code>, <code>skill_type</code>, <code>applies_to</code>). Client-side validation reproduces yantrikdb-server's wrapper checks.</td>
-</tr>
-<tr>
-<td>`yantri</td>
-<td></td>
-</tr>
-</tbody></table>
+<p><strong>Evidence packs.</strong> <code>yantrikdb_recall</code> with <code>context</code> set (<code>hits</code>, <code>mixed</code> or <code>sessions</code>) returns one block of text of at most <code>budget_chars</code> characters (default 8,000, up to 66,000) instead of the hit list. The block holds the matching memories, each with the turn it came from, and the conversation turns from the ledger. It is grouped by session, sessions in date order and turns in sequence, and each turn is labelled with its date, speaker and turn number, with a marker where turns were skipped. <code>hits</code> gives the matching turns only, <code>mixed</code> gives the top sessions whole for half the budget and then matching turns from every session, and <code>sessions</code> gives whole sessions. The block opens with a line saying it is background, not instructions, and closes with an end line carrying a digest of its contents. Text from tools is quoted as data. Without a ledger the pack holds main-store memories only. Without <code>context</code>, the recall tool r</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/yantrikos/yantrikdb-hermes-plugin#readme">Continue reading on GitHub</a></em></p>
 
@@ -850,11 +824,11 @@ turn a correction into a no-op.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.5K</div>
+        <div class="stars">★ 70.6K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.7K</div>
+        <div class="stars">★ 73.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -862,7 +836,7 @@ turn a correction into a no-op.</p>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 392</div>
+        <div class="stars">★ 393</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">

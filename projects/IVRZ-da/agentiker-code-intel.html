@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-code-intel — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code intelligence using tree-sitter, ast-grep, and LSP. Its tools support symbol extraction,…">
+<meta name="description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools. It combines tree-sitter, ast-grep, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel">
 <meta property="og:title" content="IVRZ-da/agentiker-code-intel — Hermes Atlas">
-<meta property="og:description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code intelligence using tree-sitter, ast-grep, and LSP. Its tools support symbol extraction,…">
+<meta property="og:description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools. It combines tree-sitter, ast-grep, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-code-intel — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code intelligence using tree-sitter, ast-grep, and LSP. Its tools support symbol extraction,…">
+<meta name="twitter:description" content="agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools. It combines tree-sitter, ast-grep, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-code-intel&amp;subtitle=70+AST-aware+code+intelligence+tools+for+Hermes+Agent+%E2%80%94+tree-sitter+%2B+ast-grep+%2B+LSP+bridge+for+Python%2C+TypeScript%2C+Go%2C+Rust%2C+and+5+more+languages&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel#software",
   "name": "agentiker-code-intel",
-  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code intelligence using tree-sitter, ast-grep, and LSP. Its tools support symbol extraction, structural search, code analysis, and editing, and the README lists support for nine languages.",
+  "description": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools. It combines tree-sitter, ast-grep, and LSP features, with listed support for nine languages and an SQLite-persistent project knowledge graph.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-code-intel",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-code-intel",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-13T19:20:12.000Z",
+  "dateModified": "2026-12-16T15:28:37.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code intelligence using tree-sitter, ast-grep, and LSP. Its tools support symbol extraction, structural search, code analysis, and editing, and the README lists support for nine languages.</p>
+    <p class="summary-text">agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools. It combines tree-sitter, ast-grep, and LSP features, with listed support for nine languages and an SQLite-persistent project knowledge graph.</p>
     <ul class="summary-highlights">
-      <li>Includes 70 tools across search, editing, analysis, and LSP profiles.</li>
+      <li>Provides 70 tools across search, editing, analysis, and LSP profiles.</li>
       <li>Supports C, C++, Go, Java, JavaScript, Python, Rust, TSX, and TypeScript.</li>
-      <li>Provides LSP-powered navigation with AST fallback.</li>
+      <li>Refactoring tools include dry-run options.</li>
     </ul>
   </div>
 </section>
@@ -269,9 +269,9 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 <h3>🛠 Tools</h3>
 
 
-<p><a href=""><img src="https://img.shields.io/badge/version-0.6.134-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-5410%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.6.134</p>
-<p><strong>Tests:</strong> 5410 tests</p>
+<p><a href=""><img src="https://img.shields.io/badge/version-0.6.135-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/tests-5499%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href=""><img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.6.135</p>
+<p><strong>Tests:</strong> 5499 tests</p>
 <p><strong>Tools (70):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -598,16 +598,8 @@ bug_hunt_scan(session_id="...", patterns=["analysis"])
 </tr>
 </tbody></table>
 <h4>Recent Changelog</h4>
-<h3>[0.6.134] — 2026-12-12</h3>
-<p>Letzter Rest aus Runde 50:</p>
-<ul>
-<li><strong><code>export</code> meldete übersprungene FIFO nicht</strong> (R50-01/R49-13-Rest): der Scan
-lief je Endung (<code>for ext in _EXT_TO_LANG: rglob(f"*{ext}")</code>) — ein FIFO hat
-keine Endung und war damit nie Kandidat, die Antwort sah vollständig aus.
-Jetzt eine Traversierung über <code>*</code> mit Endungsfilter; nicht-reguläre Einträge
-werden gesammelt, <code>files_skipped</code>/<code>skipped</code> und <code>status: partial</code> gehen in
-die Antwort (JSON, Summary-Kontext und Fehlertext). 3 neue Tests.</li>
-</ul>
+<h3>[0.6.135] — 2026-12-16</h3>
+<p>Bughunt Runde 52 — alle 27 Befunde (5×P1, 11×P2, 11×P3) behoben.</p>
 
 
 <h3>⚠️ Limitations</h3>
@@ -961,7 +953,7 @@ PYTHONPATH=~/.hermes/plugins ~/.hermes/hermes-agent/venv/bin/python3 \
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 561</div>
+        <div class="stars">★ 560</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>praveen-ks-2001/hermes-agent-template — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
+<meta name="description" content="This Railway template deploys Hermes Agent with a browser-based Hermes app and a password-protected setup page for status, logs, lifecycle controls, people…">
 <link rel="canonical" href="https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template">
 <meta property="og:title" content="praveen-ks-2001/hermes-agent-template — Hermes Atlas">
-<meta property="og:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
+<meta property="og:description" content="This Railway template deploys Hermes Agent with a browser-based Hermes app and a password-protected setup page for status, logs, lifecycle controls, people…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="praveen-ks-2001/hermes-agent-template — Hermes Atlas">
-<meta name="twitter:description" content="This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also…">
+<meta name="twitter:description" content="This Railway template deploys Hermes Agent with a browser-based Hermes app and a password-protected setup page for status, logs, lifecycle controls, people…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-template&amp;subtitle=One-click+Railway+template+for+Hermes+Agent.+A+web+admin+dashboard+for+provider%2Fchannel+setup%2C+gateway+supervision%2C+user+pairing%2C+and+backup%2Frestore%2C+with+the+native+Hermes+UI+prox&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,18 +35,19 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template#software",
   "name": "hermes-agent-template",
-  "description": "This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also provides user pairing, live status and logs, and backup and restore for Hermes-home data.",
+  "description": "This Railway template deploys Hermes Agent with a browser-based Hermes app and a password-protected setup page for status, logs, lifecycle controls, people approvals, and backups. It stores data on a Railway volume and supervises the Hermes process, restarting it if it crashes.",
   "url": "https://hermesatlas.com/projects/praveen-ks-2001/hermes-agent-template",
   "codeRepository": "https://github.com/praveen-ks-2001/hermes-agent-template",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
   "author": {
     "@type": "Organization",
     "name": "praveen-ks-2001",
     "url": "https://github.com/praveen-ks-2001"
   },
-  "dateModified": "2026-12-13T17:36:39.000Z",
+  "dateModified": "2026-12-16T13:16:08.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -121,9 +122,9 @@
   <div class="meta-row">
     <span class="stars">★ 328</span>
     <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
     
-    
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -140,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">This Railway template deploys Hermes Agent with a web admin dashboard for configuring providers, channels, and tools, and managing the gateway. It also provides user pairing, live status and logs, and backup and restore for Hermes-home data.</p>
+    <p class="summary-text">This Railway template deploys Hermes Agent with a browser-based Hermes app and a password-protected setup page for status, logs, lifecycle controls, people approvals, and backups. It stores data on a Railway volume and supervises the Hermes process, restarting it if it crashes.</p>
     <ul class="summary-highlights">
-      <li>Password-protected setup and Hermes dashboards</li>
-      <li>Start, stop, or restart the gateway from a browser</li>
-      <li>Approve or deny user pairing requests</li>
+      <li>Manage Hermes providers and messaging connections in its Webapp.</li>
+      <li>Approve or deny people who message your bots.</li>
+      <li>Create, download, and manage backups on the volume.</li>
     </ul>
   </div>
 </section>
@@ -155,7 +156,7 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <h2>Hermes Agent — Railway Template</h2>
-<p>Deploy <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> on <a href="https://railway.app">Railway</a> with a web-based admin dashboard for configuration, gateway management, and user pairing.</p>
+<p>Deploy <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> on <a href="https://railway.app">Railway</a> with <strong>Railway setup</strong>: a page for Hermes' status, who can message your bots, backups and logs.</p>
 <p><a href="https://railway.com/deploy/hermes-agent-ai?referralCode=QXdhdr&amp;utm_medium=integration&amp;utm_source=template&amp;utm_campaign=generic"><img src="https://railway.com/button.svg" alt="Deploy on Railway" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p>Hermes Agent is an autonomous AI agent by <a href="https://nousresearch.com/">Nous Research</a> that lives on your server, connects to your messaging channels (Telegram, Discord, Slack, etc.), and gets more capable the longer it runs.</p>
@@ -164,52 +165,34 @@
 <p>For Dockhold, see the <a href="https://github.com/dockhold/hermes-agent-starter">community template</a>, maintained separately by the Dockhold team.</p>
 <h3>Features</h3>
 <ul>
-<li><strong>Admin Dashboard</strong> — dark-themed setup wizard at <code>/setup</code> to configure providers, channels, tools, and manage the gateway</li>
-<li><strong>Full Hermes Dashboard</strong> — the native Hermes web UI (Chat, Keys, Skills, Kanban, Analytics, Console) is proxied at <code>/</code>, behind the same login</li>
-<li><strong>One-Page Setup</strong> — provider dropdown, checkbox-based channel/tool toggles — no config files to edit</li>
-<li><strong>Gateway Management</strong> — start, stop, restart the Hermes gateway from the browser, with automatic restart if it crashes</li>
-<li><strong>Live Status</strong> — gateway state, uptime, model, pending pairing requests, and detected chat-history storage problems</li>
-<li><strong>Live Logs</strong> — streaming gateway log viewer</li>
-<li><strong>User Pairing</strong> — approve or deny users who message your bot, remove pairing approvals, and see when a separate access rule still grants a user access</li>
-<li><strong>Password-Protected</strong> — one cookie-based login guards both the setup wizard and the Hermes dashboard</li>
-<li><strong>Reset Config</strong> — one-click reset to start fresh</li>
-<li><strong>Backup &amp; Restore</strong> — create a background backup, see its progress after reload, download the prepared zip of Hermes-home data (config, credentials, chat history, skills, and supported provider files), or remove an individual backup after confirmation. The download is available for 6 hours while the container stays up; download it before redeploying. It is not encrypted; a safety snapshot is taken automatically before every restore. External memory services and Hindsight's embedded PostgreSQL data are outside this zip.</li>
+<li><strong>Hermes in your browser</strong> — Hermes' own app (the Webapp: chat, AI providers, connections, skills, routines, agents and every setting) at <code>/</code>, behind the template's login</li>
+<li><strong>Railway setup</strong> at <code>/setup</code> — Home shows whether Hermes is running (Start / Stop / Restart, and an automatic restart if it crashes), what Hermes is set up with, disk space and chat-history checks; plus Logs, What's new and Help. It works on phones, and Hermes' own menu has a <strong>Railway setup</strong> item that leads back to it</li>
+<li><strong>People</strong> — approve or deny people who message your bots, with how access works explained on the page; remove approvals, and see when a separate access rule still lets someone in</li>
+<li><strong>Backups</strong> — create a background backup, see its progress after reload, download the prepared zip of Hermes-home data (config, credentials, chat history, skills, and supported provider files), or remove an individual backup after confirmation. It is not encrypted. Backups you make, the automatic ones and the safety copy taken before every restore are all kept on the volume, so they survive redeploys; each kind keeps its newest three and removes older ones to save space. External memory services and Hindsight's embedded PostgreSQL data are outside this zip.</li>
+<li><strong>Automatic backups before upgrades</strong> — taken before a new release (or an earlier one you go back to) first starts, from the data exactly as the previous release left it</li>
+<li><strong>Password-Protected</strong> — one cookie-based login guards both Railway setup and Hermes</li>
+<li><strong>Reset settings</strong> (on Backups) — sets Hermes' settings, keys and sign-ins aside on the volume and starts Hermes from its defaults, for when a setting stops Hermes from starting</li>
 </ul>
 <h3>Getting Started</h3>
-<p>The easiest way to get started:</p>
-<h4>1. Choose an LLM provider</h4>
-<p>For ChatGPT, deploy first, then select <strong>ChatGPT (OAuth)</strong> in Setup and authorize your account; no OpenAI API key is needed. For an API-key provider, OpenRouter offers free models:</p>
-<ol>
-<li>Register for free at <a href="https://openrouter.ai/">OpenRouter</a></li>
-<li>Create an API key from your <a href="https://openrouter.ai/keys">OpenRouter dashboard</a></li>
-<li>Pick a free model from the <a href="https://openrouter.ai/models?order=pricing-low-to-high">model list sorted by price</a> (e.g. <code>google/gemma-3-1b-it:free</code>, <code>meta-llama/llama-3.1-8b-instruct:free</code>)</li>
-</ol>
-<h4>2. Set Up a Telegram Bot (fastest channel)</h4>
-<p>Hermes also has a browser Chat tab. To connect a messaging channel, Telegram is the quickest to set up:</p>
-<ol>
-<li>Open Telegram and message <a href="https://t.me/BotFather">@BotFather</a></li>
-<li>Send <code>/newbot</code>, follow the prompts, and copy the <strong>Bot Token</strong></li>
-<li>Send a message to your new bot — it will appear as a pairing request in the admin dashboard</li>
-<li>To find your Telegram user ID, message <a href="https://t.me/userinfobot">@userinfobot</a></li>
-</ol>
-<h4>3. Deploy to Railway</h4>
+<h4>1. Deploy to Railway</h4>
 <ol>
 <li>Click the <strong>Deploy on Railway</strong> button above</li>
-<li>Set the <code>ADMIN_PASSWORD</code> environment variable (or a random one will be generated and printed to deploy logs)</li>
-<li>Attach a <strong>volume</strong> mounted at <code>/data</code> (persists config across redeploys)</li>
-<li>Open your app URL — log in with username <code>admin</code> and your password</li>
+<li>Choose the username and password you'll sign in with (<code>ADMIN_USERNAME</code> and <code>ADMIN_PASSWORD</code>). Without a password, a random one is printed to the deploy logs</li>
+<li>Deploy. The template keeps everything on a <strong>volume</strong> at <code>/data</code>, so it survives redeploys (deploying this repo yourself? attach a volume at <code>/data</code>)</li>
+<li>Open your app's URL and sign in. Hermes opens; <strong>Railway setup</strong> is at <code>/setup</code>, and the <strong>Railway setup</strong> item in Hermes' menu leads there</li>
 </ol>
-<h4>4. Configure in the Admin Dashboard</h4>
-<ol>
-<li><strong>LLM Provider</strong> — select ChatGPT (OAuth) and connect your account, or choose an API-key provider such as OpenRouter; then choose or enter its model</li>
-<li><strong>Messaging Channel</strong> — check Telegram, paste the Bot Token from BotFather</li>
-<li>Click <strong>Save &amp; Start</strong> — the gateway will start and your bot goes live</li>
-</ol>
-<h4>5. Start Chatting</h4>
-<p>Message your Telegram bot. If you're a new user, a pairing request will appear in the admin dashboard under <strong>Users</strong> — click <strong>Approve</strong>, and you're in.</p>
-
-
-
+<h4>2. Choose an AI provider</h4>
+<p>Open Hermes (the app URL, or <strong>Open Hermes</strong> in Railway setup). The first time, it asks you to connect a model provider:</p>
+<ul>
+<li><strong>Sign in with an account</strong> — Nous Portal, or a ChatGPT subscription under “Other providers”: Hermes shows a short code to confirm and connects by itself.</li>
+<li><strong>Or use an API key</strong> — choose <strong>I have an API key</strong> and pick your provider (OpenRouter, Anthropic, OpenAI, Gemini, MiniMax and many more), or <strong>Local / custom endpoint</strong> for any OpenAI-compatible service. A free start: create a key at <a href="https://openrouter.ai/keys">OpenRouter</a> and pick a free model from the <a href="https://openrouter.ai/models?order=pricing-low-to-high">model list</a>.</li>
+</ul>
+<p>Change it any time in Hermes → Settings → <strong>Providers</strong>.</p>
+<h4>3. Connect a chat app (optional)</h4>
+<p>In Hermes, open <strong>Connections → Messaging</strong> and choose <strong>Telegram</strong>. The quickest way is <strong>Create with QR</strong>: scan it in Telegram and confirm, and Hermes creates the bot. Or create one with <a href="https://t.me/BotFather">@BotFather</a> (<code>/newbot</code>) and paste its token. Turn the connection on; changes apply straight away.</p>
+<p>WhatsApp pairs from Hermes' terminal: top-right ⌄ menu → <strong>Terminal</strong>, run <code>hermes whatsapp</code>, and scan the code with WhatsApp → Settings → Linked devices.</p>
+<h4>4. Start Chatting</h4>
+<p>Message your bot in a direct message. It replies with a pairing code, and your request appears in Railway setup under <strong>People</strong> (and in Hermes' connection settings) — click <strong>Approve</strong>, and you're in. Anyone else who messages your bots waits there for your approval too.</p>
 <h3>Environment Variables</h3>
 <table>
 <thead>
@@ -240,65 +223,52 @@
 <td>Development override for the Hermes Agent git ref. For production upgrades, use the matching template release branch so version-specific compatibility changes ship with it — see <a href="#updating-hermes">Updating Hermes</a>.</td>
 </tr>
 </tbody></table>
-<p>All other configuration (LLM provider, model, channels, tools) is managed through the admin dashboard.</p>
-<h3>Supported Providers</h3>
-<p>Selectable from the setup wizard's dropdown:</p>
-<p>ChatGPT (OAuth), OpenRouter, Anthropic (Claude), Google AI Studio, xAI (API key <strong>or</strong> SuperGrok OAuth), DeepSeek, Qwen Cloud (DashScope), GLM / Z.AI, Kimi, MiniMax (global <strong>and</strong> China), NVIDIA NIM, Fireworks AI, NovitaAI, Atlas Cloud, Arcee AI, Step Plan, GMI Cloud, Hugging Face, OpenCode Zen, OpenCode Go, Kilo Code, Ollama Cloud, Actual Computer, AWS Bedrock, Azure Foundry, <strong>9Router</strong>, <strong>OmniRoute</strong>, and any OpenAI-compatible <strong>Custom Endpoint</strong>.</p>
-<p>9Router and OmniRoute are separately deployed routing gateways, not services bundled into this image. Select either one in the setup wizard and enter the gateway's reachable OpenAI-compatible <code>/v1</code> URL, its endpoint API key, and a model or combo name. Both can remain configured at the same time; OmniRoute defaults the model field to its <code>auto</code> smart-routing alias.</p>
-<p>Every other provider Hermes supports can still be configured from the Hermes Dashboard → <strong>Keys</strong> tab — the wizard covers the common ones, not the limit.</p>
-<blockquote>
-<p><strong>OpenCode Free:</strong> Hermes v2026.9.21 removed the anonymous <code>opencode-free</code> provider because its upstream relay now rejects external anonymous clients. Use OpenCode Zen or OpenCode Go with the corresponding API key instead.</p>
-</blockquote>
-<h3>ChatGPT OAuth</h3>
-<p>Select <strong>ChatGPT (OAuth)</strong> in <code>/setup</code>, click <strong>Connect ChatGPT</strong>, open the verification link and enter the one-time code. Return to Setup, choose a model from Hermes' list and click <strong>Confirm model</strong>. The ready message confirms your selection is saved; <strong>Save &amp; Start</strong> then applies your other settings and starts Hermes. If device login is disabled, enable it in your ChatGPT security settings or ask your workspace administrator. Model access and usage limits depend on your account.</p>
-<p>Hermes owns token storage and refresh under <code>/data/.hermes/auth.json</code>. Keep the persistent <code>/data</code> volume attached across redeploys. Tokens are included in unencrypted backups, so store backups securely. Do not copy the same authorization into concurrently running deployments: refresh tokens rotate. This connection does not import conversations from ChatGPT.</p>
-<p>Setup manages the default profile. For named profiles and advanced credential pools, use <strong>Hermes Dashboard → Keys</strong>. <strong>Disconnect</strong> removes all saved Codex authorizations in the default profile, including its pool; named profiles borrowing that login must reconnect. Hermes briefly stops to clear in-memory credentials. If ChatGPT is the default provider, the gateway stays stopped until you reconnect or choose another provider. Chats, files, other API keys and independent named-profile credentials are kept.</p>
-<p>Models selected in the native dashboard are preserved across gateway restarts and unrelated setup saves. If Setup reports that settings changed, reload the page before saving to avoid replacing newer configuration.</p>
-<h3>Supported Channels</h3>
-<p>Telegram, Discord, Slack, WhatsApp, Email, Mattermost, Matrix</p>
-<h3>Supported Tool Integrations</h3>
-<p>Parallel (search), Firecrawl (scraping), Keenable (search), Tavily (search), Perplexity (search), FAL (image gen), Browserbase and Browser Use (cloud browsers — web browsing is off until one is set, since the image has no local browser), GitHub, OpenAI Voice (Whisper/TTS), Honcho (memory)</p>
+<p>All other configuration (AI providers, models, chat apps, tools) is managed in Hermes itself.</p>
+<h3>Providers, chat apps and tools</h3>
+<p>Everything Hermes supports is set up in Hermes itself: dozens of AI providers (API keys and account sign-ins such as Nous Portal and ChatGPT), any OpenAI-compatible endpoint (routers such as 9Router or OmniRoute included), Telegram, Discord, Slack, WhatsApp, Email, Matrix and many more chat apps, and tool integrations. Railway setup's <strong>Home</strong> shows what Hermes reports as set up.</p>
+<p>Settings made with earlier releases of this template carry over unchanged: they live in Hermes' own files on the volume, which Hermes reads directly. Web browsing stays off until a cloud browser (Browserbase or Browser Use) is set up, since the image has no local browser.</p>
 <h3>Architecture</h3>
 <p>Build and startup utilities live in <code>template_helpers/</code>; <code>server.py</code> and <code>start.sh</code> are the application and entrypoint.</p>
-<p>One container runs a single public process that fronts two managed Hermes subprocesses:</p>
+<p>One container runs a single public process that fronts one managed Hermes process:</p>
 <pre><code>Railway Container
 └── server.py — Starlette + Uvicorn on 0.0.0.0:$PORT   (the only public surface)
-    ├── /login, /logout    — cookie login (7-day, httponly)
-    ├── /health            — health check (no auth)
-    ├── /setup             — this template's setup wizard
-    ├── /setup/api/*       — config, status, logs, gateway, pairing, backup, OAuth
-    ├── /  and  /*         — reverse-proxied to the native Hermes dashboard
+    ├── /setup/login, /logout — cookie login (7-day, httponly)
+    ├── /health               — health check (no auth)
+    ├── /setup                — Railway setup, the template's own page
+    ├── /setup/assets/*       — its logos, and the script that adds Railway setup to Hermes' menu
+    ├── /setup/api/*          — status, logs, lifecycle, pairing, backup, overview
+    ├── /  and  /*            — reverse-proxied to Hermes' Webapp
     │
-    ├── hermes dashboard   — native Hermes web UI, bound to 127.0.0.1:9119
-    └── hermes gateway     — the agent itself (Telegram, Discord, …), auto-restarted
+    └── hermes gateway        — the agent (Telegram, Discord, …, routines) and its Webapp
+                                on 127.0.0.1:9120, auto-restarted
 </code></pre>
-<p>The Hermes dashboard is <strong>never exposed directly</strong> — it binds loopback and is reachable only through the proxy, so one login covers both UIs. The gateway is supervised: if it crashes or is OOM-killed, <code>server.py</code> restarts it with backoff, giving up only if it fails repeatedly (Railway would not restart it on its own, because <code>server.py</code> is still alive and healthy). If a config save or restore respawns the dashboard while Chat is open, the terminal connection retries automatically.</p>
+<p>Hermes' Webapp is <strong>never exposed directly</strong> — it binds loopback and is reachable only through the proxy, so one login covers both. The template switches it on and pins it there through Hermes' managed settings (<code>/etc/hermes/config.yaml</code> inside the container, rewritten at every start, never on the volume). The gateway is supervised: if it crashes or is OOM-killed, <code>server.py</code> restarts it with backoff, giving up only if it fails repeatedly (Railway would not restart it on its own, because <code>server.py</code> is still alive and healthy). Stop in Railway setup turns all of Hermes off, including its pages; Railway setup stays up to start it again. The proxy adds one small script to Hermes' page that puts a <strong>Railway setup</strong> item in Hermes' menu; nothing else in Hermes is changed.</p>
 <p>Hermes uses its managed Python runtime with SQLite 3.53.1, which includes the WAL-reset fix. The image also builds shared SQLite 3.53.4 for Debian's dynamically linked consumers. Build checks exercise session databases, WAL and FTS with the actual application interpreter.</p>
-<p>Hermes can serve all live named profiles from this one gateway. The template's <code>/setup</code> page remains the default-profile bootstrap/admin surface; use the native Hermes Dashboard's profile selector for named-profile configuration and pairing. Start, Stop, and Restart act on the shared gateway and therefore affect every profile it serves.</p>
-<p>Config lives on the <code>/data</code> volume at <code>/data/.hermes/</code> (<code>.env</code>, <code>config.yaml</code>, <code>auth.json</code>, sessions, pairing state) and survives redeploys. Gateway output is captured into a ring buffer and streamed to the Logs panel.</p>
+<p>Hermes can serve all live named profiles (Hermes calls them agents) from this one gateway. Railway setup shows the default profile; configure other agents in Hermes. Start, Stop, and Restart act on the shared gateway and therefore affect every profile it serves.</p>
+<p>Config lives on the <code>/data</code> volume at <code>/data/.hermes/</code> (<code>.env</code>, <code>config.yaml</code>, <code>auth.json</code>, sessions, pairing state) and survives redeploys. Gateway output is captured into a ring buffer and shown in Railway setup's Logs, marked apart from the template's own lines.</p>
 <h3>Running Locally</h3>
 <pre><code class="language-bash">docker build -t hermes-agent .
 docker run --rm -it -p 8080:8080 -e PORT=8080 -e ADMIN_PASSWORD=changeme -v hermes-data:/data hermes-agent
 </code></pre>
 <p>Open <code>http://localhost:8080</code> and log in with <code>admin</code> / <code>changeme</code>.</p>
 <h3>Updating Hermes</h3>
-<p>This template pins a specific Hermes Agent release in the <code>Dockerfile</code> (<code>ARG HERMES_REF</code>, currently <code>v0.22.2</code>). To upgrade:</p>
+<p>This template pins a specific Hermes Agent release in the <code>Dockerfile</code> (<code>ARG HERMES_REF</code>, currently <code>v1.0.3</code>). To upgrade:</p>
 <ul>
 <li><strong>Recommended:</strong> deploy the template's <code>release/&lt;version&gt;/&lt;n&gt;</code> branch for the Hermes version you want, choosing the highest available <code>&lt;n&gt;</code>. Each release includes changes needed for that upstream version; see the matching entry in What's New or <code>CHANGELOG.md</code> before upgrading an existing volume.</li>
 <li><strong>To prepare a new template release:</strong> audit the new upstream tag and update the Dockerfile pin together with any required compatibility code before publishing its release branch.</li>
 <li><strong>For experimentation:</strong> set a <code>HERMES_REF</code> service variable to override the Dockerfile's build arg. A version-only override skips the template compatibility changes and may break an existing volume. Older calendar-tag releases need their matching template branch; this release’s build uses the new PM runtime.</li>
 </ul>
 <p>Before upgrading an existing volume, download a complete backup while its selected memory provider is still working. Also keep a consistent full <code>/data</code> volume backup with the gateway stopped, plus separate backups of external memory services. The Hermes ZIP covers Hermes-home data and supported provider files; a missing provider can prevent its external files from being discovered. It does not include external services or embedded PostgreSQL under <code>/data/.pg0</code>.</p>
-<p>On startup, Setup and health checks remain reachable while Hermes settles interrupted dependency work, refreshes the selected packages for this image, and safely migrates root and named-profile settings. Setup shows progress, warnings and any preparation failure. Chat stays stopped on a preparation failure; check deployment logs and use Retry preparation after resolving the cause. Python 3.12’s old <code>lazy-packages</code> files remain on the volume for rollback but are not loaded into the new Python 3.14 runtime. Installed plugins also have their accepted dependency manifests checked against the new runtime; existing plugin source is not replaced. If acquisition is disabled or unavailable, Setup shows the pending dependencies and an explicit native Console command.</p>
+<p>On startup, Setup and health checks remain reachable while Hermes settles interrupted dependency work, refreshes the selected packages for this image, and safely migrates root and named-profile settings. Railway setup shows progress, warnings and any preparation failure. Chat stays stopped on a preparation failure; check deployment logs and use Retry preparation after resolving the cause. Python 3.12’s old <code>lazy-packages</code> files remain on the volume for rollback but are not loaded into the new Python 3.14 runtime. Installed plugins also have their accepted dependency manifests checked against the new runtime; existing plugin source is not replaced. If acquisition is disabled or unavailable, Railway setup shows the pending dependencies and an explicit native Console command.</p>
 <p>If a hand-edited or restored <code>.env</code> pins a different <code>HERMES_PYTHON</code>, <code>HERMES_RUNTIME_DIR</code>, <code>PYTHONPATH</code>, <code>PYTHONHOME</code> or <code>VIRTUAL_ENV</code>, preparation stops with the conflicting key names. The file and its credentials are preserved. Remove or update those runtime overrides through an operator volume edit to match the image, then retry preparation; normal provider and channel settings are unaffected.</p>
-<p>After an optional integration asks for a restart, use <strong>Status → Apply dependencies</strong> to reload the dashboard and a running gateway without rewriting config. A deliberately stopped gateway stays stopped; an existing pause remains engaged. Restore also prepares and migrates imported settings before chat starts, even when the backup has an older schema than the currently deployed image.</p>
-<p>For Email with authenticated senders, open <strong>Hermes Dashboard → Channels → Email → Receiving MTA authserv-id</strong> and enter the exact identifier from your receiving server’s topmost <code>Authentication-Results</code> header. Setup flags profiles missing this pin. An account can connect while rejecting incoming messages without it; send a new test email after saving. Do not infer the identifier from the IMAP hostname.</p>
-<p>Changing the release branch later changes the image, not the <code>/data</code> volume: an older image refuses a newer config schema, and changing the image does not reverse database migrations. So the first time a new Hermes release starts on a volume that already has data, the template saves an <strong>automatic pre-upgrade backup</strong> before any Hermes code runs. It is a standard Hermes backup ZIP, kept in <code>/data/.hermes/backups/</code> and shown in <strong>Setup → Backup &amp; Restore</strong> with a Download button. To go back: download it, point the service at the previous release branch, and restore it from that release's Setup (which also lists it under Safety Snapshots). It holds the data as it was before the upgrade, so later changes are not in it; ChatGPT/xAI may need signing in again. If the volume lacks space for a second copy, the backup is skipped and Setup says so — download a backup yourself before upgrading a nearly full volume.</p>
+<p>After an optional integration asks for a restart, use <strong>Restart</strong> (Railway setup's Home, or Hermes → Settings → System). Restore also prepares and migrates imported settings before chat starts, even when the backup has an older schema than the currently deployed image.</p>
+<p>For Email with authenticated senders, open Hermes → <strong>Connections → Messaging → Email → Receiving MTA authserv-id</strong> and enter the exact identifier from your receiving server’s topmost <code>Authentication-Results</code> header. Railway setup flags agents missing this pin. An account can connect while rejecting incoming messages without it; send a new test email after saving. Do not infer the identifier from the IMAP hostname.</p>
+<p>Changing the release branch later changes the image, not the <code>/data</code> volume: an older image refuses a newer config schema, and changing the image does not reverse database migrations. So the first time a new Hermes release (or a template release that changes how data is used, such as the move to Hermes' Webapp) starts on a volume that already has data, the template saves an <strong>automatic pre-upgrade backup</strong> before any Hermes code runs. Redeploying the same release never takes a second one. It is a standard Hermes backup ZIP, kept in <code>/data/.hermes/backups/</code> and shown in <strong>Railway setup → Backups</strong> with a Download button. To go back: download it, point the service at the previous release branch, and restore it from that release's Setup (which also lists it under Safety Snapshots). It holds the data as it was before the upgrade, so later changes are not in it; ChatGPT/xAI may need signing in again. If the volume lacks space for a second copy, the backup is skipped and Railway setup says so — download a backup yourself before upgrading a nearly full volume.</p>
 <p>If you use named profiles, check each profile's <code>state.db</code> for outgoing final replies still marked <code>pending</code>, <code>attempting</code>, or <code>failed</code> before upgrading from v2026.9.21. v2026.9.21 could write these replies to a named profile's ledger even though boot recovery already checked the root ledger; v2026.9.24 fixes new writes but does not move old rows. The new image logs an advisory and continues when it finds such rows. A sender can make a new request, but that starts a new agent turn and may repeat tool calls or actions; a reply marked <code>attempting</code> may already have been delivered. Resolve important outstanding replies before redeploying, and do not copy rows between databases without a tested recovery plan.</p>
 <p>Run <code>python3 template_helpers/check_pending_deliveries.py --hermes-home /path/to/stopped-volume-copy</code> on a consistent copy of the old volume. It prints counts without message contents and exits <code>0</code> when clear, <code>2</code> for advisory outstanding replies, or <code>3</code> when a profile could not be checked. Startup continues on <code>2</code> and stops on <code>3</code>; an unreadable ledger has an unknown impact. Do not treat a live file copy without its SQLite WAL files as a reliable clear result.</p>
-<p>Hermes v2026.9.24 distributes Hindsight as a catalog plugin instead of bundling it. Removing the old package from this image does not delete your memory bank or saved Hindsight settings. If any profile selects <code>memory.provider: hindsight</code>, Setup shows a notice to check that profile's Memory status and test real recall and retention after the first turn and after a redeploy. Startup checks selected catalog integrations and shows recovery commands. Installation needs lazy installs and network access; if either is unavailable, install Hindsight from the Hermes plugin catalog for each affected profile. Older Hindsight source can still use dependency helpers removed in v0.22.2; review its native plugin update before setup or repair, preserving any custom changes. Source presence alone does not verify recall or external backup coverage. This image runs as root by default, and Hindsight's <code>local_embedded</code> mode refuses root; use a supported external or cloud mode unless you have customized the runtime user.</p>
-<p>The upstream Bot Screen/Desktop viewer is not included in this Railway image. The browser dashboard and its Chat workspace picker remain available; screen viewing would require additional desktop packages and proxy support.</p>
-<p>The "Update" button inside the Hermes dashboard is a <strong>no-op on Railway</strong> (it detects a container install and refuses) — the image is immutable, so a runtime self-update wouldn't survive a redeploy. Use a matching template release branch and redeploy instead. When preparing a new Hermes release for this template, re-check install extras and every integration with upstream.</p>
+<p>Hermes v2026.9.24 distributes Hindsight as a catalog plugin instead of bundling it. Removing the old package from this image does not delete your memory bank or saved Hindsight settings. If any profile selects <code>memory.provider: hindsight</code>, Railway setup shows a notice to check that profile's Memory status and test real recall and retention after the first turn and after a redeploy. Startup checks selected catalog integrations and shows recovery commands. Installation needs lazy installs and network access; if either is unavailable, install Hindsight from the Hermes plugin catalog for each affected profile. Older Hindsight source can still use dependency helpers removed in v0.22.2; review its native plugin update before setup or repair, preserving any custom changes. Source presence alone does not verify recall or external backup coverage. This image runs as root by default, and Hindsight's <code>local_embedded</code> mode refuses root; use a supported external or cloud mode unless you have customized the runtime user.</p>
+<p>Hermes' Agent Screen needs desktop packages this Railway image does not include; everything else in the Webapp works.</p>
+<p>Hermes' own update is a <strong>no-op on Railway</strong> (it detects a container install and refuses) — the image is immutable, so a runtime self-update wouldn't survive a redeploy. Use a matching template release branch and redeploy instead. When preparing a new Hermes release for this template, re-check install extras and every integration with upstream.</p>
 <h3>Credits</h3>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by <a href="https://nousresearch.com/">Nous Research</a></li>
@@ -316,7 +286,7 @@ docker run --rm -it -p 8080:8080 -e PORT=8080 -e ADMIN_PASSWORD=changeme -v herm
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
-        <div class="stars">★ 309</div>
+        <div class="stars">★ 310</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
       </a>
       <a class="related-row" href="/projects/ultraworkers/hermes-agent-helm-chart">

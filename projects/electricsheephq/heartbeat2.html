@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watcher-based tasks between messages. It runs code checks on each wake…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watcher-based tasks between messages. It runs code checks on each wake…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watcher-based tasks between messages. It runs code checks on each wake…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watcher-based tasks between messages. It runs code checks on each wake and starts an agent turn when work is due or a watcher condition is met, within configured turn, message, and optional spending limits.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or Hermes events. Checks run without a model call until work is due or a watcher condition is met; settings can limit daily turns, spending, and messages.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-15T11:18:35.000Z",
+  "dateModified": "2026-12-16T13:42:39.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">339·repos</span>
+    <span id="meta-count">340·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-15</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and watcher-based tasks between messages. It runs code checks on each wake and starts an agent turn when work is due or a watcher condition is met, within configured turn, message, and optional spending limits.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or Hermes events. Checks run without a model call until work is due or a watcher condition is met; settings can limit daily turns, spending, and messages.</p>
     <ul class="summary-highlights">
-      <li>Watch files, processes, URLs, read-only commands, and Hermes events.</li>
-      <li>Use `/pulse` commands to view schedules, status, and trigger details.</li>
-      <li>Turns use the model and chat associated with the conversation.</li>
+      <li>Supports recurring work and roles with persistent notebooks.</li>
+      <li>Watchers can report changes without polling model calls.</li>
+      <li>Includes commands to view schedules, status, and trigger history.</li>
     </ul>
   </div>
 </section>
@@ -360,6 +360,9 @@
 <li><strong>Adjust or stop it.</strong> <code>/pulse budget &lt;id&gt; 2/day</code> sets a role's daily turns; the agent can go under your number but never over it, and only this command raises it. A new budget changes how many turns the role takes a day, not how often they come: to spread them out, ask the agent to change its rhythm. <code>/pulse pause &lt;id&gt;</code> or <code>/pulse cancel &lt;id&gt;</code> stops one role, and <code>/pulse off</code> stops everything in the chat.</li>
 </ol>
 <p>A role can name another role in the same chat with <code>handoff_to</code>: when it ends a turn with <code>progress</code> or <code>done</code> and a summary, the next role is brought forward within its usual limits and gets that result as work input. For example, research can hand off to drafting; an empty <code>handoff_to</code> clears the link.</p>
+<h4>Gated roles</h4>
+<p>Set <code>handoff_to</code> on a JSON command watcher or a kanban completion, block, worker exit, reaction or message edit watcher to bring an active role in the same chat forward. The watcher runs no model turn. A JSON command can return up to 200 waiting IDs in <code>state.items</code>. New IDs bring the role forward, and a still-waiting set can re-fire after <code>trigger.refire_after</code> (4h by default, 1h to 24h). Without IDs, the watcher uses the state fingerprint. Each matching event counts as new work.</p>
+<p>Turns that take new work are exempt from the role's idle pause rules. New work can lift a no-op or low-value pause if there is room under the active-wake limits. Timers, re-fires and other pauses keep their usual behavior. The role still uses its normal turn and message limits. <code>/pulse status</code> marks gated roles, and <code>/pulse why &lt;id&gt;</code> explains the link and the latest check.</p>
 <p>Optional: set <strong>Own time</strong> (<code>own_time_hours</code>, for example 6) to give the agent regular turns with no assigned task. On Discord, WhatsApp or Matrix, set <code>display.platforms.&lt;platform&gt;.tool_progress: off</code> so silent turns don't post progress bubbles.</p>
 <p>Once own time is active, ask the agent for an <strong>own-time span</strong>, or let it open one during its own-time turn. By default a span lasts up to an hour with at most four turns, at least 15 minutes apart. It uses the same wake and counts against your daily turn and priced-spend limits. The opening receipt reports any limits that shortened the request. HeartBeat leaves room for later wakes when a span opens. Follow-ups the agent creates during the span use the usual budgets, so they can still use that room. Ordinary own-time scheduling resumes after the span closes. Resting still uses a model turn and appears in the ledger. An own-time <code>no_change</code> does not build an idle streak, and low activity alone does not pause own time.</p>
 <p>The <strong>bridge</strong> keeps one active thread and a shelf across your profile's own-time turns. It is off in every chat until an owner sends <code>/pulse private here</code> there. For a messaging DM, the sender must pass Hermes slash admission and belong to its enabled <code>allow_admin_from</code> list, or the same platform's enabled <code>group_allow_admin_from</code> when the DM list is off. Telegram groups and topics use the group admin proof for <code>/pulse allow here</code>. Each topic is marked separately, and needs <code>/pulse private here alone</code>: your word that nobody else is in the group. Private groups need Hermes v1.0.2 or later, and groups marked in 0.6.0 or 0.6.1 need the new command. Mark only chats where you are the only other person. HeartBeat turns private mode off in a group or topic when it sees a message from anyone who isn't on the group admin list, but that is best effort: it can't see who reads the chat, Hermes doesn't show it every message, and messages from other bots don't count (#330). Unmarking a chat stops new private context there. It doesn't withdraw its cards (#330) or remove private text already in that chat's session history, which Hermes keeps as usual and can replay on later turns of the same session. Local Desktop and TUI chats cannot be marked private yet (#319).</p>
@@ -888,14 +891,7 @@ Owner wakes, cron and anchored repeats retain their timing. Cache lines show the
 <p><strong>Keep a long chat warm: <code>/pulse warm on</code>.</strong> On a long conversation, the first message after the cache expires rewrites the
 whole prompt at the cache-write price (about 2x input on a 1h Claude cache), where a warm message pays the read price (about
 0.1x). <code>/pulse warm on</code> turns on keep-warm for that one chat: just before the cache would expire, HeartBeat sends a tiny silent
-turn ("reply [SILENT]", no tools) that reads the cache and keeps it alive, so the next real message stays warm. If you don't come back before it pauses, those pings were spent for nothing, so the pause is set with that in mind.</p>
-<p><strong>Why keep-warm pays.</strong> A ping costs a cache read; the cold start it prevents costs a cache write of the whole prompt. A worked example at one Claude model's list prices ($0.20 per million tokens to read the cache, $8 per million to write a 1-hour cache), on a chat whose prompt is about 450,000 tokens:</p>
-<ul>
-<li>A ping reads the cache: about $0.09.</li>
-<li>A cold start rewrites the whole prompt: about $3.60, about 40 times a ping.</li>
-<li>So about 40 pings cost the same as one cold start they prevent. In one measurement on a long, busy chat, keep-warm fired 72 times in 16 days for about $10 in total, which it earns back by preventing 3 cold starts.</li>
-<li>The ratio holds at any prompt size, because both cos</li>
-</ul>
+turn ("reply [SILENT]", no tools) that </p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 
@@ -914,7 +910,7 @@ turn ("reply [SILENT]", no tools) that reads the cache and keeps it alive, so th
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 561</div>
+        <div class="stars">★ 560</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
