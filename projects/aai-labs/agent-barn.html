@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>aai-labs/agent-barn — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<meta name="description" content="Agent Barn is an open-source, self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/aai-labs/agent-barn">
 <meta property="og:title" content="aai-labs/agent-barn — Hermes Atlas">
-<meta property="og:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<meta property="og:description" content="Agent Barn is an open-source, self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/aai-labs/agent-barn">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="aai-labs/agent-barn — Hermes Atlas">
-<meta name="twitter:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
+<meta name="twitter:description" content="Agent Barn is an open-source, self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-barn&amp;subtitle=Open-source+control+plane+for+AI+agents+on+your+own+Kubernetes+infrastructure%2C+with+per-agent+costs%2C+access+controls%2C+and+audit+logs.&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/aai-labs/agent-barn#software",
   "name": "agent-barn",
-  "description": "Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent configuration, access controls, activity history, and cost reporting.",
+  "description": "Agent Barn is an open-source, self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.",
   "url": "https://hermesatlas.com/projects/aai-labs/agent-barn",
   "codeRepository": "https://github.com/aai-labs/agent-barn",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "aai-labs",
     "url": "https://github.com/aai-labs"
   },
-  "dateModified": "2026-12-16T15:29:13.000Z",
+  "dateModified": "2026-12-16T20:09:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">340·repos</span>
-    <span id="meta-version">hermes·v1.0.4</span>
+    <span id="meta-version">hermes·v1.0.5</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent configuration, access controls, activity history, and cost reporting.</p>
+    <p class="summary-text">Agent Barn is an open-source, self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.</p>
     <ul class="summary-highlights">
-      <li>Manages agent Kubernetes resources, configuration, and lifecycle.</li>
-      <li>Attributes model costs to agents and organizations.</li>
-      <li>Stores encrypted credentials in your PostgreSQL.</li>
+      <li>Manages agent configuration and Kubernetes lifecycle.</li>
+      <li>Attributes model costs to individual agents.</li>
+      <li>Stores credentials encrypted in your PostgreSQL.</li>
     </ul>
   </div>
 </section>
@@ -413,7 +413,8 @@ the cluster is up.</p>
 <p>This validates <code>.env</code>, bootstraps persistent private Garage storage, brings up
 the k3d cluster and LiteLLM, builds and loads the agent base images, starts <code>db</code>
 and <code>redis</code>, runs database migrations, then starts <code>api</code>, <code>worker</code>, <code>sync-engine</code>,
-<code>communications</code>, <code>memory</code>, <code>artifact-purge</code>, <code>workflow-maintenance</code>, and <code>ui</code> with hot reload and follows
+<code>communications</code>, <code>memory</code> and <code>ui</code> with hot reload, then the job engine and the
+<code>jobs</code> worker that runs the periodic jobs (<a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/operations.md#job-engine">job engine</a>), and follows
 the logs. <code>Ctrl-C</code> detaches without stopping anything; use <code>./run.sh --detach</code>
 to skip the logs entirely.</p>
 <p>The memory gateway needs a running Hindsight backend to list or save memories.
@@ -710,7 +711,7 @@ starts reuse them and the existing volumes.</p>
 maintenance automatically. After signing in, check storage with:</p>
 <pre><code class="language-bash">make garage-status
 # The application services and Garage should be running:
-docker compose ps garage api artifact-purge ui
+docker compose --profile hatchet ps garage api jobs ui
 </code></pre>
 <p>Open an Agent's <strong>Artifacts</strong> tab. A new Agent queues private storage setup without
 waiting for Garage; the tab shows progress. On an existing Agent, click <strong>Provision</strong>
@@ -759,7 +760,7 @@ restore and cluster installation are documented in <a href="https://github.com/a
 </tr>
 <tr>
 <td>Provisioning failed or stays pending</td>
-<td>Check <code>docker compose logs --tail=100 api artifact-purge garage</code>; in native development run <code>make purge-artifacts</code> and retry from Artifacts.</td>
+<td>Check <code>docker compose --profile hatchet logs --tail=100 api jobs garage</code>; in native development run <code>make purge-artifacts</code> and retry from Artifacts.</td>
 </tr>
 <tr>
 <td>Download links use the wrong host/port</td>
@@ -1095,7 +1096,7 @@ following <a href="https://github.com/aai-labs/agent-barn/blob/main/SECURITY.md"
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
-        <div class="stars">★ 310</div>
+        <div class="stars">★ 312</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
       </a>
       <a class="related-row" href="/projects/ultraworkers/hermes-agent-helm-chart">
