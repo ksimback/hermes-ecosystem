@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>blok-hamster/hermes-plugin-openloft-memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<meta name="description" content="OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory">
 <meta property="og:title" content="blok-hamster/hermes-plugin-openloft-memory — Hermes Atlas">
-<meta property="og:description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<meta property="og:description" content="OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="blok-hamster/hermes-plugin-openloft-memory — Hermes Atlas">
-<meta name="twitter:description" content="OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five…">
+<meta name="twitter:description" content="OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-openloft-memory&amp;subtitle=OpenLoft+Memory+for+Hermes+Agent+%E2%80%94+persistent+long-term+memory%3A+recall+before+every+turn%2C+ingest+after+every+turn%2C+loft_*+memory+tools.+Zero-dependency+memory+provider+plugin.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory#software",
   "name": "hermes-plugin-openloft-memory",
-  "description": "OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five `loft_*` tools for recall, curation, forgetting, stats, and search, and supports hosted or self-hosted backends.",
+  "description": "OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It provides six `loft_*` tools for retrieval, curation, deletion, conversation erasure, statistics, and search, and supports hosted or self-hosted backends.",
   "url": "https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory",
   "codeRepository": "https://github.com/blok-hamster/hermes-plugin-openloft-memory",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "blok-hamster",
     "url": "https://github.com/blok-hamster"
   },
-  "dateModified": "2026-11-23T20:37:33.000Z",
+  "dateModified": "2026-12-16T17:01:00.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3
+    "userInteractionCount": 4
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">OpenLoft Memory for Hermes Agent — persistent long-term memory: recall before every turn, ingest after every turn, loft_* memory tools. Zero-dependency memory provider plugin.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 3</span>
+    <span class="stars">★ 4</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-23</span>
+    <span><span class="meta-label">updated</span>2026-12-16</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenLoft Memory is a Hermes Agent plugin that recalls stored memories before turns and ingests completed turns for long-term storage. It also provides five `loft_*` tools for recall, curation, forgetting, stats, and search, and supports hosted or self-hosted backends.</p>
+    <p class="summary-text">OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It provides six `loft_*` tools for retrieval, curation, deletion, conversation erasure, statistics, and search, and supports hosted or self-hosted backends.</p>
     <ul class="summary-highlights">
-      <li>Recall is injected before each turn; ingestion runs in the background.</li>
+      <li>Recall is injected before turns; completed turns are ingested in the background.</li>
+      <li>Provides six `loft_*` memory tools.</li>
       <li>The client uses only Python’s standard library.</li>
-      <li>Forgetting invalidates retrieval but does not erase stored records.</li>
     </ul>
   </div>
 </section>
@@ -158,7 +158,7 @@
     <h2>OpenLoft Memory — a Hermes memory provider plugin</h2>
 <p>Persistent, graph-backed long-term memory for <strong>any</strong> <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a>
 deployment, backed by OpenLoft Memory. Recall is injected before every turn,
-turns are ingested after every turn, and the agent gets five <code>loft_*</code> memory
+turns are ingested after every turn, and the agent gets six <code>loft_*</code> memory
 tools. Works with the hosted service or a self-hosted memory backend.</p>
 <p>Zero Python dependencies — the client is pure stdlib, so the plugin installs
 with no dependency consent step anywhere.</p>
@@ -187,8 +187,12 @@ with no dependency consent step anywhere.</p>
 <td>Explicit curation ("remember that I prefer dark mode")</td>
 </tr>
 <tr>
-<td><code>loft_forget(entity_or_id)</code></td>
-<td><strong>Temporal invalidation</strong> — the fact stops being retrieved; the write-ahead log retains it. This is <strong>not</strong> erasure</td>
+<td><code>loft_forget(entity_or_id, hard_delete=false)</code></td>
+<td><strong>Temporal invalidation</strong> by default (history retained); set <code>hard_delete=true</code> for <strong>physical erasure</strong> across Hot RAM, Cold ROM (including verbatim turns), and EventLog</td>
+</tr>
+<tr>
+<td><code>loft_erase_conversation(confirm=true)</code></td>
+<td><strong>Physical wipe</strong> of every memory, verbatim source turn, timestamp, and event for the current conversation scope</td>
 </tr>
 <tr>
 <td><code>loft_stats()</code></td>
@@ -332,12 +336,9 @@ hermes memory setup   # select openloft-memory, set agent_id
 <p><strong>Defaults:</strong> <code>agent_id</code> resolves to <code>hermes</code> and <code>conversation_scope</code> is <code>agent</code> — all memories go into the default pool for the <code>hermes</code> agent. This works out of the box for single-agent setups.</p>
 <h3>Self-hosting</h3>
 <p>Point <code>base_url</code> at your memory service (<code>http://&lt;host&gt;:8100/v1/memory</code>) and
-mint keys per tenant. One caveat for self-hosted operators: the service's
-<code>POST /forget</code> currently passes <code>record_id</code>/<code>entity_name</code> to the engine without
-the charset allowlist its <code>GET /records/{id}</code> routes use — this plugin's client
-refuses values outside <code>[A-Za-z0-9_-]</code> before the wires as defense-in-depth.
-Patching the route to call <code>_path_value()</code> closes it server-side (see the
-memory service repo's <code>INTEGRATION.md</code>, open item 6).</p>
+mint keys per tenant. As defense-in-depth, this plugin's client validates
+<code>record_id</code>/<code>entity_name</code> identifiers before sending <code>POST /forget</code> requests
+(matching the server's <code>[A-Za-z0-9_-]</code> identifier allowlist).</p>
 <h3>Disclosure</h3>
 <p>Things you would want to know before installing:</p>
 <ul>
@@ -353,8 +354,11 @@ Set <code>ingest_enabled: false</code> to keep writes off while keeping the tool
 treated like a password.</li>
 <li><strong>Usage metering</strong>: the hosted service meters usage per tenant, server-side.
 The plugin sends no telemetry of its own.</li>
-<li><strong>Forgetting is invalidation, not deletion</strong>: <code>loft_forget</code> and future
-retention semantics keep server-side logs; retention arises from decay.</li>
+<li><strong>Soft forget vs. physical erasure</strong>: <code>loft_forget</code> defaults to temporal
+invalidation (retaining archive history); pass <code>hard_delete: true</code> or call
+<code>loft_erase_conversation(confirm=true)</code> to permanently erase data across Hot
+RAM, Cold ROM (including verbatim source turns), and the EventLog and purge
+deleted bytes from disk.</li>
 </ul>
 <h3>Design notes</h3>
 <ul>
@@ -417,7 +421,7 @@ hermes plugins validate . --install-deps    # the same check catalog CI runs
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 73.9K</div>
+        <div class="stars">★ 74.0K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -437,11 +441,11 @@ hermes plugins validate . --install-deps    # the same check catalog CI runs
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 327</div>
+        <div class="stars">★ 328</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 52</div>
+        <div class="stars">★ 53</div>
         <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
       </a>
     </div>
