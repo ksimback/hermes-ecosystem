@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EfficientContext/ContextPilot — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ContextPilot is a context optimization tool that sits between context assembly and inference to increase prefix reuse and eliminate duplicate blocks. It…">
+<meta name="description" content="ContextPilot optimizes long-context prompts between context assembly and inference by reordering shared content and replacing duplicates with reference hints.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/EfficientContext/ContextPilot">
 <meta property="og:title" content="EfficientContext/ContextPilot — Hermes Atlas">
-<meta property="og:description" content="ContextPilot is a context optimization tool that sits between context assembly and inference to increase prefix reuse and eliminate duplicate blocks. It…">
+<meta property="og:description" content="ContextPilot optimizes long-context prompts between context assembly and inference by reordering shared content and replacing duplicates with reference hints.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/EfficientContext/ContextPilot">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EfficientContext/ContextPilot — Hermes Atlas">
-<meta name="twitter:description" content="ContextPilot is a context optimization tool that sits between context assembly and inference to increase prefix reuse and eliminate duplicate blocks. It…">
+<meta name="twitter:description" content="ContextPilot optimizes long-context prompts between context assembly and inference by reordering shared content and replacing duplicates with reference hints.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=ContextPilot&amp;subtitle=Accelerating+Long+Context+LLM+Inference+with+Accuracy-Preserving+Context+Optimization+in+SGLang%2C+vLLM%2C+llama.cpp%2C+OpenClaw%2C+RAG%2C+and+Agentic+AI.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/EfficientContext/ContextPilot#software",
   "name": "ContextPilot",
-  "description": "ContextPilot is a context optimization tool that sits between context assembly and inference to increase prefix reuse and eliminate duplicate blocks. It employs a context index to reorder and deduplicate text and multimodal data, aiming to reduce KV recomputation and token usage in long-context workloads.",
+  "description": "ContextPilot optimizes long-context prompts between context assembly and inference by reordering shared content and replacing duplicates with reference hints. It maintains an index of cached content and supports integrations including OpenClaw, Hermes Agent, vLLM, SGLang, llama.cpp, and cloud APIs.",
   "url": "https://hermesatlas.com/projects/EfficientContext/ContextPilot",
   "codeRepository": "https://github.com/EfficientContext/ContextPilot",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "EfficientContext",
     "url": "https://github.com/EfficientContext"
   },
-  "dateModified": "2026-12-14T00:00:59.000Z",
+  "dateModified": "2026-12-15T21:45:45.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">338·repos</span>
+    <span id="meta-count">339·repos</span>
     <span id="meta-version">hermes·v1.0.4</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-15</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ContextPilot is a context optimization tool that sits between context assembly and inference to increase prefix reuse and eliminate duplicate blocks. It employs a context index to reorder and deduplicate text and multimodal data, aiming to reduce KV recomputation and token usage in long-context workloads.</p>
+    <p class="summary-text">ContextPilot optimizes long-context prompts between context assembly and inference by reordering shared content and replacing duplicates with reference hints. It maintains an index of cached content and supports integrations including OpenClaw, Hermes Agent, vLLM, SGLang, llama.cpp, and cloud APIs.</p>
     <ul class="summary-highlights">
-      <li>Supports text and multimodal context reordering for prefix-cache sharing.</li>
-      <li>Integrates with vLLM, SGLang, llama.cpp, OpenClaw, and Hermes Agent.</li>
-      <li>Provides a context index for reordering, deduplication, and cache-aware scheduling.</li>
+      <li>Uses context reordering and deduplication to increase prefix reuse.</li>
+      <li>Includes cache-aware scheduling and cache index synchronization.</li>
+      <li>Supports text and multimodal context optimization.</li>
     </ul>
   </div>
 </section>
@@ -171,6 +171,7 @@
 <p>| <a href="https://efficientcontext.github.io/contextpilot-docs/"><strong>Documentation</strong></a> | <a href="examples/"><strong>Examples</strong></a> | <a href="https://efficientcontext.github.io/contextpilot-docs/reference/benchmarks"><strong>Benchmarks</strong></a> | <a href="https://efficientcontext.github.io/contextpilot-docs/getting_started/docker"><strong>Docker</strong></a> | <a href="https://arxiv.org/abs/2511.03475"><strong>Paper</strong></a> |</p>
 <h3>News</h3>
 <ul>
+<li>Experimental <a href="https://github.com/EfficientContext/ContextPilot/blob/main/evaluation/README.md">middleware plugins and evaluation scripts</a> for request ordering, history compression, skill selection and KV cache routing.</li>
 <li>[2026/09] Supports <strong>multimodal contexts</strong>: reorder retrieved video frames / images for prefix-cache sharing while preserving accuracy — <a href="https://github.com/EfficientContext/ContextPilot/blob/main/docs/guides/multimodal.md">guide</a> | <a href="examples/video_rag/">video RAG</a></li>
 <li>[2026/05] Supports <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> as a native context engine plugin — <a href="https://github.com/EfficientContext/ContextPilot/blob/main/docs/guides/hermes.md">guide</a></li>
 <li>[2026/03] Supports <a href="https://openclaw.ai">OpenClaw</a> — <a href="https://github.com/EfficientContext/ContextPilot/blob/main/docs/guides/openclaw.md">guide</a> | <a href="https://github.com/EfficientContext/ContextPilot/blob/main/docs/benchmarks/openclaw.md">benchmark</a></li>
