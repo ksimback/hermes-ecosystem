@@ -230,5 +230,3 @@ Required props
 -   **Durable script applied:** `GET /api/doc/:id/script-status`. Success is `state: "applied"` (`currentDiskDigest === lastAppliedDigest === manifestSha256`, `pendingApply === false`, `lastApplyError === null`). If it stays `"pending"` after a short retry, report that instead of claiming success; `"error"` means the apply failed — read `errorLogPath`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-tldraw-offline.md)
-
-Last updated on

@@ -459,5 +459,3 @@ Agent-level verification:
 -   Run a YouTube quiz flow and confirm each answer receives visible feedback before the next question
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-memento-flashcards.md)
-
-Last updated on

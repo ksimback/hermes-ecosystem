@@ -251,5 +251,3 @@ One objective, iterate until done
 Unattended, long-horizon schedules
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/loops.md)
-
-Last updated on

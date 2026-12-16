@@ -222,5 +222,3 @@ No transformation. No logging of request bodies. No agent loop. The proxy is a c
 The adapter system is pluggable. Adding a new provider (e.g. HuggingFace, Anthropic via OAuth) requires implementing `UpstreamAdapter` in `hermes_cli/proxy/adapters/<provider>.py` and registering it in `adapters/__init__.py`. Providers that aren't OpenAI-compatible at the protocol level (Anthropic Messages API, for example) would need a transformation layer, which is out of scope for the current shape.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)
-
-Last updated on

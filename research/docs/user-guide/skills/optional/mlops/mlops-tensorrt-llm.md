@@ -246,5 +246,3 @@ outputs = llm.generate(
 -   **Models**: [https://huggingface.co/models?library=tensorrt\_llm](https://huggingface.co/models?library=tensorrt_llm)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-tensorrt-llm.md)
-
-Last updated on

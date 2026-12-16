@@ -539,5 +539,3 @@ PYTHONFAULTHANDLER=1 python -m pdb -c continue path/to/entrypoint.py
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-python-debugpy.md)
-
-Last updated on

@@ -267,5 +267,3 @@ A number that keeps getting spam calls is almost always published on people-sear
 -   Dry run: `$PDD setup --auto && $PDD doctor && SID=$($PDD intake --full-name "Test Person" --email t@example.com --consent | python -c 'import sys,json;print(json.load(sys.stdin)["subject_id"])') && $PDD next "$SID"` and confirm a readiness summary plus an ordered action queue.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-unbroker.md)
-
-Last updated on

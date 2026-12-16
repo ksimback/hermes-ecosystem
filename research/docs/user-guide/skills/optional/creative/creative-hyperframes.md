@@ -272,5 +272,3 @@ If `hyperframes render` fails, run `npx hyperframes doctor` and attach its outpu
 -   [troubleshooting.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/hyperframes/references/troubleshooting.md) — OpenClaw fix, env vars, common render errors
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-hyperframes.md)
-
-Last updated on

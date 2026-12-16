@@ -93,9 +93,9 @@ Show the current goal, its status, and turns used.
 
 Stop the auto-continuation loop without clearing the goal.
 
-`/goal resume`
+`/goal resume [N]` or `/goal continue [N]`
 
-Resume the loop (resets the turn counter back to zero).
+Resume a paused goal with a fresh turn counter. Omit `N` to reuse its budget, or give a positive integer for the new round.
 
 `/goal clear`
 
@@ -435,5 +435,3 @@ If you find a judge verdict unconvincing, the reason text in the `↻ Continuing
 `/goal` is Hermes' take on the **Ralph loop** pattern. The user-facing design — keep a goal alive across turns, don't stop until it's achieved, with create/pause/resume/clear controls — was popularised and shipped in [Codex CLI 0.128.0](https://github.com/openai/codex) by Eric Traut on OpenAI's Codex team. Our implementation is independent (central `CommandDef` registry, session-store `state_meta` persistence, auxiliary-client judge, adapter-FIFO continuation on the gateway side) but the idea is theirs. Credit where credit's due.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/goals.md)
-
-Last updated on

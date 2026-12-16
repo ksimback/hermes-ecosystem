@@ -364,5 +364,3 @@ Do we need a fresh end-to-end verification run?
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/operate-teams-meeting-pipeline.md)
-
-Last updated on

@@ -126,5 +126,3 @@ Copy Text
 -   **Dependency missing**: repeat PM preparation and reactivation above, then verify the helper uses that Python. Do not repair the selected generation with pip.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/media/media-youtube-content.md)
-
-Last updated on

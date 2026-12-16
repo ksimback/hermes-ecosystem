@@ -163,5 +163,3 @@ Point the user to these when they need more depth than this skill covers:
 -   Webhook listener setup: `/docs/user-guide/messaging/msgraph-webhook`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-teams-meeting-pipeline.md)
-
-Last updated on

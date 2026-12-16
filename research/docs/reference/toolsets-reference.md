@@ -84,7 +84,7 @@ Run Python scripts that call Hermes tools programmatically.
 
 `manage_connections`
 
-Connect the user to apps: managed connector accounts through the Nous gateway, and MCP servers already configured in `mcp_servers`. It can add a second named account of an app and rename accounts. On the desktop every action is a card that blocks until the user settles it; off the desktop managed actions return a connect link per app.
+Connect the user to apps: hosted connector accounts through the Nous gateway, and plain MCP servers in `mcp_servers`, which it can install, enable, disable, remove and authorize after the user approves each change. It can add a second named account of an app and rename accounts. MCP servers provided by plugins are managed through the plugin. On the desktop every action is a card that blocks until the user settles it; off the desktop managed actions return a connect link per app.
 
 `coding`
 
@@ -154,7 +154,7 @@ Text-to-video and image-to-video via plugin-registered backends (xAI Grok-Imagin
 
 `kanban`
 
-`kanban_attach`, `kanban_attach_url`, `kanban_attachments`, `kanban_block`, `kanban_comment`, `kanban_complete`, `kanban_create`, `kanban_heartbeat`, `kanban_link`, `kanban_list`, `kanban_request_changes`, `kanban_request_review`, `kanban_show`, `kanban_unblock`
+`kanban_attach`, `kanban_attach_url`, `kanban_attachments`, `kanban_block`, `kanban_comment`, `kanban_complete`, `kanban_create`, `kanban_heartbeat`, `kanban_link`, `kanban_list`, `kanban_request_changes`, `kanban_request_review`, `kanban_schedule`, `kanban_show`, `kanban_unblock`
 
 Multi-agent coordination tools. Registered for dispatcher-spawned task workers (`HERMES_KANBAN_TASK`) and for platforms whose saved selection lists `kanban` (`hermes tools enable kanban --platform <p>`; the `all`/`*` wildcard does **not** enable it). Workers mark tasks done, request first-class review, block, heartbeat, comment, and create/link follow-up tasks; orchestrator agents additionally get board-routing tools like list/unblock. `delegate_task` children are not Kanban run owners: their schema strips/disables this toolset and runtime guards reject direct board mutations, even if parent `HERMES_KANBAN_*` env vars are present.
 
@@ -346,23 +346,24 @@ In `platform_toolsets.<platform>`, a list that names no MCP server gets every en
 
 Plugins can register their own toolsets via `ctx.register_tool()` during plugin initialization. These appear alongside built-in toolsets and can be enabled/disabled the same way.
 
+The Hermes Mobile plugin, installed by default, adds the `mobile_device` toolset: 16 tools that reach a paired phone once the user grants access on it. See [`mobile_device` toolset](/docs/reference/tools-reference#mobile_device-toolset-hermes-mobile-plugin).
+
+### [Internal toolsets](#internal-toolsets)Copy Anchor Link
+
+Two toolsets are used by Hermes itself and are not meant to be enabled by hand: `onboarding` (`setup_beat`, present only in the desktop app's first-run onboarding chat) and `bot_room` (no tools; it marks the text-only turns of a Group Chat).
+
 ### [Custom toolsets](#custom-toolsets)Copy Anchor Link
 
-Define custom toolsets in `config.yaml` to create project-specific bundles:
+There is no `config.yaml` key for defining a named toolset bundle. To give a project its own set of tools, list the toolsets you want directly, per session with `--toolsets` or per platform under `platform_toolsets`:
 
 Copy Text
 
 ```
-toolsets:
-  - hermes-cli
-custom_toolsets:
-  data-science:
-    - file
-    - terminal
-    - code_execution
-    - web
-    - vision
+platform_toolsets:
+  cli: [file, terminal, code_execution, web, vision]
 ```
+
+Plugins can create new toolsets in code by registering tools under a toolset name with `ctx.register_tool()` (see [Plugin toolsets](#plugin-toolsets)).
 
 ### [Wildcards](#wildcards)Copy Anchor Link
 
@@ -380,5 +381,3 @@ The `hermes tools` command provides a curses-based UI for toggling individual to
 See also: [Tools Reference](/docs/reference/tools-reference) for the complete list of individual tools and their parameters.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)
-
-Last updated on

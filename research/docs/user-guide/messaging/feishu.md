@@ -27,5 +27,3 @@ Nothing to do. Every agent that was already using Feishu (`FEISHU_APP_ID` plus `
 One exception: an agent that sets `plugins.isolation: host` loads catalog plugins in the plugin host, where platform adapters cannot run. The plugin installs, but Feishu stays off there until that agent loads plugins in-process; the upgrade notice says so.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/feishu.md)
-
-Last updated on

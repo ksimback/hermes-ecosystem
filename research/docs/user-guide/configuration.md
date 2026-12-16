@@ -12,6 +12,8 @@ Easiest path to a working `config.yaml`
 
 Run `hermes setup --portal` — one OAuth gets you a model provider and all four Tool Gateway tools without hand-editing YAML. Portal subscribers also get 10% off token-billed providers. See [Nous Portal](/docs/integrations/nous-portal).
 
+See [advanced settings](/docs/reference/advanced-settings) for recovery, display, tool and diagnostic defaults.
+
 ## [Directory Structure](#directory-structure)Copy Anchor Link
 
 Copy Text
@@ -1199,7 +1201,7 @@ Copy Text
 skills:
   auto_load:
     - my-workflow
-    - github-pr-workflow
+    - github
 ```
 
 Resolved once per session when the system prompt is first built (so the prompt stays cache-stable; edits apply to the next session). Missing or disabled skills warn and are skipped; `--ignore-rules` / `HERMES_IGNORE_RULES=1` suppresses the list. Agent-scoped. See [CLI — persistent auto-load](/docs/user-guide/cli#persistent-auto-load-via-config).
@@ -4413,5 +4415,3 @@ dashboard:
 -   `startup_orphan_sweep` (default `true`) — the WS-orphan reap timer above is in-process, so a gateway restart (update, crash, systemd) before it fires leaves the session row open forever — phantom "active" work in `/resume` and dashboards. On every gateway boot — both the stdio TUI (`entry.main`) and the desktop/dashboard WebSocket sidecar (`handle_ws`) — rows with source `tui` / `desktop` / `subagent` / `unknown` (a row the token-accounting guard had to materialize itself) whose start time **and** newest message are both older than the session TTL (`HERMES_TUI_SESSION_TTL_S`, default 6 hours) are closed with `end_reason: startup_orphan_reap`. Messaging-platform sessions (Telegram, Discord, …) are never touched, live in-memory sessions (a client that already resumed) are excluded, and swept sessions remain resumable.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/configuration.mdx)
-
-Last updated on

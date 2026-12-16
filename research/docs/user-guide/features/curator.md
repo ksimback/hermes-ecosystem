@@ -102,6 +102,9 @@ Copy Text
 
 ```
 hermes curator status         # last run, counts, pinned list, LRU top 5
+hermes curator usage          # usage counts for every skill, with where each came from
+hermes curator usage --provenance plugin  # only skills of one origin: agent, bundled, hub, external or plugin
+hermes curator usage --sort recent --json # sort by activity (default), recent or name; --json for the full report
 hermes curator run            # trigger a run now (blocks until done). Prune-only unless curator.consolidate: true
 hermes curator run --consolidate # force the LLM consolidation pass on for this run, overriding the config default
 hermes curator run --background  # fire-and-forget: start the run in a background thread
@@ -381,6 +384,8 @@ Counters increment when:
 
 Bundled and hub-installed skills are explicitly excluded from telemetry writes.
 
+To read the counters, run `hermes curator usage`. It lists every skill the agent can see, including bundled, hub-installed, external and plugin-provided skills, with its provenance, so you can tell which skills are actually used. Narrow it with `--provenance agent|bundled|hub|external|plugin`, change the order with `--sort activity|recent|name`, or print the full report with `--json`.
+
 ## [Per-run reports](#per-run-reports)Copy Anchor Link
 
 Every curator run writes a timestamped directory under `~/.hermes/logs/curator/`:
@@ -433,5 +438,3 @@ The curator also refuses to run if `min_idle_hours` hasn't elapsed, so on an act
 -   [Issue #7816](https://github.com/NousResearch/hermes-agent/issues/7816) — original proposal and design discussion
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/curator.md)
-
-Last updated on

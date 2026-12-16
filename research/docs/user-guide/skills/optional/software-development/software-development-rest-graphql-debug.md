@@ -601,5 +601,3 @@ Missing required field `email`. Server validation rejects before processing.
 -   `test-driven-development` — write the regression test before shipping the fix
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-rest-graphql-debug.md)
-
-Last updated on

@@ -629,5 +629,3 @@ export QMD_EMBED_MODEL="your-multilingual-model"
 -   [QMD Changelog](https://github.com/tobi/qmd/blob/main/CHANGELOG.md)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-qmd.md)
-
-Last updated on

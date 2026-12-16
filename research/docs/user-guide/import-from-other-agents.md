@@ -198,5 +198,3 @@ The manifest is per agent. An agent created with `hermes profile create <name> -
 -   **Everyone else** installs it when they next need it: a fresh `hermes setup` that finds one of these agents offers it, and running `hermes import-agent` or `hermes claw` without the plugin prints the install command.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/import-from-other-agents.md)
-
-Last updated on

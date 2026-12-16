@@ -173,5 +173,3 @@ Constraints: Use no text or watermark. Add no borders, frames, cards, or present
 -   The batch count matches what the user approved; no candidate was withheld, retried, or post-processed.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ip-as-logo.md)
-
-Last updated on

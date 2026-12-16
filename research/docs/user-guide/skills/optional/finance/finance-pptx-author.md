@@ -253,5 +253,3 @@ A typical banking pitch deck follows this structure. Not prescriptive, but usefu
 Conventions adapted from Anthropic's Claude for Financial Services plugin suite, Apache-2.0 licensed. Original: [https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-pptx-author.md)
-
-Last updated on

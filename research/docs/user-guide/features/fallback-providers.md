@@ -61,7 +61,7 @@ Effect
 
 A rate-limited primary whose declared reset is sooner than this many seconds is not swapped for a fallback; the retry backoff waits out the window instead.
 
-Gemini fallback entries accept `gemini`, `google`, `google-gemini`, and `google-ai-studio`. On Google's native API endpoint, all use the native Gemini client, including its `generationConfig.thinkingConfig` translation. A custom OpenAI-compatible base URL continues to use the compatible client instead.
+Gemini fallback entries accept `gemini`, `google`, `google-gemini`, and `google-ai-studio` (provided by the official `google` plugin, which new installs get by default; run `hermes plugins install google` if it is missing). On Google's native API endpoint, all use the native Gemini client, including its `generationConfig.thinkingConfig` translation. A custom OpenAI-compatible base URL continues to use the compatible client instead.
 
 `fallback_model` vs `fallback_providers`
 
@@ -181,7 +181,7 @@ Ollama Cloud
 
 `OLLAMA_API_KEY`
 
-Google AI Studio
+Google AI Studio (official `google` plugin)
 
 `gemini`
 
@@ -416,11 +416,11 @@ Copy Text
 ```
 model:
   provider: openrouter
-  default: anthropic/claude-opus-4
+  default: anthropic/claude-opus-5.5
 
 fallback_providers:
   - provider: nous
-    model: nous-hermes-3
+    model: anthropic/claude-sonnet-5.5
 ```
 
 **Local model as fallback for cloud:**
@@ -721,14 +721,14 @@ auxiliary:
     model: glm-4v-flash
     fallback_chain:
       - provider: openrouter
-        model: google/gemini-3-flash-preview
+        model: google/gemini-3.8-flash
       - provider: nous
-        model: anthropic/claude-sonnet-4
+        model: anthropic/claude-sonnet-5.5
 
   compression:
     provider: openrouter
     fallback_chain:
-      - provider: openai
+      - provider: openai-api
         model: gpt-4o-mini
         timeout: 240            # optional — this candidate's own deadline (seconds)
 ```
@@ -883,5 +883,3 @@ Unpinned jobs inherit the configured `fallback_providers` chain; a job with its 
 Per-job `provider` / `model`, or `cron.model` / `cron.model_provider`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/fallback-providers.md)
-
-Last updated on

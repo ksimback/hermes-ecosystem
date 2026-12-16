@@ -47,6 +47,25 @@ Agent-backed runs retain their fire identity until output and a durable delivery
 
 An interrupted execution or a prepared fire that cannot be found stays paused for operator review. Recovery never creates another admission for it. Paused jobs are not automatically resumed, even when their completed result is recovered. `hermes cron run` exits nonzero for a known synchronous execution failure; background dispatch is not a terminal success/failure verdict.
 
+## [Remember a cursor between runs](#remember-a-cursor-between-runs)Copy Anchor Link
+
+Use a job's notepad for small pieces of state, such as the last processed issue ID. Use the **job ID** from `hermes cron list`, not its display name:
+
+Copy Text
+
+```
+hermes cron notepad JOB_ID set cursor 42
+hermes cron notepad JOB_ID get cursor
+hermes cron notepad JOB_ID list
+hermes cron notepad JOB_ID delete cursor
+```
+
+A scheduled agent sees nonempty notes in its prompt. Don't store secrets here. Advance the cursor only after processing succeeds. Each value can hold 16 KiB of UTF-8 text, with 64 KiB total per job including keys. Removing the job clears its notes.
+
+The Markdown files under `cron/output/JOB_ID/` are separate from notes and execution history. Hermes keeps the newest 50 per job by default. Set `cron.output_retention` to a nonpositive number only if you manage cleanup yourself.
+
+To re-arm a one-shot job, use `hermes cron resume JOB_ID --at 2030-01-01T09:00:00Z` with your desired future timestamp, **or** `hermes cron resume JOB_ID --run-now`. This changes the scheduled run, unlike a manual test fire.
+
 ## [Creating scheduled tasks](#creating-scheduled-tasks)Copy Anchor Link
 
 ### [In chat with `/cron`](#in-chat-with-cron)Copy Anchor Link
@@ -133,9 +152,9 @@ A cron job can load one or more skills before it runs the prompt. Each skill loa
 Copy Text
 
 ```
-cronjob(
+cronjob_manage(
     action="create",
-    skill="blogwatcher",
+    skills=["blogwatcher"],
     prompt="Check the configured feeds and summarize anything new.",
     schedule="0 9 * * *",
     name="Morning feeds",
@@ -149,7 +168,7 @@ Skills are loaded in order. The prompt becomes the task instruction layered on t
 Copy Text
 
 ```
-cronjob(
+cronjob_manage(
     action="create",
     skills=["blogwatcher", "maps"],
     prompt="Look for new local events and interesting nearby places, then combine them into one short brief.",
@@ -168,7 +187,7 @@ Copy Text
 
 ```
 # Standalone CLI (schedule and prompt are positional)
-hermes cron create "every 1d at 09:00" \
+hermes cron create "0 9 * * *" \
   "Audit open PRs, summarize CI health, and post to #eng" \
   --workdir /home/me/projects/acme
 ```
@@ -177,9 +196,9 @@ Copy Text
 
 ```
 # From a chat, via the cronjob tool
-cronjob(
+cronjob_manage(
     action="create",
-    schedule="every 1d at 09:00",
+    schedule="0 9 * * *",
     workdir="/home/me/projects/acme",
     prompt="Audit open PRs, summarize CI health, and post to #eng",
 )
@@ -212,7 +231,7 @@ hermes cron create "0 9 * * 1-5" --timezone America/New_York "US market open bri
 -   An offset-less one-shot timestamp (`2026-06-01T09:00:00`) is also read in the job's zone; a timestamp that carries its own offset is already an instant.
 -   Changing the zone recomputes `next_run_at` immediately, so the next fire happens at the new zone's wall clock.
 -   An `interval` job has a fixed duration and no wall clock, so a pin has no effect on it.
--   The run-time line the job's prompt carries (`[CURRENT RUN TIME: ...]`) is stated in the pinned zone, so a 09:00 New York job is told 09:00 EST, not the agent's local time. `hermes cron list`, `/cron list` and `cronjob(action="list")` show the pinned zone next to the schedule.
+-   The run-time line the job's prompt carries (`[CURRENT RUN TIME: ...]`) is stated in the pinned zone, so a 09:00 New York job is told 09:00 EST, not the agent's local time. `hermes cron list`, `/cron list` and `cronjob_manage(action="list")` show the pinned zone next to the schedule.
 
 ### [Pinned and local-time jobs in a shipped agent](#pinned-and-local-time-jobs-in-a-shipped-profile)Copy Anchor Link
 
@@ -322,7 +341,7 @@ What they do:
 
 -   `pause` — keep the job but stop scheduling it
 -   `resume` — re-enable the job. A recurring job whose slot came due while it was paused keeps that slot due, so the next tick fires one catch-up run (or logs the skip when `cron.catch_up_missed: false`) instead of silently jumping to the next occurrence; otherwise the next future run is computed
--   `run` — trigger the job on the next scheduler tick. A manual run is an extra fire: the scheduled run still happens and the `repeat` count is not spent, so test-firing an `in 30m` reminder keeps the real one (a run once the slot is already due is that scheduled run)
+-   `run` — request a manual run **now**, not a dry run. A local script can finish before the CLI returns, even without a running gateway. Check the reported outcome before retrying: a request can also be forwarded, queued or skipped. A manual run is an extra fire: the scheduled run still happens and the `repeat` count is not spent, so test-firing an `in 30m` reminder keeps the real one (a run once the slot is already due is that scheduled run)
 -   `cancel` — stop the job's **current** run (see [Stopping a run in flight](#stopping-a-run-in-flight-hermes-cron-cancel))
 -   `remove` — delete it entirely
 -   `edit` — modify schedule, prompt, delivery, etc.
@@ -392,7 +411,7 @@ When enabled, a scheduled agent can manage the cron table like any chat session:
 
 -   **One flat, user-owned table.** Jobs created from a cron run land in the same `jobs.json` as every other job with no special ownership — you can list, edit, or remove them exactly as if you had created them yourself.
 -   **No dangling delivery.** A cron run is ephemeral, so `deliver: origin` from inside one is resolved **at create time** to the creating job's own concrete target (`platform:chat_id[:thread_id]`, or `local` if the creating job delivers nowhere). A job created by a scheduled agent can never point its output at a session that no longer exists. Explicit targets (`local`, `all`, `telegram:<chat_id>`) are honored verbatim.
--   **A job may remove itself and still report.** The "watch for X, tell me once, then stop" pattern — a recurring job whose run calls `cronjob(action="remove", job_id=<its own id>)` and then answers — delivers that final response and records the run as `completed`; the job record and its `cron/output/<job_id>/` directory are gone afterwards and the final run is not written there. Deleting the record from _outside_ the run (another process, or a replacement job reusing the id) still discards the stale run's output, as before.
+-   **A job may remove itself and still report.** The "watch for X, tell me once, then stop" pattern — a recurring job whose run calls `cronjob_manage(action="remove", job_id=<its own id>)` and then answers — delivers that final response and records the run as `completed`; the job record and its `cron/output/<job_id>/` directory are gone afterwards and the final run is not written there. Deleting the record from _outside_ the run (another process, or a replacement job reusing the id) still discards the stale run's output, as before.
 
 Prefer prompts that update existing jobs (list first, then update by ID) over ones that create new jobs each run.
 
@@ -810,7 +829,7 @@ hermes cron edit <job_id> --wrap-response                               # force 
 hermes cron edit <job_id> --inherit-wrap-response                       # follow the global setting again
 ```
 
-Through the `cronjob` tool, set `wrap_response` to `on`, `off` or `inherit`. Leaving it out keeps the job's current setting, and a new job inherits. The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
+Through the `cronjob_manage` tool, set `wrap_response` to `on`, `off` or `inherit`. Leaving it out keeps the job's current setting, and a new job inherits. The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
 
 ### [Push notifications (`cron.delivery.notify`)](#push-notifications-crondeliverynotify)Copy Anchor Link
 
@@ -843,7 +862,7 @@ and in `hermes cron doctor` as `last delivery unverified (...)`. The marker is c
 
 By default a cron delivery is fire-and-forget: the message is sent, but it does not live in the chat's conversation history, so if you reply to it the agent has no record of what it said. Set a job **continuable** and the delivered brief becomes a conversation you can reply into — the agent has the brief in context instead of asking "what is Task #2?".
 
-Opt-in, **default off**. Enable globally in config, or per-job via the `cronjob` tool's `attach_to_session` (which overrides the global setting for that one job):
+Opt-in, **default off**. Enable globally in config, or per-job via the `cronjob_manage` tool's `attach_to_session` (which overrides the global setting for that one job):
 
 Copy Text
 
@@ -903,7 +922,7 @@ So for a continuable cron job delivered to a 1:1 DM, set `slack.dm_top_level_thr
 
 ### [Silent suppression](#silent-suppression)Copy Anchor Link
 
-If the agent's final response contains `[SILENT]`, delivery is suppressed entirely. The output is still saved locally for audit (in `~/.hermes/cron/output/`), but no message is sent to the delivery target.
+For a successful run, return just `[SILENT]` to suppress delivery. The bracketed marker also works at the start of the response or on its own last line. A mention buried in a sentence, such as `Expected [SILENT] but found an error`, **does not** silence the alert. The output is still saved locally for audit (in `~/.hermes/cron/output/`), but no message is sent to the delivery target.
 
 This is useful for monitoring jobs that should only report when something is wrong:
 
@@ -1046,7 +1065,7 @@ Hermes will write the check script to `~/.hermes/scripts/` via `write_file`, the
 Copy Text
 
 ```
-cronjob(action="create", schedule="every 5m",
+cronjob_manage(action="create", schedule="every 5m",
         script="memory-watchdog.sh", no_agent=True,
         deliver="telegram", name="memory-watchdog")
 ```
@@ -1063,7 +1082,7 @@ Copy Text
 
 ```
 # Job 1: Collect raw data
-cronjob(
+cronjob_manage(
     action="create",
     prompt="Fetch the top 10 AI/ML stories from Hacker News. Save them to ~/.hermes/data/briefs/raw.md in markdown format with title, URL, and score.",
     schedule="0 7 * * *",
@@ -1071,8 +1090,8 @@ cronjob(
 )
 
 # Job 2: Triage — receives Job 1's output as context
-# Get Job 1's ID from: cronjob(action="list")
-cronjob(
+# Get Job 1's ID from: cronjob_manage(action="list")
+cronjob_manage(
     action="create",
     prompt="Read ~/.hermes/data/briefs/raw.md. Score each story 1–10 for engagement potential and novelty. Output the top 5 to ~/.hermes/data/briefs/ranked.md.",
     schedule="30 7 * * *",
@@ -1081,7 +1100,7 @@ cronjob(
 )
 
 # Job 3: Ship — receives Job 2's output as context
-cronjob(
+cronjob_manage(
     action="create",
     prompt="Read ~/.hermes/data/briefs/ranked.md. Write 3 tweet drafts (hook + body + hashtags). Deliver to telegram:7976161601.",
     schedule="0 8 * * *",
@@ -1120,7 +1139,7 @@ Set `continuity=true` and the job injects its _own_ most recent output into each
 Copy Text
 
 ```
-cronjob(
+cronjob_manage(
     action="create",
     prompt="Scan HN and arXiv for new agent-tooling papers. Report only items NOT already covered in your previous run's output.",
     schedule="every 6h",
@@ -1307,7 +1326,7 @@ You can override it:
 Copy Text
 
 ```
-cronjob(
+cronjob_manage(
     action="create",
     prompt="...",
     schedule="every 2h",
@@ -1317,32 +1336,33 @@ cronjob(
 
 ## [Managing jobs programmatically](#managing-jobs-programmatically)Copy Anchor Link
 
-The agent-facing API is one tool:
+The agent uses `cronjob_manage`. These examples show tool arguments, not a Python import. Older sessions may use the alias `cronjob`.
 
 Copy Text
 
 ```
-cronjob(action="create", ...)
-cronjob(action="list")
-cronjob(action="update", job_id="...")
-cronjob(action="pause", job_id="...")
-cronjob(action="resume", job_id="...")
-cronjob(action="run", job_id="...")
-cronjob(action="remove", job_id="...")
+cronjob_manage(action="create", ...)
+cronjob_manage(action="list")
+cronjob_manage(action="update", job_id="...")
+cronjob_manage(action="pause", job_id="...")
+cronjob_manage(action="resume", job_id="...")
+cronjob_manage(action="run", job_id="...")
+cronjob_manage(action="cancel", job_id="...")
+cronjob_manage(action="remove", job_id="...")
 ```
 
 For `update`, pass `skills=[]` to remove all attached skills.
 
 ### [Manual runs are asynchronous](#manual-runs-are-asynchronous)Copy Anchor Link
 
-`cronjob(action="run")` fires the job immediately **in the background** (like `delegate_task`): the tool call returns at once with a handle, and the job's outcome — success/failure, delivery target and next scheduled run — re-enters the conversation as a new message when the run finishes. The output excerpt is included only for `deliver: local` jobs and for runs whose delivery failed on every target: a job that delivered to a chat already posted its output there, so the excerpt is not copied into the conversation that ran it (which may be a different topic). The agent (and you) can keep working in the meantime, and a job that is already mid-run is refused with "already running" instead of double-firing.
+In a chat that supports asynchronous replies, `cronjob_manage(action="run")` fires the job immediately **in the background** (like `delegate_task`): the tool call returns at once with a handle, and the job's outcome — success/failure, delivery target and next scheduled run — re-enters the conversation as a new message when the run finishes. The output excerpt is included only for `deliver: local` jobs and for runs whose delivery failed on every target: a job that delivered to a chat already posted its output there, so the excerpt is not copied into the conversation that ran it (which may be a different topic). The agent (and you) can keep working in the meantime, and a job that is already mid-run is refused with "already running" instead of double-firing.
 
 You can also pass `prompt` with `action="run"` to inject transient per-run context:
 
 Copy Text
 
 ```
-cronjob(action="run", job_id="...", prompt="CONTEXT: focus on the EU region today")
+cronjob_manage(action="run", job_id="...", prompt="CONTEXT: focus on the EU region today")
 ```
 
 The context is appended to the job's stored prompt under a `## Run Context` header for that single fire only — it is never persisted to the job definition, and it passes the same prompt-injection scan as stored prompts.
@@ -1366,7 +1386,7 @@ Tighter per-job control is available via the `enabled_toolsets` field on `cronjo
 Copy Text
 
 ```
-cronjob(action="create", name="weekly-news-summary",
+cronjob_manage(action="create", name="weekly-news-summary",
         schedule="every sunday 9am",
         enabled_toolsets=["web", "file"],      # just web + file, no terminal/browser/etc.
         prompt="Summarize this week's AI news: ...")
@@ -1431,7 +1451,7 @@ fi
 Copy Text
 
 ```
-cronjob(action="create", name="process-feed",
+cronjob_manage(action="create", name="process-feed",
         schedule="every 30m",
         script="feed-changed.sh",
         prompt="A new ~/data/feed.json has landed. Summarize what changed.")
@@ -1455,7 +1475,7 @@ fi
 Copy Text
 
 ```
-cronjob(action="create", name="nightly-analysis",
+cronjob_manage(action="create", name="nightly-analysis",
         schedule="0 9 * * *",
         script="flag-ready.sh",
         prompt="Run the nightly analysis over today's batch.")
@@ -1482,7 +1502,7 @@ else:
 Copy Text
 
 ```
-cronjob(action="create", name="summarize-new-msgs",
+cronjob_manage(action="create", name="summarize-new-msgs",
         schedule="every 2h",
         script="new-rows.py",
         prompt="Summarize the new messages from the last 2 hours.")
@@ -1503,7 +1523,7 @@ A cron job can consume the most recent successful output of one or more other jo
 Copy Text
 
 ```
-cronjob(action="create", name="daily-digest",
+cronjob_manage(action="create", name="daily-digest",
         schedule="every day 7am",
         context_from=["ai-news-fetch", "github-prs-fetch"],
         prompt="Write the daily digest using the outputs above.")
@@ -1546,5 +1566,3 @@ Scheduled task prompts are scanned for prompt-injection and credential-exfiltrat
 A `curl` that sends an `Authorization` header built from a secret variable is blocked for every host, `api.github.com` included. For GitHub API calls from a scheduled job, have the prompt use `gh api ...` (the `gh` CLI uses its own stored login; with a container or agent `HOME`, log in under that home), or put the request in a [script](#no-agent-mode-script-only-jobs) under `~/.hermes/scripts/` and give it a token through [`terminal.env_passthrough`](#giving-a-script-a-credential) under a name of your own (e.g. `MY_GITHUB_PAT`). `GITHUB_TOKEN` and `GH_TOKEN` are Hermes-managed credentials and are never passed through. Skill bodies attached with `--skill` get the looser assembled-prompt scan, so the bundled GitHub skills' authenticated `curl` examples still load.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/cron.md)
-
-Last updated on

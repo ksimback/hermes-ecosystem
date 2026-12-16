@@ -485,5 +485,3 @@ cluster.close()
 -   **License**: Apache 2.0
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-nemo-curator.md)
-
-Last updated on

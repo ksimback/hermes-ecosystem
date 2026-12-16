@@ -110,5 +110,3 @@ A wizard is ephemeral by default: save it to a scratch or `scripts/` path, delet
 -    Library section untouched from the template
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-setup-wizard-generator.md)
-
-Last updated on

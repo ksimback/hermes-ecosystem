@@ -424,5 +424,3 @@ trainer = L.Trainer(accelerator='gpu', devices=1)
 -   Used by: Kaggle winners, research labs, production teams
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-lightning.md)
-
-Last updated on

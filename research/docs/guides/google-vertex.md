@@ -201,5 +201,3 @@ The service account (or your ADC identity) needs the `roles/aiplatform.user` rol
 -   [Configuration](/docs/user-guide/configuration)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/google-vertex.md)
-
-Last updated on

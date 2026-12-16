@@ -84,7 +84,7 @@ Hermes Cloud machines live on **Settings → Machines → Hermes Cloud**. That p
 
 ### [Machines](#machines)Copy Anchor Link
 
--   **Saved automatically.** Every machine on the account that has a dashboard is saved as a connection, so its agents appear in the sidebar. A machine that is no longer listed is shown as missing, never deleted for you.
+-   **Saved automatically.** Every machine on the account that has a dashboard is saved as a connection, so its agents appear in the sidebar. A machine that is no longer listed is shown as missing, never deleted for you. Hovering a Hermes Cloud machine's name in the sidebar shows **Hermes Cloud Machine**, including a connection you saved by hand that the account linked to a Cloud machine.
 -   **Sleeping machines** look and work like any connection: they show as available in the sidebar, and opening one, sending it a message or choosing **Use machine** wakes it (the first answer can take a little longer). Only background contact is held back: Hermes does not poll a sleeping machine's agents, and shows the last agents it knew. The Machines page labels it **Sleeping** for information. A **stopped** machine is started from the Portal.
 -   **Signing in to Nous lists the machines straight away,** without opening the Machines page.
 -   **This device.** When the Webapp is served by a Hermes Cloud machine, that machine is shown as **This device** and is never saved as a second connection to itself.
@@ -110,5 +110,3 @@ The relevant endpoints (all public, pre-auth bootstrap, same as the existing `/a
 -   [Webapp Authentication](/docs/user-guide/features/webapp-auth) — remote sign-in setup for the gateway Webapp.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/desktop-native-signin.md)
-
-Last updated on

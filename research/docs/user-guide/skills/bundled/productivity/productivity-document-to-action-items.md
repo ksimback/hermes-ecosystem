@@ -116,5 +116,3 @@ Use the user's approved destination — Notion, a calendar, a spreadsheet via `x
 -    The final response separates extracted facts, proposed tasks, assumptions, and blockers.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-document-to-action-items.md)
-
-Last updated on

@@ -884,23 +884,22 @@ Group conversation text and media captions keep every mention when the message n
 
 Set `exclusive_bot_mentions: false` only for legacy groups where explicit mentions should not override reply and wake-word triggers.
 
-To operate several agents, run the gateway command once per agent. For example:
+To operate several agents, give each agent its own bot token and run one gateway from the default agent — it serves every agent on the host. Per-agent lifecycle commands act on that agent only:
 
 Copy Text
 
 ```
-# default profile
+# the host gateway (all agents)
 hermes gateway start
 hermes gateway status
-hermes gateway stop
 
-# named profiles
-hermes -p research gateway start
+# one named agent on the host
+hermes -p research gateway stop      # take research offline; the others keep running
+hermes -p research gateway start     # bring it back
 hermes -p research gateway status
-hermes -p research gateway stop
 ```
 
-For a small fixed fleet, use a shell loop or script that calls `hermes gateway <action>` for the default agent and `hermes -p <profile> gateway <action>` for each named agent. This is more reliable than assuming a single process-level command controls every named agent on every service manager.
+See [Running many gateways at once](/docs/user-guide/multi-profile-gateways#stopping-one-profile-without-stopping-the-host) for details.
 
 ### [Troubleshooting: works in DMs but not groups](#troubleshooting-works-in-dms-but-not-groups)Copy Anchor Link
 
@@ -1999,6 +1998,8 @@ Never share your bot token publicly. If compromised, revoke it immediately via B
 
 For more details, see the [Security documentation](/docs/user-guide/security). You can also use [DM pairing](/docs/user-guide/messaging#dm-pairing-alternative-to-allowlists) for a more dynamic approach to user authorization.
 
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)
+## [Group mention and topic variables](#group-mention-and-topic-variables)Copy Anchor Link
 
-Last updated on
+For deployments using environment variables, `TELEGRAM_REQUIRE_MENTION` and `TELEGRAM_MENTION_PATTERNS` control the mention requirement and wake patterns. `TELEGRAM_BOTS_REQUIRE_MENTION` applies to messages from bots. `TELEGRAM_EXCLUSIVE_BOT_MENTIONS` avoids replies addressed to another bot; `TELEGRAM_OBSERVE_UNMENTIONED_GROUP_MESSAGES` controls whether to keep unaddressed messages as context. `TELEGRAM_ALLOWED_TOPICS` limits eligible topics; `TELEGRAM_FREE_RESPONSE_TOPICS` exempts matching topics from the mention requirement, not from access checks.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/telegram.md)

@@ -218,5 +218,3 @@ Expect exit 0 on both and four `*-light-<hash>.svg` files plus `manifest.json` a
 Adapted from [coldteadotai/pr-lens](https://github.com/coldteadotai/pr-lens) (packages/agent-skill, pinned 0993b4d), MIT License, Copyright (c) 2026 Coldtea AI. See LICENSE.txt.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-pr-lens.md)
-
-Last updated on

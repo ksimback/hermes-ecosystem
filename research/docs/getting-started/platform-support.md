@@ -90,5 +90,3 @@ These platforms and distribution methods are **not** supported. We suggest that 
 If you are using an unsupported distribution method, please read the [the installation guide](/docs/getting-started/installation) to learn how to switch to a supported one.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/platform-support.md)
-
-Last updated on

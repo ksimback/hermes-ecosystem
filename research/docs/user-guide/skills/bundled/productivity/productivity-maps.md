@@ -227,5 +227,3 @@ python ~/.hermes/skills/maps/scripts/maps_client.py nearby --near "Times Square"
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-maps.md)
-
-Last updated on

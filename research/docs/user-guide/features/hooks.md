@@ -843,6 +843,16 @@ After a curator pass wrote its per-run report (`logs/curator/<run>/run.json` + `
 
 Local filesystem paths; the report names skills.
 
+`pre_background_review`
+
+Directive/control
+
+Once per automatic memory/skill review (never `/refine`), after the review fork is built and before its first request. Python plugins only; fail-open.
+
+`model`, `provider`, `routed`, `parent_model`, `parent_provider`, `review_memory`, `session_id`, `platform`
+
+Model routing identifiers only; no conversation content, base URL or credentials.
+
 `agent_loop_stopped`
 
 Observer
@@ -2295,6 +2305,47 @@ Messages before minus after; `None` when unknown.
 **Return value:** Ignored. A callback that raises is logged and skipped; the compaction is already committed and is unaffected. Callbacks are bounded by `plugins.hook_callback_timeout`.
 
 **Use cases:** Re-inject session context after compaction, refresh an external index, count compactions.
+
+### [`pre_background_review`](#pre_background_review)Copy Anchor Link
+
+Fires once per **automatic** background review (the memory/skill nudges after a turn), after the review fork is built and before it sends any request. It never fires for `/refine`, which the user asked for. Use it to keep skill edits away from models you do not trust to write skills.
+
+**Callback signature:**
+
+Copy Text
+
+```
+def my_callback(model: str, provider: str, routed: bool, parent_model: str,
+                parent_provider: str, review_memory: bool, session_id: str, platform: str, **kwargs):
+```
+
+`model`/`provider` are the model the review will actually run on: `auxiliary.background_review.{provider,model}` when that route resolves, otherwise the main model (`routed` is then `False`). The fork has no fallback chain, so it never calls another model. No base URL, API key or conversation content is passed.
+
+**Return:** `{"action": "skip_skills"}` to drop skill work; anything else (including `None`) changes nothing.
+
+Review
+
+Result of `skip_skills`
+
+Skill-only
+
+Skipped before any request: no tokens spent.
+
+Memory-only or combined
+
+Runs with the memory-only prompt; `skill_manage` is refused at dispatch even if `auxiliary.background_review.extra_tools` lists it.
+
+The advertised tool list is unchanged either way, so prompt caching is unaffected. A hook that raises is ignored and the review runs as configured.
+
+Copy Text
+
+```
+def register(ctx):
+    def no_skills_on_small_models(model, provider, **kwargs):
+        if model and "mini" in model:
+            return {"action": "skip_skills"}
+    ctx.register_hook("pre_background_review", no_skills_on_small_models)
+```
 
 ### [`post_curator_run`](#post_curator_run)Copy Anchor Link
 
@@ -4185,5 +4236,3 @@ Because `delivery_id` and `timestamp` live **inside the signed body**, a verifie
 `hermes hooks list` shows configured outbound targets alongside shell hooks, including whether each target is signed.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/hooks.md)
-
-Last updated on

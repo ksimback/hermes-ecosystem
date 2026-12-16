@@ -171,5 +171,3 @@ stripe projects --version && stripe projects list
 Exit code 0 inside an initialized project means the plugin is healthy.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/payments/payments-stripe-projects.md)
-
-Last updated on

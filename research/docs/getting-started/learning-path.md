@@ -250,6 +250,7 @@ Route requests across multiple LLM providers
 Based on where you are right now:
 
 -   **Just finished installing?** → Head to the [Quickstart](/docs/getting-started/quickstart) to run your first conversation.
+-   **Installed and chatting?** → Try [Your First Week](/docs/getting-started/first-week) to plan a day and draft a message. See [Memory in Plain English](/docs/getting-started/memory-explained) to check a saved preference.
 -   **Completed the Quickstart?** → Read [CLI Usage](/docs/user-guide/cli) and [Configuration](/docs/user-guide/configuration) to customize your setup.
 -   **Comfortable with the basics?** → Explore [Tools](/docs/user-guide/features/tools), [Skills](/docs/user-guide/features/skills), and [Memory](/docs/user-guide/features/memory) to unlock the full power of the agent.
 -   **Setting up for a team?** → Read [Security](/docs/user-guide/security) and [Sessions](/docs/user-guide/sessions) to understand access control and conversation management.
@@ -261,5 +262,3 @@ tip
 You don't need to read everything. Pick the path that matches your goal, follow the links in order, and you'll be productive quickly. You can always come back to this page to find your next step.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/learning-path.md)
-
-Last updated on

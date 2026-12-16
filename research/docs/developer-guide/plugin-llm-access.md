@@ -791,5 +791,3 @@ Existing `ctx.*` methods extend an existing Hermes subsystem:
 -   Auxiliary client (the engine under the hood): see [Provider Runtime](/docs/developer-guide/provider-runtime).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugin-llm-access.md)
-
-Last updated on

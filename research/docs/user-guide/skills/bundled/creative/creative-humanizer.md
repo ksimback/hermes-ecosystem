@@ -722,5 +722,3 @@ Original author: Siqi Chen ([@blader](https://github.com/blader)). Original repo
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-humanizer.md)
-
-Last updated on

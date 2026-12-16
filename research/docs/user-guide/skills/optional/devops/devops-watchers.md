@@ -162,5 +162,3 @@ All three scripts use the same template: load watermark, fetch, diff, save, emit
 4.  **Putting the state dir where the agent's sandbox can't write.** `$HERMES_HOME/watcher-state/` is always writable. Docker/Modal backends may not see arbitrary host paths.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-watchers.md)
-
-Last updated on

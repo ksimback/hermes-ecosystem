@@ -99,5 +99,3 @@ Use `patch` for focused note changes when the current content gives you stable c
 Obsidian links notes with `[[Note Name]]` syntax. When creating notes, use these to link related content.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/note-taking/note-taking-obsidian.md)
-
-Last updated on

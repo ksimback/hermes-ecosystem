@@ -291,5 +291,3 @@ All Phase-1 sources are public records. Bulk acquisition is permitted under thei
 -   Cross-referencing public records to identify private individuals can have ethical implications. The skill produces evidence chains, not accusations.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-osint-investigation.md)
-
-Last updated on

@@ -153,5 +153,3 @@ The following are intentionally **out of scope for v1** and may come later:
 -   Tighter (group-scoped) permissions for managed secrets.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)
-
-Last updated on

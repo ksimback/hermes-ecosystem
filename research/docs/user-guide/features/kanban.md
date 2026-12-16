@@ -196,6 +196,22 @@ All dashboard API endpoints accept `?board=<slug>` for board scoping. The events
 
 In the Desktop app the board switcher sits in the header row at the top of the Kanban page, beside the page title: a **Board** control showing the current board's name and task count, with a chevron — hover it for "Switch board". Click it to pick another board, or to rename, configure, export, import, create, or archive boards. When Kanban is open in a split tile, the same **Board** control sits in the board's own header row, after the task count. Like the dashboard, the desktop keeps its own selection (persisted locally) and does not move the CLI's `current` pointer.
 
+### [Move or check a board](#move-or-check-a-board)Copy Anchor Link
+
+Copy Text
+
+```
+hermes kanban boards export default --output board.tar.gz
+hermes kanban boards import board.tar.gz --as restored
+hermes kanban --board restored list
+```
+
+Import creates a **new** board. If the slug is taken, use the suffixed slug printed by the command. It never merges into the original. Keep the archive private: it includes tasks, comments, history and attachments by default. Use `--no-attachments` to omit the files.
+
+For a suspected database problem, `hermes kanban --board restored repair` checks integrity. This can **modify the board**: for supported index-only corruption it backs up the damaged database and rebuilds the affected indexes. It reports other corruption without repairing it.
+
+For a multi-line task, use `hermes kanban create "Review the report" --body-file brief.md` or `--body-file -` to read stdin instead of `--body`. When subscribing with `hermes kanban notify-subscribe`, `--notifier-profile` selects the agent that delivers the notification, not the worker assigned to the card. It defaults to the active agent.
+
 ## [File attachments](#file-attachments)Copy Anchor Link
 
 Tasks can carry file attachments — PDFs, images, source documents — so a worker has the source material it needs without you pasting paths into the body and hoping it finds them.
@@ -518,7 +534,7 @@ The lifecycle plus the load-bearing reference details (workspace kinds, delivera
 
 ### [Pinning extra skills to a specific task](#pinning-extra-skills-to-a-specific-task)Copy Anchor Link
 
-Sometimes a single task needs specialist context the assignee agent doesn't carry by default — a translation job that needs the `translation` skill, a review task that needs `github-code-review`, a security audit that needs `security-pr-audit`. Rather than editing the assignee's agent every time, attach the skills directly to the task.
+Sometimes a single task needs specialist context the assignee agent doesn't carry by default — a translation job that needs the `translation` skill, a review task that needs `requesting-code-review`, a security audit that needs `security-pr-audit`. Rather than editing the assignee's agent every time, attach the skills directly to the task.
 
 **From an orchestrator agent** (the usual case — one agent routing work to another), use the `kanban_create` tool's `skills` array:
 
@@ -534,7 +550,7 @@ kanban_create(
 kanban_create(
     title="audit auth flow",
     assignee="reviewer",
-    skills=["security-pr-audit", "github-code-review"],
+    skills=["security-pr-audit", "requesting-code-review"],
 )
 ```
 
@@ -550,7 +566,7 @@ hermes kanban create "translate README to Japanese" \
 hermes kanban create "audit auth flow" \
     --assignee reviewer \
     --skill security-pr-audit \
-    --skill github-code-review
+    --skill requesting-code-review
 ```
 
 **From the dashboard**, type the skills comma-separated into the **skills** field of the create-task dialog.
@@ -1720,5 +1736,3 @@ Circuit breaker fired after N consecutive non-successful attempts. Task auto-blo
 Kanban is deliberately single-host. `~/.hermes/kanban.db` is a local SQLite file and the dispatcher spawns workers on the same machine. Running a shared board across two hosts is not supported — there's no coordination primitive for "worker X on host A, worker Y on host B," and the crash-detection path assumes PIDs are host-local. If you need multi-host, run an independent board per host and use `delegate_task` / a message queue to bridge them.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban.md)
-
-Last updated on

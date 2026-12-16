@@ -484,5 +484,3 @@ Otherwise → not TDD
 No exceptions without the user's explicit permission.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-test-driven-development.md)
-
-Last updated on

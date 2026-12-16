@@ -217,5 +217,3 @@ Allowed
 -   The parser script's self-test passes: `python scripts/parse_deploy_output.py --selftest`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-cloudflare-temporary-deploy.md)
-
-Last updated on

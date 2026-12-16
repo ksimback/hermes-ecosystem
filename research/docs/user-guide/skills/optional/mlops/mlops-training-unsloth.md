@@ -122,5 +122,3 @@ To refresh this skill with updated documentation:
 2.  The skill will be rebuilt with the latest information
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-training-unsloth.md)
-
-Last updated on

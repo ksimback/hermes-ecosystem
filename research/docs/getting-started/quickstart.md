@@ -719,5 +719,3 @@ Resume last session
 -   **[Moving to another machine](/docs/reference/faq#exporting-hermes-to-another-machine)** — `hermes backup` migrates your whole setup (or [a single agent](/docs/reference/faq#moving-a-single-profile-to-another-machine)); no need to rebuild from scratch
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/quickstart.mdx)
-
-Last updated on

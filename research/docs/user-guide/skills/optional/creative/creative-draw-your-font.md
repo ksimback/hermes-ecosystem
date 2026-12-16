@@ -182,5 +182,3 @@ Read it and give an honest, kind read: a score out of 10 for body-text use, the 
 Segmentation found far too many / too few blobs, grey guide lines surviving, shadow blobs, faint ballpoint strokes → see `references/troubleshooting.md`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-draw-your-font.md)
-
-Last updated on

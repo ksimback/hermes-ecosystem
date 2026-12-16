@@ -205,5 +205,3 @@ infsh app list --search twitter
 -   `references/cli-reference.md` — Complete CLI command reference
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)
-
-Last updated on

@@ -97,5 +97,3 @@ Make the helper emit dotenv-shaped lines
 The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [secret-source plugin](/docs/developer-guide/secret-source-plugin) instead — plugins get caching, provenance labels, and typed config.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)
-
-Last updated on

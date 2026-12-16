@@ -384,5 +384,3 @@ Agent automatically:
 **REST auth failing (`401 Unauthorized`).** The token must be a _Long-Lived Access Token_ created from your HA user profile page (**Profile → Security → Long-lived access tokens**). Short-lived UI session tokens won't work. Also verify the base URL includes the scheme and port (e.g. `http://homeassistant.local:8123`) and is reachable from the host running Hermes — `curl -H "Authorization: Bearer <token>" <url>/api/` should return `{"message": "API running."}`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/homeassistant.md)
-
-Last updated on

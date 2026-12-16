@@ -453,5 +453,3 @@ debug> bt
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)
-
-Last updated on

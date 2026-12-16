@@ -602,5 +602,3 @@ Take a standard mathematical/technical visualization and transform it:
 4.  Explore what the reversal reveals that the standard approach hides
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-manim-video.md)
-
-Last updated on

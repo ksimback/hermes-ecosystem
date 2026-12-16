@@ -1382,5 +1382,3 @@ Strip credentials from sub-processes for security
 10.  **Use `--allowedTools`** — restrict capabilities to what the task actually needs
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code.md)
-
-Last updated on

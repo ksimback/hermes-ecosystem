@@ -227,5 +227,3 @@ Once credentials verify cleanly, continue with:
 This credentials setup is a standalone prerequisite and is safe to complete in advance.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/microsoft-graph-app-registration.md)
-
-Last updated on

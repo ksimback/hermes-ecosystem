@@ -471,5 +471,3 @@ If rate-limited mid-investigation, record the partial results in the evidence st
 -   [forensic-report.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — Structured report template
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md)
-
-Last updated on

@@ -477,5 +477,3 @@ Remove files → renumber subsequent → update storyboard
 -   **Strip secrets** — scan source content for API keys, tokens, or credentials before writing any output file
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md)
-
-Last updated on

@@ -377,5 +377,3 @@ RUST_LOG=trace RUST_BACKTRACE=1 himalaya envelope list
 -   Store passwords securely using `pass`, system keyring, or a command that outputs the password.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-himalaya.md)
-
-Last updated on

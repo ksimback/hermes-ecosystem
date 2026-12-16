@@ -296,5 +296,3 @@ OpenTargets
 GraphQL POST `/api/v4/graphql`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)
-
-Last updated on

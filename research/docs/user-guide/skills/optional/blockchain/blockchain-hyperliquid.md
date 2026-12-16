@@ -239,5 +239,3 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 Should print the top Hyperliquid perp markets by 24h notional volume.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-hyperliquid.md)
-
-Last updated on

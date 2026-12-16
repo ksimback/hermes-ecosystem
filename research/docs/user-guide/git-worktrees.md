@@ -268,6 +268,22 @@ hermes worktree restore lane-x       # recreate .worktrees/lane-x with its branc
 hermes worktree restore lane-x --path ../lane-x-review
 ```
 
+Command
+
+Options
+
+`hermes worktree list` (aliases `ls`, `audit`; also the default when you run `hermes worktree` alone)
+
+`--repo <path>` audits another repository instead of the current one. `--json` prints machine-readable output (trees, external trees, branches). `--older-than DAYS` reports trees younger than DAYS as keep.
+
+`hermes worktree prune`
+
+`--repo <path>` and `--json` as above. `--dry-run` shows the plan without changing anything. `--older-than DAYS` only reaps trees idle for at least DAYS days (the safety gates still apply). `--trees-only` removes worktrees and leaves local branches alone; `--branches-only` deletes merged local branches and leaves worktrees alone. `--emergency` is described [below](#emergency-reclaim-on-a-full-disk).
+
+`hermes worktree restore <name>`
+
+`--path <dir>` restores somewhere other than the original path. `--repo <path>` picks the repository.
+
 Restore puts the branch back when it is missing or still points at the archived `HEAD`; otherwise the tree comes back detached at that commit. Archives older than `worktrees.archive_retention_days` are deleted by the sweep.
 
 Copy Text
@@ -320,5 +336,3 @@ This combination gives you:
 The TypeScript surfaces (`ui-tui/`, `apps/desktop/`) each need a `node_modules`, which a fresh `pnpm install` per worktree repeats for every branch. If you hack on the TUI or desktop app from multiple worktrees, see [TUI & Desktop from Worktrees](/docs/developer-guide/worktree-ui-dev) for the `htui` / `hgui` helpers that share one install by symlink.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/git-worktrees.md)
-
-Last updated on

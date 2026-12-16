@@ -173,5 +173,3 @@ Wait for all four to return (batch mode returns them together).
 If your install has the `subagent-driven-development` skill (optional), it covers the complementary case: parallel review _during_ implementation, per task. This skill is the standalone _after-the-fact_ cleanup pass. Use `requesting-code-review` for the pre-commit security/quality gate — that's the bug hunt; this is the cleanup.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-simplify-code.md)
-
-Last updated on

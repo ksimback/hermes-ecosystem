@@ -228,5 +228,3 @@ OPTIONAL_ENV_VARS = {
 -    Tested with `hermes chat -q "Use the weather tool for London"`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-tools.md)
-
-Last updated on

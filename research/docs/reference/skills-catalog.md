@@ -365,5 +365,3 @@ Use when a fetch fails: 403/429, paywall, WAF, bot wall.
 `web/blocked-page-recovery`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/skills-catalog.md)
-
-Last updated on

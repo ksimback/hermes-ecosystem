@@ -576,5 +576,3 @@ hermes memory status     # check what's active
 See the [Memory Providers](/docs/user-guide/features/memory-providers) guide for full details on each provider, setup instructions, and comparison.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory.md)
-
-Last updated on

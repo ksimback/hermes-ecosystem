@@ -114,7 +114,7 @@ Agent-grade search and full-page extraction. No search API key, no rate limit ba
 
 FAL
 
-Nine models under one endpoint: FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 1.5, GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image.
+Models include FLUX 2 Klein 9B, FLUX 2 Pro, Z-Image Turbo, Nano Banana Pro (Gemini 3 Pro Image), GPT Image 2, Ideogram V3, Recraft V4 Pro, Qwen Image.
 
 **Text-to-speech**
 
@@ -155,9 +155,9 @@ They are **not recommended for use inside Hermes Agent**, however. Hermes 4 is t
 Copy Text
 
 ```
-/model anthropic/claude-sonnet-4.6     # best general-purpose agentic model
-/model openai/gpt-5.5-pro              # strong reasoning + tool calling
-/model google/gemini-3-pro-preview     # huge context window
+/model anthropic/claude-sonnet-5.5     # best general-purpose agentic model
+/model openai/gpt-6.2-sol              # strong reasoning + tool calling
+/model google/gemini-3.8-flash         # huge context window
 /model deepseek/deepseek-v4-pro        # cost-effective coder
 ```
 
@@ -249,9 +249,9 @@ Inside a session:
 Copy Text
 
 ```
-/model anthropic/claude-sonnet-4.6
-/model openai/gpt-5.5-pro
-/model google/gemini-3-pro-preview
+/model anthropic/claude-sonnet-5.5
+/model openai/gpt-6.2-sol
+/model google/gemini-3.8-flash
 ```
 
 Or open the picker:
@@ -303,7 +303,7 @@ Copy Text
 ```
 model:
   provider: nous
-  default: anthropic/claude-sonnet-4.6     # or whatever model you picked
+  default: anthropic/claude-sonnet-5.5     # or whatever model you picked
   base_url: https://inference-api.nousresearch.com/v1
 ```
 
@@ -371,7 +371,7 @@ The Portal routes each model to a suitable backend — some through OpenRouter, 
 Copy Text
 
 ```
-/model anthropic/claude-opus-4.6
+/model anthropic/claude-opus-5.5
 ```
 
 If a model is genuinely missing, [open an issue](https://github.com/NousResearch/hermes-agent/issues) — we surface the Portal's catalog to Hermes and gaps usually mean a routing config we can update.
@@ -390,5 +390,3 @@ Check `hermes portal info` first — if it shows you're using a different provid
 -   **[Agents](/docs/user-guide/profiles)** — Multiple Hermes agents sharing one Portal login
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nous-portal.md)
-
-Last updated on

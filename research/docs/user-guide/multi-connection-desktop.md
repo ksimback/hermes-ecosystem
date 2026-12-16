@@ -80,7 +80,7 @@ The Hermes Cloud panel also lists **Saved Cloud machines** when portal discovery
         
     -   _Remote machine only:_
         
-        -   **Machine URL** — the base URL of a running `hermes serve` backend, e.g. `http://homelab.lan:9119`. Reverse-proxy path prefixes work.
+        -   **Machine URL** — the base URL of a running Hermes gateway Webapp listener (default port `9120`, or an HTTPS URL fronted by Tailscale Serve / Cloudflare Tunnel — e.g. `https://homelab.tailnet.ts.net` or `http://homelab.lan:9120`). Reverse-proxy path prefixes work.
         -   **Authentication** — choose **Session token** (the default) or **Sign in**:
             -   **Session token** — paste the dashboard session token from the remote machine. When editing, _"Leave blank to keep the saved token."_
             -   **Sign in** (the OAuth path) — the common browser sign-in path, not limited to Nous Portal. The app probes the entered machine URL and normally labels the action **Sign in with `<provider>`**. If all advertised providers are password-based, it keeps the generic **Sign in** label, which opens the backend's `/login` page in an app window for the username and password. If probing fails or returns no providers, the label remains **Sign in with your identity provider**. The form itself never has username/password fields.
@@ -96,9 +96,9 @@ The Hermes Cloud panel also lists **Saved Cloud machines** when portal discovery
 
 Edit any non-local entry later with the pencil button, or remove it with the trash button — removal asks for confirmation and reminds you that _"The instance itself is not touched — you can add it again any time."_
 
-The remote backend is a running `hermes serve` process
+The remote backend is a running Hermes gateway
 
-Nothing here works unless the backend is actually up and reachable on the other machine. The desktop app attaches to it; it does not start it for you (except for SSH connections, where the app opens the tunnel and attaches to the host's gateway, or starts a private dashboard on hosts that cannot attach, when Desktop launches, since every machine stays connected). See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) for backend-side setup — auth providers, binding to a non-loopback address, and Tailscale guidance.
+Nothing here works unless the remote **Hermes gateway** is running with its Webapp listener enabled (`hermes webapp --no-open`, default port `9120`, fronted by **Tailscale Serve** or **Cloudflare Tunnel** for HTTPS). The desktop app attaches to it; it does not start it for you (except for SSH connections, where the app opens the tunnel and attaches to the host's gateway when Desktop launches, since every machine stays connected). See [Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) for backend-side setup — **Nous Portal OAuth**, **Tailscale Serve**, and **Cloudflare Tunnel** guidance.
 
 ### [Migrating from the single-connection settings](#migrating-from-the-single-connection-settings)Copy Anchor Link
 
@@ -183,7 +183,7 @@ All four are feature-detected: on an older Desktop build they're absent and a pl
 
 ## [Troubleshooting](#troubleshooting)Copy Anchor Link
 
--   **"Connection test failed"** — the backend isn't reachable at that URL from this machine. Check that `hermes serve` is running on the remote host, the port is open, and (for token auth) the token is current. Re-run **Test** after fixing.
+-   **"Connection test failed"** — the gateway Webapp isn't reachable at that URL from this machine. Check that the Hermes gateway is running with the Webapp listener enabled (`hermes webapp --status`) on the remote host, your Tailscale Serve / Cloudflare Tunnel / TLS reverse proxy is forwarding to it, and (for token auth) the token is current. Re-run **Test** after fixing.
 -   **An agent shows but won't open** — run **Test** on its connection. The WebSocket leg failing while HTTP passes usually means a proxy, firewall, or gateway auth/origin guard is blocking `/api/ws`.
 -   **A remote machine is missing from the roster** — its backend is down or unreachable; the roster lists it under machines with the error, and Desktop keeps redialing it in the background.
 -   **"Update Hermes Desktop to chat with agents on other connections"** — the app predates the multi-connection stack; update the desktop app itself.
@@ -191,5 +191,3 @@ All four are feature-detected: on an older Desktop build they're absent and a pl
 -   **"Could not save the connection"** — most commonly a missing **Name**, a name already in use, or a malformed **Machine URL** / **SSH host**; the error message names the exact violation.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)
-
-Last updated on

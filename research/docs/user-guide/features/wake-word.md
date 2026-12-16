@@ -297,5 +297,3 @@ hermes config set wake_word.input_device null
 -   **Privacy.** Hotword detection is local. Set `sensitivity` higher if you get false triggers, lower if it misses you.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/wake-word.md)
-
-Last updated on

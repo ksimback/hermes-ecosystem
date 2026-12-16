@@ -137,5 +137,3 @@ memo notes -ex                    # Export to HTML/Markdown
 3.  Use the `obsidian` skill for Markdown-native knowledge management
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-notes.md)
-
-Last updated on

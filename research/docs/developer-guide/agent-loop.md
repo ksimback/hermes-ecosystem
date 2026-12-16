@@ -40,7 +40,7 @@ result = agent.run_conversation(
 
 ## [API Modes](#api-modes)Copy Anchor Link
 
-Hermes supports three API execution modes, resolved from provider selection, explicit args, and base URL heuristics:
+Hermes supports five API execution modes, resolved from provider selection, explicit args, and base URL heuristics:
 
 API mode
 
@@ -66,7 +66,19 @@ Native Anthropic Messages API
 
 `anthropic.Anthropic` via adapter
 
-The mode determines how messages are formatted, how tool calls are structured, how responses are parsed, and how caching/streaming works. All three converge on the same internal message format (OpenAI-style `role`/`content`/`tool_calls` dicts) before and after API calls.
+`bedrock_converse`
+
+AWS Bedrock Converse API
+
+`boto3` Bedrock runtime client via `agent/bedrock_adapter.py`
+
+`codex_app_server`
+
+Codex app-server (JSON-RPC over stdio)
+
+`agent/transports/codex_app_server.py`
+
+The mode determines how messages are formatted, how tool calls are structured, how responses are parsed, and how caching/streaming works. All modes converge on the same internal message format (OpenAI-style `role`/`content`/`tool_calls` dicts) before and after API calls.
 
 **Mode resolution order:**
 
@@ -85,7 +97,7 @@ Copy Text
 run_conversation()
   1. Generate task_id if not provided
   2. Append user message to conversation history
-  3. Build or reuse cached system prompt (prompt_builder.py)
+  3. Build or reuse cached system prompt (system_prompt.py + prompt_builder.py)
   4. Check if preflight compression is needed (>50% context)
   5. Build API messages from conversation history
      - chat_completions: OpenAI format as-is
@@ -265,7 +277,7 @@ ACP status updates
 
 The agent tracks iterations via `IterationBudget`:
 
--   Default: 500 iterations (configurable via `agent.max_turns`)
+-   Default: unlimited (`agent.max_turns: null`); a positive integer caps the turn
 -   Each agent gets its own budget. Subagents get independent budgets from `delegation.max_iterations`, parsed by the same `resolve_turn_limit` as `agent.max_turns` (default unlimited; a positive integer caps) — total iterations across parent + subagents can exceed the parent's cap
 -   At 100%, the agent stops and returns a summary of work done
 
@@ -359,5 +371,3 @@ Tool schema collection, `handle_function_call()` dispatch
 -   [Architecture Overview](/docs/developer-guide/architecture)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/agent-loop.md)
-
-Last updated on

@@ -365,5 +365,3 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped `.grok/confi
 8.  **Report results to the user** — summarize what Grok changed and what's left.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md)
-
-Last updated on

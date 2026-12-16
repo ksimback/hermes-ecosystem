@@ -307,5 +307,3 @@ After Path 3:
 -   License: MIT (built on browser-use's DOM processing internals, Copyright 2024 Gregor Zunic)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-page-agent.md)
-
-Last updated on

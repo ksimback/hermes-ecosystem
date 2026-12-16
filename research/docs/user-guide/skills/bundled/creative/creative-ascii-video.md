@@ -472,5 +472,3 @@ If the user asks for creative, experimental, surprising, or unconventional outpu
 3.  Apply the lateral insight to the visual design before writing code
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-ascii-video.md)
-
-Last updated on

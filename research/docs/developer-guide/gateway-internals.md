@@ -36,6 +36,14 @@ A messaging user (Telegram, Discord, ...) whose session is paused this way is to
 
 `prompt.submit` accepts an optional `attachments: [{path, mime}]` list beside `text`. The client stages image bytes in the agent image cache (`cache/images/` under the served `HERMES_HOME`, the same place messaging adapters stage downloads); paths must be regular files directly in that directory, `mime` must be an image type (`image/png`, `image/jpeg`, `image/gif`, `image/webp`), at most 10 per submission, each under `gateway.max_inbound_media_bytes`. The authority copies the bytes into its immutable `native-inputs` store at admission and stores the sha256-checked reference in the private payload, so later mutation or cache cleanup of the staging file cannot change what executes, including after an owner restart. Execution restores them onto `MessageEvent.media_urls`/`media_types`, and the ordinary image routing (`agent.image_input_mode`, native `image_url` parts vs. text pre-analysis) applies. Text-only submissions keep the `{text}` payload and fingerprint. The ACP transport agent uses this for image, image resource-link and embedded-image prompt blocks; Ink and Desktop still attach through the legacy `image.attach`/`file.attach` RPCs.
 
+## [Hosted gateway ownership](#hosted-gateway-ownership)Copy Anchor Link
+
+A warm-pool gateway starts its Webapp listener **before it has an owner**. An authenticated, single-use `POST /api/pool/claim` installs the owner in the running process. Neither gateway startup nor the HTTP lifespan runs again.
+
+When adding a service that needs the owner's login or configuration, share its initialisation between cold startup and `gateway/pool_claim/apply.py`. Keep it dormant until ownership is established. For example, `_start_owner_watchers` arms idle sleep and status reporting, while `machines.start_discovery` runs on signed-in boot, claim and interactive sign-in. A slow Portal must not hold up the claim. An interrupted claim must never make the slot available for reuse.
+
+Extend the shared assertions in `tests/gateway/test_pool_claim_lifecycle.py` for cold boot, live claim and restart. Observe the service's effect before any UI action that could trigger it independently. Run that file together with `tests/gateway/test_pool_claim.py` via `scripts/run_tests.sh`.
+
 ## [Native admission startup recovery](#native-admission-startup-recovery)Copy Anchor Link
 
 Ordinary gateway startup recovers accepted native inputs after adapter connection, route publication, and the startup restore gate. Only never-started queued work is eligible. Recovery uses the current routing index and connected adapter, rechecks sender authorization and the retained connector/agent binding, and leaves rows queued when a route, transport, or authorization is unavailable. Restoring that configuration permits recovery on a later startup.
@@ -546,13 +554,14 @@ plugins/platforms/                  # plugin-packaged adapters (one dir each)
 ├── mattermost/adapter.py   # Mattermost WebSocket API
 ├── email/adapter.py        # Email via IMAP/SMTP
 ├── sms/adapter.py          # SMS via Twilio
-├── feishu/adapter.py       # Feishu/Lark WebSocket or webhook
 ├── line/adapter.py         # LINE Messaging API
 ├── teams/adapter.py        # Microsoft Teams
 ├── signal/adapter.py       # Signal via signal-cli HTTP daemon (SSE + JSON-RPC)
 ├── irc/adapter.py          # IRC (canonical scoped-lock example)
 ├── bluebubbles/adapter.py  # Apple iMessage via BlueBubbles macOS server
-└── …                       # google_chat, ntfy, photon, raft, simplex, …
+└── …                       # google_chat, ntfy, photon, raft, simplex, a2a, …
+                            # (feishu, weixin, qqbot, homeassistant, dingtalk,
+                            #  wecom, yuanbao ship as catalog plugins)
 
 gateway/platforms/                  # core base + HTTP ingress adapters
 ├── base.py              # BasePlatformAdapter — shared logic for all platforms
@@ -565,11 +574,13 @@ gateway/platforms/                  # core base + HTTP ingress adapters
 
 Experimental connector-backed platforms use the generic relay adapter in `gateway/relay/` instead of a direct platform module. When `GATEWAY_RELAY_URL` or `gateway.relay_url` is configured, the gateway registers the `relay` platform, dials the connector over an outbound WebSocket, and receives `descriptor`, `inbound`, and `interrupt_inbound` frames on that same socket. The connector advertises a `CapabilityDescriptor`; Hermes can send normal outbound replies, token-less `follow_up` operations, and interrupt frames back through the relay. The source-grounded wire contract lives in [Relay ↔ Connector contract](/docs/developer-guide/relay-connector-contract).
 
-Adapters implement a common interface:
+Adapters implement the four abstract methods of `BasePlatformAdapter`:
 
--   `connect()` / `disconnect()` — lifecycle management
--   `send()` — outbound message delivery
--   inbound events are normalized into a `MessageEvent` and forwarded via `handle_message()`
+-   `connect(*, is_reconnect=False)` / `disconnect()` — lifecycle management (`is_reconnect=True` when the reconnect watcher re-establishes a dropped adapter)
+-   `send(chat_id, content, reply_to=None, metadata=None)` — outbound message delivery
+-   `get_chat_info(chat_id)` — chat or channel metadata
+
+Inbound events take a separate path: `GatewayRunner` installs its callback with `set_message_handler()`, and each adapter's platform listener normalizes events into a `MessageEvent` and forwards it via the base `handle_message()`.
 
 Internal push wakes use `gateway.wake.admit_internal_event`: the public `handle_message()` still returns `None`, but the event's process-local `_gateway_accepted` receipt is set only after scheduling or queue insertion. A missing handler, mismatched explicit session key, or queue-cap drop is not acceptance. Custom adapters overriding ingress should delegate internal events to `BasePlatformAdapter.handle_message()` (or explicitly record actual admission), not equate a consumed/dropped callback with acceptance. This receipt is separate from heartbeat execution accounting and does not bypass authorization, emergency stop, or later turn-preparation gates.
 
@@ -640,7 +651,7 @@ When a memory provider plugin (e.g., Honcho) is enabled:
 
 1.  Gateway creates an `AIAgent` per message with the session ID
 2.  The `MemoryManager` initializes the provider with the session context
-3.  Provider tools (e.g., `honcho_profile`, `viking_search`) are routed through:
+3.  Tools registered by the active memory provider are routed through:
 
 Copy Text
 
@@ -717,7 +728,7 @@ Agent release / eviction (TTL, LRU, memory pressure)
 
 Shutdown
 
-`gateway/run_shutdown.py::_finalize_session`
+`gateway/run_shutdown_session_end.py::_finalize_session_off_loop`
 
 Post-turn media delivery
 
@@ -756,5 +767,3 @@ Plugins that load after the adapters connected (install/enable from the CLI, Des
 -   [Messaging Gateway (User Guide)](/docs/user-guide/messaging)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-internals.md)
-
-Last updated on

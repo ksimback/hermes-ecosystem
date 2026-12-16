@@ -134,5 +134,3 @@ The overlay applies to that agent only (`~/.hermes/profiles/<name>/locales/` for
 -   **Language listed but the TUI/Desktop is still English** — the pack has no `.tui.yaml` / `.desktop.yaml`; those surfaces render English plus whatever the pack provides. For the 16 bundled languages the TUI ships its own `locales/<lang>.tui.yaml` in the Hermes tree (the Desktop bundles its translations in-app), so a pack for one of those only needs the keys it wants to override.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/language-packs.md)
-
-Last updated on

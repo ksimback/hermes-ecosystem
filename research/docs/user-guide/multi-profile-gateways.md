@@ -17,7 +17,7 @@ You want this setup when you have two or more Hermes agents that should all be o
 -   Sandbox + production instances of the same configuration
 -   A research agent + a writing agent + a cron-driven bot — each with isolated memory and skills
 
-Every agent already gets its own per-platform supervisor entry: a LaunchAgent (`ai.hermes.gateway-<name>.plist`), a systemd user service (`hermes-gateway-<name>.service`), a systemd **system** service when installed with `sudo hermes gateway install --system` (runs as the invoking user via `User=`), a Windows Scheduled Task, or an s6/Docker service — and the Desktop app spawns its own per-agent `hermes serve` backend. This guide adds the patterns for managing them collectively.
+One gateway process per host serves every agent: the default agent's gateway is the host, and it brings up each agent's enabled platforms under that agent's own credentials. You install and supervise that one process — a LaunchAgent, a systemd user service (or a system service with `sudo hermes gateway install --system`, which runs as the invoking user via `User=`), a Windows Scheduled Task, or an s6/Docker service. This guide covers managing the agents it serves.
 
 ## [Quick start](#quick-start)Copy Anchor Link
 
@@ -29,27 +29,21 @@ hermes profile create coder
 hermes profile create personal-bot
 hermes profile create research
 
-# Configure each
-coder setup
-personal-bot setup
-research setup
+# Configure each agent's bot tokens and model
+hermes -p coder setup
+hermes -p personal-bot setup
+hermes -p research setup
 
-# Install each gateway as a managed service
-coder gateway install
-personal-bot gateway install
-research gateway install
-
-# Start them all
-coder gateway start
-personal-bot gateway start
-research gateway start
+# Install and start the one host gateway from the default agent
+hermes gateway install
+hermes gateway start
 ```
 
-That's it — three independent agents, each on its own process, restarting automatically on crash and on user login.
+That's it — one gateway serves all three agents (and the default agent), each with its own bots, sessions and memory, restarting automatically on crash and on user login. A named agent's `gateway install` / `gateway start` does not create a second process: it is refused with "Profile 'coder' does not get a gateway of its own." (exit 78) unless the host already serves it. To take one agent offline without stopping the others, see [Stopping one agent](#stopping-one-profile-without-stopping-the-host). A separate process per agent is only for the [boundary cases](#no-new-per-profile-gateways) that need `--force`.
 
-## [Alternative: one gateway for all agents (multiplexing)](#alternative-one-gateway-for-all-profiles-multiplexing)Copy Anchor Link
+## [One gateway for all agents (multiplexing)](#alternative-one-gateway-for-all-profiles-multiplexing)Copy Anchor Link
 
-The model above runs **one process per agent**. The alternative is a **single multiplexing gateway**: one gateway process — whichever agent launched it — becomes the sole inbound process and serves messages for _every_ agent on the box.
+The host is a **single multiplexing gateway**: one gateway process — whichever agent launched it — becomes the sole inbound process and serves messages for _every_ agent on the box.
 
 The default agent's lifecycle verbs target that process. Named agents can stop or restart just their own bots without stopping the host:
 
@@ -70,9 +64,9 @@ An **explicit** `true` bypasses migration preflight, except for a launching agen
 
 Other processes (`hermes -p <name> gateway start`, the dashboard, `hermes gateway migrate`) never guess how an unset flag was settled: they read the running default gateway's `served_profiles` record, and fall back to the explicit flag only when no gateway runs.
 
-### [When to prefer multiplexing](#when-to-prefer-multiplexing)Copy Anchor Link
+### [Why one host gateway](#when-to-prefer-multiplexing)Copy Anchor Link
 
--   A container/VPS deployment where N supervisor units, N ports, and N PID files are a burden.
+-   No N supervisor units, N ports, and N PID files to keep in step on a container or VPS.
 -   Many low-traffic agents that don't each justify a full process.
 -   You want a single thing to start, monitor, and restart.
 
@@ -687,86 +681,42 @@ A routed agent's `send_message` sends, and plugin `ctx.platform_actions`, follow
 
 ## [Start, stop, or restart all gateways at once](#start-stop-or-restart-all-gateways-at-once)Copy Anchor Link
 
-The CLI ships with single-agent lifecycle commands. To act across every agent, wrap them in a shell loop. Put the snippet below in `~/.local/bin/hermes-gateways` and `chmod +x` it:
+Every agent is served by the one host gateway, so the default agent's lifecycle commands already act on all of them:
 
 Copy Text
 
 ```
-#!/bin/sh
-set -eu
-
-# Add or remove profile names here as you create / delete profiles.
-profiles="default coder personal-bot research"
-
-usage() {
-  echo "Usage: hermes-gateways {start|stop|restart|status|list}"
-}
-
-run_for_profile() {
-  profile="$1"
-  action="$2"
-  if [ "$profile" = "default" ]; then
-    hermes gateway "$action"
-  else
-    hermes -p "$profile" gateway "$action"
-  fi
-}
-
-action="${1:-}"
-case "$action" in
-  start|stop|restart|status)
-    for profile in $profiles; do
-      echo "==> $action $profile"
-      run_for_profile "$profile" "$action"
-    done
-    ;;
-  list)
-    hermes gateway list
-    ;;
-  *)
-    usage
-    exit 2
-    ;;
-esac
+hermes gateway start      # start the host gateway (serves every unparked agent)
+hermes gateway stop       # stop it — every agent goes offline
+hermes gateway restart    # restart it — every agent reconnects
+hermes gateway status     # host status, including which agents it serves
+hermes gateway list       # every agent and its gateway state
 ```
 
-Then:
-
-Copy Text
-
-```
-hermes-gateways start      # start every configured profile
-hermes-gateways stop       # stop every configured profile
-hermes-gateways restart    # restart all
-hermes-gateways status     # status across all
-hermes-gateways list       # delegates to `hermes gateway list`
-```
+`hermes gateway stop --all` additionally stops any leftover per-agent gateway processes on the box (for example a `--force` fleet member).
 
 tip
 
-The `default` agent is targeted with `hermes gateway <action>` (no `-p`), not `hermes -p default gateway <action>`. The wrapper above handles both forms.
+The `default` agent is targeted with `hermes gateway <action>` (no `-p`).
 
 ## [Manage one agent](#manage-one-profile)Copy Anchor Link
 
-The shortcut commands every agent installs:
+For a named agent served by the host, the lifecycle verbs act on that agent only (see [Stopping one agent](#stopping-one-profile-without-stopping-the-host)):
 
 Copy Text
 
 ```
-coder gateway run        # foreground (Ctrl-C to stop)
-coder gateway start      # start the managed service
-coder gateway stop       # stop the managed service
-coder gateway restart    # restart
-coder gateway status     # status
-coder gateway install    # create the LaunchAgent / systemd unit
-coder gateway uninstall  # remove the service file
+coder gateway stop       # park coder; the host and other agents keep running
+coder gateway start      # unpark coder and serve it again
+coder gateway restart    # reconnect coder with its current configuration
+coder gateway status     # coder's status on the host
 ```
 
-These are equivalent to `hermes -p coder gateway <action>` — useful if a agent alias is not on `PATH` or if you target agents dynamically from a script.
+These are equivalent to `hermes -p coder gateway <action>` — useful if an agent alias is not on `PATH` or if you target agents dynamically from a script. `coder gateway install` / `coder gateway run` do not create a second process; they are refused unless the agent is one of the [boundary cases](#no-new-per-profile-gateways) started with `--force`.
 
 ## [Service files](#service-files)Copy Anchor Link
 
-Each agent installs its own service with a unique name, so installations never clash:
+The host gateway installs one service under the default agent's names:
 
 Platform
 
@@ -774,13 +724,13 @@ Path
 
 macOS
 
-`~/Library/LaunchAgents/ai.hermes.gateway-<profile>.plist`
+`~/Library/LaunchAgents/ai.hermes.gateway.plist`
 
 Linux
 
-`~/.config/systemd/user/hermes-gateway-<profile>.service`
+`~/.config/systemd/user/hermes-gateway.service`
 
-The default agent keeps the historical names: `ai.hermes.gateway.plist` / `hermes-gateway.service`.
+An agent that runs its own gateway with `--force` installs a separately named service (`ai.hermes.gateway-<profile>.plist` / `hermes-gateway-<profile>.service`), so the two never clash.
 
 ## [Viewing logs](#viewing-logs)Copy Anchor Link
 
@@ -822,9 +772,9 @@ Copy Text
 
 ```
 hermes profile list             # profiles + model + gateway state
-hermes-gateways status          # full status across every profile
+hermes gateway status           # host gateway and the agents it serves
 launchctl list | grep hermes    # macOS — PIDs and labels
-systemctl --user list-units 'hermes-gateway-*'   # Linux — units
+systemctl --user list-units 'hermes-gateway*'    # Linux — units
 ```
 
 ## [Editing configuration](#editing-configuration)Copy Anchor Link
@@ -856,9 +806,9 @@ After editing `.env` or `config.yaml`, restart the affected gateway:
 Copy Text
 
 ```
-coder gateway restart
+coder gateway restart        # reconnect one agent
 # or, for everything:
-hermes-gateways restart
+hermes gateway restart
 ```
 
 ## [Keeping the host awake](#keeping-the-host-awake)Copy Anchor Link
@@ -930,7 +880,9 @@ Copy Text
 systemd-inhibit --what=idle:sleep --who=hermes --why="gateways running" \
   sleep infinity &
 
-# Allow user services to keep running after logout (recommended)
+# Allow user services to keep running after logout (recommended).
+# `hermes gateway install` tries non-root `loginctl enable-linger` automatically first;
+# run with `sudo` only if your system denies non-root lingering:
 sudo loginctl enable-linger "$USER"
 ```
 
@@ -1082,7 +1034,6 @@ Copy Text
 
 ```
 hermes update
-hermes-gateways restart
 ```
 
 Running gateways are restarted by the update itself; on an install that still runs one gateway per agent, the update then runs the [migration to a single multiplexed gateway](#migrating-from-per-profile-gateways) — automatically when nothing blocks it, otherwise as a warning naming the boundary (different UNIX user, `HERMES_HOME` outside `profiles/`) and the one-liner to run yourself.
@@ -1132,5 +1083,3 @@ hermes -p <profile> doctor     # one profile
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/multi-profile-gateways.md)
-
-Last updated on

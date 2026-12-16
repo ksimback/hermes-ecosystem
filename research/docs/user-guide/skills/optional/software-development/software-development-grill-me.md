@@ -132,5 +132,3 @@ Do not act on the plan until the user confirms shared understanding.
 -    Confirmed user alignment before stopping
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-grill-me.md)
-
-Last updated on

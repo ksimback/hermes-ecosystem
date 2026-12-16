@@ -737,5 +737,3 @@ Switch to a self-hosted instance (see [Option A](#option-a--self-host-with-docke
 That's expected for pages over the character budget. The footer names the on-disk file holding the full clean text and the exact `read_file` call to page through the omitted middle. To see more inline, raise `web.extract_char_limit` in `config.yaml` or pass a larger `char_limit` on the call.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/web-search.md)
-
-Last updated on

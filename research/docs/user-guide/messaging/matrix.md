@@ -36,7 +36,7 @@ By default, Hermes auto-creates a thread for each message it responds to in a ro
 
 **Commands**
 
-Hermes accepts normal `/commands` when your Matrix client sends them. If your client reserves `/` for local commands, use `!help` instead; Hermes normalizes known `!command` aliases to `/command`.
+Hermes accepts slash commands such as `/help` when your Matrix client sends them. If your client reserves `/` for local commands, use `!help` instead; Hermes normalizes known `!command` aliases to `/command`.
 
 **Interactive controls**
 
@@ -202,6 +202,8 @@ Hermes sends structured Matrix user mentions for explicit Matrix IDs such as `@a
 note
 
 If you are upgrading from a version that did not have `MATRIX_REQUIRE_MENTION`, the bot previously responded to all messages in rooms. To preserve that behavior, set `MATRIX_REQUIRE_MENTION=false`.
+
+Once the bot has replied in a thread it keeps following that thread without a fresh mention. Set `MATRIX_THREAD_REQUIRE_MENTION=true` (or `thread_require_mention: true` under `platforms.matrix.extra`) to require an `@mention` for every message in those threads too — useful when several bots share a thread. Free-response rooms are exempt.
 
 ### [Project Room Isolation](#project-room-isolation)Copy Anchor Link
 
@@ -1062,5 +1064,3 @@ For more information on securing your Hermes Agent deployment, see the [Security
 -   **Native voice messages (MSC3245)**: The Matrix adapter automatically tags outgoing voice messages with the `org.matrix.msc3245.voice` flag. This means TTS responses and voice audio are rendered as **native voice bubbles** in Element and other clients that support MSC3245, rather than as generic audio file attachments. Incoming voice messages with the MSC3245 flag are also correctly identified and routed to speech-to-text transcription. No configuration is needed — this works automatically. An audio file attached with a `MEDIA:` tag (an `.mp3`/`.wav` the agent produced, not marked `[[audio_as_voice]]`) is sent as a plain `m.audio` attachment in its original format instead of a voice bubble.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/matrix.md)
-
-Last updated on

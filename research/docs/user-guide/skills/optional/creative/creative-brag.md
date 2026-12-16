@@ -64,5 +64,3 @@ On Claude Opus 5.5 it hands off to its bundled copy of `brag-slim` unless the in
 Full documentation: [https://github.com/latent-spaces/brag#readme](https://github.com/latent-spaces/brag#readme)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag.md)
-
-Last updated on

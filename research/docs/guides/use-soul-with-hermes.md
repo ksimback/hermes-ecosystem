@@ -295,5 +295,3 @@ Move project instructions into `AGENTS.md` and keep `SOUL.md` focused on identit
 -   [Tips & Best Practices](/docs/guides/tips)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-soul-with-hermes.md)
-
-Last updated on

@@ -297,5 +297,3 @@ Re-check `delivery_mode`, target IDs, and Teams auth config
 -   [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams-meetings.md)
-
-Last updated on

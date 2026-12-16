@@ -76,6 +76,14 @@ Force the classic prompt\_toolkit REPL. Use this to override `display.interface:
 
 With `--tui`: run the TypeScript sources directly via `tsx` instead of the prebuilt bundle (for TUI contributors).
 
+`--native`, `--tui-native`
+
+With `--tui`: keep the conversation in your terminal's native scrollback instead of the alternate screen. Mouse tracking is turned off in this mode. `display.tui_native: true` makes it the default.
+
+`--cpu-profile <path>`
+
+Profile this process with cProfile and write `<path>` (pstats) plus `<path>.txt` (top functions) on exit. A relative path is placed under the agent's `logs/profiles/`. Profiling adds overhead for as long as the process runs; with `--tui` it profiles the launcher, not the agent backend.
+
 ### [`hermes-agent` (legacy single-query runner)](#hermes-agent-legacy-single-query-runner)Copy Anchor Link
 
 The install also ships `hermes-agent`, a minimal runner that sends one query and exits: `hermes-agent --query "summarize README.md"` (or `hermes-agent "summarize README.md"`). `hermes-agent --help` lists its options (`--model`, `--base-url`, `--max-turns`, `--enabled-toolsets`, `--disabled-toolsets`, `--list-tools`, `--save-trajectories`, …) and `hermes-agent --version` prints the version; neither starts the agent. Run with no query, it prints the same help and exits. For anything else use `hermes` (`hermes -z <prompt>` is the scripted one-shot).
@@ -197,6 +205,14 @@ Inspect, approve, or remove shell-script hooks declared in `config.yaml`.
 `hermes doctor`
 
 Diagnose config and dependency issues.
+
+`hermes verify`
+
+Detect a project's build/test/start recipe and smoke-test it. See [`hermes verify`](#hermes-verify).
+
+`hermes worktree`
+
+Audit and reclaim accumulated git worktrees and merged branches (`list`, `prune`, `restore`).
 
 `hermes security audit`
 
@@ -665,7 +681,7 @@ Description
 
 `run`
 
-Run the gateway in the foreground. Recommended for WSL, Docker, and Termux.
+Run the gateway in the foreground. Recommended for WSL, Docker, and Termux. `--listen HOST:PORT` binds the gateway's HTTP/WebSocket listener for this run only (for example `--listen 127.0.0.1:9119`), overriding `webapp.host`/`webapp.port` without changing `config.yaml`.
 
 `ensure`
 
@@ -1000,6 +1016,10 @@ Read the message body from `PATH` (text files only — logs, reports, markdown).
 `-s`, `--subject <LINE>`
 
 Prepend a subject/header line before the message body.
+
+`--mention <PHONE_OR_JID>`
+
+WhatsApp only: add a native participant mention. Repeat for several people; bare phone numbers are normalized to JIDs. Put each matching `@<number>` near the start of the message text, e.g. `hermes send --to whatsapp:GROUP@g.us --mention 15551234567 "@15551234567 hello"`.
 
 `-l`, `--list [platform]`
 
@@ -1394,7 +1414,7 @@ Run deeper checks that may take longer. Implies `--full`.
 Copy Text
 
 ```
-hermes cron <list|create|edit|pause|resume|run|remove|status|runs|incidents|doctor|tick>
+hermes cron <list|create|edit|pause|resume|run|cancel|remove|status|runs|incidents|notepad|doctor|tick>
 ```
 
 Subcommand
@@ -1419,11 +1439,15 @@ Pause a job without deleting it.
 
 `resume`
 
-Resume a paused job. A recurring slot that came due while paused stays due (one catch-up run or a logged skip on the next tick); otherwise the next future run is computed.
+Resume a paused job. A recurring slot that came due while paused stays due (one catch-up run or a logged skip on the next tick); otherwise the next future run is computed. To re-arm a one-shot job that already fired, pass exactly one of `--at <ISO-8601 time>` or `--run-now`.
 
 `run`
 
-Trigger a job on the next scheduler tick.
+Run a job now and print the outcome (`Ran now: succeeded` / `failed`), so its side effects (messages, scripts, deliveries) happen immediately. The job's regular schedule is unchanged. Jobs dispatched to a background worker report `Running in background` instead of a verdict.
+
+`cancel <job_id>`
+
+Stop a job's in-flight run; its schedule is untouched. `--reason` records a note with the cancelled run.
 
 `remove`
 
@@ -1432,6 +1456,18 @@ Delete a scheduled job.
 `status`
 
 Check whether the cron scheduler is running.
+
+`runs [job_id]`
+
+Show durable execution attempts, optionally for one job. `--limit N` (1–500).
+
+`incidents [list|ack <id>]`
+
+List or acknowledge durable cron failure incidents. `--state` filters by lifecycle state.
+
+`notepad <job_id> [list|get|set|delete] [key] [value]`
+
+Read or write a job's durable notepad: key/value notes that persist across runs and are shown to the job's later runs (for example a cursor or last-seen ID). Do not store secrets there.
 
 `doctor`
 
@@ -1493,13 +1529,25 @@ Print the currently-active board's name, DB path, and task counts.
 
 Change a board's display name. Slug is immutable.
 
+`boards set-default-workdir`
+
+Set the default workspace path for tasks on a board.
+
+`boards export [<slug>]`
+
+Export a board to a portable `.tar.gz` (default `./<slug>.tar.gz`; `-o` sets the path). `--no-attachments` skips attachment files; `--include-logs` adds per-task worker logs.
+
+`boards import <archive>`
+
+Import a board archive as a **new** board (it never merges into an existing one). `--as <slug>` renames it; `--switch` makes it active.
+
 `boards rm <slug>`
 
 Archive (default) or hard-delete a board. `--delete` skips the archive step. Archived boards move to `boards/_archived/<slug>-<ts>/`. Refused for `default`.
 
 `create "<title>"`
 
-Create a new task on the active board. Flags: `--body`, `--assignee`, `--parent` (repeatable), `--workspace scratch|worktree|dir:<path>`, `--project <id-or-slug>` (link to a project; defaults to a worktree + branch under its primary folder, when it has one), `--tenant`, `--priority`, `--triage`, `--idempotency-key`, `--max-runtime`, `--max-retries`, `--skill` (repeatable).
+Create a new task on the active board. Flags: `--body` or `--body-file <path>` (read the opening post from a file, `-` for stdin; mutually exclusive with `--body`), `--assignee`, `--parent` (repeatable), `--workspace scratch|worktree|dir:<path>`, `--project <id-or-slug>` (link to a project; defaults to a worktree + branch under its primary folder, when it has one), `--tenant`, `--priority`, `--triage`, `--idempotency-key`, `--max-runtime`, `--max-retries`, `--skill` (repeatable).
 
 `list` / `ls`
 
@@ -1583,7 +1631,51 @@ Fan a triage-column task out into a graph of child tasks routed to specialist ag
 
 `gc`
 
-Remove scratch workspaces for archived tasks.
+Garbage-collect archived-task workspaces, old events, and old worker logs.
+
+`repair`
+
+Check `kanban.db` integrity. Only index damage is repaired: Hermes backs up the database and rebuilds the indexes. Other corruption is reported and left alone (exit code 1). `--json` for scripts.
+
+`edit <id>`
+
+Edit task fields, or recovery fields on an already-completed task.
+
+`set-model <id>`
+
+Set or clear a task's model/provider override (takes effect on the next dispatch).
+
+`reclaim <id>` / `reassign <id> <profile>`
+
+Release an active worker claim; reassign to another agent, optionally reclaiming first.
+
+`promote <id>...`
+
+Manually move todo/blocked tasks to ready (recovery path).
+
+`attach <id> <file>` / `attachments <id>` / `attach-rm <attachment-id>`
+
+Attach a local file to a task, list its attachments, or delete one.
+
+`swarm`
+
+Create a swarm graph: parallel workers, then a verifier, then a synthesizer.
+
+`watch` / `stats` / `diagnostics` / `assignees`
+
+Live-stream task events; per-status and per-assignee counts; active diagnostics on the board; known agents with task counts.
+
+`runs <id>` / `log <id>`
+
+A task's attempt history (one row per run), or its worker log.
+
+`heartbeat <id>`
+
+Emit a worker liveness event for a running task.
+
+`notify-subscribe <id>` / `notify-list [id]` / `notify-unsubscribe <id>`
+
+Manage which chat is told when a task finishes. `--notifier-profile` names the agent whose gateway delivers the message (default: the active agent); it is independent of the task's assignee. `--delivery-mode notify|notify+wake|wake` chooses a passive message, a message plus waking that agent, or only the wake.
 
 Examples:
 
@@ -1854,6 +1946,56 @@ Custom-endpoint config checks (both warn-only; `--fix` does not rewrite them):
 -   A legacy `custom_providers` list entry with no matching `providers:` entry (same endpoint URL) is reported with the move to make: such an entry is still served from the retired list store (the model picker and the Custom Endpoints page dual-read it) rather than the `providers:` map every other surface edits, and the one-shot v12 migration that moved the list into `providers:` does not run again.
 
 **Config Structure** also flags any list/mapping setting stored as one quoted string (`plugins.enabled: '["a","b"]'`, `model_catalog.excluded_providers: '["openai-api"]'` — the shape older `config set` versions wrote): every reader ignores such a string, so the plugins silently stay unmounted and the exclusion never applies. The finding names the key and the `hermes config set <key> '<literal>'` command that stores a real list; the same warning appears in the startup banner. `--fix` does not rewrite the file.
+
+## [`hermes verify`](#hermes-verify)Copy Anchor Link
+
+Copy Text
+
+```
+hermes verify [path] [--detect-only] [--save] [--skip-start] [--phase PHASE] [--port PORT] [--timeout SECONDS] [--ready-timeout SECONDS] [--json]
+```
+
+Detects how a project is built, tested, and started (or loads the saved recipe in `.hermes/environment.json`), then runs a verification pass: bootstrap, build, test, start the app in the background, poll until it is ready, and tear it down. Those phases run the project's own install, build, test, and start commands, so check the recipe first with `hermes verify --detect-only --json`, which prints the detected recipe and runs nothing.
+
+Option
+
+Description
+
+`path`
+
+Project root (default: current directory).
+
+`--detect-only`
+
+Only detect and print the recipe as JSON; run nothing.
+
+`--save`
+
+Save the recipe as `.hermes/environment.json` in the project. Edit that file to define or correct a recipe by hand.
+
+`--skip-start`
+
+Run the command phases but skip starting the app and the readiness poll.
+
+`--phase {bootstrap,build,test,start}`
+
+Run only the given phase; repeatable.
+
+`--port PORT`
+
+Override the port used for the readiness poll.
+
+`--timeout SECONDS`
+
+Per-phase timeout (default 600).
+
+`--ready-timeout SECONDS`
+
+Readiness poll timeout (default 60).
+
+`--json`
+
+Emit a machine-readable result.
 
 ## [`hermes dump`](#hermes-dump)Copy Anchor Link
 
@@ -2232,7 +2374,7 @@ Inside the Docker image the gateway owns `state.db`, so a plain `hermes import` 
 
 ### [SQLite databases](#sqlite-databases)Copy Anchor Link
 
-`.db` members (`state.db`, `kanban.db`, `response_store.db`, …) are not published with a rename like ordinary files. Renaming would replace the file's inode while a gateway, dashboard, or WebUI process still holds the old one open: that process would keep reading pre-import pages and keep writing sessions nobody else can see, and those sessions would simply be absent from the database everyone opens next — with nothing logged. Instead the imported pages are written **into the existing database file**, the same way `/snapshot restore` does it, so every open connection converges on the imported data.
+`.db` members (`state.db`, `kanban.db`, `response_store.db`, …) are not published with a rename like ordinary files. Renaming would replace the file's inode while a gateway, dashboard, or WebUI process still holds the old one open: that process would keep reading pre-import pages and keep writing sessions nobody else can see, and those sessions would simply be absent from the database everyone opens next — with nothing logged. Instead the imported pages are written **into the existing database file**, the same way `/backup snapshot restore` does it, so every open connection converges on the imported data.
 
 If the live database cannot be replaced safely — the page copy failed _and_ another process still holds the file open — the import leaves that database untouched and lists it under `Warnings (N files skipped)`. Stop the holding processes and re-run.
 
@@ -2243,8 +2385,7 @@ Copy Text
 ```
   ⚠ Session data replaced by older backup contents:
     state.db: 12 session(s) / 8912 message(s) -> 3 / 24
-    Anything recorded after the backup was taken is not in it.
-    Recover from a newer backup or snapshot: hermes snapshot list
+    Anything recorded after the backup was taken is not in it. To restore a newer snapshot, start `hermes` in a terminal and run `/backup snapshot list`, then `/backup snapshot restore <id>` (CLI only).
 ```
 
 ### [Examples](#examples-3)Copy Anchor Link
@@ -2634,6 +2775,14 @@ Re-scan installed hub skills.
 
 Remove a hub-installed skill.
 
+`list-modified`
+
+List bundled skills you have edited (which `hermes update` keeps).
+
+`diff <name>`
+
+Print a unified diff between your copy of a bundled skill and the current stock version, so you can see what changed before running `reset`.
+
 `reset`
 
 Un-stick a bundled skill flagged as `user_modified` by clearing its manifest entry. With `--restore`, also replaces the user copy with the bundled version.
@@ -2645,6 +2794,14 @@ Stop bundled skills from being seeded into the active agent. Writes a `.no-bundl
 `opt-in`
 
 Undo `opt-out` by removing the `.no-bundled-skills` marker so bundled skills are seeded again on the next `hermes update`. With `--sync`, re-seed immediately.
+
+`repair-official <name|all>`
+
+Backfill provenance metadata for official optional skills from the repository source. With `--restore`, replace matching local copies with the official versions instead (existing copies are backed up first; `-y` skips the prompt).
+
+`trust` / `untrust`
+
+Trust a project so its repo-local skills (`./.hermes/skills`, `./.agents/skills`) load, or revoke that trust.
 
 `publish`
 
@@ -2738,9 +2895,9 @@ Copy Text
 
 ```
 hermes bundles create backend-dev \
-  --skill github-code-review \
+  --skill requesting-code-review \
   --skill test-driven-development \
-  --skill github-pr-workflow \
+  --skill github \
   -d "Backend feature work"
 
 hermes bundles list
@@ -2767,6 +2924,10 @@ Description
 `status`
 
 Show curator status and skill stats
+
+`usage`
+
+Usage telemetry for every skill (built-in, hub, agent, plugin) with its provenance. `--provenance agent|bundled|hub|external|plugin` filters by origin, `--sort activity|recent|name` orders the table, `--json` prints the full report.
 
 `run`
 
@@ -2831,6 +2992,22 @@ Manually prune skills the curator would normally clean up
 `list-archived`
 
 List archived skills (recoverable via `restore`)
+
+`purge`
+
+Delete archived skills older than `curator.archive_ttl_days` (explicit only, never automatic; recorded in the ledger). `--days`, `--dry-run`, `-y`.
+
+`ledger`
+
+List the per-mutation skill audit ledger (curator, agent, and user changes). `--skill`, `--limit`. `rollback` can undo a single entry by its id.
+
+`lock <skill>` / `unlock <skill>`
+
+Lock a skill so the agent cannot change it (it stays readable and loadable; your own edits are unaffected), or lift the lock.
+
+`list-unmanaged` / `adopt <skill>...`
+
+List curation-eligible skills with no provenance marker, and hand them to the curator (`--all-unmanaged`, `--dry-run`).
 
 On a fresh install the first scheduled pass is deferred by one full `interval_hours` (7 days by default) — the gateway will not curate immediately on the first tick after `hermes update`. Use `hermes curator run --dry-run` to preview before that happens.
 
@@ -3363,9 +3540,9 @@ List recent conversations: one row per thread (a compressed thread shows its liv
 
 Interactive session picker with search and resume. Each row shows a lifecycle status tag (`done` / `intr` / `err` / `empty`, derived from the session's final message) and its message count. Press `d` on a highlighted row (while the search filter is empty) to delete that session after a y/N confirmation; while a filter is active, `d` types into the search instead.
 
-`export <output> [--session-id ID]`
+`export <output> [--session-id ID] [--format jsonl|md|qmd|html|trace]`
 
-Export sessions to JSONL.
+Export sessions (JSONL by default; Markdown/QMD write one file per session into a directory). Accepts the same filters as `prune`; `--redact` strips secrets.
 
 `delete <session-id>`
 
@@ -3373,11 +3550,27 @@ Delete one session.
 
 `prune`
 
-Delete sessions matching filters: time bounds `--older-than`/`--newer-than`/`--before`/`--after` (durations like `5h`/`2d`, bare days, or ISO timestamps); attributes `--source`, `--title`, `--model`, `--provider`, `--branch`, `--end-reason`, `--user`, `--chat-id`, `--chat-type`, `--cwd`; numeric bounds `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`; plus `--include-archived`, `--dry-run`, `--yes`. Default: older than 90 days.
+Delete sessions matching filters: time bounds `--older-than`/`--newer-than`/`--before`/`--after` (durations like `5h`/`2d`, bare days, or ISO timestamps); attributes `--source`, `--title`, `--model`, `--provider`, `--branch`, `--end-reason`, `--user`, `--chat-id`, `--chat-type`, `--cwd`; numeric bounds `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`; plus `--include-archived`, `--dry-run`, `--yes`. Default: older than 90 days. Pinned sessions are skipped unless you pass `--include-pinned`, an explicit override that deletes them too. `--never-active` switches to a different target: gateway routing rows that were opened and never used (no messages, tokens, tool calls, or title) and are older than the age bound (default 30 days), which ordinary prune never selects.
 
 `archive`
 
-Bulk-archive (soft-hide, no deletion) sessions matching the same filters as `prune`. Requires at least one filter.
+Bulk-archive (soft-hide, no deletion) sessions matching the same filters as `prune`. Requires at least one filter. `--include-open` also archives sessions that never ended, such as Desktop chats.
+
+`pin <id>...` / `unpin <id>...` / `pinned`
+
+Pin sessions (a durable keep flag: pinned sessions are exempt from auto-archive and skipped by `prune` unless you pass `--include-pinned`), remove the pin, or list pinned sessions.
+
+`discard <session>`
+
+Acknowledge turns lost in a gateway crash so the session can run again. `--admission ID` limits it to one lost turn; `-y` is required when stdin is not a terminal.
+
+`adopt`
+
+Bring this agent's chats from before the gateway took over under its gateway (run on the host). `--dry-run` only counts.
+
+`import [path] [--from claude-code|codex]`
+
+Import a Claude Code or Codex CLI session into Hermes.
 
 `stats`
 
@@ -3415,9 +3608,17 @@ Make continuing sessions rebuild their stored system prompt from the current `SO
 
 Settle session, routing, Telegram-topic and voice-mode state that landed under the wrong agent (rows in another agent's store, labels disagreeing with the session key, parent links crossing agents, index rows for deleted agents). Dry-run by default; `--apply` performs the repairs after snapshotting every store (stop the gateway first); `--legacy-main rekey|move` decides what `agent:main` rows inside a named agent's store are; `--json` for automation. See [Sessions → Repair State Crossed Between Agents](/docs/user-guide/sessions#repair-state-crossed-between-profiles).
 
-`recover`
+`recover --source <db> --output <new-db>`
 
-Offline, non-destructive recovery of a damaged `state.db` into a separate clean database.
+Offline, non-destructive recovery of a damaged `state.db` into a separate clean database; the active database is never replaced. `--inspect-only` reports table readability without creating an output. `--allow-partial` salvages what it can across damaged row ranges and records every skipped range in the JSON report (it cannot be combined with `--inspect-only`). See [Session storage recovery](/docs/user-guide/session-storage-recovery).
+
+`set-journal-mode <wal|delete>`
+
+Convert `state.db` (or another store with `--db`) between WAL and DELETE journal modes offline; every Hermes process must be stopped.
+
+`clean-markers`
+
+Permanently clear stale tool-call marker content left in sessions from older versions. A timestamped `state.db` backup is taken first (`--no-backup` skips it); `--dry-run` reports the affected row count.
 
 `retitle-skills`
 
@@ -3915,7 +4116,7 @@ See [Package management](/docs/reference/package-management) for every subcomman
 Copy Text
 
 ```
-hermes update [--gateway] [--check] [--plan] [--no-backup] [--backup] [--yes]
+hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--no-backup] [--backup] [--yes]
 ```
 
 Updates an admitted source checkout and prepares dependencies through PM. Use `--check` to compare with its configured source target without applying the update. Desktop bundles, Docker, Nix, and Termux packages retain their external update owner. See [Updating & Uninstalling](/docs/getting-started/updating).
@@ -3968,6 +4169,10 @@ Force a **full** pre-update backup for this run: the quick state snapshot plus a
 
 Assume yes for interactive prompts such as config migration and stash restore. API-key entry is skipped; run `hermes config migrate` separately for those.
 
+`--list-venv-holders`
+
+Windows diagnostic, read-only: print the processes that would block the update as a JSON list (`pid`, `exe`, `argv`, `kind`) and exit `0` when the venv is free or `3` when holders are present, so a scheduled update can stop exactly those processes. Always prints `[]` on other platforms.
+
 `--force`
 
 Linux/macOS: stop every gateway this update owns at once instead of waiting for in-flight work to drain (choose it when starting the update; it cannot interrupt an update already waiting): running turns, background subagents and tool/background processes are interrupted, a gateway still alive after ~12 s is killed, then the update runs and the gateways restart on the new code. On Windows it only lets the update proceed when another `hermes.exe` is detected; the Windows pause still drains (it does not bypass the venv-holder guard; see `--force-venv`).
@@ -4008,5 +4213,3 @@ Pull latest changes and reinstall dependencies.
 -   [Skins & Themes](/docs/user-guide/features/skins)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/cli-commands.md)
-
-Last updated on

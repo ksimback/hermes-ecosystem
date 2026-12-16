@@ -448,5 +448,3 @@ set_seed(42)
 -   Used by: HuggingFace Transformers, TRL, PEFT, all HF libraries
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)
-
-Last updated on

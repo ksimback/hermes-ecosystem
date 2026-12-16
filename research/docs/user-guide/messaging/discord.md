@@ -615,6 +615,14 @@ No
 
 Maximum bytes per attachment the gateway will download and cache. Default 32 MiB. Set to `0` for no cap (attachments are held in memory while being written, so unlimited carries a real memory cost).
 
+`DISCORD_HIDE_SLASH_COMMANDS`
+
+No
+
+`false`
+
+When `true`, hides the bot's slash commands from non-admin guild members. Authorization is still enforced when a command runs; this only changes what the command picker shows.
+
 `HERMES_DISCORD_TEXT_BATCH_DELAY_SECONDS`
 
 No
@@ -1401,5 +1409,3 @@ Leave `everyone` and `roles` at `false` unless you know exactly why you need the
 For more information on securing your Hermes Agent deployment, see the [Security Guide](/docs/user-guide/security).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/discord.md)
-
-Last updated on

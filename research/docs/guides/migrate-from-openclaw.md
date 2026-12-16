@@ -248,7 +248,7 @@ Compression model
 
 `agents.defaults.compaction.model`
 
-`compression.summary_model`
+`auxiliary.compression.model`
 
 Direct string copy
 
@@ -534,7 +534,7 @@ Gateway auth token
 
 `.env` → `HERMES_GATEWAY_TOKEN`
 
-Requires `--migrate-secrets`
+Requires `--migrate-secrets`. Kept for reference only: Hermes does not read this variable. The full gateway section is also archived to `archive/gateway-config.json`
 
 Working directory
 
@@ -542,7 +542,7 @@ Working directory
 
 `config.yaml` → `terminal.cwd`
 
-Legacy migrations may still emit `MESSAGING_CWD` as a compatibility fallback
+Skipped when the workspace is inside the OpenClaw directory. An existing `terminal.cwd` is kept unless you pass `--overwrite`
 
 ### [Archived (no direct Hermes equivalent)](#archived-no-direct-hermes-equivalent)Copy Anchor Link
 
@@ -716,5 +716,3 @@ OpenClaw stores TTS settings in two places: `messages.tts.providers.*` and the t
 OpenClaw migration used to ship inside Hermes core as `hermes claw migrate` and the optional `openclaw-migration` skill. Both moved into the `agent-importers` plugin, with the same flags and the same secrets rule (keys come over only with `--migrate-secrets`). Running `hermes claw` without the plugin prints the install command, and a fresh `hermes setup` that finds `~/.openclaw` offers to install it. The guided migration skill comes with the plugin as `agent-importers:openclaw-migration`. The old `official/migration/openclaw-migration` optional skill is gone. Nothing changes for an OpenClaw setup you have already migrated.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/migrate-from-openclaw.md)
-
-Last updated on

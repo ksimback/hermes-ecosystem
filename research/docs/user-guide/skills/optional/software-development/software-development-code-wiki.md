@@ -538,5 +538,3 @@ After writing, verify:
 4.  **No fabricated paths** — sanity-check 2–3 source links resolve to real files.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md)
-
-Last updated on

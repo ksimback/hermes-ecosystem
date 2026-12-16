@@ -310,5 +310,3 @@ Never narrate tool usage or API parameters. Never fabricate URLs or information;
 -   **Personal use only.** Limits and prohibited commercial uses: [legal.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/productivity/shop/references/legal.md). Full safety/security reference: [safety.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/productivity/shop/references/safety.md).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-shop.md)
-
-Last updated on

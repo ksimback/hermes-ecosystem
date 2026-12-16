@@ -74,9 +74,9 @@ Remove the last user/assistant exchange
 
 Set a title for the current session (usage: /title My Session Name)
 
-`/compress [here [N] | focus topic]`
+`/compress [here [N] | focus topic | --preview]`
 
-Manually compress conversation context (flush memories + summarize). `/compress here [N]` summarizes everything except the most recent N exchanges (default 2), kept verbatim — pick your own compression boundary. A focus topic narrows what a full summary preserves.
+Manually compress conversation context (flush memories + summarize). `/compress here [N]` summarizes everything except the most recent N exchanges (default 2), kept verbatim — pick your own compression boundary. A focus topic narrows what a full summary preserves. `/compress --preview` (or `--dry-run`) shows what would be compressed without changing the conversation.
 
 `/rollback`
 
@@ -116,7 +116,7 @@ Inject a mid-run note that arrives at the agent **after the next tool call** —
 
 `/goal <text>`
 
-Set a standing goal Hermes works toward across turns — our take on the Ralph loop. After each turn an auxiliary judge model decides whether the goal is done; if not, Hermes auto-continues. Subcommands: `/goal status`, `/goal pause`, `/goal resume`, `/goal clear`; extra criteria: `/goal add <criterion>`, `/goal subgoals` (list), `/goal remove <N>`, `/goal remove all`. Budget defaults to 250 turns (`goals.max_turns`); any real user message preempts the continuation loop, and state survives `/resume`. See [Persistent Goals](/docs/user-guide/features/goals) for the full walkthrough.
+Set a standing goal Hermes works toward across turns — our take on the Ralph loop. After each turn an auxiliary judge model decides whether the goal is done; if not, Hermes auto-continues. Subcommands: `/goal status`, `/goal show` (print the completion contract), `/goal pause`, `/goal resume [N]` / `/goal continue [N]` (start a fresh round of N turns after a pause; bare form reuses the goal's own budget), `/goal clear`; `/goal draft <text>` drafts a completion contract and sets it; extra criteria: `/goal add <criterion>`, `/goal subgoals` (list), `/goal remove <N>`, `/goal remove all`; `/goal gate add <cmd>` adds a quality gate that must pass first; `/goal wait <pid>` parks the loop until a background process exits and `/goal unwait` resumes it. Use `/goal -- <text>` for goal text that starts with a control word. Budget defaults to 250 turns (`goals.max_turns`); any real user message preempts the continuation loop, and state survives `/resume`. See [Persistent Goals](/docs/user-guide/features/goals) for the full walkthrough.
 
 `/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>]`
 
@@ -166,9 +166,9 @@ Ask a quick side question **about the current conversation** without interruptin
 
 Branch the current session into an independent copy (explore a different path). On Discord, Telegram, Slack and Matrix the branch opens in a **new sibling thread** and the current chat stays on the original session; `--here` switches the current chat onto the branch instead (the pre-#66023 behaviour). The CLI and platforms without threads always branch in place. Classic CLI: refused mid-turn like `/handoff` — wait for the current response to finish, then retry.
 
-`/worktree [new [--anyway] [name]|list]`
+`/worktree [new [--anyway] [name]|list|prune [--dry-run]]`
 
-**CLI only.** Inspect or create isolated git worktrees mid-session (inspired by Copilot CLI's `/worktree new`). Bare `/worktree` shows the active worktree; `/worktree list` lists the repo's worktrees; `/worktree new [name]` creates a worktree under `.worktrees/` (branched from the freshly-fetched remote tip, honoring `worktree_sync`) and retargets the session's terminal and file tools into it. On a nearly full disk it refuses (see `worktree_min_free_gb`); `--anyway` creates the tree regardless. Named trees use your name (`hermes/<name>` branch); unnamed ones get a random `hermes-<id>`. On exit a dirty or unpushed tree triggers the keep / archive / remove question — same lifecycle as `hermes -w`. See [Git Worktrees](/docs/user-guide/git-worktrees).
+**CLI only.** Inspect, create, or prune isolated git worktrees mid-session (inspired by Copilot CLI's `/worktree new`). Bare `/worktree` shows the active worktree; `/worktree list` lists the repo's worktrees; `/worktree prune` removes safe (clean, merged) trees and fully merged local branches, never the tree this session is using, and `--dry-run` previews what it would remove; `/worktree new [name]` creates a worktree under `.worktrees/` (branched from the freshly-fetched remote tip, honoring `worktree_sync`) and retargets the session's terminal and file tools into it. On a nearly full disk it refuses (see `worktree_min_free_gb`); `--anyway` creates the tree regardless. Named trees use your name (`hermes/<name>` branch); unnamed ones get a random `hermes-<id>`. On exit a dirty or unpushed tree triggers the keep / archive / remove question — same lifecycle as `hermes -w`. See [Git Worktrees](/docs/user-guide/git-worktrees).
 
 `/handoff <platform>`
 
@@ -200,9 +200,9 @@ Set a predefined personality. `/personality none` (or `default` / `neutral`) cle
 
 The one "how much detail do I see" command. Bare `/verbose` cycles tool progress display: off → new → all → verbose; a mode word sets it. `/verbose focus [on|off|status]` toggles **focus view** — a display-only reduced-output mode showing just your prompt and the final response: turning it on snaps tool progress to `off` and remembers your previous mode, and `/verbose focus off` restores it. Each turn ends with a dim recovery line (`⋯ 7 tool lines hidden · /verbose focus off to show`) and a persistent `◉ focus` badge sits in the status bar. Nothing is sent differently to the model — detail is hidden, never discarded. In the TUI, `/verbose details [...]` and `/verbose density [...]` set the details and density modes. Can be [enabled for messaging](#notes) via config.
 
-`/fast [normal|fast|auto|cold|status]`
+`/fast [normal|fast|auto|cold|ultrafast|status] [--global]`
 
-Fast mode — OpenAI Priority Processing / Anthropic Fast Mode. `fast` = every request; `auto` = only requests in the first `agent.fast_auto_seconds` (default 60s) of each turn; `cold` = that same window on the first turn of a session only. Default `normal` (off). See [Fast mode](/docs/user-guide/configuration#fast-mode).
+Fast mode — OpenAI Priority Processing / Anthropic Fast Mode. `fast` = every request; `auto` = only requests in the first `agent.fast_auto_seconds` (default 60s) of each turn; `cold` = that same window on the first turn of a session only; `ultrafast` (shorthand `ultra`) = OpenAI Ultrafast, offered only on supported OpenAI models. Default `normal` (off). Changes apply to the session; add `--global` to save to `config.yaml`. See [Fast mode](/docs/user-guide/configuration#fast-mode).
 
 `/reasoning [level|show|hide|full|clamp] [--global]`
 
@@ -214,7 +214,7 @@ Show or change the display skin/theme
 
 `/backup export [profile] [-o out.tar.gz]`
 
-**CLI only.** Pack an agent into a shareable `.tar.gz` — skills, memory, persona, crons, plugins, settings, and (from the desktop) themes and layout. Credentials (`auth.json`, `.env`) are stripped. Defaults to the active agent and `<name>.tar.gz` in the current directory. Same archive as `hermes profile export`; for a versioned, updatable share use an [agent distribution](/docs/user-guide/profile-distributions) instead.
+**CLI only.** Pack an agent into a shareable `.tar.gz` — skills, memory, persona, crons, plugins, settings, and (from the desktop) themes and layout. Credentials (`auth.json`, `.env`) are stripped. By default the active agent is exported to `profile-exports/<name>-<timestamp>.tar.gz` under the default Hermes home. See [profile export](/docs/reference/profile-commands) for fallback paths. Same archive as `hermes profile export`; for a versioned, updatable share use an [agent distribution](/docs/user-guide/profile-distributions) instead.
 
 `/backup import <archive.tar.gz> [--name <name>]`
 
@@ -282,9 +282,9 @@ Manage a local Chromium-family CDP connection. `connect` attaches browser tools 
 
 Search, install, inspect, or manage skills from online registries. Also the review surface for the skill write-approval gate: `/skills pending`, `/skills diff <id>`, `/skills approve <id>`, `/skills reject <id>`, `/skills approval on|off`. See [Gating agent skill writes](/docs/user-guide/features/skills#gating-agent-skill-writes-skillswrite_approval).
 
-`/memory [pending|approve|reject|approval]`
+`/memory [pending|approve|reject|approval] [id|all|on|off]`
 
-Review pending memory writes staged by the write-approval gate (`memory.write_approval`) and toggle the gate. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
+Review pending memory writes staged by the write-approval gate (`memory.write_approval`): `/memory approve <id|all>`, `/memory reject <id|all>`, and toggle the gate with `/memory approval on|off`. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
 
 `/bundles`
 
@@ -334,9 +334,9 @@ Bare `/reload` reloads `.env` variables into the running session (picks up new A
 
 List installed plugins and their status; `update` updates every plugin that has an update, `auto-update` shows or sets unattended plugin updates
 
-`/pet [list|hatch <description>|<slug>]`
+`/pet [toggle|list|scale <n>|hatch <description>|<slug>]`
 
-Toggle or adopt a [petdex](/docs/user-guide/features/pets) mascot. `/pet` toggles the pane, `/pet list` shows installed pets, `/pet <slug>` adopts a specific one, `/pet hatch <description>` generates a brand-new petdex pet from a text description, using the configured image backend (OpenRouter / Nous Portal).
+Toggle or adopt a [petdex](/docs/user-guide/features/pets) mascot. `/pet` toggles the pane, `/pet list` shows installed pets, `/pet <slug>` adopts a specific one, `/pet scale <n>` resizes the pet on every surface (saved as `display.pet.scale`), `/pet hatch <description>` generates a brand-new petdex pet from a text description, using the configured image backend (OpenRouter / Nous Portal).
 
 ### [Info](#info)Copy Anchor Link
 
@@ -360,9 +360,9 @@ Show Hermes Agent version, build, and environment info.
 
 Show your slash command access level (admin / user).
 
-`/usage`
+`/usage [reset [--force]]`
 
-Show token usage, cost breakdown, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits / plan usage pulled live from the provider's API.
+Show token usage, cost breakdown, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits / plan usage pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked ChatGPT usage-limit reset; Hermes refuses while your limits aren't exhausted unless you add `--force`.
 
 `/billing [topup|upgrade]`
 
@@ -426,7 +426,7 @@ Description
 
 `/<skill-name>`
 
-Load any installed skill as an on-demand command. Example: `/youtube-content`, `/github-pr-workflow`, `/excalidraw`.
+Load any installed skill as an on-demand command. Example: `/youtube-content`, `/github`, `/pdf`.
 
 `/skills ...`
 
@@ -552,9 +552,9 @@ Show or change the model. Supports provider switches (`/model zai:glm-5`), custo
 
 Set a personality overlay for the session. `/personality none` (or `default` / `neutral`) clears it.
 
-`/fast [normal|fast|auto|cold|status]`
+`/fast [normal|fast|auto|cold|ultrafast|status] [--global]`
 
-Fast mode — OpenAI Priority Processing / Anthropic Fast Mode. `auto`/`cold` open a bounded fast window per turn / per session.
+Fast mode — OpenAI Priority Processing / Anthropic Fast Mode. `auto`/`cold` open a bounded fast window per turn / per session; `ultrafast` (`ultra`) uses OpenAI Ultrafast on supported models. `--global` saves the mode to `config.yaml`.
 
 `/retry`
 
@@ -568,9 +568,9 @@ Remove the last exchange.
 
 Mark the current chat as the platform home channel for deliveries.
 
-`/compress [here [N] | focus topic]`
+`/compress [here [N] | focus topic | --preview]`
 
-Manually compress conversation context. `/compress here [N]` keeps the most recent N exchanges (default 2) verbatim and summarizes the rest. A focus topic narrows what a full summary preserves.
+Manually compress conversation context. `/compress here [N]` keeps the most recent N exchanges (default 2) verbatim and summarizes the rest. A focus topic narrows what a full summary preserves. `--preview` (or `--dry-run`) shows what would happen without compressing.
 
 `/topic [off|help|session-id]`
 
@@ -588,9 +588,9 @@ Set or show the session title.
 
 Bare `/resume` lists this chat's named sessions ranked by most recent activity, the active one marked `(current)`; `/resume <number>` resumes that row (with the same `all`/`full` words), `/resume <name or id>` resumes it directly. `full` includes unnamed sessions, `search <query>` (alias `find`) filters by title/id match, `all` lists across origins (admin only — non-admins get a notice and the chat-scoped list).
 
-`/usage`
+`/usage [reset [--force]]`
 
-Show token usage, estimated cost breakdown (input/output), context window state, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits pulled live from the provider's API.
+Show token usage, estimated cost breakdown (input/output), context window state, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked usage-limit reset (`--force` redeems even while limits remain).
 
 `/billing [topup|upgrade]`
 
@@ -632,9 +632,9 @@ Run a prompt in a separate background session. Results are delivered back to the
 
 Ask a side question about the current conversation without interrupting it. Answered from a transcript snapshot; the answer is sent to the chat when ready.
 
-`/queue <prompt>` (alias: `/q`)
+`/queue [<prompt>|list|edit N <prompt>|rm N|move A B|clear]` (alias: `/q`)
 
-Queue a prompt for the next turn without interrupting the current one.
+Queue a prompt for the next turn without interrupting the current one. `list`, `edit N`, `rm N`, and `clear` manage prompts already queued; `move` is refused for prompts the gateway holds, because it runs them in order.
 
 `/steer <prompt>`
 
@@ -642,7 +642,7 @@ Inject a message after the next tool call without interrupting — the model pic
 
 `/goal <text>`
 
-Set a standing goal Hermes works toward across turns — our take on the Ralph loop. A judge model checks after each turn; if not done, Hermes auto-continues until it is, you pause/clear it, or the turn budget (default 250) is hit. Subcommands: `/goal status`, `/goal pause`, `/goal resume`, `/goal clear`, `/goal add <criterion>`, `/goal subgoals`, `/goal remove <N|all>`. Safe to run mid-agent for status/pause/clear; setting a new goal requires `/stop` first. See [Persistent Goals](/docs/user-guide/features/goals).
+Set a standing goal Hermes works toward across turns — our take on the Ralph loop. A judge model checks after each turn; if not done, Hermes auto-continues until it is, you pause/clear it, or the turn budget (default 250) is hit. Subcommands: `/goal status`, `/goal show`, `/goal pause`, `/goal resume [N]` / `/goal continue [N]` (fresh round of N turns; bare form reuses the goal's budget), `/goal clear`, `/goal draft <text>`, `/goal add <criterion>`, `/goal subgoals`, `/goal remove <N|all>`, `/goal gate add <cmd>` (requires a configured gateway admin), `/goal wait <pid>`, `/goal unwait`. Safe to run mid-agent for status/pause/clear; setting a new goal requires `/stop` first. See [Persistent Goals](/docs/user-guide/features/goals).
 
 `/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>]`
 
@@ -712,9 +712,9 @@ Review suggested automations right in chat. `/suggestions` lists pending suggest
 
 Browse cron blueprints, start a guided slot-filling conversation, or create a blueprint job directly. Directly created jobs deliver back to the current chat/thread.
 
-`/memory [pending|approve|reject|approval]`
+`/memory [pending|approve|reject|approval] [id|all|on|off]`
 
-Review pending memory writes staged by the write-approval gate (`memory.write_approval`) — approve or reject them right in chat — and toggle the gate with `/memory approval on|off`. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
+Review pending memory writes staged by the write-approval gate (`memory.write_approval`) — approve or reject them right in chat by id or with `all` — and toggle the gate with `/memory approval on|off`. See [Controlling memory writes](/docs/user-guide/features/memory#controlling-memory-writes-write_approval).
 
 `/skills [pending|approve|reject|diff|approval]`
 
@@ -744,9 +744,9 @@ Toggle YOLO mode — skip all dangerous command approval prompts. Turning it on 
 
 Approve and execute a pending dangerous command. `session` approves for this session only; `always` adds to permanent allowlist.
 
-`/deny`
+`/deny [all] [reason]`
 
-Reject a pending dangerous command.
+Reject the oldest pending dangerous command; `/deny all` rejects every pending one. An optional one-line reason is relayed back to the agent.
 
 `/update`
 
@@ -756,9 +756,9 @@ Update Hermes Agent to the latest version.
 
 Gracefully restart the gateway after draining active runs. When the gateway comes back online, it sends a confirmation to the requester's chat/thread.
 
-`/debug [upload]`
+`/debug [upload|local]`
 
-Bare `/debug` shows the privacy notice and uploads nothing; `/debug upload` uploads an allowlisted summary (versions, config key names, error counts; no log or message text) to a public paste and returns a shareable link; full logs go only to private storage via `hermes debug share --nous`.
+Bare `/debug` shows the privacy notice and uploads nothing; `/debug local` is refused from a messaging chat, because the report cannot stay on your machine there; `/debug upload` uploads an allowlisted summary (versions, config key names, error counts; no log or message text) to a public paste and returns a shareable link; full logs go only to private storage via `hermes debug share --nous`.
 
 `/help [page]`
 
@@ -913,5 +913,3 @@ New
 `/loop`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/slash-commands.md)
-
-Last updated on

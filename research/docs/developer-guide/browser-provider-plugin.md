@@ -162,5 +162,3 @@ The three bundled providers under `plugins/browser/` are the canonical examples,
 -    `plugin.yaml` declares `kind: backend` + `provides_browser_providers`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-provider-plugin.md)
-
-Last updated on

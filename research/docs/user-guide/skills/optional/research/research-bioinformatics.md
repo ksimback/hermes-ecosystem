@@ -206,5 +206,3 @@ conda install -c bioconda samtools bcftools blast minimap2 bedtools fastp kraken
 -   Genomic data files can be very large. Be mindful of disk space when downloading reference genomes, SRA datasets, or building indices.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-bioinformatics.md)
-
-Last updated on

@@ -433,5 +433,3 @@ When tools above don't have what's needed, generate ASCII art directly using the
 9.  **Any tool not installed** → install it, or fall back to next option
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-ascii-art.md)
-
-Last updated on

@@ -33,7 +33,7 @@ This single command does five things:
 1.  Opens your browser to portal.nousresearch.com for OAuth login
 2.  Stores the refresh token at `~/.hermes/auth.json`
 3.  Sets `model.provider: nous` in `~/.hermes/config.yaml`
-4.  Picks a default agentic model (`anthropic/claude-sonnet-4.6` or similar)
+4.  Picks a default agentic model (`anthropic/claude-sonnet-5.5` or similar)
 5.  Turns on the Tool Gateway for web search, image generation, TTS, and browser automation
 
 When it finishes, you're back at your terminal ready to chat.
@@ -110,11 +110,11 @@ You should see Hermes call `web_search` (through the gateway) and respond with a
 Copy Text
 
 ```
-/model anthropic/claude-sonnet-4.6     # best general-purpose agentic
-/model openai/gpt-5.4                  # strong reasoning + tool calling
+/model anthropic/claude-sonnet-5.5     # best general-purpose agentic
+/model openai/gpt-6.2-sol              # strong reasoning + tool calling
 /model google/gemini-3.8-flash         # huge context window
 /model deepseek/deepseek-v3.2          # cost-effective coder
-/model anthropic/claude-opus-4.6       # heavyweight for hard problems
+/model anthropic/claude-opus-5.5       # heavyweight for hard problems
 ```
 
 Or pop the picker to browse:
@@ -131,7 +131,7 @@ Copy Text
 
 ```
 # in your terminal, outside any session
-hermes config set model.default anthropic/claude-sonnet-4.6
+hermes config set model.default anthropic/claude-sonnet-5.5
 ```
 
 ### [Don't pick Hermes-4 for agent work](#dont-pick-hermes-4-for-agent-work)Copy Anchor Link
@@ -267,7 +267,7 @@ The Portal catalog draws on OpenRouter's model list (300+) plus models served th
 Copy Text
 
 ```
-/model anthropic/claude-opus-4.6
+/model anthropic/claude-opus-5.5
 /model openai/o1-2025-12-17
 ```
 
@@ -336,5 +336,3 @@ That's the deal. If you're using more than two of those backends anyway, the sub
 -   **[Agents](/docs/user-guide/profiles)** — Share one Portal login across multiple Hermes configurations
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/run-hermes-with-nous-portal.md)
-
-Last updated on

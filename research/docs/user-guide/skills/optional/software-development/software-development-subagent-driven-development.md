@@ -415,5 +415,3 @@ When the orchestration involves significant context usage, long review loops, or
 Both references adapted from gsd-build/get-shit-done (MIT © 2025 Lex Christopherson).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-subagent-driven-development.md)
-
-Last updated on

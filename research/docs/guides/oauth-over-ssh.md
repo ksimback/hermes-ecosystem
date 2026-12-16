@@ -21,6 +21,7 @@ Copy Text
 ssh -N -L 43827:127.0.0.1:43827 user@remote-host
 
 # In your existing SSH session on the remote machine:
+hermes plugins install spotify   # once; Spotify ships as a catalog plugin
 hermes spotify login --no-browser
 # → Hermes prints an authorize URL. Open it in a browser on your laptop.
 # → Your browser redirects to 127.0.0.1:43827/callback, the tunnel forwards
@@ -141,6 +142,7 @@ Copy Text
 
 ```
 ssh user@remote-host
+hermes plugins install spotify   # once, if the plugin isn't installed yet
 hermes spotify login --no-browser
 ```
 
@@ -220,5 +222,3 @@ The tokens are written under the Linux user that ran `hermes auth add ...`. If y
 -   [SSH `-J` / ProxyJump (man page)](https://man.openbsd.org/ssh#J)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/oauth-over-ssh.md)
-
-Last updated on

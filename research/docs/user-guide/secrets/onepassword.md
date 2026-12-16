@@ -282,5 +282,3 @@ Successful, complete pulls are cached in-process and on disk at `<hermes_home>/o
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or anywhere you want centralized rotation and revocation across multiple Hermes installations.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/onepassword.md)
-
-Last updated on

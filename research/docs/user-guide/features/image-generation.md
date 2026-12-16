@@ -4,7 +4,7 @@
 
 Copy MarkdownOpen in AI
 
-Hermes Agent generates images from text prompts via FAL.ai. Eleven models are supported out of the box, each with different speed, quality, and cost tradeoffs. The active model is user-configurable via `hermes tools` and persists in `config.yaml`.
+Hermes Agent generates images from text prompts via FAL.ai. The models below are supported out of the box, each with different speed, quality, and cost tradeoffs. The active model is user-configurable via `hermes tools` and persists in `config.yaml`.
 
 ## [Supported Models](#supported-models)Copy Anchor Link
 
@@ -48,15 +48,15 @@ Gemini 3 Pro, reasoning depth, text rendering
 
 $0.15/image (1K)
 
-`fal-ai/gpt-image-1.5`
+`google/nano-banana-3`
 
-~15s
+~20s
 
-Prompt adherence
+Gemini's newest image model, precise multi-image edits
 
-$0.034/image
+~$0.05/image (1K)
 
-`fal-ai/gpt-image-2`
+`openai/gpt-image-2`
 
 ~20s
 
@@ -178,7 +178,15 @@ image_gen:
 
 ### [GPT-Image Quality](#gpt-image-quality)Copy Anchor Link
 
-The `fal-ai/gpt-image-1.5` and `fal-ai/gpt-image-2` request quality is pinned to `medium` (~$0.034–$0.06/image at 1024×1024). We don't expose the `low` / `high` tiers as a user-facing option so that Nous Portal billing stays predictable across all users — the cost spread between tiers is 3–22×. If you want a cheaper option, pick Klein 9B or Z-Image Turbo; if you want higher quality, use Nano Banana Pro or Recraft V4 Pro.
+On FAL, `openai/gpt-image-2` uses `medium` quality (~$0.04–$0.06/image at 1024×1024) to keep billing predictable. For a cheaper option, pick Klein 9B or Z-Image Turbo.
+
+Saved FAL selections of `fal-ai/gpt-image-1.5` (retired) and `fal-ai/gpt-image-2` (renamed) both run on `openai/gpt-image-2`. No config change is needed.
+
+On OpenRouter, `openai/gpt-image-1-mini` now selects `openai/gpt-image-2.5-flare`, which supports `background: transparent` on the Image API.
+
+### [Nano Banana 3 Settings](#nano-banana-3-settings)Copy Anchor Link
+
+`google/nano-banana-3` is billed by tokens (prompt, thinking and output image), so Hermes pins its cost settings: `resolution: 1K`, `thinking_level: medium` and `limit_generations: true` (without that last one the model can return, and bill, more images than you asked for). Callers cannot override them. Pass `image_url` plus `reference_image_urls` to edit with up to 14 images in total; Hermes then calls `google/nano-banana-3/edit`. On the Nous Subscription it needs a paid subscription: the free tool pool does not cover it.
 
 ### [Meta Model API: Muse Image](#meta-model-api-muse-image)Copy Anchor Link
 
@@ -354,7 +362,7 @@ How
 
 up to 16 (per model)
 
-routes to the model's `/edit` endpoint
+routes to the model's `/edit` endpoint; on the Nous Tool Gateway (paid plans) local files are uploaded to FAL's CDN at full size (see the note below), otherwise they are embedded in the request and downscaled to fit 3.5 MB in total
 
 **OpenAI** (GPT Image 2 / 2.5 Flare / Sunburst)
 
@@ -404,7 +412,11 @@ up to 14–16 (per model)
 
 `input_references` on `POST /images/generations`; chat-served models use `image_url` content parts (up to 3)
 
-FAL models with an editing endpoint: `flux-2/klein/9b`, `flux-2-pro`, `nano-banana-pro`, `gpt-image-1.5`, `gpt-image-2`, `ideogram/v3`, and `qwen-image`, plus GPT Image 2.5 Flare and Sunburst above. Pure text-to-image FAL models (`z-image/turbo`, `recraft`, `krea/*`) reject image inputs with a clear error pointing you at an edit-capable model.
+FAL models with an editing endpoint: `flux-2/klein/9b`, `flux-2-pro`, `nano-banana-pro`, `gpt-image-2`, `ideogram/v3`, and `qwen-image`, plus GPT Image 2.5 Flare and Sunburst above. Pure text-to-image FAL models (`z-image/turbo`, `recraft`, `krea/*`) reject image inputs with a clear error pointing you at an edit-capable model.
+
+FAL on the Nous Tool Gateway: uploaded files are public by link for 24 hours
+
+On a paid Nous plan, a local image (and, for video generation, a local start or end frame) is uploaded to FAL's CDN before the job runs. Anyone who has the returned link can open the file until FAL deletes it 24 hours later. The upload is named neutrally (`image.png`), so your local file name is not published. Uploads count against the gateway's per-account daily limits. Images over 50 MB are downscaled before upload. To keep a file off the CDN, use your own `FAL_KEY` (images are then sent inside the request) or pass a URL you host.
 
 OpenAI (Codex auth): the backend decides quality and size
 
@@ -422,8 +434,6 @@ image\_size (flux/z-image/qwen/recraft/ideogram)
 
 aspect\_ratio (nano-banana-pro)
 
-image\_size (gpt-image-1.5)
-
 image\_size (gpt-image-2)
 
 `landscape`
@@ -431,8 +441,6 @@ image\_size (gpt-image-2)
 `landscape_16_9`
 
 `16:9`
-
-`1536x1024`
 
 `landscape_4_3` (1024×768)
 
@@ -442,8 +450,6 @@ image\_size (gpt-image-2)
 
 `1:1`
 
-`1024x1024`
-
 `square_hd` (1024×1024)
 
 `portrait`
@@ -451,8 +457,6 @@ image\_size (gpt-image-2)
 `portrait_16_9`
 
 `9:16`
-
-`1024x1536`
 
 `portrait_4_3` (768×1024)
 
@@ -577,5 +581,3 @@ URL in plain text
 -   **Per-model constraints** — some models don't support `seed`, `num_inference_steps`, etc. The `supports` / `edit_supports` filter silently drops unsupported params; this is expected behavior
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/image-generation.md)
-
-Last updated on

@@ -116,5 +116,3 @@ Update tasks/projects, create calendar holds, archive processed items, and draft
 -    The plan names what was deferred, not just what was chosen.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-weekly-review-planning.md)
-
-Last updated on

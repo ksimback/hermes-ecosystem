@@ -782,5 +782,3 @@ When the pinned version moves to v0.40+ (which adds `log.audit_path`), per-reque
 -   Developer / contributor reference: [Egress proxy internals](/docs/developer-guide/egress-internals)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/egress/iron-proxy.md)
-
-Last updated on

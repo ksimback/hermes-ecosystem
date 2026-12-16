@@ -190,5 +190,3 @@ Tickets are credentials. The command writes them to its stdout only, never to st
 6.  **One path per connection.** Never mix the gateway path with your previous one in the same connection.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-ssh-clients.md)
-
-Last updated on

@@ -1678,5 +1678,3 @@ See [Building a Hermes Plugin](/docs/developer-guide/plugins#distribute-via-pip)
 -   [Building a Hermes Plugin](/docs/developer-guide/plugins) — general plugin authoring
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/model-provider-plugin.md)
-
-Last updated on

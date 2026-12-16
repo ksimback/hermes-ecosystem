@@ -93,21 +93,23 @@ hermes-agent/
 │   ├── callbacks.py          # Terminal callbacks (clarify, sudo, approval)
 │   └── gateway.py            # hermes gateway start/stop
 │
-├── tools/                    # Tool implementations (one file per tool)
+├── tools/                    # Tool implementations
 │   ├── registry.py           # Central tool registry
-│   ├── approval.py           # Dangerous command detection
 │   ├── terminal_tool.py      # Terminal orchestration
-│   ├── process_registry.py   # Background process management
-│   ├── file_tools.py         # read_file, write_file, patch, search_files
+│   ├── builtin/files/        # read_file, write_file, patch, search_files (tool.py + siblings)
 │   ├── web_tools.py          # web_search, web_extract
 │   ├── browser_use_cli.py    # browser_exec — Python over CDP (browser-harness)
 │   ├── code_execution_tool.py # execute_code sandbox
 │   ├── delegate_task_tool.py # The delegate_task tool (runtime: agent/subagents/)
-│   ├── mcp/                  # MCP client package (client.py + sibling modules)
-│   ├── credential_files.py   # File-based credential passthrough
-│   ├── env_passthrough.py    # Env var passthrough for sandboxes
-│   ├── ansi_strip.py         # ANSI escape stripping
-│   └── environments/         # Terminal backends (local, docker, ssh, modal, daytona, vercel_sandbox)
+│   └── mcp/                  # MCP client package (connection.py, manager.py,
+│                             #   runtime.py, transport.py, handlers.py, ...)
+│
+├── approval/                 # Dangerous command detection and approval gate (gate.py)
+│
+├── terminal_backends/        # Terminal backends: local, docker, ssh, modal,
+│                             #   managed_modal, daytona, vercel_sandbox; plus
+│                             #   process_registry.py (background processes),
+│                             #   credential_files.py, env_passthrough.py
 │
 ├── browser/                  # Browser sessions, Chromium launch and the CDP supervisor
 │   ├── session.py            # Per-task browser sessions (+ session_*.py siblings)
@@ -127,21 +129,23 @@ hermes-agent/
 │
 ├── plugins/platforms/        # Bundled platform plugins: telegram, discord, slack,
 │                             #   whatsapp, matrix, mattermost, email, sms,
-│                             #   feishu, irc, line, teams, google_chat,
+│                             #   irc, line, teams, google_chat, a2a,
 │                             #   buzz, ntfy, photon, raft, simplex, whatsapp_cloud,
-│                             #   signal, weixin, bluebubbles
-│                             #   (Home Assistant: `homeassistant` catalog plugin;
-│                             #    QQ Bot: official `qqbot` plugin, installed by default;
-│                             #    Yuanbao, DingTalk, WeCom: Hermes Labs plugins)
+│                             #   signal, bluebubbles
+│                             #   (Catalog plugins, installed separately:
+│                             #    official: feishu, weixin, homeassistant, and
+│                             #    qqbot (installed by default);
+│                             #    Hermes Labs: yuanbao, dingtalk, wecom)
 │
 ├── acp_adapter/              # ACP server (VS Code / Zed / JetBrains)
 ├── cron/                     # Scheduler (jobs.py, scheduler.py)
-├── plugins/memory/           # Memory provider plugins
-├── plugins/context_engine/   # Context engine plugins
+├── plugins/memory/           # Memory provider discovery (providers such as
+│                             #   honcho, mem0, openviking are catalog plugins)
+├── plugins/context_engine/   # Context engine plugin discovery
 ├── skills/                   # Bundled skills (always available)
 ├── optional-skills/          # Official optional skills (install explicitly)
 ├── apps/docs/                # Fumadocs documentation app
-└── tests/                    # Pytest suite (~25,000 tests across ~1,250 files)
+└── tests/                    # Pytest suite (~70,000 tests across ~9,400 files)
 ```
 
 ## [Data Flow](#data-flow)Copy Anchor Link
@@ -151,11 +155,12 @@ hermes-agent/
 Copy Text
 
 ```
-User input → HermesCLI.process_input()
+User input → HermesCLI.chat()
   → AIAgent.run_conversation()
-    → prompt_builder.build_system_prompt()
+    → system_prompt.build_system_prompt()
     → runtime_provider.resolve_runtime_provider()
-    → API call (chat_completions / codex_responses / anthropic_messages)
+    → API call (chat_completions / codex_responses / anthropic_messages /
+                bedrock_converse / codex_app_server)
     → tool_calls? → tools.calls.handle_function_call() → loop
     → final response → display → save to the session store
 ```
@@ -165,7 +170,7 @@ User input → HermesCLI.process_input()
 Copy Text
 
 ```
-Platform event → Adapter.on_message() → MessageEvent
+Platform event → adapter listener → MessageEvent → BasePlatformAdapter.handle_message()
   → GatewayRunner._handle_message()
     → authorize user
     → resolve session key
@@ -206,7 +211,7 @@ If you are new to the codebase:
 
 ### [Agent Loop](#agent-loop)Copy Anchor Link
 
-The synchronous orchestration engine (`AIAgent`, exposed by the `run_agent.py` facade; the loop lives in `agent/conversation_loop.py` and `agent/turn_*.py`). Handles provider selection, prompt construction, tool execution, retries, fallback, callbacks, compression, and persistence. Supports three API modes for different provider backends.
+The synchronous orchestration engine (`AIAgent`, exposed by the `run_agent.py` facade; the loop lives in `agent/conversation_loop.py` and `agent/turn_*.py`). Handles provider selection, prompt construction, tool execution, retries, fallback, callbacks, compression, and persistence. Supports five API modes for different provider backends.
 
 → [Agent Loop Internals](/docs/developer-guide/agent-loop)
 
@@ -309,11 +314,9 @@ tools/*.py  (each calls registry.register() at import time)
        ↑
 tools/schemas.py  (imports tools/registry + triggers tool discovery)
        ↑
-run_agent.py, cli.py, batch_runner.py, environments/
+run_agent.py, cli.py, batch_runner.py
 ```
 
 This chain means tool registration happens at import time, before any agent instance is created. `discover_builtin_tools()` imports the tool modules named in `_TOOL_MODULES` in `tools/registry.py`; `just check` fails when a file that registers a tool is missing from that list.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/architecture.md)
-
-Last updated on

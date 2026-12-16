@@ -200,5 +200,3 @@ In short, a listed plugin is submitted by its owner (or added in a reviewed main
 -   [Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission) — admission rules and the submission guide
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/plugin-catalog.md)
-
-Last updated on

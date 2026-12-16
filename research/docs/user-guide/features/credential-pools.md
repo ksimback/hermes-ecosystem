@@ -313,6 +313,8 @@ Provider-supplied `reset_at` timestamps override these default cooldowns; a per-
 
 The `has_retried_429` flag resets on every successful API call, so a single transient 429 doesn't trigger rotation.
 
+**Codex quota checks.** If Codex rejects a sign-in while Hermes checks whether your allowance has reset, Hermes tries to refresh that login once, even if its token has not expired. If the new login is also rejected, sign in again rather than waiting for the old reset time. A successful refresh alone does not clear a usage limit: Hermes checks the allowance again first.
+
 **Quota benches are temporary for the live session too.** When a 429/402 rotates a session off a credential, that session checks at the start of each turn whether the benched credential is back in rotation and moves back to it as soon as its cooldown lifts — the same choice a new session would make. A long-running chat (the gateway keeps agents cached) therefore returns to a subscription seat once its window reopens instead of billing the metered fallback for the rest of its life. A `401` bench does not trigger this; an explicit `/model` switch cancels a pending switch-back.
 
 **Anthropic 429s are per model.** Anthropic enforces its rate limits per model, so a generic 429 for one Claude model cools that credential down for _that model only_ — the same key keeps serving every other Claude model, and `ANTHROPIC_API_KEY` / borrowed Claude Code tokens honour the same per-model cooldown. Billing (`402`, usage-limit) and auth (`401`) failures still bench the whole credential. A Claude subscription 429 that names a spent plan window (`anthropic-ratelimit-unified-status: rejected`, window in `anthropic-ratelimit-unified-representative-claim`) rotates on the first 429 instead of retrying the spent seat. An account-wide window (`five_hour`, `seven_day`) benches the whole credential, for every model, until the window's `anthropic-ratelimit-unified-reset`; a model-family window (`seven_day_opus`, …) benches that model only.
@@ -452,7 +454,7 @@ For the full data flow diagram, see [`docs/credential-pool-flow.excalidraw`](htt
 
 The credential pool integrates at the provider resolution layer:
 
-1.  **`agent/credential_pool.py`** — Pool manager: storage, selection, rotation, cooldowns; **`agent/credential_pool_admin.py`** owns locked target resolution, reset, add, removal, and priority mutations; **`agent/credential_pool_model_cooldowns.py`** owns the per-model Anthropic 429 cooldowns
+1.  **`agent/credential_pool/`** — Pool manager: storage, selection, rotation, cooldowns; **`agent/credential_pool_admin.py`** owns locked target resolution, reset, add, removal, and priority mutations; **`agent/credential_pool_model_cooldowns.py`** owns the per-model Anthropic 429 cooldowns
 2.  **`hermes_cli/auth_commands.py`** — CLI commands and interactive wizard
 3.  **`hermes_cli/runtime_provider.py`** — Pool-aware credential resolution
 4.  **`agent/turn_api_error.py`** — Error recovery: 429/402/401 → pool rotation → fallback
@@ -509,5 +511,3 @@ credential_pool_strategies:
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/credential-pools.md)
-
-Last updated on

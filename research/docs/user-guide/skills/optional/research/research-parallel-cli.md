@@ -514,5 +514,3 @@ parallel-cli config auto-update-check off
 -   Remember this is a vendor workflow that usually requires account auth and paid usage beyond the free tier.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)
-
-Last updated on

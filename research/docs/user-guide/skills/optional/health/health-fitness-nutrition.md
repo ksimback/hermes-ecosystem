@@ -436,5 +436,3 @@ offline
 `python scripts/body_calc.py`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)
-
-Last updated on

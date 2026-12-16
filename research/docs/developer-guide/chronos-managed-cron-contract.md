@@ -201,5 +201,3 @@ If `callback_url` / `portal_url` is blank or the agent has no Nous login, `is_av
 The inbound `/api/cron/fire` verifier is pluggable (`get_fire_verifier()`). If relay volume through NAS ever saturates, a direct scheduler→agent mode with a per-job NAS-minted cron-key can replace the NAS-JWT verifier with **no change to the webhook handler**. NAS-mediated (this contract) is the default.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/chronos-managed-cron-contract.md)
-
-Last updated on

@@ -139,5 +139,3 @@ Check status with `hermes gateway status` — IRC connection state is reported t
 -   The adapter acquires a scoped credential lock per server+nick, so two Hermes agents won't fight over the same IRC identity.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/irc.md)
-
-Last updated on

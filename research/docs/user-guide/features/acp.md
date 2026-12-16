@@ -424,5 +424,3 @@ or by editing `~/.hermes/.env`. The terminal auth flow (`hermes acp --setup`) ca
 -   [Tools Runtime](/docs/developer-guide/tools-runtime)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/acp.md)
-
-Last updated on

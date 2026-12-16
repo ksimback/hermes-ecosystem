@@ -168,5 +168,3 @@ mcporter emit-ts <server> --mode types
 -   OAuth auth may require interactive browser flow — use `terminal(command="mcporter auth <server>", pty=true)` if needed
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mcp/mcp-mcporter.md)
-
-Last updated on

@@ -151,5 +151,3 @@ Send, label, archive, or create follow-ups only within approval. For ambiguous s
 -    The final response separates completed actions, drafts awaiting approval, and blockers.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/email/email-email-inbox-triage.md)
-
-Last updated on

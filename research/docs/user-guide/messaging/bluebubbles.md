@@ -268,7 +268,15 @@ Hermes wake words
 
 JSON array, newline-separated, or comma-separated regex patterns for group mention matching
 
-Auto-marking messages as read is controlled by the `send_read_receipts` key under `platforms.bluebubbles.extra` in `~/.hermes/config.yaml` (default: `true`). There is no corresponding environment variable.
+`BLUEBUBBLES_SEND_READ_RECEIPTS`
+
+No
+
+`true`
+
+Mark incoming messages as read once Hermes picks them up
+
+Auto-marking messages as read can also be set with the `send_read_receipts` key under `platforms.bluebubbles.extra` in `~/.hermes/config.yaml` (default: `true`).
 
 ## [Features](#features)Copy Anchor Link
 
@@ -356,5 +364,3 @@ One caveat: "basic messaging works without Private API" assumes BlueBubbles can 
 -   Basic messaging works without it — only reactions, typing, and read receipts require it
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/bluebubbles.md)
-
-Last updated on

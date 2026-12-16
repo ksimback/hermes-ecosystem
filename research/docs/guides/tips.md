@@ -32,7 +32,7 @@ Don't try to hand-hold every step. Say "find and fix the failing test" rather th
 
 ### [Use Skills for Complex Workflows](#use-skills-for-complex-workflows)Copy Anchor Link
 
-Before writing a long prompt explaining how to do something, check if there's already a skill for it. Type `/skills` to browse available skills, or just invoke one directly like `/axolotl` or `/github-pr-workflow`.
+Before writing a long prompt explaining how to do something, check if there's already a skill for it. Type `/skills` to browse available skills, or just invoke one directly like `/axolotl` or `/github`.
 
 ## [CLI Power User Tips](#cli-power-user-tips)Copy Anchor Link
 
@@ -248,5 +248,3 @@ GATEWAY_ALLOWED_USERS=123456789,987654321
 _Have a tip that should be on this page? Open an issue or PR — community contributions are welcome._
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/tips.md)
-
-Last updated on

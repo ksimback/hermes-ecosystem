@@ -887,5 +887,3 @@ Take a known generative pattern (flow field, particle system, L-system, cellular
 3.  Develop the medium-distance associations — they're specific enough to visualize but unexpected enough to be interesting
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-p5js.md)
-
-Last updated on

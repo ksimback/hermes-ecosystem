@@ -58,5 +58,3 @@ Related keys that must change together (a model switch's `model.*` keys, the TUI
 -   `scripts/check_config_yaml_readers.py` rejects a direct `open` / `read_text` / `stat` / `exists` / YAML load of a config path. A true false positive (another product's config file, or file tooling already gated on `supports_file_tooling()`) carries `# config-reader: ok — <why>` on the line.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/config-backend.md)
-
-Last updated on

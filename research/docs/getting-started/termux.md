@@ -181,5 +181,3 @@ APT removes the package and its command symlinks. It preserves your configuratio
 For general diagnostics, run `hermes doctor`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/termux.md)
-
-Last updated on

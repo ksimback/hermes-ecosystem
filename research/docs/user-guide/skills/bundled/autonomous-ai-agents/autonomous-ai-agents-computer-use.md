@@ -369,5 +369,3 @@ links the pack into `~/.hermes/skills/cua-driver` (Hermes is a detected agent; `
 Those files describe the driver's OWN MCP tools (`get_window_state`, `element_token`, `snapshot_id`, …). Read them for platform context; keep calling the Hermes actions from this file — the wrapper does the translation.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use.md)
-
-Last updated on

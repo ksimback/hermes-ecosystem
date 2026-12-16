@@ -161,5 +161,3 @@ Follow the order — each step was earned by a correction the first time round.
 -   Project memory records the atlas URL, docs paths, locked decisions with dates, what the user rejected and why, and the next step.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-system-atlas.md)
-
-Last updated on

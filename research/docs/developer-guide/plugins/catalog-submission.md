@@ -98,5 +98,3 @@ If a maintainer swept your plugin into the catalog and you want the entry change
 If your plugin needs something the plugin surface doesn't offer, open an issue on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues) describing what you need and why. We would much rather add a proper seam than list a patch, and a plugin that will use the hook is exactly the concrete consumer a new hook needs.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/catalog-submission.md)
-
-Last updated on

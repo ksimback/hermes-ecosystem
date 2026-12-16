@@ -247,5 +247,3 @@ Tool calls may execute sequentially or concurrently depending on the tool mix an
 -   [ACP Internals](/docs/developer-guide/acp-internals)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/tools-runtime.md)
-
-Last updated on

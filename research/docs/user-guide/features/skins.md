@@ -597,5 +597,3 @@ Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [ag
 -   The `banner_logo` and `banner_hero` fields support Rich console markup (e.g., `[bold #FF0000]text[/]`) for colored ASCII art.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skins.md)
-
-Last updated on

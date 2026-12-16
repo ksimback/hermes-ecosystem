@@ -349,5 +349,3 @@ For other methods, use the format the method specifies (TRIZ produces a contradi
 Constraint-dispatch core adapted from [wttdotm.com/prompts.html](https://wttdotm.com/prompts.html). Methods drawn from primary sources cited in each method file.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)
-
-Last updated on

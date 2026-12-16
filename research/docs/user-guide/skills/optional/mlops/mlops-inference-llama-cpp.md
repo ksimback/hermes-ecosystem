@@ -310,5 +310,3 @@ Source URLs:
 -   **License**: MIT
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-llama-cpp.md)
-
-Last updated on

@@ -269,5 +269,3 @@ Fetch exceeded its budget
 Anything else (bug, unexpected shape)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/secret-source-plugin.md)
-
-Last updated on

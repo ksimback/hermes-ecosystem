@@ -144,5 +144,3 @@ Deleting the source checkout does not remove the packaged app. It also does not 
 -   **Different skills after first run:** newer code can sync bundled skills into the data home. A source checkout is not a read-only view of that home.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/switching-to-source.md)
-
-Last updated on

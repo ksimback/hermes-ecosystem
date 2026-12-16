@@ -449,5 +449,3 @@ Papers can be withdrawn after submission. When this happens:
 -   Always check the summary before treating a result as a valid paper
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)
-
-Last updated on

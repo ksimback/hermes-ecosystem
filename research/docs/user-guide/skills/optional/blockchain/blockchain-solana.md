@@ -239,5 +239,3 @@ python ~/.hermes/skills/blockchain/solana/scripts/solana_client.py stats
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-solana.md)
-
-Last updated on

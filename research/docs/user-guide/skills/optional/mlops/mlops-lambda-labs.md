@@ -746,5 +746,3 @@ Reboot instance, check drivers
 -   **Blog**: [https://lambda.ai/blog](https://lambda.ai/blog)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)
-
-Last updated on

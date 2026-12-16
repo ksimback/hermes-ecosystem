@@ -492,5 +492,3 @@ Report: topic, layout, style, aspect, language, output path, files created.
 5.  **image\_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-baoyu-infographic.md)
-
-Last updated on

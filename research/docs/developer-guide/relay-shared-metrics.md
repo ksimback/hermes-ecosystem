@@ -224,7 +224,9 @@ Hermes turn, API, tool, and approval hooks
   -> immutable JSON delta package
 ```
 
-Hermes sends an empty `LLMRequest` into the metrics-owned lifecycle. This does not describe the separate managed-execution call through the native runtime documented above. The terminal metrics event contains the model identifier and provider route that Hermes used for the logical call, such as `nvidia/nemotron-3-ultra` through `openrouter`. These identifiers are lowercased and structurally bounded, but they are not normalized through a checked-in model catalog. Pricing and model-family classification belong to the metrics backend. Prompts, responses, endpoints, error text, session IDs, task IDs, and request IDs are not included in the metrics event or package. New calls use `hermes.model_route.count`. Since package schema v3 each route row also carries `call_role` (`primary` or `auxiliary`), `outcome` (`success`, `failed`, `cancelled`) and `error_class`: the error classifier's own `FailoverReason` value (`rate_limit`, `auth`, `context_overflow`, ...) for the last failed attempt of that logical call, or `none`. A `success` row with a non-`none` class is a call that recovered after that error. Auxiliary calls (titles, compression, vision, ...) follow the same rules: one row per logical call however many fallback attempts it took, classified by the same classifier (an HTTP-200 body carrying a provider `error` object is classified from that object), `cancelled` with `none` when Hermes aborted it (`/stop`, Ctrl+C, an interrupt, shutdown), and `unknown` only when the classifier cannot name the failure. An auxiliary call that runs beside the turn (title generation) and finishes under the turn's own live scopes is still counted: its result closes the scope when the turn drains it. Auxiliary rows report `ttft_bucket` `unknown`: most auxiliary calls are not streamed. The previous `hermes.model_call.count` contract remains readable only so pending local counters created by older builds can be exported without losing data.
+Hermes sends an empty `LLMRequest` into the metrics-owned lifecycle. This does not describe the separate managed-execution call through the native runtime documented above. The terminal metrics event contains the model identifier and provider route that Hermes used for the logical call, such as `nvidia/nemotron-3-ultra-550b-a55b` through `openrouter`. These identifiers are lowercased and structurally bounded, but they are not normalized through a checked-in model catalog. Pricing and model-family classification belong to the metrics backend. Prompts, responses, endpoints, error text, session IDs, task IDs, and request IDs are not included in the metrics event or package. New calls use `hermes.model_route.count`. Since package schema v3 each route row also carries `call_role` (`primary` or `auxiliary`), `outcome` (`success`, `failed`, `cancelled`) and `error_class`: the error classifier's own `FailoverReason` value (`rate_limit`, `auth`, `context_overflow`, ...) for the last failed attempt of that logical call, or `none`. A `success` row with a non-`none` class is a call that recovered after that error. Auxiliary calls (titles, compression, vision, ...) follow the same rules: one row per logical call however many fallback attempts it took, classified by the same classifier (an HTTP-200 body carrying a provider `error` object is classified from that object), `cancelled` with `none` when Hermes aborted it (`/stop`, Ctrl+C, an interrupt, shutdown), and `unknown` only when the classifier cannot name the failure. An auxiliary call that runs beside the turn (title generation) and finishes under the turn's own live scopes is still counted: its result closes the scope when the turn drains it. Auxiliary rows report `ttft_bucket` `unknown`: most auxiliary calls are not streamed. The previous `hermes.model_call.count` contract remains readable only so pending local counters created by older builds can be exported without losing data.
+
+[](/docs)**Route truth (v4, additive).** `hermes.model_route.count` and `hermes.model_tokens.sum` also carry `route_class`: `welcome` (the Nous free-tier welcome host), `portal` (the Nous Portal inference host), `other` (any other endpoint) or `unknown` (no usable endpoint; every row recorded before this field). It is derived locally from the endpoint the request was actually sent to, after credential rotation and provider fallback, never from config; the URL and host never leave the machine. Provider stays `nous` on both Nous hosts, so `provider=nous` + `route_class` separates guest from Portal traffic; `route_class` is not a billing or signup signal. An auxiliary logical row reports the class of its final attempt's endpoint (after retries and fallback); each auxiliary attempt row reports its own, with `error_class` from the auxiliary classifier and a Hermes abort read as `cancelled`. The install snapshot reports a configured `auto` provider as `auto`, not `custom`. `hermes.model_attempt.count` {`provider`, `model`, `route_class`, `provider_kind`, `call_role`, `outcome`, `error_class`} has one row per physical provider attempt, scored on the route that attempt used: three OpenRouter 429s then an Anthropic success give three failed OpenRouter attempts plus one successful Anthropic attempt, while the logical route row stays one success. `provider_kind` (`shipped`, `custom`, `local`, `unresolved`) tells apart what `provider=custom` hides without naming it. Provider spellings Hermes resolves to one provider (`nous-portal`, `nousresearch`) export as `nous`. Owner-named model ids (`ft:` fine-tunes, `:ft-`/`/ft-` suffixes, `accounts/<id>/` paths, Bedrock custom or provisioned models) export as `custom` unless a public catalog lists them. Legacy shapes: route rows without `route_class` (and the older shapes listed above) and token rows without `route_class` still validate and drain.
 
 The first consented session start emits an empty `hermes.client.active` Relay mark. The agent-scoped subscriber creates a random UUID install identity and uses a transactional compare-and-set to record at most one client-active counter in any rolling 24-hour window. The metric has no dimensions; Hermes version, OS family, architecture, and install method remain bounded package resources. Concurrent Hermes processes share the SQLite latch, so simultaneous starts cannot double-count one install. A later session or task can attempt the mark again, but the subscriber suppresses it until the rolling window expires.
 
@@ -250,7 +252,11 @@ An unattended run a Hermes dispatcher spawned: a kanban worker (`HERMES_SESSION_
 
 `delegated`
 
-A subagent run under a parent task or session (wins over the values above).
+A subagent run under a parent task or session (wins over the values above). A spawned `delegate_task` child reports its parent turn's `execution_surface` (and gateway `platform`) when the same agent runtime holds that parent; before this, children read surface `other`.
+
+`background_review`
+
+A detached background review fork (memory/skill review after a turn). It shares the user's session id and platform, so it used to read `delegated`; it is never a user turn, session or engaged turn.
 
 `gateway_message`
 
@@ -432,6 +438,18 @@ platform, disposition (`queued`/`steered`/`interrupted`/`merged`/`dropped`/`othe
 
 How often people message an agent that is still busy in their chat, and how long that message waits before the agent sees it. One row per human message that arrives while the chat's turn is running (including one that arrives while an earlier queued message's turn runs), counted under the agent that runs the chat (that agent's collection setting decides), recorded once its fate is known: `queued` (ran later as its own turn), `steered` (delivered into the running turn: `busy_input_mode: steer`, or an interrupt-mode correction that redirects the turn), `interrupted` (stopped the running turn, then ran as the next one), `merged` (folded into another busy message of the same burst; its wait is until that message reached the agent), `dropped` (never ran: cleared by `/stop` or `/new`, refused, deleted with its chat, or over the queue cap). The wait runs from arrival to its own turn starting or the steer landing, `never` when dropped. Commands, approval answers, internal events and background-process notifications are not counted. A message still queued when the gateway restarts is not counted: its saved row runs in the next process. The same holds for a message saved behind a paused queue (the user is told it is saved): it counts as `queued` only if this process later runs it, never as `dropped`.
 
+`hermes.telemetry.delivery`
+
+event (`sent`/`rejected`/`deferred`/`retried`/`expired`/`overflow`)
+
+Whether this install's counts actually reach the service, so a fleet number can be read against its own loss. `sent` = the service stored a package (202); `rejected` = a permanent 400/413; `deferred` = a transient failure (offline, 5xx, 429, 403/404) parked the package for a later pass; `retried` = an in-pass retry after a transient failure; `expired` = a package the user agreed to send was abandoned unsent (its sender crashed or lost its claim on every one of 25 tries, or local retention removed it); `overflow` = writes a store locked by another process could not keep (the value is how many were lost; counter increments are folded first, so only stateful updates are ever dropped). Recorded only in a profile whose send consent is on, in the same transaction as the outbox change it describes. Not activity: a day holding only delivery rows sends no package (see A.9).
+
+`hermes.task_reconciliation.count`
+
+execution\_surface, entrypoint, event (`interrupted`; `opened`/`closed`/`unresolved` reserved)
+
+Task runs a process left open because it died without closing them (SIGKILL, OOM kill, a hard crash): the gap between `hermes.task_run.started` and `hermes.task_run.finished`. While it has open tasks, each process keeps a small ledger (surface, entrypoint and a count per pair, its pid and start time) in the agent that owns those tasks; a graceful exit closes the tasks and deletes it. The next start in that agent reports one `interrupted` row per open task only when the owner is provably gone (its pid no longer exists or now belongs to a different process); a live or unverifiable owner keeps its ledger. A ledger is deleted only after its rows are saved (claimed by one reporter at a time, bounded to 32 ledgers and 64 rows each per start), and a start or opt-out with collection off deletes ledgers unreported. A client disconnect on the API server is not an interruption: the process lives and finishes the task itself.
+
 Replies the relay connector carries report the platform the conversation lives on (the inbound's platform, else the platform the connector fronts when it fronts exactly one), never `relay`; `relay` remains only when neither is known. A turn whose inbound the connector did not stamp is still a gateway message (`execution_surface=gateway`, task/session `platform=relay`). `hermes.platform.health` for the relay connector stays `relay`: its one socket fronts several platforms, so a connect or drop belongs to none of them alone.
 
 #### [Desktop app: what gets used, what gets in the way, what gets turned off](#desktop-app-what-gets-used-what-gets-in-the-way-what-gets-turned-off)Copy Anchor Link
@@ -494,9 +512,9 @@ Signals that a feature is unwanted: a pane closed within 5s of opening, a dialog
 
 `hermes.desktop.onboarding`
 
-step (first-run steps: provider picker, sign-in, API key, local endpoint, model pick, choose later, free-tier screen, guided setup cards, consent, first message), event (`reached`/`completed`/`abandoned`)
+step (first-run steps: provider picker, sign-in, API key, local endpoint, model pick, choose later, free-tier screen, guided setup cards, consent, first message, first message with no earlier first-run step), event (`reached`/`completed`/`abandoned`)
 
-Where first run stops. Each step event once per agent (latched in a small per-agent file); `abandoned` is a step still open when the app next starts. First run happens before the consent question, so until it is answered the app holds the step events in memory only (never on disk, never sent) and records them if the user opts in during that app session; a "no" or quitting first discards them. Switching collection off in the Desktop deletes those latches with the app's own copy.
+Where first run stops. Each step event once per agent: the agent's metrics store records the row and its once-only claim in one write, and the app keeps resending a step until that write is confirmed, so a backend restart or timeout no longer loses it (a resend is counted once). `abandoned` is a step still open when the app next starts. First run happens before the consent question, so until it is answered the app holds the step events in memory only (never on disk, never sent) and records them if the user opts in during that app session; a "no" or quitting first discards them. `consent` only ever reports a yes, so it is not a rate. A first message counts as `first_message` only when an earlier first-run step is on record; otherwise (a later opt-in, or an agent set up elsewhere) it is `first_message_unattributed`, kept apart so it never inflates the funnel. Steps are separate counters, not a per-install join: compare them only within one cohort. Switching collection off in the Desktop deletes the claims with the app's own copy. Older clients latched in a per-agent file and marked a step sent before delivery; those files are still honoured (never re-counted) and deleted with the claims.
 
 The signed-in free-plan limit card records `kind=limit_card_shown`, `detail=free_plan_limit` under `hermes.desktop.friction`. Its **View plans** button and the matching composer link both count as `action=view_plans`, `via=click`. These opt-in aggregates contain neither the blocked prompt nor an account or organization ID; they cannot identify who subsequently subscribed.
 
@@ -1003,6 +1021,13 @@ Remote delivery is opt-in and off by default. Reusing the persistent local ident
 
 The install identity is scoped to one `HERMES_HOME`. To reset it, stop Hermes processes and remove `$HERMES_HOME/telemetry/shared_metrics`. This deliberately removes the old identity, aggregate database, and queued local packages together; the next consented session creates a new identity. Disabling shared metrics stops new collection but does not silently delete previously collected local state.
 
+### [Install origin and Desktop pre-apply stage](#install-origin-and-prepare-stage)Copy Anchor Link
+
+Added inside package schema v4, additive only.
+
+-   `hermes.extension.install.count` gains `origin`: who asked for the install. `user` (a CLI command, a slash command, a dashboard / Desktop / TUI click, the MCP add forms), `agent` (the agent's `manage_catalog` / `manage_connections` tools), `default` (the default-plugins pass that installs `default: true` catalog plugins into every home), `migration` (the left-core and memory-provider migrations), `dependency`, `repair`, else `unknown`. The outermost caller names it, so an agent tool driving the user-facing install path stays `agent`. Reliability is still measured over every origin; deliberate adoption is the `user` + `agent` rows. MCP servers that the connectors tool installs (plain and OAuth) and servers an OAuth sign-in adds from the dashboard or Desktop are now counted once at their terminal outcome (`success` at the config commit, `failed` with the probe's class); a sign-in for a server already configured is not an install, and a cancel before the commit is neither. Server names still read `custom`. Legacy shape: rows without `origin` (and the older rows without `failure_class` / `registry`) still validate and drain.
+-   `hermes.update.run` `failed_stage` gains `prepare` for Desktop packaged self-updates: the run died in the checks the updater runs on the download BEFORE the installer starts. Earlier Desktop builds reported that step as `verify`, so `verify` rows from older clients are ambiguous between pre- and post-apply and are not relabelled. A Desktop failure still reads `failure_class` `unknown`; `hermes update` keeps `interrupted` as its own failure class.
+
 ## [Smoke Test](#smoke-test)Copy Anchor Link
 
 Run a real Hermes CLI turn against the deterministic local model server:
@@ -1162,6 +1187,46 @@ The ingest contract says senders should delete a package from their outbox on `2
 
 The `install_id` field inside the package body is transmitted as the generator wrote it (rewritten from the row's frozen `sent_install_id`, which records the same value). No other payload field changes, nothing is added, and the service treats the whole body as opaque. Payload schema evolution therefore stays a sender-side concern, as before.
 
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)
+### [A.9 Delivery health and the retry budget](#delivery-health)Copy Anchor Link
 
-Last updated on
+-   **Transient failures never strand a package.** Transport errors, 5xx, 429 and 403/404 give their send claim back; `send_attempts` now counts only claims that never settled (the sender crashed or its lease lapsed mid-send). After 25 such claims the row becomes `send_state = 'expired'` with a warning, instead of staying `pending` and invisible until retention deletes it. Before this, about 6 hours of active use while offline (25 passes at the 15-minute floor) silently stranded every queued package.
+-   **Backoff grows, so an outage stays cheap.** A new additive `transient_failures` column doubles the per-package wait after each consecutive transient failure (15 minutes, 30 minutes, then hourly), and a package that already failed gets one request per pass instead of three, so a long outage costs at most one request an hour per queued package and a package goes out within an hour of the network coming back. A 429's `Retry-After` still applies to the first failure. Send consent is re-read before every POST, including in-pass retries.
+-   **A wedged store folds, then counts.** The in-memory queue of writes a busy store could not take stays bounded at 1,024 entries. Plain counter increments are folded by key first (they are additive and commute), so they are never lost; stateful updates (rollup closures, daily latches) keep their order and are never merged. Only what still does not fit is dropped, logged, and counted as `overflow` inside the next write that commits, never through the busy queue itself.
+-   **Health rows are not activity.** A period whose only unsent rows are `hermes.telemetry.delivery` opens no package; those rows ride the next package of the same day and resource, or are pruned with local history. Without this, each send would create the next day's package and an idle install would keep reporting itself active.
+-   **Legacy shapes.** Earlier clients send no `hermes.telemetry.delivery` rows and hold transient-failed packages as `pending` with `send_attempts` up to 25. Earlier readers of the same database ignore the new column and select only `send_state` NULL or `pending`, so they never resend an `expired` row.
+
+### [A.10 Desktop onboarding delivery (legacy shapes)](#a9-desktop-onboarding-delivery)Copy Anchor Link
+
+Decision record for `hermes.desktop.onboarding`. The row shape is unchanged (`step` x `event`, closed sets); one step value was added.
+
+Older clients
+
+Current clients
+
+Backend claim
+
+O\_EXCL file `telemetry/shared_metrics/desktop_onboarding/<step>.<event>`, created before the row was emitted
+
+`telemetry_state` key `desktop_onboarding:<step>.<event>`, written in the same transaction as the row
+
+RPC reply
+
+`{ok: true}` always
+
+`{ok: true, recorded: <bool>}`; `false` = collection off here or the store did not commit
+
+Renderer
+
+marked `sent` before the request; rejections swallowed; in-memory queue dropped on scope switch
+
+`sent` dedupes; a `:frames:onboarding:unacked` list keeps the step until a reply settles it, resent on flush/tick
+
+First message
+
+`first_message` once any other step (including `consent`) was on record
+
+`first_message` needs a first-run step other than `consent`; otherwise `first_message_unattributed`
+
+An older latch file still settles its step without a second row, and is deleted with the store claims when collection is turned off. Rows sent by older clients may lack steps lost to a failed emit and may count late opt-ins as `first_message`; they are not re-labelled. Nothing new is persisted before the consent answer, and the unacknowledged list is purged with the rest of the scope's local record on withdrawal.
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)

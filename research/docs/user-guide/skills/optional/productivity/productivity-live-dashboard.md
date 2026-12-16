@@ -145,5 +145,3 @@ Done when the user has either seen the rendered page or been told exactly where 
 -    The dashboard was shown in the preview pane (desktop) or its path reported (elsewhere).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-live-dashboard.md)
-
-Last updated on

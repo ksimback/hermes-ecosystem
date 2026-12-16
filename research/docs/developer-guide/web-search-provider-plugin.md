@@ -360,5 +360,3 @@ my-backend-web = "my_backend_web_package"
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/web-search-provider-plugin.md)
-
-Last updated on

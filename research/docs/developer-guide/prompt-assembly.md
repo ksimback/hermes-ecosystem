@@ -368,5 +368,3 @@ The architecture is intentionally optimized to:
 -   [Gateway Internals](/docs/developer-guide/gateway-internals)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/prompt-assembly.md)
-
-Last updated on

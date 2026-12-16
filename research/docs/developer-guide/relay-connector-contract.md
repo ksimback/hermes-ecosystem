@@ -390,6 +390,10 @@ This is the per-`user_id` owner-only routing the connector enforces in `WsGatewa
 
 **Opt-out is connector-authoritative.** Deprovisioning an instance (`POST /manage/deprovision`) drops its author bindings (so its users stop resolving to it) **and** revokes its per-gateway secret (so its socket can no longer authenticate — the next WS upgrade is closed **4401**). A gateway that sees a **4401 close after a previously-successful handshake** treats it as a terminal revocation: it stops reconnecting and reports the relay platform as **disabled** (not a retryable error). A 4401 _before_ any successful handshake stays retryable (a cold-start / not-yet-provisioned race, not a revocation).
 
+**Reconnect cadence.** After any other unexpected close the gateway re-dials on a full-jitter exponential ladder: each wait is uniform in `[0, window]`, the window starting at 5 s and doubling per attempt up to 60 s. A connection that is accepted and dropped again soon after still counts as an attempt; only one that stayed up 60 s after its descriptor puts the next drop back on the first window. So when the connector closes every socket at once (a restart), the fleet comes back spread over about 5 s rather than in one instant. A connector that wants a gentler return can close with **1013** (Try Again Later), which makes the gateway skip one rung (first window 10 s after a healthy connection). **1001** (Going Away) and **1012** (Service Restart) are treated as a planned restart and use the normal ladder: the first window after a healthy connection, a higher rung after a short-lived one. No other close code or reason changes the cadence. The two exceptions are the one immediate fresh-token re-dial after a post-handshake 4401 (above) and the wake after a deliberate `go_dormant()` close (§3.2), which re-dials on its own short cadence until the connector answers.
+
+During an unexpected reconnect, outgoing messages, media, follow-ups, edits, prompts and final draft seals for a previously acknowledged identity wait up to 5 s (or the outbound timeout if shorter) for that identity's new descriptor before the first write. Control requests do not wait for this reconnect. The transport never replays a frame after a write attempt.
+
 ### [3.2 Going-idle / buffered-flip primitive (§5.3)](#32-going-idle--buffered-flip-primitive-53)Copy Anchor Link
 
 A scale-to-zero PRIMITIVE (not the behaviour — nothing here decides to sleep or suspends a machine; a later workstream consumes these frames). It lets a gateway enter a drain/idle transition without losing inbound that arrives while it is gone, by making the connector buffer for that instance and replay on reconnect.
@@ -744,5 +748,3 @@ Changes take effect on gateway restart; no connector involvement.
 -   The connector's first PR references the commit SHA of this file it implements against.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-connector-contract.md)
-
-Last updated on

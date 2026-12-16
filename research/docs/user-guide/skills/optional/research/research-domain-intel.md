@@ -211,5 +211,3 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 _Contributed by [@FurkanL0](https://github.com/FurkanL0)_
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)
-
-Last updated on

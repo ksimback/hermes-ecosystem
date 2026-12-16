@@ -257,5 +257,3 @@ Common gotchas:
 -   The [`hermes-agent` skill](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent) lets the agent install and switch pets for you on request (see its `references/petdex.md`).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/pets.md)
-
-Last updated on

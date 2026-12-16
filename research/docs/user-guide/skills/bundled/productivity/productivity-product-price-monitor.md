@@ -116,5 +116,3 @@ When a condition is met, the alert includes: exact item/variant, observed all-in
 -    Alerts carry all-in price, source currency, timestamp, and source link.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-product-price-monitor.md)
-
-Last updated on

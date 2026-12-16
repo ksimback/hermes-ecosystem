@@ -265,5 +265,3 @@ Check whether something is invoking `s6-svscanctl -t` or `/run/s6/basedir/bin/ha
 -   `hermes-tool-quirks`: Specific Hermes-tool workarounds (sed/grep/etc.) — load when debugging the s6 stack's interaction with hermes built-in tools.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md)
-
-Last updated on

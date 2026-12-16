@@ -562,5 +562,3 @@ That progression keeps the debugging surface small.
 -   [Configuration](/docs/user-guide/configuration)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-voice-mode-with-hermes.md)
-
-Last updated on

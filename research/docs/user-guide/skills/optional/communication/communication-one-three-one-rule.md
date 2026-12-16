@@ -126,5 +126,3 @@ Agent:
 5.  Verify under load with a simple stress test against a flaky endpoint mock.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)
-
-Last updated on

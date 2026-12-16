@@ -191,5 +191,3 @@ On Browserbase, this is the only reliable path for iframe interaction — statel
 Unit tests (`tests/browser/test_browser_supervisor.py`) use an asyncio mock CDP server that speaks enough of the protocol to exercise all state transitions: attach, enable, navigate, dialog fire, dialog dismiss, frame attach/detach, child target attach, session teardown. Real-backend E2E (Browserbase + local Chromium-family browser) is manual — exercise via `/browser connect` to a live Chromium-family browser and run the dialog/frame test cases described above.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/browser-supervisor.md)
-
-Last updated on

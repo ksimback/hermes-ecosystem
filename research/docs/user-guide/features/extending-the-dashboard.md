@@ -1323,5 +1323,3 @@ Register into a named shell slot.
 **I want to ship a plugin on PyPI.** Dashboard plugins are installed by directory layout, not by pip entry point. The cleanest distribution path today is a git repo the user clones into `~/.hermes/plugins/`. A pip-based installer for dashboard plugins is not currently wired up.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/extending-the-dashboard.md)
-
-Last updated on

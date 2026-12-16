@@ -743,5 +743,3 @@ To add a new optional skill to the repository:
 4.  Submit a pull request — the skill will appear in this catalog and get its own docs page once merged
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/optional-skills-catalog.md)
-
-Last updated on

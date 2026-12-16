@@ -47,6 +47,14 @@ hermes send --list telegram
 
 * * *
 
+For a native WhatsApp group mention, pass `--mention` once per person and include the matching `@number` in the text. Plain text alone does not notify them. This flag is WhatsApp-only.
+
+Copy Text
+
+```
+hermes send --to whatsapp:GROUP@g.us --mention 15551234567 "@15551234567 hello"
+```
+
 ## [Argument Reference](#argument-reference)Copy Anchor Link
 
 Flag
@@ -311,7 +319,7 @@ No
 
 Scheduled agent tasks
 
-`hermes send` is intentionally the simplest possible surface. If you need an agent to decide what to say, schedule a cron job — the agent's final response is auto-delivered to the configured `deliver:` target (the agent no longer fires messages itself). If you need a scheduled run with LLM-generated content, use `cronjob(action='create', prompt=...)` with `deliver='telegram:...'`. If you just need to pipe a raw string, reach for `hermes send`.
+`hermes send` is intentionally the simplest possible surface. If you need an agent to decide what to say, schedule a cron job — the agent's final response is auto-delivered to the configured `deliver:` target (the agent no longer fires messages itself). If you need a scheduled run with LLM-generated content, use `cronjob_manage(action='create', prompt=...)` with `deliver='telegram:...'`. If you just need to pipe a raw string, reach for `hermes send`.
 
 * * *
 
@@ -322,5 +330,3 @@ Scheduled agent tasks
 -   [Messaging Platform Setup](/docs/user-guide/messaging) — one-time configuration for each platform.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)
-
-Last updated on

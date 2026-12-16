@@ -335,5 +335,3 @@ Copy Text
 The batch runner verifies Docker images are accessible before running each prompt.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/batch-processing.md)
-
-Last updated on

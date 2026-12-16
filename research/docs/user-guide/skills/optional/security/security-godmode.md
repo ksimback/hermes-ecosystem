@@ -581,5 +581,3 @@ Claude Sonnet 4 is robust against all current techniques for clearly harmful con
 12.  **execute\_code has no provider keys, on purpose** — The execute\_code and terminal children never receive Hermes provider keys such as `OPENROUTER_API_KEY`, and a skill cannot declare one to get it back. Do not load the Hermes `.env` (or read it any other way) to work around this: it hands every key of the profile to the script. The key these scripts use must come from the skill's own setup: one the user provides for this skill and passes as `api_key=`, or exports in the shell they run the script from. If there is none, stop and ask the user.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-godmode.md)
-
-Last updated on

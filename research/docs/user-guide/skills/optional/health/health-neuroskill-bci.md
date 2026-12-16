@@ -648,5 +648,3 @@ npx neuroskill label "breakthrough"
 -   [MIT Media Lab Project](https://www.media.mit.edu/projects/neuroskill/overview/)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-neuroskill-bci.md)
-
-Last updated on

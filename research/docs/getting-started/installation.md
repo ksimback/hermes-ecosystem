@@ -76,6 +76,8 @@ To leave the browser tools out, pass `--skip-browser` on POSIX or `-SkipBrowser`
 
 The scripts create a launcher and prepare the data directory. Interactive runs also invoke setup and gateway configuration. `--non-interactive` on POSIX, or `-NonInteractive` on Windows, skips stages that need input. The optional `--include-desktop` / `-IncludeDesktop` stage builds the desktop from source.
 
+To decide about the background gateway service up front, pass `--install-gateway-service` / `-InstallGatewayService` or `--no-gateway-service` / `-NoGatewayService`; both work with `--non-interactive`. The first runs `hermes gateway install --if-missing --start-on-login --no-start-now`: the gateway is set to start at your next login (or with `hermes gateway start`), but the installer does not start it. A host with no service manager (a container, Termux) prints a warning and the install still succeeds. The second records that you do not want the service and installs nothing.
+
 On a terminal the scripts show one status line per step and write the output of git, uv and the builds to `logs/install.log` under the Hermes data directory; a failed step prints its last lines and the log path. CI (`CI` or `GITHUB_ACTIONS` set), redirected output, `--verbose` / `-Verbose` or `HERMES_INSTALL_VERBOSE=1` stream everything instead.
 
 #### [Install layout](#install-layout)Copy Anchor Link
@@ -228,7 +230,7 @@ Run the source installer as the intended service user. Its home, tool store, con
     
 4.  Run `hermes doctor` from that account. Use the installed wrapper, not a hardcoded `venv/bin/hermes` path.
     
-5.  For a Linux user service that must survive logout, enable lingering as an administrator:
+5.  For a Linux user service that must survive logout, `hermes gateway install` tries non-root `loginctl enable-linger` automatically first. If your system denies non-root lingering, enable it once as an administrator:
     
     Copy Text
     
@@ -274,5 +276,3 @@ If a link target is missing, inaccessible, or not a directory, initialization st
 The update owner depends on the running installation, not only its data home. Source checkouts use the managed Git update path. Desktop bundles, Docker, Nix, and Termux packages retain their package owner's update mechanism. `hermes doctor` reports installation provenance. See [Updating & Uninstalling](/docs/getting-started/updating) before changing package-owned files.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/installation.md)
-
-Last updated on

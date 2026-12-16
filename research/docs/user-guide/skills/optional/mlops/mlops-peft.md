@@ -686,5 +686,3 @@ TrainingArguments(learning_rate=1e-4)
 -   **Models**: [https://huggingface.co/models?library=peft](https://huggingface.co/models?library=peft)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-peft.md)
-
-Last updated on

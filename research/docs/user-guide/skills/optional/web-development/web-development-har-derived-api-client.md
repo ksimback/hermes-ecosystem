@@ -198,5 +198,3 @@ python3 scripts/har_to_client.py ~/.hermes/cache/scratch/wiki.har --host wikiped
 Expect the derivation to print `GET https://en.wikipedia.org/w/rest.php/v1/search/title` with `q` and `limit` params and a JSON `pages` response — then replay it with the Procedure snippet and confirm matching titles come back over plain HTTP.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-har-derived-api-client.md)
-
-Last updated on

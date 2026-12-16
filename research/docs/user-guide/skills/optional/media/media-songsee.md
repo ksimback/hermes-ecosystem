@@ -170,5 +170,3 @@ Output file path
 -   Useful for comparing audio outputs, debugging synthesis, or documenting audio processing pipelines
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/media/media-songsee.md)
-
-Last updated on

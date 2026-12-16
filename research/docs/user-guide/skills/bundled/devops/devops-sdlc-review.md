@@ -253,5 +253,3 @@ Before submitting the verdict, confirm:
 -    No implementation files were edited by the reviewer.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/devops/devops-sdlc-review.md)
-
-Last updated on

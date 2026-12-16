@@ -538,5 +538,3 @@ You've got a working team Telegram assistant. Here are some next steps:
 _Questions or issues? Open an issue on GitHub — contributions are welcome._
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/team-telegram-assistant.md)
-
-Last updated on

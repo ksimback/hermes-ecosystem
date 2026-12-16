@@ -205,5 +205,3 @@ terminal(command="gh pr comment 86 --body '<review>'", workdir="~/project")
 7.  **Parallel is fine** — run multiple Codex processes at once for batch work
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md)
-
-Last updated on

@@ -708,5 +708,3 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 -   Do not claim browser verification unless it actually happened.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-claude-design.md)
-
-Last updated on

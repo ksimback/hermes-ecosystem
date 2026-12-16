@@ -334,5 +334,3 @@ Status is `Running`. The active run appears in the Run History section with outc
 -   `hermes kanban notify-subscribe <task> --platform telegram --chat-id <id>` — get a gateway ping when a specific task finishes.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-tutorial.md)
-
-Last updated on

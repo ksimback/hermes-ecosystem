@@ -356,6 +356,36 @@ No
 
 Allow all senders (not recommended)
 
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)
+`EMAIL_IMAP_SECURITY`
 
-Last updated on
+No
+
+`tls`
+
+IMAP connection security: `tls`, `starttls` or `plain`
+
+`EMAIL_SMTP_SECURITY`
+
+No
+
+`tls` on port 465, else `starttls`
+
+SMTP connection security: `tls`, `starttls` or `plain`
+
+`EMAIL_IMAP_TLS_VERIFY`
+
+No
+
+`true`
+
+Verify the IMAP server certificate; disable only for loopback bridges
+
+`EMAIL_SMTP_TLS_VERIFY`
+
+No
+
+`true`
+
+Verify the SMTP server certificate; disable only for loopback bridges
+
+[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/email.md)

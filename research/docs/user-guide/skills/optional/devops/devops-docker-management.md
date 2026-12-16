@@ -404,5 +404,3 @@ When reviewing or creating a Dockerfile, suggest these improvements:
 7.  **Use slim/alpine bases** — `python:3.12-slim` not `python:3.12`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-docker-management.md)
-
-Last updated on

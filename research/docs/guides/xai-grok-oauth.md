@@ -152,7 +152,7 @@ Copy Text
 model:
   default: grok-4.6
   provider: xai-oauth
-  base_url: https://api.x.ai/v1
+  base_url: https://cli-chat-proxy.grok.com/v1
 ```
 
 ### [Provider aliases](#provider-aliases)Copy Anchor Link
@@ -162,10 +162,10 @@ All of the following resolve to `xai-oauth`:
 Copy Text
 
 ```
-hermes --provider xai-oauth        # canonical
-hermes --provider grok-oauth       # alias
-hermes --provider x-ai-oauth       # alias
-hermes --provider xai-grok-oauth   # alias
+hermes chat --provider xai-oauth        # canonical
+hermes chat --provider grok-oauth       # alias
+hermes chat --provider x-ai-oauth       # alias
+hermes chat --provider xai-grok-oauth   # alias
 ```
 
 ## [Direct-to-xAI Tools (TTS / Image / Video / Transcription / X Search)](#direct-to-xai-tools-tts--image--video--transcription--x-search)Copy Anchor Link
@@ -364,5 +364,3 @@ This clears both the singleton OAuth entry in `auth.json` and any credential-poo
 -   [Voice & TTS](/docs/user-guide/features/tts)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/xai-grok-oauth.md)
-
-Last updated on

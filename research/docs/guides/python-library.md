@@ -386,9 +386,9 @@ Custom system prompt (not saved to trajectories)
 
 `int`
 
-`500`
+`sys.maxsize`
 
-Max tool-calling iterations per conversation
+Effectively unlimited tool-calling iterations unless you set a cap
 
 `skip_context_files`
 
@@ -444,8 +444,6 @@ warning
 
 -   **Thread safety**: Create one `AIAgent` per thread or task. Never share an instance across concurrent calls.
 -   **Resource cleanup**: The agent automatically cleans up resources (terminal sessions, browser instances) when a conversation ends. If you're running in a long-lived process, ensure each conversation completes normally.
--   **Iteration limits**: The default `max_iterations=500` is generous. For simple Q&A use cases, consider lowering it (e.g., `max_iterations=10`) to prevent runaway tool-calling loops and control costs.
+-   **Iteration limits**: Pass a positive `max_iterations` (for example, `max_iterations=10` for a short Q&A task) to bound tool-calling iterations. This is not a dollar limit: the cost of one iteration varies.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/python-library.md)
-
-Last updated on

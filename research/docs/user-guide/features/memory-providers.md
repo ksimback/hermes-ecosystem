@@ -1298,5 +1298,3 @@ ByteRover and RetainDB found no maintainer, so they moved to the [Hermes Labs](h
 See the [Developer Guide: Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin) for how to create your own.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/memory-providers.md)
-
-Last updated on

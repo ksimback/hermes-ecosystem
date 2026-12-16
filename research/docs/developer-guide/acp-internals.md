@@ -196,5 +196,3 @@ ACP temporarily installs an approval callback on the terminal tool during prompt
 -   `pyproject.toml` — `[acp]` optional dependency + `hermes-acp` script
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/acp-internals.md)
-
-Last updated on

@@ -230,5 +230,3 @@ Do NOT report success from the deploy log alone. Before telling the user anythin
 Then report the live URL to the user, along with the deploy tag they can roll back to.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/web-development/web-development-publish-site.md)
-
-Last updated on

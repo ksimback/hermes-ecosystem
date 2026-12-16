@@ -344,5 +344,3 @@ Success criteria:
 6.  Exit interactive sessions with Ctrl+C or kill, never `/exit`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md)
-
-Last updated on

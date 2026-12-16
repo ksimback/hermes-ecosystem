@@ -630,5 +630,3 @@ Not-great first servers:
 -   [Slash Commands](/docs/reference/slash-commands)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/use-mcp-with-hermes.md)
-
-Last updated on

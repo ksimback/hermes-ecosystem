@@ -680,5 +680,3 @@ Confirm on the "Keys and tokens" page; ID ends in `MTpjaQ`
 -   Hermes adaptation: reformatted for Hermes skill conventions; safety guardrails preserved verbatim.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/social-media/social-media-xurl.md)
-
-Last updated on

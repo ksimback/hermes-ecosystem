@@ -366,8 +366,8 @@ Copy Text
       compression = {
         enabled = true;
         threshold = 0.85;
-        summary_model = "google/gemini-3-flash-preview";
       };
+      auxiliary.compression.model = "google/gemini-3-flash-preview";
       memory = { memory_enabled = true; user_profile_enabled = true; };
       display = { compact = false; personality = "kawaii"; };
       agent = { max_turns = 60; verbose = false; };
@@ -902,15 +902,19 @@ users.users.your-username.linger = true;
 Copy Text
 
 ```
-# anywhere else
-sudo loginctl enable-linger your-username
+# anywhere else (non-Nix installs using `hermes gateway install` try non-root `loginctl enable-linger` automatically first; Home Manager requires enabling it yourself — use `sudo` if non-root is denied)
+loginctl enable-linger your-username   # or: sudo loginctl enable-linger your-username
 ```
 
 macOS has no equivalent option. A `launchd` agent with `RunAtLoad` starts at login and continues to run.
 
-### [Running the Desktop / Dashboard Backend](#running-the-desktop--dashboard-backend)Copy Anchor Link
+### [Running the Desktop / Dashboard Backend _(legacy)_](#running-the-desktop--dashboard-backend)Copy Anchor Link
 
-`gateway.enable` runs the messaging gateway for Telegram, Discord, Slack and the other platforms. A Hermes Desktop **remote** connection and the web dashboard connect to a _different_ process, which is `hermes serve` or `hermes dashboard`. (A Desktop running on the same host attaches to the gateway itself via `hermes gateway ensure`.) `backend.mode` runs that process with the gateway:
+Prefer the gateway Webapp
+
+New deployments should enable the gateway's built-in **Webapp** on port `9120` ([Running the Webapp](#running-the-webapp) below) instead of `backend.mode`. Standalone `backend.mode` (`serve` / `dashboard` on port `9119`) is legacy and kept here for existing Nix configs migrating via [Moving the Backend to the Gateway](#moving-the-backend-to-the-gateway).
+
+`gateway.enable` runs the messaging gateway for Telegram, Discord, Slack and the other platforms. The legacy `backend.mode` option runs a separate standalone process alongside the gateway:
 
 Copy Text
 
@@ -2228,5 +2232,3 @@ Requires `nixos-rebuild switch` to update the per-user profile
 Rebuild and restart: `nixos-rebuild switch && systemctl restart hermes-agent`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/nix-setup.md)
-
-Last updated on

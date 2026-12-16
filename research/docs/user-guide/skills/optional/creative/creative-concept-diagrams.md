@@ -759,5 +759,3 @@ Chemistry
 atoms, bonds, curved arrows, transition state, energy profile
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)
-
-Last updated on

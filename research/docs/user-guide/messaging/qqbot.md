@@ -25,5 +25,3 @@ Upgrading from a release that bundled QQ Bot
 Nothing to do. Every agent that was already using QQ Bot (`QQ_APP_ID` plus `QQ_CLIENT_SECRET` in its `.env`, `app_id` and `client_secret` in `platforms.qqbot.extra`, `platforms.qqbot` enabled in `config.yaml`, or the `hermes-qqbot` toolset listed for another platform) gets the plugin installed automatically from the catalog by `hermes update`, or the first time the agent runs (CLI or gateway start; this honours `security.allow_lazy_installs`). A failed attempt is retried with a backoff; `hermes update` always retries. Either way it is installed once per agent: if you later remove the plugin (`hermes plugins remove qqbot`), it stays removed. That includes the idle copy Hermes installed by default before QQ Bot left core: if you removed it, QQ Bot is off after the update, and starts say so with the command to get it back (`hermes plugins install qqbot`).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/qqbot.md)
-
-Last updated on

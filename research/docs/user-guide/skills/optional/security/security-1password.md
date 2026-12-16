@@ -206,5 +206,3 @@ For non-interactive use outside Hermes, authenticate with `OP_SERVICE_ACCOUNT_TO
 -   [https://developer.1password.com/docs/service-accounts/](https://developer.1password.com/docs/service-accounts/)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-1password.md)
-
-Last updated on

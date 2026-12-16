@@ -180,7 +180,9 @@ Switching mode changes where scripts run and which interpreter runs them, not wh
 
 ## [Persistent session kernel](#persistent-session-kernel)Copy Anchor Link
 
-Calls reuse a Python child for the same session, execution mode, interpreter, working directory, and tool set. Imports, variables, and loaded data can persist between cells. The child environment is fixed when the kernel starts.
+Calls reuse a Python child for the same session, execution mode, interpreter, and tool set. Imports, variables, and loaded data can persist between cells. The child environment is fixed when the kernel starts.
+
+Changing directory with `terminal` (`cd some/dir`) keeps the same kernel: the next cell runs in the new directory with its variables intact. A cell's own `os.chdir()` also carries over to later cells until the terminal directory changes again.
 
 Pass `reset: true` to discard that kernel state. A timeout or interrupted kernel can also lose it. Do not assume that a later terminal environment change is already visible inside an existing kernel. The old `code_execution.kernel_mode` setting is no longer a separate switch.
 
@@ -236,7 +238,9 @@ What ends a kernel:
 
 -   **Timeout or interrupt.** A cell that hits the timeout (or is interrupted) kills the kernel process and its state is lost on purpose; the result says so and the next call starts a fresh kernel.
 -   **`reset=true`.** The agent can pass `reset: true` to discard the kernel's state and start clean. This is also the way to pick up environment changes: a kernel's environment is frozen when it spawns, so a newly allowlisted passthrough variable is invisible until the kernel is reset.
--   **Idle timeout and eviction.** Kernels die with the session, after `code_execution.kernel_idle_timeout` idle seconds (default 1800), or when more than `code_execution.max_session_kernels` (default 4) top-level sessions' kernels are alive and the oldest is evicted (running subagents' kernels do not count against the cap).
+-   **Idle timeout and eviction.** Kernels die with the session, after `code_execution.kernel_idle_timeout` idle seconds (default 1800), or when more than `code_execution.max_session_kernels` (default 4) top-level sessions' kernels are alive and the oldest is evicted (running subagents' kernels do not count against the cap). A kernel can also exit on its own. In each of these cases the session's next call that starts a replacement reports `state_lost: true` and a `note` naming the cause, so the agent knows why its earlier variables are gone instead of guessing from a `NameError`. A report that cannot be delivered (the replacement fails to start and the call falls back to a one-shot run) waits for the following call. `reset=true`, `/new` and session close are deliberate and report nothing.
+
+Every desktop chat, and every chat a gateway serves, shares one backend process and therefore one cap (local and remote-backend kernels are counted separately). If more chats use `execute_code` at the same time than the cap allows, raise `max_session_kernels`: an idle kernel costs tens of MB.
 
 **Edited modules.** A kernel keeps every module it has imported, so after a project file is edited the next cell still runs the code that was loaded earlier. When that happens the result carries a warning naming the edited modules (`warning` on the local kernel, `kernel.warning` on remote backends), and the agent can either `importlib.reload()` them or pass `reset: true`. Kernel state is never discarded for this; standard-library and installed packages are not watched.
 
@@ -405,5 +409,3 @@ Needs API keys in environment
 Code execution is available on **Linux, macOS, and Windows**. On Linux and macOS the RPC channel uses a Unix domain socket; on Windows, where `AF_UNIX` is unreliable, Hermes automatically falls back to a loopback TCP socket for the sandbox RPC transport. Remote terminal backends (Docker/SSH/Modal/etc.) use a file-based RPC transport instead and additionally require Python 3 inside the backend.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/code-execution.md)
-
-Last updated on

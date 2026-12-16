@@ -356,5 +356,3 @@ When `compression.context_timeout_seconds > 0` (the default), Hermes runs the wh
 -   [Plugins](/docs/user-guide/features/plugins) — general plugin system overview
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/context-engine-plugin.md)
-
-Last updated on

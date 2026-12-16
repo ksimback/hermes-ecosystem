@@ -292,5 +292,3 @@ For Drive operations, use `drive.sh` or the Drive API. For broader account and s
 Full docs: [https://here.now/docs](https://here.now/docs)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-here-now.md)
-
-Last updated on

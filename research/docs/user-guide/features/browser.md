@@ -591,5 +591,3 @@ print(js("[...document.querySelectorAll('article h2 a')].map(a => a.textContent.
 -   **No terminal, no browser** — `browser_exec` runs Python, so sessions without the `terminal` toolset don't get it.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/browser.md)
-
-Last updated on

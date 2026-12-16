@@ -744,5 +744,3 @@ This skill is an unofficial aid. It is not affiliated with or endorsed by ASD or
 -   `references/use-cases.md` — long-form adaptations: error messages, runbooks, incident reports, commits, UI copy, i18n
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-simple-english.md)
-
-Last updated on

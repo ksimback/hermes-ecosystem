@@ -56,13 +56,13 @@ Made with
 
 `hermes profile install` / `update`
 
-`/export` and `/import`, or `hermes profile export` / `import`
+`/backup export` and `/backup import`, or `hermes profile export` / `import`
 
 Pick a **distribution** when the agent is a product you'll keep improving and other people should track: a team's reviewed internal agent, a community release, the same agent deployed to five machines.
 
-Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/export` in chat, hand over the file, they run `/import`. See [Export and import an agent file](#export-and-import-a-profile-file).
+Pick an **export file** when you just want someone to have your setup right now, or you're moving to a new laptop. No repo, no manifest — run `/backup export` in chat, hand over the file, they run `/backup import`. See [Export and import an agent file](#export-and-import-a-profile-file).
 
-The two aren't exclusive. Plenty of authors dogfood an agent, `/export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
+The two aren't exclusive. Plenty of authors dogfood an agent, `/backup export` it to a colleague for a second opinion, then publish it as a distribution once it's worth versioning.
 
 ## [What this means](#what-this-means)Copy Anchor Link
 
@@ -125,7 +125,7 @@ Good fits:
 
 Not a fit:
 
--   **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/export` needs none of that — see [Export and import an agent file](#export-and-import-a-profile-file). Same for backing up or moving an agent to a new machine.
+-   **You want to hand someone your setup once, right now.** A distribution needs a repo, a manifest, and a `.gitignore`. `/backup export` needs none of that — see [Export and import an agent file](#export-and-import-a-profile-file). Same for backing up or moving an agent to a new machine.
 -   **You want to share your desktop theme and layout.** A distribution carries the agent — SOUL, config, skills, cron, MCP, plugins. An export made from the desktop app also carries the look: skin, light/dark mode, custom themes, rail color, and window layout.
 -   **You want to share API keys alongside the agent.** `auth.json`, `.env` and the other credential stores Hermes reads from an agent (`.op.env`, `npmrc`, OAuth and bot token files, `honcho.json`, `mem0.json`, `teams_pipeline_store.json`, `mcp-tokens/`, `vault/`, `proxy/`, browser profiles, platform sessions, and `.ssh/`, `.aws/`, `.gnupg/`, `.kube/`, `.docker/`, `.azure/`, `.config/gh/`, `.config/gcloud/` and `.envrc` at the root or nested under a skill) are deliberately excluded from distributions. Each installer brings their own credentials. (Export files strip them too.)
 -   **You want to share memories / sessions / conversation history.** Those are user data, not distribution content. Never shipped. (Export files are different here — read [what an export contains](#what-an-export-file-contains) before sending one.)
@@ -740,7 +740,7 @@ hermes profile install ~/.hermes/profiles/research-bot --name research-bot-test
 
 ## [Export and import an agent file](#export-and-import-a-profile-file)Copy Anchor Link
 
-When you don't need versioning, skip the repo. `/export` packs an agent into a single `.tar.gz`; `/import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
+When you don't need versioning, skip the repo. `/backup export` packs an agent into a single `.tar.gz`; `/backup import` unpacks it as a new agent on the other end. Credentials are stripped on the way out.
 
 ### [Export](#export)Copy Anchor Link
 
@@ -873,11 +873,9 @@ The short version:
 -   [Agents](/docs/user-guide/profiles) — the base concept
 -   [Agent Commands reference](/docs/reference/profile-commands) — every flag, every option
 -   [`hermes profile export` / `import`](/docs/reference/profile-commands#hermes-profile-export) — the CLI form of [export files](#export-and-import-a-profile-file)
--   [Slash Commands reference](/docs/reference/slash-commands) — `/export`, `/import`, and every other in-chat command
+-   [Slash Commands reference](/docs/reference/slash-commands) — `/backup export`, `/backup import`, and every other in-chat command
 -   [Using SOUL with Hermes](/docs/guides/use-soul-with-hermes) — authoring personalities
 -   [Personality & SOUL](/docs/user-guide/features/personality) — how SOUL fits into the agent
 -   [Skills catalog](/docs/reference/skills-catalog) — skills you can bundle
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/profile-distributions.md)
-
-Last updated on

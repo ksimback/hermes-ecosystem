@@ -176,5 +176,3 @@ Detection heuristics the script applies: body under a per-route byte floor; meta
 Generic "web proxy" relays are man-in-the-middle by construction. Never send cookies or Authorization headers through one, and don't use them for anything the user will rely on — provenance is unverifiable. Prefer archives, which at least timestamp their copies.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/web/web-blocked-page-recovery.md)
-
-Last updated on

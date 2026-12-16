@@ -406,5 +406,3 @@ Treat `TEAMS_CLIENT_SECRET` like a password — rotate it periodically via the A
 -   [Operate the Teams Meeting Pipeline](/docs/guides/operate-teams-meeting-pipeline)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/teams.md)
-
-Last updated on

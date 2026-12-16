@@ -1283,7 +1283,7 @@ def register(ctx):
 -   `ctx.register_hook()` subscribes to lifecycle events
 -   `ctx.register_cli_command()` registers a CLI subcommand (e.g. `hermes my-plugin <subcommand>`)
 -   `ctx.register_command()` registers an in-session slash command (e.g. `/myplugin <args>` inside CLI / gateway chat) — see [Register slash commands](#register-slash-commands) below
--   `ctx.dispatch_tool(name, arguments)` — call any other tool (built-in or from another plugin) with the parent agent's context (approvals, credentials, task\_id) wired up automatically. Useful from slash-command handlers that need to invoke `terminal`, `read_file`, or any other tool as if the model had called it directly.
+-   `ctx.dispatch_tool(tool_name, args)` — call any other tool (built-in or from another plugin) with the parent agent's context (approvals, credentials, task\_id) wired up automatically. Useful from slash-command handlers that need to invoke `terminal`, `read_file`, or any other tool as if the model had called it directly.
 -   `ctx.get_config()` / `ctx.set_config()` access only this plugin's settings namespace; `ctx.state` stores plugin-owned runtime data under the active agent.
 -   If this function crashes, the plugin is disabled but Hermes continues fine
 
@@ -2200,6 +2200,14 @@ A curator pass wrote its report directory
 
 ignored
 
+[`pre_background_review`](/docs/user-guide/features/hooks#pre_background_review)
+
+An automatic memory/skill review fork is built, before its first request (never `/refine`)
+
+`model: str, provider: str, routed: bool, parent_model: str, parent_provider: str, review_memory: bool, session_id: str, platform: str`
+
+`{"action": "skip_skills"}` drops skill work
+
 [`gateway_platform_event`](/docs/user-guide/features/hooks#gateway_platform_event)
 
 An authorized platform-native event is normalized at the gateway boundary (Telegram reactions and message edits; Discord message edits and deletes, thread create and rename; see the [per-event contracts](/docs/user-guide/features/hooks#gateway_platform_event))
@@ -2258,7 +2266,7 @@ Fired by
 
 `post_tool_call`
 
-`model_tools.py` `_emit_post_tool_call_hook`
+`tools/calls.py` `_emit_post_tool_call_hook`
 
 `transform_terminal_output`
 
@@ -2266,7 +2274,7 @@ Fired by
 
 `transform_tool_result`
 
-`model_tools.py` `_apply_transform_tool_result_hook`
+`tools/calls.py` `_apply_transform_tool_result_hook`
 
 `transform_llm_output`
 
@@ -2382,7 +2390,7 @@ Fired by
 
 `pre_transcription`
 
-`tools/transcription_command.py` `_apply_pre_transcription_hook`
+`speech/transcription/command.py` `_apply_pre_transcription_hook`
 
 `kanban_task_claimed`
 
@@ -2431,6 +2439,10 @@ Fired by
 `post_curator_run`
 
 `agent/curator.py` `_notify_post_curator_run`
+
+`pre_background_review`
+
+`agent/background_review.py` `_plugin_skips_skill_review`, called from `_run_review_fork`
 
 ### [`pre_llm_call` context injection](#pre_llm_call-context-injection)Copy Anchor Link
 
@@ -2888,7 +2900,7 @@ def register(ctx):
 
 ### [Dispatch tools from slash commands](#dispatch-tools-from-slash-commands)Copy Anchor Link
 
-Slash command handlers that need to orchestrate tools (spawn a subagent via `delegate_task`, call `file_edit`, etc.) should use `ctx.dispatch_tool()` instead of reaching into framework internals. The parent-agent context (workspace hints, spinner, model inheritance) is wired up automatically.
+Slash command handlers that need to orchestrate tools (spawn a subagent via `delegate_task`, edit a file with `patch`, etc.) should use `ctx.dispatch_tool()` instead of reaching into framework internals. The parent-agent context (workspace hints, spinner, model inheritance) is wired up automatically.
 
 Copy Text
 
@@ -2911,7 +2923,7 @@ def register(ctx):
     )
 ```
 
-**Signature:** `ctx.dispatch_tool(name: str, args: dict, *, parent_agent=None) -> str`
+**Signature:** `ctx.dispatch_tool(tool_name: str, args: dict, **kwargs) -> str`
 
 Parameter
 
@@ -2919,11 +2931,11 @@ Type
 
 Description
 
-`name`
+`tool_name`
 
 `str`
 
-Tool name as registered in the tool registry (e.g. `"delegate_task"`, `"file_edit"`)
+Tool name as registered in the tool registry (e.g. `"delegate_task"`, `"patch"`)
 
 `args`
 
@@ -2935,7 +2947,11 @@ Tool arguments, same shape the model would send
 
 `Agent | None`
 
-Optional override. When omitted, resolves from the current CLI agent (or degrades gracefully in gateway mode)
+Optional keyword override. When omitted, resolves from the current CLI agent (or degrades gracefully in gateway mode)
+
+`**kwargs`
+
+Other keywords (for example `task_id`) are forwarded to the tool's handler; a keyword the handler does not accept is dropped
 
 **Runtime behavior:**
 
@@ -3418,6 +3434,123 @@ def register(ctx):
     ctx.register_platform_handler("discord", _wire)
 ```
 
+### [Clean up on unload and run supervised background tasks](#clean-up-on-unload-and-run-supervised-background-tasks)Copy Anchor Link
+
+A plugin that opens connections, threads or files in `register()` can release them when Hermes unloads or reloads it:
+
+Copy Text
+
+```
+def register(ctx):
+    client = AcmeClient()
+    ctx.on_unload(client.close)
+
+    async def _watch():
+        async for event in client.events():
+            ...
+
+    task = None
+
+    async def start_watch(args):
+        nonlocal task
+        if task is not None and not task.done():
+            return "Already watching"
+        task = ctx.spawn_task(_watch(), name="acme:watch")
+        return "Watching"
+
+    ctx.register_command("acme-watch", handler=start_watch, description="Watch Acme events")
+```
+
+-   `ctx.on_unload(callback)` registers a no-argument callable that runs when the plugin is unloaded or reloaded. Callbacks run in reverse order of registration, interleaved with the teardown of the plugin's other registrations; an exception is logged and does not stop the rest of the teardown.
+-   `ctx.spawn_task(coro, *, name=None)` starts `coro` as an asyncio task that Hermes cancels on unload or forced reload, and returns the task. It needs a running event loop (for example a gateway hook or an async slash-command handler); called without one it raises `RuntimeError`.
+
+### [Add an `@` context reference](#add-an--context-reference)Copy Anchor Link
+
+Users can pull content into a message with references such as `@file:` or `@url:`. A plugin adds its own prefix by subclassing `ContextReferenceProvider` from `agent.context_references` (part of the [published plugin API](/docs/developer-guide/plugins/public-api)):
+
+Copy Text
+
+```
+from agent.context_references import ContextCompletionItem, ContextReferenceProvider
+
+
+class IssueReferences(ContextReferenceProvider):
+    prefix = "issue"                 # users type @issue:<id>
+    description = "Acme tracker issue"
+
+    async def autocomplete(self, query: str, *, limit: int = 10) -> list[ContextCompletionItem]:
+        return [ContextCompletionItem(text=str(i.id), display=i.title)
+                for i in await search_issues(query, limit)]
+
+    async def expand(self, target: str) -> str | None:
+        issue = await fetch_issue(target)
+        return issue.body if issue else None  # None skips the reference
+
+
+def register(ctx):
+    ctx.register_context_reference(IssueReferences())
+```
+
+The built-in prefixes (`diff`, `staged`, `file`, `folder`, `git`, `url`) and a prefix another plugin already holds are refused with a logged warning.
+
+### [Other `ctx` methods](#other-ctx-methods)Copy Anchor Link
+
+These are documented with the feature they belong to:
+
+Method
+
+What it does
+
+Details
+
+`ctx.register_system_prompt_section(id, content, *, position="after_memory", max_chars=...)`
+
+Adds bounded text (or a callable rendering it) to each new session's system prompt, frozen for the session so the prompt cache stays valid
+
+[Cache-safe system prompt sections](/docs/user-guide/features/hooks#cache-safe-system-prompt-sections)
+
+`ctx.register_approval_transport(name, present_fn)`
+
+Adds a human approval channel that `security.approval.transport` can select
+
+[Approval transports](/docs/user-guide/features/plugins#approval-transports)
+
+`ctx.post_message(text)` / `await ctx.apost_message(text)`
+
+Posts a live, editable message into the calling session
+
+[Posting a live message](/docs/user-guide/features/plugins#posting-a-live-message)
+
+`ctx.post_card(card, *, session_key=None, origin=None)` / `await ctx.apost_card(...)`
+
+Posts a card into a conversation without a model turn (needs the `conversation.cards` capability)
+
+[Posting a card](/docs/user-guide/features/plugins#posting-a-card)
+
+`ctx.call_mcp(server, tool, arguments=None, timeout=30)`
+
+Calls a tool on a configured MCP server listed in the plugin's `mcp_allowlist`
+
+[Calling MCP servers from plugins](/docs/user-guide/features/plugins#calling-mcp-servers-from-plugins)
+
+`ctx.session_cwd()` / `ctx.session_surface()`
+
+The calling session's working directory and client or messaging platform
+
+[Plugin code inside the gateway](/docs/user-guide/features/plugins#plugin-code-inside-the-gateway)
+
+`ctx.register_tts_provider(provider)`
+
+Adds a Python text-to-speech engine
+
+[Python plugin providers](/docs/user-guide/features/tts#python-plugin-providers)
+
+`ctx.register_transcription_provider(provider)`
+
+Adds a Python speech-to-text engine
+
+[Python plugin providers (STT)](/docs/user-guide/features/tts#python-plugin-providers-stt)
+
 ### [Mid-run plugin loading: what activates now vs next session](#mid-run-plugin-loading-what-activates-now-vs-next-session)Copy Anchor Link
 
 A plugin can load while the gateway (or the TUI/Desktop server) is already running: `hermes plugins install`/`enable`, a Desktop or dashboard install, a catalog re-pin, or a tool-triggered force re-discovery. Every one of those paths runs a **real forced rescan** (`discover_plugins(force=True)`) and `PluginManager.on_plugin_loaded(callback)` fires from inside it with one summary per **newly** loaded plugin (`hermes_cli/plugins_activation.py`):
@@ -3496,9 +3629,10 @@ Copy Text
 from gateway.platforms.base import BasePlatformAdapter
 
 class MyPlatformAdapter(BasePlatformAdapter):
-    async def connect(self): ...
-    async def send(self, chat_id, text): ...
+    async def connect(self, *, is_reconnect=False): ...
     async def disconnect(self): ...
+    async def send(self, chat_id, content, reply_to=None, metadata=None): ...
+    async def get_chat_info(self, chat_id): ...
 
 def check_requirements():
     from agent.secret_scope import get_secret
@@ -3962,5 +4096,3 @@ Copy Text
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/index.md)
-
-Last updated on

@@ -368,5 +368,3 @@ to reclaim the space. Legacy archives are also swept by `auto_prune` after `rete
 For running multiple agents in parallel on the same repo, see the guide on [Git worktrees](/docs/user-guide/git-worktrees).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/checkpoints-and-rollback.md)
-
-Last updated on

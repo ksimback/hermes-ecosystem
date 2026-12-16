@@ -105,5 +105,3 @@ Present the approval batch. Publish/schedule only approved posts using available
 -    Rights, permissions, and disclosures checked before any publish.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-social-media-content-calendar.md)
-
-Last updated on

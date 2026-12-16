@@ -722,6 +722,16 @@ Time values (`--older-than`, `--newer-than`, `--before`, `--after`) accept a dur
 
 Attribute filters: `--source` (platform, exact), `--title` / `--model` / `--branch` (case-insensitive substring), `--provider` (billing provider, exact), `--end-reason`, `--user`, `--chat-id`, `--chat-type` (exact), `--cwd` (path prefix), plus numeric bounds `--min/--max-messages`, `--min/--max-tokens` (input+output), `--min/--max-cost` (USD, actual falling back to estimated), and `--min/--max-tool-calls`. Using any filter disables the implicit 90-day default, so `hermes sessions prune --source cron` or `--model gpt-4o` matches all ages — add a time flag to narrow it. Only a completely bare `hermes sessions prune` keeps the 90-day cutoff. Every non-`--yes` run shows the match count plus the oldest and newest matching session before asking for confirmation.
 
+Pinned sessions are protected: `prune` skips them unless you pass `--include-pinned`, an explicit override that deletes matching pinned sessions too. `--include-archived` likewise opts archived sessions in.
+
+`--never-active` selects something different: gateway routing rows that were opened and never used (no messages, tokens, tool calls, or title) and are older than the age bound (`--older-than`, default 30 days). Ordinary prune only ever selects ended sessions, so it never reaches these rows.
+
+Copy Text
+
+```
+hermes sessions prune --never-active --dry-run
+```
+
 Archived sessions are skipped by default; pass `--include-archived` to delete them too.
 
 info
@@ -754,6 +764,10 @@ hermes sessions archive --title "Review Hermes" --include-open --yes
 At least one filter is required — a bare `hermes sessions archive` refuses to archive your entire history. A compacted conversation is archived as a unit through its live tip: an old compression segment never matches on its own age, so a chat that is still active is never hidden because its history is long. Archived sessions are hidden from `hermes sessions list` and `/resume` but remain in the database and can be unarchived from the Desktop/Dashboard session list.
 
 A chat hidden by the `sessions.auto_archive` idle sweep comes back on its own once it is live again — when it is resumed, or when new activity compresses it into a fresh continuation. A chat you archived yourself (sidebar, API, or `hermes sessions archive`) stays archived until you unarchive it.
+
+The idle sweep is off by default. Turn it on with `sessions.auto_archive: true`; it then hides (never deletes) sessions with no activity for `sessions.auto_archive_days` (default 3). Pinned sessions are exempt.
+
+Subagent runs started by `delegate_task` are left out of session lists by default. Set `sessions.show_subagents: true` to list them in the Desktop sidebar and dashboard, nested under the session that started them.
 
 ### [Session Statistics](#session-statistics)Copy Anchor Link
 
@@ -1185,7 +1199,7 @@ The SQLite database uses WAL mode for concurrent readers and a single writer, wh
 
 The gateway routing index lives in the `gateway_routing` table inside `state.db`; `~/.hermes/sessions/sessions.json` is a **legacy mirror** of it, kept for backward compatibility (disable with `gateway.write_sessions_json: false`). It maps messaging session keys (`agent:main:<platform>:...`) to active session IDs. It only ever contains gateway/messaging entries, so if you run a messaging platform you'll see only those (e.g. `agent:main:whatsapp:dm:...`).
 
-This is **expected** and does **not** mean your CLI sessions are missing. `hermes sessions list`, `/sessions`, and the dashboard all read `state.db`, which holds **every** session (CLI, TUI, and gateway). The `/save` snapshots under `~/.hermes/sessions/saved/*.json` are convenience exports, not the index.
+This is **expected** and does **not** mean your CLI sessions are missing. `hermes sessions list`, `/resume`, and the dashboard all read `state.db`, which holds **every** session (CLI, TUI, and gateway). The `/save` snapshots under `~/.hermes/sessions/saved/*.json` are convenience exports, not the index.
 
 If CLI sessions genuinely don't appear in `hermes sessions list`, the cause is `state.db` not receiving them — run `hermes sessions repair` and watch for a `⚠ Session store unavailable` warning at CLI startup, which means SQLite persistence failed for that run.
 
@@ -1278,5 +1292,3 @@ tip
 Auto-prune is **off by default**, and Hermes asks you once when the disk holding `state.db` runs low (see [Automatic Cleanup](#automatic-cleanup) above). When on, ended sessions inactive for `sessions.retention_days` (default 90) are removed at startup and active sessions are never touched. Session history powers `session_search` recall across past conversations, so the choice is yours: `/autoprune on|off`, or `sessions.auto_prune` in `config.yaml`. With auto-prune off, `hermes sessions prune` remains available for one-off cleanup (observed failure mode without any pruning: a 384 MB `state.db` with ~1000 sessions slowing down FTS5 inserts and `/resume` listing).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/sessions.mdx)
-
-Last updated on

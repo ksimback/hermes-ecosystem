@@ -115,6 +115,30 @@ Path to the `buzz` binary (default: `buzz` on PATH, then `~/bin/buzz`)
 
 JSON credentials file holding the nsec, used when `BUZZ_PRIVATE_KEY` is unset
 
+`BUZZ_REQUIRE_MENTION`
+
+—
+
+In channels, respond only when addressed (default: `true`; DMs always dispatch)
+
+`BUZZ_REPLY_TO_MODE`
+
+—
+
+`first` / `all` thread replies, `off` posts flat (default: `first`)
+
+`BUZZ_REPLY_IN_THREAD`
+
+—
+
+`false` posts replies flat at channel level (same as `BUZZ_REPLY_TO_MODE=off`)
+
+`BUZZ_REACTION_ONLY_USERS`
+
+—
+
+Comma-separated npubs or hex pubkeys outside `BUZZ_ALLOWED_USERS` that get a 👀 reaction (but no reply) when they mention the agent
+
 ## [Recommended default settings](#recommended-default-settings)Copy Anchor Link
 
 When wiring up Buzz, set these defaults in `config.yaml` to keep the channel clean and the agent focused on final results rather than its internal tool execution log. These match the behavior on Telegram and email, which already suppress intermediate tool output.
@@ -215,5 +239,3 @@ Check status with `hermes gateway status` — Buzz connection state is reported 
 -   The private key is passed to the CLI via the subprocess environment — it never appears in argv or logs.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/buzz.md)
-
-Last updated on

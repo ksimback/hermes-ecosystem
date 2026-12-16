@@ -110,5 +110,3 @@ Models live in the machine-shared `models/` directory. Engine binaries live in P
 -   Deleting a model removes every file it staged, including vision adapters and speculative-decoding companions.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/local-models.md)
-
-Last updated on

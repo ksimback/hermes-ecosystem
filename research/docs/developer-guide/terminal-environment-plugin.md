@@ -154,7 +154,7 @@ hermes config set terminal.backend acmebox
 
 ## [Environment object contract](#environment-object-contract)Copy Anchor Link
 
-`create_environment()` returns an object satisfying the same duck-typed interface as `tools.environments.base.BaseEnvironment`:
+`create_environment()` returns an object satisfying the same duck-typed interface as `BaseEnvironment` (`from tools.environments.base import BaseEnvironment`, part of the published plugin API):
 
 -   `execute(command, timeout=None, ...)` → `{"output": str, "exit_code": int}`
 -   `cleanup()` — release resources; called on session teardown / idle reaping
@@ -181,19 +181,11 @@ The default is `True`: once `cleanup()` returns, the processes are gone for that
 
 `read_file`, `write_file`, `patch` and `search_files` go through your environment's `execute()`, so they see exactly the files your commands see. The one exception is an environment that declares `uses_host_filesystem = True` (only the built-in `LocalEnvironment` does): there the file tools read, write and search the host directly, run the bundled ripgrep, stat paths on the host, write oversized tool output straight to `~/.hermes/cache/spillover` and enable LSP diagnostics.
 
-A backend that subclasses `LocalEnvironment` to confine its commands (a bubblewrap or other host sandbox that hides paths, mounts them read-only or gives commands their own `$TMPDIR`) inherits `True` and must turn it off, or the file tools bypass the sandbox:
+For a new sandbox backend, implement the environment contract above and leave `uses_host_filesystem` unset (the default is `False`). File tools then run through the same `execute()` implementation as commands.
 
-Copy Text
+**Existing plugins:** if your backend subclasses `LocalEnvironment` to hide paths, mount them read-only or give commands their own `$TMPDIR`, explicitly set `uses_host_filesystem = False` on the subclass. Otherwise it inherits `True` and file tools bypass the sandbox. `terminal_backends.local.LocalEnvironment` (formerly `tools.environments.local.LocalEnvironment`) is an internal class, not part of the [published plugin API](/docs/developer-guide/plugins/public-api). `hermes plugins validate` warns about importing it. Pin `requires_hermes` tightly if you depend on it.
 
-```
-from tools.environments.local import LocalEnvironment
-
-
-class AcmeJailEnvironment(LocalEnvironment):
-    uses_host_filesystem = False  # file tools run inside the jail, via execute()
-```
-
-Leave it unset on backends that don't subclass `LocalEnvironment`; the default is `False`. Hermes v0.22.5 and earlier ignore the attribute and use the host fast path for every `LocalEnvironment` subclass, so pin `requires_hermes` past that.
+Hermes v0.22.5 and earlier ignore the attribute and use the host fast path for every `LocalEnvironment` subclass, so pin `requires_hermes` past that.
 
 ## [Images](#images)Copy Anchor Link
 
@@ -279,5 +271,3 @@ def stop_process(self, name, *, scope): ...                          # -> bool
 **Conformance.** `terminal_backends/conformance.py` holds the isolation checks Hermes runs against its recording stub backend (`tests/tools/test_sandbox_scope_conformance.py`): A's tools only address A's sandbox; a handle naming another agent is refused; no file tool or media read touches the host filesystem (checked with a planted host file and symlink, an audit hook and `stat`/`lstat`/`readlink` observation); a background process started by A, and its events, are invisible to B; an oversized result stays in the sandbox; running work keeps a sandbox alive and an idle one is suspended under its owner's scope; host-only tools are refused. Run the same checks against your provider.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/terminal-environment-plugin.md)
-
-Last updated on

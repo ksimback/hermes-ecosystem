@@ -154,5 +154,3 @@ Copy Text
 -   If the card fails to render, validate the fence language and JSON, then preserve a readable Markdown fallback with the same facts and links.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-property-listings.md)
-
-Last updated on

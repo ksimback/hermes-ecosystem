@@ -468,5 +468,3 @@ Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 -   Community: [https://discuss.vllm.ai](https://discuss.vllm.ai)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm.md)
-
-Last updated on

@@ -202,5 +202,3 @@ Unread articles (2):
 -   Use `blogwatcher-cli <command> --help` to discover all flags and options.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-blogwatcher.md)
-
-Last updated on

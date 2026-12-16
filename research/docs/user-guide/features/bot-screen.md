@@ -38,7 +38,7 @@ Every Hermes agent has its own screen, its own browser profile and its own cooki
     
 -   Memory. Measured in the official image: the gateway idles at ~300 MB, Xvnc + Xfce add ~220 MB, and the headed Chromium a human opens during a takeover adds 0.5–1 GB (one page: ~550 MB). Plan on **~1.1–1.5 GB per open screen with a browser**; the desktop alone is cheap, the browser is the cost. CPU is not a constraint (idle desktop ≈ 0.01 core, live streaming ≈ 0.03 core). The packages take ~930 MB of disk on Debian 13.
     
-    Before starting a screen, Hermes checks that the host — or its container cgroup, whichever is tighter — has `bot_desktop.min_free_memory_mb` free (default 1536; `0` disables the check). Below that the pane shows why in place of **Start screen** and `hermes computer-use screen start` refuses; a screen already running is never taken down by this check. A screen nobody uses is stopped after `bot_desktop.idle_stop_minutes` (default 30) and comes back on the next use, so an instance pays for a desktop only while something is on it. The screen applies that window itself too, so it also stops when the gateway that started it is gone and never restarts. A screen a human has taken over is kept while their viewer keeps it in use; once nothing has used it for four windows, and at least 10 minutes (a viewer whose link dropped and never came back), it stops as well and control returns to the agent. Practical guidance for small instances: 4 GB runs the desktop, 8 GB is where a takeover with a browser is comfortable.
+    Before starting a screen, Hermes checks that the host — or its container cgroup, whichever is tighter — has `bot_desktop.min_free_memory_mb` free (default 1536; `0` disables the check). Below that the pane shows why in place of **Start screen** and `hermes computer-use screen start` refuses; a screen already running is never taken down by this check. A screen nobody uses is stopped after `bot_desktop.idle_stop_minutes` (default 30) and comes back on the next use, so an instance pays for a desktop only while something is on it. A `computer_use` session unused for that same window also closes its cua-driver, which a terminal sandbox that pauses when idle (Sprites, Modal) needs: the driver's open connection would otherwise keep it awake until the session ends. The screen applies that window itself too, so it also stops when the gateway that started it is gone and never restarts. A screen a human has taken over is kept while their viewer keeps it in use; once nothing has used it for four windows, and at least 10 minutes (a viewer whose link dropped and never came back), it stops as well and control returns to the agent. Practical guidance for small instances: 4 GB runs the desktop, 8 GB is where a takeover with a browser is comfortable.
     
 
 ### [Baking the packages into a container image](#baking-the-packages-into-a-container-image)Copy Anchor Link
@@ -164,7 +164,7 @@ bot_desktop:
   geometry: "1440x900"      # screen size; the viewer scales to fit the pane
   auto_start: false         # set true to start on the first computer_use call or headed browser use
   min_free_memory_mb: 1536  # refuse to start below this much free memory (0 = never check)
-  idle_stop_minutes: 30     # stop a screen nobody used for this long (0 = keep it up)
+  idle_stop_minutes: 30     # stop a screen nobody used for this long, and close an unused computer_use driver (0 = keep both)
   placement: auto           # auto | terminal | gateway — see "Where the screen runs"
 ```
 
@@ -203,5 +203,3 @@ sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix  # no-tmp: ok —
 The mount comes back on the next WSL restart; repeat the two commands then.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/bot-screen.md)
-
-Last updated on

@@ -280,5 +280,3 @@ SMS_WEBHOOK_PORT=3001
 Update the webhook URL in Twilio Console to match.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/sms.md)
-
-Last updated on

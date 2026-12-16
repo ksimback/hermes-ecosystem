@@ -644,5 +644,3 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 -   [Messaging Platforms overview](/docs/user-guide/messaging) — all messaging integrations at a glance.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)
-
-Last updated on

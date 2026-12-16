@@ -446,5 +446,3 @@ spider.start()  # Ctrl+C to pause, re-run to resume from checkpoint
 -   **Python version**: requires Python 3.10+
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-scrapling.md)
-
-Last updated on

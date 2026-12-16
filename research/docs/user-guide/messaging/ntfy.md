@@ -152,7 +152,7 @@ Or target a specific topic explicitly via the cron job's `deliver:` field, or fr
 Copy Text
 
 ```
-hermes send ntfy:alerts-channel "Done!"
+hermes send --to ntfy:alerts-channel "Done!"
 ```
 
 This works even when the cron runs out-of-process from the gateway — the plugin registers a `standalone_sender_fn` that opens its own HTTP connection.
@@ -229,5 +229,3 @@ If you only want Hermes to _push_ notifications to ntfy (cron summaries, alerts)
 **Reconnects every 60s** — The stream keepalive default is 55s; ntfy may have intermittent network issues. The adapter applies exponential backoff (2 → 5 → 10 → 30 → 60s) and resets to 0 once a stream stays alive ≥60s.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/ntfy.md)
-
-Last updated on

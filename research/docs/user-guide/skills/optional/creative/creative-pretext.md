@@ -333,5 +333,3 @@ Clone these for inspiration / patterns (all MIT-ish, linked from [pretext.cool](
 Official playground: [chenglou.me/pretext](https://chenglou.me/pretext/) — accordion, bubbles, dynamic-layout, editorial-engine, justification-comparison, masonry, markdown-chat, rich-note.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pretext.md)
-
-Last updated on

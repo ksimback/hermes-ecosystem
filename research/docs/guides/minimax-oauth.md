@@ -198,10 +198,10 @@ All of the following resolve to `minimax-oauth`:
 Copy Text
 
 ```
-hermes --provider minimax-oauth    # canonical
-hermes --provider minimax-portal   # alias
-hermes --provider minimax-global   # alias
-hermes --provider minimax_oauth    # alias (underscore form)
+hermes chat --provider minimax-oauth    # canonical
+hermes chat --provider minimax-portal   # alias
+hermes chat --provider minimax-global   # alias
+hermes chat --provider minimax_oauth    # alias (underscore form)
 ```
 
 ## [Environment Variables](#environment-variables)Copy Anchor Link
@@ -225,7 +225,7 @@ To use `minimax-oauth` as the active provider, set `model.provider: minimax-oaut
 Copy Text
 
 ```
-hermes --provider minimax-oauth
+hermes chat --provider minimax-oauth
 ```
 
 ## [Models](#models)Copy Anchor Link
@@ -310,5 +310,3 @@ hermes auth logout minimax-oauth
 -   [hermes doctor](/docs/reference/cli-commands)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/minimax-oauth.md)
-
-Last updated on

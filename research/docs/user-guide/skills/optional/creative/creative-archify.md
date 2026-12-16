@@ -63,5 +63,3 @@ After install, the bundled `architecture-diagram` skill remains the zero-depende
 Full documentation: [https://github.com/tt-a1i/archify#readme](https://github.com/tt-a1i/archify#readme)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-archify.md)
-
-Last updated on

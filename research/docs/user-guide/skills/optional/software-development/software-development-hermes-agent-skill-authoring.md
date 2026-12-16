@@ -268,5 +268,3 @@ A skill exists to make the agent's process more predictable — the agent reliab
 -    `git add` + commit on the intended branch; PR opened
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-hermes-agent-skill-authoring.md)
-
-Last updated on

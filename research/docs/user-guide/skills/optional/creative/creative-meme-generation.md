@@ -277,5 +277,3 @@ The output is correct if:
 -   File can be delivered via MEDIA: path
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-meme-generation.md)
-
-Last updated on

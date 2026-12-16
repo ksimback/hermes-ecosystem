@@ -1456,5 +1456,3 @@ Already installed dependencies remain usable. Explicit PM install commands are s
 For missing dependencies, use `hermes tools` and `hermes doctor` to identify the requirement. Do not run pip against a signed payload or the system Python. See [Package management](/docs/reference/package-management) for installation ownership, diagnostics, and command boundaries.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)
-
-Last updated on

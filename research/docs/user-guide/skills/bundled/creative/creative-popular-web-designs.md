@@ -591,5 +591,3 @@ Match the design to the content:
 -   **Monospace / terminal aesthetic:** Ollama, OpenCode, x.ai, VoltAgent
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-popular-web-designs.md)
-
-Last updated on

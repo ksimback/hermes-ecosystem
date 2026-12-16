@@ -342,5 +342,3 @@ Reply when a button whose cached answer is gone is tapped
 -   **Loading indicator is DM-only.** LINE rejects the chat/loading API for groups and rooms, so the typing indicator only shows in 1:1 chats.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/line.md)
-
-Last updated on

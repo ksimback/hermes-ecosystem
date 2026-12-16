@@ -28,6 +28,8 @@ An owner listing `client-activity-v1` answers `client.capabilities` with `client
 
 Each turn a connection submits is stamped with its label (`surface_v1.client` on the admission, never a `prompt.submit` field; a retry from another or no label is the same request). Plugins read the turn's label with `hermes_cli.plugin_session.turn_client()`, the Hermes producer of a turn no connection submitted (a process notification or a delegation result) with `turn_origin()`, the attached connections for the calling session with `session_viewers()`, and all live client connections across the gateway with `active_clients()`.
 
+Reply formatting is separate from attribution. When `gateway.ready` advertises `reply_surface: true`, an interactive client can send `surface: desktop` (Desktop or Webapp), `tui` or `cli` on `prompt.submit` and `prompt.replace_queued`. The queue retains the submitter's choice, not the last viewer's. On a switch, the model receives the new formatting and file-delivery instructions with the user turn. The session's launch policy, tools and cached system prompt stay unchanged. Omit the field for older gateways. An exact retry keeps the first admission's format even across an upgrade. Bot Chat stays on its launch format; explicit HUD and live-voice turns keep their own.
+
 Attach another authenticated viewer with `session.resume({session_id})`, and submit through `prompt.submit({session_id, submission_id, text})`. The accepted receipt is durable admission, not inference completion. Closing every viewer leaves the execution and its pending approval alive. A new viewer can resume the same identity and answer through `approval.respond({session_id, execution_generation, prompt_id, choice})`.
 
 ## [Deliberate behavior change: shared operator access](#deliberate-behavior-change-shared-operator-access)Copy Anchor Link
@@ -76,5 +78,3 @@ Cross-subject local submissions carry a private, server-written agent/session/pr
 `tests/gateway/test_local_session_lineage.py` adds rollback and isolation invariants, plus three separate ordinary daemon processes. Its first-process fixture invokes the production agent rotation publication on the real cached AIAgent and the production SessionStore reset, then kills the daemon after a durable queued admission. Cold unmodified daemons preserve compressed history, reset's empty-history boundary, policy/cwd, admission identities and unknown-state blocking. Unrelated fork work and foreign receipts stay unclaimed. The model peer verifies recovered cwd in the actual prompt and frozen model/toolsets; this fixture does not execute a post-restart cwd tool effect, generate a compression summary, or exercise a native launcher. It proves the production publication/recovery boundary, not those separate surfaces.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/gateway-local-sessions.md)
-
-Last updated on

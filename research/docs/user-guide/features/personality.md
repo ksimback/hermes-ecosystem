@@ -366,5 +366,3 @@ Conversational personality and CLI appearance are separate:
 For terminal appearance, see [Skins & Themes](/docs/user-guide/features/skins).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/personality.md)
-
-Last updated on

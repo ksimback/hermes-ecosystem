@@ -520,5 +520,3 @@ For more detail, enable [Relay operational logging](https://docs.nvidia.com/nemo
 -   [Hermes delegation](/docs/user-guide/features/delegation)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/integrations/nemo-relay.md)
-
-Last updated on

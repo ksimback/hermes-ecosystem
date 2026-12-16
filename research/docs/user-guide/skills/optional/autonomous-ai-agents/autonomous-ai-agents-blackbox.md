@@ -239,5 +239,3 @@ Copy Text
 7.  **Check prerequisites** — verify `blackbox` CLI is installed before attempting delegation
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md)
-
-Last updated on

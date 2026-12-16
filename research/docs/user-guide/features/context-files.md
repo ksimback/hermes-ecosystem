@@ -308,5 +308,3 @@ Copy Text
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/context-files.md)
-
-Last updated on

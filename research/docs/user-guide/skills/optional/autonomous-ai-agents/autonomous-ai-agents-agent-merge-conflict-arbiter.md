@@ -155,5 +155,3 @@ Impartiality contract: never favor the side that spawned you; touch ONLY conflic
 -   The hand-back summary enumerates every hunk with class and rationale.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-agent-merge-conflict-arbiter.md)
-
-Last updated on

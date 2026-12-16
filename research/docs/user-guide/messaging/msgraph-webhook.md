@@ -231,5 +231,3 @@ Source IP allowlist is too narrow. Widen the list to include the current Microso
 -   [Microsoft Teams bot setup](/docs/user-guide/messaging/teams) — the different platform that lets users chat with Hermes in Teams
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/msgraph-webhook.md)
-
-Last updated on

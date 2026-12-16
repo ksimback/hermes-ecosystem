@@ -1238,5 +1238,3 @@ The hallucination filter catches most cases automatically. If you're still getti
 -   Try a different STT model
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/voice-mode.md)
-
-Last updated on

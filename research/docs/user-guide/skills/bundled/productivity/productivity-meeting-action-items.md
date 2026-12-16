@@ -141,5 +141,3 @@ Create/update only approved records, attaching meeting provenance. Read back ass
 -    Every approved write was read back from the provider.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-meeting-action-items.md)
-
-Last updated on

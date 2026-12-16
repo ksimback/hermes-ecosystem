@@ -781,5 +781,3 @@ Use `python scripts/health_check.py` to run the whole list at once. Manual:
 -    Test run with a small workflow completes; outputs land in `--output-dir`
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-comfyui.md)
-
-Last updated on

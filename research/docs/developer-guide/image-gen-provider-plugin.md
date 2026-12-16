@@ -388,5 +388,3 @@ my-backend-imggen = "my_backend_imggen_package"
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/image-gen-provider-plugin.md)
-
-Last updated on

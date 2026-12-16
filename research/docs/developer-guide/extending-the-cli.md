@@ -234,5 +234,3 @@ The default layout from top to bottom:
 -   **Don't override `run()`** unless absolutely necessary — the extension hooks exist specifically to avoid that coupling.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/extending-the-cli.md)
-
-Last updated on

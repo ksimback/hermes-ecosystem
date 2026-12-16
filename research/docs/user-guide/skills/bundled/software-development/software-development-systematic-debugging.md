@@ -515,5 +515,3 @@ From debugging sessions:
 **No shortcuts. No guessing. Systematic always wins.**
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)
-
-Last updated on

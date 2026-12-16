@@ -203,7 +203,7 @@ Or target a specific contact via the cron job's `deliver:` field, or from a shel
 Copy Text
 
 ```
-hermes send simplex:<contact-id> "Done!"
+hermes send --to simplex:<contact-id> "Done!"
 ```
 
 ## [Privacy notes](#privacy-notes)Copy Anchor Link
@@ -221,5 +221,3 @@ hermes send simplex:<contact-id> "Done!"
 **Messages not received** — Check that the contact's ID is in `SIMPLEX_ALLOWED_USERS` or approve them via DM pairing.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/simplex.md)
-
-Last updated on

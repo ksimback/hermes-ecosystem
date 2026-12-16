@@ -48,5 +48,3 @@ Helper tests exercise the strategy, native-event ordering, feed validation, cond
 Native macOS packaged-update drivers are part of the existing [install/update family](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/BUNDLED_UPDATES.md). The stable gate requires signed-package transitions on both architectures. Each acceptance claim needs a successful native run for the exact old/new package pair. Workflow definitions and historical helper results do not establish acceptance of the current head. See [PM audit status](/docs/developer-guide/pm-audit-status) for scoped receipts.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/macos-bundle-updates.md)
-
-Last updated on

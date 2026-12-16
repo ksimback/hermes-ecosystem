@@ -194,5 +194,3 @@ Setup, runtime, and workflow pitfalls with fixes — read before your first sess
 -    Editor left in a clean state: no pending modal, no unsaved surprise, user told exactly what was created/changed and where
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)
-
-Last updated on

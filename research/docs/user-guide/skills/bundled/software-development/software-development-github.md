@@ -96,5 +96,3 @@ Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py` (auth
 -   Cross-cutting: every claim about remote state (CI, merge, release, issue state) is backed by a fresh `gh` read, never memory.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-github.md)
-
-Last updated on

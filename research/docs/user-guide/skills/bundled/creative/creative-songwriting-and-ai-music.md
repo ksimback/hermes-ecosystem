@@ -296,5 +296,3 @@ For local, GPU-based generation instead of Suno, two optional skills cover this 
 The lyric-writing and prompting craft in this skill applies to heartmula too — its input format is lyrics with bracketed structure tags plus comma-separated style tags.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-songwriting-and-ai-music.md)
-
-Last updated on

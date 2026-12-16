@@ -239,5 +239,3 @@ Copy Text
 -   The bundled tests are the full contract: `"$PY" -m pytest tests/ -q` (needs pytest in that interpreter).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-microsoft-office.md)
-
-Last updated on

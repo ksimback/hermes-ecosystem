@@ -177,5 +177,3 @@ Accepted by `--due` and date filters:
 3.  Use `--json` for programmatic parsing
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-apple-reminders.md)
-
-Last updated on

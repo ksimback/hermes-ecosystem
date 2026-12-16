@@ -471,5 +471,3 @@ If you are hunting for all the places a provider touches, search these symbols:
 -   [Contributing](/docs/developer-guide/contributing)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)
-
-Last updated on

@@ -214,5 +214,3 @@ Fallback behavior is exercised across several suites:
 -   [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)
-
-Last updated on

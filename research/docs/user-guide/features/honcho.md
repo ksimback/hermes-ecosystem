@@ -564,5 +564,3 @@ No re-login or re-setup needed. Run `hermes memory setup` and select "honcho" â€
 See [Memory Providers â€” Honcho](/docs/user-guide/features/memory-providers#honcho) for the complete reference.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/honcho.md)
-
-Last updated on

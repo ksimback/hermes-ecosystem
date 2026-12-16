@@ -188,5 +188,3 @@ Multi-platform fronting is supported: one gateway can front several platforms (e
 **A feature (buttons, media, threads…) silently degrades to plain text** — the connector for your platform did not advertise that operation in its handshake `supported_ops`. The gateway intentionally falls back to the text behavior rather than sending an op the connector can't handle.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/relay.md)
-
-Last updated on

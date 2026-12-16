@@ -279,5 +279,3 @@ Startup warnings now include a `→` remediation line telling you exactly which 
 The good case for this is multi-machine fleets, shared dev boxes, gateway VPSes, or any setup where you want centralized rotation and revocation across multiple Hermes installations.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/bitwarden.md)
-
-Last updated on

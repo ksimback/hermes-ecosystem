@@ -153,5 +153,3 @@ openhue set room "Living Room" --off
 -   Works great with cron jobs for scheduled lighting (e.g. dim at bedtime, bright at wake)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)
-
-Last updated on

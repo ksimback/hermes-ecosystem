@@ -436,7 +436,7 @@ Matrix
 
 `matrix:!abc123:example.org`
 
-Feishu
+Feishu (catalog plugin)
 
 `feishu`, `feishu:<chat_id>`, `feishu:<chat_id>:<thread_id>`
 
@@ -466,7 +466,7 @@ Email
 
 `email:alerts@example.com`
 
-Weixin
+Weixin (catalog plugin)
 
 `weixin`, `weixin:<wxid>`
 
@@ -484,13 +484,13 @@ Home Assistant (plugin)
 
 Bare name delivers to `HASS_HOME_CHANNEL`; needs the `homeassistant` catalog plugin
 
-DingTalk
+DingTalk (catalog plugin)
 
 `dingtalk` or `dingtalk:<chat_id>`
 
 Bare name delivers to DingTalk
 
-WeCom
+WeCom (catalog plugin)
 
 `wecom` or `wecom:<chat_id>`
 
@@ -576,5 +576,3 @@ hermes cron remove <job_id>         # Delete a job
 -   [Agent Loop Internals](/docs/developer-guide/agent-loop)
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/cron-internals.md)
-
-Last updated on

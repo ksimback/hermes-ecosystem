@@ -127,5 +127,3 @@ Every question gets an answer stub (`>`) directly beneath it.
 -    File written and absolute path reported to the user
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-decision-questionnaire.md)
-
-Last updated on

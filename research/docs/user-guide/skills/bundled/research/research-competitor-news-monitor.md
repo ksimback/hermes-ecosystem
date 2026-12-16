@@ -125,5 +125,3 @@ Report per event: company, event, date, evidence links, what changed, why it mat
 -    The cutoff advanced only for successfully covered sources.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-competitor-news-monitor.md)
-
-Last updated on

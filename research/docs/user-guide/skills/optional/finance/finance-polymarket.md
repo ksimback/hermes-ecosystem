@@ -107,5 +107,3 @@ Generous — unlikely to hit for normal usage:
 -   Geographic restrictions apply to trading but read-only data is globally accessible
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-polymarket.md)
-
-Last updated on

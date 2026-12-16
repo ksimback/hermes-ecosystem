@@ -166,5 +166,3 @@ The separate `--user-data-dir` dodges Electron's single-instance lock, so it can
 -   **`import.meta.env.DEV` is `true` under `vite dev`** in this repo. The note in `apps/desktop/scripts/profile-typing-lag.md` claiming otherwise is stale.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-inspecting-hermes-desktop-dom.md)
-
-Last updated on

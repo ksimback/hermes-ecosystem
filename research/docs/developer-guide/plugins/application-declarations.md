@@ -283,5 +283,3 @@ Evaluation uses `locate`, optional version inspection and the cached GPU fact. I
 -   **Skill `requires_apps:` frontmatter** (`agent/skill_utils.py::skill_matches_apps`): each name resolves through `declaration.lookup`; an unknown name hides the skill (fail closed). Offer-time filter, like `environments:`.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/application-declarations.md)
-
-Last updated on
