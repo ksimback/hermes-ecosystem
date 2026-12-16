@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/little-canary — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for behavioral signs of…">
+<meta name="description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking for behavioral changes, alongside structural checks for known…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta property="og:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for behavioral signs of…">
+<meta property="og:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking for behavioral changes, alongside structural checks for known…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/little-canary">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hermes-labs-ai/little-canary — Hermes Atlas">
-<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for behavioral signs of…">
+<meta name="twitter:description" content="Little Canary screens untrusted text by sending it to a powerless canary model and checking for behavioral changes, alongside structural checks for known…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=little-canary&amp;subtitle=Local+prompt+injection+screening+for+AI+agents.+Run+a+separate+model+with+Ollama+to+check+input%2C+get+a+verdict+and+see+which+checks+ran%2C+failed+or+were+skipped.+Use+the+Claude+Code&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary#software",
   "name": "little-canary",
-  "description": "Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for behavioral signs of injection. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural pattern checks.",
+  "description": "Little Canary screens untrusted text by sending it to a powerless canary model and checking for behavioral changes, alongside structural checks for known attack patterns. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural-only screening without a model.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/little-canary",
   "codeRepository": "https://github.com/hermes-labs-ai/little-canary",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-16T01:07:57.000Z",
+  "dateModified": "2026-12-16T02:17:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Little Canary screens untrusted text by sending it to a canary model with no tools or credentials, then checking its response for behavioral signs of injection. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural pattern checks.</p>
+    <p class="summary-text">Little Canary screens untrusted text by sending it to a powerless canary model and checking for behavioral changes, alongside structural checks for known attack patterns. It returns a PASS, FLAG, or BLOCK verdict for a host to enforce, and also offers structural-only screening without a model.</p>
     <ul class="summary-highlights">
-      <li>Includes an offline demo that makes no model or network call.</li>
-      <li>StructuralFilter screens for known suspicious patterns without a model.</li>
-      <li>Live canary screening can run through Ollama.</li>
+      <li>Canary model has no tools or credentials.</li>
+      <li>StructuralFilter screens for known suspicious patterns.</li>
+      <li>Offline demo runs without model or network calls.</li>
     </ul>
   </div>
 </section>
@@ -163,6 +163,7 @@
 <p><strong>Screen untrusted prompts for signs of injection before your agent acts.</strong></p>
 <p>Little Canary runs untrusted text through a powerless "canary" model first and watches what it does. A host integration can use the verdict to block the input or restrict downstream tool authority, depending on that host's capabilities.</p>
 <p><a href="https://pypi.org/project/little-canary/"><img src="https://img.shields.io/pypi/v/little-canary" alt="PyPI" loading="lazy" decoding="async"></a>
+<a href="https://pypistats.org/packages/little-canary"><img src="https://img.shields.io/pypi/dm/little-canary" alt="Monthly Little Canary PyPI downloads" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/little-canary/"><img src="https://img.shields.io/pypi/pyversions/little-canary" alt="Python 3.9+" loading="lazy" decoding="async"></a>
 <a href="https://github.com/hermes-labs-ai/little-canary/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-2ea44f" alt="License: Apache-2.0" loading="lazy" decoding="async"></a></p>
 <p><a href="#quick-start-2-minutes">Quick start</a> · <a href="#put-it-in-front-of-your-agent">Integrations</a> · <a href="#the-idea">How it works</a> · <a href="#how-well-does-it-work">Evaluation</a> · <a href="#research">Research</a> · <a href="https://littlecanary.ai">Website</a></p>
