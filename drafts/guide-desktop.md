@@ -1,6 +1,6 @@
 # Hermes Desktop: The Complete Guide — Install, Features, Plugins
 
-The Hermes Desktop guide. Live version: https://hermesatlas.com/guide/desktop/ — facts sourced from the official Hermes Desktop docs. Current release is v1.0.5 (as of 2026-12-16).
+The Hermes Desktop guide. Live version: https://hermesatlas.com/guide/desktop/ — facts sourced from the official Hermes Desktop docs. Current release is v1.0.6 (as of 2026-12-16).
 
 ## TL;DR
 

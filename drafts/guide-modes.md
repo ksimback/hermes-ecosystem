@@ -1,6 +1,6 @@
 # How to Run Hermes Agent: Desktop vs CLI vs Docker/VPS vs Bot Gateway
 
-The decision guide to every way of running Hermes Agent. Live version: https://hermesatlas.com/guide/modes/ — facts sourced from the official docs. Current release is v1.0.5 (as of 2026-12-16).
+The decision guide to every way of running Hermes Agent. Live version: https://hermesatlas.com/guide/modes/ — facts sourced from the official docs. Current release is v1.0.6 (as of 2026-12-16).
 
 ## TL;DR
 

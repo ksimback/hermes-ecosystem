@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>0xrsydn/nix-hermes-agent — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="nix-hermes-agent provides a Nix package and NixOS module for Hermes Agent, building on upstream’s package and module. It starts from upstream’s minimal…">
+<meta name="description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
 <link rel="canonical" href="https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent">
 <meta property="og:title" content="0xrsydn/nix-hermes-agent — Hermes Atlas">
-<meta property="og:description" content="nix-hermes-agent provides a Nix package and NixOS module for Hermes Agent, building on upstream’s package and module. It starts from upstream’s minimal…">
+<meta property="og:description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="0xrsydn/nix-hermes-agent — Hermes Atlas">
-<meta name="twitter:description" content="nix-hermes-agent provides a Nix package and NixOS module for Hermes Agent, building on upstream’s package and module. It starts from upstream’s minimal…">
+<meta name="twitter:description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=nix-hermes-agent&amp;subtitle=Nix+package+and+NixOS+module+for+Hermes+Agent+by+Nous+Research&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,18 +35,18 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent#software",
   "name": "nix-hermes-agent",
-  "description": "nix-hermes-agent provides a Nix package and NixOS module for Hermes Agent, building on upstream’s package and module. It starts from upstream’s minimal variant, lets users select optional dependency groups, and uses upstream’s locked Python dependencies.",
+  "description": "A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency groups, and supports composable plugins and patches.",
   "url": "https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent",
   "codeRepository": "https://github.com/0xrsydn/nix-hermes-agent",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cross-platform",
-  "programmingLanguage": "Python",
+  "programmingLanguage": "Nix",
   "author": {
     "@type": "Organization",
     "name": "0xrsydn",
     "url": "https://github.com/0xrsydn"
   },
-  "dateModified": "2026-12-16T15:27:19.000Z",
+  "dateModified": "2026-12-17T04:12:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">340·repos</span>
-    <span id="meta-version">hermes·v1.0.5</span>
+    <span id="meta-version">hermes·v1.0.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,10 +120,10 @@
 
   <div class="meta-row">
     <span class="stars">★ 49</span>
-    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">lang</span>Nix</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-16</span>
+    <span><span class="meta-label">updated</span>2026-12-17</span>
   </div>
 
   <div class="actions">
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">nix-hermes-agent provides a Nix package and NixOS module for Hermes Agent, building on upstream’s package and module. It starts from upstream’s minimal variant, lets users select optional dependency groups, and uses upstream’s locked Python dependencies.</p>
+    <p class="summary-text">A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency groups, and supports composable plugins and patches.</p>
     <ul class="summary-highlights">
-      <li>Provides an upstream-based NixOS module and standalone package.</li>
-      <li>Allows selecting optional dependency groups.</li>
-      <li>Applies patches to the installed Python code.</li>
+      <li>Uses upstream’s locked Python dependencies.</li>
+      <li>Provides helpers for packaging directory and official plugins.</li>
+      <li>Can share ffmpeg, git, and OpenSSH from nixpkgs.</li>
     </ul>
   </div>
 </section>
@@ -186,6 +186,7 @@ run the dependency set upstream tested.</p>
         {
           services.hermes-agent = {
             enable = true;
+            plugins.hermes-mobile-app-connector.enable = true;
             settings.model.default = "anthropic/claude-sonnet-4.6";
             environmentFiles = [ "/run/secrets/hermes-env" ];
           };
@@ -195,9 +196,48 @@ run the dependency set upstream tested.</p>
   };
 }
 </code></pre>
-<p><code>nixosModules.default</code> is upstream's module with this package as the default
-<code>services.hermes-agent.package</code>. Every upstream option works unchanged; see
-upstream's <code>nix/moduleCommon.nix</code> and <code>nix/nixosModules.nix</code>.</p>
+<p><code>nixosModules.default</code> (and <code>homeManagerModules.default</code>) wrap upstream's modules
+with this package as the default <code>services.hermes-agent.package</code> and a composable
+<code>services.hermes-agent.plugins</code> layer. Every upstream option works unchanged; see
+upstream's <code>nix/moduleCommon.nix</code>, <code>nix/nixosModules.nix</code> and
+<code>nix/homeManagerModules.nix</code>.</p>
+<h3>Composable plugins (NixOS &amp; Home Manager)</h3>
+<p>Hermes plugins are opt-in (<code>plugins.enabled</code>), and upstream's <code>settings</code> merges
+with <code>lib.recursiveUpdate</code> (which replaces lists across modules). To compose
+plugins cleanly across multiple NixOS or Home Manager modules, declare them under
+<code>services.hermes-agent.plugins</code>:</p>
+<pre><code class="language-nix">services.hermes-agent.plugins = {
+  # Built-in official Hermes Mobile connector (pinned to upstream's catalog rev)
+  hermes-mobile-app-connector.enable = true;
+
+  # Any community, local, or subdir directory plugin
+  my-plugin = {
+    enable = true;
+    package = nix-hermes.lib.mkPlugin {
+      inherit pkgs;
+      src = inputs.my-plugin;
+      # subdir = "plugins/my-plugin";          # optional
+      # pythonPackages = ps: [ ps.some-dep ];  # optional
+    };
+  };
+
+  # Or enable an already-bundled opt-in plugin (no extra package needed)
+  chronos.enable = true;
+};
+</code></pre>
+<p>Each enabled entry is merged across modules into <code>extraPlugins</code>,
+<code>extraPythonPackages</code>, and a single deduplicated <code>settings.plugins.enabled</code>
+(with an assertion if a manual <code>settings.plugins.enabled</code> omits an enabled
+plugin).</p>
+<ul>
+<li><code>lib.mkPlugin</code> packages any directory plugin (<code>plugin.yaml</code> + <code>__init__.py</code>),
+reading <code>name</code> and <code>version</code> from <code>plugin.yaml</code> and stripping <code>tests/</code> and
+<code>__pycache__/</code>.</li>
+<li><code>lib.mkOfficialPlugin</code> packages any subdir from <code>NousResearch/hermes-official-plugins</code>.</li>
+<li><code>packages.&lt;system&gt;.hermes-mobile-app-connector</code> exposes the packaged mobile
+plugin directly, and <code>services.hermes-agent.mobilePlugin.enable = true</code> is
+kept as a shorthand alias for <code>plugins.hermes-mobile-app-connector.enable</code>.</li>
+</ul>
 <h3>Choose the integrations</h3>
 <pre><code class="language-nix">services.hermes-agent.package = nix-hermes.lib.mkHermesAgent {
   inherit pkgs;
@@ -272,11 +312,11 @@ To migrate, move <code>config</code> to upstream's <code>settings</code>, and ke
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
-        <div class="stars">★ 312</div>
+        <div class="stars">★ 314</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
       </a>
       <a class="related-row" href="/projects/ultraworkers/hermes-agent-helm-chart">
-        <div class="stars">★ 151</div>
+        <div class="stars">★ 150</div>
         <div class="name"><span class="org">ultraworkers /</span> hermes-agent-helm-chart</div>
       </a>
       <a class="related-row" href="/projects/marshallrichards/ClawPhone">

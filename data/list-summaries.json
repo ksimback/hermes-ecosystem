@@ -55,12 +55,12 @@
       "topoteretes/cognee-integrations": "Cognee Integrations connects a running Cognee server to agent frameworks including Strands, CrewAI, LangGraph, and Google ADK, as well as chat and editor tools. The README also provides a Claude Code plugin quickstart, making this project a practical integration layer for using Cognee with agent environments.",
       "mem0ai/mem0": "Mem0 is a universal memory layer for AI agents, with support for user, session, and agent memory. Its library, self-hosted, and cloud options, along with a CLI for adding and searching memories, make it a flexible choice for Hermes Agent.",
       "volcengine/OpenViking": "OpenViking is an open-source context database for AI agents that organizes context into knowledge, memory, and skills. Its tiered L0 abstracts, L1 overviews, and L2 details give Hermes Agent a structured way to load context at different levels, while sessions can be archived and memories extracted as Markdown.",
-      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes Agent, built around Markdown notes that can use wikilinks and frontmatter as typed graph edges. It connects agents through local stdio MCP or hosted HTTPS MCP and is available as a self-hosted or managed service.",
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin that installs with pip and registers with Hermes. Its recall results include a `why_retrieved` reason, and it also provides contradiction tracking and memory maintenance.",
       "blok-hamster/hermes-plugin-openloft-memory": "OpenLoft Memory provides persistent long-term memory for Hermes Agent, injecting recalled context before each turn and ingesting completed turns in the background. It also exposes six `loft_*` memory tools, with a client that uses only Python’s standard library.",
-      "electricsheephq/lcm-x": "LCM-X preserves raw Hermes messages in a plugin-local SQLite store and builds depth-aware summaries into a hierarchical DAG. Agent tools can search and inspect compacted material, making it a fit for bounded, source-aware recall across conversation history."
+      "electricsheephq/lcm-x": "LCM-X preserves raw Hermes messages in a plugin-local SQLite store and builds depth-aware summaries into a hierarchical DAG. Agent tools can search and inspect compacted material, making it a fit for bounded, source-aware recall across conversation history.",
+      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes agents, with Markdown notes that support wikilinks and frontmatter graph edges. Agents can connect through MCP or the CLI, and local keyword and graph retrieval works without API keys."
     },
-    "generatedAt": "2026-12-16T21:21:21.491Z",
+    "generatedAt": "2026-12-17T06:12:22.138Z",
     "version": 1
   },
   "top-skills": {
@@ -119,9 +119,9 @@
       "conorbronsdon/agent-skills": "This collection focuses on practical agent workflows for session state, multi-session reconciliation, worktree recovery, and pull request review, alongside skill scaffolding. Skill tests and upstream drift checks run on pull requests and weekly; eight additional field workflows use a separate installer.",
       "f-o-x11/deed-page-skill": "This skill publishes files or folders to permanent deed.page URLs with one curl request and no account. It also documents the hosted remote MCP server, making it a focused option for sharing files from an agent workflow.",
       "conorbronsdon/avoid-ai-writing": "Audits text for detectable AI-writing patterns without rewriting it, and includes a command-line detector. When edits are needed, it can also rewrite prose files in place, making it a focused writing-review skill for Hermes Agent.",
-      "armelhbobdad/bmad-module-skill-forge": "This project turns repository and documentation URLs into verified instruction files that follow the agentskills.io format. By linking instructions back to their sources, it helps agents use skills grounded in the original material."
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repository or documentation URLs into verified skills that comply with agentskills.io. Distributed as a BMAD v7 module and supporting Linux, Windows, and macOS, it gives Hermes Agent users a way to build skills from existing project materials."
     },
-    "generatedAt": "2026-12-16T16:00:53.894Z",
+    "generatedAt": "2026-12-17T06:12:24.694Z",
     "version": 1
   },
   "deployment-options": {
@@ -135,15 +135,15 @@
       "xmbshwll/hermes-agent-docker": "This project provides a Docker sandbox image for Hermes Agent that includes mini-swe-agent and the official Hermes installation. It supports persistent state through mounted home directories and lets users build specific Hermes tags with build arguments.",
       "MilkyWay008/Hermes-OTG": "Hermes OTG is a portable package that runs from a USB drive or other drive without host installation or registry writes. It offers Desktop, TUI, and Gateway modes with isolated data environments, and bundles Python 3.12, PortableGit, and Sysinternals rescue tools for offline use.",
       "JackTheGit/hermes-autonomous-server": "This project configures Hermes Gateway as a reboot-safe systemd service for headless operation on Ubuntu and Debian servers. It fits deployment options for users who want recurring AI cron jobs to run autonomously on a server.",
-      "0xrsydn/nix-hermes-agent": "This project provides an upstream-based NixOS module and a standalone Nix package for Hermes Agent. It belongs in this list as a Nix-based deployment option, with selectable optional dependency groups and patches applied to the installed Python code.",
       "jyje/hermes-agent-helm": "This Helm chart deploys Hermes Agent on Kubernetes and can be installed from an OCI registry or a Helm repository. Its defaults target a single replica with modest resource requests, and CI tests chart installation on an ephemeral kind cluster.",
       "jpalmae/hermeshq": "HermesHQ is a Docker-first control plane for running and operating multiple Hermes Agent instances from one web application. Install it with the provided script or Docker Compose, then use it to configure providers, models, secrets, and agent connectors, and review runs, outputs, tool results, and end reasons.",
       "numtide/llm-agents.nix": "This project packages AI coding agents and development tools with Nix, including Hermes, and provides Nix run commands for the listed tools. Its packages are automatically updated daily, making it a Nix-based option for running Hermes.",
       "praveen-ks-2001/hermes-agent-template": "This one-click Railway template provides a web app for managing Hermes providers and messaging connections, supervising the gateway, and handling user pairing. It also lets users approve or deny people messaging their bots and manage backups on the volume.",
       "shreyas-kamat/iris": "Iris is a phone app that connects directly to a Hermes dashboard without a relay or account. It supports chat, voice calls, approvals, and conversation management, and keeps an offline copy of chats on the phone.",
-      "aai-labs/agent-barn": "Agent Barn is an open-source control plane for configuring AI agents and managing their Kubernetes lifecycle on your own infrastructure. It stands out in this list by tracking model costs per agent and storing credentials encrypted in PostgreSQL, alongside access controls and audit logs."
+      "aai-labs/agent-barn": "Agent Barn is an open-source control plane for configuring AI agents and managing their Kubernetes lifecycle on your own infrastructure. It stands out in this list by tracking model costs per agent and storing credentials encrypted in PostgreSQL, alongside access controls and audit logs.",
+      "0xrsydn/nix-hermes-agent": "This Nix package and NixOS module provides a reproducible way to deploy Hermes Agent. It uses upstream’s locked Python dependencies, includes helpers for packaging directories and official plugins, and can share ffmpeg, git, and OpenSSH from nixpkgs."
     },
-    "generatedAt": "2026-12-16T21:21:26.302Z",
+    "generatedAt": "2026-12-17T06:12:27.618Z",
     "version": 1
   },
   "multi-agent-frameworks": {
@@ -192,9 +192,9 @@
       "junhoyeo/tokscale": "tokscale is a CLI tool that tracks token consumption across AI coding agents, including Hermes, Claude Code, Codex CLI, and Gemini CLI. Its visualization dashboard makes it a developer tool for reviewing usage across multiple agents in one place.",
       "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across more than 57 AI coding tools, including Hermes Agent. It also shows historical trends and usage breakdowns, with desktop views such as a floating bubble and multi-device sync.",
       "hashgraph-online/hol-guard": "HOL Guard reviews AI agent actions before execution, applying policies to allow, block, or request approval for risky actions. Its CLI and local dashboard make it a runtime security tool for developers using agents.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills that checks for conflicts and repeated directives without using a model. Its Hermes Agent plugin runs on changed agent files at pre_verify, and a VS Code integration is also available."
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic scanner for agent instructions, tool definitions, and skills, with file discovery and reports that include rule codes and suggested fixes. Its Hermes Agent plugin checks changed agent files at pre_verify, while integrations for VS Code, Codex, and Claude Code make it useful across development workflows."
     },
-    "generatedAt": "2026-12-16T21:21:29.068Z",
+    "generatedAt": "2026-12-17T06:12:30.180Z",
     "version": 1
   },
   "workspaces-and-guis": {
@@ -226,11 +226,11 @@
       "abundantbeing/hermes-browser-extension": "This Chromium side-panel extension connects the active browser context to a local, cloud, or self-hosted remote Hermes gateway. It supports agent rosters, individual and group chats, tab screenshots, and selectable scopes for tab control.",
       "thomasbek3/hermes-bot-kit": "Hermes Bot Kit pairs an iMessage-style chat screen with a dockable noVNC remote-desktop pane for each bot’s cloud box or LAN machine. Its highlights also include light and dark themes, pinned bots, and the ability to reload desktop plugins after installation.",
       "sobadgirl/DayDayOS": "DayDayOS is a workspace-first Web and Electron client for organizing Hermes Agent bots, skills, scheduled tasks, and connections. It supports single and group chats alongside project workspaces, where users can edit Markdown and .base views and preview multiple file formats.",
-      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts, with versions for Windows, macOS, and Linux.",
       "Eynzof/Hermes-CN-Desktop": "This Windows-first Chinese desktop app for Hermes Agent also supports macOS, with chat, Skills, Memory, and scheduled tasks. It stands out for including local runtime installation and updates, health checks, and rollback.",
-      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS browser for local histories from supported coding-agent formats, including Hermes agents and other CLI agents. It helps users find and resume sessions in terminal apps, and can show quota, usage, and cost estimates where available."
+      "jazzyalex/agent-sessions": "Agent Sessions is a native macOS browser for local histories from supported coding-agent formats, including Hermes agents and other CLI agents. It helps users find and resume sessions in terminal apps, and can show quota, usage, and cost estimates where available.",
+      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts in one place, with support for Windows, macOS, and Linux."
     },
-    "generatedAt": "2026-12-16T21:21:31.686Z",
+    "generatedAt": "2026-12-17T06:12:32.631Z",
     "version": 1
   }
 }
