@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its rules inspect conversations and stored memory, then prompt the agent to…">
+<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its rules inspect conversations and stored memory, then prompt the agent to…">
+<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its rules inspect conversations and stored memory, then prompt the agent to…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its rules inspect conversations and stored memory, then prompt the agent to review proposed additions, updates, or cleanup; the script itself does not write memory, and quiet nights can skip waking the model.",
+  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; the rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-17T13:32:16.000Z",
+  "dateModified": "2026-12-17T21:26:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43
+    "userInteractionCount": 44
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Nightly deterministic memory consolidation (&quot;dreaming&quot;) skill for Hermes Agent</p>
 
   <div class="meta-row">
-    <span class="stars">★ 43</span>
+    <span class="stars">★ 44</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its rules inspect conversations and stored memory, then prompt the agent to review proposed additions, updates, or cleanup; the script itself does not write memory, and quiet nights can skip waking the model.</p>
+    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; the rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.</p>
     <ul class="summary-highlights">
       <li>Corroborates facts mentioned by people on distinct days.</li>
-      <li>Screens candidates for secrets and prompt injection.</li>
-      <li>Can report task outcomes when explicitly enabled.</li>
+      <li>Screens secrets, prompt injection, and dated events.</li>
+      <li>Can report task outcomes when enabled.</li>
     </ul>
   </div>
 </section>
@@ -166,8 +166,8 @@
 <p>Nightly, deterministic <strong>memory consolidation ("dreaming")</strong> for
 <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, in the spirit of OpenClaw dreaming.</p>
 <p>An agent's memory goes wrong in two quiet ways: useful facts never make it into durable memory, and
-durable memory fills up with stale or duplicated entries until the char limit silently stops all
-writes. Every night a Python script looks at what the agent knows and what people actually said, and
+durable memory fills up with stale or duplicated entries until a write no longer fits the
+char limit. Every night a Python script looks at what the agent knows and what people actually said, and
 wakes the agent only when there is something to decide. The rules call no LLM and the script never writes
 memory; the agent applies its proposals through the regular <code>memory</code> tool and reports in a few lines. An
 optional cloud judge, off by default, can second-guess the rules' mention count — see
@@ -191,7 +191,9 @@ and the forget sweep beside it" loading="lazy" decoding="async"></p>
 <li><strong>Corroboration from real conversations.</strong> A fact counts only if humans mention it on distinct
 days. Cron prompts, compaction banners, URLs, untrusted chats and the agent's own threads never
 corroborate anything. Works in the languages the holographic store reads: Chinese, Japanese,
-Korean and Thai are compared by character n-grams, Latin languages by stems without diacritics.</li>
+Korean and Thai are compared by character n-grams, Latin languages by stems without diacritics. A message
+that says the opposite does not count as a mention of the fact; Korean, where "not" is often inside the verb, is
+read by rules of its own (3.15.0).</li>
 <li><strong>Scoring</strong> with the OpenClaw weights (relevance, frequency, diversity, recency, consolidation,
 richness) plus a corroboration gate.</li>
 <li><strong>Matching against memory.</strong> Exact, declarative alias rules and stemmed containment in three
@@ -204,8 +206,8 @@ provider's screen (credentials in its 18 languages, token shapes, environment as
 language), which the provider applies only to what it stores and recalls next — dated events expire (dates
 and event words in 15 languages, from «14 de noviembre» to 11月14日), near-identical facts in the store reach the agent once.</li>
 <li><strong>A wake gate.</strong> On a quiet night the cron job prints <code>{"wakeAgent": false}</code> and the model never
-starts. A memory file close to its char limit counts as work (<code>memory_pressure</code>) — the limit gates
-writes silently, so otherwise nobody notices until facts stop being recorded.</li>
+starts. A memory file close to its char limit counts as work (<code>memory_pressure</code>) — the core
+refuses a write that does not fit, so otherwise facts stop being recorded until someone reads the error.</li>
 <li><strong>A loss guard.</strong> If a large share of memory disappears overnight, or a long entry loses half of itself, the
 next report says so and names the entries that are gone. An entry the agent compressed, reworded, merged into
 another one or split in two is not a loss: its words and numbers are still in the entries it wrote. Neither is
@@ -836,7 +838,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>judge.mode</code>, <code>judge.providers</code>, <code>judge.tau</code>, <code>judge.send_*</code>, <code>judge.max_attempts</code>, <code>judge.max_cost_usd</code></td>
-<td>the optional cloud judge: <code>off</code> (default) / <code>shadow</code> / <code>veto</code>; <code>jev</code> and / or <code>openai</code>, the first asked first; the veto threshold, 0.50–1 (default 0.50); what may be sent — <code>send_from</code> (<code>"trusted"</code> or chat ids), <code>send_sources</code>, <code>send_fact_stores</code>, <code>send_no_chat_sessions</code>; the night's limits (250 calls, $0.05). A section that breaks the schema turns the judge off and says why — see [Optional cloud judge](#optional-cl</td>
+<td>the optional cloud judge: <code>off</code> (default) / <code>shadow</code> / <code>veto</code>; <code>jev</code> and / or <code>openai</code>, the first asked first; the veto threshold, 0.50–1 (default 0.50); what may be sent — <code>send_from</code> (<code>"trusted"</code> or chat ids), <code>send_sources</code>, `send_fact_s</td>
 </tr>
 </tbody></table>
 <hr>
@@ -857,7 +859,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.4K</div>
+        <div class="stars">★ 74.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

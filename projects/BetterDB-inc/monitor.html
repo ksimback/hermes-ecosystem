@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BetterDB-inc/monitor — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
+<meta name="description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis, with a dashboard for database activity and persistent history of signals such…">
 <link rel="canonical" href="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:title" content="BetterDB-inc/monitor — Hermes Atlas">
-<meta property="og:description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
+<meta property="og:description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis, with a dashboard for database activity and persistent history of signals such…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BetterDB-inc/monitor — Hermes Atlas">
-<meta name="twitter:description" content="BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It…">
+<meta name="twitter:description" content="BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis, with a dashboard for database activity and persistent history of signals such…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=monitor&amp;subtitle=The+Valkey+and+Redis+monitor+that+fixes+what+it+finds.+Detects+the+problem%2C+proposes+the+fix%2C+and+runs+it+after+you+approve+or+on+its+own+within+limits+you+set.+Then+measures+wheth&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/BetterDB-inc/monitor#software",
   "name": "monitor",
-  "description": "BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It retains monitoring data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation. It can be run with Docker, Kubernetes and Helm, or the CLI.",
+  "description": "BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis, with a dashboard for database activity and persistent history of signals such as slowlogs, command patterns, and per-slot load. It can propose or run certain fixes, including shard rebalancing and configuration corrections, with safety checks and follow-up measurement. It can be installed with Docker, Helm, or npm.",
   "url": "https://hermesatlas.com/projects/BetterDB-inc/monitor",
   "codeRepository": "https://github.com/BetterDB-inc/monitor",
   "applicationCategory": "UtilitiesApplication",
@@ -46,7 +46,7 @@
     "name": "BetterDB-inc",
     "url": "https://github.com/BetterDB-inc"
   },
-  "dateModified": "2026-12-17T13:22:27.000Z",
+  "dateModified": "2026-12-17T21:43:28.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -140,10 +140,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">BetterDB Monitor is a dashboard and monitoring tool for Valkey and Redis that detects issues and can propose or perform fixes within configured limits. It retains monitoring data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation. It can be run with Docker, Kubernetes and Helm, or the CLI.</p>
+    <p class="summary-text">BetterDB Monitor is a self-hosted or cloud tool for monitoring Valkey and Redis, with a dashboard for database activity and persistent history of signals such as slowlogs, command patterns, and per-slot load. It can propose or run certain fixes, including shard rebalancing and configuration corrections, with safety checks and follow-up measurement. It can be installed with Docker, Helm, or npm.</p>
     <ul class="summary-highlights">
       <li>Supports Valkey 8.x and 9.x, and Redis 6+.</li>
-      <li>Offers hot-shard rebalancing and placement automation.</li>
+      <li>Offers shard rebalancing and configuration drift fixes.</li>
       <li>Provides Docker, Helm, and CLI setup options.</li>
     </ul>
   </div>
@@ -242,7 +242,7 @@ betterdb --help                    # all options
 <li><strong>Outcomes ledger</strong> - every change BetterDB made (slot moves, config fixes, cache proposals, bulk deletes, shard-count changes) and whether it helped, measured afterwards. See <a href="https://github.com/BetterDB-inc/monitor/blob/main/docs/outcomes.md">docs/outcomes.md</a>.</li>
 <li><strong>Live migration</strong> - move between Redis and Valkey, self-hosted or managed (ElastiCache node-based or Serverless, MemoryDB, Redis Cloud, Upstash), standalone or cluster (a cluster source needs a cluster target). Three-phase analysis, execution, and validation workflow, with PSYNC-based continuous replication for near-zero-downtime cutovers when the source permits replication commands. Other RESP-compatible engines such as KeyDB and Dragonfly work in the modes listed in the <a href="https://github.com/BetterDB-inc/monitor/blob/main/docs/migration.md#other-engines">engine table</a>; they are not part of the test suite. See <a href="https://github.com/BetterDB-inc/monitor/blob/main/docs/migration.md">docs/migration.md</a>.</li>
 </ul>
-<p>Changes to your database are off until you turn them on: slot moves need <code>BETTERDB_SLOT_MIGRATION=true</code>, config fixes need <code>BETTERDB_CONFIG_ACTIONS=true</code>, and Auto also needs <code>BETTERDB_PLACEMENT_AUTO=true</code>. Managed services keep their own resharding, so there BetterDB only recommends.</p>
+<p>Changes to your database are off until you turn them on: slot moves need <code>BETTERDB_SLOT_MIGRATION=true</code>, config fixes need <code>BETTERDB_CONFIG_ACTIONS=true</code>, forgetting ghost nodes needs <code>BETTERDB_TOPOLOGY_ACTIONS=true</code>, and Auto also needs <code>BETTERDB_PLACEMENT_AUTO=true</code>. Managed services keep their own resharding, so there BetterDB only recommends.</p>
 <h4>See everything, keep everything</h4>
 <ul>
 <li><strong>Historical analytics</strong> - query slowlogs, command patterns, client activity, and latency across any time range. The data that used to disappear after a log rotation.</li>
@@ -816,7 +816,7 @@ pnpm docker:publish    # multi-arch build &amp; push (requires buildx)
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.4K</div>
+        <div class="stars">★ 74.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

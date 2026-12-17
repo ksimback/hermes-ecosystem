@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search and inspect compacted material for details.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-17T13:32:27.000Z",
+  "dateModified": "2026-12-17T22:11:47.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 906
+    "userInteractionCount": 905
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 906</span>
+    <span class="stars">★ 905</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search and inspect compacted material for details.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a plugin-local SQLite store.</li>
-      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
-      <li>Provides agent tools to search and inspect compacted material.</li>
+      <li>Uses summary nodes organized into a hierarchical DAG.</li>
+      <li>Includes tools for recalling compacted conversation details.</li>
     </ul>
   </div>
 </section>
@@ -733,7 +733,7 @@ The manifest still declares all 16 tools.</p>
 </tr>
 <tr>
 <td><code>lcm_recent</code></td>
-<td>Retrieve recent summaries by natural UTC period, preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
+<td>Retrieve recent summaries by natural UTC period (or by days of <code>LCM_SUMMARY_TIME_ZONE</code> with <code>LCM_LOCAL_DAYS</code> on), preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
 </tr>
 <tr>
 <td><code>lcm_load_session</code></td>
@@ -982,7 +982,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_DATABASE_PATH</code></td>
 <td>auto</td>
-<td>SQLite database path. Empty config resolves to <code>HERMES_HOME/lcm.db</code>; plugin installs or operators may set this env var to another profile-scoped path such as `${HOME}/.hermes/hermes-l</td>
+<td>SQLite database path. Empty config resolves to <code>HERMES_HOME/lcm.db</code>; plugin installs or operators may set this env var</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1003,7 +1003,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.4K</div>
+        <div class="stars">★ 74.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

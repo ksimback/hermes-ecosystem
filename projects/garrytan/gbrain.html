@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>garrytan/gbrain — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="GBrain provides AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or a CLI. It supports local keyword and typed-graph…">
+<meta name="description" content="GBrain gives AI agents shared, cited memory stored in plain Markdown, accessible through MCP or its CLI. It supports local PGLite or Postgres with pgvector,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:title" content="garrytan/gbrain — Hermes Atlas">
-<meta property="og:description" content="GBrain provides AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or a CLI. It supports local keyword and typed-graph…">
+<meta property="og:description" content="GBrain gives AI agents shared, cited memory stored in plain Markdown, accessible through MCP or its CLI. It supports local PGLite or Postgres with pgvector,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/garrytan/gbrain">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="garrytan/gbrain — Hermes Atlas">
-<meta name="twitter:description" content="GBrain provides AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or a CLI. It supports local keyword and typed-graph…">
+<meta name="twitter:description" content="GBrain gives AI agents shared, cited memory stored in plain Markdown, accessible through MCP or its CLI. It supports local PGLite or Postgres with pgvector,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=gbrain&amp;subtitle=Garry%27s+Opinionated+OpenClaw%2FHermes+Agent+Brain&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/garrytan/gbrain#software",
   "name": "gbrain",
-  "description": "GBrain provides AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or a CLI. It supports local keyword and typed-graph retrieval by default, with optional Postgres and pgvector for hybrid search; hosted access is also available through gbrain.io.",
+  "description": "GBrain gives AI agents shared, cited memory stored in plain Markdown, accessible through MCP or its CLI. It supports local PGLite or Postgres with pgvector, and offers a hosted service; local keyword and graph retrieval work without API keys.",
   "url": "https://hermesatlas.com/projects/garrytan/gbrain",
   "codeRepository": "https://github.com/garrytan/gbrain",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "garrytan",
     "url": "https://github.com/garrytan"
   },
-  "dateModified": "2026-12-17T13:38:54.000Z",
+  "dateModified": "2026-12-17T22:20:05.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 34469
+    "userInteractionCount": 34480
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GBrain provides AI agents shared memory stored as plain Markdown, with cited retrieval through MCP or a CLI. It supports local keyword and typed-graph retrieval by default, with optional Postgres and pgvector for hybrid search; hosted access is also available through gbrain.io.</p>
+    <p class="summary-text">GBrain gives AI agents shared, cited memory stored in plain Markdown, accessible through MCP or its CLI. It supports local PGLite or Postgres with pgvector, and offers a hosted service; local keyword and graph retrieval work without API keys.</p>
     <ul class="summary-highlights">
-      <li>Markdown notes support wikilinks and frontmatter graph edges.</li>
-      <li>Connect agents through MCP or use the CLI.</li>
-      <li>Local keyword and graph retrieval requires no API keys.</li>
+      <li>Markdown notes use wikilinks and frontmatter for typed graph edges.</li>
+      <li>Agents can search notes and retrieve cited answers.</li>
+      <li>Supports local MCP and CLI access, or hosted HTTPS MCP.</li>
     </ul>
   </div>
 </section>
@@ -167,7 +167,7 @@
 <p><a href="https://github.com/garrytan/gbrain/blob/main/docs/ethos/WHY_OPEN_MEMORY.md">Why You Should Own Your Intelligence</a></p>
 <p>Keyless by default on local PGLite (keyword search + typed knowledge graph); synthesis uses your connected agent or a chat API key.</p>
 <p>MIT-licensed and free to self-host, or managed at <a href="https://gbrain.io">gbrain.io</a>.</p>
-<p><a href="#quickstart">Quickstart</a> · <a href="#where-gbrain-wins">Where gbrain wins</a> · <a href="#where-gbrain-still-loses">Where gbrain still loses</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">Full proof &amp; 4-model tables</a></p>
+<p><a href="#quickstart">Quickstart</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/rust-roadmap.md">Rust engine roadmap</a> · <a href="#where-gbrain-wins">Where gbrain wins</a> · <a href="#where-gbrain-still-loses">Where gbrain still loses</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">Full proof &amp; 4-model tables</a></p>
 <h3>What it looks like</h3>
 <p>Your notes stay plain Markdown. <code>[[wikilinks]]</code> and frontmatter become typed graph edges:</p>
 <pre><code class="language-markdown">---
@@ -281,7 +281,7 @@ gbrain setup claude-code --instructions-only
 <p>Cursor and other HTTP MCP clients connect to <code>https://gbrain.io/mcp</code> (<a href="https://github.com/garrytan/gbrain/blob/main/docs/mcp/README.md">client config snippets</a>).</p>
 <p><strong>Verify in a live agent session (both paths):</strong> Confirm your <code>gbrain</code> MCP entry points at the brain you want, then say <em>"Remember that the Q3 launch moved to October 12."</em> Open a <strong>new</strong> session and ask <em>"When is the Q3 launch?"</em> It should return the fact with its source.</p>
 <h4>Release status</h4>
-<p><code>0.x</code> with frequent releases; <code>#stable</code> tracks soaked builds with a 14-day / 2-release deprecation window for documented CLI, MCP, and page contracts (<a href="https://github.com/garrytan/gbrain/blob/main/docs/STABILITY.md">stability</a>). The opt-in Rust engine is experimental and off by default.</p>
+<p><code>0.x</code> with frequent releases; <code>#stable</code> tracks soaked builds with a 14-day / 2-release deprecation window for documented CLI, MCP, and page contracts (<a href="https://github.com/garrytan/gbrain/blob/main/docs/STABILITY.md">stability</a>). PostgreSQL and PGLite are the supported engines today; the legacy <a href="https://github.com/garrytan/gbrain/blob/main/rust/README.md"><code>rust/</code></a> addon is experimental and off by default, and the standalone <a href="https://github.com/garrytan/gbrain/blob/main/rust-next/README.md"><code>rust-next/</code></a> engine is under active development (<a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/rust-roadmap.md">Rust engine roadmap</a>).</p>
 <h3>Where gbrain wins</h3>
 <p>Ten core verified wins from <a href="https://github.com/garrytan/gbrain-evals">gbrain-evals</a> (pinned at <a href="https://github.com/garrytan/gbrain-evals/tree/e0ae7a37dbcc5a10d411f4f5399367119d0b3900"><code>e0ae7a37dbcc</code></a>), plus two post-Dec-6 shipped default confirmations (pinned per row). Full per-model tables, build pins, 95% confidence intervals, and judge-panel checks live in <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">docs/proof.md</a>.</p>
 <table>
@@ -419,13 +419,20 @@ gbrain setup claude-code --instructions-only
 <li><strong>Markdown on disk, index in Postgres/PGLite:</strong> Plain Markdown files rebuild the index and Git-backed writes commit back to disk; database-only pages need a DB backup (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/memory-boundaries.md">memory boundaries</a>). Local PGLite is single-writer; use Postgres or a shared HTTP server for concurrent clients (<a href="https://github.com/garrytan/gbrain/blob/main/docs/ENGINES.md">engines</a>).</li>
 <li><strong>Permissions:</strong> HTTP MCP enforces per-member permissions on remote callers (<a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/brains-and-sources.md#what-confines-remote-callers-and-what-does-not">sharing boundaries</a>).</li>
 </ul>
+<h4>Storage engines and the Rust roadmap</h4>
+<p>GBrain runs on PostgreSQL or PGLite today. Both remain supported. We’re building a standalone Rust engine so you can embed memory in an app or run it as one executable. The goal is local keyword search without a database server, JavaScript runtime or API key.</p>
+<ul>
+<li><strong>Why we shelved a PostgreSQL Rust accelerator:</strong> Tuning native PostgreSQL 16 + <code>pgvector</code> (<code>halfvec</code>, date-filtered and streaming visibility-filtered vector queries, and a zero-Rust skinny <code>chunk_fts</code> keyword projection) beat adding a Postgres-attached Rust sidecar on operational complexity versus end-to-end benefit.</li>
+<li><strong>Active standalone Rust engine (<code>rust-next/</code>) vs. legacy addon (<code>rust/</code>):</strong> Active development happens in the isolated standalone workspace <a href="https://github.com/garrytan/gbrain/blob/main/rust-next/README.md"><code>rust-next/</code></a>, distinct from the older experimental off-by-default Node-API addon in <a href="https://github.com/garrytan/gbrain/blob/main/rust/README.md"><code>rust/</code></a>. No cutover date is set yet.</li>
+<li><strong>Full roadmap, merged milestones, reproducible benchmarks, and contributing:</strong> Read the <strong><a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/rust-roadmap.md">Rust Engine Roadmap</a></strong>.</li>
+</ul>
 <h3>Privacy</h3>
 <p>Usage telemetry is <strong>off unless you opt in</strong>: gbrain asks once on setup, and <code>gbrain telemetry off</code> or <code>GBRAIN_TELEMETRY=off</code> disables it anytime (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/telemetry.md">docs/guides/telemetry.md</a>). Background release checks run in <code>notify</code> mode (<code>gbrain config set self_upgrade.mode off</code> disables them). Keyless local retrieval makes zero model calls (a connected agent still receives retrieved passages over MCP); adding an embedding or chat key sends indexed or source text (including the default local conversation archive, disabled via <code>gbrain transcripts archive off</code>) to your configured provider (<a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/memory-boundaries.md">memory boundaries</a>, <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/conversation-archive.md">conversation archive</a>).</p>
 <h3>Docs</h3>
 <ul>
 <li><strong>Install &amp; operations:</strong> <a href="https://github.com/garrytan/gbrain/blob/main/docs/INSTALL.md">Install &amp; upgrades</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/ENGINES.md">Engines &amp; Postgres migration</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/STABILITY.md">Release stability</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/authorization-upgrade.md">Authorization upgrade</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/troubleshooting.md">Troubleshooting</a></li>
 <li><strong>Clients, data &amp; teams:</strong> <a href="https://github.com/garrytan/gbrain/blob/main/docs/mcp/README.md">MCP client guides</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/remote-mcp.md">Remote MCP over Tailscale</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/mcp/ADMIN.md">OAuth &amp; admin</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/data-ingestion.md">Data ingestion</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/tutorials/company-brain.md">Company brain tutorial</a></li>
-<li><strong>Search, proof &amp; architecture:</strong> <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">Verified benchmarks &amp; proof</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/brains-and-sources.md">Brains &amp; sources</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/schema-packs.md">Schemas</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/RETRIEVAL.md">Retrieval &amp; benchmarks</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/capabilities.md">Capabilities &amp; search modes</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/topologies.md">Topologies</a> · <a href="https://github.com/garrytan/gbrain/blob/main/INSTALL_FOR_AGENTS.md">Agent install</a> · <a href="https://github.com/garrytan/gbrain/blob/main/llms.txt">LLM index</a></li>
+<li><strong>Search, proof &amp; architecture:</strong> <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/rust-roadmap.md">Rust engine roadmap</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/proof.md">Verified benchmarks &amp; proof</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/brains-and-sources.md">Brains &amp; sources</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/schema-packs.md">Schemas</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/RETRIEVAL.md">Retrieval &amp; benchmarks</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/guides/capabilities.md">Capabilities &amp; search modes</a> · <a href="https://github.com/garrytan/gbrain/blob/main/docs/architecture/topologies.md">Topologies</a> · <a href="https://github.com/garrytan/gbrain/blob/main/INSTALL_FOR_AGENTS.md">Agent install</a> · <a href="https://github.com/garrytan/gbrain/blob/main/llms.txt">LLM index</a></li>
 </ul>
 <h3>Disclosures</h3>
 <p>gbrain is Garry Tan's own project.</p>
@@ -449,7 +456,7 @@ gbrain setup claude-code --instructions-only
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.4K</div>
+        <div class="stars">★ 74.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

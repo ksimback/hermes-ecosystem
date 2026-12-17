@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-17T13:34:46.000Z",
+  "dateModified": "2026-12-17T21:15:47.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts locally in SQLite.</li>
-      <li>Supports FTS5 search and trust scoring.</li>
-      <li>Optional online search by meaning.</li>
+      <li>SQLite fact store with FTS5 search</li>
+      <li>Trust scoring and entity resolution</li>
+      <li>Optional online search by meaning</li>
     </ul>
   </div>
 </section>
@@ -197,10 +197,11 @@ Dreaming 3.6.0 can read live summaries without another correction-text cache. Se
 <p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/main/diagram/architecture.svg" alt="Architecture: before each turn Hermes core sends the message through the relevance gate and search (FTS5, n-grams,
 a word scan; a graph hop and a local reranker optional); writes pass a validator that refuses instructions, credentials
 and step reports and land in one SQLite transaction with the fact's history; recall and history tools read the same
-file; search by meaning is an optional online add-on" loading="lazy" decoding="async"></p>
+file; search by meaning and a fact bridge to the owner's PC are optional add-ons" loading="lazy" decoding="async"></p>
 <p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/main/diagram/recall.svg" alt="Recall before a turn: the message's own words become keys; 15 candidates come from FTS5, character n-grams or a word
 scan, reordered by meaning if that is on; greetings recall nothing by words or meaning; a relevance gate (word coverage,
-one common word not enough, identifiers), a repeat window and the screen decide; up to five facts by their words, one by
+one common word not enough, identifiers), a repeat window and the screen decide; a message that is one of your skip
+phrases recalls nothing; up to five facts by their words, one by
 meaning alone and two of named entities go into the turn as data" loading="lazy" decoding="async"></p>
 <p>The graph (<code>graph_expansion</code>, off by default) is one bounded hop: a fact that names two entities makes those entities
 neighbours, and a search walks a single hop out of the entities its words resolve to, so a fact about a neighbouring
@@ -256,7 +257,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>auto_extract</code></td>
 <td><code>false</code></td>
-<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1)</td>
+<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish, Korean) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1)</td>
 </tr>
 <tr>
 <td><code>mirror_memory_writes</code></td>
@@ -430,7 +431,8 @@ text (change, correct, update) replace the names declared on the fact before; wi
 name only the old text gave; revert brings back the names of the version it restores (see
 <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/history.md#who-a-new-text-is-about-0220">Who a new text is about</a>). Its answer lists <code>similar</code> facts,
 <code>possible_conflicts</code> (same subject, a different claim) and <code>past_versions</code>; the agent decides. Text that is not a
-fact (JSON, tool or chat-role markup, instruction-like phrasing, a credential with its value or a token whose shape
+fact (JSON, tool or chat-role markup, instruction-like phrasing, a credential with its value, also with its accents or
+Hangul syllables written in parts, as macOS file names are (0.54.1), or a token whose shape
 alone says it is one — an API key prefix, a Telegram bot token (also inside a Bot API address), a JWT, a private key
 (0.14.5) —; instructions and credentials in the eighteen languages of 0.15.1 (not the ten added in 0.33, see
 <a href="#languages">Languages</a>), also glued
@@ -739,9 +741,7 @@ Your agent picks first, so you are asked once about what is worth sending (0.50.
 <ul>
 <li>The nightly dream of <a href="https://github.com/itpartypattaya/hermes-dreaming">hermes-dreaming</a> counts the waiting facts
 and tells you how many wait. In your DM with the agent, ask it to show them (the dream's word is «мост»,
-<em>bridge</em>; the older «обмен» works too): it calls <code>fact_bridge</code> (<code>show</code>) and gets every waiting fact at once (up
-to 50). It keeps back on its own the technical and unimportant ones (its own work and setup, transient or outdated
-notes, duplicates) with <code>exclude</code>, and reads yo</li>
+<em>bridge</em>; the older «обмен» works too): it calls <code>fact_bridge</code> (<code>show</code>) and gets ever</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -761,7 +761,7 @@ notes, duplicates) with <code>exclude</code>, and reads yo</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.4K</div>
+        <div class="stars">★ 74.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

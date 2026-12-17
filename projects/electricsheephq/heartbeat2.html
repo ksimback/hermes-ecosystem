@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It uses code checks to decide when work…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It uses code checks to decide when work…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It uses code checks to decide when work…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or Hermes events. Checks run without a model call until work is due or a watcher condition is met; settings can limit daily turns, spending, and messages.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It uses code checks to decide when work is due, and runs an agent turn only when a task is due or a watcher condition is met. Daily turn and message limits, optional spend limits, and quiet hours are configurable.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-17T07:20:14.000Z",
+  "dateModified": "2026-12-17T20:26:24.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 425
+    "userInteractionCount": 424
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Give your Hermes agent a working life between messages: wakes, watchers and roles, within daily turn and message caps.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 425</span>
+    <span class="stars">★ 424</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that gives agents scheduled turns, standing roles, follow-ups, and watchers for files, processes, URLs, read-only commands, or Hermes events. Checks run without a model call until work is due or a watcher condition is met; settings can limit daily turns, spending, and messages.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It uses code checks to decide when work is due, and runs an agent turn only when a task is due or a watcher condition is met. Daily turn and message limits, optional spend limits, and quiet hours are configurable.</p>
     <ul class="summary-highlights">
-      <li>Supports recurring work and roles with persistent notebooks.</li>
-      <li>Watchers can report changes without polling model calls.</li>
-      <li>Includes commands to view schedules, status, and trigger history.</li>
+      <li>Watchers can monitor files, processes, URLs, commands, and Hermes events.</li>
+      <li>Roles include a charter, notebook, and agent-set rhythm.</li>
+      <li>/pulse shows upcoming work and recent trigger details.</li>
     </ul>
   </div>
 </section>
@@ -448,6 +448,10 @@ pulse tool results name the ignored setting.</p>
 <tr>
 <td><code>/pulse pause &lt;id|all&gt; [for 3d]</code> · <code>resume</code> · <code>cancel</code></td>
 <td>Control one item or all of them</td>
+</tr>
+<tr>
+<td><code>/pulse resume orphaned</code> · <code>resume &lt;id&gt;</code></td>
+<td>Bring back wakes a session switch or reset stopped in the last 7 days (same chat). They come back active; a former proposal, or an agent-created wake stopped before 0.6.6, comes back as a proposal for <code>/pulse ok</code>. A one-shot up to 24 h late fires once, marked late. These stay stopped and need setting again: a later one-shot, one whose turn had already started, and a recurring wake whose lifetime ran out while it was stopped (listed as skipped in bulk, an error for a single id)</td>
 </tr>
 <tr>
 <td><code>/pulse quiet 22:00-07:30</code> · <code>quiet for 3h</code> · <code>quiet off</code> · <code>quiet default</code></td>
@@ -886,12 +890,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <p>Claude marker routes use Hermes' 5m/1h/auto setting; GPT-5.6+ and GPT-6.x on OpenAI API routes use 30m.
 The Codex OAuth route is reported as unknown until learned.
 Other routes learn a conservative TTL only after both warm and cold gaps are observed. On Claude models, whose caches last at least 5 minutes, a cache miss less than 5 minutes after the previous call means the prompt changed, not that the cache expired, so it doesn't count as a cold gap.
-Agent recurring intervals near the TTL snap below it with downward jitter, respecting floors.
-Owner wakes, cron and anchored repeats retain their timing. Cache lines show the effect and warm interval.</p>
-<p><strong>Keep a long chat warm: <code>/pulse warm on</code>.</strong> On a long conversation, the first message after the cache expires rewrites the
-whole prompt at the cache-write price (about 2x input on a 1h Claude cache), where a warm message pays the read price (about
-0.1x). <code>/pulse warm on</code> turns on keep-warm for that one chat: just before the cache would expire, HeartBeat sends a tiny silent
-turn ("reply [SILENT]", no tools) that </p>
+Agent recurring intervals near the TTL snap below it with downward jitter, respecting flo</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 

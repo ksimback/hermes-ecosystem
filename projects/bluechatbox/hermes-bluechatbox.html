@@ -202,6 +202,30 @@ no reply; a 👎 (or 😠, 😕, 🤦…) gets a short reply offering a fix. Tak
 <li>When you reply to a specific message, your agent sees which one.</li>
 <li>Cron jobs can deliver to BlueChatBox (<code>deliver=bluechatbox</code>), straight to your chat.</li>
 </ul>
+<h3>Scheduled jobs</h3>
+<p>Cron jobs made in your BlueChatBox chats ("remind me every morning at 9…"), or set to deliver to
+BlueChatBox, show in your agent's Scheduled list in the app (Chat Info → Scheduled), with when they run
+next. From there you can pause, resume or delete them. The list follows changes within a few seconds,
+whether the job was changed in the app, by your agent or with <code>hermes cron</code>. Jobs for other apps aren't
+listed. While end-to-end encryption is on, each job's title and schedule are sent encrypted.</p>
+<h3>Groups</h3>
+<p>Add your agent to a BlueChatBox group and it joins the conversation there.</p>
+<ul>
+<li>It answers when someone mentions it (@its username or its name) or replies to one of its messages.
+Everything else in the group is background it reads with the next message for it, not a request.</li>
+<li>Each person talking to it in a group has their own Hermes conversation there (Hermes's group
+sessions), separate from your private chats.</li>
+<li>Anyone can chat with it and ask it questions. Only your messages can make it act. When someone else
+asks for something that needs a tool (a command, a file change, a web page), you get a card in your
+own chat to allow it once or decline; nothing about it is posted in the group. Reading your files,
+searching, your agent's memory, your other chats and scheduled jobs are for you only, even if you'd
+allow them. If Hermes's approvals are off (YOLO mode or <code>approvals.mode: off</code>), other people's requests
+that need a tool aren't run.</li>
+<li>Hermes's own approval questions in a group (for your requests too) come to you in private the same way.</li>
+<li>Other people can't run Hermes commands there or answer its prompts. They can clear their own
+conversation with it (<code>/discard</code> after a restart cut a turn short, or <code>/reset</code>).</li>
+<li>Private instructions you give your agent about a group in the app are passed on to it with each message there.</li>
+</ul>
 <h3>Long tasks</h3>
 <p>When a reply takes a while (searching, reading, running tools), a task card appears in the chat after
 about 20 seconds: a short title, what the agent is doing right now, the time, and a Stop button. Stop
@@ -237,7 +261,8 @@ get Hermes's progress messages: <code>hermes config set display.platforms.bluech
 <li><strong>Only encrypted messages count.</strong> While encryption is on, your agent acts only on messages it decrypted itself. An unencrypted message that shows up in the chat is skipped, and the agent says so once.</li>
 <li><strong>Your taps are encrypted too.</strong> Stopping a task, deleting or clearing a chat, and your reactions reach your agent encrypted from your own device while encryption is on. This needs an up-to-date BlueChatBox app.</li>
 <li><strong>Titles count only when encrypted.</strong> While encryption is on, a side chat's title that arrives unencrypted, or was made for another chat, is ignored. If you sign in on a new device and encryption starts afresh, your agent sends each side chat's title again, encrypted for the new device.</li>
-<li><strong>Encrypted:</strong> message text, photos and files, buttons and task cards, and side-chat titles.</li>
+<li><strong>Encrypted:</strong> message text, photos and files, buttons and task cards, side-chat titles, and scheduled jobs' titles and schedules.</li>
+<li><strong>Groups aren't part of it.</strong> The switch covers your own chats with your agent; group chats with other people stay as they are.</li>
 <li><strong>Not hidden from the server:</strong> who talks to whom and when, and how big messages and files are.</li>
 <li><strong>Your agent's AI provider still sees what your agent reads</strong>, as with any channel: encryption protects the chat, not what Hermes sends to its model.</li>
 <li>Encryption uses MLS (RFC 9420) through <a href="https://github.com/awslabs/mls-rs">mls-rs</a>, from the <a href="https://pypi.org/project/bluechatbox-mls/"><code>bluechatbox-mls</code></a> package, which Hermes installs with the plugin. It's built and published by the open-source <a href="https://github.com/bluechatbox/bluechatbox-mls">bluechatbox/bluechatbox-mls</a> repository, and each file has a signed build attestation (<code>gh attestation verify &lt;wheel&gt; --repo bluechatbox/bluechatbox-mls</code>). It has builds for macOS (Apple silicon and Intel) and Linux (x86_64 and ARM). On other computers the plugin works as before, without encryption.</li>
