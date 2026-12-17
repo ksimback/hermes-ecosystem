@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyArgo/hermes-music-studio — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
+<meta name="description" content="Hermes Music Studio is a plugin that lets users describe a song, review and approve a draft of its title, style, and lyrics, then render it. It supports local…">
+<link rel="canonical" href="https://hermesatlas.com/projects/KeyArgo/hermes-music-studio">
+<meta property="og:title" content="KeyArgo/hermes-music-studio — Hermes Atlas">
+<meta property="og:description" content="Hermes Music Studio is a plugin that lets users describe a song, review and approve a draft of its title, style, and lyrics, then render it. It supports local…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/KeyArgo/hermes-music-studio">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-music-studio&amp;subtitle=Describe+a+song%3B+Hermes+drafts+lyrics+and+style+for+your+approval%2C+then+renders+it+locally+on+ACE-Step+or+through+MiniMax.&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeyArgo/hermes-music-studio — Hermes Atlas">
+<meta name="twitter:description" content="Hermes Music Studio is a plugin that lets users describe a song, review and approve a draft of its title, style, and lyrics, then render it. It supports local…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-music-studio&amp;subtitle=Describe+a+song%3B+Hermes+drafts+lyrics+and+style+for+your+approval%2C+then+renders+it+locally+on+ACE-Step+or+through+MiniMax.&amp;kind=project+%C2%B7+plugins">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-music-studio" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/KeyArgo/hermes-music-studio#software",
+  "name": "hermes-music-studio",
+  "description": "Hermes Music Studio is a plugin that lets users describe a song, review and approve a draft of its title, style, and lyrics, then render it. It supports local ACE-Step rendering and MiniMax Music 3 through ComfyUI, and keeps the library, worker, and audio on the user’s machine.",
+  "url": "https://hermesatlas.com/projects/KeyArgo/hermes-music-studio",
+  "codeRepository": "https://github.com/KeyArgo/hermes-music-studio",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "KeyArgo",
+    "url": "https://github.com/KeyArgo"
+  },
+  "dateModified": "2026-12-16T05:54:47.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 9
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">342·repos</span>
+    <span id="meta-version">hermes·v1.0.6</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-music-studio
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">KeyArgo</span><span class="slash">/</span>hermes-music-studio
+  </h1>
+  <p class="project-desc">Describe a song; Hermes drafts lyrics and style for your approval, then renders it locally on ACE-Step or through MiniMax.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 9</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-16</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/KeyArgo/hermes-music-studio" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://keyargo.github.io/hermes-suite/music-studio.html" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Hermes Music Studio is a plugin that lets users describe a song, review and approve a draft of its title, style, and lyrics, then render it. It supports local ACE-Step rendering and MiniMax Music 3 through ComfyUI, and keeps the library, worker, and audio on the user’s machine.</p>
+    <ul class="summary-highlights">
+      <li>Rendering requires approval of the exact draft version.</li>
+      <li>Takes can be replayed with their draft, seed, and engine.</li>
+      <li>Includes a library, audio player, and WAV export.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <p align="center">
+  <img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/assets/catalog/banner.png" alt="Inovin Music Studio — Draft Lyrics. Render Locally." width="100%">
+</p>
+
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/assets/brand/banner.png" alt="Music Studio: describe a song, Hermes drafts it with you, then renders it on your own machine" loading="lazy" decoding="async"></p>
+<h2>Hermes Music Studio</h2>
+<p><a href="https://github.com/KeyArgo/hermes-music-studio/actions/workflows/tests.yml"><img src="https://github.com/KeyArgo/hermes-music-studio/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a>
+<a href="TESTING.md"><img src="https://img.shields.io/badge/tests-1351%20passing-2ea44f?style=flat-square" alt="Tests" loading="lazy" decoding="async"></a>
+<a href="https://github.com/NousResearch/hermes-agent/pull/154029"><img src="https://img.shields.io/badge/plugin%20catalog-live-2ea44f?style=flat-square" alt="Hermes plugin catalog: live" loading="lazy" decoding="async"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6bff?style=flat-square" alt="Licence" loading="lazy" decoding="async"></a>
+<a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes%20Agent-plugin-7c3aed?style=flat-square" alt="Hermes Agent" loading="lazy" decoding="async"></a>
+<a href="#install"><img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-555?style=flat-square" alt="Platforms" loading="lazy" decoding="async"></a>
+<a href="requirements-dev.txt"><img src="https://img.shields.io/badge/python-3.13-3776ab?style=flat-square" alt="Python" loading="lazy" decoding="async"></a>
+<a href="package.json"><img src="https://img.shields.io/badge/node-20%2B-5fa04e?style=flat-square" alt="Node" loading="lazy" decoding="async"></a>
+<a href="https://github.com/KeyArgo/hermes-music-studio/stargazers"><img src="https://img.shields.io/github/stars/KeyArgo/hermes-music-studio?style=flat-square&amp;color=f5b301" alt="Stars" loading="lazy" decoding="async"></a></p>
+<p><strong>Describe a song, approve the draft, and hear it rendered on your own machine.</strong></p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/hero.png" alt="Music Studio: the create screen with a draft ready for approval" loading="lazy" decoding="async"></p>
+<p><em>The draft is the gate: nothing renders until a person approves this exact version.</em></p>
+<ol>
+<li><strong>Describe.</strong> Tell the agent the song you want; it drafts the title, style, lyrics and engine.</li>
+<li><strong>Approve.</strong> Read the draft and approve that exact version. Nothing renders before you do.</li>
+<li><strong>Hear.</strong> A worker renders the take on your machine; play it, then export a normal .wav.</li>
+</ol>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/media/music-studio-demo.gif" alt="Music Studio in Hermes: a song idea becomes a draft, the draft is approved, and the take plays" loading="lazy" decoding="async"></p>
+<p><strong>Describe a song, approve the draft, hear it.</strong> <a href="https://x.com/MHArgonaut/status/2120635407113339039">Watch the full demo ▶</a></p>
+<p><a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#how-it-works">How it works</a> · <a href="#documentation">Documentation</a> · <a href="#testing">Testing</a> · <a href="#contributing">Contributing</a></p>
+<h3>What it is</h3>
+<p>A studio inside Hermes. Describe a feeling and the agent drafts a song: title, style, lyrics and an
+engine. Nothing renders until you approve that draft. Every take keeps its draft, seed, engine and
+lineage, so it can be re-made rather than lost to a lucky accident. The library, the worker and the
+audio stay on your machine.</p>
+<h3>Why it's different</h3>
+<ul>
+<li><strong>Approval is a step, not a warning.</strong> The render endpoint refuses a draft that was not approved,
+and an approval is bound to the exact <code>updated_at</code> version you read.</li>
+<li><strong>A take can be re-made.</strong> Draft, seed and engine travel with the take. A seed is a replay handle
+on the same runtime and hardware.</li>
+<li><strong>The build says which build it is.</strong> The header shows <code>v1.0.0-dev.N · a8310ba7 · 2026-11-16</code>,
+the version, commit and date filled from the running server, never from a constant in the page.</li>
+<li><strong>The product proves itself.</strong> <code>GET /api/verify</code> measures, at request time, that the sample is real
+audio, that the library reads, that a finished take's file is a real WAV on disk, and that REVamp's absence is a state rather than an error.</li>
+</ul>
+<h3>Features</h3>
+<ul>
+<li><strong>Draft → approve → render.</strong> Title, caption, lyrics, instrumental flag, duration, BPM, key,
+vocal language and engine, with the approval token checked inside the write lock.</li>
+<li><strong>Two working engines behind one registry.</strong> <code>ace_local</code> runs ACE-Step 1.5 on a local GPU with
+repaint and extend. <code>minimax_m3_comfy</code> renders MiniMax Music 3 through a ComfyUI server.
+<code>ace_remote</code> renders on a remote ACE-Step API server the user adds on the Music engines page.</li>
+<li><strong>One render at a time, across processes.</strong> A detached worker takes a file lease; a crashed worker
+is reconciled by pid and start time, so a dead render cannot wedge the profile.</li>
+<li><strong>Takes are immutable.</strong> Repaint, extend, section splice, fade and chorus preview create child
+takes; the parent WAV and its record stay untouched.</li>
+<li><strong>Range repaint.</strong> Regenerate 3–30 s of an ACE take, then splice it back with the audio outside the
+range copied byte for byte.</li>
+<li><strong>Extend.</strong> Append 10–60 s to a take of at least 20 s, up to 600 s total, with an equal-gain
+crossfade at 48 kHz stereo.</li>
+<li><strong>Save spot / Back to last spot.</strong> A checkpoint keeps the draft, the keeper take with its audio
+SHA-256, the lineage and the playhead. Twenty are kept; a pinned one is never pruned.</li>
+<li><strong>Check this take / Fix it.</strong> Compares a take with the request that produced it, reports only what
+it measured, and can retry a measurable failure with a fresh seed.</li>
+<li><strong>Change this part, in words.</strong> <code>/song change</code> and the library's change box are deterministic:
+"add a fiddle" edits the style caption; "mute the drums" is refused with a sentence.</li>
+<li><strong>Versions, batch, presets, compare.</strong> Three takes from one draft, a serial batch in one worker,
+saved style presets, and an A/B compare across ready engines.</li>
+<li><strong>A real player.</strong> Play/pause, −10 s / +10 s, a scrubber that moves the audio, elapsed and total
+time, and a volume slider. Exported songs are ordinary <code>.wav</code> files.</li>
+<li><strong>Workspaces and cover art.</strong> Group songs; upload PNG/JPEG/WebP up to 2 MiB. The agent can save a picture as the cover with the <code>set_cover</code> action.</li>
+<li><strong>REVamp is optional.</strong> Create a playlist from exported takes; with REVamp absent the screen says so
+and playing and exporting still work.</li>
+<li><strong>Chat and shell clients.</strong> The <code>music_studio</code> tool has 22 actions, <code>/song</code> drives the same studio
+in chat, and <code>scripts/ms.py</code> is a standard-library HTTP client for shells and cron.</li>
+<li><strong>Honest surgery.</strong> A tail trim and a −1 dBFS peak cap are stored as a new file with the source
+SHA-256; the raw take is never rewritten. Vocal evidence is <code>unknown</code> unless a real ASR result
+proves otherwise.</li>
+</ul>
+<h3>Screenshots</h3>
+<p><strong>Create</strong>: the draft and your creative partner.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/create.png" alt="The create screen with a draft and the creative partner" loading="lazy" decoding="async"></p>
+<p><strong>Library</strong>: songs, takes and the More menu.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/library.png" alt="The library listing songs and takes with the More menu open" loading="lazy" decoding="async"></p>
+<p><strong>Player</strong>: a take playing.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/player.png" alt="A take playing in the footer player" loading="lazy" decoding="async"></p>
+<p><strong>Music engines</strong>: add a server, Test and save.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/engines.png" alt="The Music engines page adding a server with Test and save" loading="lazy" decoding="async"></p>
+<p><strong>REVamp</strong>: add takes to a playlist.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/revamp.png" alt="Adding exported takes to a REVamp playlist" loading="lazy" decoding="async"></p>
+<p><strong>Compare</strong>: engines and versions, side by side.</p>
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/main/docs/screenshots/compare.png" alt="Comparing engines and versions side by side" loading="lazy" decoding="async"></p>
+<h3>Install</h3>
+<p>You need:</p>
+<ul>
+<li><strong>Python 3.13</strong> with <code>fastapi</code>, <code>uvicorn</code>, <code>python-multipart</code> (<code>pip install -r requirements-dev.txt</code>)</li>
+<li><strong>Node 20+</strong> only for the browser-side tests</li>
+<li><strong>Hermes</strong> itself, since this ships as a plugin</li>
+<li><strong>Something to render with</strong> — see <a href="#limits">Limits</a></li>
+<li><strong>Linux, macOS or Windows.</strong> The plugin, the studio and the ComfyUI engine run on all three, and
+CI tests all three. Local ACE-Step rendering needs a CUDA GPU and has been run on Linux only.</li>
+</ul>
+<pre><code class="language-bash">hermes plugins install KeyArgo/hermes-music-studio --yes-deps --enable
+</code></pre>
+<p>To pin an exact revision (what CI and the release script do):</p>
+<pre><code class="language-bash">hermes plugins install KeyArgo/hermes-music-studio --ref &lt;full 40-character sha&gt; --yes-deps --enable
+</code></pre>
+<p>A short SHA destroys the checkout; the installer needs all 40 characters. The desktop pane appears
+after <strong>Ctrl+K → Reload desktop plugins</strong>.</p>
+<p>Running from a clone instead:</p>
+<pre><code class="language-bash">git clone https://github.com/KeyArgo/hermes-music-studio
+cd hermes-music-studio
+pip install -r requirements-dev.txt
+TOKEN=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')
+HEWN_STUDIO_TOKEN=$TOKEN python3 -m uvicorn standalone.app:app --port 8770
+# then open http://127.0.0.1:8770/?token=$TOKEN — the host refuses /api without it   # the studio on its own, no Hermes needed
+</code></pre>
+<h4>Upgrade</h4>
+<p>Updates come through Hermes; the studio never replaces its own code:</p>
+<pre><code class="language-bash">hermes plugins update hermes-music-studio
+</code></pre>
+<p>Then restart Hermes (quit Hermes Desktop fully and open it again, or <code>hermes gateway restart</code>) so the studio loads the new version.</p>
+<h4>Uninstall</h4>
+<pre><code class="language-bash">hermes plugins uninstall hermes-music-studio
+</code></pre>
+<p>Uninstalling removes the plugin, not your library. Your projects and WAV files stay in the plugin data
+folder until you delete it.</p>
+<h4>Where your data lives</h4>
+<p>The plugin library lives under
+<code>~/.hermes/profiles/&lt;profile&gt;/plugin-data/hermes-music-studio/</code> (or under <code>HERMES_HOME</code> when set).
+The standalone server uses <code>$XDG_DATA_HOME/hewn-music-studio</code>, or
+<code>~/.local/share/hewn-music-studio</code> when <code>XDG_DATA_HOME</code> is unset. Set <code>HEWN_STUDIO_DATA_DIR</code> to point
+either at a different root. Settings, targets, presets and checkpoints live beside it; deleting the
+folder deletes every project, take and WAV. Other folders and environment variables are listed in
+<a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a>.</p>
+<h3>Quick start</h3>
+<ol>
+<li>Install the plugin and reload the desktop pane.</li>
+<li>Open the pane and describe a song in <strong>Create</strong>. Pick an engine and length.</li>
+<li>Press <strong>Save draft</strong>, read the draft, then <strong>Approve draft</strong>.</li>
+<li>Press <strong>Build the full song</strong>. A detached worker renders it; the progress panel reports the take.</li>
+<li>Play it in the footer, then <strong>Export</strong> it as a normal <code>.wav</code>.</li>
+</ol>
+<p>With no engine installed, the studio still opens, the sample still plays, and the engine panel names
+what is missing. It does not invent audio.</p>
+<h3>How it works</h3>
+<pre><code class="language-mermaid">flowchart LR
+  A["Hermes tool: music_studio"] --&gt; S["music_studio/service.py"]
+  B["Chat command: /song"] --&gt; S
+  C["Studio UI: standalone/static"] --&gt; R["dashboard/plugin_api.py"]
+  R --&gt; S
+  S --&gt; D["Store: JSON + WAV"]
+  S --&gt; J["Jobs: queue, lease, lineage"]
+  J --&gt; W["Detached worker"]
+  W --&gt; E["Engine registry"]
+  E --&gt; ACE["ACE-Step local"]
+  E --&gt; MM["MiniMax via ComfyUI"]
+  E --&gt; AR["ACE remote: not deployed"]
+  W --&gt; Q["QC and reversible edits"]
+</code></pre>
+<p>The agent tool, the <code>/song</code> command and the dashboard all call <code>music_studio/service.py</code>. A generate,
+repaint, extend or batch call queues a take and spawns <code>python -m music_studio.worker</code> in a new
+session. The worker opens the render lease, claims its take, renders through the engine registry,
+commits <code>succeeded</code> or <code>failed</code>, runs the quality pass, and exits. The requesting turn or HTTP request
+can end immediately. <code>music_studio/jobs.py</code> owns the state machine, <code>music_studio/worker.py</code> owns the
+render loop, and <code>music_studio/engines/</code> is the only place that knows a backend. The UI is plain
+HTML/CSS/JS with no build step; <code>desktop/plugin.js</code> only frames the loopback host.</p>
+<h3>Choosing a model</h3>
+<p>By default, the studio uses your Hermes model. To use a different provider or model, run these commands once:</p>
+<pre><code class="language-bash">hermes config set plugins.entries.hermes-music-studio.llm.allow_provider_override true
+hermes config set plugins.entries.hermes-music-studio.llm.allow_model_override true
+</code></pre>
+<p>Then restart Hermes. The model picker in Create always lists Hermes' providers and their models; without these two settings Hermes only lets the studio use your Hermes model, and the studio tells you so instead of quietly switching. Pick any provider and model, or type a provider and model id. Your choice is remembered in your browser.</p>
+<p>Providers you have set up in Hermes are marked ready. The studio connects through your Hermes installation, never directly; API keys stay in Hermes' credential store.</p>
+<h3>Documentation</h3>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/README.md">docs/README.md</a></td>
+<td>Index of every document</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/GETTING-STARTED.md">docs/GETTING-STARTED.md</a></td>
+<td><strong>Start here.</strong> Your first song in 5 steps, and how to find your ComfyUI address</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/USAGE.md">docs/USAGE.md</a></td>
+<td>Every user-facing feature, with screenshots</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/REFERENCE.md">docs/REFERENCE.md</a></td>
+<td>Every tool action, slash command, CLI command, HTTP route and config key</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a></td>
+<td>Processes, locks, state machine, data directory, route table</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a></td>
+<td>Environment variables and saved settings</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/TROUBLESHOOTING.md">docs/TROUBLESHOOTING.md</a></td>
+<td>Real failure modes and what they mean</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/AUDIO-QC.md">docs/AUDIO-QC.md</a></td>
+<td>The measurement gate: lengths, edits, vocal evidence</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/FAQ.md">docs/FAQ.md</a></td>
+<td>Short answers to the usual questions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a></td>
+<td>Repo layout, test commands, CI</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/TESTING.md">TESTING.md</a></td>
+<td>How to run each suite and the measured counts</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/LIMITS.md">LIMITS.md</a></td>
+<td>What is unsupported, unmeasured or refused</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/VERIFY.md">VERIFY.md</a></td>
+<td>Recorded measurements and the commands behind them</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/CHANGELOG.md">CHANGELOG.md</a></td>
+<td>What changed in each release</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/BACKEND.md">BACKEND.md</a></td>
+<td>The operator's short version of the architecture</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a></td>
+<td>Models, services and licences</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></td>
+<td>Dev setup and the rules a change must keep</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/SECURITY.md">SECURITY.md</a></td>
+<td>Supported version and private reporting</td>
+</tr>
+</tbody></table>
+<h3>Privacy &amp; security</h3>
+<ul>
+<li><strong>What it stores.</strong> Project JSON, raw take WAVs, QC edit WAVs, <code>engine-preference.json</code>,
+<code>presets.json</code>, <code>comfy-targets.json</code>, <code>comfy-workflows.json</code>, <code>studio-workspaces.json</code>, <code>engine-settings.json</code>,
+<code>library.json</code>, checkpoint files and worker logs, all under the plugin data directory you chose.
+Audio is opened with <code>O_NOFOLLOW</code>, checked as a regular file, and served with <code>nosniff</code>.
+API keys are stored through Hermes' own credential store; the plugin never writes a key to its data
+directory.</li>
+<li><strong>Network calls.</strong> The studio calls only addresses you give it: a ComfyUI server (added on the
+Music engines page, a saved target, or <code>COMFYUI_URL</code>; a custom workflow contacts only the endpoint
+saved with it), an optional ACE-Step HTTP server (<code>ACE_REMOTE_URL</code> or the Music engines page), and
+REVamp's local API at <code>127.0.0.1:8114</code>. <strong>Look on this computer</strong> checks only <code>127.0.0.1</code> ports 8000
+and 8188. Only when you press the buttons does it reach your configured Hermes model and image
+providers (creative partner and cover art), each Hermes provider's public model list when the model
+picker loads (no key is sent), and Hugging Face for weights. <strong>Download ACE-Step 1.5</strong> fetches only
+the four files of <code>Comfy-Org/ACE-Step-1.5</code> pinned at revision
+<code>371bb1680f8c88d8c1083f6ffb6330d3d55bff76</code> (<code>split_files/diffusion_models/acestep_v1.5_turbo.safetensors</code>,
+<code>split_files/text_encoders/qwen_0.6b_ace15.safetensors</code>, <code>split_files/text_encoders/qwen_4b_ace15.safetensors</code>,
+<code>split_files/vae/ace_1.5_vae.safetensors</code>; 14.7 GB in all), and checks each against its SHA-256 before
+using it. The older Hugging Face download (<code>POST /api/studio/setup/hf</code>) fetches the model you name. The
+studio runs no installer, <code>git</code> or <code>pip</code>, sends no telemetry and has no cloud audio service. <strong>Copy my
+engines</strong> puts each saved engine's name, address and ready model list, plus the ACE-Step server
+address, on your clipboard; keys are never included, and a custom workflow's graph stays on the
+computer that saved it. "Check for a newer
+build" reports that Hermes owns updates; the studio does not fetch or install code itself. ComfyUI
+Desktop is installed by you and may update itself.</li>
+<li><strong>Background processes.</strong> A detached render worker per render (or batch), an ACE-Step subprocess in
+the runtime's own venv, a loopback studio host (<code>127.0.0.1</code>, a free port near 8775), <code>ffmpeg</code> for
+MiniMax's FLAC → WAV transcode, and read-only <code>nvidia-smi</code> probes for GPU attribution. The
+creative partner drafts through Hermes' plugin LLM interface (<code>ctx.llm</code>), cover art is made by the
+agent's own image tool and handed over as a file, and REVamp actions run <code>revampctl</code>.</li>
+<li><strong>Shell commands.</strong> <code>git</code> is read for the version stamp. The studio never runs a shell string from
+user text and never changes a password. The only credential it writes is the hosted API key you
+enter, saved through Hermes' own credential store.</li>
+<li><strong>Local only.</strong> The HTTP server binds loopback and rejects a non-loopback <code>Host</code>. Every <code>/api</code> route
+also requires the per-launch token the host writes into <code>studio-host.json</code> (0600): no token means
+503, a wrong token means 401. It is single-user, so do not expose it to a network.</li>
+</ul>
+<p>Read <a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/SECURITY.md">SECURITY.md</a> for the supported version and private vulnerability reporting.</p>
+<h3>Testing</h3>
+<pre><code class="language-bash"># Python: contract, HTTP surface, store, jobs, engines against fakes
+env -u PYTHONPATH TMPDIR=/tmp python3 -m pytest --rootdir=tests tests -q
+
+# Browser-side logic: the player, the pane, the settings screen
+npm install          # once
+node --test tests/*.mjs
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Command</th>
+<th>Measured result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python</td>
+<td><code>env -u PYTHONPATH TMPDIR=/tmp python3 -m pytest --rootdir=tests tests -q</code></td>
+<td><strong>1097 passed, 2 skipped, 139 subtests passed</strong></td>
+</tr>
+<tr>
+<td>Browser-side</td>
+<td><code>node --test tests/*.mjs</code></td>
+<td><strong>254 passed</strong></td>
+</tr>
+<tr>
+<td>Total</td>
+<td>both suites</td>
+<td><strong>1351 passed, 2 skipped</strong></td>
+</tr>
+</tbody></table>
+<p><code>env -u PYTHONPATH</code> matters: a Hermes checkout on the path ships its own <code>tests</code> package, which wins
+over this repo's folder and makes collection fail. The full breakdown, CI commands and the exact
+summary lines are in <a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/TESTING.md">TESTING.md</a>.</p>
+<h3>Limits</h3>
+<ul>
+<li><strong>No model ships here.</strong> Rendering needs a reachable engine: a ComfyUI host with MiniMax Music 3, or
+a local ACE-Step checkout. With neither, the studio still opens, the sample still plays, and the
+engine panel says what is missing.</li>
+<li><strong>One render at a time per profile.</strong> A second generate returns <code>GPU busy</code>.</li>
+<li><strong>No automated test performs a real render.</strong> The suites use fake engines. Audio quality is judged
+by listening.</li>
+<li><strong>MiniMax cannot repaint or extend</strong>, and <code>ace_remote</code> is registered but undeployed.</li>
+<li><strong>A seed reproduces on the same runtime and hardware</strong>, not across GPUs or checkpoints.</li>
+<li><strong>CI covers all three platforms.</strong> The suites run on Linux, macOS and Windows. Real-hardware use
+has been on Linux, and local ACE-Step rendering on Windows or macOS is untested.</li>
+</ul>
+<p>The complete list, with the code that enforces each item, is in <a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/LIMITS.md">LIMITS.md</a>.</p>
+<h3>Contributing</h3>
+<p>Contributions that keep the honesty rule are welcome: every claim backed by a command in
+<a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/VERIFY.md">VERIFY.md</a> or a test that fails when the claim is false. Start with
+<a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, and read the <a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a>.</p>
+<h3>License</h3>
+<p>MIT. See <a href="LICENSE">LICENSE</a>. Models and services carry their own licences, recorded in
+<a href="https://github.com/KeyArgo/hermes-music-studio/blob/main/THIRD-PARTY.md">THIRD-PARTY.md</a>.</p>
+<h3>Acknowledgements</h3>
+<ul>
+<li><a href="https://github.com/ACE-Step/ACE-Step-1.5">ACE-Step 1.5</a> (MIT) for the local music model.</li>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-Music3">MiniMax Music 3</a> for the hosted model, under its
+community licence.</li>
+<li><a href="https://github.com/comfyanonymous/ComfyUI">ComfyUI</a> for the MiniMax graph runner.</li>
+<li><a href="https://ffmpeg.org/">ffmpeg</a> for FLAC → WAV conversion.</li>
+<li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> for the plugin host.</li>
+<li><a href="https://github.com/KeyArgo/hermes-revamp">REVamp</a> for the optional player integration.</li>
+<li><a href="https://github.com/inovinlabs">InovinLabs</a> for the product and its direction.</li>
+</ul>
+<p>Special thanks to sovthpaw. A passionate advocate, a dedicated community member, and someone who genuinely gives a damn about open AI. Respect doesn't require agreement.</p>
+<p>Built by <a href="https://github.com/KeyArgo">KeyArgo</a> · InovinLabs</p>
+<blockquote>
+<p>⭐ <strong>Enjoying Music Studio?</strong> Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.</p>
+</blockquote>
+<h3>More from the InovinLabs Hermes Suite</h3>
+<p>All six plugins are live in the official Nous Hermes Plugin Catalog — local-first, privacy-first, zero telemetry. Browse the full hub at <strong><a href="https://keyargo.github.io/hermes-suite/">keyargo.github.io/hermes-suite</a></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What it does</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/omniscience.html">Omniscience</a></strong></td>
+<td>Local LLM tracing, live execution graph &amp; deterministic replay</td>
+<td><code>hermes plugins install omniscience</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/revamp.html">REVamp</a></strong></td>
+<td>Winamp-style music, audiobook &amp; radio player with MilkDrop</td>
+<td><code>hermes plugins install revamp</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/aura.html">Aura</a></strong></td>
+<td>YouTube film pane &amp; 140-preset MilkDrop / Butterchurn visualizer</td>
+<td><code>hermes plugins install aura</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/music-studio.html">Music Studio</a></strong></td>
+<td>AI music generator &amp; songwriting studio (ACE-Step / MiniMax)</td>
+<td><code>hermes plugins install hermes-music-studio</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/hail-hermes.html">Hail Hermes</a></strong></td>
+<td>Push-to-talk voice assistant &amp; Wear OS smartwatch companion</td>
+<td><code>hermes plugins install hail-hermes</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/game-center.html">Game Center</a></strong></td>
+<td>Refereed chess, go, checkers, blackjack &amp; more inside Desktop</td>
+<td><code>hermes plugins install hermes-gameshelf</code></td>
+</tr>
+</tbody></table>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in plugins &amp; extensions</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
+        <div class="stars">★ 454</div>
+        <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 560</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
+        <div class="stars">★ 50</div>
+        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
+        <div class="stars">★ 18</div>
+        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
+        <div class="stars">★ 14</div>
+        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      </a>
+      <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
+        <div class="stars">★ 311</div>
+        <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
+      </a>
+      <a class="related-row" href="/projects/briancaffey/hermes-otel">
+        <div class="stars">★ 96</div>
+        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
+      </a>
+      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
+        <div class="stars">★ 43</div>
+        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

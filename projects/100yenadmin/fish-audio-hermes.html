@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/fish-audio-hermes — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Fish Audio for Hermes adds Fish Audio speech and transcription to Hermes Agent, including voice replies, voice notes, and live dictation. It supports searching…">
+<meta name="description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes, including in the CLI, supported messaging apps, and Desktop. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta property="og:description" content="Fish Audio for Hermes adds Fish Audio speech and transcription to Hermes Agent, including voice replies, voice notes, and live dictation. It supports searching…">
+<meta property="og:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes, including in the CLI, supported messaging apps, and Desktop. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/fish-audio-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Fish Audio for Hermes adds Fish Audio speech and transcription to Hermes Agent, including voice replies, voice notes, and live dictation. It supports searching…">
+<meta name="twitter:description" content="Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes, including in the CLI, supported messaging apps, and Desktop. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fish-audio-hermes&amp;subtitle=Your+Hermes+agent+speaks+and+listens+with+Fish+Audio%3A+expressive+voices+in+80%2B+languages%2C+voice+design%2C+live+dictation.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes#software",
   "name": "fish-audio-hermes",
-  "description": "Fish Audio for Hermes adds Fish Audio speech and transcription to Hermes Agent, including voice replies, voice notes, and live dictation. It supports searching and switching voices, cloning or designing voices, and using the plugin in the Hermes CLI, supported messaging apps, and Desktop.",
+  "description": "Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection and design, expressive speech, voice-note transcription, and live dictation; using it requires a Fish Audio API key.",
   "url": "https://hermesatlas.com/projects/100yenadmin/fish-audio-hermes",
   "codeRepository": "https://github.com/100yenadmin/fish-audio-hermes",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-16T16:19:09.000Z",
+  "dateModified": "2026-12-17T09:32:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">341·repos</span>
+    <span id="meta-count">342·repos</span>
     <span id="meta-version">hermes·v1.0.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-16</span>
+    <span><span class="meta-label">updated</span>2026-12-17</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Fish Audio for Hermes adds Fish Audio speech and transcription to Hermes Agent, including voice replies, voice notes, and live dictation. It supports searching and switching voices, cloning or designing voices, and using the plugin in the Hermes CLI, supported messaging apps, and Desktop.</p>
+    <p class="summary-text">Fish Audio for Hermes is a plugin that adds Fish Audio speech and transcription to Hermes, including in the CLI, supported messaging apps, and Desktop. It supports voice selection and design, expressive speech, voice-note transcription, and live dictation; using it requires a Fish Audio API key.</p>
     <ul class="summary-highlights">
-      <li>Streamed voice replies in CLI voice mode and Desktop.</li>
-      <li>Live dictation provides word-by-word captions.</li>
-      <li>Desktop Voices page supports browsing and previewing voices.</li>
+      <li>Search and select community voices from chat.</li>
+      <li>Clone or design voices, with approval for chat actions.</li>
+      <li>Live dictation and transcription tools include speaker turns and subtitles.</li>
     </ul>
   </div>
 </section>
@@ -724,7 +724,7 @@ Future text or audio sent to Fish may incur charges.</li>
 <h3>Compatibility</h3>
 <p>Hermes Agent 0.21.5 or newer, Python 3.11+, macOS and Linux. Streaming voice and live dictation need 0.21.6 or newer. CI tests the
 plugin against Hermes 0.21.5 (the floor), 0.21.6 (the catalog floor), the latest Hermes release, Hermes <code>main</code> and the
-Electric Sheep fork. Windows is untested. CI also runs Python 3.14.</p>
+Electric Sheep fork. CI also runs Python 3.14, and the unit tests on Windows; the native Windows Hermes app has not been tested yet, so Hermes Market still lists the plugin for macOS and Linux only.</p>
 <h4>Performance</h4>
 <p>Measured on 2026-10-11 from Tokyo with plugin v1.3.2, N=3, p50: HTTP streaming time to first audio was
 0.293 s on s2.1-pro, 0.266 s on s2-pro and 0.244 s on s1. Whole-file MP3 synthesis of 310 characters took

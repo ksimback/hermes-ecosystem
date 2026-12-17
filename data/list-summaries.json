@@ -50,7 +50,6 @@
       "ottosulin/hwiki": "HWiki is a Markdown wiki memory provider for Hermes, using local SQLite FTS5 recall and append-only memory notes. It offers optional qmd hybrid search with FTS5 fallback, plus CLI commands for status, search, indexing, and linting.",
       "BetterDB-inc/monitor": "BetterDB is a monorepo that includes a native Hermes long-term memory provider using Valkey vectors and configurable embeddings. It supports Valkey 8.x and 9.x, as well as Redis 6+, and offers hot-shard rebalancing, placement automation, and Docker, Helm, and CLI setup options.",
       "plastic-labs/honcho": "Honcho is a memory library for stateful agents that tracks peers, sessions, and messages over time. It belongs in this list as the upstream project behind the elkimek/honcho-self-hosted Hermes wrapper, with Python and TypeScript SDKs, a CLI, and managed, local, and self-hosted options.",
-      "vshulcz/deja-vu": "Deja-vu searches existing session transcripts from 55 coding agents, letting developers look back across months of work rather than starting from a blank history. It can also transfer goals and open work between agents and sync encrypted session data over SSH.",
       "EfficientContext/ContextPilot": "ContextPilot optimizes text and multimodal context for LLM inference, using reordering and deduplication to increase prefix reuse. Its cache-aware scheduling and cache index synchronization make it relevant to memory providers focused on efficiently reusing context across agent workflows.",
       "topoteretes/cognee-integrations": "Cognee Integrations connects a running Cognee server to agent frameworks including Strands, CrewAI, LangGraph, and Google ADK, as well as chat and editor tools. The README also provides a Claude Code plugin quickstart, making this project a practical integration layer for using Cognee with agent environments.",
       "mem0ai/mem0": "Mem0 is a universal memory layer for AI agents, with support for user, session, and agent memory. Its library, self-hosted, and cloud options, along with a CLI for adding and searching memories, make it a flexible choice for Hermes Agent.",
@@ -58,9 +57,10 @@
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin that installs with pip and registers with Hermes. Its recall results include a `why_retrieved` reason, and it also provides contradiction tracking and memory maintenance.",
       "blok-hamster/hermes-plugin-openloft-memory": "OpenLoft Memory provides persistent long-term memory for Hermes Agent, injecting recalled context before each turn and ingesting completed turns in the background. It also exposes six `loft_*` memory tools, with a client that uses only Python’s standard library.",
       "electricsheephq/lcm-x": "LCM-X preserves raw Hermes messages in a plugin-local SQLite store and builds depth-aware summaries into a hierarchical DAG. Agent tools can search and inspect compacted material, making it a fit for bounded, source-aware recall across conversation history.",
-      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes agents, with Markdown notes that support wikilinks and frontmatter graph edges. Agents can connect through MCP or the CLI, and local keyword and graph retrieval works without API keys."
+      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes agents, with Markdown notes that support wikilinks and frontmatter graph edges. Agents can connect through MCP or the CLI, and local keyword and graph retrieval works without API keys.",
+      "vshulcz/deja-vu": "Deja-vu searches session history from 55 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw, so past work can be found months later. It also transfers goals and open work between agents and syncs encrypted session data over SSH."
     },
-    "generatedAt": "2026-12-17T06:12:22.138Z",
+    "generatedAt": "2026-12-17T11:42:00.936Z",
     "version": 1
   },
   "top-skills": {
@@ -106,7 +106,6 @@
       "wondelai/skills": "This cross-platform library covers business, marketing, UX, and coding frameworks, with metaskills that guide journeys for businesses, websites, apps, and code. Its breadth makes it a general-purpose option for agents compatible with agentskills.io.",
       "smartcontractkit/chainlink-agent-skills": "This repository lists nine Chainlink skills with topic-specific descriptions for oracle network and smart contract interactions. Skills can be installed at the project or global level with the Skills CLI; the README describes its examples as community-provided and intended for demonstration and education.",
       "asiernoide/agentpodcast": "Agentpodcast turns feeds into MP3 episodes and source lists, selecting and scoring stories with fixed rules rather than making model calls for each item. It also validates scripts for structure, speakers, sources, length, and figures, making it a newsroom-style option for agent workflows.",
-      "internet-court/internet-court-skill": "Internet Court provides a trust layer for agent-to-agent commerce, combining natural-language deal structuring with delegated permissions, x402 payments, escrow, and dispute resolution. Its connectors and vendored protocol skills support these workflows, and agents can choose a dispute judge in advance.",
       "mukul975/Anthropic-Cybersecurity-Skills": "This project offers 754 structured cybersecurity skills spanning 34 security domains, mapped across six industry frameworks, including MITRE ATT&CK, NIST CSF 2.0, ATLAS, D3FEND, and NIST AI RMF. Its broad framework coverage and README-listed compatibility with 26+ AI platforms make it a substantial cybersecurity skills resource for Hermes Agent users.",
       "DougTrajano/pydantic-ai-skills": "pydantic-ai-skills adds type-safe agentskills.io support with progressive disclosure for Pydantic AI. It loads skills from Git, S3, or custom sources, and supports Python-defined skills and skill scripts run through a pluggable executor.",
       "obra/superpowers": "Superpowers provides an agentic skills framework and software development methodology, with skills that trigger automatically in supported coding agents. Its emphasis on red/green TDD, YAGNI, and DRY makes it a fit for development workflows, and it is available for multiple coding-agent harnesses.",
@@ -119,10 +118,11 @@
       "conorbronsdon/agent-skills": "This collection focuses on practical agent workflows for session state, multi-session reconciliation, worktree recovery, and pull request review, alongside skill scaffolding. Skill tests and upstream drift checks run on pull requests and weekly; eight additional field workflows use a separate installer.",
       "f-o-x11/deed-page-skill": "This skill publishes files or folders to permanent deed.page URLs with one curl request and no account. It also documents the hosted remote MCP server, making it a focused option for sharing files from an agent workflow.",
       "conorbronsdon/avoid-ai-writing": "Audits text for detectable AI-writing patterns without rewriting it, and includes a command-line detector. When edits are needed, it can also rewrite prose files in place, making it a focused writing-review skill for Hermes Agent.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repository or documentation URLs into verified skills that comply with agentskills.io. Distributed as a BMAD v7 module and supporting Linux, Windows, and macOS, it gives Hermes Agent users a way to build skills from existing project materials.",
-      "yuzhang-zhong/AnyAPP-to-PersonalAgents": "AnyAPP-to-PersonalAgents turns apps into reusable agent skills and workflows for OpenClaw, Hermes, Claude Code, and Codex, with 30 workflows drawing on public sources and user files rather than vendor connectors. Its feed, coach, studio, ledger, and guide loops make it a varied option for personal-agent workflows, and users can rate results to inform later outputs."
+      "yuzhang-zhong/AnyAPP-to-PersonalAgents": "AnyAPP-to-PersonalAgents turns apps into reusable agent skills and workflows for OpenClaw, Hermes, Claude Code, and Codex, with 30 workflows drawing on public sources and user files rather than vendor connectors. Its feed, coach, studio, ledger, and guide loops make it a varied option for personal-agent workflows, and users can rate results to inform later outputs.",
+      "internet-court/internet-court-skill": "Internet Court combines six layers of agentic commerce, including natural-language mandates, delegated permissions, payments, escrow, and dispute resolution. Agents can choose a judge for potential disputes, and the project includes a master skill, connectors, samples, and vendored skills.",
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns a repository or documentation URL into an agentskills.io-compliant skill through a one-command workflow. It tests generated skills and records the results in a test report, and runs as a BMAD v7 module."
     },
-    "generatedAt": "2026-12-17T08:14:46.268Z",
+    "generatedAt": "2026-12-17T11:42:03.665Z",
     "version": 1
   },
   "deployment-options": {
@@ -229,9 +229,9 @@
       "sobadgirl/DayDayOS": "DayDayOS is a workspace-first Web and Electron client for organizing Hermes Agent bots, skills, scheduled tasks, and connections. It supports single and group chats alongside project workspaces, where users can edit Markdown and .base views and preview multiple file formats.",
       "Eynzof/Hermes-CN-Desktop": "This Windows-first Chinese desktop app for Hermes Agent also supports macOS, with chat, Skills, Memory, and scheduled tasks. It stands out for including local runtime installation and updates, health checks, and rollback.",
       "jazzyalex/agent-sessions": "Agent Sessions is a native macOS browser for local histories from supported coding-agent formats, including Hermes agents and other CLI agents. It helps users find and resume sessions in terminal apps, and can show quota, usage, and cost estimates where available.",
-      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts in one place, with support for Windows, macOS, and Linux."
+      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts in one place, with versions for Windows, macOS, and Linux."
     },
-    "generatedAt": "2026-12-17T06:12:32.631Z",
+    "generatedAt": "2026-12-17T11:42:06.128Z",
     "version": 1
   }
 }

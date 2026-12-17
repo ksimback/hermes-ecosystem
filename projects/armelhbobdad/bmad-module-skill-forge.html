@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source…">
+<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source…">
+<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source…">
+<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source locations at a pinned commit when source is available, or to documentation URLs otherwise.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines at a pinned commit when source is available, or to documentation URLs otherwise.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-17T07:55:35.000Z",
+  "dateModified": "2026-12-17T11:21:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +80,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">341·repos</span>
+    <span id="meta-count">342·repos</span>
     <span id="meta-version">hermes·v1.0.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -147,11 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source locations at a pinned commit when source is available, or to documentation URLs otherwise.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines at a pinned commit when source is available, or to documentation URLs otherwise.</p>
     <ul class="summary-highlights">
-      <li>Creates verified skills from repository or documentation URLs.</li>
-      <li>Supports Linux, Windows, and macOS.</li>
-      <li>Distributed as a BMAD v7 module.</li>
+      <li>Offers a one-command path to turn a repository or documentation URL into a skill.</li>
+      <li>Tests generated skills and records results in a test report.</li>
+      <li>Runs as a BMAD v7 module.</li>
     </ul>
   </div>
 </section>
@@ -298,7 +298,7 @@ npx skills add armelhbobdad/bmad-module-skill-forge#v14.0.0 --skill "*"
 <li><strong>Follows an open standard:</strong> skills comply with the <a href="https://agentskills.io">agentskills.io</a> spec and work across Claude, Cursor, Copilot, and other AI agents</li>
 </ol>
 <blockquote>
-<p><strong>Every skill ships two files: <code>SKILL.md</code> (the full instruction set, loaded on trigger) and <code>context-snippet.md</code> (an 80–120 token always-on index that the export step injects into <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code>). Why both?</strong> Per Vercel's agent evals, a docs index in passive context reached a <strong>100% pass rate</strong>, while skills reached <strong>79%</strong> only when the agent was told to use them, and 53% when it decided on its own (see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/#dual-output-strategy">Skill Model → Dual-Output Strategy</a>).</p>
+<p><strong>Every skill ships two files: <code>SKILL.md</code> (the full instruction set, loaded on trigger) and <code>context-snippet.md</code> (an always-on index, usually 650 to 1,400 bytes or about 160 to 350 tokens, that the export step injects into <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code>). Why both?</strong> Per Vercel's agent evals, a docs index in passive context reached a <strong>100% pass rate</strong>, while skills reached <strong>79%</strong> only when the agent was told to use them, and 53% when it decided on its own (see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/#dual-output-strategy">Skill Model → Dual-Output Strategy</a>).</p>
 </blockquote>
 <h3>Verifying a Skill</h3>
 <p>You can falsify any citation in an SKF-compiled skill in under a minute. Quick Skill output is the exception: it keeps no provenance map, and its <code>source_commit</code> holds only the tag or ref it read (empty for the default branch), so this audit does not apply to it.</p>
