@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-13T22:44:08.000Z",
+  "dateModified": "2026-12-17T13:28:54.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-17</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts and their history in SQLite.</li>
-      <li>Optional graph expansion and local reranking.</li>
-      <li>Optional experience journal records task outcomes and explanations.</li>
+      <li>Stores facts locally in SQLite.</li>
+      <li>Supports FTS5 search and trust scoring.</li>
+      <li>Optional online search by meaning.</li>
     </ul>
   </div>
 </section>
@@ -319,6 +319,11 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <td>Maximum number of wiki pointers (<code>[WIKI HINT]</code> page stubs) per recall block. Use <code>0</code> to disable the cap. Wiki pointers follow the same ranking rules as other facts. A pointer over the cap frees a slot for the next eligible fact. All five slots fill only when enough eligible facts are available. A capped pointer can return on a later matching turn because the repeat window only tracks facts that were shown. A fact is a pointer when its own text starts the pointer line and that line names a page the plugin links (<code>entities.is_wiki_pointer</code>: a URL, a single-segment path and a page whose names are all structural, such as <code>index/index.md</code>, are neither linked nor counted; neither is a path in backticks — code is blanked out, as the linker blanks it), so a fact that quotes the marker, or shows it as code, is a claim — and only its <strong>first</strong> line is read: a pointer that opens a fact's second line is linked as a wiki page but is not capped. A fraction, a negative or a boolean is refused as a config problem. The cap runs before <code>prefetch_max_tokens</code></td>
 </tr>
 <tr>
+<td><code>prefetch_skip_phrases</code></td>
+<td>none</td>
+<td>Messages that bring no facts before a turn, for short approvals that match a fact by accident (<code>go</code> and a fact about the Go language). A YAML list, <code>["go", "go all", "ναι"]</code>, or one comma-separated line. The whole message has to be the phrase; case, spacing, commas and a closing <code>.</code>, <code>!</code> or <code>…</code> do not matter, so <code>go?</code> and <code>go compiler</code> still recall. Put <code>"yes"</code>, <code>"no"</code>, <code>"on"</code> and <code>"off"</code> in quotes: YAML reads them as switches. The turn is counted as usual, and <code>fact_store</code> search still finds the facts. Hermes itself already skips recall for <code>yes</code>, <code>ok</code>, <code>proceed</code> and the like</td>
+</tr>
+<tr>
 <td><code>recall_workspace</code></td>
 <td><code>off</code></td>
 <td>Set in <code>config.yaml</code> (not in <code>hermes memory setup</code>). Labels facts from another known local Git worktree as references on pre-turn recall lines only, not in search, probe, related, or reason results. Enable it when writing the fact and when recalling it. Facts stored without a workspace stay unlabeled. The path digest is an internal comparison key, not a privacy guarantee. Separate clones and linked worktrees count separately; this does not change ranking or store access.</td>
@@ -332,6 +337,11 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <td><code>recall_history</code></td>
 <td><code>on</code></td>
 <td>A fact recalled before a turn whose text was changed or corrected in the last 90 days ends in <code>(changed 2026-10-12)</code> / <code>(corrected 2026-10-12)</code>; the old text is never shown. <code>off</code>: the lines of 0.31.7</td>
+</tr>
+<tr>
+<td><code>feedback_hint</code></td>
+<td><code>off</code></td>
+<td><code>on</code>: the facts recalled before a turn end with one line asking the model to call <code>fact_feedback</code> on a fact that informed its answer (<code>helpful</code>; <code>confirmed</code> when the person restates it; <code>unhelpful</code> when it misled), once per fact per session. The system prompt's own line stands far from where a fact is read; this puts the ask next to the facts. About 55 tokens in each block that has it, counted in <code>prefetch_max_tokens</code>. Not shown where a vote is refused (a subagent, a cron job with <code>cron_writes: false</code>) or under facts received over the bridge</td>
 </tr>
 <tr>
 <td><code>absolute_dates</code></td>
@@ -640,7 +650,8 @@ names no origin keeps the version's (fixing a typo does not make a fact nobody's
 takes only the origin it is given. A session opened before an update keeps the tools it was given and offers no
 <code>origin</code> until a new session starts: its facts land without one. A new fact or a changed version stored with no
 origin has none (<code>unknown</code> in <code>stats</code>), and the tool description says so; an <code>add</code> of a text already stored
-keeps that fact's origin and trust. In the database the origin is kept with
+keeps that fact's origin and trust, unless it comes with <code>origin: said</code> or <code>confirmed</code> in a later session: that
+confirms the fact (see Confirmations below). In the database the origin is kept with
 the version, in <code>fact_versions.src_origin</code> of the current row (<code>status = 'current'</code>), not on <code>facts</code>. Stored
 times are UTC (<code>fact_versions.recorded_at</code>, <code>facts.created_at</code> / <code>updated_at</code>); for a window in local days use
 <code>fact_versions.recorded_on</code>, the same moment as a date in Hermes's timezone (UTC when none is set).</li>
@@ -652,7 +663,7 @@ same person (one said, one inferred, stored in alternating order): without origi
 with a step of 0.05, 0.1 or 0.15, in 40 of 40, in <code>search</code> and before a turn alike. An inference with no rival
 was still recalled every time (10 of 10). 0.1 keeps the order after a helpful vote or two on the inference.</li>
 <li><strong>Confirmations.</strong> <code>fact_feedback {action: confirmed, fact_id}</code> records that the person confirmed a fact — said it
-again or agreed when asked — and the same text added again with <code>origin: said</code> in a later session counts too (not
+again or agreed when asked — and the same text added again with <code>origin: said</code> or <code>confirmed</code> in a later session counts too (not
 in the session that stored it: that is the agent repeating itself). At most one confirmation per fact per session,
 or per day where there is no session. Trust rises by 0.05 for each person who confirms a fact the first time:
 one group-chat member saying "yes, true" session after session raises it once (without a known id, once per
@@ -730,21 +741,7 @@ Your agent picks first, so you are asked once about what is worth sending (0.50.
 and tells you how many wait. In your DM with the agent, ask it to show them (the dream's word is «мост»,
 <em>bridge</em>; the older «обмен» works too): it calls <code>fact_bridge</code> (<code>show</code>) and gets every waiting fact at once (up
 to 50). It keeps back on its own the technical and unimportant ones (its own work and setup, transient or outdated
-notes, duplicates) with <code>exclude</code>, and reads you only what is left, with numbers, saying how many it kept back.
-It may keep a fact back without you, never send one.</li>
-<li>You answer once, in your own words: <strong>all</strong>; <strong>all but 3</strong> (or several numbers); <strong>none</strong>; <strong>never such</strong> (a rule
-for a topic you name: facts of that name or category are not asked about again). The agent applies it with
-<code>fact_bridge</code> <code>resolve</code> to exactly the facts that were shown, as they were shown; what it kept back stays back.</li>
-<li>The answer must come in a <strong>later message</strong> than the one that showed the batch. In the same message <code>resolve</code> is
-refused, so the model cannot show a batch and approve it on its own.</li>
-<li>A fact changed after it was shown is neither sent nor kept back: it comes back as a new question. An ended fact
-travels as its dates only; its text leaves only if that version was approved.</li>
-<li>Changed your mind: ask to undo that batch, or name the numbers to take back. <code>undo</code> takes back its "none", "all
-but" and "never such", and what the agent kept back — with numbers only those; its facts wait again. A fact already
-sent is taken back by <code>forget</code>; the agent never keeps back a fact that was already sent (<code>already_sent</code>): its
-changes are yours to approve.</li>
-<li>Only the owner can do any of this, and only in the DM with the agent: a group, a topic, another person, a bot, a
-cron</li>
+notes, duplicates) with <code>exclude</code>, and reads yo</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
@@ -764,7 +761,7 @@ cron</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.3K</div>
+        <div class="stars">★ 74.4K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
