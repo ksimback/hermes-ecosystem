@@ -323,6 +323,10 @@ Suspend Hermes to background (Unix only). Run `fg` in the shell to resume.
 
 Accept auto-suggestion (ghost text) or autocomplete slash commands. While the agent is working in the `modern` layout, `Tab` on a typed message queues it for the next turn
 
+`Tab` / `→` on an empty prompt
+
+**Accept the suggested next prompt.** After a turn finishes, the empty prompt can show a dim guess at your next message followed by `Tab`. `Tab` or `→` turns it into an editable draft (it is never sent for you; `Enter` on an empty prompt does not send it). Typing hides it, and the first `Esc` hides it until the next turn. The guess is one extra request on the session's own model that reuses the turn's prompt cache. Providers that report no cache reads, cron and delegated runs get none. After 20 guesses in a row go unused it guesses only every 10th turn until you take one. On GPT-6 models through the OpenAI Responses API the guess asks for low reasoning effort in the one way that keeps the cache; every other model keeps the turn's effort. Turn it off with `hermes config set display.prompt_suggestions false`
+
 `!<command>`
 
 **Shell mode** — run a shell command yourself without spending a model turn (e.g. `!git status`, `!pytest -x`). See below.

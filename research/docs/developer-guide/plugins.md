@@ -815,7 +815,7 @@ Hermes reads these from installed metadata without importing your code, so `herm
 
 ### [Use the user's Codex sign-in (core-made requests)](#use-the-users-codex-sign-in-core-made-requests)Copy Anchor Link
 
-A plugin that needs the user's ChatGPT / Codex subscription (minting an OpenAI Realtime client secret, calling a Codex backend endpoint) must **not** read, refresh or rewrite `~/.codex/auth.json` or Hermes's `auth.json`. Codex refresh tokens are single-use: a plugin that refreshes on its own races Hermes's locked refresh, and the loser's rotation chain gets revoked, signing the user out. Ask Hermes to make the request instead. Hermes resolves the credential through its own refresh path, attaches `Authorization` itself and returns only the response. Your code never sees the token.
+A plugin that needs the user's ChatGPT / Codex subscription (minting an OpenAI Realtime client secret, calling a Codex backend endpoint) must **not** read, refresh or rewrite `~/.codex/auth.json` or Hermes's `auth.json`. Codex refresh tokens are single-use: a plugin that refreshes on its own races Hermes's locked refresh, and the loser's rotation chain gets revoked, signing the user out. Ask Hermes to make the request instead. Hermes resolves the credential through its own refresh path, attaches `Authorization` itself and returns only the response. Hermes never hands your code its auth objects, and replaces the exact token it attached with `[REDACTED]` wherever the response headers, body or a request error's message echo it. For a failed Nous refresh or guest mint, Hermes reports the error type or a known code and its own instructions, not the server's message. Encoded or derived forms of the token (base64 of it, for example) are not detected.
 
 Declare the sign-in in `plugin.yaml`:
 
@@ -851,10 +851,12 @@ This replaces a hand-rolled helper that read `~/.codex/auth.json`, POSTed to `au
 `credentialed_provider_request(provider, method, url, *, json=None, headers=None, timeout=30.0)` returns a `ProviderResponse` (`status`, `headers`, `body`, `.text`, `.json()`). The rules:
 
 -   **Declared plugins only.** The caller is the plugin whose file is on the call stack. Hermes finds it under the plugins directory and reads its `plugin.yaml`. A plugin that does not list the provider in `requires_auth`, and code outside any installed plugin, gets `PermissionError`. Call the helper from your own function. Handing the bare helper to `run_in_executor` leaves no plugin frame on the stack, so the call is refused.
--   **Provider origins only.** For `openai-codex` the token is sent only to `https://chatgpt.com` and `https://api.openai.com`. Any other URL raises `PermissionError` before a request is made. An agent whose Codex credential routes to a custom gateway is refused too, because that key belongs to the gateway.
+-   **Provider origins only.** For `openai-codex` the token is sent only to `https://chatgpt.com` and `https://api.openai.com`; for `nous`, only to the Portal the sign-in belongs to (see below). Any other URL raises `PermissionError` before a request is made, as does a plaintext `http://` URL to anything but localhost and a URL carrying `user:password@` userinfo, so an HTTPS staging override works but a plaintext one does not. A plaintext localhost request ignores `HTTP_PROXY`/`ALL_PROXY`, so the token is never sent to a proxy in clear text; HTTPS requests still use your proxy settings. The same holds for the Nous token refresh or free-tier token mint Hermes may run first: plaintext requests to `localhost` or any loopback IP address go straight to the Portal. Other Nous requests keep your proxy settings. An agent whose Codex credential routes to a custom gateway is refused too, because that key belongs to the gateway.
 -   **No redirects.** A 3xx response comes back as-is and is never followed, so the header cannot reach a third host.
 -   **Agent-scoped.** The credential is the active agent's Codex sign-in, the same one chat uses (`hermes auth add openai-codex`, or the Codex sign-in in the desktop app). When there is none you get `ProviderNotSignedIn`, whose message names the sign-in command.
 -   Your own `headers` are sent too, except any that would replace the `Authorization` (or account) headers Hermes attaches.
+
+**Nous Portal.** `requires_auth: [nous]` lets a plugin call Nous Portal APIs with the active agent's Nous sign-in (the one `hermes portal` creates). The token goes only to the origin of the Portal that issued it: `https://portal.nousresearch.com`, or the Portal named by the operator override (`HERMES_PORTAL_BASE_URL`) or by the stored sign-in. Any other URL, including production while the agent is signed in to another Portal, raises `PermissionError`. With no sign-in you get `ProviderNotSignedIn`, which names `hermes portal`. You get the same error if changing or removing the override would route the stored sign-in to a different Portal. Restore the original override or sign in to the new Portal.
 
 `requires_auth` appears in `hermes plugins show <name>` and at install time, and a catalog re-pin that adds it asks the user before updating. Like capabilities, this is consent and visibility. It is **not a sandbox**: in-process plugin code can still read any file the user can, and reviewers reject plugins that do.
 
@@ -1004,7 +1006,7 @@ Language pack declaration: ids (`- pl`) or `{id, endonym, rtl}` mappings whose `
 
 list of str
 
-Providers whose sign-in the plugin uses through Hermes (today: `openai-codex`). Required by `credentialed_provider_request`; shown at install and in `hermes plugins show`. See [Use the user's Codex sign-in](#use-the-users-codex-sign-in-core-made-requests).
+Providers whose sign-in the plugin uses through Hermes (`openai-codex`, `nous`). Required by `credentialed_provider_request`; shown at install and in `hermes plugins show`. See [Use the user's Codex sign-in](#use-the-users-codex-sign-in-core-made-requests).
 
 `oauth`
 
