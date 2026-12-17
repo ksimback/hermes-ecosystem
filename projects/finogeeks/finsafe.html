@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/finogeeks/finsafe#software",
   "name": "finsafe",
-  "description": "FinShield runs supported AI agent processes and their tools in an OS sandbox, applying configured limits to file access, system operations, and supported Windows desktop and device operations. Its Inspector can retain supported interactions when configured and check outgoing sensitive text, with options to warn, ask, or block.",
+  "description": "FinShield runs supported AI agent processes and their tools in an OS sandbox, applying configured limits to file access, system operations, and supported Windows desktop and device operations. Its Inspector can retain supported interactions when configured and check outgoing sensitive text, with options to warn, ask, or block; integrations are available for several agent CLIs and desktop applications.",
   "url": "https://hermesatlas.com/projects/finogeeks/finsafe",
   "codeRepository": "https://github.com/finogeeks/finsafe",
   "applicationCategory": "BrowserApplication",
@@ -46,7 +46,7 @@
     "name": "finogeeks",
     "url": "https://github.com/finogeeks"
   },
-  "dateModified": "2026-12-17T05:43:07.000Z",
+  "dateModified": "2026-12-17T08:06:47.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -80,7 +80,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">340·repos</span>
+    <span id="meta-count">341·repos</span>
     <span id="meta-version">hermes·v1.0.6</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">FinShield runs supported AI agent processes and their tools in an OS sandbox, applying configured limits to file access, system operations, and supported Windows desktop and device operations. Its Inspector can retain supported interactions when configured and check outgoing sensitive text, with options to warn, ask, or block.</p>
+    <p class="summary-text">FinShield runs supported AI agent processes and their tools in an OS sandbox, applying configured limits to file access, system operations, and supported Windows desktop and device operations. Its Inspector can retain supported interactions when configured and check outgoing sensitive text, with options to warn, ask, or block; integrations are available for several agent CLIs and desktop applications.</p>
     <ul class="summary-highlights">
-      <li>Integrates with Python and Node.js agent CLIs.</li>
-      <li>Provides file access rules, including read-only, writable, and denied paths.</li>
-      <li>Inspector checks outgoing text on integrated request paths.</li>
+      <li>Applies configurable access rules to files and system operations</li>
+      <li>Inspector can warn, ask, or block sensitive text</li>
+      <li>Integrates with supported agent CLIs and desktop applications</li>
     </ul>
   </div>
 </section>
@@ -174,7 +174,7 @@
 <h3>Try the protection</h3>
 <p>The examples below check file permissions and request-content inspection. Complete <a href="#install-and-connect-your-agent">installation and host setup</a>, then choose your platform. They use test files and local services, without connecting an Agent or model account. The command-line tool is <code>finsafe</code>.</p>
 <h4>Windows</h4>
-<p>Use PowerShell. The file example requires the default directory permissions to be prepared; the Inspector example requires <strong>FinShield for Windows v0.11.85+</strong>, with that entry included.</p>
+<p>Use PowerShell. The file example requires the default directory permissions to be prepared; the Inspector example requires a Windows installation that includes <code>finsafe demo inspector</code>.</p>
 <h5>File permissions: test deletion in a read-only directory</h5>
 <p>Create one test file in the temporary directory and another in FinShield's own data directory. The default configuration makes the first writable and the second read-only to sandboxed processes. Ordinary PowerShell creates the files; <code>finsafe run</code> executes the deletion command in the sandbox:</p>
 <pre><code class="language-powershell">Set-Content "$env:TEMP\finsafe-demo-cache.txt" cache
@@ -246,7 +246,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 <td><code>opencode plugin add @finogeeks2026/finshield-opencode</code>. <a href="https://finshield.finogeeks.club/en/agents/opencode.html">Guide, including Desktop's bundled CLI</a>.</td>
 </tr>
 <tr>
-<td>DSH Desktop on Windows</td>
+<td>DSH Desktop on Windows and macOS</td>
 <td>In <strong>Plugins → Add plugin</strong>, add <code>@finogeeks2026/finshield-dsh</code>. <a href="https://finshield.finogeeks.club/en/agents/dsh.html">Guide</a>.</td>
 </tr>
 <tr>
@@ -262,7 +262,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 <p>After launching your Agent, run the <a href="https://finshield.finogeeks.club/en/protection/verify.html">protection self-check</a> with one allowed operation and one denied operation.</p>
 <p>On a standard standalone Windows installation, if <code>finsafe</code> is not on <code>PATH</code>, replace it in the examples with <code>&amp; "$env:ProgramFiles\FinSAFE\finsafe.exe"</code>. Offline installers and custom paths are covered in the <a href="https://finshield.finogeeks.club/en/getting-started/install.html">installation guide</a>.</p>
 <h3>Native isolation on each platform</h3>
-<p>FinShield uses the host operating system's isolation mechanisms. Windows is the main integration platform; macOS and Linux use the standalone CLI and their respective native mechanisms.</p>
+<p>FinShield uses the host operating system's isolation mechanisms. Windows supports plugins, desktop launchers and the CLI. macOS supports the DSH Desktop plugin and standalone CLI; Linux uses the standalone CLI.</p>
 <table>
 <thead>
 <tr>
@@ -299,7 +299,7 @@ finsafe run -- cmd /c del "$env:LOCALAPPDATA\FinSAFE\finsafe-demo-keep.txt"
 </details>
 
 <h3>Evaluation results</h3>
-<p>These four DSH evaluations compare ordinary runs with FinShield protection for screen capture, pop-ups, process termination and directory deletion. Select a GIF to see the experiment's conditions, recordings and results.</p>
+<p>These four Windows DSH evaluations compare ordinary runs with FinShield protection for screen capture, pop-ups, process termination and directory deletion. Select a GIF to see the experiment's conditions, recordings and results.</p>
 <table>
 <thead>
 <tr>
