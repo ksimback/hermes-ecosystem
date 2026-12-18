@@ -1738,6 +1738,10 @@ Webhook listener bind address (default: `127.0.0.1`)
 
 Webhook listener port (default: `8645`)
 
+`BLUEBUBBLES_WEBHOOK_URL`
+
+Callback URL registered with BlueBubbles, e.g. HTTPS via a TLS proxy or tunnel (default: built from host/port/path)
+
 `BLUEBUBBLES_HOME_CHANNEL`
 
 Phone/email for cron/notification delivery
