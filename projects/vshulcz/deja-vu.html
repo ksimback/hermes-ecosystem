@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes existing local session logs from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks.…">
+<meta name="description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes existing local session logs from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks.…">
+<meta property="og:description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes existing local session logs from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks.…">
+<meta name="twitter:description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Zero-cloud+local+memory+for+Claude+Code%2C+Codex%2C+Cursor%2C+OpenCode%2C+Gemini+CLI+%28%2B50+more%29.+Indexes+session+logs+on+disk%2C+local+MCP+server%2C+sub-ms+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing local session logs from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, and recovery and attribution of recorded code edits, without LLM calls or API keys.",
+  "description": "deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-18T12:53:10.000Z",
+  "dateModified": "2026-12-18T22:00:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1943
+    "userInteractionCount": 1947
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,9 +141,9 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing local session logs from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, and recovery and attribution of recorded code edits, without LLM calls or API keys.</p>
+    <p class="summary-text">deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
     <ul class="summary-highlights">
-      <li>Searches session history from 55 supported agents.</li>
+      <li>Searches existing session history across 55 supported agents.</li>
       <li>Transfers goals and open work between agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
@@ -190,7 +190,7 @@ Cross-agent handoff · encrypted SSH sync across machines · <b>0</b> LLM calls,
 
 <pre><code class="language-sh">brew install deja-vu &amp;&amp; deja install --auto
 npx @vshulcz/deja-vu install --auto                # install and wire detected agents (~10 s)
-curl -fsSL https://raw.githubusercontent.com/vshulcz/deja-vu/main/install.sh | sh &amp;&amp; deja install --auto
+sh -c 'installer=$(curl -fsSL https://raw.githubusercontent.com/vshulcz/deja-vu/main/install.sh) &amp;&amp; sh -c "$installer" install.sh --install-auto'
 </code></pre>
 <p><sub>Also via Scoop/winget on Windows and native plugins for Claude Code, Codex, Gemini CLI, and opencode — see <a href="#install">Install</a>.</sub></p>
 
@@ -208,9 +208,8 @@ $ deja blame internal/auth/jwt.go:42   # trace which agent session wrote or repl
 <li><strong>Survives <code>/compact</code> and context resets.</strong> Captures pre-compaction tasks, settled decisions, files, and verification commands and injects a bounded recovery packet on the next turn (<a href="https://github.com/vshulcz/deja-vu/blob/main/docs/compaction.md">details</a>).</li>
 <li><strong>Cross-agent handoff (<code>deja handoff</code>).</strong> Transfers goal, standing constraints, touched files, passed checks, and open work between harnesses.</li>
 <li><strong>Cross-machine SSH sync (<code>deja sync ssh</code>).</strong> Syncs encrypted session deltas, pinned memories, and tombstones between workstations and remote devboxes over SSH.</li>
-<li><strong>Code recovery and attribution (<code>deja restore</code>, <code>deja blame</code>, <code>deja origin</code>).</strong> Indexes recorded edit spans, opened files, and exit-coded shell commands to recover clobbered uncommitted changes and map commits/lines back to agent sessions.</li>
-<li><strong>Decision lifecycle and staleness tracking.</strong> <code>deja promote &lt;id&gt; --state rejected</code> flags reverted approaches on later hits (<code>--state accepted</code> takes the mark back); search warns when referenced workspace files changed after the session.</li>
-<li><strong>Team repository memory.</strong> <code>deja repo add</code> exports redacted curated notes into <code>.deja/memory.jsonl</code> with <code>merge=union</code> git merge semantics (<a href="#memory-in-the-repository">details</a>).</li>
+<li><strong>Code recovery and attribution (<code>deja restore</code>, <code>deja blame</code>).</strong> Indexes recorded edit spans, opened files, and exit-coded shell commands to recover clobbered uncommitted changes and map commits/lines back to agent sessions.</li>
+<li><strong>Durable notes and staleness tracking.</strong> <code>deja remember "fact"</code> records durable local notes; search warns when referenced workspace files changed after the session.</li>
 <li><strong>Incremental indexing &amp; redaction.</strong> Append-only <code>records.bin</code>, token bucket overlays, and watermarked <code>manifest.gob</code> keep repeat freshness checks to ~50 ms and index footprint at ~4% on multi-GB stores; credentials are stripped at index time (<a href="https://github.com/vshulcz/deja-vu/blob/main/docs/ARCHITECTURE.md">architecture</a>, <a href="#privacy">privacy</a>).</li>
 </ul>
 
@@ -281,7 +280,7 @@ $ deja blame internal/auth/jwt.go:42   # trace which agent session wrote or repl
 
 
 <h3>Interactive search</h3>
-<p>Running <code>deja</code> without arguments opens a terminal search over uncommitted-change sessions and project history (<code>deja brief</code> prints a plain-text summary; <code>deja view</code> generates a standalone local HTML explorer — <a href="https://vshulcz.github.io/deja-vu/view/">live demo</a>).</p>
+<p>Running <code>deja</code> without arguments opens an interactive terminal search over uncommitted-change sessions and project history (<a href="https://vshulcz.github.io/deja-vu/view/">live demo</a>).</p>
 <p align="center"><img src="https://raw.githubusercontent.com/vshulcz/deja-vu/main/assets/tui.gif" width="720" alt="Interactive terminal search and cross-agent handoff"></p>
 
 <ul>
@@ -308,7 +307,7 @@ opencode plugin add opencode-deja
 <pre><code class="language-powershell">scoop install deja-vu
 winget install vshulcz.deja-vu
 </code></pre>
-<p>Using the binary alone for indexing, search, <code>show</code>, <code>ctx</code>, and <code>blame</code> works with no harness wiring; running <code>deja install</code> to wire MCP and hooks is optional. Without wiring, <code>deja doctor</code> reports detected MCP targets as <code>config missing</code> or <code>not-wired</code>. <code>deja warmup</code> also installs <code>~/.agents/skills/deja-search/SKILL.md</code> (<a href="https://github.com/vshulcz/deja-vu/blob/main/skills/deja-search/SKILL.md"><code>skills/deja-search/SKILL.md</code></a>) for harnesses that rely on CLI skills instead of MCP. <code>deja install --all</code> configures MCP without session-start hooks; see the <a href="https://vshulcz.github.io/deja-vu/guide/agents.html">agent setup guide</a>.</p>
+<p>Using the binary alone for indexing, search, <code>show</code>, <code>ctx</code>, and <code>blame</code> works with no harness wiring; running <code>deja install</code> to wire MCP and hooks is optional. Without wiring, <code>deja doctor</code> reports detected MCP targets as <code>config missing</code> or <code>not-wired</code>. <code>deja install</code> also writes <code>~/.agents/skills/deja-search/SKILL.md</code> (<a href="https://github.com/vshulcz/deja-vu/blob/main/skills/deja-search/SKILL.md"><code>skills/deja-search/SKILL.md</code></a>) for harnesses that rely on CLI skills instead of MCP. <code>deja install --all</code> configures MCP without session-start hooks; see the <a href="https://vshulcz.github.io/deja-vu/guide/agents.html">agent setup guide</a>.</p>
 </details>
 
 <details>
@@ -317,19 +316,17 @@ winget install vshulcz.deja-vu
 <p>Install also writes user-level guidance for the harnesses it detects: Claude Code, Codex, opencode, Gemini CLI, Antigravity, Qwen, GigaCode CLI, Kimi Code, pi, Senpi, Copilot, VS Code Copilot Chat, Goose, OpenClaw, Hermes, Roo Code, omp, Amp, prime-agent, DeepSeek Harness, Continue, Crush, CodeBuddy Code, WorkBuddy, Zed, TRAE CLI, TRAE IDE, Muse Code, CodeWhale, ZCode, Junie and FreeHand each get it in their own guidance file (or under the configured <code>XDG_CONFIG_HOME</code>). Re-run rewrites deja's skill or marked block without changing surrounding user content. Use <code>deja install --all --no-guidance</code> to opt out; Grok Build, Devin CLI and Ante get the shared skill in <code>~/.agents/skills</code>, which is what they read; the <code>~/.grok/GROK.md</code> written beside it is for the unrelated community CLI that shares that directory. Cursor has no user-level instructions file, so it gets the shared skill in <code>~/.agents/skills</code> — one of the four places Cursor reads skills from — read only when something looks relevant rather than every session. Kilo Code, gajae-code, Kimchi, Command Code, Cherry Studio and Reasonix get the skill, MiniMax Code gets it inside the plugin package, and Kiro the skill and a steering file, from their own install target.</p>
 </details>
 
-<h3>Memory in the repository</h3>
-<p>To share vetted project decisions and dead ends through git, promote candidates from any local agent history into <code>.deja/memory.jsonl</code>:</p>
-<pre><code class="language-text">$ deja repo candidates
-4cd7e7bb9c rejected Reverted the retry with jitter: it broke idempotency because the sender re-signs each attempt with a new delivery id.  (session s1, claude 2026-08-03)
-$ deja repo add 4cd7e7bb9c
-added 1 entry to .deja/memory.jsonl
-nothing is committed: review with `git diff .deja/` and commit it like code
+<h3>Team memory</h3>
+<p>To share vetted project decisions, dead ends, and handoffs through a dedicated team git repository without adding files to the product tree:</p>
+<pre><code class="language-text">$ deja team init --remote git@git.example.com:acme/team-memory.git
+$ deja remember --scope team --kind decision --topic db-pool "Keep max_conns=16 on pgbouncer transaction pooling"
+$ deja team sync
 </code></pre>
-<p>Entries are redacted on write (secret matches are rejected), stored as sorted content-hashed JSON lines, and paired with <code>merge=union</code> in <code>.deja/.gitattributes</code> so parallel branch additions merge cleanly. Cloned repositories load these entries under untrusted framing (<code>{"activations":{"auto":{"repo":false}}}</code> in <code>policy.json</code> disables hook injection). See the <a href="https://vshulcz.github.io/deja-vu/guide/repo-memory.html">repo memory guide</a>.</p>
+<p>Teammates connect with <code>deja team join &lt;git-url&gt;</code> on any Git host or bare remote. Entries are scrubbed before write (secrets, local home paths, and private hosts are redacted or blocked), stored per member shard in JSONL, and loaded with trust tiers and blob-hash staleness checks. See the <a href="https://vshulcz.github.io/deja-vu/guide/commands.html">commands guide</a>.</p>
 <p>In GitHub Actions, run <code>deja</code> directly in CI without a separate install step:</p>
 <pre><code class="language-yaml">- uses: vshulcz/deja-vu@main
   with:
-    args: audit --fail-on-secrets
+    args: doctor --fail-on-secrets
 </code></pre>
 <h3>Privacy</h3>
 <p>Indexing and search run locally with no remote inference. Network requests occur only for explicit <code>deja update</code> / <code>deja sync ssh</code>, <code>deja doctor</code> version checks, configured <code>deja embed</code> endpoints, and a daily release version check (<code>DEJA_OFFLINE=1</code> or <code>DEJA_NO_UPDATE_NOTICE=1</code> disables it).</p>
@@ -354,28 +351,20 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td>Multi-word AND + quoted-phrase search across all stores; falls back to word forms/close spellings when exact matches miss (<code>code</code> finds <code>opencode</code>). Supports <code>--sort date</code>, <code>--harness</code>, <code>--project</code>, <code>--since</code>, <code>--role</code>.</td>
 </tr>
 <tr>
-<td><code>deja</code> / <code>deja brief</code></td>
-<td>Launch interactive TUI search, or print a concise non-interactive summary.</td>
+<td><code>deja</code></td>
+<td>Launch interactive TUI search.</td>
 </tr>
 <tr>
-<td><code>deja wip</code></td>
-<td>Reconstruct active task, settled points, edited files, and last command from the latest session here.</td>
+<td><code>deja handoff [id]</code></td>
+<td>Reconstruct active task stop point (<code>handoff</code>) or emit a cross-agent handoff packet (<code>--to &lt;harness&gt;</code>, <code>--all</code>).</td>
 </tr>
 <tr>
-<td><code>deja blame &lt;path&gt;[:line]</code></td>
-<td>List sessions that discussed or modified a file, or attribute a line via git commit + recorded edit spans (<code>--attribution</code>, <code>--json</code>, <code>--git-note</code>).</td>
-</tr>
-<tr>
-<td><code>deja origin [rev|range]</code></td>
-<td>Map commits or ranges to originating agent sessions and user turns (<code>attributed</code>, <code>uncertain</code>, <code>unknown</code>).</td>
+<td><code>deja blame &lt;path&gt;[:line|rev|range]</code></td>
+<td>List sessions for a file, attribute a line via git commit + edit spans (<code>--attribution</code>, <code>--json</code>), or trace commit origin.</td>
 </tr>
 <tr>
 <td><code>deja review [rev|range]</code></td>
 <td>Surface prior sessions and curated notes for files touched in a working tree diff or commit range.</td>
-</tr>
-<tr>
-<td><code>deja files &lt;topic&gt;</code></td>
-<td>Reverse lookup: files modified in sessions matching a topic.</td>
 </tr>
 <tr>
 <td><code>deja how &lt;tool&gt;</code></td>
@@ -386,8 +375,8 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td>Recorded remediation commands that succeeded after the same failure output (never destructive actions).</td>
 </tr>
 <tr>
-<td><code>deja friction</code></td>
-<td>Errors recurring across 3+ sessions by harness.</td>
+<td><code>deja team &lt;subcommand&gt;</code></td>
+<td>Shared team knowledge over Git (<code>init</code>, <code>join</code>, <code>sync</code>, <code>status</code>, <code>search</code>, <code>show</code>, <code>verify</code>, <code>retract</code>, <code>queue</code>, <code>leave</code>).</td>
 </tr>
 </tbody></table>
 <details>
@@ -401,12 +390,16 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 </tr>
 </thead>
 <tbody><tr>
-<td><code>deja ctx &lt;query&gt;</code></td>
-<td>Markdown digest with changed code spans, formatted for prompt injection.</td>
+<td><code>deja context &lt;query|id&gt;</code></td>
+<td>Markdown digest with changed code spans, formatted for prompt injection (alias <code>deja ctx</code>).</td>
 </tr>
 <tr>
 <td><code>deja recall &lt;words&gt;</code></td>
 <td>Same ~4 KB scoped snippet page returned by the MCP <code>recall</code> mode (<code>DEJA_RECALL_GLOBAL=1</code> removes project bias).</td>
+</tr>
+<tr>
+<td><code>deja orient</code></td>
+<td>Recent commands run and files touched in the current project.</td>
 </tr>
 <tr>
 <td><code>deja resume &lt;id&gt;</code></td>
@@ -417,24 +410,16 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td>Recover an uncommitted <code>old_string</code> edit span replaced by an agent without overwriting automatically.</td>
 </tr>
 <tr>
-<td><code>deja promote &lt;id&gt;</code></td>
-<td>Promote a transcript conclusion to a curated note (<code>--state accepted|rejected|superseded</code>, <code>--repo</code> for <code>.deja/notes.jsonl</code>).</td>
-</tr>
-<tr>
-<td><code>deja share &lt;id&gt;</code></td>
-<td>Export a redacted session digest for sharing.</td>
+<td><code>deja remember "&lt;fact&gt;"</code></td>
+<td>Store a durable local or team note (<code>--scope</code>, <code>--kind</code>, <code>--topic</code>, <code>--tag</code>, <code>--project</code>).</td>
 </tr>
 <tr>
 <td><code>deja sync export|import|ssh</code></td>
 <td>Watermarked, idempotent append-only history sync between machines.</td>
 </tr>
 <tr>
-<td><code>deja repo candidates|add</code></td>
-<td>Curate sanitized repository notes into <code>.deja/memory.jsonl</code>.</td>
-</tr>
-<tr>
-<td><code>deja view</code> / <code>deja stats</code></td>
-<td>Generate a local standalone HTML explorer (<code>deja view</code>), audit history telemetry, or export profile heatmaps (<code>deja stats --card</code>, <a href="https://vshulcz.github.io/deja-vu/card/">PNG converter</a>).</td>
+<td><code>deja stats</code></td>
+<td>Index totals, activity telemetry, and redaction breakdown (<code>--redaction</code>, <code>--json</code>).</td>
 </tr>
 <tr>
 <td><code>deja secrets [--scrub]</code></td>
@@ -445,12 +430,8 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td>Sync standing rules from <code>~/.config/deja/rules.md</code> or inspect correction turns.</td>
 </tr>
 <tr>
-<td><code>deja audit [--json]</code></td>
-<td>Inspect retention settings, purged sessions, recoverable spans, and hook/MCP wiring.</td>
-</tr>
-<tr>
-<td><code>deja doctor [--deep]</code> / <code>deja mcp</code></td>
-<td>Verify store parity and run the stdio (<code>--http</code> for Streamable HTTP) MCP server.</td>
+<td><code>deja doctor [--sources|--secrets|--deep|--json]</code> / <code>deja mcp</code></td>
+<td>Verify stores, retention, secrets, and wiring; run the stdio (<code>--http</code> for Streamable HTTP) MCP server.</td>
 </tr>
 </tbody></table>
 </details>
@@ -471,7 +452,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 </thead>
 <tbody><tr>
 <td><code>deja</code></td>
-<td><code>mode</code>, <code>q</code>, <code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
+<td><code>mode</code>, <code>q</code>, <code>scope?</code>, <code>kind?</code>, <code>topic?</code>, <code>body?</code>, <code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
 <td>Mode-specific bounded payload below.</td>
 </tr>
 </tbody></table>
@@ -487,7 +468,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <tbody><tr>
 <td><code>recall</code></td>
 <td>1–3 exact terms (path, error, flag, symbol)</td>
-<td><code>harness?</code>, <code>limit?</code>, <code>offset?</code></td>
+<td><code>harness?</code>, <code>scope?</code>, <code>limit?</code>, <code>offset?</code></td>
 <td>Compact snippets capped at 4 KB.</td>
 </tr>
 <tr>
@@ -498,57 +479,45 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 </tr>
 <tr>
 <td><code>blame</code></td>
-<td>File path (optional <code>:line</code>)</td>
-<td><code>harness?</code>, <code>project?</code>, <code>since?</code>, <code>limit?</code>, <code>all?</code></td>
-<td>Sessions and decisions tied to the file.</td>
+<td>File path (optional <code>:line</code>), commit, or <code>rev..rev</code> range</td>
+<td><code>harness?</code>, <code>project?</code>, <code>scope?</code>, <code>since?</code>, <code>limit?</code>, <code>all?</code></td>
+<td>Sessions, line attribution, or commit origin.</td>
 </tr>
 <tr>
 <td><code>fix</code></td>
 <td>Verbatim failing output</td>
-<td><code>limit?</code></td>
+<td><code>scope?</code>, <code>limit?</code></td>
 <td>Prior successful commands after the same error.</td>
 </tr>
 <tr>
 <td><code>how</code></td>
 <td>Command or tool name (e.g. <code>go test</code>)</td>
-<td><code>project?</code>, <code>limit?</code></td>
+<td><code>project?</code>, <code>scope?</code>, <code>limit?</code></td>
 <td>Observed invocations and flags here.</td>
 </tr>
 <tr>
 <td><code>orient</code></td>
 <td>Empty or project topic</td>
-<td><code>project?</code>, <code>limit?</code></td>
+<td><code>project?</code>, <code>scope?</code>, <code>limit?</code></td>
 <td>Frequent project commands and active files.</td>
 </tr>
 <tr>
 <td><code>remember</code></td>
 <td>Fact or decision</td>
-<td><code>project?</code>, <code>tags?</code></td>
-<td>Persists note locally, or into <code>.deja/memory.jsonl</code> with <code>repo:</code> / <code>repo:rejected</code> / <code>repo:gotcha</code>.</td>
+<td><code>project?</code>, <code>scope?</code>, <code>kind?</code>, <code>topic?</code>, <code>body?</code>, <code>tags?</code></td>
+<td>Persists a durable local note or team memory card.</td>
 </tr>
 <tr>
 <td><code>handoff</code></td>
-<td>Session id or harness name</td>
-<td><code>harness?</code></td>
-<td>Structured task packet to resume in another agent.</td>
-</tr>
-<tr>
-<td><code>wip</code></td>
-<td><em>(empty)</em></td>
-<td><code>project?</code>, <code>harness?</code></td>
-<td>Latest work-in-progress resume packet for this project.</td>
+<td>Session id, harness name, or empty for active stop point</td>
+<td><code>harness?</code>, <code>project?</code>, <code>scope?</code></td>
+<td>Structured task packet or active project stop point to resume work.</td>
 </tr>
 <tr>
 <td><code>review</code></td>
 <td>Working tree, diff, or revision</td>
-<td><code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
-<td>Past sessions and <code>repo:</code> decisions for changed files.</td>
-</tr>
-<tr>
-<td><code>origin</code></td>
-<td>Working tree, commit, or revision</td>
-<td><code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
-<td>Sessions that first introduced files or commits in scope.</td>
+<td><code>harness?</code>, <code>project?</code>, <code>scope?</code>, <code>limit?</code></td>
+<td>Past sessions and personal notes for changed files.</td>
 </tr>
 </tbody></table>
 </details>
@@ -581,7 +550,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td align="center">⚠</td>
 <td align="center">✕</td>
 <td align="center">✅</td>
-<td>deja aider</td>
+<td>deja install aider</td>
 </tr>
 <tr>
 <td>Amp</td>
@@ -821,7 +790,7 @@ nothing is committed: review with `git diff .deja/` and commit it like code
 <td align="center">✅</td>
 <td align="center">✅</td>
 <td align="center">✅</td>
-<td>deja goose</td>
+<td>deja install goose</td>
 </tr>
 <tr>
 <td>Grok Build</td>
@@ -1333,7 +1302,7 @@ deja bench read       # SQLite store parser scaling benchmark
 <summary><b>Configuration files under ~/.config/deja</b></summary>
 
 <ul>
-<li><code>policy.json</code> (<code>DEJA_POLICY_FILE</code>): origin activation rules (<code>activations</code> for <code>search</code>/<code>mcp</code>/<code>auto</code> across <code>local</code>/<code>imported</code>/<code>repo</code>), <code>ignore</code> path globs, <code>auto_index</code>, <code>search_only</code>.</li>
+<li><code>policy.json</code> (<code>DEJA_POLICY_FILE</code>): origin activation rules (<code>activations</code> for <code>search</code>/<code>mcp</code>/<code>auto</code> across <code>local</code>/<code>imported</code>), <code>ignore</code> path globs, <code>auto_index</code>, <code>search_only</code>.</li>
 <li><code>exclude</code>: per-line project names, path patterns, or <code>harness:&lt;name&gt;</code> stores to skip (<code>DEJA_EXCLUDE_PROJECTS</code>, <code>DEJA_EXCLUDE_HARNESSES</code>).</li>
 <li><code>projects</code>: <code>&lt;path&gt; = &lt;name&gt;</code> mappings unifying multiple worktrees under one project.</li>
 <li><code>rules.md</code>: standing instructions synced across installed agent rules files via <code>deja rules sync</code>.</li>
@@ -1376,7 +1345,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.7K</div>
+        <div class="stars">★ 74.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

@@ -50,7 +50,6 @@
       "mem0ai/mem0": "Mem0 is a universal memory layer for AI agents, with support for user, session, and agent memory. Its library, self-hosted, and cloud options, along with a CLI for adding and searching memories, make it a flexible choice for Hermes Agent.",
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin that installs with pip and registers with Hermes. Its recall results include a `why_retrieved` reason, and it also provides contradiction tracking and memory maintenance.",
       "blok-hamster/hermes-plugin-openloft-memory": "OpenLoft Memory provides persistent long-term memory for Hermes Agent, injecting recalled context before each turn and ingesting completed turns in the background. It also exposes six `loft_*` memory tools, with a client that uses only Python’s standard library.",
-      "vshulcz/deja-vu": "Deja-vu searches session history from 55 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw, so past work can be found months later. It also transfers goals and open work between agents and syncs encrypted session data over SSH.",
       "vectorize-io/hindsight": "Hindsight provides agent memory workflows for retaining, recalling, and reflecting on information over the long term. It stands out for offering Python, Node.js/TypeScript, and Go clients, support for hosted and local LLM providers, and deployment options including Docker, Kubernetes, and pip.",
       "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes agents, with Markdown notes linked through wikilinks and typed frontmatter edges. Agents can search those notes and retrieve cited answers, using local MCP or CLI access or hosted HTTPS MCP.",
       "BetterDB-inc/monitor": "BetterDB Monitor is a monorepo that includes a native Hermes long-term memory provider built around Valkey vectors and configurable embeddings. The project also supports Valkey 8.x and 9.x and Redis 6+, with setup options including Docker, Helm, and CLI.",
@@ -58,9 +57,10 @@
       "itpartypattaya/hermes-plugin-holographic": "Holographic is a local Hermes memory provider that stores facts in SQLite and searches them with FTS5. It adds trust scoring and entity resolution, with optional online search by meaning.",
       "itpartypattaya/hermes-dreaming": "Hermes Dreaming is a skill and plugin for scheduled, deterministic memory consolidation, with corroboration for facts mentioned by people on distinct days. It can screen secrets, prompt injection, and dated events, and report task outcomes when enabled.",
       "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based curation loop that checks Markdown memory for rot and contradictions, then proposes evidence-cited diffs for review. With `rot` and `lint` modes and JSON output, it offers a database-free memory-hygiene option for Claude Code or agents that run prompts as procedures.",
-      "volcengine/OpenViking": "OpenViking is an open-source context database and an official Hermes Agent memory provider, using `viking://` URIs to access memory. Its tiered L0 abstracts, L1 overviews, and L2 full content support progressive loading, while filesystem-style browsing, directory-scoped search, and Markdown session archives round out its memory workflow."
+      "volcengine/OpenViking": "OpenViking is an open-source context database and an official Hermes Agent memory provider, using `viking://` URIs to access memory. Its tiered L0 abstracts, L1 overviews, and L2 full content support progressive loading, while filesystem-style browsing, directory-scoped search, and Markdown session archives round out its memory workflow.",
+      "vshulcz/deja-vu": "deja-vu searches existing session history from 55 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw, so past work can be revisited rather than stored as a separate memory collection. It also transfers goals and open work between agents and can sync encrypted session data over SSH."
     },
-    "generatedAt": "2026-12-18T11:19:04.738Z",
+    "generatedAt": "2026-12-18T22:16:35.432Z",
     "version": 1
   },
   "top-skills": {
@@ -116,13 +116,13 @@
       "f-o-x11/deed-page-skill": "This skill publishes files or folders to permanent deed.page URLs with one curl request and no account. It also documents the hosted remote MCP server, making it a focused option for sharing files from an agent workflow.",
       "yuzhang-zhong/AnyAPP-to-PersonalAgents": "AnyAPP-to-PersonalAgents turns apps into reusable agent skills and workflows for OpenClaw, Hermes, Claude Code, and Codex, with 30 workflows drawing on public sources and user files rather than vendor connectors. Its feed, coach, studio, ledger, and guide loops make it a varied option for personal-agent workflows, and users can rate results to inform later outputs.",
       "internet-court/internet-court-skill": "Internet Court combines six layers of agentic commerce, including natural-language mandates, delegated permissions, payments, escrow, and dispute resolution. Agents can choose a judge for potential disputes, and the project includes a master skill, connectors, samples, and vendored skills.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns a repository or documentation URL into an agentskills.io-compliant skill through a one-command workflow. It tests generated skills and records the results in a test report, and runs as a BMAD v7 module.",
       "supernovae-st/nika": "Nika presents itself as a workflow language for AI: define a workflow in one file using four verbs, then run it with a Rust binary. It belongs on this list for its local-first approach, TypeScript SDK, and workflows that run only when you choose.",
       "conorbronsdon/avoid-ai-writing": "This project detects AI writing patterns without changing the original text, and can also make targeted edits directly in prose files. Its command-line detector makes it a practical skill for checking and revising written content.",
       "conorbronsdon/demo-gif-skill": "This skill adds reproducible demo GIFs to repository READMEs, using VHS tape files for terminal demos and Playwright scripts for web demos. A Python checker reviews GIF structure and README images, and the skill can be installed by copying its folder into a project.",
-      "conorbronsdon/agent-skill-builder": "This skill helps create, review, and migrate agent skills, with frontmatter and validation designed to stay current with the specification. Its validator checks structure, links, arguments, and safety-related issues, with strict mode available to treat warnings as failures."
+      "conorbronsdon/agent-skill-builder": "This skill helps create, review, and migrate agent skills, with frontmatter and validation designed to stay current with the specification. Its validator checks structure, links, arguments, and safety-related issues, with strict mode available to treat warnings as failures.",
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Skill Forge turns a repository or documentation URL into an agentskills.io-compliant skill through a one-command workflow. It also tests generated skills and records the results in a test report, making it a fit for creating skills with an accompanying check of their output."
     },
-    "generatedAt": "2026-12-18T05:44:33.446Z",
+    "generatedAt": "2026-12-18T22:16:38.641Z",
     "version": 1
   },
   "deployment-options": {
@@ -192,10 +192,10 @@
       "roli-lpci/rule-audit": "rule-audit is a deterministic static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, and absolute-rule edge cases without LLM calls. It supports pre-commit audits, Markdown and JSON exports, and a portable Agent Plugin.",
       "junhoyeo/tokscale": "tokscale is a CLI tool that tracks token consumption across AI coding agents, including Hermes, Claude Code, Codex CLI, and Gemini CLI. Its visualization dashboard makes it a developer tool for reviewing usage across multiple agents in one place.",
       "hashgraph-online/hol-guard": "HOL Guard reviews AI agent actions before execution, applying policies to allow, block, or request approval for risky actions. Its CLI and local dashboard make it a runtime security tool for developers using agents.",
-      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic scanner for agent instructions, tool definitions, and skills, with file discovery and reports that include rule codes and suggested fixes. Its Hermes Agent plugin checks changed agent files at pre_verify, while integrations for VS Code, Codex, and Claude Code make it useful across development workflows.",
-      "Javis603/token-monitor": "token-monitor is a real-time widget for tracking token usage, costs, and rate limits across 57+ AI coding tools, including Hermes Agent. It syncs across devices and provides historical trends and detailed usage breakdowns, with builds for macOS, Windows, and Linux x64."
+      "Javis603/token-monitor": "token-monitor is a real-time widget for tracking token usage, costs, and rate limits across 57+ AI coding tools, including Hermes Agent. It syncs across devices and provides historical trends and detailed usage breakdowns, with builds for macOS, Windows, and Linux x64.",
+      "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with command-line scanning and checks for conflicts across files. Its Hermes Agent plugin checks changed agent files at pre_verify, while integrations for VS Code, Codex, and Claude Code make it useful across different development environments."
     },
-    "generatedAt": "2026-12-18T05:44:39.243Z",
+    "generatedAt": "2026-12-18T22:16:41.800Z",
     "version": 1
   },
   "workspaces-and-guis": {
