@@ -160,6 +160,7 @@ An older release cannot run on a `state.db` the gateway runtime has written. Eac
 -   **`hermes update`** refuses a target (`--branch`, a channel switch, a pinned release) that predates the gateway runtime while any agent's `state.db` holds gateway runtime history. It stops before touching the checkout, lists the affected stores and the way back.
 -   **An older release run on the upgraded store** (a hand `git checkout` of an old tag) cannot delete or prune sessions with gateway runtime history. `hermes sessions delete` and `prune` stop with `Refused to delete a session that has gateway runtime history`. Older releases still print this inside a traceback, and `prune` rolls back its whole batch.
 -   **A running gateway** whose checkout is moved back to such a release stops itself within about 30 seconds, so the older release can start its own.
+-   **A gateway starting on a store a newer release marked as holding work this release cannot read** (a saved-state feature it does not know) refuses to take the store over before it recovers, replays or runs any of that work. For the launch profile the boot fails with `incompatible_saved_state` and names the blocking features; a served secondary profile is parked and the others are served. Go back to the newer release to finish or cancel that work, or restore the pre-update state as below.
 
 To go back anyway, restore the state from before the update instead of running the older release on the upgraded database:
 

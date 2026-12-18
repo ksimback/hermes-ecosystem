@@ -12,7 +12,17 @@ This is the same architecture top-tier coding agents use. Hermes ships it self-c
 
 LSP is gated on **git workspace detection**. When the agent's working directory (or the file being edited) is inside a git repository, LSP runs against that workspace. When neither is in a git repo, LSP stays dormant — useful for messaging gateways where the cwd is the user's home directory and there's no project to diagnose.
 
-The check is layered: in-process syntax check first (microseconds), then LSP diagnostics second when syntax is clean. A flaky or missing language server can never break a write — every LSP failure path falls back silently to the syntax-only result.
+The check is layered: in-process syntax check first (microseconds), then LSP diagnostics second when syntax is clean. A flaky or missing language server can never break a write — every LSP failure path falls back silently to the syntax-only result. For `.ts`, `.go` and `.rs` files with no runnable language server, the per-file shell linter (`npx --no-install tsc`, `go vet`, `rustfmt --check`) runs instead. Two exceptions: a `.ts` file under a `tsconfig.json` is not shell-linted (single-file `tsc` cannot read the project config; use a language server or `tsc -p tsconfig.json`), and `tsc` / `rustfmt` are skipped when the terminal's current directory is untrusted (local backend).
+
+## [Installing servers](#installing-servers)Copy Anchor Link
+
+Hermes downloads nothing by default (`lsp.install_strategy: manual`). It uses a language server that is already present:
+
+-   staged by an earlier `hermes lsp install` (in `<HERMES_HOME>/lsp/bin/`, or Hermes' managed tool environment for the Python servers),
+-   on `PATH`, or
+-   pinned with `lsp.servers.<id>.command`.
+
+To get a missing server, run `hermes lsp install <server_id>` (or `hermes lsp install-all`), or set `lsp.install_strategy: auto` to let Hermes install a missing server the first time a file in that language is edited. `hermes lsp status` shows which servers are installed.
 
 Concretely, on every successful `write_file` or `patch`:
 
@@ -82,7 +92,7 @@ clangd
 
 unchanged: Hermes never passes `--query-driver`, so no project compiler runs
 
-On a local backend, the post-write shell linters that would use the checkout's own toolchain are skipped the same way whenever the terminal's current directory is untrusted: `npx tsc` (it runs the repository's `node_modules/.bin/tsc`, or installs from the registry its `.npmrc` names) and `rustfmt --check` (rustup honours the repository's `rust-toolchain.toml`). Sandboxed backends (Docker, SSH, Modal, …) are unchanged.
+On a local backend, the post-write shell linters that would use the checkout's own toolchain are skipped the same way whenever the terminal's current directory is untrusted: `npx --no-install tsc` (it runs the repository's `node_modules/.bin/tsc`) and `rustfmt --check` (rustup honours the repository's `rust-toolchain.toml`). Sandboxed backends (Docker, SSH, Modal, …) are unchanged.
 
 Diagnostics that need the project's dependencies (for example unresolved-import warnings) may be less precise until you trust the workspace.
 
@@ -309,7 +319,7 @@ export PATH="$HOME/.config/composer/vendor/bin:$PATH"
 
 Hermes launches it as `laravel-lsp lsp` (stdio). There is no auto-install recipe; `hermes lsp status` shows `manual-only` until the binary is found.
 
-A few servers are installed alongside a peer dependency that npm won't auto-pull. `typescript-language-server` (the TypeScript fallback) and `@vue/language-server` require the `typescript` SDK importable from the same `node_modules` tree — Hermes installs `typescript@6` (the last JavaScript-based line; TypeScript 7 is the Go port and ships no `tsserver.js`) together with the server when you run `hermes lsp install typescript` / `hermes lsp install vue-language-server` or auto-install fires on first use.
+A few servers are installed alongside a peer dependency that npm won't auto-pull. `typescript-language-server` (the TypeScript fallback) and `@vue/language-server` require the `typescript` SDK importable from the same `node_modules` tree — Hermes installs `typescript@6` (the last JavaScript-based line; TypeScript 7 is the Go port and ships no `tsserver.js`) together with the server when you run `hermes lsp install typescript` / `hermes lsp install vue-language-server` (or `install_strategy: auto` installs it on first use).
 
 Vue is pinned to `@vue/language-server@2`, started with `vue.hybridMode: false` so it hosts its own TypeScript service. The 3.x line only works behind a client-hosted `tsserver` tunnel (the VS Code / Neovim setup) that Hermes's generic client does not run, so it never publishes diagnostics. If an earlier Hermes installed 3.x, the log shows a one-time `vue-language-server: ... 3.x` warning; delete `<HERMES_HOME>/lsp/node_modules/@vue` and `<HERMES_HOME>/lsp/bin/vue-language-server*`, then run `hermes lsp install vue-language-server` (the recipe co-installs the TypeScript SDK).
 
@@ -343,9 +353,9 @@ lsp:
 
   # How long to wait for diagnostics after each write.
   wait_mode: document      # "document" or "full"
-  # Max seconds to wait for the server on each of the two waits an
-  # edit makes: the pre-edit baseline snapshot and the post-edit
-  # re-check. Only *fresh* diagnostics (produced for the post-edit
+  # Max seconds for each verdict an edit waits for: the post-edit
+  # check and, when it is needed for comparison, the pre-edit one.
+  # Only *fresh* diagnostics (produced for the post-edit
   # content) are ever reported; if the server doesn't finish within
   # this budget, the edit reports "no LSP data" rather than stale
   # errors from before the edit. Raise this for slow servers on big
@@ -384,9 +394,13 @@ lsp:
   # trusted_workspaces: ["~/code/my-app"]
 
   # How to handle missing server binaries.
-  #   auto    — install via npm/pip/go install into <HERMES_HOME>/lsp/bin
-  #   manual  — only use binaries already on PATH
-  install_strategy: auto
+  #   manual  — use servers already in <HERMES_HOME>/lsp/bin (or
+  #             Hermes' managed tool environments), on PATH or pinned
+  #             with servers.<id>.command; download nothing (default)
+  #   auto    — also install a missing server via npm/pip/go install
+  #             into <HERMES_HOME>/lsp on first use
+  #   off     — same as manual
+  install_strategy: manual
 
   # Node package manager for the npm-based servers: npm (default), pnpm
   # or yarn. Installs still land in <HERMES_HOME>/lsp/node_modules; a
@@ -453,7 +467,7 @@ Custom servers are never auto-installed: put the binary on PATH (or give an abso
 
 ## [Installation locations](#installation-locations)Copy Anchor Link
 
-When `install_strategy: auto`, Hermes installs binaries into `<HERMES_HOME>/lsp/bin/`. NPM packages land in `<HERMES_HOME>/lsp/node_modules/` with bin symlinks one level up. Go binaries come from `go install` with `GOBIN` pointed at the staging dir.
+`hermes lsp install` (and `install_strategy: auto`) installs binaries into `<HERMES_HOME>/lsp/bin/`. NPM packages land in `<HERMES_HOME>/lsp/node_modules/` with bin symlinks one level up. Go binaries come from `go install` with `GOBIN` pointed at the staging dir.
 
 Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other shared location — the staging dir is fully Hermes-owned and is removed when you reset the agent.
 
@@ -461,7 +475,7 @@ Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other shared loc
 
 LSP servers are **lazy-spawned** on first use. Editing a Python file in a project that's never seen `.py` traffic spawns ty; the spawn takes 1-3 seconds for most servers (rust-analyzer can take 10+ on a cold project). Subsequent edits in the same workspace re-use the running server.
 
-The LSP layer adds a few milliseconds to clean writes when no diagnostics are emitted. When diagnostics are emitted, the wait budget is `wait_timeout` seconds — typically the server responds in tens of milliseconds for ty/tsrs and a few seconds for rust-analyzer mid-indexing. Each edit waits twice (a pre-edit baseline snapshot for the delta, then the post-edit re-check), so a server that never answers costs at most `2 × wait_timeout` per edit. The very first request against a workspace also pays the spawn and the server's initial program build; give large projects room with `lsp.warmup_timeout` (only that first, cold request uses it — the steady-state budget is unchanged) rather than raising `wait_timeout`, which would let every later edit block for the cold-build duration.
+The LSP layer adds a few milliseconds to clean writes when no diagnostics are emitted. When diagnostics are emitted, the wait budget is `wait_timeout` seconds — typically the server responds in tens of milliseconds for ty/tsrs and a few seconds for rust-analyzer mid-indexing. An edit asks for the post-edit verdict and, when it is needed for comparison, the pre-edit one, so a server that never answers costs at most `2 × wait_timeout` per edit. The write waits at most about 80 ms for the verdict; a slower one arrives with a later tool result. The very first request against a workspace also pays the spawn and the server's initial program build; give large projects room with `lsp.warmup_timeout` (only that first, cold request uses it — the steady-state budget is unchanged) rather than raising `wait_timeout`, which would let every later edit block for the cold-build duration.
 
 A server that fails for a workspace — spawn error, or a request that outran its budget — marks that `(server, root)` pair broken and every later request for it is skipped (logged once per root at INFO). By default the pair stays broken until `hermes lsp restart` or process exit; `lsp.broken_retry_seconds: N` retries it after N seconds so one transient stall does not cost the workspace its diagnostics for good. A root you never want served — one monorepo whose server cannot finish in any budget — goes in `lsp.exclude_roots`; other workspaces keep their servers.
 
@@ -492,7 +506,7 @@ lsp:
 
 **`hermes lsp status` shows a server as "missing"**
 
-The binary isn't on PATH and isn't in `<HERMES_HOME>/lsp/bin/`. Run `hermes lsp install <server_id>` to attempt an auto-install, or install the binary manually through the language's normal toolchain.
+The binary isn't on PATH and isn't in `<HERMES_HOME>/lsp/bin/`. Run `hermes lsp install <server_id>` to install it, or install the binary through the language's normal toolchain. With the default `install_strategy: manual` Hermes never downloads it on its own.
 
 **`Backend warnings` section in `hermes lsp status`**
 
