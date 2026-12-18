@@ -1322,4 +1322,10 @@ plugins/index.md § Read the root Hermes home's config
 
 plugins/index.md § Read the root Hermes home's config
 
+`agent.estop`
+
+`check_paused`
+
+plugins/index.md § Hold new work while Hermes is paused
+
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)

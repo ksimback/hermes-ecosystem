@@ -75,7 +75,7 @@ Prereqs
 
 **macOS**
 
-System Settings → Privacy & Security → **Accessibility** + **Screen Recording**. Grant the identity named by `hermes computer-use doctor` (CuaDriver, `com.trycua.driver`, in every permission mode — the driver daemon always launches through `CuaDriver.app`).
+System Settings → Privacy & Security → **Accessibility** + **Screen & System Audio Recording** (named **Screen Recording** on macOS 14 and earlier). Grant the identity named by `hermes computer-use doctor` (CuaDriver, `com.trycua.driver`, in every permission mode — the driver daemon always launches through `CuaDriver.app`).
 
 **Windows**
 
@@ -149,6 +149,8 @@ Copy Text
 computer_use:
   allow_unsigned_driver: true   # local driver development only
 ```
+
+In the default (standard) mode the driver's own verbs (`mcp`, `permissions status`, `permissions grant`) start a shared daemon when none is running, and the driver hardcodes `/Applications/CuaDriver.app` for that. Hermes installs its pinned bundle under `~/.hermes/tools/`, so before the `computer_use` session, `hermes computer-use doctor`, the permissions status check and `hermes computer-use permissions grant`, it starts that daemon from the pinned `CuaDriver.app` itself (same signature check, at most 15 seconds). No `/Applications` copy is needed, and a different-version one there is not used.
 
 Each MCP transport owns a private lifecycle session inside its runtime. A public session name is only a label for cursor identity and session-scoped state. It does not select, share, or keep a runtime alive. Turning `/yolo` off, resetting or closing the Hermes session, cancellation cleanup, or process exit closes that transport session. Hermes also stops private runtimes that it launched for bounded or unrestricted access. One Hermes conversation cannot change another runtime's mode or grants. Bounded and unrestricted modes use a private embedded daemon, launched through `CuaDriver.app` on macOS (see above).
 
