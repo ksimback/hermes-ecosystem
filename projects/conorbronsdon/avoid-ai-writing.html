@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/avoid-ai-writing — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly found in AI writing. It…">
+<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly found in AI writing. It…">
+<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly found in AI writing. It…">
+<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=avoid-ai-writing&amp;subtitle=Skill+that+audits+and+rewrites+content+to+remove+AI+writing+patterns.+Use+it+with+your+favorite+agents+including+Claude+Code%2C+OpenClaw%2C+Codex%2C+and+Hermes.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing#software",
   "name": "avoid-ai-writing",
-  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly found in AI writing. It offers rewrite, detect, in-place edit, and structure-audit modes, with optional voice profiles and editing-pass limits.",
+  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite, detect, in-place edit, and structure-review modes, with optional voice profiles.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-17T17:49:17.000Z",
+  "dateModified": "2026-12-18T00:12:37.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6778
+    "userInteractionCount": 6777
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-17</span>
+    <span><span class="meta-label">updated</span>2026-12-18</span>
   </div>
 
   <div class="actions">
@@ -148,10 +148,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns commonly found in AI writing. It offers rewrite, detect, in-place edit, and structure-audit modes, with optional voice profiles and editing-pass limits.</p>
+    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite, detect, in-place edit, and structure-review modes, with optional voice profiles.</p>
     <ul class="summary-highlights">
       <li>Detects patterns without rewriting content.</li>
-      <li>Can edit prose files in place.</li>
+      <li>Can edit prose files in place with targeted changes.</li>
       <li>Includes a command-line detector.</li>
     </ul>
   </div>
@@ -843,7 +843,7 @@ console.log(score, label, issues.length);
 <h4>Gate prose in GitHub Actions or pre-commit</h4>
 <p>The gate fails a file whose deterministic finding count exceeds a threshold, as a GitHub Action or a pre-commit hook. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/detector-cli-and-action.md#gate-prose-in-github-actions-or-pre-commit">gate guide</a> has the workflow and hook config, step outputs, the <code>--json</code> schema, threshold calibration, Markdown source masking, and ignore markers.</p>
 <h4>Use the detector over MCP</h4>
-<p><a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp"><code>avoid-ai-writing-mcp</code></a> wraps the published detector as a local stdio MCP server with two read-only tools and no rewrite tool. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/mcp.md"><code>docs/mcp.md</code></a> covers what it exposes and how it pins its detector version; the MCP repository owns the install steps.</p>
+<p><a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp"><code>avoid-ai-writing-mcp</code></a> wraps the published detector as a local stdio MCP server with three read-only tools and no rewrite tool. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/mcp.md"><code>docs/mcp.md</code></a> covers what it exposes and how it pins its detector version; the MCP repository owns the install steps.</p>
 <h4>Check protected content after a rewrite</h4>
 <p><code>detector/validate.js</code> compares an original and a rewritten file and checks protected content and structure, such as code, frontmatter, URLs, and headings. A pass does not verify meaning. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/preservation-validator.md"><code>docs/preservation-validator.md</code></a> has the commands and the advisory policy.</p>
 <p><strong>Does it pass its own pass?</strong> <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/PROOF.md"><code>PROOF.md</code></a> scores this repo's
@@ -870,6 +870,13 @@ guardrails first.</p>
 <li><a href="https://conorbronsdon.com/builds/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">What I'm building</a> — public projects across agent skills, MCP servers, creator tools, and Mojo.</li>
 <li><a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Chain of Thought</a> — conversations with the people shipping AI systems.</li>
 <li><a href="https://github.com/conorbronsdon/repo-audit">repo-audit</a> — checks whether repository claims are enforced, advisory, or guidance.</li>
+<li><a href="https://github.com/conorbronsdon/write-like-me">write-like-me</a> — builds a voice profile from your own writing, then drafts and checks text against it.</li>
+<li><a href="https://github.com/conorbronsdon/fact-check">fact-check</a> — extracts every checkable claim in a draft and tries to refute each against primary sources.</li>
+<li><a href="https://github.com/conorbronsdon/grokkable-output">grokkable-output</a> — makes agent replies readable in one pass: verdict first, claims that trace to evidence.</li>
+<li><a href="https://github.com/conorbronsdon/context-drift">context-drift</a> — finds copied facts, vendored skills, and agent instruction files that have gone stale.</li>
+<li><a href="https://github.com/conorbronsdon/agent-skill-builder">agent-skill-builder</a> — builds agent skills with spec-current frontmatter and a validator that fails on drift.</li>
+<li><a href="https://github.com/conorbronsdon/demo-gif-skill">demo-gif-skill</a> — adds a reproducible demo GIF to a repo's README.</li>
+<li><a href="https://github.com/conorbronsdon/postlint-mcp">postlint-mcp</a> — checks a social post against each platform's real character limits over MCP.</li>
 </ul>
 <h3>Credits</h3>
 <p>Pattern research informed by:</p>
