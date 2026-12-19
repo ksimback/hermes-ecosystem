@@ -183,6 +183,12 @@ Do not assume `os.getcwd()` identifies the conversation's workspace: one Desktop
 
 Desktop/TUI workspace changes synchronize the live agent's `session_cwd` through `tui_gateway/session_workdir.py::_register_session_cwd`, including when a deferred agent is attached after a workspace move. This lets a first or restarted Codex app-server session use the current workspace instead of its construction-time cwd. It does not move an already-running Codex thread, reinitialize memory providers, change an existing Honcho session identity, or invalidate the cached system prompt. Provider initialization still receives the construction-time workspace; absent or empty cwd remains unpinned.
 
+## [Session history](#session-history)Copy Anchor Link
+
+Implement `bind_store(self, store: MemoryStore)` to receive a read-only session reader before `initialize` on a primary agent. Import `MemoryStore` from `agent.memory_provider`. `store.recent(20)` looks at the most recent 20 active rows of the current session and returns user and assistant text in chronological order. Each `MemoryMessage` has `role` and `text`. Tool output, structured content and display-only rows are excluded. The host applies the same redaction as for other memory callbacks. The limit must be between 1 and 100.
+
+The reader follows session switches. A missing store, a different profile or a closed manager yields no rows. Do not keep the reader across initializations.
+
 ## [Required Methods](#required-methods)Copy Anchor Link
 
 ### [Core Lifecycle](#core-lifecycle)Copy Anchor Link
