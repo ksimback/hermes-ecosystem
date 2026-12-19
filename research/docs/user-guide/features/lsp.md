@@ -4,7 +4,11 @@
 
 Copy MarkdownOpen in AI
 
-Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer, clangd, and ~20 more — as background subprocesses and feeds their semantic diagnostics into the post-write lint check used by `write_file` and `patch`. When the agent edits a file, it sees exactly the errors that edit introduced — not just syntax errors, but **type errors, undefined names, missing imports, and project-wide semantic issues** the language server detects.
+**Off by default.** Upgrading to config version 60 turns off language servers once, even if previously enabled, and changes automatic downloads to manual. It keeps installed binaries and server settings. To opt back in, run `hermes config set lsp.enabled true` and restart Hermes. Use `hermes config set lsp.install_strategy auto` separately if you want downloads.
+
+Even when enabled, Hermes skips the home directory and its ancestors, the Hermes home, its cache and the shared scratch directory. Individual repositories inside scratch still work.
+
+When enabled, Hermes runs full language servers — ty, tsrs, gopls, rust-analyzer, clangd, and ~20 more — as background subprocesses and feeds their semantic diagnostics into the post-write lint check used by `write_file` and `patch`. When the agent edits a file, it sees exactly the errors that edit introduced — not just syntax errors, but **type errors, undefined names, missing imports, and project-wide semantic issues** the language server detects.
 
 This is the same architecture top-tier coding agents use. Hermes ships it self-contained: no editor host required, no plugins to install, no separate daemon to manage.
 
@@ -340,7 +344,7 @@ hermes lsp which <id>      # print resolved binary path
 
 ## [Configuration](#configuration)Copy Anchor Link
 
-The defaults work for typical setups; nothing to set if the binaries are on PATH.
+Run `hermes config set lsp.enabled true` to opt in. Restart any running Hermes process to load the change.
 
 Copy Text
 
@@ -349,7 +353,7 @@ Copy Text
 lsp:
   # Master toggle. Disabling skips the entire subsystem — no servers
   # spawn, no background event loop runs.
-  enabled: true
+  enabled: false
 
   # How long to wait for diagnostics after each write.
   wait_mode: document      # "document" or "full"

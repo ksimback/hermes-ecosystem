@@ -43,7 +43,7 @@ Sites that ask for a code after the password are handled the same way:
 
 ## [Already using 1Password or Bitwarden?](#already-using-1password-or-bitwarden)Copy Anchor Link
 
-Nothing to enable. If the `op` or `bw` command-line tool is installed and signed in, Hermes picks it up automatically and its website logins become fillable alongside the local ones. The first time the agent needs one of those logins it asks you to unlock the manager with your master password (masked prompt; once per session, 30 minutes idle). Hermes hands the master password to the manager's CLI through its non-interactive channel (`op signin` on stdin, `bw unlock --passwordenv` in the child's environment) and keeps only the session token in memory. The agent never sees the master password, the token, or any login. A manager item that lists several websites (say `amazon.co.uk`, `www.amazon.co.uk` and `eu.account.amazon.com`) fills on each of those exact origins; nothing is inferred beyond the URLs saved on the item.
+Nothing to enable. If the `op` or `bw` command-line tool is installed and signed in, Hermes picks it up automatically and its website logins become fillable alongside the local ones. The first time the agent needs one of those logins it asks you to unlock the manager in a masked prompt. An unlock from a chat ends when that chat session ends. Hermes hands the master password to the manager’s CLI through its non-interactive channel (`op signin` on stdin, `bw unlock --passwordenv` in the child's environment) and keeps only the session token in memory. The agent never sees the master password, the token, or any login. A manager item that lists several websites (say `amazon.co.uk`, `www.amazon.co.uk` and `eu.account.amazon.com`) fills on each of those exact origins; nothing is inferred beyond the URLs saved on the item.
 
 Prefer not to use a detected manager? `hermes vault sources --disable bitwarden`, or the switch in **Settings → Passwords & Logins**.
 
@@ -59,7 +59,7 @@ Cards and addresses work the same way as logins: saved once (**Settings → Pass
 
 ## [Managing what's saved](#managing-whats-saved)Copy Anchor Link
 
--   **Desktop → Settings → Passwords & Logins**: everything saved, the detected password managers with Unlock/Lock, Add, Remove.
+-   **Desktop or Webapp → Settings → Passwords & Logins**: view saved items, add or remove them, and unlock or lock a password manager. Hermes keeps a Settings unlock in memory until you select **Lock** or the background gateway stops. Closing the window or tab doesn’t lock the manager. Scheduled jobs and chats in that profile can keep using it while the manager’s own session is valid. Settings checks the lock state every 30 seconds and when the window regains focus. Locking a manager hides only its logins, not local, browser or plugin logins.
 -   **CLI**: `hermes vault list`, `hermes vault add`, `hermes vault rm <handle>`, `hermes vault sources`, `hermes vault key`.
 
 Items live encrypted under `~/.hermes/vault/`, scoped to the agent. Labels, site origins and login identifiers are visible metadata; passwords and card values never leave the vault except into the page.
@@ -97,7 +97,9 @@ That is why keychain storage is opt-in rather than the default.
 
 ## [Headless sessions](#headless-sessions)Copy Anchor Link
 
-Cron jobs, webhooks, the API server and `hermes chat -q` have nobody to answer a prompt. Saved local logins keep working there; a locked password manager reports `unavailable_in_this_session` and a missing login reports `prompt_unavailable`. Unlock or save from an interactive session first, or give 1Password a service account token (`OP_SERVICE_ACCOUNT_TOKEN`).
+Cron jobs, webhooks, the API server and `hermes chat -q` have nobody to answer a prompt. Saved local logins keep working there; a locked password manager reports `unavailable_in_this_session` and a missing login reports `prompt_unavailable`. For jobs in the same gateway, unlock Bitwarden in Settings first. An unlock is not shared with a separate process.
+
+1Password expires interactive `op signin` sessions after 30 minutes of inactivity. When `op` reports an expired session on the next read, Hermes clears the token and Settings shows **Locked** on its next status refresh. For unattended 1Password access, use a service account token (`OP_SERVICE_ACCOUNT_TOKEN`).
 
 Copy Text
 
@@ -155,7 +157,7 @@ Can decrypt
 
 Can decrypt
 
-Password-manager session tokens (1Password, Bitwarden) stay in Hermes' memory only, are dropped after 30 idle minutes or on Lock, and are handed only to the single `op`/`bw` command that needs them, never to Hermes' own environment, the terminal tool or any other child process. They are kept out of reach of a plain import, which stops casual access by other code in the process, but not a plugin determined to read Hermes' memory.
+Password-manager session tokens (1Password, Bitwarden) stay in Hermes' memory only, are dropped on Lock or process exit, and are handed only to the single `op`/`bw` command that needs them, never to Hermes' own environment, the terminal tool or any other child process. They are kept out of reach of a plain import, which stops casual access by other code in the process, but not a plugin determined to read Hermes' memory.
 
 Plugins are the boundary that matters: a third-party plugin that runs inside the Hermes process can do anything Hermes can, including filling a saved login. If you save logins and install plugins you have not reviewed, run them out of process with [`plugins.isolation: host`](/docs/user-guide/features/plugins#running-plugins-out-of-process-pluginsisolation). A plugin host still runs as your user and can read files you can read, so for a hard boundary give it a sandbox with `plugins.host.launcher`.
 
