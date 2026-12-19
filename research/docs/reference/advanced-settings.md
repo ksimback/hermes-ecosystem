@@ -491,7 +491,7 @@ Maximum gap between chained restarts, floored by the window. Repeated restarts c
 
 `2`
 
-Minutes of inactivity before an eligible on-demand gateway exits. Nonpositive values use the default.
+Minutes of inactivity before an eligible on-demand gateway exits. Nonpositive or non-finite values use the default.
 
 `dashboard.compute_host_heartbeat_secs`
 

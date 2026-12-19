@@ -321,6 +321,19 @@ The two agent hooks run on an uninitialized instance with that agent's home and 
 
 For native `replace` and `remove`, `metadata["previous_content"]` contains the full entry selected under the native-store lock. Notifications are emitted only after the complete write or batch succeeds. Batch notifications preserve operation order; each operation's previous content reflects earlier operations in that batch. `old_text` is the caller's search text, not the identity of the changed entry. Older Hermes versions can omit `previous_content`. Providers that require exact identity should skip destructive mirroring when it is absent.
 
+An add whose entry is already in the store changes nothing and is not sent, so repeating the same write reaches your provider once. Staged (awaiting approval) and refused writes are never sent. `metadata["scope_version"]` is a content hash of the target's committed entries after the write: identical content has the same version in every process. A provider that consolidates in the background can record versions with `agent.memory_provider.CommittedScopeVersions`:
+
+Copy Text
+
+```
+self.versions.note(target, metadata["scope_version"])   # in on_memory_write
+examined = self.versions.pending()                       # before a review
+...                                                      # review those scopes
+self.versions.mark_examined(examined)                    # after it succeeds
+```
+
+`mark_examined` clears only the versions that review saw. A scope written again while the review ran stays pending for the next one.
+
 ### [Oversized prefetch results](#oversized-prefetch-results)Copy Anchor Link
 
 External `prefetch()` results are returned in full by default, preserving the provider's relevance-ranked recall, up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000 characters) above which they still spill. Keep your own recall budget well under that. To opt into spilling oversized results for the active agent, set:

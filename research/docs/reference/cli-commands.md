@@ -1918,6 +1918,16 @@ Filter/transform script under `~/.hermes/scripts/`. The webhook payload is passe
 
 Bind the route to a multiplexed agent: it is then reachable only at `/p/<profile>/webhooks/<name>` and the turn runs as that agent. Validated against existing agents; kept on update when omitted. Not the same as the global `-p/--profile`, which selects the gateway whose subscriptions file is written. See [Multi-agent gateways](/docs/user-guide/multi-profile-gateways).
 
+`--batch-window`
+
+With `--cron-job`: queue distinct events and fire the job once for all of them after this many quiet seconds. See [Queueing several events for one run](/docs/user-guide/messaging/webhooks#queueing-several-events-for-one-run).
+
+`--batch-max`
+
+With `--cron-job`: start the queued run as soon as this many events are waiting (default 20).
+
+`hermes webhook pending <name>` shows how many events a batched cron route is holding (with their delivery ids); `hermes webhook flush <name>` starts that run now.
+
 Subscriptions persist to `~/.hermes/webhook_subscriptions.json` and are hot-reloaded by the webhook adapter without a gateway restart. Re-running `subscribe` for an existing name keeps its secret, signature pin and agent binding unless you pass `--secret` / `--signature` / `--route-profile`. `hermes webhook test` signs the way the route's pin expects (V2 for `generic` and unpinned routes).
 
 ## [`hermes doctor`](#hermes-doctor)Copy Anchor Link
