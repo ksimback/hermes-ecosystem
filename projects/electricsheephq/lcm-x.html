@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summaries. It keeps…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summaries. It keeps…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summaries. It keeps…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summaries. It keeps active context bounded and provides tools for agents to search, inspect, and expand compacted material.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-19T03:44:38.000Z",
+  "dateModified": "2026-12-19T10:11:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.7</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps active context bounded and provides tools to search, inspect, and expand compacted material.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summaries. It keeps active context bounded and provides tools for agents to search, inspect, and expand compacted material.</p>
     <ul class="summary-highlights">
       <li>Preserves raw messages in a plugin-local SQLite store.</li>
-      <li>Uses summary nodes organized into a hierarchical DAG.</li>
-      <li>Includes tools for recalling compacted conversation details.</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
+      <li>Includes tools for searching and recovering compacted details.</li>
     </ul>
   </div>
 </section>
@@ -814,6 +814,9 @@ markers; deletes nothing</li>
 <li><code>/lcm doctor source apply</code> - backup-first normalization of legacy blank-source
 rows to <code>unknown</code></li>
 <li><code>/lcm doctor retention</code> - read-only retention analysis</li>
+<li><code>/lcm doctor retention archive</code> - read-only whole-database preview of summarized,
+frontier-below, aged raw-row candidates plus a per-table footprint of <code>lcm.db</code> and
+the externalized payload store; nothing is deleted or modified</li>
 <li><code>/lcm backup</code> - timestamped SQLite backup. The snapshot holds the database only; copy the externalized payload directory named in the output alongside it when moving a backup to another host.</li>
 <li><code>/lcm rotate</code> - read-only preview of an in-place tail-preserving compact of
 the active session</li>
@@ -975,14 +978,9 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td>Sweep hard bound, counted from <code>compress()</code> entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (<code>0</code> or invalid = <code>120</code>)</td>
 </tr>
 <tr>
-<td><code>LCM_NEW_SESSION_RETAIN_DEPTH</code></td>
-<td><code>2</code></td>
-<td>DAG depth retained after manual <code>/new</code> (<code>-1</code> all, <code>0</code> none)</td>
-</tr>
-<tr>
-<td><code>LCM_DATABASE_PATH</code></td>
-<td>auto</td>
-<td>SQLite database path. Empty config resolves to <code>HERMES_HOME/lcm.db</code>; plugin installs or operators may set this env var</td>
+<td>`LCM_NEW_SESSION</td>
+<td></td>
+<td></td>
 </tr>
 </tbody></table>
 <hr>

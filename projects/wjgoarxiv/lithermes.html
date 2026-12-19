@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that guides requests marked with `lit` through goal-setting, testing, and checks before declaring work done. It records…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that helps define task goals, check work, and leave handoff notes for later sessions. It can require passing test…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that guides requests marked with `lit` through goal-setting, testing, and checks before declaring work done. It records…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that helps define task goals, check work, and leave handoff notes for later sessions. It can require passing test…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that guides requests marked with `lit` through goal-setting, testing, and checks before declaring work done. It records…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that helps define task goals, check work, and leave handoff notes for later sessions. It can require passing test…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that guides requests marked with `lit` through goal-setting, testing, and checks before declaring work done. It records test results, can block a goal when checks or test changes remain unresolved, and writes handoff notes so a later session can continue.",
+  "description": "LitHermes is an add-on for Hermes Agent that helps define task goals, check work, and leave handoff notes for later sessions. It can require passing test evidence before a goal closes, and offers a goal and timeline pane in Hermes Desktop 0.23 or later.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-17T23:40:02.000Z",
+  "dateModified": "2026-12-19T07:01:15.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.7</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-17</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that guides requests marked with `lit` through goal-setting, testing, and checks before declaring work done. It records test results, can block a goal when checks or test changes remain unresolved, and writes handoff notes so a later session can continue.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that helps define task goals, check work, and leave handoff notes for later sessions. It can require passing test evidence before a goal closes, and offers a goal and timeline pane in Hermes Desktop 0.23 or later.</p>
     <ul class="summary-highlights">
-      <li>Starts a goal-based workflow when a request includes `lit`.</li>
-      <li>Tracks test runs and whether their evidence remains current.</li>
-      <li>Writes handoff notes for later sessions.</li>
+      <li>Adds goals, checks, and handoff notes to Hermes Agent sessions.</li>
+      <li>Tracks test-command results and marks evidence stale after code changes.</li>
+      <li>Includes a goal timeline pane for Hermes Desktop 0.23 or later.</li>
     </ul>
   </div>
 </section>
@@ -264,7 +264,7 @@
 <p>LitHermes gives each session a routine and keeps a record of it; for a bigger change, <code>lit plan</code> writes a plan you approve before anything is edited. Goals, plans and evidence stay on disk, so a fresh session reads them and carries on. Hermes still runs the model, the tools and your sign-in; LitHermes adds the way of working on top.</p>
 <p>It suits people who already use Hermes on work that has to hold up: code that must keep passing its tests, reports and decks that go to other people, research you want sources for. It helps most when the work outlasts one sitting, or when you start it at your desk and check on it later from a phone through a gateway.</p>
 <h3>Install</h3>
-<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.3</code>. Run this in any terminal:</p>
+<p>You need Hermes Agent, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.5</code>. Run this in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <table>
@@ -330,7 +330,7 @@
 <p>Inside the package are 32 core skills, from <code>litwork</code> and <code>lit-plan</code> to <code>review-work</code>, <code>lit-handoff</code> and <code>lit-humanizer</code>, and every <code>lit</code> route runs on them; each of the ten extensions left only a stub with its name. The picture shows both parts, the families on the shelf, and the four steps <code>lithermes extensions install</code> takes to bring one extension into your profile: check, move aside, copy, receipt.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/diagrams/core-extensions.en.dark.png"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/readme/diagrams/core-extensions.en.light.png" width="960" alt="The LitHermes package holds 32 core skills in five groups (run the work, check it, think and research, carry it on, prose and code tools) and ten extension stubs. The stubs point to variants/lithermes/<id> on the wjgoarxiv-skills shelf, where the ten skills sit in five families: decks, documents (lit-docx and lit-xlsx), figures, design and video-covers. lithermes extensions install <id> --yes brings one in with four steps: check for a same-name skill in the folders Hermes reads (and stop if one competes), move an old skills/<id> whole into extension-backups/, copy the Hermes edition into the empty folder, write the receipt .litfamily-extension.json. The other verbs are list, check, update, remove and prune-backups."></picture></p>
 
-<p><strong>Install one with the command.</strong> Each extension has a Hermes edition, one self-contained folder under <code>variants/lithermes/</code>. This line brings it into your profile, and a new Hermes session picks it up; without <code>--yes</code> it only prints the plan:</p>
+<p><strong>Install one with the command.</strong> Each extension has a Hermes edition, one self-contained folder under <code>variants/lithermes/</code>. This line brings it into your profile, and a new Hermes session picks it up. At a terminal it shows its plan and asks <code>Install now? [y/N]</code>, and Hermes asks the same one question when you ask for a deck; <code>--yes</code> skips the question for scripts:</p>
 <pre><code class="language-sh">npx --package @litfamily/lithermes@latest -- lithermes extensions install lit-pptx --yes
 </code></pre>
 <table>
@@ -493,7 +493,7 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 </tr>
 <tr>
 <td><code>lit adhd</code></td>
-<td>A read-only six-line card of recent sessions: the one thing to do now and what to type; <code>lit adhd recap</code> recaps one session</td>
+<td>A read-only six-line card of recent sessions: the one thing to do now and what to type; <code>lit adhd recap</code> draws the journey map of your plans, what runs and what waits on you</td>
 </tr>
 </tbody></table>
 <p>Every route also works through a Hermes gateway such as Telegram or Discord, so you can start a plan at your desk and check on it from a phone. A gateway loads a new or updated plugin only when it restarts, and <code>lithermes doctor</code> tells you when the running one is older than your last install.</p>
@@ -611,7 +611,7 @@ printf '{"id":"%s","source":"%s","variant":"lithermes","installed_at":"%s"}\n' "
 <p><strong>The app.</strong> Hermes Desktop has no separate edition of LitHermes. The same plugin runs there and adds the goal pane that the bullet near the top describes. The pane shows criteria, helper lanes and gates, and its look follows the <code>look</code> setting. It has no editor for the card options, so change them from a terminal with <code>hermes lithermes config</code>; the next session follows. The pane has not been tried in the live app, so treat it as untested. A restore after a plan run is also a terminal command.</p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/diagrams/install-map.en.dark.png"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/readme/diagrams/install-map.en.light.png" width="960" alt="lithermes install --yes --no-style copies plugins/lithermes/ into the Hermes home (~/.hermes or $HERMES_HOME), switches the plugin on in config.yaml, adds skins/lithermes-*.yaml and records itself under lithermes/. Extensions copied into skills/<id> are left alone. At work the plugin writes .hermes/lithermes/ in the project; lit-plan writes plans/ and /lit-handoff writes HANDOFF.md. The automatic update asks npm, backs up into auto-update/<id>/backup/, runs install --yes --no-hud, then doctor --offline: on a pass you restart Hermes, on a failure the backup goes back."></picture></p>
 
-<p>It keeps itself up to date, following the bottom row of the picture. When you run <code>install</code>, <code>check</code> or <code>doctor</code> in a terminal, or send the first message of an interactive Hermes CLI session, it looks for a newer stable release, backs up your plugin and settings, installs it and runs <code>doctor --offline</code>; if anything fails, the backup goes back. Gateways and the full-screen TUI never update this way, and <code>LITHERMES_NO_AUTO_UPDATE=1</code> lets you install updates yourself; <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/install.md#updates">Updates</a> lists every step and switch.</p>
+<p>It keeps itself up to date, following the bottom row of the picture. When you run <code>install</code>, <code>check</code> or <code>doctor</code> in a terminal, or send the first message of an interactive Hermes CLI session, it looks for a newer stable release, backs up your plugin and settings, installs it and runs <code>doctor --offline</code>; if anything fails, the backup goes back. Gateways and the</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/wjgoarxiv/lithermes#readme">Continue reading on GitHub</a></em></p>
 

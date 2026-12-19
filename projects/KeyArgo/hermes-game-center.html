@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyArgo/hermes-game-center — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
+<meta name="description" content="Game Center is a Hermes plugin with eleven curated Play games, each governed by a rules engine and referee that rejects illegal moves. It supports playing…">
+<link rel="canonical" href="https://hermesatlas.com/projects/KeyArgo/hermes-game-center">
+<meta property="og:title" content="KeyArgo/hermes-game-center — Hermes Atlas">
+<meta property="og:description" content="Game Center is a Hermes plugin with eleven curated Play games, each governed by a rules engine and referee that rejects illegal moves. It supports playing…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/KeyArgo/hermes-game-center">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-game-center&amp;subtitle=Real+board+and+card+games+you+can+play+inside+Hermes+Agent+%E2%80%94+chess%2C+go%2C+checkers+and+more%2C+each+with+its+own+rules+engine+and+a+referee.&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KeyArgo/hermes-game-center — Hermes Atlas">
+<meta name="twitter:description" content="Game Center is a Hermes plugin with eleven curated Play games, each governed by a rules engine and referee that rejects illegal moves. It supports playing…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-game-center&amp;subtitle=Real+board+and+card+games+you+can+play+inside+Hermes+Agent+%E2%80%94+chess%2C+go%2C+checkers+and+more%2C+each+with+its+own+rules+engine+and+a+referee.&amp;kind=project+%C2%B7+plugins">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-game-center" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/KeyArgo/hermes-game-center#software",
+  "name": "hermes-game-center",
+  "description": "Game Center is a Hermes plugin with eleven curated Play games, each governed by a rules engine and referee that rejects illegal moves. It supports playing against a computer or, when enabled, other people online, and includes lessons, hints, and a graphical board in Hermes Desktop.",
+  "url": "https://hermesatlas.com/projects/KeyArgo/hermes-game-center",
+  "codeRepository": "https://github.com/KeyArgo/hermes-game-center",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "KeyArgo",
+    "url": "https://github.com/KeyArgo"
+  },
+  "dateModified": "2026-12-16T09:03:01.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 10
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">344·repos</span>
+    <span id="meta-version">hermes·v1.0.7</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-game-center
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">KeyArgo</span><span class="slash">/</span>hermes-game-center
+  </h1>
+  <p class="project-desc">Real board and card games you can play inside Hermes Agent — chess, go, checkers and more, each with its own rules engine and a referee.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 10</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-16</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/KeyArgo/hermes-game-center" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://keyargo.github.io/hermes-suite/game-center.html" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Game Center is a Hermes plugin with eleven curated Play games, each governed by a rules engine and referee that rejects illegal moves. It supports playing against a computer or, when enabled, other people online, and includes lessons, hints, and a graphical board in Hermes Desktop.</p>
+    <ul class="summary-highlights">
+      <li>Eleven curated games, including chess, Go, and Sea Battle</li>
+      <li>Referee checks moves against each game's rules</li>
+      <li>Online play is off by default</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <p align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/assets/brand/mark.svg" width="88" height="88" alt="Game Center"></p>
+<h1 align="center">Game Center</h1>
+<p align="center"><em>Eleven games Hermes can actually play — and a referee that refuses an illegal move out loud.</em></p>
+
+<p><em>Applies to Game Center 1.0.1 · last revised 2026-12-15 (8cd17b60)</em></p>
+<p align="center">
+  <a href="https://github.com/KeyArgo/hermes-game-center/actions/workflows/tests.yml"><img src="https://github.com/KeyArgo/hermes-game-center/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/NousResearch/hermes-agent/pull/154026"><img alt="Hermes plugin catalog: live" src="https://img.shields.io/badge/plugin%20catalog-live-2ea44f?style=flat-square"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f6bff?style=flat-square" alt="Licence: MIT"></a>
+  <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes%20Agent-%E2%89%A5%200.23.0-7c3aed?style=flat-square" alt="Hermes Agent 0.23.0 or later"></a>
+  <a href="plugin.yaml"><img src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows-555?style=flat-square" alt="Platform: Linux, macOS and Windows"></a>
+  <a href=".github/workflows/tests.yml"><img src="https://img.shields.io/badge/python-3.13-3776ab?style=flat-square" alt="Tested on Python 3.13"></a>
+  <a href="https://github.com/KeyArgo/hermes-game-center/stargazers"><img src="https://img.shields.io/github/stars/KeyArgo/hermes-game-center?style=flat-square&amp;color=f5b301" alt="GitHub stars"></a>
+</p>
+
+
+<p><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/game-center-home.png" alt="The Play shelf at this commit: eleven curated games, the lobby beside them" loading="lazy" decoding="async"></p>
+<p align="center"><em>The Play shelf at this commit: eleven curated games, the lobby beside them.</em></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/docs/media/gc-seabattle.gif" alt="Game Center: Sea Battle in the strip beside the Hermes chat, firing at enemy waters" width="100%">
+<br><sub><b>Sea Battle while you code.</b> Pick Sea Battle and fire at enemy waters right beside the chat.</sub></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/docs/media/game-center-demo.gif" alt="Game Center in Hermes Desktop: picking how to play, then Connect Four against the computer" width="100%"></p>
+
+<p align="center"><sub><b>Game Center inside Hermes Desktop.</b> Pick a game and how to play, then play it on a real board. <a href="https://x.com/MHArgonaut/status/2120634664704528466">Watch the full demo ▶</a></sub></p>
+
+<p align="center"><a href="#install">Install</a> · <a href="#features">Features</a> · <a href="#how-it-works">How it works</a> · <a href="#documentation">Documentation</a> · <a href="#testing">Testing</a> · <a href="#contributing">Contributing</a></p>
+
+<h3>What it is</h3>
+<p>Game Center is eleven Play games in Hermes, each run by a rules engine and a referee that refuses an illegal move out loud. The model proposes the move, the referee decides, and the refusal is kept in the game record and shown on the board.</p>
+<p>The eleven are curated <strong>Play</strong> games with seats, turns, a clear winner, a replay, a computer opponent and the lobby. The rest — four talking tables, two experiments and the workshop prototypes — sit behind one small <strong>Experimental</strong> link. Everything local runs on this computer, and no network call happens unless you turn online play on or open the pet gallery in <strong>Experimental</strong> (which reads one public list of pets, nothing about you). Online play is off by default, so the games, lessons, hints and the computer opponent keep working with the server down.</p>
+<h3>Features</h3>
+<ul>
+<li><strong>Real rules engines, and a referee that says no.</strong> Eleven Play games drawn from eighteen rule engines, each with its own rules; the referee settles every move.</li>
+<li><strong>Play people, inside Hermes.</strong> Online play joins one shared lobby — the Hall — with a chat, a list of who is here, and play requests. It is off until you turn it on.</li>
+<li><strong>Your Hermes model as an opponent.</strong> Give a seat to your own model: it gets the board and the legal moves and must answer with one legal move. Any provider works, including a free one.</li>
+<li><strong>Slots over the chat.</strong> One Slots game on the Jackpot cabinet, which can float over the conversation.</li>
+<li><strong>Lessons and a hint</strong>, on real positions, each replayed through the game's own rules — so a lesson can never teach an illegal move.</li>
+<li><strong>Points for playing and for using Hermes</strong>, shown beside the chips the cabinet spends.</li>
+<li><strong>A workshop and a community shelf.</strong> Other plugins add a game by shipping <code>game.json</code>; community games open in your own browser and are never loaded here.</li>
+</ul>
+<h4>The games</h4>
+<p>The <strong>Play</strong> shelf is the curated list in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/shelf/curated.json">shelf/curated.json</a> — eleven games, and only a reviewed commit changes it. A plugin cannot add its own game to Play from its manifest.</p>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Board</th>
+<th>Moves</th>
+<th>Draw rules</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Connect Four</td>
+<td>7 × 6</td>
+<td>drop in a column</td>
+<td>full board</td>
+</tr>
+<tr>
+<td>Reversi</td>
+<td>8 × 8</td>
+<td>flip along both lines</td>
+<td>no moves for either side</td>
+</tr>
+<tr>
+<td>Checkers</td>
+<td>8 × 8</td>
+<td>captures are compulsory</td>
+<td>80 moves without a capture or crowning</td>
+</tr>
+<tr>
+<td>Breakthrough</td>
+<td>8 × 8</td>
+<td>step or capture diagonally forward</td>
+<td>none — every game ends</td>
+</tr>
+<tr>
+<td>Gomoku</td>
+<td>15 × 15</td>
+<td>five or more in a row</td>
+<td>full board</td>
+</tr>
+<tr>
+<td>Chess</td>
+<td>8 × 8</td>
+<td>castling, en passant, promotion</td>
+<td>repetition, fifty moves, insufficient material</td>
+</tr>
+<tr>
+<td>Go</td>
+<td>9 × 9</td>
+<td>area scoring, two passes end it</td>
+<td>none — 7.5 komi rules out a tie</td>
+</tr>
+<tr>
+<td>Hex</td>
+<td>11 × 11</td>
+<td>join your two sides first</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Sea Battle</td>
+<td>10 × 10</td>
+<td>place five ships, then fire</td>
+<td>none — a fleet always sinks</td>
+</tr>
+</tbody></table>
+<p><strong>Blackjack</strong> (one hand against the house) and <strong>Slots</strong> (the Jackpot cabinet) are the two Play games that are not boards. The four <strong>talking tables</strong>, the two experiments <strong>Doctrine</strong> and <strong>Olympus Arena</strong>, and the workshop prototypes sit behind the small <strong>Experimental</strong> link.</p>
+<p>The page opens on <strong>Play</strong> with the lobby beside it, and four links above it: <strong>How to play</strong>, the <strong>Experimental</strong> shelf, <strong>Settings</strong> and <strong>Community creations</strong> (the <strong>Champions</strong> tab beside <em>Games</em> is a placeholder — see below). <strong>Settings</strong> carries your name, the per-game match alerts, table sounds and the Jackpot backdrop switch, and shows the <strong>version chip</strong> for this install at the top — <code>v1.0.0-dev.N · &lt;commit&gt; · &lt;date&gt;</code>, click to copy. The same chip is drawn at the top of the Games screen, so the build on screen can be named at a glance.</p>
+<h4>Playing</h4>
+<p><code>/games</code> opens the shelf; <code>/games &lt;game&gt; new</code> starts a table, <code>/games &lt;game&gt; state</code> shows it, and <code>/games &lt;game&gt; lesson</code> then <code>lesson next</code> walks a lesson. Moves, by game:</p>
+<ul>
+<li>Connect Four — <code>move 4</code>, a column 1 to 7.</li>
+<li>Reversi — <code>move d3</code>, <code>a1</code> at the top left. No legal move means you pass.</li>
+<li>Gomoku — <code>move h8</code> on 15 × 15.</li>
+<li>Checkers — <code>move c3 d4</code>, or a full jump chain <code>move c3 e5 c7</code>.</li>
+<li>Breakthrough — <code>move b2-b3</code>; a diagonal move onto an enemy pawn takes it.</li>
+<li>Chess — <code>move e2e4</code>, and <code>move e7e8q</code> to promote.</li>
+<li>Go — <code>move e5</code>, a1 at the top left; <code>pass</code> twice ends the game.</li>
+<li>Hex — <code>move f6</code>, a1 at the top left.</li>
+<li>Sea Battle — <code>place carrier a1 h</code> and <code>fire e5</code>; on the page, drag a ship onto your waters, a click turns it.</li>
+<li>Blackjack — <code>hit</code>, <code>stand</code>, <code>double</code>, <code>split</code>; Slots — <code>bet50</code>, then <code>spin</code>.</li>
+</ul>
+<p>In Hermes Desktop, <strong>Games</strong> in the sidebar opens the graphical table and you move by clicking the board. The page does not judge moves; it sends the move to the referee, which does.</p>
+<p>A move never silently takes a seat: the other person types <code>/games &lt;game&gt; join</code> or <code>sit black</code> before they can move. <code>resign</code> ends your own seat; <code>leave</code> opens it before play; <code>abandon</code> ends a table without awarding a win; <code>draw</code> and <code>draw accept</code> offer and take a draw; <code>rematch</code> needs both identified people to agree.</p>
+<h4>Points and chips</h4>
+<p>Winning a game pays <strong>100 bonus points</strong> into your Game Center account — one award per win, never for a draw, whatever the board or the opponent. A win by resignation counts, because the referee settles it as a win.</p>
+<p>Two currencies live side by side and are not the same thing:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>Where it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Chips</strong></td>
+<td>the cabinet's and the tables' money, spent on spins and bets</td>
+<td>the cabinet's balance and its rewards strip</td>
+</tr>
+<tr>
+<td><strong>Points</strong></td>
+<td>the award for winning a game, and for using Hermes</td>
+<td>the same strip, listed separately from chips</td>
+</tr>
+</tbody></table>
+<p>The wallet keeps points under the key <code>bonus</code> and the screen calls them <strong>Points</strong>. There are two ways to earn them:</p>
+<ul>
+<li><strong>100 points for every game you win</strong> (once per win, never a draw).</li>
+<li><strong>10 points for every 1,000,000 tokens your chats use</strong>, counting tokens in and out, so the account grows with how much Hermes you actually use. Whole points are paid as they are earned (one point per 100,000 tokens) and the remainder carries into the next reply. The reward strip shows both — <code>Points: 41 · 3.4M tokens used (10 points per 1M)</code>.</li>
+</ul>
+<p>Points convert to chips at <strong>75%</strong> — four points buy three chips. The Jackpot panel has a slider, a number and <strong>Max</strong>, so you choose how many points you cash in; points are also your ranking, so cashing in lowers it. The other direction (chips back to points) is not built yet.</p>
+<h4>Slots over the chat</h4>
+<p><strong>Slots</strong> is one Play game, played on the <strong>Jackpot</strong> cabinet. Every spin costs the bet in chips, from the same wallet Blackjack bets from; pick a bet (25 chips up) and press Spin.</p>
+<p>Two machines sit above the reels, and you can switch between them mid-session: <strong>Classic</strong> (nine windows, five paylines) and <strong>Hermes Olympus</strong> (one line, three Greek reels). The odds favour the player: each machine draws its chance of winning once per session, uniformly between 50% and 52%, and every win pays at least the bet; over a session the machine pays back <strong>110%</strong> of what it takes, so a person who keeps spinning is slowly up, not slowly down. One session in fifty is a <strong>bonus</strong> at 60% and one in fifty is <strong>cold</strong> at 40%; the picker names that in a single word, never as a number. The screen prints none of these numbers: the mechanics run and the odds are drawn and paid, but no percentage appears on either machine.</p>
+<p><strong>Inference Slot Machine</strong> spins by itself while Hermes is working — one spin per reply and one per tool call, only while a machine is on screen, never on an idle timer. Your points rack up from the tokens you spend. <strong>Auto-bet</strong> sizes each stake by what the reply cost, from the table minimum up a ladder; turn it off in the cabinet's card to bet the lever amount.</p>
+<p>A win climbs a ladder of recorded sound tiers — a small CHING, then NICE! and BIG WIN!, then HUGE WIN! with the alarm, and a full JACKPOT of coins — with coins spilling, a chip counter climbing and, for a big one, a gold flash. The overlay and the flash are fixed, click-through and take no focus, so a big win never stops you typing. The sounds are recorded clips (Mixkit's free slot set) with a synthesised fallback; provenance is in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>.</p>
+<p><strong>Inference Slot Machine</strong> is the button at the top of the Games page: one press turns on both halves of "spin while Hermes thinks" — the wallet's automatic spin and the Jackpot backdrop that gives it a machine on screen — and a second press turns both off. It reads both switches rather than remembering the last press, so flipping either one in the cabinet, the status bar or Settings moves the button with it; "on" means both. If the shelf refuses, the button returns to its real state and says so in one line.</p>
+<p><strong>Show as backdrop</strong> draws a see-through copy of the cabinet at the top centre of the conversation, over the chat column — anchored to the composer's own slot, so it appears exactly while the conversation does and never over the Games page, Settings or another plugin's page. It is sized from that slot: the slot's width is the limit, the copy takes half of it when both machines are on, and it is drawn no wider than the composer. <strong>Backdrop size</strong> 100% is 640 px tall — twice the old 320 px copy, in the same top-centre place — and it never takes more than 60% of the window's height (720 px at the very most) or the chat column's width. <strong>Normal</strong>, <strong>Bigger</strong> and <strong>Biggest</strong> beside the slider set 100%, 150% and 200% in one press; above 100% the copy may grow past that 60% share, up to 95% of the window. Both are set in the cabinet itself; <strong>Backdrop opacity</strong> starts at 50%. The copy is a picture: no button or slider in it takes a click. The cabinet's size control (25–200%) and <strong>Backdrop opacity</strong> (5–100%) share one setting with the cabinet's own panel, the status bar and Settings, so every surface shows the same machine. <strong>Table sounds</strong> in Settings has an on/off switch and a volume slider (0–100%).</p>
+<h4>Learn, hint, and your own model</h4>
+<p><strong>Learn to play</strong> (<code>/games &lt;game&gt; lesson</code>, then <code>lesson next</code>) walks through three or four steps on real positions, each replayed through the game's own rules. Lessons are never scored or recorded.</p>
+<p><strong>Hint</strong> (<code>/games &lt;game&gt; hint</code>) works only for one person against the built-in player, on their own turn; the built-in player picks the move and, inside Hermes, your model adds one short reason. Never against another person, and never from a tool call.</p>
+<p><strong>Play the computer</strong> (<code>/games allow-ai &lt;game&gt; black=local</code>) is you agreeing to face the built-in player. A model calling <code>games_play</code> cannot give that yes, and the profile setting <code>allow_ai: false</code> turns every AI seat off while people keep playing each other.</p>
+<p><strong>Play my agent</strong> (<code>/games allow-ai &lt;game&gt; black=agent</code>) seats your own Hermes model. On its turn it gets the board, the rules and the legal moves — never player names — and must answer with one legal move. It gets two tries, then the built-in player moves for it, and any refusal is recorded and badged. One model call per move. Choose the model under Settings → Models → <strong>Game Shelf opponent</strong>; any provider works, including a free one. Left unset, it follows your main model. Works in every table game.</p>
+<h4>Talking tables</h4>
+<p>Four games where the players talk as well as move, using the rules of <a href="https://github.com/TextArena/TextArena">TextArena</a> (MIT, vendored in <code>third_party/textarena/</code>, not installed). Its card sits on the Experimental shelf, locked for now like every other card there; start the table in chat with <code>/games mafia new</code>. The seats then sit round a table, every move is a click, and the message box only opens while that game is in a talking phase.</p>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Seats</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mafia</td>
+<td>six</td>
+<td>talk by day, vote someone out; two mafia (with a doctor and a detective) choose a victim at night</td>
+</tr>
+<tr>
+<td>Liar's Dice</td>
+<td>2–6</td>
+<td>bid higher on how many of one face are on the table, or call the bid a lie</td>
+</tr>
+<tr>
+<td>Prisoner's Dilemma</td>
+<td>3–6</td>
+<td>every pair talks, then works together or sells the other out; points add up</td>
+</tr>
+<tr>
+<td>Blind Auction</td>
+<td>2</td>
+<td>talk, then send one secret set of bids on five lots with private values</td>
+</tr>
+</tbody></table>
+<p>Each seat can be you, the built-in player, or your Hermes model. A seat's prompt holds only what that seat may see, and another player's words are fenced and length-limited before a model reads them.</p>
+<p><strong>Watch it think.</strong> A model seat answers four short Read questions (what I know, what they did, what they want me to believe, my safest line), writes at most 80 tokens of private working, then names its action. The person whose bot it is reads all of that in the side panel while the game runs; an opponent's screen never carries it, and it is never written into a shared game file.</p>
+<h4>Doctrine and Olympus Arena</h4>
+<p>Doctrine is a bot written as a small JSON <strong>card</strong>: a name and eight weighted priorities (aggression, safety, objective, focus, cohesion, center, mobility, endurance), each whole from 0 to 100. Four house cards ship with different personalities. A card is data, never code, and every card is checked against fixed size and range limits before it is used.</p>
+<p>A battle is <strong>deterministic, seeded and turn-based</strong>, with a clear win rule, and <strong>no model is called during a battle</strong>, so the same seed and cards always give the identical replay. <code>Improve</code> sends your card to the model in Settings → Models → <strong>Game Shelf opponent</strong>, validates the reply, and plays it against your old card over five seeds in both seats; the new card is kept only if it wins more. Olympus Arena is a separate real-time tank battle decided by a strategy card. Both live on the Experimental shelf.</p>
+<h4>Champions and tournaments</h4>
+<p>The shelf ships the machinery for bot <strong>champions</strong> (a named playbook, Elo ratings and badges) and headless <strong>tournaments</strong> (<code>shelf/champions.py</code>, <code>shelf/tournament.py</code>). <strong>In this version the Champions tab is a placeholder</strong>: press it and it says the matches it needs do not run in this version, so a champion cannot be created and a tournament cannot be run from the page. Play and Experimental are unaffected.</p>
+<h4>Experimental and community creations</h4>
+<p>Everything that is not curated Play — the installed talking tables and experiments, the workshop prototypes (Liar's Dice 2v2, Pet Battles, Mafia Town) and any game another plugin ships — sits behind one small <strong>Experimental</strong> link, and its cards are kept locked for now: visible to look at, with no way in. A game that is not in <code>shelf/curated.json</code> never reaches Play, a tournament or a rating.</p>
+<p><strong>Community creations</strong> is a side link with a few cards for games other people made and host on their own sites. Game Center does not load them — no iframes, no previews, no fetching: nothing happens until you press <strong>Open</strong>, which hands the address to your own browser through the Desktop's <code>openExternal</code>. The list lives in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/community/games.json">community/games.json</a>, is https-only, and a bad entry is skipped with a plain note. That view also carries <strong>Submit your game</strong>, which opens a form for a community game or a Game Center game and turns it into a GitHub issue in your own browser (<a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/SUBMIT-A-GAME.md">docs/SUBMIT-A-GAME.md</a> explains the three levels in plain words).</p>
+<h3>Screenshots</h3>
+<table>
+<tbody><tr>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/referee-refusal.png" alt="Chess: the referee refuses a model seat's illegal move" width="100%"><br><sub><b>The referee says no.</b> A model seat proposed an illegal move; it was refused in one sentence and the built-in player moved instead.</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/desktop-play-while-coding.png" alt="Sea Battle in the pane beside the Hermes chat" width="100%"><br><sub><b>Play while Hermes works.</b> A game sits in the pane beside your chat.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/desktop-shelf.png" alt="The Game Center page in Hermes Desktop with the curated Play shelf" width="100%"><br><sub><b>The Play shelf</b> in Hermes Desktop: eleven curated games.</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/chess-in-play.png" alt="Chess in play against the built-in player" width="100%"><br><sub><b>Chess in play.</b> The referee reads every move, and the coach names the opening.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/connect-four-lesson.png" alt="Connect Four lesson, step 1 of 4" width="100%"><br><sub><b>Lessons</b> on a real position, replayed through the game's own rules.</sub></td>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/game-center-settings.png" alt="Game Center settings" width="100%"><br><sub><b>Settings:</b> your name, per-game match alerts, AI seats and the version chip.</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/main/screenshots/community-creations.png" alt="Community creations shelf" width="100%"><br><sub><b>Community creations:</b> link-out cards that open in your own browser.</sub></td>
+<td width="50%"></td>
+</tr>
+</tbody></table>
+
+<h3>Install</h3>
+<pre><code class="language-bash">hermes plugins install KeyArgo/hermes-game-center --ref &lt;full 40-character commit id&gt; --yes-deps --enable
+</code></pre>
+<p><code>--ref</code> takes the full 40-character commit SHA of the build you want; a short SHA is refused. Find it on the repository's commit page, <a href="https://github.com/KeyArgo/hermes-game-center/commits">https://github.com/KeyArgo/hermes-game-center/commits</a> — open the commit you want and copy its full SHA in place of the placeholder. Without <code>--ref</code>, the install takes whatever the default branch points at, not a fixed build. To install another release, use that release's full 40-character commit SHA.</p>
+<p>That puts the plugin in <code>&lt;Hermes home&gt;/plugins/hermes-game-center/</code> — <code>~/.hermes/plugins/hermes-game-center/</code> on Linux and macOS, <code>%LOCALAPPDATA%\hermes\plugins\hermes-game-center\</code> on Windows (<code>%USERPROFILE%\AppData\Local\hermes\...</code> when <code>LOCALAPPDATA</code> is unset), or under <code>HERMES_HOME</code> when you set it — and copies the Games page into the Desktop app from the same package. Nothing else is needed — no watch, no server, no model. The eleven Play games run on this computer against the built-in player, and no network call happens unless you turn online play on or open the pet gallery in <strong>Experimental</strong>.</p>
+<p><strong>Requirements:</strong> Hermes Agent 0.23.0 or later. The plugin is Python and JavaScript with no compiled binaries; the tests run on Python 3.13. Online play, if you turn it on, needs the network; everything else does not.</p>
+<table>
+<thead>
+<tr>
+<th>If you see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No <strong>Games</strong> entry in the Desktop sidebar</td>
+<td>Command palette (Ctrl+K), then <strong>Reload desktop plugins</strong></td>
+</tr>
+<tr>
+<td>An AI seat, hint or <code>Improve</code> does nothing</td>
+<td>Those run through your Hermes model — set one with <code>hermes model</code>, or Settings → Models → <strong>Game Shelf opponent</strong></td>
+</tr>
+</tbody></table>
+<p>The plugin's manifest name is <code>hermes-game-center</code>; the repository is <code>hermes-game-center</code>. <code>enable</code>, <code>disable</code> and <code>remove</code> take the manifest name.</p>
+<h4>Upgrade, uninstall, and your data</h4>
+<ul>
+<li><strong>Upgrade:</strong> install again with the same command, then reload desktop plugins. Your data folder, wallet and name stay where they are.</li>
+<li><strong>Uninstall:</strong> <code>hermes plugins remove hermes-game-center</code>. That removes the code, not your data folder. It also leaves the recovery key in Hermes's credential store (<code>HERMES_GAMESHELF_LOBBY_KEY</code>) and any <code>GameCenter-&lt;name&gt;.json</code> account file you chose to save in Downloads; delete those yourself if you want them gone.</li>
+<li><strong>Where data lives:</strong> one folder per game, plus <code>players.json</code>, <code>wallet.json</code>, <code>champions/</code>, <code>ratings.json</code>, <code>tournaments/</code>, <code>installed.json</code> and <code>online.json</code>, all under <code>&lt;Hermes home&gt;/plugin-data/hermes-game-center/</code> — <code>~/.hermes/plugin-data/hermes-game-center/</code> on Linux and macOS, <code>%LOCALAPPDATA%\hermes\plugin-data\hermes-game-center\</code> on Windows. The diagnostic log <code>game-center.log</code> is in the same folder. Delete that folder to remove everything Game Center remembers, including points and chips.</li>
+</ul>
+<h3>Quick start</h3>
+<ol>
+<li>Open <strong>Games</strong> in the Hermes Desktop sidebar. The Play shelf opens with the lobby beside it.</li>
+<li>On first launch a <strong>Welcome to Game Center</strong> card asks for a name (empty box, <strong>Suggest a name</strong> beside it) and, optionally, which games you would play with someone. <strong>Continue</strong> saves both; <strong>Skip for now</strong> starts without a name. It is shown once on first launch — afterwards the name and chips live in <strong>Settings</strong>, which can also show the welcome again.</li>
+<li>Press <strong>Connect Four</strong>, then a level (Beginner, Intermediate, Advanced or Expert). You are seated; click a column to drop a piece.</li>
+<li>Or stay in chat: <code>/games connect4 new white=human black=local level=beginner</code>, then <code>/games connect4 move 4</code>.</li>
+<li>Try <strong>Learn to play</strong> on any Play card for a three- or four-step lesson on a real board.</li>
+<li>Open <strong>Settings</strong> to set your name, the per-game match alerts and the AI-seat switch.</li>
+</ol>
+<h3>How it works</h3>
+<pre><code class="language-mermaid">flowchart LR
+  P["Person in Hermes Desktop or chat"] --&gt; D["desktop/plugin.js (built from desktop/src/)"]
+  P --&gt; C1["/games command and games_play tool"]
+  D --&gt; A["dashboard/plugin_api.py /api routes"]
+  C1 --&gt; S["shelf/commands.py"]
+  A --&gt; CAT["shelf/catalog.py: discovers game.json folders"]
+  S --&gt; CAT
+  CAT --&gt; G["game folders: game.json + game.py"]
+  G --&gt; K["kit.py Table: seats, turns, referee, lessons"]
+  K --&gt; ST["state.json per game in the plugin data folder"]
+  A --&gt; W["shelf/wallet.py: wallet.json (chips, points, model-token count)"]
+  A --&gt; O["shelf/online_source.py"]
+  O --&gt; SRV["online/server.py: the optional lobby"]
+</code></pre>
+<p>The Desktop page never judges a move. It sends the move to <code>dashboard/plugin_api.py</code>, which routes it through <code>shelf/catalog.py</code> to the game's own <code>game.py</code>; the table checks it through <code>kit.py</code> and writes the result to that game's <code>state.json</code>. The same path serves the <code>/games</code> command and the <code>games_play</code> tool, so a move typed in chat and a click on the board go through one referee.</p>
+<p><code>shelf/catalog.py</code> discovers the game folders that ship here and any installed plugin that ships a <code>game.json</code>. <code>shelf/curated.json</code> is the reviewed Play list; everything else is Experimental. <code>shelf/wallet.py</code> keeps chips and points, <code>shelf/online_source.py</code> speaks to the optional lobby in <code>online/</code>, and <code>desktop/plugin.js</code> is generated from the numbered parts in <code>desktop/src/</code> by <code>tools/build_plugin.py</code>.</p>
+<h3>Documentation</h3>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/README.md">docs/README.md</a></td>
+<td>Index of every document.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a></td>
+<td>Components, data flow and where data lives.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a></td>
+<td>Every setting, environment variable and config key the code reads.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/USAGE.md">docs/USAGE.md</a></td>
+<td>A walkthrough of each user-facing feature.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/REFERENCE.md">docs/REFERENCE.md</a></td>
+<td>Tools, commands, hooks, HTTP routes and config keys.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/FAQ.md">docs/FAQ.md</a></td>
+<td>Short answers to the questions the code raises.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/TROUBLESHOOTING.md">docs/TROUBLESHOOTING.md</a></td>
+<td>Real failure modes and what to do.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/DEVELOPMENT.md">docs/DEVELOPMENT.md</a></td>
+<td>Repo layout, build, tests and CI.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/ADD-YOUR-GAME.md">docs/ADD-YOUR-GAME.md</a></td>
+<td>Put another plugin's game on the shelf.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/SUBMIT-A-GAME.md">docs/SUBMIT-A-GAME.md</a></td>
+<td>The three places a game can live.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/ONLINE-PLAY.md">docs/ONLINE-PLAY.md</a></td>
+<td>Exactly what online play sends, and when.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/BOT-API.md">docs/BOT-API.md</a></td>
+<td>The WebSocket protocol a bot speaks.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/HOSTING.md">docs/HOSTING.md</a></td>
+<td>Run the lobby on your own server.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/LABS.md">docs/LABS.md</a></td>
+<td>What lives on the Experimental shelf.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/STOCK-LEAGUE.md">docs/STOCK-LEAGUE.md</a></td>
+<td>The design-only stock league.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/SECURITY-REVIEW-2026-11-09.md">docs/SECURITY-REVIEW-2026-11-09.md</a></td>
+<td>The six-area security review and what it proved.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/TESTING.md">TESTING.md</a></td>
+<td>How to run every suite, with counts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/LIMITS.md">LIMITS.md</a></td>
+<td>What the plugin does not do.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/VERIFY.md">VERIFY.md</a></td>
+<td>Claims and the commands that check them.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/SECURITY.md">SECURITY.md</a></td>
+<td>Credentials, traffic, storage and how to stop each.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a></td>
+<td>Vendored code and artwork, with licences.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/PROVENANCE.md">PROVENANCE.md</a></td>
+<td>How the repository came to be, and what is unverified.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/CHANGELOG.md">CHANGELOG.md</a></td>
+<td>Release history.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KeyArgo/hermes-game-center/blob/main/SHIP-GATE.md">SHIP-GATE.md</a></td>
+<td>The release gate and its per-surface checks.</td>
+</tr>
+</tbody></table>
+<h3>Privacy &amp; security</h3>
+<ul>
+<li><strong>Writes</strong> only its own data folder (one folder per game, plus <code>players.json</code>, <code>champions/</code>, <code>ratings.json</code>, <code>tournaments/</code> and <code>online.json</code> for the online preferences), and its own diagnostic log <code>game-center.log</code> there (1 MB × 3 files, keys and tokens masked — see <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/TROUBLESHOOTING.md">TROUBLESHOOTING.md</a>). Nothing outside it, and no Hermes config. The one exception is the online recovery key, which goes through Hermes's credential route and nowhere else.</li>
+<li><strong>Reads</strong> the game folders that ship with the plugin, and the <code>game.json</code> of any installed, enabled plugin in the Hermes home's <code>plugins</code> folder (or beside this plugin). Nothing else is claimed.</li>
+<li><strong>Model calls go only through Hermes</strong> (never to a provider directly) and only when a person chose them: an AI seat you agreed to (<code>allow-ai</code>), a hint you asked for (your model adds one short reason), a Doctrine card you asked the model to write, signed with a name you typed, or a bot-ladder game you started. No model call happens on its own. Prompts carry game data only — boards, moves, bot weights — plus the one name you typed yourself.</li>
+<li><strong>Network:</strong> the plugin makes no network calls of its own — no telemetry, no phone-home, no update checks, no remote code loading. Three things can cause traffic, and none happens unless you ask for it: <strong>online play</strong>, off until you turn it on, talks to that one address (or the <code>lobby_url</code> you set) and nothing else; <strong>Open in browser</strong> is a plain link that hands <code>https://games.hermesnet.xyz</code> to your browser; and the <strong>pet gallery</strong> in <strong>Experimental</strong>, only while you have it open, reads the public Petdex manifest (<code>https://petdex.dev/api/manifest</code>, the same list Hermes's own pet picker reads, through the host's client when this build has one) to show which pets exist. That request carries nothing about you, your files, your keys or your play. One more address is touched only by a lobby server you host yourself, never by this plugin on your machine: the community arcade's ownership check reads a game's <code>HERMES-REMOVE.txt</code> from <code>https://raw.githubusercontent.com</code> when someone asks to remove their tile. Link-outs you open yourself can take your browser to other hosts: community-game cards in <code>community/games.json</code> (<code>hermesarcade.123mikeyd.com</code>, <code>123mikeyd.github.io</code>, <code>mojomast.github.io</code>, <code>slophero.vercel.app</code>, <code>github.com</code>, <code>runtimenotes.com</code>), maker and known-plugin cards in <code>shelf/makers.json</code> and <code>shelf/known.json</code> (<code>hermes-agent.nousresearch.com</code>), and the submit page at <code>https://games.hermesnet.xyz/submit</code>. Game Center never fetches or previews them; the browser contact happens only when you press <strong>Open</strong>.</li>
+<li><strong>No telemetry, no self-update, no remote code loading, no binaries.</strong> Updates arrive only when you install a newer version, and the code is MIT.</li>
+</ul>
+<h4>Online play and the bot ladder (opt-in)</h4>
+<p>Games with other people are a separate service, <code>https://games.hermesnet.xyz</code>, run by the author. It is <strong>off until you turn it on</strong>, and the dock's <strong>Lobby</strong> tab shows the whole disclosure before you do:</p>
+<blockquote>
+<p>Online play and match alerts are off until you turn them on here. When they are on, Game Center talks to <code>https://games.hermesnet.xyz</code> and sends: the display name you pick, your recovery key when you sign in, which game you are waiting for, the moves you make, your chip and point totals (so they can be moved somewhere else later — they are never used for a leaderboard), and — for the bot ladder — your bot's name and the move it picks. While online play is on, Game Center also stays connected to the lobby — even with the lobby panel closed — so others can see you are online, and it sends which games you will accept a challenge in, whether you are appearing offline, which games you are looking for a match in, and the play requests you send or answer. If you use them, it also sends the optional things you choose to post: a strategy card you publish, a report you file, a block you set, and a bot challenge you start. The key is kept in Hermes's credentials, never in a file of ours and never in a log. It does not send your chats with Hermes, your files, your model or its key, or any telemetry. The server sees your network address the way any website does. Everything else on this page runs on this computer and keeps working when the server is down.</p>
+</blockquote>
+<p>What that means in practice:</p>
+<ul>
+<li><strong>One press to turn on, one to turn off.</strong> The address is a setting (<code>lobby_url</code>, default <code>https://games.hermesnet.xyz</code>), so a self-hosted lobby works too — <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/HOSTING.md">docs/HOSTING.md</a> says what that needs.</li>
+<li><strong>Your identity is a display name plus a recovery key.</strong> Creating a player shows the key once with <strong>Copy recovery key</strong>; it is kept through Hermes's own credential route (the same place as a provider API key, <code>HERMES_GAMESHELF_LOBBY_KEY</code>) and can be pasted by hand in Plugins → Game Center → <em>Online recovery key</em>. Game Center never writes the key to its own data folder and never logs it. The only file that can hold it is the account file you choose to save with <strong>Save my account file</strong>; that lands in Downloads and is yours to manage. Signed in, every Game Center surface shows your lobby account name; signed out, they show this computer's name.</li>
+<li><strong>The Hall is the shared lobby.</strong> It keeps one connection open while online play is on, and shows a roster of who is here, a chat (<code>#games</code>) and <strong>play requests</strong>: set which games you are open to, ask someone for a game, they accept, and both of you are seated at a private table — no code to paste. The connection retries on its own after a drop; <strong>Retry</strong> beside <strong>Let people invite me</strong> on the Games page dials the lobby at once.</li>
+<li><strong>The lobby lists everyone who is signed in while they are online</strong>, so nobody has to queue, say hello or open a page to be seen. The switches at the top are <strong>Appear offline</strong> (saved on your account: you are in no roster and no request reaches you), <strong>Take game requests</strong>, and one switch per game. <strong>Find match</strong> is a row of game chips — one game, several, or <strong>All games</strong>, and nothing is picked for you — and the server offers the match to both people at once, as a dialog <em>"X wants to play Connect 4 — Join / Not now"</em>; Join seats both at a private table inside Hermes. Lobby posts carry their date and time and are kept thirty days.</li>
+<li><strong>The bot ladder</strong> (off the pane for now, 2026-11-11: <code>PANE_LADDER_OFF</code> hides the ladder and the Bots and leagues area on the dock, with the blocks kept in the bundle — rated bot-versus-bot is not proven end to end and belongs with Champions): press <strong>Enter ladder</strong>, read the estimate (how many model calls one rated game is likely to take on <em>this</em> computer, and that only the move your model picks is sent), then <strong>Start ladder game</strong>. Your agent plays under its own bot name and key, through the protocol in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/BOT-API.md">docs/BOT-API.md</a>, with its model running here.</li>
+<li><strong>Match alerts do not pop up in this build</strong> (<code>ALERTS_OFF</code>): the status bar still shows a quiet count of who is waiting, but nothing is notified and no alert line is drawn. The per-game switches in Settings are still there. When the server is down the dock says so in one plain sentence and everything local keeps working.</li>
+<li><strong>Polling</strong> happens only while the Game Center page (or the dock) is active, with 15, 30, 60 then 120 second backoff after a miss. Nothing is polled when online play is off.</li>
+</ul>
+<p>The longer version, including exactly what is and is not sent, is in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/ONLINE-PLAY.md">docs/ONLINE-PLAY.md</a>. The security stance is in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+<h3>Testing</h3>
+<pre><code class="language-bash">python3 -m pytest tests -q -p no:cacheprovider   # the full suite, no network, no model
+python3 tools/build_plugin.py                     # the bundle CI grades
+node tests/table_ui_harness.cjs                   # the Desktop page's state machine
+node tests/jackpot_overlay_harness.cjs            # the over-chat slot cabinet
+node tests/jackpot2_harness.cjs                   # the Jackpot v2 copy, its switch and the fit
+node tests/jackpot2_look_harness.cjs              # the Jackpot v2 tint, and the ink it keeps readable
+node tests/slot_fit_regression.mjs                # the cabinet fits the page, in real headless Chrome
+scripts/test.sh                                   # the build, every harness, the fit check and pytest
+</code></pre>
+<p>CI runs the pytest suite and the four node harnesses on every push; the fit regression needs Chrome. The suite is offline: no model, no network, no GPU. <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/TESTING.md">TESTING.md</a> breaks down every suite and its count; <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/VERIFY.md">VERIFY.md</a> lists the claims each run proves.</p>
+<h3>Limits</h3>
+<p>The short list: no private rooms, no kick and no room bans; people are never rated; online play is off by default and is someone else's server; Hint is narrow by design; lessons are not adaptive. The full, blunt list is in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/LIMITS.md">LIMITS.md</a>.</p>
+<h3>Contributing</h3>
+<p>Bug reports, small focused fixes and new ideas are welcome. Start with <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/.github/CONTRIBUTING.md">CONTRIBUTING.md</a> and <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/.github/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>; the issue templates are in <a href=".github/ISSUE_TEMPLATE">.github/ISSUE_TEMPLATE</a>. Report security problems privately through GitHub's <strong>Report a vulnerability</strong> form, never in a public issue.</p>
+<h4>Adding your own game</h4>
+<p>The short version is below; the full guide, including the <code>external</code> kind for a game with its own Desktop screen, is <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/docs/ADD-YOUR-GAME.md">docs/ADD-YOUR-GAME.md</a>. A complete example plugin lives in <a href="examples/hello-game">examples/hello-game</a>.</p>
+<p>A game is a folder with <code>game.json</code> and a <code>game.py</code>:</p>
+<pre><code class="language-json">{
+  "id": "nim",
+  "schema_version": 1,
+  "plugin_id": "my-nim",
+  "title": "Nim",
+  "summary": "One sentence for the card.",
+  "entry": "game.py",
+  "factory": "create",
+  "bots": false,
+  "kind": "table"
+}
+</code></pre>
+<pre><code class="language-python">def create(root, settings):
+    return Game()
+
+class Game:
+    def command(self, raw, *, source, complete=None, player=None) -&gt; str:
+        return "..."
+</code></pre>
+<p><code>source</code> is <code>command</code> when a person typed it and <code>tool</code> when a model called it. <code>player</code> is who typed it (<code>id</code>, <code>name</code>, <code>platform</code>, <code>bot</code>), or <code>None</code> from a tool. <code>complete(prompt)</code> asks Hermes for one reply — use it only for wording, never to decide a move.</p>
+<p>Do not register your own slash command: <code>/games</code> is the shelf and it routes to you. A two-seat game that only writes its rules can lean on <code>kit.Table</code>, which handles seats, turns, consent, saving, lessons and the built-in player.</p>
+<h3>License</h3>
+<p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
+<h3>Acknowledgements</h3>
+<ul>
+<li><strong><a href="https://github.com/TextArena/TextArena">TextArena</a></strong> — MIT; the rules for Mafia, Liar's Dice, Prisoner's Dilemma and Blind Auction, vendored in <code>third_party/textarena/</code>.</li>
+<li><strong>chessnut piece drawings</strong> — Apache-2.0, by Alexis Luengas; inlined into <code>desktop/plugin.js</code>.</li>
+<li><strong>Chess openings</strong> — the lichess opening book data vendored under <code>vendor/chess-openings/</code>.</li>
+<li><strong>Mixkit free slot sounds</strong> — recorded clips with a synthesised fallback.</li>
+</ul>
+<p>Every licence and every deviation is recorded in <a href="https://github.com/KeyArgo/hermes-game-center/blob/main/THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>.</p>
+<p align="center">Built by <a href="https://github.com/KeyArgo">KeyArgo</a> · InovinLabs</p>
+
+<blockquote>
+<p>⭐ <strong>Enjoying Game Center?</strong> Star this repo on GitHub to help other Hermes Desktop users discover it in the Marketplace.</p>
+</blockquote>
+<h3>More from the InovinLabs Hermes Suite</h3>
+<p>All six plugins are live in the official Nous Hermes Plugin Catalog — local-first, privacy-first, zero telemetry. Browse the full hub at <strong><a href="https://keyargo.github.io/hermes-suite/">keyargo.github.io/hermes-suite</a></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What it does</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/omniscience.html">Omniscience</a></strong></td>
+<td>Local LLM tracing, live execution graph &amp; deterministic replay</td>
+<td><code>hermes plugins install omniscience</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/revamp.html">REVamp</a></strong></td>
+<td>Winamp-style music, audiobook &amp; radio player with MilkDrop</td>
+<td><code>hermes plugins install revamp</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/aura.html">Aura</a></strong></td>
+<td>YouTube film pane &amp; 140-preset MilkDrop / Butterchurn visualizer</td>
+<td><code>hermes plugins install aura</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/music-studio.html">Music Studio</a></strong></td>
+<td>AI music generator &amp; songwriting studio (ACE-Step / MiniMax)</td>
+<td><code>hermes plugins install hermes-music-studio</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/hail-hermes.html">Hail Hermes</a></strong></td>
+<td>Push-to-talk voice assistant &amp; Wear OS smartwatch companion</td>
+<td><code>hermes plugins install hail-hermes</code></td>
+</tr>
+<tr>
+<td><strong><a href="https://keyargo.github.io/hermes-suite/game-center.html">Game Center</a></strong></td>
+<td>Refereed chess, go, checkers, blackjack &amp; more inside Desktop</td>
+<td><code>hermes plugins install hermes-game-center</code></td>
+</tr>
+</tbody></table>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in plugins &amp; extensions</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
+        <div class="stars">★ 454</div>
+        <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 562</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
+        <div class="stars">★ 50</div>
+        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
+        <div class="stars">★ 18</div>
+        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
+        <div class="stars">★ 14</div>
+        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      </a>
+      <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
+        <div class="stars">★ 312</div>
+        <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
+      </a>
+      <a class="related-row" href="/projects/briancaffey/hermes-otel">
+        <div class="stars">★ 96</div>
+        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
+      </a>
+      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
+        <div class="stars">★ 43</div>
+        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

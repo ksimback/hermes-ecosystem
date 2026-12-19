@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
+<meta name="description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
+<meta property="og:description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP…">
+<meta name="twitter:description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Zero-cloud+local+memory+for+Claude+Code%2C+Codex%2C+Cursor%2C+OpenCode%2C+Gemini+CLI+%28%2B50+more%29.+Indexes+session+logs+on+disk%2C+local+MCP+server%2C+sub-ms+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
+  "description": "deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable notes.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-18T22:27:26.000Z",
+  "dateModified": "2026-12-19T10:01:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1948
+    "userInteractionCount": 1949
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.7</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Go</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-18</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,9 +141,9 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes session transcripts already stored locally by supported coding agents and makes that history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
+    <p class="summary-text">deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable notes.</p>
     <ul class="summary-highlights">
-      <li>Searches existing session history across 55 supported agents.</li>
+      <li>Searches existing transcripts without API keys.</li>
       <li>Transfers goals and open work between agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
@@ -286,7 +286,7 @@ $ deja blame internal/auth/jwt.go:42   # trace which agent session wrote or repl
 <ul>
 <li><strong>Navigate:</strong> <code>↑↓</code> selects a session, <code>↵</code> opens at the match, <code>/</code> searches within a transcript, <code>]</code> / <code>[</code> step turns, <code>^s</code> toggles relevance/date sort (<code>deja search --sort date</code>).</li>
 <li><strong>Filter:</strong> prefix by agent (<code>codex:</code>), time (<code>today</code>, <code>yesterday</code>, <code>week</code>, <code>month</code>), or project (<code>in:&lt;project&gt;</code>).</li>
-<li><strong>Act:</strong> <code>r</code> resumes in the native harness; <code>o</code> hands off to another agent; <code>tab</code> switches between current project, all projects, and <strong>Deleted</strong> transcripts retained in the index (<code>R</code> restores, <code>D</code> deletes, <code>?</code> shows bindings).</li>
+<li><strong>Act:</strong> <code>r</code> resumes in the native harness; <code>o</code> hands off to another agent; <code>tab</code> switches between current project, all projects, <strong>Team</strong>, and <strong>Deleted</strong> transcripts retained in the index (<code>R</code> restores, <code>D</code> deletes, <code>?</code> shows bindings).</li>
 </ul>
 <p><a id="install"></a></p>
 <h3>Install</h3>
@@ -329,7 +329,7 @@ $ deja team sync
     args: doctor --fail-on-secrets
 </code></pre>
 <h3>Privacy</h3>
-<p>Indexing and search run locally with no remote inference. Network requests occur only for explicit <code>deja update</code> / <code>deja sync ssh</code>, <code>deja doctor</code> version checks, configured <code>deja embed</code> endpoints, and a daily release version check (<code>DEJA_OFFLINE=1</code> or <code>DEJA_NO_UPDATE_NOTICE=1</code> disables it).</p>
+<p>Indexing and search run locally with no remote inference. Network requests occur only for explicit <code>deja update</code> / <code>deja sync ssh</code> / <code>deja team sync</code>, <code>deja doctor</code> version checks, configured <code>deja embed</code> endpoints, and a daily release version check (<code>DEJA_OFFLINE=1</code> or <code>DEJA_NO_UPDATE_NOTICE=1</code> disables it).</p>
 <p>Known credential shapes (cloud/provider keys, bearer tokens, JWTs, PEM/PGP blocks, credential URLs, CLI password flags, high-entropy assignments) are replaced at index time with <code>[redacted:&lt;kind&gt;]</code> while leaving surrounding text searchable. <code>deja secrets [--scrub]</code> scans and optionally rewrites credentials inside source transcripts (backing up originals). <code>deja forget</code> permanently excludes sessions across rebuilds, and <code>~/.config/deja/exclude</code> filters projects or whole harnesses (<code>harness:opencode</code>). See <a href="https://github.com/vshulcz/deja-vu/blob/main/docs/SECURITY-MODEL.md"><code>docs/SECURITY-MODEL.md</code></a>.</p>
 <h3>CLI &amp; MCP</h3>
 <pre><code class="language-text">$ deja "jwt refresh token"
@@ -376,7 +376,7 @@ $ deja team sync
 </tr>
 <tr>
 <td><code>deja team &lt;subcommand&gt;</code></td>
-<td>Shared team knowledge over Git (<code>init</code>, <code>join</code>, <code>sync</code>, <code>status</code>, <code>search</code>, <code>show</code>, <code>verify</code>, <code>retract</code>, <code>queue</code>, <code>leave</code>).</td>
+<td>Shared team knowledge over Git (<code>init</code>, <code>join</code>, <code>sync</code>, <code>status</code>, <code>search</code>, <code>show</code>, <code>verify</code>, <code>retract</code>, <code>queue</code>, <code>leave</code>, <code>import-repo</code>).</td>
 </tr>
 </tbody></table>
 <details>

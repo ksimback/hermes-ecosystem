@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit#software",
   "name": "agent-memory-kit",
-  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale facts, contradictions, and structural issues, then propose evidence-cited changes for review.",
+  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale information and memory-store issues, then propose evidence-cited changes for review.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-18T09:22:46.000Z",
+  "dateModified": "2026-12-19T07:36:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.7</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-18</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale facts, contradictions, and structural issues, then propose evidence-cited changes for review.</p>
+    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale information and memory-store issues, then propose evidence-cited changes for review.</p>
     <ul class="summary-highlights">
-      <li>Uses Markdown and JSON, with no vector store or database.</li>
-      <li>Includes `rot` and `lint` curation modes.</li>
+      <li>Includes `rot` and `lint` curators.</li>
+      <li>Stores memory in a Git-initialized directory.</li>
       <li>Designed for Claude Code or agents that run prompts as procedures.</li>
     </ul>
   </div>
@@ -324,7 +324,7 @@ whole file explicitly.</p>
 <ol>
 <li><code>$AGENT_MEMORY_DIR</code> if set</li>
 <li><code>./memory/</code> if it exists in the repo</li>
-<li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with <code>:</code> <code>\</code> <code>/</code> all replaced by <code>-</code>.</li>
+<li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with every character other than an ASCII letter or digit (including <code>:</code> <code>\</code> <code>/</code>, spaces and periods) replaced by <code>-</code>.</li>
 </ol>
 <p>Keep the memory repo <strong>local-only</strong> if it holds anything private. No remote. The dream commands are told never to push, and <code>init.sh</code> installs a <code>pre-push</code> hook that blocks pushes from the memory repo (bypassable with <code>--no-verify</code>).</p>
 <h3>Docs</h3>
