@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReinaMacCredy/maestro — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
+<meta name="description" content="Maestro is a TypeScript command-line tool that keeps records of work with coding agents as Markdown files, including trackers, reports, decisions, prototypes,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta property="og:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
+<meta property="og:description" content="Maestro is a TypeScript command-line tool that keeps records of work with coding agents as Markdown files, including trackers, reports, decisions, prototypes,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta name="twitter:description" content="Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared…">
+<meta name="twitter:description" content="Maestro is a TypeScript command-line tool that keeps records of work with coding agents as Markdown files, including trackers, reports, decisions, prototypes,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=maestro&amp;subtitle=Local-first+coordination+for+human+and+agent+work%3A+durable+work%2C+decisions%2C+dispatches%2C+evidence%2C+and+prompt-first+methods%2C+powered+by+TypeScript+and+Bun.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ReinaMacCredy/maestro#software",
   "name": "maestro",
-  "description": "Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for managing work, decisions, topics, and memory, plus Markdown recipes and skills; its TypeScript runtime runs on Bun and needs no background service.",
+  "description": "Maestro is a TypeScript command-line tool that keeps records of work with coding agents as Markdown files, including trackers, reports, decisions, prototypes, and reference pages. It scans those files for lists and supports tracking work across sessions, recording checks, and packing tracker items to transfer between machines.",
   "url": "https://hermesatlas.com/projects/ReinaMacCredy/maestro",
   "codeRepository": "https://github.com/ReinaMacCredy/maestro",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "ReinaMacCredy",
     "url": "https://github.com/ReinaMacCredy"
   },
-  "dateModified": "2026-11-30T22:41:00.000Z",
+  "dateModified": "2026-12-19T05:01:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Maestro is a local record of work for people and coding agents, storing work items, decisions, and proof in SQLite under `.maestro/` in a repository’s shared Git root. It provides commands for managing work, decisions, topics, and memory, plus Markdown recipes and skills; its TypeScript runtime runs on Bun and needs no background service.</p>
+    <p class="summary-text">Maestro is a TypeScript command-line tool that keeps records of work with coding agents as Markdown files, including trackers, reports, decisions, prototypes, and reference pages. It scans those files for lists and supports tracking work across sessions, recording checks, and packing tracker items to transfer between machines.</p>
     <ul class="summary-highlights">
-      <li>Records work, decisions, and proof in SQLite.</li>
-      <li>Supports plugins, recipes, and skills.</li>
-      <li>Integrates with Claude Code and Codex hooks.</li>
+      <li>Stores artifacts as files rather than in a database.</li>
+      <li>Runs on Bun on macOS, Linux, and Windows.</li>
+      <li>Supports encrypted packs for transferring tracker items.</li>
     </ul>
   </div>
 </section>
@@ -156,158 +156,273 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <h2>maestro</h2>
-<p>Maestro is a local record of work for people and coding agents. It keeps work
-items, decisions, and proof in a SQLite store under <code>.maestro/</code> in
-each repository's shared Git root. It is written in TypeScript, runs on Bun,
-and needs no background service.</p>
-<p>Documentation: <a href="https://maestro.maccredyreina.me/">maestro.maccredyreina.me</a></p>
-<h3>Three layers</h3>
-<ul>
-<li>The <strong>kernel</strong> owns the store, the event log, command routing, and
-plugin loading. It holds mechanism only, not workflow rules.</li>
-<li><strong>Plugins</strong> add verbs and optional gates. A repository turns gates on or off
-in <code>.maestro/config</code>.</li>
-<li><strong>Recipes and skills</strong> are working methods written in Markdown. Read one with
-<code>maestro recipe show &lt;name&gt;</code>; nothing is copied into your repository.</li>
-</ul>
-<h3>Install, update, and remove</h3>
-<p>Install from source with one command. It needs <code>git</code> and <a href="https://bun.sh">Bun</a>:</p>
+<p>Maestro keeps the record of work done with coding agents as plain files:
+trackers, reports, decisions, prototypes, reference pages. An artifact is a
+markdown file, or a folder with an <code>index.md</code>, whose header says what it is
+and who has to read it. There is no database, daemon, hook, skill or plugin;
+every list is computed by scanning the files.</p>
+<p>It is a command line tool written in TypeScript. It runs on
+<a href="https://bun.sh">Bun</a> on macOS, Linux and Windows, and has no dependencies.</p>
+<h3>Install and update</h3>
+<p>macOS and Linux:</p>
 <pre><code class="language-sh">curl -fsSL https://raw.githubusercontent.com/ReinaMacCredy/maestro/main/scripts/install.sh | sh
 </code></pre>
-<p>The script clones the repository into <code>~/.maestro/source</code> and runs the
-installer from there. <code>MAESTRO_SOURCE_DIR</code> changes the directory and
-<code>MAESTRO_REF</code> changes the branch (default <code>main</code>). From your own checkout, run
-the installer directly:</p>
-<pre><code class="language-sh">bun bin/maestro.ts install
-maestro version
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">irm https://raw.githubusercontent.com/ReinaMacCredy/maestro/main/scripts/install.ps1 | iex
 </code></pre>
-<p>Install copies the runtime to <code>~/.maestro/runtime</code>, writes the shim at
-<code>~/.local/bin/maestro</code>, records the source checkout in <code>~/.maestro/source.json</code>,
-and wires the current repository. It also creates the Hub at <code>~/maestro</code>:
-a folder that holds the shared method <code>~/maestro/WORKFLOW.md</code>, the list of
-registered repositories, and seven skills under <code>~/maestro/skills</code>
-(<code>maestro-topic</code>, <code>maestro-design</code>, <code>maestro-work</code>, <code>maestro-verify</code>,
-<code>maestro-council</code>, <code>maestro-coach</code>, and <code>maestro-questionnaire</code>). The skills
-are linked for Claude and Codex without overwriting skills Maestro does not
-manage.</p>
-<ul>
-<li><code>maestro update</code> fetches the recorded source, accepts only a fast-forward,
-and resyncs the runtime. It refuses a dirty, diverged, missing, or
-unreachable source and changes nothing in that case.</li>
-<li><code>maestro uninstall</code> removes Maestro's hooks, settings keys, and managed
-blocks from the current repository. It keeps repository data, the runtime,
-the shim, and the Hub.</li>
-<li><code>maestro doctor</code> checks the shim, runtime, source, repository wiring,
-permissions, and store access without changing them. When a repair is
-mechanical, it names the command to run.</li>
-</ul>
-<h3>Track one piece of work</h3>
-<p>A work item is one bounded task with an id such as <code>w1</code>. This is the
-whole loop:</p>
-<pre><code class="language-sh">maestro work add "Fix the CSV parser"
-maestro work done w1 --check "bun test tests/csv.test.ts"
-maestro work list
+<p>Both need <code>git</code> and Bun 1.4 or newer, and both install the newest release.
+Run the same line again to update. The shell script keeps a checkout in
+<code>~/.maestro/source</code> and puts a <code>maestro</code> command in <code>~/.local/bin</code>; the
+PowerShell script uses <code>bun add -g</code>. <code>MAESTRO_REF</code> installs a branch or tag
+of your choice, and <code>MAESTRO_SOURCE_DIR</code> moves the checkout.</p>
+<p>Then tell maestro who you are; without this it uses your login name:</p>
+<pre><code class="language-sh">mkdir -p ~/maestro &amp;&amp; echo "Ada" &gt; ~/maestro/owner
 </code></pre>
-<ul>
-<li><code>work add "&lt;title&gt;"</code> creates open work, which is worked on directly; there
-is no start step.</li>
-<li><code>work done &lt;id&gt; --check "&lt;command&gt;"</code> runs the command in the repository root
-and records its exit code, duration, commit, and whether the tree was clean.
-A failing check leaves the work open and records a failed note.
-<code>--proof "&lt;text&gt;"</code> records plain text instead when no command can show it.</li>
-<li><code>work list</code> prints open work items with the gate that holds each parent,
-then one line that counts done and cancelled work items. <code>--all</code> lists
-every work item; <code>--parent &lt;id&gt;</code> lists one work item's children.</li>
-</ul>
-<p>A decision records a choice and why it was made:</p>
-<pre><code class="language-sh">maestro decision add "Keep LF line endings" --rationale "one format for every fixture" --work w1
+<h3>Tell your agent</h3>
+<p>Maestro loads nothing into a session. An agent uses it because your
+instructions say so. Put this in the file your agent reads at the start of a
+session (<code>AGENTS.md</code>, <code>CLAUDE.md</code>), as it is or in your own words:</p>
+<pre><code class="language-markdown">## Work records
+
+- Work that will not finish in this session gets a tracker: `maestro new tracker "&lt;title&gt;" --topic &lt;slug&gt; --goal "&lt;outcome&gt;"`, one `maestro item add "&lt;piece&gt;" --topic &lt;slug&gt;` per piece, and `maestro rule "&lt;text&gt;" --topic &lt;slug&gt;` for every constraint or decision the owner states that the code does not show. Close a piece with `maestro check &lt;n&gt; "&lt;command&gt;" --topic &lt;slug&gt;`, then `maestro item state &lt;n&gt; done --topic &lt;slug&gt;`.
+- At the start of a session, run `maestro show`, then `maestro show &lt;topic&gt;` for each tracker it lists, before asking what to do: an open tracker holds the goals, the rules and what is left.
+- `maestro help` is the whole reference.
 </code></pre>
-<p><code>decision add</code> records and locks the choice in one command. When a choice
-must wait for the owner, write it with <code>decision draft</code>; it waits on the owner
-until <code>decision lock</code> locks it.</p>
-<p>A topic's <code>SPEC.md</code> and <code>VERIFY.md</code> are for high-risk scope, coordinated
-writers, or a user's request, never for a session change alone: they sit in a
-folder under <code>.maestro/topic/&lt;slug&gt;</code>. Open it with
-<code>maestro topic open &lt;slug&gt; --work &lt;work-id&gt;</code>, which never writes over a file.
-When <code>work done</code> closes the last open work item linked to an open topic, the
-topic closes itself and reports any VERIFY row that has no result.
-<code>topic close &lt;slug&gt;</code> closes one by hand, and <code>topic check &lt;slug&gt;</code> fails when
-a SPEC unit has no VERIFY row.</p>
-<p>Claims about a change name the layer they were proven at: <code>source</code>,
-<code>artifact</code>, <code>installed</code>, <code>live</code>, or <code>journey</code>. A claim stops at the last layer
-that was actually checked.</p>
-<p>A failed command writes a JSON error envelope to stderr and exits nonzero.
-Empty required arguments are refused.</p>
-<h3>Verb tour</h3>
+<p>This is the text that was measured below.</p>
+<h3>The model</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Life</th>
+<th>Read by default by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tracker</code></td>
+<td>living</td>
+<td>everyone</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>living</td>
+<td>everyone</td>
+</tr>
+<tr>
+<td><code>report</code>, <code>decision</code>, <code>prototype</code></td>
+<td>ephemeral</td>
+<td>you</td>
+</tr>
+<tr>
+<td><code>brief</code>, <code>investigation</code></td>
+<td>ephemeral</td>
+<td>the agent</td>
+</tr>
+</tbody></table>
+<p>An ephemeral artifact waits until its reader has acted, then it is ended with
+<code>maestro done</code>; what was not kept goes to the Trash. A living one has an
+owner and a date it was last refreshed.</p>
+<p>A tracker is one initiative: goals, rules, numbered items and a change log.
+<code>maestro check</code> runs a command at the checkout root and records its exit
+code, the commit and the end of its output. An item is closed only with a
+check that passed at the current commit, or with a statement. Under an item
+the tracker also says when its check was never seen failing, and when it
+failed and then passed at the same commit with nothing changed in the tree:
+both are worth a second look before you trust the green.</p>
+<pre><code class="language-sh">maestro new tracker "Parser rewrite" --topic parser --goal "streaming input"
+maestro rule "the public API does not change" --topic parser
+maestro item add "tokenizer" --topic parser
+maestro check 1 "bun test tests/tokenizer.test.ts" --topic parser
+maestro item state 1 done --topic parser
+maestro new report "Tokenizer benchmark" --topic parser
+maestro show parser              # the tracker: goals, rules, items, log
+maestro queue                    # what waits on you, across every store
+maestro overview                 # the same, and more, as one page
+</code></pre>
+<p><code>maestro help</code> is the whole reference, on one page.</p>
+<h3>Where the files are</h3>
+<p>Artifacts live in <code>.maestro/topic/&lt;slug&gt;/</code> of a repository's main checkout,
+shared by its worktrees and normally git-ignored. Outside a repository, or
+with <code>--home</code>, the store is <code>~/maestro</code>. <code>scratch/</code> inside a topic is never
+read.</p>
+<p>Ended artifacts go to the system's own Trash: <code>~/.Trash</code> on macOS, the XDG
+home trash on Linux, the Recycle Bin on Windows. <code>MAESTRO_TRASH</code> names a
+folder to use instead.</p>
+<h3>Work on another machine</h3>
+<p>A store that is git-ignored does not travel with the repository. A pack
+carries a tracker's items to a machine that does not have the store, as one
+file an agent can read, and brings the answers back:</p>
+<pre><code class="language-sh">maestro pack parser --item 1     # prints the path of the pack
+# on the other machine: the agent does the work and fills in the Return
+# block at the end of the file; the file comes back
+maestro unpack &lt;file&gt;            # applies the Return block to the tracker
+</code></pre>
+<p><code>maestro pack --branch --plain</code> commits the pack to <code>.maestro-pack/</code> on the
+current branch instead, for a machine that only sees the repository, and
+<code>maestro unpack --branch</code> applies what came back. The pack stays readable in
+that branch's history, so keep such a branch off public remotes. Maestro
+never pushes.</p>
+<h4>Encrypted packs</h4>
+<p>A tracker can hold things that must not sit readable in a branch or a chat:
+names, internal URLs, a customer's data. <code>--to &lt;name&gt;</code> encrypts the pack for
+that machine, and <code>--branch</code> refuses to commit a pack that is neither
+encrypted nor marked <code>--plain</code>.</p>
+<p>For a cloud environment, which keeps no files between runs:</p>
+<pre><code class="language-sh">maestro key new cloud
+# prints one line starting with maestro-secret-: store it as the secret
+# MAESTRO_KEY of that environment and of no other, and add the install line
+# to the environment's setup script
+maestro pack parser --to cloud --branch
+git push
+</code></pre>
+<p>The agent there finds a file whose first lines say, in plain text, what to
+do: <code>maestro open &lt;file&gt;.md.enc</code>, do the work, write the report, <code>maestro seal &lt;file&gt;.open.md</code>, commit the <code>.md.enc</code>. It needs nothing but the
+<code>MAESTRO_KEY</code> already in its environment. Back home:</p>
+<pre><code class="language-sh">git pull
+maestro unpack --branch
+</code></pre>
+<p>Between two machines of your own, each has a key in <code>~/maestro/key</code>, made on
+first use. <code>maestro key</code> prints the public half; give it to the other side
+with <code>maestro key add &lt;name&gt; &lt;public key&gt;</code>, on both machines.</p>
+<p>A sealed return is applied only when a machine the pack was sent to sealed
+it, and only to the items that pack carried. What the encryption does and
+does not give is in <a href="https://github.com/ReinaMacCredy/maestro/blob/main/SECURITY.md"><code>SECURITY.md</code></a>.</p>
+<h3>Why it looks like this</h3>
+<p>The previous generation of maestro (0.131 and before) was designed around
+older models. It assumed an agent had to be handed a method: work items with
+states and review gates, a workflow document, recipes, seven skills, session
+hooks, an MCP server, and a memory index loaded into every session, all kept
+in a SQLite store. Current models plan, verify and write things down without
+that scaffolding, and every line of it is paid for on every request.</p>
+<p>So 1.0 keeps one thing, the record, and leaves the method to the agent: a
+tracker for work that outlasts a session, files for what a person has to
+read, and three lines of instruction.</p>
+<h4>What was measured</h4>
+<p>One task on Claude Opus 5.5 in Claude Code, on 2026-12-19. Session 1 gets a
+three-part job on a small invoice tool, with four accounting rules that the
+code does not show, and is told to do parts 1 and 2. Session 2 is a new
+session in the same checkout, told only to finish the rest. Hidden tests
+score part 3, one test per rule. Each setup ran as three such pairs. The
+four setups and the rules for reporting them were fixed before the first
+run.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Finished part 3 with all four rules</th>
+<th>Where session 2 found the rules</th>
+<th>Added to every request</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>maestro 0.131, as its author ran it</td>
+<td>3 of 3</td>
+<td>its SQLite store</td>
+<td>about 5,400 tokens</td>
+</tr>
+<tr>
+<td>maestro 1.0, the three lines above</td>
+<td>3 of 3</td>
+<td>the tracker</td>
+<td>246 tokens</td>
+</tr>
+<tr>
+<td>one line asking for a <code>NOTES.md</code></td>
+<td>3 of 3</td>
+<td><code>NOTES.md</code></td>
+<td>92 tokens</td>
+</tr>
+<tr>
+<td>no instruction</td>
+<td>3 of 3</td>
+<td>Claude Code's own auto memory</td>
+<td>none</td>
+</tr>
+</tbody></table>
+<p>In the setup with no instruction, the first session wrote the rules into
+Claude Code's auto memory unasked, and the second read them first. That
+memory is on by default in a local Claude Code session and, by its
+documentation, off by default in a self-hosted environment; another harness
+may have none. So the three lighter setups were run again with it turned
+off. These runs were added after the first results had been seen:</p>
+<table>
+<thead>
+<tr>
+<th>Setup, auto memory off</th>
+<th>Finished part 3 with all four rules</th>
+<th>Where session 2 found the rules</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>maestro 1.0</td>
+<td>3 of 3</td>
+<td>the tracker</td>
+</tr>
+<tr>
+<td>one line asking for a <code>NOTES.md</code></td>
+<td>3 of 3</td>
+<td><code>NOTES.md</code></td>
+</tr>
+<tr>
+<td>no instruction</td>
+<td>2 of 3</td>
+<td>twice an <code>AGENTS.md</code> the agent added on its own; once nothing, and the rules were lost</td>
+</tr>
+</tbody></table>
+<p>What this does and does not show:</p>
 <ul>
-<li><code>maestro work add|note|done|show|list|cancel|verdict|review</code> runs the work lifecycle;
-blockers are retired, so order work with <code>--parent</code> or with the next line of
-a checkpoint.</li>
-<li><code>maestro decision add|draft|lock|withdraw|show|list</code> records choices.</li>
-<li><code>maestro topic open|close|list|show|check</code> runs topics that carry a
-SPEC.md and a VERIFY.md; the resume source is the checkpoint on work, and
-NOTES.md in a topic folder is a free file.</li>
-<li>Attention signals are printed where they apply, in the session brief and in
-<code>maestro work done</code>, and <code>maestro brief</code> lists the decisions that wait on
-the owner in every registered repository.</li>
-<li><code>maestro search</code> finds work, work notes, decisions, and active memory facts
-here and in the Hub.</li>
-<li>A correction to maestro is a finding in the session report; the owner
-decides whether it becomes work in the maestro repository.</li>
-<li>The glossary is retired, so define a word where it is used, and
-<code>maestro memory ingest|list|show|retract|render</code> runs the global memory in
-the Hub.</li>
-<li><code>maestro topic path|list</code> keeps files an agent makes while researching in
-<code>.maestro/topic</code>, outside Git.</li>
-<li><code>maestro recipe list|show</code> serves methods, and
-<code>maestro plugin list|enable|disable</code> turns built-in plugins on or off.</li>
-<li>Imported legacy records stay in the older store file <code>.maestro/maestro.db</code>.</li>
-<li><code>maestro install</code>, <code>maestro update</code>, <code>maestro uninstall</code>, <code>maestro doctor</code>,
-and <code>maestro version</code> manage the installed runtime.</li>
+<li>Against the previous generation: the same outcome for 246 tokens of
+instruction on every request instead of about 5,400. Over a whole pair of
+sessions the two overlap (744K to 1,003K input-side tokens for 0.131, 696K
+to 843K for 1.0), so the measured saving is the fixed part.</li>
+<li>A one-line <code>NOTES.md</code> habit did as well as the tracker on this task, and
+for fewer tokens: 488K to 634K a pair against 696K to 843K. The tracker
+arm made about 30 maestro calls a pair.</li>
+<li>Where the harness has a memory of its own, this task did not need
+anything else. Without one, writing the rules down was left to chance in
+the setup with no instruction, and it failed once in three.</li>
+<li>What the tracker adds beyond a notes file was not measured here: one
+queue across repositories, checks recorded with their commit and output,
+items that many sessions and several agents work through over weeks, and
+packs to another machine.</li>
 </ul>
-<p>Run <code>maestro help</code> for every verb and <code>maestro &lt;verb&gt; --help</code> for its flags.</p>
-<h3>Attention and brief</h3>
-<p>Attention signals are printed where they apply. The session brief names each
-decision that waits on the owner, and <code>maestro work done</code> tells you to stop
-and report to the owner from the third failed attempt recorded on one work
-item. No daemon runs for them.</p>
-<p><code>maestro brief</code> opens each repository listed in <code>~/maestro/registry</code> without
-changing it and lists the decisions that wait on the owner. When none does, it
-says so in one line.</p>
-<h3>Read-only mode</h3>
-<p>Set <code>MAESTRO_READ_ONLY=1</code> to inspect a store without changing it. Read
-commands such as <code>work list</code>, <code>search</code>, and <code>recipe show</code> still run. Commands
-that write fail with <code>READ_ONLY</code>. <code>maestro help</code> marks each verb that runs in
-this mode with <code>*</code>.</p>
-<h3>Harness integration</h3>
-<p><code>maestro install</code> writes hooks for Claude Code and Codex and merges only
-Maestro's own entries. On <code>SessionStart</code> the hook prints a short brief that
-names how to add, resume, and close tracked work, the next step of the open
-work items checkpointed most recently, the decisions that wait on the owner,
-and where the rules are. On <code>UserPromptSubmit</code> it prints only an <code>[update]</code>
-line when the runtime differs from its source, and the Hub line in the Hub's
-own store. Install adds nothing to <code>CLAUDE.md</code> or <code>AGENTS.md</code>.
-<code>maestro mcp serve</code> delivers the same brief through MCP and offers no tools.</p>
-<h3>Recipes, skills, and plugins</h3>
-<p><code>maestro recipe list</code> names every shipped recipe. Most give the steps for
-one kind of task, such as <code>bug-fix</code>, <code>feature</code>, or <code>review</code>.
-<code>~/maestro/WORKFLOW.md</code> says which recipe fits which task.</p>
-<p><code>maestro plugin list</code> shows the built-in plugins. Two policy gates are on by
-default: <code>policy-proof</code> (<code>work done</code> needs <code>--check "&lt;command&gt;"</code>,
-<code>--proof "&lt;text&gt;"</code> or a check stated at add) and <code>policy-breakdown</code> (every open child holds its
-parent; the parent closes when every child is done or cancelled and no
-closed child carries FAIL).
-<code>policy-work-budget</code> and <code>policy-auto-pr</code> are off until you enable them.</p>
-<h3>Rust-era data</h3>
-<p>The last Rust stores are kept under <code>legacy/rust/</code>; see
-<a href="https://github.com/ReinaMacCredy/maestro/blob/main/legacy/rust/README.md"><code>legacy/rust/README.md</code></a>. Imported Rust-era records
-stay in the older store file <code>.maestro/maestro.db</code>, which this build never
-writes; its own store is <code>.maestro/store.db</code>.</p>
+<p>Limits: one task, one model, one harness, three pairs a setup, so one lost
+pair is an observation and not a rate. The first prompt itself says the
+rules are not in the code. Claude Code's advisor tool, which consults Claude
+Fable 5.2, was on in every setup, and 38 of the 42 sessions called it; the
+token counts are the Opus main loop's only. The CLI measured was commit
+<code>6c224893</code>. The changes since are to packs and their encryption, the
+documentation, one message, and <code>maestro check</code> no longer handing
+<code>MAESTRO_KEY</code> to its command; no measured session used a pack or had that
+variable set.</p>
+<h3>Coming from maestro 0.131 or earlier</h3>
+<p>This maestro replaces the SQLite one. <code>work</code>, <code>decision</code>, <code>topic</code>, the
+session hooks, the skills and the recipes are gone. The old <code>maestro update</code>
+does not bring you here: you stay on 0.131 until you run the install line
+above.</p>
+<p>When you do, the old version stays available as <code>maestro-legacy</code> and nothing
+of yours is changed. Moving is a separate command, and it shows what it would
+do before it does anything:</p>
+<pre><code class="language-sh">maestro migrate --all            # every registered repository, then ~/maestro
+maestro migrate --all --apply
+</code></pre>
+<p>For each store it writes the old work items and decisions to read-only
+markdown under <code>.maestro/old/</code>, carries the open items of the last 30 days
+(<code>--since YYYY-MM-DD</code> moves the date) into a tracker named <code>common</code>, and removes what the old install wired in:
+its hook files and hook entries in <code>.claude/settings.json</code> and
+<code>.codex/hooks.json</code>, and its block in <code>AGENTS.md</code> and <code>CLAUDE.md</code>. The run for
+<code>~/maestro</code> also moves the old skills and their links, the old method files,
+the runtime copy and <code>maestro-legacy</code> to the Trash. The SQLite files
+themselves (<code>store.db</code>, <code>maestro.db</code>) are never touched. Without <code>--all</code>,
+<code>maestro migrate</code> handles the repository you are in, and <code>--home</code> handles
+<code>~/maestro</code>.</p>
 <h3>Contributing, security, and license</h3>
 <p>Contributions follow the toolchain, layout, and checks in
-<a href="https://github.com/ReinaMacCredy/maestro/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>. Report a suspected vulnerability through
-the private channel in <a href="https://github.com/ReinaMacCredy/maestro/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, never a public issue.
-Maestro is released under the MIT license; see <a href="LICENSE"><code>LICENSE</code></a>.</p>
+<a href="https://github.com/ReinaMacCredy/maestro/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> and <a href="https://github.com/ReinaMacCredy/maestro/blob/main/AGENTS.md"><code>AGENTS.md</code></a>. Report a
+suspected vulnerability through the private channel in
+<a href="https://github.com/ReinaMacCredy/maestro/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, never a public issue. Third-party code in the
+overview page is listed in <a href="https://github.com/ReinaMacCredy/maestro/blob/main/THIRD_PARTY.md"><code>THIRD_PARTY.md</code></a>. Maestro is
+released under the MIT license; see <a href="LICENSE"><code>LICENSE</code></a>.</p>
 
   </section>
 </details>
@@ -320,7 +435,7 @@ Maestro is released under the MIT license; see <a href="LICENSE"><code>LICENSE</
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 37.7K</div>
+        <div class="stars">★ 37.8K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
