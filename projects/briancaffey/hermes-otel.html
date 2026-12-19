@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>briancaffey/hermes-otel — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace, along with metrics and logs. It supports a local store and Hermes…">
+<meta name="description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace and provides metrics and logs. It supports a local store and Hermes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/briancaffey/hermes-otel">
 <meta property="og:title" content="briancaffey/hermes-otel — Hermes Atlas">
-<meta property="og:description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace, along with metrics and logs. It supports a local store and Hermes…">
+<meta property="og:description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace and provides metrics and logs. It supports a local store and Hermes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/briancaffey/hermes-otel">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="briancaffey/hermes-otel — Hermes Atlas">
-<meta name="twitter:description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace, along with metrics and logs. It supports a local store and Hermes…">
+<meta name="twitter:description" content="hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace and provides metrics and logs. It supports a local store and Hermes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-otel&amp;subtitle=OTel+Plugin+for+Hermes+Agent&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/briancaffey/hermes-otel#software",
   "name": "hermes-otel",
-  "description": "hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace, along with metrics and logs. It supports a local store and Hermes Desktop, or exporting to configured OTLP backends, with controls for capturing prompt and response content.",
+  "description": "hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace and provides metrics and logs. It supports a local store and Hermes Desktop, as well as exporting to multiple backends using OTLP over HTTP or gRPC.",
   "url": "https://hermesatlas.com/projects/briancaffey/hermes-otel",
   "codeRepository": "https://github.com/briancaffey/hermes-otel",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "briancaffey",
     "url": "https://github.com/briancaffey"
   },
-  "dateModified": "2026-12-18T22:33:28.000Z",
+  "dateModified": "2026-12-19T17:58:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-18</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace, along with metrics and logs. It supports a local store and Hermes Desktop, or exporting to configured OTLP backends, with controls for capturing prompt and response content.</p>
+    <p class="summary-text">hermes-otel is an OpenTelemetry plugin for Hermes Agent that records each turn as a trace and provides metrics and logs. It supports a local store and Hermes Desktop, as well as exporting to multiple backends using OTLP over HTTP or gRPC.</p>
     <ul class="summary-highlights">
-      <li>Traces include model calls, tools, skills, approvals, and sub-agents.</li>
-      <li>Metrics cover tokens, cost, durations, sessions, and errors.</li>
-      <li>Supports content-capture settings of full, preview, or off.</li>
+      <li>Traces sessions, turns, model and tool calls, skills, approvals, and sub-agents.</li>
+      <li>Provides metrics, logs, privacy controls, and configurable content capture.</li>
+      <li>Supports local storage and multiple telemetry backends.</li>
     </ul>
   </div>
 </section>
@@ -189,7 +189,7 @@ on its own by default, so a 1.x install moves to 2.0 without asking.</p>
 <li><strong>Logs.</strong> Hermes's own log lines with their trace ids, and optional structured events.</li>
 <li><strong>A local store and Hermes Desktop.</strong> Search traces, sessions, metrics and logs with no backend.</li>
 <li><strong>Any backend.</strong> 26 backend types plus generic OTLP over HTTP or gRPC, several at once.</li>
-<li><strong>Privacy controls.</strong> Secrets are redacted before export. <code>content_capture</code> is <code>full</code>, <code>preview</code> or <code>off</code>.</li>
+<li><strong>Privacy controls.</strong> Secrets are redacted before export. <code>content_capture</code> is <code>full</code>, <code>preview</code> or <code>off</code>. <a href="https://briancaffey.github.io/hermes-otel/reference/data-handling">Data handling and threat model</a> answers the security-review questions in one page.</li>
 </ul>
 <h3>Works with NVIDIA NeMo Relay</h3>
 <p>Hermes Agent ships with <a href="https://hermesagent.com/docs/integrations/nemo-relay">NVIDIA NeMo Relay</a>, which can export OpenTelemetry traces on its own. hermes-otel 2.0 is compatible with it:</p>
@@ -271,6 +271,7 @@ hermes plugins enable hermes_otel
 <li><a href="https://briancaffey.github.io/hermes-otel/backends/overview">Backends</a>: 26 backend types plus generic OTLP, with Compose stacks in <a href="docker-compose/"><code>docker-compose/</code></a></li>
 <li><a href="https://briancaffey.github.io/hermes-otel/guides/nemo-relay">NeMo Relay</a> and <a href="https://briancaffey.github.io/hermes-otel/guides/migrating-to-2">Migrating to 2.0</a></li>
 <li><a href="https://briancaffey.github.io/hermes-otel/configuration/overview">Configuration</a> and <a href="https://briancaffey.github.io/hermes-otel/reference/config-schema">reference</a></li>
+<li><a href="https://briancaffey.github.io/hermes-otel/reference/data-handling">Data handling and threat model</a>: the security-review page</li>
 <li><a href="https://briancaffey.github.io/hermes-otel/zh-Hans/">简体中文文档</a></li>
 <li><a href="https://github.com/briancaffey/hermes-otel/blob/main/CONTRIBUTING.md">Contributing</a> and <a href="https://github.com/briancaffey/hermes-otel/blob/main/CHANGELOG.md">changelog</a></li>
 </ul>
