@@ -64,7 +64,7 @@ Delegate coding to OpenAI Codex CLI (features, PRs).
 
 [`computer-use`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-computer-use)
 
-Drive the desktop background-first; escalate on signal.
+Drive desktop apps using screenshots and UI controls.
 
 `autonomous-ai-agents/computer-use`
 

@@ -1136,6 +1136,23 @@ group_sessions_per_user: false
 
 That reverts groups/channels to a single shared session per room, which preserves shared conversational context but also shares token costs, interrupt state, and context growth.
 
+### [Keeping group members' recall apart](#keeping-group-members-recall-apart)Copy Anchor Link
+
+By default (`recall_scope: shared`), the `session_search` tool searches every session the agent has, so in a group chat the agent can find and quote one member's conversation while answering another. To limit recall in group chats to the person asking, set:
+
+Copy Text
+
+```
+group_sessions:
+  recall_scope: sender            # default: shared
+  # Optional: senders who may also recall their own DMs with the agent from a group chat
+  recall_operators: ["telegram:123456789"]
+```
+
+With `recall_scope: sender`, when someone talks to the agent in a group, channel or thread, `session_search` (searching, browsing recent sessions, reading or scrolling a session by ID) only reaches sessions stored with the same platform, the same chat and that person's own user ID. A sender listed in `recall_operators` (as `<platform>:<user id>`) can also reach their own direct messages with the agent on that platform. Sessions with no stored sender, other members' sessions, other chats, CLI/TUI/Desktop sessions and other profiles are not reachable from a group chat; a session outside the scope reads as not found.
+
+The sender is the person whose message the agent is answering now, not whoever started the session, so it also holds in a session several people share. It is designed for per-user group sessions (`group_sessions_per_user: true`, the default). Threads and topics are a separate setting, `thread_sessions_per_user`, which defaults to `false`: every participant then shares one thread session, and the sessions that thread stores are attributed to the member who started it, so the others cannot recall them. Set `thread_sessions_per_user: true` to give each thread member their own recallable session. It changes nothing in direct messages or in the CLI, TUI and Desktop. Built-in memory (`MEMORY.md`, `USER.md`) is still one store per agent, shared by everyone who talks to it, and anyone with operator access to the agent can still open every member's conversation. To keep people fully apart, give each of them their own [profile](/docs/user-guide/profiles).
+
 ### [Session continuity](#session-continuity)Copy Anchor Link
 
 Gateway conversations do not reset after inactivity or at a daily boundary. Use `/new` or `/reset` for an explicit new conversation; context compression remains automatic. Core ignores legacy `session_reset` settings, reset-policy overrides and reset-timer environment variables. If your config still sets `session_reset.mode` to `idle`, `daily` or `both`, gateway startup and `hermes doctor` warn about it. To keep time-based resets, install the catalog plugin that reads the same block unchanged: `hermes plugins install hermes-session-reset-policy`. Cached agents may be released to reclaim resources without replacing the durable conversation. Restart-recovery freshness limits automatic continuation, not the history loaded when you send a message.

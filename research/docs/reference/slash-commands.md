@@ -232,9 +232,9 @@ Toggle CLI voice mode and spoken playback. Recording uses `voice.record_key` (de
 
 Toggle YOLO mode — skip all dangerous command approval prompts.
 
-`/approvals [manual|smart|off]`
+`/approvals [manual|smart|off|preapproved]`
 
-Show or set the persistent dangerous-command approval mode.
+Show or set the persistent dangerous-command approval mode. `preapproved` applies to this chat only: prompts are refused at once and listed (see [Preapproved-only chats](/docs/user-guide/security#preapproved-only-chats-approvals-preapproved)).
 
 `/footer [on|off|status]`
 
