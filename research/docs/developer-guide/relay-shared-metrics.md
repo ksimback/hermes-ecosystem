@@ -454,7 +454,7 @@ Replies the relay connector carries report the platform the conversation lives o
 
 #### [Desktop app: what gets used, what gets in the way, what gets turned off](#desktop-app-what-gets-used-what-gets-in-the-way-what-gets-turned-off)Copy Anchor Link
 
-Recorded by the Desktop app into the focused agent's store, only while that agent's collection switch is on. With it off the app keeps no local record (switching it off deletes what was kept) and sends nothing. The app keeps one local record per machine connection and agent, shared by that agent's windows; after an agent switch nothing is kept or sent until the new agent's switch has been read, and the switch is re-read whenever a window regains focus (so an opt-out from the CLI or another window takes effect there). After turning **Redesigned interface** off in Settings, users can optionally choose a fixed reason; there is no required rating or free-text feedback. Every value is a closed id defined in the app's code (area, action, notice, flow, toggle, step), a published config key, or a bucket. Message text, toast text, session/agent names, paths and setting values never leave.
+Recorded by the Desktop app into the focused agent's store, only while that agent's collection switch is on. With it off the app keeps no local record (switching it off deletes what was kept) and sends nothing. The app keeps one local record per machine connection and agent, shared by that agent's windows; after an agent switch nothing is kept or sent until the new agent's switch has been read, and the switch is re-read whenever a window regains focus (so an opt-out from the CLI or another window takes effect there). After turning **Redesigned interface** off in Settings, users can optionally choose a fixed reason; there is no required rating or free-text feedback. Every value is a closed id defined in the app's code (including the appearance and layout choices below), a published config key, or a bucket. Message text, toast text, session/agent names, paths and other setting values never leave.
 
 Metric
 
@@ -497,6 +497,12 @@ How often the Desktop window stutters. Every long animation frame (50 ms or more
 saved-connection count buckets (total including the local one, SSH, remote URL, Hermes Cloud), distinct-backends bucket (saved connections that report the same backend install count once), connections-used bucket, used yes/no per type (`local`, `ssh`, `remote`, `cloud`), primary connection type, launch mode (`primary`/`last_used`), remote sign-in (`token`/`oauth`/`mixed`/`none`), Cloud source (`synced`/`manual`/`mixed`/`none`), access headers yes/no
 
 How many machines a Desktop connects to and of which type, and which types it actually used that day (a connection counts as used when the user interacted with the app while bound to it with collection on; a window left open but untouched does not). Kept in the app as ONE record per Desktop (not per agent), so a Desktop on three machines is counted once. Each finished day is pinned to the first opted-in agent it is sent through and retried only there (a pin outlives that agent turning off; the day then expires), so a lost reply never reaches a second backend (that agent's per-day latch, kept separately from `action_use`, absorbs the retry). The saved counts describe the whole Desktop's saved connections and are read when the day is reported. A day keeps only the use and outcomes agents contributed while their collection was on; an agent reading or turning collection off, being renamed then turned off, or being deleted removes its part, and outcomes noted while the bound agent is off, undecided or unreadable are dropped. Never a connection label, host, URL, user, key path or id.
+
+`hermes.desktop.layout`
+
+`sidebar_style` (`cards`/`slim`/`rows`), `portal_density` (`comfortable`/`compact`), `session_list_density` (`compact`/`comfortable`/`detailed`), `shell` (`redesign`/`classic`)
+
+Which layouts people keep. One count per Desktop per finished active UTC day, with the active interface and the three saved preferences at the last interaction with collection on, including defaults. The preferences are reported even when the active interface does not display them. For adoption, split by `shell` first: use `redesign` for sidebar style and interface density, `classic` for session list density.
 
 `hermes.desktop.connection_switch`
 
@@ -1228,5 +1234,11 @@ First message
 `first_message` needs a first-run step other than `consent`; otherwise `first_message_unattributed`
 
 An older latch file still settles its step without a second row, and is deleted with the store claims when collection is turned off. Rows sent by older clients may lack steps lost to a failed emit and may count late opt-ins as `first_message`; they are not re-labelled. Nothing new is persisted before the consent answer, and the unacknowledged list is purged with the rest of the scope's local record on withdrawal.
+
+### [A.11 Desktop layout preferences](#a11-desktop-layout-preferences)Copy Anchor Link
+
+`hermes.desktop.layout` reports the last layout of an active day, not a history of changes. Counting only changes would miss people who keep the defaults. An open but untouched window contributes nothing. The existing `shared_metrics.desktop_connections` report carries the finished UTC day’s snapshot, so switching agents or machines does not add another count. It shares that report's consent checks, withdrawal handling and retry rules. Older clients may report connections without a layout; absence does not mean defaults.
+
+Only the four fields listed for `hermes.desktop.layout` and their fixed sets of values are allowed on this counter. It adds no raw settings, interaction timestamps, identifiers or other setting values. For each layout share, divide by layout reports for the same day and shell, not by all connection reports or all active agents. Two apps reporting through the same agent on the same day can count only once, so these are reporting app-days, not distinct people.
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)

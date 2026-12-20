@@ -95,7 +95,7 @@ Stop the auto-continuation loop without clearing the goal.
 
 `/goal resume [N]` or `/goal continue [N]`
 
-Resume a paused goal with a fresh turn counter. Omit `N` to reuse its budget, or give a positive integer for the new round.
+Keep the current turn count and remaining turns. An exhausted budget renews automatically. Give a positive `N` to start a fresh round of `N` turns.
 
 `/goal clear`
 
@@ -130,6 +130,8 @@ Remove the Nth gate (1-based).
 Remove all gates.
 
 The classic CLI, TUI, Desktop, dashboard chat, and messaging gateway use one shared `/goal` command handler. This includes draft/show, inline contracts, wait/unwait, quality gates, and the clear/stop/done aliases. Desktop goal controls use the same handler, too. ACP does not currently advertise or implement `/goal`.
+
+On Desktop, expand the goal card to copy the full goal text. Use the pencil to edit the objective in place. Saving changes the next continuation, not the turn already running. The turn count, completion criteria and quality gates stay intact. Editing a paused goal leaves it paused. Pause, resume and stop are available directly in the card header.
 
 On Desktop, a finished goal's card gets a **✕ Dismiss goal** button right away. So does a goal that has had no turn for 6 hours while nothing is running and it is not waiting on a timer, process, or session; its card also shows how long it has been idle (`Goal paused · Turn 3/250 · idle 2d`). Dismissing is the same as `/goal clear`, without the "this cannot be undone" confirmation a live goal asks for.
 
@@ -313,7 +315,7 @@ Copy Text
 ⏸ Goal paused — 250/250 turns used. Use /goal resume to keep going, or /goal clear to stop.
 ```
 
-`/goal resume` resets the counter to zero, so you can keep going in measured chunks.
+If you pause at 8/12, `/goal resume` keeps you at 8/12 with four turns left. At 12/12, resuming gives you another 12 turns. `/goal resume 5` explicitly starts a new five-turn round.
 
 ### [User messages always preempt](#user-messages-always-preempt)Copy Anchor Link
 
