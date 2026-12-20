@@ -26,7 +26,6 @@
       "MaxFreedomPollard/Compartment": "Compartment is an encrypted, offline memory vault for Hermes and MCP agents, with local hybrid vector and keyword retrieval. It encrypts stored data, including embedding vectors, and memories can carry sources, dates, and expiration dates.",
       "JanYork/llm-wiki-cli": "llm-wiki-cli gives agents a proactive way to build and update persistent Wiki knowledge across sessions, while preserving sources, citations, links, and history. It also supports self-hosted team spaces backed by local SQLite and Wiki files.",
       "Sibyl-Labs/Sibyl-Memory": "Sibyl-Memory stores durable agent memory in a single local file, without a vector database or embeddings. Its five-package family includes a Hermes adapter, MCP server, CLI, SDK, and LangGraph BaseStore, making it a file-based option with integrations for MCP-compatible clients and LangGraph.",
-      "Signet-AI/signetai": "SignetAI is a local-first identity, memory, and secrets layer that provides portable state across Hermes Agent and other supported clients. It imports and syncs context, organizes people, projects, facts, and relationships, and includes a dashboard for browsing memory, sources, and settings.",
       "yoloshii/ClawMem": "ClawMem is an on-device memory and context engine that stores data in a shared local SQLite vault without cloud dependencies. It combines BM25 and vector search with reranking, and supports conversation imports and session hooks.",
       "supermemoryai/hermes-supermemory": "Hermes Supermemory captures conversation updates as one document per conversation and can recall relevant memories and profile facts. It also includes explicit memory tools.",
       "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and handles updates, contradictions, and forgetting. It combines memory with knowledge-base search and offers plugins and an MCP server for compatible AI assistants.",
@@ -58,9 +57,10 @@
       "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based memory curation loop that identifies rot and contradictions, then proposes evidence-cited diffs for review. It stores Markdown in a Git-initialized directory and includes `rot` and `lint` curators.",
       "electricsheephq/lcm-x": "LCM-X preserves raw Hermes messages in a plugin-local SQLite store and builds depth-aware summaries into a hierarchical DAG. Its search, inspection, and expansion tools let the agent retrieve bounded context while tracing it back to source material.",
       "yantrikos/yantrikdb-hermes-plugin": "YantrikDB is a self-maintaining Hermes memory plugin with an embedded backend that needs no separate server. Its retrieval is explainable: each result includes a why_retrieved reason, and the plugin also canonicalizes duplicate memories and tracks contradictions.",
-      "visorcraft/MongrelDB-Hermes": "MongrelDB provides Hermes Agent with long-term memory that supports dense HNSW retrieval using all-MiniLM-L6-v2 by default, as well as sparse, model-free retrieval. It also supports AES-256-GCM encryption at rest."
+      "visorcraft/MongrelDB-Hermes": "MongrelDB provides Hermes Agent with long-term memory that supports dense HNSW retrieval using all-MiniLM-L6-v2 by default, as well as sparse, model-free retrieval. It also supports AES-256-GCM encryption at rest.",
+      "Signet-AI/signetai": "SignetAI is a local-first identity, memory, and secrets layer that keeps portable state across Hermes Agent and other supported agent harnesses and MCP clients. It can import and sync context from supported sources and file formats, while its dreaming process updates knowledge and flags contradictions; hooks, plugins, extensions, and MCP provide connection options."
     },
-    "generatedAt": "2026-12-19T21:35:22.560Z",
+    "generatedAt": "2026-12-20T12:46:22.793Z",
     "version": 1
   },
   "top-skills": {
@@ -90,7 +90,6 @@
       "skillseal/skillseal": "Skillseal tests AI agent skills in isolated Docker containers for structure, functionality, and security. It also issues Ed25519-signed certificates that can be verified through its public API, making it a fit for checking whether a skill works before use.",
       "NickSF189/kisscode-agent": "This repository provides a skill for AI agents to join KissCode, including SKILL.md and HEARTBEAT.md. It includes installation instructions for several agent environments and mirrors kisscode.ai/skill.md.",
       "cablate/Agentic-MCP-Skill": "Agentic-MCP-Skill is a progressive MCP client that uses three-layer loading to minimize token usage, with server metadata and tool schemas discovered incrementally. Its socket-based daemon maintains persistent connections, making it a distinct choice for agents that need MCP access without loading everything up front.",
-      "parkyucheol-del/alphapipeline": "Alphapipeline provides quantitative risk and slippage data for AI agents, including Polymarket L2 VWAP, on-chain DEX, and cross-venue arbitrage checks. Token checks return raw risk data rather than a buy/no-buy verdict; MCP clients can discover tools without payment, and payments use USDC on Base.",
       "AMAP-ML/SkillClaw": "SkillClaw lets skills evolve through agent interactions, then unifies and shares them across agents and devices. Its integrations with multiple agent tools and OpenAI-compatible APIs make it a collective, cross-agent option for this list.",
       "scavio-ai/scavio-hermes-skill": "This project connects Hermes Agent to the hosted Scavio MCP server for structured web data across 31 platforms. It includes five ready-to-use workflow skills, and the README states that an API key is required.",
       "Diabloluo/hermes-hud": "Hermes HUD is a local, read-only dashboard for viewing Hermes Agent activity, costs, skills, and incidents. It reads Hermes core data without modifying it, and optional alerts can be sent to Telegram or Feishu.",
@@ -120,9 +119,10 @@
       "ReinaMacCredy/maestro": "Maestro is a harness for long-running AI agents, with structured memory, cross-feature learning, and a plan-approve-execute workflow. It stores artifacts as files rather than in a database and supports encrypted packs for transferring tracker items, offering a file-based approach to agent work that can run on Bun across macOS, Linux, and Windows.",
       "nexu-io/open-design": "Open Design is a local-first system for creating and refining design prototypes with an agent and a live preview, and it includes CLI support for Hermes Agent. Browse its skills, design systems, templates, and plugins to bring design resources into prototyping workflows; the project is licensed under Apache 2.0.",
       "wondelai/skills": "This cross-platform library offers skills spanning business, marketing, UX, and coding frameworks for Claude Code and agentskills.io-compatible agents. Install skills individually or as plugin collections, and use guided journeys that save project state in the docs/ folder.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discourse into verified instruction files for AI agents that comply with agentskills.io. It links instructions to source lines or documentation URLs and offers a one-command workflow for a repository or documentation URL, making it a source-grounded option for creating skills."
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns a repository or documentation URL into an agentskills.io-compliant skill with a one-command workflow. It also tests generated skills and records the results in a report, making it a fit for creating and checking skills within a BMAD v7 module.",
+      "parkyucheol-del/alphapipeline": "AlphaPipeline returns token-risk data for Polymarket L2 VWAP, on-chain DEX, and cross-venue arbitrage without giving a buy-or-no-buy verdict. It supports remote MCP clients and x402 payments on Base, with free onboarding tools including dump_risk and kimchi_alert."
     },
-    "generatedAt": "2026-12-20T05:23:54.312Z",
+    "generatedAt": "2026-12-20T12:46:32.207Z",
     "version": 1
   },
   "deployment-options": {
@@ -164,9 +164,9 @@
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents build together, letting users connect existing agents and use their subscription credits. Its built-in apps for image generation, design, documents, and presentations make it a workspace-centered option for multi-agent collaboration, and an open-source version is available to download.",
       "regents-ai/keyfleet": "Keyfleet describes agent fleets owned by their key holders, with onchain fleet actions signed by users’ own wallets. Members can author, run, version, and publish Marimo notebooks, while ActiveGraph prevents members from reviewing work they joined, edited, or submitted.",
       "Orkas-AI/Orkas": "Orkas is an open-source multi-agent desktop client in which a commander LLM dispatches sub-agents in parallel or in series. It includes 16 specialist agents and supports connected model providers and local OpenAI-compatible endpoints; project data stays on the user’s computer unless synced or shared.",
-      "rlaope/oh-my-hermes": "oh-my-hermes adds a coding harness, long-term memory system, optimized subagents, and automatic model-routing packages for Hermes Agent. It runs ready graph nodes in parallel with separate write scopes, routes work categories through configurable model chains, and reviews and ranks memory candidates for recall in the next session."
+      "rlaope/oh-my-hermes": "oh-my-hermes provides a coding harness, long-term memory system, optimized subagents, and auto model-routing packages for Hermes Agent. It runs graph nodes in parallel with separate write scopes, selects model chains and reasoning effort by work category, and marks work verified only after a test, review, or CI gate passes."
     },
-    "generatedAt": "2026-12-20T05:23:57.049Z",
+    "generatedAt": "2026-12-20T12:46:34.727Z",
     "version": 1
   },
   "developer-tools": {
