@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
+<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
+<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines…">
+<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines at a pinned commit when source is available, or to documentation URLs otherwise.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to source file lines at a pinned commit when available, or to documentation URLs otherwise; the project is a BMAD v7 module.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -46,7 +46,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-19T21:14:27.000Z",
+  "dateModified": "2026-12-20T05:22:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -123,7 +123,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-19</span>
+    <span><span class="meta-label">updated</span>2026-12-20</span>
   </div>
 
   <div class="actions">
@@ -147,11 +147,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines at a pinned commit when source is available, or to documentation URLs otherwise.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to source file lines at a pinned commit when available, or to documentation URLs otherwise; the project is a BMAD v7 module.</p>
     <ul class="summary-highlights">
-      <li>Includes a one-command path to turn a repository or documentation URL into a skill.</li>
-      <li>Tests generated skills and records results in a test report.</li>
-      <li>Requires Node.js 22 or later, Python 3.11 or later, and uv.</li>
+      <li>Creates verified instruction files for AI agents.</li>
+      <li>Links instructions to source lines or documentation URLs.</li>
+      <li>Includes a one-command repo or documentation URL workflow.</li>
     </ul>
   </div>
 </section>
@@ -209,7 +209,7 @@ results = await cognee.search(
 <p>Linux, Windows, and macOS supported (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#platform-support">platform details</a>). Requires <a href="https://nodejs.org/">Node.js</a> &gt;= 22, <a href="https://www.python.org/">Python</a> &gt;= 3.11, and <a href="https://docs.astral.sh/uv/">uv</a> (Python package runner).</p>
 <p>Skill Forge is a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module. From your project folder, install it with the skills CLI, pinned to a release tag (take the newest <code>v14.x.y</code> from the <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/releases">releases</a>), adding BMAD v7's <code>bmad</code> skill first when the project does not have it:</p>
 <pre><code class="language-bash">npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1 --skill "*"
-npx skills add armelhbobdad/bmad-module-skill-forge#v14.1.3 --skill "*"
+npx skills add armelhbobdad/bmad-module-skill-forge#v14.1.5 --skill "*"
 </code></pre>
 <p>Before it installs, the skills CLI shows a "Security Risk Assessments" table from third-party scanners, then asks "Proceed with installation?" with No as the default: answer Yes. Then ask your agent to run <code>bmad setup skf</code> (in Claude Code, <code>/bmad setup skf</code>): it asks where to save skills and workspace files. When setup completes, start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. <code>npx bmad-module-skill-forge@14 install</code> prints these steps for your project. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for the details.</p>
 <p>Coming from Skill Forge 13? Add Skill Forge again at the newest <code>v14.x.y</code> tag, ask your agent to run <code>bmad setup</code>, then run <code>@Ferris SF</code>: <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/#upgrading-from-13-to-14">Upgrading from 13 to 14</a> says what can end differently.</p>

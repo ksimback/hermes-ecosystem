@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bluechatbox/hermes-bluechatbox — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos,…">
+<meta name="description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice…">
 <link rel="canonical" href="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:title" content="bluechatbox/hermes-bluechatbox — Hermes Atlas">
-<meta property="og:description" content="BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos,…">
+<meta property="og:description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bluechatbox/hermes-bluechatbox — Hermes Atlas">
-<meta name="twitter:description" content="BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos,…">
+<meta name="twitter:description" content="This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-bluechatbox&amp;subtitle=Chat+with+your+Hermes+Agent+from+the+BlueChatBox+app+%28iPhone%2C+Android%2C+Mac%2C+web%29%2C+with+optional+end-to-end+encryption.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox#software",
   "name": "hermes-bluechatbox",
-  "description": "BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos, voice notes, group chats, scheduled jobs, and optional end-to-end encryption.",
+  "description": "This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice notes, reactions, buttons, scheduled job delivery, and optional end-to-end encryption.",
   "url": "https://hermesatlas.com/projects/bluechatbox/hermes-bluechatbox",
   "codeRepository": "https://github.com/bluechatbox/hermes-bluechatbox",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "bluechatbox",
     "url": "https://github.com/bluechatbox"
   },
-  "dateModified": "2026-12-18T00:47:59.000Z",
+  "dateModified": "2026-12-19T22:13:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-18</span>
+    <span><span class="meta-label">updated</span>2026-12-19</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos, voice notes, group chats, scheduled jobs, and optional end-to-end encryption.</p>
+    <p class="summary-text">This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice notes, reactions, buttons, scheduled job delivery, and optional end-to-end encryption.</p>
     <ul class="summary-highlights">
-      <li>Link an agent to your BlueChatBox account with CLI commands.</li>
-      <li>Send and receive messages, files, photos, and voice notes.</li>
-      <li>Manage scheduled jobs from BlueChatBox chats.</li>
+      <li>Connects an agent to a BlueChatBox account</li>
+      <li>Supports group chats and scheduled job delivery</li>
+      <li>Optional end-to-end encryption via Chat Info</li>
     </ul>
   </div>
 </section>
@@ -216,12 +216,18 @@ Everything else in the group is background it reads with the next message for it
 <li>Each person talking to it in a group has their own Hermes conversation there (Hermes's group
 sessions), separate from your private chats.</li>
 <li>Anyone can chat with it and ask it questions. Only your messages can make it act. When someone else
-asks for something that needs a tool (a command, a file change, a web page), you get a card in your
-own chat to allow it once or decline; nothing about it is posted in the group. Reading your files,
-searching, your agent's memory, your other chats and scheduled jobs are for you only, even if you'd
-allow them. If Hermes's approvals are off (YOLO mode or <code>approvals.mode: off</code>), other people's requests
-that need a tool aren't run.</li>
-<li>Hermes's own approval questions in a group (for your requests too) come to you in private the same way.</li>
+asks for something that needs a tool (a command, a file change, a web page), Hermes asks for approval
+with its usual approval card, posted in the group, and only you can answer it: the plugin sets
+Hermes's <code>group_allow_admin_from</code> to your BlueChatBox user id unless you've set it yourself. You also
+get a short private message saying a card is waiting; it's only a notice, and answers happen on the
+card. Once Hermes settles it, the card is taken down and one line says how it ended (for example
+"✅ Ann allowed it once", "❌ Ann declined it", or no answer in time). If someone else taps the card,
+Hermes refuses and the card is posted again for you. Hermes decides every approval; the plugin never
+answers one. Reading your files, searching,
+your agent's memory, your other chats and scheduled jobs are for you only, even if you'd allow them.
+If Hermes's approvals are off (YOLO mode or <code>approvals.mode: off</code>), other people's requests that need
+a tool aren't run.</li>
+<li>Hermes's own approval questions in a group (for your requests too) appear in the group as the same card.</li>
 <li>Other people can't run Hermes commands there or answer its prompts. They can clear their own
 conversation with it (<code>/discard</code> after a restart cut a turn short, or <code>/reset</code>).</li>
 <li>Private instructions you give your agent about a group in the app are passed on to it with each message there.</li>

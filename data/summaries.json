@@ -28,14 +28,14 @@
     "auditedAt": "2026-07-13T09:00:21.383Z"
   },
   "NousResearch/hermes-agent-self-evolution": {
-    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills against constraints and a held-out evaluation, then saves results; applying changes overwrites the source skill only when the run is judged improved.",
+    "summary": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses evaluation datasets, checks candidate skills against constraints, and compares baseline and evolved versions on held-out examples; applying a skill requires a significant improvement.",
     "highlights": [
-      "Supports synthetic, session-based, and golden evaluation datasets.",
-      "Evaluates changes on held-out examples with a paired permutation test.",
-      "No GPU training is required; runs use API calls."
+      "Supports synthetic, sessiondb, and golden evaluation datasets.",
+      "Writes run artifacts, metrics, and optimizer logs.",
+      "No GPU training is required."
     ],
-    "readmeHash": "9a8e1454810b1715d4059f98ec98f303a5d2ba682959a1e5f2b0a855a2ca4425",
-    "generatedAt": "2026-12-15T18:26:58.832Z",
+    "readmeHash": "890dc84ecc35d607470e8517a6399498d99ed7d7e4c95a8bb103d413de2d5d4d",
+    "generatedAt": "2026-12-20T05:23:22.100Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -317,14 +317,14 @@
     "auditedAt": "2026-07-14T21:27:37.781Z"
   },
   "armelhbobdad/bmad-module-skill-forge": {
-    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. It links instructions to source lines at a pinned commit when source is available, or to documentation URLs otherwise.",
+    "summary": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says instructions link to source file lines at a pinned commit when available, or to documentation URLs otherwise; the project is a BMAD v7 module.",
     "highlights": [
-      "Includes a one-command path to turn a repository or documentation URL into a skill.",
-      "Tests generated skills and records results in a test report.",
-      "Requires Node.js 22 or later, Python 3.11 or later, and uv."
+      "Creates verified instruction files for AI agents.",
+      "Links instructions to source lines or documentation URLs.",
+      "Includes a one-command repo or documentation URL workflow."
     ],
-    "readmeHash": "40e226f44dfbde6c0ae714ae6a44bd7873ca3368d63b5cc0864679b60a58092c",
-    "generatedAt": "2026-12-19T21:34:51.296Z",
+    "readmeHash": "bd68297b564340ef53f8d2b60bb29c1d77c98cf6485fc51f191182d2a05c3a82",
+    "generatedAt": "2026-12-20T05:23:25.435Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2446,14 +2446,14 @@
     "auditedAt": "2026-11-23T19:34:32.002Z"
   },
   "IVRZ-da/agentiker-code-intel": {
-    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. Its tools include symbol lookup, references, dependency and impact analysis, and AST-based refactoring across the languages listed in the README.",
+    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search, symbol navigation, refactoring, and analysis tools using tree-sitter, ast-grep, and LSP. Its README lists support for 10 languages and tools for tasks including dependency analysis, diagnostics, code editing, and impact analysis.",
     "highlights": [
-      "Provides 70 code intelligence tools",
-      "Supports 10 listed languages",
-      "Refactoring tools include dry-run options"
+      "Includes 70 tools organized into five profiles.",
+      "Supports C, C++, Go, Java, JavaScript, Python, Rattle, Rust, TSX, and TypeScript.",
+      "Refactoring tools include dry-run options."
     ],
-    "readmeHash": "c03ef45be5f76565f3b906f0ccf686d2f69ba00cb164285039245fb669fbc48f",
-    "generatedAt": "2026-12-19T21:35:06.004Z",
+    "readmeHash": "4477b733e39f49196c70d67a9b33b9c2e9c1311e82f63b280ce7cbeda1114772",
+    "generatedAt": "2026-12-20T05:23:36.696Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2718,14 +2718,14 @@
     "auditedAt": "2026-07-13T09:08:23.245Z"
   },
   "hermes-labs-ai/lintlang": {
-    "summary": "LintLang is a static linter for AI agent instructions, prompts, and tool definitions; scans run locally without a model. It can scan supported files individually or compare directives across files with orchestration mode, and reports findings with rule codes and suggested fixes.",
+    "summary": "LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can flag issues such as broken paths, conflicting instructions, and missing tool descriptions.",
     "highlights": [
-      "Scans files from a project root or a specified path.",
-      "Supports CI checks and integrations with agent tools and editors.",
-      "Offers CLI, browser playground, and package-manager installation options."
+      "Run scans from the command line with `uvx lintlang scan`.",
+      "Compare instructions across files with `--orchestration`.",
+      "Can be used for read-only pull request checks."
     ],
-    "readmeHash": "86158bddc34cf33a40bc8dd18dcad021dfadb6e2909b1eefed66f08a96d76be6",
-    "generatedAt": "2026-12-19T21:34:56.178Z",
+    "readmeHash": "7585b9eff44fc7aa0b867c87a5a9b04da85a894f1364498f97e5a42c92a2f495",
+    "generatedAt": "2026-12-20T05:23:29.633Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3554,14 +3554,14 @@
     "auditedAt": "2026-10-26T14:38:34.453Z"
   },
   "wjgoarxiv/lithermes": {
-    "summary": "LitHermes is an add-on for Hermes Agent that guides tasks through goal-setting, testing, and reporting what was checked or remains open. It can save a handoff note in `HANDOFF.md` so a later session in the same project can resume an unfinished goal.",
+    "summary": "LitHermes is an add-on for Hermes Agent that checks work against a stated goal and reports what it verified and what remains unchecked. It can save unfinished work and the next step to `HANDOFF.md` for a later session in the same project.",
     "highlights": [
-      "Adds `lit` task workflows to Hermes Agent.",
-      "Supports planning, reviewing, and research commands.",
-      "Saves handoff notes with results and next steps."
+      "Use `lit` to start a checked task.",
+      "Supports planning, research, and work-review commands.",
+      "Offers handoff notes and unfinished-goal recaps."
     ],
-    "readmeHash": "557c479e204f0b84dffdfa261ff1664b71ff95f4e3d98e6f4428e13327729203",
-    "generatedAt": "2026-12-19T21:35:14.642Z",
+    "readmeHash": "8cccce34f6a08c2662b59d321b811136049b727b31addf8bde8b9d422c3b3b69",
+    "generatedAt": "2026-12-20T05:23:42.392Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3702,14 +3702,14 @@
     "audit": "pass"
   },
   "rlaope/oh-my-hermes": {
-    "summary": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel graph-based runs, task-specific model routing, and on-demand specialist skills. It also provides reviewed long-term memory, optional language-server tools, and a terminal interface for monitoring and steering runs.",
+    "summary": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel graph-based runs, specialist skills, lane-specific model selection, and long-term memory. It includes a terminal UI and a desktop app, and reports work as verified only after a test, review, or CI gate passes.",
     "highlights": [
       "Runs ready graph nodes in parallel with separate write scopes.",
-      "Routes work categories to configurable model chains.",
-      "Reviews memory candidates and ranks recall for each task."
+      "Routes lanes by work category to configurable model chains.",
+      "Reviews memory candidates and ranks recall for the next session."
     ],
-    "readmeHash": "eeb32afd7b92081ae138347fa362db177d4834d9d943986fb56620e91be192ee",
-    "generatedAt": "2026-12-18T11:18:54.210Z",
+    "readmeHash": "15950fc452c3c496916d152310eead6c87d504a387263b5b12ef89d0abefe0f8",
+    "generatedAt": "2026-12-20T05:23:43.797Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3754,18 +3754,17 @@
     "audit": "pass"
   },
   "iranee/fnos-hermes-agent": {
-    "summary": "Hermes Agent for fnOS is an AI assistant application for Feiniu NAS, installed through the fnOS app center as an FPK package. It includes a web control panel for configuration and service management, and an embedded Hermes WebApp for conversations. The README lists support for multiple messaging channels, image and file inputs, model fallback, and backup and restore of user data.",
+    "summary": "Hermes Agent for fnOS is an AI assistant app deployed through the fnOS app center as an FPK package. It includes a web control panel for configuration and service management, with an embedded official Hermes WebApp for conversations.",
     "highlights": [
-      "Supports WeChat, QQ, Feishu, WhatsApp, and Telegram channels.",
-      "Backs up conversations, memories, skills, settings, and workspace data.",
-      "Provides model fallback when the primary model fails."
+      "Supports chat through WeChat, QQ, Feishu, WhatsApp, and Telegram.",
+      "Can back up and restore chats, memories, skills, settings, and workspace data.",
+      "Provides model selection, fallback configuration, and service controls."
     ],
-    "readmeHash": "3f92e7870e063100d8aded510a557db35c9d52843c80081346cef4b47de8193a",
-    "generatedAt": "2026-12-03T07:54:38.733Z",
+    "readmeHash": "b40e9f2420cf24f7a13959e2a26665fcc58f09ef816a4d6f6d542a264cf297fc",
+    "generatedAt": "2026-12-20T05:23:43.874Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:06:30.798Z"
+    "audit": "pass"
   },
   "silent-reader-cn/hermes-anywhere": {
     "summary": "Hermes Anywhere is a Flutter and Cupertino client for Hermes Agent, with the same interface and sessions on Windows and Android. It supports streaming chat, session management, workspace tools, Kanban boards, and usage insights; the Windows installer bundles a WebUI backend and Python 3.11 runtime.",
@@ -4573,14 +4572,14 @@
     "audit": "pass"
   },
   "bluechatbox/hermes-bluechatbox": {
-    "summary": "BlueChatBox for Hermes Agent lets you chat with your Hermes agent through BlueChatBox on iPhone, Android, Mac, and the web. It supports text, files, photos, voice notes, group chats, scheduled jobs, and optional end-to-end encryption.",
+    "summary": "This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice notes, reactions, buttons, scheduled job delivery, and optional end-to-end encryption.",
     "highlights": [
-      "Link an agent to your BlueChatBox account with CLI commands.",
-      "Send and receive messages, files, photos, and voice notes.",
-      "Manage scheduled jobs from BlueChatBox chats."
+      "Connects an agent to a BlueChatBox account",
+      "Supports group chats and scheduled job delivery",
+      "Optional end-to-end encryption via Chat Info"
     ],
-    "readmeHash": "4b896cce193ff69d30bcb03fa866074f9e7f41d57a7e9b424b980a2874aacb64",
-    "generatedAt": "2026-12-18T05:44:27.158Z",
+    "readmeHash": "85a6a664f0730a672372e20c9cd633bb2b35307e918f8a888c1f85772d5b1079",
+    "generatedAt": "2026-12-20T05:23:50.277Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

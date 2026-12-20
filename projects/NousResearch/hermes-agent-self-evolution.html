@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NousResearch/hermes-agent-self-evolution — Hermes Agent Core &amp; Official | Hermes Atlas</title>
-<meta name="description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills…">
+<meta name="description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses…">
 <link rel="canonical" href="https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution">
 <meta property="og:title" content="NousResearch/hermes-agent-self-evolution — Hermes Atlas">
-<meta property="og:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills…">
+<meta property="og:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NousResearch/hermes-agent-self-evolution — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills…">
+<meta name="twitter:description" content="Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-self-evolution&amp;subtitle=%E2%9A%92+Evolutionary+self-improvement+for+Hermes+Agent+%E2%80%94+optimize+skills%2C+prompts%2C+and+code+using+DSPy+%2B+GEPA&amp;kind=project+%C2%B7+core">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution#software",
   "name": "hermes-agent-self-evolution",
-  "description": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills against constraints and a held-out evaluation, then saves results; applying changes overwrites the source skill only when the run is judged improved.",
+  "description": "Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses evaluation datasets, checks candidate skills against constraints, and compares baseline and evolved versions on held-out examples; applying a skill requires a significant improvement.",
   "url": "https://hermesatlas.com/projects/NousResearch/hermes-agent-self-evolution",
   "codeRepository": "https://github.com/NousResearch/hermes-agent-self-evolution",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "NousResearch",
     "url": "https://github.com/NousResearch"
   },
-  "dateModified": "2026-12-19T21:32:45.000Z",
+  "dateModified": "2026-12-20T04:49:54.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6019
+    "userInteractionCount": 6022
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     <span><span class="meta-label">maintainer</span>Nous Research</span>
-    <span><span class="meta-label">updated</span>2026-12-19</span>
+    <span><span class="meta-label">updated</span>2026-12-20</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize skills using evaluation data and execution traces. It checks evolved skills against constraints and a held-out evaluation, then saves results; applying changes overwrites the source skill only when the run is judged improved.</p>
+    <p class="summary-text">Hermes Agent Self-Evolution uses DSPy with GEPA, or optionally MIPROv2, to optimize Hermes Agent skills through model calls and evaluation. It builds or reuses evaluation datasets, checks candidate skills against constraints, and compares baseline and evolved versions on held-out examples; applying a skill requires a significant improvement.</p>
     <ul class="summary-highlights">
-      <li>Supports synthetic, session-based, and golden evaluation datasets.</li>
-      <li>Evaluates changes on held-out examples with a paired permutation test.</li>
-      <li>No GPU training is required; runs use API calls.</li>
+      <li>Supports synthetic, sessiondb, and golden evaluation datasets.</li>
+      <li>Writes run artifacts, metrics, and optimizer logs.</li>
+      <li>No GPU training is required.</li>
     </ul>
   </div>
 </section>
@@ -238,10 +238,21 @@ paired permutation test. The run only counts as <strong>improved</strong> when t
 positive <em>and</em> significant (p &lt; 0.05) — a 5-example holdout needs a clean
 sweep to get there, so grow the dataset to make smaller gains detectable.
 For grouped data, each conversation gets one vote (its mean score), not
-one per turn. Repeated normalized tasks and overlapping conversation
-groups are rejected. Keep a fresh holdout for each independent claim;
+one per turn. After dataset construction, <code>--apply</code> skips optimization if
+even a clean sweep cannot reach significance. Dataset generation or mining
+may already have used model calls. Omit <code>--apply</code> to explore anyway; the
+same warning appears but the run continues. Five votes are a minimum,
+not a guarantee that a real gain will be detected.
+Repeated normalized tasks and overlapping conversation
+groups are rejected. Before optimization, the CLI warns about pairs of tasks across splits
+with token-set Jaccard similarity ≥ 0.90. Check these for repeated requests before trusting
+a gain. Similar wording can mean opposite things, so the warning never moves or drops rows.
+<code>near_duplicate_pairs_by_split</code> in completed run metrics counts pairs, not individual tasks.
+A zero count does not rule out paraphrases. Keep a fresh holdout for each independent claim;
 reusing it to select among runs invalidates the nominal significance.
-An incomplete holdout gives no verdict. A heuristic run cannot <code>--apply</code>.
+An incomplete holdout gives no verdict. For non-streaming Chat Completions,
+the skill pipeline requires an explicit <code>finish_reason: "stop"</code> on the
+returned message, even if its text parses. A heuristic run cannot <code>--apply</code>.
 Significant keyword gains record <code>proxy_gain</code> and exit 3, not <code>improved</code>:
 adding words like “decimal sum” can raise overlap while breaking a numeric-only
 contract. Reproduce with <code>python -m tests.skills.check_proxy</code> (32 local Ollama
@@ -249,8 +260,20 @@ calls, <code>qwen2.5:3b-instruct</code>). This is a contrastive control, not an 
 how often optimizers game a metric. A judge score is also not ground truth.</li>
 <li>Writes <code>baseline_skill.md</code>, <code>evolved_skill.md</code>, <code>skill.diff</code>, <code>metrics.json</code>
 and the optimizer logs to <code>output/&lt;skill&gt;/&lt;timestamp&gt;/</code>. <code>--apply</code>
-overwrites the source <code>SKILL.md</code>, and only for an improved run.</li>
+overwrites the source <code>SKILL.md</code>, and only for an improved run.
+<code>elapsed_seconds</code> measures from dataset construction through the run's
+verdict or stop, excluding initial setup and any later <code>--apply</code> write.
+<code>optimization_seconds</code> measures optimizer setup and compilation only, when
+completed. Older completed runs stored only this shorter interval in
+<code>elapsed_seconds</code>; don't compare those values as total run times.</li>
 </ol>
+<p><code>metrics.json</code> breaks down <code>lm_budget.calls</code> by role in <code>lm_budget.calls_by_stage</code>.
+<code>before_run</code> separates prior charges on a reused factory. The other entries
+cover dataset construction, optimization, lesson probes and holdout scoring.
+An empty entry means the stage used no calls; skipped stages are absent.
+These are shared budget charges (including cache hits), not HTTP attempts,
+tokens or dollars. Refused calls are counted separately in <code>refused_calls</code>.
+Use a dedicated factory per concurrent run to keep the breakdown attributable.</p>
 <table>
 <thead>
 <tr>
@@ -272,7 +295,7 @@ overwrites the source <code>SKILL.md</code>, and only for an improved run.</li>
 </tr>
 <tr>
 <td>4</td>
-<td>Skipped: too few examples (needs ≥2 train and ≥1 holdout)</td>
+<td>Skipped: need ≥2 train and ≥1 holdout row; <code>--apply</code> also needs ≥5 independent holdout votes at α=0.05</td>
 </tr>
 </tbody></table>
 <p><code>python -m evolution.core.dataset_builder audit PATH</code> exits nonzero for repeated
@@ -281,6 +304,16 @@ in the loaded splits, not source line numbers. The optimizer ignores case and
 punctuation around words when identifying repeats. If different answers share
 one visible task, include the missing evidence or remove the ambiguity; changing
 case IDs alone cannot distinguish the inputs.</p>
+<h4>Observed token usage</h4>
+<p><code>metrics.json</code> → <code>lm_budget.observed_usage</code> reports DSPy usage by role, including
+usage returned before a failure. <code>entries</code> counts nonempty usage records, not
+requests. Each token sum has its own coverage count: <code>cache_read_tokens: 0</code>
+with <code>cache_read_tokens_entries: 1</code> means one explicit zero. A missing field
+means no observation. Cache reads and writes are part of <code>prompt_tokens</code>.</p>
+<p>These are partial observations, <strong>not a bill</strong>. Replayed responses and fresh
+responses without usage can both have no entry. DSPy may combine several
+candidates into one entry, even when some lack usage. Do not infer request
+counts, complete coverage, or provider charges from these sums.</p>
 <h4>Literal answers without a model judge</h4>
 <p>For tasks with one canonical answer, use <code>--eval-source golden --metric exact</code>.
 The default judge rejects golden datasets containing <code>exact:</code> or <code>json:</code> labels
@@ -420,7 +453,7 @@ this is not an estimate for other judges or open-ended tasks.</p>
 <ol>
 <li><strong>Size limits</strong> — Skills ≤15KB, tool descriptions ≤500 chars</li>
 <li><strong>Growth limit</strong> — At most +20% over the baseline skill</li>
-<li><strong>Content retention</strong> — Keeps ≥80% of the baseline's commands, flags, paths and code snippets (an LLM judge can't see why a hard-won detail exists, so deletions are otherwise free)</li>
+<li><strong>Content retention</strong> — Keeps ≥80% of the baseline's commands, flags, paths and code snippets, at least half the body, and marked warning lines. GEPA asks for a repair before scoring a proposal that violates these checks or embeds a second skill header. The full file is still checked before holdout.</li>
 <li><strong>Valid structure</strong> — YAML frontmatter with <code>name</code> + <code>description</code>, non-empty body</li>
 <li><strong>Full test suite</strong> (<code>--run-tests</code>) — run <code>pytest tests/ -q</code> in a disposable local clone of HEAD with the evolved skill in place. Only use trusted repositories; this is not sandboxing. The source skill must match a tracked file. Uses the original venv or current interpreter. Tests may not exercise skill semantics.
 Nested skill headers, removal of over half the body and edits to lines starting with Warning, Important, Caution, Incident or Never also fail. Review other prose manually.</li>
