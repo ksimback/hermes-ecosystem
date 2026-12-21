@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IVRZ-da/agentiker-scout — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta name="description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta property="og:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta property="og:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/IVRZ-da/agentiker-scout">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IVRZ-da/agentiker-scout — Hermes Atlas">
-<meta name="twitter:description" content="agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
+<meta name="twitter:description" content="agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentiker-scout&amp;subtitle=Unified+analysis%2C+bug-hunt+%26+web-research+plugin+for+Hermes+Agent+%E2%80%94+43+tools+across+code+analysis%2C+vulnerability+scanning%2C+and+autonomous+research&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout#software",
   "name": "agentiker-scout",
-  "description": "agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing findings, tracking bug-hunt sessions, and saving, comparing, and exporting research.",
+  "description": "agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing findings, tracking bug-hunt sessions, and saving, comparing, and exporting research.",
   "url": "https://hermesatlas.com/projects/IVRZ-da/agentiker-scout",
   "codeRepository": "https://github.com/IVRZ-da/agentiker-scout",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "IVRZ-da",
     "url": "https://github.com/IVRZ-da"
   },
-  "dateModified": "2026-12-19T13:15:34.000Z",
+  "dateModified": "2026-12-21T13:50:01.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-19</span>
+    <span><span class="meta-label">updated</span>2026-12-21</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agentiker-scout is a Hermes plugin combining code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing findings, tracking bug-hunt sessions, and saving, comparing, and exporting research.</p>
+    <p class="summary-text">agentiker-scout is a Hermes plugin that combines code and architecture analysis, pattern-based vulnerability scanning, and web research. It includes tools for reviewing findings, tracking bug-hunt sessions, and saving, comparing, and exporting research.</p>
     <ul class="summary-highlights">
       <li>Provides 20 analysis, 14 bug-hunt, and 17 research tools.</li>
       <li>Shares patterns between analysis and bug-hunt scans.</li>
-      <li>Supports end-to-end web research and stored-result management.</li>
+      <li>Supports recurring analysis and research runs.</li>
     </ul>
   </div>
 </section>
@@ -231,11 +231,11 @@ bug_hunt_pattern(action="list_categories")
 
 &lt;!-- README_AUTO --&gt;
 
-[![Version](https://img.shields.io/badge/version-0.6.66-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-4014%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+[![Version](https://img.shields.io/badge/version-0.6.69-blue.svg)]() [![Tests](https://img.shields.io/badge/tests-4025%20tests-green.svg)]() [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**Version:** 0.6.66
+**Version:** 0.6.69
 
-**Tests:** 4014 tests
+**Tests:** 4025 tests
 
 **Tools (51):**
 
@@ -310,30 +310,46 @@ bug_hunt_pattern(action="list_categories")
 
 ### Recent Changelog
 
-## [0.6.66] — 2026-12-19
+## [0.6.69] — 2026-12-21
 
-### Nachzug: S020 geschaerft, Hooks-Baseline, Finding-Klasse
+### Konsolidierung D: Nutzungs-Messung mit Fehlerflag wie code_intel
 
+- `shared/usage.py`: `_is_error()` aus code_intel übernommen — Fehlerflag aus dem
+  Host-Vertrag (`status` ok/error, `error_type`, `error_message`, `is_error`,
+  `error`) statt nur `error`/`is_error`. Jede Zeile traegt jetzt zusaetzlich
+  `status`. Vorher stand in jeder Zeile `error=false`, auch bei gescheiterten
+  Aufrufen.
+- Tests (`tests/test_usage_log.py`): 6 neue Faelle (status error/ok, Alias-Werte,
+  error_type ohne status, explizite Flags, `args`-Schluessel).
 
-## [0.6.65] — 2026-12-19
+## [0.6.68] — 2026-12-21
 
-### Bug-Hunt-Konvergenz: Baseline, Diff-Scope, Exclude, Preset-Flag, Report-Metriken
+### Konsolidierung A: Skill-Frontmatter und Dispatcher-Beispiele
 
-Hintergrund (unitos-planer, 26 Sessions): 4412 Auto-Findings mit 99,5 % false_positive,
-je Session bis 500 neu triagiert; die letzten 6 manuellen Runden bestanden zu 100 % aus
-Residuen der Vorrunde. T002/C002/C007 trugen darueber 0 Signal.
+- `skills/SKILL.md`: Frontmatter nach Hermes-Spec erweitert (`license`,
+  `metadata.hermes.{tags,related_skills}` statt Top-Level-Tags), Version auf
+  0.6.68. Kopf-Hinweis: drei Namespace-Dispatcher (`analysis`, `bughunt`,
+  `research`) mit `op=`, alte Namen nur noch als `op`-Wert.
+- Alle Legacy-Aufrufbeispiele im Skill auf Dispatcher-Form umgeschrieben
+  (`bug_hunt_scan(...)` → `bughunt(op="scan", …)`, `analysis_inspect(depth=3)` →
+  `analysis(op="inspect", depth=3)`, `research_start(...)` →
+  `research(op="start", …)`, `code_security_scan` → `code_review(op="security_scan")`).
 
+## [0.6.67] — 2026-12-21
 
-## [0.6.64] — 2026-12-16
+### Konsolidierung A: System-Prompt-Sektion, Abgabe-Mapping/Baseline
 
-### R22-D1 — Suchausfall: leere Suche von "Firecrawl nicht erreichbar" trennen, einmal nachfassen
-
-Hintergrund: Firecrawl `/v1/search` antwortet auch bei toter Suche (alle
-SearXNG-Engines ausgefallen) mit HTTP 200, `data: []` und
-`warning: "No search results found"`. Der Orchestrator meldete dafuer pauschal
-"Firecrawl nicht erreichbar oder leere Suche" und brach nach dem ersten leeren
-Versuch ab.
-
+- **System-Prompt-Sektion** (`__init__.py`): `register()` registriert jetzt
+  `ctx.register_system_prompt_section("scout", _STEERING_TEXT)` — minimal, nur
+  bughunt-Dispatcher (Start/Finding/Triage/Report) plus Bridge-Beispiel; aeltere
+  Hermes-Versionen ohne die API bekommen nur eine Debug-Zeile. Die Sektion wandert
+  in Phase 2 mit bughunt nach code_intel. Tests:
+  `tests/test_system_prompt_section.py` (5 Tests).
+- **Abgabe-Doku** (`references/abgabe-mapping.md`, `references/abgabe-baseline.md`):
+  Op-Mapping je Domain (analysis → code_intel inkl. zwei echte Verluste
+  framework/ui_gap, research → Firecrawl, bughunt → code_intel Phase 2),
+  Streichliste, Eager-Schema- und Usage-Baseline (scout 3 Dispatcher/17.788 Zeichen,
+  code_intel 7/19.511 Zeichen von 4.900 Tokens Budget).
 
 &lt;!-- END README_AUTO --&gt;
 

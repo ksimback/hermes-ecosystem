@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that helps check task work and save progress for a later session. Add `lit` to a request to set a goal, run a failing…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide tasks through goal setting, testing, and reporting what was checked or remains…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that helps check task work and save progress for a later session. Add `lit` to a request to set a goal, run a failing…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide tasks through goal setting, testing, and reporting what was checked or remains…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that helps check task work and save progress for a later session. Add `lit` to a request to set a goal, run a failing…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide tasks through goal setting, testing, and reporting what was checked or remains…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that helps check task work and save progress for a later session. Add `lit` to a request to set a goal, run a failing test before the fix, check the result, and report what was and was not checked; `/lit-handoff` saves the result and next step to `HANDOFF.md`.",
+  "description": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to `HANDOFF.md` so a later session in the same project can resume.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-20T09:53:34.000Z",
+  "dateModified": "2026-12-21T13:42:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-20</span>
+    <span><span class="meta-label">updated</span>2026-12-21</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that helps check task work and save progress for a later session. Add `lit` to a request to set a goal, run a failing test before the fix, check the result, and report what was and was not checked; `/lit-handoff` saves the result and next step to `HANDOFF.md`.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to `HANDOFF.md` so a later session in the same project can resume.</p>
     <ul class="summary-highlights">
-      <li>Supports task planning, work review, and research commands.</li>
-      <li>Resumes unfinished goals in the same project.</li>
+      <li>Offers plan, research, review, and handoff commands.</li>
+      <li>Reports when a check remains open.</li>
     </ul>
   </div>
 </section>
@@ -173,7 +173,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/demo.webp" width="960" alt="A silent loop of a Hermes session with LitHermes, in eight captioned steps. The LIT skin draws the welcome banner, and the prompt &quot;lit fix the --shout flag so it prints capitals, with a test&quot; starts the work while the thinking line shows a flame face and fire words: igniting, sparking, stoking. goal_set writes criterion C1 down at 0/1, npm test fails with exit 1, and it passes after the patch. node greet.js --shout Ada prints HELLO, ADA!, goal_complete runs, and /litgoal prints the goal card: proof 1/1, runs R001 ✗ exit 1, R002 ✓ and R003 ✓, gate OPEN ✓ and DONE ✓."><br><sub>One request from start to finish: the criterion written down first, a red and a green run, the open gate, and the goal card that <code>/litgoal</code> prints. The card is LitHermes' own output, drawn by its own card code; the Hermes screen around it is redrawn.</sub></p> 
 
 <h3>Install</h3>
-<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.9</code>. Run this once, in any terminal:</p>
+<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.11</code>. Run this once, in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <p>This line asks nothing. It copies the plugin into your Hermes home, switches it on in <code>config.yaml</code> after a backup, and keeps the models, skin and reply style you already chose. When it finishes, restart the Hermes CLI and any running gateway, because Hermes loads a new plugin only when it starts.</p>
@@ -205,6 +205,11 @@
 <td>Think before building</td>
 <td><code>lit plan &lt;task&gt;</code></td>
 <td>A written plan. No code changes until you answer <code>yes</code></td>
+</tr>
+<tr>
+<td>Check a plan before or during its run</td>
+<td><code>lit crucible</code></td>
+<td>How the plan would most likely fail, or mid-run: continue, fix or stop</td>
 </tr>
 <tr>
 <td>Let a plan run on its own</td>
@@ -240,7 +245,7 @@
 <p>On a Telegram gateway, the plan and loop commands are <code>/lit_plan</code> and <code>/lit_loop</code>. <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/skills.md">All 42 skills, with pictures</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#commands-and-settings">every command and setting</a></p>
 <h3>What you see</h3>
 <p>Every picture here is drawn by LitHermes's own code, from made-up projects.</p>
-<p><strong>While it works,</strong> a card sits under the prompt in <code>hermes --tui</code>. It shows the goal, how much of it is proven, what comes next, and the helpers working beside it. The classic CLI prints the same goal as a card in the reply, and in Hermes Desktop 0.23 or later you can switch on <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#in-hermes-desktop">a pane for it</a>.</p>
+<p><strong>While it works,</strong> a card sits under the prompt in <code>hermes --tui</code>. It shows the goal, how much of it is proven, what comes next, and the helpers working beside it. The classic CLI prints the same goal as a card in the reply, and in Hermes Desktop 0.23 or later you can switch on <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#in-hermes-desktop">a pane for it</a>, which has not yet been tried in the live app.</p>
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/showcase/tui-working.webp" width="860" alt="The goal card in hermes --tui: the GATE stage, proof two of three, the goal about commas in quoted CSV fields, the passing run R001, three helper lanes, the loaded skills, context at 31 percent and a closed gate."></p>
 
 <p><strong>When a file changes after the test ran,</strong> the card says so. The old result stops counting, and the goal stays closed until the test runs again.</p>

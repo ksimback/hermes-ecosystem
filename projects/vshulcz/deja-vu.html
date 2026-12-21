@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
+<meta name="description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
+<meta property="og:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and…">
+<meta name="twitter:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Zero-cloud+local+memory+for+Claude+Code%2C+Codex%2C+Cursor%2C+OpenCode%2C+Gemini+CLI+%28%2B50+more%29.+Indexes+session+logs+on+disk%2C+local+MCP+server%2C+sub-ms+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable notes.",
+  "description": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-20T09:34:39.000Z",
+  "dateModified": "2026-12-21T15:18:02.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1956
+    "userInteractionCount": 1963
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Go</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-20</span>
+    <span><span class="meta-label">updated</span>2026-12-21</span>
   </div>
 
   <div class="actions">
@@ -141,9 +141,9 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes local session transcripts from supported coding agents, making existing history searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable notes.</p>
+    <p class="summary-text">deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
     <ul class="summary-highlights">
-      <li>Searches existing transcripts without API keys.</li>
+      <li>Searches existing transcripts across 55 supported agents.</li>
       <li>Transfers goals and open work between agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
@@ -399,7 +399,7 @@ $ deja team sync
 </tr>
 <tr>
 <td><code>deja orient</code></td>
-<td>Recent commands run and files touched in the current project.</td>
+<td>Recent commands, touched files and recurring errors. Use <code>--since 7d --json</code> for the past week with session citations.</td>
 </tr>
 <tr>
 <td><code>deja resume &lt;id&gt;</code></td>
@@ -452,7 +452,7 @@ $ deja team sync
 </thead>
 <tbody><tr>
 <td><code>deja</code></td>
-<td><code>mode</code>, <code>q</code>, <code>scope?</code>, <code>kind?</code>, <code>topic?</code>, <code>body?</code>, <code>harness?</code>, <code>project?</code>, <code>limit?</code></td>
+<td><code>mode</code>, <code>q</code>, <code>scope?</code>, <code>kind?</code>, <code>topic?</code>, <code>body?</code>, <code>harness?</code>, <code>project?</code>, <code>since?</code>, <code>limit?</code></td>
 <td>Mode-specific bounded payload below.</td>
 </tr>
 </tbody></table>
@@ -498,8 +498,8 @@ $ deja team sync
 <tr>
 <td><code>orient</code></td>
 <td>Empty or project topic</td>
-<td><code>project?</code>, <code>scope?</code>, <code>limit?</code></td>
-<td>Frequent project commands and active files.</td>
+<td><code>project?</code>, <code>scope?</code>, <code>since?</code>, <code>limit?</code></td>
+<td>Frequent project commands, active files and recurring errors.</td>
 </tr>
 <tr>
 <td><code>remember</code></td>
@@ -1218,6 +1218,9 @@ $ deja team sync
 </tbody></table>
 
 
+<p><strong>Optional per-turn recall for OpenClaw.</strong> OpenClaw 2026.8.1 and later require <code>hooks.allowConversationAccess</code> for the plugin’s <code>before_prompt_build</code> hook. This permission lets deja match the current prompt against its local session index and supply relevant history to the model. Session-start recall works without this permission. To opt in, run</p>
+<pre><code class="language-sh">openclaw config set plugins.entries.deja-vu.hooks.allowConversationAccess true
+</code></pre>
 <p>Standalone agent skills (<code>npx skills add https://github.com/vshulcz/deja-vu --skill deja-search</code>, <code>openclaw skills install @vshulcz/deja-search</code>, <code>hermes skills install vshulcz/deja-vu/skills/deja-search</code>) drive the installed <code>deja</code> binary.</p>
 </details>
 
@@ -1341,11 +1344,11 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.7K</div>
+        <div class="stars">★ 70.8K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.2K</div>
+        <div class="stars">★ 75.6K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>rlaope/oh-my-hermes — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that runs specialist agents in parallel and does not patch or replace Hermes. It can turn a task into a…">
+<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planning workflows, model routing, and reviewed long-term memory without…">
 <link rel="canonical" href="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs specialist agents in parallel and does not patch or replace Hermes. It can turn a task into a…">
+<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planning workflows, model routing, and reviewed long-term memory without…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta name="twitter:description" content="oh-my-hermes is an operating layer for Hermes Agent that runs specialist agents in parallel and does not patch or replace Hermes. It can turn a task into a…">
+<meta name="twitter:description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planning workflows, model routing, and reviewed long-term memory without…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=oh-my-hermes&amp;subtitle=%E2%9A%9A+The+agentic+coding+framework+built+for+hermes+agent&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/rlaope/oh-my-hermes#software",
   "name": "oh-my-hermes",
-  "description": "oh-my-hermes is an operating layer for Hermes Agent that runs specialist agents in parallel and does not patch or replace Hermes. It can turn a task into a graph of nodes, select models by work category, and verify results before reporting completion; it also provides long-term memory and a terminal user interface.",
+  "description": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planning workflows, model routing, and reviewed long-term memory without patching or replacing Hermes. It also provides a terminal UI, specialist skills loaded by a router, and a desktop app for working with Hermes bots.",
   "url": "https://hermesatlas.com/projects/rlaope/oh-my-hermes",
   "codeRepository": "https://github.com/rlaope/oh-my-hermes",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "rlaope",
     "url": "https://github.com/rlaope"
   },
-  "dateModified": "2026-12-20T12:44:15.000Z",
+  "dateModified": "2026-12-21T15:50:58.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6809
+    "userInteractionCount": 6836
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-20</span>
+    <span><span class="meta-label">updated</span>2026-12-21</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that runs specialist agents in parallel and does not patch or replace Hermes. It can turn a task into a graph of nodes, select models by work category, and verify results before reporting completion; it also provides long-term memory and a terminal user interface.</p>
+    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planning workflows, model routing, and reviewed long-term memory without patching or replacing Hermes. It also provides a terminal UI, specialist skills loaded by a router, and a desktop app for working with Hermes bots.</p>
     <ul class="summary-highlights">
-      <li>Runs graph nodes in parallel with separate write scopes.</li>
-      <li>Selects model chains and reasoning effort by work category.</li>
-      <li>Requires a passed test, review, or CI gate for verified status.</li>
+      <li>Agents and DAG workflows run independent steps in parallel.</li>
+      <li>Model chains and reasoning effort are configurable by work category.</li>
+      <li>Memory candidates are reviewed, and recall packs are ranked for each task.</li>
     </ul>
   </div>
 </section>
@@ -169,7 +169,7 @@
 <br>
 <br>
 
-<p><strong>Give Hermes a task. Follow each agent, check the result and keep the same goal across attempts.</strong></p>
+<p><strong>The agentic coding framework built for Hermes-Agent</strong></p>
 <p><a href="https://github.com/rlaope/oh-my-hermes/releases"><img src="https://img.shields.io/github/v/release/rlaope/oh-my-hermes?color=6C48B5&amp;labelColor=08070D&amp;logo=github&amp;style=flat-square" alt="GitHub Release" loading="lazy" decoding="async"></a>
 <a href="https://www.npmjs.com/package/oh-my-hermes"><img src="https://img.shields.io/npm/dt/oh-my-hermes?color=6FD1A0&amp;labelColor=08070D&amp;logo=npm&amp;label=downloads&amp;style=flat-square" alt="npm downloads" loading="lazy" decoding="async"></a>
 <a href="https://github.com/rlaope/oh-my-hermes/graphs/contributors"><img src="https://img.shields.io/github/contributors/rlaope/oh-my-hermes?color=B9A3E9&amp;labelColor=08070D&amp;style=flat-square" alt="GitHub Contributors" loading="lazy" decoding="async"></a>
@@ -192,40 +192,38 @@ omh setup
 
 <h3>What you get</h3>
 <ul>
-<li><p><strong>OMH Native TUI (<code>omh</code>).</strong><br>
-Bare <code>omh</code> opens OMH's own TUI on Hermes' gateway; switch its launch look with <code>/theme</code>.<br>
-<code>/dag &lt;task&gt;</code> prints the box graph, then a live lane tree with each lane's model, effort and tokens.<br>
-Steer or interrupt an agent from the agent list, run a <code>!</code> shell line, and rewind with Esc Esc.</p>
-</li>
 <li><p><strong>The right model for every lane.</strong><br>
 Each lane is tagged with a work category: <code>ultrabrain</code>, <code>deep</code>, <code>visual-engineering</code>, <code>quick</code> and more.<br>
 The category picks that lane's model chain and reasoning effort, and you can edit every chain.<br>
 When a provider rejects a model, the chain moves to the next one instead of silently downgrading.<br>
 <code>omh model</code> opens the picker; <a href="https://github.com/rlaope/oh-my-hermes/blob/main/docs/INSTALLATION.md#guided-model-setup">see which model runs each lane</a>.</p>
 </li>
-<li><p><strong><code>/dag &lt;task&gt;</code> graph runs.</strong><br>
-Your goal becomes a graph of small nodes, and the ready ones run in parallel.<br>
-Each node runs on its category's model and effort; nodes running at once never share a write scope.<br>
-A separate node checks the goal, and failed nodes are repaired before the report.</p>
+<li><p><strong>Long-term memory you can trust.</strong><br>
+Nothing is remembered silently: each candidate is kept, refused or deferred with a written reason.<br>
+The next session gets a recall pack ranked for its task and cut to a token budget.<br>
+Hermes-owned memory files are not directly modified; memory review can inspect them read-only.</p>
 </li>
-<li><p><strong>Expert skills on demand.</strong><br>
-A hundred-plus <code>omh-*</code> specialists: frontend, backend, Rust, security review, verification gates.<br>
-You never call them; the router loads the right ones into the run as tool calls.</p>
+<li><p><strong>Agents, DAG and Persistent.</strong><br>
+Use <strong>Agents</strong> to split independent tasks among agents and run them in parallel.<br>
+<strong>DAG</strong> asks for missing details, plans the work, runs ready steps in parallel and verifies the result.<br>
+<strong>Persistent</strong> keeps working toward your goal and tries a different approach if a fix repeatedly fails.</p>
 </li>
 <li><p><strong>LSP in the loop.</strong><br>
 Definitions, references and renames come from the language server, not text search.<br>
 Aliases, re-exports and shadowed names are renamed by meaning, not by matching text.<br>
 Off by default; enable <code>lsp_tools</code> in the OMH plugin settings.</p>
 </li>
-<li><p><strong>Tuned for local models.</strong><br>
-<code>omh local-setup</code> finds Ollama, llama.cpp, LM Studio or vLLM/MLX on your machine, checks <code>num_ctx</code>, and picks a <code>local-only</code> or <code>hybrid-saver</code> preset.<br>
-On local sessions OMH recovers leaked tool calls, breaks repeat loops, flags "done" right after a failed test, and shows the closest lines when a patch misses.<br>
-Measured across 12 open-weight models (348 runs): up to −57% tokens on <code>gpt-oss-20b</code> and 100% pass rates on <code>qwen4-35b-a3b</code> and <code>gemma-4-31b</code>; <a href="https://omher.app/docs/local-models/">recipes &amp; tiers</a>.</p>
+<li><p><strong>OMH Native TUI (<code>omh</code>).</strong><br>
+Start with <code>/agents &lt;task&gt;</code>, then follow, steer or stop individual agents from the list.<br>
+Use <code>/dag</code> to see which steps are running, what they depend on and which model each one uses.<br>
+Check elapsed time, rounds and review progress with <code>/persistent status</code>. Pause or resume the goal as needed.</p>
 </li>
-<li><p><strong>Long-term memory you can trust.</strong><br>
-Nothing is remembered silently: each candidate is kept, refused or deferred with a written reason.<br>
-The next session gets a recall pack ranked for its task and cut to a token budget.<br>
-Hermes-owned memory files are not directly modified; memory review can inspect them read-only.</p>
+<li><p><strong>Expert skills on demand.</strong><br>
+A hundred-plus <code>omh-*</code> specialists: frontend, backend, Rust, security review, verification gates.<br>
+You never call them; the router loads the right ones into the run as tool calls.</p>
+</li>
+<li><p><strong>Tuned for local models.</strong><br>
+<code>omh local-setup</code> finds Ollama, llama.cpp, LM Studio or vLLM/MLX on your machine, checks <code>num_ctx</code>, and picks a <code>local-only</code> or <code>hybrid-saver</code> preset. On local sessions OMH recovers leaked tool calls, breaks repeat loops, flags "done" right after a failed test, and shows the closest lines when a patch misses.</p>
 </li>
 <li><p><strong>Evidence before "done".</strong><br>
 Every status names its stage and how sure OMH is about it.<br>
