@@ -3634,7 +3634,7 @@ Settle session, routing, Telegram-topic and voice-mode state that landed under t
 
 `recover --source <db> --output <new-db>`
 
-Offline, non-destructive recovery of a damaged `state.db` into a separate clean database; the active database is never replaced. `--inspect-only` reports table readability without creating an output. `--allow-partial` salvages what it can across damaged row ranges and records every skipped range in the JSON report (it cannot be combined with `--inspect-only`). See [Session storage recovery](/docs/user-guide/session-storage-recovery).
+Offline, non-destructive recovery of a damaged `state.db` into a separate clean database; the active database is never replaced. `--inspect-only` reports table readability without creating an output. `--allow-partial` salvages what it can across damaged row ranges and records every skipped range in the JSON report (it cannot be combined with `--inspect-only`); last-resort page-level salvage when table schemas are unreadable requires a `sqlite3` 3.55.0+ shell built with `sqlite_dbpage` on `PATH`. See [Session storage recovery](/docs/user-guide/session-storage-recovery).
 
 `set-journal-mode <wal|delete>`
 

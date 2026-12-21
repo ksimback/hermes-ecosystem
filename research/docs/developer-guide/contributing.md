@@ -137,7 +137,7 @@ Runs
 
 `just check`
 
-`scripts/check`, every blocking lint check; `just check --only health` selects checks
+`scripts/check`, every blocking lint check, on what the diff against `origin/main` can affect (`--full`: the whole tree); `just check --only health` selects checks
 
 `just fix`
 

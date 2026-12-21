@@ -509,7 +509,7 @@ Repin the termux pool archives the rolling pool has retired (the runtime-lib pin
 
 `pm install --test-environment[=EXTRAS]`
 
-Also make the checkout's isolated test environment current, including the developer tools the lockfile pins. `EXTRAS` is comma-separated; without it, `[all]` is selected. `source ./activate` runs this for you. It does not take package names, `--extra`, `--target` or `--tools-only`.
+Also make the checkout's isolated test environment current, including the developer tools the lockfile pins. `EXTRAS` is comma-separated; without it, `[all]` is selected. `source ./activate` runs this for you. Checkouts of one data root whose lockfile, `pyproject.toml`, extras and Python match share one environment under `installs/test-environments/`, built once and never modified; each checkout still imports its own code. Sharing applies only where it is provably isolated; otherwise the checkout keeps its own private environment as before: on Windows, under a custom state folder, or when the lockfile or `pyproject.toml` resolves anything from the filesystem (a local, editable or workspace package besides the project, a local wheel directory, a `uv.toml`, or `[tool.uv]` index, `find-links` or `no-index` settings). An environment no live checkout selects and no running test run uses is deleted after a day unused. Only runs through `scripts/run_tests.sh` count as using one: a tool pointed straight at its interpreter, such as an IDE, does not keep it. A damaged environment a running test run still uses is never rebuilt under it; the sync fails until that run ends. It does not take package names, `--extra`, `--target` or `--tools-only`.
 
 `pm install --trust-recorded`
 

@@ -10,14 +10,20 @@ tip
 
 Video-gen mirrors [Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin) almost line-for-line — if you've built an image-gen backend, you already know the shape. The main differences: a `capabilities()` method advertising modalities/aspect-ratios/durations, and a routing convention (pass `image_url` to use image-to-video, omit it to use text-to-video — the provider picks the right endpoint internally).
 
-## [The unified surface (one tool, two modalities)](#the-unified-surface-one-tool-two-modalities)Copy Anchor Link
+## [The unified surface](#the-unified-surface)Copy Anchor Link
 
-The `video_generate` tool exposes two modalities through one parameter:
+The `video_generate` tool selects an operation from the media you provide:
 
 -   **Text-to-video** — call with `prompt` only. The provider routes to its text-to-video endpoint.
+    
 -   **Image-to-video** — call with `prompt` + `image_url`. The provider routes to its image-to-video endpoint.
-
-Edit and extend are intentionally out of scope. Most backends don't support them and the inconsistency would force per-backend prose into the agent's tool description.
+    
+-   **Reference-to-video** — supply one or more reference lists. Unlike a first frame, these can guide identity, style, motion, or sound without fixing the opening composition.
+    
+-   **Edit or extend** — pass `video_url` with `model_options.operation` on supported families. Seedance 2.5 instead uses a reference clip and `model_options.task` (see below).
+    
+-   **Talking avatar** — pass an image and a speech track on an avatar model.
+    
 
 ## [How discovery works](#how-discovery-works)Copy Anchor Link
 
@@ -178,7 +184,11 @@ What it does
 
 `prompt`
 
-Text instruction (required)
+Text instruction (required; use `""` when supplying a Kling storyboard)
+
+`model_options`
+
+Model-specific controls, advertised as a closed object by `capabilities()`
 
 `image_url`
 
@@ -238,129 +248,155 @@ Advertise the end frame and camera moves with `"supports_end_image": True` and `
 
 ### [Reference-to-video on FAL](#reference-to-video-on-fal)Copy Anchor Link
 
-Passing any reference list routes the FAL job to the family's reference-to-video endpoint. It cannot be combined with `image_url`, `end_image_url` or `camera_motion`. Limits differ by route: direct `FAL_KEY` calls send the endpoint's own field names and get fal's published limits, while the Nous managed route sends the tool's field names (the gateway maps them to the endpoint's fields) and takes only what the gateway admits for that endpoint. Reference video is never sent on the managed route: the gateway cannot bound the input seconds fal bills for it. Counts below come from fal's live schemas (December 2026).
+Both direct FAL and Nous pass native reference fields to the selected endpoint. Managed access requires a price on the gateway; a published schema alone does not guarantee billing availability. Seedance 2.0 base references are direct-only because fal does not publish a price for that endpoint. Hermes never silently changes the selected tier.
 
 Family
 
-Direct FAL: images / videos / audio
+Images / video clips / audio clips
 
-Nous managed route
+Constraints
+
+`seedance-2.5`
+
+30 / 10 / 10
+
+50 files total; reference video is billed alongside output
+
+`seedance-2.0`, `seedance-2.0-mini`, `seedance-2.0-fast`
+
+9 / 3 / 3
+
+12 total; audio needs an image or video
 
 `wan-3.0`, `wan-3.0-prime`
 
 10 / 5 / 5
 
-10 images
-
 `wan-2.6`
 
-0 / 3 / 0 (at least 1 video; 5 or 10 s)
+0 / 3 / 0
 
-not yet
+At least one video; 5 or 10 s
 
 `happy-wan`, `happy-wan-prime`
 
 50 / 10 / 10
 
-50 images, 10 audio clips (owned PCM WAV, see below)
+`minimax-h3`, `minimax-h3-max`, `minimax-h3-max-turbo`
 
-`minimax-h3`
+9 / 3 / 3
 
-9 / 3 / 3 (12 files in all)
-
-9 images
-
-`minimax-h3-max`, `minimax-h3-max-turbo`
-
-9 / 3 / 3 (12 files in all)
-
-not yet
+12 total
 
 `gemini-omni-flash`
 
 10 / 3 / 0
 
-10 images
-
 `kling-o3`
 
 7 / 0 / 0
 
-7 images
+For character elements see below
 
-`grok-imagine`
+`grok-imagine`, `grok-imagine-1.5`
 
-7 / 0 / 0 (at least 1 image; 480p or 720p; 1-10 s)
+7 / 0 / 0
 
-7 images (at least 1)
-
-`grok-imagine-1.5`
-
-7 / 0 / 0 (at least 1 image; 480p or 720p)
-
-behind `grok_15_reference_billing`
+At least one image; 480p or 720p
 
 `happy-horse`
 
-9 / 0 / 0 (at least 1 image)
+9 / 0 / 0
 
-9 images (at least 1)
+At least one image
 
-`seedance-2.0`, `seedance-2.0-mini`, `seedance-2.0-fast`
+`veo3.1`
 
-9 / 3 / 3 (12 files; audio needs an image or video)
+3 / 0 / 0
 
-not yet
+8 seconds only
 
-`seedance-2.5`
+`wan-2.7`
 
-30 / 10 / 10 (50 files in all)
+3 / 3 / 0
 
-not yet
+3 total; 2–10 seconds
 
-"Not yet" means the managed gateway has no rule for that reference endpoint, so the route refuses the request. A reference kind outside these limits is refused with the reason; nothing is dropped. Blank or non-string list entries, and a blank `end_image_url` or `camera_motion`, are refused rather than ignored. Local files and `data:` URLs are uploaded first (fal storage on the direct route, the gateway's fal CDN route on the managed one), and every file of every kind is read and checked before the first upload.
+`flux-3`
 
-#### [Managed rollout switches](#managed-rollout-switches)Copy Anchor Link
+10 / 0 / 0
 
-Some managed inputs depend on a tool gateway update. Each one sits behind a switch in `plugins/video_gen/fal/references.py` (`MANAGED_ROLLOUT`). While a switch is off, the managed route does not advertise the input; a caller that passes it anyway gets an error saying it is waiting on a gateway update and that a direct `FAL_KEY` runs it today. Direct FAL is unaffected. Turn a switch on only after the gateway change is live in production.
+One frame index per image, explicitly timed
 
-Switch
+Use local files, data URLs or fetchable HTTPS URLs. Local files are staged together before upload; uploaded media can be accessible by link. Remote URLs pass through to the vendor. Media format, combined duration and size limits still apply. Do not combine ordinary references with a start frame, end frame or camera preset.
 
-State
+#### [Swap an object in a clip (Seedance 2.5)](#swap-an-object-in-a-clip-seedance-25)Copy Anchor Link
 
-Unlocks on the managed route
+Copy Text
 
-Rules
+```
+{
+  "prompt": "Replace the mug in @Video1 with the blue cup in @Image1. Keep the camera motion.",
+  "reference_video_urls": ["desk.mp4"],
+  "reference_image_urls": ["cup.png"],
+  "resolution": "720p",
+  "model_options": {"task": "editing", "return_last_frame": true}
+}
+```
 
-`happy_wan_reference_audio`
+`editing` follows the source framing and duration. Use `extension` to continue a clip, `reference` for visual guidance, or `auto` for model selection of the task. Ordinary reference clips are MP4/MOV, 1.8–30.2 s each, up to 200 MB each and 30.2 s combined. A single extension source may run up to 120 s; only the last 30.2 s guide generation. Both input and output video count toward the charge. [Current limits and pricing](https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api).
 
-on (gateway live)
+For Seedance 2.5 `draft` omit resolution or specify 480p. Omit duration for editing and aspect ratio for both editing and extension. `codec`, `output_format` and `bitrate_mode` select the encoding. When available, the result includes `last_frame_url`, `draft_id` and `seed`.
 
-`reference_audio_urls` on `happy-wan` / `happy-wan-prime` (up to 10 clips)
+#### [Reuse a character and direct the shots (Kling O3)](#reuse-a-character-and-direct-the-shots-kling-o3)Copy Anchor Link
 
-Local files or `data:` URLs only (the gateway takes only audio uploaded through it), each a 16-bit PCM WAV (mono or stereo; 16, 22.05, 24, 32, 44.1 or 48 kHz) of 2-45 s and at most 15 MB, 45 s in all, and an explicit `duration`. Each clip uses two uploads from the daily upload allowance (yours plus the gateway's canonical copy). Convert with `ffmpeg -i in.mp3 -ac 2 -ar 44100 -c:a pcm_s16le -map_metadata -1 out.wav`.
+Copy Text
 
-`kling_45_end_frame`
+```
+{
+  "prompt": "",
+  "reference_image_urls": ["front.png", "profile.png", "harbour.png"],
+  "model_options": {
+    "elements": [{"frontal_image": 0, "reference_images": [1]}],
+    "multi_prompt": [
+      {"prompt": "@Element1 steps onto the pier in @Image1", "duration": 3},
+      {"prompt": "Close up as @Element1 looks up", "duration": 4}
+    ]
+  }
+}
+```
 
-on (gateway live)
+Direct FAL uploads original character views to fal storage when the batch exceeds the inline limit, rather than shrinking them below the required dimensions. On plans without uploads, use smaller files or HTTPS links.
 
-`end_image_url` on `kling-v4.5-preview`
+Indices start at zero in the input lists; prompt tags start at one. Unused O3 images become the style list, so `@Image1` above means `harbour.png`. Each character takes a front view plus 1–3 additional views or a video index (`{"video": 0}`); only one video element is allowed. Voice IDs are tied to the direct FAL account. Kling 3.0 Standard, Pro and 4K require `image_url` for elements and do not accept leftover style images. Turbo models take storyboards but not elements. Kling 4.5 Preview takes start and end frames, not elements or shot lists.
 
-Needs `image_url` too. An omitted `duration` sends 10 s.
+#### [Time keyframes (FLUX 3)](#time-keyframes-flux-3)Copy Anchor Link
 
-`grok_15_reference_billing`
-
-off (no price row yet)
-
-reference images on `grok-imagine-1.5`
-
-Same limits as direct FAL.
-
-Reference video stays direct-only on every family; no switch turns it on.
+For a five-second clip set `duration: 5`, `reference_image_urls: ["start.png", "middle.png", "end.png"]` and `model_options: {"frame_indices": [0, 60, 120]}`. Positions must be distinct and within `0` through `duration × 24`.
 
 ## [Source video and driving audio](#source-video-and-driving-audio)Copy Anchor Link
 
-Two more inputs exist for backends that can edit a clip or animate a face from speech:
+For an existing clip, use `video_url` with `model_options: {"operation": "edit"}` or `{"operation": "extend"}`. A single available operation is implied. If both exist, choose explicitly; Grok Imagine 1.5 keeps its existing edit default.
+
+Operation
+
+Families
+
+Both
+
+Grok Imagine and 1.5, FLUX 3, Happy Wan and Prime, LTX 2.3 (22B)
+
+Edit
+
+Kling O3, Wan 2.7, Gemini Omni Flash, Happy Horse, Luma Ray 3.2
+
+Extend
+
+MiniMax H3 Max and Max Turbo, PixVerse v6, Veo 3.1 (Veo clip only)
+
+For Kling 3.0 Standard/Pro and 2.6 Pro motion transfer, provide the movement clip as `video_url`, one subject in `reference_image_urls`, and `model_options: {"operation": "motion", "character_orientation": "video"}`. Choose `image` orientation to follow the reference image (up to 10 seconds) or `video` to follow the clip (up to 30 seconds).
+
+Clip operations have their own limits. For example, Kling O3 editing accepts up to four reference images alongside the clip, while Veo extends by seven seconds and takes no duration argument.
 
 Parameter
 
@@ -368,7 +404,7 @@ What it does
 
 `video_url`
 
-Source clip to edit (HTTPS URL, local file path, or the `video` of an earlier result)
+Source clip to edit or extend (HTTPS URL, local file path, or the `video` of an earlier result)
 
 `source_request_id`
 
@@ -389,7 +425,7 @@ Copy Text
                 "requires_image": True, "note": "talking avatar: ..."},
 ```
 
-`params` lists the optional arguments the operation honours; `resolutions`, `min_duration` / `max_duration` and `default_resolution` bound them. `agent.video_gen_provider.check_media_request(caps, args)` judges a call against those specs: blank or non-string media, mixing with references / end frames / camera moves, params outside the spec, and out-of-range numbers are refused. `video_generate` runs it before anything is read or uploaded; run it in `generate()` too so direct callers get the same refusals. `generate()` receives the validated `video_url` / `audio_url` / `source_request_id` / `resolution` / `duration` / `seed` and no text-path defaults. Return the id of the job that produced `video` as `request_id` in `extra`, and `duration_seconds` only when the length is known.
+`params` lists the optional arguments the operation honours; `resolutions`, `min_duration` / `max_duration` and `default_resolution` bound them. `agent.video_gen_provider.check_media_request(caps, args)` judges a call against those specs: blank or non-string media, mixing with undeclared references / end frames / camera moves, params outside the spec, and out-of-range numbers are refused. `video_generate` runs it before anything is read or uploaded; run it in `generate()` too so direct callers get the same refusals. `generate()` receives the validated `video_url` / `audio_url` / `source_request_id` / `resolution` / `duration` / `seed` and no text-path defaults. Return the id of the job that produced `video` as `request_id` in `extra`, and `duration_seconds` only when the length is known.
 
 Local video and audio paths reach `generate()` as paths; upload them through `tools.fal_media_inputs.prepare_media_input(value, kind=..., managed=..., task_id=...)`, or `prepare_media_batch([(value, kind), ...], ...)` when one job mixes kinds (every input is validated before the first upload) (guarded read, inside the agent's sandbox when there is one, then FAL storage or the Nous managed upload route).
 
