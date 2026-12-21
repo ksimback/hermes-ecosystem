@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>junhoyeo/tokscale — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support…">
+<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for tracking and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <link rel="canonical" href="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support…">
+<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for tracking and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta name="twitter:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support…">
+<meta name="twitter:description" content="Tokscale is a CLI tool and visualization dashboard for tracking and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=tokscale&amp;subtitle=%F0%9F%9B%B0%EF%B8%8F+Track+token+usage+across+AI+coding+agents+from+your+terminal.+%F0%9F%8F%85+Global+leaderboard+with+trillions+of+tokens+tracked.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/junhoyeo/tokscale#software",
   "name": "tokscale",
-  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, Gemini CLI, and Hermes Agent.",
+  "description": "Tokscale is a CLI tool and visualization dashboard for tracking and analyzing token consumption and costs across multiple AI coding agents. The README lists clients including OpenCode, Claude Code, OpenClaw, and Codex CLI.",
   "url": "https://hermesatlas.com/projects/junhoyeo/tokscale",
   "codeRepository": "https://github.com/junhoyeo/tokscale",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "junhoyeo",
     "url": "https://github.com/junhoyeo"
   },
-  "dateModified": "2026-12-21T08:20:58.000Z",
+  "dateModified": "2026-12-21T17:24:57.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6061
+    "userInteractionCount": 6063
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, Gemini CLI, and Hermes Agent.</p>
+    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for tracking and analyzing token consumption and costs across multiple AI coding agents. The README lists clients including OpenCode, Claude Code, OpenClaw, and Codex CLI.</p>
     <ul class="summary-highlights">
-      <li>Tracks token consumption across multiple AI coding agents</li>
-      <li>Includes a visualization dashboard</li>
-      <li>Supports Claude Code, Codex CLI, Gemini CLI, and others</li>
+      <li>Tracks token consumption and costs.</li>
+      <li>Includes a visualization dashboard.</li>
+      <li>Lists multiple AI coding agent clients.</li>
     </ul>
   </div>
 </section>
@@ -716,6 +716,7 @@ deno x npm:tokscale@latest
 npx tokscale@latest --light
 </code></pre>
 <p>That's it! This gives you the full interactive TUI experience with zero setup.</p>
+<p>On Bun-only environments (including NixOS without Node.js on <code>PATH</code>), use <code>bunx --bun tokscale@latest</code>. The <code>--bun</code> flag selects Bun's runtime before the package name; ordinary <code>bunx</code> respects the launcher's Node.js shebang. The Node.js launcher remains compatible with npm and Windows.</p>
 <blockquote>
 <p><strong>Package Structure</strong>: <code>tokscale</code> is an alias package (like <a href="https://www.npmjs.com/package/swc"><code>swc</code></a>) that installs <code>@tokscale/cli</code>. Both install the same CLI with the native Rust core (<code>@tokscale/core</code>) included.</p>
 </blockquote>
@@ -785,9 +786,9 @@ tokscale sessions --json --today    # Sessions with project, model, tokens, cost
 <li><strong>Keyboard Navigation</strong>:<ul>
 <li><code>←/→/Tab/BackTab</code>: Switch views</li>
 <li><code>↑/↓</code> or <code>Home/End</code>: Navigate lists</li>
-<li><code>Enter</code>: Open daily detail (Daily tab) / per-day trend with ms/1K and Cost/1M (Models tab) / select graph cell (Stats tab)</li>
+<li><code>Enter</code>: Expand or collapse a day or hour (Daily and Hourly tabs) / per-day trend with ms/1K and Cost/1M (Models tab) / select graph cell (Stats tab)</li>
 <li><code>Esc</code> or <code>Backspace</code>: Close dialog or exit detail view</li>
-<li><code>c/d/t</code>: Sort by cost/date/tokens</li>
+<li><code>c/d/t</code>: Sort by cost/date/tokens, with the field and direction saved per tab</li>
 <li><code>j</code>: Jump to today</li>
 <li><code>s</code>: Open source picker dialog</li>
 <li><code>g</code>: Open group-by picker dialog (model, client+model, client+provider+model, workspace+model, session+model, client+session+model)</li>
@@ -960,6 +961,7 @@ tokscale sessions --json --today    # Sessions with project, model, tokens, cost
 }
 </code></pre>
 <p>Use <code>--group-by client,session,model</code> when you also need the client name on every row (one spawn across all 20+ supported CLIs at once).</p>
+<p>Model JSON rows containing Codex usage include <code>codexOllamaTokens</code>, the portion of their existing token total explicitly attributed to Ollama. A value of zero means no tokens in that row were attributed to Ollama. Rows without Codex usage omit the field.</p>
 <h5>Per-workspace cost</h5>
 <p><code>--group-by workspace,model</code> attributes usage to the directory an agent ran in, so you can see what a given project cost:</p>
 <pre><code class="language-bash"># One row per (workspace, model)
@@ -1153,29 +1155,12 @@ tokscale submit
 
 # Submit in CI/headless environments without writing credentials
 # Precedence: TOKSCALE_API_TOKEN env &gt; saved credentials file (~/.config/tokscale/credentials.json).
-# When the env var is set, the saved file is ignored for that invocation.
-TOKSCALE_API_TOKEN=tt_xxx tokscale submit
+# When the env var is set, the saved file is ignored for that i
 
-# Revoke a token: visit Settings &gt; API Tokens on the leaderboard site
-# (https://tokscale.ai/settings) and click "Revoke" on the token row.
-# Revocation takes effect immediately — subsequent requests with that
-# token will get HTTP 401 "Invalid API token".
+---
 
-# Submit with filters
-tokscale submit --client opencode,claude --since 2024-01-01
-
-# Preview what would be submitted (dry run)
-tokscale submit --dry-run
-
-# Logout
-tokscale logout
+*README truncated. [Continue reading on GitHub](https://github.com/junhoyeo/tokscale#readme)*
 </code></pre>
-<img alt="CLI Submit" src="https://raw.githubusercontent.com/junhoyeo/tokscale/main/.github/assets/cli-submit.png">
-
-<h5>Unpriced usage is excluded from submission</h5>
-<p>Before</p>
-<hr>
-<p><em>README truncated. <a href="https://github.com/junhoyeo/tokscale#readme">Continue reading on GitHub</a></em></p>
 
   </section>
 </details>
