@@ -705,7 +705,7 @@ Stop the service (or foreground process).
 
 `restart`
 
-Restart the service.
+Restart the service. With `--listener-only`, replace only the Linux Webapp connection acceptor (`webapp.isolate_listener: true`). If unavailable, the command fails rather than restarting the service.
 
 `status`
 
