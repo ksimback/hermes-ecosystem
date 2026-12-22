@@ -1004,6 +1004,18 @@ plugins/index.md § Read the skill catalog
 
 plugins/index.md § Read the skill catalog
 
+`hermes_cli.skill_catalog`
+
+`SkillCatalogProvider`
+
+skill-catalog-provider.md (experimental synchronous catalog and skill-local provenance)
+
+`tools.skill_usage`
+
+`skill_file_lock`
+
+skill-catalog-provider.md (experimental synchronous catalog and skill-local provenance)
+
 `gateway.session_context`
 
 `get_session_env`

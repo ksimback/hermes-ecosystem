@@ -98,6 +98,10 @@ An **STT backend** (custom whisper / ASR CLI)
 
 [Skills](/docs/user-guide/features/skills) — `hermes skills tap add <repo>` · [Publishing a tap](/docs/user-guide/features/skills#publishing-a-custom-skill-tap)
 
+A **plugin-served skill catalog** with provider-owned review and installation
+
+[Skill catalog providers](/docs/developer-guide/skill-catalog-provider), experimental `ctx.register_skill_catalog`
+
 A first-class **core** inference provider (not a plugin)
 
 [Adding Providers](/docs/developer-guide/adding-providers)
@@ -1665,6 +1669,10 @@ skill_view("my-workflow")              # → built-in version (unchanged)
 Legacy pattern
 
 The old `shutil.copy2` pattern (copying a skill into `~/.hermes/skills/`) still works but creates name collision risk with built-in skills. Prefer `ctx.register_skill()` for new plugins.
+
+### [Serve a skill catalog (experimental)](#serve-a-skill-catalog-experimental)Copy Anchor Link
+
+For valid JSON, requests with a provider identifier and requests to the review or confirm endpoints return HTTP 413 when the body exceeds 256 KiB, even if no provider is registered. Ordinary Hub identifiers keep the stock request handling and size limits.
 
 ### [Read the skill catalog](#read-the-skill-catalog)Copy Anchor Link
 
