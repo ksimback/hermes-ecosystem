@@ -4140,7 +4140,7 @@ See [Package management](/docs/reference/package-management) for every subcomman
 Copy Text
 
 ```
-hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--no-backup] [--backup] [--yes]
+hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--check-state-compat] [--no-backup] [--backup] [--yes]
 ```
 
 Updates an admitted source checkout and prepares dependencies through PM. Use `--check` to compare with its configured source target without applying the update. Desktop bundles, Docker, Nix, and Termux packages retain their external update owner. See [Updating & Uninstalling](/docs/getting-started/updating).
@@ -4196,6 +4196,10 @@ Assume yes for interactive prompts such as config migration and stash restore. A
 `--list-venv-holders`
 
 Windows diagnostic, read-only: print the processes that would block the update as a JSON list (`pid`, `exe`, `argv`, `kind`) and exit `0` when the venv is free or `3` when holders are present, so a scheduled update can stop exactly those processes. Always prints `[]` on other platforms.
+
+`--check-state-compat`
+
+Read-only diagnostic: check every profile's `state.db` against this running build's supported saved-state features, print a JSON report (`schema`, `compatible`, `status`, `stop_class`, `target`, `profiles`, `reason`), and exit `0` when compatible or `4` when blocked or unverified. Never creates or modifies state databases.
 
 `--force`
 

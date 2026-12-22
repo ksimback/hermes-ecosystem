@@ -716,6 +716,10 @@ The check-in on a newcomer's new chat after two chats in which a task finished (
 
 The developer-view offer in a chat whose answer held a long code block: `offered`, `previewed` (its preview row hovered or focused), `accepted` (turned on), or `declined` (Not now).
 
+`ia.chat_plugin_card.*`
+
+The host's in-chat catalog card for plugins (HADESK-1188): `offered` for a plugin in a session, `install_clicked` (Install, Advanced › Install, or Try again), or `declined` (Not now / Skip remaining). Each counter is taken at most once per session, so a remount, a second plugin row or a retry does not inflate it; cards that only hold skills do not count. Never the plugin's name or the session ID.
+
 `ia.alias_search.*`
 
 A command-palette query that is exactly one of the classic words (`sessions`, `profiles`, `artifacts`, `cron` including "cron jobs", `gateways`), once per palette opening. The code names the word's family; the query itself is never recorded.

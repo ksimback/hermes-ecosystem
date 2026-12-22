@@ -874,6 +874,10 @@ Use `hermes webapp` to configure and serve authenticated remote access — do no
 
 For connecting Hermes Desktop to a remote machine, see [Desktop → Connecting to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend) and [Webapp Authentication](/docs/user-guide/features/webapp-auth).
 
+## [Cookie writes behind a reverse proxy](#cookie-writes-behind-a-reverse-proxy)Copy Anchor Link
+
+On a standalone `hermes dashboard` with sign-in enabled, browser writes (including sign-out) must match the dashboard's origin: scheme, host and port. Set `dashboard.public_url` to the browser-facing URL. Otherwise Hermes uses the first `X-Forwarded-Host` with the first `X-Forwarded-Proto` (or the request scheme), falling back to `Host` and the request scheme when `X-Forwarded-Host` is absent. Preserve `Origin` and overwrite forwarded headers at the proxy rather than passing client values through. A mismatch returns HTTP 403.
+
 ## [CORS](#cors)Copy Anchor Link
 
 The web server grants CORS, and accepts browser WebSocket upgrades, only for its own origin: a loopback origin (`localhost`, `127.0.0.1`, `[::1]`) on the port the server is bound to. That is `http://127.0.0.1:9119` for a default `hermes dashboard`, the `--port` you chose, or the ephemeral port a Desktop backend binds. The packaged desktop app loads from `file://` and is not affected.

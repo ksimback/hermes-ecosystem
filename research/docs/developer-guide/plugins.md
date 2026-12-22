@@ -2172,6 +2172,14 @@ correlation fields plus `status_code: int | None, retry_count: int | None, max_r
 
 ignored
 
+`llm_http_response`
+
+Model HTTP response headers arrive, before SDK parsing or body consumption
+
+`status_code: int, get_header: Callable[[str], str | None]`
+
+ignored
+
 `pre_auxiliary_call`
 
 Before each provider attempt of an auxiliary LLM call (titling, compression, MoA, vision, approval, ...); not a `pre_api_request`
@@ -2292,6 +2300,8 @@ The kanban lifecycle hooks fire **after** the board DB change commits, so a call
 
 The **API request hooks** are observers for the raw provider request, one level below the per-turn `pre_llm_call` / `post_llm_call` pair: a single turn that calls tools makes several API requests, and these hooks fire around each one. They exist for observability plugins (tracing, cost accounting, latency dashboards). The `request` and `response` kwargs are sanitized, size-capped JSON views of the provider payload (sensitive keys redacted, long strings truncated, SDK objects normalized), and `usage` is a plain token-summary dict. Every payload carries the correlation fields `turn_id`, `api_request_id`, `task_id`, `session_id`, and `api_call_count`, so a plugin can stitch requests, tool calls, and turns together. `api_request_error` fires when a provider call raises and adds `status_code`, `retry_count` / `max_retries`, `retryable`, `reason`, and an `error` dict with `type` and `message`.
 
+`llm_http_response` is an in-process Python observer for primary OpenAI-compatible and Anthropic clients and HTTPX-backed auxiliary clients. Register it with `ctx.register_hook`; shell hooks and `plugins.isolation: host` are not supported. It runs in the active model-call context, including error responses and each HTTP retry, before streaming starts. Call `get_header(name)` only during the callback; it returns a single value or `None` for missing, repeated or oversized values (header names up to 128 ASCII characters, values up to 4096 characters). No header collection, body, URL or client is supplied. Callbacks must be synchronous, short and nonblocking; results are ignored and exceptions do not change the HTTP result. Capture selected identifiers, not credentials. A response receipt does not establish successful body delivery. Non-HTTP clients and arbitrary tool subprocess requests do not emit this hook.
+
 ### [Where each hook fires](#hook-fire-sites)Copy Anchor Link
 
 Every name in `hermes_cli.plugins.VALID_HOOKS` has at least one core fire site. This table names the function that fires each one, so you can read the exact call and payload. Paths are relative to the repository root. When you add a hook, add its row here in the same change.
@@ -2359,6 +2369,10 @@ Fired by
 `api_request_error`
 
 `agent/api_request_hooks.py` `ApiRequestHooksMixin._invoke_api_request_error_hook`
+
+`llm_http_response`
+
+`agent/served_model.py` `_notify_response` / `_anotify_response`
 
 `pre_auxiliary_call` / `post_auxiliary_call`
 

@@ -693,6 +693,16 @@ On each failed provider attempt; return ignored.
 
 Error text may contain provider/user data; `request` is intended to be sanitized.
 
+`llm_http_response`
+
+Observer
+
+When the headers of a model HTTP response arrive on an SDK model client, before the SDK reads the body or starts streaming; once per HTTP response, error statuses and SDK retries included. Runs inline on the request's thread or event loop with no callback timeout; return ignored.
+
+`status_code`, `get_header`
+
+Response headers can carry credentials and cookies: read named identifiers, never the credentials. In-process Python plugins only.
+
 `pre_auxiliary_call`
 
 Observer
@@ -3678,6 +3688,14 @@ Fires after a provider response has been normalized successfully. This is observ
 #### [`api_request_error`](#api_request_error)Copy Anchor Link
 
 Fires for a failed provider attempt with status/retry timing, an `error` object, and sanitized `request`. This is observer-only. Error messages may still contain provider or user data.
+
+#### [`llm_http_response`](#llm_http_response)Copy Anchor Link
+
+Fires when the headers of a model HTTP response arrive, before the SDK parses the body or starts streaming. It covers the primary OpenAI-compatible and Anthropic clients and the HTTPX-backed auxiliary clients, and fires once per HTTP response, so error statuses and each SDK retry are seen. `status_code` is the HTTP status. `get_header(name)` returns one header value, or `None` when the header is missing, repeated, or longer than 4096 characters; call it only during the callback. No body, URL, client, or header collection is supplied, and a received header does not establish that the body was delivered.
+
+The callback runs inline in the active model-call context, on the thread or event loop that made the request, and `plugins.hook_callback_timeout` does not bound it: keep it synchronous, short, and nonblocking. An `async def` callback is refused at registration. Results are ignored, and an exception does not change the HTTP result. A response that arrives while plugins are reloading is not observed.
+
+This hook is for in-process Python plugins. Shell hooks cannot register it, and a plugin that registers it does not load under `plugins.isolation: host`. Clients that do not use HTTPX (process-backed providers, the Bedrock Converse client) and requests made by tool subprocesses do not emit it.
 
 ### [Auxiliary-call observer hooks](#auxiliary-call-observer-hooks)Copy Anchor Link
 

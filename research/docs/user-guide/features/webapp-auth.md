@@ -570,6 +570,8 @@ Use `webapp.public_url` — not `HERMES_DASHBOARD_PUBLIC_URL`
 
 The gateway Webapp reads **`webapp.public_url`** in `config.yaml`. It **never** reads `dashboard.public_url` or `HERMES_DASHBOARD_PUBLIC_URL` — those legacy settings apply only to the deprecated standalone `hermes dashboard` / `hermes serve` process. If you are moving behind a reverse proxy or tunnel, set `webapp.public_url` (or run `hermes webapp register --public-url https://...`, which sets it for you).
 
+For the standalone `hermes dashboard`, a proxy that rewrites `Host` must set `X-Forwarded-Host` (and `X-Forwarded-Proto` when terminating TLS) or you must configure `dashboard.public_url` for [browser writes and sign-out](/docs/user-guide/features/web-dashboard#cookie-writes-behind-a-reverse-proxy).
+
 When `webapp.public_url` is set:
 
 -   **Callback URL:** OAuth redirects use `<webapp.public_url>/auth/callback` verbatim (ignoring `X-Forwarded-Prefix`, so path prefixes baked into `webapp.public_url` are never doubled).
