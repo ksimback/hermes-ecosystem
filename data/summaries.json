@@ -28,18 +28,17 @@
     "auditedAt": "2026-07-13T09:00:21.383Z"
   },
   "NousResearch/hermes-agent-self-evolution": {
-    "summary": "Hermes Agent Self-Evolution is a standalone research toolkit for testing and improving Hermes skills, tool descriptions, and system prompt sections without retraining the model. Its experiments compare candidate changes against baselines, including holdout evaluation and checks for regressions.",
+    "summary": "Hermes Agent Self-Evolution is a standalone research toolkit for improving Hermes skills, tool descriptions, and system prompt sections without retraining the model. It proposes and evaluates changes against separate training, validation, and holdout tasks, with guides for routing, prompt and tool search, dataset audits, and code experiments.",
     "highlights": [
-      "Includes offline examples that require no model or API key.",
-      "Skill runs compare original and candidate on unseen tasks.",
-      "Provides guides for routing, prompts, datasets, and code search."
+      "Uses DSPy and GEPA in the skill-evolution pipeline.",
+      "Compares original and candidate skills on the same holdout tasks.",
+      "Includes offline examples that require no model or API key."
     ],
-    "readmeHash": "b589b3eb5e75a5a452c289ac9945ac90b6aa345ec2c6642acef71849cdb4583c",
-    "generatedAt": "2026-12-20T12:45:42.761Z",
+    "readmeHash": "6bc1666de6d3f1f42c4a01e06603d9ee76abe0f7f614f4d86bde93cba9e8c689",
+    "generatedAt": "2026-12-22T23:23:33.069Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-21T17:19:36.156Z"
+    "audit": "pass"
   },
   "NousResearch/hermes-paperclip-adapter": {
     "summary": "The hermes-paperclip-adapter is a bridge that integrates Hermes Agent into the Paperclip company management system as a managed employee. It functions by wrapping the Hermes CLI, parsing raw terminal output into structured transcript entries and clean markdown for the Paperclip UI. This allows the agent to respond to task assignments and issue comments while utilizing its native suite of 30+ tools and persistent memory. The adapter also manages session state, skill synchronization, and multi-provider inference settings directly within the Paperclip environment.",
@@ -1335,14 +1334,14 @@
     "auditedAt": "2026-07-13T09:07:23.043Z"
   },
   "Xquik-dev/hermes-tweet": {
-    "summary": "Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account monitoring, follower and following exports, and posting or replying through separate action tools that are disabled by default and require approval.",
+    "summary": "Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account monitoring, follower exports, and posting or replying through separate action tools that are off by default and require approval.",
     "highlights": [
-      "Provides separate tools for exploration, reads, and actions.",
-      "Includes slash commands for account status and current trends.",
+      "Provides separate tools for catalog search, reads, and actions.",
+      "Includes `/xstatus` and `/xtrends` slash commands.",
       "Requires an Xquik API key for API access."
     ],
-    "readmeHash": "35e022be155a88a27d90cd105df44d9f1cdeaf772990b2ddeb4c372ebfd45d9f",
-    "generatedAt": "2026-12-22T14:29:16.095Z",
+    "readmeHash": "02b8a576751ae32a0246945834c2a8d882a80a5092d1dc0bad35ed5be1add95b",
+    "generatedAt": "2026-12-22T23:23:45.702Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2001,32 +2000,30 @@
     "auditedAt": "2026-07-13T09:10:15.217Z"
   },
   "indranilbanerjee/digital-marketing-pro": {
-    "summary": "Digital Marketing Pro is an open-source AI marketing plugin for agencies, in-house teams, and consultancies. It provides a 12-part engagement workflow, brand profiles, campaign planning, SEO audits, competitor analysis, pre-publish checks, and A/B test planning across several agent platforms.",
+    "summary": "Digital Marketing Pro is an open-source AI marketing plugin for agencies, in-house teams, and consultancies. It provides a 12-part engagement workflow, brand and campaign planning, SEO audits, competitor analysis, pre-publish checks, and approval steps for actions that send or publish.",
     "highlights": [
-      "Uses the same 12-part engagement flow for every brand.",
-      "Includes brand profiles, campaign plans, audits, and content checks.",
-      "Available on Claude Code, Cowork, Codex, Cursor, and other platforms."
+      "Uses the same 12-part engagement flow for each brand.",
+      "Includes skills for campaigns, SEO audits, and competitor analysis.",
+      "Live writes require approval steps."
     ],
-    "readmeHash": "7847f34f59cd5f6f9fb69ed209aded2808e86c562a9bfb3d5c4346d5f7c5eb86",
-    "generatedAt": "2026-12-07T21:09:51.184Z",
+    "readmeHash": "874410d8795339b03f4a1a33eac640d07e65da748b61e2c4f3236f5a1838802f",
+    "generatedAt": "2026-12-22T23:23:48.775Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-15T04:08:49.199Z"
+    "audit": "pass"
   },
   "indranilbanerjee/socialforge": {
-    "summary": "SocialForge automates monthly social media calendars, from parsing posts and matching brand assets to generating creative, adapting copy for platforms, and preparing previews and a delivery folder. It uses asset-first compositing to keep brand photos faithful, requires approval before paid generation and packaging, and supports C2PA provenance for AI-generated images and video.",
+    "summary": "SocialForge automates monthly social media production from content calendars through asset matching, AI-generated images or video, platform-adapted copy, previews, review galleries, and delivery documents. It keeps brand photos faithful during compositing and requires approval before paid generation and packaging; it also adds C2PA provenance to AI-generated images and videos before delivery.",
     "highlights": [
-      "Adapts copy for Instagram, TikTok, LinkedIn, Threads, X, Facebook, and YouTube Shorts.",
-      "Requires approval before paid image or video generation.",
-      "Creates preview cards and a delivery folder with copy files and a manifest."
+      "Adapts copy for Instagram, TikTok, LinkedIn, Threads, X, Facebook, and YouTube Shorts",
+      "Supports image generation with Vertex AI and video generation with WaveSpeed or HiggsField",
+      "Requires approval before paid generation and client delivery"
     ],
-    "readmeHash": "55fd68ae2e8cd506edcf812065f23c71bdf937276c1f46ce58ad108e82da0627",
-    "generatedAt": "2026-12-07T21:09:51.366Z",
+    "readmeHash": "eea3702e2112941d1013eef74b7058c4c3849ccac080a5071977e7dee77e8816",
+    "generatedAt": "2026-12-22T23:23:49.914Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-15T04:08:49.272Z"
+    "audit": "pass"
   },
   "Sahil-SS9/hermaguard": {
     "summary": "HermaGuard is a read-only code review skill for AI agents that combines a deterministic pre-scan with three parallel reviewers, then merges and triages their findings. It produces Markdown and JSON reports, and includes tools for checking review coverage, verifying findings, and auditing skill-creation trajectories.",
@@ -2391,14 +2388,14 @@
     "auditedAt": "2026-12-15T04:08:58.194Z"
   },
   "indranilbanerjee/contentforge": {
-    "summary": "ContentForge is an open-source content production plugin for creating long-form content with brand voice consistency, citations, and internal links. Its 10-phase pipeline includes research, fact-checking, drafting, review, and output to a .docx file; it also provides skills for content briefs, library audits, translation, and turning articles into LinkedIn posts.",
+    "summary": "ContentForge is an open-source content production plugin for creating, fact-checking, and maintaining long-form content. Its 10-phase pipeline produces `.docx` files and includes quality gates, internal linking, AI-involvement disclosure, and C2PA provenance.",
     "highlights": [
-      "Includes a fact-checker subagent and humanizer.",
-      "Audits published content for decay.",
-      "Requires confirmation before publishing, translating, or posting."
+      "10-phase pipeline with script-checked quality gates",
+      "Fact-checking and internal-linking features",
+      "Produces `.docx` files with C2PA provenance"
     ],
-    "readmeHash": "df27fea4cc86bda2f6d4cbc9d3996c53b5d17e677314c5f62dbf7bce7438f0e5",
-    "generatedAt": "2026-12-21T17:24:58.336Z",
+    "readmeHash": "0221193b03b65bb809713d46d33f0ed5c9e2adc311a0d88e23ae3596b4332775",
+    "generatedAt": "2026-12-22T23:23:53.413Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2460,27 +2457,27 @@
     "auditedAt": "2026-11-23T19:34:32.002Z"
   },
   "IVRZ-da/agentiker-code-intel": {
-    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code navigation, search, analysis, and editing tools using tree-sitter, ast-grep, and LSP. Its listed tools include symbol and reference lookup, dependency and complexity analysis, diagnostics, and refactoring; the README lists support for 11 languages.",
+    "summary": "agentiker-code-intel is a Hermes plugin that provides AST-aware code search, symbol analysis, refactoring, and LSP features. It includes dispatcher-based tools for code search, graph analysis, editing, review, Git, and bug hunting, with support for 11 listed languages.",
     "highlights": [
-      "Provides AST-based search and code editing tools.",
-      "Includes LSP features such as definitions and diagnostics.",
-      "Lists support for 11 languages."
+      "AST-based structural search and symbol extraction",
+      "LSP navigation with AST fallbacks",
+      "Persistent call graph and hybrid search"
     ],
-    "readmeHash": "b0292980bc53c3857561ddbb566d59014156efff13597f86083f1fc917c7bd36",
-    "generatedAt": "2026-12-22T14:29:26.359Z",
+    "readmeHash": "929e9066e8e6b55f690ff67569849b3bab9c09b2d2a843b2cdfa2e50a8b18cf8",
+    "generatedAt": "2026-12-22T23:23:54.210Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
   },
   "IVRZ-da/agentiker-plan-follow": {
-    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, sequential groups, parallel task execution, and review gates. It also supports verification and commits on task completion, plan validation and archiving, due dates, Git operations, and coordination across sessions.",
+    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, parallel groups, and review gates. It supports task verification and commits, plan archiving and restoration, due dates, and Git operations.",
     "highlights": [
-      "Includes review profiles and reusable plan templates.",
-      "Provides tools for managing plans, tasks, and roadmaps.",
-      "Supports cross-session locks and notifications."
+      "Includes six review profiles and plan templates.",
+      "Provides tools for cross-session locks and notifications.",
+      "Can validate plans and manage roadmaps."
     ],
-    "readmeHash": "42a0289dd30b86f137833b8251344c6c8a68171a55726f0ffbdfcfdaac19cf61",
-    "generatedAt": "2026-12-22T16:18:42.212Z",
+    "readmeHash": "dd2475b7b7c6f5231dc16ad7b8669c5869d56249c92f559b767d9121e3944bb3",
+    "generatedAt": "2026-12-22T23:23:55.983Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2569,18 +2566,17 @@
     "auditedAt": "2026-12-21T17:20:31.769Z"
   },
   "uzairansaruzi/hermex": {
-    "summary": "Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent host you run. It lets you start and steer sessions, follow streaming work, chat with bots, manage files and Git changes, and create scheduled tasks.",
+    "summary": "Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent server you run. It lets you chat with the agent, manage sessions and scheduled tasks, browse workspace files, and review Git changes.",
     "highlights": [
-      "Requires a self-hosted Hermes Agent server.",
-      "Supports iOS and iPadOS 18 or later.",
-      "Can connect to multiple servers."
+      "Streams agent replies, thinking, and tool calls.",
+      "Supports sessions, bots, tasks, files, and Git.",
+      "Connects to multiple self-hosted Hermes servers."
     ],
-    "readmeHash": "78ed1c139bdc562b5c68a1e7efbc8401a705f9e88793503f76c37a443482781e",
-    "generatedAt": "2026-12-04T02:41:15.007Z",
+    "readmeHash": "cbb1471c71d13a231a1983c80061322056e51bc0fede0924299fc75b0af58540",
+    "generatedAt": "2026-12-22T23:23:57.566Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:05:52.763Z"
+    "audit": "pass"
   },
   "sharbelxyz/hermes-agent-mission-control": {
     "summary": "Hermy HQ is a self-hostable dashboard template designed to manage a local Hermes AI agent through a shared Postgres database acting as a message bus. Users can dispatch tasks, review agent plans, and manage memory via a web interface while the agent remains on a local machine.",
@@ -4014,14 +4010,14 @@
     "auditedAt": "2026-12-07T21:06:43.442Z"
   },
   "itpartypattaya/hermes-plugin-holographic": {
-    "summary": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.",
+    "summary": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.",
     "highlights": [
-      "Stores facts locally in SQLite",
-      "Supports FTS5 search and trust scoring",
-      "Optional online search by meaning"
+      "Stores facts in a SQLite database.",
+      "Supports FTS5 search and trust scoring.",
+      "Optional online search by meaning."
     ],
-    "readmeHash": "fbb7d8263e59d7d4af7bf08bff23f1881e83fa9acd94273d410b657fa0384805",
-    "generatedAt": "2026-12-22T16:18:51.821Z",
+    "readmeHash": "a768d606f7822a5ee5b3352f5cdc678805bbe99ad0f40cf9ec94f183f21c05e2",
+    "generatedAt": "2026-12-22T23:24:10.516Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4136,27 +4132,27 @@
     "auditedAt": "2026-11-09T07:52:00.487765+00:00"
   },
   "electricsheephq/lcm-x": {
-    "summary": "LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools for agents to recover details from compacted material.",
+    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material.",
     "highlights": [
-      "Preserves raw messages in a local store.",
-      "Uses a DAG-based context engine.",
-      "Includes tools for recovering exact details."
+      "Preserves raw messages in a plugin-local SQLite store.",
+      "Builds depth-aware summaries into a hierarchical DAG.",
+      "Includes tools for recalling compacted conversation details."
     ],
-    "readmeHash": "c73d536c8c1f2382fd8b5a513da68d6359f46c6cecf5c532a58783132ad3511e",
-    "generatedAt": "2026-12-21T17:25:29.310Z",
+    "readmeHash": "45cc46310b6b282c86d5a705cbd2d740cdbf3678bd965fab8fff6c0557b53ae3",
+    "generatedAt": "2026-12-22T23:24:10.666Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
   },
   "itpartypattaya/hermes-dreaming": {
-    "summary": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; it does not call an LLM or write memory itself. It also supports optional reports on task outcomes and other memory-maintenance checks.",
+    "summary": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; on quiet nights, it can skip waking the model. The README also describes optional reports about how stored facts affected tasks.",
     "highlights": [
       "Corroborates facts using mentions on distinct days.",
-      "Skips waking the model when there is no work.",
-      "Screens candidate facts for secrets and prompt injection."
+      "Screens candidates and flags possible duplicates or conflicts.",
+      "Optional task-outcome reports are off by default."
     ],
-    "readmeHash": "487d3d4d6a5e0ef5f81236be0969471c7033840848b44df4e04a6b9c9933ea34",
-    "generatedAt": "2026-12-22T16:18:55.937Z",
+    "readmeHash": "582c53d8a6e16ede73892ab0e0fdde349e059c9f1d3dcf3539cff5b5c332a932",
+    "generatedAt": "2026-12-22T23:24:12.538Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4588,18 +4584,17 @@
     "audit": "pass"
   },
   "bluechatbox/hermes-bluechatbox": {
-    "summary": "This Hermes plugin connects an agent to a BlueChatBox account so you can chat in a one-to-one conversation or groups. It supports text, photos, files, voice notes, reactions, buttons, scheduled job delivery, and optional end-to-end encryption.",
+    "summary": "BlueChatBox for Hermes Agent connects a Hermes agent to a one-to-one BlueChatBox chat, where you can exchange text, photos, files and voice notes. It also supports group chats, scheduled-job delivery, buttons for choices and approvals, and optional end-to-end encryption.",
     "highlights": [
-      "Connects an agent to a BlueChatBox account",
-      "Supports group chats and scheduled job delivery",
-      "Optional end-to-end encryption via Chat Info"
+      "Connect and manage the agent with Hermes commands.",
+      "Scheduled jobs can appear in the app’s Scheduled list.",
+      "Group requests needing tools require the owner’s approval."
     ],
-    "readmeHash": "85a6a664f0730a672372e20c9cd633bb2b35307e918f8a888c1f85772d5b1079",
-    "generatedAt": "2026-12-20T05:23:50.277Z",
+    "readmeHash": "4fecd701088f280cb2967658d16d71e2921a0032982b380d691ffa8510e2aa9b",
+    "generatedAt": "2026-12-22T23:24:17.477Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-21T17:21:45.580Z"
+    "audit": "pass"
   },
   "Factnetize/hermes-starter": {
     "summary": "Hermes starter collects tested commands, configs, and checklists for running Hermes Agent. Its folders cover topics including cron jobs, Telegram setup, security, backups, web search, and troubleshooting, with each folder’s README providing numbered steps and a link to a guide.",

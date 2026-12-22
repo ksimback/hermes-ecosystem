@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-22T16:05:34.000Z",
+  "dateModified": "2026-12-22T17:33:04.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; search by meaning is an optional online add-on.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it works without an API key, network access, or model calls; meaning-based search is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts locally in SQLite</li>
-      <li>Supports FTS5 search and trust scoring</li>
-      <li>Optional online search by meaning</li>
+      <li>Stores facts in a SQLite database.</li>
+      <li>Supports FTS5 search and trust scoring.</li>
+      <li>Optional online search by meaning.</li>
     </ul>
   </div>
 </section>
@@ -353,6 +353,11 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <td><code>absolute_dates</code></td>
 <td><code>on</code></td>
 <td>A relative day word in a text <code>fact_store</code> stores (today, tomorrow, yesterday, сегодня, завтра, вчера, …) gets its day: <code>tomorrow (2026-11-28)</code>, listed in the result's <code>dates_added</code>; <code>dates: "keep"</code> on a call stores the text as written. Automatic extraction is not changed</td>
+</tr>
+<tr>
+<td><code>compact_tools</code></td>
+<td><code>false</code></td>
+<td><code>true</code>: short descriptions of <code>fact_store</code> and <code>fact_feedback</code>, about 2.4 KB of the tool list sent with every request instead of 9.1 KB. For a small context window or a model without a prompt cache. The everyday actions stay described; the agent reads the rest with <code>fact_store</code> action <code>help</code> (8.2 KB, once, when it needs it), and nothing the tools can do is switched off. Compared on one model only (gpt-6.2-sol, 25 pairs of dialogues): the same facts were stored, see the link. A received store (<code>bridge_received</code>) adds its <code>store</code> field on top. Takes effect in a new session. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md#the-tools-themselves-compact_tools">docs/context-budget.md</a></td>
 </tr>
 <tr>
 <td><code>cron_writes</code></td>
@@ -726,18 +731,8 @@ computer) and <code>&lt;name&gt;-out</code> (the computer to Hermes). The Hermes
         owner_platform: telegram
         owner_user_id: "&lt;user id&gt;"   # you, as the gateway names the author of a message
         owner_profile: default       # optional: only this Hermes profile
-        dm_chat_id: "&lt;user id&gt;"      # optional: your DM with the agent (default: owner_user_id)
-        inbox_chats: []              # optional: other private chats of yours; never a group or a topic
-      my-bridge-in:              # Hermes sends from here
-        owner_platform: telegram
-        owner_user_id: "&lt;user id&gt;"
-        send_from: [profile]         # optional: the stores Hermes sends from (only `profile` in v1)
+        dm_chat_id: "&lt;user id&gt;"      # optio
 </code></pre>
-<p>Without <code>send_from</code> the pair only receives and the tool <code>fact_bridge</code> does not exist. With only one direction, one
-pair is enough.</p>
-</li>
-<li><p>On the computer: <code>holomem bridge sync &lt;pair&gt; --dry-run</code> shows what a run would do and changes nothing;
-<code>holomem bridge sync &lt;pair&gt;</code> runs it. Put the</p>
 </li>
 </ol>
 <hr>
@@ -758,7 +753,7 @@ pair is enough.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.8K</div>
+        <div class="stars">★ 75.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

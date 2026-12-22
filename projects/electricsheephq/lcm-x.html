@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools for agents to recover details from compacted material.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-22T16:06:26.000Z",
+  "dateModified": "2026-12-22T22:56:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 911
+    "userInteractionCount": 915
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 911</span>
+    <span class="stars">★ 915</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that keeps conversation messages in a SQLite-backed store while keeping the active prompt bounded. It provides tools for agents to recover details from compacted material.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a local store.</li>
-      <li>Uses a DAG-based context engine.</li>
-      <li>Includes tools for recovering exact details.</li>
+      <li>Preserves raw messages in a plugin-local SQLite store.</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
+      <li>Includes tools for recalling compacted conversation details.</li>
     </ul>
   </div>
 </section>
@@ -653,7 +653,7 @@ separate fleet-migration change owned outside this repository.</p>
 <code>register()</code> can register (<code>pre_llm_call</code>, <code>pre_api_request</code>, <code>post_api_request</code>,
 <code>post_llm_call</code>, <code>subagent_start</code> and <code>subagent_stop</code>, all through
 <code>ctx.register_hook</code>; <code>post_api_request</code> only when the turn-start defer gate is
-set with <code>LCM_TURN_START_DEFER_CEILING</code>). On Hermes 1.0.3, Hermes 1.0.5, Hermes 1.0.7 and the
+set with <code>LCM_TURN_START_DEFER_CEILING</code>). On Hermes 1.0.3, Hermes 1.0.5, Hermes 1.0.7, Hermes 1.0.8 and the
 pinned upstream main, the install scanner's verdict is <code>safe</code>. Its medium-or-higher findings in
 plugin code are the committed baseline in <code>tests/fixtures/catalog-scanner-findings.json</code>:
 <code>python_subprocess</code> (medium) in <code>inactive_record.py</code> and <code>runtime_identity.py</code>.
@@ -975,12 +975,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_FOREGROUND_HARD_SECONDS</code></td>
 <td><code>120</code></td>
-<td>Sweep hard bound, counted from <code>compress()</code> entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (<code>0</code> or invalid = <code>120</code>)</td>
-</tr>
-<tr>
-<td>`L</td>
-<td></td>
-<td></td>
+<td>Sweep hard bound, counted from <code>compress()</code> entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (<code>0</code> or invalid =</td>
 </tr>
 </tbody></table>
 <hr>
@@ -1001,7 +996,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.8K</div>
+        <div class="stars">★ 75.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

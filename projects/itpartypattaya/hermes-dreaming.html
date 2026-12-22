@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; it does not call an LLM or write memory itself. It also supports optional reports on task outcomes and other memory-maintenance checks.",
+  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; on quiet nights, it can skip waking the model. The README also describes optional reports about how stored facts affected tasks.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-22T16:03:51.000Z",
+  "dateModified": "2026-12-22T17:21:44.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; it does not call an LLM or write memory itself. It also supports optional reports on task outcomes and other memory-maintenance checks.</p>
+    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; on quiet nights, it can skip waking the model. The README also describes optional reports about how stored facts affected tasks.</p>
     <ul class="summary-highlights">
       <li>Corroborates facts using mentions on distinct days.</li>
-      <li>Skips waking the model when there is no work.</li>
-      <li>Screens candidate facts for secrets and prompt injection.</li>
+      <li>Screens candidates and flags possible duplicates or conflicts.</li>
+      <li>Optional task-outcome reports are off by default.</li>
     </ul>
   </div>
 </section>
@@ -237,8 +237,9 @@ business and never reach its JSON.</li>
 same thread described twice, a profile stored again by the nightly extraction — are found over the whole store
 and asked about, one pair a night: «D-17: "…" and "…" — look like one fact. Merge?», both texts whole. Only a
 "yes" to that number merges them, through <code>fact_store merge</code> with the versions you were shown; the copy's
-history stays under the fact that remains. Nothing is merged at night, and pairs that differ by one word
-(«утром» / «вечером»), a number, a person or a "not" are not asked about. The extraction run merges a retelling it
+history stays under the fact that remains. Nothing is merged at night, and pairs where one word stands for another
+(«утром» / «вечером»), or that differ by a number, a code (<code>srv1</code> / <code>srv2</code>), a person or a "not" are not asked about.
+A fact that only says more than the other is: the longer one stays. The extraction run merges a retelling it
 has just stored into the old fact itself, when the provider's hint offers it and nothing new is in it.</li>
 <li><strong>A diary</strong> (<code>memories/DREAMS.md</code>) with provenance for every candidate.</li>
 </ul>
@@ -832,7 +833,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>duplicates.enabled</code>, <code>.min_containment</code>, <code>.per_night</code>, <code>.question_cooldown_days</code>, <code>.max_pair_checks</code>, <code>.max_chars</code></td>
-<td>the "merge?" questions (holographic ≥ 0.19.0, on by default): the share of the shorter fact's words the other must hold (0.7), questions a night (1), rest of an asked pair (180 days), the night's budget of pair checks (200 000; past it the search is skipped with one alert), facts longer than this (2000) take no part — <code>references/scoring.md</code>, "Duplicate</td>
+<td>the "merge?" questions (holographic ≥ 0.19.0, on by default): the share of the shorter fact's words the other must hold (0.7), questions a night (1), rest of an asked pair (180 days), the night's budget of pair checks (200 000; pas</td>
 </tr>
 </tbody></table>
 <hr>
@@ -853,7 +854,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.8K</div>
+        <div class="stars">★ 75.9K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
