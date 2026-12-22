@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta name="description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta property="og:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta name="twitter:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and…">
+<meta name="twitter:description" content="deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=deja-vu&amp;subtitle=Zero-cloud+local+memory+for+Claude+Code%2C+Codex%2C+Cursor%2C+OpenCode%2C+Gemini+CLI+%28%2B50+more%29.+Indexes+session+logs+on+disk%2C+local+MCP+server%2C+sub-ms+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
+  "description": "deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable local notes.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-21T16:57:14.000Z",
+  "dateModified": "2026-12-22T13:59:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1964
+    "userInteractionCount": 1970
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Go</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-21</span>
+    <span><span class="meta-label">updated</span>2026-12-22</span>
   </div>
 
   <div class="actions">
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
+    <p class="summary-text">deja-vu indexes existing local session transcripts from supported coding agents and makes them searchable through a terminal UI, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, recovery and attribution of recorded code edits, and durable local notes.</p>
     <ul class="summary-highlights">
-      <li>Searches existing transcripts across 55 supported agents.</li>
-      <li>Transfers goals and open work between agents.</li>
+      <li>Searches existing transcripts without capture daemons or API keys.</li>
+      <li>Transfers goals and open work between coding agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
   </div>
@@ -313,7 +313,7 @@ winget install vshulcz.deja-vu
 <details>
 <summary>User-level guidance targets</summary>
 
-<p>Install also writes user-level guidance for the harnesses it detects: Claude Code, Codex, opencode, Gemini CLI, Antigravity, Qwen, GigaCode CLI, Kimi Code, pi, Senpi, Copilot, VS Code Copilot Chat, Goose, OpenClaw, Hermes, Roo Code, omp, Amp, prime-agent, DeepSeek Harness, Continue, Crush, CodeBuddy Code, WorkBuddy, Zed, TRAE CLI, TRAE IDE, Muse Code, CodeWhale, ZCode, Junie and FreeHand each get it in their own guidance file (or under the configured <code>XDG_CONFIG_HOME</code>). Re-run rewrites deja's skill or marked block without changing surrounding user content. Use <code>deja install --all --no-guidance</code> to opt out; Grok Build, Devin CLI and Ante get the shared skill in <code>~/.agents/skills</code>, which is what they read; the <code>~/.grok/GROK.md</code> written beside it is for the unrelated community CLI that shares that directory. Cursor has no user-level instructions file, so it gets the shared skill in <code>~/.agents/skills</code> — one of the four places Cursor reads skills from — read only when something looks relevant rather than every session. Kilo Code, gajae-code, Kimchi, Command Code, Cherry Studio and Reasonix get the skill, MiniMax Code gets it inside the plugin package, and Kiro the skill and a steering file, from their own install target.</p>
+<p>Install also writes user-level guidance for the harnesses it detects: Claude Code, Codex, opencode, Gemini CLI, Antigravity, Qwen, GigaCode CLI, Kimi Code, pi, Senpi, Copilot, VS Code Copilot Chat, Goose, OpenClaw, Hermes, Roo Code, omp, Amp, prime-agent, DeepSeek Harness, Continue, Crush, CodeBuddy Code, WorkBuddy, Zed, TRAE CLI, TRAE IDE, Muse Code, CodeWhale, ZCode, Junie, FreeHand and Qoder each get it in their own guidance file (or under the configured <code>XDG_CONFIG_HOME</code>). Re-run rewrites deja's skill or marked block without changing surrounding user content. Use <code>deja install --all --no-guidance</code> to opt out; Grok Build, Devin CLI and Ante get the shared skill in <code>~/.agents/skills</code>, which is what they read; the <code>~/.grok/GROK.md</code> written beside it is for the unrelated community CLI that shares that directory. Cursor has no user-level instructions file, so it gets the shared skill in <code>~/.agents/skills</code> — one of the four places Cursor reads skills from — read only when something looks relevant rather than every session. Kilo Code, gajae-code, Kimchi, Command Code, Cherry Studio and Reasonix get the skill, MiniMax Code gets it inside the plugin package, and Kiro the skill and a steering file, from their own install target.</p>
 </details>
 
 <h3>Team memory</h3>
@@ -984,11 +984,11 @@ $ deja team sync
 </tr>
 <tr>
 <td>Qoder</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
+<td align="center">✅</td>
 <td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
-<td align="center">—</td>
+<td align="center">✅</td>
 <td align="center">paste</td>
 <td>none</td>
 </tr>
@@ -1239,7 +1239,7 @@ deja embed
 </details>
 
 <h3>Benchmarks</h3>
-<p>88.9% hit@1 on the 470-question LongMemEval-S cleaned set (<code>88.2% hit@1</code>, <code>97.2% R@5</code> on all 500 questions), LoCoMo <code>71.9% hit@1</code>, <code>58%</code> token reduction on repeated repository tasks, and <code>0.7–0.8 ms</code> in-process lookups (<code>deja bench recall</code>). Reproducible drivers ship in the repository (<a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">benchmarks guide</a>).</p>
+<p>88.9% hit@1 on the 470-question LongMemEval-S cleaned set (<code>88.2% hit@1</code>, <code>97.2% R@5</code> on all 500 questions), LoCoMo <code>71.9% hit@1</code>, <code>58%</code> token reduction on repeated repository tasks, and <code>0.7–0.8 ms</code> in-process lookups (<code>go run ./scripts/bench recall</code>). Reproducible drivers ship in the repository (<a href="https://vshulcz.github.io/deja-vu/guide/benchmarks.html">benchmarks guide</a>).</p>
 
 <table align="center">
 <tbody><tr>
@@ -1250,12 +1250,12 @@ deja embed
 </tbody></table>
 
 
-<pre><code class="language-sh">deja bench recall     # 100-query bilingual ranking regression gate
-deja bench context    # 30 seeded task chains + negative controls
-deja bench block      # compaction &amp; session-start conclusion survival
-deja bench prompt     # per-prompt trigger precision/false-positive suite
-deja bench ingest     # incremental append, rewrite, and rename cost
-deja bench read       # SQLite store parser scaling benchmark
+<pre><code class="language-sh">go run ./scripts/bench recall     # 100-query bilingual ranking regression gate
+go run ./scripts/bench context    # 30 seeded task chains + negative controls
+go run ./scripts/bench block      # compaction &amp; session-start conclusion survival
+go run ./scripts/bench prompt     # per-prompt trigger precision/false-positive suite
+go run ./scripts/bench ingest     # incremental append, rewrite, and rename cost
+go run ./scripts/bench read       # SQLite store parser scaling benchmark
 </code></pre>
 <details>
 <summary>Measurements and architectural comparison</summary>
@@ -1348,7 +1348,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.6K</div>
+        <div class="stars">★ 75.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -1356,7 +1356,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 393</div>
+        <div class="stars">★ 392</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -1364,7 +1364,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 324</div>
+        <div class="stars">★ 323</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-memory-kit — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale…">
+<meta name="description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta property="og:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale…">
+<meta property="og:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta name="twitter:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale…">
+<meta name="twitter:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-memory-kit&amp;subtitle=The+curation+pass+for+agent+memory%3A+a+thin%2C+file-based+loop+that+finds+rot+and+contradictions+and+proposes+evidence-cited+diffs+you+review.+Markdown+in%2C+JSON+out%2C+no+database.+The+&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit#software",
   "name": "agent-memory-kit",
-  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale information and memory-store issues, then propose evidence-cited changes for review.",
+  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts and problems such as contradictions, then propose evidence-cited diffs for human review.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-19T07:36:25.000Z",
+  "dateModified": "2026-12-22T08:09:50.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-19</span>
+    <span><span class="meta-label">updated</span>2026-12-22</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown files. Its `/dream` curators check for stale information and memory-store issues, then propose evidence-cited changes for review.</p>
+    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts and problems such as contradictions, then propose evidence-cited diffs for human review.</p>
     <ul class="summary-highlights">
-      <li>Includes `rot` and `lint` curators.</li>
-      <li>Stores memory in a Git-initialized directory.</li>
-      <li>Designed for Claude Code or agents that run prompts as procedures.</li>
+      <li>Includes rot and lint curators.</li>
+      <li>Uses Markdown files and JSON diffs.</li>
+      <li>Installs commands for Claude Code.</li>
     </ul>
   </div>
 </section>
@@ -324,7 +324,7 @@ whole file explicitly.</p>
 <ol>
 <li><code>$AGENT_MEMORY_DIR</code> if set</li>
 <li><code>./memory/</code> if it exists in the repo</li>
-<li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with every character other than an ASCII letter or digit (including <code>:</code> <code>\</code> <code>/</code>, spaces and periods) replaced by <code>-</code>.</li>
+<li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with every character other than an ASCII letter or digit (including <code>:</code> <code>\</code> <code>/</code>, spaces and periods) replaced by <code>-</code>. A character outside the Basic Multilingual Plane, such as most emoji, becomes <code>--</code>.</li>
 </ol>
 <p>Keep the memory repo <strong>local-only</strong> if it holds anything private. No remote. The dream commands are told never to push, and <code>init.sh</code> installs a <code>pre-push</code> hook that blocks pushes from the memory repo (bypassable with <code>--no-verify</code>).</p>
 <h3>Docs</h3>
@@ -365,7 +365,7 @@ whole file explicitly.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 75.6K</div>
+        <div class="stars">★ 75.8K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -373,7 +373,7 @@ whole file explicitly.</p>
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 393</div>
+        <div class="stars">★ 392</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -381,7 +381,7 @@ whole file explicitly.</p>
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 324</div>
+        <div class="stars">★ 323</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
