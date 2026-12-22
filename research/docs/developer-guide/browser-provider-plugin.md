@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_browser_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`BrowserProvider`](/docs/developer-guide/plugins/sdk/providers#browser-provider); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Browser provider plugins register a **cloud browser backend**: when `browser.cloud_provider` selects it, `browser_exec` (and the CDP tools `browser_cdp`, `browser_dialog`, `browser_vault`) drive a remote browser session it creates instead of a local Chromium. Built-in providers — Browserbase, Browser Use, and Firecrawl — all ship as plugins under `plugins/browser/<name>/`. You can add a new one, or override a bundled one, by dropping a directory next to them.
 
 tip

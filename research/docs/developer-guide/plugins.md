@@ -4,7 +4,18 @@
 
 Copy MarkdownOpen in AI
 
-This guide walks through building a complete Hermes plugin from scratch. By the end you'll have a working plugin with multiple tools, lifecycle hooks, shipped data files, and a bundled skill — everything the plugin system supports.
+Legacy native API — use the Python SDK for new plugins
+
+`register(ctx)` and direct `ctx.register_*` registration are **deprecated for new Python plugins**. Start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide) (`hermes_sdk`) and the [SDK reference](/docs/developer-guide/plugins/sdk).
+
+-   **Existing native plugins keep loading.** No removal date is scheduled. Under the [deprecation policy](#deprecation-policy), removal requires migration guidance and coverage across at least two minor releases. It also needs at least one full calendar month of notice. To move a plugin, see [Migrate a native plugin](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+-   **Not deprecated:**
+    -   The [Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk) (`@hermes/plugin-sdk`).
+    -   Web dashboard extensions (`dashboard/manifest.json`).
+    -   Config-driven and drop-in surfaces: MCP servers, shell hooks, `HOOK.yaml` gateway hooks and custom TTS/STT commands.
+    -   The narrow capabilities listed under [Outside the current SDK](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
+
+This page documents the native registration API for existing plugins.
 
 Not sure which guide you need?
 
@@ -16,7 +27,7 @@ Read
 
 Custom tools, hooks, slash commands, skills, or CLI subcommands
 
-**This guide** (the general plugin surface)
+[Python SDK guide](/docs/developer-guide/plugins/sdk-guide). **This guide** covers the legacy `register(ctx)` API for existing plugins
 
 A **native desktop app** extension (panes, pages, status bar, palette, themes)
 

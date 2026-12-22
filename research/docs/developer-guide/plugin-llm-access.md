@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.llm` is deprecated for new Python plugins. Use `services.llm` ([`LlmService`](/docs/developer-guide/plugins/sdk/services#llm-service)); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API. `ctx.side_question` and `ctx.fork_session` have no SDK equivalent; a plugin that needs them stays on this API.
+
 `ctx.llm` is the supported way for a plugin to make an LLM call. Chat completion, structured extraction, sync, async, with or without images — same surface, same trust gate, same host-owned credentials.
 
 Plugins reach for this when they need to do something that involves the model but isn't part of the agent's conversation. A hook that rewrites a tool error into something a non-engineer can read. A gateway adapter that translates an inbound message before queuing it. A slash command that summarises a long paste. A scheduled job that scores yesterday's activity and writes one line to a status board. A pre-filter that decides whether a message is worth waking the agent up for at all.

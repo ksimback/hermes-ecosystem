@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_memory_provider` is deprecated for new Python plugins. Use `plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider) and the [memory types](/docs/developer-guide/plugins/sdk/memory); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
 tip

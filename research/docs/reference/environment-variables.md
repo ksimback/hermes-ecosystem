@@ -2730,10 +2730,6 @@ Optional gateway endpoint advertised for connector modes that need a callback/pa
 
 Comma-separated relay route keys advertised to the connector. Mirrors `gateway.relay_route_keys`.
 
-`HERMES_FILE_MUTATION_VERIFIER`
-
-Enable the per-turn file-mutation verifier footer (default: `true`). When enabled, Hermes appends an advisory listing any `write_file` / `patch` calls that failed during the turn and were not superseded by a successful write. Set to `0`, `false`, `no`, or `off` to suppress. Mirrors `display.file_mutation_verifier` in `config.yaml`; the env var wins when set.
-
 `HERMES_CRON_TIMEOUT`
 
 Inactivity timeout for cron job agent runs in seconds (default: `600`). The agent can run indefinitely while actively calling tools or receiving stream tokens — this only triggers when idle. Set to `0` for unlimited.

@@ -331,6 +331,8 @@ Accept auto-suggestion (ghost text) or autocomplete slash commands. While the ag
 
 **Shell mode** — run a shell command yourself without spending a model turn (e.g. `!git status`, `!pytest -x`). See below.
 
+**Typing before the prompt is ready.** You can type your first message as soon as you have launched `hermes chat`. One line followed by a single Enter is sent once the prompt is up. Anything Hermes cannot be sure you finished waits in the input box for your own Enter: several lines, a line you corrected or were still typing while the CLI started, a `!` shell command, text typed around a startup question or with `-q`, and lines longer than about 1,000 characters (the terminal can cut those).
+
 **Multiline paste preview.** When you paste a multi-line block, the CLI echoes a compact single-line preview (`[pasted: 47 lines, 1,842 chars — press Enter to send]`) instead of dumping the whole payload into the scrollback. The full content is still what gets sent; this is just display polish.
 
 ### [`!` Shell Mode](#-shell-mode)Copy Anchor Link

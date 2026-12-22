@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+New Python plugins: import only `hermes_sdk`
+
+Import Hermes code only from `hermes_sdk` and its public submodules (see the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide)). The `agent.*`, `hermes_cli.*`, `providers.*` and other module rows stay listed for existing `register(ctx)` plugins and for cases [outside the current SDK](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
+
 These are the Hermes modules and names a plugin may import. `hermes plugins validate` reads the same list (`hermes_cli/data/plugin_api.json`) and warns, without failing, on any other import of a Hermes module (catalog rule 9: public surfaces only). Imports of the standard library, third-party packages, the plugin's own modules, and imports under `if TYPE_CHECKING:` are never flagged.
 
 A module row allows the module and every name in it that does not start with an underscore. A row with a name allows that one name only.
@@ -249,6 +253,84 @@ whole module
 developer-guide / plugins docs
 
 `hermes_platform`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.commands`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.context`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.hooks`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.memory`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.middleware`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.models`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.platform`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.providers`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.services`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.surface`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.terminal`
+
+whole module
+
+developer-guide / plugins docs
+
+`hermes_sdk.testing`
 
 whole module
 

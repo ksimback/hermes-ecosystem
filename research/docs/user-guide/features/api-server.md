@@ -552,7 +552,7 @@ For admissions created by this version, the opaque run-owner scope is stored ato
 
 ### [POST /v1/runs/{run\_id}/stop](#post-v1runsrun_idstop)Copy Anchor Link
 
-Interrupt a running agent turn. The endpoint returns immediately with `{"status": "stopping"}` while Hermes asks the active agent to stop at the next safe interruption point. The run stays tracked as `stopping` until the executor-backed work exits, then settles as `cancelled`; requesting stop never hides a worker that is still running.
+Interrupt a running agent turn. The endpoint returns immediately with `{"status": "stopping"}` while Hermes asks the active agent to stop at the next safe interruption point. The run stays tracked as `stopping` until the executor-backed work exits, then settles as `cancelled`; requesting stop never hides a worker that is still running. A Stop that arrives after the turn already finished does not answer `stopping`: it answers the run's current state (`running` while its answer is being saved, then `completed`).
 
 ### [POST /v1/runs/{run\_id}/approval](#post-v1runsrun_idapproval)Copy Anchor Link
 

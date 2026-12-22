@@ -14,7 +14,13 @@ The canonical copy of the admission rules is [`plugin-catalog/README.md`](https:
     
 -   **A loadable plugin at the commit you pin.** The tree has a `plugin.yaml` manifest plus at least one entrypoint Hermes loads: `__init__.py` (Python), `desktop/plugin.js` (Desktop), `plugin.json` (portable Agent Plugin) or `dashboard/manifest.json` (web dashboard). If the plugin lives in a monorepo, point `subdir` at its directory. The [plugin developer guide](/docs/developer-guide/plugins) covers the layout.
     
--   **Public surfaces only.** Extend Hermes through hooks, middleware, the `ctx.register_*` APIs, provider plugins and the [Desktop plugin SDK](/docs/developer-guide/desktop-plugin-sdk). Never patch Hermes code or Desktop markup at runtime. If the hook you need is missing, see [Asking for a hook](#asking-for-a-hook).
+-   **Use public APIs.** Legacy `register(ctx)` is deprecated for new Python plugins. Use the [Python SDK](/docs/developer-guide/plugins/sdk-guide): import Hermes code only through `hermes_sdk` and its public submodules, run `hermes plugins manifest PATH` locally, commit the result and check it with `hermes plugins validate PATH --require-sdk`.
+    
+    -   **Grace period:** for one week, until a Hermes release ships `hermes_sdk`, catalog CI warns loudly about a new non-SDK Python entry (`--warn-sdk-for-added`) instead of rejecting it. After that, CI rejects it (`--require-sdk-for-added`).
+    -   **Adopting the SDK before that release:** set `requires_hermes` so older installs do not load the plugin.
+    -   **Existing native entries** keep their compatibility path.
+    
+    Desktop components use the [Desktop plugin SDK](/docs/developer-guide/desktop-plugin-sdk). Never patch Hermes code or Desktop markup at runtime. If the hook you need is missing, see [Asking for a hook](#asking-for-a-hook).
     
 -   **Validation passes locally.** Run the same check catalog CI runs, against a checkout at the commit you are about to pin:
     
@@ -77,6 +83,8 @@ Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marke
 19.  **No plugins built to reach infringing content.** A plugin whose main purpose is to find, stream or download copyrighted films, shows, music, books, games or software from sources that are not licensed to distribute them (piracy aggregators, unofficial mirrors, cracked-release indexes) is declined, however clean its code. A general-purpose tool such as a browser, downloader or media player is fine; one that ships with those sources built in, or whose description points users at them, is not.
      
 20.  **No coin or token promotion.** A plugin built around one coin, token or NFT collection that is not a broadly adopted asset (its price, trading, launch, airdrop, holder rewards or promotion), and a plugin used to promote its maker's own token, is declined. Memecoin boards, coin launchpads and airdrop or free-mint farming tools fall under this rule. Fine: stablecoins such as USDC, payments (x402 and similar), multi-coin wallets, exchanges and markets, price tickers, safety and scam checks, and broadly adopted assets such as Bitcoin, Ethereum and Solana.
+     
+21.  **The file is named after the entry.** An entry lives in `plugin-catalog/<name>.yaml`, where `<name>` is exactly its `name:` field, not the repository's name when the two differ. The structural check (`scripts/validate_plugin_catalog.py`) fails any other file name and prints the expected one. `removed.yaml` is not an entry and keeps its name, so `removed` is reserved and cannot name an entry.
      
 
 ## [Updating your entry](#updating-your-entry)Copy Anchor Link

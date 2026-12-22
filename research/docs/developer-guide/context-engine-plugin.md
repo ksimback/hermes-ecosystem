@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_context_engine` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`ContextEngine`](/docs/developer-guide/plugins/sdk/providers#context-engine) and the [context types](/docs/developer-guide/plugins/sdk/context); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Context engine plugins replace the built-in `ContextCompressor` with an alternative strategy for managing conversation context. For example, a Lossless Context Management (LCM) engine that builds a knowledge DAG instead of lossy summarization.
 
 ## [How it works](#how-it-works)Copy Anchor Link
