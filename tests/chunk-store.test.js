@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 import {
+  checkStoreFileSizes,
   loadChunkStore,
   writeChunkStore,
   META_FILENAME,
@@ -107,4 +108,20 @@ test("loader fails loud on malformed meta", () => {
   fs.writeFileSync(path.join(dir, META_FILENAME), JSON.stringify({ chunks: "nope" }));
   fs.writeFileSync(path.join(dir, EMBEDDINGS_FILENAME), Buffer.alloc(0));
   assert.throws(() => loadChunkStore(dir), /Malformed/);
+});
+
+test("checkStoreFileSizes fails past the limit and names the largest source", () => {
+  const dir = tmpDir();
+  const chunks = sampleChunks(4);
+  chunks[1].text = "x".repeat(5000);
+  writeChunkStore(dir, chunks, { model: MODEL, dimensions: 4 });
+
+  assert.deepEqual(checkStoreFileSizes(dir, chunks), []);
+  assert.throws(() => checkStoreFileSizes(dir, chunks, 1000), /chunks-meta\.json.*Largest sources: repos\/b\.md/);
+
+  const metaBytes = fs.statSync(path.join(dir, META_FILENAME)).size;
+  assert.deepEqual(
+    checkStoreFileSizes(dir, chunks, metaBytes + 1).map((f) => f.name),
+    [META_FILENAME]
+  );
 });
