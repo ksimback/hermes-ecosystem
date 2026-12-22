@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that helps check task completion and save a handoff note for the next session. Add `lit` to a request to set a goal,…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that helps check task completion and save a handoff note for the next session. Add `lit` to a request to set a goal,…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that helps check task completion and save a handoff note for the next session. Add `lit` to a request to set a goal,…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that helps check task completion and save a handoff note for the next session. Add `lit` to a request to set a goal, write and run a failing test before the fix, and report what was checked; unfinished goals can be resumed in the same project.",
+  "description": "LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to HANDOFF.md so a later session in the same project can resume.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-22T12:43:23.000Z",
+  "dateModified": "2026-12-22T16:14:38.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">344·repos</span>
+    <span id="meta-count">343·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that helps check task completion and save a handoff note for the next session. Add `lit` to a request to set a goal, write and run a failing test before the fix, and report what was checked; unfinished goals can be resumed in the same project.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to HANDOFF.md so a later session in the same project can resume.</p>
     <ul class="summary-highlights">
-      <li>Supports task planning, testing, and review workflows.</li>
-      <li>Saves results and next steps to `HANDOFF.md`.</li>
-      <li>Offers commands for research, plan checks, and recaps.</li>
+      <li>Adds a `lit` workflow for tasks in Hermes Agent</li>
+      <li>Supports planning, research, and review commands</li>
+      <li>Saves handoff notes with results and next steps</li>
     </ul>
   </div>
 </section>
@@ -174,7 +174,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/demo.webp" width="960" alt="A silent loop of a Hermes session with LitHermes, in eight captioned steps. The LIT skin draws the welcome banner, and the prompt &quot;lit fix the --shout flag so it prints capitals, with a test&quot; starts the work while the thinking line shows a flame face and fire words: igniting, sparking, stoking. goal_set writes criterion C1 down at 0/1, npm test fails with exit 1, and it passes after the patch. node greet.js --shout Ada prints HELLO, ADA!, goal_complete runs, and /litgoal prints the goal card: proof 1/1, runs R001 ✗ exit 1, R002 ✓ and R003 ✓, gate OPEN ✓ and DONE ✓."><br><sub>One request from start to finish: the criterion written down first, a red and a green run, the open gate, and the goal card that <code>/litgoal</code> prints. The card is LitHermes' own output, drawn by its own card code; the Hermes screen around it is redrawn.</sub></p> 
 
 <h3>Install</h3>
-<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.13</code>. Run this once, in any terminal:</p>
+<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.14</code>. Run this once, in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <p>This line asks nothing. It copies the plugin into your Hermes home, switches it on in <code>config.yaml</code> after a backup, and keeps the models, skin and reply style you already chose. When it finishes, restart the Hermes CLI and any running gateway, because Hermes loads a new plugin only when it starts.</p>

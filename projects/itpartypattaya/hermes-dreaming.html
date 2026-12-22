@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
+<meta name="description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
+<meta property="og:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
+<meta name="twitter:description" content="hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; the rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.",
+  "description": "hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; it does not call an LLM or write memory itself. It also supports optional reports on task outcomes and other memory-maintenance checks.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-22T13:54:54.000Z",
+  "dateModified": "2026-12-22T16:03:51.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">344·repos</span>
+    <span id="meta-count">343·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; the rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.</p>
+    <p class="summary-text">hermes-dreaming runs nightly, deterministic memory consolidation for Hermes Agent. Its script checks conversations and stored memory, then presents proposed updates for the agent to apply through the regular memory tool; it does not call an LLM or write memory itself. It also supports optional reports on task outcomes and other memory-maintenance checks.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts mentioned by people on distinct days.</li>
-      <li>Screens secrets, prompt injection, and dated events.</li>
-      <li>Can report task outcomes when enabled.</li>
+      <li>Corroborates facts using mentions on distinct days.</li>
+      <li>Skips waking the model when there is no work.</li>
+      <li>Screens candidate facts for secrets and prompt injection.</li>
     </ul>
   </div>
 </section>
@@ -215,12 +215,13 @@ an entry moved out to a skill or a note under <code>skills/</code> or <code>note
 says where it went, and nobody is woken for it.</li>
 <li><strong>Feedback to retrieval.</strong> A fact you rejected keeps its trust in the fact store, so the
 provider's prefetch goes on offering it. Such facts are listed with a ready
-<code>fact_feedback(unhelpful)</code> call, so a rejection teaches retrieval too.</li>
+<code>fact_feedback(unhelpful)</code> call, so a rejection as wrong (<code>--wrong</code>) teaches retrieval too.</li>
 <li><strong>Confirmations</strong> (holographic ≥ 0.15.0). A fact people said again — on two different days, in messages that
 hold most of its words and neither negate it nor give it a new number — is listed with a ready <code>fact_feedback(confirmed)</code> call: its trust
 rises a little. The agent's own conclusion (<code>inferred</code>) is not confirmed that way: words are not a person's
 confirmation, so it goes to <code>confirm_ask</code>, and the agent asks the person and confirms it only on their yes
-(3.8.12; before, the agent confirmed it itself). Naming the topic is not saying it again, so
+(3.8.12; before, the agent confirmed it itself). Neither is a fact you once rejected: the agent asks, and your yes
+lifts the rejection. Naming the topic is not saying it again, so
 this is rare by design (none of 58 facts on a live family store; the loose rule would have offered 26). It never
 wakes the model. Items also carry the fact's <code>origin</code> — <code>said</code>, <code>confirmed</code> or <code>inferred</code> (an agent's conclusion
 nobody confirmed, asked about rather than written).</li>
@@ -244,10 +245,12 @@ has just stored into the old fact itself, when the provider's hint offers it and
 <h3>Every item gets an outcome</h3>
 <p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/lifecycle.png" alt="A candidate is written, rejected or comes back; a memory entry is removed or confirmed" loading="lazy" decoding="async"></p>
 <p>Nothing is asked forever. A promotion is either written or put on the reject list (matched by text;
-<code>dream-reject.py --undo</code> lifts a rejection, and a fact people said again after 180 days comes back as a
+<code>dream-reject.py --undo</code> lifts a rejection, by the fact's id every one of its text, and a fact people said again after 180 days comes back as a
 question, <code>reject_reask_days</code>); with no outcome it comes back in 3 days. New facts, conflicts and decay
 questions are shown at most once per 14 days. A memory entry that survived a "still relevant?" question — kept, or rewritten
-in place with a fresh date — counts as confirmed and rests for 90 days. Cooldowns start only when
+in place with a fresh date — counts as confirmed and rests for 90 days. An entry of MEMORY.md or USER.md that still says
+what the fact store has since closed (holographic ≥ 0.8.0: changed, ended or corrected) is asked about at once, however
+often its subject comes up. Cooldowns start only when
 the agent actually answered: a night that failed halfway re-shows the same items.</p>
 <p>With holographic ≥ 0.8.0 (<code>stats.fact_history: true</code>) a human's answer about a <strong>fact</strong> goes to the
 store, which keeps the fact's history: "no longer true" → <code>fact_store end</code>, "it changed" → <code>change</code>,
@@ -670,7 +673,9 @@ and no text, reused only for the same pair with the same text and a provider sti
 <code>dream-judge-journal.jsonl</code> — every pair sent, as it was sent, and a record of each night, for 90 days, for your
 review; <code>dream-judge-health.json</code> — one line a night; <code>dream-judge-export-manifest.json</code> — the last review sample,
 until it is scored (90 days at most). A night with the judge off deletes the journal and the health file; the
-forget sweep removes a forgotten fact from all of them, even with the judge off.</li>
+forget sweep removes a forgotten fact from all of them, even with the judge off, and the pairs whose message says
+it. Such a message is not sent again as evidence for another fact (<code>forgotten</code> among the blocked pairs); one that
+puts it in other words is not recognised.</li>
 <li>Off the network: <code>--dry-run</code> reads the judge's cache and sends nothing; <code>--explain</code> does not load the judge;
 <code>--judge-replay FILE</code> judges from recorded answers (JSON lines <code>{"provider", "fact", "words", "response"}</code>) and
 writes nothing of the judge. A real night — the gate, <code>hermes cron run</code>, <code>dream.py</code> without <code>--dry-run</code> — sends.</li>
@@ -682,13 +687,14 @@ judged pair per fact, each line only <code>{"id", "fact", "message"}</code>. Lab
 <code>dream.py --judge-score labels.jsonl</code>. It answers <code>ready</code> when the upper 95 % bound of wrong vetoes is at most 10 %,
 of lost confirmations at most 20 %, coverage at least 90 % and no wrong veto changed a decision; <code>not_ready</code> when
 the lower bound of wrong vetoes is over 10 %; otherwise <code>continue</code> — label more. When the fallback gave over a fifth
-of the verdicts, each provider has to pass on its own. Switch <code>mode</code> to <code>veto</code> only on <code>ready</code>.</p>
+of the verdicts, each provider in <code>judge.providers</code> has to pass on its own, the first one too. Switch <code>mode</code> to <code>veto</code> only on <code>ready</code>.</p>
 <h3>Using it by hand</h3>
 <pre><code class="language-bash">S=~/.hermes/plugins/hermes-dreaming/skills/dreaming/scripts
 python3 $S/dream.py --dry-run                 # what tonight's pass would show; writes nothing
 python3 $S/dream.py --explain 42              # why fact 42 scored like that
 python3 $S/dream.py --forget-sweep            # clean the copies of facts the store has forgotten
-python3 $S/dream-reject.py 42 --reason "thread was closed"
+python3 $S/dream-reject.py 42 --reason "too long for memory"   # no memory entry; the fact itself stays trusted
+python3 $S/dream-reject.py 42 --reason "thread was closed" --wrong   # not true (any more): recall should trust it less
 python3 $S/dream-reject.py --list             # what is muted, and how old
 python3 $S/dream-reject.py --undo 42          # lift a rejection (by its key or the fact's id)
 python3 $S/dream-reject.py --from-report --reason "duplicates the system prompt"   # after a manual cleanup
@@ -762,7 +768,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>fact_source</code>, <code>fact_store_path</code>, <code>fact_table</code>, <code>fact_columns</code></td>
-<td>where candidate facts come from (above). Env: <code>DREAM_FACT_SOURCE</code>, <code>DREAM_FACT_STORE</code></td>
+<td>where candidate facts come from (above). Env: <code>DREAM_FACT_SOURCE</code>, <code>DREAM_FACT_STORE</code>. With holographic leave <code>fact_store_path</code> out: a store other than the one it writes to is only reviewed — no confirmation, trust vote, keywords, change or extraction</td>
 </tr>
 <tr>
 <td><code>extra_fact_sources</code></td>
@@ -790,7 +796,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>reject_reask_days</code></td>
-<td>a rejected fact (<code>dream-reject.py</code>) is asked about once more when the rejection is older than this (180 days) and the fact was said again since — a new store row and a human mention after it; the item carries <code>previously_rejected</code>. <code>0</code> = never</td>
+<td>a rejected fact (<code>dream-reject.py</code>) is asked about once more when the rejection is older than this (180 days) and the fact was said again since — its text stored anew and a human mention after it; the item carries <code>previously_rejected</code>. <code>0</code> = never</td>
 </tr>
 <tr>
 <td><code>windows</code>, <code>gates</code>, <code>weights</code></td>
@@ -826,19 +832,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>duplicates.enabled</code>, <code>.min_containment</code>, <code>.per_night</code>, <code>.question_cooldown_days</code>, <code>.max_pair_checks</code>, <code>.max_chars</code></td>
-<td>the "merge?" questions (holographic ≥ 0.19.0, on by default): the share of the shorter fact's words the other must hold (0.7), questions a night (1), rest of an asked pair (180 days), the night's budget of pair checks (200 000; past it the search is skipped with one alert), facts longer than this (2000) take no part — <code>references/scoring.md</code>, "Duplicates across the store"</td>
-</tr>
-<tr>
-<td><code>keywords.enabled</code>, <code>keywords.cap</code></td>
-<td>list facts without keywords for the agent (<code>keywords_needed</code>, at most <code>cap</code> a night, default 10) and ask the extraction run for keywords. Off by default; turn it on with holographic ≥ 0.6.1 — an older provider ignores the parameter, and 0.6.0 re-dated a fact when it got keywords</td>
-</tr>
-<tr>
-<td><code>chat_stores.read</code>, <code>chat_stores.promote_from</code></td>
-<td>holographic <code>scope: user / chat / thread</code> only: list every per-chat database (counts), promote the facts of the listed chats — see <a href="#one-database-per-chat">One database per chat</a></td>
-</tr>
-<tr>
-<td><code>judge.mode</code>, <code>judge.providers</code>, <code>judge.tau</code>, <code>judge.send_*</code>, <code>judge.max_attempts</code>, <code>judge.max_cost_usd</code></td>
-<td>the optional cloud judge: <code>off</code> (default) / <code>shadow</code> / <code>veto</code>; <code>jev</code> and / or <code>openai</code>, the first asked first; the veto threshold, 0.50–1 (default 0.50); what may be sent — <code>send_from</code> (<code>"trusted"</code> or chat ids), <code>send_sources</code>, `send_fact_s</td>
+<td>the "merge?" questions (holographic ≥ 0.19.0, on by default): the share of the shorter fact's words the other must hold (0.7), questions a night (1), rest of an asked pair (180 days), the night's budget of pair checks (200 000; past it the search is skipped with one alert), facts longer than this (2000) take no part — <code>references/scoring.md</code>, "Duplicate</td>
 </tr>
 </tbody></table>
 <hr>

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>unibaseio/membase — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Membase provides a shared memory service for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. It supports hosted or local…">
+<meta name="description" content="Membase provides shared memory for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. Users can add and search facts and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/unibaseio/membase">
 <meta property="og:title" content="unibaseio/membase — Hermes Atlas">
-<meta property="og:description" content="Membase provides a shared memory service for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. It supports hosted or local…">
+<meta property="og:description" content="Membase provides shared memory for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. Users can add and search facts and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/unibaseio/membase">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unibaseio/membase — Hermes Atlas">
-<meta name="twitter:description" content="Membase provides a shared memory service for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. It supports hosted or local…">
+<meta name="twitter:description" content="Membase provides shared memory for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. Users can add and search facts and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=membase&amp;subtitle=Memory+layer+for+AI+agents+%E2%80%94+SDKs%2C+CLI+and+MCP+server+for+Membase&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/unibaseio/membase#software",
   "name": "membase",
-  "description": "Membase provides a shared memory service for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. It supports hosted or local memory, letting users add and search facts and documents and connect the same memory to different AI tools.",
+  "description": "Membase provides shared memory for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. Users can add and search facts and documents, manage separate Memories, and use hosted or local storage.",
   "url": "https://hermesatlas.com/projects/unibaseio/membase",
   "codeRepository": "https://github.com/unibaseio/membase",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "unibaseio",
     "url": "https://github.com/unibaseio"
   },
-  "dateModified": "2026-12-09T09:39:21.000Z",
+  "dateModified": "2026-12-22T14:43:21.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">344·repos</span>
+    <span id="meta-count">343·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-09</span>
+    <span><span class="meta-label">updated</span>2026-12-22</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Membase provides a shared memory service for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. It supports hosted or local memory, letting users add and search facts and documents and connect the same memory to different AI tools.</p>
+    <p class="summary-text">Membase provides shared memory for AI agents, with Python and TypeScript clients, a command-line tool, and an MCP server. Users can add and search facts and documents, manage separate Memories, and use hosted or local storage.</p>
     <ul class="summary-highlights">
-      <li>Offers Python and TypeScript clients, a CLI, and an MCP server</li>
-      <li>Supports hosted and local memory</li>
-      <li>Can add and search facts and documents</li>
+      <li>Offers Python and TypeScript clients, a CLI, and an MCP server.</li>
+      <li>Supports hosted memory and local storage.</li>
+      <li>Can import chat exports and search memories.</li>
     </ul>
   </div>
 </section>
@@ -270,8 +270,9 @@ with several Memories writes where <code>MEMBASE_WRITE_TARGET</code> names.</p>
 claude mcp add --transport http membase https://api.app.membase.com/mcp-http \
   --header "Authorization: Bearer $MEMBASE_API_KEY"                             # hosted
 </code></pre>
-<p>Hosted without the header, the connection signs you in and is read-only. Setup for Claude, ChatGPT,
-Cursor, Codex and other clients: <a href="https://docs.membase.com/connect/">Connect your AI</a>.</p>
+<p>Hosted without the header, the connection signs you in, and you choose what it may do on the
+consent screen. Setup for Claude, ChatGPT, Cursor, Codex and other clients:
+<a href="https://docs.membase.com/connect/">Connect your AI</a>.</p>
 <p>Gemini CLI, as an extension (it signs you in on first use; <code>/mcp auth membase</code> signs in again):</p>
 <pre><code class="language-bash">gemini extensions install https://github.com/membaseai/membase
 </code></pre>
