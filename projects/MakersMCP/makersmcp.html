@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MakersMCP/makersmcp — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted…">
+<meta name="description" content="MakersMCP is an MCP server that gives agents access to open-source kits for design, image, video, and sound tasks. It can run locally, where the kits need no…">
 <link rel="canonical" href="https://hermesatlas.com/projects/MakersMCP/makersmcp">
 <meta property="og:title" content="MakersMCP/makersmcp — Hermes Atlas">
-<meta property="og:description" content="MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted…">
+<meta property="og:description" content="MakersMCP is an MCP server that gives agents access to open-source kits for design, image, video, and sound tasks. It can run locally, where the kits need no…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/MakersMCP/makersmcp">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MakersMCP/makersmcp — Hermes Atlas">
-<meta name="twitter:description" content="MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted…">
+<meta name="twitter:description" content="MakersMCP is an MCP server that gives agents access to open-source kits for design, image, video, and sound tasks. It can run locally, where the kits need no…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=makersmcp&amp;subtitle=Free+kits+for+makers%2C+one+MCP.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/MakersMCP/makersmcp#software",
   "name": "makersmcp",
-  "description": "MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted server, and the kits are also available individually as CLIs and agent skills.",
+  "description": "MakersMCP is an MCP server that gives agents access to open-source kits for design, image, video, and sound tasks. It can run locally, where the kits need no account or key, or as a hosted service that requires nothing to install.",
   "url": "https://hermesatlas.com/projects/MakersMCP/makersmcp",
   "codeRepository": "https://github.com/MakersMCP/makersmcp",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "MakersMCP",
     "url": "https://github.com/MakersMCP"
   },
-  "dateModified": "2026-12-23T13:59:40.000Z",
+  "dateModified": "2026-12-23T22:24:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted server, and the kits are also available individually as CLIs and agent skills.</p>
+    <p class="summary-text">MakersMCP is an MCP server that gives agents access to open-source kits for design, image, video, and sound tasks. It can run locally, where the kits need no account or key, or as a hosted service that requires nothing to install.</p>
     <ul class="summary-highlights">
-      <li>Includes kits for branding, fonts, screenshots, video, music, and voiceovers.</li>
-      <li>Can be configured to expose all kits or selected kits.</li>
-      <li>Supports several MCP clients, including Claude Code, Cursor, and VS Code.</li>
+      <li>Includes kits for brand assets, screenshots, video, captions, music, voice, and sound effects.</li>
+      <li>Supports local setup and a hosted MCP server.</li>
+      <li>Each kit can also work as a CLI and agent skill.</li>
     </ul>
   </div>
 </section>
@@ -208,15 +208,20 @@
 <td><a href="https://github.com/MakersMCP/voiceoverfit">voiceoverfit</a>: a voice fitted to a video, each line on its step or scene, cleaned and leveled, with captions from the script</td>
 <td><code>fit_voice</code>, <code>clean_voice</code>, <code>check_voice</code></td>
 </tr>
+<tr>
+<td>Sound</td>
+<td><a href="https://github.com/MakersMCP/easysfxkit">easysfxkit</a>: clicks, keys and whooshes on the moments of a video, from a demo's steps or the times you give</td>
+<td><code>add_sound_effects</code>, <code>plan_sound_effects</code></td>
+</tr>
 </tbody></table>
 <p>More kits are on the way.</p>
 <h3>The hosted MakersMCP</h3>
 <p>If you want the easy way, the hosted MakersMCP at <code>https://mcp.makersmcp.com/v1</code> runs every tool of the kits above for you, with nothing to install; there <code>fit_voice</code> takes one take and no music, and <code>clean_voice</code> cleans a take of up to an hour. The hosted kits run on Ubuntu 24.04 with Google Chrome 159 and ffmpeg 9.0.2. Add that address to your app as a remote MCP server, which some apps call a custom connector. The first time, your app opens the MakersMCP sign-in in your browser: sign in with Google, GitHub or a code by email and allow the app, and if you are new, the same steps make your free account. Its tools take no paths on your computer: give them a website, a file at a public https address or a file an earlier job made. They hand back links to the files they make, which anyone with the link can download for a limited time after the job ends, so save what you need right away. It has a Free plan and Pro, and <a href="https://makersmcp.com/setup/">https://makersmcp.com/setup/</a> says which apps its sign-in accepts and what a free account gives. On your own machine, as below, makersmcp and every kit stay free, with no account or key.</p>
 <h3>Set it up</h3>
-<p>On your own machine, you need Node 22 or newer, and Chrome, Chromium, Edge or Brave for every kit but musicfit, reframekit and voiceoverfit: makersmcp hands each kit the one it finds, or the one <code>CHROME_PATH</code> names. Demo videos, launch films and launch pictures, video checks, music, reframed videos, captions and voiceovers also need ffmpeg 4.4 or newer, which comes with ffprobe. Launch films need an ffmpeg built with libx264, and reframekit's tools one built with <code>--enable-gpl</code>, as Homebrew's and Ubuntu's are. Every setup runs <code>npx -y makersmcp@0.2.11</code>: keep the version in it, since <code>npx</code> can otherwise go on using an older copy it cached.</p>
+<p>On your own machine, you need Node 22 or newer, and Chrome, Chromium, Edge or Brave for every kit but musicfit, reframekit, voiceoverfit and easysfxkit: makersmcp hands each kit the one it finds, or the one <code>CHROME_PATH</code> names. Demo videos, launch films and launch pictures, video checks, music, reframed videos, captions, voiceovers and sound effects also need ffmpeg 4.4 or newer, which comes with ffprobe. Launch films need an ffmpeg built with libx264, and reframekit's tools one built with <code>--enable-gpl</code>, as Homebrew's and Ubuntu's are. Every setup runs <code>npx -y makersmcp@0.2.12</code>: keep the version in it, since <code>npx</code> can otherwise go on using an older copy it cached.</p>
 <p>Then ask your agent for what you need, like "make a launch film for linear.app" or "get the brand kit and the fonts of stripe.com".</p>
 <h4>Claude Code</h4>
-<pre><code class="language-bash">claude mcp add makersmcp -- npx -y makersmcp@0.2.11
+<pre><code class="language-bash">claude mcp add makersmcp -- npx -y makersmcp@0.2.12
 </code></pre>
 <p>Check it with <code>claude mcp get makersmcp</code>, or <code>/mcp</code> inside Claude Code. Or add it as a plugin from this repository, which runs the same server:</p>
 <pre><code class="language-bash">claude plugin marketplace add MakersMCP/makersmcp
@@ -229,7 +234,7 @@ claude plugin install makersmcp@makersmcp
     "makersmcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "makersmcp@0.2.11"]
+      "args": ["-y", "makersmcp@0.2.12"]
     }
   }
 }
@@ -241,16 +246,16 @@ claude plugin install makersmcp@makersmcp
   "mcpServers": {
     "makersmcp": {
       "command": "npx",
-      "args": ["-y", "makersmcp@0.2.11"]
+      "args": ["-y", "makersmcp@0.2.12"]
     }
   }
 }
 </code></pre>
 <h4>VS Code</h4>
-<pre><code class="language-bash">code --add-mcp '{"name":"makersmcp","command":"npx","args":["-y","makersmcp@0.2.11"]}'
+<pre><code class="language-bash">code --add-mcp '{"name":"makersmcp","command":"npx","args":["-y","makersmcp@0.2.12"]}'
 </code></pre>
 <h4>Codex</h4>
-<pre><code class="language-bash">codex mcp add makersmcp -- npx -y makersmcp@0.2.11
+<pre><code class="language-bash">codex mcp add makersmcp -- npx -y makersmcp@0.2.12
 </code></pre>
 <p>Or add it as a plugin from this repository, which runs the same server:</p>
 <pre><code class="language-bash">codex plugin marketplace add MakersMCP/makersmcp
@@ -265,7 +270,7 @@ codex plugin add makersmcp@makersmcp
     "servers": {
       "makersmcp": {
         "command": "npx",
-        "args": ["-y", "makersmcp@0.2.11"]
+        "args": ["-y", "makersmcp@0.2.12"]
       }
     }
   }
@@ -277,11 +282,11 @@ codex plugin add makersmcp@makersmcp
 <pre><code class="language-yaml">mcp_servers:
   makersmcp:
     command: "npx"
-    args: ["-y", "makersmcp@0.2.11"]
+    args: ["-y", "makersmcp@0.2.12"]
     timeout: 60
 </code></pre>
 <h4>Other clients</h4>
-<p>Any MCP client that runs stdio servers can start it with <code>npx -y makersmcp@0.2.11</code>. One that takes plugins in the Agent Plugins format can add this repository, whose <code>mcp.json</code> runs the same server and has its files go to <code>~/makersmcp</code>.</p>
+<p>Any MCP client that runs stdio servers can start it with <code>npx -y makersmcp@0.2.12</code>. One that takes plugins in the Agent Plugins format can add this repository, whose <code>mcp.json</code> runs the same server and has its files go to <code>~/makersmcp</code>.</p>
 <h4>Run it from source</h4>
 <pre><code class="language-bash">git clone https://github.com/MakersMCP/makersmcp.git
 cd makersmcp
@@ -291,11 +296,11 @@ npm run build
 <p>In any setup above, use <code>node</code> as the command and the full path of <code>dist/index.js</code> as its argument. <code>node dist/index.js --check</code> lists the kits it found, the Chrome and the ffmpeg found for them (and ffprobe while a kit that reads videos with it is on), the folder it saves to and MAKERSMCP_REFUSE_ADDRESSES while it is set.</p>
 <h3>Pick your kits</h3>
 <p>On your own machine, every kit is on unless you say otherwise. To give your agent fewer tools, name the kits you use:</p>
-<pre><code class="language-bash">npx -y makersmcp@0.2.11                                   # every kit
-npx -y makersmcp@0.2.11 --kits all                        # every kit, the same
-npx -y makersmcp@0.2.11 --kits easybrandkit,launch-film   # only these two
+<pre><code class="language-bash">npx -y makersmcp@0.2.12                                   # every kit
+npx -y makersmcp@0.2.12 --kits all                        # every kit, the same
+npx -y makersmcp@0.2.12 --kits easybrandkit,launch-film   # only these two
 </code></pre>
-<p>In a client's settings, the same goes at the end of <code>args</code>, like <code>["-y", "makersmcp@0.2.11", "--kits", "easybrandkit,launch-film"]</code>.</p>
+<p>In a client's settings, the same goes at the end of <code>args</code>, like <code>["-y", "makersmcp@0.2.12", "--kits", "easybrandkit,launch-film"]</code>.</p>
 <h3>Where the files go</h3>
 <p>Every tool that writes files saves them in a folder and returns the folder, the files it saved there and the kit's own notes, like BRAND.md. That is on your own machine; the hosted MakersMCP hands back links to the files, as above. The folders go where makersmcp starts, which is your project for a coding agent, or <code>~/makersmcp</code> when it can't write there; a folder that is not there yet is made with the first job. A tool that changes or checks a video, like <code>reframe_video</code>, <code>caption_video</code> or <code>check_video</code>, saves in a folder next to that video, but <code>fit_music</code> and <code>analyze_music</code> save where the folders go, in one named after the track, given a video or not, and <code>fit_voice</code> and <code>clean_voice</code> there too, in one named after the take, while <code>check_voice</code> saves next to the track it checks. Every kit puts a run's files in place only once the run has ended well, so a run that fails or is canceled leaves its folder as it was. A call that gives no <code>out_dir</code> starts nothing where the folder its tool would save in is a link, as a project from someone else can hold one that leads into a folder of yours: give <code>out_dir</code> another folder, or the one the link leads to if you mean that one. No kit saves in a folder that is a link either, nor below one that leads out of the folder all of them go in or out of the folder of a file you give, as next to a video in a folder that is a link to another disk: there too, give <code>out_dir</code> another folder, or the one the link leads to if you mean that one. The folder all of them go in can be a link, as to one on another disk: makersmcp gives the kits the folder it leads to, and names that one in its answers. Choose another place with <code>--out &lt;dir&gt;</code> or <code>MAKERSMCP_OUT</code>, of at most 3,839 bytes as a whole path, so a folder of 255 bytes fits in it within the 4,095 bytes a path may have on Linux, or give a tool its own <code>out_dir</code>. macOS takes a path of at most 1,023 bytes, and how long a name in a path may be is for its disk to say: most of Linux's disks take 255 bytes, where <code>é</code> is two and a Japanese letter three, and NTFS takes 255 characters, on Linux too, so a folder there named with 99 Japanese letters works as any other. Before a job starts, makersmcp asks the system about a long path and then the disk about a long name of a folder still to be made, with nothing made, and refuses by its form alone only a name of more than 255 characters as UTF-16 counts them, longer than a disk takes in one name; a folder that is there is taken whatever its name. A path a call gives that no file can have, longer than the system takes or with a name its disk does not take, is told so, and so are the files of a folder a kit saved in that makersmcp cannot read, as those whose paths pass 4,095 bytes. A call with an argument the tool does not take, like <code>output_dir</code>, is refused with the one it most likely meant, and starts nothing. Some clients add <code>toolCallId</code> to a call, with keys of their own that the assistant cannot take out, so a call that carries it has such an argument left out, as a key of the client's may be another word for one, like <code>id</code>. There it is refused when its name and the name of one the tool takes are the same once letter case and every character but a to z and 0 to 9 are left out of both, like <code>outDir</code> or <code>out_dir</code> with a zero width space after it, and the call does not also give that one by its own name, and when it is one of the other names makersmcp knows for <code>out_dir</code>, like <code>output_dir</code>, <code>out_path</code> or <code>folder</code>, and the tool takes <code>out_dir</code> and the call gives none, since the job would start in the default folder. That refusal says the client may have added the name, to give the argument by the name the tool takes, which leaves the client's name out, and to leave the argument out, to ask the user to remove that name where the client adds it. A call of a tool by a name every JavaScript object has, like <code>constructor</code> or <code>toString</code>, is told that the tool is not found, so no tool of makersmcp or of a server built on it takes such a name. A call that names a tool with white space as JavaScript counts it at its start or end, a byte order mark and every line break but NEL (U+0085) among it, in a name that is not white space alone, like <code>list_jobs</code> with a space after it, starts nothing, and its answer says to call the tool by its name alone. A call that gives an argument the tool takes with such white space at its start or end, like <code>url</code> with a space after it, starts nothing either, and the refusal says to give the argument by its name alone, but a call that carries <code>toolCallId</code> and also gives that argument by its own name starts, and the name with the white space is left out. A call that gives an address the tool takes with such white space at its start or end, like <code>url</code> given <code>https://linear.app</code> with a space after it, starts nothing too, and the refusal says to give the address without it: makersmcp never takes that white space off itself. An <code>out_dir</code> with such white space at its start or end that is not white space alone starts nothing either, as the folder would read as the one without it, and so does one with a character that does not show at its start, like a zero width space before <code>made</code>, even in one grapheme with characters that show, the characters a reader sees as one, as the Hangul filler U+115F before a Hangul syllable is, or at its end, like <code>made</code> with a zero width space or a Hangul filler after it, where nothing that shows is in one grapheme with it, each where it is not in a folder name of such characters alone, or with characters that do not show after the last one that does, even in one grapheme with it, like a zero width joiner, a combining grapheme joiner or two variation selectors after <code>made</code>, but for one variation selector, which picks the look of the character before it, as in an emoji or a Japanese name: the refusal says to give the folder without it. One of white space and characters that do not show alone, like a space or a zero width space, starts nothing too, as no line would show the folder it makes: the refusal says to give the folder, or to leave <code>out_dir</code> out for the default folder. Each folder name in an <code>out_dir</code>, a part between its slashes, and on Windows its backslashes too, is read so too, so <code>made /</code>, <code>./ made</code> and a zero width space before <code>/film</code> start nothing either, with a refusal that speaks of the folder name and says the same. Only the names of the folders the job would make, those not there yet, are read: a folder that is there is taken as it is, whatever its name, the one the job saves in too, like one of yours named with a space first to sort it first, so <code> Backup</code> and <code> Backup/x</code> start while it is there, and neither the folder where the folders go and those above it nor a name a later <code>..</code> takes back is read. A folder name of one or two dots with such characters between the dots, or with one variation selector after the last, like a dot, a zero width space and a dot, which a line may read as <code>..</code>, starts nothing too: the refusal says to give the folder, or to leave <code>out_dir</code> out for the default folder. A call whose other arguments leave the kit no folder to choose, like <code>make_launch_stills</code> given a film.json, is told to leave <code>out_dir</code> out instead, unless it names the folder the kit saves in. A file's path is read with such white space, as a name may end in one, so a call that gives one with it where nothing is there starts nothing, and when the value without it is one the tool takes, a file or a folder that is there or a link to one, the refusal says to give the value without that white space. A call whose path, a file's or <code>out_dir</code>, holds a line break, a control character, a bidi control like U+202E, a tag character or a lone half of a surrogate pair starts nothing either: makersmcp's own lines write such a character of a path as its escape, like <code>\u202e</code>, so a path they gave with it would lead to no file. Paths and names that no call gives are written the same way: the folder makersmcp saves in and the folders on its path, wherever its lines name a path in it, the files a kit saved, the programs, the kit folders and the kit versions <code>check_setup</code> names and the settings it quotes, and, in a refusal, a setting that names no program, a file a film.json names or a file or a folder in a <code>brand/</code> folder. So keep those characters out of such names. A zero width joiner or non joiner and a soft hyphen, which names in some languages hold, are taken and written as they are, but for the part of a path or a value that a call gave in a refusal, which writes every format character in it as its escape, like <code>\u200b</code> for a zero width space, so it does not read as the value without it, and a refusal may write a path no call gave so too, as it writes a file a film.json names that is a fifo. An <code>out_dir</code> with a soft hyphen at the start or end of a folder name it would make starts nothing, as above, since a soft hyphen is a grapheme of its own, and so does one with a joiner or non joiner at the start of that name, like one before <code>made</code>, or at its end, even in one grapheme with the character before it, like one right after <code>made</code>, as it joins nothing there, and so does one with a zero width joiner at that end where it asks for another form of the letter before it, as after a virama or most Arabic letters, since whether a line shows that form depends on the letter and the font, and where it does not, the name reads as the one without it: a name with a Malayalam chillu or the Bengali khanda ta last can take the letter Unicode has for it, U+0D54 to U+0D56 and U+0D7A to U+0D7F, or U+09CE, which needs no joiner. A call that gives a value longer than 2 MiB starts nothing either, as makersmcp hands a kit no value that long, and a list the kit gets as one value, like <code>sizes</code>, counts as its items joined by commas, while an <code>out_dir</code> counts only where the call takes one: where the call's other arguments leave the kit no folder to choose, like <code>make_launch_stills</code> given a film.json, the kit never gets it, and its length refuses nothing; for a text a tool takes as it is or as a file, like <code>cuts</code>, the refusal says to give the text as a file. Each item of a list the kit gets item by item, like <code>page</code>, counts on its own, and such a list whose items with their flags pass 6 MiB in all starts nothing, as makersmcp hands a kit no more. A value longer than its kit takes, or a list of more items than it takes, starts nothing either, as the kit would refuse it once its job had started, and each tool's schema gives that bound where it counts the value as the call gives it: an address of more than 8192 bytes for easybrandkit, easyfontkit, easyscreenshotkit and launch-film, which launch-film also counts written in full as a web address, as it hands it to easybrandkit, with each character a web address does not hold as it is percent-encoded, three bytes for each of its bytes, so <code>https://example.com/</code> and 3,000 <code>ü</code>, 6,020 bytes as given, are 18,020 so and start nothing, a <code>page</code> or a <code>hide</code> of more than 1000 items, <code>cues</code> of more than 1 MiB for <code>fit_voice</code>, and a <code>length</code>, <code>hit</code> or <code>drop</code> of more than 100 characters for <code>fit_music</code> and a <code>font</code> of more than 100 for <code>caption_video</code> and <code>make_subtitles</code>, counted as their kits count them, as JavaScript counts a text's length, in UTF-16 code units: a character past U+FFFF, as most emoji are, counts two, so a flag, two such characters, counts four, as does an emoji with a skin tone, while ❤ counts one, and the font without the white space and a quote mark at each end, as easycaptionkit reads a name, so a name of 100 letters outside ASCII starts. Each kit holds the path of the folder it saves in, which makersmcp hands it whole, from <code>out_dir</code> or the default folder, to a bound that leaves room for what it makes there, like 3,553 bytes for reframekit, 3,744 for launch-film's film, plan and stills of a website and 3,787 for easyfontkit, so a longer one starts nothing too, though no schema can give that bound, as the path rests on where makersmcp starts. A folder whose path is longer than the system takes, or with a name its disk does not take, starts nothing either, a default folder like <code>launch-film-</code> and a host of 244 letters among them, where the refusal says to give <code>out_dir</code>. makersmcp itself takes no list or repeat of more than 10,000 items, a bound of its own, not a kit's, as every kit reads its call as one JSON object. Before a job starts, the installed kit judges the call: makersmcp hands the kit's own <code>build(readObject())</code> the parameters it would read, in a worker thread of its own, which finds none of your settings, at most 8 at once and the rest waiting, with its heap held to 256 MB and 2 seconds to answer, counted from its own start, and ended once the process's resident memory has grown by 512 MiB since it began, as Buffers, ArrayBuffers and WebAssembly memory, which no limit of a worker holds, can grow it; a call the kit refuses there starts nothing, in the kit's own words with its flags written as the tool's arguments, cut at 4,096 characters, and each control character, format character or other character that does not show in them, as a value the kit quotes may hold, written as its escape, like <code>\u001b</code> for an ESC, so the refusal stays on one line and sets nothing in a terminal. A judgement that takes more memory than that, or whose worker ends, refuses the call in makersmcp's own words, that it is temporarily unable to check these parameters. One that only runs out of its 2 seconds, as on a slow machine or a cold disk, refuses nothing on your own machine once its worker has ended: the call starts its job, whose kit judges it again before any work, so a call the kit refuses fails there in the kit's words, with an earlier run's files as they were. A worker that has not ended within 10 seconds more, as one the system holds in a read of a disk that does not answer, refuses the call there too, in makersmcp's words, so no job starts beside it. On the hosted MakersMCP, where such a job would count as one of yours, a judgement that runs out of its 2 seconds refuses the call in those words as well. So a slow pattern in a kit holds nothing. A refusal of the kit's that gives no words of its own, as a throw of something other than an Error, is told in makersmcp's words as well, and a kit whose module does something as it loads, as starting a timer, adding a listener, reading a setting, writing a file or changing a built-in, is not asked to judge, and the call starts nothing, in words that name what it did. makersmcp's own checks come first, the bounds of a value and its forms, as an address and a film.json's ending, so no value past them reaches a kit. A check a kit makes only once it has started, or only from a file, as of a video's rate, is still the kit's to make then. A call whose <code>url</code>, or a <code>source</code> or a <code>manifest</code> given as an address, has a host with a label of more than 63 letters that holds a letter outside ASCII or is written <code>xn--</code>, or more than 127 labels that hold such a letter, starts nothing either, before makersmcp parses the address: Node 22's URL parser takes time that grows with such a label's letters times the distinct letters outside ASCII in it. makersmcp parses no <code>page</code>: the kit reads its pages in its judgement of the call, within that judgement's time. The letters and labels are counted as the address is written, its % escapes read, a label ending at each of the four dots IDNA splits a host at, so a spelling a browser shows shorter, like an e with its accent written after it, counts as written, and the refusal says what was counted.</p>
 <p>launch-film keeps the brand kit a film uses in a <code>brand/</code> folder next to film.json. When it plans from a brand kit you give it, it deletes that folder and makes it again, and from an App Store page it may; from any other site, easybrandkit makes the kit again in a copy of that folder, replacing only a kit's own files there, and the copy takes the folder's place. launch-film copies no file from outside: it stops before any work where a link in the kit you give leads out of it, or, if you give none, where a link in that <code>brand/</code> does or <code>brand/</code> is itself a link out of the film's folder, as a kit or a project from someone else can hold a link to a file of yours. The copy follows any other link, so nothing changes where a link leads, and a link in <code>brand/</code> to a file or a folder there, or <code>brand/</code> itself as one to another folder of the film's, becomes a plain copy of it, but it leaves out a link that leads nowhere or to <code>brand/</code> or a folder in <code>brand/</code> that holds the link, and a pipe, a socket or a device. Its tools tell the client they may replace files, and they do not start when makersmcp finds they would lose anything in that <code>brand/</code> but a kit's own files, like a file you added, a link the copy leaves out, or a file named like a kit's own in other letters or with a character that does not show. Nor do they start for a kit you give that is that same <code>brand/</code> folder under another name, holds it, or has its brand.json as a link into it, or from any other site while a link is where the kit keeps its pages, as the kit's pages would go into the copy and not where the link leads. To use a <code>brand/</code> folder where it is, give it as <code>brand</code> written the way <code>out_dir</code> is, with <code>/brand</code> added: launch-film copies it too, and the copy takes its place. makersmcp looks only before the kit starts, and a folder mounted from the same disk, inside <code>brand/</code> or as the <code>out_dir</code>, can still hide from it where it really is, so keep files you care about outside <code>brand/</code>.</p>
@@ -303,7 +308,7 @@ npx -y makersmcp@0.2.11 --kits easybrandkit,launch-film   # only these two
 <h3>When something fails</h3>
 <p>These are for makersmcp on your own machine.</p>
 <ul>
-<li>The tools don't appear: check that <code>node --version</code> says 22 or newer, then restart the client. <code>npx -y makersmcp@0.2.11 --check</code> lists what makersmcp found.</li>
+<li>The tools don't appear: check that <code>node --version</code> says 22 or newer, then restart the client. <code>npx -y makersmcp@0.2.12 --check</code> lists what makersmcp found.</li>
 <li>A kit's tools are missing: <code>--check</code> says why. Every kit comes with makersmcp, so look at <code>--kits</code> and <code>--kit-path</code>, and from source run <code>npm install</code> again after a pull.</li>
 <li>A kit can't find Chrome, ffmpeg or ffprobe: set <code>CHROME_PATH</code> and <code>FFMPEG_PATH</code> in the server's <code>env</code>, and <code>FFPROBE_PATH</code> for an ffprobe that is not beside that ffmpeg. makersmcp gives them to every kit, to launch-film as <code>LAUNCH_FILM_CHROME</code>, <code>LAUNCH_FILM_FFMPEG</code> and <code>LAUNCH_FILM_FFPROBE</code> too, with the ffprobe beside that ffmpeg when no <code>FFPROBE_PATH</code> is set. Without them, it gives each kit the Chrome, the ffmpeg and the ffprobe <code>--check</code> shows. A setting names a program by a whole path or a name on PATH, like <code>ffmpeg</code>, which makersmcp looks up in PATH's absolute folders alone, never in <code>.</code> or an empty or relative entry, which stand for the folder a program starts in, and hands the kits by its whole path; a relative path, like <code>bin/chromium</code>, starts no tool that reads it, with <code>--check</code>'s line for it, as the folder a program starts in would read it. <code>--check</code> also names a setting that leads to no program, and until it is fixed makersmcp starts no tool that reads a program from it.</li>
 <li>A long job meets the client's time limit: no call waits longer than <code>wait_seconds</code>, 45 by default, counted from the start of the call. A job still running then comes back with a <code>job_id</code> and <code>next_action: wait_for_job</code>, and the agent should call that, never the first tool again, which would start a second job. A call the client gave up on is still covered: the same call again within 10 minutes continues its job, and says so, instead of starting another. Where a client lets you set a tool timeout, keep it above 45 seconds.</li>
@@ -377,7 +382,7 @@ npm test
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 50</div>
+        <div class="stars">★ 51</div>
         <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
       </a>
       <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">

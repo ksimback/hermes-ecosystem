@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 lets a Hermes agent run follow-ups, recurring checks, roles, and turns on its own time. It can watch files, processes, URLs, read-only commands,…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 lets a Hermes agent run follow-ups, recurring checks, roles, and turns on its own time. It can watch files, processes, URLs, read-only commands,…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 lets a Hermes agent run follow-ups, recurring checks, roles, and turns on its own time. It can watch files, processes, URLs, read-only commands,…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 lets a Hermes agent run follow-ups, recurring checks, roles, and turns on its own time. It can watch files, processes, URLs, read-only commands, and Hermes events, and message you when a watcher’s condition is met. Daily turn and message caps, optional priced-spend limits, mute settings, and quiet hours help govern its work and messages.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs, read-only commands, or Hermes events, and uses no model call for deterministic checks until a watcher condition is met. Its settings include daily turn and message limits, optional priced-spend limits, and quiet hours.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-23T13:46:39.000Z",
+  "dateModified": "2026-12-23T23:17:58.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 427
+    "userInteractionCount": 426
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Give your Hermes agent a working life between messages: wakes, watchers and roles, within daily turn and message caps.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 427</span>
+    <span class="stars">★ 426</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 lets a Hermes agent run follow-ups, recurring checks, roles, and turns on its own time. It can watch files, processes, URLs, read-only commands, and Hermes events, and message you when a watcher’s condition is met. Daily turn and message caps, optional priced-spend limits, mute settings, and quiet hours help govern its work and messages.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs, read-only commands, or Hermes events, and uses no model call for deterministic checks until a watcher condition is met. Its settings include daily turn and message limits, optional priced-spend limits, and quiet hours.</p>
     <ul class="summary-highlights">
+      <li>Shows upcoming work and trigger details with `/pulse` commands.</li>
+      <li>Roles have a charter, a persistent notebook, and an agent-set rhythm.</li>
       <li>Wakes run in the chat’s existing conversation and model.</li>
-      <li>Roles have a charter, notebook, and agent-set rhythm.</li>
-      <li>Use `/pulse` commands to inspect activity and triggers.</li>
     </ul>
   </div>
 </section>
@@ -168,14 +168,13 @@
 <p>It needs Hermes ≥ 0.21.6 with a messaging gateway (Telegram, Discord, Slack, WhatsApp and the other gateway platforms), or Hermes 0.23+ for Desktop and TUI sessions on macOS or Linux, with Python ≥ 3.11. No API keys, and nothing to install beyond what Hermes already ships. Next, allow it to start turns and try it:</p>
 <h3>Try it</h3>
 <ol>
-<li><strong>Allow it to start turns.</strong> Add this Hermes core key to your profile's <code>config.yaml</code> (it is kept outside the plugin's own settings on purpose), restart the messaging gateway, and send <code>/pulse</code> in your DM. It should say injection is allowed; if not, it shows the exact YAML to add.<pre><code class="language-yaml">plugins:
-  entries:
-    heartbeat2:
-      allow_gateway_injection: true
+<li><strong>Allow it to start turns.</strong> This is a Hermes core key, kept outside the plugin's own settings on purpose. Set it, then restart the messaging gateway:<pre><code class="language-bash">hermes config set plugins.entries.heartbeat2.allow_gateway_injection true
+hermes gateway restart
 </code></pre>
-</li>
-<li><strong>Ask for something soon.</strong> In the same DM, write: "Remind me in 5 minutes to stretch." The agent arms a one-time reminder and replies with a one-line receipt saying when it will really fire.</li>
-<li><strong>It writes first.</strong> Five minutes later the reminder arrives in that chat, from the agent, with no message from you in between. <code>/pulse list</code> and <code>/pulse why &lt;id&gt;</code> show what happened. During quiet hours (22:00–08:00 by default) a reminder waits until they end.</li>
+If you run the gateway in a terminal instead of as a service, stop it and start it again.</li>
+<li><strong>Start a new conversation.</strong> Give the bot about ten seconds to come back. Then send <code>/new</code> in your DM, and <code>/approve</code> if it asks you to confirm: Hermes shows a new plugin's tools to the agent only from the next conversation on. Send <code>/pulse</code>: it should say injection is allowed.</li>
+<li><strong>Ask for something soon.</strong> In the same DM, write: "Remind me in 1 minute to stretch." The agent arms a one-time reminder and replies with a one-line receipt saying when it will really fire.</li>
+<li><strong>It writes first.</strong> A minute later the reminder arrives in that chat, from the agent, with no message from you in between. <code>/pulse list</code> and <code>/pulse why &lt;id&gt;</code> show what happened. <strong>Trying this at night?</strong> During quiet hours (22:00–08:00 by default) a reminder waits until they end. Send <code>/pulse quiet off</code> before step 3, and <code>/pulse quiet default</code> when you're done.</li>
 </ol>
 <p>Next, hand it a role and watch its desk (<a href="#your-first-role">Your first role</a>), or have it watch something without a timer (<a href="#what-it-feels-like">What it feels like</a>).</p>
 <p><strong>Contents:</strong> <a href="#what-it-does">What it does</a> · <a href="#see-it-work">See it work</a> · <a href="#what-it-feels-like">What it feels like</a> · <a href="#why-20">Why "2.0"</a> · <a href="#how-it-works">How it works</a> · <a href="#setup">Setup</a> · <a href="#using-it">Using it</a> · <a href="#settings">Settings</a> · <a href="#guardrails-briefly">Guardrails</a> · <a href="#cost">Cost</a> · <a href="#security-and-privacy">Security and privacy</a> · <a href="#roadmap">Roadmap</a> · <a href="#compatibility-and-known-issues">Known issues</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="#how-it-compares">How it compares</a> · <a href="#development">Development</a> · <a href="#links">Links</a></p>
@@ -344,7 +343,7 @@
 <p>One poller per profile runs inside the messaging gateway that serves that profile and ticks every 5 seconds. Hermes loads every profile's plugins when a gateway starts; a gateway that does not serve a profile leaves that profile's schedule alone and delivers nothing for it. A file lock guarantees only one poller even when several Hermes processes share the profile. Chats served by an app backend of their own are scheduled by that backend under its own lock; the messaging gateway never touches them. Every fire is a durable claim with an attempt marker. In a messaging gateway, an accepted turn that never starts is tried three times, and a refused messaging injection backs off and is tried five times, before it is marked dead; app-backend wakes that the app accepted but never started wait instead and are never marked dead. Desktop and TUI wakes wait while the app session is closed, retrying every minute until it reattaches or the wake expires. A turn that started but never finished (a crash or restart) is recorded as interrupted. Hermes may auto-resume that wake turn, sometimes before heartbeat2's restart recovery has run; heartbeat2 keeps the replay silent either way, never counts it as a fire or delivery, and counts it as a model turn toward the daily cap.</p>
 <h3>Setup</h3>
 <p>Requires <strong>Hermes ≥ 0.21.6</strong> and Python ≥ 3.11 on macOS or Linux. HeartBeat 2.0 delivers into <strong>messaging-gateway DMs</strong> (and authorized groups or topics): Telegram, Discord, Slack, WhatsApp and the other gateway platforms. Desktop and TUI sessions also support wakes on capable Hermes 0.23+ hosts, using the same consent and limits. Chats that an app backend of their own serves (the Desktop app's standalone <code>hermes serve</code>, or the terminal TUI's backend) take one-time and recurring schedules; the backend schedules and delivers them while the app has the chat open, and a wake that comes due while it is closed fires once when the chat is open again, unless it expires first under its own expiry or catch-up rule. Watchers, keep-warm and own time there need a messaging chat. Known limits: one app backend per profile delivers, so if the terminal TUI and the Desktop app each run their own backend on one profile, the one started first delivers and wakes armed in the other's chats wait until it closes (the arm reply says so; #241); after an app backend restart, Hermes can drop a wake due right then (NousResearch/hermes-agent#159694); HeartBeat finds it missing from the queue and sends it once more, labelled late, and on a Hermes version whose queue it cannot read the wake waits until the app process exits (with a heads-up for owner-asked wakes). It is never lost.</p>
-<p>Install with the command at the top, add the <code>allow_gateway_injection</code> key shown in <a href="#try-it">Try it</a>, and restart the messaging gateway. Then send <code>/pulse</code> in your DM. It shows:</p>
+<p>Install with the command at the top, set the <code>allow_gateway_injection</code> key as shown in <a href="#try-it">Try it</a>, and restart the messaging gateway. Then send <code>/pulse</code> in your DM. It shows:</p>
 <ul>
 <li>whether the scheduler is running;</li>
 <li>whether injection is allowed, with the exact YAML if it isn't;</li>
@@ -481,7 +480,7 @@ pulse tool results name the ignored setting.</p>
 <li>take on roles and keep working on them, follow up on what it started, and use its own time well;</li>
 <li>treat your budgets as the rules it works inside, and message you only when it's worth your attention;</li>
 <li>prefer a watcher to a timer whenever a deterministic check can tell "changed";</li>
-<li>answer every wake with <code>respond</code>: <code>outcome</code> (no_change · progress · done · blocked · needs_attention), <code>notify</code>, a one-line <code>summary</code>, and optionally <code>next_check</code> and <code>scratch</code> notes for its next wake. <code>done</code> ends the wake. A silent turn (<code>notify=false</code>) that ends <code>progress</code> counts as real work; only <code>no_change</code> and <code>blocked</code> count toward slowing a wake down.</li>
+<li>answer every wake with <code>respond</code>: <code>outcome</code> (no_change · progress · done · blocked · needs_attention), <code>notify</code>, a one-line <code>summary</code>, and optionally <code>next_check</code> and <code>scratch</code> notes for its next wake. On a one-time wake, a silent <code>respond</code> with <code>next_check</code> puts it off: the same wake comes back then (quiet hours still apply), so a reminder can wait for a better moment. <code>done</code> ends the wake. A silent turn (<code>notify=false</code>) that ends <code>progress</code> counts as real work; only <code>no_change</code> and <code>blocked</code> count toward slowing a wake down.</li>
 </ul>
 <p>A wake turn is a normal turn in your chat: the agent has the same tools as in any other turn there. HeartBeat 2.0 does not restrict them, so arm wakes in conversations whose tools you are happy to have run while you are away.</p>
 <p>Every arm returns a receipt with timing, any quiet-hour hold or unanswered mute, and expiry. A granted owner-requested agent reminder adds: "Counts as your own reminder: not muted or capped." A watcher you asked for adds: "You asked for this watcher: not muted; daily caps still apply." The agent relays that receipt instead of promising exact timing; a proposed wake is awaiting your OK.</p>
@@ -803,7 +802,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Catch-up window (hours)</td>
 <td><code>catch_up_hours</code></td>
 <td>6</td>
-<td>An agent one-shot more than this late after downtime is reported as missed instead of firing. Your own reminders (from <code>/pulse add</code>, or asked for in chat) get their turn after downtime, even past their expiry: more than 15 minutes and up to 24 hours late (or this window, if longer) they fire and say they are late; later than that, the turn only tells you in one line which reminder was missed and when it was due, and doesn't do its work. Downtime is time the gateway was down, HeartBeat was switched off or Hermes' emergency stop was on, not quiet hours.</td>
+<td>An agent one-shot more than this late after downtime is reported as missed instead of firing. Your own reminders (from <code>/pulse add</code>, or asked for in chat) get their turn after downtime, even past their expiry: more than 15 minutes and up to 24 hours late (or this window, if longer) they fire and say they are late; later than that, the turn only tells you in one line which reminder was missed and when it was due, and doesn't do its work. A reminder whose turn was cut off before the model answered, by a restart or by an error that isn't a provider failure (quota, sign-in, outage), comes back instead, up to three times, and says when it was first due. Downtime is time the gateway was down, HeartBeat was switched off or Hermes' emergency stop was on, not quiet hours.</td>
 </tr>
 <tr>
 <td>Allowed watcher commands</td>
@@ -885,12 +884,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <li><code>/pulse off</code> stops everything in that chat, and only you can turn it back on.</li>
 </ul>
 <h3>Cost</h3>
-<p>A wake turn is an ordinary model turn in that conversation. It is billed like a message, and its size is your conversation's context size: on a long-running agent that can be 100–200k input tokens per wake. Watchers, gates and skipped wakes cost nothing. <code>/pulse status</code> and <code>/pulse ledger</code> show warm/cold wake counts and estimated cost when priced, otherwise the in/cached/written/out split. The ledger also counts <code>no_verdict</code> turns. Start with watchers and long intervals.</p>
-<h3>Prompt cache</h3>
-<p>Claude marker routes use Hermes' 5m/1h/auto setting; GPT-5.6+ and GPT-6.x on OpenAI API routes use 30m.
-The Codex OAuth route is reported as unknown until learned.
-Other routes learn a conservative TTL only after both warm and cold gaps are observed. On Claude models, whose caches last at least 5 minutes, a cache miss less than 5 minutes after the previous call means the prompt changed, not that the cache expired, so it doesn't count as a cold gap.
-Agent recurring intervals near the TTL snap below it with downward jitter, respecting flo</p>
+<p>A wake turn is an ordinary model turn in that conversation. It is billed like a message, and its size is your conversation's context size: on a long-running agent that can be 100–200k input tokens per wake. Watchers, gates and skipped wakes cost nothing. <code>/pulse status</code> and `</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 
@@ -913,7 +907,7 @@ Agent recurring intervals near the TTL snap below it with downward jitter, respe
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 50</div>
+        <div class="stars">★ 51</div>
         <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
       </a>
       <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">

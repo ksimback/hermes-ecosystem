@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClaudioDrews/Memory OS — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Memory OS is a long-term memory system for Hermes Agent with seven memory layers and automatic context injection. It stores memory locally, uses structured…">
+<meta name="description" content="Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ClaudioDrews/memory-os">
 <meta property="og:title" content="ClaudioDrews/Memory OS — Hermes Atlas">
-<meta property="og:description" content="Memory OS is a long-term memory system for Hermes Agent with seven memory layers and automatic context injection. It stores memory locally, uses structured…">
+<meta property="og:description" content="Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ClaudioDrews/memory-os">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ClaudioDrews/Memory OS — Hermes Atlas">
-<meta name="twitter:description" content="Memory OS is a long-term memory system for Hermes Agent with seven memory layers and automatic context injection. It stores memory locally, uses structured…">
+<meta name="twitter:description" content="Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Memory+OS&amp;subtitle=A+7-layer+memory+operating+system+for+Hermes+Agent+%E2%80%94+persistent+memory+with+Qdrant%2C+structured+facts%2C+fabric+recall%2C+auto-curated+wiki%2C+and+surgical+context+injection.+Runs+locally&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ClaudioDrews/memory-os#software",
   "name": "Memory OS",
-  "description": "Memory OS is a long-term memory system for Hermes Agent with seven memory layers and automatic context injection. It stores memory locally, uses structured facts with trust scoring, and includes semantic search across conversations and a self-curating wiki pipeline.",
+  "description": "Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating wiki. Its memory infrastructure runs on the user's machine and supports multiple LLM providers.",
   "url": "https://hermesatlas.com/projects/ClaudioDrews/memory-os",
   "codeRepository": "https://github.com/ClaudioDrews/memory-os",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "ClaudioDrews",
     "url": "https://github.com/ClaudioDrews"
   },
-  "dateModified": "2026-12-11T01:41:05.000Z",
+  "dateModified": "2026-12-23T15:46:54.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-11</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Memory OS is a long-term memory system for Hermes Agent with seven memory layers and automatic context injection. It stores memory locally, uses structured facts with trust scoring, and includes semantic search across conversations and a self-curating wiki pipeline.</p>
+    <p class="summary-text">Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating wiki. Its memory infrastructure runs on the user's machine and supports multiple LLM providers.</p>
     <ul class="summary-highlights">
-      <li>Indexes Hermes session history in Qdrant.</li>
+      <li>Indexes Hermes conversation history in Qdrant.</li>
       <li>Includes structured facts with trust scoring.</li>
-      <li>Memory infrastructure runs on your machine.</li>
+      <li>Runs locally and supports multiple LLM providers.</li>
     </ul>
   </div>
 </section>
@@ -187,7 +187,7 @@
 <li><strong>Mixed time zones.</strong> Both session layers render <code>when</code> in UTC.</li>
 <li><strong>Two limits that are not code.</strong> Automatic fact extraction stores nothing in a one-shot session, so the installer says so on install; the wiki threshold keeps a thin margin, so the installer warns and the record keeps the measured numbers.</li>
 </ul>
-<p><strong>How it was tested.</strong> Offline suite (<code>python scripts/test_offline.py</code>): 333 unittest cases under <code>tests/</code> plus the eight standalone suites, all green. First round, on a disposable Ubuntu 24.04 VM with Hermes v1.0.0 and local embeddings: sixteen live sessions, which is where the twelve defects came from. After the fixes, the branch was redeployed on the same VM and everything was re-run: the installer (26 passed, 0 failed, 1 warning), one probe per fix, the D1–D25 regression set — an archived point leaving recall, the decay scanner run the way cron runs it, a deleted conversation pruned from the index, secrets redacted from the index and from the keyword layer — and nine more live sessions on <code>deepseek/deepseek-v4.1-flash</code> (11 paid turns, US$ 0.0089 in total): durable facts stored with <code>fact_store</code> and recalled in the next session, a question answered from <code>[facts]</code>, <code>[fabric]</code>, <code>[qdrant]</code> and <code>[sessions]</code>, a negative control that injected nothing, a message with no content word that still advanced the creative state, a session with a key in it indexed with the key redacted, and a turn that only restated the injected context writing no entry. That second round is what found the two remaining gaps in the relevance gates.</p>
+<p><strong>How it was tested.</strong> Offline suite (<code>python scripts/test_offline.py</code>): 350 unittest cases under <code>tests/</code> plus the eight standalone suites, all green. First round, on a disposable Ubuntu 24.04 VM with Hermes v1.0.0 and local embeddings: sixteen live sessions, which is where the twelve defects came from. After the fixes, the branch was redeployed on the same VM and everything was re-run: the installer (26 passed, 0 failed, 1 warning), one probe per fix, the D1–D25 regression set — an archived point leaving recall, the decay scanner run the way cron runs it, a deleted conversation pruned from the index, secrets redacted from the index and from the keyword layer — and nine more live sessions on <code>deepseek/deepseek-v4.1-flash</code> (11 paid turns, US$ 0.0089 in total): durable facts stored with <code>fact_store</code> and recalled in the next session, a question answered from <code>[facts]</code>, <code>[fabric]</code>, <code>[qdrant]</code> and <code>[sessions]</code>, a negative control that injected nothing, a message with no content word that still advanced the creative state, a session with a key in it indexed with the key redacted, and a turn that only restated the injected context writing no entry. That second round is what found the two remaining gaps in the relevance gates.</p>
 <p><strong>Known limits.</strong></p>
 <ul>
 <li>Live sessions ran on one model (<code>deepseek/deepseek-v4.1-flash</code>) with the default and the safe toolset; no other provider, model or messaging platform was run.</li>
@@ -485,7 +485,7 @@ Platform (paid) feature.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.0K</div>
+        <div class="stars">★ 76.1K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

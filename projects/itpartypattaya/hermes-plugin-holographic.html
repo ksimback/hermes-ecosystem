@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; optional online search by meaning is off unless enabled.",
+  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without an API key, network access, or model calls; search by meaning is an optional online add-on.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-23T11:46:42.000Z",
+  "dateModified": "2026-12-23T23:10:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it uses no API key, network connection, or model calls; optional online search by meaning is off unless enabled.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without an API key, network access, or model calls; search by meaning is an optional online add-on.</p>
     <ul class="summary-highlights">
-      <li>Stores facts locally in SQLite.</li>
-      <li>Includes FTS5 search and trust scoring.</li>
-      <li>Optional online search by meaning is off by default.</li>
+      <li>Stores facts in a SQLite database.</li>
+      <li>Supports FTS5 search and trust scoring.</li>
+      <li>Optional online search by meaning.</li>
     </ul>
   </div>
 </section>
@@ -357,7 +357,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>compact_tools</code></td>
 <td><code>false</code></td>
-<td><code>true</code>: short descriptions of <code>fact_store</code> and <code>fact_feedback</code>, about 2.5 KB of the tool list sent with every request instead of 9.5 KB. For a small context window or a model without a prompt cache. The everyday actions stay described; the agent reads the rest with <code>fact_store</code> action <code>help</code> (8.2 KB, once, when it needs it), and nothing the tools can do is switched off. Compared on one model only (gpt-6.2-sol, 25 pairs of dialogues): the same facts were stored, see the link. A received store (<code>bridge_received</code>) adds its <code>store</code> field on top. Takes effect in a new session. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md#the-tools-themselves-compact_tools">docs/context-budget.md</a></td>
+<td><code>true</code>: short descriptions of <code>fact_store</code> and <code>fact_feedback</code>, about 2.5 KB of the tool list sent with every request instead of 9.7 KB. For a small context window or a model without a prompt cache. The everyday actions stay described; the agent reads the rest with <code>fact_store</code> action <code>help</code> (8.8 KB, once, when it needs it), and nothing the tools can do is switched off. Compared on one model only (gpt-6.2-sol, 25 pairs of dialogues): the same facts were stored, see the link. A received store (<code>bridge_received</code>) adds its <code>store</code> field on top. Takes effect in a new session. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md#the-tools-themselves-compact_tools">docs/context-budget.md</a></td>
 </tr>
 <tr>
 <td><code>cron_writes</code></td>
@@ -431,9 +431,17 @@ must cover enough of the message's informative words; "ok, thanks" recalls nothi
 the message names. A fact already injected in this session is not repeated for <code>prefetch_repeat_turns</code> turns.
 Facts are framed as data (<code>#id [trust] text</code>), one line each. <code>prefetch_max_tokens</code> caps the block in approximate
 tokens by leaving whole facts out (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md">docs/context-budget.md</a>).</li>
+<li><strong>A fact that changed after it was shown</strong> gets a line with the next message, also when no fact is relevant to it:
+<code>- #12 [changed since it was shown] …</code>, or corrected, ended, merged, deleted, with its present text (none for a
+deleted one). So an agent does not go on with a text another chat, a nightly job or the bridge has replaced. Once per
+change, at most five lines a message, the rest with the next one; they count in <code>prefetch_max_tokens</code>, before the
+facts. What the agent changed itself in this session is not told to it. Only facts recalled before a turn are
+followed, not those a tool read showed, and only until the conversation is compacted, reset or the agent restarts.</li>
 <li><strong>add</strong> takes <code>entities</code> (who the fact is about; needed for one-word names such as a first name, so later facts
 mentioning it in any form link to it), <code>keywords</code> (see <a href="#synonyms-and-other-roots-keywords">Synonyms</a>) and
-<code>valid_from</code> (the date it started to hold, when the message says). A name in <code>entities</code> that cannot be one (a
+<code>valid_from</code> (the date it started to hold, when the message says; a day in the text alone is not read as the start;
+a deadline or the day of a check is not one either, and the caller has to leave it out).
+A name in <code>entities</code> that cannot be one (a
 path, a URL, <code>key=value</code>, a single letter, not a string) is not linked, and the answer of add, update, change and
 correct lists it under <code>entities_not_linked</code> by its position in the list (<code>index</code>, from 0) with the reason, not
 the name itself (a refused name may be <code>KEY=secret</code>); the fact is stored all the same. <code>entities</code> given with a new
@@ -674,7 +682,9 @@ keeps that fact's origin and trust, unless it comes with <code>origin: said</cod
 confirms the fact (see Confirmations below). In the database the origin is kept with
 the version, in <code>fact_versions.src_origin</code> of the current row (<code>status = 'current'</code>), not on <code>facts</code>. Stored
 times are UTC (<code>fact_versions.recorded_at</code>, <code>facts.created_at</code> / <code>updated_at</code>); for a window in local days use
-<code>fact_versions.recorded_on</code>, the same moment as a date in Hermes's timezone (UTC when none is set).</li>
+<code>fact_versions.recorded_on</code>, the same moment as a date in Hermes's timezone (the machine's own when
+none is set; without one, 0.59.2 and older recorded the UTC day). Machines in different time zones that share one
+store should all have <code>timezone</code> set, or they disagree on what day it is for a few hours.</li>
 <li><strong>Starting trust.</strong> What the person said or confirmed starts 0.1 above <code>default_trust</code>, the agent's conclusion 0.1
 below it (within 0 and 1), a fact without an origin at <code>default_trust</code> as before; a <code>change</code> starts over at its
 new origin's trust, and so does a new text through <code>correct</code> or <code>update</code> (its origin is the version's unless the
@@ -709,23 +719,7 @@ tombstone's id. Use hermes-dreaming 2.4.0 or later with this release: cron jobs 
 (<code>cron_writes</code>).</p>
 <h4>Fact bridge with holographic-memory (0.49.0)</h4>
 <p><a href="https://github.com/itpartypattaya/holographic-memory">holographic-memory</a> (<code>holomem</code>) is the same kind of memory for
-Claude Code, Codex and other agents on your computer. The bridge lets <strong>chosen</strong> facts pass between the two memories
-and keeps the copies in step: a change reaches the copy, and so does <code>forget</code>, whichever side it is made on. Nothing
-passes on its own: you approve each fact (or a whole topic) first, and approving is not saying that the fact is true.
-The protocol (<code>bridge/1</code>) is in <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/bridge.md">docs/bridge.md</a>, the same text in both repositories.</p>
-<p>The bridge is off until you configure a pair. Opening a store adds nothing to it until the bridge first contacts it.</p>
-<p><strong>Two set-ups are supported.</strong></p>
-<ol>
-<li>Hermes and Claude Code / Codex on one computer.</li>
-<li>Hermes on a server (a VPS), Claude Code / Codex on your computer. The computer reaches the server by <code>ssh</code> with a
-key, with no password prompt.</li>
-</ol>
-<p>Hermes on the computer with the agents on a server, or both on one server, is not supported yet.</p>
-<p><strong>Setting it up</strong></p>
-<ol>
-<li>Install the plugin (see <a href="#install">Install</a>) and use the version with the bridge. On a server, do this on the server.</li>
-<li>On the computer, install hologra</li>
-</ol>
+Claude Code, Codex and other agent</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
 
@@ -744,7 +738,7 @@ key, with no password prompt.</li>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.0K</div>
+        <div class="stars">★ 76.1K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

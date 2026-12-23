@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-personal-assistant — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
+<meta name="description" content="Personal Assistant is a persistent personal-operations plugin for Hermes that carries context, action records, evidence, and workflow state across…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta property="og:description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
+<meta property="og:description" content="Personal Assistant is a persistent personal-operations plugin for Hermes that carries context, action records, evidence, and workflow state across…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta name="twitter:description" content="Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including…">
+<meta name="twitter:description" content="Personal Assistant is a persistent personal-operations plugin for Hermes that carries context, action records, evidence, and workflow state across…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-personal-assistant&amp;subtitle=Your+Hermes+agent+runs+errands+on+the+real+sites%2C+fills+every+field%2C+and+stops+at+the+last+button+until+you+say+yes.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant#software",
   "name": "hermes-personal-assistant",
-  "description": "Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including calendar and meeting preparation, selected inbox tasks, household administration, shopping, and travel; for bookings, it prepares the action on a real site and stops at the final page for approval.",
+  "description": "Personal Assistant is a persistent personal-operations plugin for Hermes that carries context, action records, evidence, and workflow state across conversations. Its workflows can prepare actions on real sites and stop for approval before the final step; the README notes that completing bookings or other actions on live accounts after approval has not been proven.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant",
   "codeRepository": "https://github.com/100yenadmin/hermes-personal-assistant",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-23T14:00:08.000Z",
+  "dateModified": "2026-12-23T22:04:36.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 406
+    "userInteractionCount": 405
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Your Hermes agent runs errands on the real sites, fills every field, and stops at the last button until you say yes.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 406</span>
+    <span class="stars">★ 405</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Personal Assistant is a plugin for Hermes that carries context, action records, and workflow state across conversations. It supports workflows including calendar and meeting preparation, selected inbox tasks, household administration, shopping, and travel; for bookings, it prepares the action on a real site and stops at the final page for approval.</p>
+    <p class="summary-text">Personal Assistant is a persistent personal-operations plugin for Hermes that carries context, action records, evidence, and workflow state across conversations. Its workflows can prepare actions on real sites and stop for approval before the final step; the README notes that completing bookings or other actions on live accounts after approval has not been proven.</p>
     <ul class="summary-highlights">
-      <li>Keeps durable records of actions, receipts, and workflow state.</li>
-      <li>Supports exact-action authorization for scoped workflows.</li>
+      <li>Supports calendar, inbox, household, shopping, and travel workflows.</li>
+      <li>Records actions, receipts, source revisions, and reconciliation state.</li>
       <li>Daily Ops and conversation evidence delivery are optional.</li>
     </ul>
   </div>
@@ -283,6 +283,7 @@ requirements. Unknown submission outcomes remain blocked until reconciled.</p>
 <li>setup, mode and "grill me" routing;</li>
 <li>a one-time fresh-session check;</li>
 <li>on a session's first turn, owner memory not yet in your files: active preferences and people (name, relationship, channel and rules; sensitive people by name only), plus forgotten entries still in your files, marked do-not-use. This happens on the first turn of any session in a chat Hermes lets the agent answer, so in a shared chat it can be another person's turn;</li>
+<li>on the same first turn, the title, dates and id of up to five saved trips that aren't over (and how many more there are), and the title and date of up to three cancelled entries of each, so the agent reads them instead of saying it has none;</li>
 <li>a note asking the agent to save a stated preference or correction in PA's owner memory instead of Hermes memory.</li>
 </ul>
 <p>It also records in the ledger which chat setup runs in and when the offer was shown. On cron, subagent and unattended turns it adds nothing, except a note that cancels a Chief of Staff wake while that mode is off.</p>
@@ -486,7 +487,7 @@ them requires a separate migration rather than a documentation rename.</p>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 50</div>
+        <div class="stars">★ 51</div>
         <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
       </a>
       <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">

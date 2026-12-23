@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahil-SS9/hermaguard — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A…">
+<meta name="description" content="HermaGuard is a read-only code review skill for AI agents. It runs a deterministic pre-scan, dispatches three parallel reviewers to examine changes from…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Sahil-SS9/hermaguard">
 <meta property="og:title" content="Sahil-SS9/hermaguard — Hermes Atlas">
-<meta property="og:description" content="HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A…">
+<meta property="og:description" content="HermaGuard is a read-only code review skill for AI agents. It runs a deterministic pre-scan, dispatches three parallel reviewers to examine changes from…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Sahil-SS9/hermaguard">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sahil-SS9/hermaguard — Hermes Atlas">
-<meta name="twitter:description" content="HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A…">
+<meta name="twitter:description" content="HermaGuard is a read-only code review skill for AI agents. It runs a deterministic pre-scan, dispatches three parallel reviewers to examine changes from…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermaguard&amp;subtitle=Adversarial+bug-hunting+code+review+for+AI+agents.+3+parallel+subagents+attack+code+from+different+angles%2C+then+a+consolidator+merges+and+triages+findings.+Read-only+%E2%80%94+finds+proble&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Sahil-SS9/hermaguard#software",
   "name": "hermaguard",
-  "description": "HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A consolidator merges and triages findings into Markdown and JSON reports; the review is read-only. The README also describes coverage checks, proof-of-concept verification, trajectory auditing, and a GitHub Action for pre-scan findings.",
+  "description": "HermaGuard is a read-only code review skill for AI agents. It runs a deterministic pre-scan, dispatches three parallel reviewers to examine changes from different angles, and consolidates findings into markdown and JSON reports. The README also describes coverage checks, proof-of-concept verification, and a trajectory audit.",
   "url": "https://hermesatlas.com/projects/Sahil-SS9/hermaguard",
   "codeRepository": "https://github.com/Sahil-SS9/hermaguard",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "Sahil-SS9",
     "url": "https://github.com/Sahil-SS9"
   },
-  "dateModified": "2026-12-23T13:39:07.000Z",
+  "dateModified": "2026-12-23T19:16:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A consolidator merges and triages findings into Markdown and JSON reports; the review is read-only. The README also describes coverage checks, proof-of-concept verification, trajectory auditing, and a GitHub Action for pre-scan findings.</p>
+    <p class="summary-text">HermaGuard is a read-only code review skill for AI agents. It runs a deterministic pre-scan, dispatches three parallel reviewers to examine changes from different angles, and consolidates findings into markdown and JSON reports. The README also describes coverage checks, proof-of-concept verification, and a trajectory audit.</p>
     <ul class="summary-highlights">
-      <li>Runs deterministic pre-scans before agent review.</li>
-      <li>Produces triaged findings in Markdown and JSON.</li>
-      <li>GitHub Action runs pre-scan in CI.</li>
+      <li>Three parallel agents review changes from different angles.</li>
+      <li>Deterministic pre-scan runs before the agents.</li>
+      <li>Consolidates findings into markdown and JSON reports.</li>
     </ul>
   </div>
 </section>
@@ -197,10 +197,10 @@
 <p>v2.1 adds the <strong>accountability layer</strong> — the review can no longer claim things without proving them:</p>
 <ul>
 <li><strong>Coverage checklist:</strong> every report accounts for all 32 bug classes (MITRE 2024 CWE Top 25 + races, async gaps, partial writes). Each class gets exactly one status — finding, clean, or N/A-with-reason. Gaps fail the check.</li>
-<li><strong>Verified findings:</strong> agents write a proof-of-concept; <code>hermaguard-verify</code> runs it in a hardened sandbox (empty env, rlimits, kill-on-timeout) and verdicts VERIFIED / REFUTED / UNVERIFIED from execution output — never model self-report. The code under test must actually run for a verdict to count. Hard classes (races, async, partial writes) cannot ship without VERIFIED evidence. The sandbox does not block the network or file reads.</li>
+<li><strong>Verified findings:</strong> agents write a proof-of-concept; <code>hermaguard-verify</code> runs it in a hardened sandbox (empty env, rlimits, kill-on-timeout) and verdicts VERIFIED / REFUTED / UNVERIFIED from execution output — never model self-report. The code under test must actually run for a verdict to count. Hard classes (races, async, partial writes) cannot ship without VERIFIED evidence. On Linux with bubblewrap the PoC cannot see your files or the network; elsewhere it can, and the record says so (<code>--require-isolation</code> refuses to run it).</li>
 <li><strong>Regression gate:</strong> benchmark corpus grown 5 → 25 bugs covering every claimed class. Scoring is deterministic class-matching — no keyword fuzz, no gamed scores.</li>
 <li><strong>L0–L6 harm grader:</strong> deterministic action-graded severity per finding (taxonomy from arXiv:2607.07474).</li>
-<li><strong>Closed learning loop:</strong> dismiss the same false positive in three runs for one file → compiled suppression rule for that file → prescan applies it on every future run. Suppression is always visible in stats.</li>
+<li><strong>Closed learning loop:</strong> dismiss the same false positive in three runs for one file → compiled suppression rule for that file → prescan applies it until the flagged code changes. Suppression is always visible in stats.</li>
 <li><strong>Research pre-passes:</strong> locate (SHERLOC-style fault localization, arXiv:2606.24820), role-patterns (agent-specific SAST rules, CLAWAUDIT lesson), sanitize (CodeSentinel-style prompt-injection defense, arXiv:2606.19235).</li>
 <li><strong>Trajectory audit:</strong> <code>hermaguard-trajectory</code> scans a skill-creation trajectory for approval-gate bypasses, outputs produced without a required verification step, and deprecated tool invocations. Configurable policy, structured findings with rule ID, severity, evidence and remediation. A clean trajectory produces zero findings.</li>
 <li><strong>CI on itself, pip packaging</strong> with 10 console scripts, and 160 tests across 8 suites.</li>
@@ -338,7 +338,7 @@ jobs:
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 38.0K</div>
+        <div class="stars">★ 38.1K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
@@ -350,7 +350,7 @@ jobs:
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
       <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 385</div>
+        <div class="stars">★ 386</div>
         <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
       </a>
       <a class="related-row" href="/projects/Agents365-ai/drawio-skill">

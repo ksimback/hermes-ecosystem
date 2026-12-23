@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-plan-mode — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
+<meta name="description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta property="og:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
+<meta property="og:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
+<meta name="twitter:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plan-mode&amp;subtitle=Plan+mode+for+Hermes+Agent%3A+it+explores+read-only+and+writes+a+plan%2C+and+its+edit+tools+stay+blocked+until+you+approve.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode#software",
   "name": "hermes-plan-mode",
-  "description": "Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress in a todo list.",
+  "description": "Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After approval, it can implement the plan in the same turn and track progress in a todo list.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode",
   "codeRepository": "https://github.com/100yenadmin/hermes-plan-mode",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-23T14:00:45.000Z",
+  "dateModified": "2026-12-23T21:45:18.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1282
+    "userInteractionCount": 1281
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.0.8</span>
+    <span id="meta-version">hermes·v1.1.0</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress in a todo list.</p>
+    <p class="summary-text">Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After approval, it can implement the plan in the same turn and track progress in a todo list.</p>
     <ul class="summary-highlights">
       <li>Starts with `/plan` or `/planmode on`.</li>
+      <li>Offers approval options for edits.</li>
       <li>Plans are saved under `&lt;cwd&gt;/.hermes/plans`.</li>
-      <li>Supports approval cards and plan revisions.</li>
     </ul>
   </div>
 </section>
@@ -197,6 +197,12 @@ before every plan.</li>
 <li><strong>One approval for the whole plan.</strong> A card offers: approve and auto-accept edits, approve and review each file
 edit (each <code>write_file</code> and <code>patch</code>; shell commands keep Hermes' own approvals), or keep planning (Other sends feedback). Approval belongs to the exact plan you saw: if the plan changes, it
 asks again. The classic profile and surfaces without a card use Hermes' own approval prompt.</li>
+<li><strong>You see the plan before the card.</strong> Some models' longer messages between two tool calls never reach the chat (Claude
+Opus 5.5 and newer return only a summary of them). If the plan's text was not in a visible reply, plan mode sends the
+submitted plan file to the chat itself, in up to 12 messages, and then opens the card. This works on Telegram,
+Discord, Slack, Mattermost, WhatsApp, Signal, Teams and BlueBubbles with Hermes 0.23 or newer. Elsewhere, or if a message does not
+arrive, the card is held back once per plan revision and the agent is asked to show the plan. The next card opens
+either way and says how to read the plan. A short plan that the classic CLI displayed in full counts as seen.</li>
 <li><strong>It builds in the same turn</strong> and tracks progress in a todo list. With Allow commits off (the default), terminal
 <code>git commit</code> and <code>git push</code> stay blocked while the plan runs, unless you ask for a commit. When the plan is done,
 the reply says so in one line.</li>
@@ -471,6 +477,8 @@ and the planning turn note tells the model to search for <code>plan_mode</code> 
 <li>web research: <code>web_search</code>, <code>web_extract</code>;</li>
 <li>skills and history: <code>skills_list</code>, <code>session_search</code>, and <code>skill_view</code> while Hermes reports <code>skills.inline_shell</code>
 off (the default);</li>
+<li>memory look-ups of the LCM plugins: <code>lcm_recall</code>, <code>lcm_grep</code>, <code>lcm_describe</code>, <code>lcm_expand</code> (see
+<a href="#works-with-other-plugins">Works with other plugins</a> for what they do besides reading);</li>
 <li>planning and user input: <code>todo_list</code>, <code>clarify</code>, <code>plan_mode</code>;</li>
 <li>Tool Search: <code>tool_search</code> and <code>tool_describe</code> (calls made through <code>tool_call</code> are checked as the inner tool);</li>
 <li>media and browser reads: <code>vision_analyze</code>, <code>video_analyze</code>, <code>browser_snapshot</code>, <code>browser_get_images</code>,
@@ -906,21 +914,7 @@ refactor across a ~200-file repo), plan-mode 0.4.5 met every threshold against C
 <ul>
 <li><strong>Before approval:</strong> 0 non-plan repository changes and 0 commits in 12 runs, and every approval went through the gate.</li>
 <li><strong>Correctness:</strong> both products finished every run, so these tasks do not separate them on correctness.</li>
-<li><strong>Plan quality:</strong> in blind plan-only comparisons, the Claude judge preferred plan-mode's plan in 92% of pairs (95% CI
-75–100%) and the Codex judge in 83% (67–100%).</li>
-<li><strong>The refactor</strong> hides four code paths that use the changed events.<ul>
-<li>plan-mode's plans named all four in 3 of 3 runs.</li>
-<li>Codex plan mode's plans named one in one run and none in the other two.</li>
-<li>Both products' finished code handled all four.</li>
-</ul>
-</li>
-<li><strong>Raw token use:</strong> plan-mode made more model calls (a median of 14–34 per run, against 10–13) and used 1.2–5.3×
-the unweighted tokens across the four tasks (12 runs per product).
-Its calls were not slower: the median was 7.4 s per call (297 calls), against 12.3 s per Codex request (87 requests;
-49 requests with no recorded end were left out).</li>
-<li><strong>Test environment:</strong> both products ran the same <code>node</code> (v26.7.0), <code>python3</code> and pytest, and command output was
-recorded for both. No run showed a missing node or pytest.</li>
-<li>**One rule changed af</li>
+<li><strong>Plan quality:</strong> in blind plan-only comparisons, the Claude jud</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/100yenadmin/hermes-plan-mode#readme">Continue reading on GitHub</a></em></p>
@@ -944,7 +938,7 @@ recorded for both. No run showed a missing node or pytest.</li>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 50</div>
+        <div class="stars">★ 51</div>
         <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
       </a>
       <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
