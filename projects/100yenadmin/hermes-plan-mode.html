@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-plan-mode — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Plan Mode lets an agent explore with read-only tools, write a Markdown plan, and request approval before implementing it. You can start it with `/plan…">
+<meta name="description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta property="og:description" content="Hermes Plan Mode lets an agent explore with read-only tools, write a Markdown plan, and request approval before implementing it. You can start it with `/plan…">
+<meta property="og:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Plan Mode lets an agent explore with read-only tools, write a Markdown plan, and request approval before implementing it. You can start it with `/plan…">
+<meta name="twitter:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plan-mode&amp;subtitle=Plan+mode+for+Hermes+Agent%3A+it+explores+read-only+and+writes+a+plan%2C+and+its+edit+tools+stay+blocked+until+you+approve.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode#software",
   "name": "hermes-plan-mode",
-  "description": "Hermes Plan Mode lets an agent explore with read-only tools, write a Markdown plan, and request approval before implementing it. You can start it with `/plan \u003ctask>` or `/planmode on [task]`, and the agent can also enter it using the `plan_mode` tool; its tool lock does not cover Hermes’ Codex app-server runtime or TUI `/background` and `btw` side agents.",
+  "description": "Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress in a todo list.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode",
   "codeRepository": "https://github.com/100yenadmin/hermes-plan-mode",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-11-28T15:17:00.000Z",
+  "dateModified": "2026-12-23T14:00:45.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-28</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Plan Mode lets an agent explore with read-only tools, write a Markdown plan, and request approval before implementing it. You can start it with `/plan &lt;task&gt;` or `/planmode on [task]`, and the agent can also enter it using the `plan_mode` tool; its tool lock does not cover Hermes’ Codex app-server runtime or TUI `/background` and `btw` side agents.</p>
+    <p class="summary-text">Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block most edit tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress in a todo list.</p>
     <ul class="summary-highlights">
+      <li>Starts with `/plan` or `/planmode on`.</li>
       <li>Plans are saved under `&lt;cwd&gt;/.hermes/plans`.</li>
-      <li>Approval can allow edits automatically or prompt for each file edit.</li>
-      <li>Commands include `/planmode status`, `list`, `resume`, and `off`.</li>
+      <li>Supports approval cards and plan revisions.</li>
     </ul>
   </div>
 </section>
@@ -522,7 +522,7 @@ plan-mode row under <strong>Capabilities ▸ Plugins</strong>.</p>
 <tr>
 <td>Extra read-only tools (<code>extra_allowed_tools</code>)</td>
 <td>none</td>
-<td>Exact tool names you vouch for as read-only; plan mode lets them run</td>
+<td>Exact tool names you vouch for as read-only; plan mode lets them run. <code>tool:action</code> allows only calls with that <code>action</code> (see below)</td>
 </tr>
 <tr>
 <td>Plan profile (<code>plan_profile</code>)</td>
@@ -776,7 +776,20 @@ checks. The judge scored plan fit plus clarity 10.0 of 10, against 8.9 for core.
         plan_skill: ""                  # e.g. durable-plan-contract
 </code></pre>
 <ul>
-<li><code>extra_allowed_tools</code> is an explicit policy override: the operator vouches that those tools are read-only.</li>
+<li><code>extra_allowed_tools</code> is an explicit policy override: the operator vouches that those tools are read-only.<ul>
+<li><strong>One action of a tool:</strong> <code>["pulse:respond", "pulse:list"]</code> allows a <code>pulse</code> call only when its <code>action</code> argument is
+exactly <code>respond</code> or <code>list</code> (same case, no spaces); its other actions stay blocked, and the refusal names the
+allowed ones. A plain <code>pulse</code> allows the whole tool, also next to <code>pulse:list</code>. Quote the entries: YAML reads
+<code>pulse: list</code> as something else.</li>
+<li>An entry with a colon that is not exactly <code>tool:action</code> allows nothing, so a tool whose own name has a colon can't be
+allowed. A <code>tool:action</code> entry has no effect for <code>terminal</code>, <code>execute_code</code>, <code>delegate_task</code> and the tools plan mode
+checks itself (such as <code>write_file</code>). A plain entry does: <code>terminal</code> lets every command run while planning.</li>
+<li>Use it only for a tool that picks what it does by its own <code>action</code> argument. Plan mode does not check that: a tool
+that ignores <code>action</code> would run whatever the rest of the call says.</li>
+<li>If you add a <code>tool:action</code> entry while planning, turn plan mode off and on once, so the agent's note names the new
+action. A plan that is waiting for your approval must then be submitted again.</li>
+</ul>
+</li>
 <li><code>allow_gateway_injection</code> is a core Hermes setting, outside <code>settings</code>, so it is not in the form. It lets this
 plugin queue a message into a gateway or TUI/Desktop session; the plugin uses it only to start implementation
 after a typed <code>/planmode approve</code>.</li>
@@ -907,26 +920,7 @@ Its calls were not slower: the median was 7.4 s per call (297 calls), against 12
 49 requests with no recorded end were left out).</li>
 <li><strong>Test environment:</strong> both products ran the same <code>node</code> (v26.7.0), <code>python3</code> and pytest, and command output was
 recorded for both. No run showed a missing node or pytest.</li>
-<li><strong>One rule changed after the smoke run and before the counted runs:</strong><ul>
-<li>The original node check accepted only a literal <code>node --test</code> command with its own exit status, but both products
-ran node through <code>npm test</code>.</li>
-<li>The amended rule also accepts <code>npm test</code> and a passing node:test summary. It was frozen and re-checked blind before
-any counted run.</li>
-<li>Under the original rule, the campaign would have stopped before it started.</li>
-</ul>
-</li>
-</ul>
-<p><strong>Revisions (REV-1, 2026-10-15).</strong> When the user sent the first plan back with a change, plan-mode 0.6.8 and Codex plan
-mode had equal observed pass counts on these tasks. Both ran on the same model (gpt-6.1-sol, medium), on the same day, with 6 runs per task and
-product on two tasks. Plan-mode used its lean defaults. The bars were pre-registered and applied by a blind adjudicator.</p>
-<ul>
-<li><strong>Setup:</strong> the scripted user denied the first plan with one change request, then approved the revision.<ul>
-<li>T6: give <code>slugify</code> a docstring with two examples and return <code>""</code> for <code>None</code>.</li>
-<li>T7R: add <code>import --dry-run</code>, which prints <code>would import N rows</code> and writes nothing.</li>
-</ul>
-</li>
-<li><strong>Change applied in the finished code:</strong> 12 of 12 for plan-mode, 12 of 12 for Codex plan mode. A column-blind
-re</li>
+<li>**One rule changed af</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/100yenadmin/hermes-plan-mode#readme">Continue reading on GitHub</a></em></p>

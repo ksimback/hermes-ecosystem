@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xquik-dev/hermes-tweet — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account…">
+<meta name="description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Xquik-dev/hermes-tweet">
 <meta property="og:title" content="Xquik-dev/hermes-tweet — Hermes Atlas">
-<meta property="og:description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account…">
+<meta property="og:description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Xquik-dev/hermes-tweet">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Xquik-dev/hermes-tweet — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account…">
+<meta name="twitter:description" content="Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-tweet&amp;subtitle=Hermes+X+%28Twitter%29+plugin+for+Hermes+Agent.+Search+tweets%2C+monitor+accounts+and+export+followers.+Not+affiliated+with+X+Corp.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Xquik-dev/hermes-tweet#software",
   "name": "hermes-tweet",
-  "description": "Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account monitoring, follower exports, and posting or replying through separate action tools that are off by default and require approval.",
+  "description": "Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account monitoring, follower exports, and posting through separate action tools that are disabled by default and require approval.",
   "url": "https://hermesatlas.com/projects/Xquik-dev/hermes-tweet",
   "codeRepository": "https://github.com/Xquik-dev/hermes-tweet",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "Xquik-dev",
     "url": "https://github.com/Xquik-dev"
   },
-  "dateModified": "2026-12-23T11:28:41.000Z",
+  "dateModified": "2026-12-23T13:05:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,7 +141,7 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading posts, profiles, timelines, and trends. It also supports account monitoring, follower exports, and posting or replying through separate action tools that are off by default and require approval.</p>
+    <p class="summary-text">Hermes Tweet connects Hermes Agent to the Xquik X data API for searching and reading public posts, profiles, timelines, and trends. It also supports account monitoring, follower exports, and posting through separate action tools that are disabled by default and require approval.</p>
     <ul class="summary-highlights">
       <li>Provides separate tools for catalog search, reads, and actions.</li>
       <li>Includes `/xstatus` and `/xtrends` slash commands.</li>
@@ -388,9 +388,9 @@ No monthly subscription is required, and no free tier is offered on any plan or 
 <p>Pay-as-you-go credits never expire, unused monthly plan credits carry over, and monitor slots are unlimited.</p>
 <ul>
 <li><strong>Public reads.</strong> 1 credit per delivered tweet, profile, reply, follower, or trends list. X Articles cost 5 credits per call, and AI analysis costs 2 credits per analyzed post.</li>
-<li><strong>Posts and replies.</strong> 30 credits per text post or reply, plus 2 credits per started MB of attached media.</li>
+<li><strong>Tweets and replies.</strong> 30 credits per text post or reply, plus 2 credits per started MB of attached media.</li>
 <li><strong>DMs and standard writes.</strong> 10 credits per completed DM, like, repost, bookmark, media upload, or follow.</li>
-<li><strong>Active monitors.</strong> 30 credits per active monitor-hour. 1-second checks, stored events, and signed webhooks are included.</li>
+<li><strong>Active monitors.</strong> 30 credits per active monitor-hour. Stored events and signed webhooks are included. Keyword searches can take an hour or more between checks.</li>
 <li><strong>Zero-charge guarantee.</strong> 0 credits on empty, failed, bad-input, duplicate, or filtered searches.</li>
 </ul>
 <p>Compare live <a href="https://docs.xquik.com/guides/billing">X (Twitter) API pricing</a> and X (Twitter) API cost for every route, or check <a href="https://dashboard.xquik.com/en/billing">billing</a>.</p>
@@ -453,7 +453,7 @@ Replace retired TwitterAPI.io tool scripts in Hermes Agent with catalog-backed <
 Connected X accounts serve only posting and write actions after explicit user approval.
 Follow the <a href="https://docs.xquik.com/alternatives/twitterapi-io">TwitterAPI.io migration guide</a> for every route mapping.</p>
 <h3>Accountless access and remote MCP</h3>
-<h4>Prepaid Guest Wallets</h4>
+<h4>Prepaid guest wallets</h4>
 <p>Prepaid <a href="https://docs.xquik.com/guides/guest-wallets">Guest Wallets</a> fund from USD 10 to USD 250 with no Xquik signup, at USD 0.00015 per credit.
 Create a hosted checkout after explicit confirmation with a cryptographically random UUID v4 <code>Idempotency-Key</code> from <code>uuidgen</code>.</p>
 <pre><code class="language-bash">idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
