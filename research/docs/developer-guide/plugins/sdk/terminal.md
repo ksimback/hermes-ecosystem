@@ -207,6 +207,54 @@ TerminalEnvironmentProvider.create_environment(*, cwd: str, timeout: int, task_i
 
 See [`TerminalEnvironment`](/docs/developer-guide/plugins/sdk/terminal#terminal-environment).
 
+## [DEFAULT\_SANDBOX\_IMAGE](#default-sandbox-image)Copy Anchor Link
+
+The image container backends use unless the user pins one.
+
+`from hermes_sdk.terminal import DEFAULT_SANDBOX_IMAGE`
+
+Copy Text
+
+```
+DEFAULT_SANDBOX_IMAGE: str
+```
+
+## [SCRATCH\_DIR\_MARKER\_ENV](#scratch-dir-marker-env)Copy Anchor Link
+
+The variable naming the scratch directory Hermes gives commands.
+
+`from hermes_sdk.terminal import SCRATCH_DIR_MARKER_ENV`
+
+Copy Text
+
+```
+SCRATCH_DIR_MARKER_ENV: str
+```
+
+## [SCRATCH\_TMP\_ENV\_VARS](#scratch-tmp-env-vars)Copy Anchor Link
+
+The temporary-directory variables Hermes points at that scratch directory.
+
+`from hermes_sdk.terminal import SCRATCH_TMP_ENV_VARS`
+
+Copy Text
+
+```
+SCRATCH_TMP_ENV_VARS: tuple[str, ...]
+```
+
+## [EnvironmentConnectionError](#environment-connection-error)Copy Anchor Link
+
+The backend cannot be reached. Raised from `create_environment`, the agent gets `reason` and `retry_hint` as a degraded result and the next command creates the environment again.
+
+`from hermes_sdk.terminal import EnvironmentConnectionError`
+
+Copy Text
+
+```
+EnvironmentConnectionError(reason: str, *, retry_hint: str = '')
+```
+
 ## [HostLaunch](#host-launch)Copy Anchor Link
 
 Launch metadata only. A prefix must preserve inherited descriptors when handoff is active.
@@ -228,7 +276,9 @@ Wrap host processes without taking ownership of the shell or its secret channel.
 Copy Text
 
 ```
-class HostSandbox(ShellPolicy, abc.ABC): ...
+class HostSandbox(ShellPolicy, abc.ABC):
+    supports_background: bool = True
+    background_refusal: str = 'This sandbox ends with each command, so it cannot run background processes.'
 ```
 
 See [`ShellPolicy`](/docs/developer-guide/plugins/sdk/terminal#shell-policy).
@@ -421,6 +471,75 @@ ScriptBackend.open(*, cwd: str, timeout: int, scratch: str, persistent: bool = T
 
 See [`TerminalEnvironment`](/docs/developer-guide/plugins/sdk/terminal#terminal-environment).
 
+## [ShellBackend](#shell-backend)Copy Anchor Link
+
+Run Bash in a sandbox reached through a local command, such as a container's `exec`.
+
+`from hermes_sdk.terminal import ShellBackend`
+
+Copy Text
+
+```
+class ShellBackend(ShellPolicy, abc.ABC):
+    passwordless_sudo_probe: bool = False
+```
+
+See [`ShellPolicy`](/docs/developer-guide/plugins/sdk/terminal#shell-policy).
+
+### [ShellBackend.prepare](#shell-backend-prepare)Copy Anchor Link
+
+Transform the command body, which runs after restoring shell state.
+
+Copy Text
+
+```
+ShellBackend.prepare(command: str, cwd: str) -> str
+```
+
+### [ShellBackend.accept\_cwd](#shell-backend-accept-cwd)Copy Anchor Link
+
+Whether an observed directory may become the next command's default.
+
+Copy Text
+
+```
+ShellBackend.accept_cwd(cwd: str) -> bool
+```
+
+### [ShellBackend.close](#shell-backend-close)Copy Anchor Link
+
+Release backend resources. Safe to repeat on finalization.
+
+Copy Text
+
+```
+ShellBackend.close() -> None
+```
+
+### [ShellBackend.exec\_prefix](#shell-backend-exec-prefix)Copy Anchor Link
+
+Local argv that runs its remainder in the sandbox, or `None` while the sandbox is not running. `interactive` keeps stdin open. Ignore `user` if the backend cannot switch accounts.
+
+Required in subclasses.
+
+Copy Text
+
+```
+ShellBackend.exec_prefix(*, user: str | None = None, interactive: bool = True) -> tuple[str, ...] | None
+```
+
+### [ShellBackend.open](#shell-backend-open)Copy Anchor Link
+
+`scratch` is a writable directory inside the sandbox. Works in both plugin isolation modes: Hermes runs the shell and asks this backend for the argv.
+
+Copy Text
+
+```
+ShellBackend.open(*, cwd: str, timeout: int, scratch: str, persistent: bool = True) -> TerminalEnvironment
+```
+
+See [`TerminalEnvironment`](/docs/developer-guide/plugins/sdk/terminal#terminal-environment).
+
 ## [ShellPolicy](#shell-policy)Copy Anchor Link
 
 Sandbox rules applied inside one environment, including the initial shell.
@@ -532,6 +651,18 @@ Copy Text
 
 ```
 TerminalEnvironment.cleanup() -> None
+```
+
+## [sanitize\_task\_id\_for\_path](#sanitize_task_id_for_path)Copy Anchor Link
+
+The directory name core's backends use for a task's sandbox. A rewritten ID carries a digest to stay distinct.
+
+`from hermes_sdk.terminal import sanitize_task_id_for_path`
+
+Copy Text
+
+```
+sanitize_task_id_for_path(task_id: str) -> str
 ```
 
 ## [transform\_output](#transform_output)Copy Anchor Link

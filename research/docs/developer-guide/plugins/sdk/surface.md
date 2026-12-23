@@ -198,7 +198,7 @@ Bounded text rendered once for a new session, after memory.
 Copy Text
 
 ```
-SystemPromptSection(id: str, content: PromptContent, max_chars: int)
+SystemPromptSection(id: str, content: PromptContent, max_chars: int | None)
 ```
 
 See [`PromptContent`](/docs/developer-guide/plugins/sdk/surface#prompt-content).

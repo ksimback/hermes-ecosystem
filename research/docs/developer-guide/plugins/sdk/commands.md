@@ -14,7 +14,7 @@ Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
 One declared positional, long option or one-letter option.
 
-`--long-name` and `-y` are options; any other name is a positional. The handler reads the value under the name without its dashes. Hermes reads `-h`, `-p`, `-c` and `-r` itself. A flag is `False` unless supplied. A `negatable` flag also accepts `--no-<name>` and is `None` unless supplied. `kind` converts each value. `choices` and `default` use converted values. `optional` applies only to a positional. `repeat` collects every option occurrence into a tuple. Omitting a repeated option with no default gives `None`; a tuple default is extended by supplied values (`argparse` `append` semantics).
+`--long-name` and `-y` are options; any other name is a positional. The handler reads the value under the name without its dashes. Hermes reads `-h`, `-p`, `-c` and `-r` itself. A flag is `False` unless supplied. A `negatable` flag also accepts `--no-<name>` and is `None` unless supplied. `kind` converts each value. `choices` and `default` use converted values. `optional` applies only to a positional. `repeat` collects every option occurrence into a tuple. Omitting a repeated option with no default gives `None`; a tuple default is extended by supplied values (`argparse` `append` semantics). `aliases` are other spellings of an option, such as `("-y",)` for `--yes`; the handler still reads the value under `name`. An alias cannot be one of the four letters above, `--help`, `--profile`, `--continue` or `--resume`. `hidden` leaves an option out of `--help`.
 
 `from hermes_sdk import CliArgument` or `from hermes_sdk.commands import CliArgument`
 
@@ -31,6 +31,8 @@ CliArgument(
     optional: bool = False,
     repeat: bool = False,
     negatable: bool = False,
+    aliases: tuple[str, ...] = (),
+    hidden: bool = False,
 )
 ```
 
@@ -76,15 +78,29 @@ class CliContext:
 
 See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`CliUI`](/docs/developer-guide/plugins/sdk/commands#cli-ui).
 
-### [CliContext.echo](#cli-context-echo)Copy Anchor Link
+### [CliContext.interactive](#cli-context-interactive)Copy Anchor Link
 
-Show one line in the user's terminal now, before the handler returns.
+Whether a person can answer at this terminal; the same fact as `ui.interactive`.
 
 Copy Text
 
 ```
-CliContext.echo(text: str) -> None
+CliContext.interactive: bool
 ```
+
+### [CliContext.echo](#cli-context-echo)Copy Anchor Link
+
+Show one line in the user's terminal now, before the handler returns.
+
+`style` shows it as Hermes' own `info`, `success`, `warning`, `error` or `header` line. `TestHost` and a `Platform`'s `setup` show a styled line as plain text.
+
+Copy Text
+
+```
+CliContext.echo(text: str, *, style: CliStyle | None = None) -> None
+```
+
+See [`CliStyle`](/docs/developer-guide/plugins/sdk/commands#cli-style).
 
 ### [CliContext.wait](#cli-context-wait)Copy Anchor Link
 
@@ -110,7 +126,9 @@ CliResult(text: str = '', status: int = 0)
 
 ## [CliUI](#cli-ui)Copy Anchor Link
 
-Terminal pickers bound to the command. A cancelled picker returns None.
+The user's terminal while the command runs. A cancelled picker returns None.
+
+`interactive` is `True` when a person can answer: Hermes' own standard input and output are both a terminal. Read it instead of `sys.stdin.isatty()`, which is always `False` in the plugin host. The `setup` of a `Platform` does not get this fact yet and reads `False`.
 
 `from hermes_sdk import CliUI` or `from hermes_sdk.commands import CliUI`
 
@@ -118,7 +136,8 @@ Copy Text
 
 ```
 @dataclass(frozen=True, slots=True)
-class CliUI: ...
+class CliUI:
+    interactive: bool = field(default=False, kw_only=True)
 ```
 
 ### [CliUI.choose](#cli-ui-choose)Copy Anchor Link
@@ -179,6 +198,30 @@ Copy Text
 CliUI.prompt_model(models: Sequence[str], *, current: str = '', title: str = 'Select model:', provider: str | None = None) -> str | None
 ```
 
+### [CliUI.read\_input](#cli-ui-read-input)Copy Anchor Link
+
+Read piped or typed input to its end: end of file, or Ctrl-D at a terminal.
+
+`raw=True` accepts a long paste at a POSIX terminal, which otherwise cuts each line at about 4 KB (1 KB on macOS). The paste is not shown. It changes nothing for piped input or on Windows, where Ctrl-Z then Enter ends the input. Input over `max_bytes` of UTF-8 raises `ValueError` and is never returned in part. The largest `max_bytes` is the default, 1 MiB. Ctrl-C gives an empty string; on Windows, piped input must end first.
+
+Copy Text
+
+```
+CliUI.read_input(*, raw: bool = False, max_bytes: int = 1048576) -> str
+```
+
+### [CliUI.open\_browser](#cli-ui-open-browser)Copy Anchor Link
+
+Open an `http` or `https` page in the user's graphical browser. Returns whether it opened.
+
+`False`, never an error, for any other address and where no local browser can open: a script, an SSH or cloud IDE session, or a machine without a display. Print the address as well.
+
+Copy Text
+
+```
+CliUI.open_browser(url: str) -> bool
+```
+
 ## [CommandContext](#command-context)Copy Anchor Link
 
 The surface and session that submitted a slash command.
@@ -233,6 +276,18 @@ CommandContext.ask_choice(title: str, choices: Sequence[Choice]) -> str | None
 ```
 
 See [`Choice`](/docs/developer-guide/plugins/sdk/services#choice).
+
+## [CliStyle](#cli-style)Copy Anchor Link
+
+How `CliContext.echo` shows a line: Hermes' own indent or symbol, and its color where the terminal has one.
+
+`from hermes_sdk.commands import CliStyle`
+
+Copy Text
+
+```
+CliStyle = Literal['info', 'success', 'warning', 'error', 'header']
+```
 
 ## [CliValue](#cli-value)Copy Anchor Link
 

@@ -522,7 +522,7 @@ def register(ctx):
 
 ### [Cache-safe system prompt sections](#cache-safe-system-prompt-sections)Copy Anchor Link
 
-Plugins that need durable, always-on guidance can register a bounded system prompt section instead of injecting the same text through `pre_llm_call` on every turn:
+Plugins that need durable, always-on guidance can register a system prompt section instead of injecting the same text through `pre_llm_call` on every turn:
 
 Copy Text
 
@@ -535,7 +535,6 @@ def register(ctx):
         "kanban-advanced.worker-rules",
         board_rules,                       # a string is also accepted
         position="after_memory",
-        max_chars=4000,
     )
 ```
 
@@ -544,7 +543,9 @@ The contract is deliberately narrow:
 -   IDs are global, stable, 1–128 character lowercase identifiers using only letters, numbers, `.`, `_`, and `-`. Duplicate IDs are rejected.
 -   `after_memory` is the only placement anchor. Sections are sorted by ID, rendered after memory/profile context and before session metadata; plugins cannot reorder or replace core prompt content.
 -   A callable receives a read-only mapping with `session_id`, `conversation_id`, `model`, `provider`, `platform`, `profile_name`, `cwd`, `client` and `client_version` (`client`/`client_version`: the name and version the creating client declared on `session.create`, `""` when it sent none; a self-declared label, so never grant anything on it). It runs **once for a new session**. Its rendered bytes are frozen on compression and recovered from the already-persisted full system prompt after a process restart/resume; plugin state is not re-read for an existing session.
--   `max_chars` is capped at 4,000 characters. All plugin sections together, including their audit headings, are capped at 8,000 characters and 32 sections. Empty, non-string, oversized, aggregate-over-budget, or raising sections are skipped with a warning; prompt construction continues.
+-   All plugin sections together share the limit a context file such as `AGENTS.md` gets for the session's context window. Set `plugins.system_prompt_sections_max_chars` to pin it. `max_chars` is optional: a lower limit for this one section.
+-   A section that does not fit is replaced, in its place, by a short note that names the plugin, the size and the file holding the full text, and tells the agent to read it. When the shared limit is reached the largest sections give way first.
+-   Empty, non-string or raising sections are skipped with a warning; prompt construction continues.
 -   Every accepted section is named in the prompt and logged at session start with its plugin, position, and character count.
 
 Use `pre_llm_call` for truly dynamic per-turn context. There is intentionally no plugin environment-hints hook in this contract: changing cwd, branch, or other environment data must not silently mutate a session's cached prompt. Such a hook needs a concrete consumer and the same frozen/resume-safe semantics before it can be added.
@@ -3920,7 +3921,7 @@ Except for `pre_tool_call` exit code 2 described below, malformed JSON, ordinary
 A `pre_tool_call` hook that exits with code **2** blocks the tool call even when its stdout carries no block JSON. The block message is resolved in priority order:
 
 1.  stdout block JSON (`reason` / `message`), when present;
-2.  the first 400 characters of stderr;
+2.  stderr, whole up to 100,000 characters (the same limit as a tool result; a longer reason is cut with a visible marker);
 3.  a generic `"Blocked by shell hook."` default.
 
 So the simplest possible blocking hook is:
@@ -4031,7 +4032,7 @@ What happens
 
 Exit **2**
 
-The session is woken. The text it reads is the hook's **stderr**, or its stdout when stderr is empty (the last 4,000 characters; only that much is kept while the hook runs).
+The session is woken. The text it reads is the hook's **stderr**, or its stdout when stderr is empty (the last 100,000 characters; only that much is kept while the hook runs, and the message says so when earlier output was dropped).
 
 Exit 0
 

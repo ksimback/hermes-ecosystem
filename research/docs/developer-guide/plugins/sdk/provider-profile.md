@@ -77,6 +77,8 @@ ProviderProfile(
     single_use_refresh_token: bool = False,
     model_setup_flow: Callable[[Any, str, Any], Any] | None = None,
     setup_reasoning_efforts: Callable[[str], Any] | None = None,
+    request_timeout_seconds: float | None = None,
+    stale_timeout_seconds: float | None = None,
     hostnames: tuple = (),
     metadata_hostnames: tuple = (),
     models_dev_id: str = '',
@@ -126,8 +128,10 @@ Return an account-usage snapshot for this provider, if available.
 Copy Text
 
 ```
-ProviderProfile.fetch_account_usage(*, base_url: str | None = None, api_key: str | None = None) -> AccountUsageSnapshot | None
+ProviderProfile.fetch_account_usage(*, base_url: str | None = None, api_key: str | None = None) -> AccountUsageSnapshot | AccountUsage | None
 ```
+
+See [`AccountUsage`](/docs/developer-guide/plugins/sdk/models#account-usage).
 
 ### [ProviderProfile.account\_usage\_policy](#provider-profile-account-usage-policy)Copy Anchor Link
 
@@ -231,7 +235,7 @@ ProviderProfile.get_model_context_length(model: str) -> int | None
 
 ### [ProviderProfile.get\_usage\_cost](#provider-profile-get-usage-cost)Copy Anchor Link
 
-Optional CostResult from canonical usage; distinguish estimates from invoices.
+Optional `hermes_sdk.models.UsageCost` or `CostResult` from canonical usage; distinguish estimates from invoices.
 
 Copy Text
 

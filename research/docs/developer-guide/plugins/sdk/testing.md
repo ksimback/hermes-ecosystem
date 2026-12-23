@@ -519,10 +519,10 @@ A local conversation with a transcript of posts, edits and injected turns.
 Copy Text
 
 ```
-FakeSession(session_id: str = '', *, cwd: str | Path = '', surface: str = 'test', key: str = '', origin: SessionOrigin | None = None)
+FakeSession(session_id: str = '', *, cwd: str | Path = '', surface: str = 'test', key: str = '', origin: SessionOrigin | None = None, source: str = '', platform: str = '', fork_origin: str = '', turn_origin: str | None = None, turn_client: ClientInfo | None = None, viewers: Sequence[ClientPresence] = (), webhook_delivery_platforms: Sequence[str] | None = None, delegated_child: bool = False, kanban_task_id: str | None = None)
 ```
 
-See [`SessionOrigin`](/docs/developer-guide/plugins/sdk/services#session-origin).
+See [`SessionOrigin`](/docs/developer-guide/plugins/sdk/services#session-origin), [`ClientInfo`](/docs/developer-guide/plugins/sdk/services#client-info), [`ClientPresence`](/docs/developer-guide/plugins/sdk/services#client-presence).
 
 ### [FakeSession.posts](#fake-session-posts)Copy Anchor Link
 

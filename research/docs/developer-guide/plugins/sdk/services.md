@@ -187,6 +187,9 @@ CronJob(
     next_run_at: str | None,
     last_run_at: str | None,
     last_status: str | None,
+    timezone: str | None = None,
+    output_dir: str = '',
+    paused_reason: str | None = None,
 )
 ```
 
@@ -216,19 +219,81 @@ CronService.list() -> tuple[CronJob, ...]
 
 See [`CronJob`](/docs/developer-guide/plugins/sdk/services#cron-job).
 
+### [CronService.get](#cron-service-get)Copy Anchor Link
+
+One of this plugin's jobs, or `None` for any other ID.
+
+Copy Text
+
+```
+CronService.get(job_id: str) -> CronJob | None
+```
+
+See [`CronJob`](/docs/developer-guide/plugins/sdk/services#cron-job).
+
 ### [CronService.create](#cron-service-create)Copy Anchor Link
 
 Save and schedule a job. `schedule` repeats for `30m`, `every 2h` or a cron expression and runs once for an ISO time. `deliver` defaults to the calling chat, else `local`; `repeat` limits the number of runs.
+
+`paused` saves the job without scheduling it until `resume`; `paused_reason` needs it. `timezone` is the IANA zone the schedule is read in, instead of the profile's. `enabled_toolsets` limits the job's agent to those toolsets, none for `()`; it cannot turn on one the profile disables. Enabled MCP servers are added to it unless it names one or `no_mcp`.
 
 Inside a scheduled run, creating requires `cron.allow_agent_scheduling` (`PermissionError`). A job saved but not registered with an external scheduler raises `RuntimeError`; it stays listed, and `update`, `pause` or `resume` retries the registration.
 
 Copy Text
 
 ```
-CronService.create(schedule: str, prompt: str, *, name: str | None = None, deliver: str | None = None, skills: Sequence[str] = (), repeat: int | None = None) -> CronJob
+CronService.create(schedule: str, prompt: str, *, name: str | None = None, deliver: str | None = None, skills: Sequence[str] = (), repeat: int | None = None, paused: bool = False, paused_reason: str | None = None, timezone: str | None = None, enabled_toolsets: Sequence[str] | None = None) -> CronJob
 ```
 
 See [`CronJob`](/docs/developer-guide/plugins/sdk/services#cron-job).
+
+### [CronService.ensure\_named](#cron-service-ensure-named)Copy Anchor Link
+
+This plugin's job named exactly `name`, created under the rules of `create` when it has none.
+
+A paused or finished job counts while Hermes keeps it, and an existing one is returned as stored: the other arguments do not change it. Hermes removes a finished one-time job `cron.completed_retention_days` (7 by default) after its run; the next call then creates and schedules it again, so a plugin that wants it once must record that itself. An active job is registered with the scheduler again. More than one match raises `CronAmbiguousError`. Threads of one Hermes process cannot create a job twice; separate processes that may race need their own lock.
+
+Copy Text
+
+```
+CronService.ensure_named(name: str, schedule: str, prompt: str, *, deliver: str | None = None, skills: Sequence[str] = (), repeat: int | None = None, enabled_toolsets: Sequence[str] | None = None) -> CronJob
+```
+
+See [`CronJob`](/docs/developer-guide/plugins/sdk/services#cron-job).
+
+### [CronService.preview\_next\_run](#cron-service-preview-next-run)Copy Anchor Link
+
+When a job created now with this schedule would first run (ISO 8601), without saving one.
+
+`None` for a time that has passed. An invalid schedule or zone raises `ValueError`.
+
+Copy Text
+
+```
+CronService.preview_next_run(schedule: str, *, timezone: str | None = None) -> str | None
+```
+
+### [CronService.delivery\_platforms](#cron-service-delivery-platforms)Copy Anchor Link
+
+Platforms that receive a job's output, lower-case; empty when it is only saved.
+
+Without `job_id`, answers for the scheduled run executing this call, `None` outside one. With it, for that saved job of the profile, whoever created it, and `None` when there is none. Only platform names are returned, never a chat.
+
+Copy Text
+
+```
+CronService.delivery_platforms(job_id: str | None = None) -> tuple[str, ...] | None
+```
+
+### [CronService.agent\_scheduling\_allowed](#cron-service-agent-scheduling-allowed)Copy Anchor Link
+
+Whether a scheduled run may create jobs here (`cron.allow_agent_scheduling`).
+
+Copy Text
+
+```
+CronService.agent_scheduling_allowed: bool
+```
 
 ### [CronService.update](#cron-service-update)Copy Anchor Link
 
@@ -486,7 +551,7 @@ See [`Image`](/docs/developer-guide/plugins/sdk/services#image), [`Completion`](
 
 One MCP tool answer. `ok` False carries the error Hermes or the server reported.
 
-`structured` is the tool's `structuredContent` when it sent one. `truncated` marks an answer cut at 64 KB.
+`structured` is the tool's `structuredContent` when it sent one. `truncated` marks a text answer cut at 100,000 characters; a JSON answer is never cut.
 
 `from hermes_sdk import McpResult` or `from hermes_sdk.services import McpResult`
 
@@ -1265,6 +1330,18 @@ Services.process_role: ProcessRole
 
 See [`ProcessRole`](/docs/developer-guide/plugins/sdk/services#process-role).
 
+### [Services.cli\_prefix](#services-cli-prefix)Copy Anchor Link
+
+How a command for the serving profile starts, for instructions a user copies.
+
+`hermes` for the default profile, `hermes -p <name>` for a named one. Also `hermes -p default` while another profile is the user's active one, since a bare `hermes` would open that profile.
+
+Copy Text
+
+```
+Services.cli_prefix: str
+```
+
 ### [Services.skills](#services-skills)Copy Anchor Link
 
 Every loadable skill in the serving profile's skill folders, disabled ones included.
@@ -1279,7 +1356,7 @@ See [`SkillInfo`](/docs/developer-guide/plugins/sdk/services#skill-info).
 
 ### [Services.inventory](#services-inventory)Copy Anchor Link
 
-Plugins and tools registered in this profile now. Listing a tool does not grant a call.
+Plugins, tools and platforms registered in this profile now. Listing a tool does not grant a call.
 
 Copy Text
 
@@ -1391,6 +1468,11 @@ SessionInfo(
     started_at: float,
     last_active: float | None,
     message_count: int,
+    tool_call_count: int = 0,
+    transcript_revision: int = 0,
+    parent_session_id: str | None = None,
+    ended_at: float | None = None,
+    preview: str | None = None,
 )
 ```
 
@@ -1408,6 +1490,7 @@ SessionMessage(
     text: str,
     timestamp: float,
     tool_name: str | None = None,
+    message_id: str | None = None,
 )
 ```
 
@@ -1434,7 +1517,7 @@ SessionOrigin(
 
 The serving profile's stored conversations.
 
-Reads skip background sources (`tool`, `oneshot`, `kanban`) in listings and search. A session that is unknown or belongs to another profile reads as empty; reads never raise for it.
+Listings and search skip background sources (`tool`, `oneshot`, `kanban`) unless asked for them. A session that is unknown or belongs to another profile reads as empty; reads never raise for it. Every call raises `SessionStoreError` when the store itself fails.
 
 `from hermes_sdk import SessionReader` or `from hermes_sdk.services import SessionReader`
 
@@ -1444,26 +1527,70 @@ Copy Text
 class SessionReader(Protocol): ...
 ```
 
-### [SessionReader.list](#session-reader-list)Copy Anchor Link
+### [SessionReader.get](#session-reader-get)Copy Anchor Link
 
-Sessions by last activity, newest first, skipping `offset` of them. `limit` is 1 to 100.
+One session by its exact ID, whatever its source, or `None` when it is unknown.
 
 Copy Text
 
 ```
-SessionReader.list(*, limit: int = 20, offset: int = 0) -> tuple[SessionInfo, ...]
+SessionReader.get(session_id: str) -> SessionInfo | None
+```
+
+See [`SessionInfo`](/docs/developer-guide/plugins/sdk/services#session-info).
+
+### [SessionReader.lineage](#session-reader-lineage)Copy Anchor Link
+
+IDs of the compression chain holding this session, oldest first; empty when it is unknown.
+
+A session that was never compressed is its own chain. `lineage(a)[0] == lineage(b)[0]` tells whether two IDs are one conversation.
+
+Copy Text
+
+```
+SessionReader.lineage(session_id: str) -> tuple[str, ...]
+```
+
+### [SessionReader.list](#session-reader-list)Copy Anchor Link
+
+Sessions by last activity, newest first, skipping `offset` of them. `limit` is 1 to 100.
+
+`sources` keeps only those sources, such as `("cron", "webhook")`, and `exclude_sources` drops some. `include_internal` adds the background sources, which `sources` alone does not. A compressed `tool` run is listed under its first session; `lineage` names the others. Delegated child sessions are never listed. `include_preview` fills `SessionInfo.preview`.
+
+Copy Text
+
+```
+SessionReader.list(*, limit: int = 20, offset: int = 0, sources: Sequence[str] | None = None, exclude_sources: Sequence[str] | None = None, include_archived: bool = False, include_hidden: bool = False, include_internal: bool = False, include_preview: bool = False) -> tuple[SessionInfo, ...]
 ```
 
 See [`SessionInfo`](/docs/developer-guide/plugins/sdk/services#session-info).
 
 ### [SessionReader.transcript](#session-reader-transcript)Copy Anchor Link
 
-The rows people see, oldest first. With `limit`, only the newest that many.
+The session's rows, oldest first. With `limit` (1 to 100), only the newest that many.
+
+`offset` skips that many of the newest rows first, so raising it by `limit` pages back.
 
 Copy Text
 
 ```
-SessionReader.transcript(session_id: str, *, limit: int | None = None) -> tuple[SessionMessage, ...]
+SessionReader.transcript(session_id: str, *, limit: int | None = None, offset: int = 0, view: TranscriptView = 'display') -> tuple[SessionMessage, ...]
+```
+
+See [`TranscriptView`](/docs/developer-guide/plugins/sdk/services#transcript-view), [`SessionMessage`](/docs/developer-guide/plugins/sdk/services#session-message).
+
+### [SessionReader.last\_messages](#session-reader-last-messages)Copy Anchor Link
+
+The newest message a chat shows for each session, for up to 100 sessions in one call.
+
+Internal prompts, compaction summaries and replies without text are skipped, and a message sent during a turn reads as the user wrote it. When a session was just compressed and holds nothing else, its earlier segment answers. A picture sent without words has empty `text`.
+
+`roles` keeps only those roles, such as `("user", "assistant")`, and `None` can answer with a tool row. A session with no such message, or one that is unknown, has no entry.
+
+Copy Text
+
+```
+SessionReader.last_messages(session_ids: Sequence[str], *, roles: Sequence[str] | None = None) -> Mapping[str, SessionMessage]
 ```
 
 See [`SessionMessage`](/docs/developer-guide/plugins/sdk/services#session-message).
@@ -1623,6 +1750,100 @@ SessionService.cron: CronExecution | None
 ```
 
 See [`CronExecution`](/docs/developer-guide/plugins/sdk/services#cron-execution).
+
+### [SessionService.source](#session-service-source)Copy Anchor Link
+
+The label a local session was created with: `cli`, `tui`, `gui`, `acp`, `tool`, `oneshot` or one Hermes gives a session it starts. Empty for a messaging chat, cron, or outside a session.
+
+Copy Text
+
+```
+SessionService.source: str
+```
+
+### [SessionService.platform](#session-service-platform)Copy Anchor Link
+
+The platform the session is bound to: `local` for a gateway session opened in a Hermes client, else the messaging platform. Empty outside a session. `surface` names the client instead.
+
+Copy Text
+
+```
+SessionService.platform: str
+```
+
+### [SessionService.fork\_origin](#session-service-fork-origin)Copy Anchor Link
+
+`background_review`, `side_question` or `plugin_fork:<plugin id>` in an agent Hermes forked from the conversation, else empty.
+
+Copy Text
+
+```
+SessionService.fork_origin: str
+```
+
+### [SessionService.turn\_origin](#session-service-turn-origin)Copy Anchor Link
+
+What inside Hermes started this turn: `process_notification`, `delegation_result` or `kanban_wake`. `None` for every other turn; later releases may add values.
+
+Copy Text
+
+```
+SessionService.turn_origin: str | None
+```
+
+### [SessionService.turn\_client](#session-service-turn-client)Copy Anchor Link
+
+The client that sent this turn, or `None` when it announced nothing or none did.
+
+Copy Text
+
+```
+SessionService.turn_client: ClientInfo | None
+```
+
+See [`ClientInfo`](/docs/developer-guide/plugins/sdk/services#client-info).
+
+### [SessionService.viewers](#session-service-viewers)Copy Anchor Link
+
+Clients showing this session now, one per connection. Empty in a delegated child.
+
+Copy Text
+
+```
+SessionService.viewers: tuple[ClientPresence, ...]
+```
+
+See [`ClientPresence`](/docs/developer-guide/plugins/sdk/services#client-presence).
+
+### [SessionService.webhook\_delivery\_platforms](#session-service-webhook-delivery-platforms)Copy Anchor Link
+
+Where a webhook turn already delivers its reply, empty when it is only logged. `None` for a turn no webhook started.
+
+Copy Text
+
+```
+SessionService.webhook_delivery_platforms: tuple[str, ...] | None
+```
+
+### [SessionService.in\_delegated\_child](#session-service-in-delegated-child)Copy Anchor Link
+
+Whether this call runs for a `delegate_task` child agent, or with `include_subprocesses` in a process such a child started.
+
+Copy Text
+
+```
+SessionService.in_delegated_child(*, include_subprocesses: bool = False) -> bool
+```
+
+### [SessionService.kanban\_task\_id](#session-service-kanban-task-id)Copy Anchor Link
+
+The Kanban task this worker owns, or `None` outside one and in its delegated children.
+
+Copy Text
+
+```
+SessionService.kanban_task_id: str | None
+```
 
 ## [SessionUsage](#session-usage)Copy Anchor Link
 
@@ -1823,6 +2044,18 @@ Copy Text
 ToolsService.call(name: str, args: Mapping[str, object]) -> object
 ```
 
+## [CURATED\_MEMORY\_DELIMITER](#curated-memory-delimiter)Copy Anchor Link
+
+What separates the entries in the text `Services.curated_memory` returns.
+
+`from hermes_sdk.services import CURATED_MEMORY_DELIMITER`
+
+Copy Text
+
+```
+CURATED_MEMORY_DELIMITER = '\n§\n'
+```
+
 ## [BlueprintSlot](#blueprint-slot)Copy Anchor Link
 
 A single fillable field on a blueprint.
@@ -1842,6 +2075,49 @@ BlueprintSlot(
     help: str = '',
     strict: bool = True,
 )
+```
+
+## [ClientInfo](#client-info)Copy Anchor Link
+
+A Hermes client as it announced itself. Its own label, so never grant anything on it.
+
+`from hermes_sdk.services import ClientInfo`
+
+Copy Text
+
+```
+ClientInfo(name: str | None = None, version: str | None = None, kind: str | None = None)
+```
+
+## [ClientPresence](#client-presence)Copy Anchor Link
+
+One client connection showing the calling session. Reported by the client, not verified.
+
+`from hermes_sdk.services import ClientPresence`
+
+Copy Text
+
+```
+ClientPresence(
+    name: str | None = None,
+    kind: str | None = None,
+    idle_seconds: float | None = None,
+    basis: str | None = None,
+    can_alert: bool | None = None,
+    connection_id: str = '',
+)
+```
+
+## [CronAmbiguousError](#cron-ambiguous-error)Copy Anchor Link
+
+This plugin has more than one job with the requested name. Nothing was created.
+
+`from hermes_sdk.services import CronAmbiguousError`
+
+Copy Text
+
+```
+class CronAmbiguousError(RuntimeError): ...
 ```
 
 ## [CronExecution](#cron-execution)Copy Anchor Link
@@ -1874,6 +2150,70 @@ Copy Text
 
 ```
 CuratedMemory = Literal['user', 'memory']
+```
+
+## [DashboardBackend](#dashboard-backend)Copy Anchor Link
+
+`from hermes_sdk.services import DashboardBackend`
+
+Copy Text
+
+```
+class DashboardBackend(Protocol): ...
+```
+
+### [DashboardBackend.build\_router](#dashboard-backend-build-router)Copy Anchor Link
+
+Copy Text
+
+```
+DashboardBackend.build_router(services: DashboardServices) -> APIRouter
+```
+
+See [`DashboardServices`](/docs/developer-guide/plugins/sdk/services#dashboard-services).
+
+## [DashboardServices](#dashboard-services)Copy Anchor Link
+
+`from hermes_sdk.services import DashboardServices`
+
+Copy Text
+
+```
+@dataclass(frozen=True, slots=True)
+class DashboardServices:
+    plugin_id: str
+```
+
+### [DashboardServices.services](#dashboard-services-services)Copy Anchor Link
+
+This plugin's own `Services`, for the profile of the current request.
+
+Copy Text
+
+```
+DashboardServices.services: Services
+```
+
+See [`Services`](/docs/developer-guide/plugins/sdk/services#services).
+
+### [DashboardServices.reconcile\_platforms](#dashboard-services-reconcile-platforms)Copy Anchor Link
+
+Start, restart or stop this plugin's own gateway platforms after their settings changed.
+
+Copy Text
+
+```
+DashboardServices.reconcile_platforms() -> None
+```
+
+### [DashboardServices.recent\_sessions](#dashboard-services-recent-sessions)Copy Anchor Link
+
+List visible sessions under the request's profile, not the profile that imported the router.
+
+Copy Text
+
+```
+DashboardServices.recent_sessions(limit: int = 20) -> tuple[SessionSummary, ...]
 ```
 
 ## [EventService](#event-service)Copy Anchor Link
@@ -1976,10 +2316,22 @@ A point-in-time listing, not permission to invoke a tool.
 Copy Text
 
 ```
-PluginInventory(plugins: tuple[RegisteredPlugin, ...], tools: tuple[RegisteredTool, ...])
+PluginInventory(plugins: tuple[RegisteredPlugin, ...], tools: tuple[RegisteredTool, ...], platforms: tuple[RegisteredPlatform, ...] = ())
 ```
 
-See [`RegisteredPlugin`](/docs/developer-guide/plugins/sdk/services#registered-plugin), [`RegisteredTool`](/docs/developer-guide/plugins/sdk/services#registered-tool).
+See [`RegisteredPlugin`](/docs/developer-guide/plugins/sdk/services#registered-plugin), [`RegisteredTool`](/docs/developer-guide/plugins/sdk/services#registered-tool), [`RegisteredPlatform`](/docs/developer-guide/plugins/sdk/services#registered-platform).
+
+## [RegisteredPlatform](#registered-platform)Copy Anchor Link
+
+One gateway platform and the plugin that registered it, empty for Hermes' own.
+
+`from hermes_sdk.services import RegisteredPlatform`
+
+Copy Text
+
+```
+RegisteredPlatform(name: str, plugin_name: str = '')
+```
 
 ## [RegisteredPlugin](#registered-plugin)Copy Anchor Link
 
@@ -2009,6 +2361,18 @@ Copy Text
 
 ```
 RegisteredTool(name: str, toolset: str, description: str)
+```
+
+## [SessionStoreError](#session-store-error)Copy Anchor Link
+
+The profile's session store could not be read or updated. The message names no path.
+
+`from hermes_sdk.services import SessionStoreError`
+
+Copy Text
+
+```
+class SessionStoreError(RuntimeError): ...
 ```
 
 ## [SpeechAudio](#speech-audio)Copy Anchor Link
@@ -2053,6 +2417,32 @@ Copy Text
 
 ```
 Transcript(text: str, provider: str)
+```
+
+## [TranscriptView](#transcript-view)Copy Anchor Link
+
+`display`: the conversation's stored rows, those a compaction archived included. Rows a chat does not show, such as internal prompts and compaction summaries, are among them. `active`: the rows the model still gets, so a compaction's summary stands for what it replaced.
+
+`from hermes_sdk.services import TranscriptView`
+
+Copy Text
+
+```
+TranscriptView = Literal['display', 'active']
+```
+
+## [configure\_sqlite](#configure_sqlite)Copy Anchor Link
+
+Put a plugin's own database in the journal mode Hermes uses, and return that mode.
+
+WAL where it is safe, else `delete`: Hermes avoids WAL on SQLite builds and filesystems that can corrupt it, and follows the active profile's `database.journal_mode`. A database already in WAL stays there. Call it right after connecting, before creating tables. `label` names the database in Hermes' log. Raises `sqlite3.OperationalError` when the mode cannot be set. It runs where the plugin runs, so the connection never leaves that process.
+
+`from hermes_sdk.services import configure_sqlite`
+
+Copy Text
+
+```
+configure_sqlite(conn: sqlite3.Connection, *, label: str = 'plugin.db') -> str
 ```
 
 ## [is\_default\_soul](#is_default_soul)Copy Anchor Link

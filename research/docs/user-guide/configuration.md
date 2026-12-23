@@ -396,6 +396,16 @@ By default, local tool subprocesses keep your real OS-user `HOME`. This lets ext
 
 Hermes does **not** change your system-wide `HOME`, your shell startup files, or the operating system account home. This setting only controls the environment passed to subprocesses that Hermes launches through tools such as `terminal`, background terminal processes, `execute_code`, and ACP helper processes.
 
+#### [Agent commands yield the CPU to Hermes](#agent-commands-yield-the-cpu-to-hermes)Copy Anchor Link
+
+On Linux and macOS, commands the agent runs on this machine (`terminal`, background commands, `execute_code`, file search, and cron scripts) start with `nice -n 10`. When builds or tests keep every core busy, the gateway that answers your chats is scheduled first. This is a lower share, not a limit: a command still uses every idle core.
+
+-   Other programs you run at normal priority also go ahead of agent commands while the machine is saturated.
+-   A command cannot raise its own priority again. A `terminal` command that runs a Hermes server itself (`hermes gateway`, `update`, `serve`, `dashboard`, `proxy`, a profile alias such as `worker dashboard`, or `python -m gateway.run`) therefore starts at normal priority.
+-   A gateway installed as a systemd or launchd service is started by the service manager, not by the command, so it does not inherit the lower priority.
+-   Without a service, a gateway started or restarted from inside a cron script, an `execute_code` cell or a shell script (`bash start.sh`) keeps the lower priority until it is next started another way. Install the service (`hermes gateway install`), or restart the gateway from your own shell.
+-   Containers and remote backends are not affected, and neither is Windows.
+
 #### [Foreground command isolation (systemd gateways)](#foreground-command-isolation-systemd-gateways)Copy Anchor Link
 
 On Linux, when the gateway runs as a systemd service and the gateway user has a user systemd session, each **foreground** `terminal` command is launched in its own transient user scope (`systemd-run --user --scope --unit hermes-fg-<gateway-pid>-<suffix>`). An OOM, a memory-limit breach, or a `systemd-oomd` cgroup kill inside that command therefore stops the command's own cgroup instead of the gateway's — the messaging control plane keeps serving. This is the same isolation [cron workers](/docs/user-guide/features/cron#restart-safe-workers-under-systemd) and [kanban workers](/docs/user-guide/features/kanban#workers-and-systemd-cgroups) already get, and the same machinery `terminal(background=true)` uses.

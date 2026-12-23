@@ -88,10 +88,12 @@ Register an instance or a factory receiving this activation's Services.
 
 Use `model_provider` for a model package's narrower ModelServices and `memory` for session-owned memory. An instance that implements `__call__` remains an instance.
 
+Hermes refuses some providers by install source or plugin isolation, which stops the whole plugin from loading. With `optional=True` it logs a warning, skips that provider and loads the rest. An error raised by the factory itself still stops the plugin.
+
 Copy Text
 
 ```
-Plugin.provider(instance: Provider | ProviderFactory) -> None
+Plugin.provider(instance: Provider | ProviderFactory, *, optional: bool = False) -> None
 ```
 
 ### [Plugin.providers](#plugin-providers)Copy Anchor Link
@@ -112,6 +114,16 @@ Copy Text
 
 ```
 Plugin.provider_factories: tuple[ProviderFactory, ...]
+```
+
+### [Plugin.optional\_providers](#plugin-optional-providers)Copy Anchor Link
+
+The provider instances and factories declared with `optional=True`.
+
+Copy Text
+
+```
+Plugin.optional_providers: tuple[Provider | ProviderFactory, ...]
 ```
 
 ### [Plugin.model\_provider](#plugin-model-provider)Copy Anchor Link
@@ -202,12 +214,12 @@ Plugin.command(name: str, description: str = '', *, args_hint: str = '', argumen
 
 Declare a local CLI action. Hermes parses only the declared arguments before dispatch.
 
-A name with spaces declares a subcommand: `"fish speak"` runs as `hermes fish speak`. The handler receives the options declared on each parent command as well. A command with subcommands takes only options.
+A name with spaces declares a subcommand: `"fish speak"` runs as `hermes fish speak`. The handler receives the options declared on each parent command as well. A command with subcommands takes only options. Each of `aliases` is one word that also works in place of the last word of `name`: `"fish list"` with `aliases=("ls",)` also runs as `hermes fish ls`. Hermes skips an alias of a top-level command, with a warning, when Hermes or another plugin already uses that name. Another plugin's command of that name replaces the alias.
 
 Copy Text
 
 ```
-Plugin.cli_command(name: str, description: str = '', *, arguments: tuple[CliArgument, ...] = ()) -> Callable[[CliHandler], CliHandler]
+Plugin.cli_command(name: str, description: str = '', *, arguments: tuple[CliArgument, ...] = (), aliases: Sequence[str] = ()) -> Callable[[CliHandler], CliHandler]
 ```
 
 See [`CliArgument`](/docs/developer-guide/plugins/sdk/commands#cli-argument).
@@ -378,14 +390,16 @@ See [`Presenter`](/docs/developer-guide/plugins/sdk/surface#presenter).
 
 ### [Plugin.system\_prompt\_section](#plugin-system-prompt-section)Copy Anchor Link
 
-Add text or a renderer receiving a PromptSession. Oversize sections are skipped.
+Add text or a renderer receiving a PromptSession.
+
+All sections share one limit, sized to the session's context window. `max_chars` is a lower limit of this section's own. A section over either is replaced by a short stub naming the file with its full text.
 
 A renderer that declares a `services` parameter also receives this activation's Services.
 
 Copy Text
 
 ```
-Plugin.system_prompt_section(id: str, content: surface.PromptContent, *, max_chars: int = 4000) -> None
+Plugin.system_prompt_section(id: str, content: surface.PromptContent, *, max_chars: int | None = None) -> None
 ```
 
 See [`PromptContent`](/docs/developer-guide/plugins/sdk/surface#prompt-content).
@@ -622,17 +636,19 @@ Handler = Callable[[HookContext, _Event], _Answer]
 RpcHandler = Callable[[RpcContext, Mapping[str, object]], object]
 _SHORT_OPTION = re.compile('-[A-Za-z]')
 _HOST_SHORT_OPTIONS = frozenset({'-h', '-p', '-c', '-r'})
+_HOST_OPTIONS = _HOST_SHORT_OPTIONS | {'--help', '--profile', '--continue', '--resume'}
 CliScalar = str | int | float | bool
 CliValue = CliScalar | tuple[CliScalar, ...] | None
+CliStyle = Literal['info', 'success', 'warning', 'error', 'header']
 SlashHandler = Callable[[CommandContext, str], str | None | Awaitable[str | None]]
 CliHandler = Callable[[CliContext, Mapping[str, CliValue]], str | CliResult | None]
 IdleHandler = Callable[[Services, 'IdleTaskRun'], str | None]
 Extension = SlashCommand | CliCommand | Skill | AuxiliaryTask | Rpc | LocaleDir | IdleTask
-_GATEWAY_ADAPTER_EXPORTS = frozenset({'ApprovalCard', 'Attachment', 'Authorized', 'ButtonPress', 'ChatInfo', 'ClarifyCard', 'Dispatch', 'EditTransport', 'HomeChat', 'Inbound', 'Media', 'Outbound', 'PlatformAdapter', 'PlatformSettings', 'ProcessingTransport', 'Receipt', 'ReportFailure', 'ReportStatus', 'RouteRequest', 'RouteResponse', 'TypingTransport', 'VoiceTransport'})
+_GATEWAY_ADAPTER_EXPORTS = frozenset({'ApprovalCard', 'Attachment', 'Authorized', 'ButtonPress', 'ChatInfo', 'ClarifyCard', 'DeleteTransport', 'Dispatch', 'EditTransport', 'HomeChat', 'Inbound', 'IntakeAllowed', 'Media', 'Outbound', 'PlatformAdapter', 'PlatformSettings', 'ProcessingTransport', 'Receipt', 'ReportFailure', 'ReportStatus', 'ResumeTransport', 'RouteRequest', 'RouteResponse', 'TypingTransport', 'VoiceTransport'})
 _PLUGIN_ADAPTER_EXPORTS = frozenset({'PluginAdapter', 'CardAdapter'})
 _ENV_NAME = re.compile('[A-Z][A-Z0-9_]*')
 _ENV_FIELDS = ('home_channel_env', 'allowed_users_env', 'allow_all_env', 'allow_bots_env', 'group_allowed_chats_env', 'dm_policy_env', 'group_policy_env')
-_CALLBACK_FIELDS = ('available', 'create', 'configured', 'seed', 'credential', 'standalone_send', 'parse_target', 'setup')
+_CALLBACK_FIELDS = ('available', 'create', 'configured', 'seed', 'credential', 'standalone_send', 'parse_target', 'target_ref_syntax', 'config_connected', 'binds_port', 'setup')
 ButtonHandler = Callable[[Services, 'ButtonPress'], str | None | Awaitable[str | None]]
 RouteHandler = Callable[[Services, 'RouteRequest'], 'RouteResponse | Awaitable[RouteResponse]']
 HttpMethod = Literal['GET', 'POST', 'PUT', 'PATCH', 'DELETE']

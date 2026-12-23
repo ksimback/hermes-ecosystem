@@ -98,7 +98,8 @@ A `PluginAdapter` for transports that render approval and clarify buttons.
 Copy Text
 
 ```
-class CardAdapter(PluginAdapter): ...
+class CardAdapter(PluginAdapter):
+    opus_voice = False
 ```
 
 See [`PluginAdapter`](/docs/developer-guide/plugins/sdk/platform#plugin-adapter).
@@ -244,7 +245,7 @@ A chat's display name and kind.
 Copy Text
 
 ```
-ChatInfo(name: str, kind: Literal['dm', 'group', 'channel'])
+ChatInfo(name: str, kind: Literal['dm', 'group', 'channel', 'forum'])
 ```
 
 ## [ClarifyCard](#clarify-card)Copy Anchor Link
@@ -264,6 +265,76 @@ ClarifyCard(
 )
 ```
 
+## [DeleteTransport](#delete-transport)Copy Anchor Link
+
+Removes messages it sent, with or without `EditTransport`. Hermes finds this method on the transport.
+
+`from hermes_sdk.platform import DeleteTransport`
+
+Copy Text
+
+```
+class DeleteTransport(PlatformAdapter, Protocol): ...
+```
+
+See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
+
+### [DeleteTransport.connect](#delete-transport-connect)Copy Anchor Link
+
+Open the connection and start listening. Return whether it succeeded.
+
+Copy Text
+
+```
+DeleteTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
+```
+
+See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
+
+### [DeleteTransport.disconnect](#delete-transport-disconnect)Copy Anchor Link
+
+Stop listening and close the connection.
+
+Copy Text
+
+```
+DeleteTransport.disconnect() -> None
+```
+
+### [DeleteTransport.send](#delete-transport-send)Copy Anchor Link
+
+Deliver one message and return its receipt.
+
+Copy Text
+
+```
+DeleteTransport.send(message: Outbound) -> Receipt
+```
+
+See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
+
+### [DeleteTransport.get\_chat\_info](#delete-transport-get-chat-info)Copy Anchor Link
+
+Look up a chat's name and kind.
+
+Copy Text
+
+```
+DeleteTransport.get_chat_info(chat_id: str) -> ChatInfo
+```
+
+See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
+
+### [DeleteTransport.delete](#delete-transport-delete)Copy Anchor Link
+
+Remove a message. Return whether it is gone.
+
+Copy Text
+
+```
+DeleteTransport.delete(chat_id: str, message_id: str) -> bool
+```
+
 ## [Dispatch](#dispatch)Copy Anchor Link
 
 Passes one inbound message to the gateway. Raises `RuntimeError` after its connection closes.
@@ -280,7 +351,7 @@ See [`Inbound`](/docs/developer-guide/plugins/sdk/platform#inbound).
 
 ## [EditTransport](#edit-transport)Copy Anchor Link
 
-Changes and removes messages it sent. Hermes finds these methods on the transport.
+Changes messages it sent. Hermes finds this method on the transport.
 
 `from hermes_sdk.platform import EditTransport`
 
@@ -350,16 +421,6 @@ EditTransport.edit(chat_id: str, message_id: str, text: str, *, final: bool) -> 
 
 See [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [EditTransport.delete](#edit-transport-delete)Copy Anchor Link
-
-Remove a message. Return whether it is gone.
-
-Copy Text
-
-```
-EditTransport.delete(chat_id: str, message_id: str) -> bool
-```
-
 ## [HomeChat](#home-chat)Copy Anchor Link
 
 The chat where Hermes sends proactive messages for a platform.
@@ -399,7 +460,7 @@ Inbound(
     text: str,
     message_id: str | None = None,
     thread_id: str | None = None,
-    chat_type: Literal['dm', 'group', 'channel'] = 'dm',
+    chat_type: Literal['dm', 'group', 'channel', 'forum'] = 'dm',
     chat_name: str | None = None,
     user_name: str | None = None,
     is_bot: bool = False,
@@ -413,10 +474,33 @@ Inbound(
     reply_to_text: str | None = None,
     reply_to_author_id: str | None = None,
     is_own_message: bool = False,
+    acl_chat_id: str | None = None,
 )
 ```
 
 See [`Attachment`](/docs/developer-guide/plugins/sdk/platform#attachment).
+
+## [IntakeAllowed](#intake-allowed)Copy Anchor Link
+
+Asks whether `access_policy` lets a message in, before the transport downloads its files.
+
+`from hermes_sdk.platform import IntakeAllowed`
+
+Copy Text
+
+```
+class IntakeAllowed(Protocol): ...
+```
+
+### [IntakeAllowed.**call**](#intake-allowed-call)Copy Anchor Link
+
+`chat_id` is what the message would carry as `acl_chat_id`, else its `chat_id`. `True` without an `access_policy`, and `False` once the connection has closed.
+
+Copy Text
+
+```
+IntakeAllowed.__call__(user_id: str, chat_type: str = 'dm', chat_id: str | None = None) -> bool
+```
 
 ## [Media](#media)Copy Anchor Link
 
@@ -453,6 +537,9 @@ Outbound(
     metadata: Mapping[str, object] | None = None,
     origin: str | None = None,
     interim: bool = False,
+    plain_text: bool = False,
+    origin_session_id: str | None = None,
+    delegated: bool = False,
 )
 ```
 
@@ -470,11 +557,15 @@ Declare a gateway transport for one profile.
 
 `allowed_users_env`, `allow_all_env`, `allow_bots_env` and `group_allowed_chats_env` name the variables of the gateway's own allowlists, which refuse everyone when empty. `allowlist_suppresses_pairing` gives unknown senders no pairing code once an allowlist is set.
 
-`access_policy` drops inbound messages that the platform's `dm_policy`, `group_policy`, `allow_from` and `group_allow_from` settings refuse, before the gateway's own allowlists run. A setting the user left out comes from `dm_policy_env`, `group_policy_env`, `allowed_users_env` or `group_allowed_chats_env`. A missing policy means `pairing`. An `open` policy needs `GATEWAY_ALLOW_ALL_USERS` or `allow_all_env`, which defaults to `<NAME>_ALLOW_ALL_USERS`, or the gateway refuses to start. `streaming_voice` plays spoken replies while they are generated; `create` must then return a `VoiceTransport`.
+`access_policy` drops inbound messages that the platform's `dm_policy`, `group_policy`, `allow_from` and `group_allow_from` settings refuse, before the gateway's own allowlists run. A setting the user left out comes from `dm_policy_env`, `group_policy_env`, `allowed_users_env` or `group_allowed_chats_env`. A missing policy means `pairing`. An `open` policy needs `GATEWAY_ALLOW_ALL_USERS` or `allow_all_env`, which defaults to `<NAME>_ALLOW_ALL_USERS`, or the gateway refuses to start. `access_policy_case_insensitive` ignores case when it looks up an ID in those lists, and `access_policy_wildcard` lets the entry `*` match every ID. `streaming_voice` plays spoken replies while they are generated; `create` must then return a `VoiceTransport`.
 
-`standalone_send` delivers one message without a connected transport, for example from a scheduled job in another process; `send_policy` widens when it is used. `parse_target` turns a target the user typed into a chat ID and thread ID, or returns `None`.
+`standalone_send` delivers one message without a connected transport, for example from a scheduled job in another process; `send_policy` widens when it is used. `parse_target` turns a target the user typed into a chat ID and thread ID, or returns `None`. It has the last word on a target. `target_ref_syntax` does the same as a hint: after `None`, Hermes still tries common ID formats, and scheduled jobs pass the target on as written.
 
 `credential` returns the account the transport signs in with. Hermes keeps only a hash of it and refuses to connect a second profile to the same account.
+
+`required_env` names the variables the platform needs, all declared in `plugin.yaml`. Setup asks for them, and Hermes keeps secret ones from the commands an agent runs. Hermes does not copy the manifest's `requires_env`, which may also list keys for the plugin's tools. `env_enable_credentials` names those that turn the platform on. `env_value_rules` maps a variable to a check and the message the dashboard shows when the check refuses a value. `shared_env_prefixes` lists prefixes of variables that the plugin's tools also use, so cloning a profile keeps them unless the platform is on. `install_hint` tells the user how to install what `available` misses, and `dashboard` fills the platform's dashboard card.
+
+`config_connected` decides from the settings alone whether the gateway counts the platform as connected, even with a saved token. `binds_port` says whether these settings open a port, when only some do. Hermes fills only `extra` in the `PlatformSettings` it passes to `binds_port`.
 
 `from hermes_sdk.platform import Platform`
 
@@ -489,6 +580,8 @@ class Platform:
     create: Callable[[Services], PlatformAdapter] | Callable[[Services, PlatformSettings], PlatformAdapter]
     cards: bool = False
     access_policy: bool = False
+    access_policy_case_insensitive: bool = False
+    access_policy_wildcard: bool = False
     streaming_voice: bool = False
     configured: Callable[[], bool] | Callable[[Services], bool] | Callable[[Services, PlatformSettings], bool] | None = None
     seed: Callable[[Services], Mapping[str, object]] | None = None
@@ -504,11 +597,20 @@ class Platform:
     standalone_send: Callable[[Services, Outbound], Receipt | Awaitable[Receipt]] | Callable[[Services, Outbound, PlatformSettings], Receipt | Awaitable[Receipt]] | None = None
     send_policy: SendPolicy | None = None
     parse_target: Callable[[str], tuple[str, str | None] | None] | None = None
+    target_ref_syntax: Callable[[str], tuple[str, str | None] | None] | None = None
+    config_connected: Callable[[Services], bool] | Callable[[Services, PlatformSettings], bool] | None = None
+    binds_port: Callable[[PlatformSettings], bool] | None = None
+    required_env: tuple[str, ...] = ()
+    env_enable_credentials: tuple[str, ...] = ()
+    env_value_rules: Mapping[str, tuple[Callable[[str], bool], str]] = field(default_factory=dict, hash=False)
+    shared_env_prefixes: tuple[str, ...] = ()
+    install_hint: str = ''
+    dashboard: PlatformDashboard | None = None
     setup: Callable[[CliContext], None] | None = None
     traits: PlatformTraits = PlatformTraits()
 ```
 
-See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter), [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt), [`SendPolicy`](/docs/developer-guide/plugins/sdk/platform#send-policy), [`CliContext`](/docs/developer-guide/plugins/sdk/commands#cli-context), [`PlatformTraits`](/docs/developer-guide/plugins/sdk/platform#platform-traits).
+See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter), [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt), [`SendPolicy`](/docs/developer-guide/plugins/sdk/platform#send-policy), [`PlatformDashboard`](/docs/developer-guide/plugins/sdk/platform#platform-dashboard), [`CliContext`](/docs/developer-guide/plugins/sdk/commands#cli-context), [`PlatformTraits`](/docs/developer-guide/plugins/sdk/platform#platform-traits).
 
 ## [PlatformAdapter](#platform-adapter)Copy Anchor Link
 
@@ -568,6 +670,24 @@ PlatformAdapter.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
+## [PlatformDashboard](#platform-dashboard)Copy Anchor Link
+
+The platform's card on the dashboard's Channels page.
+
+`from hermes_sdk.platform import PlatformDashboard`
+
+Copy Text
+
+```
+PlatformDashboard(
+    *,
+    label: str = '',
+    description: str = '',
+    docs_url: str = '',
+    env_vars: tuple[str, ...] = (),
+)
+```
+
 ## [PlatformSettings](#platform-settings)Copy Anchor Link
 
 One platform's own `platforms.<name>` section with its environment values applied. Read-only.
@@ -613,6 +733,9 @@ PlatformTraits(
     thread_reply_anchor: bool = False,
     opus_voice: bool = False,
     listen_port: tuple[str, int] | None = None,
+    supports_code_blocks: bool = False,
+    serial_receive_loop: bool = False,
+    serves_profile_prefix: bool = False,
 )
 ```
 
@@ -629,6 +752,14 @@ PluginAdapter(config: PlatformConfig, platform: Platform, transport: PlatformAda
 ```
 
 See [`Platform`](/docs/developer-guide/plugins/sdk/platform#platform), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
+
+### [PluginAdapter.opus\_voice](#plugin-adapter-opus-voice)Copy Anchor Link
+
+Copy Text
+
+```
+PluginAdapter.opus_voice = False
+```
 
 ### [PluginAdapter.connect](#plugin-adapter-connect)Copy Anchor Link
 
@@ -852,6 +983,8 @@ Receipt(
     never_sent: bool = False,
     link_fallback: bool = False,
     delivered_text: str | None = None,
+    permanent: bool = False,
+    resume_token: str | None = None,
 )
 ```
 
@@ -898,6 +1031,78 @@ Copy Text
 ```
 ReportStatus.__call__(status: Literal['connected', 'retrying'], reason: str | None = None) -> None
 ```
+
+## [ResumeTransport](#resume-transport)Copy Anchor Link
+
+Finishes a message that was only partly sent. Hermes finds this method on the transport.
+
+`from hermes_sdk.platform import ResumeTransport`
+
+Copy Text
+
+```
+class ResumeTransport(PlatformAdapter, Protocol): ...
+```
+
+See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
+
+### [ResumeTransport.connect](#resume-transport-connect)Copy Anchor Link
+
+Open the connection and start listening. Return whether it succeeded.
+
+Copy Text
+
+```
+ResumeTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
+```
+
+See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
+
+### [ResumeTransport.disconnect](#resume-transport-disconnect)Copy Anchor Link
+
+Stop listening and close the connection.
+
+Copy Text
+
+```
+ResumeTransport.disconnect() -> None
+```
+
+### [ResumeTransport.send](#resume-transport-send)Copy Anchor Link
+
+Deliver one message and return its receipt.
+
+Copy Text
+
+```
+ResumeTransport.send(message: Outbound) -> Receipt
+```
+
+See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
+
+### [ResumeTransport.get\_chat\_info](#resume-transport-get-chat-info)Copy Anchor Link
+
+Look up a chat's name and kind.
+
+Copy Text
+
+```
+ResumeTransport.get_chat_info(chat_id: str) -> ChatInfo
+```
+
+See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
+
+### [ResumeTransport.resume](#resume-transport-resume)Copy Anchor Link
+
+Send what the failed `Receipt` with this `resume_token` left out.
+
+Copy Text
+
+```
+ResumeTransport.resume(chat_id: str, token: str, *, reply_to: str | None) -> Receipt | None
+```
+
+See [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
 ## [RouteHandler](#route-handler)Copy Anchor Link
 
@@ -962,6 +1167,7 @@ SendPolicy(
     all_sends: bool = False,
     while_disabled: bool = False,
     max_length: int = 0,
+    text_direct: bool = False,
 )
 ```
 
