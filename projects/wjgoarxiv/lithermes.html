@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to HANDOFF.md so a later session in the same project can resume.",
+  "description": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was checked. It can save the result and next step to `HANDOFF.md` so work can resume in a later session in the same project.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-22T16:23:08.000Z",
+  "dateModified": "2026-12-23T05:19:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-22</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to HANDOFF.md so a later session in the same project can resume.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was checked. It can save the result and next step to `HANDOFF.md` so work can resume in a later session in the same project.</p>
     <ul class="summary-highlights">
-      <li>Adds a `lit` workflow for tasks in Hermes Agent</li>
-      <li>Supports planning, research, and review commands</li>
-      <li>Saves handoff notes with results and next steps</li>
+      <li>Supports task goals, tests, fixes, and check reports</li>
+      <li>Saves handoff notes to `HANDOFF.md`</li>
+      <li>Includes planning, research, and review commands</li>
     </ul>
   </div>
 </section>
@@ -174,7 +174,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/demo.webp" width="960" alt="A silent loop of a Hermes session with LitHermes, in eight captioned steps. The LIT skin draws the welcome banner, and the prompt &quot;lit fix the --shout flag so it prints capitals, with a test&quot; starts the work while the thinking line shows a flame face and fire words: igniting, sparking, stoking. goal_set writes criterion C1 down at 0/1, npm test fails with exit 1, and it passes after the patch. node greet.js --shout Ada prints HELLO, ADA!, goal_complete runs, and /litgoal prints the goal card: proof 1/1, runs R001 ✗ exit 1, R002 ✓ and R003 ✓, gate OPEN ✓ and DONE ✓."><br><sub>One request from start to finish: the criterion written down first, a red and a green run, the open gate, and the goal card that <code>/litgoal</code> prints. The card is LitHermes' own output, drawn by its own card code; the Hermes screen around it is redrawn.</sub></p> 
 
 <h3>Install</h3>
-<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.14</code>. Run this once, in any terminal:</p>
+<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.16</code>. Run this once, in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <p>This line asks nothing. It copies the plugin into your Hermes home, switches it on in <code>config.yaml</code> after a backup, and keeps the models, skin and reply style you already chose. When it finishes, restart the Hermes CLI and any running gateway, because Hermes loads a new plugin only when it starts.</p>
@@ -264,7 +264,7 @@
 <p>Hermes sets two limits here. It gives a plugin no sure way to keep a run going once a turn has ended, so if the run stops in the middle, your next message carries it on. A plugin also cannot compact the conversation. For long sessions, <code>/lit-handoff auto on 60</code> has Hermes write a handoff once the context is 60% full, and then you run <code>/compact</code>. It is off by default, and you can pick any number from 1 to 99.</p>
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#a-plan-runs-without-asking-questions">How a run works, and the run that asks first</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/automatic-handoff.md">Automatic handoff</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#while-you-are-away">Messages while you are away</a></p>
 <h3>Extensions</h3>
-<p>LitHermes's core is complete and works on its own. Ten skills that make files are LitFamily extensions, kept on the extension shelf <a href="https://github.com/wjgoarxiv/wjgoarxiv-skills"><code>wjgoarxiv-skills</code></a>. Install the ones you use alongside LitHermes to get the full LitFamily experience. You don't have to set anything up: ask <code>lit</code> for a deck, Hermes asks once whether to install the skill, and after your yes it installs it and makes the deck.</p>
+<p>LitHermes's core is complete and works on its own. Seventeen skills that make files are LitFamily extensions, kept on the extension shelf <a href="https://github.com/wjgoarxiv/wjgoarxiv-skills"><code>wjgoarxiv-skills</code></a>. Install the ones you use alongside LitHermes to get the full LitFamily experience. You don't have to set anything up: ask <code>lit</code> for a deck, Hermes asks once whether to install the skill, and after your yes it installs it and makes the deck.</p>
 <table>
 <thead>
 <tr>
@@ -292,7 +292,12 @@
 <td>Short films and README covers</td>
 <td><code>lit-typographic-motion</code>, <code>readme-studio</code></td>
 </tr>
+<tr>
+<td>3D scenes</td>
+<td><code>3d-director</code>, <code>3d-build</code>, <code>3d-lookdev</code>, <code>3d-assets</code>, <code>3d-web</code>, <code>3d-review</code>, <code>3d-plant</code></td>
+</tr>
 </tbody></table>
+<p>The 3D scenes have no request that makes Hermes ask: say yes to the pack question at the end of <code>install</code> (the default is No), or run <code>npx --package @litfamily/lithermes@latest -- lithermes extensions install --family 3dscenes</code>. Rendering needs Blender, which the pack does not install.</p>
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/skills.md#moved-to-wjgoarxiv-skills">Installing by hand, updating and removing them</a></p>
 <h3>Check, update, remove</h3>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes doctor --offline   # is everything in place?

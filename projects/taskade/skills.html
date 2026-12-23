@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>taskade/skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
+<meta name="description" content="Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing…">
+<link rel="canonical" href="https://hermesatlas.com/projects/taskade/skills">
+<meta property="og:title" content="taskade/skills — Hermes Atlas">
+<meta property="og:description" content="Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/taskade/skills">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=skills&amp;subtitle=Agent+skills+for+Taskade+that+let+Claude+Code%2C+Codex+and+Grok+Build+%28formerly+Cursor%29+build+AI+apps%2C+agents+and+automations+in+your+Taskade+workspace.&amp;kind=project+%C2%B7+skills">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="taskade/skills — Hermes Atlas">
+<meta name="twitter:description" content="Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=skills&amp;subtitle=Agent+skills+for+Taskade+that+let+Claude+Code%2C+Codex+and+Grok+Build+%28formerly+Cursor%29+build+AI+apps%2C+agents+and+automations+in+your+Taskade+workspace.&amp;kind=project+%C2%B7+skills">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
+    { "@type": "ListItem", "position": 3, "name": "skills" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/taskade/skills#software",
+  "name": "skills",
+  "description": "Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing workspace content, building and checking apps, creating agents, and working with automations; they connect through Taskade’s hosted MCP server and require signing in with a Taskade account.",
+  "url": "https://hermesatlas.com/projects/taskade/skills",
+  "codeRepository": "https://github.com/taskade/skills",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "JavaScript",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "taskade",
+    "url": "https://github.com/taskade"
+  },
+  "dateModified": "2026-12-23T01:21:44.000Z",
+  "interactionStatistic": {
+    "@type": "InteractionCounter",
+    "interactionType": {
+      "@type": "LikeAction"
+    },
+    "userInteractionCount": 2
+  },
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">344·repos</span>
+    <span id="meta-version">hermes·v1.0.8</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/lists/top-skills">skills &amp; skill registries</a><span class="sep">/</span>skills
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">taskade</span><span class="slash">/</span>skills
+  </h1>
+  <p class="project-desc">Agent skills for Taskade that let Claude Code, Codex and Grok Build (formerly Cursor) build AI apps, agents and automations in your Taskade workspace.</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 2</span>
+    <span><span class="meta-label">lang</span>JavaScript</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-23</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/taskade/skills" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    <a href="https://www.taskade.com/docs/mcp/skills" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing workspace content, building and checking apps, creating agents, and working with automations; they connect through Taskade’s hosted MCP server and require signing in with a Taskade account.</p>
+    <ul class="summary-highlights">
+      <li>Skills support workspace projects, agents, automations, and apps.</li>
+      <li>Installation options include Claude Code, Codex, and other agents.</li>
+      <li>Uses Taskade’s hosted MCP server; no API key is needed.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <p align="center">
+  <a href="https://www.taskade.com"><img src="https://raw.githubusercontent.com/taskade/skills/main/assets/banner.png" alt="Taskade Skills" width="560"></a>
+</p>
+
+<h2>Taskade Skills</h2>
+<p>These skills let your AI agent work in your <a href="https://www.taskade.com">Taskade</a> workspace (projects, AI agents, automations and Taskade Genesis apps), and write code against the Taskade API.</p>
+<h3>Install</h3>
+<pre><code class="language-sh">npx skills add taskade/skills
+</code></pre>
+<p>The skills use the hosted Taskade MCP server, <code>https://www.taskade.com/mcp</code>. You sign in with your Taskade account. You do not need an API key. The connection works on every Taskade plan, Free included.</p>
+<h4>Install for your client</h4>
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Install</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Code</td>
+<td><code>claude plugin marketplace add taskade/skills</code><br><code>claude plugin install taskade@taskade-skills</code></td>
+<td>Run <code>/mcp</code>, select <strong>taskade</strong> and sign in.</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex plugin marketplace add taskade/skills</code></td>
+<td>Install Taskade from the plugin list in Codex.</td>
+</tr>
+<tr>
+<td>Grok Build (formerly Cursor)</td>
+<td><code>npx skills add taskade/skills</code></td>
+<td>Open the <a href="https://cursor.com/install-mcp?name=taskade&amp;config=eyJ1cmwiOiJodHRwczovL3d3dy50YXNrYWRlLmNvbS9tY3AifQ%3D%3D">Taskade install link for Grok Build</a> and sign in.</td>
+</tr>
+<tr>
+<td>GitHub CLI</td>
+<td><code>gh skill install taskade/skills</code></td>
+<td>Add the server <code>https://www.taskade.com/mcp</code> to your agent and sign in.</td>
+</tr>
+<tr>
+<td>Any other agent</td>
+<td><code>npx skills add taskade/skills</code></td>
+<td>Add the server <code>https://www.taskade.com/mcp</code> to your agent and sign in.</td>
+</tr>
+</tbody></table>
+<p><a href="#other-ways-to-install">Other ways to install</a> has the full steps for each client and the other install sources.</p>
+<h3>Start here</h3>
+<p>For an agent that reads one file and installs nothing, paste this line into Claude, Grok Build (formerly Cursor), Codex or any AI agent:</p>
+<pre><code class="language-text">Set up Taskade for me. Read and follow https://www.taskade.com/SKILL.md
+</code></pre>
+<p>This line needs no plugin install. The agent reads the front-door skill and adds the Taskade MCP server.</p>
+<h4>Try this first</h4>
+<pre><code class="language-text">Show me what is in my Taskade workspace and what you can do for me.
+</code></pre>
+<h3>Other ways to install</h3>
+<p>Or install the full set of skills for your agent. <code>npx skills add taskade/skills</code> installs the skill files in any agent. Open a route below for its steps.</p>
+<details>
+<summary><b>Claude Code</b></summary>
+
+<pre><code class="language-sh">claude plugin marketplace add taskade/skills
+claude plugin install taskade@taskade-skills
+</code></pre>
+<p>Then run <code>/mcp</code>, select <strong>taskade</strong> and sign in. To get new skills later, run <code>claude plugin update taskade@taskade-skills</code> and start Claude Code again.</p>
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+<pre><code class="language-sh">codex plugin marketplace add taskade/skills
+</code></pre>
+<p>Then install Taskade from the plugin list in Codex.</p>
+</details>
+
+<details>
+<summary><b>Grok Build (formerly Cursor) and any other agent</b>: <code>npx skills add taskade/skills</code></summary>
+
+<pre><code class="language-sh">npx skills add taskade/skills
+</code></pre>
+<p>This command installs the skills only. Then connect the hosted Taskade MCP server:</p>
+<ul>
+<li>Grok Build (formerly Cursor): open the <a href="https://cursor.com/install-mcp?name=taskade&amp;config=eyJ1cmwiOiJodHRwczovL3d3dy50YXNrYWRlLmNvbS9tY3AifQ%3D%3D">Taskade install link for Grok Build</a>.</li>
+<li>Any other agent: add the server <code>https://www.taskade.com/mcp</code> and sign in.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>GitHub CLI</b></summary>
+
+<pre><code class="language-sh">gh skill install taskade/skills
+</code></pre>
+<p><code>gh skill</code> is a preview feature of the GitHub CLI. Connect the MCP server as in the section above.</p>
+</details>
+
+<details>
+<summary><b>Claude on the web and desktop</b></summary>
+
+<p>Add <a href="https://claude.ai/directory/taskade-ai">Taskade AI in the Claude directory</a> and sign in to Taskade.</p>
+</details>
+
+<details>
+<summary><b>The copy in taskade/mcp</b>: <code>npx skills add taskade/mcp</code></summary>
+
+<pre><code class="language-sh">npx skills add taskade/mcp
+</code></pre>
+<p>This command installs the generated copy of the skills in <a href="https://github.com/taskade/mcp">taskade/mcp</a>. The source is this repository. The copy gets each change when the sync pull request of a release merges. Use it when you want the same version as the plugin in taskade/mcp, which the Claude directory, Gemini CLI and GitHub Copilot CLI use.</p>
+</details>
+
+<p>Install from one source only, because both plugins use the name <code>taskade</code>.</p>
+<p>You sign in with your Taskade account in each case.</p>
+<h3>Skills</h3>
+<p>Find your job in the table. Ask your agent in your own words.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Skill</th>
+<th>Ask your agent</th>
+<th>Needs a connection</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Start</strong></td>
+<td><a href="plugins/taskade/skills/taskade">taskade</a><br>The front door. Connects Taskade, shows what is in the workspace, and reads and changes projects, tasks, fields, AI agents and Taskade Genesis app files. Picks the project view that answers a question. Reads, runs and turns automations on or off</td>
+<td>"Connect Taskade and show me what it can do"<br>"Add a task to my launch project and assign it to me"<br>"Why is my Taskade calendar empty?"</td>
+<td>Yes, but not for view advice such as the empty calendar</td>
+</tr>
+<tr>
+<td><strong>Start</strong></td>
+<td><a href="plugins/taskade/skills/taskade-know-my-business">taskade-know-my-business</a><br>Writes your business profile once, as a project in your workspace: what you sell, to whom, your offers, your voice and your goals, each with its source. Later jobs read it first, and your agents can use it as knowledge</td>
+<td>"Learn my business from our website and remember it"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td><a href="plugins/taskade/skills/taskade-launch-app">taskade-launch-app</a><br>Turns a goal in one sentence into a live app: copies an app kit that fits, else sends the build to Taskade EVE, and gives you the live link</td>
+<td>"Build me a client portal and give me the link"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-build-app">taskade-build-app</a><br>Plans a new Taskade Genesis app, writes the build request for Taskade EVE with a link that fills it in, and checks the build against the plan</td>
+<td>"Build a client portal app for my agency in Taskade"</td>
+<td>Only for the check after the build</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-clone-kit">taskade-clone-kit</a><br>Copies an app kit and makes it yours in 3 steps: your name and look, your data, your automations on</td>
+<td>"Clone this app kit and make it mine"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-build-agent">taskade-build-agent</a><br>Creates or tunes an AI agent in your workspace: instructions that you approve, the projects and files that it must know, and a few test questions with each answer shown</td>
+<td>"Make an agent that answers my clients from my price list, and test it"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Fix and check</strong></td>
+<td><a href="plugins/taskade/skills/taskade-check-app">taskade-check-app</a><br>Checks the pages, lists and automations of your apps, each as pass, fail or not checked, with the fix. Changes nothing</td>
+<td>"Check my Taskade apps and tell me what to fix first"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-fix-app">taskade-fix-app</a><br>Fixes a problem in a Taskade Genesis app, one checked change at a time, and proves it for a visitor, the owner and a signed-in member</td>
+<td>"My Taskade app shows a blank page after login. Fix it and show me what changed"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-fix-first-screen">taskade-fix-first-screen</a><br>Makes the first screen show the result at once on a phone, with one first action that saves with 0 AI credits and marked sample rows</td>
+<td>"My app looks generic on a phone. Make the first screen show the result"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-fix-flows">taskade-fix-flows</a><br>Finds automations that are off, incomplete or failing, changes a step setting or turns one on or off with a preview and your yes, and gives the way back</td>
+<td>"My weekly status automation stopped. Fix it"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Share safely</strong></td>
+<td><a href="plugins/taskade/skills/taskade-secure-app">taskade-secure-app</a><br>Checks who can sign in and which lists are private, reads who can use each list, sets the sign-up with your yes (or names the 2 settings to confirm in Taskade), and looks in the app code for a visitor's write to a private list</td>
+<td>"Is my client portal safe to share? Clients must not see each other"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-publish-app">taskade-publish-app</a><br>Backs up an app, walks you through Publish in Taskade, publishes a kit version, and names the way back</td>
+<td>"Publish my app with a backup and a way back"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Data in and out</strong></td>
+<td><a href="plugins/taskade/skills/taskade-spreadsheet-to-app">taskade-spreadsheet-to-app</a><br>Turns a CSV or Excel file into a project or app: adds the missing columns, writes sample rows first and the real rows after a yes, and skips duplicates</td>
+<td>"Turn this spreadsheet of leads into my Taskade CRM and skip duplicates"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-markdown">taskade-markdown</a><br>Writes a Markdown or CSV file that Taskade imports as a clean project. Works with no connection</td>
+<td>"Write my launch notes as a Markdown file that Taskade can import"</td>
+<td>No</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-repo-to-project">taskade-repo-to-project</a><br>Turns the plan of a code repository (plan files, TODO comments, open GitHub issues) into a Taskade project with a source key on each task, and updates it on a later run with no duplicate</td>
+<td>"Turn the roadmap and the TODOs of this repo into a Taskade project"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="plugins/taskade/skills/taskade-report">taskade-report</a><br>Writes a one-screen status report on your projects and automations</td>
+<td>"Give me a status report of my Taskade workspace for this week"</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Developers</strong></td>
+<td><a href="plugins/taskade/skills/taskade-api">taskade-api</a><br>Writes code that calls the Taskade API: REST API v1, Action API v2, OAuth 2.0 with PKCE and signed webhooks. It reads the live specs first, uses only the calls that they list, and keeps the token out of the code</td>
+<td>"Write a script that adds a task to my Taskade project every morning"<br>"Verify the signature of a Taskade webhook in my Node server"</td>
+<td>No. The code that it writes needs a personal access token or an OAuth app</td>
+</tr>
+</tbody></table>
+<h3>How it works</h3>
+<p>Each skill teaches your AI agent which Taskade tools to use and what to check before it reports back. It also says when to give a job to Taskade EVE. Taskade is the workspace where you build AI apps, AI agents and automations. The skills follow the open <a href="https://agentskills.io/specification">Agent Skills specification</a>, so they work in any agent that reads <code>SKILL.md</code>.</p>
+<pre><code class="language-mermaid">flowchart LR
+  you["You"] --&gt;|ask| agent["Your AI agent"]
+  agent --&gt;|reads| skills["Taskade skills"]
+  agent --&gt;|calls tools| mcp["Taskade MCP server"]
+  mcp --&gt; workspace["Your Taskade workspace"]
+  agent -.-&gt;|gives you a build request| you
+  you --&gt;|start the build| eve["Taskade EVE"]
+  eve --&gt;|builds| workspace
+</code></pre>
+<ul>
+<li>A skill is plain text. It gives the agent the steps, the tools and the checks for one job.</li>
+<li>The hosted Taskade MCP server (<code>https://www.taskade.com/mcp</code>) gives the agent the tools. It reads and writes only the workspaces that your account can access.</li>
+<li>Taskade EVE builds apps, fields and automations inside Taskade. The skills write the request for Taskade EVE. When the server lists <code>build_app</code>, the skills send it, and you click Run in Taskade. Else you start the build.</li>
+</ul>
+<h3>Requirements</h3>
+<ul>
+<li>A Taskade account. MCP access is part of every Taskade plan, Free included.</li>
+<li>An agent that can connect to a remote MCP server with OAuth. For an agent with no OAuth, the <code>taskade</code> skill gives a path with a personal access token.</li>
+<li>The skill <code>taskade-markdown</code>, the view advice of <code>taskade</code>, and the plan and build request of <code>taskade-build-app</code> work with no connection. You need a Taskade account to import a file, to change a view or to start a build.</li>
+<li>The skill <code>taskade-api</code> needs no MCP connection. The code that it writes needs a personal access token or an OAuth app.</li>
+</ul>
+<h3>What you do in Taskade</h3>
+<p>Taskade EVE builds an app inside Taskade, and makes the automation changes that the skills cannot make. The skills write the request for Taskade EVE. When the server lists <code>build_app</code>, the skills send it, and you click Run in Taskade. Else you start it. When the server lists the tools, the skills also copy an app kit, create an automation Off and add a step at its end. You connect each account in Taskade. You publish an app, choose who can use it, turn an automation On or Off (or let the skills do it with your yes), and connect a domain in Taskade.</p>
+<h3>Links</h3>
+<p><a href="https://www.taskade.com/create">Build an app from a prompt</a> · <a href="https://www.taskade.com/apps">Taskade App Factory, the gallery of ready-made App Kits</a> · <a href="https://www.taskade.com/docs/mcp">Hosted MCP server docs</a> · <a href="https://www.taskade.com/SKILL.md">Front-door skill</a> · <a href="https://www.taskade.com/docs">Developer docs</a> · <a href="https://www.taskade.com/pricing">Pricing</a> · <a href="https://github.com/taskade/mcp">Taskade MCP server repository</a></p>
+<p align="center">
+  <a href="https://agentskills.io/specification"><img alt="Agent Skills format" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-ff2d60"></a>
+  <a href="https://www.taskade.com/docs/mcp"><img alt="Taskade MCP server" src="https://img.shields.io/badge/MCP-hosted%20server-111111"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<h3>FAQ</h3>
+<h4>What is a Taskade skill?</h4>
+<p>A Taskade skill is a folder with a <code>SKILL.md</code> file. The file tells an AI agent how to do one job in Taskade. It gives the tools to call, their order, and the checks before the agent reports. The format is the open Agent Skills specification, so the same skill works in more than one agent.</p>
+<h4>How is a Taskade skill different from the Taskade MCP server?</h4>
+<p>The MCP server gives your agent the tools, and a skill tells the agent how to use them for one job. The hosted Taskade MCP server at <code>https://www.taskade.com/mcp</code> reads and writes the workspaces that your account can access. A skill gives the order of the tool calls, the checks before the agent reports, and the jobs that Taskade EVE or you do in Taskade. Each skill that reads or writes your workspace needs the server.</p>
+<h4>Which AI agents work with Taskade skills?</h4>
+<p>Any agent that reads <code>SKILL.md</code> files can use the skills. <a href="#other-ways-to-install">Other ways to install</a> has the steps for Claude Code, Codex, Grok Build (formerly Cursor), the GitHub CLI and Claude on the web and desktop. Gemini CLI and GitHub Copilot CLI install the plugin from <a href="https://github.com/taskade/mcp">taskade/mcp</a>. To use the Taskade tools, the agent must connect to a remote MCP server.</p>
+<h4>How do I use Taskade from Claude Code?</h4>
+<p>Run <code>claude plugin marketplace add taskade/skills</code>, then <code>claude plugin install taskade@taskade-skills</code>. Run <code>/mcp</code>, select <strong>taskade</strong> and sign in with your Taskade account. Then ask Claude Code to do a job in Taskade.</p>
+<h4>How do I use Taskade from Grok Build (formerly Cursor)?</h4>
+<p>Run <code>npx skills add taskade/skills</code> to install the skills. Then open the Taskade install link for Grok Build in <a href="#other-ways-to-install">Other ways to install</a> and sign in. Grok Build then has the skills and the Taskade tools.</p>
+<h4>How do I use Taskade from Codex?</h4>
+<p>Run <code>codex plugin marketplace add taskade/skills</code>, then install Taskade from the plugin list in Codex. The plugin adds the skills and the Taskade MCP server.</p>
+<h4>What do the skills cost? Do I need a paid Taskade plan?</h4>
+<p>The skills are free, under the MIT license. The connection to the hosted Taskade MCP server is part of every Taskade plan, Free included. Each plan has a daily number of MCP calls for each person, from 100 on Free to 10,000 on Max and Enterprise. A paid plan also has AI credits, which <code>prompt_agent</code> and a build with Taskade EVE spend. See <a href="https://www.taskade.com/pricing">Taskade pricing</a> for the plans. With no connection, the skill <code>taskade-markdown</code>, the view advice of <code>taskade</code>, and the plan and build request of <code>taskade-build-app</code> still work. You need a Taskade account to import a file or to start a build.</p>
+<h4>Do I need an API key?</h4>
+<p>No. You sign in with your Taskade account through OAuth. The agent gets access only to the workspaces that your account can access. An agent with no OAuth can use a personal access token. The code that <code>taskade-api</code> writes for you needs a personal access token or an OAuth app.</p>
+<h4>Can my agent build a Taskade Genesis app?</h4>
+<p>Your agent writes the build request, and you start the build with Taskade EVE, the AI builder inside Taskade. The <code>taskade-build-app</code> skill plans the app with you and writes the build request for Taskade EVE. It gives you a link that fills in the request. The link starts nothing. You read the request and start the build. After the build, the skill checks the app against the plan.</p>
+<h4>What data do the skills send?</h4>
+<p>A skill is text, and it runs no code of its own. MCP tool calls go only to <code>https://www.taskade.com/mcp</code>. The <code>taskade-publish-app</code> skill writes files to a local folder on your computer, and <code>taskade-spreadsheet-to-app</code> can write a local log file. The <code>taskade-repo-to-project</code> skill reads the local repository and, when you want them and the GitHub CLI is signed in, the open GitHub issues. It sends no source code to Taskade. The <code>taskade-api</code> skill reads the public API specs and developer docs on <code>https://www.taskade.com</code> and <code>https://docs.taskade.com</code>. The code that it writes reads the token from an environment variable. When the skill tests that code, each API call goes from your shell over HTTPS to <code>https://www.taskade.com</code>, with that token and the data of the request. A code exchange or a refresh for an OAuth app goes to the token endpoint on the same host, with the client ID and, for a confidential app, the client secret. A test of your webhook receiver goes to your own server. The skill asks for your yes before a call that writes.</p>
+<h4>How do I update the skills?</h4>
+<p>Run the update command of the tool that installed them. In Claude Code, run <code>claude plugin update taskade@taskade-skills</code> and start Claude Code again. Run <code>npx skills update</code> for skills from <code>npx skills add</code>, and <code>gh skill update</code> for skills from <code>gh skill install</code>. The setup line in <a href="#start-here">Start here</a> reads the front-door skill from <code>https://www.taskade.com/SKILL.md</code> each time.</p>
+<h4>What is the difference between taskade/skills and taskade/mcp?</h4>
+<p>This repository is the source of the skills, and it gets a new skill first. <a href="https://github.com/taskade/mcp">taskade/mcp</a> holds the Taskade MCP server package and the API tools. It also carries a copy of the plugin, with files for Gemini CLI and GitHub Copilot CLI. The Claude directory listing uses that copy. The front-door skill in <code>plugins/taskade/</code> of that copy has no setup commands, because that plugin holds the server and the other skills. That folder does not hold <code>taskade-api</code>, because the policy check of the Claude directory refuses the plugin with that skill. Each other install path keeps <code>taskade-api</code>. The plugin install command in the front-door skill of this repository uses this repository. Both install paths work. The copy in taskade/mcp gets a new skill when the sync pull request of a release merges, so install from this repository for the newest set. Install only one of the two, because both plugins have the name <code>taskade</code>.</p>
+<h3>Contribute</h3>
+<p>To propose a new skill, open the <a href="https://github.com/taskade/skills/issues/new?template=new-skill.yml">new skill issue form</a> and read <a href="https://github.com/taskade/skills/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+<p>A correction or a clearer example can go directly to a pull request. <a href="https://github.com/taskade/skills/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> has the rules for a skill and the release steps.</p>
+<pre><code class="language-sh">node scripts/check.mjs          # check the plugin folder, the skills and the manifests
+./scripts/bump.sh patch         # set a new plugin version in each manifest
+</code></pre>
+<p><code>bump.sh</code> also accepts <code>minor</code>, <code>major</code> or a version such as <code>0.4.0</code>.</p>
+<h3>Related</h3>
+<ul>
+<li><a href="https://github.com/taskade/app-kit-template">taskade/app-kit-template</a>: a template for your own App Kit, as files that you edit in a repository and import into a Taskade workspace.</li>
+<li><a href="https://github.com/taskade/tasks.md">taskade/tasks.md</a>: TASKS.md, the open format for the build record that a coding agent keeps.</li>
+<li><a href="https://help.taskade.com/en/">Taskade help center</a></li>
+</ul>
+<h3>License</h3>
+<p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in skills &amp; skill registries</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
+        <div class="stars">★ 38.0K</div>
+        <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
+      </a>
+      <a class="related-row" href="/projects/wondelai/skills">
+        <div class="stars">★ 3.8K</div>
+        <div class="name"><span class="org">wondelai /</span> skills</div>
+      </a>
+      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
+        <div class="stars">★ 385</div>
+        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.4K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
+        <div class="stars">★ 132</div>
+        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
+      </a>
+      <a class="related-row" href="/projects/tlehman/litprog-skill">
+        <div class="stars">★ 286</div>
+        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
+      </a>
+      <a class="related-row" href="/projects/esaradev/icarus-plugin">
+        <div class="stars">★ 162</div>
+        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
+      </a>
+    </div>
+    <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

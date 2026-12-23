@@ -596,18 +596,17 @@
     "auditedAt": "2026-07-14T21:37:08.129Z"
   },
   "numtide/llm-agents.nix": {
-    "summary": "llm-agents.nix provides Nix packages for AI coding agents and development tools. Its README lists tools with Nix commands for running them, and says packages are automatically updated daily.",
+    "summary": "llm-agents.nix provides Nix packages for AI coding agents and development tools. Its README lists available tools with package source, license, homepage, and a `nix run` command for each; it says packages are automatically updated daily.",
     "highlights": [
-      "Packages AI coding agents and development tools.",
-      "Includes Nix run commands for listed tools.",
+      "Packages AI coding agents and development tools for Nix.",
+      "README provides usage commands for listed tools.",
       "Packages are automatically updated daily."
     ],
-    "readmeHash": "876e0bab092a93022f186e5c292e05b6cb4cf92b1d1dace08e2d7d4fcdcf0397",
-    "generatedAt": "2026-12-16T15:59:46.838Z",
+    "readmeHash": "6df0184ecd775fc70497c1130ef5851448ea3dc54a8fa9dc73d152321c57f7a8",
+    "generatedAt": "2026-12-23T07:18:39.988Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-21T17:19:50.186Z"
+    "audit": "pass"
   },
   "TheAiSingularity/hermesclaw": {
     "summary": "HermesClaw is a community implementation that runs the Hermes Agent inside an NVIDIA OpenShell sandbox to provide hardware-level security enforcement. It utilizes kernel-level mechanisms like Landlock LSM and Seccomp BPF to restrict network egress, filesystem access, and dangerous system calls. This architecture allows the agent to maintain its full capability stack while ensuring that rogue skills are stopped by the operating system. Users can manage security postures through policy presets ranging from strict inference-only to permissive web and messaging access.",
@@ -1417,14 +1416,14 @@
     "auditedAt": "2026-07-13T09:07:45.585Z"
   },
   "volcengine/OpenViking": {
-    "summary": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect generated summaries, and load content from brief abstracts to full details; sessions can also be archived and their memories extracted as Markdown.",
+    "summary": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs. Agents can browse and search directories, inspect generated summaries before loading full content, and archive sessions with extracted memories as editable Markdown.",
     "highlights": [
-      "Organizes knowledge, memories, and skills in one virtual filesystem.",
-      "Uses L0 abstracts, L1 overviews, and L2 full content.",
-      "Supports browsing, searching, and editing context."
+      "Organizes context into resources, memories, and skills.",
+      "Uses L0 summaries, L1 overviews, and L2 details.",
+      "Provides filesystem-style browsing and directory-scoped search."
     ],
-    "readmeHash": "1541d6a393199070d48e83e5de5801e418a064b854b872705274aa9a0933164a",
-    "generatedAt": "2026-12-22T14:29:17.055Z",
+    "readmeHash": "e91bb00b035ad128395dcc22a326a8ad3cba2a05b63943eac9de69696c70ac69",
+    "generatedAt": "2026-12-23T07:18:45.631Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2026,32 +2025,30 @@
     "audit": "pass"
   },
   "Sahil-SS9/hermaguard": {
-    "summary": "HermaGuard is a read-only code review skill for AI agents that combines a deterministic pre-scan with three parallel reviewers, then merges and triages their findings. It produces Markdown and JSON reports, and includes tools for checking review coverage, verifying findings, and auditing skill-creation trajectories.",
+    "summary": "HermaGuard reviews code changes using a deterministic pre-scan and three parallel agents that examine edge cases, exploitability, and integration impact. A consolidator merges and triages findings into Markdown and JSON reports; the review is read-only. The README also describes coverage checks, proof-of-concept verification, trajectory auditing, and a GitHub Action for pre-scan findings.",
     "highlights": [
-      "Runs three reviewers in parallel from different angles.",
-      "Pre-scan uses semgrep, bandit, eslint, gosec, and ruff.",
-      "Includes a trajectory audit for approval and verification bypasses."
+      "Runs deterministic pre-scans before agent review.",
+      "Produces triaged findings in Markdown and JSON.",
+      "GitHub Action runs pre-scan in CI."
     ],
-    "readmeHash": "8b1fb129945fe598a0fbd2d1be3e3c0eedb3927dde757684ec8dbd52c3d899ab",
-    "generatedAt": "2026-11-22T21:24:32.260Z",
+    "readmeHash": "c6ad551b411762c1959941924a252a9ec3821c090ee850b4dceac575378ac9c5",
+    "generatedAt": "2026-12-23T07:18:48.493Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-11-23T19:34:18.464Z"
+    "audit": "pass"
   },
   "Sahil-SS9/hermes-simplify-swarm": {
-    "summary": "Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings into SAFE, CAREFUL, and RISKY tiers and requires user approval before applying changes.",
+    "summary": "Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into risk tiers and waits for approval before applying changes, with an option to configure automatic application of SAFE and CAREFUL tiers.",
     "highlights": [
-      "Uses Hygiene, Clarity, and Correctness agents",
-      "Supports TypeScript, JavaScript, Python, Go, and Rust",
-      "Features a tiered application process with an approval gate"
+      "Detects scope through git diff.",
+      "Supports TypeScript, JavaScript, Python, Go, and Rust.",
+      "Provides optional project-level YAML configuration."
     ],
-    "readmeHash": "34b81694d63c06591bc36b73c9033e73019f435ba210c55537b0332720f164e8",
-    "generatedAt": "2026-08-17T02:00:33.965Z",
-    "model": "google/gemma-4-31b-it:free",
+    "readmeHash": "85feb093f5f1e350baac644d1d917ba77a053b615c5baeaee6eb868e034689db",
+    "generatedAt": "2026-12-23T07:18:47.937Z",
+    "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-08-17T08:28:53.811Z"
+    "audit": "pass"
   },
   "Sahil-SS9/hermes-memlock": {
     "summary": "MemLock is a plugin for the Hermes ecosystem designed to prevent instruction decay following context compaction. It detects compaction events, audits whether pinned instructions remain in the active context region, and rehydrates missing instructions as a reminder block.",
@@ -2689,18 +2686,17 @@
     "auditedAt": "2026-07-29T14:19:37.097Z"
   },
   "spacering-net/codeg": {
-    "summary": "Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between agents. It supports unattended tasks in isolated worktrees, and is available as a desktop app, self-hosted server or Docker deployment, and mobile apps.",
+    "summary": "Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users import, search, resume, and share agent sessions, delegate work between agents, and schedule tasks in isolated worktrees. The README describes desktop, self-hosted server, Docker, mobile, and chat-channel access.",
     "highlights": [
-      "Combines agents in a structured chat interface.",
-      "Searches, resumes, and shares agent sessions.",
-      "Supports desktop, server, Docker, and mobile."
+      "Supports built-in agents and any ACP agent",
+      "Search and resume agents’ session histories",
+      "Schedule tasks in isolated worktrees"
     ],
-    "readmeHash": "de85b2eb4f69d9ac104ebc7acf4a00c5976743933f29c67e48659d4e1dcb472c",
-    "generatedAt": "2026-12-12T09:49:39.555Z",
+    "readmeHash": "65b712e61f975ed740313a72d4c9ff44562f413cd250b0ac7f8553a5068d07d2",
+    "generatedAt": "2026-12-23T07:18:53.649Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-15T04:09:09.460Z"
+    "audit": "pass"
   },
   "Eynzof/Hermes-CN-Desktop": {
     "summary": "Hermes Agent CN Desktop is a desktop client maintained by the Hermes Agent Chinese community, built with Tauri v2, Rust, React, and TypeScript for Windows and macOS. It provides a native desktop shell for Hermes Agent, including local runtime management and interfaces for chat, tools, skills, memory, scheduled tasks, and runtime health.",
@@ -3570,14 +3566,14 @@
     "auditedAt": "2026-10-26T14:38:34.453Z"
   },
   "wjgoarxiv/lithermes": {
-    "summary": "LitHermes is an add-on for Hermes Agent that guides tasks through goal setting, testing, and reporting what was checked or remains open. It can save unfinished work to HANDOFF.md so a later session in the same project can resume.",
+    "summary": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was checked. It can save the result and next step to `HANDOFF.md` so work can resume in a later session in the same project.",
     "highlights": [
-      "Adds a `lit` workflow for tasks in Hermes Agent",
-      "Supports planning, research, and review commands",
-      "Saves handoff notes with results and next steps"
+      "Supports task goals, tests, fixes, and check reports",
+      "Saves handoff notes to `HANDOFF.md`",
+      "Includes planning, research, and review commands"
     ],
-    "readmeHash": "3317f0ae33f94a7d1c87cc9ca9a1698c4c20a810614a01d25f377f5d6a256c3f",
-    "generatedAt": "2026-12-22T16:18:48.469Z",
+    "readmeHash": "957f2f67f3e52f3ebc1a02215f600da30403b47c9d1977a140a5a856d0377658",
+    "generatedAt": "2026-12-23T07:19:00.300Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3884,18 +3880,17 @@
     "auditedAt": "2026-12-07T21:06:35.733Z"
   },
   "apelabs-dev/hermes-finance": {
-    "summary": "hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and transactions from Plaid, SimpleFIN Bridge, or Enable Banking AIS, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, and lets an AI agent access the same numbers through native tools, MCP, or the dashboard’s Ask panel.",
+    "summary": "hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid, SimpleFIN Bridge, Enable Banking AIS, manual entries, or CSV, OFX, and QFX files, and tracks spending, budgets, bills, goals, loans, investments, and net worth. An AI agent can access the same financial data through native tools, MCP, or the dashboard’s Ask panel.",
     "highlights": [
       "Stores financial data in a local SQLite file",
-      "Supports Plaid, SimpleFIN Bridge, and Enable Banking AIS",
-      "Imports CSV, OFX, and QFX files"
+      "Supports bank connections and CSV, OFX, and QFX imports",
+      "Tracks budgets, bills, goals, investments, and net worth"
     ],
-    "readmeHash": "a66cf8573200ad36d6f30ad41e432b2b6c02f9fe78296c6e8aad213418291071",
-    "generatedAt": "2026-12-09T21:22:13.079Z",
+    "readmeHash": "cb2d7308c65649f14ddba16a80d05a6cf86cb5a5e458ac3772c49f4944daeda1",
+    "generatedAt": "2026-12-23T07:19:01.963Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-15T04:09:52.884Z"
+    "audit": "pass"
   },
   "shbernal/hermes-linkedin-jobsearch": {
     "summary": "hermes-linkedin-jobsearch is a Hermes profile distribution that searches LinkedIn on a schedule, researches employers, prepares tailored resumes and application answers, and tracks applications. Easy Apply is sent after you name an entry; external forms are prepared through atsfill and are not sent by default, though the send policy can be changed in the configuration.",
@@ -4624,14 +4619,14 @@
     "auditedAt": "2026-12-21T17:21:48.590Z"
   },
   "MakersMCP/makersmcp": {
-    "summary": "MakersMCP serves open-source kits for design, images, video, and sound through one MCP server. Kits can run on your machine or through a hosted server, and the README lists integrations with several MCP clients.",
+    "summary": "MakersMCP serves a collection of open-source kits for image, video, sound, and design tasks through one MCP server. It can run locally or through a hosted server, and the kits are also available individually as CLIs and agent skills.",
     "highlights": [
-      "Includes kits for brand assets, fonts, screenshots, video, music, and voiceovers.",
-      "Kits can also work independently as CLIs and agent skills.",
-      "Local setup requires Node 22 or newer."
+      "Includes kits for branding, fonts, screenshots, video, music, and voiceovers.",
+      "Can be configured to expose all kits or selected kits.",
+      "Supports several MCP clients, including Claude Code, Cursor, and VS Code."
     ],
-    "readmeHash": "f82693846d2c6c6002212ef8868693e9e145dccd4947f623bcc222120423c31c",
-    "generatedAt": "2026-12-22T16:19:01.539Z",
+    "readmeHash": "d76505b0e4f4adc025b1777f2f2a5e05054c423b3b0c463382b4ecb310fb0bb5",
+    "generatedAt": "2026-12-23T07:19:07.870Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4713,6 +4708,19 @@
     ],
     "readmeHash": "c488861cfd1c24562204092a44f0b026c2d05dcf073ca7215cdd626aa0262da9",
     "generatedAt": "2026-12-21T17:25:44.716Z",
+    "model": "openai/gpt-6-luna",
+    "version": 1,
+    "audit": "pass"
+  },
+  "taskade/skills": {
+    "summary": "Taskade Skills provides skills that let AI agents work with Taskade workspaces and write code against the Taskade API. The README lists skills for managing workspace content, building and checking apps, creating agents, and working with automations; they connect through Taskade’s hosted MCP server and require signing in with a Taskade account.",
+    "highlights": [
+      "Skills support workspace projects, agents, automations, and apps.",
+      "Installation options include Claude Code, Codex, and other agents.",
+      "Uses Taskade’s hosted MCP server; no API key is needed."
+    ],
+    "readmeHash": "4c045a0c9084537022bacae600fe55c929de31845fc4a3e6911e5f7ad437db78",
+    "generatedAt": "2026-12-23T07:19:08.310Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"

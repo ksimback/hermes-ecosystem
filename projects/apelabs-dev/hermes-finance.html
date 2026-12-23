@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>apelabs-dev/hermes-finance — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and…">
+<meta name="description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta property="og:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and…">
+<meta property="og:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/apelabs-dev/hermes-finance">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="apelabs-dev/hermes-finance — Hermes Atlas">
-<meta name="twitter:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and…">
+<meta name="twitter:description" content="hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-finance&amp;subtitle=Self-hosted+personal-finance+dashboard%3A+Plaid+bank+sync%2C+categories%2C+budgets+and+rules%2C+with+agent+tools+that+stay+read-only+unless+you+approve+a+change.&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance#software",
   "name": "hermes-finance",
-  "description": "hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and transactions from Plaid, SimpleFIN Bridge, or Enable Banking AIS, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, and lets an AI agent access the same numbers through native tools, MCP, or the dashboard’s Ask panel.",
+  "description": "hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid, SimpleFIN Bridge, Enable Banking AIS, manual entries, or CSV, OFX, and QFX files, and tracks spending, budgets, bills, goals, loans, investments, and net worth. An AI agent can access the same financial data through native tools, MCP, or the dashboard’s Ask panel.",
   "url": "https://hermesatlas.com/projects/apelabs-dev/hermes-finance",
   "codeRepository": "https://github.com/apelabs-dev/hermes-finance",
   "applicationCategory": "BusinessApplication",
@@ -47,7 +47,7 @@
     "name": "apelabs-dev",
     "url": "https://github.com/apelabs-dev"
   },
-  "dateModified": "2026-12-22T22:19:27.000Z",
+  "dateModified": "2026-12-23T06:23:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-22</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a SQLite file on your computer. It imports accounts, balances, and transactions from Plaid, SimpleFIN Bridge, or Enable Banking AIS, and supports manual accounts and CSV, OFX, or QFX imports. It tracks spending categories, budgets, recurring bills, goals, loans, investments, and net worth, and lets an AI agent access the same numbers through native tools, MCP, or the dashboard’s Ask panel.</p>
+    <p class="summary-text">hermes-finance is a self-hosted personal-finance dashboard that stores financial data in a local SQLite file. It imports accounts and transactions from Plaid, SimpleFIN Bridge, Enable Banking AIS, manual entries, or CSV, OFX, and QFX files, and tracks spending, budgets, bills, goals, loans, investments, and net worth. An AI agent can access the same financial data through native tools, MCP, or the dashboard’s Ask panel.</p>
     <ul class="summary-highlights">
       <li>Stores financial data in a local SQLite file</li>
-      <li>Supports Plaid, SimpleFIN Bridge, and Enable Banking AIS</li>
-      <li>Imports CSV, OFX, and QFX files</li>
+      <li>Supports bank connections and CSV, OFX, and QFX imports</li>
+      <li>Tracks budgets, bills, goals, investments, and net worth</li>
     </ul>
   </div>
 </section>
@@ -229,6 +229,8 @@ uv run finance bills --next 14d      # recurring bills coming up
 <p><code>finance networth [--history] [--custom] [--json]</code> prints net worth grouped as on the Accounts page. Its
 <strong>All · Custom</strong> switch, and <code>finance networth-custom</code>, choose which accounts <em>Custom</em> counts. That's one saved setting
 (<code>networth_excluded</code>), so the page and the CLI always agree.</p>
+<p><code>finance accounts hide ACCOUNT</code> takes an account out of every total, and <code>finance accounts exclude ACCOUNT --from budgets</code>
+out of the sections you name. Both are also under Settings, Accounts in totals.</p>
 <p>Every command is in the <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/reference/cli.md">CLI reference</a>, generated from <code>finance --help</code>; the
 <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/guide.md">user guide</a> covers each one in detail. More: <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/getting-started.md">Getting started</a> and
 <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/plaid.md">Plaid setup</a>.</p>
@@ -312,7 +314,7 @@ from <code>secrets.env</code> is the SimpleFIN access link, which has no Hermes 
 key gives "Plaid not configured in Hermes (...)". Report jobs set up before this
 change pick it up after <code>hermes finance crons apply</code>. The standalone app is unchanged.</p>
 <h3>The three AI modes</h3>
-<p>All three use the same 16 <code>finance_*</code> tools (<code>src/hermes_finance/tooldefs.py</code>). A read tool returns exactly what the
+<p>All three use the same 25 <code>finance_*</code> tools (<code>src/hermes_finance/tooldefs.py</code>). A read tool returns exactly what the
 matching <code>finance &lt;command&gt; --json</code> prints. Details: <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/ai-modes.md">AI modes</a>.</p>
 <p><strong>Hermes plugin.</strong> Follow <a href="#install-as-a-hermes-plugin">Install as a Hermes plugin</a>. Hermes then gets native tools,
 a usage skill, and optional daily and weekly report jobs (<code>hermes finance crons</code>). The Ask panel can also use Hermes's
@@ -351,7 +353,7 @@ paste them into first-run setup or Settings → Connections → Replace keys, or
 the 10-connection rule above first. Without them the app still runs on manual accounts and imported files. Check:
 <code>finance doctor</code> shows <code>ok plaid</code>.</p>
 <h4>Integration: European bank accounts</h4>
-<p>Connect personal accounts through Enable Banking AIS to sync balances and booked transactions. The CLI handles bank consent and renewal. Dashboard, scheduled jobs and Hermes tools share the imported records. <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/enablebanking.md">European bank setup</a>.</p>
+<p>Connect personal accounts through Enable Banking AIS to sync balances and booked transactions. Connect, renew and disconnect in the dashboard or with <code>finance enablebanking connect</code>. Dashboard, scheduled jobs and Hermes tools share the imported records. Tested with synthetic data only so far. <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/enablebanking.md">European bank setup</a>.</p>
 <h4>Integration: SimpleFIN Bridge (banks, no Plaid slot)</h4>
 <p>A second, read-only bank connection for people who have used their Plaid connections or cannot get Plaid keys. Create
 a setup token at SimpleFIN Bridge, then <strong>Add account → Link a bank or card → Continue with SimpleFIN</strong> and paste it.
@@ -427,10 +429,10 @@ never exchanged — the app asks before it stores anything.</li>
 <li><strong>US banks only</strong> in Plaid Link. Totals count only accounts in the display currency (Settings → Region); nothing is converted.</li>
 <li><strong>SimpleFIN is read-only and balance-only for investments.</strong> It imports balances and transactions, not holdings or
 liability detail, and the account type is a guess you confirm once. It allows 24 requests a day and 6 manual syncs.</li>
-<li><strong>Enable Banking is read-only, personal accounts only, and set up from the command line.</strong> Bank consent and renewal
-run with <code>finance enablebanking connect</code>; the dashboard shows the connection but can't connect, renew or remove
-one yet. It imports balances and booked transactions in their original currencies, not holdings or liabilities,
-and each consent expires and must be renewed (<a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/enablebanking.md">setup and limits</a>).</li>
+<li><strong>Enable Banking is read-only and for personal accounts only.</strong> It needs your own application and key. It imports
+balances and booked transactions in their original currencies, not holdings or liabilities, and each consent
+expires and must be renewed. It has been tested with synthetic data only, not yet with a real bank
+(<a href="https://github.com/apelabs-dev/hermes-finance/blob/main/docs/enablebanking.md">setup and limits</a>).</li>
 <li><strong>Nothing runs on a schedule by itself.</strong> Run <code>finance sync</code> from the Hermes jobs, cron or launchd, or tap
 <strong>Sync now</strong>.</li>
 <li><strong>Car and home values scrape free public pages</strong> (Carfax through your own Chrome with remote debugging, and Redfin).
@@ -484,7 +486,7 @@ and <a href="https://github.com/apelabs-dev/hermes-finance/blob/main/AGENTS.md">
         <div class="name"><span class="org">ucsandman /</span> DashClaw</div>
       </a>
       <a class="related-row" href="/projects/Lethe044/hermes-incident-commander">
-        <div class="stars">★ 76</div>
+        <div class="stars">★ 77</div>
         <div class="name"><span class="org">Lethe044 /</span> hermes-incident-commander</div>
       </a>
       <a class="related-row" href="/projects/Christabel337/job-scout-agent">

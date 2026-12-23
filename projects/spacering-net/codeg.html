@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>spacering-net/Codeg — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between…">
+<meta name="description" content="Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users…">
 <link rel="canonical" href="https://hermesatlas.com/projects/spacering-net/codeg">
 <meta property="og:title" content="spacering-net/Codeg — Hermes Atlas">
-<meta property="og:description" content="Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between…">
+<meta property="og:description" content="Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/spacering-net/codeg">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="spacering-net/Codeg — Hermes Atlas">
-<meta name="twitter:description" content="Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between…">
+<meta name="twitter:description" content="Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Codeg&amp;subtitle=Collaborative+multi-agent+AI+coding+workspace%3A+aggregate+sessions+from+Claude+Code%2C+Codex%2C+OpenCode%2C+Pi%2C+Grok%2C+Antigravity%2C+etc.+Desktop+app%2C+self-hosted+server%2C+or+Docker.&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/spacering-net/codeg#software",
   "name": "Codeg",
-  "description": "Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between agents. It supports unattended tasks in isolated worktrees, and is available as a desktop app, self-hosted server or Docker deployment, and mobile apps.",
+  "description": "Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users import, search, resume, and share agent sessions, delegate work between agents, and schedule tasks in isolated worktrees. The README describes desktop, self-hosted server, Docker, mobile, and chat-channel access.",
   "url": "https://hermesatlas.com/projects/spacering-net/codeg",
   "codeRepository": "https://github.com/spacering-net/codeg",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -47,13 +47,13 @@
     "name": "spacering-net",
     "url": "https://github.com/spacering-net"
   },
-  "dateModified": "2026-12-22T15:09:04.000Z",
+  "dateModified": "2026-12-23T06:33:42.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 5054
+    "userInteractionCount": 5057
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-22</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Codeg brings multiple AI coding agents into one workspace, where users can chat with agents, search and resume their sessions, and delegate work between agents. It supports unattended tasks in isolated worktrees, and is available as a desktop app, self-hosted server or Docker deployment, and mobile apps.</p>
+    <p class="summary-text">Codeg is a workspace for using multiple AI coding agents in one interface, with structured conversations, live diffs, and interactive replies. It lets users import, search, resume, and share agent sessions, delegate work between agents, and schedule tasks in isolated worktrees. The README describes desktop, self-hosted server, Docker, mobile, and chat-channel access.</p>
     <ul class="summary-highlights">
-      <li>Combines agents in a structured chat interface.</li>
-      <li>Searches, resumes, and shares agent sessions.</li>
-      <li>Supports desktop, server, Docker, and mobile.</li>
+      <li>Supports built-in agents and any ACP agent</li>
+      <li>Search and resume agents’ session histories</li>
+      <li>Schedule tasks in isolated worktrees</li>
     </ul>
   </div>
 </section>
@@ -420,7 +420,7 @@ $env:CODEG_STATIC_DIR="$env:LOCALAPPDATA\codeg-server\web"; codeg-server
 <pre><code class="language-bash">docker run -d -p 3080:3080 -v codeg-data:/data ghcr.io/spacering-net/codeg:latest
 </code></pre>
 <p>Either way, open <code>http://&lt;host&gt;:3080</code> in a browser and enter the access token the server prints when it starts (<code>docker logs</code> shows it for the container), or set <code>CODEG_TOKEN</code> to choose your own.</p>
-<p><strong>Mobile</strong> — install the <a href="https://apps.apple.com/app/codeg-client/id6785199071">iOS app</a> or the <a href="https://github.com/xintaofei/codeg-android/releases/latest">Android APK</a>, then point it at the <strong>Web Service</strong> of your desktop app or at your own <code>codeg-server</code>: URL, token, done. Pairing steps in <a href="https://docs.codeg.app/getting-started/installation#mobile-apps">Mobile apps</a>.</p>
+<p><strong>Mobile</strong> — install the <a href="https://apps.apple.com/app/codeg-client/id6785199071">iOS app</a> or the <a href="https://github.com/spacering-net/codeg/releases?q=mobile-v2&amp;expanded=true">Android APK</a>, then point it at the <strong>Web Service</strong> of your desktop app or at your own <code>codeg-server</code>: URL, token, done. Pairing steps in <a href="https://docs.codeg.app/getting-started/installation#mobile-apps">Mobile apps</a>.</p>
 <p>Compose, prebuilt binaries, source builds, and in-place updates are covered in <a href="https://docs.codeg.app/getting-started/deployment">Deployment</a>; environment variables in <a href="https://docs.codeg.app/getting-started/configuration">Configuration</a>.</p>
 <h3>👥 Community &amp; Support</h3>
 <ul>

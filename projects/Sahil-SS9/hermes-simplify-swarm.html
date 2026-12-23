@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahil-SS9/hermes-simplify-swarm — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings…">
+<meta name="description" content="Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Sahil-SS9/hermes-simplify-swarm">
 <meta property="og:title" content="Sahil-SS9/hermes-simplify-swarm — Hermes Atlas">
-<meta property="og:description" content="Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings…">
+<meta property="og:description" content="Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Sahil-SS9/hermes-simplify-swarm">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sahil-SS9/hermes-simplify-swarm — Hermes Atlas">
-<meta name="twitter:description" content="Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings…">
+<meta name="twitter:description" content="Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-simplify-swarm&amp;subtitle=Multi-agent+code+simplification+skill+for+Hermes+Agent.+3+parallel+sub-agents+%28Hygiene%2C+Clarity%2C+Correctness%29+with+risk-tiered+application.+Inspired+by+Claude+Code%27s+%2Fsimplify.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Sahil-SS9/hermes-simplify-swarm#software",
   "name": "hermes-simplify-swarm",
-  "description": "Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings into SAFE, CAREFUL, and RISKY tiers and requires user approval before applying changes.",
+  "description": "Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into risk tiers and waits for approval before applying changes, with an option to configure automatic application of SAFE and CAREFUL tiers.",
   "url": "https://hermesatlas.com/projects/Sahil-SS9/hermes-simplify-swarm",
   "codeRepository": "https://github.com/Sahil-SS9/hermes-simplify-swarm",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "Sahil-SS9",
     "url": "https://github.com/Sahil-SS9"
   },
-  "dateModified": "2026-12-22T18:49:40.000Z",
+  "dateModified": "2026-12-22T23:43:21.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Simplify Swarm is a multi-agent skill for code simplification that uses three parallel, read-only agents to analyze git diffs. The system categorizes findings into SAFE, CAREFUL, and RISKY tiers and requires user approval before applying changes.</p>
+    <p class="summary-text">Simplify Swarm analyzes code changes with three parallel, read-only agents focused on hygiene, clarity, and correctness. It consolidates their findings into risk tiers and waits for approval before applying changes, with an option to configure automatic application of SAFE and CAREFUL tiers.</p>
     <ul class="summary-highlights">
-      <li>Uses Hygiene, Clarity, and Correctness agents</li>
-      <li>Supports TypeScript, JavaScript, Python, Go, and Rust</li>
-      <li>Features a tiered application process with an approval gate</li>
+      <li>Detects scope through git diff.</li>
+      <li>Supports TypeScript, JavaScript, Python, Go, and Rust.</li>
+      <li>Provides optional project-level YAML configuration.</li>
     </ul>
   </div>
 </section>
@@ -164,7 +164,7 @@
   <section class="readme" data-nosnippet>
     <h2>Simplify Swarm — Multi-Agent Code Simplification</h2>
 <p><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.0.0-blue.svg" alt="Version" loading="lazy" decoding="async"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.0.1-blue.svg" alt="Version" loading="lazy" decoding="async"></a>
 <a href="https://github.com/Sahil-SS9/hermes-simplify-swarm/actions/workflows/validate.yml"><img src="https://github.com/Sahil-SS9/hermes-simplify-swarm/actions/workflows/validate.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a></p>
 <p>Most code simplification tools check for style and lint violations. Simplify
 Swarm breaks your diff into <strong>risk tiers</strong> and cleans with surgical precision.</p>
@@ -281,6 +281,15 @@ and asks:</p>
 <p>Nothing is applied — including SAFE — until you answer. The only exceptions are
 explicit pre-authorisation ("simplify and apply everything safe") or
 <code>auto_apply: true</code> in the project config (see <a href="#configuration">Configuration</a>).</p>
+<p><strong>Your unfinished work stays yours.</strong> The swarm saves each file before editing it. If
+a test fails, it undoes its own edits and leaves your uncommitted changes in place. It
+does not commit unless you ask and your tree was clean when it started.</p>
+<p><strong>Do not save files while the swarm is editing or undoing.</strong> An edit you save while it
+is still editing is undone along with its own if a check then fails. A copy is kept, but
+you have to fetch it from the snapshot folder. During an undo, a save that lands between
+the last check of a file and its replacement is lost, with no copy kept. With the undo
+tool that gap is usually under a millisecond, longer on a busy machine. Without Python the
+agent undoes by hand, and the gap can be several seconds.</p>
 <h3>Supported languages</h3>
 <table>
 <thead>
@@ -310,13 +319,21 @@ explicit pre-authorisation ("simplify and apply everything safe") or
 <a href="references/language-packs/"><code>references/language-packs/</code></a>. To add a language
 (Zig, Kotlin, Java, C#), see <a href="https://github.com/Sahil-SS9/hermes-simplify-swarm/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</p>
 <h3>Installation</h3>
-<p>Simplify Swarm follows the open Agent Skills standard — a <code>SKILL.md</code> plus a
-<code>references/</code> directory. Install it wherever your harness loads skills:</p>
-<pre><code class="language-bash">git clone https://github.com/Sahil-SS9/hermes-simplify-swarm.git
-cp -r hermes-simplify-swarm/SKILL.md hermes-simplify-swarm/references &lt;your-harness-skill-dir&gt;/simplify-swarm/
+<p>Simplify Swarm follows the open Agent Skills standard: a <code>SKILL.md</code> plus
+<code>references/</code> and <code>scripts/</code> folders. Install it wherever your harness loads skills:</p>
+<pre><code class="language-bash">git clone https://github.com/Sahil-SS9/hermes-simplify-swarm.git &amp;&amp; \
+mkdir -p &lt;your-harness-skill-dir&gt;/simplify-swarm &amp;&amp; \
+cp -r hermes-simplify-swarm/SKILL.md hermes-simplify-swarm/references \
+  hermes-simplify-swarm/scripts &lt;your-harness-skill-dir&gt;/simplify-swarm/
+</code></pre>
+<p>To update an existing copy, run these from the folder that holds your clone:</p>
+<pre><code class="language-bash">git -C hermes-simplify-swarm pull &amp;&amp; \
+cp -r hermes-simplify-swarm/SKILL.md hermes-simplify-swarm/references \
+  hermes-simplify-swarm/scripts &lt;your-harness-skill-dir&gt;/simplify-swarm/
 </code></pre>
 <p>Check your harness's documentation for where it loads skills from. No
-dependencies, no config required.</p>
+config or packages to install. The undo tool uses Python 3.10 or newer; without it,
+the skill saves copies by hand instead.</p>
 <h3>Quick start</h3>
 <pre><code>"simplify my changes"
 /cleanup
@@ -336,7 +353,7 @@ one or two agents (<code>focus on safety</code>, <code>focus on readability</cod
 </code></pre>
 <h3>Benchmark &amp; testing</h3>
 <p>The repo ships a deterministic validator and a detection benchmark:</p>
-<pre><code class="language-bash">python3 scripts/validate.py                          # structure: frontmatter, links, read-only agents
+<pre><code class="language-bash">python3 scripts/validate.py                          # structure, links and unsafe instructions
 python3 scripts/score.py evals/findings.sample.json  # oracle sanity check (F1 = 1.0)
 </code></pre>
 <p><code>evals/</code> contains messy-code fixtures with seeded issues across all four

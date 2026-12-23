@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs.…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs.…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs.…">
+<meta name="twitter:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=OpenViking&amp;subtitle=Self-evolving+Context+Database+for+AI+Agents.+Unify+Agent+Memory%2C+Knowledge+RAG+and+Skills.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect generated summaries, and load content from brief abstracts to full details; sessions can also be archived and their memories extracted as Markdown.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs. Agents can browse and search directories, inspect generated summaries before loading full content, and archive sessions with extracted memories as editable Markdown.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-22T17:50:16.000Z",
+  "dateModified": "2026-12-23T07:12:03.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 43971
+    "userInteractionCount": 43992
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">343·repos</span>
+    <span id="meta-count">344·repos</span>
     <span id="meta-version">hermes·v1.0.8</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>AGPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-22</span>
+    <span><span class="meta-label">updated</span>2026-12-23</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem under `viking://` URIs. Agents can browse and search directories, inspect generated summaries, and load content from brief abstracts to full details; sessions can also be archived and their memories extracted as Markdown.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem using `viking://` URIs. Agents can browse and search directories, inspect generated summaries before loading full content, and archive sessions with extracted memories as editable Markdown.</p>
     <ul class="summary-highlights">
-      <li>Organizes knowledge, memories, and skills in one virtual filesystem.</li>
-      <li>Uses L0 abstracts, L1 overviews, and L2 full content.</li>
-      <li>Supports browsing, searching, and editing context.</li>
+      <li>Organizes context into resources, memories, and skills.</li>
+      <li>Uses L0 summaries, L1 overviews, and L2 details.</li>
+      <li>Provides filesystem-style browsing and directory-scoped search.</li>
     </ul>
   </div>
 </section>
@@ -316,7 +316,7 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 <p><code>ov find</code> returns matching context with URIs you can inspect. For client configuration (<code>ov config</code>), standalone CLI installs, and index maintenance, see <a href="https://docs.openviking.ai/en/getting-started/cli">CLI setup</a>.</p>
 <p>Build your own integration with the <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/python/README.md">Python</a>, <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/go/README.md">Go</a>, or <a href="https://github.com/volcengine/OpenViking/blob/main/sdk/typescript/README.md">TypeScript</a> SDK, or the <a href="https://docs.openviking.ai/en/reference/api/overview">HTTP API</a>.</p>
 <h3>Use it with your agent</h3>
-<p>Connect your coding agent to OpenViking for cross-session context. The OpenViking plugin installer covers Claude Code, Codex, TraeCode CLI, Cursor, TRAE, CodeBuddy Code, Qoder CLI, GitHub Copilot, MiniMax Code, ZCode, Kimi Code, Antigravity, OpenCode, pi and DeepSeek Harness (DSH), and detects which ones you have. All of them run one shared plugin flow: each one recalls context before a prompt and captures every turn into memory. To connect a client with no plugin, point it at the <a href="https://docs.openviking.ai/en/agents/gateway/overview">OpenViking gateway</a> instead; nothing is installed in the client.</p>
+<p>Connect your coding agent to OpenViking for cross-session context. The OpenViking plugin installer covers Claude Code, Codex, TraeCode CLI, Cursor, TRAE, CodeBuddy Code, Qoder CLI, GitHub Copilot, MiniMax Code, ZCode, Kimi Code, Antigravity, OpenCode, pi and DeepSeek Harness (DSH), and detects which ones you have. All of them run one shared plugin flow: each one recalls context before a prompt and captures every turn into memory. To connect a client with no plugin, point it at <a href="https://docs.openviking.ai/en/agents/gateway/overview">OpenViking Context API</a> instead; nothing is installed in the client.</p>
 <details open="">
 <summary><strong>Let your agent install it</strong></summary>
 
@@ -550,7 +550,7 @@ arXiv:2609.11390, 2026. Submitted.<br>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.8K</div>
+        <div class="stars">★ 70.9K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
