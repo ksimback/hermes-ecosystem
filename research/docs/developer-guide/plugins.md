@@ -993,6 +993,12 @@ list
 
 Dotted paths in Hermes' own config sections that your code reads (e.g. `memory.mem0`). Each path covers itself and everything below it, so `hermes config get/set` recognizes those keys instead of warning "not a recognized config key", but only while the plugin is active (enabled, or the selected `memory.provider`). A path must be at least two segments deep, and paths Hermes already defines are ignored, so a declaration never hides a typo elsewhere in the section. Settings for your plugin alone belong in `config_schema`; use this only for a core section your plugin reads. Portable `plugin.json` packages put it under `extensions."com.nousresearch.hermes".config_keys`.
 
+`legacy_config_key`
+
+str
+
+A top-level `config.yaml` section your plugin's settings used to live in. It must equal the plugin's `name` and cannot be a section Hermes or a bundled plugin owns; anything else makes the manifest invalid. `get_config` falls back to it after `plugins.entries.<id>` and `plugins.<id>`; `set_config` never writes there.
+
 `license`
 
 str

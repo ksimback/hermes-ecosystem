@@ -10,6 +10,26 @@ No minimum Hermes Agent version has been announced.
 
 Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
+## [DEFAULT\_OAUTH\_TIMEOUT\_SECONDS](#default-oauth-timeout-seconds)Copy Anchor Link
+
+`from hermes_sdk.models import DEFAULT_OAUTH_TIMEOUT_SECONDS`
+
+Copy Text
+
+```
+DEFAULT_OAUTH_TIMEOUT_SECONDS = 600.0
+```
+
+## [POOL\_SOURCE](#pool-source)Copy Anchor Link
+
+`from hermes_sdk.models import POOL_SOURCE`
+
+Copy Text
+
+```
+POOL_SOURCE = 'manual:loopback_pkce'
+```
+
 ## [AccountUsage](#account-usage)Copy Anchor Link
 
 A provider account's limits as its usage endpoint reports them, without credentials or the raw reply.
@@ -92,6 +112,18 @@ Copy Text
 AsyncCompletions.acreate(**kwargs: object) -> object
 ```
 
+## [AuthError](#auth-error)Copy Anchor Link
+
+Structured auth error with UX mapping hints.
+
+`from hermes_sdk.models import AuthError`
+
+Copy Text
+
+```
+AuthError(message: str, *, provider: str = '', code: Optional[str] = None, relogin_required: bool = False, retry_after: Optional[float] = None, retryable: Optional[bool] = None)
+```
+
 ## [CallUsage](#call-usage)Copy Anchor Link
 
 The tokens one model call used, as Hermes counted them for pricing.
@@ -146,7 +178,7 @@ Keyword arguments Hermes can pass to a client factory.
 Copy Text
 
 ```
-class ClientOptions(TypedDict):
+class ClientOptions(TypedDict, total=False):
     api_key: str | None
     base_url: str | None
     default_headers: dict[str, str] | None
@@ -178,6 +210,25 @@ Copy Text
 
 ```
 Completions.create(**kwargs: object) -> object
+```
+
+## [CostBreakdown](#cost-breakdown)Copy Anchor Link
+
+What each kind of token cost in US dollars, for the kinds the call used.
+
+Reasoning tokens are billed as `output`. `request` is a flat fee per call.
+
+`from hermes_sdk.models import CostBreakdown`
+
+Copy Text
+
+```
+class CostBreakdown(TypedDict, total=False):
+    input: float
+    output: float
+    cache_read: float
+    cache_write: float
+    request: float
 ```
 
 ## [ExternalLogin](#external-login)Copy Anchor Link
@@ -372,6 +423,30 @@ Copy Text
 ModelFacts.known(provider: str) -> bool
 ```
 
+### [ModelFacts.normalize\_provider](#model-facts-normalize-provider)Copy Anchor Link
+
+The provider id Hermes uses for _name_ (`claude` is `anthropic`); a name without an alias is lowercased.
+
+A custom endpoint the profile configures under _name_ keeps that name.
+
+Copy Text
+
+```
+ModelFacts.normalize_provider(name: str) -> str
+```
+
+### [ModelFacts.service\_tier](#model-facts-service-tier)Copy Anchor Link
+
+The speed tier _tier_ names (`normal`, `fast` or `ultrafast`) if _model_ on _provider_ offers it.
+
+None when the route does not offer it; `ValueError` for a word that is no tier. A provider may still refuse `ultrafast` to an account without it.
+
+Copy Text
+
+```
+ModelFacts.service_tier(provider: str, model: str, tier: str) -> str | None
+```
+
 ### [ModelFacts.route](#model-facts-route)Copy Anchor Link
 
 The profile's main provider and model.
@@ -409,6 +484,54 @@ Copy Text
 ```
 ModelRoute(provider: str, model: str)
 ```
+
+## [OAuthLoginCancelled](#oauth-login-cancelled)Copy Anchor Link
+
+Neutral retryable cancellation when the user declines OAuth consent (`error=access_denied`).
+
+`from hermes_sdk.models import OAuthLoginCancelled`
+
+Copy Text
+
+```
+class OAuthLoginCancelled(AuthError): ...
+```
+
+See [`AuthError`](/docs/developer-guide/plugins/sdk/models#auth-error).
+
+## [OAuthPKCEConfig](#oauth-pkceconfig)Copy Anchor Link
+
+Public-client OAuth metadata for one provider. No client secret — PKCE is the proof.
+
+`from hermes_sdk.models import OAuthPKCEConfig`
+
+Copy Text
+
+```
+OAuthPKCEConfig(
+    client_id: str,
+    authorize_url: str,
+    token_url: str,
+    scopes: tuple[str, ...] = (),
+    redirect_port: int = 0,
+    redirect_path: str = '/callback',
+    audience: Optional[str] = None,
+    extra_authorize_params: Mapping[str, str] = dict(),
+    extra_token_params: Mapping[str, str] = dict(),
+    allowed_hosts: tuple[str, ...] = (),
+    timeout_seconds: float = DEFAULT_OAUTH_TIMEOUT_SECONDS,
+    label: str = '',
+    token_request: Optional[Callable[[dict[str, str]], Mapping[str, Any]]] = None,
+    scope_separator: str = ' ',
+    redirect_host: str = '127.0.0.1',
+    oidc_nonce: bool = False,
+    allow_manual_callback_paste: bool = True,
+    subject_extra_keys: tuple[str, ...] = ('sub',),
+    redirect_tls: bool = False,
+)
+```
+
+See [`DEFAULT_OAUTH_TIMEOUT_SECONDS`](/docs/developer-guide/plugins/sdk/models#default-oauth-timeout-seconds).
 
 ## [ProcessClient](#process-client)Copy Anchor Link
 
@@ -459,6 +582,18 @@ ProviderRow(
 )
 ```
 
+## [ReasoningEffort](#reasoning-effort)Copy Anchor Link
+
+Every reasoning level Hermes accepts in config and routes, weakest first. `ModelFacts.efforts` lists the ones a model takes; `clamp_effort` maps a level onto the ones an endpoint accepts.
+
+`from hermes_sdk.models import ReasoningEffort`
+
+Copy Text
+
+```
+ReasoningEffort = Literal['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra', 'persistent']
+```
+
 ## [RequestContext](#request-context)Copy Anchor Link
 
 The request a `ModelProvider.request_options` hook adds fields to.
@@ -482,7 +617,7 @@ RequestContext(
 
 The price of one model call: Hermes' own, or the one a `ModelProvider.usage_cost` hook returns.
 
-`amount_usd` is None when the price is unknown; `included` is a subscription route with no per-call invoice. `label` is the text Hermes shows (`~$0.0046`, `included`, `n/a`). `notes` say what the amount is not (`not subscription invoice`).
+`amount_usd` is None when the price is unknown; `included` is a subscription route with no per-call invoice. `label` is the text Hermes shows (`~$0.0046`, `included`, `n/a`). `notes` say what the amount is not (`not subscription invoice`). `breakdown` adds up to `amount_usd` when Hermes priced the call by token kind; it is absent when only a total, or no price, is known.
 
 `from hermes_sdk.models import UsageCost`
 
@@ -494,7 +629,10 @@ class UsageCost(TypedDict):
     status: Literal['actual', 'estimated', 'included', 'unknown']
     label: str
     notes: NotRequired[tuple[str, ...]]
+    breakdown: NotRequired[CostBreakdown]
 ```
+
+See [`CostBreakdown`](/docs/developer-guide/plugins/sdk/models#cost-breakdown).
 
 ## [UsageWindow](#usage-window)Copy Anchor Link
 
@@ -513,5 +651,105 @@ UsageWindow(
     scope: Literal['account', 'model'] = 'account',
 )
 ```
+
+## [clamp\_effort](#clamp_effort)Copy Anchor Link
+
+Clamp a requested reasoning effort onto a wire's supported levels.
+
+`from hermes_sdk.models import clamp_effort`
+
+Copy Text
+
+```
+clamp_effort(effort: Optional[str], supported: Optional[Sequence[str]], overrides: Optional[dict[str, str]] = None) -> Optional[str]
+```
+
+## [default\_httpx\_verify](#default_httpx_verify)Copy Anchor Link
+
+`from hermes_sdk.models import default_httpx_verify`
+
+Copy Text
+
+```
+default_httpx_verify = _default_verify
+```
+
+## [login](#login)Copy Anchor Link
+
+Run the browser Authorization-Code + PKCE flow; returns the pool fields for the new grant.
+
+`from hermes_sdk.models import login`
+
+Copy Text
+
+```
+login(provider: str, cfg: OAuthPKCEConfig, *, open_browser: bool = True, manual_callback_reader: Optional[Callable[[], Optional[str]]] = None, force_consent: bool = False) -> dict[str, Any]
+```
+
+See [`OAuthPKCEConfig`](/docs/developer-guide/plugins/sdk/models#oauth-pkceconfig).
+
+## [make\_user\_dir](#make_user_dir)Copy Anchor Link
+
+`Path.mkdir` (same arguments and defaults) that keeps an elevated Windows creation usable by the same user unelevated.
+
+`from hermes_sdk.models import make_user_dir`
+
+Copy Text
+
+```
+make_user_dir(path: str | Path, mode: int = 511, *, parents: bool = False, exist_ok: bool = False, elevated: bool | None = None) -> Path
+```
+
+## [parse\_retry\_after\_seconds](#parse_retry_after_seconds)Copy Anchor Link
+
+Parse a `Retry-After` value (numeric / HTTP-date) or a headers mapping (both casings tried) into seconds, clamped at 0.0; None when absent / unparseable.
+
+`from hermes_sdk.models import parse_retry_after_seconds`
+
+Copy Text
+
+```
+parse_retry_after_seconds(value_or_headers: Any) -> Optional[float]
+```
+
+## [provider\_http\_client](#provider_http_client)Copy Anchor Link
+
+A new HTTP client for a provider endpoint, with the proxy and TLS settings Hermes' own calls use.
+
+Applies the `ssl_ca_cert` and `ssl_verify` of the custom provider configured at _base\_url_. It has no read timeout, for streamed replies; pass `timeout=` to a request that needs one. Close it after use.
+
+`from hermes_sdk.models import provider_http_client`
+
+Copy Text
+
+```
+provider_http_client(base_url: str) -> httpx.Client
+```
+
+## [read\_streaming\_error\_body](#read_streaming_error_body)Copy Anchor Link
+
+Read a non-OK streaming body with a byte cap and a hard deadline.
+
+`from hermes_sdk.models import read_streaming_error_body`
+
+Copy Text
+
+```
+read_streaming_error_body(response: httpx.Response, *, max_bytes: int = DEFAULT_ERROR_BODY_MAX_BYTES, timeout_s: float = DEFAULT_ERROR_BODY_TIMEOUT_S) -> str
+```
+
+## [start\_pkce\_session](#start_pkce_session)Copy Anchor Link
+
+Bind the loopback callback server and construct the PKCE authorize URL for in-app/Desktop flows.
+
+`from hermes_sdk.models import start_pkce_session`
+
+Copy Text
+
+```
+start_pkce_session(provider: str, cfg: OAuthPKCEConfig, *, force_consent: bool = False) -> PKCELoopbackSession
+```
+
+See [`OAuthPKCEConfig`](/docs/developer-guide/plugins/sdk/models#oauth-pkceconfig).
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/sdk/models.md)

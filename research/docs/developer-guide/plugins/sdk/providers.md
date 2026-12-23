@@ -2245,6 +2245,20 @@ Copy Text
 image_result(*, image: str, model: str, prompt: str, aspect_ratio: str, provider: str, modality: str = 'text', extra: Optional[dict[str, Any]] = None) -> dict[str, Any]
 ```
 
+## [interrupted](#interrupted)Copy Anchor Link
+
+Whether the user asked the call running on this thread to stop. Poll it in long provider work.
+
+False outside a call from Hermes, and on a thread the provider started itself.
+
+`from hermes_sdk.providers import interrupted`
+
+Copy Text
+
+```
+interrupted() -> bool
+```
+
 ## [is\_page\_value](#is_page_value)Copy Anchor Link
 
 True when `value` is plain JSON data: built-in scalars, lists, and dicts keyed by strings.

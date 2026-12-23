@@ -12,9 +12,9 @@ Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
 ## [CliArgument](#cli-argument)Copy Anchor Link
 
-One declared positional or long option.
+One declared positional, long option or one-letter option.
 
-A flag is `False` unless supplied. A `negatable` flag also accepts `--no-<name>` and is `None` unless supplied. `kind` converts each value. `choices` and `default` use converted values. `optional` applies only to a positional. `repeat` collects every option occurrence into a tuple. Omitting a repeated option with no default gives `None`; a tuple default is extended by supplied values (`argparse` `append` semantics).
+`--long-name` and `-y` are options; any other name is a positional. The handler reads the value under the name without its dashes. Hermes reads `-h`, `-p`, `-c` and `-r` itself. A flag is `False` unless supplied. A `negatable` flag also accepts `--no-<name>` and is `None` unless supplied. `kind` converts each value. `choices` and `default` use converted values. `optional` applies only to a positional. `repeat` collects every option occurrence into a tuple. Omitting a repeated option with no default gives `None`; a tuple default is extended by supplied values (`argparse` `append` semantics).
 
 `from hermes_sdk import CliArgument` or `from hermes_sdk.commands import CliArgument`
 
@@ -35,6 +35,26 @@ CliArgument(
 ```
 
 See [`CliValue`](/docs/developer-guide/plugins/sdk/commands#cli-value).
+
+### [CliArgument.is\_option](#cli-argument-is-option)Copy Anchor Link
+
+Whether the name declares an option rather than a positional.
+
+Copy Text
+
+```
+CliArgument.is_option: bool
+```
+
+### [CliArgument.dest](#cli-argument-dest)Copy Anchor Link
+
+The key the handler reads this value under.
+
+Copy Text
+
+```
+CliArgument.dest: str
+```
 
 ## [CliContext](#cli-context)Copy Anchor Link
 
@@ -105,10 +125,12 @@ class CliUI: ...
 
 Pick one choice and return its value. `None` when canceled or when there are no choices.
 
+`description` stays on screen above the list. `searchable` lets `/` filter it.
+
 Copy Text
 
 ```
-CliUI.choose(title: str, choices: Sequence[Choice], *, selected: str = '') -> str | None
+CliUI.choose(title: str, choices: Sequence[Choice], *, selected: str = '', description: str = '', searchable: bool = False) -> str | None
 ```
 
 See [`Choice`](/docs/developer-guide/plugins/sdk/services#choice).
@@ -149,10 +171,12 @@ CliUI.confirm(prompt: str, *, default: bool = False) -> bool
 
 Pick one model from the supplied identifiers.
 
+With `provider`, the provider ID that serves them, the list shows Hermes' prices and an expensive choice asks for confirmation.
+
 Copy Text
 
 ```
-CliUI.prompt_model(models: Sequence[str], *, current: str = '', title: str = 'Select model:') -> str | None
+CliUI.prompt_model(models: Sequence[str], *, current: str = '', title: str = 'Select model:', provider: str | None = None) -> str | None
 ```
 
 ## [CommandContext](#command-context)Copy Anchor Link

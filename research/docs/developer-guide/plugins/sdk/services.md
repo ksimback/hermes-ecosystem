@@ -35,7 +35,15 @@ BackendInfo(
 
 The backend families' selection, and the settings of the plugin's own backends.
 
-The family is `delegation` (`delegation.backend`); another family raises `ValueError`. Every write goes to the active profile's config.yaml in one locked transaction and raises `PermissionError` on a package-manager-managed install.
+Each family keeps its selection and each backend's own settings in config.yaml:
+
+-   `delegation`: `delegation.backend` and `delegation.backends.<name>`
+-   `tts`: `tts.provider` and `tts.<name>`
+-   `transcription`: `stt.provider` and `stt.<name>`
+-   `web`: `web.backend` and `web.<name>`
+-   `browser`: `browser.cloud_provider` and `browser.<name>`
+
+`list` and `section` answer for `delegation` only; an unsupported family raises `ValueError`. Every write goes to the active profile's config.yaml in one locked transaction and raises `PermissionError` on a package-manager-managed install. Outside `delegation`, changing a value the administrator pins raises it too. A key Remote Config locks refuses the whole write.
 
 `from hermes_sdk import Backends` or `from hermes_sdk.services import Backends`
 
@@ -59,7 +67,7 @@ See [`BackendInfo`](/docs/developer-guide/plugins/sdk/services#backend-info).
 
 ### [Backends.selected](#backends-selected)Copy Anchor Link
 
-The family's saved choice (Hermes' default when unset).
+The family's saved choice. Unset is `default` for `delegation` and empty for the others, where Hermes picks one itself.
 
 Copy Text
 
@@ -72,6 +80,8 @@ Backends.selected(family: str) -> str
 Save _name_ as the family's choice.
 
 Running sessions keep what they were built with and pick it up from their next session. `now` (the command being run) rebuilds that conversation's tools at its next turn instead (one prompt-cache break; never a fork's or a subagent's). Raises `ValueError` for a backend that cannot run, before anything is written, and when `now` names no conversation.
+
+Outside `delegation`, _name_ must be a provider this plugin registered (a web provider's keyless tier counts as able to run), and `now` raises `ValueError`, as does a name Hermes would not resolve to that provider (a command provider of the same name, for example). A call during a model's turn or tool call raises `PermissionError`, and under `plugins.isolation: host` so does one from a background thread or task: only the user's own command, CLI, dashboard or setup action may change the choice.
 
 Copy Text
 
@@ -95,12 +105,12 @@ See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
 ### [Backends.config](#backends-config)Copy Anchor Link
 
-The settings block of backend _name_, one this plugin registered (a delegation backend's is `delegation.backends.<name>`), as config.yaml has it now; empty when unset.
+The settings block of backend _name_, one this plugin registered, as config.yaml has it now; empty when unset.
 
 Copy Text
 
 ```
-Backends.config(name: str) -> Mapping[str, Json]
+Backends.config(name: str, *, family: str = 'delegation') -> Mapping[str, Json]
 ```
 
 See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
@@ -109,10 +119,12 @@ See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
 Read-modify-write that block: _change_ edits a copy in place and the result is saved in one transaction. When config.yaml changes in between, _change_ runs again on the new block. A backend this plugin did not register raises `ValueError`.
 
+`select=True` also makes _name_ the family's choice in that transaction, under the rules of `select`.
+
 Copy Text
 
 ```
-Backends.update_config(name: str, change: Callable[[dict[str, Json]], None]) -> None
+Backends.update_config(name: str, change: Callable[[dict[str, Json]], None], *, family: str = 'delegation', select: bool = False) -> None
 ```
 
 See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
@@ -290,9 +302,17 @@ class HostSettings(Protocol): ...
 
 ### [HostSettings.get](#host-settings-get)Copy Anchor Link
 
-`display.language` or `terminal.backend`, as config.yaml sets it or Hermes' default.
+One setting as config.yaml has it, or Hermes' default. `None` when unset or not a scalar.
 
-Any other key raises `ValueError`.
+-   `display.language`
+-   `terminal`: `backend`, `cwd`, `home_mode`
+-   `browser`: `cloud_provider`, `engine`, `headed`, `command_timeout`, `inactivity_timeout`, `allow_private_urls`, `auto_local_for_private_urls`, `use_real_profile`, `dialog_policy`, `dialog_timeout_s`, `restrict_evaluate`, `allow_unsafe_evaluate`, `snapshot_threshold`
+-   `web`: `backend`, `search_backend`, `extract_backend`, `extract_char_limit`, `keyless_fallback`, `keyless_rescue`, `cache_enabled`, `cache_ttl_minutes`
+-   `gateway`: `trust_env`, `max_inbound_media_bytes`
+-   `voice`: `silence_threshold`, `voice_chat_mode`
+-   `auxiliary.vision`: `provider`, `model`, `base_url` (without credentials), `timeout`, `temperature`
+
+A plugin also reads the keys named after itself: `terminal.<plugin>_*` (dashes become underscores) and `browser.<plugin>.*`, except names that hold a credential and keys that belong to another installed plugin. Any other key raises `ValueError`.
 
 Copy Text
 
@@ -606,6 +626,18 @@ MediaService.save_inbound(data: bytes, *, filename: str = '', mime_type: str = '
 
 See [`Attachment`](/docs/developer-guide/plugins/sdk/platform#attachment).
 
+### [MediaService.max\_inbound\_bytes](#media-service-max-inbound-bytes)Copy Anchor Link
+
+The largest received file the user lets Hermes hold in memory. `0` means no limit.
+
+Check a file's announced size before downloading it.
+
+Copy Text
+
+```
+MediaService.max_inbound_bytes() -> int
+```
+
 ### [MediaService.accepts\_images](#media-service-accepts-images)Copy Anchor Link
 
 Whether the current model route accepts images inline in tool results.
@@ -665,6 +697,18 @@ Copy Text
 
 ```
 ModelServices.login_dir: Path
+```
+
+### [ModelServices.cli\_prefix](#model-services-cli-prefix)Copy Anchor Link
+
+How a command for the serving profile starts, for instructions a user copies.
+
+`hermes` for the default profile, `hermes -p <name>` for a named one. Also `hermes -p default` while another profile is the user's active one, since a bare `hermes` would open that profile.
+
+Copy Text
+
+```
+ModelServices.cli_prefix: str
 ```
 
 ### [ModelServices.owner\_setting](#model-services-owner-setting)Copy Anchor Link
@@ -781,10 +825,12 @@ See [`OAuthResponse`](/docs/developer-guide/plugins/sdk/services#oauth-response)
 
 Run the browser sign-in in the user's terminal. Refused where nobody can answer it.
 
+`redirect_uri` replaces the declared one for this sign-in, for a user whose own OAuth app lists another. It must be `http` or `https` on `127.0.0.1` or `localhost` with a port; for `https` Hermes serves a temporary self-signed certificate that the browser warns about. `scopes` asks for fewer of the declared scopes, never for others.
+
 Copy Text
 
 ```
-OAuthService.sign_in(client: str, *, open_browser: bool = True, timeout: float | None = None) -> OAuthStatus
+OAuthService.sign_in(client: str, *, open_browser: bool = True, timeout: float | None = None, redirect_uri: str | None = None, scopes: Sequence[str] | None = None) -> OAuthStatus
 ```
 
 See [`OAuthStatus`](/docs/developer-guide/plugins/sdk/services#oauth-status).
@@ -808,7 +854,14 @@ The stored sign-in for one declared client, without any token.
 Copy Text
 
 ```
-OAuthStatus(client: str, state: OAuthState, expires_at: float | None = None)
+OAuthStatus(
+    client: str,
+    state: OAuthState,
+    expires_at: float | None = None,
+    scopes: tuple[str, ...] = (),
+    refreshable: bool = False,
+    revoked_reason: str | None = None,
+)
 ```
 
 See [`OAuthState`](/docs/developer-guide/plugins/sdk/services#oauth-state).
@@ -911,6 +964,28 @@ Copy Text
 PolicyService.cache_path(path: str) -> str
 ```
 
+### [PolicyService.protected\_paths](#policy-service-protected-paths)Copy Anchor Link
+
+Credential files and directories `check_write` refuses, sorted; a directory ends in a separator.
+
+`home` selects the user home to list. By default it covers each home Hermes guards.
+
+Copy Text
+
+```
+PolicyService.protected_paths(home: str | Path | None = None) -> tuple[str, ...]
+```
+
+### [PolicyService.connected\_platforms](#policy-service-connected-platforms)Copy Anchor Link
+
+Messaging platforms this profile's running gateway reports connected, sorted. Empty when none runs.
+
+Copy Text
+
+```
+PolicyService.connected_platforms() -> tuple[str, ...]
+```
+
 ## [PostedMessage](#posted-message)Copy Anchor Link
 
 A message this plugin posted in the session's chat. A refused post has `ok` False and an `error` code.
@@ -941,14 +1016,14 @@ PostedMessage.edit(text: str) -> PostedMessage
 
 ## [ProcessRole](#process-role)Copy Anchor Link
 
-What the Hermes parent process is running as.
+What the Hermes parent process is running as. `serve`: a `hermes serve` or `hermes dashboard` backend.
 
 `from hermes_sdk import ProcessRole` or `from hermes_sdk.services import ProcessRole`
 
 Copy Text
 
 ```
-ProcessRole = Literal['gateway', 'tui', 'cli', 'worker']
+ProcessRole = Literal['gateway', 'tui', 'cli', 'worker', 'serve']
 ```
 
 ## [Profiles](#profiles)Copy Anchor Link
@@ -995,6 +1070,36 @@ Copy Text
 RedactionService.redact_registered(text: str) -> str
 ```
 
+### [RedactionService.redact\_value](#redaction-service-redact-value)Copy Anchor Link
+
+Copy a JSON value with secrets masked in its strings, keys and credential-named fields.
+
+Keys that become equal once masked are numbered, as in `*** (2)`, so no entry is lost.
+
+Tuples become lists. A structure Hermes cannot verify comes back as a placeholder. Raises `TypeError` or `ValueError` for a value that is not JSON or is too large.
+
+Copy Text
+
+```
+RedactionService.redact_value(value: object) -> Json
+```
+
+See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
+
+### [RedactionService.proxy\_error](#redaction-service-proxy-error)Copy Anchor Link
+
+Text for a failed request that repeats no proxy credential.
+
+Pass the request's target URLs, and name a proxy your plugin chose with `proxy`. If a proxy that could have carried the request holds credentials, a path or a query, the answer names only the error type and the proxy host. Otherwise it is the error text after `redact`.
+
+A proxy URL with a login is also recognized among `urls`, but one without an `@` is not. A target with both an explicit port and an `@` in its path may be taken for such a proxy.
+
+Copy Text
+
+```
+RedactionService.proxy_error(exc: BaseException | str, *urls: str, proxy: str | None = None) -> str
+```
+
 ## [SecretsReader](#secrets-reader)Copy Anchor Link
 
 Only names in requires\_env or optional\_env are available.
@@ -1029,7 +1134,7 @@ SecretsReader.location() -> str
 
 ## [SecretsService](#secrets-service)Copy Anchor Link
 
-Declared secrets of the active profile, readable and, for `requires_env` names, writable.
+Declared secrets of the active profile, readable and writable.
 
 `from hermes_sdk import SecretsService` or `from hermes_sdk.services import SecretsService`
 
@@ -1063,14 +1168,24 @@ SecretsService.location() -> str
 
 ### [SecretsService.set](#secrets-service-set)Copy Anchor Link
 
-Save a `requires_env` value to the active profile's environment file.
+Save a `requires_env` or `optional_env` value to the active profile's environment file.
 
-Raises `ValueError` for any other name and for a name the administrator pins.
+Raises `ValueError` for any other name, a name Hermes reads, one that another installed plugin requires (`requires_env`, or a required `config_schema` secret), and one the administrator pins. Plugins that all list a name as optional share it.
 
 Copy Text
 
 ```
 SecretsService.set(name: str, value: str) -> None
+```
+
+### [SecretsService.delete](#secrets-service-delete)Copy Anchor Link
+
+Remove a declared value from that file, under the same rules. A name the file does not hold is ignored, so a value the shell exports stays.
+
+Copy Text
+
+```
+SecretsService.delete(name: str) -> None
 ```
 
 ## [Services](#services)Copy Anchor Link
@@ -1098,10 +1213,11 @@ class Services:
     cron: CronService
     mcp: McpService
     host_settings: HostSettings
+    events: EventService = field(default_factory=_unavailable_events)
     state: StateService = field(default_factory=_unavailable_state, kw_only=True)
 ```
 
-See [`SettingsService`](/docs/developer-guide/plugins/sdk/services#settings-service), [`SecretsService`](/docs/developer-guide/plugins/sdk/services#secrets-service), [`LlmService`](/docs/developer-guide/plugins/sdk/services#llm-service), [`RedactionService`](/docs/developer-guide/plugins/sdk/services#redaction-service), [`PolicyService`](/docs/developer-guide/plugins/sdk/services#policy-service), [`OAuthService`](/docs/developer-guide/plugins/sdk/services#oauth-service), [`SessionReader`](/docs/developer-guide/plugins/sdk/services#session-reader), [`Backends`](/docs/developer-guide/plugins/sdk/services#backends), [`HttpService`](/docs/developer-guide/plugins/sdk/services#http-service), [`ModelFacts`](/docs/developer-guide/plugins/sdk/models#model-facts), [`ToolsService`](/docs/developer-guide/plugins/sdk/services#tools-service), [`CronService`](/docs/developer-guide/plugins/sdk/services#cron-service), [`McpService`](/docs/developer-guide/plugins/sdk/services#mcp-service), [`HostSettings`](/docs/developer-guide/plugins/sdk/services#host-settings), [`StateService`](/docs/developer-guide/plugins/sdk/services#state-service).
+See [`SettingsService`](/docs/developer-guide/plugins/sdk/services#settings-service), [`SecretsService`](/docs/developer-guide/plugins/sdk/services#secrets-service), [`LlmService`](/docs/developer-guide/plugins/sdk/services#llm-service), [`RedactionService`](/docs/developer-guide/plugins/sdk/services#redaction-service), [`PolicyService`](/docs/developer-guide/plugins/sdk/services#policy-service), [`OAuthService`](/docs/developer-guide/plugins/sdk/services#oauth-service), [`SessionReader`](/docs/developer-guide/plugins/sdk/services#session-reader), [`Backends`](/docs/developer-guide/plugins/sdk/services#backends), [`HttpService`](/docs/developer-guide/plugins/sdk/services#http-service), [`ModelFacts`](/docs/developer-guide/plugins/sdk/models#model-facts), [`ToolsService`](/docs/developer-guide/plugins/sdk/services#tools-service), [`CronService`](/docs/developer-guide/plugins/sdk/services#cron-service), [`McpService`](/docs/developer-guide/plugins/sdk/services#mcp-service), [`HostSettings`](/docs/developer-guide/plugins/sdk/services#host-settings), [`EventService`](/docs/developer-guide/plugins/sdk/services#event-service), [`StateService`](/docs/developer-guide/plugins/sdk/services#state-service).
 
 ### [Services.media](#services-media)Copy Anchor Link
 
@@ -1194,6 +1310,28 @@ Copy Text
 ```
 Services.data_dir: Path
 ```
+
+### [Services.legacy\_data\_dir](#services-legacy-data-dir)Copy Anchor Link
+
+Where `ctx.state.data_dir` kept this plugin's files, for moving them to `data_dir`. Not created.
+
+Copy Text
+
+```
+Services.legacy_data_dir: Path
+```
+
+### [Services.curated\_memory](#services-curated-memory)Copy Anchor Link
+
+Text of the serving profile's curated memory file, read-only. Empty when missing or unreadable.
+
+Copy Text
+
+```
+Services.curated_memory(target: CuratedMemory) -> str
+```
+
+See [`CuratedMemory`](/docs/developer-guide/plugins/sdk/services#curated-memory).
 
 ### [Services.profile\_home](#services-profile-home)Copy Anchor Link
 
@@ -1550,6 +1688,20 @@ Copy Text
 SettingsService.provider(family: str, name: str, key: str, default: object = None) -> object
 ```
 
+### [SettingsService.platform](#settings-service-platform)Copy Anchor Link
+
+The `platforms.<name>` settings of a platform this plugin declared, read fresh each time.
+
+Raises `ValueError` for any other platform, and in `@plugin.setup`, which runs before Hermes registers the platform.
+
+Copy Text
+
+```
+SettingsService.platform(name: str) -> PlatformSettings
+```
+
+See [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings).
+
 ## [SetupContext](#setup-context)Copy Anchor Link
 
 Profile services available before this plugin receives calls.
@@ -1712,6 +1864,42 @@ CronExecution(
 )
 ```
 
+## [CuratedMemory](#curated-memory)Copy Anchor Link
+
+`user`: the profile's `USER.md`. `memory`: the agent's own notes in `MEMORY.md`.
+
+`from hermes_sdk.services import CuratedMemory`
+
+Copy Text
+
+```
+CuratedMemory = Literal['user', 'memory']
+```
+
+## [EventService](#event-service)Copy Anchor Link
+
+Send this plugin's own events to connected Hermes clients.
+
+`from hermes_sdk.services import EventService`
+
+Copy Text
+
+```
+class EventService(Protocol): ...
+```
+
+### [EventService.emit](#event-service-emit)Copy Anchor Link
+
+Broadcast `plugin.<plugin id>.<event>` with a JSON object to every connected client.
+
+`True` means Hermes accepted the event, not that a client was connected. Raises `ValueError` for an event name or plugin ID that cannot form one, and `TypeError` for a payload that is not JSON.
+
+Copy Text
+
+```
+EventService.emit(event: str, payload: Mapping[str, object] | None = None) -> bool
+```
+
 ## [IdleTaskRun](#idle-task-run)Copy Anchor Link
 
 What the task function receives: plain data, so it crosses the isolated plugin host too (the plugin reaches its own `ctx` through the closure that registered the task).
@@ -1865,6 +2053,18 @@ Copy Text
 
 ```
 Transcript(text: str, provider: str)
+```
+
+## [is\_default\_soul](#is_default_soul)Copy Anchor Link
+
+Whether _text_ is a `SOUL.md` Hermes wrote itself, current or older, that nobody edited.
+
+`from hermes_sdk.services import is_default_soul`
+
+Copy Text
+
+```
+is_default_soul(text: str) -> bool
 ```
 
 [Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/sdk/services.md)

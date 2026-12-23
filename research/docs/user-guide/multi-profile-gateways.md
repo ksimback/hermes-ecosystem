@@ -184,7 +184,11 @@ entry = run_elsewhere("ops")                     # entry.plugin == "my-plugin"; 
 clear_profile_run_elsewhere("ops", "my-plugin")  # once that backend has stopped
 ```
 
-`mark_profile_run_elsewhere` and `clear_profile_run_elsewhere` raise `ValueError` for a marker another plugin owns. Other writers write the file under a name that starts with `.` in that folder and rename it over `<profile>.json`. Only a missing folder means that nothing is marked: if anything else is in its place, or it cannot be read, the host runs no agent until that is fixed. The one exception is a process that is denied the folder. The plugin keeps the folder out of the backend it runs, so such a process applies none of these refusals, and that backend keeps running its own agent. To run the agent on this host again, turn it off in the plugin. If the plugin is no longer installed or no longer loads, the refusal names the marker file: deleting that file lets Hermes run the agent on this host again. Do not delete it while the plugin still runs the agent.
+`mark_profile_run_elsewhere` and `clear_profile_run_elsewhere` raise `ValueError` for a marker another plugin owns. Other writers write the file under a name that starts with `.` in that folder and rename it over `<profile>.json`. Only a missing folder means that nothing is marked: if anything else is in its place, or it cannot be read, the host runs no agent until that is fixed. The one exception is a process that is denied the folder. The plugin keeps the folder out of the backend it runs, so such a process applies none of these refusals, and that backend keeps running its own agent. To run the agent on this host again, turn it off in the plugin.
+
+Hermes refuses to remove a plugin while a marker of any agent names it. It refuses to disable one for the agent whose marker names it, and for the default agent while any marker does. Turn the agent off in the plugin first. `hermes plugins remove <name> --force` and `hermes plugins disable <name> --force` go ahead anyway and leave the marker in place.
+
+If the plugin is no longer installed or no longer loads, the refusal names the marker file: deleting that file lets Hermes run the agent on this host again. Do not delete it while the plugin still runs the agent.
 
 ### [No new per-agent gateways](#no-new-per-profile-gateways)Copy Anchor Link
 

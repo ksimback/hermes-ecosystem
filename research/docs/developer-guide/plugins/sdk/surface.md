@@ -103,17 +103,17 @@ See [`ApprovalRequest`](/docs/developer-guide/plugins/sdk/surface#approval-reque
 
 ## [PromptContent](#prompt-content)Copy Anchor Link
 
-Static text or a synchronous renderer of session-specific text.
+Static text or a synchronous renderer of session-specific text, optionally taking `services` too.
 
 `from hermes_sdk.surface import PromptContent`
 
 Copy Text
 
 ```
-PromptContent: TypeAlias = str | Callable[[PromptSession], str]
+PromptContent: TypeAlias = str | Callable[[PromptSession], str] | Callable[[PromptSession, Services], str]
 ```
 
-See [`PromptSession`](/docs/developer-guide/plugins/sdk/surface#prompt-session).
+See [`PromptSession`](/docs/developer-guide/plugins/sdk/surface#prompt-session), [`Services`](/docs/developer-guide/plugins/sdk/services#services).
 
 ## [PromptSession](#prompt-session)Copy Anchor Link
 

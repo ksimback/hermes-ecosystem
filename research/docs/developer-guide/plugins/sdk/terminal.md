@@ -171,6 +171,18 @@ Copy Text
 TerminalEnvironmentProvider.post_setup() -> None
 ```
 
+### [TerminalEnvironmentProvider.post\_setup\_with\_ui](#terminal-environment-provider-post-setup-with-ui)Copy Anchor Link
+
+What `hermes setup` calls. Runs `post_setup`, with _ui_ when the override declares it.
+
+Copy Text
+
+```
+TerminalEnvironmentProvider.post_setup_with_ui(ui: CliUI) -> None
+```
+
+See [`CliUI`](/docs/developer-guide/plugins/sdk/commands#cli-ui).
+
 ### [TerminalEnvironmentProvider.doctor\_checks](#terminal-environment-provider-doctor-checks)Copy Anchor Link
 
 `hermes doctor` rows `(ok, label, detail)`; default reflects `is_available`.

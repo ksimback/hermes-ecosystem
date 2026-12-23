@@ -3325,17 +3325,17 @@ Re-pin catalog installs to the reviewed catalog SHA, or update a custom Git inst
 
 With no name: list every installed plugin that has an update `update <name>` can apply (catalog re-pin or Git pull) plus the ones it skips and why, then ask `Update all N? [Y/n]` and update each through the single-plugin path (per-plugin consent prompts still apply). One failure does not stop the rest; exits 1 if any failed. Without a terminal nothing is updated unless `--yes` is passed; `--yes` keeps consent fail-closed (new capabilities stay ungranted).
 
-`remove <name>` (aliases: `rm`, `uninstall`)
+`remove <name> [--force]` (aliases: `rm`, `uninstall`)
 
-Remove an installed plugin.
+Remove an installed plugin. Refused while the plugin [runs an agent elsewhere](/docs/user-guide/multi-profile-gateways#profiles-a-plugin-runs-elsewhere), unless `--force` is passed.
 
 `enable <name>`
 
 Enable a disabled plugin.
 
-`disable <name>`
+`disable <name> [--force]`
 
-Disable a plugin without removing it.
+Disable a plugin without removing it. Refused while the plugin [runs an agent elsewhere](/docs/user-guide/multi-profile-gateways#profiles-a-plugin-runs-elsewhere), unless `--force` is passed.
 
 `config <name>` (aliases: `configure`, `settings`)
 

@@ -276,6 +276,12 @@ whole module
 
 developer-guide / plugins docs
 
+`hermes_sdk.gemini`
+
+whole module
+
+developer-guide / plugins docs
+
 `hermes_sdk.hooks`
 
 whole module

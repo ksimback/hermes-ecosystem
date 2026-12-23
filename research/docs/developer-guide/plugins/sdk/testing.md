@@ -10,6 +10,40 @@ No minimum Hermes Agent version has been announced.
 
 Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
+## [FakeEvents](#fake-events)Copy Anchor Link
+
+In-memory `EventService` recording every broadcast.
+
+`from hermes_sdk.testing import FakeEvents`
+
+Copy Text
+
+```
+FakeEvents()
+```
+
+### [FakeEvents.emitted](#fake-events-emitted)Copy Anchor Link
+
+Event names, without the plugin prefix, and payloads, oldest first.
+
+Copy Text
+
+```
+FakeEvents.emitted: list[tuple[str, dict[str, Json]]] = []
+```
+
+See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
+
+### [FakeEvents.emit](#fake-events-emit)Copy Anchor Link
+
+Record a copy of the event. Raises `ValueError` for an event name Hermes refuses.
+
+Copy Text
+
+```
+FakeEvents.emit(event: str, payload: Mapping[str, object] | None = None) -> bool
+```
+
 ## [FakeLlm](#fake-llm)Copy Anchor Link
 
 In-memory `LlmService` recording calls and returning stubbed replies.
@@ -132,12 +166,12 @@ See [`OAuthResponse`](/docs/developer-guide/plugins/sdk/services#oauth-response)
 
 ### [FakeOAuth.sign\_in](#fake-oauth-sign-in)Copy Anchor Link
 
-Mark the client signed in without opening a browser.
+Mark the client signed in, with any requested scopes, without opening a browser.
 
 Copy Text
 
 ```
-FakeOAuth.sign_in(client: str, *, open_browser: bool = True, timeout: float | None = None) -> OAuthStatus
+FakeOAuth.sign_in(client: str, *, open_browser: bool = True, timeout: float | None = None, redirect_uri: str | None = None, scopes: Sequence[str] | None = None) -> OAuthStatus
 ```
 
 See [`OAuthStatus`](/docs/developer-guide/plugins/sdk/services#oauth-status).
@@ -161,7 +195,7 @@ In-memory `PolicyService` with configurable denials and blocked hosts.
 Copy Text
 
 ```
-FakePolicy(*, version: str = '0.0.0-test', managed: set[str] | frozenset[str] = frozenset(), denied_reads: set[str] | frozenset[str] = frozenset(), denied_writes: set[str] | frozenset[str] = frozenset(), blocked_hosts: set[str] | frozenset[str] = frozenset())
+FakePolicy(*, version: str = '0.0.0-test', managed: set[str] | frozenset[str] = frozenset(), denied_reads: set[str] | frozenset[str] = frozenset(), denied_writes: set[str] | frozenset[str] = frozenset(), blocked_hosts: set[str] | frozenset[str] = frozenset(), connected_platforms: Sequence[str] = ())
 ```
 
 ### [FakePolicy.version](#fake-policy-version)Copy Anchor Link
@@ -236,6 +270,26 @@ Copy Text
 FakePolicy.cache_path(path: str) -> str
 ```
 
+### [FakePolicy.protected\_paths](#fake-policy-protected-paths)Copy Anchor Link
+
+The configured `denied_writes`, sorted, whatever the home.
+
+Copy Text
+
+```
+FakePolicy.protected_paths(home: str | Path | None = None) -> tuple[str, ...]
+```
+
+### [FakePolicy.connected\_platforms](#fake-policy-connected-platforms)Copy Anchor Link
+
+The configured platforms, sorted.
+
+Copy Text
+
+```
+FakePolicy.connected_platforms() -> tuple[str, ...]
+```
+
 ## [FakeRedaction](#fake-redaction)Copy Anchor Link
 
 In-memory `RedactionService` masking configured literal values.
@@ -266,6 +320,30 @@ Copy Text
 
 ```
 FakeRedaction.redact_registered(text: str) -> str
+```
+
+### [FakeRedaction.redact\_value](#fake-redaction-redact-value)Copy Anchor Link
+
+`redact` applied to every string and key. Key names are not judged.
+
+Copy Text
+
+```
+FakeRedaction.redact_value(value: object) -> Json
+```
+
+See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
+
+### [FakeRedaction.proxy\_error](#fake-redaction-proxy-error)Copy Anchor Link
+
+`redact` applied to the error text, or the host's own answer for a `proxy` with a secret.
+
+No proxy environment is read and `urls` are not searched for a proxy.
+
+Copy Text
+
+```
+FakeRedaction.proxy_error(exc: BaseException | str, *urls: str, proxy: str | None = None) -> str
 ```
 
 ## [FakeSecrets](#fake-secrets)Copy Anchor Link
@@ -300,6 +378,16 @@ Copy Text
 FakeSecrets.set(name: str, value: str) -> None
 ```
 
+### [FakeSecrets.delete](#fake-secrets-delete)Copy Anchor Link
+
+Remove a value if present. Raises `ValueError` for reserved or undeclared names.
+
+Copy Text
+
+```
+FakeSecrets.delete(name: str) -> None
+```
+
 ### [FakeSecrets.location](#fake-secrets-location)Copy Anchor Link
 
 Return the configured label.
@@ -321,10 +409,20 @@ Missing network, history, scheduler, inventory and routing operations raise inst
 Copy Text
 
 ```
-FakeServices(*, settings: Mapping[str, object] | FakeSettings | None = None, secrets: Mapping[str, str] | FakeSecrets | None = None, state: Mapping[str, object] | FakeState | None = None, session_id: str = '', cwd: str | Path | None = None, surface: str = 'test', llm: FakeLlm | None = None, redaction: FakeRedaction | None = None, policy: FakePolicy | None = None, oauth: FakeOAuth | None = None, providers: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset(), profile_home: str | Path | None = None, profile: str = 'default', process_role: ProcessRole = 'cli', session: FakeSession | None = None, http: HttpService | None = None, sessions: SessionReader | None = None, models: ModelFacts | None = None, backends: Backends | None = None, tools: ToolsService | None = None, cron: CronService | None = None, mcp: McpService | None = None, host_settings: HostSettings | None = None, media: MediaService | None = None, inventory: Callable[[], PluginInventory] = _offline, skills: tuple[SkillInfo, ...] = ())
+FakeServices(*, settings: Mapping[str, object] | FakeSettings | None = None, secrets: Mapping[str, str] | FakeSecrets | None = None, state: Mapping[str, object] | FakeState | None = None, session_id: str = '', cwd: str | Path | None = None, surface: str = 'test', llm: FakeLlm | None = None, redaction: FakeRedaction | None = None, policy: FakePolicy | None = None, oauth: FakeOAuth | None = None, providers: set[tuple[str, str]] | frozenset[tuple[str, str]] = frozenset(), profile_home: str | Path | None = None, profile: str = 'default', process_role: ProcessRole = 'cli', session: FakeSession | None = None, http: HttpService | None = None, sessions: SessionReader | None = None, models: ModelFacts | None = None, backends: Backends | None = None, tools: ToolsService | None = None, cron: CronService | None = None, mcp: McpService | None = None, host_settings: HostSettings | None = None, media: MediaService | None = None, inventory: Callable[[], PluginInventory] = _offline, skills: tuple[SkillInfo, ...] = (), curated_memory: Mapping[CuratedMemory, str] | None = None)
 ```
 
-See [`FakeSettings`](/docs/developer-guide/plugins/sdk/testing#fake-settings), [`FakeSecrets`](/docs/developer-guide/plugins/sdk/testing#fake-secrets), [`FakeState`](/docs/developer-guide/plugins/sdk/testing#fake-state), [`FakeLlm`](/docs/developer-guide/plugins/sdk/testing#fake-llm), [`FakeRedaction`](/docs/developer-guide/plugins/sdk/testing#fake-redaction), [`FakePolicy`](/docs/developer-guide/plugins/sdk/testing#fake-policy), [`FakeOAuth`](/docs/developer-guide/plugins/sdk/testing#fake-oauth), [`ProcessRole`](/docs/developer-guide/plugins/sdk/services#process-role), [`FakeSession`](/docs/developer-guide/plugins/sdk/testing#fake-session), [`HttpService`](/docs/developer-guide/plugins/sdk/services#http-service), [`SessionReader`](/docs/developer-guide/plugins/sdk/services#session-reader), [`ModelFacts`](/docs/developer-guide/plugins/sdk/models#model-facts), [`Backends`](/docs/developer-guide/plugins/sdk/services#backends), [`ToolsService`](/docs/developer-guide/plugins/sdk/services#tools-service), [`CronService`](/docs/developer-guide/plugins/sdk/services#cron-service), [`McpService`](/docs/developer-guide/plugins/sdk/services#mcp-service), [`HostSettings`](/docs/developer-guide/plugins/sdk/services#host-settings), [`MediaService`](/docs/developer-guide/plugins/sdk/services#media-service), [`PluginInventory`](/docs/developer-guide/plugins/sdk/services#plugin-inventory), [`SkillInfo`](/docs/developer-guide/plugins/sdk/services#skill-info).
+See [`FakeSettings`](/docs/developer-guide/plugins/sdk/testing#fake-settings), [`FakeSecrets`](/docs/developer-guide/plugins/sdk/testing#fake-secrets), [`FakeState`](/docs/developer-guide/plugins/sdk/testing#fake-state), [`FakeLlm`](/docs/developer-guide/plugins/sdk/testing#fake-llm), [`FakeRedaction`](/docs/developer-guide/plugins/sdk/testing#fake-redaction), [`FakePolicy`](/docs/developer-guide/plugins/sdk/testing#fake-policy), [`FakeOAuth`](/docs/developer-guide/plugins/sdk/testing#fake-oauth), [`ProcessRole`](/docs/developer-guide/plugins/sdk/services#process-role), [`FakeSession`](/docs/developer-guide/plugins/sdk/testing#fake-session), [`HttpService`](/docs/developer-guide/plugins/sdk/services#http-service), [`SessionReader`](/docs/developer-guide/plugins/sdk/services#session-reader), [`ModelFacts`](/docs/developer-guide/plugins/sdk/models#model-facts), [`Backends`](/docs/developer-guide/plugins/sdk/services#backends), [`ToolsService`](/docs/developer-guide/plugins/sdk/services#tools-service), [`CronService`](/docs/developer-guide/plugins/sdk/services#cron-service), [`McpService`](/docs/developer-guide/plugins/sdk/services#mcp-service), [`HostSettings`](/docs/developer-guide/plugins/sdk/services#host-settings), [`MediaService`](/docs/developer-guide/plugins/sdk/services#media-service), [`PluginInventory`](/docs/developer-guide/plugins/sdk/services#plugin-inventory), [`SkillInfo`](/docs/developer-guide/plugins/sdk/services#skill-info), [`CuratedMemory`](/docs/developer-guide/plugins/sdk/services#curated-memory).
+
+### [FakeServices.events](#fake-services-events)Copy Anchor Link
+
+Copy Text
+
+```
+FakeServices.events = FakeEvents()
+```
+
+See [`FakeEvents`](/docs/developer-guide/plugins/sdk/testing#fake-events).
 
 ### [FakeServices.disposed](#fake-services-disposed)Copy Anchor Link
 
@@ -346,6 +444,16 @@ Copy Text
 
 ```
 FakeServices.data_dir: Path
+```
+
+### [FakeServices.legacy\_data\_dir](#fake-services-legacy-data-dir)Copy Anchor Link
+
+Temporary stand-in for the plugin's `ctx.state` directory, removed on `dispose()`. Not created.
+
+Copy Text
+
+```
+FakeServices.legacy_data_dir: Path
 ```
 
 ### [FakeServices.profile\_home](#fake-services-profile-home)Copy Anchor Link
@@ -457,8 +565,22 @@ In-memory `SettingsService` supporting dotted keys and provider settings.
 Copy Text
 
 ```
-FakeSettings(initial: Mapping[str, object] | None = None, *, provider_settings: Mapping[tuple[str, str, str], object] | None = None)
+FakeSettings(initial: Mapping[str, object] | None = None, *, provider_settings: Mapping[tuple[str, str, str], object] | None = None, platforms: Mapping[str, PlatformSettings] | None = None)
 ```
+
+See [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings).
+
+### [FakeSettings.platform](#fake-settings-platform)Copy Anchor Link
+
+Return the settings you supplied. Raises `ValueError` for a platform you did not supply.
+
+Copy Text
+
+```
+FakeSettings.platform(name: str) -> PlatformSettings
+```
+
+See [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings).
 
 ### [FakeSettings.get](#fake-settings-get)Copy Anchor Link
 
@@ -589,7 +711,7 @@ No model argument repair or middleware runs here. Invalid arguments raise `Argum
 Copy Text
 
 ```
-TestHost.call_tool(name: str, arguments: Mapping[str, object] | None = None, *, task_id: str | None = None) -> object
+TestHost.call_tool(name: str, arguments: Mapping[str, object] | None = None, *, task_id: str | None = None, conversation_id: str | None = None, user_task: str | None = None) -> object
 ```
 
 ### [TestHost.fire\_hook](#test-host-fire-hook)Copy Anchor Link

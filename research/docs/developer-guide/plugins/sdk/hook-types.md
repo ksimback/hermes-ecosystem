@@ -1003,10 +1003,11 @@ InterruptedCleanup(
     failure_retryable: bool | None = None,
     failure_resets_at: int | float | None = None,
     failure_attempts: int | None = None,
+    conversation_id: ConversationId | None = None,
 )
 ```
 
-See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
+See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
 ## [InvalidResult](#invalid-result)Copy Anchor Link
 
@@ -2066,10 +2067,11 @@ TurnEnded(
     failure_retryable: bool | None = None,
     failure_resets_at: int | float | None = None,
     failure_attempts: int | None = None,
+    conversation_id: ConversationId | None = None,
 )
 ```
 
-See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
+See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
 ## [TurnId](#turn-id)Copy Anchor Link
 
