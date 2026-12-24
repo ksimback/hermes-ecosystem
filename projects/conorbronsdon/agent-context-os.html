@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-context-os — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
+<meta name="description" content="Context OS keeps durable project context and workflows in plain Markdown within a Git-backed repository. Its adapters let supported coding agents use shared…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:title" content="conorbronsdon/agent-context-os — Hermes Atlas">
-<meta property="og:description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
+<meta property="og:description" content="Context OS keeps durable project context and workflows in plain Markdown within a Git-backed repository. Its adapters let supported coding agents use shared…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="conorbronsdon/agent-context-os — Hermes Atlas">
-<meta name="twitter:description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared…">
+<meta name="twitter:description" content="Context OS keeps durable project context and workflows in plain Markdown within a Git-backed repository. Its adapters let supported coding agents use shared…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-context-os&amp;subtitle=Portable%2C+evolving+agent+context+and+workflow+layer+that+works+across+Claude+Code%2C+Codex%2C+Hermes+Agent%2C+OpenClaw%2C+Cursor%2C+Devin+and+other+compatible+coding+agents.+All+backed+by+Gi&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os#software",
   "name": "agent-context-os",
-  "description": "Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.",
+  "description": "Context OS keeps durable project context and workflows in plain Markdown within a Git-backed repository. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts. It also provides selective migration workflows and reviewable handoffs; integrations are opt-in.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os",
   "codeRepository": "https://github.com/conorbronsdon/agent-context-os",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-23T20:16:12.000Z",
+  "dateModified": "2026-12-24T05:44:33.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-23</span>
+    <span><span class="meta-label">updated</span>2026-12-24</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.</p>
+    <p class="summary-text">Context OS keeps durable project context and workflows in plain Markdown within a Git-backed repository. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts. It also provides selective migration workflows and reviewable handoffs; integrations are opt-in.</p>
     <ul class="summary-highlights">
-      <li>Includes adapters for Claude Code, Codex, and other listed agents.</li>
-      <li>Supports selective, reviewable imports of existing context.</li>
-      <li>Integrations are opt-in and are not enabled automatically.</li>
+      <li>Stores project context and workflows in plain Markdown.</li>
+      <li>Provides adapters for multiple coding agents.</li>
+      <li>Uses reviewed proposals and receipts for lifecycle requests.</li>
     </ul>
   </div>
 </section>
@@ -332,6 +332,7 @@ contract</a>.</p>
 priorities, decisions, blockers, and recent handoff. The result is grounded in
 files rather than reconstructed from chat.</p>
 <p>At the end, <code>/end</code> or <code>$end</code> proposes a handoff for review before it updates <code>sessions/</code> and <code>state/</code>. The namespaced <code>$context-end</code> form remains supported.</p>
+<p>Want only the closing step? <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/starter/end.md"><code>starter/end.md</code></a> is a one-file <code>/end</code> for a project that does not use the full template.</p>
 <p><sub>The GIF is scripted with sample data. <a href="docs/start-demo.tape"><code>docs/start-demo.tape</code></a> regenerates it, and <a href="https://github.com/conorbronsdon/agent-context-os/blob/main/docs/demo/start-session.sh"><code>docs/demo/start-session.sh</code></a> contains the transcript. Neither reads your state or calls a model.</sub></p>
 <h3>Daily workflow</h3>
 <p>Start small. Use the core loop for a week, add one active project, then turn a repeated task into a skill when the repetition is clear.</p>

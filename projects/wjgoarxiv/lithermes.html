@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was checked. It can save the result and next step to `HANDOFF.md` so work can resume in a later session in the same project.",
+  "description": "LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report what was checked or remains open. It can save unfinished work and the next step to `HANDOFF.md` for a later session in the same project.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-23T08:20:51.000Z",
+  "dateModified": "2026-12-23T23:30:19.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to define a task goal, write and run a failing test, apply a fix, and report what was checked. It can save the result and next step to `HANDOFF.md` so work can resume in a later session in the same project.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report what was checked or remains open. It can save unfinished work and the next step to `HANDOFF.md` for a later session in the same project.</p>
     <ul class="summary-highlights">
-      <li>Supports task goals, tests, fixes, and check reports</li>
-      <li>Saves handoff notes to `HANDOFF.md`</li>
+      <li>Adds goal-setting and test-checking workflows to Hermes Agent</li>
+      <li>Saves session handoffs to `HANDOFF.md`</li>
       <li>Includes planning, research, and review commands</li>
     </ul>
   </div>
@@ -298,6 +298,13 @@
 </tr>
 </tbody></table>
 <p>The 3D scenes have no request that makes Hermes ask: say yes to the pack question at the end of <code>install</code> (the default is No), or run <code>npx --package @litfamily/lithermes@latest -- lithermes extensions install --family 3dscenes</code>. Rendering needs Blender, which the pack does not install.</p>
+<p>The two pictures below are pack examples; LitHermes itself does not draw them.</p>
+<p><strong>A drawing from <code>lit-schematic</code>,</strong> with the equipment in its real shape: a tank, a pump, a heater and a stirred reactor on one P&amp;ID.</p>
+<p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/showcase/pid-reactor-feed.webp" width="860" alt="Pack example: a P&amp;ID of a reactor feed train in black line work. Feed tank TK-101, pump P-101, heater E-101 and stirred reactor R-101 are drawn in front view, with control valves TV-201 and LV-101, relief valve PSV-101, instrument bubbles, a legend and a title block."></p>
+
+<p><strong>A 3D picture from <code>3d-plant</code>,</strong> which built this gas hydrate lab rig from a P&amp;ID of its own.</p>
+<p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/showcase/3d-lab-rig.webp" width="860" alt="Pack example: a photoreal render of a gas hydrate lab rig. A red gas cylinder stands beside a bench with a syringe pump, a gas chromatograph and a steel view cell in a glass water bath, and two black hoses join the bath to a chiller on the floor."></p>
+
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/skills.md#moved-to-wjgoarxiv-skills">Installing by hand, updating and removing them</a></p>
 <h3>Check, update, remove</h3>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes doctor --offline   # is everything in place?

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify facts that may need adding,…">
+<meta name="description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify facts that may need adding,…">
+<meta property="og:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify facts that may need adding,…">
+<meta name="twitter:description" content="hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify facts that may need adding, updating, or cleanup, then wakes the agent only when there is something to decide; the agent applies proposals through its regular memory tool. An optional cloud judge is off by default.",
+  "description": "hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; its rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-23T17:09:58.000Z",
+  "dateModified": "2026-12-24T00:24:30.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-23</span>
+    <span><span class="meta-label">updated</span>2026-12-24</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a Python-based nightly memory consolidation tool for Hermes Agent. It uses deterministic rules to identify facts that may need adding, updating, or cleanup, then wakes the agent only when there is something to decide; the agent applies proposals through its regular memory tool. An optional cloud judge is off by default.</p>
+    <p class="summary-text">hermes-dreaming is a nightly, deterministic memory-consolidation plugin for Hermes Agent. A Python script checks conversations and stored memory, then wakes the agent only when there is something to decide; its rules do not call an LLM or write memory, and the agent applies proposals through the regular memory tool.</p>
     <ul class="summary-highlights">
-      <li>Checks human conversations for corroboration across distinct days.</li>
-      <li>Screens for secrets, prompt injection, and dated events.</li>
-      <li>Can report memory outcomes without changing trust or memory automatically.</li>
+      <li>Corroborates facts using mentions on distinct days.</li>
+      <li>Screens sensitive content and detects possible duplicates or updates.</li>
+      <li>Can report task outcomes when explicitly enabled.</li>
     </ul>
   </div>
 </section>
@@ -282,8 +282,9 @@ hermes plugins enable hermes-dreaming
 </code></pre>
 <p>Install <strong>from the catalog, not from a URL</strong> (see below). The cron jobs below are bound to this
 plugin's own skill, so they run exactly the copy you installed (and the catalog reviewed). Plugin
-skills are namespaced and kept out of the system prompt's skill index; the agent finds them with
-<code>skills_list</code> and loads them with <code>skill_view</code>.</p>
+skills are namespaced: since Hermes 0.21.6 the agent sees this one in its skill index as
+<code>hermes-dreaming:dreaming</code>; on older versions it finds it with <code>skills_list</code>. It loads the skill with
+<code>skill_view</code>.</p>
 <details><summary>Alternative: a regular skill</summary>
 
 <pre><code class="language-bash">hermes skills install itpartypattaya/hermes-dreaming/skills/dreaming
@@ -840,7 +841,7 @@ past it and say so. Precedence: CLI flag &gt; <code>DREAM_*</code> env &gt; conf
 </tr>
 <tr>
 <td><code>gates.promotion_cooldown_days</code></td>
-<td>rest for a promotion already shown (3 days); without it a candidate the agent could</td>
+<td>rest for a promotion al</td>
 </tr>
 </tbody></table>
 <hr>

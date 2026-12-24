@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It keeps the active prompt bounded and provides tools for the agent to retrieve details from stored messages after compaction.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-23T23:07:25.000Z",
+  "dateModified": "2026-12-24T06:20:45.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 916
+    "userInteractionCount": 917
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 916</span>
+    <span class="stars">★ 917</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-23</span>
+    <span><span class="meta-label">updated</span>2026-12-24</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools to search, inspect, and expand compacted material.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It keeps the active prompt bounded and provides tools for the agent to retrieve details from stored messages after compaction.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a plugin-local SQLite store.</li>
-      <li>Builds depth-aware summaries into a hierarchical DAG.</li>
-      <li>Includes tools for recalling compacted conversation details.</li>
+      <li>Stores messages in a plugin-local SQLite database</li>
+      <li>Builds depth-aware summaries into a hierarchical DAG</li>
+      <li>Provides agent tools to recover details after compaction</li>
     </ul>
   </div>
 </section>
@@ -205,6 +205,7 @@ thing: it reads a Hermes profile's store from Claude Code.</p>
 <blockquote>
 <p>Bounded context, unbounded memory. Nothing is ever lost.</p>
 </blockquote>
+<p>That is <a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md#the-promise">the promise</a>. We are not there yet: the same page names the ways a message can still be lost today.</p>
 <p>Two opt-ins discard content by design: durable sensitive-pattern redaction (<code>LCM_SENSITIVE_PATTERNS_ENABLED</code>) and message ignore patterns (<code>LCM_IGNORE_MESSAGE_PATTERNS</code>); the operator's <code>/lcm doctor clean apply</code> deletes on purpose (off by default, takes a backup first). Sessions matched by <code>LCM_IGNORE_SESSION_PATTERNS</code> or <code>LCM_STATELESS_SESSION_PATTERNS</code> (both empty by default) are not stored at all.</p>
 
 <p><a id="benchmark-highlights"></a>
@@ -254,8 +255,8 @@ thing: it reads a Hermes profile's store from Claude Code.</p>
 <p>LCM-X replaces one-shot active-context compression with a SQLite-backed,
 DAG-based context engine. It keeps the live prompt bounded, preserves raw
 messages, and gives the agent tools to recover exact detail after compaction.
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md#the-promise">The promise</a> says exactly what "nothing is ever lost" covers; known
-exceptions are bugs against it, listed in the latest release's
+<a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md#the-promise">The promise</a> says exactly what "nothing is ever lost" covers and where
+we are not there yet; known exceptions are bugs against it, listed in the latest release's
 <a href="https://github.com/electricsheephq/lcm-x/releases/latest">Known issues</a>.</p>
 <p>The project name is <strong>LCM-X</strong>. From v0.24.0 the plugin is named
 <code>hermes-lcm-x</code> and the runtime context engine <code>lcm-x</code>
@@ -312,8 +313,7 @@ the protected fresh tail.</li>
 <li><strong>Provides recall tools</strong> so agents can search, inspect, and expand compacted
 material without flooding the main prompt.</li>
 </ol>
-<p>Nothing is lost in normal operation. Raw messages stay recoverable in bounded
-pages, summaries retain source lineage, and oversized externalized payloads keep
+<p>Raw messages stay recoverable in bounded pages, summaries retain source lineage, and oversized externalized payloads keep
 stable refs for later expansion.
 Two opt-ins discard content by design: durable sensitive-pattern redaction (<code>LCM_SENSITIVE_PATTERNS_ENABLED</code>) and message ignore patterns (<code>LCM_IGNORE_MESSAGE_PATTERNS</code>); the operator's <code>/lcm doctor clean apply</code> deletes on purpose (off by default, takes a backup first). Sessions matched by <code>LCM_IGNORE_SESSION_PATTERNS</code> or <code>LCM_STATELESS_SESSION_PATTERNS</code> (both empty by default) are not stored at all.</p>
 <p align="center">
@@ -975,7 +975,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_FOREGROUND_HARD_SECONDS</code></td>
 <td><code>120</code></td>
-<td>Sweep hard bound, counted from <code>compress()</code> entry: no summariser call starts unless it is expected to end, with a finalize reserve, by then, and none gets a timeout past it (<code>0</code> or invalid =</td>
+<td>Sweep hard bound, counted from <code>compress()</code> entry: no summarise</td>
 </tr>
 </tbody></table>
 <hr>
