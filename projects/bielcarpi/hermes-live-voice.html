@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>bielcarpi/hermes-live-voice — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local…">
+<meta name="description" content="Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/bielcarpi/hermes-live-voice">
 <meta property="og:title" content="bielcarpi/hermes-live-voice — Hermes Atlas">
-<meta property="og:description" content="Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local…">
+<meta property="og:description" content="Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/bielcarpi/hermes-live-voice">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-live-voice&amp;subtitle=Self-hosted+realtime+voice+gateway+for+Hermes+Agent.+Keep+talking+while+Hermes+runs+background+tasks+through+local%2C+Gemini+Live%2C+and+OpenAI+Realtime+adapters.&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-live-voice&amp;subtitle=Talk+to+Hermes+Agent+while+it+works%2C+with+speech+on+your+own+Mac+or+through+OpenAI+or+Gemini&amp;kind=project+%C2%B7+plugins">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bielcarpi/hermes-live-voice — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-live-voice&amp;subtitle=Self-hosted+realtime+voice+gateway+for+Hermes+Agent.+Keep+talking+while+Hermes+runs+background+tasks+through+local%2C+Gemini+Live%2C+and+OpenAI+Realtime+adapters.&amp;kind=project+%C2%B7+plugins">
+<meta name="twitter:description" content="Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime,…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-live-voice&amp;subtitle=Talk+to+Hermes+Agent+while+it+works%2C+with+speech+on+your+own+Mac+or+through+OpenAI+or+Gemini&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/bielcarpi/hermes-live-voice#software",
   "name": "hermes-live-voice",
-  "description": "Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local speech-to-speech; tasks and results are saved on disk and can be viewed in a task list.",
+  "description": "Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime, and Gemini Live, with a browser client included in the package.",
   "url": "https://hermesatlas.com/projects/bielcarpi/hermes-live-voice",
   "codeRepository": "https://github.com/bielcarpi/hermes-live-voice",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "bielcarpi",
     "url": "https://github.com/bielcarpi"
   },
-  "dateModified": "2026-12-24T11:49:27.000Z",
+  "dateModified": "2026-12-24T15:27:58.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -117,7 +117,7 @@
   <h1 class="project-name">
     <span class="org">bielcarpi</span><span class="slash">/</span>hermes-live-voice
   </h1>
-  <p class="project-desc">Self-hosted realtime voice gateway for Hermes Agent. Keep talking while Hermes runs background tasks through local, Gemini Live, and OpenAI Realtime adapters.</p>
+  <p class="project-desc">Talk to Hermes Agent while it works, with speech on your own Mac or through OpenAI or Gemini</p>
 
   <div class="meta-row">
     <span class="stars">★ 105</span>
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local speech-to-speech; tasks and results are saved on disk and can be viewed in a task list.</p>
+    <p class="summary-text">Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime, and Gemini Live, with a browser client included in the package.</p>
     <ul class="summary-highlights">
-      <li>Integrates with Hermes Desktop and the Webapp.</li>
-      <li>Supports OpenAI, Gemini, and local voice options.</li>
-      <li>Background tasks continue after voice disconnects.</li>
+      <li>Shows task progress, results, and Stop controls.</li>
+      <li>Voice turns are saved in the originating Hermes chat.</li>
+      <li>Local Mac voice supports 25 European languages.</li>
     </ul>
   </div>
 </section>
@@ -156,85 +156,73 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <h2>Hermes Live Voice</h2>
-<p><strong>Talk to <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> while it works.</strong> Ask for something big, keep talking, and hear when it's done.</p>
+<p>Talk to <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> while it works. Ask for something big, keep talking, and hear when it's done. The voice can run entirely on your Mac, or use OpenAI or Gemini.</p>
 <p><a href="https://github.com/bielcarpi/hermes-live-voice/actions/workflows/ci.yml"><img src="https://github.com/bielcarpi/hermes-live-voice/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
-<a href="https://www.npmjs.com/package/hermes-live-voice"><img src="https://img.shields.io/npm/v/hermes-live-voice" alt="npm" loading="lazy" decoding="async"></a>
-<a href="https://github.com/bielcarpi/hermes-live-voice/stargazers"><img src="https://img.shields.io/github/stars/bielcarpi/hermes-live-voice?style=flat" alt="Stars" loading="lazy" decoding="async"></a></p>
-<p><img src="https://raw.githubusercontent.com/bielcarpi/hermes-live-voice/main/assets/live-voice-desktop.jpg" alt="Live Voice in Hermes Desktop, listening while a background task runs" loading="lazy" decoding="async"></p>
-<p>Hermes Live Voice can run speech entirely on your own hardware, or use OpenAI or Gemini. Long work goes to Hermes in the background, so the conversation keeps going. When a task finishes, you hear about it and the result is waiting in the task list.</p>
-<ul>
-<li><strong>Built into Hermes.</strong> One button in Hermes Desktop's own composer, not a separate app.</li>
-<li><strong>A real conversation.</strong> It listens continuously. Talk over it to interrupt, or pause the microphone.</li>
-<li><strong>Background tasks.</strong> Delegate by voice, follow progress, and hear when work is done. Tasks and results survive voice disconnects and gateway restarts.</li>
-<li><strong>Local voice.</strong> Speech recognition and synthesis on Apple Silicon, or on your own speech-to-speech server. OpenAI Realtime and Gemini Live work too.</li>
-<li><strong>Self-hosted.</strong> One npm package and a private gateway on your machine, with your Hermes and your keys.</li>
-</ul>
-<h3>Hermes already has voice. Why this?</h3>
-<p>Hermes 1.0 ships its own live voice with GPT-Live, Grok, Gemini, and ElevenLabs. If a hosted voice is all you need, start there: there is nothing to install.</p>
-<p>Use Hermes Live Voice when you want:</p>
-<ul>
-<li><strong>Voice that stays on your hardware.</strong> Hermes's built-in live engines are all hosted.</li>
-<li><strong>A task list, not one chat turn.</strong> Each spoken task gets its own Hermes run, with its own progress, result, and Stop button. The list is saved on disk.</li>
-<li><strong>Voice in your own app.</strong> The <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/ui-integration.md">browser SDK and WebSocket protocol</a> are the same ones the Hermes button uses.</li>
-</ul>
+<a href="https://www.npmjs.com/package/hermes-live-voice"><img src="https://img.shields.io/npm/v/hermes-live-voice" alt="npm" loading="lazy" decoding="async"></a></p>
+<p><img src="https://raw.githubusercontent.com/bielcarpi/hermes-live-voice/main/assets/live-voice-desktop.jpg" alt="A Hermes chat with Live Voice listening and a background task running" loading="lazy" decoding="async"></p>
 <h3>Quick start</h3>
-<p>You need Hermes Agent 1.0.4+ (Desktop or the Webapp), Node.js 20+, and an OpenAI API key with Realtime access. For Gemini or local voice, see <a href="#pick-a-voice">Pick a voice</a>.</p>
+<p>You need Hermes Agent 1.1.0 or newer (Desktop or the Webapp) and Node.js 20.3 or newer.</p>
 <pre><code class="language-sh">npm install --global hermes-live-voice
 hermes-live setup
 </code></pre>
-<p>Setup asks for your key, installs the Hermes plugin, and starts the gateway.</p>
-<p>Open Hermes Desktop (or run <code>hermes webapp</code>), go to <strong>Hermes Market → Plugins</strong>, and turn on <strong>Live Voice</strong>. Open a chat, press the <strong>Live Voice</strong> button (⚡, next to Hermes's own voice button) in the composer, and talk. Try:</p>
-<blockquote>
-<p>Run the tests in the background. While that runs, help me plan the release.</p>
-</blockquote>
-<p>Open <strong>Tasks</strong> above the composer to see progress and results. Ending voice doesn't stop the work; <strong>Stop</strong> does.</p>
+<p>Setup asks which voice you want, installs the plugin, and starts a small gateway in the background. Then, in Hermes:</p>
+<ol>
+<li>Open <strong>Hermes Market → Plugins</strong> and turn on <strong>Live Voice</strong>.</li>
+<li>Open a chat, press the ⚡ button next to the message box, and talk.</li>
+</ol>
+<p>Say <em>"Run the tests in the background"</em>, and then go on with <em>"While that runs, help me plan the release"</em>.</p>
+<p>Talk over an answer to interrupt it. <strong>Tasks</strong>, above the message box, shows what is running and what came back. Ending voice doesn't stop the work. <strong>Stop</strong> does.</p>
 <h3>Pick a voice</h3>
 <table>
 <thead>
 <tr>
 <th>Voice</th>
 <th>Setup</th>
-<th>Needs</th>
+<th>You need</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>OpenAI Realtime (default)</td>
-<td><code>hermes-live setup</code></td>
-<td><code>OPENAI_API_KEY</code></td>
+<td>Your Mac</td>
+<td><code>hermes-live setup --provider local</code></td>
+<td>Apple Silicon, 12 GB of memory, <a href="https://docs.astral.sh/uv/">uv</a></td>
+</tr>
+<tr>
+<td>OpenAI Realtime</td>
+<td><code>hermes-live setup --provider openai</code></td>
+<td>An OpenAI API key</td>
 </tr>
 <tr>
 <td>Gemini Live</td>
 <td><code>hermes-live setup --provider gemini</code></td>
-<td><code>GEMINI_API_KEY</code></td>
-</tr>
-<tr>
-<td>Local</td>
-<td><code>hermes-live setup --provider local</code></td>
-<td>Apple Silicon, 12 GB+ memory, <a href="https://docs.astral.sh/uv/">uv</a></td>
+<td>A Gemini API key</td>
 </tr>
 </tbody></table>
-<p>Local voice runs <a href="https://github.com/huggingface/speech-to-speech">Hugging Face speech-to-speech</a> on your Mac, so speech recognition and synthesis need no provider key. The first setup downloads the models; latency depends on free memory. Other platforms can point the gateway at their own speech-to-speech server. See <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/setup.md#local-voice">setup</a>.</p>
-<h3>How it works</h3>
-<p>The voice provider handles speech and turn-taking. Hermes owns the conversation, memory, tools, and task execution. A small gateway between them keeps task progress and results on disk.</p>
-<p>Good to know:</p>
+<h4>On your Mac</h4>
+<p>Your speech is recognized and the answers are read aloud on your Mac, by models that take about 3 GB to download. Hermes writes the answers with the model you already use, and you hear each sentence as soon as Hermes finishes it.</p>
+<p>It understands 25 European languages and speaks English, Spanish, French, Italian, Portuguese and Hindi. On Linux and Windows you can <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/setup.md#linux-windows-or-another-machine">run the speech server yourself</a>.</p>
+<h3>Hermes already has live voice</h3>
+<p>It does, with GPT-Live, Grok, Gemini and ElevenLabs. If a hosted voice is all you need, use that one: there is nothing to install. This project is for when you want:</p>
 <ul>
-<li>Voice runs in Hermes Desktop and the Webapp. On older Hermes releases that still ship <code>hermes dashboard</code>, the same controls appear in Dashboard Chat.</li>
-<li>Another plugin in the Hermes catalog is also named <code>hermes-live</code>. Only one can be installed at a time; setup stops instead of replacing it.</li>
-<li>Voice attaches to a chat that already has a message. Voice turns are saved to that chat.</li>
-<li>Tasks run one at a time by default.</li>
-<li>If Hermes Agent itself restarts, work in progress is lost. Those tasks show as <code>unknown</code> instead of a guessed result.</li>
-<li>Tasks that need approval are stopped, never auto-approved.</li>
-<li>The gateway listens on localhost. Exposing it on a network needs authentication, TLS, and an allowed origin.</li>
+<li><strong>Voice on your own computer.</strong> Hermes's live voices are all hosted.</li>
+<li><strong>Several tasks at once in view.</strong> Each thing you ask for gets its own progress, result and Stop button, and the list survives a restart of the gateway.</li>
+<li><strong>Voice in your own app.</strong> The <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/ui-integration.md">browser client</a> that the button uses is in the package.</li>
 </ul>
-<p>More: <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/background-tasks.md">Background tasks</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/security.md">Security</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/ui-integration.md">Browser SDK</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/client-protocol.md">Client protocol</a></p>
-<h3>Troubleshooting</h3>
-<pre><code class="language-sh">hermes-live doctor        # diagnose and print the fix
-hermes-live launch-check  # check plugin, gateway, provider, and Hermes worker
+<h3>Good to know</h3>
+<ul>
+<li>Voice turns are saved in the Hermes chat you started from.</li>
+<li>Tasks run one at a time unless you <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/background-tasks.md#one-at-a-time">change that</a>.</li>
+<li>A task that needs your approval is stopped. Voice never approves anything.</li>
+<li>If Hermes restarts, running tasks are lost, and the list says so.</li>
+<li>The gateway listens only on your computer. To use it over a network, read <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/security.md">Security</a> first.</li>
+</ul>
+<h3>If something doesn't work</h3>
+<pre><code class="language-sh">hermes-live doctor
 </code></pre>
-<p>To update, reinstall the package, run <code>hermes-live upgrade</code>, and restart Hermes. Your provider settings are kept. <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/setup.md">Setup and operations</a> covers services, Docker, remote endpoints, and support bundles.</p>
-<h3>Contributing</h3>
-<p>Bug reports, provider test results, and pull requests are welcome. Start with <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/CONTRIBUTING.md">contributing</a> and open an issue before a large change. If Hermes Live Voice is useful to you, a star helps other Hermes users find it.</p>
-<p><a href="LICENSE">MIT</a>. A community project, not affiliated with Nous Research.</p>
+<p>It checks each part and prints how to fix what it finds. If that doesn't help, <a href="https://github.com/bielcarpi/hermes-live-voice/issues/new/choose">open an issue</a>.</p>
+<p>To update, install the package again, run <code>hermes-live upgrade</code>, and restart Hermes.</p>
+<h3>More</h3>
+<p><a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/setup.md">Setup and settings</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/background-tasks.md">Background tasks</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/security.md">Security</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/ui-integration.md">Voice in your own app</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/docs/client-protocol.md">Client protocol</a> · <a href="https://github.com/bielcarpi/hermes-live-voice/blob/main/CONTRIBUTING.md">Contributing</a></p>
+<p><a href="LICENSE">MIT license</a>. A community project, not made by Nous Research.</p>
 
   </section>
 </details>

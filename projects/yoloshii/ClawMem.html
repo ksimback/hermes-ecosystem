@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yoloshii/ClawMem — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown…">
+<meta name="description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:title" content="yoloshii/ClawMem — Hermes Atlas">
-<meta property="og:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown…">
+<meta property="og:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yoloshii/ClawMem — Hermes Atlas">
-<meta name="twitter:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown…">
+<meta name="twitter:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=ClawMem&amp;subtitle=On-device+memory+layer+for+AI+agents.+Claude+Code%2C+OpenClaw+and+Hermes.+Hooks+%2B+MCP+server+%2B+hybrid+RAG+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yoloshii/ClawMem#software",
   "name": "ClawMem",
-  "description": "ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown notes, project documents, and research dumps into persistent memory, and can capture session information, surface relevant context, and generate handoffs.",
+  "description": "ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures session information, and provides integrations through hooks, an MCP server, and plugins that share a local SQLite vault.",
   "url": "https://hermesatlas.com/projects/yoloshii/ClawMem",
   "codeRepository": "https://github.com/yoloshii/ClawMem",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yoloshii",
     "url": "https://github.com/yoloshii"
   },
-  "dateModified": "2026-12-24T09:32:58.000Z",
+  "dateModified": "2026-12-24T16:18:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown notes, project documents, and research dumps into persistent memory, and can capture session information, surface relevant context, and generate handoffs.</p>
+    <p class="summary-text">ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures session information, and provides integrations through hooks, an MCP server, and plugins that share a local SQLite vault.</p>
     <ul class="summary-highlights">
-      <li>Stores data in a shared local SQLite vault.</li>
-      <li>Uses BM25, vector search, and reranking.</li>
-      <li>Supports conversation imports and session hooks.</li>
+      <li>Combines keyword and vector search with reranking</li>
+      <li>Imports conversation exports and generates session handoffs</li>
+      <li>Includes safeguards for surfaced content and memory updates</li>
     </ul>
   </div>
 </section>
@@ -180,7 +180,7 @@
 <li><strong>Infers causal relationships</strong> between facts extracted from session observations</li>
 <li><strong>Detects contradictions</strong> between new and prior decisions, auto-decaying superseded ones — when a contradiction <strong>judge</strong> is configured (<code>CLAWMEM_JUDGE_*</code>, v0.29.0; disabled otherwise) (with an additional merge-time contradiction gate in the consolidation worker that blocks cross-observation contradictions before they land, v0.7.1)</li>
 <li><strong>Guards against cross-entity merges</strong> during consolidation — name-aware dual-threshold merge safety compares entity anchors before merging similar observations, preventing "Alice decided X" from merging into "Bob decided X" (v0.7.1)</li>
-<li><strong>Prevents context bleed in derived insights</strong> — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator + dedupe) before writing cross-session deductive observations (v0.7.1)</li>
+<li><strong>Prevents context bleed in derived insights</strong> — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator, or a stronger <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md#deduction-writer">writer model</a> + dedupe) before writing cross-session deductive observations (v0.7.1)</li>
 <li><strong>Frames surfaced facts as background knowledge</strong> — <code>context-surfacing</code> wraps injected content in <code>&lt;instruction&gt;</code> + <code>&lt;facts&gt;</code> + <code>&lt;relationships&gt;</code> blocks, telling the model to treat facts as already-known and exposing memory-graph edges between surfaced docs directly in-prompt (v0.7.1)</li>
 <li><strong>Injects knowledge-graph facts as structured triples</strong> — when the user's prompt mentions entities already known to the vault, <code>context-surfacing</code> resolves them via a three-path prompt-only extractor (canonical IDs, proper nouns, lowercased n-grams), queries the SPO graph for current-state triples, and appends a <code>&lt;vault-facts&gt;</code> block of raw <code>subject predicate object</code> lines to <code>&lt;vault-context&gt;</code> — off for <code>speed</code>, 200 tokens on <code>balanced</code>, 250 on <code>deep</code>, token-truncated at the triple boundary (v0.9.0)</li>
 <li><strong>Session-scoped focus topic</strong> — <code>clawmem focus set "&lt;topic&gt;" --session-id &lt;id&gt;</code> writes a per-session focus file used as a snippet-selection intent: surfaced docs prefer sentences matching the topic. Presentation only since v0.38.0 — a focus never changes expansion, reranking, scoring, ordering, or the surfaced set — session-isolated, fail-open, never writes to SQLite or lifecycle columns (v0.9.0, narrowed v0.38.0)</li>
@@ -1017,7 +1017,7 @@ clawmem status                                  Quick index status
 <tr>
 <td><code>decision-extractor</code></td>
 <td>Stop</td>
-<td>GGUF observer extracts structured observations (decisions, preferences, milestones, problems, bugfixes, features, refactors, discoveries) from the turns after its per-transcript cursor, each turn once (v0.41.0), into the session's own decision and antipattern docs; detects contradictions with prior decisions (judge-gated — requires <code>CLAWMEM_JUDGE_*</code>, v0.2</td>
+<td>GGUF observer extracts structured observations (decisions, preferences, milestones, problems, bugfixes, features, refactors, discoveries) from the turns after its per-transcript cursor, each turn once (v0.41.0), into the session's own decision and antipattern docs; detects c</td>
 </tr>
 </tbody></table>
 <hr>

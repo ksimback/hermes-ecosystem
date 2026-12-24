@@ -413,18 +413,17 @@
     "auditedAt": "2026-07-13T09:02:08.398Z"
   },
   "yoloshii/ClawMem": {
-    "summary": "ClawMem is a local memory layer for Claude Code, OpenClaw, and Hermes agents, with retrieval-augmented search, hooks, and an MCP server. It turns markdown notes, project documents, and research dumps into persistent memory, and can capture session information, surface relevant context, and generate handoffs.",
+    "summary": "ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, surfaces relevant context, captures session information, and provides integrations through hooks, an MCP server, and plugins that share a local SQLite vault.",
     "highlights": [
-      "Stores data in a shared local SQLite vault.",
-      "Uses BM25, vector search, and reranking.",
-      "Supports conversation imports and session hooks."
+      "Combines keyword and vector search with reranking",
+      "Imports conversation exports and generates session handoffs",
+      "Includes safeguards for surfaced content and memory updates"
     ],
-    "readmeHash": "3b60bfecfe2521c487bb1ed49cef6b149033e9f515ddea39de36ed7c05692bc9",
-    "generatedAt": "2026-11-30T20:37:56.141Z",
+    "readmeHash": "b6aa79f794d26fbc4e331c1ae968a67dd1c38e478aaad8e4e8bcf108d648efac",
+    "generatedAt": "2026-12-24T19:01:10.439Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
-    "audit": "pass",
-    "auditedAt": "2026-12-07T21:04:53.978Z"
+    "audit": "pass"
   },
   "plur-ai/plur": {
     "summary": "PLUR is a local-first memory system for AI agents, storing memories as plain-text YAML files that users can inspect, correct, and delete. It shares memory across sessions and supported MCP tools, with local search that can use keyword matching or an optional downloaded embedding model.",
@@ -706,14 +705,14 @@
     "auditedAt": "2026-07-13T09:04:39.116Z"
   },
   "junhoyeo/tokscale": {
-    "summary": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, Gemini CLI, and others.",
+    "summary": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex CLI, Gemini CLI, and others, with usage data gathered from their local data sources.",
     "highlights": [
       "Tracks token consumption and costs across multiple clients.",
-      "Includes a CLI and visualization dashboard.",
-      "Supports usage data from multiple AI coding agents."
+      "Includes a terminal interface and visualization dashboard.",
+      "Can submit usage data to a leaderboard."
     ],
-    "readmeHash": "13b36f48b953405aadde1c1d4f103c4ab3e2db03e4ffa791f9e2a266976647f0",
-    "generatedAt": "2026-12-24T14:05:21.888Z",
+    "readmeHash": "961c15f4609e9a6f9e0d0b3e7575429d0c44f9139276bcb0d16ef5cf372769b0",
+    "generatedAt": "2026-12-24T19:01:17.980Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -2466,14 +2465,14 @@
     "audit": "pass"
   },
   "IVRZ-da/agentiker-plan-follow": {
-    "summary": "plan_follow is a Hermes plugin for creating and managing structured plans with task dependencies, sequential groups, review gates, and automatic verification. It also documents plan archiving and restoration, due dates, cross-session coordination, and Git operations.",
+    "summary": "plan_follow is a Hermes plugin for creating and managing structured, multi-step plans with task dependencies, parallel groups, and review gates. It supports task verification and commits, plan validation and archiving, due dates, and Git operations.",
     "highlights": [
-      "Includes review profiles for tests, APIs, UI, security, and combined checks.",
-      "Supports plan validation, task completion, and parallel groups.",
-      "Provides tools for Git operations, session coordination, and plan management."
+      "Includes review profiles and template-based plan creation.",
+      "Provides cross-session locks, notifications, and session overviews.",
+      "Supports archiving and restoring plans."
     ],
-    "readmeHash": "bc1fae43393f54956fdb2a76303aa9c3ea65bb7cf63e8dd3582330b271101bc8",
-    "generatedAt": "2026-12-24T14:05:32.460Z",
+    "readmeHash": "8b5088ac652c596533452910840a53f65ed9913ce2b14b0da345fd990f69ed53",
+    "generatedAt": "2026-12-24T19:01:26.654Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3122,14 +3121,14 @@
     "audit": "pass"
   },
   "bielcarpi/hermes-live-voice": {
-    "summary": "Hermes Live Voice adds continuous voice conversations to Hermes Agent while tasks run in the background. It supports OpenAI Realtime, Gemini Live, and local speech-to-speech; tasks and results are saved on disk and can be viewed in a task list.",
+    "summary": "Hermes Live Voice lets users talk to Hermes Agent while background tasks run, and hear responses aloud. It supports a local Mac voice option, OpenAI Realtime, and Gemini Live, with a browser client included in the package.",
     "highlights": [
-      "Integrates with Hermes Desktop and the Webapp.",
-      "Supports OpenAI, Gemini, and local voice options.",
-      "Background tasks continue after voice disconnects."
+      "Shows task progress, results, and Stop controls.",
+      "Voice turns are saved in the originating Hermes chat.",
+      "Local Mac voice supports 25 European languages."
     ],
-    "readmeHash": "8c0a260cd113550e54b04fece0e4df07e903d44e94430f00575bfc8c39975863",
-    "generatedAt": "2026-12-22T14:29:39.972Z",
+    "readmeHash": "10b1264297f2fe257fd01c32aabf576307e7a6f2ec77c7bddce9e31ea05fce69",
+    "generatedAt": "2026-12-24T19:01:33.977Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3563,14 +3562,14 @@
     "auditedAt": "2026-10-26T14:38:34.453Z"
   },
   "wjgoarxiv/lithermes": {
-    "summary": "LitHermes is an add-on for Hermes Agent that uses requests prefixed or suffixed with `lit` to define a goal, write and run a test, make changes, and report what was checked or remains open. It can save unfinished work and the next step to `HANDOFF.md` for a later session in the same project.",
+    "summary": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was checked. It can save unfinished work to `HANDOFF.md` so a later session in the same project can resume.",
     "highlights": [
-      "Adds goal-setting and test-checking workflows to Hermes Agent",
-      "Saves session handoffs to `HANDOFF.md`",
-      "Includes planning, research, and review commands"
+      "Offers plan, research, and review commands.",
+      "Provides goal and progress cards in supported Hermes interfaces.",
+      "Supports handoff notes and resuming unfinished goals."
     ],
-    "readmeHash": "df5b76d995311bdd21e7d35fb6681f9275ac08675cfcfb54a96e174909de34d1",
-    "generatedAt": "2026-12-24T06:27:11.281Z",
+    "readmeHash": "32587983c7a8d8700ea94b3289f11a6bf11a5d199d3fe59b468fbc0aa32dfa29",
+    "generatedAt": "2026-12-24T19:01:35.733Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -3726,14 +3725,14 @@
     "audit": "pass"
   },
   "Orkas-AI/Orkas": {
-    "summary": "Orkas is an open-source, local-first desktop app where a Commander coordinates AI agents to complete tasks. Projects retain goals, rules, memory, and files across conversations, with to-dos, auto-advance, and scheduled automations for ongoing work.",
+    "summary": "Orkas is an open-source, local-first desktop app that coordinates AI agents to complete tasks. Projects retain goals, rules, memory, and files across conversations; to-dos, auto-advance, and scheduled automations help manage ongoing work. It includes specialist agents and can work with Claude Code, Codex, OpenCode, OpenClaw, and Hermes-Agent.",
     "highlights": [
-      "Includes 16 built-in agents and a marketplace with 30+ agents.",
-      "Supports shared task threads in the packaged app.",
-      "Data stays on your computer unless you sync or share it."
+      "Includes 16 built-in agents and an agent marketplace.",
+      "Supports hourly, daily, weekly, or monthly scheduled automations.",
+      "Data stays on your computer unless you choose to sync or share it."
     ],
-    "readmeHash": "b3d9f26b3ac6c5b39e3b3f826fbfb0565a856662e6ebbada2441b851662f6acd",
-    "generatedAt": "2026-12-24T14:05:43.008Z",
+    "readmeHash": "ecc7ded97df0a337202a35012e6cbdda5a91032ffff14c0e0a8c3aebafa29147",
+    "generatedAt": "2026-12-24T19:01:40.471Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4122,14 +4121,14 @@
     "auditedAt": "2026-11-09T07:52:00.487765+00:00"
   },
   "electricsheephq/lcm-x": {
-    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It keeps active context bounded and provides tools for agents to retrieve details from stored conversations.",
+    "summary": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into hierarchical summaries. It keeps the active prompt bounded and provides tools for the agent to retrieve details from stored messages after compaction.",
     "highlights": [
       "Stores messages in a plugin-local SQLite database.",
-      "Compacts older context into a hierarchical summary DAG.",
+      "Builds depth-aware summaries into a hierarchical DAG.",
       "Provides agent tools to recover details after compaction."
     ],
-    "readmeHash": "3ba74f24d866450d9958d43a5f9250853a1b8a9a50a6bf39d25470e39c5d974a",
-    "generatedAt": "2026-12-24T14:05:45.870Z",
+    "readmeHash": "7731a8b2dbc27257727d55d49d15d609011103a0340721d6ff9f2b9884b1d055",
+    "generatedAt": "2026-12-24T19:01:42.241Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
@@ -4257,14 +4256,14 @@
     "auditedAt": "2026-11-23T19:36:01.522Z"
   },
   "electricsheephq/caduceus": {
-    "summary": "Caduceus is a Hermes plugin that imports DNA data, Apple Health exports and health records into a SQLite vault on the user's machine. It provides cited answers drawing on those sources and published research, and can create a health brief and watch for new research on the user's gene–drug pairs.",
+    "summary": "Caduceus is a Hermes plugin that imports DNA data, Apple Health exports, and health records into a SQLite vault on the user’s machine. It provides cited answers drawing on those sources and research, plus a rebuilt variant report, a health brief, and a watch for new research on the user’s gene–drug pairs.",
     "highlights": [
-      "Imports several DNA raw-data and health-record formats.",
-      "Includes cited answers and a one-page health brief.",
-      "Runs a research watch on gene–drug pairs."
+      "Imports DNA, Apple Health, Promethease, and health-record files.",
+      "Stores data in a local SQLite vault.",
+      "Provides cited answers and research updates."
     ],
-    "readmeHash": "c22312cee98fbb6923d808ed9237c070943f5fda49cda606c00a943d0157662f",
-    "generatedAt": "2026-12-23T12:08:53.665Z",
+    "readmeHash": "9eaee1f9acf723196891c650efcbcefb8bf6e0bccdcab5b9879a6c0eabdb9223",
+    "generatedAt": "2026-12-24T19:01:44.917Z",
     "model": "openai/gpt-6-luna",
     "version": 1,
     "audit": "pass"
