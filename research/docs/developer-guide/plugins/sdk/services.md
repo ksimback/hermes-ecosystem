@@ -4,9 +4,9 @@
 
 Copy MarkdownOpen in AI
 
-Unreleased
+Beta
 
-No minimum Hermes Agent version has been announced.
+Requires Hermes Agent v1.1.0 or later. The API can still change while it is in beta.
 
 Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
