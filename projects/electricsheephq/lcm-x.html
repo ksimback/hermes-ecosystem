@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It keeps the active prompt bounded and provides tools for the agent to retrieve details from stored messages after compaction.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It keeps active context bounded and provides tools for agents to retrieve details from stored conversations.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-24T06:20:45.000Z",
+  "dateModified": "2026-12-24T14:03:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 917
+    "userInteractionCount": 916
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 917</span>
+    <span class="stars">★ 916</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into summary nodes arranged as a DAG. It keeps the active prompt bounded and provides tools for the agent to retrieve details from stored messages after compaction.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores messages in a local SQLite database and compacts older context into a hierarchy of summary nodes. It keeps active context bounded and provides tools for agents to retrieve details from stored conversations.</p>
     <ul class="summary-highlights">
-      <li>Stores messages in a plugin-local SQLite database</li>
-      <li>Builds depth-aware summaries into a hierarchical DAG</li>
-      <li>Provides agent tools to recover details after compaction</li>
+      <li>Stores messages in a plugin-local SQLite database.</li>
+      <li>Compacts older context into a hierarchical summary DAG.</li>
+      <li>Provides agent tools to recover details after compaction.</li>
     </ul>
   </div>
 </section>
@@ -419,6 +419,7 @@ claim that Hermes core has no persisted record of pre-compression history.</p>
 <ul>
 <li>Hermes Agent 1.0.3 or later (<code>requires_hermes</code> in <code>plugin.yaml</code>); on an older Hermes, stay on LCM-X v0.32.x</li>
 <li>Not supported: Hermes' opt-in Codex app-server runtime (<code>model.openai_runtime: codex_app_server</code>, or <code>model.api_mode: codex_app_server</code>). Codex and GPT models work with LCM-X in Hermes' default runtime: unset <code>model.openai_runtime</code> or set it to <code>auto</code>, set <code>model.api_mode</code> to another mode or unset it, then start a new session (<a href="https://github.com/electricsheephq/lcm-x/issues/3653">#3653</a>)</li>
+<li>On a Codex sign-in, Hermes also asks OpenAI to compact the chat, a little before LCM-X would. LCM-X takes that request out of its own chats. Leave <code>compression.codex_responses_native</code> in Hermes' <code>config.yaml</code> at <code>auto</code> or set it to <code>false</code>; with <code>true</code>, LCM-X makes almost no summaries on such a sign-in (<a href="https://github.com/electricsheephq/lcm-x/issues/1068">#1068</a>)</li>
 <li>Python 3.11+</li>
 <li>No required third-party runtime dependencies</li>
 </ul>
@@ -653,7 +654,8 @@ separate fleet-migration change owned outside this repository.</p>
 <code>register()</code> can register (<code>pre_llm_call</code>, <code>pre_api_request</code>, <code>post_api_request</code>,
 <code>post_llm_call</code>, <code>subagent_start</code> and <code>subagent_stop</code>, all through
 <code>ctx.register_hook</code>; <code>post_api_request</code> only when the turn-start defer gate is
-set with <code>LCM_TURN_START_DEFER_CEILING</code>). On Hermes 1.0.3, Hermes 1.0.5, Hermes 1.0.7, Hermes 1.0.8 and the
+set with <code>LCM_TURN_START_DEFER_CEILING</code>), and <code>provides_middleware</code> lists
+<code>llm_request</code>. On Hermes 1.0.3, Hermes 1.0.5, Hermes 1.0.7, Hermes 1.0.8 and the
 pinned upstream main, the install scanner's verdict is <code>safe</code>. Its medium-or-higher findings in
 plugin code are the committed baseline in <code>tests/fixtures/catalog-scanner-findings.json</code>:
 <code>python_subprocess</code> (medium) in <code>inactive_record.py</code> and <code>runtime_identity.py</code>.
@@ -965,17 +967,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_BACKGROUND_MERGE_PREP_ENABLED</code></td>
 <td><code>false</code></td>
-<td>With leaf preparation enabled, prepare merges after the leaf step on turn ends that already enqueue a job, even when the leaf level rule prepares no leaves. Merges use at most half the shared call window, a merge call needs more than half of the limit left and at least two calls, so a limit of 1 allows none. A last-resort merge result is retried only after the sources or summary route change. Compaction can publish matching merges from memory without a model call</td>
-</tr>
-<tr>
-<td><code>LCM_FOREGROUND_SOFT_SECONDS</code></td>
-<td><code>60</code></td>
-<td>Sweep soft target, counted from <code>compress()</code> entry: after the first stored leaf or condensed node, no summariser call starts unless its recent duration says it ends by then (<code>0</code> = none; at most the hard bound)</td>
-</tr>
-<tr>
-<td><code>LCM_FOREGROUND_HARD_SECONDS</code></td>
-<td><code>120</code></td>
-<td>Sweep hard bound, counted from <code>compress()</code> entry: no summarise</td>
+<td>With leaf preparation enabled, prepare merges after the leaf step on turn ends that already enqueue a job, even when the leaf level rule prepares no leaves. Merges use at most half the shared call window, a merge call needs more than half of the limit left and at least two calls, so a limit of 1 allows none. A last-resort merge result is retried only after the sources or summary route change. Compaction can</td>
 </tr>
 </tbody></table>
 <hr>
@@ -996,7 +988,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.1K</div>
+        <div class="stars">★ 76.2K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -1004,7 +996,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 392</div>
+        <div class="stars">★ 391</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -1012,7 +1004,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 323</div>
+        <div class="stars">★ 322</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tubeagentkit/youtube-transcript-hermes-plugin — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="GetYouTubeTranscript for Hermes Agent connects to a remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes…">
+<meta name="description" content="This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-hermes-plugin">
 <meta property="og:title" content="tubeagentkit/youtube-transcript-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="GetYouTubeTranscript for Hermes Agent connects to a remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes…">
+<meta property="og:description" content="This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="tubeagentkit/youtube-transcript-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="GetYouTubeTranscript for Hermes Agent connects to a remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes…">
+<meta name="twitter:description" content="This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=youtube-transcript-hermes-plugin&amp;subtitle=Hermes+Agent+plugin%3A+YouTube+transcripts%2C+video+search%2C+channel+and+playlist+browsing+via+a+remote+MCP+server%2C+with+four+skills.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-hermes-plugin#software",
   "name": "youtube-transcript-hermes-plugin",
-  "description": "GetYouTubeTranscript for Hermes Agent connects to a remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes four skills for fetching transcripts, searching YouTube, summarizing videos, and researching channels and playlists.",
+  "description": "This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes four skills for fetching transcripts, searching YouTube, summarizing videos, and channel or playlist research.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-hermes-plugin",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-hermes-plugin",
   "applicationCategory": "BrowserApplication",
@@ -46,7 +46,7 @@
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
-  "dateModified": "2026-12-12T23:10:48.000Z",
+  "dateModified": "2026-12-24T12:36:48.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -123,7 +123,7 @@
     
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-12</span>
+    <span><span class="meta-label">updated</span>2026-12-24</span>
   </div>
 
   <div class="actions">
@@ -140,11 +140,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">GetYouTubeTranscript for Hermes Agent connects to a remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes four skills for fetching transcripts, searching YouTube, summarizing videos, and researching channels and playlists.</p>
+    <p class="summary-text">This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes four skills for fetching transcripts, searching YouTube, summarizing videos, and channel or playlist research.</p>
     <ul class="summary-highlights">
-      <li>MCP tools are read-only and served remotely.</li>
-      <li>Transcript fetches use account credits.</li>
-      <li>The package contains configuration and Markdown skills.</li>
+      <li>Provides read-only tools through a remote MCP server.</li>
+      <li>Includes four Markdown skills for transcript and video research.</li>
+      <li>Tool calls send requested video URLs or search text to getyoutubetranscript.com.</li>
     </ul>
   </div>
 </section>
@@ -162,10 +162,24 @@
 <li><strong>Skills</strong>: <code>fetch-transcript</code>, <code>search-youtube</code>, <code>summarize-video</code>, <code>channel-playlist-research</code>.</li>
 </ul>
 <h3>Install</h3>
+<p>Pick one.</p>
+<p><strong>Plugin with the four skills (uses an API key):</strong></p>
 <pre><code class="language-bash">hermes plugins install tubeagentkit/youtube-transcript-hermes-plugin --no-enable
 hermes plugins enable getyoutubetranscript
 </code></pre>
-<p>Set an API key (see <a href="https://getyoutubetranscript.com/pricing">https://getyoutubetranscript.com/pricing</a> for plans and credits) from <a href="https://getyoutubetranscript.com/dashboard">https://getyoutubetranscript.com/dashboard</a> as <code>YOUTUBE_TRANSCRIPT_API_KEY</code> in your shell or profile <code>.env</code>. The plugin sends it as a bearer token to the MCP server.</p>
+<p>Then get an API key from the <a href="https://getyoutubetranscript.com/dashboard?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=hermes-plugin">dashboard</a> and add it to <code>~/.hermes/.env</code>:</p>
+<pre><code class="language-bash">YOUTUBE_TRANSCRIPT_API_KEY=sk_live_your_key_here
+</code></pre>
+<p>The plugin sends it as a bearer token to the MCP server.</p>
+<p><strong>Server only, no API key:</strong> Hermes opens your browser and you sign in once.</p>
+<pre><code class="language-bash">hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --auth oauth
+</code></pre>
+<p>Plans and credits are on the <a href="https://getyoutubetranscript.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=hermes-plugin">pricing page</a>.</p>
+<h3>Try it</h3>
+<pre><code class="language-text">Summarize this video: https://www.youtube.com/watch?v=jNQXAC9IVRw
+What has @veritasium posted recently?
+Search MKBHD's channel for iPhone reviews and compare the two newest.
+</code></pre>
 <h3>Disclosure</h3>
 <ul>
 <li>Every tool call goes to <code>getyoutubetranscript.com</code>, which receives the video URL or search text you ask about and your API key. No local code runs: the package is configuration (<code>plugin.json</code>, <code>mcp.json</code>) and Markdown skills only.</li>
@@ -191,7 +205,7 @@ hermes plugins enable getyoutubetranscript
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 562</div>
+        <div class="stars">★ 563</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

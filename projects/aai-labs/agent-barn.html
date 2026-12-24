@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>aai-labs/agent-barn — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on a team’s Kubernetes infrastructure. It connects agents to Slack,…">
+<meta name="description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
 <link rel="canonical" href="https://hermesatlas.com/projects/aai-labs/agent-barn">
 <meta property="og:title" content="aai-labs/agent-barn — Hermes Atlas">
-<meta property="og:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on a team’s Kubernetes infrastructure. It connects agents to Slack,…">
+<meta property="og:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/aai-labs/agent-barn">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="aai-labs/agent-barn — Hermes Atlas">
-<meta name="twitter:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on a team’s Kubernetes infrastructure. It connects agents to Slack,…">
+<meta name="twitter:description" content="Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-barn&amp;subtitle=Open-source+control+plane+for+AI+agents+on+your+own+Kubernetes+infrastructure%2C+with+per-agent+costs%2C+access+controls%2C+and+audit+logs.&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/aai-labs/agent-barn#software",
   "name": "agent-barn",
-  "description": "Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on a team’s Kubernetes infrastructure. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides agent roles, model and tool access settings, activity history, and per-agent cost reporting.",
+  "description": "Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.",
   "url": "https://hermesatlas.com/projects/aai-labs/agent-barn",
   "codeRepository": "https://github.com/aai-labs/agent-barn",
   "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
     "name": "aai-labs",
     "url": "https://github.com/aai-labs"
   },
-  "dateModified": "2026-12-24T06:02:33.000Z",
+  "dateModified": "2026-12-24T09:39:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on a team’s Kubernetes infrastructure. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides agent roles, model and tool access settings, activity history, and per-agent cost reporting.</p>
+    <p class="summary-text">Agent Barn is a self-hosted control plane for operating OpenClaw and Hermes agents on Kubernetes. It connects agents to Slack, Microsoft Teams, Telegram, or Discord and provides per-agent model configuration, access roles, activity history, and cost reporting.</p>
     <ul class="summary-highlights">
-      <li>Runs the control plane, database, model proxy, and agents in your namespace.</li>
-      <li>Provides conversation history, tool-call logs, and per-agent cost attribution.</li>
-      <li>Supports organization roles and per-agent access roles.</li>
+      <li>Manages agent Kubernetes resources, configuration, and lifecycle.</li>
+      <li>Attributes model costs to agents and organizations.</li>
+      <li>Stores encrypted credentials in your PostgreSQL.</li>
     </ul>
   </div>
 </section>
@@ -268,8 +268,8 @@ version with screenshots is at
 <li><strong>curl</strong> — used by the verification steps.</li>
 </ul>
 <p>Containerized startup still needs uv/Python for storage bootstrap; installing uv
-lets it supply the managed Python interpreter. Node.js and pnpm are needed only
-for native UI development, tests and lint (see <a href="#development">Development</a>).</p>
+lets it supply the managed Python interpreter. Bun is needed only for native UI development, lint and type checks and for the
+email Worker in <code>workers/email-inbound</code>; Node.js is needed for the Playwright tests and the Worker's tests (see <a href="#development">Development</a>).</p>
 <p><strong>Required credentials</strong></p>
 <ol>
 <li>An <strong><a href="https://openrouter.ai">OpenRouter</a> API key</strong> — every agent's model calls route through it.</li>
@@ -489,7 +489,7 @@ Communication Connection; the UI walks through each platform's setup.</p>
 </tr>
 <tr>
 <td><code>make restart-ui</code></td>
-<td>refresh the running Docker UI after adding an App Router directory</td>
+<td>restart only the Docker UI dev server</td>
 </tr>
 </tbody></table>
 <p><code>make run</code>, <code>make stop</code>, and <code>make stop-clean</code> are thin wrappers around the same
@@ -650,12 +650,12 @@ builders that turn an agent record into Kubernetes resources.</p>
 the stack, use the native path below. The contribution workflow and engineering
 context routes start in <a href="https://github.com/aai-labs/agent-barn/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 <p>Native development, tests, and lint additionally need Make, Python <code>3.14</code> +
-<a href="https://github.com/astral-sh/uv">uv</a> and Node.js <code>24</code> +
-<a href="https://pnpm.io/">pnpm <code>11.17.0</code></a>, matching the repository and CI pins.</p>
+<a href="https://github.com/astral-sh/uv">uv</a> <a href="https://bun.com/">Bun <code>1.5</code></a> and, for the Playwright tests, Node.js <code>24</code>,
+matching the repository and CI pins.</p>
 <h4>Native (non-Docker) development</h4>
 <p>Each <code>dev-*</code> service target watches its own source. Run the ones you need in
 separate terminals, alongside <code>make db-up</code>:</p>
-<pre><code class="language-bash">make setup         # uv sync + pnpm install; creates .env from .env.spec if absent
+<pre><code class="language-bash">make setup         # uv sync + bun install; creates .env from .env.spec if absent
 make db-up         # Postgres only
 make migrate       # apply migrations
 make dev-api       # API :8000, Ingest :8001, Communications :8002, Memory :8003, Credentials :8004
@@ -779,8 +779,8 @@ restore and cluster installation are documented in <a href="https://github.com/a
 storage credentials:</p>
 <pre><code class="language-bash">make check-api check-ui lint-ui check-migrations
 (cd api &amp;&amp; uv run pytest tests/integration/test_artifacts.py tests/integration/test_artifact_review.py tests/integration/test_artifact_creation.py -q)
-(cd ui &amp;&amp; pnpm exec playwright install chromium)
-(cd ui &amp;&amp; pnpm exec playwright test tests/e2e/artifacts.spec.ts)
+(cd web &amp;&amp; bunx playwright install chromium)
+(cd web &amp;&amp; bunx playwright test tests/e2e/artifacts.spec.ts)
 </code></pre>
 <p>Helm chart checks and the opt-in real-image/storage/browser contracts have extra
 prerequisites. See <a href="https://github.com/aai-labs/agent-barn/blob/main/docs/guidelines/testing.md#agent-artifact-storage-and-runtime-contracts">artifact test guidance</a>,
@@ -1035,8 +1035,8 @@ consent</strong>). An Owner or Admin who is a SharePoint Administrator then clic
 <td>FastAPI control plane, ingest and communications apps, Dramatiq worker, migrations, tests</td>
 </tr>
 <tr>
-<td><a href="ui/"><code>ui/</code></a></td>
-<td>Next.js App Router frontend</td>
+<td><a href="web/"><code>web/</code></a></td>
+<td>Vite + TanStack Router frontend (single-page app)</td>
 </tr>
 <tr>
 <td><a href="helm/"><code>helm/</code></a></td>
