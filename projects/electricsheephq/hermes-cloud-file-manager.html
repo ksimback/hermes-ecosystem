@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-17T03:49:27.000Z",
+  "dateModified": "2026-12-25T13:51:58.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-17</span>
+    <span><span class="meta-label">updated</span>2026-12-25</span>
   </div>
 
   <div class="actions">
@@ -193,6 +193,7 @@ that changes files, for that agent only, also when its chat is in another Deskto
 few seconds). Files the agent adds or changes are marked <strong>New</strong> or <strong>Updated</strong> since you opened the folder (in a
 folder too big to load at once, only updates to files already listed).</li>
 <li><strong>Download</strong> one file to your computer: select it and choose <strong>Download</strong>, or use <strong>Download</strong> while viewing it.
+Select one folder and <strong>Download</strong> saves it as a <code>.zip</code>.
 The file list also works from the keyboard: arrow keys, Home and End, Page Up and Page Down, Enter to open,
 Space to select, and Alt+Up for the parent folder.</li>
 <li><strong>Open and edit</strong> Markdown and text files: view first, edit on purpose, review the changes, then save.
@@ -425,7 +426,8 @@ are hidden and refused.</li>
 </li>
 <li>Uploads never overwrite, rename or delete existing files. There is no delete action: it never deletes your files. (Stale temporary
 files and folders with the plugin's reserved <code>.cfm-…part</code> and <code>.cfm-…dir</code> names are cleaned up once they are
-more than 24 hours old, the next time an upload or Drive import starts in that folder; at most once an hour per folder.)</li>
+more than 24 hours old, the next time an upload or a Drive import starts in the folder they are in, or a folder right
+inside it is downloaded; at most once an hour per folder.)</li>
 <li>Only Save in the editor overwrites, only the file you opened, and only if it has not changed since you opened
 it. See <a href="https://github.com/electricsheephq/hermes-cloud-file-manager/blob/main/SECURITY.md">SECURITY.md</a> for the accepted race with writers outside this process.</li>
 <li>Everyone who can use the agent can see its files — the same access the agent itself has. That includes
@@ -439,12 +441,21 @@ folders and explains the card; it carries no file names or contents.</li>
 plugin only offers it for files the list shows: files inside the shown folders, never from the agent's Hermes
 home except a working folder inside it, as above. Hermes's own checks still apply: for example, it refuses
 credential files.</li>
+<li><strong>Downloading a folder</strong> makes a <code>.zip</code> in a temporary folder next to that folder, under the plugin's reserved name,
+so the agent needs to be able to write there. It is saved through the same Hermes download. A file that Hermes would
+refuse to download by itself stays out of the <code>.zip</code>, links are never followed, and Cloud Files tells you when something
+was left out. The temporary <code>.zip</code> is removed when packing fails or is cancelled, about two minutes after the save, and
+otherwise after 30 minutes. If that isn't possible, because the gateway stopped, the surrounding folder was moved or the
+file system refused, it stays, hidden in Cloud Files, until the cleanup of stale temporary files described above.</li>
 </ul>
 <p>Found a security problem? See <a href="https://github.com/electricsheephq/hermes-cloud-file-manager/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 <h3>Limits in this version</h3>
 <ul>
 <li>No built-in rename or move, and it never deletes your files. <strong>Ask agent…</strong> drafts that request for the agent, or use a shell.</li>
-<li>Download saves one file at a time. Folders and Google Drive files can't be downloaded. It works in every
+<li>Download saves one file, or one folder as a <code>.zip</code>, at a time. A folder can hold up to 1 GB and 20,000 items; Cloud Files
+says so before packing a larger one. Packing stops after four minutes, which many thousands of files on a slow machine
+can reach. Folder download needs 0.9.0 or newer on the agent's side too. It isn't offered on Windows gateways, with
+<code>plugins.isolation: host</code>, or on a Hermes that doesn't let the plugin ask for its download rules. Google Drive files can't be downloaded. Download works in every
 Hermes Desktop this plugin supports (v0.21.5 or newer) and in evaOS Desktop 2026.10.6 or newer; a build without
 it simply doesn't show it.</li>
 <li>Previews show the first 1 MB of a code or data file, and images and PDFs up to 10 MB; use <strong>Download</strong> for
@@ -512,7 +523,7 @@ Report path escapes, files crossing isolated user/profile boundaries, or exposed
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 564</div>
+        <div class="stars">★ 566</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

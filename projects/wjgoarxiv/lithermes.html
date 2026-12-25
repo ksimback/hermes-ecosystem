@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was…">
+<meta name="twitter:description" content="LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lithermes&amp;subtitle=Add+one+word%2C+%60lit%60%2C+to+a+Hermes+Agent+request+and+get+a+planned%2C+tested%2C+reviewed+workflow%2C+plus+a+handoff+note+so+the+next+session+knows+where+you+left+off.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was checked. It can save unfinished work to `HANDOFF.md` so a later session in the same project can resume.",
+  "description": "LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to start a workflow that can include a failing test, a fix, and a report of what was checked; unfinished goals can be resumed in the same project.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-24T17:04:49.000Z",
+  "dateModified": "2026-12-25T09:43:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-24</span>
+    <span><span class="meta-label">updated</span>2026-12-25</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that uses the `lit` prefix to guide a task through goal-setting, testing, implementation, and a report of what was checked. It can save unfinished work to `HANDOFF.md` so a later session in the same project can resume.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to start a workflow that can include a failing test, a fix, and a report of what was checked; unfinished goals can be resumed in the same project.</p>
     <ul class="summary-highlights">
-      <li>Offers plan, research, and review commands.</li>
-      <li>Provides goal and progress cards in supported Hermes interfaces.</li>
-      <li>Supports handoff notes and resuming unfinished goals.</li>
+      <li>Adds goal-setting and work-checking workflows to Hermes Agent</li>
+      <li>Saves session results and next steps to HANDOFF.md</li>
+      <li>Includes commands for planning, reviewing, research, and handoffs</li>
     </ul>
   </div>
 </section>
@@ -174,7 +174,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/demo.webp" width="960" alt="A silent loop of a Hermes session with LitHermes, in eight captioned steps. The LIT skin draws the welcome banner, and the prompt &quot;lit fix the --shout flag so it prints capitals, with a test&quot; starts the work while the thinking line shows a flame face and fire words: igniting, sparking, stoking. goal_set writes criterion C1 down at 0/1, npm test fails with exit 1, and it passes after the patch. node greet.js --shout Ada prints HELLO, ADA!, goal_complete runs, and /litgoal prints the goal card: proof 1/1, runs R001 ✗ exit 1, R002 ✓ and R003 ✓, gate OPEN ✓ and DONE ✓."><br><sub>One request from start to finish: the criterion written down first, a red and a green run, the open gate, and the goal card that <code>/litgoal</code> prints. The card is LitHermes' own output, drawn by its own card code; the Hermes screen around it is redrawn.</sub></p> 
 
 <h3>Install</h3>
-<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.17</code>. Run this once, in any terminal:</p>
+<p>You need Hermes Agent 0.21.3 or later, Node.js 18 or later, and write access to your Hermes home (normally <code>~/.hermes</code>). This page describes <code>@litfamily/lithermes@1.1.18</code>. Run this once, in any terminal:</p>
 <pre><code class="language-sh">npx --yes --package @litfamily/lithermes@latest -- lithermes install --yes --no-style
 </code></pre>
 <p>This line asks nothing. It copies the plugin into your Hermes home, switches it on in <code>config.yaml</code> after a backup, and keeps the models, skin and reply style you already chose. When it finishes, restart the Hermes CLI and any running gateway, because Hermes loads a new plugin only when it starts.</p>
@@ -185,7 +185,7 @@
 <pre><code class="language-text">lit fix the date parsing bug in src/dates.py, with a test
 </code></pre>
 <p>The reply opens with <code>🔥 LIT IGNITED · litwork 🔥</code>. When your project has a test command, Hermes first offers to make "the tests pass and this is done" the goal, and you answer <code>yes</code> or <code>no</code>. Then it writes a test that fails, fixes the bug, runs the test again, and tells you what it checked and what it could not.</p>
-<p>To stop a turn, interrupt Hermes the way you always do. A plan run also listens to <code>lit pause</code>, <code>lit resume</code> and <code>lit cancel</code>. When you stop for the day, type <code>/lit-handoff</code>, and the result and the next step go into <code>HANDOFF.md</code>. Next time, open Hermes in the same project: a bare <code>lit</code> picks up the unfinished goal, and <code>lit adhd recap</code> shows you where you were.</p>
+<p>To stop a turn, interrupt Hermes the way you always do. A plan run also listens to <code>lit pause</code>, <code>lit resume</code> and <code>lit cancel</code>. When you stop for the day, type <code>/lit-handoff</code>, and the result and the next step go into <code>HANDOFF.md</code>. Next time, open Hermes in the same project: a bare <code>lit</code> picks up the unfinished goal. Whenever you lose the thread, type <code>lit now</code>: it tells you where things stand and what you have to do.</p>
 <p>A request without <code>lit</code> starts none of this.</p>
 <h3>What you can type</h3>
 <p>Most days <code>lit &lt;task&gt;</code> is all you need. For a bigger job, go one step at a time; each step hands its result to the next.</p>
@@ -238,9 +238,9 @@
 <td>The result and the next step, saved to a file</td>
 </tr>
 <tr>
-<td>Come back</td>
-<td><code>lit adhd</code>, <code>lit adhd recap</code></td>
-<td>The one thing to do now, or the whole map</td>
+<td>See where things stand</td>
+<td><code>lit now</code></td>
+<td>What is done, what is running, and what you do now. In a new session, a card of your recent sessions</td>
 </tr>
 </tbody></table>
 <p>On a Telegram gateway, the plan and loop commands are <code>/lit_plan</code> and <code>/lit_loop</code>. <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/skills.md">All 42 skills, with pictures</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#commands-and-settings">every command and setting</a></p>
@@ -255,7 +255,7 @@
 <p><strong>When a plan finishes,</strong> you get one report: what is done, what is blocked and why, what was skipped, and the line that puts your files back.</p>
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/showcase/ap-end-report.webp" width="860" alt="The end report of a plan run: rows done, a blocked row, the refused commands listed as skipped steps to run by hand, and the restore command."></p>
 
-<p><strong>When you come back,</strong> <code>lit adhd recap</code> draws the road so far: the plans you finished, what is running, what waits for you, how far the goal still is, and one next step.</p>
+<p><strong>When you want the whole map,</strong> <code>lit adhd recap</code> draws the road so far: the plans you finished, what is running, what waits for you, how far the goal still is, and one next step.</p>
 <p align="center"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/main/docs/assets/showcase/recap-en.webp" width="860" alt="The lit adhd recap map for a made-up project: three finished plans by date, one open plan at four of seven rows, one question waiting, two of three goals passed, and the next step to type."></p>
 
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/reference.md#more-screens">More screens</a> · <a href="https://github.com/wjgoarxiv/lithermes/blob/main/docs/tour.md">a tour from the first run, with a short film</a></p>
@@ -374,7 +374,7 @@ npx --yes --package @litfamily/lithermes@latest -- lithermes uninstall --yes    
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 564</div>
+        <div class="stars">★ 566</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from the stored messages.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-25T06:25:10.000Z",
+  "dateModified": "2026-12-25T14:03:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 918
+    "userInteractionCount": 920
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,7 +120,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 918</span>
+    <span class="stars">★ 920</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from the stored messages.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a local store.</li>
-      <li>Provides tools for recovering details after compaction.</li>
-      <li>Supports optional cloud embeddings and Voyage reranking.</li>
+      <li>Preserves raw messages in a SQLite-backed store</li>
+      <li>Uses DAG-based context management</li>
+      <li>Provides tools for recalling details after compaction</li>
     </ul>
   </div>
 </section>
@@ -535,24 +535,28 @@ supported Hermes (1.0.3 and later), none of which advertises the registry route.
 The 13 default <code>lcm_*</code> tools and any flag-enabled tools are served through the
 context-engine path; standalone plugin-registry registration is not required.</p>
 <h4>Update it</h4>
+<p>Stop Hermes first, every process that uses the profile: one that handles a turn while the files change
+mixes old and new modules. Then check out the release that the
+<a href="https://github.com/electricsheephq/lcm-x/releases/latest">releases page</a> marks <strong>Latest</strong>, and start Hermes
+again. <code>git pull</code> would follow <code>main</code>, the development line, and it fails in a clone that stands on a release.</p>
 <p>If you cloned directly into the plugin directory:</p>
-<pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm-x" &amp;&amp; git pull --ff-only
+<pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm-x" &amp;&amp; git fetch --tags &amp;&amp; git checkout &lt;tag&gt;
 </code></pre>
 <p>For a profile-specific install:</p>
-<pre><code class="language-bash">cd "${HOME}/.hermes/profiles/myprofile/plugins/hermes-lcm-x" &amp;&amp; git pull --ff-only
+<pre><code class="language-bash">cd "${HOME}/.hermes/profiles/myprofile/plugins/hermes-lcm-x" &amp;&amp; git fetch --tags &amp;&amp; git checkout &lt;tag&gt;
 </code></pre>
 <p>A clone from v0.23.x or earlier still lives at <code>plugins/hermes-lcm</code>. Stop
 Hermes, update that clone in place (Hermes matches the manifest name, not the
 directory), then make the config change in
 <a href="#migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm</a>
 before you start Hermes again:</p>
-<pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm" &amp;&amp; git pull --ff-only
+<pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm" &amp;&amp; git fetch --tags &amp;&amp; git checkout &lt;tag&gt;
 # profile-specific:
-cd "${HOME}/.hermes/profiles/myprofile/plugins/hermes-lcm" &amp;&amp; git pull --ff-only
+cd "${HOME}/.hermes/profiles/myprofile/plugins/hermes-lcm" &amp;&amp; git fetch --tags &amp;&amp; git checkout &lt;tag&gt;
 </code></pre>
 <p>If you installed a symlink from a separate checkout, update that checkout and
 rerun the installer (it is idempotent):</p>
-<pre><code class="language-bash">git -C /path/to/lcm-x pull --ff-only &amp;&amp; /path/to/lcm-x/scripts/install.sh
+<pre><code class="language-bash">git -C /path/to/lcm-x fetch --tags &amp;&amp; git -C /path/to/lcm-x checkout &lt;tag&gt; &amp;&amp; /path/to/lcm-x/scripts/install.sh
 </code></pre>
 <p>A catalog install (<code>hermes plugins install hermes-lcm-x</code>) updates only through
 the reviewed catalog pin: <code>hermes plugins update hermes-lcm-x</code>. LCM-X ships no
@@ -599,9 +603,9 @@ change the config while Hermes is stopped:</p>
 <ol>
 <li><p><strong>Stop Hermes</strong> (every process that uses this profile).</p>
 </li>
-<li><p><strong>Update the code:</strong> <code>git pull --ff-only</code> in the existing clone (it may stay
-at <code>plugins/hermes-lcm</code>; see <a href="#update-it">Update it</a>), or install a new
-checkout with <code>scripts/install.sh</code>.</p>
+<li><p><strong>Update the code:</strong> <code>git fetch --tags &amp;&amp; git checkout &lt;tag&gt;</code> in the existing
+clone (it may stay at <code>plugins/hermes-lcm</code>; see <a href="#update-it">Update it</a>), or
+install a new checkout with <code>scripts/install.sh</code>.</p>
 </li>
 <li><p><strong>Config:</strong> in <code>plugins.enabled</code>, replace <code>hermes-lcm</code> with <code>hermes-lcm-x</code>,
 and set <code>context.engine: lcm-x</code>:</p>
@@ -953,12 +957,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_SUMMARY_PREFIX_TARGET_RATIO</code></td>
 <td><code>0</code></td>
-<td>Summary-frontier budget as a share of the model window, used when the tokens setting is not positive. Env only, valid from <code>0</code> up to but excluding <code>1</code></td>
-</tr>
-<tr>
-<td><code>LCM_BACKGROUND_LEAF_PREP_ENABLED</code></td>
-<td><code>false</code></td>
-<td>#787 slice 1: after each turn, summarise the oldest raw backlog above the frontier off-turn (never the fresh tail) once the host count passes P = threshold − 0.15 × window, and at the threshold crossing publish those prepared leaves through the fenced publication, with no model call, down to L = threshold − max(2 × chunk, 0.1 × window); still above L, the turn runs the normal path. <code>/compress &lt;topic&gt;</code> asks the model</td>
+<td>Summary-frontier budget as a share of the model window, used when the tokens setting is not posit</td>
 </tr>
 </tbody></table>
 <hr>
@@ -979,7 +978,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.3K</div>
+        <div class="stars">★ 76.4K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -999,7 +998,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 329</div>
+        <div class="stars">★ 330</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

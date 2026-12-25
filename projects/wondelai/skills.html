@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wondelai/skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, and other listed agents. The collection includes 52 frameworks based on books…">
+<meta name="description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and other agentskills.io-compatible agents. The…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wondelai/skills">
 <meta property="og:title" content="wondelai/skills — Hermes Atlas">
-<meta property="og:description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, and other listed agents. The collection includes 52 frameworks based on books…">
+<meta property="og:description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and other agentskills.io-compatible agents. The…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wondelai/skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="wondelai/skills — Hermes Atlas">
-<meta name="twitter:description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, and other listed agents. The collection includes 52 frameworks based on books…">
+<meta name="twitter:description" content="Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and other agentskills.io-compatible agents. The…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=wondelai%2Fskills&amp;subtitle=Solve+business%2C+design+and+code+problems+with+the+methods+of+well-known+books.+67+agent+skills%2C+14+of+them+guided+projects%2C+for+Claude%2C+ChatGPT%2C+Codex%2C+Gemini%2C+Grok%2C+Cursor%2C+Copilo&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wondelai/skills#software",
   "name": "wondelai/skills",
-  "description": "Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, and other listed agents. The collection includes 52 frameworks based on books and industry style guides, plus 15 metaskills; 14 guide users through step-by-step journeys, and hillclimb scores and iteratively improves agent-created work.",
+  "description": "Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and other agentskills.io-compatible agents. The collection includes 52 frameworks from books and style guides, plus 15 metaskills: 14 guided journeys that keep project state in `docs/`, and a quality loop that scores and improves agent-created work.",
   "url": "https://hermesatlas.com/projects/wondelai/skills",
   "codeRepository": "https://github.com/wondelai/skills",
   "applicationCategory": "DeveloperApplication",
@@ -47,13 +47,13 @@
     "name": "wondelai",
     "url": "https://github.com/wondelai"
   },
-  "dateModified": "2026-12-25T01:22:27.000Z",
+  "dateModified": "2026-12-25T10:33:16.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3886
+    "userInteractionCount": 3940
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -148,11 +148,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, and other listed agents. The collection includes 52 frameworks based on books and industry style guides, plus 15 metaskills; 14 guide users through step-by-step journeys, and hillclimb scores and iteratively improves agent-created work.</p>
+    <p class="summary-text">Wondel.ai Agent Skills provides 67 skills for Claude, Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, and other agentskills.io-compatible agents. The collection includes 52 frameworks from books and style guides, plus 15 metaskills: 14 guided journeys that keep project state in `docs/`, and a quality loop that scores and improves agent-created work.</p>
     <ul class="summary-highlights">
       <li>Skills cover business, marketing, UX, and coding frameworks.</li>
-      <li>Guided journeys save their state in the project's docs folder.</li>
-      <li>Installation options include plugin marketplaces and skills.sh.</li>
+      <li>Install through several agent plugin marketplaces or skills.sh.</li>
+      <li>Guided journeys cover projects, code quality, architecture, and conversion.</li>
     </ul>
   </div>
 </section>
@@ -285,7 +285,12 @@ muse plugins install ux-design@wondelai
 <pre><code class="language-bash">agy plugin install https://github.com/wondelai/skills/tree/main/plugins/ux-design
 </code></pre>
 <h4>Hermes Agent</h4>
-<pre><code class="language-bash">hermes skills install wondelai/skills/negotiation
+<pre><code class="language-bash">hermes skills search https://skills.wondel.ai --source well-known   # browse the skills
+hermes skills install wondelai/skills/negotiation                   # install one by name
+</code></pre>
+<h4>OpenBot</h4>
+<p>In <a href="https://github.com/openbot-hub/openbot">OpenBot</a>, open <strong>Marketplace → Skills</strong>, paste this link into the search field and add the skills you want:</p>
+<pre><code>https://github.com/wondelai/skills/tree/main/plugins/wondelai-skills
 </code></pre>
 <h4>ChatGPT, claude.ai, the Gemini app and other apps with an upload button</h4>
 <p>Download the repository as a ZIP from GitHub, then compress the folder of the skill you want (for example <code>negotiation/</code>) and upload that archive in the app's skill settings.</p>
@@ -879,15 +884,7 @@ muse plugins install ux-design@wondelai
 <ul>
 <li>Build premium portfolio sites, brand websites, or agency-level experiences</li>
 <li>Create immersive web experiences with custom animations</li>
-<li>Implement exceptional typography with dramatic scale contrast</li>
-<li>Design scroll-based compositions with purposeful motion</li>
-<li>Match the quality of Awwwards-winning sites</li>
-<li>Give a site a wow factor and make it genuinely impressive</li>
-</ul>
-<p><strong>Example prompts:</strong></p>
-<ul>
-<li><em>"Build a portfolio site at the level of Studio Freight or Locomotive. Use top-design skill."</em></li>
-<li>*"Create an immersive hero section with award-winning typography.</li>
+<li>Implement exceptional typography with dr</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/wondelai/skills#readme">Continue reading on GitHub</a></em></p>
@@ -903,7 +900,7 @@ muse plugins install ux-design@wondelai
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 38.1K</div>
+        <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
