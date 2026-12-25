@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It supports deterministic watchers for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It supports deterministic watchers for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs,…">
+<meta name="twitter:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It supports deterministic watchers for…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=heartbeat2&amp;subtitle=Give+your+Hermes+agent+a+working+life+between+messages%3A+wakes%2C+watchers+and+roles%2C+within+daily+turn+and+message+caps.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs, read-only commands, or Hermes events, and uses no model call for deterministic checks until a watcher condition is met. Its settings include daily turn and message limits, optional priced-spend limits, and quiet hours.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It supports deterministic watchers for files, processes, URLs, read-only commands, and Hermes events, and applies configurable daily turn, spending, and message limits.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "BrowserApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-24T16:43:38.000Z",
+  "dateModified": "2026-12-25T06:14:11.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 427
+    "userInteractionCount": 426
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.1.0</span>
+    <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,11 +120,11 @@
   <p class="project-desc">Give your Hermes agent a working life between messages: wakes, watchers and roles, within daily turn and message caps.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 427</span>
+    <span class="stars">★ 426</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-24</span>
+    <span><span class="meta-label">updated</span>2026-12-25</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules agent turns for follow-ups, recurring checks, roles, and “own time.” It can watch files, processes, URLs, read-only commands, or Hermes events, and uses no model call for deterministic checks until a watcher condition is met. Its settings include daily turn and message limits, optional priced-spend limits, and quiet hours.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, roles, and agent turns between messages. It supports deterministic watchers for files, processes, URLs, read-only commands, and Hermes events, and applies configurable daily turn, spending, and message limits.</p>
     <ul class="summary-highlights">
-      <li>Shows upcoming work and trigger details with `/pulse` commands.</li>
-      <li>Roles have a charter, a persistent notebook, and an agent-set rhythm.</li>
-      <li>Wakes run in the chat’s existing conversation and model.</li>
+      <li>Watchers wait for a condition before starting a model turn.</li>
+      <li>Roles have a charter, notebook, and agent-set rhythm.</li>
+      <li>Wakes use the same chat and model.</li>
     </ul>
   </div>
 </section>
@@ -802,7 +802,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Catch-up window (hours)</td>
 <td><code>catch_up_hours</code></td>
 <td>6</td>
-<td>An agent one-shot more than this late after downtime is reported as missed instead of firing. Your own reminders (from <code>/pulse add</code>, or asked for in chat) get their turn after downtime, even past their expiry: more than 15 minutes and up to 24 hours late (or this window, if longer) they fire and say they are late; later than that, the turn only tells you in one line which reminder was missed and when it was due, and doesn't do its work. A reminder whose turn was cut off before the model answered, by a restart or by an error that isn't a provider failure (quota, sign-in, outage), comes back instead, up to three times, and says when it was first due. Downtime is time the gateway was down, HeartBeat was switched off or Hermes' emergency stop was on, not quiet hours.</td>
+<td>An agent one-shot more than this late after downtime is reported as missed instead of firing. Your own reminders (from <code>/pulse add</code>, or asked for in chat) get their turn after downtime, even past their expiry: more than 15 minutes and up to 24 hours late (or this window, if longer) they fire and say they are late; later than that, the turn only tells you in one line which reminder was missed and when it was due, and doesn't do its work. A reminder whose turn was cut off before the model answered, by a restart or by an error that isn't a provider failure (quota, sign-in, outage), comes back instead, up to three times, and says when that turn was due. Downtime is time the gateway was down, HeartBeat was switched off or Hermes' emergency stop was on, not quiet hours.</td>
 </tr>
 <tr>
 <td>Allowed watcher commands</td>
@@ -884,7 +884,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <li><code>/pulse off</code> stops everything in that chat, and only you can turn it back on.</li>
 </ul>
 <h3>Cost</h3>
-<p>A wake turn is an ordinary model turn in that conversation. It is billed like a message, and its size is your conversation's context size: on a long-running agent that can be 100–200k input tokens per wake. Watchers, gates and skipped wakes cost nothing. <code>/pulse status</code> and `</p>
+<p>A wake turn is an ordinary model turn in that conversation. It is billed like a message, and its size is your conversation's context size: on a long-running agent that can be 100–200k input tokens per wake. Watchers, gates and skipped wakes cost nothing. <code>/pulse status</code> and </p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 
@@ -903,7 +903,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 563</div>
+        <div class="stars">★ 564</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

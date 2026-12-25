@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>topoteretes/cognee-integrations — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Cognee Integrations is a monorepo of Cognee-owned packages that add a persistent memory layer to agent frameworks, backed by a knowledge graph and session…">
+<meta name="description" content="Cognee Integrations provides plugins and packages that add Cognee-backed memory to coding agents, agent frameworks, workflow tools, chat bots, and apps.…">
 <link rel="canonical" href="https://hermesatlas.com/projects/topoteretes/cognee-integrations">
 <meta property="og:title" content="topoteretes/cognee-integrations — Hermes Atlas">
-<meta property="og:description" content="Cognee Integrations is a monorepo of Cognee-owned packages that add a persistent memory layer to agent frameworks, backed by a knowledge graph and session…">
+<meta property="og:description" content="Cognee Integrations provides plugins and packages that add Cognee-backed memory to coding agents, agent frameworks, workflow tools, chat bots, and apps.…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/topoteretes/cognee-integrations">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="topoteretes/cognee-integrations — Hermes Atlas">
-<meta name="twitter:description" content="Cognee Integrations is a monorepo of Cognee-owned packages that add a persistent memory layer to agent frameworks, backed by a knowledge graph and session…">
+<meta name="twitter:description" content="Cognee Integrations provides plugins and packages that add Cognee-backed memory to coding agents, agent frameworks, workflow tools, chat bots, and apps.…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=cognee-integrations&amp;subtitle=Cognee%3A+AI+Memory+plugins+-+Claude+Code%2C+Codex%2C+OpenClaw%2C+Hermes+and+more&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/topoteretes/cognee-integrations#software",
   "name": "cognee-integrations",
-  "description": "Cognee Integrations is a monorepo of Cognee-owned packages that add a persistent memory layer to agent frameworks, backed by a knowledge graph and session cache. It also lists chat, editor, and community integrations, with individual READMEs providing setup instructions and examples.",
+  "description": "Cognee Integrations provides plugins and packages that add Cognee-backed memory to coding agents, agent frameworks, workflow tools, chat bots, and apps. Coding-agent plugins can capture prompts, tool calls, and answers, then recall relevant memory; other integrations provide tools or connect to a running Cognee server.",
   "url": "https://hermesatlas.com/projects/topoteretes/cognee-integrations",
   "codeRepository": "https://github.com/topoteretes/cognee-integrations",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "topoteretes",
     "url": "https://github.com/topoteretes"
   },
-  "dateModified": "2026-12-24T18:28:11.000Z",
+  "dateModified": "2026-12-24T19:20:02.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 116
+    "userInteractionCount": 117
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -82,7 +82,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">344·repos</span>
-    <span id="meta-version">hermes·v1.1.0</span>
+    <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Cognee: AI Memory plugins - Claude Code, Codex, OpenClaw, Hermes and more</p>
 
   <div class="meta-row">
-    <span class="stars">★ 116</span>
+    <span class="stars">★ 117</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Cognee Integrations is a monorepo of Cognee-owned packages that add a persistent memory layer to agent frameworks, backed by a knowledge graph and session cache. It also lists chat, editor, and community integrations, with individual READMEs providing setup instructions and examples.</p>
+    <p class="summary-text">Cognee Integrations provides plugins and packages that add Cognee-backed memory to coding agents, agent frameworks, workflow tools, chat bots, and apps. Coding-agent plugins can capture prompts, tool calls, and answers, then recall relevant memory; other integrations provide tools or connect to a running Cognee server.</p>
     <ul class="summary-highlights">
-      <li>Integrations include Strands, CrewAI, LangGraph, and Google ADK.</li>
-      <li>Chat and editor integrations connect to a running Cognee server.</li>
-      <li>The README provides a Claude Code plugin quickstart.</li>
+      <li>Supports integrations for multiple coding agents and agent frameworks.</li>
+      <li>Includes workflow tools and chat bot integrations.</li>
+      <li>Some integrations use a local server or a remote Cognee server.</li>
     </ul>
   </div>
 </section>
@@ -186,79 +186,166 @@
 </div>
 
 <h2>Cognee Integrations</h2>
-<p>Monorepo for all Cognee-owned integration packages. Each integration gives an agent
-framework (Strands, CrewAI, LangGraph, Google ADK, …) a persistent <strong>memory layer</strong>
-backed by <a href="https://github.com/topoteretes/cognee">cognee</a>: a permanent knowledge graph
-plus a fast session cache.</p>
-<h3>Available Integrations</h3>
-<p>Install these from their public registries — you do <strong>not</strong> need to clone this monorepo to use them.</p>
+<p>Plugins and packages that give coding agents, agent frameworks and chat apps a memory
+backed by <a href="https://github.com/topoteretes/cognee">cognee</a>. You install them from their
+registries; you do not need to clone this repository.</p>
+<p><a href="#coding-agents">Coding agents</a> · <a href="#agent-frameworks">Agent frameworks</a> · <a href="#workflow-tools">Workflow tools</a> · <a href="#chat-bots-and-apps">Chat bots and apps</a></p>
+<h3>Coding agents</h3>
+<p>These plugins capture your prompts, tool calls and answers, and recall relevant memory
+on each prompt. There is no code to write.</p>
 <table>
 <thead>
 <tr>
-<th>Framework</th>
+<th>Agent</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/claude-code/README.md">Claude Code</a></td>
+<td><a href="#claude-code">steps below</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/codex/README.md">Codex</a></td>
+<td><a href="#codex">steps below</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/cursor/README.md">Cursor</a></td>
+<td>Cursor Marketplace, or <code>python3 integrations/cursor/scripts/install-cursor-hooks.py</code> from a checkout</td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/opencode/README.md">OpenCode</a></td>
+<td><code>npx @cognee/cognee-opencode setup</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/openclaw/README.md">OpenClaw</a></td>
+<td><code>openclaw plugins install @cognee/cognee-openclaw</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/hermes-agent/README.md">Hermes Agent</a></td>
+<td><code>pip install cognee-integration-hermes-agent</code> then <code>cognee-hermes-install</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/antigravity/README.md">Antigravity</a></td>
+<td><code>agy plugin install integrations/antigravity</code> from a checkout</td>
+</tr>
+<tr>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/vellum-assistant/README.md">Vellum Assistant</a></td>
+<td><code>vellum exec my-assistant -- assistant plugins install cognee</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kerryhatcher/pi-cognee">Pi coding agent</a> (community)</td>
+<td><code>pi install npm:@kerryhatcher/pi-cognee</code></td>
+</tr>
+</tbody></table>
+<p>Also: <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/grok-bot/README.md">Grok Bot</a>, <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/aider/README.md">Aider</a> and
+<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/vscode/README.md">VS Code</a>.</p>
+<h4>Claude Code</h4>
+<ol>
+<li><p>Install the plugin. Run these in the Claude Code chat:</p>
+<pre><code>/plugin marketplace add topoteretes/cognee-integrations
+/plugin install cognee-memory@cognee
+</code></pre>
+</li>
+<li><p>Set your LLM key. The plugin starts a local Cognee server on <code>http://localhost:8011</code>,
+and Cognee uses an LLM to extract knowledge:</p>
+<pre><code class="language-bash">mkdir -p ~/.cognee
+cat &gt;&gt; ~/.cognee/.env &lt;&lt;'EOF'
+LLM_API_KEY="sk-..."
+EOF
+chmod 600 ~/.cognee/.env
+</code></pre>
+</li>
+<li><p>Start Claude Code. You should see <strong>"Cognee · connected"</strong>. Memory is captured and
+recalled without further steps. You can also call the skills yourself:</p>
+<pre><code>/cognee-memory:cognee-remember   # store something now
+/cognee-memory:cognee-search     # query memory
+/cognee-memory:cognee-sync       # write the session into the graph
+</code></pre>
+</li>
+</ol>
+<h4>Codex</h4>
+<ol>
+<li><p>Turn on hooks and install the plugin:</p>
+<pre><code class="language-bash">codex features enable hooks
+codex plugin marketplace add topoteretes/cognee-integrations --ref main
+codex plugin add cognee@cognee
+</code></pre>
+</li>
+<li><p>Set <code>LLM_API_KEY</code> in <code>~/.cognee/.env</code>, the file Claude Code uses (step 2 above).</p>
+</li>
+</ol>
+<h4>Cognee Cloud or a remote server</h4>
+<p>To use Cognee Cloud or your own server instead of the local one, put these in
+<code>~/.cognee/.env</code>:</p>
+<pre><code class="language-bash">COGNEE_BASE_URL="https://your-instance.cognee.ai"
+COGNEE_API_KEY="ck_..."
+</code></pre>
+<p>The file can hold the local and the cloud settings together. Cloud is used when both are
+set; <code>export COGNEE_BACKEND=local</code> (or <code>=cloud</code>) picks one for a single terminal. See
+<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/claude-code/README.md#which-mode-wins-and-how-to-switch">Which mode wins, and how to switch</a>.</p>
+<h4>Requirements</h4>
+<ul>
+<li>The hooks need Python 3.9 or newer as <code>python3</code> on PATH.</li>
+<li>The local server needs Python 3.10 to 3.14 somewhere on the machine. The plugin builds
+its own virtualenv from it and installs the pinned <code>cognee</code> release. It never downloads
+an interpreter.</li>
+</ul>
+<p>More in <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/CONFIGURATION.md#python-version-requirements"><code>integrations/CONFIGURATION.md</code></a>.</p>
+<h3>Agent frameworks</h3>
+<p>Python packages on PyPI, named <code>cognee-integration-&lt;framework&gt;</code>:
+<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/strands/README.md">Strands</a>, <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/crewai/README.md">CrewAI</a>,
+<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/langgraph/README.md">LangGraph</a>, <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/google-adk/README.md">Google ADK</a>
+and the <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/claude-agent-sdk/README.md">Claude Agent SDK</a> (<code>cognee-integration-claude</code>).
+They need <code>LLM_API_KEY</code> in the environment. For TypeScript there is
+<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/mastra/README.md">Mastra</a>, and for Band agents <a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/band/README.md">Band</a>.</p>
+<p>Strands and the Claude Agent SDK give the agent <code>remember</code> and <code>recall</code> tools:</p>
+<pre><code class="language-python">from cognee_integration_strands import cognee_tools
+from strands import Agent
+from strands.models.openai import OpenAIModel
+
+agent = Agent(model=OpenAIModel(...), tools=cognee_tools())
+agent("Remember that we signed a contract with Meditech Solutions for £1.2M.")
+print(agent("What is the value of the Meditech Solutions contract?"))
+</code></pre>
+<p>CrewAI, Google ADK and LangGraph give it <code>add_tool</code> and <code>search_tool</code>, and you ingest your documents first:</p>
+<pre><code class="language-python">import cognee
+from cognee_integration_crewai import add_tool, search_tool
+from crewai import Agent
+
+await cognee.add("Meditech Solutions — healthcare industry, contract worth £1.2M.")
+await cognee.cognify()  # build the knowledge graph
+
+agent = Agent(role="Analyst", goal="…", backstory="…", tools=[add_tool, search_tool])
+print(agent.kickoff("Which contracts are in the healthcare industry?"))
+</code></pre>
+<p>LangGraph builds its tools per user: <code>get_sessionized_cognee_tools("user-1")</code>.</p>
+<h3>Workflow tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
 <th>Package</th>
 <th>Install</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Strands</td>
-<td><code>cognee-integration-strands</code></td>
-<td><code>pip install cognee-integration-strands</code></td>
-</tr>
-<tr>
-<td>CrewAI</td>
-<td><code>cognee-integration-crewai</code></td>
-<td><code>pip install cognee-integration-crewai</code></td>
-</tr>
-<tr>
-<td>LangGraph</td>
-<td><code>cognee-integration-langgraph</code></td>
-<td><code>pip install cognee-integration-langgraph</code></td>
-</tr>
-<tr>
-<td>Google ADK</td>
-<td><code>cognee-integration-google-adk</code></td>
-<td><code>pip install cognee-integration-google-adk</code></td>
-</tr>
-<tr>
-<td>Claude Agent SDK</td>
-<td><code>cognee-integration-claude</code></td>
-<td><code>pip install cognee-integration-claude</code></td>
-</tr>
-<tr>
-<td>Hermes Agent</td>
-<td><code>cognee-integration-hermes-agent</code></td>
-<td><code>pip install cognee-integration-hermes-agent</code></td>
-</tr>
-<tr>
-<td>OpenClaw</td>
-<td><code>@cognee/cognee-openclaw</code></td>
-<td><code>npm install @cognee/cognee-openclaw</code> or install from clawhub.ai</td>
-</tr>
-<tr>
 <td>n8n</td>
 <td><code>n8n-nodes-cognee</code></td>
-<td>install via n8n community nodes</td>
+<td>n8n community nodes</td>
 </tr>
 <tr>
 <td>Dify (Cloud)</td>
 <td><code>cognee</code></td>
-<td>install from the Dify marketplace</td>
+<td>Dify marketplace</td>
 </tr>
 <tr>
 <td>Dify (self-hosted)</td>
 <td><code>cognee-sdk</code></td>
-<td>install from the Dify marketplace</td>
+<td>Dify marketplace</td>
 </tr>
 </tbody></table>
-<p>Each integration has its own <code>README.md</code> under <code>integrations/&lt;name&gt;/</code> with the full tool
-reference and runnable examples. The table above is generated from
-<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/inventory.yml"><code>integrations/inventory.yml</code></a> — see it for ownership,
-versions, and compatible cognee ranges.</p>
-<h4>Chat bots &amp; editor</h4>
-<p>Memory apps and editor tooling that talk to a running <strong>cognee server</strong>
-(<code>COGNEE_BASE_URL</code>) over its HTTP API — no in-process cognee. Each lives under
-<code>integrations/&lt;name&gt;/</code> with a runnable example and its own <code>README.md</code>.</p>
+<h3>Chat bots and apps</h3>
+<p>These talk to a running cognee server (<code>COGNEE_BASE_URL</code>) over HTTP.</p>
 <table>
 <thead>
 <tr>
@@ -268,247 +355,43 @@ versions, and compatible cognee ranges.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td>Chat-memory core</td>
-<td><code>cognee-integration-chat-memory</code></td>
-<td>the shared <code>ChatMemoryAdapter</code> every cognee chat bot builds on</td>
+<td>Slack</td>
+<td><code>cognee-integration-slack</code></td>
+<td>memory per channel; <code>@cognee</code> and <code>/recall</code> answer with citations</td>
 </tr>
 <tr>
 <td>Telegram</td>
 <td><code>cognee-integration-telegram</code></td>
-<td>each chat is a memory; <code>/ask</code> with cited message links</td>
-</tr>
-<tr>
-<td>Slack</td>
-<td><code>cognee-integration-slack</code></td>
-<td>per-channel memory; <code>@cognee</code> / <code>/recall</code> cited answers</td>
+<td>memory per chat; <code>/ask</code> answers with links to the messages</td>
 </tr>
 <tr>
 <td>Web chat widget</td>
 <td><code>cognee-integration-web-widget</code></td>
-<td>one-script-tag embeddable widget + "ask our docs"</td>
+<td>a chat widget you embed with one script tag</td>
 </tr>
 <tr>
 <td>Second brain</td>
 <td><code>cognee-integration-second-brain</code></td>
-<td>cross-transport personal memory (Telegram + web), <code>/link</code> identity merge</td>
+<td>one personal memory across Telegram and web</td>
 </tr>
 <tr>
-<td>VS Code</td>
-<td><code>cognee-vscode</code></td>
-<td>remember/recall + "ask my project memory" with source-file citations</td>
+<td>Chat-memory core</td>
+<td><code>cognee-integration-chat-memory</code></td>
+<td>the <code>ChatMemoryAdapter</code> the bots above are built on</td>
 </tr>
-</tbody></table>
-<h4>Community integrations</h4>
-<p>Maintained by the community in their own repos — tracked here in
-<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/inventory.yml"><code>integrations/inventory.yml</code></a> so they're easy to find.</p>
-<table>
-<thead>
 <tr>
-<th>Integration</th>
-<th>Package</th>
-<th>Install</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="https://github.com/kerryhatcher/pi-cognee">Pi coding agent</a></td>
-<td><code>@kerryhatcher/pi-cognee</code></td>
-<td><code>pi install npm:@kerryhatcher/pi-cognee</code></td>
+<td><a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/obsidian/README.md">Obsidian</a></td>
+<td>script</td>
+<td>exports a vault into Cognee</td>
 </tr>
 </tbody></table>
-<h3>Claude Code Quickstart</h3>
-<p>The Claude Code integration is a <strong>plugin</strong> — it gives Claude Code persistent memory
-across sessions with no code to write. It auto-captures your prompts, tool traces, and
-responses, and auto-recalls relevant context on every prompt.</p>
-<p><strong>Requirements:</strong> any Python 3.9+ as <code>python3</code> on PATH runs the hooks (they are
-stdlib-only HTTP clients; macOS's Xcode Command Line Tools Python is enough). Local mode
-additionally needs a Python 3.10–3.14 installed somewhere on the machine: the plugin
-builds its own virtualenv for the Cognee server from an interpreter it finds (via
-<a href="https://docs.astral.sh/uv/">uv</a> if you already have it, else the stdlib <code>venv</code>) and
-installs the exact pinned <code>cognee</code> release into it. It never downloads installers or
-interpreters; with no 3.10+ Python available it says so at session start. The SDK
-packages in the table above import cognee in-process and need Python 3.10+ (3.12+ for
-Dify, 3.13+ for the Claude Agent SDK); see
-<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/CONFIGURATION.md#python-version-requirements"><code>integrations/CONFIGURATION.md</code></a>.</p>
-<p><strong>1. Install the Claude Code plugin</strong></p>
-<p>Run these slash commands directly in the Claude Code chat:</p>
-<pre><code>/plugin marketplace add topoteretes/cognee-integrations
-/plugin install cognee-memory@cognee
-</code></pre>
-<p><strong>2. Configure your LLM key</strong></p>
-<p>In local mode (the default), the plugin bootstraps a local Cognee API on
-<code>http://localhost:8011</code>. Cognee extracts knowledge with an LLM, so set <code>LLM_API_KEY</code>
-<strong>once</strong> in <code>~/.cognee/.env</code> (shared by the Claude Code and Codex plugins) — one
-paste, no editor needed:</p>
-<pre><code class="language-bash">mkdir -p ~/.cognee
-cat &gt;&gt; ~/.cognee/.env &lt;&lt;'EOF'
-LLM_API_KEY="sk-..."
-EOF
-chmod 600 ~/.cognee/.env
-</code></pre>
-<p>A plain <code>export</code> in the launching shell also works and overrides the file. Re-pasting
-the block with a new value is safe — the last value wins.</p>
-<p>To target Cognee Cloud or a remote server instead, set <code>COGNEE_BASE_URL</code> and
-<code>COGNEE_API_KEY</code> there. The file may hold <strong>both modes' variables at once</strong> — cloud
-wins by default, and <code>export COGNEE_BACKEND=local</code> (or <code>=cloud</code>) flips a single
-terminal without touching the file; see
-<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/claude-code/README.md#which-mode-wins-and-how-to-switch">Which mode wins, and how to switch</a>.
-On startup you should see a <strong>"Cognee · connected"</strong> message.</p>
-<p><strong>3. Use Claude Code as usual</strong></p>
-<p>Memory is captured and recalled automatically — no extra steps. You can also invoke the
-skills explicitly:</p>
-<pre><code>/cognee-memory:cognee-remember   # store something now
-/cognee-memory:cognee-search     # query memory
-/cognee-memory:cognee-sync       # persist the session into the graph
-</code></pre>
-<p>For full configuration (datasets, sessions, sync watchers, cloud mode), see
-<a href="https://github.com/topoteretes/cognee-integrations/blob/main/integrations/claude-code/README.md"><code>integrations/claude-code/README.md</code></a>.</p>
-<blockquote>
-<p><strong>Using an agent framework instead?</strong> The Python SDK integrations (Strands, CrewAI,
-LangGraph, Google ADK, Claude Agent SDK) follow a <code>pip install</code> →
-set <code>LLM_API_KEY</code> → attach <code>cognee_tools()</code> pattern. See each integration's README
-under <code>integrations/&lt;name&gt;/</code> for a runnable example.</p>
-</blockquote>
-<h4>Two memory tiers</h4>
-<p>Built on cognee v1.0, the integrations share the same two tiers:</p>
+<h3>How memory works</h3>
 <ul>
-<li><strong>Permanent knowledge graph</strong> — durable memory that survives across sessions.</li>
-<li><strong>Session cache</strong> — a cheap per-session cache (no graph extraction up front) that is
-promoted into the permanent graph on sync (<code>/cognee-memory:cognee-sync</code>, or
-<code>cognee.improve(session_ids=[...])</code> in the SDK integrations).</li>
+<li><strong>Permanent knowledge graph</strong>: memory that stays across sessions.</li>
+<li><strong>Session cache</strong>: per-session memory with no graph extraction up front
+(<code>cognee_tools(session_id=...)</code> in the framework packages). It is written into the
+permanent graph on sync: <code>/cognee-memory:cognee-sync</code>, or <code>cognee.improve(session_ids=[...])</code>.</li>
 </ul>
-<h3>Using the Python Integrations</h3>
-<p>Every Python integration installs from PyPI and follows the same shape: <strong>install →
-set <code>LLM_API_KEY</code> → build the cognee tools → pass them to your agent.</strong> The only thing
-that differs per framework is the import line and how you construct the agent.</p>
-<pre><code class="language-bash">pip install cognee-integration-strands       # or -crewai, -langgraph, -google-adk, -claude
-export LLM_API_KEY="sk-..."                   # cognee extracts knowledge with an LLM
-</code></pre>
-<p>The tools come in two styles depending on the integration's version:</p>
-<table>
-<thead>
-<tr>
-<th>Framework</th>
-<th>Package</th>
-<th>Build the tools with</th>
-<th>Tools</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Strands</td>
-<td><code>cognee-integration-strands</code></td>
-<td><code>cognee_tools(session_id=None)</code></td>
-<td><code>remember</code>, <code>recall</code></td>
-</tr>
-<tr>
-<td>Claude Agent SDK</td>
-<td><code>cognee-integration-claude</code></td>
-<td><code>cognee_tools(session_id=None)</code></td>
-<td><code>remember</code>, <code>recall</code></td>
-</tr>
-<tr>
-<td>CrewAI</td>
-<td><code>cognee-integration-crewai</code></td>
-<td><code>from … import add_tool, search_tool</code></td>
-<td><code>add_tool</code>, <code>search_tool</code></td>
-</tr>
-<tr>
-<td>Google ADK</td>
-<td><code>cognee-integration-google-adk</code></td>
-<td><code>from … import add_tool, search_tool</code></td>
-<td><code>add_tool</code>, <code>search_tool</code></td>
-</tr>
-<tr>
-<td>LangGraph</td>
-<td><code>cognee-integration-langgraph</code></td>
-<td><code>get_sessionized_cognee_tools(user_id)</code></td>
-<td><code>add_tool</code>, <code>search_tool</code></td>
-</tr>
-</tbody></table>
-<p><strong><code>cognee_tools()</code> style</strong> (cognee v1.0 — Strands, Claude Agent SDK). Writes go to the
-permanent graph; pass <code>session_id=...</code> to use the session cache instead:</p>
-<pre><code class="language-python">from cognee_integration_strands import cognee_tools
-from strands import Agent
-from strands.models.openai import OpenAIModel
-
-agent = Agent(model=OpenAIModel(...), tools=cognee_tools())
-agent("Remember that we signed a contract with Meditech Solutions for £1.2M.")
-print(agent("What is the value of the Meditech Solutions contract?"))
-</code></pre>
-<p><strong><code>add_tool</code> / <code>search_tool</code> style</strong> (CrewAI, Google ADK, LangGraph). Here you also ingest
-source documents yourself with <code>cognee.add(...)</code> + <code>cognee.cognify()</code> before searching:</p>
-<pre><code class="language-python">import cognee
-from cognee_integration_crewai import add_tool, search_tool  # CrewAI / Google ADK
-from crewai import Agent
-
-await cognee.add("Meditech Solutions — healthcare industry, contract worth £1.2M.")
-await cognee.cognify()  # build the knowledge graph
-
-agent = Agent(role="Analyst", goal="…", backstory="…", tools=[add_tool, search_tool])
-print(agent.kickoff("Which contracts are in the healthcare industry?"))
-</code></pre>
-<p>LangGraph is the same style but builds its tools per user:
-<code>add_tool, search_tool = get_sessionized_cognee_tools("user-1")</code>.</p>
-<p>Each integration's <code>README.md</code> under <code>integrations/&lt;name&gt;/</code> has a complete runnable
-example (<code>examples/</code>) and the full tool reference.</p>
-<h3>Structure</h3>
-<p>Each integration lives under <code>integrations/&lt;name&gt;/</code> and is an independently publishable package.</p>
-<pre><code>integrations/
-  openclaw/           -&gt; @openclaw/memory-cognee (npm)
-  claude-code/        -&gt; Cognee plugin for Claude Code
-  codex/              -&gt; Cognee plugin marketplace for Codex
-  antigravity/        -&gt; Cognee plugin for Antigravity
-  cursor/             -&gt; Cognee plugin for Cursor (hooks + skills)
-</code></pre>
-<h3>Adding a New Integration</h3>
-<h4>Python integrations</h4>
-<p><em>(Template coming soon. For now, follow the TypeScript pattern below and adapt for Python with <code>pyproject.toml</code>.)</em></p>
-<h4>TypeScript/Node integrations (e.g., OpenClaw plugins)</h4>
-<ol>
-<li>Create <code>integrations/&lt;name&gt;/</code> with <code>package.json</code>, entry file, and plugin manifest</li>
-<li>Follow the target platform's plugin conventions</li>
-<li>Add an entry to <code>integrations/inventory.yml</code></li>
-</ol>
-<p>CI auto-detects new integrations by language (Python via <code>pyproject.toml</code>, TypeScript via <code>package.json</code>) — no workflow edits needed.</p>
-<h3>Development</h3>
-<p>Each integration is developed independently with its own toolchain:</p>
-<pre><code class="language-bash"># Python integrations
-cd integrations/&lt;name&gt;
-uv sync --dev
-uv run pytest tests/ -v
-uv run ruff check .
-
-# TypeScript integrations
-cd integrations/&lt;name&gt;
-npm install
-npx tsc --noEmit
-</code></pre>
-<h3>Version Pinning Policy</h3>
-<p>Python integrations must pin the <code>cognee</code> dependency with a bounded range (e.g., <code>cognee&gt;=0.5.1,&lt;0.6.0</code>). This is enforced by CI via <code>scripts/check_version_pins.py</code>. TypeScript integrations that talk to Cognee via HTTP API are exempt from package pinning but should document compatible Cognee server versions.</p>
-<p>When a new <code>cognee</code> version is released:</p>
-<ol>
-<li>Update the bounds in affected integrations</li>
-<li>Run tests to verify compatibility</li>
-<li>Bump the integration version</li>
-<li>Publish the updated package</li>
-</ol>
-<h3>Publishing</h3>
-<p>Each integration is published independently via tag-per-package:</p>
-<pre><code class="language-bash"># TypeScript: publishes to npm
-git tag openclaw-v2026.2.4 &amp;&amp; git push --tags
-
-# Python (when added): publishes to PyPI
-# git tag &lt;name&gt;-v&lt;version&gt; &amp;&amp; git push --tags
-</code></pre>
-<p>The <code>publish.yml</code> workflow parses the tag, runs tests, and publishes to the appropriate registry.</p>
-<h3>CI</h3>
-<ul>
-<li><strong>Lint</strong>: Ruff on every PR across all Python integrations</li>
-<li><strong>Tests</strong>: Auto-detects changed integrations and runs the right test suite (pytest for Python, tsc for TypeScript)</li>
-<li><strong>Pin check</strong>: Validates bounded <code>cognee</code> dependencies in Python integrations</li>
-<li><strong>Publish</strong>: Tag-triggered per-package publishing to PyPI or npm</li>
-</ul>
-<h3>Inventory</h3>
-<p><code>integrations/inventory.yml</code> tracks all known integrations with ownership, migration status, package names, and version info. Update it when adding or migrating integrations.</p>
 
   </section>
 </details>
@@ -521,11 +404,11 @@ git tag openclaw-v2026.2.4 &amp;&amp; git push --tags
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.9K</div>
+        <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.2K</div>
+        <div class="stars">★ 76.3K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
