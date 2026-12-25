@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-plugin-holographic — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution,…">
+<meta name="description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta property="og:description" content="Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution,…">
+<meta property="og:description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta name="twitter:description" content="Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution,…">
+<meta name="twitter:description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-holographic&amp;subtitle=Holographic+memory+provider+for+Hermes+Agent%3A+local+SQLite+fact+store%2C+HRR+retrieval%2C+30+languages.+Maintained+by+itpartypattaya.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without network access, API keys, or model calls; optional online search by meaning is off unless enabled.",
+  "description": "Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; optional online features include search by meaning and rescoring.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-25T08:51:16.000Z",
+  "dateModified": "2026-12-25T18:41:40.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,10 +141,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without network access, API keys, or model calls; optional online search by meaning is off unless enabled.</p>
+    <p class="summary-text">Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; optional online features include search by meaning and rescoring.</p>
     <ul class="summary-highlights">
-      <li>Maintains fact history, including changes, corrections, and forgetting.</li>
       <li>Recalls up to five relevant facts before a turn.</li>
+      <li>Tracks fact history, sources, and changing trust.</li>
       <li>Supports separate stores by profile, person, chat, or topic.</li>
     </ul>
   </div>
@@ -276,7 +276,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>auto_extract</code></td>
 <td><code>false</code></td>
-<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish, Korean) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact (the same words in the same order, whatever their form) are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1)</td>
+<td>Store user sentences that state a preference or decision (English, Russian, Ukrainian, Chinese, French, Spanish, Korean, German) after each completed turn, and also before context compression and at session end (not in <code>scope: user</code>, where a whole transcript cannot be attributed), at trust 0.4; questions, replies to the assistant ("I like that, sounds good") and restatements of a stored fact (the same words in the same order, whatever their form) are skipped. In a store several people write to (not <code>scope: user</code>) the fact opens with its author's display name ("Leon: I prefer green tea."), and a sentence nobody can be named for — an observed group message, a transcript without authors, an author without a plain name — is not stored (0.39.1). Orders to the assistant, rules for its behaviour and requests to remember something ("Always answer in German.", "Rule: no card ids in the text.", "Remember that I am off on Mondays.") are not extracted, in any language: a rule for every turn belongs in the built-in memory (see "Standing rules" above)</td>
 </tr>
 <tr>
 <td><code>mirror_memory_writes</code></td>
@@ -729,9 +729,7 @@ same person (one said, one inferred, stored in alternating order): without origi
 with a step of 0.05, 0.1 or 0.15, in 40 of 40, in <code>search</code> and before a turn alike. An inference with no rival
 was still recalled every time (10 of 10). 0.1 keeps the order after a helpful vote or two on the inference.</li>
 <li><strong>Confirmations.</strong> <code>fact_feedback {action: confirmed, fact_id}</code> records that the person confirmed a fact — said it
-again or agreed when asked — and the same text added again with <code>origin: said</code> or <code>confirmed</code> in a later session counts too (not
-in the session that stored it: that is the agent repeating itself). At most one confirmation per fact per session,
-or per day where there is no session. Trust rises by 0.05 for each person</li>
+again or</li>
 </ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>

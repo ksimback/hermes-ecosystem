@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction,…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction,…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction,…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction. A separate Claude Code release captures sessions in a local store and provides five recall tools.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-25T14:10:28.000Z",
+  "dateModified": "2026-12-25T18:48:02.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, it provides agent tools to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction. A separate Claude Code release captures sessions in a local store and provides five recall tools.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a SQLite-backed store</li>
-      <li>Uses DAG-based context management</li>
-      <li>Provides tools for recalling details after compaction</li>
+      <li>Preserves raw messages in a SQLite-backed store.</li>
+      <li>Uses DAG-based context management and bounded prompts.</li>
+      <li>Includes recall tools for Hermes Agent and Claude Code.</li>
     </ul>
   </div>
 </section>
@@ -346,7 +346,7 @@ protect SQLite from inline media-ish base64 blobs</li>
 keys, bearer tokens, passwords, and private keys before LCM stores or summarizes them
 and a separate experimental opt-in filter for copies sent to known cloud embedding
 providers. Both flags default to off</li>
-<li><strong>Diagnostics</strong> - runtime health, database checks, optional <code>/lcm</code> slash
+<li><strong>Diagnostics</strong> - runtime health, database checks, <code>/lcm</code> slash
 commands, backup-first repair/rotate paths</li>
 </ul>
 <p>Beyond the core loop, three feature families extend LCM
@@ -494,7 +494,7 @@ see <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/embeddings-
 export LCM_EMBEDDING_PROVIDER=voyage
 export LCM_EMBEDDING_MODEL=voyage-4-lite
 export VOYAGE_API_KEY=...
-export LCM_ENABLE_SLASH_COMMAND=1   # registers /lcm for the setup commands
+export LCM_ENABLE_SLASH_COMMAND=1   # unlocks every /lcm command, for everybody who may type commands
 </code></pre>
 <p>Set these in Hermes' environment and restart. On session bind the worker registers
 the configured profiles and indexes eligible history using your provider key.
@@ -806,11 +806,20 @@ feature is explicitly enabled, but it never prepends the recall policy. Older
 hosts without skill or hook registration keep their existing schema-driven
 behavior.</p>
 <h4>Slash commands</h4>
-<p>Slash commands are disabled by default. Enable them only in trusted operator
-contexts:</p>
+<p>You can type <code>/lcm status</code>, <code>/lcm map</code>, <code>/lcm doctor</code> and <code>/lcm help</code> right after the install. They change
+nothing themselves. Typed in a chat app, status and doctor give a short form without folders, chat keys or other chats;
+Hermes' terminal and desktop app show the full one. The short doctor also leaves out two checks, because
+chats would wait for them: SQLite's check of the file, and the full check of the word index. The full doctor in the
+terminal or desktop app runs both. LCM-X also runs the full check of the word index by itself, when it opens
+the store at a start and the last one is at least a day old. <code>LCM_FTS_INTEGRITY_CHECK_INTERVAL_HOURS</code> changes that
+time; a negative value means never.</p>
+<p>All other <code>/lcm</code> commands list, copy, change or delete stored data and are locked. Hermes lets everybody who may
+talk to the agent type them, also in a group, unless you list admins there (<code>group_allow_admin_from</code>). This
+setting unlocks them, and the full answers, for everybody who may type commands:</p>
 <pre><code class="language-bash">export LCM_ENABLE_SLASH_COMMAND=1
 </code></pre>
-<p>Available commands:</p>
+<p><code>LCM_ENABLE_SLASH_COMMAND=0</code> takes <code>/lcm</code> away. Restart Hermes after either change.</p>
+<p>All commands, once unlocked:</p>
 <ul>
 <li><code>/lcm</code> or <code>/lcm status</code> - current runtime/session status</li>
 <li><code>/lcm doctor</code> - read-only health checks</li>
@@ -947,17 +956,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <tr>
 <td><code>LCM_THRESHOLD_FULL_SWEEP_ENABLED</code></td>
 <td><code>true</code></td>
-<td>At threshold, run one synchronous bounded sweep that drains chunked raw history before publishing one new active context; <code>false</code> compacts only until pressure falls below the trigger</td>
-</tr>
-<tr>
-<td><code>LCM_SUMMARY_PREFIX_TARGET_TOKENS</code></td>
-<td><code>0</code></td>
-<td>Positive values override the ratio. When the tokens setting is not positive and the ratio is <code>0</code>, the sweep uses one leaf budget capped at a quarter of the compaction threshold. When the fixed part of the prompt (system prompt and tools, observed as the host's count minus the messages LCM-X counts) takes more than half of the threshold, and this budget and the fresh tail do not both fit into the rest, the cap is a quarter of the rest, and at least a twelfth of the threshold. If the fresh tail and two more turns do not fit beside that, the budget stays as it was. The largest fresh tail that a compaction met in the chat counts, and the largest size of a turn (fresh tail divided by the user messages in it) (#2854)</td>
-</tr>
-<tr>
-<td><code>LCM_SUMMARY_PREFIX_TARGET_RATIO</code></td>
-<td><code>0</code></td>
-<td>Summary-frontier budget as a share of the model window, used when the tokens setting is not posit</td>
+<td>At threshold, run one synchronous bounded sweep that drains</td>
 </tr>
 </tbody></table>
 <hr>
