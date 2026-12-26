@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/skills">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Skills+%E2%80%94+the+self-improvement+loop&amp;subtitle=Markdown+how-tos+the+agent+loads+on+demand+and+improves+itself.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "Skills are Markdown how-tos the Hermes agent loads on demand and improves on its own — the easiest way to extend Hermes with no Python. Module 4 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=Skills+%E2%80%94+the+self-improvement+loop&subtitle=Markdown+how-tos+the+agent+loads+on+demand+and+improves+itself.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/skills" }
@@ -196,7 +196,7 @@ Search and retrieve academic papers from arXiv via their free REST API…</code>
 
 <pre><code>hermes skills search "competitor research"   # find skills
 hermes skills install &lt;name&gt;                 # add one to ~/.hermes/skills
-hermes skills publish &lt;name&gt;                 # share one you wrote</code></pre>
+hermes skills publish skills/my-skill --to github --repo owner/repo   # share one you wrote</code></pre>
 
 <p>You can also add a GitHub repo as a source — a "tap" — so a team's shared skills flow in. Installed skills are <strong>security-scanned</strong> before they land, since a skill can contain scripts. And Hermes is built to the open <a href="https://agentskills.io" target="_blank" rel="noopener">agentskills.io</a> standard, so skills aren't locked to one agent — a well-written <code>SKILL.md</code> is a portable asset. See the <a href="https://hermes-agent.nousresearch.com/docs/guides/work-with-skills" target="_blank" rel="noopener">work-with-skills guide</a> for the full workflow.</p>
 
@@ -245,7 +245,7 @@ When asked for a competitor brief, follow these steps:
   <li>It's a directory with a required <code>SKILL.md</code> (YAML frontmatter + body) plus optional <code>references/ templates/ scripts/ assets/</code>. Only <code>name</code> + <code>description</code> are required.</li>
   <li><strong>Progressive disclosure</strong>: the prompt carries only a name+description index (<code>prompt_builder.py</code>); the full file loads on demand. That's why hundreds of skills stay cheap.</li>
   <li>Invoke with <code>/&lt;name&gt;</code> (<code>skill_commands.py</code>) or let the model load it itself; <code>${HERMES_SKILL_DIR}</code> resolves paths.</li>
-  <li>The agent <strong>writes its own skills</strong> (<code>skill_manager_tool.py</code>); a <strong>curator</strong> (<code>curator.py</code>) marks stale (~30d), archives (~90d, reversibly), and merges — never deletes, and you can pause/pin.</li>
+  <li>The agent <strong>writes its own skills</strong> (<code>skill_manager_tool.py</code>); a <strong>curator</strong> (<code>curator.py</code>) marks stale (14d), archives (30d, reversibly), and merges — never deletes, and you can pause/pin.</li>
   <li>Share via the <strong>Skills Hub</strong> / open <a href="https://agentskills.io" target="_blank" rel="noopener">agentskills.io</a> standard. Writing skills is the easiest way to make Hermes better at your domain.</li>
 </ul>
 </blockquote>
@@ -280,5 +280,7 @@ When asked for a competitor brief, follow these steps:
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

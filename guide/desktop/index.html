@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://hermesatlas.com/guide/desktop/">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-08-31T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-25T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Hermes+Desktop&amp;subtitle=Install%2C+desktop-only+features%2C+plugins%2C+and+the+rough+edges&amp;kind=handbook+%C2%B7+guide">
 <meta property="og:image:width" content="1200">
@@ -46,7 +46,7 @@
   "image": "https://hermesatlas.com/api/og?title=Hermes+Desktop&subtitle=Install%2C+desktop-only+features%2C+plugins%2C+and+the+rough+edges&kind=handbook+%C2%B7+guide",
   "keywords": ["hermes desktop", "hermes desktop app", "hermes desktop ubuntu", "hermes desktop plugins", "hermes desktop vs cli"],
   "datePublished": "2026-08-31T00:00:00Z",
-  "dateModified": "2026-12-25T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": {"@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback"},
   "publisher": {"@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hermesatlas.com/guide/desktop/"}
@@ -60,27 +60,27 @@
     {
       "@type": "Question",
       "name": "Is Hermes Desktop different from the Hermes Agent CLI?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No — it is the same agent with a native UI. Same config, API keys, sessions, skills, and memory; the docs describe it as 'not a separate product or a lightweight clone.' Sessions started in the app resume in the CLI/TUI and vice versa."}
+      "acceptedAnswer": {"@type": "Answer", "text": "No — same agent, native UI. The docs call it \"not a separate product or a lightweight clone.\" Sessions move freely between app and terminal."}
     },
     {
       "@type": "Question",
-      "name": "How do I install Hermes Desktop on Ubuntu or other Linux distros?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Download the Linux build from the official Hermes Desktop page, or — if the CLI is already installed via install.sh — just run `hermes desktop`, which launches the app against your existing config and sessions. It runs on macOS, Windows, and Linux."}
+      "name": "How do I install Hermes Desktop on Ubuntu?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Download the Linux build from the official page, or run `hermes desktop` if the CLI is already installed — it launches against your existing config."}
     },
     {
       "@type": "Question",
-      "name": "Does Hermes Desktop support plugins and skills?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Python plugins, skills, and MCP servers are shared with every Hermes surface, because every session runs in the one gateway — anything you install for the CLI is available in the app, and Bot Mode profiles get the same capabilities. Desktop also has its own separate plugin format: a single ESM file at `$HERMES_HOME/desktop-plugins/<id>/plugin.js` importing `@hermes/plugin-sdk` that adds panes, pages, sidebar items, palette commands and themes, and hot-reloads on save."}
+      "name": "Does Hermes Desktop support plugins?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — Python plugins, skills, and MCP servers are shared with every Hermes surface, and Desktop also has its own plugin format (a single `plugin.js` file using `@hermes/plugin-sdk`) for panes, pages, and themes. See the plugins guide, and browse curated skills and community plugins on the Atlas."}
     },
     {
       "@type": "Question",
-      "name": "Can Hermes Desktop connect to a Hermes instance on a VPS or in the cloud?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes — the app can attach to a remote `hermes serve` backend and manage several remote gateways, VPS boxes, or Hermes Cloud instances at once. Official guidance: use OAuth via Nous Portal for anything reachable from the public internet; username/password only over a trusted LAN or VPN such as Tailscale."}
+      "name": "Can Desktop connect to a VPS or Hermes Cloud instance?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes, to several at once. The app connects to the Hermes gateway running on that machine, through its Webapp listener. Put HTTPS in front of it (Tailscale Serve or Cloudflare Tunnel) and sign in with Nous Portal OAuth; username/password is a last resort on an isolated LAN. Hermes Cloud needs only a sign-in."}
     },
     {
       "@type": "Question",
-      "name": "Why does Hermes Desktop ask for so many permissions on macOS?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The backend runs agent commands, so macOS gates it behind TCC permissions (files, automation) and Gatekeeper. This is expected first-run friction; the docs cover the prompts and the signing-identity setup that reduces them."}
+      "name": "Why all the macOS permission prompts?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The backend executes real commands, so macOS gates it behind TCC and Gatekeeper. Expected on first run; the docs show the reduced-friction signing setup."}
     }
   ]
 }
@@ -136,18 +136,18 @@
   <div class="article-badge">handbook · desktop</div>
   <h1>Hermes Desktop: The Complete Guide</h1>
   <p class="subtitle">What the app actually is, how to install it on macOS, Windows, and Linux, what you can only do here — and the rough edges the download page won't mention. A satellite of <a href="/guide/">The Hermes Handbook</a>.</p>
-  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-25 · ~7 min read</p>
+  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-26 · ~7 min read</p>
 </header>
 
 <h2 id="tldr">TL;DR</h2>
 
-<p><strong>Hermes Desktop is not a separate product — it's the same agent as the CLI with a native UI.</strong> The <a href="https://hermes-agent.nousresearch.com/docs/user-guide/desktop">official docs</a> are explicit: same config, same API keys, same sessions, same skills, same memory; "anything you do here shows up there." It runs on macOS, Windows, and Linux, launches its own backend (a <code>hermes serve</code> process — no separate server setup needed), and is the best starting point for most new users. Current release is v1.1.1 (as of 2026-12-24). Deciding between modes first? Read <a href="/guide/modes/">How to run Hermes Agent</a>.</p>
+<p><strong>Hermes Desktop is not a separate product — it's the same agent as the CLI with a native UI.</strong> The <a href="https://hermes-agent.nousresearch.com/docs/user-guide/desktop">official docs</a> are explicit: same config, same API keys, same sessions, same skills, same memory; "anything you do here shows up there." It runs on macOS, Windows, and Linux, starts and manages its own local backend (no separate server setup needed), and is the best starting point for most new users. Current release is v1.1.1 (as of 2026-12-24). Deciding between modes first? Read <a href="/guide/modes/">How to run Hermes Agent</a>.</p>
 
 <h2 id="install">Install (macOS · Windows · Ubuntu/Linux)</h2>
 
 <p>Two paths, per the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/desktop">docs</a>:</p>
 <ul>
-  <li><strong>Fresh install:</strong> download the app for your OS from the <a href="https://hermes-agent.nousresearch.com/desktop">official Hermes Desktop page</a>. macOS 13+ is Apple Silicon only (Intel Macs are officially unsupported); Windows needs Windows 11 22H2 or newer (x64 and ARM64, as a signed MSIX package); Linux builds cover mainstream glibc distros — the team tests on the latest Ubuntu.</li>
+  <li><strong>Fresh install:</strong> download the app for your OS from the <a href="https://hermes-agent.nousresearch.com/desktop">official Hermes Desktop page</a>. macOS 13+ is Apple Silicon only (there is no Intel desktop app; Intel Macs use the <code>install.sh</code> CLI installer); Windows needs Windows 11 22H2 or newer (x64 and ARM64, as a signed MSIX package); Linux builds cover mainstream glibc distros — the team tests on the latest Ubuntu.</li>
   <li><strong>Already run the CLI?</strong> Just type <code>hermes desktop</code>. The app picks up your existing config, keys, sessions, and skills — nothing to migrate, because there's nothing separate to migrate to.</li>
   <li><strong>Prefer a browser tab?</strong> The Webapp serves the same Desktop workspace from your own gateway. It is off by default; turn it on with <code>webapp.enabled</code> or Settings → Web Access.</li>
 </ul>
@@ -174,25 +174,28 @@
 
 <h2 id="remote">Connecting Desktop to a VPS or cloud instance</h2>
 
-<p>Desktop can attach to a remote backend — meaning a <code>hermes serve</code> process that <em>you</em> keep running on the remote machine (systemd/tmux); the app connects to it, it doesn't start it for you. Binding that backend to a non-loopback address automatically engages its auth gate, and the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/desktop">docs' guidance</a> on providers is unambiguous:</p>
+<p>Desktop can attach to a remote backend — meaning the Hermes gateway that <em>you</em> keep running on the remote machine, reached through its Webapp listener on port 9120. The app connects to it, it doesn't start it for you, so install the gateway as a service with <code>hermes gateway install</code>. On the remote machine, sign in to Nous Portal and register the HTTPS address you will use:</p>
+<pre><code>hermes auth add nous
+hermes webapp register --public-url https://&lt;your-hostname&gt;
+hermes webapp --host 127.0.0.1 --port 9120 --no-open
+hermes gateway restart --detach
+hermes webapp --status</code></pre>
+<p>Then add that URL in the app under Settings → Machines. The <a href="https://hermes-agent.nousresearch.com/docs/user-guide/desktop#connecting-to-a-remote-backend">docs' guidance</a> on exposing it is unambiguous:</p>
 <ul>
-  <li><strong>OAuth (Nous Portal)</strong> — "preferred for anything reachable beyond your own machine": VPS, public host, cloud.</li>
-  <li><strong>Username/password</strong> — trusted LAN or VPN only (Tailscale is the clean option: bind to the tailscale IP). "Never expose a password-protected backend directly to the open internet."</li>
+  <li><strong>Transport</strong> — leave port 9120 on <code>127.0.0.1</code> and put HTTPS in front of it with Tailscale Serve, Cloudflare Tunnel, or a TLS reverse proxy. Never port-forward 9120 directly to the internet.</li>
+  <li><strong>OAuth (Nous Portal)</strong> — the recommended sign-in for all remote access.</li>
+  <li><strong>Username/password</strong> — discouraged: a last resort on an isolated LAN, never on an internet-facing host.</li>
 </ul>
-<p>Note the gateway (Telegram/Discord/etc.) is a separate long-running process from the <code>hermes serve</code> backend — on a remote host you keep both alive. Setup details: <a href="/guide/modes/#docker-vps">the modes guide's Docker/VPS section</a>.</p>
+<p>The same gateway process also serves your messaging channels (Telegram, Discord, and so on), so there is only one service to keep alive. Hosting it on a VPS: <a href="/guide/modes/#docker-vps">the modes guide's Docker/VPS section</a>.</p>
 
 <h2 id="rough-edges">Known rough edges (honest section)</h2>
 
 <ul>
-  <li><strong>Electron download when building from source</strong> — running <code>hermes desktop</code> from a CLI/source install fetches roughly 114MB that some networks throttle or block; recent versions self-heal via a mirror fallback, but a hanging first launch there is usually this. The signed Windows and macOS packages carry their own Python and Node, so first launch builds nothing.</li>
+  <li><strong>Electron download when building from source</strong> — running <code>hermes desktop</code> from a CLI/source install fetches roughly 114MB that some networks throttle or block; a hanging first launch there is usually this. The build does not retry or switch to a mirror by itself: set <code>ELECTRON_MIRROR</code> to a mirror you trust and run <code>hermes desktop --build-only --force-build</code>. The signed Windows and macOS packages carry their own Python and Node, so first launch builds nothing.</li>
   <li><strong>macOS permission friction</strong> — TCC prompts (files, automation) and Gatekeeper on first run are expected: the backend runs real agent commands. The docs cover the prompts and the signing-identity setup that tames them.</li>
   <li><strong>Remote hosts that change SSH keys</strong> — Desktop hard-fails ("latches") rather than silently retrying; you clear the host-key change and reconnect.</li>
   <li><strong>It's the heaviest way to run Hermes</strong> — if you want the lightest possible install on a server, that's <a href="/guide/modes/#docker-vps">Docker</a>, not Desktop.</li>
 </ul>
-
-<h2 id="whats-new">What's new lately</h2>
-
-<p>The v2026.8.27 release line brought several desktop-visible changes: consent-gated browsing with your real Chrome profile (with a close-with-approval flow on Windows), the built-in browser getting its own OS window, opt-in OS-keychain encryption for secrets (ending the per-launch macOS Keychain prompt parade), a fleet profile rail, and a managed SSH remote-update engine. The prior release added Bot Mode group-room threads and a round of desktop rendering performance work. Full history: <a href="https://github.com/NousResearch/hermes-agent/releases">official releases</a>.</p>
 
 <h2 id="vs-cli">Desktop vs CLI/TUI at a glance</h2>
 
@@ -221,7 +224,7 @@
 <p>Yes — Python plugins, skills, and MCP servers are shared with every Hermes surface, and Desktop also has its own plugin format (a single <code>plugin.js</code> file using <code>@hermes/plugin-sdk</code>) for panes, pages, and themes. See <a href="/guide/plugins/">the plugins guide</a>, and browse <a href="/skills/">curated skills</a> and <a href="/ecosystem/">community plugins</a> on the Atlas.</p>
 
 <h3>Can Desktop connect to a VPS or Hermes Cloud instance?</h3>
-<p>Yes, to several at once. Use OAuth (Nous Portal) for anything public; username/password only over LAN/VPN like Tailscale.</p>
+<p>Yes, to several at once. The app connects to the Hermes gateway running on that machine, through its Webapp listener. Put HTTPS in front of it (Tailscale Serve or Cloudflare Tunnel) and sign in with Nous Portal OAuth; username/password is a last resort on an isolated LAN. Hermes Cloud needs only a sign-in.</p>
 
 <h3>Why all the macOS permission prompts?</h3>
 <p>The backend executes real commands, so macOS gates it behind TCC and Gatekeeper. Expected on first run; the docs show the reduced-friction signing setup.</p>

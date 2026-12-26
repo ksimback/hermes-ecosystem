@@ -4,11 +4,11 @@ The Hermes Desktop guide. Live version: https://hermesatlas.com/guide/desktop/ �
 
 ## TL;DR
 
-Hermes Desktop is not a separate product — it is the same agent as the CLI with a native UI. Official docs: same config, same API keys, same sessions, same skills, same memory; "anything you do here shows up there." Runs on macOS, Windows, and Linux; launches its own backend (a `hermes serve` process) so it never requires separate server setup. Best starting point for most new users.
+Hermes Desktop is not a separate product — it is the same agent as the CLI with a native UI. Official docs: same config, same API keys, same sessions, same skills, same memory; "anything you do here shows up there." Runs on macOS, Windows, and Linux; starts and manages its own local backend, so it never requires separate server setup. Best starting point for most new users.
 
 ## Install (macOS · Windows · Ubuntu/Linux)
 
-- Fresh install: download from the official Hermes Desktop page. macOS 13+ is Apple Silicon only (Intel Macs are officially unsupported); Windows needs Windows 11 22H2 or newer (x64 and ARM64, as a signed MSIX package); Linux builds target mainstream glibc distros (the team tests latest Ubuntu).
+- Fresh install: download from the official Hermes Desktop page. macOS 13+ is Apple Silicon only (there is no Intel desktop app; Intel Macs use the `install.sh` CLI installer); Windows needs Windows 11 22H2 or newer (x64 and ARM64, as a signed MSIX package); Linux builds target mainstream glibc distros (the team tests latest Ubuntu).
 - Already run the CLI? Type `hermes desktop` — the app picks up your existing config, keys, sessions, and skills. Nothing to migrate. On Ubuntu, this route is usually smoother than hunting a distro package.
 - Prefer a browser tab? The Webapp serves the same Desktop workspace from your own gateway. It is off by default; turn it on with `webapp.enabled` or Settings → Web Access.
 
@@ -26,18 +26,24 @@ Python plugins, skills, and MCP servers are shared with every Hermes surface, be
 
 ## Connecting to a VPS or cloud instance
 
-"Remote backend" means a `hermes serve` process you keep running on the remote machine (systemd/tmux) — the app attaches to it; it does not start it for you. Non-loopback binds engage the auth gate. Provider guidance from the docs: OAuth (Nous Portal) preferred for anything reachable beyond your own machine (VPS, public host, cloud); username/password only for trusted LAN or VPN (Tailscale — bind to the tailscale IP); never expose a password-protected backend to the open internet. The messaging gateway is a separate long-running process from `hermes serve` — keep both alive on a remote host.
+"Remote backend" means the Hermes gateway you keep running on the remote machine, reached through its Webapp listener on port 9120 — the app attaches to it; it does not start it for you, so install the gateway as a service with `hermes gateway install`. On the remote machine:
+
+```bash
+hermes auth add nous
+hermes webapp register --public-url https://<your-hostname>
+hermes webapp --host 127.0.0.1 --port 9120 --no-open
+hermes gateway restart --detach
+hermes webapp --status
+```
+
+Then add that URL in the app under Settings → Machines. Guidance from the docs: leave port 9120 on `127.0.0.1` and put HTTPS in front of it with Tailscale Serve, Cloudflare Tunnel, or a TLS reverse proxy; never port-forward it directly to the internet. Nous Portal OAuth is the recommended sign-in for all remote access; username/password is discouraged — a last resort on an isolated LAN, never on an internet-facing host. The same gateway process also serves your messaging channels, so there is only one service to keep alive.
 
 ## Known rough edges
 
-- Electron download (~114MB) when building from source (`hermes desktop` from a CLI/source install) can hang on throttling networks; recent versions self-heal via a mirror fallback. The signed Windows and macOS packages carry their own Python and Node, so first launch builds nothing.
+- Electron download (~114MB) when building from source (`hermes desktop` from a CLI/source install) can hang on throttling networks. The build does not retry or switch to a mirror by itself: set `ELECTRON_MIRROR` to a mirror you trust and run `hermes desktop --build-only --force-build`. The signed Windows and macOS packages carry their own Python and Node, so first launch builds nothing.
 - macOS TCC permission prompts and Gatekeeper on first run are expected — the backend runs real agent commands; a signing-identity setup reduces the friction.
 - If a remote host's SSH key changes, Desktop hard-fails ("latches") rather than silently retrying.
 - It is the heaviest way to run Hermes; the lightest server install is Docker, not Desktop.
-
-## Recent changes (v2026.8.27 line)
-
-Consent-gated browsing with your real Chrome profile (Windows close-with-approval flow), the built-in browser in its own OS window, opt-in OS-keychain encryption for secrets (no more per-launch macOS Keychain prompts), fleet profile rail, managed SSH remote-update engine. Prior release: Bot Mode group-room threads and desktop rendering performance work.
 
 ## Desktop vs CLI/TUI
 
@@ -51,6 +57,6 @@ Same agent, shared state — start in one, resume in the other. Desktop is best 
 
 **Plugins?** Yes — Python plugins, skills and MCP servers are shared with every surface, and Desktop also has its own plugin format (a single `plugin.js` file using `@hermes/plugin-sdk`) for panes, pages and themes. See the plugins guide (hermesatlas.com/guide/plugins/); browse curated skills and community plugins on the Atlas.
 
-**Connect to a VPS or Hermes Cloud?** Yes, several at once. OAuth for public reachability; username/password only over LAN/VPN.
+**Connect to a VPS or Hermes Cloud?** Yes, several at once. The app connects to the Hermes gateway running on that machine, through its Webapp listener. Put HTTPS in front of it (Tailscale Serve or Cloudflare Tunnel) and sign in with Nous Portal OAuth; username/password is a last resort on an isolated LAN. Hermes Cloud needs only a sign-in.
 
 **Why the macOS permission prompts?** The backend executes real commands; TCC/Gatekeeper gating is expected on first run.

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/building-on-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Building+on+Hermes&amp;subtitle=Pick+your+altitude+%E2%80%94+the+developer+tutorial.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "The Footprint Ladder for choosing how to extend Hermes, embedding the agent as a Python library, and delegating to subagents. Module 7 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=Building+on+Hermes&subtitle=Pick+your+altitude.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/building-on-hermes" }
@@ -107,14 +107,13 @@
 
 <h2>The Footprint Ladder</h2>
 
-<p>Here's the rule from <code>AGENTS.md</code>, stated plainly: <strong>always choose the highest rung — the one with the least new footprint — that correctly solves your problem.</strong> Rung 1 adds almost nothing to the system; rung 6 changes the core for everyone. Climb down only when the rung above genuinely can't do the job.</p>
+<p>Here's the rule from <code>AGENTS.md</code>, stated plainly: <strong>always choose the highest rung — the one with the least new footprint — that correctly solves your problem.</strong> Rung 1 adds almost nothing to the system; rung 5 changes the core for everyone. Climb down only when the rung above genuinely can't do the job.</p>
 
 <ol>
   <li><strong>Extend existing code / config.</strong> Your idea is a <em>variation</em> of something that already exists — a new option on a tool you already have, a config tweak, a tweak to an existing skill. Zero new surface. <em>Use when: "this is basically the thing Hermes already does, but…"</em></li>
   <li><strong>CLI command + skill.</strong> The capability is really config/state/infra you can express as shell commands. You add a <code>hermes &lt;subcommand&gt;</code> and a skill that teaches the model when to run it. Zero model-tool footprint (the model just runs the terminal). Examples in core: <code>hermes webhook</code>, <code>hermes cron</code>, <code>hermes tools</code>. <em>Use when: a human could do it from a shell, and you mainly need to teach the agent the procedure.</em></li>
   <li><strong>Service-gated tool</strong> (a tool with a <code>check_fn</code>). A real structured tool — but one that only <em>appears</em> in the toolbox when its prerequisite is configured (recall Module 3's conditional tools). Costs nothing when the service isn't set up. Examples: Home Assistant tools (gated on a token), memory-provider tools. <em>Use when: you need structured params/returns, but only some users will have the backing service.</em></li>
-  <li><strong>Plugin.</strong> Third-party, niche, or user-specific capability that shouldn't ship in core. Lives in <code>~/.hermes/plugins/</code> or a pip package, discovered at runtime. A plugin can register tools, lifecycle hooks, platforms, even memory providers. <em>Use when: it's substantial and self-contained, but not something every Hermes user needs.</em></li>
-  <li><strong>MCP server</strong> (added to the catalog). A structured tool exposed over the Model Context Protocol (recall Module 6). Zero permanent core-schema footprint, and the bonus is reuse: any MCP host — not just Hermes — can call it. <em>Use when: you're wrapping an external API/service and want it reusable beyond Hermes.</em></li>
+  <li><strong>Plugin.</strong> Third-party, niche, or user-specific capability that shouldn't ship in core. Lives in <code>~/.hermes/plugins/</code> or a pip package, discovered at runtime. A plugin can register tools, lifecycle hooks, platforms, even memory providers. It can also be just an <strong>MCP server</strong> plus skills, with no Python (recall Module 6), and the bonus there is reuse: any MCP host — not just Hermes — can call it. <em>Use when: it's substantial and self-contained, but not something every Hermes user needs.</em></li>
   <li><strong>New core tool.</strong> The heaviest rung. Justified only when the capability is <em>fundamental</em>, useful to nearly every user, and genuinely unreachable via terminal, files, or an MCP server. The bar is high — think <code>terminal</code>, <code>read_file</code>, <code>web_search</code>. <em>Use when: nothing lighter can express it and everyone needs it. Rare.</em></li>
 </ol>
 
@@ -128,7 +127,7 @@
 <thead><tr><th>I want to…</th><th>Build a…</th><th>Where</th></tr></thead>
 <tbody>
 <tr><td>Make Hermes great at my niche workflow</td><td><strong>Skill</strong></td><td>Module 4</td></tr>
-<tr><td>Connect a SaaS / API / database</td><td><strong>MCP server</strong> (or a plugin)</td><td>Module 6 · rung 5/4</td></tr>
+<tr><td>Connect a SaaS / API / database</td><td><strong>MCP server</strong> (or a plugin)</td><td>Module 6 · rung 4</td></tr>
 <tr><td>Ship an assistant to users on Telegram / Discord</td><td><strong>Gateway</strong> config</td><td>Module 6</td></tr>
 <tr><td>Run a daily / automated job</td><td><strong>Cron</strong></td><td>Module 6</td></tr>
 <tr><td>Add a new model provider</td><td><strong>Provider profile / model-provider plugin</strong></td><td>rung 4</td></tr>
@@ -158,7 +157,7 @@ print(result["final_response"])</code></pre>
 
 <h2>Plugins (briefly), and what a "hook" is</h2>
 
-<p>Plugins are the heavy-duty edge extension — rung 4. The <a href="https://hermes-agent.nousresearch.com/docs/guides/build-a-hermes-plugin" target="_blank" rel="noopener">build-a-hermes-plugin guide</a> walks through a complete one with tools, <em>hooks</em>, data files, and skills all in a single package, dropped into <code>~/.hermes/plugins/</code> and discovered at runtime. Just installing someone else's plugin? The <a href="/guide/plugins/">Hermes Agent Plugins guide</a> covers install, enable, troubleshooting and safety.</p>
+<p>Plugins are the heavy-duty edge extension — rung 4. The <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/plugins" target="_blank" rel="noopener">build-a-hermes-plugin guide</a> walks through a complete one with tools, <em>hooks</em>, data files, and skills all in a single package, dropped into <code>~/.hermes/plugins/</code> and discovered at runtime. Just installing someone else's plugin? The <a href="/guide/plugins/">Hermes Agent Plugins guide</a> covers install, enable, troubleshooting and safety.</p>
 
 <p>The word worth defining is <strong>hook</strong>:</p>
 
@@ -168,7 +167,7 @@ print(result["final_response"])</code></pre>
 
 <h2>Delegation: spinning up subagents</h2>
 
-<p>One power tool deserves its own mention because it changes how you think about big jobs: <strong>delegation</strong>. The <code>tools/delegate_tool.py</code> tool lets the agent spawn isolated <strong>subagents</strong> to run workstreams in parallel — for example, researching three competitors at once and folding the summaries back together. It's the fan-out primitive. (See the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation" target="_blank" rel="noopener">delegation feature docs</a> and <a href="https://hermes-agent.nousresearch.com/docs/guides/delegation-patterns" target="_blank" rel="noopener">delegation patterns</a>.)</p>
+<p>One power tool deserves its own mention because it changes how you think about big jobs: <strong>delegation</strong>. The <code>tools/delegate_task_tool.py</code> tool lets the agent spawn isolated <strong>subagents</strong> to run workstreams in parallel — for example, researching three competitors at once and folding the summaries back together. It's the fan-out primitive. (See the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/delegation" target="_blank" rel="noopener">delegation feature docs</a> and <a href="https://hermes-agent.nousresearch.com/docs/guides/delegation-patterns" target="_blank" rel="noopener">delegation patterns</a>.)</p>
 
 <p>There's one fact about subagents you must internalize, or your delegations will quietly fail:</p>
 
@@ -184,7 +183,7 @@ print(result["final_response"])</code></pre>
 <ul>
 <li><strong>A daily research briefing.</strong> A skill that knows how to gather and summarize what you care about (rung 1–2), fired by <strong>cron</strong> each morning, delivered to you over the <strong>gateway</strong> on Telegram. Touches skills + cron + gateway — a full lap around the codebase in one project.</li>
 <li><strong>A domain-skill pack you publish.</strong> Bundle a handful of skills for a niche you know well (legal intake, recipe scaling, on-call runbooks) and share it to the Skills Hub. Pure rung 1 — and the friendliest contribution for non-coders.</li>
-<li><strong>An MCP server wrapping an API you actually use.</strong> Your team's internal API, a database, a SaaS you live in. Rung 5 — structured, and reusable by any MCP host, not just Hermes.</li>
+<li><strong>An MCP server wrapping an API you actually use.</strong> Your team's internal API, a database, a SaaS you live in. Rung 4 — structured, and reusable by any MCP host, not just Hermes.</li>
 </ul>
 
 <blockquote><strong>Don't build alone</strong> — when you get stuck or ship something, the <a href="https://discord.gg/NousResearch" target="_blank" rel="noopener">Nous Research Discord</a> is where the practitioners are. Real feedback from people building on Hermes is where the actual wisdom lives — far more than any doc. Show up, ask, share what you made.</blockquote>
@@ -212,9 +211,9 @@ print(result["final_response"])</code></pre>
 <li>Pick one small idea, place it on the ladder, and <strong>ship the smallest version this week</strong>.</li>
 </ul>
 
-<blockquote><strong>Quick check</strong> — you want Hermes to be excellent at triaging your team's support tickets, which live behind an internal REST API. Where on the ladder does this land — and is it one rung or two? <br><br><em>Answer:</em> It's naturally <em>two</em> pieces. The API connection is structured and reusable, so wrap it as an <strong>MCP server</strong> (rung 5) — or a plugin (rung 4) if it's Hermes-specific. Then teach the agent the <em>triage procedure</em> with a <strong>skill</strong> (rung 1). Resist the urge to make this a new core tool (rung 6): it's neither fundamental nor needed by every user, and the lighter rungs ship faster and break nothing.</blockquote>
+<blockquote><strong>Quick check</strong> — you want Hermes to be excellent at triaging your team's support tickets, which live behind an internal REST API. Where on the ladder does this land — and is it one rung or two? <br><br><em>Answer:</em> It's naturally <em>two</em> pieces. The API connection is structured and reusable, so wrap it as an <strong>MCP server</strong> — or a Python plugin if it's Hermes-specific; both are rung 4. Then teach the agent the <em>triage procedure</em> with a <strong>skill</strong> (rung 1). Resist the urge to make this a new core tool (rung 5): it's neither fundamental nor needed by every user, and the lighter rungs ship faster and break nothing.</blockquote>
 
-<blockquote><strong>Pair with your AI</strong> — turn your idea into a plan before you write a line of code: <em>"Here's what I want to build: [describe your idea in a sentence]. Walk me down Hermes's Footprint Ladder and help me place it on the lightest rung that actually works — extend existing code, CLI+skill, service-gated tool, plugin, MCP server, or new core tool. Then sketch the smallest first version I could ship this week."</em></blockquote>
+<blockquote><strong>Pair with your AI</strong> — turn your idea into a plan before you write a line of code: <em>"Here's what I want to build: [describe your idea in a sentence]. Walk me down Hermes's Footprint Ladder and help me place it on the lightest rung that actually works — extend existing code, CLI+skill, service-gated tool, plugin (including MCP servers), or new core tool. Then sketch the smallest first version I could ship this week."</em></blockquote>
 
 <div class="article-footer">
   <p><a class="back-link" href="/dev/mcp-gateway-cron">← Module 6 · MCP, gateway &amp; cron</a></p>
@@ -243,5 +242,7 @@ print(result["final_response"])</code></pre>
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

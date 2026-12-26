@@ -1,4 +1,4 @@
-# Hermes Agent — Release History
+# Hermes Agent — Early Release History (v0.1.0 to v0.7.0)
 
 ## Sources
 - GitHub releases: https://github.com/NousResearch/hermes-agent/releases
@@ -31,8 +31,8 @@ Tag: v2026.3.23 | ~200+ bug fixes, ~300 PRs
 - Official Dockerfile supporting both CLI and gateway modes
 - Volume-mounted config for Docker deployments
 
-## v0.7.0 — Memory and Reliability (Current, April 2026)
-Tag: latest | 168 PRs
+## v0.7.0 — Memory and Reliability (early April 2026)
+168 PRs
 
 **Major additions:**
 - Pluggable memory providers (8 external providers: Honcho, OpenViking, Mem0, Hindsight, Holographic, RetainDB, ByteRover, Supermemory)
@@ -43,27 +43,7 @@ Tag: latest | 168 PRs
 - X-Hermes-Session-Id headers for persistent sessions
 - Real-time tool streaming
 
-## v0.8.0 — Intelligent Automation (April 8, 2026)
-Tag: v2026.4.8 | 209 PRs | 82 issues resolved
-
-**Major additions:**
-- Background process notifications (no more polling)
-- Live model switching via /model across all platforms
-- Free Xiaomi MiMo v2 Pro on Nous Portal
-- Self-optimized GPT/Codex tool-use guidance (5 failure modes patched via automated benchmarking)
-- Native Google AI Studio (Gemini) integration with models.dev context length detection
-- Inactivity-based timeouts (tracks tool activity, not wall-clock)
-- Approval buttons for Slack and Telegram (native platform UI)
-- MCP OAuth 2.1 PKCE + OSV malware scanning
-- Centralized structured logging to ~/.hermes/logs/
-- Matrix promoted to Tier 1 (reactions, read receipts, E2EE, room management)
-- Supermemory memory provider
-- Expanded plugin system (custom CLI subcommands, request-scoped API hooks, session lifecycle)
-- New skills: popular-web-designs, p5js, manim-video, llm-wiki, gitnexus-explorer, research-paper-writing
-- Security hardening: SSRF consolidation, timing attack mitigations, tar traversal prevention, regex fix (100x perf)
-- 57 failing CI tests repaired
-
-Full release notes: research/27-release-v0.8.0.md
+Release notes for v0.8.0 and later are in the `research/NN-release-*.md` files.
 
 ## Growth Trajectory
 - Feb 2026: Launch → 22,000 stars in weeks

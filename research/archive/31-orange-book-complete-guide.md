@@ -5,6 +5,8 @@
 **Version:** v260408, based on Hermes Agent v0.7.0
 **Pages:** 77
 **Language:** English (translated from Chinese)
+**Project:** https://github.com/alchaincyf/hermes-agent-orange-book
+**License:** First edition, © HuaShu, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Text extracted from the PDF; the later 2.0 edition is MIT-licensed.
 
 ---
 

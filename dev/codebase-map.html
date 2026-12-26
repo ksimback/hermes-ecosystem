@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/codebase-map">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Codebase+Map+%26+Cheat+Sheet&amp;subtitle=The+where-do-I-edit-X+companion+%E2%80%94+files%2C+data+dir%2C+commands.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "The where-do-I-edit-X companion for Hermes Agent: key source files, your ~/.hermes data directory, and the essential commands you'll actually use.",
   "image": "https://hermesatlas.com/api/og?title=Codebase+Map+%26+Cheat+Sheet&subtitle=The+where-do-I-edit-X+companion.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/codebase-map" }
@@ -122,22 +122,21 @@
 <tr><td><code>agent/context_compressor.py</code></td><td>Summarizes old history when the context window fills up so the loop can keep going.</td></tr>
 <tr><td><code>agent/memory_manager.py</code> / <code>agent/memory_provider.py</code></td><td>Memory syncing and the pluggable memory backends (<a href="/dev/memory">memory &amp; learning</a>).</td></tr>
 <tr><td><code>agent/curator.py</code></td><td>Background skill maintenance — the "self-improving" curator (<a href="/dev/skills">skills</a>).</td></tr>
-<tr><td><code>model_tools.py</code></td><td>Dispatches a model's function call to the right tool implementation.</td></tr>
-<tr><td><code>tools/</code></td><td>All built-in tools — each one self-registers (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>).</td></tr>
+<tr><td><code>tools/schemas.py</code> / <code>tools/calls.py</code></td><td>Builds the tool list the model sees, and dispatches a model's function call to the right tool implementation.</td></tr>
+<tr><td><code>tools/</code></td><td>All built-in tools — each one self-registers and is listed in <code>tools/registry.py</code> (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>).</td></tr>
 <tr><td><code>tools/registry.py</code></td><td>The tool registry and <code>registry.register()</code> — how a tool announces itself.</td></tr>
-<tr><td><code>tools/approval.py</code></td><td>Dangerous-command approval and safety gating.</td></tr>
-<tr><td><code>tools/delegate_tool.py</code></td><td>Spawns subagents to hand off scoped subtasks.</td></tr>
-<tr><td><code>tools/memory_tool.py</code>, <code>session_search_tool.py</code>, <code>skill_manager_tool.py</code>, <code>mcp_tool.py</code></td><td>Notable tools: durable memory, full-text search over past sessions, skill management, and the MCP bridge.</td></tr>
-<tr><td><code>toolsets.py</code></td><td>Toolset (tool-bundle) definitions — which tools ship together (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>).</td></tr>
+<tr><td><code>approval/gate.py</code></td><td>Dangerous-command approval and safety gating.</td></tr>
+<tr><td><code>tools/delegate_task_tool.py</code></td><td>Spawns subagents to hand off scoped subtasks.</td></tr>
+<tr><td><code>tools/memory_tool.py</code>, <code>session_search_tool.py</code>, <code>skill_manager_tool.py</code>, <code>mcp/</code></td><td>Notable tools: durable memory, full-text search over past sessions, skill management, and the MCP bridge.</td></tr>
+<tr><td><code>tools/toolsets.py</code></td><td>Toolset (tool-bundle) definitions — which tools ship together (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>).</td></tr>
 <tr><td><code>providers/base.py</code></td><td>Provider profiles — the model-backend abstraction that makes Hermes model-neutral.</td></tr>
 <tr><td><code>agent/*_adapter.py</code></td><td>Per-provider adapters (Anthropic, Gemini, Bedrock, …) that translate to each backend's API.</td></tr>
-<tr><td><code>gateway/</code></td><td>The messaging gateway plus per-platform adapters (Telegram, Discord, …) (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
+<tr><td><code>gateway/</code></td><td>The messaging gateway. Per-platform adapters (Telegram, Discord, …) live in <code>plugins/platforms/</code> (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
 <tr><td><code>cron/</code></td><td>The scheduler — recurring jobs (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
 <tr><td><code>skills/</code></td><td>Skills bundled with the repo (vs. the ones you write in <code>~/.hermes/skills/</code>).</td></tr>
-<tr><td><code>plugins/</code></td><td>The plugin system — the heaviest, most powerful extension point (<a href="/dev/building-on-hermes">building on Hermes</a>).</td></tr>
-<tr><td><code>mcp_serve.py</code></td><td>Run Hermes itself <em>as</em> an MCP server so other agents can call it.</td></tr>
+<tr><td><code>plugins/</code></td><td>The plugin system — the most powerful extension point outside the core (rung 4 of the Footprint Ladder in <a href="/dev/building-on-hermes">building on Hermes</a>).</td></tr>
 <tr><td><code>cli.py</code> / <code>hermes_cli/</code></td><td>The CLI entrypoint and the terminal UI you type into.</td></tr>
-<tr><td><code>hermes_state.py</code></td><td>SQLite session storage — the read/write layer over <code>state.db</code>.</td></tr>
+<tr><td><code>persistence/</code></td><td>SQLite session storage — the read/write layer over <code>state.db</code>.</td></tr>
 <tr><td><code>AGENTS.md</code> / <code>CONTRIBUTING.md</code></td><td>Architecture philosophy (the "bible") and dev-setup instructions. Read before contributing.</td></tr>
 </tbody>
 </table>
@@ -170,7 +169,7 @@
 <tr><td><code>hermes skills</code></td><td>List and manage skills (<a href="/dev/skills">skills</a>).</td></tr>
 <tr><td><code>hermes gateway setup</code></td><td>Connect a messaging platform — Telegram, Discord, etc. (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
 <tr><td><code>hermes gateway start</code></td><td>Run the gateway so the agent lives on those platforms.</td></tr>
-<tr><td><code>hermes mcp serve</code></td><td>Expose Hermes as an MCP server for other agents to call.</td></tr>
+<tr><td><code>hermes plugins install mcp-serve</code>, then <code>hermes mcp-serve</code></td><td>Expose Hermes as an MCP server for other agents to call.</td></tr>
 <tr><td><code>hermes doctor</code></td><td>Diagnose your install — checks config, keys, and dependencies.</td></tr>
 <tr><td><code>hermes update</code></td><td>Update Hermes to the latest version.</td></tr>
 </tbody>
@@ -194,7 +193,7 @@
 <thead><tr><th>Goal</th><th>Where to look</th></tr></thead>
 <tbody>
 <tr><td>Teach it a workflow</td><td>Write a Skill in <code>~/.hermes/skills/</code> (<a href="/dev/skills">skills</a>).</td></tr>
-<tr><td>Add a brand-new ability</td><td>A tool in <code>tools/</code> + <code>toolsets.py</code> (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>) — or prefer an MCP server or skill first.</td></tr>
+<tr><td>Add a brand-new ability</td><td>A tool in <code>tools/</code>, listed in <code>tools/registry.py</code> and <code>tools/toolsets.py</code> (<a href="/dev/tools-and-toolsets">tools &amp; toolsets</a>) — or prefer an MCP server or skill first.</td></tr>
 <tr><td>Connect an external service</td><td>An MCP server in <code>config.yaml</code> under <code>mcp_servers</code> (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
 <tr><td>Ship to Telegram / Discord</td><td><code>hermes gateway setup</code> (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
 <tr><td>Automate a recurring task</td><td>A cron job (<a href="/dev/mcp-gateway-cron">MCP, gateway &amp; cron</a>).</td></tr>
@@ -218,7 +217,7 @@ agent/tool_executor.py     --> how tool calls get run
 tools/registry.py          --> how a tool registers itself
   |
   v
-toolsets.py                --> how tools are bundled
+tools/toolsets.py          --> how tools are bundled
   |
   v
 agent/prompt_builder.py    --> what the model is actually told</code></pre>
@@ -229,7 +228,7 @@ agent/prompt_builder.py    --> what the model is actually told</code></pre>
 <ul>
 <li><strong>Repo = program, <code>~/.hermes/</code> = your data.</strong> Almost every question reduces to "which one?"</li>
 <li>The engine lives in <code>run_agent.py</code> + <code>agent/</code>; capability lives in <code>tools/</code>, <code>skills/</code>, and <code>plugins/</code>.</li>
-<li>Lighter is better: <strong>skill → MCP → tool → plugin</strong>, in that order of preference.</li>
+<li>Lighter is better: <strong>extend what exists → CLI command + skill → service-gated tool → plugin (including MCP servers) → core tool</strong>, in that order of preference.</li>
 <li>When lost, start at the <strong>"I want to…"</strong> section and follow the module link.</li>
 </ul>
 
@@ -258,5 +257,7 @@ agent/prompt_builder.py    --> what the model is actually told</code></pre>
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

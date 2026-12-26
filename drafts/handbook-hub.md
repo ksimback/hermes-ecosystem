@@ -1,6 +1,6 @@
 # Hermes Agent: The Complete Beginner's Guide (Dec 2026)
 
-By [Kevin Simback](https://x.com/ksimback) · Hermes Atlas maintainer · Updated 2026-04-20
+By [Kevin Simback](https://x.com/ksimback) · Hermes Atlas maintainer
 
 > Based on 100+ ecosystem projects reviewed, 33 research sources, and the live GitHub repo. We update this handbook monthly.
 
@@ -134,7 +134,7 @@ Installing Hermes is one curl command followed by two small config steps. If eve
 
 ### Install
 
-**macOS, Linux, WSL2, Termux:**
+**macOS, Linux, WSL2:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
@@ -238,8 +238,9 @@ hermes gateway setup
 # paste your bot token from @BotFather
 # paste your numeric Telegram user ID (use @userinfobot) — NOT your @username
 
-# start the daemon
-hermes daemon start
+# run the gateway in the background
+hermes gateway install
+hermes gateway start
 ```
 
 Message your bot. It responds. Now add a job:
@@ -250,7 +251,7 @@ Message your bot. It responds. Now add a job:
 
 Hermes writes a cron entry, stores your preference in memory, and pings you at 8am tomorrow. Leave the VPS running.
 
-**Common gotcha:** the Telegram allowlist needs your numeric user ID (a number like `123456789`), not your `@handle`. Using the handle silently accepts messages from anyone who guesses your handle. Use `@userinfobot` on Telegram to get your numeric ID.
+**Common gotcha:** the Telegram allowlist needs your numeric user ID (a number like `123456789`), not your `@handle`. A handle won't match, so your own messages are refused. Use `@userinfobot` on Telegram to get your numeric ID.
 
 **Why this is a good first workflow:** you walk away with a running always-on agent for $5/month. Every other workflow you build from here reuses this setup.
 
@@ -339,7 +340,7 @@ Install with: `hermes skills install <name>`
 ```bash
 hermes skills browse           # interactive browser
 hermes skills search telegram  # keyword search
-hermes skills info <name>      # inspect before installing
+hermes skills inspect <name>   # inspect before installing
 ```
 
 Every skill shows trust tier, author, description, and recent changes. Read those before running anything in the Community tier.
@@ -366,9 +367,9 @@ Run Hermes in production for a team. Docker, systemd, managed cloud templates, K
 
 ### Bookmark the Atlas
 
-The handbook teaches you the fundamentals. The Atlas is where you find the specific tool you need for a specific job, ranked, filtered, and security-reviewed. **[Browse all 346+ projects →](/)**.
+The handbook teaches you the fundamentals. The Atlas is where you find the specific tool you need for a specific job, ranked and filtered. **[Browse all 346+ projects →](/)**.
 
-And if you want the broader picture of where Hermes is right now — stars, PRs, key launches, what's next — read the quarterly report: **[The State of Hermes Agent — April 2026 →](/reports/state-of-hermes-april-2026)**.
+And if you want the broader picture of where Hermes is right now — stars, PRs, key launches, what's next — read the latest **[State of Hermes report →](/reports/)**.
 
 ---
 
@@ -400,11 +401,11 @@ No. Most power users run both. Claude Code for coding inside a repo, Hermes for 
 
 ### Will Hermes mess with my existing code?
 
-No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in `~/.hermes/`. It doesn't touch files outside directories you tell it to work in. If you want stricter sandboxing, enable the Docker backend and approval policies.
+No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in `~/.hermes/`. It doesn't touch files outside directories you tell it to work in. If you want stricter sandboxing, enable the Docker backend and set `approvals.mode: manual`.
 
 ### What happens if it breaks something?
 
-Hermes has approval policies that force confirmation on destructive operations (deletes, force-pushes, `rm -rf`). Turn them on — they're off by default so new users don't get prompt-bombed. If something goes wrong, every session is logged to `~/.hermes/sessions/` and reversible for most operations.
+Hermes checks terminal commands for destructive operations (deletes, force-pushes, `rm -rf`), and the checks are on by default. In the default `approvals.mode: smart`, an auxiliary model reviews each flagged command: it approves low-risk ones, denies risky ones, and asks you when it is unsure. `manual` asks you about every flagged command; `off` disables the checks. If something goes wrong, every session is logged in `~/.hermes/state.db`, so you can see what ran.
 
 ### Can a team share one Hermes agent?
 

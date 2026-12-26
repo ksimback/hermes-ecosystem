@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/agent-loop">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=The+Agent+Loop&amp;subtitle=Trace+one+message+through+the+loop+%E2%80%94+think%2C+call%2C+see%2C+repeat.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "Trace one message through Hermes Agent's loop — think, call a tool, see the result, repeat — from your keyboard out to the model and back to the screen. Module 2 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=The+Agent+Loop&subtitle=Trace+one+message+through+the+loop.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/agent-loop" }
@@ -131,7 +131,7 @@
         |
         v
   +----------------------------------------------------------+
-  |  MAIN LOOP — repeats (capped at a max # of laps)         |
+  |  MAIN LOOP — repeats until there is an answer            |
   |                                                          |
   |   build the message list  -->  call the LLM (streaming)  |
   |                                       |                  |
@@ -140,11 +140,11 @@
   |      +--------------------------------+----------+       |
   |      v                v                          v       |
   |  "tool_calls"        "stop"                  "length"    |
-  |  run the tools,      final answer —          out of room:|
-  |  append results,     append it &amp;             compress    |
-  |  loop again          exit loop               history,    |
-  |      |                                       retry       |
-  |      +------------- back to top -------------------+     |
+  |  run the tools,      final answer —          reply cut   |
+  |  append results,     append it &amp;             off at the  |
+  |  loop again          exit loop               output limit|
+  |      |                                                   |
+  |      +--> back to top (compress old history if needed)   |
   +----------------------------------------------------------+
         |
         v
@@ -175,12 +175,12 @@ Hermes replies on your screen</code></pre>
   <tbody>
     <tr><td><code>tool_calls</code></td><td>"I want to use some tools."</td><td>Execute them (in <code>agent/tool_executor.py</code>) — one at a time, or concurrently up to ~8 at once. Append each result as a <code>tool</code> message. <strong>Loop again.</strong></td></tr>
     <tr><td><code>stop</code></td><td>"Here's my final answer."</td><td>Append the answer, <strong>exit the loop</strong>, show it to you. Turn done.</td></tr>
-    <tr><td><code>length</code></td><td>"I ran out of room."</td><td>Quietly <strong>compress</strong> older history (<code>agent/context_compressor.py</code>) and <strong>retry</strong>. You never see this happen.</td></tr>
+    <tr><td><code>length</code></td><td>"I hit my output limit mid-reply."</td><td>Treat the reply as <strong>truncated</strong>. This is about the size of one <em>reply</em>, not the size of the conversation (that's compression, below).</td></tr>
   </tbody>
 </table>
-<p>That <code>tool_calls</code> → run tools → loop again cycle is the engine. It's exactly the cartoon loop from Module 1, just with a real name for the signal (<code>finish_reason</code>) and a real file doing the work (<code>tool_executor.py</code>). And there's a safety belt: the loop is <strong>capped at a maximum number of laps</strong>, so a confused model can't spin forever.</p>
+<p>That <code>tool_calls</code> → run tools → loop again cycle is the engine. It's exactly the cartoon loop from Module 1, just with a real name for the signal (<code>finish_reason</code>) and a real file doing the work (<code>tool_executor.py</code>). The number of laps is <strong>unlimited by default</strong>. Set <code>agent.max_turns</code> in <code>config.yaml</code> to cap it, which is worth doing for any agent you leave unattended. Separately, tool-loop guardrails are on by default: a tool call repeated with identical arguments and no progress is refused instead of run again.</p>
 
-<blockquote><strong>The <code>length</code> case is quietly clever</strong> — Models have a finite <em>context window</em> — a budget for how much text they can consider at once. Long conversations eventually blow past it. Instead of erroring out in your face, Hermes catches the <code>length</code> signal, summarizes/trims the older parts of the conversation, and tries again. From your seat it just... keeps working. We dig into how in the <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching" target="_blank" rel="noopener">compression &amp; caching docs</a>.</blockquote>
+<blockquote><strong>Running out of context is handled separately</strong> — Models have a finite <em>context window</em> — a budget for how much text they can consider at once. Long conversations eventually blow past it. Instead of erroring out in your face, Hermes checks the size of the conversation before a call (by default it acts at 50% of the window), summarizes the older parts (<code>agent/context_compressor.py</code>), and carries on. It does the same if the provider rejects a request as too large. From your seat it just... keeps working. We dig into how in the <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching" target="_blank" rel="noopener">compression &amp; caching docs</a>.</blockquote>
 
 <h3>Epilogue — clean up (once)</h3>
 <p>Once the loop exits with an answer, the turn wraps up: the conversation is <strong>saved to SQLite</strong> (that's the <code>state.db</code> file from Module 1), and <strong>post-turn hooks</strong> fire — the background nudges that review what just happened for memory-worthy facts and suggest new skills. That self-improving behavior we flagged in Module 1? This is where it gets kicked off, <em>after</em> you already have your answer, so it never slows down your reply.</p>
@@ -219,7 +219,7 @@ Hermes replies on your screen</code></pre>
 <h2>The one sacred rule: the system prompt is built once</h2>
 <p>Remember the prologue — it builds the system prompt <em>once</em>, and the loop reuses it on every lap. That's not laziness; it's a deliberate, load-bearing rule, and understanding it will explain a surprising number of design choices later in this series.</p>
 
-<blockquote><strong>Per-conversation prompt caching is sacred</strong> — Model providers can <strong>cache</strong> a prompt prefix they've seen before and charge you far less to reuse it. Hermes leans on this hard: the system prompt (often huge — all the tool definitions, instructions, your profile) is assembled <strong>once</strong> and reused <em>verbatim</em> every single turn, so the provider can cache it instead of re-reading it from scratch. The savings are large. Because of this, the architecture treats past context as <strong>immutable</strong> — it does not rewrite earlier messages mid-conversation, since any change would bust the cache. The <em>only</em> sanctioned exception is compression (the <code>length</code> case), which only happens when there's no choice.</blockquote>
+<blockquote><strong>Per-conversation prompt caching is sacred</strong> — Model providers can <strong>cache</strong> a prompt prefix they've seen before and charge you far less to reuse it. Hermes leans on this hard: the system prompt (often huge — all the tool definitions, instructions, your profile) is assembled <strong>once</strong> and reused <em>verbatim</em> every single turn, so the provider can cache it instead of re-reading it from scratch. The savings are large. Because of this, the architecture treats past context as <strong>immutable</strong> — it does not rewrite earlier messages mid-conversation, since any change would bust the cache. The <em>only</em> sanctioned exception is compression, which only happens when the conversation is outgrowing the context window.</blockquote>
 
 <p>Keep this in your pocket. When you later wonder "why doesn't Hermes just edit that earlier message?" or "why is the prompt assembled in this rigid order?" — the answer is almost always <em>"to protect the cache."</em> The <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/prompt-assembly" target="_blank" rel="noopener">prompt-assembly docs</a> go deep on how that prompt is built.</p>
 
@@ -234,7 +234,7 @@ Hermes replies on your screen</code></pre>
 <h2>Key takeaways</h2>
 <ul>
   <li>A <strong>turn</strong> is everything that happens for one user message: a one-time <strong>prologue</strong>, a repeating <strong>main loop</strong>, a one-time <strong>epilogue</strong>.</li>
-  <li>The loop pivots on the model's <code>finish_reason</code>: <code>tool_calls</code> → run tools &amp; loop, <code>stop</code> → answer &amp; exit, <code>length</code> → compress &amp; retry. A max-lap cap prevents infinite spinning.</li>
+  <li>The loop pivots on the model's <code>finish_reason</code>: <code>tool_calls</code> → run tools &amp; loop, <code>stop</code> → answer &amp; exit, <code>length</code> → the reply hit its output limit. Laps are unlimited unless you set <code>agent.max_turns</code>.</li>
   <li>The conversation is a growing list of messages called the <strong>trajectory</strong>, with roles <code>user</code> / <code>assistant</code> / <code>tool</code>.</li>
   <li>One loop serves every provider via <strong>provider profiles</strong> + adapters — add a provider by declaring a profile, not editing the loop.</li>
   <li><strong>Prompt caching is sacred:</strong> the system prompt is built once and reused verbatim, so past context is treated as immutable (compression is the only exception).</li>
@@ -271,5 +271,7 @@ Hermes replies on your screen</code></pre>
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

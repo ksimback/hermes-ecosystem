@@ -17,9 +17,9 @@ This guide covers Hermes Agent **v1.1.1**.
 - Installs everything to `%LOCALAPPDATA%\hermes\` and adds `hermes` to your **User PATH** — open a new terminal after it finishes. No admin rights, no UAC.
 - Bootstraps `uv`, Python 3.14, Node.js 26 (winget or a portable tarball), and — if `git` isn't already on PATH — a self-contained PortableGit (~45 MB) under `%LOCALAPPDATA%\hermes\git`.
 - Sets `HERMES_GIT_BASH_PATH` so Hermes can run shell commands through Git Bash (the same strategy Claude Code uses on Windows).
-- Runs the `hermes setup` wizard at the end (skip with `-SkipSetup`).
+- Runs the `hermes setup` wizard at the end (skip with `-NonInteractive`).
 
-Installer parameters (scriptblock form required): `-Branch`, `-Commit`, `-Tag` (pin a version), `-NoVenv`, `-SkipSetup`, `-HermesHome`, `-InstallDir`.
+Installer parameters (scriptblock form required): `-Channel`, `-Branch`, `-Commit` (choose a version), `-NonInteractive`, `-HermesHome`, `-InstallDir`.
 
 ## What works natively
 

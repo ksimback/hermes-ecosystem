@@ -22,10 +22,10 @@ This guide covers Hermes Agent **v1.1.1**.
 - For the desktop app only: `build-essential` (g++) to compile native modules.
 - The installer handles the rest with no sudo: `uv`, Python 3.14, Node.js 26, ripgrep, ffmpeg.
 
-## Install layout: per-user vs system-wide
+## Install layout
 
 - **Per-user (default):** code at `~/.hermes/hermes-agent/`, launcher symlinked to `~/.local/bin/hermes`, data at `~/.hermes/`.
-- **Root mode** (`curl … | sudo bash`): FHS layout — code at `/usr/local/lib/hermes-agent/`, binary at `/usr/local/bin/hermes`. Useful for shared machines; per-user config still lives in each user's `~/.hermes/`.
+- **As root:** this does not create a system-wide install; it uses root's own home. Run the installer as the user who will use Hermes. `--dir` selects the source checkout and `HERMES_HOME` selects the data directory.
 
 ## Ubuntu Server / headless / service-user installs
 

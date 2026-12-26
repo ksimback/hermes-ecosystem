@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/guide/install/windows/">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-08-31T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-25T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Install+Hermes+Agent+on+Windows&amp;subtitle=PowerShell%2C+Desktop+installer%2C+or+WSL2+-+no+admin+rights+needed&amp;kind=handbook+%C2%B7+install">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
   "image": "https://hermesatlas.com/api/og?title=Install+Hermes+Agent+on+Windows&subtitle=PowerShell%2C+Desktop+installer%2C+or+WSL2+-+no+admin+rights+needed&kind=handbook+%C2%B7+install",
   "keywords": ["install hermes agent windows", "hermes install powershell", "hermes agent windows 11", "hermes wsl2"],
   "datePublished": "2026-08-31T00:00:00Z",
-  "dateModified": "2026-12-25T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": {"@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback"},
   "publisher": {"@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hermesatlas.com/guide/install/windows/"},
@@ -60,32 +60,32 @@
     {
       "@type": "Question",
       "name": "Do I need admin rights to install Hermes on Windows?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No. The PowerShell installer writes only to %LOCALAPPDATA%\\hermes and your User PATH — no UAC prompt. Even gateway auto-start at login uses a non-elevated Scheduled Task."}
+      "acceptedAnswer": {"@type": "Answer", "text": "No. The installer writes only to `%LOCALAPPDATA%\\hermes` and your User PATH — no UAC prompt. Even gateway auto-start uses a non-elevated Scheduled Task."}
     },
     {
       "@type": "Question",
       "name": "Is native Windows still an early beta?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No — Windows 10/11 native (x86_64 and aarch64) is a Tier 1 platform in the official support matrix, alongside macOS and Linux. Everything runs natively except one feature: the dashboard's embedded terminal pane, which needs a POSIX PTY and is WSL2-only."}
+      "acceptedAnswer": {"@type": "Answer", "text": "No — Windows 10/11 native (x86_64 and aarch64) is a Tier 1 platform, alongside macOS and Linux. Everything runs natively except the dashboard's embedded terminal pane (WSL2-only)."}
     },
     {
       "@type": "Question",
       "name": "Should I install Hermes natively or in WSL2?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Native for most people. The official guidance: pick WSL2 if you want the dashboard's embedded terminal, do POSIX-heavy development and want Hermes on the same Linux filesystem as your tools, or already maintain a WSL2 environment. Otherwise native is fine — or better — since you skip the WSL↔Windows boundary."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Native for most people. WSL2 if you want the dashboard's embedded terminal, do POSIX-heavy development, or already maintain WSL2 — that's the official guidance verbatim."}
     },
     {
       "@type": "Question",
       "name": "Where does Hermes install on Windows?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Code at %LOCALAPPDATA%\\hermes\\hermes-agent\\, your data (config, keys, sessions, skills) directly under %LOCALAPPDATA%\\hermes\\. Reinstalls only replace the checkout — your data survives. WSL2 installs live separately under ~/.hermes inside the distro."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Code at `%LOCALAPPDATA%\\hermes\\hermes-agent\\`; your data (config, keys, sessions, skills) directly under `%LOCALAPPDATA%\\hermes\\`. Reinstalls only replace the checkout — your data survives."}
     },
     {
       "@type": "Question",
       "name": "Does the messaging gateway work on native Windows?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes — Telegram, Discord, Slack, WhatsApp and 15+ platforms all run natively, and hermes gateway install keeps the gateway running at login via a non-elevated Scheduled Task, spawned through pythonw.exe so a stray Ctrl+C can't kill it."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — Telegram, Discord, Slack, WhatsApp and 15+ platforms all run natively, and `hermes gateway install` keeps it running at login."}
     },
     {
       "@type": "Question",
       "name": "Does Hermes run on Windows on ARM?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes — the official platform matrix lists Windows 10/11 on both x86_64 and aarch64 as Tier 1."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — the official matrix lists Windows 10/11 on both x86_64 and aarch64 as Tier 1."}
     }
   ]
 }
@@ -142,7 +142,7 @@
   <div class="article-badge">handbook · install · windows</div>
   <h1>How to Install Hermes Agent on Windows 10/11</h1>
   <p class="subtitle">PowerShell one-liner, Desktop installer, or WSL2 — with the official guidance on which to pick. A platform page of <a href="/guide/install/">the install guide</a>, cross-checked against the official docs.</p>
-  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-25 · ~7 min read</p>
+  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-26 · ~7 min read</p>
 </header>
 
 <h2 id="tldr">TL;DR</h2>
@@ -172,9 +172,9 @@
 
 <p>Everything lands under <code>%LOCALAPPDATA%\hermes\</code> and <code>hermes</code> is added to your <strong>User PATH</strong> — no UAC prompt at any point. Per the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/windows-native">official docs</a>, the installer bootstraps <code>uv</code>, Python 3.14, Node.js 26 (winget if available, else a portable tarball), and — only if <code>git</code> isn't already on PATH — a self-contained <strong>PortableGit</strong> (~45 MB, official git-for-windows build) under <code>%LOCALAPPDATA%\hermes\git</code>. It sets <code>HERMES_GIT_BASH_PATH</code> so Hermes runs shell commands through Git Bash — "same strategy Claude Code uses" — and finishes with the <code>hermes setup</code> wizard.</p>
 
-<p>Need installer options? The scriptblock form passes parameters — <code>-Branch</code> / <code>-Commit</code> / <code>-Tag</code> to pin a version, <code>-NoVenv</code>, <code>-SkipSetup</code>, <code>-HermesHome</code>, <code>-InstallDir</code>:</p>
+<p>Need installer options? The scriptblock form passes parameters — <code>-Channel</code> / <code>-Branch</code> / <code>-Commit</code> to choose a version, <code>-NonInteractive</code> to skip the setup wizard, <code>-HermesHome</code>, <code>-InstallDir</code>:</p>
 
-<pre><code>&amp; ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -SkipSetup</code></pre>
+<pre><code>&amp; ([scriptblock]::Create((irm https://hermes-agent.nousresearch.com/install.ps1))) -NonInteractive</code></pre>
 
 <p>After it finishes, open a new PowerShell window and verify:</p>
 

@@ -4,13 +4,13 @@ The decision guide to every way of running Hermes Agent. Live version: https://h
 
 ## TL;DR
 
-You don't choose a front-end — you choose where the agent lives. Hermes Desktop, the CLI/TUI, and the web dashboard are front-ends to the same agent core: same config, API keys, sessions, skills, and memory. The official docs say "Pick whichever fits the moment. They share state." The real decision is where the agent process runs: your own machine (simplest), a Docker container on a VPS or home server (always-on), managed Hermes Cloud (hosted), or your phone via Termux (best-effort).
+You don't choose a front-end — you choose where the agent lives. Hermes Desktop, the CLI/TUI, and the browser Webapp are front-ends to the same agent core: same config, API keys, sessions, skills, and memory. The official docs say "Pick whichever fits the moment. They share state." The real decision is where the agent process runs: your own machine (simplest), a Docker container on a VPS or home server (always-on), managed Hermes Cloud (hosted), or your phone via Termux (best-effort).
 
 ## The front-ends
 
-- **Hermes Desktop** — native app for macOS, Windows, Linux; same agent core as the CLI ("not a separate product or a lightweight clone"). Best default for most people: multi-session chat windows, Bot Mode roster, Memory Graph, Quick Entry global hotkey, and multi-connection to several remote gateways/VPS/Cloud instances at once. If you run the CLI, `hermes desktop` launches the app against your existing config. The Webapp serves the same Desktop workspace in a browser tab from your own gateway; it is off by default, enabled with `webapp.enabled` or Settings → Web Access.
+- **Hermes Desktop** — native app for macOS, Windows, Linux; same agent core as the CLI ("not a separate product or a lightweight clone"). Best default for most people: multi-session chat windows, Bot Mode roster, Memory Graph, Quick Entry global hotkey, and multi-connection to several remote gateways/VPS/Cloud instances at once. If you run the CLI, `hermes desktop` launches the app against your existing config.
 - **CLI / TUI** — two terminal front-ends over one SQLite session store. The TUI (`hermes --tui`, Node.js ≥ 20) is officially "the recommended way to run Hermes interactively." Power features: worktree-isolated parallel agents (`hermes -w`), background sessions (`/bg`), shell passthrough (`!cmd`), skill slash-commands.
-- **Web dashboard** — `hermes dashboard`, a machine-level browser admin panel at 127.0.0.1:9119 managing every profile; for local use no data leaves localhost. Its optional Chat tab embeds the TUI via pseudo-terminal (POSIX PTY — WSL2 rather than native Windows).
+- **Webapp** — `hermes webapp` serves the same Desktop workspace in a browser tab from your own gateway, at 127.0.0.1:9120. It is off by default; that command turns it on, and so do `webapp.enabled` and Settings → Web Access. The older `hermes dashboard` admin panel is deprecated and being removed.
 
 ## Where the agent lives
 
@@ -28,17 +28,17 @@ You don't choose a front-end — you choose where the agent lives. Hermes Deskto
 
 - **Tier 1** (fixes take first priority; installs/updates should never break): macOS Apple Silicon, Windows 10/11 native (x86_64 + aarch64), Linux & WSL2, Docker.
 - **Tier 2** (best effort; releases may break them): Android/Termux, Nix — Nix "breaks often due to node.js packaging woes."
-- **Unsupported** (may break anytime; PRs not accepted): AUR, Intel Macs, pip/uv tool installs, brew.
+- **Unsupported** (may break anytime; PRs not accepted): AUR, Intel Mac desktop app, pip/uv tool installs, brew.
 
 ## Windows: native or WSL2?
 
-Both Tier 1. Pick WSL2 if: you want the dashboard's embedded terminal tab (POSIX PTY, WSL2-only), you do POSIX-heavy development and want Hermes on the same Linux filesystem as your tools, or you already maintain WSL2. Native is fine or better otherwise: chat, gateway, cron, browser tool, and MCP all run natively, and you avoid crossing the WSL↔Windows boundary for files and URLs.
+Both Tier 1. Pick WSL2 if: you do POSIX-heavy development and want Hermes on the same Linux filesystem as your tools, or you already maintain WSL2. Native is fine or better otherwise: chat, gateway, cron, browser tool, and MCP all run natively, and you avoid crossing the WSL↔Windows boundary for files and URLs.
 
 ## Recommendations
 
 - Just trying Hermes → Hermes Desktop on a Tier-1 machine.
 - Terminal person → install.sh + `hermes --tui`.
-- Always-on bot → Docker on a small VPS (or Hermes Cloud), dashboard behind OAuth or a tailnet; manage from Desktop remote connections.
+- Always-on bot → Docker on a small VPS (or Hermes Cloud), Webapp behind HTTPS and OAuth; manage from Desktop remote connections.
 - Phone → Telegram against a VPS gateway first; Termux only for phone-local execution.
 - NixOS → extensive official guide, still Tier 2.
 
@@ -56,4 +56,4 @@ Both Tier 1. Pick WSL2 if: you want the dashboard's embedded terminal tab (POSIX
 
 **Safe to expose the dashboard on a VPS?** Only behind the auth gate: OAuth for public reachability, username/password strictly LAN/VPN. Unauthenticated dashboards were exploited in June 2026; `--insecure` is now a no-op.
 
-**Windows native or WSL2?** Native for most; WSL2 for the dashboard's embedded terminal or a real POSIX dev environment.
+**Windows native or WSL2?** Native for most; WSL2 for a real POSIX dev environment.

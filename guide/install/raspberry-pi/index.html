@@ -60,32 +60,32 @@
     {
       "@type": "Question",
       "name": "Can Hermes Agent run on a Raspberry Pi 5?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes — Linux on aarch64 is Tier 1, and so is the official Docker image on aarch64. A Pi 5 with 4 or 8 GB RAM handles the agent, messaging gateway, and cron comfortably when paired with a hosted model API."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — aarch64 Linux and aarch64 Docker are both Tier 1. A Pi 5 (4 or 8 GB) handles the agent, gateway, and cron comfortably with a hosted model API."}
     },
     {
       "@type": "Question",
       "name": "Can Hermes Agent run on a Raspberry Pi 4?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes — the same install paths apply. Prefer the 4 GB or 8 GB model; on a 2 GB Pi 4, install with --skip-browser to skip Chromium, the most memory-hungry component."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes — same paths. Prefer the 4 GB or 8 GB model; on 2 GB, install with `--skip-browser`."}
     },
     {
       "@type": "Question",
       "name": "What about a Raspberry Pi 3?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Borderline. The Pi 3's CPU is aarch64-capable but it has only 1 GB RAM — exactly the documented Docker minimum, with no headroom. A gateway-only setup without browser tools can work; expect swap pressure. A Pi 4/5 is the realistic floor."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Borderline: aarch64-capable but only 1 GB RAM — the documented minimum with no headroom. Gateway-only without browser tools can work; expect swap pressure."}
     },
     {
       "@type": "Question",
-      "name": "Do I need a 64-bit OS on the Pi?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Official support targets aarch64 — install Raspberry Pi OS 64-bit or Ubuntu Server 64-bit, not a 32-bit (armv7) image."}
+      "name": "Do I need a 64-bit OS?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Official support targets aarch64 — use Raspberry Pi OS 64-bit or Ubuntu Server 64-bit, not the 32-bit image."}
     },
     {
       "@type": "Question",
-      "name": "Can the Raspberry Pi run the language model locally?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Not realistically. The Pi runs the agent; the model should be a hosted API (Nous Portal, Anthropic, OpenAI) or a model server on beefier hardware on your LAN. That split is what keeps the Pi footprint light."}
+      "name": "Can the Pi run the model locally?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Not realistically — pair Hermes on the Pi with a hosted API or a model server on beefier LAN hardware."}
     },
     {
       "@type": "Question",
-      "name": "Should I use Docker or a direct install on the Pi?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Docker for set-and-forget uptime: the official image supervises the gateway with s6 (auto-restart on crash) and upgrades by pulling a new image. Direct install gives the lightest footprint and supports hermes update in place."}
+      "name": "Docker or direct install on the Pi?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Docker for set-and-forget uptime (s6 auto-restart, image-based upgrades); direct install for the lightest footprint and in-place `hermes update`."}
     }
   ]
 }
