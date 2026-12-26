@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/stepanov1975/hermes-local-knowledge#software",
   "name": "hermes-local-knowledge",
-  "description": "Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search, retrieve, and traverse artifacts, record lookup feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.",
+  "description": "Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool notes. It indexes configured local sources and provides tools to search for artifacts, retrieve them, traverse artifact relationships, record feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.",
   "url": "https://hermesatlas.com/projects/stepanov1975/hermes-local-knowledge",
   "codeRepository": "https://github.com/stepanov1975/hermes-local-knowledge",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "stepanov1975",
     "url": "https://github.com/stepanov1975"
   },
-  "dateModified": "2026-12-21T04:40:07.000Z",
+  "dateModified": "2026-12-26T09:25:16.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -81,7 +81,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">345·repos</span>
+    <span id="meta-count">346·repos</span>
     <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-21</span>
+    <span><span class="meta-label">updated</span>2026-12-26</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool-routing notes. It provides tools to search, retrieve, and traverse artifacts, record lookup feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.</p>
+    <p class="summary-text">Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP servers, and generated tool notes. It indexes configured local sources and provides tools to search for artifacts, retrieve them, traverse artifact relationships, record feedback, and report usage; search results are routing hints, so the selected source should still be read before acting.</p>
     <ul class="summary-highlights">
       <li>Registers five tools in the local_knowledge toolset.</li>
-      <li>Indexes configured local sources and selected Hermes runtime sources.</li>
-      <li>Provides feedback and usage-reporting tools.</li>
+      <li>Indexes configured local sources and Hermes runtime artifacts.</li>
+      <li>Search results guide artifact selection; they are not chunk RAG.</li>
     </ul>
   </div>
 </section>
@@ -244,6 +244,7 @@
 <p>Only a recent search from the same Hermes session, task, and turn is eligible. <code>skill_view</code> and <code>read_file</code> must run in a later model request, after the search result is available, and count only when their successful result resolves by canonical source path to exactly one baseline artifact in the same current index snapshot. Repeated consumption from one search is deduplicated, and overly generic artifacts stop receiving implicit promotion. Explicit feedback remains authoritative, and implicit evidence is not used as evaluation ground truth.</p>
 <h3>Install and model-token notice</h3>
 <h4>Hermes compatibility</h4>
+<p>Local Knowledge 0.5.9 supports <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">Hermes Agent 1.1.1</a> on Linux in the default <code>plugins.isolation: in_process</code> mode. The full plugin requires this mode: <code>plugins.isolation: host</code> skips the registered CLI command used by the worker launchers. See the <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/observer-transport.md#verification">official-host observer smoke</a> for test scope. These checks do not cover a fresh PM dependency install, model-backed generation, or desktop bundles.</p>
 <p>Local Knowledge 0.5.7 supports <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">Hermes Agent 1.0.0</a>. On an unmodified Linux source installation, we verified plugin validation, native lookup, tool observation, and startup of all three worker commands with no queued model work. No model-backed generation or desktop bundle was tested.</p>
 <p>Version 0.5.4 supports Hermes v0.23.0's managed runtime: detached OKF and routing workers resolve the bootstrap-aware command from the launcher belonging to the loaded host, rather than relying on raw Python or a different <code>hermes</code> on <code>PATH</code>. The release was checked against unmodified official v0.23.0 source for native search/get registration and empty-queue startup of all three worker roles, alongside the legacy PyPI Hermes 0.19.0 test suite. The official-host check verifies loader/worker compatibility, not a fresh full host dependency installation or model-backed generation.</p>
 <p>Legacy Python/venv hosts retain their module-based worker command. A missing or broken managed launcher is reported without silently falling back to a command that cannot load that host. No Hermes core patch is required.</p>
