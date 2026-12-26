@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>uzairansaruzi/Hermex — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent server you run. It lets you start and steer sessions, review changes, chat…">
+<meta name="description" content="Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent host you run. It lets you chat with the agent, manage sessions and bots,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/uzairansaruzi/hermex">
 <meta property="og:title" content="uzairansaruzi/Hermex — Hermes Atlas">
-<meta property="og:description" content="Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent server you run. It lets you start and steer sessions, review changes, chat…">
+<meta property="og:description" content="Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent host you run. It lets you chat with the agent, manage sessions and bots,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/uzairansaruzi/hermex">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/uzairansaruzi/hermex#software",
   "name": "Hermex",
-  "description": "Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent server you run. It lets you start and steer sessions, review changes, chat with bots, manage files and Git, and work with scheduled tasks and Kanban boards.",
+  "description": "Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent host you run. It lets you chat with the agent, manage sessions and bots, review workspace files and Git changes, and create scheduled tasks.",
   "url": "https://hermesatlas.com/projects/uzairansaruzi/hermex",
   "codeRepository": "https://github.com/uzairansaruzi/hermex",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -56,7 +56,7 @@
     "name": "uzairansaruzi",
     "url": "https://github.com/uzairansaruzi"
   },
-  "dateModified": "2026-12-26T21:49:41.000Z",
+  "dateModified": "2026-12-26T22:56:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent server you run. It lets you start and steer sessions, review changes, chat with bots, manage files and Git, and work with scheduled tasks and Kanban boards.</p>
+    <p class="summary-text">Hermex is a native SwiftUI app for iPhone and iPad that connects to a Hermes Agent host you run. It lets you chat with the agent, manage sessions and bots, review workspace files and Git changes, and create scheduled tasks.</p>
     <ul class="summary-highlights">
       <li>Streams agent replies, thinking, and tool calls.</li>
       <li>Browse workspace files and manage Git changes.</li>
-      <li>Supports multiple servers, each with its own sign-in and cache.</li>
+      <li>Create scheduled tasks and review run history.</li>
     </ul>
   </div>
 </section>
@@ -216,30 +216,28 @@
 <p>Hermex is a client only. It doesn't ship, host, or provision a server. You run Hermes Agent on a machine you control, and you're responsible for securing it and keeping it reachable.</p>
 <p>The <a href="https://hermexapp.com/setup">setup guide</a> covers each step in detail.</p>
 <ol>
-<li>Install Hermes Agent 0.21.3 or later. The <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">installation docs</a> cover Linux, macOS, WSL2, and native Windows. To update an existing install, run <code>hermes update</code>.</li>
-<li>Start the dashboard with <code>hermes dashboard</code>. It listens on <code>127.0.0.1:9119</code>, so only that machine can reach it.</li>
-<li>Make the dashboard reachable from your phone. <a href="#readme-make-the-server-reachable">Make the server reachable</a> lists the options.</li>
-<li>In <code>~/.hermes/config.yaml</code>, set <code>dashboard.public_url</code> to the address your phone uses. Then restart the dashboard with <code>hermes dashboard --no-open</code>. If you chose another private network or the same Wi-Fi, add the same <code>--host</code> flag. When it asks how to sign in, choose <strong>Username &amp; password</strong>.</li>
-<li>Open <a href="https://apps.apple.com/app/hermex/id6767006319">Hermex</a>, enter the address, and tap <strong>Connect</strong>. Enter the dashboard's username and password, and tap <strong>Connect</strong> again.</li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Install Hermes Agent</a> on your computer. Keep any working dashboard. For new setups, start the Webapp with <code>hermes webapp --no-open</code> and keep the one-use link private.</li>
+<li>Run <code>hermes webapp --status</code> to find the actual address and port. If the Webapp only opens on localhost, <a href="#readme-make-the-server-reachable">make it reachable</a> from your phone.</li>
+<li>Open the phone address in Safari and check for the Hermes sign-in page. A one-use browser link won't sign Hermex in. If Cloudflare Access requires a service token, skip Safari and use the <a href="#readme-troubleshoot-the-connection">authenticated status check</a>.</li>
+<li>In <a href="https://apps.apple.com/app/hermex/id6767006319">Hermex</a>, tap <strong>Add your server</strong>, then enter the address. If you use a Cloudflare Access service token, enter its <strong>Client ID</strong> and <strong>Client Secret</strong> under <strong>Connection Options → Cloudflare Access</strong>. Tap <strong>Continue</strong> and sign in when prompted.</li>
 </ol>
-<p>To have your agent do steps 3 and 4 for you, send it the setup prompt from Hermex's onboarding. The agent asks before it adds a route, and it tells you before it restarts the dashboard. Hermex also signs in to dashboards that use browser sign-in.</p>
+<p>For guided setup, tap <strong>Set up Hermes</strong>, choose your network and send the matching prompt to Hermes on your computer. You can also open the manual guide or go straight to Add Server.</p>
 <h4 id="readme-make-the-server-reachable">Make the server reachable</h4>
-<p>Pick one of these routes. Each one gives you the address you enter in Hermex.</p>
+<p>On a phone, localhost points to the phone itself. Choose a route in the <a href="https://hermexapp.com/setup#expose">network setup guide</a>. Keep your existing sign-in. For private access without sign-in configured, run <code>hermes webapp password</code> on the computer first. Wait for active chats to finish before changing the Webapp address or restarting the gateway.</p>
 <ul>
-<li><strong>Tailscale Serve (recommended).</strong> Install Tailscale on the server machine and on your iPhone, and sign both in to the same tailnet. Leave the dashboard on <code>127.0.0.1</code> and run <code>tailscale serve --bg 9119</code>. Serve takes HTTPS port 443 at the root path. If the machine already serves something there, run <code>tailscale serve status</code> first so you don't replace it. Your address is the <code>https://&lt;machine&gt;.&lt;tailnet&gt;.ts.net</code> URL that <code>tailscale serve status</code> prints.</li>
-<li><strong>Cloudflare Tunnel behind Cloudflare Access.</strong> A tunnel gives the dashboard a public HTTPS hostname without an open port. The dashboard's password sign-in isn't meant for the open internet, so put Cloudflare Access with a service token in front of it. When you connect in Hermex, choose <strong>Cloudflare Tunnel</strong> and paste the token's Client ID and Client Secret.</li>
-<li><strong>Another private network, such as NetBird.</strong> Install its app on the iPhone and keep it connected. Start the dashboard with <code>--host</code> set to the machine's address on that network, and use that address.</li>
-<li><strong>Same Wi-Fi.</strong> Start the dashboard with <code>--host 0.0.0.0</code> and use <code>http://&lt;machine-ip&gt;:9119</code>. The password then crosses your network unencrypted, so do this only on a network you trust.</li>
-<li><strong>Simulator only.</strong> Use <code>http://localhost:9119</code> when the dashboard runs on the same Mac.</li>
+<li><strong>Tailscale Serve (recommended).</strong> Join the same Tailscale network on both devices. Keep the Webapp on loopback. Check existing Serve and Funnel routes before using the private HTTPS address.</li>
+<li><strong>Same Wi-Fi.</strong> Only on a trusted network, run <code>hermes webapp --host 192.168.1.50 --no-open</code>, substituting your computer's Wi-Fi address. Check <code>hermes webapp --status</code> and use the reported address, such as <code>http://192.168.1.50:9120</code>. HTTP sends passwords and chats in plain text. Never forward the port on your router.</li>
+<li><strong>Existing HTTPS address.</strong> Point your tunnel or reverse proxy at the Webapp port and forward WebSockets. For a proxy, including Tailscale Serve, set <code>webapp.public_url</code> to the exact HTTPS origin in <code>~/.hermes/config.yaml</code>. Never expose a password-only Webapp to the public internet.</li>
+<li><strong>Simulator only.</strong> Use <code>http://localhost:9120</code> for a Webapp on the same Mac with the default port and sign-in enabled.</li>
 </ul>
 <h4 id="readme-troubleshoot-the-connection">Troubleshoot the connection</h4>
 <p>If Hermex can't connect, check these in order:</p>
 <ol>
-<li>The server machine is awake, and the dashboard is running.</li>
+<li>The server machine is awake, and Hermes is running.</li>
 <li>The tunnel, proxy, or Tailscale route is connected.</li>
 <li>From another device, <code>curl https://&lt;your-host&gt;/api/status</code> returns <code>"auth_required": true</code>. Behind Cloudflare Access, add the service token's <code>CF-Access-Client-Id</code> and <code>CF-Access-Client-Secret</code> headers.</li>
-<li>The address in Hermex matches the scheme and host in <code>dashboard.public_url</code>.</li>
-<li>The username and password are correct.</li>
+<li>For a proxy, the address in Hermex matches <code>webapp.public_url</code>. Older dashboards use <code>dashboard.public_url</code>.</li>
+<li>The host offers password sign-in or a supported browser sign-in method. Hermex sends service-token headers with its API requests, but the browser sign-in window opens without them. If Cloudflare Access accepts only service tokens, use Hermes password sign-in. If Hermes only offers browser sign-in, the Access policy must also allow an interactive login.</li>
 </ol>
 <p>If sign-in works but chats fail, check that your proxy forwards WebSocket connections.</p>
 <h3 id="readme-server-compatibility">Server compatibility</h3>
