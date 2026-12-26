@@ -1,4 +1,4 @@
-import { kvGet, rateLimit } from "../lib/redis.js";
+import { clientIp, kvGet, rateLimit } from "../lib/redis.js";
 
 const MAX_DAYS = 365;
 const DEFAULT_STALE_AFTER_MS = 36 * 60 * 60 * 1000;
@@ -22,12 +22,9 @@ export function createStarsHistoryHandler({
 } = {}) {
   return async function starsHistoryHandler(req, res) {
     try {
-      const ip =
-        req.headers["x-real-ip"]?.trim() ||
-        req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
-        "unknown";
-      const { allowed } = await rateLimitImpl(`stars-history:ip:${ip}`, RATE_LIMIT, 60);
+      const { allowed } = await rateLimitImpl(`stars-history:ip:${clientIp(req)}`, RATE_LIMIT, 60);
       if (!allowed) {
+        res.setHeader("Cache-Control", "no-store");
         return res.status(429).json({
           source: "rate-limited",
           stale: true,
@@ -63,6 +60,9 @@ export function createStarsHistoryHandler({
           data: stored?.data || stored,
         }))
         .reverse();
+      // kvGet reports an outage as a missing key, so an empty history is
+      // answered as a failure and never cached.
+      if (history.length === 0) throw new Error("no snapshots could be read");
       const status = buildHistoryStatus(history, current);
       return res.status(200).json({
         ...status,

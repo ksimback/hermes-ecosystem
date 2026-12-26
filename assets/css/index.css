@@ -1,97 +1,7 @@
 /* =================================================================
    Hermes Atlas — Home Page Styles (v2 · Industrial Brutalist)
-   Loaded only by index.html. Covers: masthead, hero strip, stats row,
-   featured block, category sections, repo rows, curated lists strip,
-   report banner, chat widget, tooltip, footnote.
-   Source of truth: DESIGN.md §5 and mock-a-brutalist.html
+   Loaded only by index.html.
    ================================================================= */
-
-/* ─── Compact icon theme control ───────────────────────────── */
-#theme-toggle {
-  color: var(--ink-soft);
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  background: var(--bg-offset);
-  transition: border-color 0.2s, background 0.2s;
-}
-#theme-toggle:hover { border-color: var(--rule-strong); }
-#theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#theme-toggle .tt-icon {
-  width: 23px;
-  height: 21px;
-  display: grid;
-  place-items: center;
-  color: var(--ink-mute);
-  transition: color 0.2s, background 0.2s;
-}
-#theme-toggle .tt-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#theme-toggle .tt-icon.tt-active { color: var(--bg); background: var(--accent); }
-
-/* ─── Masthead ─────────────────────────────────────────────── */
-.masthead {
-  border-bottom: 1px solid var(--rule-strong);
-  padding: 22px 40px;
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 48px;
-  align-items: baseline;
-}
-.masthead .mast-toggle { justify-self: end; }
-.brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  text-transform: lowercase;
-  color: var(--ink);
-}
-.brand::after {
-  content: '.';
-  color: var(--accent);
-}
-.mast-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-mute);
-  display: flex;
-  gap: 24px;
-  letter-spacing: 0.02em;
-  flex-wrap: wrap;
-}
-.mast-meta span::before {
-  content: '▸ ';
-  color: var(--rule-strong);
-}
-.mast-nav {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: flex;
-  gap: 20px;
-}
-.mast-nav a {
-  color: var(--ink-dim);
-  position: relative;
-  padding-bottom: 2px;
-  transition: color 0.15s;
-}
-.mast-nav a:hover { color: var(--accent); }
-.mast-nav a.active {
-  color: var(--ink);
-  border-bottom: 1px solid var(--accent);
-}
 
 /* ─── Hero strip ───────────────────────────────────────────── */
 .hero-strip {
@@ -154,7 +64,6 @@
   line-height: 1.15;
 }
 .atlas-sponsor-copy p {
-  margin: 0;
   font-size: 14px;
   line-height: 1.6;
   max-width: 590px;
@@ -192,7 +101,6 @@
 }
 .stat .n.accent { color: var(--accent); }
 .stat .stat-sub {
-  font-family: var(--font-mono);
   font-size: 10px;
   color: var(--ink-mute);
   margin-left: 8px;
@@ -257,17 +165,17 @@
 }
 .report-banner-close:hover { color: var(--ink); }
 
-/* ─── Featured label (shared by featured-week) ─────────────── */
-.featured-label {
+/* ─── Section labels ───────────────────────────────────────── */
+.featured-label, .door-num {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  margin-bottom: 16px;
   border-left: 2px solid var(--accent);
   padding-left: 10px;
 }
+
 /* ─── Featured · this week (rotating community pick) ──────── */
 .featured-week {
   padding: 40px 40px 44px;
@@ -283,9 +191,6 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-.featured-week-meta .featured-label {
-  margin-bottom: 0;
-}
 .featured-week-date {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -299,7 +204,6 @@
   letter-spacing: -0.025em;
   line-height: 1.05;
   color: var(--ink);
-  text-decoration: none;
 }
 .featured-week-name:hover {
   color: var(--accent);
@@ -364,16 +268,7 @@
   background: var(--bg);
   padding: 36px 40px 40px;
 }
-.door-num {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-bottom: 16px;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-}
+.door-num { margin-bottom: 16px; }
 .door-title {
   font-size: 22px;
   font-weight: 600;
@@ -392,8 +287,6 @@
 }
 .door-links {
   list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
 }
@@ -417,29 +310,6 @@
   padding-left: 8px;
 }
 
-/* ─── Footnote ─────────────────────────────────────────────── */
-.footnote {
-  padding: 32px 40px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-mute);
-  display: flex;
-  justify-content: space-between;
-  letter-spacing: 0.05em;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.footnote .fn-left::before {
-  content: '※';
-  color: var(--accent);
-  margin-right: 8px;
-}
-.footnote a {
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--rule-strong);
-}
-.footnote a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
 /* ─── Chat widget ──────────────────────────────────────────── */
 #chat-btn {
   position: fixed;
@@ -458,20 +328,18 @@
 }
 #chat-btn:hover { background: var(--accent-dim); }
 
-/* Chat-panel-scoped tokens so the whole widget re-themes in one place.
-   Light (default): white panel on paper background for contrast.
-   Dark: amber panel on black background for contrast + dark ink
-   flipped inside for legibility. */
+/* White panel in both themes, so its inks are fixed light-theme values
+   rather than the page tokens, which would be pale in dark mode. */
 #chat-panel {
   --chat-bg: #ffffff;
-  --chat-ink: var(--ink);
-  --chat-ink-dim: var(--ink-dim);
-  --chat-ink-mute: var(--ink-mute);
-  --chat-rule: var(--rule-strong);
-  --chat-rule-soft: var(--rule);
-  --chat-accent: var(--accent);
-  --chat-accent-bg: var(--bg-offset);
-  --chat-border: var(--ink);
+  --chat-ink: #1a1814;
+  --chat-ink-dim: #3d3830;
+  --chat-ink-mute: #75695b;
+  --chat-rule: #b8b2a0;
+  --chat-rule-soft: #d9d3c2;
+  --chat-accent: #946325;
+  --chat-accent-bg: #f4f0e4;
+  --chat-border: #1a1814;
 
   position: fixed;
   right: 24px;
@@ -484,19 +352,6 @@
   z-index: 900;
   display: none;
   flex-direction: column;
-}
-:root[data-theme="dark"] #chat-panel {
-  /* Same white-panel look as light mode (stands out against black page bg).
-     Ink + rules kept dark so text is legible on white, regardless of page theme. */
-  --chat-bg: #ffffff;
-  --chat-ink: #1a1814;
-  --chat-ink-dim: #3d3830;
-  --chat-ink-mute: #8a8378;
-  --chat-rule: #b8b2a0;
-  --chat-rule-soft: #d9d3c2;
-  --chat-accent: #a36f28;           /* amber ink for links/send on white */
-  --chat-accent-bg: #f4f0e4;        /* subtle paper tint for user bubbles + code */
-  --chat-border: #1a1814;
 }
 #chat-panel.open { display: flex; }
 
@@ -551,13 +406,11 @@
 }
 .chat-msg.chat-user {
   border-left-color: var(--chat-accent);
-  color: var(--chat-ink);
   background: var(--chat-accent-bg);
 }
 .chat-msg.chat-assistant {
   color: var(--chat-ink-dim);
 }
-.chat-msg.loading { color: var(--chat-ink-mute); font-style: italic; }
 .chat-msg.error {
   border-left-color: var(--negative);
   color: var(--chat-ink-dim);
@@ -569,12 +422,33 @@
   padding: 1px 4px;
   border: 1px solid var(--chat-rule-soft);
 }
+.chat-msg pre, .chat-msg table {
+  display: block;
+  overflow-x: auto;
+}
+.chat-msg pre {
+  background: var(--chat-accent-bg);
+  padding: 8px 10px;
+}
+.chat-msg pre code {
+  padding: 0;
+  border: 0;
+}
+.chat-msg table { border-collapse: collapse; }
+.chat-msg th, .chat-msg td {
+  padding: 4px 8px;
+  border: 1px solid var(--chat-rule-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.chat-msg pre, .chat-msg table, .chat-msg h4,
+.chat-msg > ul, .chat-msg > ol { margin: 8px 0; }
+.chat-msg > ul, .chat-msg > ol, .chat-msg li > ul, .chat-msg li > ol { padding-left: 18px; }
 .chat-msg a {
   color: var(--chat-accent);
   border-bottom: 1px solid var(--chat-accent);
 }
 .chat-msg .citation {
-  font-family: var(--font-mono);
   font-size: 10px;
   color: var(--chat-ink-mute);
   text-transform: uppercase;
@@ -607,12 +481,10 @@
 .chat-sources ul {
   list-style: none;
   margin: 5px 0 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 10px;
 }
-.chat-sources li { margin: 0; }
 .chat-sources a {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -622,8 +494,7 @@
 .chat-sources a:hover,
 .chat-sources a:focus-visible { border-bottom-color: var(--chat-accent); }
 
-/* Streaming indicator. Replaces the old italic "searching…" text, which a
-   screen reader announced as though it were the answer. */
+/* Streaming indicator. */
 .chat-loading-dots {
   display: inline-flex;
   gap: 4px;
@@ -667,10 +538,8 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--chat-ink-dim);
-  background: transparent;
   border: 1px solid var(--chat-rule);
   padding: 5px 9px;
-  cursor: pointer;
   text-align: left;
 }
 .chat-starter:hover,
@@ -680,7 +549,6 @@
 }
 .chat-input-wrap {
   display: flex;
-  gap: 0;
   padding: 0 20px;
   border-top: 1px solid var(--chat-rule);
 }
@@ -689,7 +557,6 @@
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: var(--chat-ink);
-  background: transparent;
   padding: 14px 16px;
   border-right: 1px solid var(--chat-rule-soft);
 }
@@ -718,15 +585,6 @@
 
 /* ─── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .masthead {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 18px 20px;
-  }
-  .masthead .mast-toggle { justify-self: start; }
-  .mast-meta, .mast-nav { font-size: 10px; }
-  .mast-meta { gap: 14px; }
-  .mast-nav { gap: 14px; flex-wrap: wrap; }
   .hero-strip {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -742,7 +600,6 @@
   .atlas-sponsor { grid-template-columns: 1fr; gap: 13px; padding: 18px; margin: 20px 20px 24px; }
   .atlas-sponsor-brand { font-size: 23px; }
   .atlas-sponsor-cta { justify-self: start; }
-  .footnote { padding: 24px 20px; }
   #chat-btn { right: 16px; bottom: 16px; }
   #chat-panel { right: 16px; bottom: 60px; width: calc(100vw - 32px); }
 }

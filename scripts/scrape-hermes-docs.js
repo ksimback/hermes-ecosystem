@@ -5,15 +5,15 @@
  * Mirrors every page under https://hermes-agent.nousresearch.com/docs into
  * research/docs/, preserving the URL hierarchy as a directory tree.
  *
- * Idempotent: rewrites a file only when the upstream content body changes.
- * Skips /docs/zh-Hans/* (Chinese mirror).
+ * Idempotent: rewrites a file only when its content changes, and deletes files
+ * for pages a complete crawl no longer finds. Skips SKIP_PREFIXES.
  *
  * Usage: node scripts/scrape-hermes-docs.js
  */
 
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { parse } from "node-html-parser";
 import TurndownService from "turndown";
 
@@ -22,19 +22,28 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT_DIR = path.join(ROOT, "research", "docs");
 
 const BASE = "https://hermes-agent.nousresearch.com";
-const START_PATHS = ["/docs"];
+// The docs link to themselves under either domain.
+const ORIGINS = [BASE, "https://hermesagent.com"];
+// Upstream's page list. It names a few pages that no other page links to.
+const PAGE_INDEX = "/docs/llms.txt";
 const SKIP_PREFIXES = [
   "/docs/zh-Hans", // Chinese mirror — same content, redundant for KB
   "/docs/ko",      // Korean mirror — same reason; left unfiltered until 2026-05-25 when it pushed chunks.json past GitHub's 100MB limit
   "/docs/api/",    // JSON data endpoints, not docs — skills.json alone (63 MB) pushed chunks-meta.json past GitHub's 100 MB limit on 2026-12-20
-  "/docs/assets/", // Docusaurus static assets (images, generated llms.txt, etc.)
+  "/docs/assets/", // static assets (images etc.)
+  "/docs/llms",    // llms.txt and llms-full.txt — the whole docs site concatenated, duplicating every page here
+  "/docs/skills",  // the same Marketplace page as /docs/plugins
 ];
+
+// A crawl that finds fewer pages than this share of the mirror is treated as an
+// upstream outage: nothing is written or deleted.
+const MIN_CRAWL_COVERAGE = 2 / 3;
+
 const USER_AGENT = "HermesAtlasBot/1.0 (+https://hermesatlas.com)";
 
 const STRIP_SELECTORS = [
   "nav",
   "footer",
-  ".theme-doc-breadcrumbs",
   ".theme-edit-this-page",
   ".theme-edit-meta",
   ".theme-doc-toc-mobile",
@@ -47,7 +56,6 @@ const STRIP_SELECTORS = [
   ".pagination-nav",
   "[class*='tableOfContents']",
   "[class*='breadcrumb']",
-  "a.hash-link",
   "[class*='hash-link']",
 ];
 
@@ -82,9 +90,9 @@ turndown.addRule("fencedCodeBlock", {
     node.firstChild.nodeName === "CODE",
   replacement: (_content, node) => {
     const code = node.firstChild;
-    const cls = (code.getAttribute && code.getAttribute("class")) || "";
-    const langMatch = cls.match(/language-(\S+)/);
-    const lang = langMatch ? langMatch[1] : "";
+    const lang = [code, node, node.parentNode]
+      .map((el) => (el.getAttribute("class") || "").match(/\blanguage-(\S+)/)?.[1])
+      .find(Boolean) || "";
     const text = extractCodeText(code).replace(/\n+$/, "");
     return `\n\n\`\`\`${lang}\n${text}\n\`\`\`\n\n`;
   },
@@ -125,36 +133,42 @@ function shouldSkip(p) {
   return false;
 }
 
-function normalizePath(href) {
+export function normalizePath(href) {
   if (!href) return null;
   const clean = href.split("#")[0].split("?")[0];
   if (!clean) return null;
-  if (clean.startsWith("http")) {
-    if (!clean.startsWith(BASE)) return null;
-    return clean.slice(BASE.length) || "/";
-  }
-  if (!clean.startsWith("/")) return null;
-  return clean;
+  const origin = ORIGINS.find((o) => clean.startsWith(`${o}/`)) || "";
+  const urlPath = clean.slice(origin.length);
+  if (!urlPath.startsWith("/")) return null;
+  // /docs/x and /docs/x/ are the same page.
+  return urlPath.replace(/\/+$/, "") || "/";
 }
 
-function pathToFile(p) {
-  let rel = p.replace(/^\/docs\/?/, "");
-  if (!rel || rel.endsWith("/")) rel = (rel || "") + "index";
+function pathToFile(p, outDir) {
+  let rel = p.replace(/^\/docs\/?/, "") || "index";
   if (!rel.endsWith(".md")) rel += ".md";
-  return path.join(OUT_DIR, rel);
+  return path.join(outDir, rel);
 }
 
 function discoverLinks(html) {
-  const root = parse(html);
-  const found = new Set();
-  for (const a of root.querySelectorAll("a[href]")) {
-    const p = normalizePath(a.getAttribute("href"));
-    if (p && !shouldSkip(p)) found.add(p);
-  }
-  return found;
+  return parse(html)
+    .querySelectorAll("a[href]")
+    .map((a) => normalizePath(a.getAttribute("href")))
+    .filter(Boolean);
 }
 
-function extractContent(html, urlPath) {
+// The docs site renders its button labels, heading anchors and pager as text.
+export function stripPageChrome(markdown) {
+  return markdown
+    .replace(/^((?:> ?)*#{1,6} .*?)\s*Copy Anchor Link$/gm, "$1")
+    .replace(/^((?:> ?)*#{1,6} )\[\]\(#[^)]*\)/gm, "$1")
+    .replace(/^((?:> ?)*#{1,6} )\[(.+)\]\(#[^)]*\)$/gm, "$1$2")
+    .replace(/^[> ]*Copy Text\n[> ]*\n(?=[> ]*```)/gm, "")
+    .replace(/^Copy MarkdownOpen in AI\n+/m, "")
+    .replace(/\n+\[Edit (?:this page )?on GitHub\]\([^)]*\)(?:\s*\[\n+[^\]]*\n(?:Previous|Next) Page\n+\]\([^)]*\))*\s*$/, "");
+}
+
+export function extractContent(html, urlPath) {
   const root = parse(html);
   const main =
     root.querySelector("article") ||
@@ -167,39 +181,20 @@ function extractContent(html, urlPath) {
   }
 
   const h1 = main.querySelector("h1");
-  const title = h1 ? h1.text.trim() : urlPath;
+  const title = h1 ? h1.text.trim().replace(/\s*Copy Anchor Link$/, "") : urlPath;
   // Drop the article's own H1 — we add one synthetically with the source URL,
   // and keeping both produces a duplicate heading.
   if (h1) h1.remove();
-  const body = turndown.turndown(main.innerHTML).trim();
+  const body = stripPageChrome(turndown.turndown(main.innerHTML)).trim();
   return { title, body };
 }
 
-function readExistingBody(file) {
-  if (!fs.existsSync(file)) return null;
-  const txt = fs.readFileSync(file, "utf-8");
-  const m = txt.match(/^# [^\n]+\n\n\*\*Source:\*\* [^\n]+\n\n([\s\S]*?)\n*$/);
-  return m ? m[1].trim() : null;
-}
-
-function writePage(file, title, sourceUrl, body) {
-  const existing = readExistingBody(file);
-  if (existing === body) return false;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(
-    file,
-    `# ${title}\n\n**Source:** ${sourceUrl}\n\n${body}\n`,
-  );
-  return true;
-}
-
-async function main() {
-  console.log(`Scraping ${BASE}/docs ...`);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-
-  const seen = new Set();
-  const queue = [...START_PATHS];
+export async function crawl() {
   const pages = new Map();
+  const seen = new Set();
+  const index = (await fetchHtml(PAGE_INDEX)) || "";
+  const indexed = [...index.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => normalizePath(m[1])).filter(Boolean);
+  const queue = ["/docs", ...indexed];
 
   while (queue.length) {
     const p = queue.shift();
@@ -212,43 +207,70 @@ async function main() {
       continue;
     }
     pages.set(p, html);
-
-    for (const link of discoverLinks(html)) {
-      if (!seen.has(link)) queue.push(link);
-    }
+    queue.push(...discoverLinks(html));
   }
 
-  console.log(`Discovered ${pages.size} doc pages`);
+  return pages;
+}
 
-  let written = 0;
-  let unchanged = 0;
-  let skipped = 0;
+/** Make outDir hold exactly the crawled pages. Throws on a partial result. */
+export function syncMirror(pages, outDir) {
+  const existing = fs.existsSync(outDir)
+    ? fs.readdirSync(outDir, { recursive: true }).filter((f) => f.endsWith(".md")).map((f) => path.join(outDir, f))
+    : [];
+  if (pages.size === 0 || pages.size < existing.length * MIN_CRAWL_COVERAGE) {
+    throw new Error(`crawl found ${pages.size} pages but the mirror has ${existing.length}; leaving it unchanged`);
+  }
+
+  const counts = { updated: 0, unchanged: 0, skipped: 0, removed: 0 };
+  const current = new Set();
+  const failed = [];
   for (const [p, html] of pages) {
+    const file = pathToFile(p, outDir);
+    current.add(file);
     try {
       const { title, body } = extractContent(html, p);
-      if (!body || body.length < 50) {
-        skipped++;
+      if (body.length < 50) {
+        counts.skipped++;
         continue;
       }
-      const file = pathToFile(p);
-      const changed = writePage(file, title, BASE + p, body);
-      if (changed) {
-        written++;
-        console.log(`  wrote  ${path.relative(ROOT, file).replace(/\\/g, "/")}`);
-      } else {
-        unchanged++;
+      const content = `# ${title}\n\n**Source:** ${BASE + p}\n\n${body}\n`;
+      if (fs.existsSync(file) && fs.readFileSync(file, "utf-8") === content) {
+        counts.unchanged++;
+        continue;
       }
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, content);
+      counts.updated++;
+      console.log(`  wrote  ${p}`);
     } catch (e) {
+      failed.push(p);
       console.error(`  ERROR  ${p}: ${e.message}`);
     }
   }
+  if (failed.length > 0) throw new Error(`could not convert ${failed.length} pages: ${failed.join(", ")}`);
 
-  console.log(
-    `\nDone. ${written} updated, ${unchanged} unchanged, ${skipped} skipped.`,
-  );
+  for (const file of existing) {
+    if (current.has(file)) continue;
+    fs.rmSync(file);
+    counts.removed++;
+    console.log(`  removed ${path.relative(outDir, file)}`);
+  }
+  return counts;
 }
 
-main().catch((err) => {
-  console.error("Fatal:", err);
-  process.exit(1);
-});
+async function main() {
+  console.log(`Scraping ${BASE}/docs ...`);
+  const pages = await crawl();
+  console.log(`Discovered ${pages.size} doc pages`);
+
+  const { updated, unchanged, skipped, removed } = syncMirror(pages, OUT_DIR);
+  console.log(`\nDone. ${updated} updated, ${unchanged} unchanged, ${skipped} skipped, ${removed} removed.`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error("Fatal:", err);
+    process.exit(1);
+  });
+}

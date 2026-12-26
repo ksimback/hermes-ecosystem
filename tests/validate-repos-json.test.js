@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import {
   validateRepos,
@@ -17,12 +18,17 @@ const validRepo = {
   category: "Developer Tools",
 };
 
+test("the committed catalog is valid", () => {
+  const repos = JSON.parse(fs.readFileSync(new URL("../data/repos.json", import.meta.url), "utf8"));
+  assert.deepEqual(validateRepos(repos), []);
+});
+
 test("validates a well-formed repos.json entry", () => {
   assert.deepEqual(validateRepos([validRepo]), []);
 });
 
 test("reports missing required fields", () => {
-  const { owner, ...missingOwner } = validRepo;
+  const { owner: _owner, ...missingOwner } = validRepo;
 
   assert.deepEqual(validateRepos([missingOwner]), [
     "[0] missing required field: owner",
@@ -63,6 +69,16 @@ test("rejects owner/repo names outside the GitHub-safe charset", () => {
   assert.deepEqual(validateRepos([traversalRepo]), [
     "[0] repo contains characters outside [A-Za-z0-9_.-]: a/b",
   ]);
+});
+
+test("rejects . and .. as owner or repo", () => {
+  for (const [field, value] of [["owner", ".."], ["owner", "."], ["repo", ".."], ["repo", "."]]) {
+    const entry = { ...validRepo, [field]: value };
+    entry.url = `https://github.com/${entry.owner}/${entry.repo}`;
+    assert.deepEqual(validateRepos([entry]), [
+      `[0] ${field} must not be a relative path segment: ${value}`,
+    ]);
+  }
 });
 
 test("rejects invalid category, URL, official, and stars values", () => {

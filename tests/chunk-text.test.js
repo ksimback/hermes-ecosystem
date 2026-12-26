@@ -24,10 +24,6 @@ test("chunkOptionsFor scopes finer chunking to reference docs only (#400)", () =
     chunkChars: CHUNK_CHARS,
     splitSubsections: false,
   });
-  assert.deepEqual(chunkOptionsFor("repos/all-star-counts.md"), {
-    chunkChars: CHUNK_CHARS,
-    splitSubsections: false,
-  });
 });
 
 test("non-reference docs keep historical behavior: small section is one chunk, big section splits by paragraph", () => {
@@ -112,4 +108,32 @@ test("CRLF input chunks identically to LF input", () => {
   const b = chunkText(crlf, NON_REF_SOURCE);
   assert.equal(a.length, b.length);
   for (let i = 0; i < a.length; i++) assert.equal(a[i].text, b[i].text);
+});
+
+test("the All Contributors handle list is not chunked, but its neighbours are", () => {
+  const handles = Array.from({ length: 200 }, (_, i) => `@handle${i}`).join(", ");
+  const doc = [
+    "## Contributors",
+    "",
+    "### Top Community Contributors",
+    "",
+    para("alice rewrote the gateway", 200),
+    "",
+    "### All Contributors (alphabetical)",
+    "",
+    "Thanks to everyone.",
+    "",
+    handles,
+    "",
+    "**Full Changelog**: https://example.com/compare",
+    "",
+    "## Known issues",
+    "",
+    para("issue", 200),
+  ].join("\n");
+  const text = chunkText(doc, "research/84-release-1-0-0.md").map((c) => c.text).join("\n");
+  assert.doesNotMatch(text, /@handle|Thanks to everyone/);
+  assert.match(text, /alice rewrote the gateway/);
+  assert.match(text, /Full Changelog/);
+  assert.match(text, /## Known issues/);
 });

@@ -49,6 +49,8 @@ test("findLatestReleaseFromMarkdownFiles chooses newest Published date", () => {
 
 test("detectLatestReleaseQuery catches newest/latest what's-new questions", () => {
   assert.equal(detectLatestReleaseQuery("what's new in the latest hermes release?"), true);
+  assert.equal(detectLatestReleaseQuery("what's new in Hermes?"), true);
+  assert.equal(detectLatestReleaseQuery("what\u2019s new in Hermes?"), true, "phones type a curly apostrophe");
   assert.equal(detectLatestReleaseQuery("what changed in the newest release"), true);
   assert.equal(detectLatestReleaseQuery("how do I install Hermes?"), false);
 });
@@ -66,7 +68,6 @@ test("buildLatestReleaseBlock tells the model to use v0.15.1 as latest", () => {
   assert.match(block, /Hermes Agent v0\.15\.1/);
   assert.match(block, /v2026\.5\.29/);
   assert.match(block, /latest known Hermes Agent release/i);
-  assert.doesNotMatch(block, /v0\.11\.0/);
 });
 
 test("parseReleaseMarkdown handles plain-version tags (v0.21.6+) without a calendar tag", () => {

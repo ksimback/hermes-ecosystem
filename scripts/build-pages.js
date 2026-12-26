@@ -2,23 +2,26 @@
 /**
  * build-pages.js
  *
- * Generates static HTML pages for each repo in the Hermes Atlas ecosystem:
- *   - Individual project pages at projects/{owner}/{repo}.html
- *   - Curated list pages at lists/{slug}.html
- *   - sitemap.xml
+ * Generates the templated half of the site from data/*.json and the GitHub API:
+ *   - projects/, lists/, ecosystem/, use-cases/, skills/, plugins/ and
+ *     reports/index.html
+ *   - sitemap.xml, robots.txt, rss.xml, llms.txt and llms-full.txt
+ *   - star counts in data/repos.json
+ *
+ * It also re-stamps the masthead, footer and version/star/date facts in the
+ * hand-authored pages.
  *
  * Usage: GITHUB_TOKEN=... node scripts/build-pages.js
  */
 
 import fs from "fs";
 import path from "path";
-import { execFileSync, execSync } from "child_process";
+import { execFileSync } from "child_process";
 import { fileURLToPath } from "url";
-import { marked } from "marked";
-import { JSDOM } from "jsdom";
-import createDOMPurify from "dompurify";
 import { githubHeaders, fetchReadme, fetchAllMetadata } from "../lib/github.js";
+import { escapeHtml, formatDate, formatStars, monthYear } from "../lib/format.js";
 import { REFRESHED_CONTENT_PATHS, SITE_CHROME_ROOTS } from "../lib/build-artifacts.js";
+import { prepareReadmeHtml, renderReadme } from "../lib/readme-html.js";
 import { validateSkills, SKILLS_CATEGORY } from "./validate-skills-json.js";
 import { validatePlugins } from "./validate-plugins-json.js";
 
@@ -26,115 +29,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = "https://hermesatlas.com";
 
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const SKIP_FETCH = !GITHUB_TOKEN;
-if (SKIP_FETCH) {
-  console.warn("⚠ GITHUB_TOKEN not set — rendering pages from repos.json only (no README, no live metadata). CI will re-fetch.");
-}
-
-const GITHUB_HEADERS = GITHUB_TOKEN ? githubHeaders(GITHUB_TOKEN) : null;
-
-// ── Check if a URL is absolute (skip rewriting) ──
-function isAbsoluteUrl(url) {
-  return /^(?:https?:\/\/|data:|mailto:|#|\/\/)/.test(url.trim());
-}
-
 // ── Safe external link (http/https only; blocks javascript:, data:, etc.) ──
 function safeExternalUrl(url) {
   if (!url || typeof url !== "string") return null;
   return /^https?:\/\//i.test(url.trim()) ? url.trim() : null;
-}
-
-// ── Strip leading ./ from paths and encode spaces ──
-function cleanRelativePath(p) {
-  return p.replace(/^\.\//, "").replace(/ /g, "%20");
-}
-
-// ── Transform relative URLs in README markdown to absolute GitHub URLs ──
-function rewriteRelativeUrls(markdown, owner, repo) {
-  const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/main/`;
-  const blobBase = `https://github.com/${owner}/${repo}/blob/main/`;
-
-  // Rewrite image references: ![alt](relative/path)
-  markdown = markdown.replace(
-    /!\[([^\]]*)\]\(([^)]+)\)/g,
-    (match, alt, url) => {
-      if (isAbsoluteUrl(url)) return match;
-      return `![${alt}](${rawBase}${cleanRelativePath(url)})`;
-    }
-  );
-
-  // Rewrite HTML img src: <img src="relative/path" (handles both " and ')
-  markdown = markdown.replace(
-    /(<img\s[^>]*?src=["'])([^"']+)(["'])/gi,
-    (match, prefix, url, suffix) => {
-      if (isAbsoluteUrl(url)) return match;
-      return `${prefix}${rawBase}${cleanRelativePath(url)}${suffix}`;
-    }
-  );
-
-  // Rewrite HTML video/source src
-  markdown = markdown.replace(
-    /(<(?:source|video)\s[^>]*?src=["'])([^"']+)(["'])/gi,
-    (match, prefix, url, suffix) => {
-      if (isAbsoluteUrl(url)) return match;
-      return `${prefix}${rawBase}${cleanRelativePath(url)}${suffix}`;
-    }
-  );
-
-  // Rewrite link references to non-anchor, non-URL paths: [text](relative/path)
-  // Only rewrite if the path looks like a file (has extension)
-  markdown = markdown.replace(
-    /(?<!!)\[([^\]]*)\]\(([^)]+\.(?:md|txt|rst|html|pdf|json|yaml|yml|toml|py|js|ts|go|rs|sh|ipynb)[^)]*)\)/g,
-    (match, text, url) => {
-      if (isAbsoluteUrl(url)) return match;
-      return `[${text}](${blobBase}${cleanRelativePath(url)})`;
-    }
-  );
-
-  return markdown;
-}
-
-// ── Configure marked with custom renderer to catch any remaining relative URLs ──
-const renderer = new marked.Renderer();
-
-// Per-repo base URLs — set before each parse call
-let currentRawBase = "";
-
-renderer.image = function ({ href, title, text }) {
-  let src = href || "";
-  if (src && !isAbsoluteUrl(src)) {
-    src = currentRawBase + cleanRelativePath(src);
-  }
-  const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
-  // README images sit below the fold on project pages — lazy-load + async-decode
-  // to cut initial payload and avoid layout jank.
-  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(text || "")}"${titleAttr} loading="lazy" decoding="async">`;
-};
-
-// Demote README heading levels so each page has a single <h1> (DESIGN.md §11).
-// README h1 → h2, h2 → h3, ..., h5 → h6, h6 clamped to h6.
-renderer.heading = function ({ tokens, depth }) {
-  const text = this.parser.parseInline(tokens);
-  const level = Math.min(depth + 1, 6);
-  return `<h${level}>${text}</h${level}>\n`;
-};
-
-marked.setOptions({
-  gfm: true,
-  breaks: false,
-  renderer,
-});
-
-// ── Sanitize untrusted README HTML (contributor READMEs can carry raw
-// <script>/<iframe>/onerror=.../javascript: payloads → stored XSS).
-// `style` is stripped too: the site CSP has no style-src 'unsafe-inline'
-// (#487), so browsers ignore inline styles anyway — emitting them would just
-// be dead markup and CSP-report noise. README images are sized by page.css. ──
-const DOMPurify = createDOMPurify(new JSDOM("").window);
-function sanitizeReadmeHtml(html) {
-  if (!html) return html;
-  return DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_ATTR: ["style"] });
 }
 
 // ── Emit JSON-LD with `<` escaped so a `</script>` inside any user-supplied
@@ -149,7 +47,7 @@ function ldJson(node) {
 function truncate(str, max) {
   const s = String(str || "");
   if (s.length <= max) return s;
-  const cut = s.slice(0, max);
+  const cut = s.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(" ");
   return (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd() + "…";
 }
@@ -159,14 +57,17 @@ function truncate(str, max) {
 // disk, and records every path that actually changed this build. The sitemap
 // uses this set for honest <lastmod> values: changed-this-build pages get
 // today, everything else keeps its last real change date from git history.
+//
+// A page whose only difference is the masthead repo count is left alone too:
+// masthead-fetch.js fills in the live count, and rewriting ~400 pages for every
+// added project would give each of them a new <lastmod>.
 const changedPages = new Set();
+const withoutRepoCount = (html) => html.replace(/(<span id="meta-count">)[^<]*/, "$1");
 function writePage(absPath, content) {
   const rel = path.relative(ROOT, absPath).split(path.sep).join("/");
-  let existing = null;
-  try {
-    existing = fs.readFileSync(absPath, "utf-8");
-  } catch {}
-  if (existing === content) return false;
+  if (fs.existsSync(absPath) && withoutRepoCount(fs.readFileSync(absPath, "utf-8")) === withoutRepoCount(content)) {
+    return false;
+  }
   fs.writeFileSync(absPath, content, "utf-8");
   changedPages.add(rel);
   return true;
@@ -178,7 +79,7 @@ function gitLastmod(relPath) {
   if (!gitLastmodCache) {
     gitLastmodCache = new Map();
     try {
-      const out = execSync("git log --format=%x01%cs --name-only", {
+      const out = execFileSync("git", ["log", "--format=%x01%cs", "--name-only"], {
         cwd: ROOT,
         encoding: "utf-8",
         maxBuffer: 128 * 1024 * 1024,
@@ -206,98 +107,45 @@ function lastmodFor(relPath) {
 }
 
 // ── Load data ──
-const repos = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "data", "repos.json"), "utf-8")
-);
-
-let lists = [];
-const listsPath = path.join(ROOT, "data", "lists.json");
-if (fs.existsSync(listsPath)) {
-  lists = JSON.parse(fs.readFileSync(listsPath, "utf-8"));
+function readData(file) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf-8"));
 }
+
+const repos = readData("repos.json");
+const lists = readData("lists.json");
 
 // Use-case bundles + the demand-side story corpus they cite. Both are gated by
 // scripts/validate-use-cases.js, so by the time the build reads them every
 // stack repo exists in repos.json and every evidence id resolves below.
-let useCases = [];
-const useCasesPath = path.join(ROOT, "data", "use-cases.json");
-if (fs.existsSync(useCasesPath)) {
-  useCases = JSON.parse(fs.readFileSync(useCasesPath, "utf-8"));
-}
+const useCases = readData("use-cases.json");
+const userStories = readData("user-stories.json").stories;
 
-let userStories = [];
-const userStoriesPath = path.join(ROOT, "data", "user-stories.json");
-if (fs.existsSync(userStoriesPath)) {
-  const corpus = JSON.parse(fs.readFileSync(userStoriesPath, "utf-8"));
-  userStories = Array.isArray(corpus?.stories) ? corpus.stories : [];
-}
+// Newest first (ISO dates sort lexicographically).
+const reports = readData("reports.json").sort((a, b) => b.date.localeCompare(a.date));
 
-let reports = [];
-const reportsPath = path.join(ROOT, "data", "reports.json");
-if (fs.existsSync(reportsPath)) {
-  reports = JSON.parse(fs.readFileSync(reportsPath, "utf-8"));
-  // Newest first by date (ISO YYYY-MM-DD sorts lexicographically)
-  reports.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-}
+// Skills and Plugins Hub curation, validated at the start of main().
+const skillsData = readData("skills.json");
+const pluginsData = readData("plugins.json");
 
-// Skills Hub curation (data/skills.json). Loaded and validated inside main()
-// so a malformed hand-edit fails the build with the other data gates rather
-// than at import time; held here so the render pass can reach it.
-let skillsData = null;
+// Catalog category presentation (order, display titles, intro lines) for the
+// generated /ecosystem/ page. Hand-curated; every category in repos.json must
+// have an entry — enforced fail-loud in renderEcosystemPage.
+const categories = readData("categories.json");
 
-// Plugins Hub curation (data/plugins.json) — same load-in-main() contract.
-let pluginsData = null;
-
-// Catalog category presentation (order, § numbers, display titles, intro
-// lines) for the generated /ecosystem/ page. Hand-curated; every category in
-// repos.json must have an entry — enforced fail-loud in renderEcosystemPage.
-const categories = JSON.parse(
-  fs.readFileSync(path.join(ROOT, "data", "categories.json"), "utf-8")
-);
-
-let latestHermesVersion = "v0.15.2";
-const latestReleasePath = path.join(ROOT, "data", "latest-release.json");
-if (fs.existsSync(latestReleasePath)) {
-  try {
-    latestHermesVersion = JSON.parse(fs.readFileSync(latestReleasePath, "utf-8")).version || latestHermesVersion;
-  } catch {
-    // Keep the fallback if the generated release metadata is temporarily malformed.
-  }
-}
-
-// fetchAllMetadata and fetchReadme imported from lib/github.js
-
-// ── Format star count ──
-function formatStars(n) {
-  if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 1 : 1) + "K";
-  return String(n);
-}
-
-// ── Escape HTML ──
-function escapeHtml(s) {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+const latestRelease = readData("latest-release.json");
+if (!latestRelease.version || !latestRelease.publishedAt) {
+  throw new Error("data/latest-release.json needs a version and a publishedAt date");
 }
 
 // ── Build a /api/og image URL (HTML-escape the & separators via escapeHtml on use) ──
 function ogImageUrl({ title, subtitle, kind }) {
-  const u = new URLSearchParams();
-  if (title) u.set("title", String(title).slice(0, 120));
-  if (subtitle) u.set("subtitle", String(subtitle).slice(0, 180));
-  if (kind) u.set("kind", String(kind).slice(0, 40));
+  // api/og.js clips title and subtitle at the same lengths, mid-word.
+  const u = new URLSearchParams({ title: truncate(title, 120), subtitle: truncate(subtitle, 180), kind });
   return `${SITE_URL}/api/og?${u.toString()}`;
 }
 
 // ── Map category to list slug ──
-const categoryToListSlug = {};
-for (const list of lists) {
-  if (list.filter?.category) {
-    categoryToListSlug[list.filter.category] = list.slug;
-  }
-}
+const categoryToListSlug = Object.fromEntries(lists.map((list) => [list.filter.category, list.slug]));
 
 // ── Shared favicon (brutalist amber square + H) ──
 // Full link block — Google SERP needs a real fetchable icon URL, not a data:URI.
@@ -309,10 +157,8 @@ const FAVICON = `<link rel="icon" href="/favicon.ico" sizes="any">
 
 // ── Shared masthead ──
 function renderMasthead(activeNav) {
-  // "newsletter" was dropped when "ecosystem" was added (homepage redesign):
-  // the nav stays at 10 items, and the signup keeps its /#newsletter anchor
-  // via the homepage email-cta + footer links. "home" gave way to "plugins"
-  // (2026-11-16): the brand mark already links home.
+  // Keep this at 10 items. Home is the brand mark, and the newsletter signup
+  // is linked from the homepage, so neither is listed here.
   const nav = [
     { href: "/ecosystem/", label: "ecosystem", id: "ecosystem" },
     { href: "/lists/", label: "lists", id: "lists" },
@@ -332,7 +178,7 @@ function renderMasthead(activeNav) {
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">${repos.length}·repos</span>
-    <span id="meta-version">hermes·${latestHermesVersion}</span>
+    <span id="meta-version">hermes·${latestRelease.version}</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -356,8 +202,85 @@ function renderMasthead(activeNav) {
 const FOOTER_LINKS = `<div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>`;
 const PAGE_FOOTER = `<footer class="page-footer">
   ${FOOTER_LINKS}
-  <div>v2 · 2026.04</div>
 </footer>`;
+
+// ── Shared page shell ──
+// `crumbs` is the trail after "home" as [label, path] pairs; the last one, the
+// page itself, has no path. It feeds both the visible trail and the JSON-LD.
+function renderPage({ title, desc, url, ogTitle, ogType = "website", ogImage, nav, crumbs, ld, css = [], js = [], afterMain = "" }, main) {
+  const trail = [["home", "/"], ...crumbs];
+  const breadcrumbLD = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(([name, href], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      ...(href ? { item: `${SITE_URL}${href}` } : {}),
+    })),
+  };
+  const breadcrumb = trail
+    .map(([name, href]) => (href ? `<a href="${href}">${escapeHtml(name)}</a>` : escapeHtml(name)))
+    .join('<span class="sep">/</span>');
+  const stylesheets = ["tokens", "base", "page", ...css]
+    .map((name) => `<link rel="stylesheet" href="/assets/css/${name}.css">`)
+    .join("\n");
+  const scripts = ["theme-toggle", "masthead-fetch", ...js]
+    .map((name) => `<script src="/assets/js/${name}.js" defer></script>`)
+    .join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${escapeHtml(ogTitle)}">
+<meta property="og:description" content="${escapeHtml(desc)}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, ...ogImage }))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+${[breadcrumbLD, ...ld].map(ldJson).join("\n")}
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+${FAVICON}
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+${stylesheets}
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+${renderMasthead(nav)}
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  ${breadcrumb}
+</div>
+
+<main id="main">
+
+${main}
+
+</main>
+
+${afterMain}${PAGE_FOOTER}
+
+${scripts}
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>`;
+}
 
 // Keep the hand-authored surfaces on the same static masthead as generated
 // project/list pages. The site deploys plain HTML, so navigation must be in the
@@ -377,7 +300,6 @@ function refreshSiteChrome() {
   for (const relDir of SITE_CHROME_ROOTS) collect(relDir);
 
   const activeFor = (rel) => {
-    if (rel === "index.html") return "home";
     if (rel.startsWith("guide/")) return "handbook";
     if (rel.startsWith("masterclass/")) return "masterclass";
     if (rel.startsWith("dev/")) return "dev";
@@ -388,7 +310,6 @@ function refreshSiteChrome() {
   let refreshed = 0;
   for (const rel of [...new Set(targets)]) {
     const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) continue;
     const original = fs.readFileSync(abs, "utf-8");
     if (!/<header class="masthead">/.test(original)) continue;
     const next = original
@@ -399,21 +320,13 @@ function refreshSiteChrome() {
   console.log(`  refreshed shared masthead + footer on ${refreshed} hand-authored page(s)`);
 }
 
-// ── Split owner/repo for display ──
-function splitName(full) {
-  // display name sometimes includes an `owner/` prefix; strip it for the repo portion
-  const idx = full.indexOf("/");
-  if (idx > -1) return { org: full.slice(0, idx).trim(), name: full.slice(idx + 1).trim() };
-  return { org: "", name: full };
-}
-
 // ── GEO: category → schema.org applicationCategory ──
 const CATEGORY_TO_SCHEMA_APP = {
   "Core & Official": "DeveloperApplication",
   "Workspaces & GUIs": "DesktopEnhancementApplication",
   "Memory & Context": "UtilitiesApplication",
   "Skills & Skill Registries": "DeveloperApplication",
-  "Plugins & Extensions": "BrowserApplication",
+  "Plugins & Extensions": "DeveloperApplication",
   "Integrations & Bridges": "CommunicationApplication",
   "Multi-Agent & Orchestration": "DeveloperApplication",
   "Developer Tools": "DeveloperApplication",
@@ -424,78 +337,64 @@ const CATEGORY_TO_SCHEMA_APP = {
 };
 
 // ── GEO: SoftwareApplication JSON-LD for a project page ──
-function renderSoftwareApplicationLD(repo, meta, summary) {
+function softwareApplicationLD(repo, meta, summary) {
   const canonicalUrl = `${SITE_URL}/projects/${repo.owner}/${repo.repo}`;
-  const stars = meta.stars || repo.stars || 0;
-  const description = String(summary?.summary || meta.description || repo.description || "").slice(0, 500);
   const appCategory = CATEGORY_TO_SCHEMA_APP[repo.category] || "DeveloperApplication";
   const license = meta.license && meta.license !== "NOASSERTION" && /^[A-Za-z0-9][\w\-.+]*$/.test(meta.license)
     ? `https://spdx.org/licenses/${meta.license}.html`
     : null;
 
-  const node = {
+  return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": canonicalUrl + "#software",
     name: repo.name || repo.repo,
-    description,
+    description: truncate(summary?.summary || meta.description, 500),
     url: canonicalUrl,
     codeRepository: repo.url,
     applicationCategory: appCategory,
-    operatingSystem: "Cross-platform",
     ...(meta.language ? { programmingLanguage: meta.language } : {}),
     ...(license ? { license } : {}),
-    author: {
-      "@type": "Organization",
-      name: repo.owner,
-      url: `https://github.com/${repo.owner}`,
-    },
+    author: { name: repo.owner, url: `https://github.com/${repo.owner}` },
     ...(meta.pushedAt ? { dateModified: new Date(meta.pushedAt).toISOString() } : {}),
-    ...(stars > 0 ? {
+    ...(repo.stars > 0 ? {
       interactionStatistic: {
         "@type": "InteractionCounter",
         interactionType: { "@type": "LikeAction" },
-        userInteractionCount: stars,
+        userInteractionCount: repo.stars,
       },
     } : {}),
     isPartOf: { "@id": "https://hermesatlas.com/#website" },
   };
-
-  return ldJson(node);
 }
 
-// ── GEO: CollectionPage + ItemList JSON-LD for a list page ──
-function renderCollectionPageLD(list, matchedRepos) {
-  const canonicalUrl = `${SITE_URL}/lists/${list.slug}`;
-  const sorted = matchedRepos.slice().sort((a, b) => (b.meta?.stars || b.stars) - (a.meta?.stars || a.stars));
-
-  const node = {
+// ── GEO: CollectionPage + ItemList JSON-LD ──
+function collectionPageLD({ url, name, description, items, ordered = false, dateModified }) {
+  return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "@id": canonicalUrl,
-    name: list.title,
-    description: list.description,
-    url: canonicalUrl,
+    "@id": url,
+    name,
+    description,
+    url,
     isPartOf: { "@id": "https://hermesatlas.com/#website" },
+    ...(dateModified ? { dateModified } : {}),
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: sorted.length,
-      itemListOrder: "https://schema.org/ItemListOrderDescending",
-      itemListElement: sorted.map((r, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/projects/${r.owner}/${r.repo}`,
-        name: `${r.owner}/${r.repo}`,
-      })),
+      numberOfItems: items.length,
+      ...(ordered ? { itemListOrder: "https://schema.org/ItemListOrderDescending" } : {}),
+      itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
     },
   };
-
-  return ldJson(node);
 }
 
-// ── GEO: FAQPage JSON-LD (consumed by reports/other hand-authored pages) ──
-function renderFAQPageLD(faqs) {
-  const node = {
+function projectListItem(r) {
+  return { url: `${SITE_URL}/projects/${r.owner}/${r.repo}`, name: `${r.owner}/${r.repo}` };
+}
+
+// ── GEO: FAQPage JSON-LD ──
+function faqPageLD(faqs) {
+  return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -504,7 +403,6 @@ function renderFAQPageLD(faqs) {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
-  return ldJson(node);
 }
 
 // ── GEO: explicit multi-bot robots.txt with wildcard default closer ──
@@ -559,34 +457,35 @@ function stripHtmlToText(html) {
 }
 
 // ── GEO: derive addedAt (first-seen commit date) for each repo via git log ──
-// Walks history of data/repos.json (small — ~20 commits), records the earliest
-// commit that contained each {owner, repo} pair.
+// Walks the full history of data/repos.json, records the earliest commit that
+// contained each {owner, repo} pair. One `git cat-file --batch` process reads
+// every version: there are over a thousand.
 function computeAddedDates() {
   const dates = {};
   try {
-    const log = execSync('git log --reverse --format="%H %cI" -- data/repos.json', {
-      cwd: ROOT,
-      encoding: "utf-8",
-    }).trim();
-    if (!log) return dates;
+    const git = (args, options) => execFileSync("git", args, { cwd: ROOT, maxBuffer: Infinity, ...options });
+    const commits = git(["log", "--reverse", "--format=%H %cI", "--", "data/repos.json"], { encoding: "utf-8" })
+      .trim().split("\n").filter(Boolean).map((line) => line.split(" "));
+    const versions = git(["cat-file", "--batch"], {
+      input: commits.map(([hash]) => `${hash}:data/repos.json\n`).join(""),
+    });
 
-    for (const line of log.split("\n")) {
-      const spaceIdx = line.indexOf(" ");
-      if (spaceIdx === -1) continue;
-      const hash = line.slice(0, spaceIdx);
-      const date = line.slice(spaceIdx + 1);
+    let offset = 0;
+    for (const [, date] of commits) {
+      // "<sha> blob <size>\n<content>\n", or "<name> missing\n" for a commit
+      // that deleted the file.
+      const headerEnd = versions.indexOf("\n", offset);
+      const size = Number(versions.toString("utf-8", offset, headerEnd).split(" ")[2] || -1);
+      const body = versions.toString("utf-8", headerEnd + 1, headerEnd + 1 + Math.max(size, 0));
+      offset = headerEnd + size + 2;
+
       let snapshot;
       try {
-        const raw = execSync(`git show ${hash}:data/repos.json`, { cwd: ROOT, encoding: "utf-8" });
-        snapshot = JSON.parse(raw);
+        snapshot = JSON.parse(body);
       } catch {
         continue;
       }
-      if (!Array.isArray(snapshot)) continue;
-      for (const r of snapshot) {
-        const key = `${r.owner}/${r.repo}`;
-        if (!dates[key]) dates[key] = date;
-      }
+      for (const r of snapshot) dates[`${r.owner}/${r.repo}`] ??= date;
     }
   } catch (e) {
     console.warn("  computeAddedDates failed (non-fatal):", e.message);
@@ -607,15 +506,8 @@ function generateRssFeed(repos, addedDates, summaries) {
       };
     })
     .filter((r) => r.addedAt)
-    .sort((a, b) => (a.addedAt < b.addedAt ? 1 : -1))
+    .sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt))
     .slice(0, 30);
-
-  const xmlEscape = (s) =>
-    String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
 
   const items = withDates
     .map((r) => {
@@ -624,12 +516,12 @@ function generateRssFeed(repos, addedDates, summaries) {
       const url = `${SITE_URL}/projects/${r.owner}/${r.repo}`;
       const pubDate = new Date(r.addedAt).toUTCString();
       return `    <item>
-      <title>${xmlEscape(r.name || r.repo)} (${xmlEscape(r.category)})</title>
+      <title>${escapeHtml(r.name || r.repo)} (${escapeHtml(r.category)})</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${pubDate}</pubDate>
-      <category>${xmlEscape(r.category)}</category>
-      <description>${xmlEscape(blurb.slice(0, 500))}</description>
+      <category>${escapeHtml(r.category)}</category>
+      <description>${escapeHtml(truncate(blurb, 500))}</description>
     </item>`;
     })
     .join("\n");
@@ -650,8 +542,12 @@ ${items}
 `;
 }
 
+// Not `repo.official`: that is also set on Hindsight and Honcho, which other
+// organisations maintain.
+const isNousProject = (repo) => repo.owner === "NousResearch";
+
 // ── GEO: write llms.txt (concise index) + llms-full.txt (full bundle) ──
-function writeLlmsFiles(repos, lists, summaries, reports = []) {
+function writeLlmsFiles(summaries) {
   const today = new Date().toISOString().slice(0, 10);
   const sorted = repos.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0));
   const topProjects = sorted.slice(0, 15);
@@ -671,7 +567,7 @@ Hermes Atlas tracks every open-source project in the Hermes Agent ecosystem acro
 - [Beginner's Guide to Hermes Agent](${SITE_URL}/guide/): Install, pick a model, ship your first workflow, with the best community tool for every step.
 - [Install Hermes Agent](${SITE_URL}/guide/install/): Step-by-step install for every platform, with troubleshooting.
 - [Install on Windows 10/11](${SITE_URL}/guide/install/windows/): Native PowerShell (Tier 1, no admin), the Desktop installer, or WSL2 — with the official guidance on which to pick.
-- [Install on macOS](${SITE_URL}/guide/install/macos/): Desktop installer or curl one-liner — Apple Silicon only; Intel Macs and brew installs are unsupported.
+- [Install on macOS](${SITE_URL}/guide/install/macos/): Desktop installer (Apple Silicon) or curl one-liner; Intel Macs use the curl installer, brew installs are unsupported.
 - [Install on Linux](${SITE_URL}/guide/install/linux/): Ubuntu, Debian, Fedora, Arch — plus the headless server and systemd service-user recipe.
 - [Install on a Raspberry Pi](${SITE_URL}/guide/install/raspberry-pi/): Pi 4/5 with a 64-bit OS — direct install or the official aarch64 Docker image.
 - [Install on a VPS](${SITE_URL}/guide/install/vps/): The always-on server setup — sizing, Docker vs direct, and the mandatory-auth security guidance.
@@ -706,17 +602,17 @@ A hands-on developer tutorial for building on the Hermes Agent codebase, written
 ${topProjects.map((r) => `- [${r.owner}/${r.repo}](${SITE_URL}/projects/${r.owner}/${r.repo}): ${r.description} (${(r.stars || 0).toLocaleString()} stars${r.official ? ", official" : ""})`).join("\n")}
 
 ## Curated Lists
-${lists.map((l) => `- [${l.title}](${SITE_URL}/lists/${l.slug}): ${l.description.slice(0, 180)}`).join("\n")}
-${skillsData ? `
+${lists.map((l) => `- [${l.title}](${SITE_URL}/lists/${l.slug}): ${truncate(l.description, 180)}`).join("\n")}
+
 ## Skills
 The decision layer over the ${SKILLS_CATEGORY} category: hand-picked groups, one top pick each, install command read from the project's own README, and a verdict per entry. ${skillsData.skills.length} curated entries across ${skillsData.useCases.length} use cases. Updated ${skillsData.updatedAt}, tested against Hermes ${skillsData.testedAgainst}.
 - [Hermes Skills Hub](${SITE_URL}/skills/): Every curated pick, the top pick per use case, and the full ${repos.filter((r) => r.category === SKILLS_CATEGORY).length}-project skills catalog.
 ${skillsData.useCases.map((g) => `- [${g.title}](${SITE_URL}/skills/for-${g.slug}): ${g.intent}`).join("\n")}
-` : ""}${pluginsData ? `
+
 ## Plugins
 A short list of official-catalog Hermes plugins worth running, grouped by job: catalog installs only (reviewed, pinned to a commit), tier shown as provenance, a verdict and caveats per pick. ${pluginsData.plugins.length} picks across ${pluginsData.useCases.length} use cases, from a catalog of ${pluginsData.catalogEntries} entries checked ${pluginsData.catalogCheckedAt}.${pluginsData.testedAgainst ? ` Tested against Hermes ${pluginsData.testedAgainst}.` : " Not install-tested by the Atlas."}
 - [Hermes Plugins Hub](${SITE_URL}/plugins/): Every curated pick by use case, the top pick per group, and what we skip.
-` : ""}
+
 ## Use Cases
 Cross-category repo bundles for a specific buildable outcome ("I want to build X"), each with a rationale and links to real community posts that prove people ship it.
 - [Use cases index](${SITE_URL}/use-cases/): All ${useCases.length} use-case bundles.
@@ -748,125 +644,78 @@ ${reports.map((r) => `- [${r.title}](${SITE_URL}/reports/${r.slug}): ${r.summary
 
   sections.push(`# Hermes Atlas — Full Context Bundle
 
-> Complete content of hermesatlas.com as of ${today}. Concatenated from guide pages, ecosystem overview, the quarterly report, and project summaries. Canonical URLs preserved throughout.
+> Complete content of hermesatlas.com as of ${today}. Concatenated from guide pages, ecosystem overview, the quarterly reports, and project summaries. Canonical URLs preserved throughout.
 
 This file is the companion to ${SITE_URL}/llms.txt (the concise index).`);
 
-  try {
-    const ecosystem = fs.readFileSync(path.join(ROOT, "ECOSYSTEM.md"), "utf-8");
-    sections.push(`# ECOSYSTEM\n\n${ecosystem}`);
-  } catch {}
+  sections.push(`# ECOSYSTEM\n\n${fs.readFileSync(path.join(ROOT, "ECOSYSTEM.md"), "utf-8")}`);
 
-  try {
-    const hubDraft = fs.readFileSync(path.join(ROOT, "drafts", "handbook-hub.md"), "utf-8");
-    sections.push(`# The Hermes Handbook (/guide/)\n\nCanonical URL: ${SITE_URL}/guide/\n\n${hubDraft}`);
-  } catch {}
-
-  try {
-    const vsDraft = fs.readFileSync(path.join(ROOT, "drafts", "handbook-vs-claude-code.md"), "utf-8");
-    sections.push(`# Hermes vs Claude Code (/guide/vs-claude-code/)\n\nCanonical URL: ${SITE_URL}/guide/vs-claude-code/\n\n${vsDraft}`);
-  } catch {}
-
-  try {
-    const installHtml = fs.readFileSync(path.join(ROOT, "guide", "install", "index.html"), "utf-8");
-    const stripped = stripHtmlToText(installHtml);
-    if (stripped) sections.push(`# Install Hermes Agent (/guide/install/)\n\nCanonical URL: ${SITE_URL}/guide/install/\n\n${stripped}`);
-  } catch {}
-
-  for (const [draftFile, title, urlPath] of [
-    ["guide-install-windows.md", "Install Hermes Agent on Windows 10/11", "guide/install/windows/"],
-    ["guide-install-macos.md", "Install Hermes Agent on macOS", "guide/install/macos/"],
-    ["guide-install-linux.md", "Install Hermes Agent on Linux", "guide/install/linux/"],
-    ["guide-install-raspberry-pi.md", "Install Hermes Agent on a Raspberry Pi", "guide/install/raspberry-pi/"],
-    ["guide-install-vps.md", "Install Hermes Agent on a VPS", "guide/install/vps/"],
+  for (const [dir, file, title, urlPath] of [
+    ["drafts", "handbook-hub.md", "The Hermes Handbook", "guide/"],
+    ["drafts", "handbook-vs-claude-code.md", "Hermes vs Claude Code", "guide/vs-claude-code/"],
+    ["guide/install", "index.html", "Install Hermes Agent", "guide/install/"],
+    ["drafts", "guide-install-windows.md", "Install Hermes Agent on Windows 10/11", "guide/install/windows/"],
+    ["drafts", "guide-install-macos.md", "Install Hermes Agent on macOS", "guide/install/macos/"],
+    ["drafts", "guide-install-linux.md", "Install Hermes Agent on Linux", "guide/install/linux/"],
+    ["drafts", "guide-install-raspberry-pi.md", "Install Hermes Agent on a Raspberry Pi", "guide/install/raspberry-pi/"],
+    ["drafts", "guide-install-vps.md", "Install Hermes Agent on a VPS", "guide/install/vps/"],
+    ["drafts", "guide-memory.md", "The Hermes Agent Memory Guidebook", "guide/memory/"],
+    ["drafts", "guide-modes.md", "How to Run Hermes Agent", "guide/modes/"],
+    ["drafts", "guide-mobile.md", "Hermes Mobile", "guide/mobile/"],
+    ["drafts", "guide-desktop.md", "Hermes Desktop: The Complete Guide", "guide/desktop/"],
+    ["drafts", "guide-plugins.md", "Hermes Agent Plugins", "guide/plugins/"],
+    ["masterclass", "index.html", "Tonbi's Hermes Agent Masterclass", "masterclass/"],
   ]) {
-    try {
-      const draft = fs.readFileSync(path.join(ROOT, "drafts", draftFile), "utf-8");
-      sections.push(`# ${title} (/${urlPath})\n\nCanonical URL: ${SITE_URL}/${urlPath}\n\n${draft}`);
-    } catch {}
+    const source = fs.readFileSync(path.join(ROOT, dir, file), "utf-8");
+    const text = file.endsWith(".html") ? stripHtmlToText(source) : source;
+    sections.push(`# ${title} (/${urlPath})\n\nCanonical URL: ${SITE_URL}/${urlPath}\n\n${text}`);
   }
 
-  try {
-    const memoryDraft = fs.readFileSync(path.join(ROOT, "drafts", "guide-memory.md"), "utf-8");
-    sections.push(`# The Hermes Agent Memory Guidebook (/guide/memory/)\n\nCanonical URL: ${SITE_URL}/guide/memory/\n\n${memoryDraft}`);
-  } catch {}
-
-  try {
-    const modesDraft = fs.readFileSync(path.join(ROOT, "drafts", "guide-modes.md"), "utf-8");
-    sections.push(`# How to Run Hermes Agent (/guide/modes/)\n\nCanonical URL: ${SITE_URL}/guide/modes/\n\n${modesDraft}`);
-  } catch {}
-
-  try {
-    const mobileDraft = fs.readFileSync(path.join(ROOT, "drafts", "guide-mobile.md"), "utf-8");
-    sections.push(`# Hermes Mobile (/guide/mobile/)\n\nCanonical URL: ${SITE_URL}/guide/mobile/\n\n${mobileDraft}`);
-  } catch {}
-
-  try {
-    const desktopDraft = fs.readFileSync(path.join(ROOT, "drafts", "guide-desktop.md"), "utf-8");
-    sections.push(`# Hermes Desktop: The Complete Guide (/guide/desktop/)\n\nCanonical URL: ${SITE_URL}/guide/desktop/\n\n${desktopDraft}`);
-  } catch {}
-
-  try {
-    const pluginsDraft = fs.readFileSync(path.join(ROOT, "drafts", "guide-plugins.md"), "utf-8");
-    sections.push(`# Hermes Agent Plugins (/guide/plugins/)\n\nCanonical URL: ${SITE_URL}/guide/plugins/\n\n${pluginsDraft}`);
-  } catch {}
-
-  try {
-    const masterclassHtml = fs.readFileSync(path.join(ROOT, "masterclass", "index.html"), "utf-8");
-    const stripped = stripHtmlToText(masterclassHtml);
-    if (stripped) sections.push(`# Tonbi's Hermes Agent Masterclass (/masterclass/)\n\nCanonical URL: ${SITE_URL}/masterclass/\n\n${stripped}`);
-  } catch {}
-
-  try {
-    const reportHtml = fs.readFileSync(path.join(ROOT, "reports", "state-of-hermes-april-2026.html"), "utf-8");
-    const stripped = stripHtmlToText(reportHtml);
-    if (stripped) sections.push(`# State of Hermes — April 2026\n\nCanonical URL: ${SITE_URL}/reports/state-of-hermes-april-2026\n\n${stripped}`);
-  } catch {}
-
-  if (skillsData) {
-    const skillLines = skillsData.useCases.map((group) => {
-      const members = skillsData.skills.filter((s) => s.useCases.includes(group.slug));
-      const body = members
-        .map((s) => [
-          `- ${s.owner}/${s.repo} (${s.type})${s.topPick ? " — TOP PICK" : ""}: ${s.verdict}`,
-          s.install ? `  Install: ${s.install}` : null,
-          s.compatibility ? `  Compatibility: ${s.compatibility}` : null,
-          `  URL: ${SITE_URL}/projects/${s.owner}/${s.repo}`,
-        ].filter(Boolean).join("\n"))
-        .join("\n");
-      return `## ${group.title}\n\nCanonical URL: ${SITE_URL}/skills/for-${group.slug}\n\n${group.intent}\n\n${group.description}\n\n${body}`;
-    });
-    sections.push(
-      `# Skills Hub (/skills/)\n\nCanonical URL: ${SITE_URL}/skills/\n\n` +
-      `Hand-curated judgment layer over the ${SKILLS_CATEGORY} category. Updated ${skillsData.updatedAt}, tested against Hermes ${skillsData.testedAgainst}.\n\n` +
-      skillLines.join("\n\n")
-    );
+  for (const report of reports) {
+    const html = fs.readFileSync(path.join(ROOT, "reports", `${report.slug}.html`), "utf-8");
+    sections.push(`# ${report.title}\n\nCanonical URL: ${SITE_URL}/reports/${report.slug}\n\n${stripHtmlToText(html)}`);
   }
 
-  if (pluginsData) {
-    const pluginLines = pluginsData.useCases.map((group) => {
-      const members = pluginsData.plugins.filter((p) => p.useCases.includes(group.slug));
-      const body = members
-        .map((p) => [
-          `- ${p.title} (${p.name}; ${p.tier}, ${p.shelf})${p.topPick ? " — TOP PICK" : ""}: ${p.verdict}`,
-          p.caveat ? `  Caveat: ${p.caveat}` : null,
-          `  Install: ${p.install}`,
-          p.requiresHermes ? `  Requires Hermes: ${p.requiresHermes}` : null,
-          `  GitHub: https://github.com/${p.repo}`,
-        ].filter(Boolean).join("\n"))
-        .join("\n");
-      return `## ${group.title}\n\n${group.intent}\n\n${group.description}\n\n${body}`;
-    });
-    const tested = pluginsData.testedAgainst
-      ? `Tested against Hermes ${pluginsData.testedAgainst}.${pluginsData.testNote ? ` ${pluginsData.testNote}` : ""}`
-      : "The Atlas has not install-tested these.";
-    sections.push(
-      `# Plugins Hub (/plugins/)\n\nCanonical URL: ${SITE_URL}/plugins/\n\n` +
-      `Hand-curated short list of official-catalog Hermes plugins worth running, by job. The official catalog lists ${pluginsData.catalogEntries} plugins (checked ${pluginsData.catalogCheckedAt}). Only catalog entries are picked (reviewed, pinned to a commit); tier is provenance, not an audit. ${tested} Memory providers are deliberately excluded — see ${SITE_URL}/guide/memory/.\n\n` +
-      pluginLines.join("\n\n") +
-      `\n\n## What we skip\n\n${pluginsData.skipped.map((x) => `- ${x}`).join("\n")}`
-    );
-  }
+  const skillLines = skillsData.useCases.map((group) => {
+    const members = skillsData.skills.filter((s) => s.useCases.includes(group.slug));
+    const body = members
+      .map((s) => [
+        `- ${s.owner}/${s.repo} (${s.type})${s.topPick ? " — TOP PICK" : ""}: ${s.verdict}`,
+        s.install ? `  Install: ${s.install}` : null,
+        s.compatibility ? `  Compatibility: ${s.compatibility}` : null,
+        `  URL: ${SITE_URL}/projects/${s.owner}/${s.repo}`,
+      ].filter(Boolean).join("\n"))
+      .join("\n");
+    return `## ${group.title}\n\nCanonical URL: ${SITE_URL}/skills/for-${group.slug}\n\n${group.intent}\n\n${group.description}\n\n${body}`;
+  });
+  sections.push(
+    `# Skills Hub (/skills/)\n\nCanonical URL: ${SITE_URL}/skills/\n\n` +
+    `Hand-curated judgment layer over the ${SKILLS_CATEGORY} category. Updated ${skillsData.updatedAt}, tested against Hermes ${skillsData.testedAgainst}.\n\n` +
+    skillLines.join("\n\n")
+  );
+
+  const pluginLines = pluginsData.useCases.map((group) => {
+    const members = pluginsData.plugins.filter((p) => p.useCases.includes(group.slug));
+    const body = members
+      .map((p) => [
+        `- ${p.title} (${p.name}; ${p.tier}, ${p.shelf})${p.topPick ? " — TOP PICK" : ""}: ${p.verdict}`,
+        p.caveat ? `  Caveat: ${p.caveat}` : null,
+        `  Install: ${p.install}`,
+        p.requiresHermes ? `  Requires Hermes: ${p.requiresHermes}` : null,
+        `  GitHub: https://github.com/${p.repo}`,
+      ].filter(Boolean).join("\n"))
+      .join("\n");
+    return `## ${group.title}\n\n${group.intent}\n\n${group.description}\n\n${body}`;
+  });
+  const tested = pluginsData.testedAgainst
+    ? `Tested against Hermes ${pluginsData.testedAgainst}.${pluginsData.testNote ? ` ${pluginsData.testNote}` : ""}`
+    : "The Atlas has not install-tested these.";
+  sections.push(
+    `# Plugins Hub (/plugins/)\n\nCanonical URL: ${SITE_URL}/plugins/\n\n` +
+    `Hand-curated short list of official-catalog Hermes plugins worth running, by job. The official catalog lists ${pluginsData.catalogEntries} plugins (checked ${pluginsData.catalogCheckedAt}). Only catalog entries are picked (reviewed, pinned to a commit); tier is provenance, not an audit. ${tested} Memory providers are deliberately excluded — see ${SITE_URL}/guide/memory/.\n\n` +
+    pluginLines.join("\n\n") +
+    `\n\n## What we skip\n\n${pluginsData.skipped.map((x) => `- ${x}`).join("\n")}`
+  );
 
   sections.push(`# Project Catalog (${repos.length} projects)`);
   for (const repo of sorted) {
@@ -877,8 +726,7 @@ This file is the companion to ${SITE_URL}/llms.txt (the concise index).`);
       `GitHub: ${repo.url}`,
       `Category: ${repo.category}`,
       `Stars: ${(repo.stars || 0).toLocaleString()}`,
-      repo.official ? `Official: Yes (maintained by Nous Research)` : null,
-      "",
+      isNousProject(repo) ? "Official: Yes (maintained by Nous Research)" : null,
       repo.description,
     ].filter(Boolean).join("\n");
 
@@ -910,93 +758,45 @@ function renderProjectPage(repo, meta, readmeHtml, relatedRepos, summary, handbo
   // (hermes-desktop, hermes-webui, ...) — without the owner the pairs emit
   // byte-identical <title> tags on different URLs, a duplicate-content signal.
   const titleName = repo.name.includes("/") ? repo.name : `${repo.owner}/${repo.name}`;
-  const title = `${titleName} — Hermes Agent ${repo.category} | Hermes Atlas`;
-  // Prefer the AI summary for the meta description: it's always English prose
-  // (GitHub descriptions can be non-English) and richer than one-line taglines.
-  const desc = escapeHtml(truncate(summary?.summary || meta.description || repo.description, 160));
   const canonicalUrl = `${SITE_URL}/projects/${repo.owner}/${repo.repo}`;
-  const stars = meta.stars || repo.stars;
+  const category = repo.category.toLowerCase();
   const listSlug = categoryToListSlug[repo.category];
+  const categoryPath = listSlug ? `/lists/${listSlug}` : `/ecosystem/#${categoryAnchor(repo.category)}`;
 
-  const related = relatedRepos
-    .filter((r) => r.repo !== repo.repo || r.owner !== repo.owner)
-    .slice(0, 8);
-
-  const relatedHtml = related
-    .map((r) => {
-      const s = r.meta?.stars || r.stars;
-      return `<a class="related-row" href="/projects/${r.owner}/${r.repo}">
-        <div class="stars">★ ${formatStars(s)}</div>
+  const relatedHtml = relatedRepos
+    .map((r) => `<a class="related-row" href="/projects/${r.owner}/${r.repo}">
+        <div class="stars">★ ${formatStars(r.stars)}</div>
         <div class="name"><span class="org">${escapeHtml(r.owner)} /</span> ${escapeHtml(r.repo)}</div>
-      </a>`;
-    })
+      </a>`)
     .join("\n      ");
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${desc}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(titleName)} — Hermes Atlas">
-<meta property="og:description" content="${desc}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: repo.name, subtitle: meta.description || repo.description, kind: "project · " + repo.category.toLowerCase().split("&")[0].trim() }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(titleName)} — Hermes Atlas">
-<meta name="twitter:description" content="${desc}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: repo.name, subtitle: meta.description || repo.description, kind: "project · " + repo.category.toLowerCase().split("&")[0].trim() }))}">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "${escapeHtml(repo.category.toLowerCase())}", "item": "https://hermesatlas.com${listSlug ? `/lists/${listSlug}` : "/"}" },
-    { "@type": "ListItem", "position": 3, "name": "${escapeHtml(repo.repo.toLowerCase())}" }
-  ]
-}
-</script>
-${renderSoftwareApplicationLD(repo, meta, summary)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("ecosystem")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="${listSlug ? `/lists/${listSlug}` : "/"}">${escapeHtml(repo.category.toLowerCase())}</a><span class="sep">/</span>${escapeHtml(repo.repo.toLowerCase())}
-</div>
-
-<main id="main">
-
-<section class="project">
+  return renderPage({
+    title: `${titleName} — Hermes Agent ${repo.category} | Hermes Atlas`,
+    // Prefer the AI summary for the meta description: it's always English prose
+    // (GitHub descriptions can be non-English) and richer than one-line taglines.
+    desc: truncate(summary?.summary || meta.description || repo.description, 160),
+    url: canonicalUrl,
+    ogTitle: `${titleName} — Hermes Atlas`,
+    ogType: "article",
+    ogImage: {
+      title: repo.name,
+      subtitle: meta.description || repo.description,
+      kind: "project · " + category.split("&")[0].trim(),
+    },
+    nav: "ecosystem",
+    crumbs: [[category, categoryPath], [repo.repo.toLowerCase()]],
+    ld: [softwareApplicationLD(repo, meta, summary)],
+  }, `<section class="project">
   <h1 class="project-name">
     <span class="org">${escapeHtml(repo.owner)}</span><span class="slash">/</span>${escapeHtml(repo.repo)}${repo.official ? ' <span class="repo-flag">official</span>' : ""}
   </h1>
   <p class="project-desc">${escapeHtml(meta.description || repo.description)}</p>
 
   <div class="meta-row">
-    <span class="stars">★ ${formatStars(stars)}</span>
+    <span class="stars">★ ${formatStars(repo.stars)}</span>
     ${meta.language ? `<span><span class="meta-label">lang</span>${escapeHtml(meta.language)}</span>` : ""}
     ${meta.license && meta.license !== "NOASSERTION" ? `<span><span class="meta-label">license</span>${escapeHtml(meta.license)}</span>` : ""}
-    ${repo.official ? '<span><span class="meta-label">maintainer</span>Nous Research</span>' : ""}
+    ${isNousProject(repo) ? '<span><span class="meta-label">maintainer</span>Nous Research</span>' : ""}
     ${meta.pushedAt ? `<span><span class="meta-label">updated</span>${new Date(meta.pushedAt).toISOString().slice(0, 10)}</span>` : ""}
   </div>
 
@@ -1044,53 +844,36 @@ ${summary ? `
 
 <aside class="related" aria-label="Related repos">
   <div>
-    <div class="section-label">more in ${escapeHtml(repo.category.toLowerCase())}</div>
+    <div class="section-label">more in ${escapeHtml(category)}</div>
     <div class="section-sub">other repos in this category, ranked by stars.</div>
   </div>
   <div>
     <div class="related-list">
       ${relatedHtml}
     </div>
-    ${listSlug ? `<p class="list-link"><a href="/lists/${listSlug}">see all ${escapeHtml(repo.category.toLowerCase())} →</a></p>` : ""}
+    ${listSlug ? `<p class="list-link"><a href="/lists/${listSlug}">see all ${escapeHtml(category)} →</a></p>` : ""}
   </div>
-</aside>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+</aside>`);
 }
 
-// ── List page template ──
-function renderListPage(list, matchedRepos, listSummaryEntries) {
-  const title = `${list.title} | Hermes Atlas`;
-  const desc = escapeHtml(truncate(list.description, 160));
-  const canonicalUrl = `${SITE_URL}/lists/${list.slug}`;
-
-  const sorted = matchedRepos.slice().sort((a, b) => (b.meta?.stars || b.stars) - (a.meta?.stars || a.stars));
-
-  const repoRows = sorted
-    .map((r, i) => {
-      const s = r.meta?.stars || r.stars;
-      const rank = String(i + 1).padStart(2, '0');
-      return `<a class="list-row" href="/projects/${r.owner}/${r.repo}">
-    <div class="list-rank">${rank}</div>
+// ── Ranked repo row, shared by the list pages and the skills hub catalog ──
+function renderRankedRepoRow(r, i) {
+  return `<a class="list-row" href="/projects/${r.owner}/${r.repo}">
+    <div class="list-rank">${String(i + 1).padStart(2, "0")}</div>
     <div class="list-cell-body">
       <div class="list-cell-name"><span class="org">${escapeHtml(r.owner)} /</span> ${escapeHtml(r.repo)}${r.official ? ' <span class="repo-flag">official</span>' : ""}</div>
-      <div class="list-cell-desc">${escapeHtml((r.meta?.description || r.description).slice(0, 140))}</div>
+      <div class="list-cell-desc">${escapeHtml(truncate(r.meta?.description || r.description, 140))}</div>
     </div>
-    <div class="list-cell-stars">★ ${formatStars(s)}</div>
+    <div class="list-cell-stars">★ ${formatStars(r.stars)}</div>
   </a>`;
-    })
-    .join("\n  ");
+}
+
+function renderListPage(list, matchedRepos, listSummaryEntries) {
+  const canonicalUrl = `${SITE_URL}/lists/${list.slug}`;
+
+  const sorted = matchedRepos.slice().sort((a, b) => b.stars - a.stars);
+
+  const repoRows = sorted.map(renderRankedRepoRow).join("\n  ");
 
   const hasListicle = listSummaryEntries && Object.keys(listSummaryEntries).length > 0;
   const listicleHtml = hasListicle ? `
@@ -1112,60 +895,24 @@ function renderListPage(list, matchedRepos, listSummaryEntries) {
   </div>
 </section>` : "";
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${desc}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(list.title)}">
-<meta property="og:description" content="${desc}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: list.title, subtitle: list.description, kind: "list" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(list.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: list.title, subtitle: list.description, kind: "list" }))}">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "lists", "item": "https://hermesatlas.com/lists/" },
-    { "@type": "ListItem", "position": 3, "name": "${escapeHtml(list.slug)}" }
-  ]
-}
-</script>
-${renderCollectionPageLD(list, matchedRepos)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-</head>
-<body>
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
+    name: list.title,
+    description: list.description,
+    ordered: true,
+    items: sorted.map(projectListItem),
+  });
 
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("lists")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/lists/">lists</a><span class="sep">/</span>${escapeHtml(list.slug)}
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: `${list.title} | Hermes Atlas`,
+    desc: truncate(list.description, 160),
+    url: canonicalUrl,
+    ogTitle: list.title,
+    ogImage: { subtitle: list.description, kind: "list" },
+    nav: "lists",
+    crumbs: [["lists", "/lists/"], [list.slug]],
+    ld: [collectionLD],
+  }, `<section class="list-page">
   <h1 class="list-title">${escapeHtml(list.title)}</h1>
   <p class="list-intro">${escapeHtml(list.description)}</p>
   ${list.slug === "best-memory-providers" ? '<p class="list-intro">For the architecture behind these tools, read <a href="/guide/memory/">The Hermes Agent Memory Guidebook</a>.</p>' : ""}
@@ -1182,64 +929,24 @@ ${renderMasthead("lists")}
 </div>
 ${listicleHtml}
 
-<div class="back-link"><a href="/">← back home</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/">← back home</a></div>`);
 }
 
 // ── Lists index (/lists/) ──
-// Replaces the old hand-authored, off-template orphan page: this one carries
-// the shared masthead/footer, JSON-LD, and is linked from every page's nav —
-// it's the hub for the directory-intent queries the list pages target.
+// The hub for the directory-intent queries the list pages target.
 function renderListsIndex(lists, repos) {
-  const title = "Curated Lists — the best Hermes Agent tools by use case | Hermes Atlas";
   const desc = "Curated lists of the best Hermes Agent skills, memory providers, workspaces & GUIs, deployment options, developer tools, and multi-agent frameworks.";
   const canonicalUrl = `${SITE_URL}/lists/`;
-  const ogTitle = "Curated Lists — Hermes Atlas";
-  const ogSubtitle = "The best Hermes Agent tools by use case, ranked by GitHub stars.";
 
   const countFor = (list) =>
-    list.filter?.category ? repos.filter((r) => r.category === list.filter.category).length : 0;
+    repos.filter((r) => r.category === list.filter.category).length;
 
-  const collectionLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: "Curated Lists — Hermes Agent tools by use case",
     description: desc,
-    url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: lists.length,
-      itemListElement: lists.map((l, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/lists/${l.slug}`,
-        name: l.title,
-      })),
-    },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "lists" },
-    ],
-  };
+    items: lists.map((l) => ({ url: `${SITE_URL}/lists/${l.slug}`, name: l.title })),
+  });
 
   const listRows = lists.map((l, i) => {
     const rank = String(i + 1).padStart(2, "0");
@@ -1254,50 +961,16 @@ function renderListsIndex(lists, repos) {
   </a>`;
   }).join("\n  ");
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("lists")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>lists
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: "Curated Lists — the best Hermes Agent tools by use case | Hermes Atlas",
+    desc,
+    url: canonicalUrl,
+    ogTitle: "Curated Lists — Hermes Atlas",
+    ogImage: { subtitle: "The best Hermes Agent tools by use case, ranked by GitHub stars.", kind: "lists" },
+    nav: "lists",
+    crumbs: [["lists"]],
+    ld: [collectionLD],
+  }, `<section class="list-page">
   <h1 class="list-title">Curated Lists</h1>
   <p class="list-intro">The best Hermes Agent tools by use case — skills, memory providers, workspaces &amp; GUIs, deployment options, developer tools, and multi-agent frameworks. Every list is ranked by GitHub stars and refreshed with live data.</p>
 </section>
@@ -1311,37 +984,22 @@ ${renderMasthead("lists")}
   ${listRows}
 </div>
 
-<div class="back-link"><a href="/">← back home</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/">← back home</a></div>`);
 }
 
 // ── Ecosystem catalog (/ecosystem/) ──
 // The full 12-category repo catalog, fully generated from data/repos.json +
 // data/categories.json (row blurbs come from the optional hand-curated
-// `blurb` field). This page replaced the old homepage-embedded catalog that
-// was maintained append-only inside hand-authored HTML.
+// `blurb` field).
+const categoryAnchor = (category) => category.toLowerCase().replace(/[^a-z]+/g, "-");
+
 function renderEcosystemPage(repos) {
   const roundedCount = Math.floor(repos.length / 10) * 10;
-  const title = `Hermes Agent Ecosystem — ${roundedCount}+ open-source tools, skills & integrations | Hermes Atlas`;
   const desc = `The complete Hermes Agent ecosystem catalog — ${roundedCount}+ open-source tools, skills, plugins, workspaces, and integrations across 12 categories, with live GitHub data. Quality-filtered and curated weekly.`;
   const canonicalUrl = `${SITE_URL}/ecosystem/`;
-  const ogTitle = "The Hermes Agent Ecosystem";
-  const ogSubtitle = `${roundedCount}+ open-source tools, skills, plugins & integrations — live GitHub data`;
 
-  // Fail loud if a catalog category has no presentation entry: a silently
-  // dropped section is exactly the class of bug the old homepage sync hid.
+  // Fail loud if a catalog category has no presentation entry, or its section
+  // would silently drop off the page.
   const metaByCategory = new Map(categories.map((c) => [c.category, c]));
   const missingMeta = [...new Set(repos.map((r) => r.category))].filter(
     (c) => !metaByCategory.has(c)
@@ -1356,14 +1014,14 @@ function renderEcosystemPage(repos) {
   for (const r of repos) byCategory.get(r.category).push(r);
 
   const sections = categories
-    .map((c) => {
+    .map((c, i) => {
       const catRepos = (byCategory.get(c.category) || []).sort(
         (a, b) => (b.stars || 0) - (a.stars || 0)
       );
       const rows = catRepos.map(renderRepoRow).join("");
-      return `<section class="cat" data-category="${escapeHtml(c.category)}">
+      return `<section class="cat" id="${categoryAnchor(c.category)}" data-category="${escapeHtml(c.category)}">
   <div class="cat-meta">
-    <div class="cat-num">${escapeHtml(c.num)}</div>
+    <div class="cat-num">§${String(i + 1).padStart(2, "0")}</div>
     <h2 class="cat-title">${escapeHtml(c.title)}</h2>
     <p class="cat-desc">${escapeHtml(c.description)}</p>
     <div class="cat-count"><span class="cat-count-n">${catRepos.length}</span> repos</div>
@@ -1374,15 +1032,6 @@ ${rows.trimEnd()}
 </section>`;
     })
     .join("\n\n");
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "ecosystem" },
-    ],
-  };
 
   const collectionLD = {
     "@context": "https://schema.org",
@@ -1395,8 +1044,7 @@ ${rows.trimEnd()}
     mainEntity: { "@id": "https://hermesatlas.com/#catalog" },
   };
 
-  // The machine-readable catalog Dataset. Canonical home is this page (the
-  // homepage's copy of the same node is retired with the homepage redesign).
+  // The machine-readable catalog Dataset. Canonical home is this page.
   const datasetLD = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -1419,54 +1067,31 @@ ${rows.trimEnd()}
     ],
   };
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-${ldJson(datasetLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/ecosystem.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("ecosystem")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>ecosystem
+  return renderPage({
+    title: `Hermes Agent Ecosystem — ${roundedCount}+ open-source tools, skills & integrations | Hermes Atlas`,
+    desc,
+    url: canonicalUrl,
+    ogTitle: "The Hermes Agent Ecosystem",
+    ogImage: {
+      subtitle: `${roundedCount}+ open-source tools, skills, plugins & integrations — live GitHub data`,
+      kind: "lists",
+    },
+    nav: "ecosystem",
+    crumbs: [["ecosystem"]],
+    ld: [collectionLD, datasetLD],
+    css: ["ecosystem"],
+    js: ["ecosystem"],
+    afterMain: `<!-- Tooltip (single shared element, positioned via JS) -->
+<div class="tooltip" id="tooltip" role="tooltip">
+  <div class="tt-name" id="tt-name"></div>
+  <div class="tt-desc" id="tt-desc"></div>
+  <div class="tt-link">view project page →</div>
 </div>
 
-<main id="main">
-
-<section class="list-page">
+`,
+  }, `<section class="list-page">
   <h1 class="list-title">The Hermes Agent ecosystem</h1>
-  <p class="list-intro">Every open-source tool, skill, plugin, workspace, and integration built for or integrated with Hermes Agent — <strong>${repos.length} projects across 12 categories</strong>, quality-filtered, with live GitHub data (<a href="/about">what gets listed</a>). Know what you want to build? <a href="/use-cases/">Find repos by use case →</a> Looking for skills? <a href="/skills/">Best picks by use case →</a>${pluginsData ? ' Looking for plugins? <a href="/plugins/">Curated picks →</a>' : ""}</p>
+  <p class="list-intro">Every open-source tool, skill, plugin, workspace, and integration built for or integrated with Hermes Agent — <strong>${repos.length} projects across 12 categories</strong>, quality-filtered, with live GitHub data (<a href="/about">what gets listed</a>). Know what you want to build? <a href="/use-cases/">Find repos by use case →</a> Looking for skills? <a href="/skills/">Best picks by use case →</a> Looking for plugins? <a href="/plugins/">Curated picks →</a></p>
 </section>
 
 <!-- Catalog search + sort. Progressive enhancement: hidden by default and
@@ -1485,28 +1110,7 @@ ${renderMasthead("ecosystem")}
   <span class="catalog-result-count" id="catalog-result-count" aria-live="polite"></span>
 </div>
 
-${sections}
-
-</main>
-
-<!-- Tooltip (single shared element, positioned via JS) -->
-<div class="tooltip" id="tooltip" role="tooltip">
-  <div class="tt-name" id="tt-name"></div>
-  <div class="tt-desc" id="tt-desc"></div>
-  <div class="tt-link">view project page →</div>
-</div>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<script src="/assets/js/ecosystem.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+${sections}`);
 }
 
 // ── Skills Hub (/skills/) ──
@@ -1518,22 +1122,16 @@ ${PAGE_FOOTER}
 // data/skills.json) so the curated file only ever claims what was re-verified
 // by hand — see skillsFreshness().
 
-const SKILL_TYPE_LABELS = {
-  skill: "skill",
-  plugin: "plugin",
-  registry: "registry",
-  collection: "collection",
-};
-
-function skillTypeLabel(type) {
-  return SKILL_TYPE_LABELS[type] || "skill";
-}
-
 // The topic a group is "for" — "Best Hermes Skills for Coding" → "Coding".
 // Used in FAQ questions, which target the "best hermes skill for X" queries.
 function skillsGroupTopic(group) {
   const m = group.title.match(/\bfor\s+(.+)$/i);
   return m ? m[1] : group.title;
+}
+
+// Lowercase for use mid-sentence, except the product name.
+function skillsGroupTopicInline(group) {
+  return skillsGroupTopic(group).toLowerCase().replace(/\bhermes\b/g, "Hermes");
 }
 
 // Honest freshness: {updatedAt, testedAgainst} come straight from the curated
@@ -1542,8 +1140,8 @@ function skillsGroupTopic(group) {
 // the stamp imply the picks were checked against it.
 function skillsFreshness(data) {
   const base = `Updated ${data.updatedAt} · tested against Hermes ${data.testedAgainst}`;
-  const stale = data.testedAgainst !== latestHermesVersion
-    ? `Hermes ${latestHermesVersion} is out — re-verification pending`
+  const stale = data.testedAgainst !== latestRelease.version
+    ? `Hermes ${latestRelease.version} is out — re-verification pending`
     : null;
   return {
     text: stale ? `${base} · ${stale}` : base,
@@ -1554,19 +1152,11 @@ function skillsFreshness(data) {
 // Join the curated entries to the live catalog once; every skills surface
 // renders off this model so stars, ordering, and group membership can't drift
 // between the hub and the per-group pages.
-function buildSkillsModel(data, allRepos, metadata) {
+function buildSkillsModel(data, allRepos) {
   const repoIndex = new Map(allRepos.map((r) => [`${r.owner}/${r.repo}`, r]));
   const entries = data.skills.map((skill) => {
     const key = `${skill.owner}/${skill.repo}`;
-    // NB: `repo` on a skill entry is the repo *name* string — the joined
-    // catalog record goes on `catalogRepo` so it can't clobber it.
-    const catalogRepo = repoIndex.get(key) || null;
-    return {
-      ...skill,
-      key,
-      catalogRepo,
-      stars: metadata?.[key]?.stars ?? catalogRepo?.stars ?? 0,
-    };
+    return { ...skill, key, stars: repoIndex.get(key).stars };
   });
 
   const byStars = (a, b) =>
@@ -1583,8 +1173,7 @@ function buildSkillsModel(data, allRepos, metadata) {
 
   const catalog = allRepos
     .filter((r) => r.category === SKILLS_CATEGORY)
-    .map((r) => ({ ...r, stars: metadata?.[`${r.owner}/${r.repo}`]?.stars ?? r.stars ?? 0 }))
-    .sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    .sort((a, b) => b.stars - a.stars);
 
   return { entries, groups, catalog, byKey: new Map(entries.map((e) => [e.key, e])) };
 }
@@ -1595,13 +1184,12 @@ function renderSkillInstallBlock(entry) {
       <code class="sk-install">${escapeHtml(entry.install)}</code>`;
 }
 
-// Shared row for a skill inside a group section on the hub.
 function renderSkillRow(entry, i) {
   const rank = String(i + 1).padStart(2, "0");
   return `<a class="list-row" href="/projects/${entry.owner}/${entry.repo}">
     <div class="list-rank">${rank}</div>
     <div class="list-cell-body">
-      <div class="list-cell-name"><span class="org">${escapeHtml(entry.owner)} /</span> ${escapeHtml(entry.repo)}<span class="sk-type">${escapeHtml(skillTypeLabel(entry.type))}</span>${entry.topPick ? ' <span class="sk-pick-flag">top pick</span>' : ""}</div>
+      <div class="list-cell-name"><span class="org">${escapeHtml(entry.owner)} /</span> ${escapeHtml(entry.repo)}<span class="sk-type">${escapeHtml(entry.type)}</span>${entry.topPick ? ' <span class="sk-pick-flag">top pick</span>' : ""}</div>
       <div class="list-cell-desc">${escapeHtml(truncate(entry.verdict, 180))}</div>
     </div>
     <div class="list-cell-stars">★ ${formatStars(entry.stars)}</div>
@@ -1609,20 +1197,13 @@ function renderSkillRow(entry, i) {
 }
 
 function renderSkillsHub(data, model) {
-  const title = "Best Hermes Agent Skills — the Skills Hub decision layer | Hermes Atlas";
   const desc =
     "The best Hermes Agent skills, picked by use case — coding, cybersecurity, writing, crypto, design, and skill management. Install command, compatibility, and a verdict for every pick.";
   const canonicalUrl = `${SITE_URL}/skills/`;
-  const ogTitle = "Hermes Skills Hub — Hermes Atlas";
-  const ogSubtitle = "The best Hermes Agent skills by use case, with install commands and verdicts.";
   const fresh = skillsFreshness(data);
 
-  const topPicks = model.groups
-    .map((g) => ({ group: g, entry: g.topPick }))
-    .filter((x) => x.entry);
-
-  const topPickCards = topPicks
-    .map(({ group, entry }) => `<article class="sk-card">
+  const topPickCards = model.groups
+    .map(({ topPick: entry, ...group }) => `<article class="sk-card">
       <div class="sk-card-group">${escapeHtml(skillsGroupTopic(group))}</div>
       <div class="sk-card-head">
         <div class="sk-card-name"><span class="org">${escapeHtml(entry.owner)} /</span> ${escapeHtml(entry.repo)}</div>
@@ -1644,14 +1225,13 @@ function renderSkillsHub(data, model) {
   <div class="list-table">
     ${shown.map(renderSkillRow).join("\n    ")}
   </div>
-  <p class="list-link"><a href="/skills/for-${escapeHtml(group.slug)}">see all ${group.entries.length} picks for ${escapeHtml(skillsGroupTopic(group).toLowerCase())} →</a></p>
+  <p class="list-link"><a href="/skills/for-${escapeHtml(group.slug)}">see all ${group.entries.length} picks for ${escapeHtml(skillsGroupTopicInline(group))} →</a></p>
 </section>`;
     })
     .join("");
 
   const registries = model.entries
     .filter((e) => e.type === "registry" || e.type === "collection")
-    .slice()
     .sort((a, b) => b.stars - a.stars);
 
   const registriesHtml = registries.length
@@ -1665,101 +1245,39 @@ function renderSkillsHub(data, model) {
 </section>`
     : "";
 
-  const catalogRows = model.catalog
-    .map((r, i) => {
-      const rank = String(i + 1).padStart(2, "0");
-      return `<a class="list-row" href="/projects/${r.owner}/${r.repo}">
-    <div class="list-rank">${rank}</div>
-    <div class="list-cell-body">
-      <div class="list-cell-name"><span class="org">${escapeHtml(r.owner)} /</span> ${escapeHtml(r.repo)}${r.official ? ' <span class="repo-flag">official</span>' : ""}</div>
-      <div class="list-cell-desc">${escapeHtml((r.description || "").slice(0, 140))}</div>
-    </div>
-    <div class="list-cell-stars">★ ${formatStars(r.stars)}</div>
-  </a>`;
-    })
-    .join("\n    ");
+  const catalogRows = model.catalog.map(renderRankedRepoRow).join("\n    ");
 
-  const collectionLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: "Hermes Skills Hub — the best Hermes Agent skills by use case",
     description: desc,
-    url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
     dateModified: data.updatedAt,
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: topPicks.length,
-      itemListElement: topPicks.map(({ group, entry }, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/projects/${entry.owner}/${entry.repo}`,
-        name: `${entry.owner}/${entry.repo}`,
-        description: `Top pick — ${group.title}`,
-      })),
+    items: model.groups.map(({ title, topPick }) => ({
+      url: `${SITE_URL}/projects/${topPick.owner}/${topPick.repo}`,
+      name: `${topPick.owner}/${topPick.repo}`,
+      description: `Top pick — ${title}`,
+    })),
+  });
+
+  return renderPage({
+    title: "Best Hermes Agent Skills — the Skills Hub decision layer | Hermes Atlas",
+    desc,
+    url: canonicalUrl,
+    ogTitle: "Hermes Skills Hub — Hermes Atlas",
+    ogImage: {
+      subtitle: "The best Hermes Agent skills by use case, with install commands and verdicts.",
+      kind: "skills",
     },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "skills" },
-    ],
-  };
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "skills" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "skills" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/use-cases.css">
-<link rel="stylesheet" href="/assets/css/skills.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("skills")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>skills
-</div>
-
-<main id="main">
-
-<section class="list-page">
+    nav: "skills",
+    crumbs: [["skills"]],
+    ld: [collectionLD],
+    css: ["use-cases", "skills"],
+  }, `<section class="list-page">
   <h1 class="list-title">Hermes Agent skills</h1>
   <p class="list-intro">A registry tells you what exists. This is the decision layer: ${model.entries.length} hand-checked skills, plugins, registries, and collections across ${model.groups.length} use cases — each with the install command taken from its README, what it's compatible with, and a one-line verdict on why you'd pick it over the alternatives.</p>
   <p class="list-intro sk-lede">Want the whole category ranked by stars instead? That's <a href="/lists/top-skills">the ranked list — top Hermes skills</a>, all ${model.catalog.length} of them.</p>
-${pluginsData ? '  <p class="list-intro sk-lede">Looking for plugins instead? <a href="/plugins/">The Plugins Hub</a> picks the official-catalog plugins worth running, by job.</p>\n' : ""}  ${fresh.html}
+  <p class="list-intro sk-lede">Looking for plugins instead? <a href="/plugins/">The Plugins Hub</a> picks the official-catalog plugins worth running, by job.</p>
+  ${fresh.html}
 </section>
 
 <section class="uc-section" aria-label="Top picks">
@@ -1784,34 +1302,19 @@ ${groupSections}${registriesHtml}
   </div>
 </section>
 
-<div class="back-link"><a href="/lists/top-skills">← top skills, ranked by stars</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/lists/top-skills">← top skills, ranked by stars</a></div>`);
 }
 
 function renderSkillsUseCasePage(data, group, otherGroups) {
-  const title = `${group.title} | Hermes Atlas`;
-  const desc = escapeHtml(truncate(group.description, 160));
   const canonicalUrl = `${SITE_URL}/skills/for-${group.slug}`;
   const fresh = skillsFreshness(data);
-  const topic = skillsGroupTopic(group);
+  const topic = skillsGroupTopicInline(group);
   const pick = group.topPick;
 
   const entriesHtml = group.entries
     .map((entry) => `<article class="sk-entry">
       <div class="sk-entry-head">
-        <h2 class="sk-entry-name"><a href="/projects/${entry.owner}/${entry.repo}"><span class="org">${escapeHtml(entry.owner)} /</span> ${escapeHtml(entry.repo)}</a><span class="sk-type">${escapeHtml(skillTypeLabel(entry.type))}</span>${entry.topPick ? ' <span class="sk-pick-flag">top pick</span>' : ""}</h2>
+        <h2 class="sk-entry-name"><a href="/projects/${entry.owner}/${entry.repo}"><span class="org">${escapeHtml(entry.owner)} /</span> ${escapeHtml(entry.repo)}</a><span class="sk-type">${escapeHtml(entry.type)}</span>${entry.topPick ? ' <span class="sk-pick-flag">top pick</span>' : ""}</h2>
         <div class="sk-card-stars">★ ${formatStars(entry.stars)}</div>
       </div>
       <div class="sk-entry-body">
@@ -1826,10 +1329,10 @@ function renderSkillsUseCasePage(data, group, otherGroups) {
   // escaped once on the way into the visible markup.
   const faqs = [
     {
-      q: `What is the best Hermes Agent skill for ${topic.toLowerCase()}?`,
+      q: `What is the best Hermes Agent skill for ${topic}?`,
       a: pick
         ? `${pick.owner}/${pick.repo}. ${pick.verdict}${pick.install ? ` Install it with: ${pick.install}` : ""}`
-        : `Hermes Atlas tracks ${group.entries.length} options for ${topic.toLowerCase()}; see the ranked picks on this page.`,
+        : `Hermes Atlas tracks ${group.entries.length} options for ${topic}; see the ranked picks on this page.`,
     },
     {
       q: "How do I install Hermes skills?",
@@ -1848,37 +1351,14 @@ function renderSkillsUseCasePage(data, group, otherGroups) {
     </div>`)
     .join("\n    ");
 
-  const collectionLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: group.title,
     description: group.description,
-    url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
+    ordered: true,
     dateModified: data.updatedAt,
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: group.entries.length,
-      itemListOrder: "https://schema.org/ItemListOrderDescending",
-      itemListElement: group.entries.map((entry, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/projects/${entry.owner}/${entry.repo}`,
-        name: `${entry.owner}/${entry.repo}`,
-      })),
-    },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "skills", item: "https://hermesatlas.com/skills/" },
-      { "@type": "ListItem", position: 3, name: group.slug },
-    ],
-  };
+    items: group.entries.map(projectListItem),
+  });
 
   const relatedHtml = otherGroups.length
     ? `
@@ -1892,53 +1372,18 @@ function renderSkillsUseCasePage(data, group, otherGroups) {
 </section>`
     : "";
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${desc}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(group.title)}">
-<meta property="og:description" content="${desc}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: group.title, subtitle: group.intent, kind: "skills" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(group.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: group.title, subtitle: group.intent, kind: "skills" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-${renderFAQPageLD(faqs)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/use-cases.css">
-<link rel="stylesheet" href="/assets/css/skills.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("skills")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/skills/">skills</a><span class="sep">/</span>${escapeHtml(group.slug)}
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: `${group.title} | Hermes Atlas`,
+    desc: truncate(group.description, 160),
+    url: canonicalUrl,
+    ogTitle: group.title,
+    ogType: "article",
+    ogImage: { subtitle: group.intent, kind: "skills" },
+    nav: "skills",
+    crumbs: [["skills", "/skills/"], [group.slug]],
+    ld: [collectionLD, faqPageLD(faqs)],
+    css: ["use-cases", "skills"],
+  }, `<section class="list-page">
   <h1 class="list-title">${escapeHtml(group.title)}</h1>
   <p class="uc-intent">“${escapeHtml(group.intent)}”</p>
   <p class="list-intro sk-lede">${escapeHtml(group.description)}</p>
@@ -1965,20 +1410,7 @@ ${renderMasthead("skills")}
 </section>
 ${relatedHtml}
 
-<div class="back-link"><a href="/skills/">← all skills</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/skills/">← all skills</a></div>`);
 }
 
 // ── Plugins Hub (/plugins/) ──
@@ -1991,24 +1423,7 @@ ${PAGE_FOOTER}
 // links an Atlas project page only when its repo is in data/repos.json.
 
 const PLUGIN_TIER_LABELS = { official: "Official", verified: "Verified", community: "Community" };
-const PLUGIN_SHELF_LABELS = { desktop: "Desktop plugin" };
 const PLUGINS_CATALOG_URL = "https://hermes-agent.nousresearch.com/docs/plugins";
-const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-
-function pluginShelfLabel(shelf) {
-  return PLUGIN_SHELF_LABELS[shelf] || shelf;
-}
-
-// "2026-11-16" → "November 2026" (UTC parts, so the title can't drift a month
-// on a build machine west of Greenwich).
-function monthYear(isoDate) {
-  const [y, m] = isoDate.split("-").map(Number);
-  return `${MONTH_NAMES[m - 1]} ${y}`;
-}
-
 // Honest freshness, mirroring skillsFreshness(): the catalog check date comes
 // from the curated file, and the install-tested claim is only made once
 // testedAgainst is set — then it gets the same stale warning skills do.
@@ -2016,19 +1431,16 @@ function pluginsFreshness(data) {
   const checked = `Checked against the official catalog on ${data.catalogCheckedAt}.`;
   if (!data.testedAgainst) {
     const base = `${checked} Install commands use catalog names at their reviewed pins; the Atlas has not install-tested these.`;
-    return { text: base, html: `<p class="sk-freshness">${escapeHtml(base)}</p>` };
+    return `<p class="sk-freshness">${escapeHtml(base)}</p>`;
   }
   const base = `${checked} Picks install-tested against Hermes ${data.testedAgainst}.${data.testNote ? ` ${data.testNote}` : ""}`;
   // Patch releases (v0.23.1 -> v0.23.2) do not invalidate an install test;
   // a new minor release (v0.24) does, since catalog floors move by minor.
   const minor = (v) => String(v).replace(/^v/, "").split(".").slice(0, 2).join(".");
-  const stale = minor(data.testedAgainst) !== minor(latestHermesVersion)
-    ? `Hermes ${latestHermesVersion} is out — re-verification pending`
+  const stale = minor(data.testedAgainst) !== minor(latestRelease.version)
+    ? `Hermes ${latestRelease.version} is out — re-verification pending`
     : null;
-  return {
-    text: stale ? `${base} ${stale}` : base,
-    html: `<p class="sk-freshness">${escapeHtml(base)}${stale ? ` <span class="sk-stale">${escapeHtml(stale)}</span>` : ""}</p>`,
-  };
+  return `<p class="sk-freshness">${escapeHtml(base)}${stale ? ` <span class="sk-stale">${escapeHtml(stale)}</span>` : ""}</p>`;
 }
 
 // Join curated plugins to the Atlas catalog (case-insensitive, repos.json
@@ -2062,7 +1474,7 @@ function renderPluginCard(entry, { hero = false } = {}) {
       ${hero ? '<div class="sk-card-group">top pick</div>\n      ' : ""}<div class="sk-card-head">
         <h3 class="sk-card-name">${escapeHtml(entry.title)}</h3>
       </div>
-      <div class="pl-badges"><span class="pl-tier pl-tier-${escapeHtml(entry.tier)}">${escapeHtml(tier)}</span><span class="sk-type">${escapeHtml(pluginShelfLabel(entry.shelf))}</span></div>
+      <div class="pl-badges"><span class="pl-tier pl-tier-${escapeHtml(entry.tier)}">${escapeHtml(tier)}</span><span class="sk-type">${escapeHtml(entry.shelf === "desktop" ? "Desktop plugin" : entry.shelf)}</span></div>
       <p class="sk-verdict">${escapeHtml(entry.verdict)}</p>
       ${entry.caveat ? `<p class="pl-caveat"><span class="pl-caveat-label">caveat</span>${escapeHtml(entry.caveat)}</p>\n      ` : ""}<div class="sk-install-label">install</div>
       <code class="sk-install">${escapeHtml(entry.install)}</code>
@@ -2074,12 +1486,8 @@ function renderPluginCard(entry, { hero = false } = {}) {
 
 function renderPluginsHub(data, model) {
   const when = monthYear(data.updatedAt);
-  const title = `Best Hermes Agent Plugins (${when}): Curated Picks by Use Case | Hermes Atlas`;
   const desc = `The Hermes Agent plugins worth running, picked by job from the ${data.catalogEntries.toLocaleString("en-US")}-entry official catalog — tracing, sandboxing, web search, voice, messaging, Desktop add-ons and more. Install command, tier, verdict and caveats for every pick.`;
   const canonicalUrl = `${SITE_URL}/plugins/`;
-  const ogTitle = "Hermes Plugins Hub — Hermes Atlas";
-  const ogSubtitle = "The Hermes Agent plugins worth running, by use case — catalog installs only.";
-  const fresh = pluginsFreshness(data);
 
   const groupSections = model.groups
     .map((group) => `
@@ -2106,36 +1514,17 @@ function renderPluginsHub(data, model) {
     }
   }
 
-  const collectionLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: "Hermes Plugins Hub — the best Hermes Agent plugins by use case",
     description: desc,
-    url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
     dateModified: data.updatedAt,
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: ordered.length,
-      itemListElement: ordered.map((e, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: e.atlasPath ? `${SITE_URL}${e.atlasPath}` : `https://github.com/${e.repo}`,
-        name: e.title,
-        description: e.verdict,
-      })),
-    },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "plugins" },
-    ],
-  };
+    items: ordered.map((e) => ({
+      url: e.atlasPath ? `${SITE_URL}${e.atlasPath}` : `https://github.com/${e.repo}`,
+      name: e.title,
+      description: e.verdict,
+    })),
+  });
 
   const skippedHtml = data.skipped.length
     ? `
@@ -2147,58 +1536,25 @@ function renderPluginsHub(data, model) {
 </section>`
     : "";
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "plugins" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "plugins" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/use-cases.css">
-<link rel="stylesheet" href="/assets/css/skills.css">
-<link rel="stylesheet" href="/assets/css/plugins.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("plugins")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>plugins
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: `Best Hermes Agent Plugins (${when}): Curated Picks by Use Case | Hermes Atlas`,
+    desc,
+    url: canonicalUrl,
+    ogTitle: "Hermes Plugins Hub — Hermes Atlas",
+    ogImage: {
+      subtitle: "The Hermes Agent plugins worth running, by use case — catalog installs only.",
+      kind: "plugins",
+    },
+    nav: "plugins",
+    crumbs: [["plugins"]],
+    ld: [collectionLD],
+    css: ["use-cases", "skills", "plugins"],
+  }, `<section class="list-page">
   <h1 class="list-title">Hermes Agent plugins</h1>
   <p class="list-intro">The official Hermes plugin catalog lists ${data.catalogEntries.toLocaleString("en-US")} plugins (as of ${escapeHtml(data.catalogCheckedAt)}). This page is the short list of the ones worth running, grouped by the job they do — ${model.entries.length} picks across ${model.groups.length} use cases, each with a verdict and the caveats worth knowing first.</p>
   <p class="list-intro sk-lede">We only pick catalog entries: each one has been reviewed and is pinned to a commit, so <code>hermes plugins install &lt;name&gt;</code> gets you what was reviewed rather than whatever is on a branch today. The tier badge (Official, Verified, Community) says who publishes a plugin — it is provenance, not a security audit.</p>
   <p class="list-intro sk-lede">New to plugins? <a href="/guide/plugins/">The plugins guide</a> covers what plugins are, why yours won't load, and how to stay safe. Looking for skills? <a href="/skills/">The Skills Hub →</a></p>
-  ${fresh.html}
+  ${pluginsFreshness(data)}
 </section>
 
 <section class="uc-section" aria-label="Jump to a use case">
@@ -2220,20 +1576,7 @@ ${skippedHtml}
   <p class="uc-section-note">Browse every entry in <a href="${PLUGINS_CATALOG_URL}" rel="noopener">the official plugin catalog</a>, or see <a href="/skills/">the Skills Hub</a> for skills picked the same way.</p>
 </section>
 
-<div class="back-link"><a href="/skills/">← looking for skills? the skills hub</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/skills/">← looking for skills? the skills hub</a></div>`);
 }
 
 // ── Use-case bundles (/use-cases/) ──
@@ -2257,34 +1600,19 @@ const STORY_SOURCE_LABELS = {
   blog: "Blog",
 };
 
-function storySourceLabel(source) {
-  return STORY_SOURCE_LABELS[source] || source || "source";
-}
-
 function renderEvidenceTiles(useCase, storyIndex) {
-  const tiles = (useCase.evidence || [])
+  return useCase.evidence
     .map((id) => storyIndex.get(id))
     .filter(Boolean)
     .map((story) => {
-      const href = safeExternalUrl(story.url);
       const quote = story.quote || story.headline;
-      const meta = [escapeHtml(story.author || "")].filter(Boolean).join("");
-      const headline = `<div class="uc-evidence-headline">${escapeHtml(story.headline)}</div>`;
-      const body = `${headline}
+      return `<a class="uc-evidence" href="${escapeHtml(safeExternalUrl(story.url) || "#")}" target="_blank" rel="noopener nofollow"><div class="uc-evidence-headline">${escapeHtml(story.headline)}</div>
       <p class="uc-evidence-quote">${escapeHtml(truncate(quote, 260))}</p>
-      <div class="uc-evidence-meta"><span class="uc-source-pill">${escapeHtml(storySourceLabel(story.source))}</span>${meta ? `<span class="uc-evidence-author">${meta}</span>` : ""}${story.date ? `<span class="uc-evidence-date">${escapeHtml(story.date)}</span>` : ""}</div>`;
-      // Not every corpus entry survives with a usable link; render the tile
-      // either way rather than dropping the proof.
-      return href
-        ? `<a class="uc-evidence" href="${escapeHtml(href)}" target="_blank" rel="noopener nofollow">${body}</a>`
-        : `<div class="uc-evidence">${body}</div>`;
+      <div class="uc-evidence-meta"><span class="uc-source-pill">${escapeHtml(STORY_SOURCE_LABELS[story.source] || story.source)}</span>${story.author ? `<span class="uc-evidence-author">${escapeHtml(story.author)}</span>` : ""}${story.date ? `<span class="uc-evidence-date">${escapeHtml(story.date)}</span>` : ""}</div></a>`;
     });
-  return tiles;
 }
 
 function renderUseCasePage(useCase, repoIndex, storyIndex, relatedUseCases) {
-  const title = `${useCase.title} — which Hermes repos you need | Hermes Atlas`;
-  const desc = escapeHtml(truncate(useCase.intent, 160));
   const canonicalUrl = `${SITE_URL}/use-cases/${useCase.slug}`;
 
   const stackRows = useCase.stack
@@ -2357,61 +1685,18 @@ function renderUseCasePage(useCase, repoIndex, storyIndex, relatedUseCases) {
     })),
   };
 
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "use cases", item: "https://hermesatlas.com/use-cases/" },
-      { "@type": "ListItem", position: 3, name: useCase.slug },
-    ],
-  };
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${desc}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(useCase.title)}">
-<meta property="og:description" content="${desc}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: useCase.title, subtitle: useCase.intent, kind: "use case" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(useCase.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: useCase.title, subtitle: useCase.intent, kind: "use case" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(howToLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/use-cases.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("use-cases")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/use-cases/">use cases</a><span class="sep">/</span>${escapeHtml(useCase.slug)}
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: `${useCase.title} — which Hermes repos you need | Hermes Atlas`,
+    desc: truncate(useCase.intent, 160),
+    url: canonicalUrl,
+    ogTitle: useCase.title,
+    ogType: "article",
+    ogImage: { subtitle: useCase.intent, kind: "use case" },
+    nav: "use-cases",
+    crumbs: [["use cases", "/use-cases/"], [useCase.slug]],
+    ld: [howToLD],
+    css: ["use-cases"],
+  }, `<section class="list-page">
   <h1 class="list-title">${escapeHtml(useCase.title)}</h1>
   <p class="uc-intent">“${escapeHtml(useCase.intent)}”</p>
 </section>
@@ -2429,34 +1714,17 @@ ${renderMasthead("use-cases")}
 </section>
 ${evidenceHtml}${bulletSection("caveats", useCase.caveats)}${bulletSection("gaps in the catalog", useCase.gaps)}${relatedHtml}
 
-<div class="back-link"><a href="/use-cases/">← all use cases</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/use-cases/">← all use cases</a></div>`);
 }
 
 function renderUseCasesIndex(useCasesList, storyIndex) {
-  const title = "Use Cases — I want to build X, which Hermes repos do I need? | Hermes Atlas";
   const desc =
     "Tell us what you want to build and get the specific Hermes Agent repos you need — cross-category stacks with a rationale, drawn from what the community actually ships.";
   const canonicalUrl = `${SITE_URL}/use-cases/`;
-  const ogTitle = "Use Cases — Hermes Atlas";
-  const ogSubtitle = "“I want to build X” → the exact repos you need.";
 
-  const evidenceCount = useCasesList.reduce(
-    (n, uc) => n + uc.evidence.filter((id) => storyIndex.has(id)).length,
-    0
-  );
+  const evidenceCount = new Set(
+    useCasesList.flatMap((uc) => uc.evidence).filter((id) => storyIndex.has(id))
+  ).size;
 
   // data-match carries the searchable surface (title + intent + aliases) so the
   // matcher in /assets/js/use-cases.js stays a pure DOM filter — no second copy
@@ -2477,80 +1745,25 @@ function renderUseCasesIndex(useCasesList, storyIndex) {
     })
     .join("\n  ");
 
-  const collectionLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: "Hermes Agent use cases — which repos you need to build X",
     description: desc,
+    items: useCasesList.map((uc) => ({ url: `${SITE_URL}/use-cases/${uc.slug}`, name: uc.title })),
+  });
+
+  return renderPage({
+    title: "Use Cases — I want to build X, which Hermes repos do I need? | Hermes Atlas",
+    desc,
     url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: useCasesList.length,
-      itemListElement: useCasesList.map((uc, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/use-cases/${uc.slug}`,
-        name: uc.title,
-      })),
-    },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "use cases" },
-    ],
-  };
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "use cases" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "use cases" }))}">
-${ldJson(breadcrumbLD)}
-${ldJson(collectionLD)}
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-<link rel="stylesheet" href="/assets/css/use-cases.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("use-cases")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>use cases
-</div>
-
-<main id="main">
-
-<section class="list-page">
+    ogTitle: "Use Cases — Hermes Atlas",
+    ogImage: { subtitle: "“I want to build X” → the exact repos you need.", kind: "use cases" },
+    nav: "use-cases",
+    crumbs: [["use cases"]],
+    ld: [collectionLD],
+    css: ["use-cases"],
+    js: ["use-cases"],
+  }, `<section class="list-page">
   <h1 class="list-title">I want to build&hellip;</h1>
   <p class="list-intro">The catalog is organized by what a project <em>is</em>. This page is organized by what you're trying to <em>build</em>. Each use case is a cross-category stack — the specific repos you need, in the order the decisions matter — with the real community posts that prove people ship it. ${useCasesList.length} use cases, ${evidenceCount} cited stories.</p>
 </section>
@@ -2570,72 +1783,25 @@ ${renderMasthead("use-cases")}
   ${rows}
 </div>
 
-<div class="back-link"><a href="/">← back home</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/use-cases.js" defer></script>
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/">← back home</a></div>`);
 }
 
 // ── Reports index (/reports/) ──
-function formatReportDate(iso) {
-  if (!iso) return "";
-  const d = new Date(iso + "T00:00:00Z");
-  if (Number.isNaN(d.getTime())) return iso;
-  const months = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
-  return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-}
-
 function renderReportsIndex(reports) {
-  const title = "Reports | Hermes Atlas";
   const desc = "Quarterly community reports on the Hermes Agent ecosystem — growth, releases, what's been built, and what to watch for next.";
   const canonicalUrl = `${SITE_URL}/reports/`;
-  const ogTitle = "Reports — Hermes Atlas";
-  const ogSubtitle = "Quarterly community reports on the Hermes Agent ecosystem.";
 
-  const itemListLD = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": canonicalUrl,
+  const collectionLD = collectionPageLD({
+    url: canonicalUrl,
     name: "Hermes Atlas Reports",
     description: desc,
-    url: canonicalUrl,
-    isPartOf: { "@id": "https://hermesatlas.com/#website" },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: reports.length,
-      itemListOrder: "https://schema.org/ItemListOrderDescending",
-      itemListElement: reports.map((r, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/reports/${r.slug}`,
-        name: r.title,
-      })),
-    },
-  };
-
-  const breadcrumbLD = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "home", item: "https://hermesatlas.com/" },
-      { "@type": "ListItem", position: 2, name: "reports" },
-    ],
-  };
+    ordered: true,
+    items: reports.map((r) => ({ url: `${SITE_URL}/reports/${r.slug}`, name: r.title })),
+  });
 
   const reportRows = reports.map((r, i) => {
     const rank = String(i + 1).padStart(2, "0");
-    const dateStr = escapeHtml(formatReportDate(r.date));
+    const dateStr = formatDate(r.date);
     const readTime = r.readTime ? ` · ${escapeHtml(r.readTime)} read` : "";
     const kicker = r.kicker ? `<div class="list-cell-kicker">${escapeHtml(r.kicker)}</div>` : "";
     return `<a class="list-row" href="/reports/${escapeHtml(r.slug)}">
@@ -2649,54 +1815,16 @@ function renderReportsIndex(reports) {
   </a>`;
   }).join("\n  ");
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(title)}</title>
-<meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${canonicalUrl}">
-<meta property="og:title" content="${escapeHtml(ogTitle)}">
-<meta property="og:description" content="${escapeHtml(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "reports" }))}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "reports" }))}">
-<script type="application/ld+json">
-${JSON.stringify(breadcrumbLD, null, 2).replace(/</g, "\u003c")}
-</script>
-<script type="application/ld+json">
-${JSON.stringify(itemListLD, null, 2).replace(/</g, "\u003c")}
-</script>
-<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
-${FAVICON}
-<script src="/assets/js/theme-init.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/tokens.css">
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/page.css">
-</head>
-<body>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-${renderMasthead("reports")}
-
-<div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span>reports
-</div>
-
-<main id="main">
-
-<section class="list-page">
+  return renderPage({
+    title: "Reports | Hermes Atlas",
+    desc,
+    url: canonicalUrl,
+    ogTitle: "Reports — Hermes Atlas",
+    ogImage: { subtitle: "Quarterly community reports on the Hermes Agent ecosystem.", kind: "reports" },
+    nav: "reports",
+    crumbs: [["reports"]],
+    ld: [collectionLD],
+  }, `<section class="list-page">
   <h1 class="list-title">Reports</h1>
   <p class="list-intro">Quarterly community reports on the Hermes Agent ecosystem — growth, releases, what's been built, and what to watch for next.</p>
 </section>
@@ -2710,20 +1838,7 @@ ${renderMasthead("reports")}
   ${reportRows}
 </div>
 
-<div class="back-link"><a href="/">← back home</a></div>
-
-</main>
-
-${PAGE_FOOTER}
-
-<script src="/assets/js/theme-toggle.js" defer></script>
-<script src="/assets/js/masthead-fetch.js" defer></script>
-<!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
-<!-- End Cloudflare Web Analytics -->
-</body>
-</html>`;
+<div class="back-link"><a href="/">← back home</a></div>`);
 }
 
 // ── Generate sitemap.xml ──
@@ -2731,7 +1846,7 @@ ${PAGE_FOOTER}
 // without touching this function), and <lastmod> is the file's real last
 // change: today if this build rewrote it, otherwise its last git commit date.
 // Stamping everything "today" trains crawlers to ignore the signal entirely.
-function generateSitemap(projectPages, listPages, reportPages = [], useCasePages = [], skillGroups = [], hasPluginsHub = false) {
+function generateSitemap() {
   const entry = (urlPath, relFile, changefreq, priority) =>
     `  <url><loc>${SITE_URL}${urlPath}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority><lastmod>${lastmodFor(relFile)}</lastmod></url>\n`;
 
@@ -2765,41 +1880,35 @@ function generateSitemap(projectPages, listPages, reportPages = [], useCasePages
   }
 
   urls += entry("/reports/", "reports/index.html", "monthly", "0.8");
-  for (const r of reportPages) {
+  for (const r of reports) {
     urls += entry(`/reports/${r.slug}`, `reports/${r.slug}.html`, "monthly", "0.7");
   }
   urls += entry("/about", "about/index.html", "monthly", "0.5");
   urls += entry("/privacy", "privacy/index.html", "yearly", "0.3");
 
-  for (const page of projectPages) {
+  for (const page of repos) {
     urls += entry(`/projects/${page.owner}/${page.repo}`, `projects/${page.owner}/${page.repo}.html`, "weekly", "0.8");
   }
 
-  // The full catalog page — the homepage's former primary content, now its
-  // own routed destination.
   urls += entry("/ecosystem/", "ecosystem/index.html", "daily", "0.9");
 
   urls += entry("/lists/", "lists/index.html", "weekly", "0.7");
-  for (const list of listPages) {
+  for (const list of lists) {
     urls += entry(`/lists/${list.slug}`, `lists/${list.slug}.html`, "weekly", "0.6");
   }
 
   urls += entry("/use-cases/", "use-cases/index.html", "weekly", "0.8");
-  for (const uc of useCasePages) {
+  for (const uc of useCases) {
     urls += entry(`/use-cases/${uc.slug}`, `use-cases/${uc.slug}.html`, "weekly", "0.7");
   }
 
   // The Skills Hub outranks every other section by search demand, hence 0.9.
-  if (skillGroups.length > 0) {
-    urls += entry("/skills/", "skills/index.html", "weekly", "0.9");
-    for (const group of skillGroups) {
-      urls += entry(`/skills/for-${group.slug}`, `skills/for-${group.slug}.html`, "weekly", "0.8");
-    }
+  urls += entry("/skills/", "skills/index.html", "weekly", "0.9");
+  for (const group of skillsData.useCases) {
+    urls += entry(`/skills/for-${group.slug}`, `skills/for-${group.slug}.html`, "weekly", "0.8");
   }
 
-  if (hasPluginsHub) {
-    urls += entry("/plugins/", "plugins/index.html", "weekly", "0.9");
-  }
+  urls += entry("/plugins/", "plugins/index.html", "weekly", "0.9");
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`;
 }
@@ -2828,49 +1937,22 @@ function renderRepoRow(r) {
 // generated /ecosystem/ page — see renderEcosystemPage). masthead-fetch.js /
 // homepage.js live-update these spans in the browser, but non-JS crawlers
 // (GPTBot, ClaudeBot, PerplexityBot) index the baked values, which otherwise
-// sit frozen at whatever the page was hand-authored with. This replaces the
-// old append-only row-sync machinery, which died with the homepage catalog
-// (and took the mixed-EOL trap with it).
-function bakeHomepageStats(repos) {
+// sit frozen at whatever the page was hand-authored with.
+function bakeHomepageStats() {
   console.log("\nBaking live stats into index.html...");
   const indexPath = path.join(ROOT, "index.html");
-  let html = fs.readFileSync(indexPath, "utf-8");
-
-  // Hermes version from the authoritative release notes
-  // (data/latest-release.json) — the /api/stars release field can null out.
-  try {
-    const lr = JSON.parse(
-      fs.readFileSync(path.join(ROOT, "data", "latest-release.json"), "utf-8")
-    );
-    if (lr && lr.version) {
-      html = html
-        .replace(/(<span id="meta-version">)hermes·[^<]*(<\/span>)/, `$1hermes·${lr.version}$2`)
-        .replace(/(<span[^>]*id="hero-version">)[^<]*(<\/span>)/, `$1${lr.version}$2`);
-      // Since v0.21.6 the tag IS the version; show the release date beside it
-      // rather than repeating the same string twice.
-      const versionSub = lr.tag && lr.tag !== lr.version
-        ? lr.tag
-        : String(lr.publishedAt || "").slice(0, 10);
-      if (versionSub) {
-        html = html.replace(
-          /(<span[^>]*id="hero-version-tag">)[^<]*(<\/span>)/,
-          `$1${versionSub}$2`
-        );
-      }
-    }
-  } catch (e) {
-    console.warn(`  Could not bake Hermes version into index.html: ${e.message}`);
-  }
-
-  // Catalog-derived counters (masthead count, stats row, hero prose).
+  const { version, tag, publishedAt } = latestRelease;
   const roundedCount = Math.floor(repos.length / 10) * 10;
-  html = html
-    .replace(/(<span id="meta-count">)[^<]*(<\/span>)/, `$1${repos.length}·repos$2`)
+  // The tag is usually the version itself; show the release date beside it
+  // rather than repeating the same string twice.
+  const versionSub = tag && tag !== version ? tag : publishedAt.slice(0, 10);
+  const html = fs.readFileSync(indexPath, "utf-8")
+    .replace(/(<span[^>]*id="hero-version">)[^<]*(<\/span>)/, `$1${version}$2`)
+    .replace(/(<span[^>]*id="hero-version-tag">)[^<]*(<\/span>)/, `$1${versionSub}$2`)
     .replace(/(<span class="n" id="stat-total-repos">)[^<]*(<\/span>)/, `$1${repos.length}$2`)
     .replace(/(<span id="hero-sub-count">)[^<]*(<\/span>)/, `$1${roundedCount}$2`)
     .replace(/\b\d{2,3}\+ open-source tools/g, `${roundedCount}+ open-source tools`)
-    .replace(/\(\d{2,3}\+ tools\)/g, `(${roundedCount}+ tools)`)
-    .replace(/\b\d{2,3}\+ projects across/g, `${roundedCount}+ projects across`);
+    .replace(/\(\d{2,3}\+ tools\)/g, `(${roundedCount}+ tools)`);
 
   if (writePage(indexPath, html)) {
     console.log("  ✓ Wrote index.html (stats baked)");
@@ -2887,33 +1969,24 @@ function bakeHomepageStats(repos) {
 // generated pages use (data/latest-release.json, data/repos.json). Date-stamp
 // fields (dateModified, "Updated ...") bump only when a fact actually changed,
 // so untouched builds don't fake freshness.
-function refreshHandAuthoredPages(repos) {
+function refreshHandAuthoredPages() {
   const today = new Date().toISOString().slice(0, 10);
-  const now = new Date();
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const monthShort = `${MONTHS[now.getUTCMonth()].slice(0, 3)} ${now.getUTCFullYear()}`;
-  const monthLong = `${MONTHS[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
-
-  const version = latestHermesVersion;
-  let releaseDate = today;
-  try {
-    const lr = JSON.parse(fs.readFileSync(latestReleasePath, "utf-8"));
-    if (lr.publishedAt) releaseDate = lr.publishedAt.slice(0, 10);
-  } catch {}
+  const monthLong = monthYear(today);
+  const monthShort = `${monthLong.slice(0, 3)} ${monthLong.slice(-4)}`;
+  const { version } = latestRelease;
+  const releaseDate = latestRelease.publishedAt.slice(0, 10);
   const flagship = repos.find((r) => r.owner === "NousResearch" && r.repo === "hermes-agent");
   const stars = flagship && typeof flagship.stars === "number"
     ? flagship.stars.toLocaleString("en-US")
     : null;
 
   const factRules = [
-    [/hermes·v[\d.]+/g, `hermes·${version}`],
-    [/<span id="meta-version">hermes<\/span>/g, `<span id="meta-version">hermes·${version}</span>`],
     [/Hermes Agent v[\d.]+: The Complete Beginner's Guide \([A-Za-z]{3,9} \d{4}\)/g,
       `Hermes Agent ${version}: The Complete Beginner's Guide (${monthShort})`],
     [/Hermes Agent: The Complete Beginner's Guide \([A-Za-z]{3,9} \d{4}\)/g,
       `Hermes Agent: The Complete Beginner's Guide (${monthShort})`],
     [/Hermes Agent v[\d.]+ \(latest release, [A-Za-z]+ \d{4}\)/g,
-      `Hermes Agent ${version} (latest release, ${monthLong})`],
+      `Hermes Agent ${version} (latest release, ${monthYear(releaseDate)})`],
     [/Hermes Agent v[\d.]+ \(latest release\)/g, `Hermes Agent ${version} (latest release)`],
     [/Current release is v[\d.]+ \(as of \d{4}-\d{2}-\d{2}\)/g,
       `Current release is ${version} (as of ${releaseDate})`],
@@ -2921,14 +1994,11 @@ function refreshHandAuthoredPages(repos) {
     [/Install Hermes Agent v[\d.]+ /g, `Install Hermes Agent ${version} `],
     [/This guide covers Hermes Agent <strong>v[\d.]+<\/strong>/g,
       `This guide covers Hermes Agent <strong>${version}</strong>`],
-    [/This guide covers Hermes Agent \*\*v[\d.]+\*\*/g,
-      `This guide covers Hermes Agent **${version}**`],
+    [/This guide covers Hermes Agent \*\*v[\d.]+\*\*/g, `This guide covers Hermes Agent **${version}**`],
     [/prints v[\d.]+ \(or newer\)/g, `prints ${version} (or newer)`],
     [/Supported OSes<\/strong> \(as of v[\d.]+\)/g, `Supported OSes</strong> (as of ${version})`],
-    [/Supported OSes\*\* \(as of v[\d.]+\)/g, `Supported OSes** (as of ${version})`],
     [/\d+\+ projects in the Hermes Atlas \(as of \d{4}-\d{2}-\d{2}\)/g,
       `${repos.length}+ projects in the Hermes Atlas (as of ${today})`],
-    [/real community usage as of [A-Za-z]+ \d{4}\./g, `real community usage as of ${monthLong}.`],
     [/Updated [A-Za-z]+ \d{4}\./g, `Updated ${monthLong}.`],
     [/As of [A-Za-z]+ \d{4}\. Based on/g, `As of ${monthLong}. Based on`],
     [/all \d+\+ projects in the Atlas/g, `all ${repos.length}+ projects in the Atlas`],
@@ -2957,42 +2027,84 @@ function refreshHandAuthoredPages(repos) {
     [/\*\*Last updated:\*\* \d{4}-\d{2}-\d{2}/g, `**Last updated:** ${today}`],
   ];
 
+  const undated = (text) => text.replace(/\d{4}-\d{2}-\d{2}|\b[A-Z][a-z]{2,8} \d{4}\b/g, "");
+
   console.log("\nRefreshing hand-authored guide pages...");
   for (const rel of REFRESHED_CONTENT_PATHS) {
     const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) continue;
     const original = fs.readFileSync(abs, "utf-8");
     let content = original;
     for (const [re, replacement] of factRules) {
       content = content.replace(re, replacement);
     }
-    if (content !== original) {
-      for (const [re, replacement] of dateRules) {
-        content = content.replace(re, replacement);
-      }
-      writePage(abs, content);
-      console.log(`  refreshed ${rel}`);
+    // The rules also stamp "as of" dates, which move every day on their own.
+    if (undated(content) === undated(original)) continue;
+    for (const [re, replacement] of dateRules) {
+      content = content.replace(re, replacement);
     }
+    writePage(abs, content);
+    console.log(`  refreshed ${rel}`);
+  }
+}
+
+// ── Orphan cleanup ──
+// Deletes dir/*.html pages whose slug is no longer in the data: a dropped entry
+// must not keep serving a page frozen at its last build.
+function removeOrphanPages(dir, slugs) {
+  const keep = new Set(["index", ...slugs].map((slug) => `${slug}.html`));
+  for (const file of fs.readdirSync(path.join(ROOT, dir))) {
+    if (!file.endsWith(".html") || keep.has(file)) continue;
+    fs.unlinkSync(path.join(ROOT, dir, file));
+    console.log(`  Removed orphan: ${dir}/${file}`);
   }
 }
 
 // ── Main ──
+const MAX_README_FAILURES = 10;
+
+// The README HTML already in the committed page, for offline builds and
+// READMEs GitHub will not serve. HEAD comes first so an in-progress
+// generated-page diff cannot become the next build's input; disk covers a
+// brand-new, not-yet-committed page.
+function committedReadmeHtml({ owner, repo }) {
+  const rel = `projects/${owner}/${repo}.html`;
+  let page;
+  try {
+    page = execFileSync("git", ["show", `HEAD:${rel}`], {
+      cwd: ROOT,
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+  } catch {
+    if (!fs.existsSync(path.join(ROOT, rel))) return null;
+    page = fs.readFileSync(path.join(ROOT, rel), "utf-8");
+  }
+  const match = page.match(/<section class="readme"[^>]*>([\s\S]*?)<\/section>/);
+  if (!match || match[1].includes("no-readme")) return null;
+  return prepareReadmeHtml(match[1].trim(), owner, repo);
+}
+
 async function main() {
+  const githubToken = process.env.GITHUB_TOKEN;
+  if (!githubToken) {
+    console.warn("⚠ GITHUB_TOKEN not set — rendering pages from repos.json only (no README, no live metadata). CI will re-fetch.");
+  }
+  const headers = githubToken ? githubHeaders(githubToken) : null;
+
   console.log(`Building pages for ${repos.length} repos + ${lists.length} lists...\n`);
 
   // Fetch metadata in one batch (skipped if no GITHUB_TOKEN)
   let metadata = {};
-  if (GITHUB_HEADERS) {
+  if (headers) {
     console.log("Fetching metadata via GraphQL...");
-    metadata = await fetchAllMetadata(repos, GITHUB_HEADERS);
+    metadata = await fetchAllMetadata(repos, headers);
     console.log(`  Got metadata for ${Object.keys(metadata).length} repos\n`);
 
-    // Persist refreshed stars back into repos.json. Project HTML pages render
-    // from `meta.stars`, but the homepage repo-rows and any external consumer
-    // of /data/repos.json (e.g. the MCP server) read `r.stars` — so without
-    // this writeback the public dataset silently drifts (entries added months
-    // ago kept their submitter-time star count). Scope is stars-only; every
-    // other field on the repo entry is curator-managed.
+    // Persist refreshed stars back into repos.json. Every page template and any
+    // external consumer of /data/repos.json (e.g. the MCP server) reads
+    // `r.stars`, so without this writeback the public dataset silently drifts.
+    // Scope is stars-only; every other field on the repo entry is
+    // curator-managed.
     let starsRefreshed = 0;
     for (const r of repos) {
       const liveStars = metadata[`${r.owner}/${r.repo}`]?.stars;
@@ -3015,126 +2127,72 @@ async function main() {
     console.log("Skipping GitHub metadata fetch (no token).\n");
   }
 
-  // Load generated summaries (if available)
-  let summaries = {};
-  let listSummaries = {};
-  try {
-    summaries = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "summaries.json"), "utf-8"));
-    console.log(`  Loaded ${Object.keys(summaries).length} project summaries`);
-  } catch { console.log("  No summaries.json found — pages will show README only"); }
-  try {
-    listSummaries = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "list-summaries.json"), "utf-8"));
-    console.log(`  Loaded ${Object.keys(listSummaries).length} list summaries`);
-  } catch { console.log("  No list-summaries.json found"); }
+  const summaries = readData("summaries.json");
+  const listSummaries = readData("list-summaries.json");
 
-  // Load handbook mentions (which projects are cited in The Hermes Handbook)
-  let handbookMentions = {};
-  try {
-    const hm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "handbook-mentions.json"), "utf-8"));
-    for (const entry of hm.mentions || []) {
-      handbookMentions[entry.slug] = entry;
-    }
-    console.log(`  Loaded ${Object.keys(handbookMentions).length} handbook mentions`);
-  } catch { console.log("  No handbook-mentions.json found"); }
+  // Which projects are cited in The Hermes Handbook
+  const handbookMentions = Object.fromEntries(
+    readData("handbook-mentions.json").mentions.map((entry) => [entry.slug, entry])
+  );
+  console.log(
+    `  Loaded ${Object.keys(summaries).length} project summaries, ${Object.keys(listSummaries).length} list summaries, ` +
+    `${Object.keys(handbookMentions).length} handbook mentions`
+  );
 
-  // Skills Hub data (new, hand-curated — data/skills.json). Optional until
-  // it's added; gate it here the same way validate-skills-json.js gates CI
-  // so a bad hand-edit fails the build instead of shipping silently broken.
-  const skillsPath = path.join(ROOT, "data", "skills.json");
-  let skillsModel = null;
-  if (fs.existsSync(skillsPath)) {
-    skillsData = JSON.parse(fs.readFileSync(skillsPath, "utf-8"));
-    const skillsErrors = validateSkills(skillsData, repos, useCases);
-    if (skillsErrors.length > 0) {
-      throw new Error(`data/skills.json validation failed:\n- ${skillsErrors.join("\n- ")}`);
-    }
-    // Built here, before project pages render: the per-project install box
-    // reads the same joined model the hub does.
-    skillsModel = buildSkillsModel(skillsData, repos, metadata);
-    console.log(`  Loaded data/skills.json (${skillsData.skills.length} skills)`);
-  } else {
-    console.log("  data/skills.json not present; skills hub skipped");
+  // Gate the hand-curated hub data here the same way the validators gate CI, so
+  // a bad hand-edit fails the build instead of shipping silently broken.
+  const curationErrors = [
+    ...validateSkills(skillsData, repos, useCases).map((e) => `data/skills.json: ${e}`),
+    ...validatePlugins(pluginsData).map((e) => `data/plugins.json: ${e}`),
+  ];
+  if (curationErrors.length > 0) {
+    throw new Error(`Hub data validation failed:\n- ${curationErrors.join("\n- ")}`);
   }
+  const skillsModel = buildSkillsModel(skillsData, repos);
+  const pluginsModel = buildPluginsModel(pluginsData, repos);
+  console.log(`  Loaded ${skillsData.skills.length} curated skills, ${pluginsData.plugins.length} curated plugins\n`);
 
-  // Plugins Hub data (hand-curated — data/plugins.json), gated the same way
-  // validate-plugins-json.js gates CI: a bad hand-edit fails the build.
-  const pluginsPath = path.join(ROOT, "data", "plugins.json");
-  let pluginsModel = null;
-  if (fs.existsSync(pluginsPath)) {
-    pluginsData = JSON.parse(fs.readFileSync(pluginsPath, "utf-8"));
-    const pluginsErrors = validatePlugins(pluginsData, repos);
-    if (pluginsErrors.length > 0) {
-      throw new Error(`data/plugins.json validation failed:\n- ${pluginsErrors.join("\n- ")}`);
-    }
-    pluginsModel = buildPluginsModel(pluginsData, repos);
-    console.log(`  Loaded data/plugins.json (${pluginsData.plugins.length} plugins)`);
-  } else {
-    console.log("  data/plugins.json not present; plugins hub skipped");
-  }
-  console.log();
-
-  // Ensure output directories exist
   const projectsDir = path.join(ROOT, "projects");
   const listsDir = path.join(ROOT, "lists");
   fs.mkdirSync(projectsDir, { recursive: true });
   fs.mkdirSync(listsDir, { recursive: true });
 
-  // Generate project pages
   console.log("Generating project pages...");
   let generated = 0;
-  let errors = 0;
+  let readmeFailures = 0;
 
   for (const repo of repos) {
     const key = `${repo.owner}/${repo.repo}`;
     const meta = metadata[key] || {};
 
-    // Fetch README, or extract from existing page if offline
     let readmeHtml = null;
-    if (GITHUB_HEADERS) {
-      const readmeRaw = await fetchReadme(repo.owner, repo.repo, GITHUB_HEADERS);
+    if (headers) {
+      let readmeRaw;
+      try {
+        readmeRaw = await fetchReadme(repo.owner, repo.repo, headers);
+      } catch (e) {
+        // One unreachable README (a takedown, a blip) keeps its last version.
+        // Many mean GitHub is down or the token is bad, so stop.
+        if (++readmeFailures > MAX_README_FAILURES) throw e;
+        console.warn(`  ${e.message}; keeping the committed README`);
+        readmeHtml = committedReadmeHtml(repo);
+      }
       if (readmeRaw) {
         try {
-          currentRawBase = `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/main/`;
-          const readmeFixed = rewriteRelativeUrls(readmeRaw, repo.owner, repo.repo);
-          readmeHtml = sanitizeReadmeHtml(marked.parse(readmeFixed));
+          readmeHtml = renderReadme(readmeRaw, repo.owner, repo.repo);
         } catch (e) {
           console.warn(`  Markdown parse error for ${key}: ${e.message}`);
         }
       }
     } else {
-      // Offline: reuse the README HTML already baked into the committed page.
-      // The online renderer has already demoted its headings exactly once; doing
-      // that again on every local build progressively collapses h2→h3→...→h6.
-      // Prefer HEAD so an in-progress generated-page diff cannot become the next
-      // build's input. Fall back to disk for a brand-new, not-yet-committed page.
-      const existingPath = path.join(projectsDir, repo.owner, `${repo.repo}.html`);
-      if (fs.existsSync(existingPath)) {
-        try {
-          const rel = path.relative(ROOT, existingPath).split(path.sep).join("/");
-          let existing;
-          try {
-            existing = execFileSync("git", ["show", `HEAD:${rel}`], {
-              cwd: ROOT,
-              encoding: "utf-8",
-              stdio: ["ignore", "pipe", "ignore"],
-            });
-          } catch {
-            existing = fs.readFileSync(existingPath, "utf-8");
-          }
-          const match = existing.match(/<section class="readme"[^>]*>([\s\S]*?)<\/section>/);
-          if (match && !match[1].includes("no-readme")) {
-            readmeHtml = sanitizeReadmeHtml(match[1].trim());
-          }
-        } catch {}
-      }
+      readmeHtml = committedReadmeHtml(repo);
     }
 
-    // Get related repos (same category)
     const relatedRepos = repos
-      .filter((r) => r.category === repo.category)
-      .map((r) => ({ ...r, meta: metadata[`${r.owner}/${r.repo}`] }));
+      .filter((r) => r.category === repo.category && r !== repo)
+      .sort((a, b) => b.stars - a.stars)
+      .slice(0, 8);
 
-    // Generate HTML
     const html = renderProjectPage(
       repo,
       { ...repo, ...meta },
@@ -3142,10 +2200,9 @@ async function main() {
       relatedRepos,
       summaries[key] || null,
       handbookMentions[key] || null,
-      skillsModel?.byKey.get(key) || null
+      skillsModel.byKey.get(key) || null
     );
 
-    // Write file
     const ownerDir = path.join(projectsDir, repo.owner);
     fs.mkdirSync(ownerDir, { recursive: true });
     writePage(path.join(ownerDir, `${repo.repo}.html`), html);
@@ -3154,10 +2211,10 @@ async function main() {
     process.stdout.write(`  ${generated}/${repos.length} ${key}\r`);
 
     // Small delay to be polite to GitHub API (only if fetching)
-    if (GITHUB_HEADERS) await new Promise((r) => setTimeout(r, 100));
+    if (headers) await new Promise((r) => setTimeout(r, 100));
   }
 
-  console.log(`\n  Generated ${generated} project pages (${errors} errors)\n`);
+  console.log(`\n  Generated ${generated} project pages\n`);
 
   // ── Orphan cleanup ──
   // Delete any project HTML whose owner/repo no longer appears in repos.json.
@@ -3188,27 +2245,21 @@ async function main() {
     console.log(`  Cleaned up ${orphansRemoved} orphan project page(s)\n`);
   }
 
-  // Sync homepage repo-rows from repos.json (auto-discovered repos only update
-  // data/repos.json; index.html drifts unless this catches missing entries)
-  bakeHomepageStats(repos);
+  bakeHomepageStats();
 
   // Re-stamp version/star/date facts in hand-authored guide pages + drafts.
   // Must run before writeLlmsFiles (which bundles the drafts and guide HTML)
   // and before generateSitemap (so refreshed pages get today's lastmod).
-  refreshHandAuthoredPages(repos);
+  refreshHandAuthoredPages();
 
   // Apply the canonical navigation + compact icon theme control to every
   // hand-authored surface after its content freshness pass.
   refreshSiteChrome();
 
-  // Generate list pages
   console.log("Generating list pages...");
   for (const list of lists) {
     const matchedRepos = repos
-      .filter((r) => {
-        if (list.filter?.category) return r.category === list.filter.category;
-        return false;
-      })
+      .filter((r) => r.category === list.filter.category)
       .map((r) => ({
         ...r,
         meta: metadata[`${r.owner}/${r.repo}`],
@@ -3219,124 +2270,89 @@ async function main() {
     console.log(`  ${list.slug} (${matchedRepos.length} repos)`);
   }
 
-  // Generate the lists index page (/lists/)
   writePage(path.join(listsDir, "index.html"), renderListsIndex(lists, repos));
+  removeOrphanPages("lists", lists.map((list) => list.slug));
 
   // Full catalog page (/ecosystem/) — generated from repos.json + categories.json
   console.log("\nGenerating /ecosystem/ catalog page...");
   const ecosystemDir = path.join(ROOT, "ecosystem");
-  if (!fs.existsSync(ecosystemDir)) fs.mkdirSync(ecosystemDir, { recursive: true });
+  fs.mkdirSync(ecosystemDir, { recursive: true });
   writePage(path.join(ecosystemDir, "index.html"), renderEcosystemPage(repos));
-  console.log(`  index (${lists.length} lists)`);
 
   // Generate use-case pages (/use-cases/)
-  if (useCases.length > 0) {
-    console.log("\nGenerating use-case pages...");
-    const useCasesDir = path.join(ROOT, "use-cases");
-    fs.mkdirSync(useCasesDir, { recursive: true });
+  console.log("\nGenerating use-case pages...");
+  const useCasesDir = path.join(ROOT, "use-cases");
+  fs.mkdirSync(useCasesDir, { recursive: true });
 
-    const repoIndex = new Map(repos.map((r) => [`${r.owner}/${r.repo}`, r]));
-    const storyIndex = new Map(userStories.map((s) => [s.id, s]));
+  const repoIndex = new Map(repos.map((r) => [`${r.owner}/${r.repo}`, r]));
+  const storyIndex = new Map(userStories.map((s) => [s.id, s]));
 
-    for (const useCase of useCases) {
-      // Relate by shared story category first (same demand cluster), then fall
-      // back to shared catalog categories so every page links onward.
-      const ucCategories = new Set(
-        useCase.stack
-          .map((s) => repoIndex.get(`${s.owner}/${s.repo}`)?.category)
-          .filter(Boolean)
-      );
-      const related = useCases
-        .filter((other) => other.slug !== useCase.slug)
-        .map((other) => {
-          const sharedStory = (other.storyCategories || []).filter((c) =>
-            (useCase.storyCategories || []).includes(c)
-          ).length;
-          const sharedCats = other.stack.filter((s) =>
-            ucCategories.has(repoIndex.get(`${s.owner}/${s.repo}`)?.category)
-          ).length;
-          return { other, score: sharedStory * 10 + sharedCats };
-        })
-        .sort((a, b) => b.score - a.score || a.other.slug.localeCompare(b.other.slug))
-        .slice(0, 3)
-        .map((x) => x.other);
+  for (const useCase of useCases) {
+    // Relate by shared story category first (same demand cluster), then fall
+    // back to shared catalog categories so every page links onward.
+    const ucCategories = new Set(
+      useCase.stack
+        .map((s) => repoIndex.get(`${s.owner}/${s.repo}`)?.category)
+        .filter(Boolean)
+    );
+    const related = useCases
+      .filter((other) => other.slug !== useCase.slug)
+      .map((other) => {
+        const sharedStory = (other.storyCategories || []).filter((c) =>
+          (useCase.storyCategories || []).includes(c)
+        ).length;
+        const sharedCats = other.stack.filter((s) =>
+          ucCategories.has(repoIndex.get(`${s.owner}/${s.repo}`)?.category)
+        ).length;
+        return { other, score: sharedStory * 10 + sharedCats };
+      })
+      .sort((a, b) => b.score - a.score || a.other.slug.localeCompare(b.other.slug))
+      .slice(0, 3)
+      .map((x) => x.other);
 
-      const html = renderUseCasePage(useCase, repoIndex, storyIndex, related);
-      writePage(path.join(useCasesDir, `${useCase.slug}.html`), html);
-      const citedCount = useCase.evidence.filter((id) => storyIndex.has(id)).length;
-      console.log(`  ${useCase.slug} (${useCase.stack.length} repos, ${citedCount} stories)`);
-    }
-
-    writePage(path.join(useCasesDir, "index.html"), renderUseCasesIndex(useCases, storyIndex));
-    console.log(`  index (${useCases.length} use cases)`);
-
-    // Orphan cleanup — a slug removed from data/use-cases.json must not keep
-    // serving a stale bundle (same failure mode as PR #148 on project pages).
-    const canonicalUseCases = new Set([
-      "index.html",
-      ...useCases.map((uc) => `${uc.slug}.html`),
-    ]);
-    for (const file of fs.readdirSync(useCasesDir)) {
-      if (!file.endsWith(".html") || canonicalUseCases.has(file)) continue;
-      fs.unlinkSync(path.join(useCasesDir, file));
-      console.log(`  Removed orphan: use-cases/${file}`);
-    }
-  } else {
-    console.log("\nNo data/use-cases.json found — skipping use-case pages");
+    const html = renderUseCasePage(useCase, repoIndex, storyIndex, related);
+    writePage(path.join(useCasesDir, `${useCase.slug}.html`), html);
+    const citedCount = useCase.evidence.filter((id) => storyIndex.has(id)).length;
+    console.log(`  ${useCase.slug} (${useCase.stack.length} repos, ${citedCount} stories)`);
   }
+
+  writePage(path.join(useCasesDir, "index.html"), renderUseCasesIndex(useCases, storyIndex));
+  console.log(`  index (${useCases.length} use cases)`);
+
+  removeOrphanPages("use-cases", useCases.map((uc) => uc.slug));
 
   // Generate the Skills Hub (/skills/ + /skills/for-*)
-  if (skillsModel) {
-    console.log("\nGenerating skills hub...");
-    const skillsDir = path.join(ROOT, "skills");
-    fs.mkdirSync(skillsDir, { recursive: true });
+  console.log("\nGenerating skills hub...");
+  const skillsDir = path.join(ROOT, "skills");
+  fs.mkdirSync(skillsDir, { recursive: true });
 
-    writePage(path.join(skillsDir, "index.html"), renderSkillsHub(skillsData, skillsModel));
-    console.log(`  index (${skillsModel.entries.length} curated, ${skillsModel.catalog.length} in catalog)`);
+  writePage(path.join(skillsDir, "index.html"), renderSkillsHub(skillsData, skillsModel));
+  console.log(`  index (${skillsModel.entries.length} curated, ${skillsModel.catalog.length} in catalog)`);
 
-    for (const group of skillsModel.groups) {
-      const others = skillsModel.groups.filter((g) => g.slug !== group.slug);
-      const html = renderSkillsUseCasePage(skillsData, group, others);
-      writePage(path.join(skillsDir, `for-${group.slug}.html`), html);
-      console.log(`  for-${group.slug} (${group.entries.length} picks)`);
-    }
-
-    // Orphan cleanup — a group removed from data/skills.json must not keep
-    // serving a stale page (same failure mode as PR #148 on project pages).
-    const canonicalSkills = new Set([
-      "index.html",
-      ...skillsModel.groups.map((g) => `for-${g.slug}.html`),
-    ]);
-    for (const file of fs.readdirSync(skillsDir)) {
-      if (!file.endsWith(".html") || canonicalSkills.has(file)) continue;
-      fs.unlinkSync(path.join(skillsDir, file));
-      console.log(`  Removed orphan: skills/${file}`);
-    }
-  } else {
-    console.log("\nNo data/skills.json found — skipping skills hub");
+  for (const group of skillsModel.groups) {
+    const others = skillsModel.groups.filter((g) => g.slug !== group.slug);
+    const html = renderSkillsUseCasePage(skillsData, group, others);
+    writePage(path.join(skillsDir, `for-${group.slug}.html`), html);
+    console.log(`  for-${group.slug} (${group.entries.length} picks)`);
   }
+
+  removeOrphanPages("skills", skillsModel.groups.map((g) => `for-${g.slug}`));
 
   // Generate the Plugins Hub (/plugins/) — one page, no per-group subpages.
-  if (pluginsModel) {
-    console.log("\nGenerating plugins hub...");
-    const pluginsDir = path.join(ROOT, "plugins");
-    fs.mkdirSync(pluginsDir, { recursive: true });
-    writePage(path.join(pluginsDir, "index.html"), renderPluginsHub(pluginsData, pluginsModel));
-    console.log(`  index (${pluginsModel.entries.length} plugins, ${pluginsModel.groups.length} groups)`);
-  }
+  console.log("\nGenerating plugins hub...");
+  const pluginsDir = path.join(ROOT, "plugins");
+  fs.mkdirSync(pluginsDir, { recursive: true });
+  writePage(path.join(pluginsDir, "index.html"), renderPluginsHub(pluginsData, pluginsModel));
+  console.log(`  index (${pluginsModel.entries.length} plugins, ${pluginsModel.groups.length} groups)`);
 
-  // Generate reports index page
-  if (reports.length > 0) {
-    console.log("\nGenerating reports index...");
-    const reportsDir = path.join(ROOT, "reports");
-    fs.mkdirSync(reportsDir, { recursive: true });
-    writePage(path.join(reportsDir, "index.html"), renderReportsIndex(reports));
-    console.log(`  reports/index.html (${reports.length} reports)`);
-  }
+  console.log("\nGenerating reports index...");
+  const reportsDir = path.join(ROOT, "reports");
+  fs.mkdirSync(reportsDir, { recursive: true });
+  writePage(path.join(reportsDir, "index.html"), renderReportsIndex(reports));
+  console.log(`  reports/index.html (${reports.length} reports)`);
 
-  // Generate sitemap
   console.log("\nGenerating sitemap.xml...");
-  const sitemap = generateSitemap(repos, lists, reports, useCases, skillsModel?.groups || [], !!pluginsModel);
+  const sitemap = generateSitemap();
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap, "utf-8");
   console.log(`  ${(sitemap.match(/<url>/g) || []).length} URLs (${changedPages.size} pages changed this build)`);
 
@@ -3345,7 +2361,7 @@ async function main() {
 
   // Generate llms.txt + llms-full.txt for LLM / agent ingestion (llmstxt.org)
   console.log("\nGenerating llms.txt + llms-full.txt...");
-  writeLlmsFiles(repos, lists, summaries, reports);
+  writeLlmsFiles(summaries);
 
   // Generate rss.xml — last-30 new repo additions (addedAt derived from git log)
   console.log("\nGenerating rss.xml...");

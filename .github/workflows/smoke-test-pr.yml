@@ -5,24 +5,16 @@ name: PR Preview Smoke Test
 # missing generated pages, sitemap drift, broken critical pages, and stale links
 # should fail the PR instead of becoming a production revert.
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'data/**'
-      - 'projects/**'
-      - 'guide/**'
-      - 'dev/**'
-      - 'lists/**'
-      - 'use-cases/**'
-      - '*.html'
+      - 'assets/**'
+      - '**/*.html'
       - '*.xml'
       - 'llms.txt'
       - 'robots.txt'
-      - 'index.html'
       - 'vercel.json'
       - 'lib/**'
       - 'api/**'
@@ -41,7 +33,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
       pull-requests: write
       statuses: read
 
@@ -138,7 +129,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
-            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is not set"
+            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is not set (repo secret missing, or this is a fork PR: secrets are withheld from forks)"
             exit 1
           fi
           deployed_repos="$(mktemp)"
@@ -165,13 +156,12 @@ jobs:
           exit 1
 
       - name: Run smoke test against preview
-        id: smoke
         # Pass the preview URL via env, never interpolated straight into the
         # shell command.
         #
         # VERCEL_AUTOMATION_BYPASS_SECRET: preview deployments sit behind
         # Vercel Authentication; the script sends the secret as the
-        # x-vercel-protection-bypass header. Guarded loudly below — without it
+        # x-vercel-protection-bypass header. The step above fails loudly if it is unset: without it
         # every probe would 401 and the failure cause would be unobvious.
         # NOTE: secrets are not available to PRs from forks, so fork-submitted
         # PRs fail here by design (fork previews also require manual
@@ -186,10 +176,6 @@ jobs:
           VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           set -o pipefail
-          if [ -z "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
-            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET is not set (repo secret missing, or this is a fork PR — secrets are withheld from forks). Preview probes would all 401."
-            exit 1
-          fi
           node scripts/smoke-test-prod.js \
             --base "$SMOKE_BASE" \
             --sample "25" \

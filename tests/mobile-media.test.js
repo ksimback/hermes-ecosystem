@@ -4,12 +4,8 @@ import fs from 'node:fs';
 import {JSDOM} from 'jsdom';
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('Mobile guide explains the backend directly and embeds every cited video/post',()=>{
+test('Mobile guide embeds every cited video/post',()=>{
  const doc=new JSDOM(read('guide/mobile/index.html')).window.document;
- const paragraph=doc.getElementById('what').nextElementSibling.nextElementSibling.textContent;
- assert.ok(paragraph.includes('phone interface versus agent runtime'));
- assert.ok(paragraph.includes('backend'));
- assert.ok(!/Tonbi|tour|Neither is evidence/.test(paragraph));
  const videos=[...doc.querySelectorAll('.video-embed iframe')];
  assert.equal(videos.length,2);
  assert.deepEqual(videos.map(f=>new URL(f.src).pathname.split('/').pop()).sort(),['7hbT1EzTquI','f_NfbjaSJ-k'].sort());

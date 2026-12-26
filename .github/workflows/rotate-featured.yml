@@ -20,23 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
     steps:
-      # main is protected by a ruleset (PR + unit tests). Bot writes to main
-      # use the Hermes Atlas Bot app, which is on the bypass list; [skip ci]
-      # on its commits keeps today's behaviour (bot pushes trigger no other
-      # workflows; follow-ups are dispatched explicitly).
-      - name: Mint Atlas bot token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
-          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
-
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -46,7 +34,18 @@ jobs:
       - name: Rotate featured pick
         run: node scripts/rotate-featured.js --auto
 
+      # Minted this late for the reason given in scripts/push-main.sh.
+      - name: Mint Atlas bot token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
+          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Commit + push if changed
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "Hermes Atlas Bot"
           git config user.email "bot@hermesatlas.com"
@@ -56,48 +55,4 @@ jobs:
             exit 0
           fi
           git commit -m "Rotate featured community pick [skip ci]"
-          # main can move during the run (other bot workflows); mirror the
-          # rebase-retry pattern used by the other pushing workflows.
-          for attempt in 1 2 3; do
-            if git push; then
-              echo "Pushed on attempt $attempt"
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt) — pulling --rebase and retrying"
-            git pull --rebase origin main || { echo "Rebase failed — aborting"; exit 1; }
-          done
-          echo "Push failed after 3 attempts"
-          exit 1
-
-      - name: Close prior failure alert after recovery
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue list --state open --label workflow-issue --search '"[Workflow] rotate-featured failed" in:title' --json number --jq '.[].number' |
-            while read issue; do
-              gh issue close "$issue" --comment "Recovered in workflow run ${GITHUB_RUN_ID}."
-            done
-
-      - name: Escalate on failure
-        if: failure()
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const wf = 'rotate-featured';
-            const title = `[Workflow] ${wf} failed`;
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const body = `The **${wf}** workflow failed.\n\n**Run:** ${runUrl}\n\nCheck the run log (picker found no eligible repo, or the push-retry loop).`;
-            const existing = await github.rest.issues.listForRepo({
-              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'workflow-issue'
-            });
-            const match = existing.data.find(i => i.title === title);
-            if (match) {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner, repo: context.repo.repo, issue_number: match.number, body
-              });
-            } else {
-              await github.rest.issues.create({
-                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['workflow-issue']
-              });
-            }
+          bash scripts/push-main.sh

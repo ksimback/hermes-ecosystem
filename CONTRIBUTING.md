@@ -11,25 +11,32 @@ Found a Hermes Agent project that should be on the map?
 3. Pick a category
 4. Submit
 
-That's it. Our automation fetches the repo metadata, runs a basic security check, and generates a PR. We review and merge if it passes our criteria.
+That's it. Automation fetches the repo's metadata, comments a report on your issue, and then does one of these things:
+
+- **No warnings:** the repo is published automatically. No maintainer looks at it first.
+- **Warnings:** a draft PR is opened and waits for a maintainer. You get a warning if the repo is a fork, has 0 stars, was created before July 22, 2025, or does not mention "hermes" or "nous" in its description, topics, or README.
+- **Already listed:** the issue is closed.
+- **No description on GitHub:** nothing is published, because the catalog shows that description. Add one and edit the issue to check it again.
+
+These checks read metadata and the README only. Nobody audits the code, and a listing is not a security endorsement. The criteria below still apply after publication: we remove entries that don't meet them.
 
 ### What gets included
 
 - Must be specifically built for or integrated with Hermes Agent
-- Created after July 22, 2025 (Hermes Agent launch date)
+- Created after July 22, 2025 (Hermes Agent repo creation date)
 - Not a personal pet project or homework assignment
 - Shows genuine effort and adds value to the ecosystem
 - Has at least 1 GitHub star (exceptions for official/notable projects)
-- Passes a basic security review (no obfuscated code, credential harvesting, etc.)
+- No sign of malicious behavior (obfuscated code, credential harvesting, etc.)
 
 ### What gets excluded
 
 - Direct forks of hermes-agent without meaningful changes
 - Repos that happen to use the word "hermes" but are unrelated to Nous Research
 - Abandoned projects (no commits in 3+ months, broken README)
-- Repos that fail security review
+- Repos found to be malicious or unsafe to run
 
-Security review is an admission gate, not public profile copy. Keep curator review notes and reproduction details in private review records, never in `data/repos.json`, project pages, featured blurbs, or generated public context. Publish a project only when its risk is acceptable; withhold or remove it when concerns are serious enough to block inclusion. Do not use a public warning as a substitute for that decision.
+A security concern decides whether a project is listed; it is not public profile copy. Keep curator review notes and reproduction details in private review records, never in `data/repos.json`, project pages, featured blurbs, or generated public context. Publish a project only when its risk is acceptable; withhold or remove it when concerns are serious enough to block inclusion. Do not use a public warning as a substitute for that decision.
 
 ## Submit Documentation
 
@@ -76,8 +83,8 @@ If you'd rather open a PR instead of an issue:
   "category": "Skills & Skill Registries"
 }
 ```
-2. Add the corresponding `<a>` element to `index.html` in the correct category section
-3. Open a PR
+2. Run `node scripts/validate-repos-json.js`
+3. Open a PR. No HTML edits are needed: the `/ecosystem/` and project pages are regenerated after merge
 
 ### Adding documentation directly
 
@@ -113,7 +120,7 @@ They live in [`data/use-cases.json`](./data/use-cases.json) and are gated by
 How the existing set was derived, and how to derive a new one:
 
 1. **Start from demand, not from the catalog.** `data/user-stories.json` mirrors
-   Nous's community story corpus (262 stories, 15 categories, MIT — refresh it with
+   Nous's community story corpus (MIT — refresh it with
    `node scripts/sync-user-stories.js`). Group the headlines by category and look
    for an outcome that recurs across several independent stories. If you can only
    find one story, it isn't a use case yet.

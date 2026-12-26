@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/memory">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Memory+%26+cross-session+recall&amp;subtitle=How+Hermes+remembers+you+across+sessions+%E2%80%94+the+developer+tutorial.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "How Hermes Agent remembers you across sessions: durable MEMORY.md and USER.md notes, FTS5 full-text search over every past conversation, and pluggable memory providers. Module 5 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=Memory+%26+cross-session+recall&subtitle=How+Hermes+remembers+you+across+sessions.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/memory" }
@@ -122,7 +122,7 @@
 </tbody>
 </table>
 
-<p>The agent doesn't hand-edit these with a text editor the way you would — it uses a dedicated tool. Look at <code>tools/memory_tool.py</code>: it exposes a <code>memory</code> tool with a small set of <em>actions</em> (<code>add</code>, <code>replace</code>, <code>remove</code>) aimed at a <em>target</em> of either <code>memory</code> or <code>user</code>. So "remember that I prefer X" becomes an <code>add</code> against the <code>user</code> target; "actually, scratch that earlier note" becomes a <code>remove</code> or <code>replace</code> against <code>memory</code>.</p>
+<p>The agent doesn't hand-edit these with a text editor the way you would — it uses a dedicated tool. Look at <code>tools/memory_tool.py</code>: it exposes a <code>memory</code> tool with a small set of <em>actions</em> (<code>add</code>, <code>patch</code>, <code>remove</code>) aimed at a <em>target</em> of either <code>memory</code> or <code>user</code>. So "remember that I prefer X" becomes an <code>add</code> against the <code>user</code> target; "actually, scratch that earlier note" becomes a <code>remove</code>, or a <code>patch</code> that rewrites one span inside the entry, against <code>memory</code>.</p>
 
 <p>One design choice matters a lot here: <strong>these files are capped.</strong> They're deliberately kept small. That's not a limitation that snuck in — it's the whole point. Memory here is meant to be a tight, high-signal <em>summary</em> the agent re-reads every single session, not a junk drawer it dumps everything into. A short, sharp notebook is more useful than a 400-page one nobody can skim.</p>
 
@@ -170,7 +170,7 @@
   <li><strong>Honcho</strong> — does <em>dialectic user modeling</em>: instead of static notes, it builds an evolving "theory of mind" about the user that sharpens over time. (<a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho" target="_blank" rel="noopener">Honcho docs</a>.)</li>
   <li><strong>Mem0, Hindsight</strong>, and others — alternative external memory services you can plug in through the same interface.</li>
 </ul>
-<p>This is squarely a developer hook. We'll come back to writing your own <em>memory provider plugin</em> in <a href="/dev/building-on-hermes">Module 7</a> — for now, just know the door exists and it's a clean, single-interface door.</p>
+<p>This is squarely a developer hook. Plugins in general come up in <a href="/dev/building-on-hermes">Module 7</a>, and the official <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/memory-provider-plugin" target="_blank" rel="noopener">memory provider plugin guide</a> covers writing your own — for now, just know the door exists and it's a clean, single-interface door.</p>
 
 <h2>Putting the three layers together</h2>
 <p>Three layers, three jobs. The skill is knowing which one answers which kind of question:</p>
@@ -201,7 +201,7 @@
 <h2>Key takeaways</h2>
 <ul>
   <li>Hermes has <strong>three memory layers</strong>: durable notes (<code>MEMORY.md</code>), a model of you (<code>USER.md</code>), and full-text search over every past conversation (<code>state.db</code>).</li>
-  <li>The notes are <strong>plain Markdown</strong> under <code>~/.hermes/memories/</code>, edited via the <code>memory</code> tool (<code>add</code>/<code>replace</code>/<code>remove</code>) and kept <strong>deliberately small</strong>.</li>
+  <li>The notes are <strong>plain Markdown</strong> under <code>~/.hermes/memories/</code>, edited via the <code>memory</code> tool (<code>add</code>/<code>patch</code>/<code>remove</code>) and kept <strong>deliberately small</strong>.</li>
   <li>The agent <strong>nudges itself</strong> to persist durable facts; <strong>memory = facts</strong>, <strong>skills = procedures</strong> (the Module 4 loop).</li>
   <li>Memory in the system prompt is a <strong>frozen snapshot</strong> per session — to protect the prompt cache. New writes land on disk now, appear in the header next session.</li>
   <li>Session search is <strong>Ctrl-F over your whole chat history</strong>, with snippet + bookends for context.</li>
@@ -210,7 +210,7 @@
 
 <blockquote><strong>Quick check</strong> — You tell Hermes "always call me by my first name," and a moment later it still uses your full name. Is memory broken? <br><br><em>Answer:</em> No — this is the frozen-snapshot behavior. The preference <em>was</em> saved to disk (and is visible in the memory tool's output), but the copy baked into the system prompt was snapshotted at the start of this session and won't update mid-session — that's deliberate, to protect the prompt cache. Start a <strong>new</strong> session and the first-name preference will be in the prompt header from turn one.</blockquote>
 
-<blockquote><strong>Pair with your AI</strong> — Trace the memory machinery in the real repo: <em>"In github.com/NousResearch/hermes-agent, walk me through how a fact gets remembered. Start at tools/memory_tool.py (the add/replace/remove actions and the memory vs user targets), then agent/memory_manager.py (how it syncs around turns), and finally show me where MEMORY.md/USER.md get read back into the system prompt. Explain the 'frozen snapshot' behavior in terms of prompt caching. I'm a product builder, keep it conceptual."</em></blockquote>
+<blockquote><strong>Pair with your AI</strong> — Trace the memory machinery in the real repo: <em>"In github.com/NousResearch/hermes-agent, walk me through how a fact gets remembered. Start at tools/memory_tool.py (the add/patch/remove actions and the memory vs user targets), then agent/memory_manager.py (how it syncs around turns), and finally show me where MEMORY.md/USER.md get read back into the system prompt. Explain the 'frozen snapshot' behavior in terms of prompt caching. I'm a product builder, keep it conceptual."</em></blockquote>
 
 <div class="article-footer">
   <p><a class="back-link" href="/dev/skills">← Module 4 · Skills</a></p>
@@ -238,5 +238,7 @@
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

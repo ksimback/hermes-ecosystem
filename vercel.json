@@ -5,90 +5,89 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/reports/state-of-hermes-q1-2026",
+      "source": "/reports/state-of-hermes-q1-2026{/}?",
       "destination": "/reports/state-of-hermes-april-2026",
       "permanent": true
     },
     {
-      "source": "/projects/EKKOLearnAI/hermes-studio",
+      "source": "/projects/EKKOLearnAI/hermes-studio{/}?",
       "destination": "/projects/EKKOLearnAI/ekko-studio",
       "permanent": true
     },
     {
-      "source": "/projects/alias8818/hermes-tool-slimmer",
+      "source": "/projects/alias8818/hermes-tool-slimmer{/}?",
       "destination": "/projects/aliasocracy/hermes-tool-slimmer",
       "permanent": true
     },
     {
-      "source": "/projects/conorbronsdon/claude-context-os",
+      "source": "/projects/conorbronsdon/claude-context-os{/}?",
       "destination": "/projects/conorbronsdon/agent-context-os",
       "permanent": true
     },
     {
-      "source": "/projects/Eynzof/hermes-agent-cn-desktop",
+      "source": "/projects/Eynzof/hermes-agent-cn-desktop{/}?",
       "destination": "/projects/Eynzof/Hermes-CN-Desktop",
       "permanent": true
     },
     {
-      "source": "/projects/Agent-3-7/minions",
+      "source": "/projects/Agent-3-7/minions{/}?",
       "destination": "/projects/agent37-platform/minions",
       "permanent": true
     },
     {
-      "source": "/projects/roli-lpci/lintlang",
+      "source": "/projects/roli-lpci/lintlang{/}?",
       "destination": "/projects/hermes-labs-ai/lintlang",
       "permanent": true
     },
     {
-      "source": "/projects/clawshell/clawshell",
+      "source": "/projects/clawshell/clawshell{/}?",
       "destination": "/projects/runta-dev/clawshell",
       "permanent": true
     },
     {
-      "source": "/projects/EKKOLearnAI/hermes-web-ui",
+      "source": "/projects/EKKOLearnAI/hermes-web-ui{/}?",
       "destination": "/projects/EKKOLearnAI/ekko-studio",
       "permanent": true
     },
     {
-      "source": "/projects/keepnotes-ai/keep",
+      "source": "/projects/keepnotes-ai/keep{/}?",
       "destination": "/projects/generalbusiness-ai/keep",
       "permanent": true
     },
     {
-      "source": "/projects/AxDSan/mnemosyne",
+      "source": "/projects/AxDSan/mnemosyne{/}?",
       "destination": "/projects/mnemosyne-oss/mnemosyne",
       "permanent": true
     },
     {
-      "source": "/projects/rookiemann/portable-hermes-agent",
+      "source": "/projects/rookiemann/portable-hermes-agent{/}?",
       "destination": "/projects/aivrar/portable-hermes-agent",
       "permanent": true
     },
     {
-      "source": "/projects/xintaofei/codeg",
+      "source": "/projects/xintaofei/codeg{/}?",
       "destination": "/projects/spacering-net/codeg",
       "permanent": true
     },
     {
-      "source": "/projects/Sahil-SS9/hermes-multichannel-prompt-optimizer",
+      "source": "/projects/Sahil-SS9/hermes-multichannel-prompt-optimizer{/}?",
       "destination": "/ecosystem",
       "permanent": false
     },
     {
-      "source": "/projects/335234131/agent-browser-mcp",
+      "source": "/projects/335234131/agent-browser-mcp{/}?",
       "destination": "/projects/Azheyc/agent-browser-mcp",
       "permanent": true
     },
     {
-      "source": "/projects/scavio-ai/hermes-agent",
+      "source": "/projects/scavio-ai/hermes-agent{/}?",
       "destination": "/projects/scavio-ai/scavio-hermes-skill",
       "permanent": true
     }
   ],
   "functions": {
     "api/*.js": {
-      "maxDuration": 60,
-      "includeFiles": "data/use-cases.json"
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -98,14 +97,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=300, s-maxage=3600"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "https://hermesatlas.com"
-        },
-        {
-          "key": "Vary",
-          "value": "Origin"
         }
       ]
     },
@@ -126,11 +117,20 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
         },
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, s-maxage=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(drafts|lib|repos|research|scripts|tests)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },

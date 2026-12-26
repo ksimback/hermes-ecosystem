@@ -4,17 +4,7 @@ import {
   buildHistoryStatus,
   createStarsHistoryHandler,
 } from "../api/stars-history.js";
-
-function responseRecorder() {
-  return {
-    statusCode: null,
-    headers: {},
-    body: null,
-    setHeader(name, value) { this.headers[name] = value; },
-    status(code) { this.statusCode = code; return this; },
-    json(value) { this.body = value; return this; },
-  };
-}
+import { responseRecorder } from "./response-recorder.js";
 
 test("buildHistoryStatus distinguishes fresh, stale, and missing histories", () => {
   const now = new Date("2026-07-14T12:00:00Z");
@@ -68,5 +58,24 @@ test("history backend failure returns HTTP 503 with explicit degraded state", as
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.source, "unavailable");
   assert.equal(res.body.stale, true);
+  assert.equal(res.headers["Cache-Control"], "no-store");
+});
+
+test("an unreachable Redis is a 503 that is not cached, not an empty 200", async () => {
+  const handler = createStarsHistoryHandler({
+    rateLimitImpl: async () => ({ allowed: true }),
+    kvGetImpl: async () => null, // what kvGet returns on a connection error
+  });
+  const res = responseRecorder();
+  await handler({ query: { days: "3" }, headers: {} }, res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.headers["Cache-Control"], "no-store");
+});
+
+test("a rate-limited response is not cached", async () => {
+  const handler = createStarsHistoryHandler({ rateLimitImpl: async () => ({ allowed: false }) });
+  const res = responseRecorder();
+  await handler({ query: {}, headers: {} }, res);
+  assert.equal(res.statusCode, 429);
   assert.equal(res.headers["Cache-Control"], "no-store");
 });

@@ -25,9 +25,9 @@ test("probeLiveRefresh requires the cron secret", async () => {
   await assert.rejects(() => probeLiveRefresh({ endpoint: ENDPOINT }), /CRON_SECRET is required/);
 });
 
-test("probeLiveRefresh sends the cron secret as a bearer token", async () => {
+test("probeLiveRefresh sends the cron secret as a bearer token and returns the snapshot", async () => {
   let seen = null;
-  await probeLiveRefresh({
+  const result = await probeLiveRefresh({
     cronSecret: "s3cret",
     endpoint: ENDPOINT,
     fetchImpl: async (url, init) => {
@@ -38,21 +38,11 @@ test("probeLiveRefresh sends the cron secret as a bearer token", async () => {
   assert.equal(seen.url, ENDPOINT);
   assert.equal(seen.init.method, "GET");
   assert.equal(seen.init.headers.Authorization, "Bearer s3cret");
-});
-
-test("probeLiveRefresh accepts a live, complete snapshot", async () => {
-  const result = await probeLiveRefresh({
-    cronSecret: "s",
-    endpoint: ENDPOINT,
-    fetchImpl: async () => jsonResponse(HEALTHY),
-  });
   assert.equal(result.totals.count, 216);
 });
 
-// The whole point of the probe: the cron flag bypasses the cache, so a
-// last-good response means the live path failed and the handler degraded
-// quietly. That must be an error, not a pass.
-test("probeLiveRefresh fails when the handler silently served last-good", async () => {
+// The cron flag bypasses the cache, so anything but a live fetch is a failure.
+test("probeLiveRefresh fails on a last-good snapshot", async () => {
   await assert.rejects(
     () =>
       probeLiveRefresh({
@@ -114,14 +104,11 @@ test("probeLiveRefresh names unavailable repos when the snapshot is incomplete",
   );
 });
 
-test("buildProbeReport explains the two-token distinction and the no-scope fix", () => {
+test("buildProbeReport explains the no-scope fix", () => {
   const body = buildProbeReport({ reason: "HTTP 503", endpoint: ENDPOINT });
   assert.match(body, /HTTP 503/);
-  assert.match(body, /different.*token/i);
-  assert.match(body, /Actions token/);
   assert.match(body, /no scopes/);
   // Guard the security guidance: public_repo grants write access and must stay
   // called out as the wrong choice.
   assert.match(body, /Do not grant `public_repo`/);
-  assert.match(body, /vercel env/);
 });

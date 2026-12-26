@@ -75,6 +75,7 @@ function prAdditions(pr) {
 }
 
 async function resolveOnGitHub(entries, token) {
+  if (entries.length === 0) return { dead: new Set(), renamed: new Map() };
   const { query } = buildRepoQuery(entries);
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",

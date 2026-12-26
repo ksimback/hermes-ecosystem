@@ -35,13 +35,10 @@ export function parseCatalogYaml(text) {
     const v = m[1].replace(/\s+#.*$/, "").trim().replace(/^["']|["']$/g, "");
     return v === "" ? null : v;
   };
-  const known = text.match(/^known_issues:[ \t]*\r?\n((?:[ \t]+-.*\r?\n?)*)/m);
   return {
-    name: field("name"),
     repo: field("repo"),
     tier: field("tier") || "community", // catalog default per the docs
     requiresHermes: field("requires_hermes"),
-    knownIssues: known ? known[1].split(/\r?\n/).filter((l) => /^\s+-/.test(l)).length : 0,
   };
 }
 
@@ -65,12 +62,11 @@ export function diffPick(pick, entry, repoMeta, now = new Date()) {
   if (repoKey(entry.repo) !== pick.repo.toLowerCase()) {
     out.push(`catalog repo is now ${repoKey(entry.repo)} (hub says ${pick.repo})`);
   }
-  if (repoMeta) {
-    if (repoMeta.archived) out.push("repo is archived");
-    if (repoMeta.pushedAt) {
-      const days = Math.floor((now - new Date(repoMeta.pushedAt)) / 86400000);
-      if (days > STALE_DAYS) out.push(`no push in ${days} days`);
-    }
+  if (!repoMeta) return [...out, "repo not found on GitHub (deleted or private)"];
+  if (repoMeta.archived) out.push("repo is archived");
+  if (repoMeta.pushedAt) {
+    const days = Math.floor((now - new Date(repoMeta.pushedAt)) / 86400000);
+    if (days > STALE_DAYS) out.push(`no push in ${days} days`);
   }
   return out;
 }
@@ -85,6 +81,16 @@ async function getJson(url, token) {
     throw err;
   }
   return res.json();
+}
+
+async function getRepoMeta(repo, token) {
+  try {
+    const meta = await getJson(`https://api.github.com/repos/${repo}`, token);
+    return { archived: meta.archived, pushedAt: meta.pushed_at };
+  } catch (e) {
+    if (e.status === 404) return null;
+    throw e;
+  }
 }
 
 async function getText(url) {
@@ -115,15 +121,13 @@ export async function auditPlugins(data, { token = process.env.GITHUB_TOKEN, now
       const entry = text ? parseCatalogYaml(text) : null;
       const key = pick.repo.toLowerCase();
       if (!repoCache.has(key)) {
-        const meta = await getJson(`https://api.github.com/repos/${pick.repo}`, token);
-        repoCache.set(key, { archived: meta.archived, pushedAt: meta.pushed_at });
+        repoCache.set(key, await getRepoMeta(pick.repo, token));
       }
       const findings = diffPick(pick, entry, repoCache.get(key), now);
       results.push({
         name: pick.name,
         status: findings.length ? "drift" : "ok",
         findings,
-        knownIssues: entry ? entry.knownIssues : null,
       });
     } catch (e) {
       results.push({ name: pick.name, status: "unchecked", findings: [String(e.message || e)] });

@@ -3,8 +3,7 @@
    .section-label and .back-link) and use-cases.css (which supplies the
    .uc-section shell these pages reuse). Only the pieces unique to the hub —
    the freshness stamp, top-pick cards, install blocks, and the FAQ — live
-   here. The install box itself is styled in page.css: project pages render it
-   too and they do not load this file. */
+   here. */
 
 /* The honest stamp. Never bumped by a rebuild — it mirrors data/skills.json's
    updatedAt/testedAgainst, plus a "Hermes vX is out" warning when the catalog
@@ -49,7 +48,7 @@
   letter-spacing: 0.14em;
   color: var(--accent);
 }
-.sk-card-head {
+.sk-card-head, .sk-entry-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -77,7 +76,6 @@
   font-size: 11.5px;
   line-height: 1.6;
   color: var(--ink-dim);
-  margin: 0;
 }
 .sk-card-link {
   font-family: var(--font-mono);
@@ -148,18 +146,11 @@
   border-bottom: 1px solid var(--rule);
 }
 .sk-entry:last-child { border-bottom: 0; }
-.sk-entry-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s-3);
-}
 .sk-entry-name {
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  margin: 0;
 }
 .sk-entry-name a { color: var(--ink); }
 .sk-entry-name a:hover { color: var(--accent); }
@@ -206,7 +197,6 @@
   font-size: 11.5px;
   line-height: 1.7;
   color: var(--ink-dim);
-  margin: 0;
 }
 
 @media (max-width: 720px) {

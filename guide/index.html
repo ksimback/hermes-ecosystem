@@ -57,7 +57,7 @@
     "url": "https://hermesatlas.com",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://hermesatlas.com/assets/logo.png"
+      "url": "https://hermesatlas.com/icon-512.png"
     }
   },
   "mainEntityOfPage": {
@@ -72,7 +72,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to install Hermes Agent in 2 minutes",
-  "description": "Install Hermes Agent, Nous Research's open-source self-improving AI agent, on macOS, Linux, or Windows (WSL2) with one curl command.",
+  "description": "Install Hermes Agent, Nous Research's open-source self-improving AI agent, on macOS, Linux, or Windows (native or WSL2) with one command.",
   "totalTime": "PT2M",
   "tool": [
     {"@type": "HowToTool", "name": "Terminal (bash, zsh, or fish)"},
@@ -116,31 +116,31 @@
     },
     {
       "@type": "Question",
-      "name": "Does Hermes Agent work on Windows?",
+      "name": "Does it work on Windows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — native Windows 10/11 is a Tier 1 platform. Run the PowerShell installer (iex (irm https://hermes-agent.nousresearch.com/install.ps1)) or the Hermes Desktop installer; no admin rights needed. WSL2 is equally supported if you prefer a POSIX environment."
+        "text": "Yes — native Windows 10/11 is Tier 1: run `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell (no admin rights) or use the Desktop installer. WSL2 is equally supported and the right pick for POSIX-heavy workflows. The official native-vs-WSL2 guidance, feature matrix, and pitfalls are in the Windows install guide."
       }
     },
     {
       "@type": "Question",
-      "name": "Can Hermes Agent run fully offline?",
+      "name": "Can I run it fully offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Install Hermes, pair it with Ollama or LM Studio, and disconnect your network. Memory, skills, and cron all work offline. Local models are weaker at tool calling, so complex multi-step workflows may degrade."
+        "text": "Yes. Install Hermes, pair it with Ollama or LM Studio, and disconnect your network. Memory, skills, and cron all work offline. The catch: local models are weaker at tool calling, so complex multi-step workflows degrade. For offline coding, you're fine to an extent based on the capabilities of your local model. For offline automation with many tool calls, expect rough edges."
       }
     },
     {
       "@type": "Question",
-      "name": "Do I need a GPU to run Hermes Agent?",
+      "name": "Do I need a GPU?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. If you use an API provider, any laptop handles Hermes. You need a GPU only if you're running the model locally."
+        "text": "No — if you use an API provider, any laptop handles Hermes. You need a GPU only if you're running the model locally."
       }
     },
     {
       "@type": "Question",
-      "name": "Is my data sent anywhere when using Hermes Agent?",
+      "name": "Is my data sent anywhere?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Only to the provider you configure. Hermes has no telemetry, no analytics beacon, no phone-home. Memory, skills, and session logs live on your disk. If you pick a local model, your data never leaves your machine."
@@ -148,50 +148,50 @@
     },
     {
       "@type": "Question",
-      "name": "Hermes Agent vs Claude Code — do I have to pick one?",
+      "name": "Hermes vs Claude Code — do I have to pick one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Most power users run both. Claude Code for coding inside a repo, Hermes for everything outside a repo — automation, monitoring, chat, cron, multi-repo research. They complement rather than compete."
+        "text": "No. Most power users run both. Claude Code for coding inside a repo, Hermes for everything outside a repo (automation, monitoring, chat, cron, multi-repo research). They complement rather than compete. Full comparison: Hermes vs Claude Code →."
       }
     },
     {
       "@type": "Question",
-      "name": "Will Hermes Agent mess with my existing code?",
+      "name": "Will Hermes mess with my existing code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in ~/.hermes/. It doesn't touch files outside directories you tell it to work in."
+        "text": "No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in `~/.hermes/`. It doesn't touch files outside directories you tell it to work in. If you want stricter sandboxing, enable the Docker backend and set `approvals.mode: manual`."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens if Hermes Agent breaks something?",
+      "name": "What happens if it breaks something?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hermes has approval policies that force confirmation on destructive operations (deletes, force-pushes, rm -rf). Every session is logged to ~/.hermes/sessions/ and is reversible for most operations."
+        "text": "Hermes checks terminal commands for destructive operations (deletes, force-pushes, `rm -rf`), and the checks are on by default. In the default `approvals.mode: smart`, an auxiliary model reviews each flagged command: it approves low-risk ones, denies risky ones, and asks you when it is unsure. `manual` asks you about every flagged command; `off` disables the checks. If something goes wrong, every session is logged in `~/.hermes/state.db`, so you can see what ran."
       }
     },
     {
       "@type": "Question",
-      "name": "Can a team share one Hermes Agent?",
+      "name": "Can a team share one Hermes agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, via profiles. Each profile is an isolated agent instance with its own memory, sessions, skills, and cron state. Create a shared profile on a shared VPS and grant your team access via the messaging gateway allowlist."
+        "text": "Yes, via profiles. Each profile is an isolated agent instance with its own memory, sessions, skills, and cron state. Create a shared profile on a shared VPS, grant your team access via the messaging gateway allowlist, and you have a team agent."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I use Hermes Agent with Ollama or LM Studio?",
+      "name": "Can I use it with Ollama or LM Studio?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Run hermes model, pick custom OpenAI-compatible endpoint, and point at your local server (usually http://localhost:11434/v1 for Ollama). Tool-calling quality depends on the local model you pick."
+        "text": "Yes. Run `hermes model`, pick \"custom OpenAI-compatible endpoint,\" and point at your local server (usually `http://localhost:11434/v1` for Ollama). Everything works identically to the API providers, except tool-calling quality depends on the local model you pick — see chapter 5."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I update Hermes Agent?",
+      "name": "How do I update?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Run hermes update. Hermes self-updates, tells you what changed, backs up your config, and applies the new version. Current release is v1.1.1 (as of 2026-12-24); the team ships roughly every two weeks."
+        "text": "`hermes update` Hermes self-updates. It tells you what changed, backs up your config, and applies the new version. Current release is v1.1.1 (as of 2026-12-24); the team ships roughly every two weeks."
       }
     }
   ]
@@ -248,7 +248,7 @@
 
 <blockquote><strong>More handbook guides:</strong> deciding how to run Hermes — Desktop vs CLI vs Docker/VPS vs bot gateway — read <a href="/guide/modes/"><strong>How to Run Hermes Agent →</strong></a> (and the <a href="/guide/desktop/"><strong>Hermes Desktop guide →</strong></a>). Adding plugins, or wondering why one won't load? Read <a href="/guide/plugins/"><strong>Hermes Agent Plugins →</strong></a>. Installing? There's a dedicated guide for your platform: <a href="/guide/install/windows/"><strong>Windows</strong></a>, <a href="/guide/install/macos/"><strong>macOS</strong></a>, <a href="/guide/install/linux/"><strong>Linux</strong></a>, <a href="/guide/install/raspberry-pi/"><strong>Raspberry Pi</strong></a>, or <a href="/guide/install/vps/"><strong>VPS</strong></a>. For memory architecture and how to choose between GBrain, Mnemosyne, Mem0, Hindsight, Honcho, and Supermemory, read <a href="/guide/memory/"><strong>The Hermes Agent Memory Guidebook →</strong></a></blockquote>
 
-<blockquote><strong>TL;DR</strong> — Hermes Agent is Nous Research's open-source autonomous AI agent. It runs on your laptop or a VPS, remembers everything across sessions, writes its own reusable skills as it works, and reaches you through 25+ messaging platforms (CLI, Telegram, Discord, Slack, email, and more). You install it with one command, pick any model from 20+ LLM providers, and it compounds in capability over the following thirty days. As of December 2026. Based on 100+ ecosystem projects reviewed, 33 research sources, and the live GitHub repo.</blockquote>
+<blockquote><strong>TL;DR</strong> — Hermes Agent is Nous Research's open-source autonomous AI agent. It runs on your laptop or a VPS, remembers everything across sessions, writes its own reusable skills as it works, and reaches you through 25+ messaging platforms (CLI, Telegram, Discord, Slack, email, and more). You install it with one command, pick any model from 18+ LLM providers, and it compounds in capability over the following thirty days. As of December 2026. Based on 100+ ecosystem projects reviewed, 33 research sources, and the live GitHub repo.</blockquote>
 
 <h2>Table of contents</h2>
 
@@ -390,7 +390,7 @@
 
 <h3>Install</h3>
 
-<p><strong>macOS, Linux, WSL2, Termux:</strong></p>
+<p><strong>macOS, Linux, WSL2:</strong></p>
 
 <pre><code>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash</code></pre>
 
@@ -417,7 +417,7 @@
 <ol>
 <li><strong>"Command not found: hermes"</strong> → your shell didn't pick up the new PATH. Open a fresh terminal or run <code>source ~/.bashrc</code> (or <code>~/.zshrc</code>).</li>
 <li><strong>"Provider error: invalid key"</strong> → the key you pasted has a trailing space or is for the wrong provider. Re-run <code>hermes model</code> and paste carefully.</li>
-<li><strong>Windows: "bad interpreter"</strong> → you're on bare Windows, not WSL2. Install WSL2 (<code>wsl --install</code> in PowerShell), then rerun the curl install from inside WSL.</li>
+<li><strong>Windows: "bad interpreter"</strong> → you ran the Linux <code>curl ... | bash</code> command in PowerShell or cmd. Either install WSL2 (<code>wsl --install</code> in PowerShell) and rerun from inside WSL, or use the native PowerShell installer instead (<code>irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1 | iex</code>).</li>
 </ol>
 
 <p>Everything else is rare. If <code>hermes doctor</code> shows a problem it doesn't explain, open an issue on <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">the Hermes repo</a> — the Nous team triages quickly.</p>
@@ -489,8 +489,9 @@ hermes gateway setup
 # paste your bot token from @BotFather
 # paste your numeric Telegram user ID (use @userinfobot) — NOT your @username
 
-# start the daemon
-hermes daemon start</code></pre>
+# run the gateway in the background
+hermes gateway install
+hermes gateway start</code></pre>
 
 <p>Message your bot. It responds. Now add a job:</p>
 
@@ -498,7 +499,7 @@ hermes daemon start</code></pre>
 
 <p>Hermes writes a cron entry, stores your preference in memory, and pings you at 8am tomorrow. Leave the VPS running.</p>
 
-<p><strong>Common gotcha:</strong> the Telegram allowlist needs your numeric user ID (a number like <code>123456789</code>), not your <code>@handle</code>. Using the handle silently accepts messages from anyone who guesses your handle. Use <code>@userinfobot</code> on Telegram to get your numeric ID.</p>
+<p><strong>Common gotcha:</strong> the Telegram allowlist needs your numeric user ID (a number like <code>123456789</code>), not your <code>@handle</code>. A handle won't match, so your own messages are refused. Use <code>@userinfobot</code> on Telegram to get your numeric ID.</p>
 
 <p><strong>Why this is a good first workflow:</strong> you walk away with a running always-on agent for $5/month. Every other workflow you build from here reuses this setup.</p>
 
@@ -592,7 +593,7 @@ hermes daemon start</code></pre>
 
 <pre><code>hermes skills browse           # interactive browser
 hermes skills search telegram  # keyword search
-hermes skills info &lt;name&gt;      # inspect before installing</code></pre>
+hermes skills inspect &lt;name&gt;   # inspect before installing</code></pre>
 
 <p>Every skill shows trust tier, author, description, and recent changes. Read those before running anything in the Community tier.</p>
 
@@ -618,9 +619,9 @@ hermes skills info &lt;name&gt;      # inspect before installing</code></pre>
 
 <h3>Bookmark the Atlas</h3>
 
-<p>The handbook teaches you the fundamentals. The Atlas is where you find the specific tool you need for a specific job, ranked, filtered, and security-reviewed. <strong><a href="/">Browse all 346+ projects →</a></strong>.</p>
+<p>The handbook teaches you the fundamentals. The Atlas is where you find the specific tool you need for a specific job, ranked and filtered. <strong><a href="/">Browse all 346+ projects →</a></strong>.</p>
 
-<p>And if you want the broader picture of where Hermes is right now — stars, PRs, key launches, what's next — read the quarterly report: <strong><a href="/reports/state-of-hermes-april-2026">The State of Hermes Agent — April 2026 →</a></strong>.</p>
+<p>And if you want the broader picture of where Hermes is right now — stars, PRs, key launches, what's next — read the latest <strong><a href="/reports/">State of Hermes report →</a></strong>.</p>
 
 <p>If you want the deeper architecture behind Hermes memory — native markdown files, the session database, official MemoryProviders, and community plug-ins — read <strong><a href="/guide/memory/">The Hermes Agent Memory Guidebook →</a></strong>.</p>
 
@@ -647,10 +648,10 @@ hermes skills info &lt;name&gt;      # inspect before installing</code></pre>
 <p>No. Most power users run both. Claude Code for coding inside a repo, Hermes for everything outside a repo (automation, monitoring, chat, cron, multi-repo research). They complement rather than compete. Full comparison: <strong><a href="/guide/vs-claude-code/">Hermes vs Claude Code →</a></strong>.</p>
 
 <h3>Will Hermes mess with my existing code?</h3>
-<p>No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in <code>~/.hermes/</code>. It doesn't touch files outside directories you tell it to work in. If you want stricter sandboxing, enable the Docker backend and approval policies.</p>
+<p>No — not unless you point it at your codebase and ask it to. Hermes is additive: memory, skills, and logs live in <code>~/.hermes/</code>. It doesn't touch files outside directories you tell it to work in. If you want stricter sandboxing, enable the Docker backend and set <code>approvals.mode: manual</code>.</p>
 
 <h3>What happens if it breaks something?</h3>
-<p>Hermes has approval policies that force confirmation on destructive operations (deletes, force-pushes, <code>rm -rf</code>). Turn them on — they're off by default so new users don't get prompt-bombed. If something goes wrong, every session is logged to <code>~/.hermes/sessions/</code> and reversible for most operations.</p>
+<p>Hermes checks terminal commands for destructive operations (deletes, force-pushes, <code>rm -rf</code>), and the checks are on by default. In the default <code>approvals.mode: smart</code>, an auxiliary model reviews each flagged command: it approves low-risk ones, denies risky ones, and asks you when it is unsure. <code>manual</code> asks you about every flagged command; <code>off</code> disables the checks. If something goes wrong, every session is logged in <code>~/.hermes/state.db</code>, so you can see what ran.</p>
 
 <h3>Can a team share one Hermes agent?</h3>
 <p>Yes, via profiles. Each profile is an isolated agent instance with its own memory, sessions, skills, and cron state. Create a shared profile on a shared VPS, grant your team access via the messaging gateway allowlist, and you have a team agent.</p>
@@ -677,7 +678,6 @@ hermes skills info &lt;name&gt;      # inspect before installing</code></pre>
 
 </main>
 
-<!-- Email capture -->
 <aside class="email-cta" id="newsletter" aria-label="Newsletter signup">
   <div class="email-cta-kicker">newsletter · free</div>
   <h2 class="email-cta-title">stay in the loop</h2>
@@ -693,7 +693,6 @@ hermes skills info &lt;name&gt;      # inspect before installing</code></pre>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

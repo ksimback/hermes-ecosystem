@@ -2,17 +2,18 @@
 /**
  * build-chunks.js
  *
- * Reads all markdown files from research/, repos/, and ECOSYSTEM.md,
- * splits them into ~500-token chunks with metadata, computes embeddings
- * via the LLM provider (lib/llm.js), and outputs the chunk store (data/chunks-meta.json +
- * data/embeddings.bin — see lib/chunk-store.js).
+ * Reads research/ (except research/archive/), ECOSYSTEM.md, the published guide
+ * drafts and the use-case bundles, splits them into ~500-token chunks with
+ * metadata, computes embeddings via the LLM provider (lib/llm.js), and outputs
+ * the chunk store (data/chunks-meta.json + data/embeddings.bin — see
+ * lib/chunk-store.js). Also writes data/latest-release.json.
  *
  * Usage: NOUS_API_KEY=... node scripts/build-chunks.js
  */
 
 import fs from "fs";
 import path from "path";
-import crypto from "node:crypto";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "url";
 import { chunkText } from "../lib/chunk-text.js";
 import { checkStoreFileSizes, loadChunkStore, writeChunkStore } from "../lib/chunk-store.js";
@@ -31,8 +32,7 @@ const ROOT = path.resolve(__dirname, "..");
 const EMBED_MODEL = "openai/text-embedding-3-small";
 const EMBED_DIMENSIONS = 512;
 
-const API_KEY = LLM_API_KEY;
-if (!API_KEY) {
+if (!LLM_API_KEY) {
   console.error("Error: NOUS_API_KEY environment variable required");
   process.exit(1);
 }
@@ -57,14 +57,6 @@ async function main() {
     const rel = path.relative(ROOT, abs).split(path.sep).join("/");
     if (rel.startsWith(ARCHIVED_RESEARCH_PREFIX)) continue;
     files.push({ path: abs, source: rel });
-  }
-
-  // repos/ folder
-  const reposDir = path.join(ROOT, "repos");
-  for (const f of fs.readdirSync(reposDir)) {
-    if (f.endsWith(".md")) {
-      files.push({ path: path.join(reposDir, f), source: `repos/${f}` });
-    }
   }
 
   // ECOSYSTEM.md
@@ -127,26 +119,16 @@ async function main() {
 
   // Reuse embeddings for unchanged chunks. rebuild-chunks fires on every
   // release-notes merge and repo add — usually a one-file diff — but without a
-  // cache every run re-embeds all ~6.5k chunks from scratch (real, recurring
-  // provider spend that grows with the corpus). Key each chunk by
-  // sha256(model + dims + text) so a config change (model/dimensions) correctly
-  // invalidates the cache. Float32 round-trips losslessly through the .bin,
-  // so cached vectors stay byte-stable across rebuilds.
+  // cache every run re-embeds the whole corpus from scratch (real, recurring
+  // provider spend). Float32 round-trips losslessly through the .bin, so cached
+  // vectors stay byte-stable across rebuilds.
   const dataDir = path.join(ROOT, "data");
-  const embedKey = (text) =>
-    crypto
-      .createHash("sha256")
-      .update(`${EMBED_MODEL}:${EMBED_DIMENSIONS}:${text}`)
-      .digest("hex");
-
   const embedCache = new Map();
   try {
     const prev = loadChunkStore(dataDir);
     if (prev.model === EMBED_MODEL && prev.dimensions === EMBED_DIMENSIONS) {
       for (const c of prev.chunks) {
-        if (c && typeof c.text === "string") {
-          embedCache.set(embedKey(c.text), c.embedding);
-        }
+        embedCache.set(c.text, c.embedding);
       }
     }
   } catch (e) {
@@ -157,7 +139,7 @@ async function main() {
   const toEmbed = [];
   let cacheHits = 0;
   for (const c of chunks) {
-    const cached = embedCache.get(embedKey(c.text));
+    const cached = embedCache.get(c.text);
     if (cached) {
       c.embedding = cached;
       cacheHits++;
@@ -208,7 +190,6 @@ function writeLatestReleaseMetadata(markdownFiles) {
   }
 
   const outputPath = path.join(ROOT, "data", "latest-release.json");
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(latestRelease, null, 2)}\n`);
   console.log(`Latest release metadata: ${latestRelease.version} (${latestRelease.tag || "no tag"})`);
 }
@@ -292,13 +273,12 @@ async function getEmbeddings(texts) {
   // A single batch failure used to crash the whole rebuild — across thousands
   // of chunks that's a near-guaranteed loss.
   const maxAttempts = 5;
-  let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const res = await fetch(EMBEDDINGS_URL, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${API_KEY}`,
+          Authorization: `Bearer ${LLM_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -310,38 +290,22 @@ async function getEmbeddings(texts) {
 
       if (!res.ok) {
         const errBody = await res.text();
-        const retriable = [408, 429, 500, 502, 503, 504].includes(res.status);
-        if (retriable && attempt < maxAttempts) {
-          lastErr = `HTTP ${res.status}: ${errBody.slice(0, 200)}`;
-          await sleep(backoffMs(attempt));
-          continue;
-        }
-        throw new Error(`Embedding API ${res.status}: ${errBody.slice(0, 500)}`);
+        const error = new Error(`Embedding API ${res.status}: ${errBody.slice(0, 500)}`);
+        error.permanent = ![408, 429, 500, 502, 503, 504].includes(res.status);
+        throw error;
       }
 
       const data = await res.json();
       if (!data || !Array.isArray(data.data)) {
-        const preview = JSON.stringify(data).slice(0, 300);
-        if (attempt < maxAttempts) {
-          lastErr = `malformed response: ${preview}`;
-          await sleep(backoffMs(attempt));
-          continue;
-        }
-        throw new Error(`Embedding response missing .data array: ${preview}`);
+        throw new Error(`Embedding response missing .data array: ${JSON.stringify(data).slice(0, 300)}`);
       }
 
       return data.data.map((d) => d.embedding);
     } catch (e) {
-      lastErr = e.message;
-      if (attempt === maxAttempts) throw e;
+      if (e.permanent || attempt === maxAttempts) throw e;
       await sleep(backoffMs(attempt));
     }
   }
-  throw new Error(`Embedding failed after ${maxAttempts} attempts: ${lastErr}`);
-}
-
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
 }
 
 function backoffMs(attempt) {

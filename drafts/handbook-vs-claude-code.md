@@ -1,8 +1,8 @@
 # Hermes Agent vs Claude Code: Which AI Agent Should You Use?
 
-By [Kevin Simback](https://x.com/ksimback) · Hermes Atlas maintainer · Updated 2026-04-20
+By [Kevin Simback](https://x.com/ksimback) · Hermes Atlas maintainer
 
-> A satellite page of **[The Hermes Handbook](/guide/)**. Cross-checked against both tools' docs and real community usage as of December 2026.
+> A satellite page of **[The Hermes Handbook](/guide/)**. Cross-checked against both tools' docs and real community usage.
 
 ---
 
@@ -113,7 +113,7 @@ For *simple* coding tasks — "refactor this file," "add a test" — yes. For su
 
 ### Is Hermes production-ready?
 
-As of 2026-12-26, yes, with caveats. 276,351 GitHub stars, an active Nous team shipping every two weeks, and a ~650-project community ecosystem. Real companies run Hermes in production. The honest caveats: the skill ecosystem is younger than Claude Code's, and some integrations still have rough edges. Read the **[State of Hermes report →](/reports/state-of-hermes-april-2026)** for the full picture.
+As of 2026-12-26, yes, with caveats. 276,351 GitHub stars, an active Nous team shipping every two weeks, and a community ecosystem of several hundred projects. Real companies run Hermes in production. The honest caveats: the skill ecosystem is younger than Claude Code's, and some integrations still have rough edges. Read the latest **[State of Hermes report →](/reports/)** for the full picture.
 
 ---
 
@@ -121,7 +121,7 @@ As of 2026-12-26, yes, with caveats. 276,351 GitHub stars, an active Nous team s
 
 - **New to Hermes?** Start with the full beginner's walkthrough: **[The Hermes Handbook →](/guide/)**
 - **Want the tool landscape?** Browse **[all 346+ projects in the Atlas →](/)**
-- **Curious about the ecosystem?** Read the **[State of Hermes — April 2026 report →](/reports/state-of-hermes-april-2026)**
+- **Curious about the ecosystem?** Read the latest **[State of Hermes report →](/reports/)**
 
 ---
 

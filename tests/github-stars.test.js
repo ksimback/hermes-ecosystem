@@ -115,14 +115,36 @@ test("fetchGitHubStars preserves partial data and identifies a missing repositor
   assert.match(result.unavailableRepos[0].reason, /no repository node/);
 });
 
-test("validateStarData rejects duplicates and invalid counts", () => {
-  assert.throws(
-    () => validateStarData([
-      { owner: "NousResearch", repo: "hermes-agent", stars: 1, updatedAt: "2026-07-14T00:00:00Z" },
-      { owner: "NousResearch", repo: "hermes-agent", stars: -1, updatedAt: "2026-07-14T00:00:00Z" },
-    ], repos),
-    /Duplicate repo|Invalid star count/,
-  );
+test("fetchGitHubStars rejects a repo that failed for a reason other than not existing", async () => {
+  const fetchWith = (type) => fetchGitHubStars({
+    repoList: repos,
+    token: "token",
+    fetchImpl: async () => githubResponse({
+      data: {
+        repo0: { stargazerCount: 100, updatedAt: "2026-07-14T00:00:00Z", pushedAt: null },
+        repo1: null,
+        atlas: { stargazerCount: 42 },
+      },
+      errors: [{ type, message: "repo1 failed", path: ["repo1"] }],
+    }),
+  });
+  await assert.rejects(fetchWith("RESOURCE_LIMITS_EXCEEDED"), /GraphQL errors: repo1 failed/);
+
+  const missing = await fetchWith("NOT_FOUND");
+  assert.equal(missing.starData[1].stars, 6);
+  assert.deepEqual(missing.unavailableRepos, [{ owner: "example", repo: "tool", reason: "repo1 failed" }]);
+});
+
+test("validateStarData rejects duplicates", () => {
+  const item = { owner: "NousResearch", repo: "hermes-agent", stars: 1, updatedAt: "2026-07-14T00:00:00Z" };
+  assert.throws(() => validateStarData([item, item], repos), /Duplicate repo/);
+});
+
+test("validateStarData rejects invalid counts", () => {
+  const data = repos.map((repo) => ({ ...repo, updatedAt: "2026-07-14T00:00:00Z" }));
+  validateStarData(data, repos);
+  data[1].stars = -1;
+  assert.throws(() => validateStarData(data, repos), /Invalid star count for example\/tool/);
 });
 
 test("fetchGitHubStars chunks large catalogs and merges responses", async () => {

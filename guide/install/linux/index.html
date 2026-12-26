@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Install Hermes Agent on Linux: Ubuntu, Debian, Fedora, Arch & Servers | Hermes Atlas</title>
 <meta name="description" content="Install Hermes Agent on Linux with one command — Ubuntu, Debian, Fedora, Arch — plus the full Ubuntu Server / headless / systemd service-user recipe from the official docs. Tier 1 on x86_64 and aarch64.">
-<meta name="keywords" content="hermes agent install ubuntu, install hermes agent ubuntu, hermes install linux, hermes agent install debian, hermes agent ubuntu server, hermes linux install, hermes systemd">
 <link rel="canonical" href="https://hermesatlas.com/guide/install/linux/">
 <meta property="og:title" content="How to Install Hermes Agent on Linux: Ubuntu, Debian, Fedora, Arch & Servers">
 <meta property="og:description" content="One command on any glibc/systemd/FHS distro, plus the full headless server and systemd service-user recipe.">
@@ -13,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/guide/install/linux/">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-08-31T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-25T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Install+Hermes+Agent+on+Linux&amp;subtitle=Ubuntu%2C+Debian%2C+Fedora%2C+Arch+-+one+command%2C+plus+the+server+recipe&amp;kind=handbook+%C2%B7+install">
 <meta property="og:image:width" content="1200">
@@ -46,7 +45,7 @@
   "image": "https://hermesatlas.com/api/og?title=Install+Hermes+Agent+on+Linux&subtitle=Ubuntu%2C+Debian%2C+Fedora%2C+Arch+-+one+command%2C+plus+the+server+recipe&kind=handbook+%C2%B7+install",
   "keywords": ["hermes agent install ubuntu", "hermes install linux", "hermes agent install debian", "hermes agent ubuntu server"],
   "datePublished": "2026-08-31T00:00:00Z",
-  "dateModified": "2026-12-25T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": {"@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback"},
   "publisher": {"@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hermesatlas.com/guide/install/linux/"},
@@ -61,32 +60,32 @@
     {
       "@type": "Question",
       "name": "How do I install Hermes Agent on Ubuntu?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash, then source ~/.bashrc and start hermes. Ubuntu is the distro Nous tests against; on a fresh minimal image, apt install git curl xz-utils first."}
+      "acceptedAnswer": {"@type": "Answer", "text": "`curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`, then `source ~/.bashrc`. Ubuntu is the distro Nous tests against; on a fresh minimal image, install `git curl xz-utils` first."}
     },
     {
       "@type": "Question",
-      "name": "Does the Hermes installer need sudo?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No for the core install — it's per-user under ~/.hermes/ with its own Python via uv. Root is only needed once for Playwright's Chromium system libraries (sudo npx playwright install-deps chromium), and you can skip browser tools entirely with --skip-browser."}
+      "name": "Does the installer need sudo?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No for the core install — it's per-user under `~/.hermes/`. Root is only needed once for Playwright's Chromium system libraries, and `--skip-browser` avoids even that."}
     },
     {
       "@type": "Question",
-      "name": "Which Linux distros does Hermes Agent support?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Latest Ubuntu and WSL2 are what Nous tests. The official matrix says any distro with glibc, systemd, and the Filesystem Hierarchy Standard is likely to work well — that covers Debian, Fedora, Arch, and openSUSE. Alpine (musl) falls outside that description, but the installers now work on musl Linux (Alpine, Void)."}
+      "name": "Which distros are supported?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Latest Ubuntu and WSL2 are tested; anything with glibc, systemd, and FHS is expected to work — Debian, Fedora, Arch, openSUSE. Alpine (musl) falls outside that description, but the installers now work on musl Linux (Alpine, Void)."}
     },
     {
       "@type": "Question",
-      "name": "Can I install Hermes from the AUR on Arch?",
-      "acceptedAnswer": {"@type": "Answer", "text": "No — AUR installs are explicitly unsupported in the official platform matrix. The official installer works on Arch (it uses pacman with the same sudo-detection logic); use that instead."}
+      "name": "Can I install from the AUR on Arch?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No — AUR installs are explicitly unsupported. Run the official installer on Arch instead."}
     },
     {
       "@type": "Question",
-      "name": "How do I keep the Hermes gateway running on a Linux server?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Install as a dedicated service user, run hermes gateway setup (it offers to install a systemd user unit), and enable lingering with sudo loginctl enable-linger <user> so the gateway starts at boot and survives logout."}
+      "name": "How do I keep the gateway running on a server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Install as a service user, run `hermes gateway setup` (systemd user unit), and `sudo loginctl enable-linger <user>` so it starts at boot and survives logout."}
     },
     {
       "@type": "Question",
-      "name": "Can I install Hermes with Nix or on NixOS?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Only as Tier 2 / best-effort — Nix is no longer an explicitly supported install path, and the official matrix says it breaks often due to node.js packaging woes. There's a dedicated Nix setup guide with a flake and NixOS module if you accept that tradeoff; Docker or an FHS distro is the supported path."}
+      "name": "What about NixOS?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Tier 2 / best-effort — the official guide is extensive, but releases may break it. Docker or an FHS distro is the supported path."}
     }
   ]
 }
@@ -143,7 +142,7 @@
   <div class="article-badge">handbook · install · linux</div>
   <h1>How to Install Hermes Agent on Linux</h1>
   <p class="subtitle">Ubuntu, Debian, Fedora, Arch — one command — plus the headless server and systemd service-user recipe. A platform page of <a href="/guide/install/">the install guide</a>, cross-checked against the official docs.</p>
-  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-25 · ~6 min read</p>
+  <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-26 · ~6 min read</p>
 </header>
 
 <h2 id="tldr">TL;DR</h2>
@@ -158,21 +157,20 @@ hermes              # start chatting</code></pre>
 
 <h2 id="prerequisites">Prerequisites</h2>
 
-<p>Per the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">official install docs</a>: <strong>Git</strong>, plus <code>curl</code> and <code>xz-utils</code> (the installer downloads Node.js as a <code>.tar.xz</code>) — on Debian/Ubuntu that's <code>sudo apt install git curl xz-utils</code>. The desktop app additionally needs <code>build-essential</code> to compile native modules. Everything else the installer handles itself, with no sudo: <code>uv</code>, Python 3.14, Node.js 26 (existing Node 22.22+/24.11+/26+ is used as-is), ripgrep, and ffmpeg.</p>
+<p>Per the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">official install docs</a>: <strong>Git</strong>, plus <code>curl</code> and <code>xz-utils</code> (the installer downloads Node.js as a <code>.tar.xz</code>) — on Debian/Ubuntu that's <code>sudo apt install git curl xz-utils</code>. The desktop app additionally needs <code>build-essential</code> to compile native modules. Everything else the installer handles itself, with no sudo: <code>uv</code>, Python 3.14, its own pinned Node.js 26 (a Node you already have is not used), ripgrep, and ffmpeg.</p>
 
-<h2 id="layout">Install layout: per-user vs system-wide</h2>
+<h2 id="layout">Install layout</h2>
 
 <div class="article-table-scroll" tabindex="0">
 <table>
 <thead><tr><th>Installer</th><th>Code lives at</th><th><code>hermes</code> binary</th><th>Data directory</th></tr></thead>
 <tbody>
 <tr><td><strong>Per-user</strong> (default)</td><td><code>~/.hermes/hermes-agent/</code></td><td><code>~/.local/bin/hermes</code> (symlink)</td><td><code>~/.hermes/</code></td></tr>
-<tr><td><strong>Root mode</strong> (<code>curl … | sudo bash</code>)</td><td><code>/usr/local/lib/hermes-agent/</code></td><td><code>/usr/local/bin/hermes</code></td><td><code>/root/.hermes/</code> or <code>$HERMES_HOME</code></td></tr>
 </tbody>
 </table>
 </div>
 
-<p>The root-mode FHS layout is for shared machines where one system install serves every user — per-user config (auth, skills, sessions) still lives under each user's own <code>~/.hermes/</code>. For a personal machine, the per-user default is what you want.</p>
+<p>Run the installer as the user who will use Hermes. Running it as root does not create a system-wide install: it uses root's own home. To put things elsewhere, pass <code>--dir</code> for the source checkout and set <code>HERMES_HOME</code> for the data.</p>
 
 <h2 id="server">Ubuntu Server, headless boxes, and systemd service users</h2>
 
@@ -233,7 +231,6 @@ hermes              # start chatting</code></pre>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/mcp-gateway-cron">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=MCP%2C+the+Gateway+%26+Cron&amp;subtitle=Three+ways+to+extend+the+agent%27s+reach+%E2%80%94+the+developer+tutorial.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "Three ways to extend the Hermes agent's reach: more tools via MCP, more places via the messaging gateway, and more time via cron. Module 6 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=MCP%2C+the+Gateway+%26+Cron&subtitle=Three+ways+to+extend+the+agent%27s+reach.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/mcp-gateway-cron" }
@@ -130,20 +130,20 @@ mcp_servers:
     env:
       GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"   # pulled from ~/.hermes/.env</code></pre>
 
-<p>That's the whole integration. Two servers, a dozen lines, and the agent now has GitHub and filesystem tools it never had before — with zero Python written by you. You can also skip hand-editing: <code>hermes mcp catalog</code> lists the Nous-approved MCP servers and <code>hermes mcp install &lt;name&gt;</code> installs one. Separately, <code>hermes connectors</code> manages hosted connector accounts (apps such as Gmail reached through the Nous tool gateway) and needs a Nous Portal sign-in.</p>
+<p>That's the whole integration. Two servers, a dozen lines, and the agent now has GitHub and filesystem tools it never had before — with zero Python written by you. You can also skip hand-editing: <code>hermes mcp add &lt;name&gt;</code> connects to a server (<code>--url</code> for a remote one, <code>--command</code> for a local one), lets you pick its tools, and writes the config entry. Separately, <code>hermes connectors</code> manages hosted connector accounts (apps such as Gmail reached through the Nous tool gateway) and needs a Nous Portal sign-in.</p>
 
 <h3>What happens under the hood</h3>
-<p>The mechanics live in <code>tools/mcp_tool.py</code>. On startup it opens a <strong>background connection</strong> to each configured server, asks the server for its tool list (the protocol has a standard "list tools" handshake), and <strong>registers</strong> those tools into the same toolbox the model already sees. From the loop's perspective, an MCP tool is just another callable — name, description, schema, go.</p>
+<p>The mechanics live in <code>tools/mcp/</code>. On startup it opens a <strong>background connection</strong> to each configured server, asks the server for its tool list (the protocol has a standard "list tools" handshake), and <strong>registers</strong> those tools into the same toolbox the model already sees. From the loop's perspective, an MCP tool is just another callable — name, description, schema, go.</p>
 
 <blockquote><strong>Builder's takeaway</strong> — MCP is the <strong>fastest way to add a big batch of capabilities</strong> — Slack, GitHub, a database, Google Drive, a browser — with <strong>zero Python</strong>. Someone already wrote the server; you just declare it. Before you write a custom tool, check whether an MCP server already exists. See the <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp" target="_blank" rel="noopener">MCP feature docs</a> and the <a href="https://hermes-agent.nousresearch.com/docs/guides/use-mcp-with-hermes" target="_blank" rel="noopener">"Use MCP with Hermes" guide</a>.</blockquote>
 
 <h3>Hermes can also BE a server</h3>
-<p>The arrow points both ways. Hermes can <em>expose itself</em> as an MCP server with <code>hermes mcp serve</code> (see <code>mcp_serve.py</code>), so <em>other</em> AI hosts — a desktop chat app, another agent — can reach into Hermes' conversations and messaging as tools. You become the appliance someone else plugs in.</p>
+<p>The arrow points both ways. Hermes can <em>expose itself</em> as an MCP server with the official <strong>mcp-serve</strong> plugin (<code>hermes plugins install mcp-serve</code>, then <code>hermes mcp-serve</code>), so <em>other</em> AI hosts — a desktop chat app, another agent — can reach into Hermes' conversations and messaging as tools. You become the appliance someone else plugs in.</p>
 
 <h2>The messaging gateway — more places to live</h2>
 <p>An agent trapped in your terminal can only help <em>you</em>, and only when you're at the keyboard. The <strong>gateway</strong> fixes that. One Hermes process can serve Telegram, Discord, Slack, WhatsApp, Signal, Email, and many more channels (25+ platform adapters in all) at once — same brain, many faces.</p>
 
-<blockquote><strong>Glossary: adapter</strong> — an <strong>adapter</strong> is a thin translator for one platform. It knows how to <em>receive</em> that platform's messages and how to <em>format and send</em> replies back in that platform's shape (Slack blocks vs. Telegram markdown vs. a plain email body). The gateway keeps one adapter per platform in a registry — the <code>gateway/</code> directory uses a registry pattern (see <code>gateway/platform_registry.py</code> and the per-platform code under <code>gateway/platforms/</code>).</blockquote>
+<blockquote><strong>Glossary: adapter</strong> — an <strong>adapter</strong> is a thin translator for one platform. It knows how to <em>receive</em> that platform's messages and how to <em>format and send</em> replies back in that platform's shape (Slack blocks vs. Telegram markdown vs. a plain email body). The gateway keeps one adapter per platform in a registry — the <code>gateway/</code> directory uses a registry pattern (see <code>gateway/platform_registry.py</code> and the per-platform code under <code>plugins/platforms/</code>).</blockquote>
 
 <p>The crucial design choice: adapters only handle the <em>edges</em> — receiving and formatting. The thinking is identical no matter where the message came from. Every platform funnels into the <strong>same agent loop</strong> (<code>run_conversation</code>) you've been reading about since <a href="/dev/agent-loop">Module 2</a>. Here's the path a single message travels:</p>
 
@@ -209,7 +209,7 @@ hermes gateway start     # one process now serves all of them</code></pre>
 
 <blockquote><strong>Key takeaways</strong>
 <ul>
-  <li><strong>MCP = more tools.</strong> Hermes is an MCP client; declare servers in <code>mcp_servers</code> in <code>config.yaml</code> and get whole tool batches with zero Python. <code>tools/mcp_tool.py</code> registers them; <code>hermes mcp serve</code> makes Hermes a server too.</li>
+  <li><strong>MCP = more tools.</strong> Hermes is an MCP client; declare servers in <code>mcp_servers</code> in <code>config.yaml</code> and get whole tool batches with zero Python. <code>tools/mcp/</code> registers them; the <code>mcp-serve</code> plugin makes Hermes a server too.</li>
   <li><strong>The gateway = more places.</strong> One process, 25+ platforms, one <strong>adapter</strong> each (<code>gateway/</code>, registry pattern). Every channel runs the <em>same</em> loop (<code>run_conversation</code>). <code>hermes gateway setup</code> &amp; <code>start</code>.</li>
   <li><strong>Cron = more time.</strong> Natural-language jobs in <code>~/.hermes/cron/jobs.json</code> with a schedule, prompt, skills, toolset, and delivery target. A fresh agent runs each tick.</li>
   <li>Scheduled prompts run unattended, so they're scanned for <strong>prompt injection</strong> — restrict toolsets and treat external content as untrusted.</li>
@@ -217,9 +217,9 @@ hermes gateway start     # one process now serves all of them</code></pre>
 </ul>
 </blockquote>
 
-<blockquote><strong>Quick check</strong> — You want your agent to query a Postgres database, and you'd rather not write or maintain SQL-execution tool code yourself. Which of the three reach mechanisms is the right starting point, and what do you actually have to do? <br><br><em>Answer:</em> <strong>MCP.</strong> A Postgres MCP server almost certainly already exists. You add it as an entry under <code>mcp_servers</code> in <code>~/.hermes/config.yaml</code> — a <code>command</code> (usually <code>npx</code>), its <code>args</code>, and an <code>env</code> with your connection string — and restart. <code>tools/mcp_tool.py</code> connects in the background, asks the server for its tools, and registers them. No Python, no SQL plumbing of your own. (The gateway is about <em>where</em> the agent lives; cron is about <em>when</em> it runs — neither adds the database tools.)</blockquote>
+<blockquote><strong>Quick check</strong> — You want your agent to query a Postgres database, and you'd rather not write or maintain SQL-execution tool code yourself. Which of the three reach mechanisms is the right starting point, and what do you actually have to do? <br><br><em>Answer:</em> <strong>MCP.</strong> A Postgres MCP server almost certainly already exists. You add it as an entry under <code>mcp_servers</code> in <code>~/.hermes/config.yaml</code> — a <code>command</code> (usually <code>npx</code>), its <code>args</code>, and an <code>env</code> with your connection string — and restart. <code>tools/mcp/</code> connects in the background, asks the server for its tools, and registers them. No Python, no SQL plumbing of your own. (The gateway is about <em>where</em> the agent lives; cron is about <em>when</em> it runs — neither adds the database tools.)</blockquote>
 
-<blockquote><strong>Pair with your AI</strong> — get hands-on with all three before Module 7. Try: <em>"In my cloned hermes-agent repo, walk me through three things and cite the files: (1) how tools/mcp_tool.py turns an entry under mcp_servers in config.yaml into tools the model can call; (2) how a message goes from gateway/platforms/&lt;platform&gt; into run_conversation and back out via an adapter; (3) what fields a cron job in ~/.hermes/cron/jobs.json has and where cron/scheduler.py scans the prompt for injection. I'm a product builder — keep it conceptual but point me at the exact functions."</em></blockquote>
+<blockquote><strong>Pair with your AI</strong> — get hands-on with all three before Module 7. Try: <em>"In my cloned hermes-agent repo, walk me through three things and cite the files: (1) how tools/mcp/ turns an entry under mcp_servers in config.yaml into tools the model can call; (2) how a message goes from plugins/platforms/&lt;platform&gt; into run_conversation and back out via an adapter; (3) what fields a cron job in ~/.hermes/cron/jobs.json has and where cron/scheduler.py scans the prompt for injection. I'm a product builder — keep it conceptual but point me at the exact functions."</em></blockquote>
 
 <div class="article-footer">
   <p><a class="back-link" href="/dev/memory">← Module 5 · Memory</a></p>
@@ -247,5 +247,7 @@ hermes gateway start     # one process now serves all of them</code></pre>
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>
