@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tuancookiez-hub/HyAtlas-Memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="HyAtlas is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It stores conversation memories across eight layers, supports…">
+<meta name="description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory">
 <meta property="og:title" content="tuancookiez-hub/HyAtlas-Memory — Hermes Atlas">
-<meta property="og:description" content="HyAtlas is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It stores conversation memories across eight layers, supports…">
+<meta property="og:description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="tuancookiez-hub/HyAtlas-Memory — Hermes Atlas">
-<meta name="twitter:description" content="HyAtlas is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It stores conversation memories across eight layers, supports…">
+<meta name="twitter:description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=HyAtlas-Memory&amp;subtitle=A+plugin+for+Hermes+to+connect+Hy-Memory+as+a+memory+provider+as+well+as+a+dashboard+view&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory#software",
   "name": "HyAtlas-Memory",
-  "description": "HyAtlas is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It stores conversation memories across eight layers, supports search and reversible memory updates, and can use LLM calls for extraction and consolidation in Pro and Ultra modes.",
+  "description": "HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable extraction modes, search, and reversible memory retirement; the README states that the project is no longer maintained.",
   "url": "https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory",
   "codeRepository": "https://github.com/tuancookiez-hub/HyAtlas-Memory",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "tuancookiez-hub",
     "url": "https://github.com/tuancookiez-hub"
   },
-  "dateModified": "2026-10-20T09:09:00.000Z",
+  "dateModified": "2026-12-26T04:10:55.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +124,7 @@
     <span><span class="meta-label">lang</span>Go</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-10-20</span>
+    <span><span class="meta-label">updated</span>2026-12-26</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HyAtlas is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It stores conversation memories across eight layers, supports search and reversible memory updates, and can use LLM calls for extraction and consolidation in Pro and Ultra modes.</p>
+    <p class="summary-text">HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable extraction modes, search, and reversible memory retirement; the README states that the project is no longer maintained.</p>
     <ul class="summary-highlights">
-      <li>Lite mode writes and searches without LLM calls.</li>
-      <li>Pro adds extraction, episode summaries, and a Now page.</li>
-      <li>Ultra adds consolidation for knowledge graphs and patterns.</li>
+      <li>Eight layers cover raw entries, facts, summaries, and more.</li>
+      <li>Uses in-process BGE-small embeddings and an embedded vector store.</li>
+      <li>Retired memories can be restored.</li>
     </ul>
   </div>
 </section>
@@ -155,7 +155,11 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/assets/hyatlas-v5.0.0-hero.png" alt="HyAtlas Memory 5.0: memory you can take back" loading="lazy" decoding="async"></p>
+    <blockquote>
+<p>[!IMPORTANT]
+<strong>This project is no longer maintained.</strong> If anybody wants to take it over, feel free: fork it and carry on, or open an issue to let me know.</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/assets/hyatlas-v5.0.0-hero.png" alt="HyAtlas Memory 5.0: memory you can take back" loading="lazy" decoding="async"></p>
 <h2>HyAtlas Memory: memory you can take back</h2>
 <blockquote>
 <p><strong>One binary. Eight layers. Three extraction modes.</strong> One Go binary (the embedded release build is about 160 MB because it carries the BGE model), no Python at runtime, in-process BGE embeddings. Release binaries: <strong>Linux amd64 · macOS arm64 · Windows amd64</strong>. Other platforms build from source.</p>
@@ -1185,12 +1189,7 @@ if you depend on that. Every route is behind the Host/Origin guard described abo
 <tr>
 <td><code>GET</code></td>
 <td><code>/api/v1/learning/graph</code></td>
-<td>Query: <code>n</code>, <code>k_semantic</code>, <code>user_id</code>, <code>agent_id</code>. Returns the starmap feed: <code>nodes</code>, <code>edges</code>, <code>memory</code>, <code>stats</code>.</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/api/v1/graph-as-of</code></td>
-<td>Query: <code>ts</code> (unix seconds, default now), <code>n</code> (default 500), <code>user_id</code>, <code>agent_id</code>. Returns `no</td>
+<td>Query: <code>n</code>, <code>k_semantic</code>, <code>user_id</code>, <code>agent_id</code>. Returns the starmap feed: <code>nodes</code></td>
 </tr>
 </tbody></table>
 <hr>
@@ -1211,7 +1210,7 @@ if you depend on that. Every route is behind the Host/Origin guard described abo
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.4K</div>
+        <div class="stars">★ 76.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

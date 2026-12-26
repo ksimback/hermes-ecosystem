@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Emperor-and-Fool/tommys-hermes-acp — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<meta name="description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes Agent through the Agent Client Protocol. It supports organizing chats into projects,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp">
 <meta property="og:title" content="Emperor-and-Fool/tommys-hermes-acp — Hermes Atlas">
-<meta property="og:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<meta property="og:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes Agent through the Agent Client Protocol. It supports organizing chats into projects,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Emperor-and-Fool/tommys-hermes-acp — Hermes Atlas">
-<meta name="twitter:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from…">
+<meta name="twitter:description" content="Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes Agent through the Agent Client Protocol. It supports organizing chats into projects,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=tommys-hermes-acp&amp;subtitle=VS+Code+%2F+VSCodium+extension+for+the+Hermes+agent+over+ACP.+Session+memory+across+every+Hermes+conversation%2C+projects+that+group+your+tabs%2C+a+second+agent+beside+the+first%2C+steer+a&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp#software",
   "name": "tommys-hermes-acp",
-  "description": "Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from past conversations into a prompt, grouping tabs into projects, and running a second agent alongside the first with user-controlled message forwarding.",
+  "description": "Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes Agent through the Agent Client Protocol. It supports organizing chats into projects, bringing selected messages from other Hermes sessions into a prompt, running a second agent alongside the first, and steering a running job with additional messages.",
   "url": "https://hermesatlas.com/projects/Emperor-and-Fool/tommys-hermes-acp",
   "codeRepository": "https://github.com/Emperor-and-Fool/tommys-hermes-acp",
   "applicationCategory": "CommunicationApplication",
@@ -47,7 +47,7 @@
     "name": "Emperor-and-Fool",
     "url": "https://github.com/Emperor-and-Fool"
   },
-  "dateModified": "2026-12-07T21:57:36.000Z",
+  "dateModified": "2026-12-25T23:15:51.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -117,7 +117,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>GPL-3.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-07</span>
+    <span><span class="meta-label">updated</span>2026-12-25</span>
   </div>
 
   <div class="actions">
@@ -134,10 +134,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes agent through the Agent Client Protocol. It supports bringing selected messages from past conversations into a prompt, grouping tabs into projects, and running a second agent alongside the first with user-controlled message forwarding.</p>
+    <p class="summary-text">Tommys Hermes ACP is a VS Code/VSCodium extension that runs a local Hermes Agent through the Agent Client Protocol. It supports organizing chats into projects, bringing selected messages from other Hermes sessions into a prompt, running a second agent alongside the first, and steering a running job with additional messages.</p>
     <ul class="summary-highlights">
-      <li>Select and quote messages from Hermes sessions.</li>
-      <li>Group tabs into projects and move them between workspaces.</li>
+      <li>Group chats and tabs into named projects.</li>
+      <li>Quote selected messages from other Hermes sessions.</li>
       <li>Run two agents side by side and forward messages between them.</li>
     </ul>
   </div>
@@ -226,17 +226,17 @@
 </ul>
 <p>They come as patches, one set per Hermes version. All of them ship inside the extension, in its installed folder under <code>packaging/hermes-patches/</code>:</p>
 <ul>
-<li><strong>Hermes 0.23.x</strong> — <code>0003-acp-023x-session-catalog-hidden-title.patch</code>, on its own</li>
+<li><strong>Hermes 0.23.x</strong> — <code>0003-acp-023x-session-catalog-hidden-title.patch</code>, on its own; <code>0004-desktop-deeplink-voice-start.patch</code> is optional and Desktop-only: a <code>hermes://open/&lt;session&gt;?voice=1</code> link opens the session with its voice conversation</li>
 <li><strong>Hermes 0.22.5 – 0.22.x</strong> — <code>0001-acp-session-catalog-hidden-title.patch</code>, then <code>0002-acp-gateway-ext-methods.patch</code></li>
 <li><strong>Hermes 0.22.2 – 0.22.4</strong> — <code>0001-acp-session-catalog-hidden-title.patch</code></li>
 </ul>
 <p>The extension reads your Hermes checkout at every connect. When the set is missing or wrong it says so, and <strong>Patch</strong> fixes it in one click. The manual way, inside the Hermes checkout (<code>~/.hermes/hermes-agent</code> on Linux, <code>%LOCALAPPDATA%\hermes\hermes-agent</code> on Windows):</p>
 <pre><code class="language-bash">cd ~/.hermes/hermes-agent
-git apply --3way ~/.vscode-oss/extensions/emperorandfool.tommys-hermes-acp-2.6.*/packaging/hermes-patches/0003-acp-023x-session-catalog-hidden-title.patch
+git apply --3way ~/.vscode-oss/extensions/emperorandfool.tommys-hermes-acp-2.7.*/packaging/hermes-patches/0003-acp-023x-session-catalog-hidden-title.patch
 </code></pre>
 <p>On Windows, in PowerShell as your normal user:</p>
 <pre><code class="language-powershell">cd "$env:LOCALAPPDATA\hermes\hermes-agent"
-git apply --3way "$env:USERPROFILE\.vscode-oss\extensions\emperorandfool.tommys-hermes-acp-2.6.*\packaging\hermes-patches\0003-acp-023x-session-catalog-hidden-title.patch"
+git apply --3way "$env:USERPROFILE\.vscode-oss\extensions\emperorandfool.tommys-hermes-acp-2.7.*\packaging\hermes-patches\0003-acp-023x-session-catalog-hidden-title.patch"
 </code></pre>
 <p>The extensions folder is <code>.vscode-oss</code> for VSCodium and <code>.vscode</code> for VS Code.</p>
 <h4>Coming from 0.22</h4>
@@ -247,7 +247,7 @@ git apply --3way &lt;extension folder&gt;/packaging/hermes-patches/0003-acp-023x
 git status --short acp_adapter        # exactly two M lines: catalog.py and gateway_server.py
 </code></pre>
 <p><code>hermes update</code> stashes local changes and asks afterwards whether to restore them. Either answer is fine: the extension checks the patch at the next connect.</p>
-<p>Every patch touches only <code>acp_adapter/</code> and only calls Hermes' own store methods; <code>packaging/hermes-patches/CHANGELOG.md</code> records each base and why 0.23 needs a set of its own.</p>
+<p>The catalog patches touch only <code>acp_adapter/</code> and only call Hermes' own store methods; the Desktop patch touches only the Desktop's renderer. <code>packaging/hermes-patches/CHANGELOG.md</code> records each base and why 0.23 needs a set of its own.</p>
 <p><em>Tested on Ubuntu 24.04, and on Windows with Hermes 0.23.3 and <code>0003</code> applied.</em></p>
 <h3>Build and install</h3>
 <pre><code class="language-bash">npm install
@@ -309,7 +309,7 @@ codium --install-extension ./tommys-hermes-acp-&lt;version&gt;.vsix --force
 <p>Tommys Hermes ACP needs a working <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Hermes</a> install on Linux (Ubuntu) or Windows. Hermes runs on an AI engine of your choice: an API key (DeepSeek is a cheap start) or a model you host yourself.</p>
 <p><strong>AI engine (API key) → Hermes → Tommys Hermes ACP</strong></p>
 <ol>
-<li>Click the <strong>Tommys Dev Chat</strong> icon in the activity bar, or run <strong>Hermes: Open Chat</strong>.</li>
+<li>Click the <strong>Tommy's Principal</strong> icon in the activity bar, or run <strong>Hermes: Open Chat</strong>.</li>
 <li>On first connect the extension checks your Hermes version and offers a patch if it is needed.</li>
 <li>Wait for <strong>Ready</strong>, then type. <strong>Enter</strong> sends, <strong>Shift+Enter</strong> adds a line. Hermes ACP loads a session in full, so we animated the relatively long wait.</li>
 <li><code>@</code> references a workspace file; click a path in a reply to open it in the editor.</li>

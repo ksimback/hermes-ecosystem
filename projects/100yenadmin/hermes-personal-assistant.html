@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-personal-assistant — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Personal Assistant is a Hermes plugin that maintains durable context, action records, receipts, and workflow state across conversations. Its domain workflows…">
+<meta name="description" content="Personal Assistant is a Hermes plugin that carries context, actions, evidence, and workflow state across conversations. It can prepare tasks on real sites and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta property="og:description" content="Personal Assistant is a Hermes plugin that maintains durable context, action records, receipts, and workflow state across conversations. Its domain workflows…">
+<meta property="og:description" content="Personal Assistant is a Hermes plugin that carries context, actions, evidence, and workflow state across conversations. It can prepare tasks on real sites and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta name="twitter:description" content="Personal Assistant is a Hermes plugin that maintains durable context, action records, receipts, and workflow state across conversations. Its domain workflows…">
+<meta name="twitter:description" content="Personal Assistant is a Hermes plugin that carries context, actions, evidence, and workflow state across conversations. It can prepare tasks on real sites and…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-personal-assistant&amp;subtitle=Your+Hermes+agent+runs+errands+on+the+real+sites%2C+fills+every+field%2C+and+stops+at+the+last+button+until+you+say+yes.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant#software",
   "name": "hermes-personal-assistant",
-  "description": "Personal Assistant is a Hermes plugin that maintains durable context, action records, receipts, and workflow state across conversations. Its domain workflows can prepare tasks on real sites and stop before the final action for approval; the README notes that completing bookings or other actions after approval has not been proven on live accounts.",
+  "description": "Personal Assistant is a Hermes plugin that carries context, actions, evidence, and workflow state across conversations. It can prepare tasks on real sites and stop before the final action for approval; its domain workflows include calendar and meeting preparation, selected inbox work, household administration, shopping, and travel. The README says live bookings have not been completed and some provider actions are proven only in lab scenarios.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant",
   "codeRepository": "https://github.com/100yenadmin/hermes-personal-assistant",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-25T18:30:08.000Z",
+  "dateModified": "2026-12-25T23:28:23.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Personal Assistant is a Hermes plugin that maintains durable context, action records, receipts, and workflow state across conversations. Its domain workflows can prepare tasks on real sites and stop before the final action for approval; the README notes that completing bookings or other actions after approval has not been proven on live accounts.</p>
+    <p class="summary-text">Personal Assistant is a Hermes plugin that carries context, actions, evidence, and workflow state across conversations. It can prepare tasks on real sites and stop before the final action for approval; its domain workflows include calendar and meeting preparation, selected inbox work, household administration, shopping, and travel. The README says live bookings have not been completed and some provider actions are proven only in lab scenarios.</p>
     <ul class="summary-highlights">
-      <li>Keeps action records and reconciliation state across restarts.</li>
-      <li>Supports calendar, inbox, household, shopping, and travel workflows.</li>
-      <li>Provider actions and conversation delivery are not enabled by installation.</li>
+      <li>Preserves action records, receipts, and reconciliation state across restarts.</li>
+      <li>Optional Daily Ops and conversation evidence delivery.</li>
+      <li>Protected actions retain workflow-specific confirmation requirements.</li>
     </ul>
   </div>
 </section>
@@ -300,7 +300,7 @@ Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration t
 </ul>
 </li>
 <li>Inbox and travel-mail work you ask for reads messages and their attachments through the mail integration your agent already has. Twice a day, through the Daily Ops routines you accept, it sorts unread mail into urgent, needs you, handled, FYI and junk, and sends you a digest of five lines or fewer. It writes drafts in your mail provider only if you opted in during setup (<code>inbox.drafts.accepted</code>, which lets gog hold <code>gmail.compose</code>; that scope can also send, so a send still needs your yes for that message). Every send, archive, delete or label change needs your yes for that item.</li>
-<li>Calendar work writes events, holds or invites only after your yes for that item, with one standing exception: during trip work, minimal private trip events (see <strong>Calendar</strong> below). Writes go only to the calendars you opted in to during setup (<code>calendar.write_scope</code>, which lets gog hold <code>calendar.events</code>). One private entry for a booking, on your own calendar and without guests, can be added, changed or removed after your yes to exactly that, even without this setup. Guests are notified only when you said so. Without these opt-ins, PA's mail access stays read-only, and its calendar access is read-only apart from the agent's own calendar tool adding those minimal private trip events, or the one booking entry you said yes to.</li>
+<li>Calendar work writes events, holds or invites only after your yes for that item, with one standing exception: if you set up calendar writing, minimal private trip events during trip work (see <strong>Calendar</strong> below). Writes go only to the calendars you opted in to during setup (<code>calendar.write_scope</code>, which lets gog hold <code>calendar.events</code>). One private entry for a booking, on your own calendar and without guests, can be added, changed or removed after your yes to exactly that, even without this setup. Guests are notified only when you said so. Without these opt-ins, PA's mail access stays read-only, and its calendar access is read-only apart from the one booking entry you said yes to.</li>
 <li>While signing in to a provider during an errand, the agent may read your connected email or SMS to pick up a sign-in link or verification code, if those integrations are connected.</li>
 <li>Chief of Staff jobs (opt-in, each accepted separately) run scheduled agent turns. These read PA's ledger and USER.md or the manual, and may read your calendar and inbox through integrations you have already authorised. The weekly closeout also searches the web for tools related to your saved radar topics.</li>
 <li>For a trip import, the agent reads the <code>.ics</code> or guide file you give it with its own file tool and passes the text to PA; PA itself opens no file or URL.</li>
@@ -309,7 +309,7 @@ Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration t
 </ul>
 <p><strong>Other changes the agent makes in Hermes and your calendar.</strong></p>
 <ul>
-<li><strong>Calendar (the one standing exception).</strong> During trip work the agent may add minimal private events to your own calendar without asking each time: flight and hotel times, and check-in and leave-for-airport reminders, with empty notes and no guests. It uses your agent's calendar tool. Anything more needs your yes for that item: booking references or other details, shared or work calendars, invites, and changing or removing the event of a moved or cancelled booking. A yes to the move or the cancellation covers the event only if PA named it in that question. PA is told to leave events with guests, and those on shared or work calendars, as they are and to tell you.</li>
+<li><strong>Calendar (the one standing exception).</strong> If you set up calendar writing (<code>calendar.write_scope</code>), the agent may add minimal private events to your own calendar during trip work without asking each time: flight and hotel times, and check-in and leave-for-airport reminders, with empty notes and no guests. It uses your agent's calendar tool. Without that setup it asks first. Anything more needs your yes for that item: booking references or other details, invites, and changing or removing the event of a moved or cancelled booking. A yes to the move or the cancellation covers the event only if PA named it in that question. PA is told to leave events with guests, and those on shared or work calendars, as they are and to tell you.</li>
 <li><strong>Kanban.</strong> For errands with an open commitment (refunds, returns, renewal decisions, promised replies), the agent creates and updates a task on Hermes's Kanban board and stores its ID in the ledger.</li>
 <li><strong>Cron jobs.</strong> During setup the agent lists your existing brief and alert cron jobs. With your approval in the review, it may adapt or replace one so that each brief has a single publisher.</li>
 </ul>
@@ -479,11 +479,11 @@ them requires a separate migration rather than a documentation rename.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 454</div>
+        <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 568</div>
+        <div class="stars">★ 570</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">

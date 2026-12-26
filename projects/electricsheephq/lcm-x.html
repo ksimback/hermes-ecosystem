@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent…">
+<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction. A separate Claude Code release captures sessions in a local store and provides five recall tools.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction, it provides tools for the agent to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -47,13 +47,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-25T18:48:02.000Z",
+  "dateModified": "2026-12-26T05:34:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 920
+    "userInteractionCount": 923
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -120,11 +120,11 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 920</span>
+    <span class="stars">★ 923</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-25</span>
+    <span><span class="meta-label">updated</span>2026-12-26</span>
   </div>
 
   <div class="actions">
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction. A separate Claude Code release captures sessions in a local store and provides five recall tools.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction, it provides tools for the agent to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a SQLite-backed store.</li>
-      <li>Uses DAG-based context management and bounded prompts.</li>
-      <li>Includes recall tools for Hermes Agent and Claude Code.</li>
+      <li>Preserves raw messages in a SQLite-backed store</li>
+      <li>Uses DAG-based summaries to manage active context</li>
+      <li>Includes a Claude Code plugin with five recall tools</li>
     </ul>
   </div>
 </section>
@@ -721,7 +721,7 @@ The manifest still declares all 16 tools.</p>
 </tr>
 <tr>
 <td><code>lcm_recall</code></td>
-<td>Search the entire memory across ALL conversations and all time by meaning. Fuses full-text, summary-vector, and chunk-vector arms with RRF, then applies a soft current-conversation (<code>scope_bias</code>) and recency prior. Returns bounded summary and verbatim-excerpt hits with <code>lcm_expand</code> handles; uses full text with visible coverage/reason while local semantic recall prepares or is unavailable, and when embeddings are disabled.</td>
+<td>Search the entire memory across ALL conversations and all time by meaning. Fuses full-text, summary-vector, and chunk-vector arms with RRF, then applies a soft current-conversation (<code>scope_bias</code>) and recency prior. Returns bounded summary and verbatim-excerpt hits with <code>lcm_expand</code> handles; uses the finished part of the local index while the rest is being built, and full text with visible coverage/reason while the local model prepares or is unavailable, and when embeddings are disabled.</td>
 </tr>
 <tr>
 <td><code>lcm_query_state</code></td>
@@ -745,7 +745,7 @@ The manifest still declares all 16 tools.</p>
 </tr>
 <tr>
 <td><code>lcm_recent</code></td>
-<td>Retrieve recent summaries by natural UTC period (or by days of <code>LCM_SUMMARY_TIME_ZONE</code> with <code>LCM_LOCAL_DAYS</code> on), preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
+<td>Retrieve recent summaries by day, week or month in the store's time zone (a store that Hermes opens empty has the zone of Hermes, every other one UTC), preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
 </tr>
 <tr>
 <td><code>lcm_load_session</code></td>
@@ -954,9 +954,9 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 <td>Upper bound for dynamic leaf chunk targets</td>
 </tr>
 <tr>
-<td><code>LCM_THRESHOLD_FULL_SWEEP_ENABLED</code></td>
-<td><code>true</code></td>
-<td>At threshold, run one synchronous bounded sweep that drains</td>
+<td>`</td>
+<td></td>
+<td></td>
 </tr>
 </tbody></table>
 <hr>
@@ -977,7 +977,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.4K</div>
+        <div class="stars">★ 76.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

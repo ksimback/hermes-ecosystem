@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yantrikos/yantrikdb-hermes-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="YantrikDB is a memory provider for Hermes Agent, distributed as a plugin with an in-process backend by default. It canonicalizes duplicate memories, tracks…">
+<meta name="description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It can store and recall memories,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta property="og:description" content="YantrikDB is a memory provider for Hermes Agent, distributed as a plugin with an in-process backend by default. It canonicalizes duplicate memories, tracks…">
+<meta property="og:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It can store and recall memories,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="yantrikos/yantrikdb-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="YantrikDB is a memory provider for Hermes Agent, distributed as a plugin with an in-process backend by default. It canonicalizes duplicate memories, tracks…">
+<meta name="twitter:description" content="YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It can store and recall memories,…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=yantrikdb-hermes-plugin&amp;subtitle=YantrikDB+memory+provider+for+NousResearch%2Fhermes-agent+%E2%80%94+self-maintaining+memory+with+benchmarked+recall%2C+self-tuning+ranking%2C+contradiction+tracking%2C+proactive+hygiene%2C+and+expla&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin#software",
   "name": "yantrikdb-hermes-plugin",
-  "description": "YantrikDB is a memory provider for Hermes Agent, distributed as a plugin with an in-process backend by default. It canonicalizes duplicate memories, tracks conflicts, and returns recall results with a `why_retrieved` explanation.",
+  "description": "YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It can store and recall memories, return scoring reasons for recalled results, canonicalize duplicates, and track contradictions.",
   "url": "https://hermesatlas.com/projects/yantrikos/yantrikdb-hermes-plugin",
   "codeRepository": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
   "applicationCategory": "UtilitiesApplication",
@@ -47,7 +47,7 @@
     "name": "yantrikos",
     "url": "https://github.com/yantrikos"
   },
-  "dateModified": "2026-12-25T13:18:14.000Z",
+  "dateModified": "2026-12-25T19:17:39.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">YantrikDB is a memory provider for Hermes Agent, distributed as a plugin with an in-process backend by default. It canonicalizes duplicate memories, tracks conflicts, and returns recall results with a `why_retrieved` explanation.</p>
+    <p class="summary-text">YantrikDB Hermes Plugin provides memory for Hermes Agent, with an in-process backend by default and an optional HTTP backend. It can store and recall memories, return scoring reasons for recalled results, canonicalize duplicates, and track contradictions.</p>
     <ul class="summary-highlights">
-      <li>Default backend runs in-process, without a separate server.</li>
-      <li>Recall results include a list of scoring reasons.</li>
-      <li>Supports memory canonicalization and conflict tracking.</li>
+      <li>Installs with pip and registers with Hermes.</li>
+      <li>Includes recency-aware ranking and contradiction handling.</li>
+      <li>Provides explainable recall with a reason for each result.</li>
     </ul>
   </div>
 </section>
@@ -162,7 +162,7 @@
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/yantrikdb-hermes-plugin/"><img src="https://img.shields.io/pypi/v/yantrikdb-hermes-plugin" alt="PyPI" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/yantrikdb-hermes-plugin/"><img src="https://img.shields.io/pypi/dm/yantrikdb-hermes-plugin" alt="Downloads" loading="lazy" decoding="async"></a>
-<a href="https://github.com/yantrikos/yantrikdb"><img src="https://img.shields.io/badge/yantrikdb%20engine-%E2%89%A50.12.1,%3C0.31.0-orange" alt="YantrikDB engine" loading="lazy" decoding="async"></a>
+<a href="https://github.com/yantrikos/yantrikdb"><img src="https://img.shields.io/badge/yantrikdb%20engine-%E2%89%A50.12.1,%3C0.32.0-orange" alt="YantrikDB engine" loading="lazy" decoding="async"></a>
 <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/hermes--agent-plugin-8a2be2" alt="Hermes Agent" loading="lazy" decoding="async"></a>
 <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff" loading="lazy" decoding="async"></a>
 <a href="https://mypy-lang.org/"><img src="https://img.shields.io/badge/mypy-checked-2a6db2" alt="mypy" loading="lazy" decoding="async"></a></p>
@@ -276,7 +276,8 @@ hermes memory setup                   # → select "yantrikdb"
 <h3>The self-directing substrate (v0.8)</h3>
 <p>The loop no other Hermes memory provider can do — the memory <strong>notices what it doesn't know, queues the work, hands the agent its own agenda, and closes the loop</strong> when the gap is answered. <strong>On by default since v0.10.0</strong> (it was opt-in through v0.9.x, which meant most installs never saw it); bounded to <code>gap_task_max</code> new tasks per session and <code>agenda_max_items</code> prompt lines, and gated on <em>recurring</em> poorly-answered queries so one weak recall can't mint a task. Disable with <code>YANTRIKDB_AUTO_GAP_TASKS=false</code> / <code>YANTRIKDB_SURFACE_AGENDA=false</code>. Runnable via <code>python demos/self_directing_memory.py</code>. Details: <strong><a href="./assets/demos/self-directing/">assets/demos/self-directing/</a></strong>.</p>
 <h4>Running an agent 24/7</h4>
-<p>Hermes fires <code>on_session_end</code> only at real session boundaries — CLI exit, <code>/reset</code>, gateway session expiry. An always-on deployment (a Pi, a Telegram or Discord gateway) can go a long time without one, so since <strong>v0.12.0</strong> consolidation and the self-directing gap-to-task loop also run on a cadence: every <code>YANTRIKDB_MAINTENANCE_CADENCE_TURNS</code> turns (default 40) once <code>YANTRIKDB_MAINTENANCE_MIN_INTERVAL_SECONDS</code> (default 1800) have passed. Both conditions must hold, it runs in the background, and never two at once. Set the cadence to <code>0</code> for session-end only.</p>
+<p>Hermes fires <code>on_session_end</code> only at real session boundaries — CLI exit, <code>/reset</code>, gateway session expiry. An always-on deployment (a Pi, a Telegram or Discord gateway) can go a long time without one, so since <strong>v0.12.0</strong> maintenance and the self-directing gap-to-task loop also run on a cadence: every <code>YANTRIKDB_MAINTENANCE_CADENCE_TURNS</code> turns (default 40) once <code>YANTRIKDB_MAINTENANCE_MIN_INTERVAL_SECONDS</code> (default 1800) have passed. Both conditions must hold, it runs in the background, and never two at once. Set the cadence to <code>0</code> for session-end only.</p>
+<p>Maintenance looks for contradictions. It merges similar memories only with <code>YANTRIKDB_AUTO_CONSOLIDATE=true</code>: a merge joins the texts into one memory and takes the originals out of recall.</p>
 <h4>More than one person talking to the agent?</h4>
 <p>If several people share one agent — a group chat, a family or team bot, a shared gateway — turn on owner scoping so each person gets their own memory namespace and the agent stops attributing one user's facts to another:</p>
 <pre><code class="language-bash">echo "YANTRIKDB_OWNER_SCOPING=true" &gt;&gt; ~/.hermes/.env
@@ -770,7 +771,7 @@ turn a correction into a no-op.</p>
 <li><code>fixtures/corpus_1k.json</code>, <code>fixtures/queries_1k.json</code> — the deterministic corpus + queries used</li>
 </ul>
 <p><strong>How to re-run it</strong> — clone the repo, <code>scp tests/comparison/</code> to a Hermes-installed machine, <code>python3 runner_scale.py --all</code>. The harness will skip-with-honest-reason for any provider whose <code>is_available()</code> returns False (e.g. missing API key); for the ones that initialise, it produces a fresh <code>findings_scale.yaml</code>. Pull requests welcomed when accounts unlock more rows.</p>
-<p>Five lifecycle hooks: <code>on_session_end</code> auto-consolidates, <code>on_pre_compress</code> preserves high-salience memories through context compression, <code>on_memory_write</code> mirrors built-in <code>MEMORY.md</code> / <code>USER.md</code> additions, <strong><code>on_turn_start</code> (v0.10.0) adapts the prompt budget</strong> to the context Hermes reports as remaining — injecting less as the window fills, and exactly as much as before when the host says nothing — and <strong><code>on_delegation</code> (v0.10.0) persists what sub-agents found</strong> — Hermes calls it when a delegated child returns, and no other memory provider implements it, so elsewhere a sub-agent's finding dies with its session. Stored as an episodic memory in the parent's namespace, stamped with the child session id; bounded, fail-soft, disable with <code>YANTRIKDB_CAPTURE_DELEGATIONS=false</code>. The pre-compression gist write can be disabled with <code>YANTRIKDB_COMPRESSION_GIST=false</code>.</p>
+<p>Five lifecycle hooks: <code>on_session_end</code> runs maintenance, <code>on_pre_compress</code> preserves high-salience memories through context compression, <code>on_memory_write</code> mirrors built-in <code>MEMORY.md</code> / <code>USER.md</code> additions, <strong><code>on_turn_start</code> (v0.10.0) adapts the prompt budget</strong> to the context Hermes reports as remaining — injecting less as the window fills, and exactly as much as before when the host says nothing — and <strong><code>on_delegation</code> (v0.10.0) persists what sub-agents found</strong> — Hermes calls it when a delegated child returns, and no other memory provider implements it, so elsewhere a sub-agent's finding dies with its session. Stored as an episodic memory in the parent's namespace, stamped with the child session id; bounded, fail-soft, disable with <code>YANTRIKDB_CAPTURE_DELEGATIONS=false</code>. The pre-compression gist write can be disabled with <code>YANTRIKDB_COMPRESSION_GIST=false</code>.</p>
 <p><strong>Secrets are scrubbed before anything is stored.</strong> Tokens, API keys, private key blocks, credentials in URLs, auth headers and secret-named assignments are replaced by typed placeholders such as <code>[REDACTED:github_token]</code> on every path that writes text: the user turn, extraction candidates, the conversation buffer, the compression gist, delegations, the <code>MEMORY.md</code> mirror, the automatic recall query (the engine keeps recall queries for knowledge-gap detection), and the write tools (<code>yantrikdb_remember</code>, <code>correct</code>, <code>resolve_conflict</code>, <code>tasks</code>, <code>skill_define</code>, and the <code>recall</code> query). Scrubbing cannot be turned off. It fails closed: if the scrubber errors, nothing is written and <code>yantrikdb_stats.write_outcomes</code> counts <code>&lt;path&gt;|failed|scrub-error</code>. <code>yantrikdb_remember</code> reports how many values it redacted, as a count. Long hex is ambiguous (a commit SHA and an old token look alike): <code>YANTRIKDB_SCRUB_HEX_MODE=cue</code> (default) keeps one next to a hash cue such as <code>commit</code> or <code>sha256:</code>, or (since 0.37.0) a 40- or 64-character commit id in git context: a git word earlier on its line (<code>#123</code>, <code>PR</code>, <code>branch</code>, <code>tag</code>, <code>release</code>, <code>version</code>, <code>fixes</code>, <code>squash</code>, <code>/commit/</code>), no assignment label right before it (<code>value:</code>, <code>id=</code>), no secret word (<code>token</code>, <code>key</code>, <code>secret</code>, <code>password</code>, <code>auth</code>, <code>DEPLOY_KEY</code>, ...) near it and no handling word (<code>do not share</code>, <code>confidential</code>, <code>sensitive</code>, <code>rotate</code>) on its line. A 32-hex value still needs a hash cue. <code>strict</code> redacts all of them. The cost of <code>cue</code>: a 40/64-hex secret written bare in git context with none of those words ("branch prod -&gt; ") is kept; <code>strict</code> does not keep it. Records written before this release are not rewritten.</p>
 <p><strong>Upgrade to 0.38.0 — conversation capture.</strong> Embedded mode now defaults to <code>capture=conversation</code>. New turns keep the user text in the main store and write a second copy of it and the assistant's reply to the local ledger. This uses more disk space, including in backups. Replies can repeat sensitive material. The <a href="https://github.com/yantrikos/yantrikdb-hermes-plugin/blob/main/yantrikdb/scrub.py">0.35 scrubber</a> runs <a href="https://github.com/yantrikos/yantrikdb-hermes-plugin/blob/main/yantrikdb/ledger.py#L521-L551">before clipping and writing each ledger message</a>. A scrub error skips that message, but detection can miss secrets. Protect the ledger and its backups like the conversation itself.</p>
 <p>To keep the previous behavior, set <code>YANTRIKDB_CAPTURE=user</code> before restarting Hermes, or set <code>"capture": "user"</code> in <code>$HERMES_HOME/yantrikdb.json</code>. Explicit choices are preserved. The JSON setting takes precedence over the environment. Opting out stops ledger access and leaves existing records on disk. HTTP mode still defaults to <code>user</code> because the separate ledger requires the embedded engine.</p>
@@ -822,10 +823,7 @@ Unknown explicit origins or unidentified display kinds are skipped. Hosts should
 preserve the metadata when replaying a transcript.</p>
 <p>With no origin information, the plugin checks only the beginning of the text for
 legacy Hermes markers such as <code>[IMPORTANT: Background process</code>, <code>[ASYNC DELEGATION</code>,
-<code>[A2A inbound</code>, <code>[compression-summary,</code>, <code>HeartBeat wake</code> and <code>⟦pulse⟧</code>. A human
-pasting one of these at the start of an unlabelled message can be mistaken for the
-host. A marker inside a message does not trigger the filter.</p>
-<p>**De</p>
+<code>[A2A inbound</code>, <code>[compression-summary,</code>, `H</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/yantrikos/yantrikdb-hermes-plugin#readme">Continue reading on GitHub</a></em></p>
 
@@ -844,7 +842,7 @@ host. A marker inside a message does not trigger the filter.</p>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.4K</div>
+        <div class="stars">★ 76.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">

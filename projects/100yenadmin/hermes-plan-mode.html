@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-plan-mode — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
+<meta name="description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other dispatched tools until the plan is…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta property="og:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
+<meta property="og:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other dispatched tools until the plan is…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="100yenadmin/hermes-plan-mode — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After…">
+<meta name="twitter:description" content="Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other dispatched tools until the plan is…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plan-mode&amp;subtitle=Plan+mode+for+Hermes+Agent%3A+it+explores+read-only+and+writes+a+plan%2C+and+its+edit+tools+stay+blocked+until+you+approve.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode#software",
   "name": "hermes-plan-mode",
-  "description": "Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After approval, it can implement the plan in the same turn and track progress in a todo list.",
+  "description": "Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other dispatched tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress; it also provides commands to view, resume, or leave plan mode.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-plan-mode",
   "codeRepository": "https://github.com/100yenadmin/hermes-plan-mode",
   "applicationCategory": "BrowserApplication",
@@ -47,7 +47,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-25T08:03:46.000Z",
+  "dateModified": "2026-12-25T23:00:28.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other tools until you approve. After approval, it can implement the plan in the same turn and track progress in a todo list.</p>
+    <p class="summary-text">Hermes Plan Mode is a plugin that lets Hermes explore a task with read-only tools, write a Markdown plan, and block other dispatched tools until the plan is approved. After approval, it can implement the plan in the same turn and track progress; it also provides commands to view, resume, or leave plan mode.</p>
     <ul class="summary-highlights">
-      <li>Starts with `/plan` or `/planmode on`.</li>
-      <li>Offers approval options for edits.</li>
-      <li>Plans are saved under `&lt;cwd&gt;/.hermes/plans`.</li>
+      <li>Writes plans under the current directory’s `.hermes/plans`.</li>
+      <li>Offers approval options for edits and plan feedback.</li>
+      <li>Supports the CLI, TUI, Desktop, and messaging platforms.</li>
     </ul>
   </div>
 </section>
@@ -477,8 +477,9 @@ and the planning turn note tells the model to search for <code>plan_mode</code> 
 <li>web research: <code>web_search</code>, <code>web_extract</code>;</li>
 <li>skills and history: <code>skills_list</code>, <code>session_search</code>, and <code>skill_view</code> while Hermes reports <code>skills.inline_shell</code>
 off (the default);</li>
-<li>memory look-ups of the LCM plugins: <code>lcm_recall</code>, <code>lcm_grep</code>, <code>lcm_describe</code>, <code>lcm_expand</code> (see
-<a href="#works-with-other-plugins">Works with other plugins</a> for what they do besides reading);</li>
+<li>memory look-ups of the LCM plugins: <code>lcm_recall</code>, <code>lcm_grep</code>, <code>lcm_describe</code>, <code>lcm_expand</code>, unless <code>lcm_lookups</code> is
+off and you don't list them in <code>extra_allowed_tools</code> (see <a href="#works-with-other-plugins">Works with other plugins</a> for
+what they do besides reading);</li>
 <li>planning and user input: <code>todo_list</code>, <code>clarify</code>, <code>plan_mode</code>;</li>
 <li>Tool Search: <code>tool_search</code> and <code>tool_describe</code> (calls made through <code>tool_call</code> are checked as the inner tool);</li>
 <li>media and browser reads: <code>vision_analyze</code>, <code>video_analyze</code>, <code>browser_snapshot</code>, <code>browser_get_images</code>,
@@ -526,6 +527,11 @@ plan-mode row under <strong>Capabilities ▸ Plugins</strong>.</p>
 <td>Chat footer (<code>footer</code>)</td>
 <td><code>auto</code></td>
 <td><code>auto</code> or <code>off</code>: the one-line plan/progress footer on chat platforms. Off also turns off the approval pointer and the blocked-calls line on every surface</td>
+</tr>
+<tr>
+<td>LCM memory look-ups (<code>lcm_lookups</code>)</td>
+<td>on</td>
+<td>Lets the agent use LCM's four look-ups while planning (see <a href="#works-with-other-plugins">Works with other plugins</a>). Off blocks them until the plan is approved, except those you list in <code>extra_allowed_tools</code></td>
 </tr>
 <tr>
 <td>Extra read-only tools (<code>extra_allowed_tools</code>)</td>
@@ -910,12 +916,7 @@ preferred plan-mode's plan in 2 of 3.</li>
 <p><strong>Larger tasks (PARITY-4, 2026-10-13).</strong> On four larger tasks (a static site generator, a JSON API, a Node.js CLI and a
 refactor across a ~200-file repo), plan-mode 0.4.5 met every threshold against Codex plan mode on the same model
 (plan-mode verified 12 of 12 runs, Codex plan mode 12 of 12) and took 1.82× as long end to end (95% CI 1.52–2.18×),
-1.73× in planning and 1.96× in execution.</p>
-<ul>
-<li><strong>Before approval:</strong> 0 non-plan repository changes and 0 commits in 12 runs, and every approval went through the gate.</li>
-<li><strong>Correctness:</strong> both products finished every run, so these tasks do not separate them on correctness.</li>
-<li><strong>Plan quality:</strong> in blind plan-only comparisons, the Claude jud</li>
-</ul>
+1</p>
 <hr>
 <p><em>README truncated. <a href="https://github.com/100yenadmin/hermes-plan-mode#readme">Continue reading on GitHub</a></em></p>
 
@@ -930,11 +931,11 @@ refactor across a ~200-file repo), plan-mode 0.4.5 met every threshold against C
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 454</div>
+        <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 568</div>
+        <div class="stars">★ 570</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
