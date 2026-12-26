@@ -321,7 +321,6 @@ async function section(title, fn) {
   }
 }
 
-// 1. Critical pages
 await section("1. Critical pages return 2xx", async () => {
   const paths = [
     "/",
@@ -351,7 +350,6 @@ await section("1. Critical pages return 2xx", async () => {
   }
 });
 
-// 2. User-facing API contracts
 await section("2. Public API contracts are semantically healthy", async () => {
   const chat = await fetchWithTimeout(`${BASE}/api/chat`, {
     method: "POST",
@@ -518,7 +516,6 @@ await section("2. Public API contracts are semantically healthy", async () => {
   }
 });
 
-// 3. Generated discovery artifacts
 await section("3. Generated discovery artifacts are current", async () => {
   const sitemap = await fetchWithTimeout(`${BASE}/sitemap.xml`);
   if (!sitemap.ok) {
@@ -611,7 +608,6 @@ await section("4. /ecosystem/ category counts match data/repos.json", async () =
   }
 });
 
-// 5. Project-page coverage
 await section("5. Project pages return 2xx (sample + recent)", async () => {
   // Use ingested_at / created_at if present; else fall back to pure random sample.
   const dated = repos.filter((r) => r.added_at || r.first_seen);
@@ -646,14 +642,9 @@ await section("5. Project pages return 2xx (sample + recent)", async () => {
     for (const d of dead) {
       fail(`/projects/${d.repo}`, `HTTP ${d.status}`, `${BASE}/projects/${d.repo}`);
     }
-    pass(
-      `project pages (rollup)`,
-      `${checked.length - dead.length}/${checked.length} returned 2xx`
-    );
   }
 });
 
-// 6. Sitemap covers every project
 await section("6. Sitemap covers every /projects/<owner>/<repo> in repos.json", async () => {
   const r = await fetchWithTimeout(`${BASE}/sitemap.xml`);
   if (!r.ok) {
@@ -696,7 +687,6 @@ await section("6. Sitemap covers every /projects/<owner>/<repo> in repos.json", 
   }
 });
 
-// 7. RSS feed parses
 await section("7. RSS feed is well-formed", async () => {
   const r = await fetchWithTimeout(`${BASE}/rss.xml`);
   if (!r.ok) {
@@ -718,7 +708,6 @@ await section("7. RSS feed is well-formed", async () => {
   pass("rss.xml", `well-formed, ${opens} items`);
 });
 
-// 8. Internal link integrity (homepage + /ecosystem/ anchors)
 await section("8. Sample of internal links from homepage + /ecosystem/ resolve", async () => {
   const internal = new Set();
   for (const page of ["/", "/ecosystem/"]) {

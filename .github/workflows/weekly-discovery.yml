@@ -1,8 +1,5 @@
 name: Weekly Repo Discovery
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     # Run every Monday at 08:00 UTC
@@ -44,7 +41,6 @@ jobs:
                 .filter(Boolean)
             );
 
-            // Search strategies
             const queries = [
               'topic:hermes-agent fork:false created:>2025-07-22',
               '"hermes-agent" in:name fork:false created:>2025-07-22',
@@ -65,17 +61,11 @@ jobs:
                 for (const repo of data.items) {
                   const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
 
-                  // Skip if we already know about it
                   if (knownRepos.has(key)) continue;
                   if (issuedRepos.has(key)) continue;
                   if (candidates.has(key)) continue;
 
-                  // Skip repos we don't want to discover
-                  if (key === 'nousresearch/hermes-agent') continue;
-                  if (key === 'ksimback/hermes-ecosystem') continue;
 
-                  // Basic filters
-                  if (repo.fork && repo.owner.login !== 'NousResearch') continue;
                   if (!repo.description) continue;
                   if (repo.stargazers_count < 1) continue;
 

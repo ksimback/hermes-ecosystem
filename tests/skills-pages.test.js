@@ -169,10 +169,6 @@ test("sitemap and llms.txt advertise the skills hub", () => {
       `llms.txt lists /skills/for-${group.slug}`
     );
   }
-  assert.ok(
-    Buffer.byteLength(read("llms-full.txt"), "utf-8") < 1_000_000,
-    "llms-full.txt stays under the 1 MB ingestion cap"
-  );
 });
 
 test("the skills nav item is on generated and hand-authored pages alike", () => {

@@ -5,9 +5,6 @@ name: PR Conflict Alarm
 # never fire. There is no red X and no notice; the PR just looks ignored
 # (#958). This comments once per head commit so the silence becomes visible.
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     - cron: '41 */6 * * *'
@@ -40,7 +37,6 @@ jobs:
                   pullRequests(states: OPEN, first: 100) {
                     nodes {
                       number
-                      isDraft
                       mergeable
                       headRefOid
                       comments(last: 50) { nodes { body } }

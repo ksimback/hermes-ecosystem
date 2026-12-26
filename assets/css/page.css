@@ -1,94 +1,8 @@
 /* =================================================================
-   Hermes Atlas — Project + List Page Styles (v2 · Industrial Brutalist)
-   Loaded by all 93 project pages, 6 list pages, and the 404.
+   Hermes Atlas — Inner Page Styles (v2 · Industrial Brutalist)
+   Loaded by every page except the homepage.
    Source of truth: DESIGN.md §5 + mock-a-brutalist.html
    ================================================================= */
-
-/* ─── Compact icon theme control ───────────────────────────── */
-#theme-toggle {
-  color: var(--ink-soft);
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  background: var(--bg-offset);
-  transition: border-color 0.2s, background 0.2s;
-}
-#theme-toggle:hover { border-color: var(--rule-strong); }
-#theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-#theme-toggle .tt-icon {
-  width: 23px;
-  height: 21px;
-  display: grid;
-  place-items: center;
-  color: var(--ink-mute);
-  transition: color 0.2s, background 0.2s;
-}
-#theme-toggle .tt-icon svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#theme-toggle .tt-icon.tt-active { color: var(--bg); background: var(--accent); }
-
-/* ─── Masthead (shared with index) ─────────────────────────── */
-.masthead {
-  border-bottom: 1px solid var(--rule-strong);
-  padding: 22px 40px;
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 48px;
-  align-items: baseline;
-}
-.masthead .mast-toggle { justify-self: end; }
-.brand {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  text-transform: lowercase;
-  color: var(--ink);
-}
-.brand::after {
-  content: '.';
-  color: var(--accent);
-}
-.mast-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-mute);
-  display: flex;
-  gap: 24px;
-  letter-spacing: 0.02em;
-  flex-wrap: wrap;
-}
-.mast-meta span::before {
-  content: '▸ ';
-  color: var(--rule-strong);
-}
-.mast-nav {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  display: flex;
-  gap: 20px;
-}
-.mast-nav a {
-  color: var(--ink-dim);
-  padding-bottom: 2px;
-  transition: color 0.15s;
-}
-.mast-nav a:hover { color: var(--accent); }
-.mast-nav a.active {
-  color: var(--ink);
-  border-bottom: 1px solid var(--accent);
-}
 
 /* ─── Breadcrumb ───────────────────────────────────────────── */
 .breadcrumb {
@@ -120,7 +34,6 @@
   letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 14px;
-  color: var(--ink);
   text-wrap: balance;
 }
 .project-name .org {
@@ -199,7 +112,6 @@
 }
 .btn-primary:hover { background: var(--accent-dim); }
 .btn-secondary {
-  color: var(--ink);
   border: 1px solid var(--rule-strong);
 }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
@@ -221,20 +133,15 @@
 }
 .handbook-mention .hm-link {
   display: block;
-  font-family: var(--font-sans);
   font-size: 15px;
-  color: var(--ink);
   margin-bottom: 6px;
-  text-decoration: none;
 }
 .handbook-mention .hm-link:hover { color: var(--accent); }
 .handbook-mention .hm-link strong { font-weight: 600; }
 .handbook-mention .hm-context {
-  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--ink-dim);
   line-height: 1.55;
-  margin: 0;
 }
 @media (max-width: 768px) {
   .handbook-mention { margin: 0 20px 20px; padding: 14px 16px; }
@@ -323,9 +230,7 @@
   align-self: start;
 }
 .summary-text {
-  font-family: var(--font-display);
   font-size: 17px;
-  color: var(--ink);
   line-height: 1.6;
   margin-bottom: 20px;
   text-wrap: pretty;
@@ -333,10 +238,8 @@
 }
 .summary-highlights {
   list-style: none;
-  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 .summary-highlights li {
   font-family: var(--font-mono);
@@ -389,12 +292,10 @@
   max-width: 68ch;
   padding: 8px 0 40px;
   color: var(--ink-dim);
-  font-family: var(--font-display);
   font-size: 15px;
   line-height: 1.65;
 }
 .readme h1, .readme h2, .readme h3, .readme h4, .readme h5, .readme h6 {
-  font-family: var(--font-display);
   color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -407,7 +308,7 @@
 .readme h3 { font-size: 18px; }
 .readme h4, .readme h5, .readme h6 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); }
 .readme p { margin: 0 0 1.1em; text-wrap: pretty; }
-.readme a {
+.readme a, .no-readme a {
   color: var(--accent);
   border-bottom: 1px solid var(--accent-dim);
   transition: border-color 0.15s;
@@ -426,7 +327,7 @@
   border: 1px solid var(--rule);
   padding: 1px 5px;
 }
-.readme pre {
+.readme pre, .article pre {
   font-family: var(--font-mono);
   font-size: 12.5px;
   background: var(--bg-elev);
@@ -441,7 +342,6 @@
   background: none;
   border: 0;
   padding: 0;
-  color: var(--ink);
 }
 .readme blockquote {
   border-left: 2px solid var(--rule-strong);
@@ -490,10 +390,6 @@
   color: var(--ink-soft);
   padding: 20px 0;
 }
-.no-readme a {
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent-dim);
-}
 
 /* ─── Related repos ────────────────────────────────────────── */
 .related {
@@ -532,7 +428,6 @@
   border-bottom: 1px solid var(--rule);
   align-items: baseline;
   transition: padding 0.12s ease-out;
-  color: var(--ink);
 }
 .related-row:last-child { border-bottom: none; }
 .related-row:hover { padding-left: 12px; }
@@ -543,11 +438,9 @@
   letter-spacing: -0.01em;
 }
 .related-row .name {
-  font-family: var(--font-display);
   font-size: 14.5px;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink);
 }
 .list-link {
   padding-top: 20px;
@@ -573,7 +466,6 @@
   letter-spacing: -0.03em;
   line-height: 0.98;
   margin-bottom: 20px;
-  color: var(--ink);
   text-wrap: balance;
   max-width: 22ch;
 }
@@ -586,9 +478,6 @@
   text-wrap: pretty;
 }
 
-.list-table {
-  margin: 0;
-}
 .list-table-head {
   display: grid;
   grid-template-columns: 48px 1fr 110px;
@@ -610,7 +499,6 @@
   border-bottom: 1px solid var(--rule);
   align-items: baseline;
   transition: padding 0.12s ease-out, border-bottom-color 0.12s ease-out;
-  color: var(--ink);
 }
 .list-row:hover {
   padding-left: 52px;
@@ -632,11 +520,9 @@
   margin-bottom: 4px;
 }
 .list-cell-name {
-  font-family: var(--font-display);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--ink);
 }
 .list-cell-name .org {
   color: var(--ink-mute);
@@ -687,7 +573,6 @@
 .listicle-entry:first-child { padding-top: 0; }
 .listicle-entry:last-child { border-bottom: none; }
 .listicle-entry h3 {
-  font-family: var(--font-display);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -695,12 +580,10 @@
   text-wrap: balance;
 }
 .listicle-entry h3 a {
-  color: var(--ink);
   transition: color 0.15s;
 }
 .listicle-entry h3 a:hover { color: var(--accent); }
 .listicle-entry p {
-  font-family: var(--font-display);
   font-size: 15px;
   color: var(--ink-dim);
   line-height: 1.6;
@@ -727,7 +610,6 @@
 
 /* ─── Utilities (replace former inline style= attributes; CSP hardening) ── */
 .text-right { text-align: right; }
-.dev-backlink { margin-top: 1em; }
 
 /* ─── Page footer (shared) ─────────────────────────────────── */
 .page-footer {
@@ -780,14 +662,10 @@
   line-height: 1;
   text-wrap: balance;
   margin-bottom: 18px;
-  color: var(--ink);
 }
 .article-header .subtitle {
-  font-family: var(--font-display);
   font-size: 18px;
-  color: var(--ink-dim);
   line-height: 1.5;
-  text-wrap: pretty;
   margin-bottom: 18px;
 }
 .article-header .meta {
@@ -803,21 +681,17 @@
 }
 
 .article h2 {
-  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: var(--ink);
   margin: 3em 0 0.8em;
   line-height: 1.2;
   text-wrap: balance;
 }
 .article h3 {
-  font-family: var(--font-display);
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.015em;
-  color: var(--ink);
   margin: 2em 0 0.6em;
   line-height: 1.3;
 }
@@ -830,7 +704,6 @@
   text-wrap: pretty;
 }
 .article strong { color: var(--ink); font-weight: 600; }
-.article em { font-style: italic; }
 .article a {
   color: var(--accent);
   border-bottom: 1px solid var(--accent-dim);
@@ -841,7 +714,6 @@
   margin: 0 0 1.2em;
   padding-left: 22px;
   color: var(--ink-dim);
-  font-family: var(--font-display);
   font-size: 16px;
   line-height: 1.65;
 }
@@ -854,22 +726,10 @@
   border: 1px solid var(--rule);
   padding: 1px 5px;
 }
-.article pre {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  background: var(--bg-elev);
-  border: 1px solid var(--rule-strong);
-  border-left: 2px solid var(--accent);
-  padding: 16px 18px;
-  overflow-x: auto;
-  line-height: 1.55;
-  margin: 1.2em 0;
-}
 .article blockquote {
   border-left: 2px solid var(--accent);
   padding: 4px 0 4px 18px;
   margin: 1.4em 0;
-  color: var(--ink);
   font-style: italic;
 }
 .article hr {
@@ -923,13 +783,7 @@
 }
 .article table td:first-child { color: var(--ink); }
 .article-table-scroll {
-  width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.article-table-scroll:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 @media (max-width: 700px) {
   .article-table-scroll table { min-width: 660px; }
@@ -1021,15 +875,6 @@
 
 /* ─── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .masthead {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 18px 20px;
-  }
-  .masthead .mast-toggle { justify-self: start; }
-  .mast-meta, .mast-nav { font-size: 10px; }
-  .mast-meta { gap: 14px; }
-  .mast-nav { gap: 14px; flex-wrap: wrap; }
   .breadcrumb { padding: 14px 20px; }
   .project { padding: 32px 20px 28px; }
   .project-summary {

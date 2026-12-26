@@ -31,8 +31,7 @@ const ROOT = path.resolve(__dirname, "..");
 const EMBED_MODEL = "openai/text-embedding-3-small";
 const EMBED_DIMENSIONS = 512;
 
-const API_KEY = LLM_API_KEY;
-if (!API_KEY) {
+if (!LLM_API_KEY) {
   console.error("Error: NOUS_API_KEY environment variable required");
   process.exit(1);
 }
@@ -144,9 +143,7 @@ async function main() {
     const prev = loadChunkStore(dataDir);
     if (prev.model === EMBED_MODEL && prev.dimensions === EMBED_DIMENSIONS) {
       for (const c of prev.chunks) {
-        if (c && typeof c.text === "string") {
           embedCache.set(embedKey(c.text), c.embedding);
-        }
       }
     }
   } catch (e) {
@@ -208,7 +205,6 @@ function writeLatestReleaseMetadata(markdownFiles) {
   }
 
   const outputPath = path.join(ROOT, "data", "latest-release.json");
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(latestRelease, null, 2)}\n`);
   console.log(`Latest release metadata: ${latestRelease.version} (${latestRelease.tag || "no tag"})`);
 }
@@ -298,7 +294,7 @@ async function getEmbeddings(texts) {
       const res = await fetch(EMBEDDINGS_URL, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${API_KEY}`,
+          Authorization: `Bearer ${LLM_API_KEY}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({

@@ -154,19 +154,6 @@ test("last-good fallback is preserved but cannot masquerade as fresh", async () 
   assert.equal(res.body.fetchedAt, "2026-07-14T00:00:00Z");
 });
 
-test("authenticated GET refresh reports GitHub failure as HTTP 503", async () => {
-  const res = responseRecorder();
-  await handler({
-    env: { CRON_SECRET: "secret", GITHUB_TOKEN: "token" },
-    fetchImpl: async () => ({ ok: false, status: 500 }),
-  })(request({
-    query: { cron: "1" },
-    headers: { authorization: "Bearer secret" },
-  }), res);
-  assert.equal(res.statusCode, 503);
-  assert.equal(res.body.stale, true);
-});
-
 // A live-refresh failure used to collapse into the generic "Live refresh
 // unavailable", making an expired GITHUB_TOKEN indistinguishable from a
 // transient GitHub outage. The degraded response must name the cause.

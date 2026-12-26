@@ -20,7 +20,6 @@
   }
 
   function initTooltips() {
-    if (!tooltip) return;
     document.querySelectorAll('.repo-row[data-desc]').forEach(item => {
       item.addEventListener('mouseenter', e => {
         const nameEl = item.querySelector('.repo-name');
@@ -34,12 +33,6 @@
     });
   }
   initTooltips();
-
-  // ── Add data-repo attributes to repo rows ──
-  document.querySelectorAll('.repo-row[data-github]').forEach(item => {
-    const match = item.getAttribute('data-github').match(/github\.com\/([^/]+\/[^/]+)/);
-    if (match) item.setAttribute('data-repo', match[1]);
-  });
 
   function formatStars(n) {
     if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
@@ -95,14 +88,14 @@
 
       const trendingSet = new Set(
         Object.entries(growthPct)
-          .filter(([_, pct]) => pct > 0)
+          .filter(([, pct]) => pct > 0)
           .sort((a, b) => b[1] - a[1])
           .slice(0, 5)
           .map(([key]) => key)
       );
 
-      document.querySelectorAll('.repo-row[data-repo]').forEach(item => {
-        const key = item.getAttribute('data-repo');
+      document.querySelectorAll('.repo-row[data-github]').forEach(item => {
+        const key = item.getAttribute('href').replace('/projects/', '');
         const info = data.repos?.[key];
         if (!info) return;
 
@@ -139,7 +132,6 @@
   // live text filtering + within-category sorting over the existing repo rows.
   function initCatalogControls() {
     const controls = document.getElementById('catalog-controls');
-    if (!controls) return;
     const search = document.getElementById('catalog-search');
     const sortSel = document.getElementById('catalog-sort');
     const countEl = document.getElementById('catalog-result-count');

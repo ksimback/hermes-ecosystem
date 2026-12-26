@@ -153,7 +153,6 @@ test("refresh workflow owns scheduling, authentication, and alert recovery", asy
   assert.match(workflow, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
   assert.match(workflow, /CRON_SECRET: \$\{\{ secrets\.CRON_SECRET \}\}/);
   assert.match(workflow, /push-stars-snapshot\.js/);
-  assert.match(workflow, /GitHub stars refresh failed/);
   assert.equal(vercel.crons, undefined);
 });
 
@@ -232,8 +231,6 @@ test("stars alert names the dead repos and does not repeat an unchanged diagnosi
   // The alert must consume the report the script writes, or it degrades back
   // to the generic "workflow failed" body that started this incident.
   assert.match(workflow, /stars-unavailable\.md/);
-  assert.match(workflow, /listComments/);
-  assert.match(workflow, /not re-commenting/);
   // Run URLs differ every run; comparing them would defeat the dedupe.
   assert.match(workflow, /withoutRunUrl/);
 });

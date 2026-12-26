@@ -16,21 +16,16 @@ const RATE_LIMIT = parseInt(process.env.SUBSCRIBE_RATE_LIMIT || "5", 10); // per
 // downstream — this just avoids wasted API calls on clearly bad input.
 const EMAIL_RE = /^[a-zA-Z0-9._'+\-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
 
-function json(res, status, body) {
-  res.status(status).setHeader("Content-Type", "application/json");
-  res.send(JSON.stringify(body));
-}
-
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return json(res, 405, { ok: false, error: "Method not allowed" });
+    return res.status(405).json({ ok: false, error: "Method not allowed" });
   }
 
   // Reject oversized bodies before doing any work. A subscribe payload is a
   // tiny JSON object; 8KB is generous.
   const contentLength = parseInt(req.headers["content-length"] || "0", 10);
   if (contentLength > 8 * 1024) {
-    return json(res, 413, { ok: false, error: "Request too large" });
+    return res.status(413).json({ ok: false, error: "Request too large" });
   }
 
   // Per-IP rate limit (fails open if Redis is down — Beehiiv applies its own
@@ -41,13 +36,13 @@ export default async function handler(req, res) {
     "unknown";
   const { allowed } = await rateLimit(`subscribe:ip:${ip}`, RATE_LIMIT, 60);
   if (!allowed) {
-    return json(res, 429, { ok: false, error: "Too many signups — try again in a minute." });
+    return res.status(429).json({ ok: false, error: "Too many signups — try again in a minute." });
   }
 
   const apiKey = process.env.BEEHIIV_API_KEY;
   if (!apiKey) {
     console.error("[subscribe] BEEHIIV_API_KEY not set");
-    return json(res, 500, { ok: false, error: "Newsletter is temporarily unavailable." });
+    return res.status(500).json({ ok: false, error: "Newsletter is temporarily unavailable." });
   }
 
   const body = typeof req.body === "string" ? safeParse(req.body) : (req.body || {});
@@ -56,7 +51,7 @@ export default async function handler(req, res) {
   const referrer = String(body.referrer || "").slice(0, 400);
 
   if (!email || !EMAIL_RE.test(email) || email.length > 254) {
-    return json(res, 400, { ok: false, error: "Enter a valid email." });
+    return res.status(400).json({ ok: false, error: "Enter a valid email." });
   }
 
   try {
@@ -79,22 +74,22 @@ export default async function handler(req, res) {
     });
 
     if (upstream.ok) {
-      return json(res, 200, { ok: true });
+      return res.status(200).json({ ok: true });
     }
 
     const text = await upstream.text();
     console.error(`[subscribe] Beehiiv ${upstream.status}: ${text.slice(0, 500)}`);
 
     if (upstream.status === 400) {
-      return json(res, 400, { ok: false, error: "Enter a valid email." });
+      return res.status(400).json({ ok: false, error: "Enter a valid email." });
     }
     if (upstream.status === 429) {
-      return json(res, 429, { ok: false, error: "Too many signups — try again in a minute." });
+      return res.status(429).json({ ok: false, error: "Too many signups — try again in a minute." });
     }
-    return json(res, 502, { ok: false, error: "Signup is temporarily unavailable. Try again?" });
+    return res.status(502).json({ ok: false, error: "Signup is temporarily unavailable. Try again?" });
   } catch (err) {
     console.error("[subscribe] fetch error:", err?.message || err);
-    return json(res, 502, { ok: false, error: "Network error. Try again?" });
+    return res.status(502).json({ ok: false, error: "Network error. Try again?" });
   }
 }
 

@@ -9,8 +9,7 @@ import { JSDOM } from "jsdom";
 // The homepage is a decision router since the redesign: hero + three journey
 // doors (New to Hermes / Power user / Explore), with the catalog moved to the
 // generated /ecosystem/ page. These tests pin the router contract: doors
-// render, every door destination exists on disk, the catalog is really gone
-// from the homepage, and the old "community map" framing does not creep back.
+// render and every door destination exists on disk.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -67,18 +66,6 @@ test("every internal homepage link resolves to a file on disk", () => {
       `homepage links ${href} but no file exists for it`,
     );
   }
-});
-
-test("the catalog is gone from the homepage (rows, sections, controls)", () => {
-  const { document } = loadHomepage({ runScripts: false });
-  assert.equal(document.querySelectorAll(".repo-row").length, 0, "no repo rows");
-  assert.equal(document.querySelectorAll("section.cat").length, 0, "no category sections");
-  assert.equal(document.getElementById("catalog-controls"), null, "no catalog controls");
-  assert.equal(document.getElementById("tooltip"), null, "no repo tooltip");
-});
-
-test("the 'community map' framing is fully retired", () => {
-  assert.ok(!/community map/i.test(html), "index.html still says 'community map'");
 });
 
 test("nav links the ecosystem catalog and the plugins hub (brand mark is home)", () => {

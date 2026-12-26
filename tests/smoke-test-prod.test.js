@@ -108,7 +108,6 @@ async function withAtlasFixture({ stars = {}, releaseTag = "v2026.7.7.2" } = {})
       seenTwitterbot.push(req.headers["user-agent"] || "");
       return send(200, "image/png", Buffer.from([137, 80, 78, 71]));
     }
-    if (url.pathname.startsWith("/projects/")) return send(200, "text/html", "project");
     return send(404, "text/plain", "not found");
   });
   server.listen(0, "127.0.0.1");

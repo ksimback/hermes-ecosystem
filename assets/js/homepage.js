@@ -255,18 +255,15 @@
   const chatStarters = document.getElementById('chat-starters');
 
   function syncStarters() {
-    if (!chatStarters) return;
     chatStarters.hidden = chatHistory.length > 0;
   }
 
-  if (chatStarters) {
     for (const btn of chatStarters.querySelectorAll('.chat-starter')) {
       btn.addEventListener('click', () => {
         chatInput.value = btn.textContent.trim();
         sendMessage();
       });
     }
-  }
 
   function initChat() {
     const saved = loadChatHistory();
@@ -314,19 +311,15 @@
   function closeChat({ restoreFocus = true } = {}) {
     if (!chatIsOpen()) return;
     chatPanel.classList.remove('open');
-    if (chatBtn) {
       chatBtn.setAttribute('aria-expanded', 'false');
       if (restoreFocus) chatBtn.focus();
-    }
   }
 
-  if (chatBtn) {
     chatBtn.addEventListener('click', () => {
       if (chatIsOpen()) closeChat();
       else openChat();
     });
     chatClose.addEventListener('click', () => closeChat());
-  }
 
   document.addEventListener('keydown', (e) => {
     if (!chatIsOpen()) return;
@@ -356,14 +349,12 @@
       first.focus();
     }
   });
-  if (chatClear) {
     chatClear.addEventListener('click', () => {
       if (chatHistory.length === 0 || confirm('clear conversation history?')) {
         clearChatHistory();
         chatInput.focus();
       }
     });
-  }
 
   // Visible "working" state. Replaces the old 'searching the research...'
   // text, which a screen reader read as if it were the answer.
@@ -417,10 +408,6 @@
           throw new Error(errData.error || 'Error ' + res.status);
         }
         throw new Error('Error ' + res.status + '. Please try again.');
-      }
-
-      if (!res.body) {
-        throw new Error('Empty response body. Please try again.');
       }
 
       const reader = res.body.getReader();
@@ -509,17 +496,10 @@
   }
 
   function formatModelName(id) {
-    if (!id) return '';
     let name = id.replace(/-\d{8}$/, '');
-    name = name.replace(/:free$/, '');
     const parts = name.split('/');
     const lastPart = parts[parts.length - 1];
-    if (lastPart.includes('gemma')) return 'powered by gemma 4';
     if (lastPart.includes('gemini')) return 'powered by gemini';
-    if (lastPart.includes('hermes')) return 'powered by hermes 3';
-    if (lastPart.includes('llama')) return 'powered by llama';
-    if (lastPart.includes('nemotron')) return 'powered by nemotron';
-    if (lastPart.includes('glm')) return 'powered by glm';
     if (lastPart.includes('claude')) return 'powered by claude';
     return 'powered by ' + lastPart;
   }

@@ -4,7 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  extractTrackedReleaseTags,
   latestStableRelease,
   planReleaseBatch,
   releaseBranchName,
@@ -382,5 +381,3 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   });
 }
-
-export { extractTrackedReleaseTags };

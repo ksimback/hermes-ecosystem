@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 
 import { validateSkills, MIN_GROUP_SKILLS, SKILLS_CATEGORY } from "../scripts/validate-skills-json.js";
 
-// ── fixtures ──────────────────────────────────────────────────────────────
-
 const repos = [
   { owner: "acme", repo: "coder-skill", category: SKILLS_CATEGORY },
   { owner: "acme", repo: "coder-plugin", category: SKILLS_CATEGORY },
@@ -74,8 +72,6 @@ function makeSkillsData() {
     ],
   };
 }
-
-// ── validate-skills-json ─────────────────────────────────────────────────
 
 test("accepts a well-formed skills.json fixture", () => {
   assert.deepEqual(validateSkills(makeSkillsData(), repos, existingUseCases), []);

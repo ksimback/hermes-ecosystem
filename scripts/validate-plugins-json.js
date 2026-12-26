@@ -52,12 +52,9 @@ function checkIsoDate(errors, field, value, today) {
 
 /**
  * @param {unknown} pluginsData   parsed data/plugins.json
- * @param {Array} [reposData]     parsed data/repos.json (unused for gating —
- *                                plugins may live outside the Atlas catalog —
- *                                accepted for signature parity with skills)
  * @returns {string[]} human-readable errors; empty means valid
  */
-export function validatePlugins(pluginsData, reposData) {
+export function validatePlugins(pluginsData) {
   const errors = [];
 
   if (!isPlainObject(pluginsData)) {
@@ -228,15 +225,10 @@ function readJson(filePath, description) {
 
 function main() {
   const pluginsPath = path.join(ROOT, "data", "plugins.json");
-  if (!fs.existsSync(pluginsPath)) {
-    console.error("data/plugins.json not found — nothing to validate");
-    process.exit(1);
-  }
 
   const pluginsData = readJson(pluginsPath, "data/plugins.json");
-  const reposData = readJson(path.join(ROOT, "data", "repos.json"), "data/repos.json");
 
-  const errors = validatePlugins(pluginsData, reposData);
+  const errors = validatePlugins(pluginsData);
   if (errors.length > 0) {
     console.error("data/plugins.json validation failed:");
     for (const error of errors) console.error(`- ${error}`);

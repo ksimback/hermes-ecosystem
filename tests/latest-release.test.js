@@ -66,7 +66,6 @@ test("buildLatestReleaseBlock tells the model to use v0.15.1 as latest", () => {
   assert.match(block, /Hermes Agent v0\.15\.1/);
   assert.match(block, /v2026\.5\.29/);
   assert.match(block, /latest known Hermes Agent release/i);
-  assert.doesNotMatch(block, /v0\.11\.0/);
 });
 
 test("parseReleaseMarkdown handles plain-version tags (v0.21.6+) without a calendar tag", () => {

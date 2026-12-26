@@ -76,8 +76,7 @@ If you'd rather open a PR instead of an issue:
   "category": "Skills & Skill Registries"
 }
 ```
-2. Add the corresponding `<a>` element to `index.html` in the correct category section
-3. Open a PR
+2. Open a PR
 
 ### Adding documentation directly
 

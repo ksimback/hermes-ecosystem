@@ -22,7 +22,6 @@ let corpusDimensions = null;
 let bm25Index = null;
 let reposData = null;
 let latestReleaseData = null;
-const useCasesData = bundledUseCasesData;
 
 function loadChunks() {
   if (chunks) return chunks;
@@ -56,10 +55,6 @@ function loadRepos() {
   }
 }
 
-function loadUseCases() {
-  return useCasesData;
-}
-
 function loadLatestRelease() {
   if (latestReleaseData) return latestReleaseData;
   try {
@@ -85,15 +80,10 @@ function isRepoMetadataQuery(query) {
 }
 
 // Build a compact, LLM-friendly summary of all repos sorted by stars
-function buildRepoSummary(repos, category = null) {
-  let filtered = repos;
-  if (category) {
-    filtered = repos.filter(r => r.category === category);
-  }
-
+function buildRepoSummary(repos) {
   // Group by category, sort each group by stars desc
   const byCategory = {};
-  for (const repo of filtered) {
+  for (const repo of repos) {
     if (!byCategory[repo.category]) byCategory[repo.category] = [];
     byCategory[repo.category].push(repo);
   }
@@ -213,14 +203,12 @@ function mmrSelect(candidates, queryEmbedding, k, lambda = 0.6) {
       // Relevance score (already in candidate.score from hybrid retrieval)
       const relevance = candidate.score;
 
-      // Max similarity to any already-selected chunk
       let maxSim = 0;
       for (const sel of selected) {
         const sim = cosineSimilarity(candidate.embedding, sel.embedding);
         if (sim > maxSim) maxSim = sim;
       }
 
-      // MMR score
       const mmr = lambda * relevance - (1 - lambda) * maxSim;
 
       if (mmr > bestScore) {
@@ -234,8 +222,6 @@ function mmrSelect(candidates, queryEmbedding, k, lambda = 0.6) {
 
   return selected;
 }
-
-const LLM_KEY = LLM_API_KEY;
 
 // Model config — primary + fallbacks, tried in order by the loop in the
 // handler. The provider (Nous Portal, see lib/llm.js) has no server-side
@@ -273,11 +259,9 @@ const REWRITE_MODELS = ["google/gemini-3.1-flash-lite-preview", PRIMARY_MODEL];
 
 const MAX_TOKENS = parseInt(process.env.CHAT_MAX_TOKENS || "1200");
 
-// Per-IP rate limits
 const RATE_LIMIT_HOUR = parseInt(process.env.CHAT_RATE_LIMIT || "15"); // per hour per IP
 const RATE_LIMIT_DAY = parseInt(process.env.CHAT_RATE_LIMIT_DAY || "50"); // per day per IP
 
-// Global rate limit (all users combined)
 const GLOBAL_LIMIT_HOUR = parseInt(process.env.CHAT_GLOBAL_LIMIT || "300"); // per hour site-wide
 const GLOBAL_LIMIT_DAY = parseInt(process.env.CHAT_GLOBAL_LIMIT_DAY || "2000"); // per day site-wide
 
@@ -286,7 +270,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  if (!LLM_KEY) {
+  if (!LLM_API_KEY) {
     return res.status(500).json({ error: "Chat not configured — missing API key" });
   }
 
@@ -371,7 +355,7 @@ export default async function handler(req, res) {
   // Resolve curated bundles before opening the stream and expose the result as
   // a response header. This keeps deployment health observable even when the
   // upstream model fails or terminates its stream before the metadata trailer.
-  const useCaseMatches = matchUseCases(message, loadUseCases());
+  const useCaseMatches = matchUseCases(message, bundledUseCasesData);
   res.setHeader(
     "X-Atlas-Use-Cases",
     useCaseMatches.length > 0
@@ -382,17 +366,14 @@ export default async function handler(req, res) {
   // Set streaming headers EARLY so client gets response immediately
   // This prevents Vercel from killing the connection during slow LLM responses
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
-  res.setHeader("Transfer-Encoding", "chunked");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("X-Accel-Buffering", "no");
 
   // Send immediate heartbeat (zero-width space) so connection is established
   // Client can now show "thinking" indicator
   res.write("\u200B");
-  if (typeof res.flush === "function") res.flush();
 
   try {
-    // 1. Load chunks (cached after first cold start)
     const allChunks = loadChunks();
     if (allChunks.length === 0) {
       res.write("Knowledge base not built yet. Please try again later.");
@@ -407,7 +388,6 @@ export default async function handler(req, res) {
 
     console.log(`[RAG] Original: "${message}" → Search: "${searchQuery}"`);
 
-    // 3. Embed the rewritten query
     const queryEmbedding = await getEmbedding(searchQuery, ac.signal);
 
     // 4. Hybrid search: combine BM25 (keyword), cosine (semantic), and
@@ -420,7 +400,6 @@ export default async function handler(req, res) {
     const normCosine = normalizeScores(cosineScores);
     const normBM25 = normalizeScores(bm25Scores);
 
-    // Get top 20 candidates by hybrid score
     const candidates = allChunks
       .map((chunk, i) => ({
         ...chunk,
@@ -432,14 +411,11 @@ export default async function handler(req, res) {
         }),
         _cosine: cosineScores[i],
         _bm25: bm25Scores[i],
-        _authority: chunk.metadata?.authority,
-        _contentKind: chunk.metadata?.contentKind,
       }))
       .sort((a, b) => b.score - a.score)
       .slice(0, 20);
 
     // 5. MMR re-ranking: pick 8 chunks that are both relevant AND diverse
-    // Prevents returning 8 near-duplicate paragraphs from the same section
     const scored = mmrSelect(candidates, queryEmbedding, 8, 0.6);
 
     console.log(`[RAG] Top result: ${scored[0]?.source} (${scored[0]?._authority}/${scored[0]?._contentKind}, cos=${scored[0]?._cosine.toFixed(3)}, bm25=${scored[0]?._bm25.toFixed(3)}); ${new Set(scored.map(s => s.source)).size} unique sources`);
@@ -515,7 +491,6 @@ Then run \`hermes\` to start. Only Git is required as a prerequisite — the ins
       .map(c => `[Source: ${c.source}${c.section ? `, Section: "${c.section}"` : ""}${c.metadata?.authority ? `, Authority: ${c.metadata.authority}` : ""}${c.metadata?.contentKind ? `, Kind: ${c.metadata.contentKind}` : ""}]\n${c.text}`)
       .join("\n\n---\n\n");
 
-    // 5. Build messages for LLM
     const systemPrompt = `You are the Hermes Atlas assistant — the official chatbot of Hermes Atlas, a community-curated map of the Hermes Agent ecosystem. You help users understand Hermes Agent (by Nous Research) and its ecosystem — what it is, how to use it, tools, skills, plugins, comparisons, setup guides, and more.
 
 ANSWER RULES:
@@ -564,7 +539,6 @@ ${retrievedContext}${useCaseBlock}${repoMetadataBlock}`;
     for (const model of [PRIMARY_MODEL, ...FALLBACK_MODELS]) {
       const llmRes = await fetchChatCompletion({
         model,
-        apiKey: LLM_KEY,
         signal: ac.signal,
         body: {
           messages,
@@ -614,11 +588,8 @@ ${retrievedContext}${useCaseBlock}${repoMetadataBlock}`;
     // Append model trailer at end of stream — client splits it off
     // Format: \u200E (LRM, invisible) + JSON + \u200E
     //
-    // `useCases` reports which bundles were injected. It exists so the failure
-    // mode this feature is most exposed to (Vercel's file tracer not bundling
-    // data/use-cases.json, leaving loadUseCases() permanently empty) stays
-    // observable from outside, instead of silently degrading to the old
-    // full-catalog behavior while every check stays green.
+    // `useCases` reports which bundles were injected, so the feature stays
+    // observable from outside.
     //
     // `sources` carries the citations the client renders as links. Only
     // published pages resolve (see lib/source-links.js); Atlas-internal
@@ -761,7 +732,6 @@ async function recordChatUsage(actualModel, usage) {
 // Uses few-shot examples for reliable pronoun resolution and context expansion.
 async function rewriteQuery(message, history, signal) {
   try {
-    // Build a minimal history for the rewriter
     const historyText = history
       .slice(-4) // last 2 turns (user + assistant)
       .map(m => `${m.role === "user" ? "User" : "Assistant"}: ${m.content.slice(0, 300)}`)
@@ -825,7 +795,6 @@ Rewritten:`;
     for (const model of REWRITE_MODELS) {
       const res = await fetchChatCompletion({
         model,
-        apiKey: LLM_KEY,
         signal,
         body: {
           messages: [{ role: "user", content: rewritePrompt }],
@@ -884,7 +853,7 @@ async function getEmbedding(text, signal) {
   const res = await fetch(EMBEDDINGS_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${LLM_KEY}`,
+      Authorization: `Bearer ${LLM_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),

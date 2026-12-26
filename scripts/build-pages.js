@@ -133,7 +133,6 @@ marked.setOptions({
 // be dead markup and CSP-report noise. README images are sized by page.css. ──
 const DOMPurify = createDOMPurify(new JSDOM("").window);
 function sanitizeReadmeHtml(html) {
-  if (!html) return html;
   return DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, FORBID_ATTR: ["style"] });
 }
 
@@ -265,15 +264,11 @@ if (fs.existsSync(latestReleasePath)) {
   }
 }
 
-// fetchAllMetadata and fetchReadme imported from lib/github.js
-
-// ── Format star count ──
 function formatStars(n) {
   if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 1 : 1) + "K";
   return String(n);
 }
 
-// ── Escape HTML ──
 function escapeHtml(s) {
   return s
     .replace(/&/g, "&amp;")
@@ -356,7 +351,6 @@ function renderMasthead(activeNav) {
 const FOOTER_LINKS = `<div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>`;
 const PAGE_FOOTER = `<footer class="page-footer">
   ${FOOTER_LINKS}
-  <div>v2 · 2026.04</div>
 </footer>`;
 
 // Keep the hand-authored surfaces on the same static masthead as generated
@@ -377,7 +371,6 @@ function refreshSiteChrome() {
   for (const relDir of SITE_CHROME_ROOTS) collect(relDir);
 
   const activeFor = (rel) => {
-    if (rel === "index.html") return "home";
     if (rel.startsWith("guide/")) return "handbook";
     if (rel.startsWith("masterclass/")) return "masterclass";
     if (rel.startsWith("dev/")) return "dev";
@@ -388,7 +381,6 @@ function refreshSiteChrome() {
   let refreshed = 0;
   for (const rel of [...new Set(targets)]) {
     const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) continue;
     const original = fs.readFileSync(abs, "utf-8");
     if (!/<header class="masthead">/.test(original)) continue;
     const next = original
@@ -397,14 +389,6 @@ function refreshSiteChrome() {
     if (next !== original && writePage(abs, next)) refreshed++;
   }
   console.log(`  refreshed shared masthead + footer on ${refreshed} hand-authored page(s)`);
-}
-
-// ── Split owner/repo for display ──
-function splitName(full) {
-  // display name sometimes includes an `owner/` prefix; strip it for the repo portion
-  const idx = full.indexOf("/");
-  if (idx > -1) return { org: full.slice(0, idx).trim(), name: full.slice(idx + 1).trim() };
-  return { org: "", name: full };
 }
 
 // ── GEO: category → schema.org applicationCategory ──
@@ -568,7 +552,6 @@ function computeAddedDates() {
       cwd: ROOT,
       encoding: "utf-8",
     }).trim();
-    if (!log) return dates;
 
     for (const line of log.split("\n")) {
       const spaceIdx = line.indexOf(" ");
@@ -878,7 +861,6 @@ This file is the companion to ${SITE_URL}/llms.txt (the concise index).`);
       `Category: ${repo.category}`,
       `Stars: ${(repo.stars || 0).toLocaleString()}`,
       repo.official ? `Official: Yes (maintained by Nous Research)` : null,
-      "",
       repo.description,
     ].filter(Boolean).join("\n");
 
@@ -949,9 +931,6 @@ function renderProjectPage(repo, meta, readmeHtml, relatedRepos, summary, handbo
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(titleName)} — Hermes Atlas">
-<meta name="twitter:description" content="${desc}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: repo.name, subtitle: meta.description || repo.description, kind: "project · " + repo.category.toLowerCase().split("&")[0].trim() }))}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1069,7 +1048,6 @@ ${PAGE_FOOTER}
 </html>`;
 }
 
-// ── List page template ──
 function renderListPage(list, matchedRepos, listSummaryEntries) {
   const title = `${list.title} | Hermes Atlas`;
   const desc = escapeHtml(truncate(list.description, 160));
@@ -1129,8 +1107,6 @@ function renderListPage(list, matchedRepos, listSummaryEntries) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(list.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: list.title, subtitle: list.description, kind: "list" }))}">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1271,8 +1247,6 @@ function renderListsIndex(lists, repos) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 <link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
@@ -1436,8 +1410,6 @@ ${rows.trimEnd()}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "lists" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 ${ldJson(datasetLD)}
@@ -1558,13 +1530,10 @@ function buildSkillsModel(data, allRepos, metadata) {
   const repoIndex = new Map(allRepos.map((r) => [`${r.owner}/${r.repo}`, r]));
   const entries = data.skills.map((skill) => {
     const key = `${skill.owner}/${skill.repo}`;
-    // NB: `repo` on a skill entry is the repo *name* string — the joined
-    // catalog record goes on `catalogRepo` so it can't clobber it.
     const catalogRepo = repoIndex.get(key) || null;
     return {
       ...skill,
       key,
-      catalogRepo,
       stars: metadata?.[key]?.stars ?? catalogRepo?.stars ?? 0,
     };
   });
@@ -1595,7 +1564,6 @@ function renderSkillInstallBlock(entry) {
       <code class="sk-install">${escapeHtml(entry.install)}</code>`;
 }
 
-// Shared row for a skill inside a group section on the hub.
 function renderSkillRow(entry, i) {
   const rank = String(i + 1).padStart(2, "0");
   return `<a class="list-row" href="/projects/${entry.owner}/${entry.repo}">
@@ -1619,7 +1587,6 @@ function renderSkillsHub(data, model) {
 
   const topPicks = model.groups
     .map((g) => ({ group: g, entry: g.topPick }))
-    .filter((x) => x.entry);
 
   const topPickCards = topPicks
     .map(({ group, entry }) => `<article class="sk-card">
@@ -1651,7 +1618,6 @@ function renderSkillsHub(data, model) {
 
   const registries = model.entries
     .filter((e) => e.type === "registry" || e.type === "collection")
-    .slice()
     .sort((a, b) => b.stars - a.stars);
 
   const registriesHtml = registries.length
@@ -1727,8 +1693,6 @@ function renderSkillsHub(data, model) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "skills" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 <link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
@@ -1909,8 +1873,6 @@ function renderSkillsUseCasePage(data, group, otherGroups) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(group.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: group.title, subtitle: group.intent, kind: "skills" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 ${renderFAQPageLD(faqs)}
@@ -2164,8 +2126,6 @@ function renderPluginsHub(data, model) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "plugins" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 <link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
@@ -2384,8 +2344,6 @@ function renderUseCasePage(useCase, repoIndex, storyIndex, relatedUseCases) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(useCase.title)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: useCase.title, subtitle: useCase.intent, kind: "use case" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(howToLD)}
 <link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
@@ -2523,8 +2481,6 @@ function renderUseCasesIndex(useCasesList, storyIndex) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "use cases" }))}">
 ${ldJson(breadcrumbLD)}
 ${ldJson(collectionLD)}
 <link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
@@ -2666,8 +2622,6 @@ function renderReportsIndex(reports) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHtml(ogTitle)}">
-<meta name="twitter:image" content="${escapeHtml(ogImageUrl({ title: ogTitle, subtitle: ogSubtitle, kind: "reports" }))}">
 <script type="application/ld+json">
 ${JSON.stringify(breadcrumbLD, null, 2).replace(/</g, "\u003c")}
 </script>
@@ -2865,7 +2819,6 @@ function bakeHomepageStats(repos) {
   // Catalog-derived counters (masthead count, stats row, hero prose).
   const roundedCount = Math.floor(repos.length / 10) * 10;
   html = html
-    .replace(/(<span id="meta-count">)[^<]*(<\/span>)/, `$1${repos.length}·repos$2`)
     .replace(/(<span class="n" id="stat-total-repos">)[^<]*(<\/span>)/, `$1${repos.length}$2`)
     .replace(/(<span id="hero-sub-count">)[^<]*(<\/span>)/, `$1${roundedCount}$2`)
     .replace(/\b\d{2,3}\+ open-source tools/g, `${roundedCount}+ open-source tools`)
@@ -2906,7 +2859,6 @@ function refreshHandAuthoredPages(repos) {
     : null;
 
   const factRules = [
-    [/hermes·v[\d.]+/g, `hermes·${version}`],
     [/<span id="meta-version">hermes<\/span>/g, `<span id="meta-version">hermes·${version}</span>`],
     [/Hermes Agent v[\d.]+: The Complete Beginner's Guide \([A-Za-z]{3,9} \d{4}\)/g,
       `Hermes Agent ${version}: The Complete Beginner's Guide (${monthShort})`],
@@ -3062,7 +3014,7 @@ async function main() {
   let pluginsModel = null;
   if (fs.existsSync(pluginsPath)) {
     pluginsData = JSON.parse(fs.readFileSync(pluginsPath, "utf-8"));
-    const pluginsErrors = validatePlugins(pluginsData, repos);
+    const pluginsErrors = validatePlugins(pluginsData);
     if (pluginsErrors.length > 0) {
       throw new Error(`data/plugins.json validation failed:\n- ${pluginsErrors.join("\n- ")}`);
     }
@@ -3073,13 +3025,11 @@ async function main() {
   }
   console.log();
 
-  // Ensure output directories exist
   const projectsDir = path.join(ROOT, "projects");
   const listsDir = path.join(ROOT, "lists");
   fs.mkdirSync(projectsDir, { recursive: true });
   fs.mkdirSync(listsDir, { recursive: true });
 
-  // Generate project pages
   console.log("Generating project pages...");
   let generated = 0;
   let errors = 0;
@@ -3129,12 +3079,10 @@ async function main() {
       }
     }
 
-    // Get related repos (same category)
     const relatedRepos = repos
       .filter((r) => r.category === repo.category)
       .map((r) => ({ ...r, meta: metadata[`${r.owner}/${r.repo}`] }));
 
-    // Generate HTML
     const html = renderProjectPage(
       repo,
       { ...repo, ...meta },
@@ -3145,7 +3093,6 @@ async function main() {
       skillsModel?.byKey.get(key) || null
     );
 
-    // Write file
     const ownerDir = path.join(projectsDir, repo.owner);
     fs.mkdirSync(ownerDir, { recursive: true });
     writePage(path.join(ownerDir, `${repo.repo}.html`), html);
@@ -3201,7 +3148,6 @@ async function main() {
   // hand-authored surface after its content freshness pass.
   refreshSiteChrome();
 
-  // Generate list pages
   console.log("Generating list pages...");
   for (const list of lists) {
     const matchedRepos = repos
@@ -3219,7 +3165,6 @@ async function main() {
     console.log(`  ${list.slug} (${matchedRepos.length} repos)`);
   }
 
-  // Generate the lists index page (/lists/)
   writePage(path.join(listsDir, "index.html"), renderListsIndex(lists, repos));
 
   // Full catalog page (/ecosystem/) — generated from repos.json + categories.json
@@ -3227,7 +3172,6 @@ async function main() {
   const ecosystemDir = path.join(ROOT, "ecosystem");
   if (!fs.existsSync(ecosystemDir)) fs.mkdirSync(ecosystemDir, { recursive: true });
   writePage(path.join(ecosystemDir, "index.html"), renderEcosystemPage(repos));
-  console.log(`  index (${lists.length} lists)`);
 
   // Generate use-case pages (/use-cases/)
   if (useCases.length > 0) {
@@ -3325,7 +3269,6 @@ async function main() {
     console.log(`  index (${pluginsModel.entries.length} plugins, ${pluginsModel.groups.length} groups)`);
   }
 
-  // Generate reports index page
   if (reports.length > 0) {
     console.log("\nGenerating reports index...");
     const reportsDir = path.join(ROOT, "reports");
@@ -3334,7 +3277,6 @@ async function main() {
     console.log(`  reports/index.html (${reports.length} reports)`);
   }
 
-  // Generate sitemap
   console.log("\nGenerating sitemap.xml...");
   const sitemap = generateSitemap(repos, lists, reports, useCases, skillsModel?.groups || [], !!pluginsModel);
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap, "utf-8");

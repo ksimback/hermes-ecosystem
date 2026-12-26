@@ -1,8 +1,5 @@
 name: Audit Summaries
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 concurrency:
   group: audit-summaries
   cancel-in-progress: false
@@ -47,9 +44,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-
-      - name: Install dependencies
-        run: npm install
 
       # The daily cron exists only to sweep for dead repos. Skip the
       # LLM-billed summary audit on it; `github.event.schedule` is unset
@@ -125,9 +119,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Covers dead, renamed, and ECOSYSTEM.md-drifted entries. Renamed
-          # repos resolve fine on GitHub, so they never surfaced under the
-          # previous dead-only title.
           title="Catalog health: dead, renamed, or drifted repos"
           # `in:title` scopes the search to the title field so we don't
           # match stray issues that happen to mention the phrase in their body.

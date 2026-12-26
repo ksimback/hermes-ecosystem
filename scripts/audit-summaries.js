@@ -123,8 +123,6 @@ List each unsupported claim, or respond with exactly "NONE" if all claims are su
     await sleep(DELAY_MS);
   });
 
-  writeJsonCheckpoint(summariesPath, summaries);
-
   console.log(
     `\nAudit complete: ${passed} passed, ${flagged} flagged, ${skipped} skipped`
   );

@@ -18,7 +18,6 @@
   const rows = Array.from(list.querySelectorAll('.uc-index-row'));
   if (rows.length === 0) return;
 
-  // data-match is pre-lowercased at build time (title + intent + aliases).
   const rowWords = new WeakMap();
   for (const row of rows) {
     rowWords.set(

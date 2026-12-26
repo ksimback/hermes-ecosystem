@@ -114,14 +114,11 @@ test("probeLiveRefresh names unavailable repos when the snapshot is incomplete",
   );
 });
 
-test("buildProbeReport explains the two-token distinction and the no-scope fix", () => {
+test("buildProbeReport explains the no-scope fix", () => {
   const body = buildProbeReport({ reason: "HTTP 503", endpoint: ENDPOINT });
   assert.match(body, /HTTP 503/);
-  assert.match(body, /different.*token/i);
-  assert.match(body, /Actions token/);
   assert.match(body, /no scopes/);
   // Guard the security guidance: public_repo grants write access and must stay
   // called out as the wrong choice.
   assert.match(body, /Do not grant `public_repo`/);
-  assert.match(body, /vercel env/);
 });

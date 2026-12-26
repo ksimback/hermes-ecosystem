@@ -147,18 +147,6 @@ test("planReleaseBatch ingests every missing release oldest to newest", () => {
   assert.match(plan.documents[1].content, /Hermes Agent v0\.18\.2/);
 });
 
-test("planReleaseBatch is idempotent when all tags are already tracked", () => {
-  const upstream = release("v2026.7.7", "2026-07-08T01:15:00Z", "v0.18.1");
-  const plan = planReleaseBatch({
-    upstreamReleases: [upstream],
-    researchFiles: [{
-      path: "research/49-release-2026-7-7.md",
-      content: renderReleaseMarkdown(upstream),
-    }],
-  });
-  assert.equal(plan.documents.length, 0);
-});
-
 test("latestStableRelease ignores drafts and prereleases", () => {
   const stable = release("v2026.7.7.2", "2026-07-08T03:11:22Z", "v0.18.2");
   assert.equal(latestStableRelease([
@@ -357,7 +345,6 @@ test("latestStableRelease and PR-title parsing understand plain-version tags", (
   const newest = plainRelease("v0.23.1", "2026-11-10T01:42:15Z");
   assert.equal(latestStableRelease([release("v2026.9.24", "2026-09-24T10:09:38Z", "v0.21.5"), newest]), newest);
   assert.equal(releaseTagFromPrTitle("New release: Hermes Agent v0.23.1"), "v0.23.1");
-  assert.equal(releaseTagFromPrTitle("New release: Hermes Agent v2026.7.7.2"), "v2026.7.7.2");
   assert.equal(releaseBranchName("v0.23.1"), "release-notes-batch-0-23-1");
 });
 

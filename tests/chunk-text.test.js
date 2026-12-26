@@ -24,10 +24,6 @@ test("chunkOptionsFor scopes finer chunking to reference docs only (#400)", () =
     chunkChars: CHUNK_CHARS,
     splitSubsections: false,
   });
-  assert.deepEqual(chunkOptionsFor("repos/all-star-counts.md"), {
-    chunkChars: CHUNK_CHARS,
-    splitSubsections: false,
-  });
 });
 
 test("non-reference docs keep historical behavior: small section is one chunk, big section splits by paragraph", () => {

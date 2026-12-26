@@ -98,35 +98,6 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-/**
- * Basic inline fact-check: extract numbers and proper nouns from the summary
- * and verify they appear in the README.
- */
-function factCheck(summary, readme) {
-  const readmeLower = readme.toLowerCase();
-  const warnings = [];
-
-  // Extract numbers from summary (skip years and common values)
-  const numbers = summary.match(/\b\d{2,}\b/g) || [];
-  const significantNumbers = numbers.filter(
-    (n) => !["2024", "2025", "2026", "100"].includes(n)
-  );
-
-  let unmatched = 0;
-  for (const num of significantNumbers) {
-    if (!readme.includes(num)) {
-      warnings.push(`Number "${num}" not found in README`);
-      unmatched++;
-    }
-  }
-
-  if (significantNumbers.length > 0 && unmatched / significantNumbers.length > 0.3) {
-    warnings.push("WARNING: >30% of numbers in summary not found in README");
-  }
-
-  return warnings;
-}
-
 // ── Project summary generation ──
 const SYSTEM_PROMPT = `You are a precision technical writer for Hermes Atlas. Write concise summaries of open-source projects using ONLY claims explicitly supported by the supplied README. If a feature, integration, architecture detail, number, or use case is not stated in the README, omit it. Prefer cautious, concrete wording over broad claims. Never infer a technology from file names, badges, dependencies, or a project's category.`;
 
@@ -155,9 +126,6 @@ Output a JSON object with exactly these fields:
 Respond with ONLY the JSON object, no markdown fences, no explanation.`;
 }
 
-// buildListPrompt + batch chunk/merge helpers now live in
-// lib/list-summary-batching.js so they can be unit-tested in isolation.
-
 // ── Main ──
 async function main() {
   console.log(
@@ -183,7 +151,6 @@ async function main() {
     const key = `${repo.owner}/${repo.repo}`;
     const existing = summaries[key];
 
-    // Fetch README
     const readmeRaw = await fetchReadme(repo.owner, repo.repo, GITHUB_HEADERS);
     if (!readmeRaw) {
       console.log(`  ${key}: no README, skipping`);
@@ -202,7 +169,6 @@ async function main() {
       return;
     }
 
-    // Generate summary
     console.log(`  ${key}: generating summary...`);
     try {
       const result = await callLLMJSON({
@@ -214,7 +180,6 @@ async function main() {
         maxTokens: 600,
       });
 
-      // Validate structure
       if (!result.summary || typeof result.summary !== "string") {
         throw new Error("Missing or invalid 'summary' field");
       }
@@ -223,13 +188,6 @@ async function main() {
         result.highlights.length < 1
       ) {
         throw new Error("Missing or invalid 'highlights' field");
-      }
-
-      // Inline fact-check
-      const warnings = factCheck(result.summary, readmeRaw);
-      if (warnings.length > 0) {
-        console.warn(`    Fact-check warnings for ${key}:`);
-        warnings.forEach((w) => console.warn(`      - ${w}`));
       }
 
       summaries[key] = {
@@ -253,16 +211,9 @@ async function main() {
       failed++;
     }
 
-    // Rate limit delay
     await sleep(DELAY_MS);
   });
 
-  // Prune orphaned summaries for repos no longer in the catalog. Without this
-  // the file accumulates dead entries (removed/renamed repos), which then leak
-  // into llms-full.txt (built by bundling summary content). Removal-only — no
-  // generated content, so no hallucination risk.
-  // Write summaries
-  writeJsonCheckpoint(summariesPath, summaries);
   console.log(
     `\nProject summaries: ${generated} generated, ${skipped} skipped, ${failed} failed\n`
   );
@@ -419,7 +370,6 @@ async function main() {
     await sleep(DELAY_MS);
   }
 
-  // Write list summaries
   writeJsonCheckpoint(listSummariesPath, listSummaries);
   console.log(`List summaries: ${listsGenerated} generated\n`);
 

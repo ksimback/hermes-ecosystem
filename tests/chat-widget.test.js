@@ -25,9 +25,7 @@ function loadHomepage({ runScripts = true, storage = null } = {}) {
     beforeParse(win) {
       win.fetch = () => Promise.reject(new Error("network disabled in test"));
       if (storage !== null) {
-        try {
           win.localStorage.setItem("hermes-chat-history-v1", JSON.stringify(storage));
-        } catch {}
       }
     },
   }).window;

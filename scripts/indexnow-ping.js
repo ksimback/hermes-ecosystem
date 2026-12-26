@@ -36,10 +36,6 @@ function extractUrls(sitemapXml) {
 
 function readCurrentSitemap() {
   const p = path.join(ROOT, "sitemap.xml");
-  if (!fs.existsSync(p)) {
-    console.error("sitemap.xml not found at", p);
-    process.exit(1);
-  }
   return fs.readFileSync(p, "utf-8");
 }
 

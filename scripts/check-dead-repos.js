@@ -77,13 +77,7 @@ async function graphqlBatches(queries) {
   return merged;
 }
 
-const { queries: repoQueries, skipped } = buildRepoQueryBatches(repos, "repo");
-for (const s of skipped) {
-  console.warn(
-    `Skipping entry ${s.index} with unsafe owner/repo: ` +
-    `${JSON.stringify(s.entry.owner)}/${JSON.stringify(s.entry.repo)}`
-  );
-}
+const { queries: repoQueries } = buildRepoQueryBatches(repos, "repo");
 if (repoQueries.length === 0) {
   console.error("No valid repo entries to check; aborting.");
   process.exit(1);
@@ -92,8 +86,6 @@ if (repoQueries.length === 0) {
 const catalogResult = await graphqlBatches(repoQueries);
 const dead = findDeadRepos(repos, catalogResult.errors, "repo");
 const renamed = findRenamedRepos(repos, catalogResult.data, "repo");
-// Anything that came back as neither a repository nor NOT_FOUND was not
-// checked. Until 2026-11 these were logged and then counted as healthy.
 const unresolved = findUnresolvedRepos(repos, catalogResult.data, catalogResult.errors, "repo");
 
 console.log(

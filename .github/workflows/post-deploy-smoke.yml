@@ -13,9 +13,6 @@ name: Post-Deploy Smoke Test
 # Override the target URL for manual runs via workflow_dispatch (handy for
 # testing against a Vercel preview deployment before merging).
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     # Daily at 07:00 UTC, roughly 30 minutes after build-pages.yml finishes.
@@ -32,7 +29,6 @@ on:
       - '*.xml'
       - 'llms.txt'
       - 'robots.txt'
-      - 'index.html'
       - 'vercel.json'
       - 'lib/**'
       - 'api/**'
@@ -44,16 +40,12 @@ on:
     inputs:
       base:
         description: 'Base URL to test (default https://hermesatlas.com)'
-        required: false
         default: 'https://hermesatlas.com'
       sample:
         description: 'Number of project pages to sample'
-        required: false
         default: '25'
       target_sha:
         description: 'Commit SHA whose Vercel deployment must be ready before smoke'
-        required: false
-        default: ''
 
 # Serialize - we don't want two smoke runs racing each other against the same
 # deploy. Cancel pending duplicate runs since only the latest deploy matters.
@@ -135,7 +127,6 @@ jobs:
         run: node scripts/push-stars-snapshot.js
 
       - name: Run smoke test
-        id: smoke
         # Pass dispatch inputs via env, never interpolated straight into the
         # shell command (a crafted `base`/`sample` could otherwise inject shell).
         #

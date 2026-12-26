@@ -1,7 +1,5 @@
 #!/usr/bin/env node
 /**
- * rotate-featured.js
- *
  * Rotate the homepage "Featured this week" pick.
  *
  * Usage: node scripts/rotate-featured.js <owner>/<repo>
@@ -60,7 +58,6 @@ function truncate(s, max = 240) {
 }
 
 function renderFeaturedSection(pick, repo, summary, weekStart) {
-  const slug = `${repo.owner}/${repo.repo}`;
   const blurb = truncate(summary?.summary || repo.description || "", 260);
   const stars = formatStars(repo.stars);
   const category = (repo.category || "").toLowerCase();
@@ -136,7 +133,6 @@ function main() {
     process.exit(1);
   }
 
-  // Load repos
   const repos = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "repos.json"), "utf-8"));
 
   // Load featured history early — --auto needs it to avoid re-picking recent picks.
@@ -176,7 +172,6 @@ function main() {
   const owner = repo.owner;
   const repoName = repo.repo;
 
-  // Load summary (optional)
   let summary = null;
   try {
     const summaries = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "summaries.json"), "utf-8"));
@@ -186,7 +181,6 @@ function main() {
     console.warn(`⚠ No generated summary for ${arg} — falling back to repo.description`);
   }
 
-  // Update featured.json (loaded above)
   const weekStart = mondayOf(new Date());
   const slug = `${owner}/${repoName}`;
   // Drop any existing entry for this same week (re-running same week shouldn't
@@ -196,7 +190,6 @@ function main() {
   fs.writeFileSync(featuredPath, JSON.stringify(featured, null, 2) + "\n", "utf-8");
   console.log(`✓ data/featured.json updated (${featured.length} entries; current: ${slug} for week of ${weekStart})`);
 
-  // Update index.html
   const indexPath = path.join(ROOT, "index.html");
   const indexHtml = fs.readFileSync(indexPath, "utf-8");
   const block = renderFeaturedSection({ slug, weekStart }, repo, summary, weekStart);

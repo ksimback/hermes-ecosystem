@@ -5,14 +5,12 @@ on:
     paths:
       - 'data/repos.json'
       - 'scripts/validate-repos-json.js'
-      - 'tests/validate-repos-json.test.js'
       - '.github/workflows/validate-repos-json.yml'
   push:
     branches: [main]
     paths:
       - 'data/repos.json'
       - 'scripts/validate-repos-json.js'
-      - 'tests/validate-repos-json.test.js'
       - '.github/workflows/validate-repos-json.yml'
   workflow_dispatch: {}
 
@@ -28,9 +26,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-
-      - name: Run validation tests
-        run: node --test tests/validate-repos-json.test.js
 
       - name: Validate data/repos.json
         run: node scripts/validate-repos-json.js

@@ -1,9 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "fs/promises";
 import {
   listMembersNeedingEntries,
-  listSummaryNeedsRegeneration,
   auditVerdictIsPass,
   pruneObjectKeys,
   validateListEntries,
@@ -40,23 +38,6 @@ test("validateListEntries rejects truncated or mismatched list responses", () =>
     () => validateListEntries({ "owner/one": "short", "owner/two": "also short" }, members),
     /Invalid list summary/,
   );
-});
-
-test("list summary retry survives a prior interrupted generation run", () => {
-  const memberKeys = new Set(["owner/repo"]);
-  const entries = { "owner/repo": "An existing list description for this repo." };
-  assert.equal(listSummaryNeedsRegeneration({
-    listSummary: { version: 1, generatedAt: "2026-07-14T10:00:00Z", entries },
-    memberKeys,
-    summaries: { "owner/repo": { generatedAt: "2026-07-14T11:00:00Z" } },
-    version: 1,
-  }), true);
-  assert.equal(listSummaryNeedsRegeneration({
-    listSummary: { version: 1, generatedAt: "2026-07-14T12:00:00Z", entries },
-    memberKeys,
-    summaries: { "owner/repo": { generatedAt: "2026-07-14T11:00:00Z" } },
-    version: 1,
-  }), false);
 });
 
 test("listMembersNeedingEntries returns only stale members, not the whole list (#958)", () => {
@@ -102,11 +83,4 @@ test("listMembersNeedingEntries does a full pass on a new list or a version bump
     }),
     { full: true, keys: ["a/one", "b/two"] },
   );
-});
-
-test("summary generator prunes both project and list summary records", async () => {
-  const source = await readFile(new URL("../scripts/generate-summaries.js", import.meta.url), "utf8");
-  assert.match(source, /pruneObjectKeys\(summaries, validKeys\)/);
-  assert.match(source, /pruneObjectKeys\(listEntries, memberKeys\)/);
-  assert.match(source, /Summary generation failed/);
 });

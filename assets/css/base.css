@@ -1,6 +1,6 @@
 /* =================================================================
    Hermes Atlas — Base Styles (v2 · Industrial Brutalist)
-   Universal: reset, body, links, grain overlay, motion guard.
+   Universal: reset, body, links, grain overlay, motion guard, masthead.
    Google Fonts are loaded via <link rel="stylesheet"> in each HTML head
    (preconnect + stylesheet link — parallel-loadable, unlike CSS @import).
    Loaded by every page.
@@ -60,7 +60,6 @@ input {
   color: var(--bg);
 }
 
-/* Screen-reader-only helper */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -73,7 +72,6 @@ input {
   border: 0;
 }
 
-/* Skip-to-content link */
 .skip-link {
   position: absolute;
   top: -40px;
@@ -104,7 +102,6 @@ body::after {
   z-index: 9999;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -114,34 +111,113 @@ body::after {
   }
 }
 
-/* Star-the-repo CTA — shared across all page types */
-.mast-star {
+/* ─── Compact icon theme control ───────────────────────────── */
+#theme-toggle {
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  background: var(--bg-offset);
+  transition: border-color 0.2s, background 0.2s;
+}
+#theme-toggle:hover { border-color: var(--rule-strong); }
+#theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#theme-toggle .tt-icon {
+  width: 23px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-mute);
+  transition: color 0.2s, background 0.2s;
+}
+#theme-toggle .tt-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#theme-toggle .tt-icon.tt-active { color: var(--bg); background: var(--accent); }
+
+/* ─── Masthead ───────────────────────────────────────── */
+.masthead {
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 22px 40px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 48px;
+  align-items: baseline;
+}
+.masthead .mast-toggle { justify-self: end; }
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+.brand::after {
+  content: '.';
+  color: var(--accent);
+}
+.mast-meta {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.02em;
   color: var(--ink-mute);
-  text-decoration: none;
+  display: flex;
+  gap: 24px;
+  letter-spacing: 0.02em;
+  flex-wrap: wrap;
+}
+.mast-meta span::before {
+  content: '▸ ';
+  color: var(--rule-strong);
+}
+.mast-nav {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  gap: 20px;
+}
+.mast-nav a {
+  color: var(--ink-dim);
+  padding-bottom: 2px;
+  transition: color 0.15s;
+}
+.mast-nav a:hover { color: var(--accent); }
+.mast-nav a.active {
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .masthead {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+  .masthead .mast-toggle { justify-self: start; }
+  .mast-meta, .mast-nav { font-size: 10px; }
+  .mast-meta { gap: 14px; }
+  .mast-nav { gap: 14px; flex-wrap: wrap; }
+}
+
+/* Star-the-repo CTA — shared across all page types */
+.mast-star {
   transition: color 0.15s;
 }
 .mast-star:hover { color: var(--accent); }
-@media (max-width: 900px) {
-  .mast-star { font-size: 10px; }
-}
 
-.star-cta {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-dim, var(--ink-mute));
-  margin: 24px 0 16px;
-  line-height: 1.6;
-}
 .star-cta a {
-  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color 0.15s;
 }
 .star-cta a:hover { color: var(--accent); }
 
@@ -164,15 +240,12 @@ body::after {
   margin: 0 0 var(--s-3);
 }
 .email-cta-title {
-  font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--ink);
   margin: 0 0 var(--s-2);
 }
 .email-cta-lede {
-  font-family: var(--font-display);
   font-size: 15px;
   line-height: 1.5;
   color: var(--ink-dim);
@@ -180,8 +253,6 @@ body::after {
 }
 .email-cta-form {
   display: flex;
-  gap: 0;
-  margin: 0;
 }
 .email-cta-input {
   flex: 1;
@@ -215,7 +286,6 @@ body::after {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s, color 0.15s;
 }
@@ -226,10 +296,6 @@ body::after {
 .email-cta-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-}
-.email-cta-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 .email-cta-status {
   font-family: var(--font-mono);
@@ -254,7 +320,6 @@ body::after {
   margin: var(--s-3) 0 0;
 }
 .email-cta-foot a {
-  color: var(--ink-mute);
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 1px;
   transition: color 0.15s, border-color 0.15s;
@@ -275,4 +340,3 @@ body::after {
   margin: var(--s-8) auto;
   max-width: 560px;
 }
-.email-cta--compact .email-cta-kicker { margin-bottom: var(--s-3); }

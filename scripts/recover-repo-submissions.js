@@ -99,7 +99,6 @@ async function refreshSubmissionBranch({
     `/repos/${repository}/git/refs/heads/${pull.head.ref}`,
     { sha: commit.sha, force: true },
   );
-  return commit.sha;
 }
 
 function repoKeyFromText(text) {

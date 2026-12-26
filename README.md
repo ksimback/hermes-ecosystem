@@ -69,7 +69,7 @@ hermes/
 │   └── embeddings.bin      # Pre-computed embeddings (float32, ~14MB)
 ├── scripts/
 │   ├── build-chunks.js     # Splits research/ into chunks + embeds them
-│   └── test-rag.js         # Local RAG quality tests (27/27 passing)
+│   └── test-rag.js         # Local RAG quality tests
 ├── research/               # 27 source-of-truth research files
 ├── repos/                  # Star count data, security review, raw search results
 ├── ECOSYSTEM.md            # Markdown version of the map

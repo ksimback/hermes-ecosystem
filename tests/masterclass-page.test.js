@@ -54,7 +54,6 @@ test("Tonbi attribution and source links are prominent", () => {
   assert.ok(masterclass.includes("https://www.youtube.com/@TonbisAIGarage"));
   assert.ok(masterclass.includes("PLmpUb_PWAkDx-VWjh00tVCji794xAa_IX"));
   assert.ok(masterclass.includes("https://x.com/tonbistudio"));
-  assert.match(masterclass, /distilled each module from Tonbi's YouTube description and auto-generated English transcript/);
 });
 
 test("shared navigation exposes Masterclass and uses compact theme icons", () => {

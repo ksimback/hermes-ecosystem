@@ -35,13 +35,10 @@ export function parseCatalogYaml(text) {
     const v = m[1].replace(/\s+#.*$/, "").trim().replace(/^["']|["']$/g, "");
     return v === "" ? null : v;
   };
-  const known = text.match(/^known_issues:[ \t]*\r?\n((?:[ \t]+-.*\r?\n?)*)/m);
   return {
-    name: field("name"),
     repo: field("repo"),
     tier: field("tier") || "community", // catalog default per the docs
     requiresHermes: field("requires_hermes"),
-    knownIssues: known ? known[1].split(/\r?\n/).filter((l) => /^\s+-/.test(l)).length : 0,
   };
 }
 
@@ -123,7 +120,6 @@ export async function auditPlugins(data, { token = process.env.GITHUB_TOKEN, now
         name: pick.name,
         status: findings.length ? "drift" : "ok",
         findings,
-        knownIssues: entry ? entry.knownIssues : null,
       });
     } catch (e) {
       results.push({ name: pick.name, status: "unchecked", findings: [String(e.message || e)] });

@@ -8,9 +8,6 @@ sha: 0123456789abcdef0123456789abcdef01234567
 tier: community        # official | verified | community
 category: general
 requires_hermes: ">=0.21"
-known_issues:
-  - First issue.
-  - "Second issue."
 capabilities:
   provides_tools: []
 `;
@@ -24,19 +21,16 @@ const pick = {
 const now = new Date("2026-11-16T00:00:00Z");
 const fresh = { archived: false, pushedAt: "2026-11-10T00:00:00Z" };
 
-test("parseCatalogYaml reads scalars, strips quotes and comments, counts known issues", () => {
+test("parseCatalogYaml reads scalars, strips quotes and comments", () => {
   const e = parseCatalogYaml(YAML);
-  assert.equal(e.name, "hermes_otel");
   assert.equal(e.tier, "community");
   assert.equal(e.requiresHermes, ">=0.21");
-  assert.equal(e.knownIssues, 2);
 });
 
 test("parseCatalogYaml defaults a missing tier to community and a missing floor to null", () => {
   const e = parseCatalogYaml("name: x\nrepo: https://github.com/a/b\n");
   assert.equal(e.tier, "community");
   assert.equal(e.requiresHermes, null);
-  assert.equal(e.knownIssues, 0);
 });
 
 test("repoKey normalizes GitHub URLs", () => {

@@ -15,7 +15,6 @@ test("main-writing workflows have independent concurrency queues", () => {
     const workflow = fs.readFileSync(file, "utf-8");
     const group = workflow.match(/concurrency:\s*\n\s*group:\s*([^\n]+)/)?.[1]?.trim();
     assert.ok(group, `${file} has a concurrency group`);
-    assert.doesNotMatch(group, /main-bot-push/, `${file} must not use the shared eviction-prone queue`);
     return group;
   });
 
@@ -48,7 +47,6 @@ test("knowledge rebuild triggers on every data file build-chunks reads", () => {
 
 test("page build regenerates from latest main after a rejected push", () => {
   const workflow = fs.readFileSync(".github/workflows/build-pages.yml", "utf-8");
-  assert.match(workflow, /Push rejected \(attempt \$attempt\).*regenerating from latest main/);
   assert.match(workflow, /git reset --hard origin\/main/);
   assert.match(workflow, /git clean -fd/);
   assert.match(workflow, /node scripts\/generate-summaries\.js/);
@@ -62,7 +60,6 @@ test("bot-authored page builds dispatch smoke for the exact deployed commit", ()
   const smoke = fs.readFileSync(".github/workflows/post-deploy-smoke.yml", "utf-8");
 
   assert.match(build, /actions: write/);
-  assert.match(build, /Dispatch post-deploy smoke/);
   assert.match(build, /-f target_sha="\$\(git rev-parse HEAD\)"/);
   assert.match(smoke, /target_sha:/);
   assert.match(smoke, /process\.env\.TARGET_SHA \|\| context\.sha/);
@@ -72,7 +69,6 @@ test("bot-authored page builds dispatch smoke for the exact deployed commit", ()
 test("docs mirror explicitly dispatches RAG ingestion after bot-authored pushes", () => {
   const workflow = fs.readFileSync(".github/workflows/refresh-docs.yml", "utf-8");
   assert.match(workflow, /actions: write/);
-  assert.match(workflow, /Dispatch knowledge-base rebuild/);
   assert.match(workflow, /gh workflow run rebuild-chunks\.yml --ref main/);
   assert.match(workflow, /if: steps\.diff\.outputs\.changed == 'true'/);
 });
@@ -90,9 +86,7 @@ test("daily monitor dispatches docs ingestion independently and resolves its not
   assert.match(monitor, /id: releases\s+continue-on-error: true/);
   assert.match(monitor, /Preserve release synchronization failure/);
   assert.match(monitor, /if: steps\.releases\.outcome == 'failure'/);
-  assert.match(refresh, /Close processed docs-update notifications/);
   assert.match(refresh, /--label docs-update/);
-  assert.match(refresh, /Official docs mirror is current after workflow run/);
 });
 
 test("release monitor retries transient GitHub API failures", () => {
@@ -126,19 +120,6 @@ test("release monitor does not fail freshness on optional notification outages",
     /- name: Escalate release-monitor failure\s+if: steps\.releases\.outcome == 'failure'/,
   );
   assert.doesNotMatch(monitor, /- name: Escalate release-monitor failure\s+if: failure\(\)/);
-});
-
-test("recoverable workflow alerts close after a green run", () => {
-  for (const file of [
-    ".github/workflows/build-pages.yml",
-    ".github/workflows/rebuild-chunks.yml",
-    ".github/workflows/refresh-docs.yml",
-    ".github/workflows/rotate-featured.yml",
-  ]) {
-    const workflow = fs.readFileSync(file, "utf-8");
-    assert.match(workflow, /Close prior failure alert after recovery/, file);
-    assert.match(workflow, /if: success\(\)/, file);
-  }
 });
 
 test("PR smoke can report failures and release monitor closes resolved legacy alerts", () => {

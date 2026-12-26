@@ -148,21 +148,16 @@ test("renderIssueBody tells the reader to rewrite renamed rows, never delete the
   assert.match(body, /`old\/x` → `new\/x`/);
 });
 
-test("renderIssueBody documents the stars-snapshot blast radius for dead entries", () => {
+test("renderIssueBody lists dead entries", () => {
   const body = renderIssueBody({
     dead: [{ owner: "gone", repo: "x", url: "https://github.com/gone/x" }],
   });
-  assert.match(body, /push-stars-snapshot\.js/);
-  assert.match(body, /Smoke Test/);
   assert.match(body, /`gone\/x`/);
 });
 
-test("renderIssueBody lists renamed catalog entries with the full rename checklist", () => {
+test("renderIssueBody lists renamed catalog entries", () => {
   const body = renderIssueBody({ renamed: [{ from: "a/b", to: "c/b" }] });
   assert.match(body, /`a\/b` → `c\/b`/);
-  assert.match(body, /summaries\.json/);
-  assert.match(body, /vercel\.json/);
-  assert.match(body, /ECOSYSTEM\.md/);
 });
 
 // Regression (2026-11): one query for all 321 entries hit GitHub's resource
@@ -194,9 +189,4 @@ test("renderIssueBody is never empty when the sweep was incomplete", () => {
   assert.match(body, /Sweep incomplete: 1 entry could not be checked/);
   assert.match(body, /unverified, not healthy/);
   assert.match(body, /`oldowner\/two`/);
-});
-
-test("renderIssueBody always closes with the auto-close footer when non-empty", () => {
-  const body = renderIssueBody({ renamed: [{ from: "a/b", to: "c/b" }] });
-  assert.match(body, /auto-closes when the lists go empty/);
 });

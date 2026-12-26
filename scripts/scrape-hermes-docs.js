@@ -34,7 +34,6 @@ const USER_AGENT = "HermesAtlasBot/1.0 (+https://hermesatlas.com)";
 const STRIP_SELECTORS = [
   "nav",
   "footer",
-  ".theme-doc-breadcrumbs",
   ".theme-edit-this-page",
   ".theme-edit-meta",
   ".theme-doc-toc-mobile",
@@ -47,7 +46,6 @@ const STRIP_SELECTORS = [
   ".pagination-nav",
   "[class*='tableOfContents']",
   "[class*='breadcrumb']",
-  "a.hash-link",
   "[class*='hash-link']",
 ];
 
@@ -195,7 +193,6 @@ function writePage(file, title, sourceUrl, body) {
 
 async function main() {
   console.log(`Scraping ${BASE}/docs ...`);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
 
   const seen = new Set();
   const queue = [...START_PATHS];

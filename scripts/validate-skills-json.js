@@ -219,10 +219,6 @@ function readJson(filePath, description) {
 
 function main() {
   const skillsPath = path.join(ROOT, "data", "skills.json");
-  if (!fs.existsSync(skillsPath)) {
-    console.error("data/skills.json not found — nothing to validate");
-    process.exit(1);
-  }
 
   const skillsData = readJson(skillsPath, "data/skills.json");
   const reposData = readJson(path.join(ROOT, "data", "repos.json"), "data/repos.json");

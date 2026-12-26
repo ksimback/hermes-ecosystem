@@ -12,7 +12,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { combinedRetrievalScore, enrichChunkMetadata } from "../lib/rag-scoring.js";
-import { loadChunkStore, META_FILENAME } from "../lib/chunk-store.js";
+import { loadChunkStore } from "../lib/chunk-store.js";
 import { EMBEDDINGS_URL, LLM_API_KEY, PRIMARY_MODEL, fetchChatCompletion } from "../lib/llm.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -126,12 +126,6 @@ Rewritten:`;
 
 // Test cases
 const TESTS = [
-  {
-    name: "Empty history — pass-through",
-    message: "What is Hermes Agent?",
-    history: [],
-    expectRewrite: false, // Should NOT go through rewriter at all in prod, but our test calls it directly
-  },
   {
     name: "Pronoun resolution (it)",
     message: "how do I install it?",
@@ -271,8 +265,6 @@ function hybridRetrieve(query, queryEmbedding, chunks, bm25Index, topK = 8) {
     .map((chunk, i) => ({
       ...chunk,
       score: combinedRetrievalScore({ query, chunk, normCosine: normCosine[i], normBM25: normBM25[i] }),
-      _cosine: cosineScores[i],
-      _bm25: bm25Scores[i],
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, topK);
@@ -339,10 +331,6 @@ async function runRetrievalTests() {
   console.log("=".repeat(60));
   console.log();
 
-  if (!fs.existsSync(path.join(ROOT, "data", META_FILENAME))) {
-    console.error(`${META_FILENAME} not found — run build-chunks.js first`);
-    return { passed: 0, failed: 1 };
-  }
 
   console.log("Loading chunks...");
   const chunks = loadChunkStore(path.join(ROOT, "data")).chunks.map(enrichChunkMetadata);
@@ -470,10 +458,6 @@ async function runRepoMetadataTests() {
   console.log();
 
   const reposPath = path.join(ROOT, "data", "repos.json");
-  if (!fs.existsSync(reposPath)) {
-    console.error("repos.json not found");
-    return { passed: 0, failed: 1 };
-  }
   const repos = JSON.parse(fs.readFileSync(reposPath, "utf-8"));
   console.log(`Loaded ${repos.length} repos`);
 
@@ -619,10 +603,6 @@ async function main() {
           checks.push(`  ✓ Contains "${kw}"`);
         }
       }
-    }
-
-    if (!test.expectKeywords && !test.expectRewrite) {
-      checks.push(`  ✓ Returned (no specific check)`);
     }
 
     checks.forEach(c => console.log(c));

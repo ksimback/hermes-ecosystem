@@ -1,8 +1,5 @@
 name: Validate Repo Suggestion
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 # Single workflow handles labeling AND validation in one job. The old
 # `auto-label-submissions.yml` design (add label, expect labeled event to
 # cascade) silently failed because workflows triggered by GITHUB_TOKEN don't
@@ -208,7 +205,6 @@ jobs:
           script: |
             const body = process.env.SOURCE_ISSUE_BODY || '';
 
-            // Extract GitHub URL from the issue body
             const urlMatch = body.match(/https:\/\/github\.com\/([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)/);
             if (!urlMatch) {
               core.setFailed('No valid GitHub URL found in the issue body');
@@ -218,14 +214,12 @@ jobs:
             const repoPath = urlMatch[1].replace(/\/$/, '');
             const [owner, repo] = repoPath.split('/');
 
-            // Extract suggested category
             const catMatch = body.match(/### Suggested Category\s*\n\s*(.+)/);
             const category = catMatch ? catMatch[1].trim() : 'Not sure';
 
             core.setOutput('owner', owner);
             core.setOutput('repo', repo);
             core.setOutput('category', category);
-            core.setOutput('repo_path', repoPath);
 
             console.log(`Extracted: ${owner}/${repo}, category: ${category}`);
 
@@ -262,7 +256,6 @@ jobs:
               core.setOutput('is_fork', data.fork);
               core.setOutput('html_url', data.html_url);
               core.setOutput('topics', (data.topics || []).join(','));
-              core.setOutput('exists', 'true');
 
               // Fetch README to widen relevance detection. The hermes/nous
               // mention check used to look only at description, which gave
@@ -316,14 +309,11 @@ jobs:
                 category = 'Integrations & Bridges';
               } else if (/\b(cybersecurity|finance|trading|medical|legal|blockchain|oracle|game|novel|creative|domain)\b/.test(text)) {
                 category = 'Domain Applications';
-              } else if (/\b(cli|linter|migration|token.?track|devtool|debug|test|benchmark|lint)\b/.test(text)) {
-                category = 'Developer Tools';
               }
 
               core.setOutput('inferred_category', category);
               console.log(`${owner}/${repo}: ${data.stargazers_count} stars, ${data.language}, category: ${category}`);
             } catch (e) {
-              core.setOutput('exists', 'false');
               core.setFailed(`Repo not found: ${owner}/${repo}`);
             }
 
@@ -359,7 +349,6 @@ jobs:
             const issues = [];
             const warnings = [];
 
-            // Check if already in repos.json
             const fs = require('fs');
             const repos = JSON.parse(fs.readFileSync('data/repos.json', 'utf-8'));
             const alreadyExists = repos.some(r => r.owner === owner && r.repo === repo);
@@ -367,7 +356,6 @@ jobs:
               issues.push(`Already in the ecosystem map`);
             }
 
-            // Filter checks
             if (isFork) {
               warnings.push(`This is a fork — we only include forks with meaningful changes`);
             }
@@ -403,8 +391,6 @@ jobs:
             core.setOutput('passed', passed ? 'true' : 'false');
             core.setOutput('already_in_atlas', alreadyInAtlas ? 'true' : 'false');
             core.setOutput('has_warnings', hasWarnings ? 'true' : 'false');
-            core.setOutput('issues', JSON.stringify(issues));
-            core.setOutput('warnings', JSON.stringify(warnings));
 
             let report = `## Automated Validation Report\n\n`;
             report += `| Field | Value |\n|-------|-------|\n`;
@@ -497,11 +483,7 @@ jobs:
             const stars = parseInt(process.env.REPO_STARS) || 0;
             const description = process.env.REPO_DESC;
             const htmlUrl = process.env.REPO_HTML_URL;
-            // Use user-suggested category if provided, otherwise use inferred
             let category = process.env.REPO_CATEGORY;
-            if (!category || category === 'Not sure') {
-              category = process.env.INFERRED_CATEGORY || 'Developer Tools';
-            }
             const { pathToFileURL } = require('url');
             const validatorUrl = pathToFileURL(
               `${process.env.GITHUB_WORKSPACE}/scripts/validate-repos-json.js`
@@ -557,7 +539,6 @@ jobs:
               return;
             }
 
-            // Add new repo
             const newRepo = {
               owner,
               repo,
@@ -579,10 +560,8 @@ jobs:
               return;
             }
 
-            // Write updated repos.json
             const branch = `add-repo-${owner}-${repo}`.toLowerCase().replace(/[^a-z0-9-]/g, '-');
 
-            // Get current main SHA
             const { data: ref } = await github.rest.git.getRef({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -617,7 +596,6 @@ jobs:
               // Branch doesn't exist — that's fine
             }
 
-            // Create branch
             await github.rest.git.createRef({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -640,7 +618,6 @@ jobs:
               branch
             });
 
-            // Create PR
             const { data: pr } = await github.rest.pulls.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -732,9 +709,8 @@ jobs:
               // exact candidate catalog was validated in-process before the
               // branch was written; external contexts (for example Vercel)
               // still must not be pending or failed.
-              const requiredGreen = true;
 
-              console.log(`PR #${pr.number}: mergeState=${mergeState}, mergeable=${pull.mergeable}, checks=${checkSummary}, requiredGreen=${requiredGreen}`);
+              console.log(`PR #${pr.number}: mergeState=${mergeState}, mergeable=${pull.mergeable}, checks=${checkSummary}`);
 
               if (pull.isDraft) {
                 blockerReason = 'PR is draft';
@@ -744,7 +720,7 @@ jobs:
                 blockerReason = 'PR is dirty/conflicted';
                 break;
               }
-              if (requiredGreen && blocking.length === 0 && ['CLEAN', 'HAS_HOOKS', 'UNSTABLE', 'BLOCKED'].includes(mergeState)) {
+              if (blocking.length === 0 && ['CLEAN', 'HAS_HOOKS', 'UNSTABLE', 'BLOCKED'].includes(mergeState)) {
                 // BLOCKED = the main ruleset's required checks, which never run
                 // on GITHUB_TOKEN PRs; the bot app merging below bypasses them.
                 try {
@@ -811,7 +787,6 @@ jobs:
               console.log('Dispatched build-pages.yml after repo merge');
             }
 
-            // Comment on the source issue with the PR link and outcome.
             const mergeNote = mergedByWorkflow
               ? '\n\nThe validator workflow validated and merged the PR, then dispatched the site rebuild.'
               : '\n\nThe PR was created, but did not auto-merge; a deduped workflow issue tracks manual review.';
@@ -855,8 +830,6 @@ jobs:
         with:
           node-version: '22'
 
-      # main is protected by a ruleset (PR + unit tests). Merges use the
-      # Hermes Atlas Bot app (on the bypass list); PRs stay on GITHUB_TOKEN.
       - name: Mint Atlas bot token
         id: app-token
         uses: actions/create-github-app-token@v2

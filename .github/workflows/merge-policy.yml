@@ -12,9 +12,6 @@ name: Merge policy
 # on the default branch). Merges go through the Hermes Atlas Bot app so the
 # merge commit triggers the usual push workflows, like a hand merge.
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   workflow_run:
     workflows: ["Unit tests", "Claude review"]
@@ -61,5 +58,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MERGE_TOKEN: ${{ steps.app-token.outputs.token }}
           TRUSTED_PR_AUTHORS: ${{ vars.TRUSTED_PR_AUTHORS || 'ksimback' }}
-          OPS_ESCALATE_TO: ksimback
         run: node scripts/merge-policy.js

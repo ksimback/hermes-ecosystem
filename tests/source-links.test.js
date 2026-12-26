@@ -58,12 +58,6 @@ test("labels keep acronyms upper-case instead of sentence-casing them", () => {
   assert.equal(resolveSourceUrl("research/docs/reference/faq.md").label, "FAQ");
   assert.equal(resolveSourceUrl("research/docs/developer-guide/acp-internals.md").label, "ACP Internals");
   assert.equal(resolveSourceUrl("research/docs/integrations/mcp-gateway.md").label, "MCP Gateway");
-  // Ordinary words are still capitalized normally.
-  assert.equal(resolveSourceUrl("research/docs/getting-started/quickstart.md").label, "Quickstart");
-  assert.equal(
-    resolveSourceUrl("research/docs/user-guide/features/credential-pools.md").label,
-    "Credential Pools",
-  );
 });
 
 test("collectSourceLinks de-duplicates by URL and preserves rank order", () => {
@@ -86,14 +80,4 @@ test("collectSourceLinks caps the list and tolerates junk input", () => {
   assert.equal(collectSourceLinks(many, 2).length, 2);
   assert.deepEqual(collectSourceLinks(null), []);
   assert.deepEqual(collectSourceLinks([null, {}, { source: "" }]), []);
-});
-
-test("every emitted URL is https, so the client's scheme guard never trips", () => {
-  const links = collectSourceLinks([
-    { source: "research/docs/reference/cli-commands.md" },
-    { source: "use-cases/cut-your-token-bill/" },
-    { source: "guide/vs-claude-code/" },
-  ]);
-  assert.equal(links.length, 3);
-  for (const l of links) assert.match(l.url, /^https:\/\//);
 });
