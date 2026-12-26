@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="esaradev/icarus-plugin — Hermes Atlas">
-<meta name="twitter:description" content="Icarus is a Hermes plugin that provides agents with shared memory and a pipeline for creating replacement models. It captures agent decisions and work into a…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=icarus-plugin&amp;subtitle=Self-memory+and+replacement+models+for+Hermes+agents.+Remember+your+work.+Train+your+replacement.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "icarus-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "icarus-plugin"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/esaradev/icarus-plugin",
   "codeRepository": "https://github.com/esaradev/icarus-plugin",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "esaradev",
     "url": "https://github.com/esaradev"
   },
@@ -178,10 +187,10 @@
 <p><strong>Self-memory and replacement models for Hermes agents.</strong></p>
 <p><em>Remember your work. Train your replacement.</em></p>
 </blockquote>
-<h3>What this is</h3>
+<h3 id="readme-what-this-is">What this is</h3>
 <p>Icarus is a <strong>Hermes plugin</strong>. It runs inside Hermes and gives agents shared memory, training data extraction, and a model replacement pipeline.</p>
 <p>Icarus is <strong>not</strong> an Obsidian plugin. Obsidian is an optional viewer/editor for the markdown files Icarus writes. You don't need Obsidian to use Icarus.</p>
-<h3>What this is not</h3>
+<h3 id="readme-what-this-is-not">What this is not</h3>
 <ul>
 <li>Not an orchestration framework</li>
 <li>Not an agent router</li>
@@ -189,7 +198,7 @@
 <li>Not an Obsidian community plugin</li>
 <li>Not a standalone app</li>
 </ul>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>┌──────────────────────────────────────────────────────────┐
 │  Hermes Agent                                            │
 │  ├── Icarus plugin (this repo)                           │
@@ -215,13 +224,13 @@
 │                     fine-tuned replacement model          │
 └──────────────────────────────────────────────────────────┘
 </code></pre>
-<h3>2-minute quickstart</h3>
-<h4>1. Install the plugin</h4>
+<h3 id="readme-2-minute-quickstart">2-minute quickstart</h3>
+<h4 id="readme-1-install-the-plugin">1. Install the plugin</h4>
 <pre><code class="language-bash">git clone https://github.com/esaradev/icarus-plugin.git
 mkdir -p ~/.hermes/plugins/icarus
 cp -r icarus-plugin/* ~/.hermes/plugins/icarus/
 </code></pre>
-<h4>2. Set environment variables</h4>
+<h4 id="readme-2-set-environment-variables">2. Set environment variables</h4>
 <p>Add to your Hermes profile <code>.env</code> (e.g. <code>~/.hermes/.env</code>):</p>
 <pre><code class="language-bash"># required: where Icarus writes notes
 FABRIC_DIR=~/Documents/my-vault/icarus
@@ -235,20 +244,20 @@ OBSIDIAN_VAULT_PATH=~/Documents/my-vault
 # optional: for training/eval tools
 TOGETHER_API_KEY=tok-...
 </code></pre>
-<h4>3. Start Hermes and verify</h4>
+<h4 id="readme-3-start-hermes-and-verify">3. Start Hermes and verify</h4>
 <pre><code class="language-bash">hermes chat
 </code></pre>
 <p>Type <code>/plugins</code> to verify:</p>
 <pre><code>Plugins (1):
   ✓ icarus v0.3.0 (16 tools, 4 hooks)
 </code></pre>
-<h4>4. Initialize Obsidian (optional)</h4>
+<h4 id="readme-4-initialize-obsidian-optional">4. Initialize Obsidian (optional)</h4>
 <p>Inside your Hermes chat, say:</p>
 <blockquote>
 <p>Set up Obsidian for my notes</p>
 </blockquote>
 <p>The agent will call <code>fabric_init_obsidian</code>, which creates <code>.obsidian/app.json</code> at your vault root and <code>daily/</code> inside your notes directory.</p>
-<h4>5. Write a test note and verify</h4>
+<h4 id="readme-5-write-a-test-note-and-verify">5. Write a test note and verify</h4>
 <p>Inside Hermes:</p>
 <blockquote>
 <p>Write a fabric note about testing the setup</p>
@@ -259,7 +268,7 @@ TOGETHER_API_KEY=tok-...
 <li>A daily note at <code>daily/2026-04-01.md</code> with a wikilink to it</li>
 <li>YAML frontmatter visible in the note</li>
 </ul>
-<h3>What Icarus adds to Hermes</h3>
+<h3 id="readme-what-icarus-adds-to-hermes">What Icarus adds to Hermes</h3>
 <p>Hermes already has per-instance memory and a capable runtime. Icarus adds:</p>
 <ul>
 <li><strong>Cross-instance shared memory</strong> -- agents on different profiles read each other's work through a shared <code>FABRIC_DIR</code></li>
@@ -267,8 +276,8 @@ TOGETHER_API_KEY=tok-...
 <li><strong>Training data extraction</strong> -- fabric entries become fine-tuning pairs with quality filtering and pair weighting</li>
 <li><strong>Model replacement pipeline</strong> -- fine-tune a cheaper model from your agent's own history, eval it, switch to it</li>
 </ul>
-<h3>Tools</h3>
-<h4>Memory</h4>
+<h3 id="readme-tools">Tools</h3>
+<h4 id="readme-memory">Memory</h4>
 <table>
 <thead>
 <tr>
@@ -297,7 +306,7 @@ TOGETHER_API_KEY=tok-...
 <td>Set training value (high/normal/low) on an entry</td>
 </tr>
 </tbody></table>
-<h4>Training</h4>
+<h4 id="readme-training">Training</h4>
 <table>
 <thead>
 <tr>
@@ -318,7 +327,7 @@ TOGETHER_API_KEY=tok-...
 <td>Check job progress, updates model registry</td>
 </tr>
 </tbody></table>
-<h4>Replacement models</h4>
+<h4 id="readme-replacement-models">Replacement models</h4>
 <table>
 <thead>
 <tr>
@@ -343,7 +352,7 @@ TOGETHER_API_KEY=tok-...
 <td>Emergency rollback to previous model</td>
 </tr>
 </tbody></table>
-<h4>Operational</h4>
+<h4 id="readme-operational">Operational</h4>
 <table>
 <thead>
 <tr>
@@ -368,7 +377,7 @@ TOGETHER_API_KEY=tok-...
 <td>One-time Obsidian vault setup (Hermes tool, not a shell command)</td>
 </tr>
 </tbody></table>
-<h3>Hooks</h3>
+<h3 id="readme-hooks">Hooks</h3>
 <p>4 automatic hooks fire without the agent calling anything:</p>
 <ul>
 <li><strong>on_session_start</strong> -- loads SOUL, pending handoffs, recent context</li>
@@ -376,7 +385,7 @@ TOGETHER_API_KEY=tok-...
 <li><strong>post_llm_call</strong> -- captures high-value decisions (decision + outcome + substantial user request)</li>
 <li><strong>on_session_end</strong> -- scores session quality, writes structured note if threshold met</li>
 </ul>
-<h3>Obsidian setup</h3>
+<h3 id="readme-obsidian-setup">Obsidian setup</h3>
 <p>Icarus is a <strong>Hermes plugin</strong>, not an Obsidian plugin. Obsidian just reads the markdown files.</p>
 <p><strong>How it works:</strong></p>
 <ul>
@@ -394,7 +403,7 @@ TOGETHER_API_KEY=tok-...
 <pre><code>FABRIC_DIR=~/my-vault/icarus-notes
 OBSIDIAN_VAULT_PATH=~/my-vault
 </code></pre>
-<h3>Builder -&gt; reviewer -&gt; fix</h3>
+<h3 id="readme-builder---reviewer---fix">Builder -&gt; reviewer -&gt; fix</h3>
 <pre><code># builder finishes work, hands off
 fabric_write(type="code-session", summary="rate limiter ready",
              status="open", assigned_to="daedalus")
@@ -407,7 +416,7 @@ fabric_write(type="review", summary="found race condition",
 fabric_write(type="code-session", summary="fixed race condition",
              revises="icarus:a3f29b01")
 </code></pre>
-<h3>Memory -&gt; training -&gt; replacement model</h3>
+<h3 id="readme-memory---training---replacement-model">Memory -&gt; training -&gt; replacement model</h3>
 <pre><code>1. Work normally. The plugin captures decisions and completions automatically.
 
 2. Check readiness:
@@ -425,7 +434,7 @@ fabric_write(type="code-session", summary="fixed race condition",
 6. Switch:
    fabric_switch_model(model_id="user/my-agent-v2-abc123")
 </code></pre>
-<h3>Training value</h3>
+<h3 id="readme-training-value">Training value</h3>
 <p>Entries carry a <code>training_value</code> field: <code>high</code>, <code>normal</code>, or <code>low</code>.</p>
 <ul>
 <li><strong>high</strong> -- decisions with outcomes, completed reviews, successful fixes</li>
@@ -438,7 +447,7 @@ fabric_write(type="code-session", summary="fixed race condition",
 <li><code>normal</code> -- excludes low-value and skips noisy unstructured session notes unless grounded</li>
 <li><code>high-volume</code> -- everything</li>
 </ul>
-<h3>Profiles (Hermes v0.6.0)</h3>
+<h3 id="readme-profiles-hermes-v060">Profiles (Hermes v0.6.0)</h3>
 <pre><code class="language-bash">hermes profile create coder
 hermes profile create reviewer --clone
 mkdir -p ~/.hermes-coder/plugins/icarus ~/.hermes-reviewer/plugins/icarus
@@ -447,14 +456,14 @@ cp -r icarus-plugin/* ~/.hermes-reviewer/plugins/icarus/
 hermes -p coder chat
 </code></pre>
 <p>Both profiles write to the same <code>FABRIC_DIR</code>, so the reviewer sees the coder's work.</p>
-<h3>Fallback models</h3>
+<h3 id="readme-fallback-models">Fallback models</h3>
 <p>After switching to a replacement model, set the original as fallback in <code>config.yaml</code>:</p>
 <pre><code class="language-yaml">model: user/my-agent-v2-abc123
 fallback_model:
   provider: openrouter
   model: anthropic/claude-sonnet-4
 </code></pre>
-<h3>Troubleshooting</h3>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
 <p><strong>"tool not found" when calling fabric_write or fabric_recall</strong></p>
 <ul>
 <li>Run <code>/plugins</code> in Hermes. If Icarus isn't listed, the plugin isn't installed in the right directory.</li>
@@ -486,7 +495,7 @@ fallback_model:
 <ul>
 <li>Set <code>ICARUS_OBSIDIAN=1</code> in your <code>.env</code> and restart Hermes. Links are only added when this flag is set.</li>
 </ul>
-<h3>Validation</h3>
+<h3 id="readme-validation">Validation</h3>
 <p>After setup, verify everything works:</p>
 <pre><code>1. In Hermes: "write a test note about validating the setup"
 2. Check: ls $FABRIC_DIR/*.md (should show a new file)
@@ -494,18 +503,18 @@ fallback_model:
 4. Open vault in Obsidian: note should appear with frontmatter
 5. In Hermes: fabric_brief() (should show the note in recent work)
 </code></pre>
-<h3>Smoke test</h3>
+<h3 id="readme-smoke-test">Smoke test</h3>
 <pre><code class="language-bash">bash scripts/smoke-handoff.sh
 bash scripts/test-plugin.sh
 </code></pre>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes</a> v0.6.0+</li>
 <li>Python 3.10+</li>
 <li><code>TOGETHER_API_KEY</code> in <code>.env</code> (for training/eval tools)</li>
 <li><code>FABRIC_DIR</code> set in <code>.env</code> (defaults to <code>~/fabric/</code>)</li>
 </ul>
-<h3>Files</h3>
+<h3 id="readme-files">Files</h3>
 <pre><code>__init__.py           registration (16 tools, 4 hooks)
 plugin.yaml           manifest
 schemas.py            tool schemas (what the LLM sees)
@@ -520,7 +529,7 @@ scripts/
   smoke-handoff.sh    end-to-end handoff proof
   test-plugin.sh      66-test fixture suite
 </code></pre>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -533,9 +542,29 @@ scripts/
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.5K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
+      </a>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
         <div class="stars">★ 7.1K</div>
@@ -544,26 +573,6 @@ scripts/
       <a class="related-row" href="/projects/wondelai/skills">
         <div class="stars">★ 4.1K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
-      </a>
-      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
-        <div class="stars">★ 11.5K</div>
-        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
-      </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
-      </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
-      </a>
-      <a class="related-row" href="/projects/chigwell/skilldock.io">
-        <div class="stars">★ 87</div>
-        <div class="name"><span class="org">chigwell /</span> skilldock.io</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -574,7 +583,6 @@ scripts/
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

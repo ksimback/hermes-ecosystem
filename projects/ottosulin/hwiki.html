@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ottosulin/hwiki — Hermes Atlas">
-<meta name="twitter:description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hwiki&amp;subtitle=Markdown+wiki+Hermes+memory+provider+inspired+by+Karpathy%27s+LLM+wiki&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hwiki" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hwiki"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/ottosulin/hwiki",
   "codeRepository": "https://github.com/ottosulin/hwiki",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "ottosulin",
     "url": "https://github.com/ottosulin"
   },
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hwiki: a markdown wiki as Hermes Agent memory</h2>
+    <h2 id="readme-hwiki-a-markdown-wiki-as-hermes-agent-memory">hwiki: a markdown wiki as Hermes Agent memory</h2>
 <p><strong>Long-term memory you can browse and edit easily.</strong> hwiki turns a folder of markdown
 files into <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> memory.
 The agent recalls from it before every turn and files new facts into it. You read,
@@ -165,7 +174,7 @@ change in git.</p>
 <p>No opaque databases you can't easily browse, no cloud service, no extra dependencies: Python's
 standard library and a local SQLite FTS5 index. </p>
 <p>You think querying the markdown memory is slow? The provider answers in milliseconds.</p>
-<h3>Why hwiki</h3>
+<h3 id="readme-why-hwiki">Why hwiki</h3>
 <table>
 <thead>
 <tr>
@@ -198,7 +207,7 @@ standard library and a local SQLite FTS5 index. </p>
 <td>Simple and flexible; just sync with tools like Obsidian and Nextcloud, git history gives you the ability to revert any changes</td>
 </tr>
 </tbody></table>
-<h4>Work on the same knowledge base as your agent</h4>
+<h4 id="readme-work-on-the-same-knowledge-base-as-your-agent">Work on the same knowledge base as your agent</h4>
 <p>The wiki is a shared artifact, and you and the agent are co-authors:</p>
 <ul>
 <li><strong>You curate in your favourite editor.</strong> Write pages, link them, restructure folders. hwiki
@@ -213,7 +222,7 @@ the agent added.</li>
 <li><strong>The graph works for both of you.</strong> <code>[[wikilinks]]</code> and backlinks render in
 tools like Obsidian's graph view and let the agent follow links instead of re-searching.</li>
 </ul>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install https://github.com/ottosulin/hwiki
 hermes memory setup            # choose "hwiki", point it at your wiki folder
 hermes gateway restart         # or restart the CLI
@@ -226,7 +235,7 @@ cat &gt; ~/.hermes/hwiki.json &lt;&lt;'JSON'
 JSON
 </code></pre>
 <p>Any folder of markdown works, including for example an existing Obsidian vault.</p>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <pre><code>my-wiki/
 ├── wiki/              indexed and recalled, human-curated
 │   ├── concepts/ ...
@@ -250,7 +259,7 @@ most dangerous. Summarise them into <code>wiki/</code> yourself.</li>
 <li><strong>Background agents are read-only:</strong> in cron, subagent and flush contexts the
 write and edit tools are not offered, so automated runs cannot pollute your wiki.</li>
 </ul>
-<h3>About agent's access to the wiki</h3>
+<h3 id="readme-about-agents-access-to-the-wiki">About agent's access to the wiki</h3>
 <p>The restricted tool set is intentional: it exists for cases where you do not want to
 give the agent unrestricted access to the wiki files, and for those cases it still
 holds — automatic writes stay in the memory zone, background contexts are read-only,
@@ -273,7 +282,7 @@ attributable and reviewable — each one arrives with a diff, a lock, a secret s
 a mode check — while a shell one-liner has none of those. The search tool will also
 outperform grep as the page count grows, and it keeps results free of hits from saved
 raw material.</p>
-<h3>Agent tools</h3>
+<h3 id="readme-agent-tools">Agent tools</h3>
 <table>
 <thead>
 <tr>
@@ -306,7 +315,7 @@ raw material.</p>
 <td>Index stats; with <code>lint</code>, dangling links and orphan pages</td>
 </tr>
 </tbody></table>
-<h3>CLI</h3>
+<h3 id="readme-cli">CLI</h3>
 <pre><code class="language-bash">hermes hwiki status              # root, backend, counts
 hermes hwiki search "release process"
 hermes hwiki index               # force a full reindex
@@ -314,7 +323,7 @@ hermes hwiki lint                # dangling wikilinks, orphan pages
 hermes hwiki config              # resolved configuration
 hermes hwiki migrate --dry-run   # import facts from the holographic provider
 </code></pre>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p><code>$HERMES_HOME/hwiki.json</code>. Only <code>wiki_path</code> is required.</p>
 <table>
 <thead>
@@ -367,8 +376,8 @@ hermes hwiki migrate --dry-run   # import facts from the holographic provider
 </tbody></table>
 <p>Environment overrides: <code>HWIKI_PATH</code>, <code>HWIKI_BACKEND</code>, <code>HWIKI_MEMORY_DIR</code>,
 <code>HWIKI_QMD_BINARY</code>, <code>HWIKI_QMD_MODE</code>. All options, qmd tuning and Docker setup:
-<a href="https://github.com/ottosulin/hwiki/blob/main/docs/configuration.md">docs/configuration.md</a>.</p>
-<h3>Privacy and security</h3>
+<a href="https://github.com/ottosulin/hwiki/blob/HEAD/docs/configuration.md">docs/configuration.md</a>.</p>
+<h3 id="readme-privacy-and-security">Privacy and security</h3>
 <ul>
 <li><strong>No network access</strong> with the default <code>fts5</code> backend. Your notes never leave
 the machine. The optional qmd backend runs local models.</li>
@@ -379,17 +388,17 @@ rebuilt on demand).</li>
 atomic, mode-preserving and hashed. Path traversal is rejected, the untrusted zone
 is unwritable, and search input is treated as data, never as query syntax.</li>
 </ul>
-<p>Details: <a href="https://github.com/ottosulin/hwiki/blob/main/docs/security.md">docs/security.md</a>. Design rationale and benchmarks:
-<a href="https://github.com/ottosulin/hwiki/blob/main/docs/design.md">docs/design.md</a>.</p>
-<h3>Development</h3>
+<p>Details: <a href="https://github.com/ottosulin/hwiki/blob/HEAD/docs/security.md">docs/security.md</a>. Design rationale and benchmarks:
+<a href="https://github.com/ottosulin/hwiki/blob/HEAD/docs/design.md">docs/design.md</a>.</p>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">python3 tests/test_store_search.py   # store, chunking, search, trust boundary
 python3 tests/test_provider.py       # full MemoryProvider contract
 python3 tests/test_cli_load.py       # CLI loaded exactly as Hermes loads it
 python3 -m pytest tests/             # naming, resolution (needs pytest + PyYAML)
 hermes plugins validate .            # Hermes catalog admission checks
 </code></pre>
-<p>Contributions welcome; see <a href="https://github.com/ottosulin/hwiki/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
-<h3>License</h3>
+<p>Contributions welcome; see <a href="https://github.com/ottosulin/hwiki/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -402,37 +411,37 @@ hermes plugins validate .            # Hermes catalog admission checks
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -443,7 +452,6 @@ hermes plugins validate .            # Hermes catalog admission checks
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

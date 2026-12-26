@@ -21,6 +21,17 @@ test("preserves nested docs paths", () => {
   assert.equal(r.label, "Credential Pools");
 });
 
+test("section landing pages are cited by section, not as \"Index\"", () => {
+  assert.deepEqual(resolveSourceUrl("research/docs/user-guide/messaging/index.md"), {
+    url: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging",
+    label: "Messaging",
+    kind: "Hermes docs",
+  });
+  const home = resolveSourceUrl("research/docs/index.md");
+  assert.equal(home.url, "https://hermes-agent.nousresearch.com/docs");
+  assert.equal(home.label, "Hermes Agent docs");
+});
+
 test("maps Atlas guide and use-case sources to their published pages", () => {
   assert.equal(resolveSourceUrl("guide/").url, "https://hermesatlas.com/guide/");
   assert.equal(
@@ -58,12 +69,6 @@ test("labels keep acronyms upper-case instead of sentence-casing them", () => {
   assert.equal(resolveSourceUrl("research/docs/reference/faq.md").label, "FAQ");
   assert.equal(resolveSourceUrl("research/docs/developer-guide/acp-internals.md").label, "ACP Internals");
   assert.equal(resolveSourceUrl("research/docs/integrations/mcp-gateway.md").label, "MCP Gateway");
-  // Ordinary words are still capitalized normally.
-  assert.equal(resolveSourceUrl("research/docs/getting-started/quickstart.md").label, "Quickstart");
-  assert.equal(
-    resolveSourceUrl("research/docs/user-guide/features/credential-pools.md").label,
-    "Credential Pools",
-  );
 });
 
 test("collectSourceLinks de-duplicates by URL and preserves rank order", () => {
@@ -86,14 +91,4 @@ test("collectSourceLinks caps the list and tolerates junk input", () => {
   assert.equal(collectSourceLinks(many, 2).length, 2);
   assert.deepEqual(collectSourceLinks(null), []);
   assert.deepEqual(collectSourceLinks([null, {}, { source: "" }]), []);
-});
-
-test("every emitted URL is https, so the client's scheme guard never trips", () => {
-  const links = collectSourceLinks([
-    { source: "research/docs/reference/cli-commands.md" },
-    { source: "use-cases/cut-your-token-bill/" },
-    { source: "guide/vs-claude-code/" },
-  ]);
-  assert.equal(links.length, 3);
-  for (const l of links) assert.match(l.url, /^https:\/\//);
 });

@@ -20,7 +20,7 @@ test("project and list summaries cannot retain repos removed from the catalog", 
   for (const list of lists) {
     const members = new Set(
       repos
-        .filter((repo) => !list.filter?.category || repo.category === list.filter.category)
+        .filter((repo) => repo.category === list.filter.category)
         .map((repo) => `${repo.owner}/${repo.repo}`),
     );
     const entries = Object.keys(listSummaries[list.slug]?.entries || {});
@@ -30,4 +30,10 @@ test("project and list summaries cannot retain repos removed from the catalog", 
       `${list.slug} contains an orphaned list summary`,
     );
   }
+});
+
+test("handbook mentions name repos in the catalog", async () => {
+  const [repos, { mentions }] = await Promise.all([json("../data/repos.json"), json("../data/handbook-mentions.json")]);
+  const catalogKeys = new Set(repos.map((repo) => `${repo.owner}/${repo.repo}`));
+  assert.deepEqual(mentions.map((m) => m.slug).filter((slug) => !catalogKeys.has(slug)), []);
 });

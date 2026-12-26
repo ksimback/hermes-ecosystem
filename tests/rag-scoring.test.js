@@ -15,11 +15,12 @@ test("classifies official docs, generated catalog docs, and curated Atlas source
   // Use-case bundles are gated, hand-curated editorial — same tier as research/,
   // not the "community" default they'd otherwise fall through to.
   assert.equal(classifyChunkSource({ source: "use-cases/obsidian-second-brain/" }).authority, "curated_atlas");
+  assert.equal(classifyChunkSource({ source: "guide/install/windows/" }).authority, "curated_atlas");
 });
 
 test("official feature docs outrank equally relevant community chunks", () => {
   const official = { source: "research/docs/user-guide/tui.md", text: "TUI session orchestrator lets you switch sessions" };
-  const community = { source: "research/community-note.md", text: "TUI session orchestrator lets you switch sessions" };
+  const community = { source: "community/note.md", text: "TUI session orchestrator lets you switch sessions" };
 
   const officialScore = combinedRetrievalScore({ query: "Can Hermes switch TUI sessions?", chunk: official, normCosine: 0.5, normBM25: 0.5 });
   const communityScore = combinedRetrievalScore({ query: "Can Hermes switch TUI sessions?", chunk: community, normCosine: 0.5, normBM25: 0.5 });
@@ -32,6 +33,21 @@ test("skills catalog pages are penalized for broad questions but boosted for ski
 
   assert.ok(querySourceAdjustment("What is Hermes Agent?", catalog) < 0);
   assert.ok(querySourceAdjustment("Which sources are in the Skills Hub catalog?", catalog) > 0);
+});
+
+test("open-source and resource questions are not treated as skills questions", () => {
+  const catalog = { source: "research/docs/skills/index.md", text: "Skills Hub" };
+  assert.ok(querySourceAdjustment("What open-source memory options are there?", catalog) < 0);
+  assert.ok(querySourceAdjustment("What limits resource usage?", catalog) < 0);
+});
+
+test("scoring reads stored metadata instead of re-scanning the chunk text", () => {
+  const chunk = {
+    source: "research/docs/user-guide/voice.md",
+    metadata: { authority: "official_docs", contentKind: "general", official: true },
+    get text() { throw new Error("text was scanned"); },
+  };
+  combinedRetrievalScore({ query: "What is Hermes Agent?", chunk, normCosine: 0.5, normBM25: 0.5 });
 });
 
 test("official docs beat a near-exact curated title match on how-to queries (#399)", () => {

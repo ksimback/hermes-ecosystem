@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/visorcraft/MongrelDB-Hermes">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=MongrelDB-Hermes&amp;subtitle=AI-native+long-term+memory+for+Hermes+Agent+with+AES-256-GCM+encryption+at+rest%2C+dense+HNSW+ANN%2C+sparse+and+exact-text+recall%2C+metadata%2Frange+filters%2C+and+MinHash+dedup%2C+backed+by+&amp;kind=project+%C2%B7+memory">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=MongrelDB-Hermes&amp;subtitle=AI-native+long-term+memory+for+Hermes+Agent+with+AES-256-GCM+encryption+at+rest%2C+dense+HNSW+ANN%2C+sparse+and+exact-text+recall%2C+metadata%2Frange+filters%2C+and+MinHash+dedup%2C+backed%E2%80%A6&amp;kind=project+%C2%B7+memory">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="visorcraft/MongrelDB-Hermes — Hermes Atlas">
-<meta name="twitter:description" content="MongrelDB-Hermes is a memory provider for Hermes Agent that combines dense or sparse retrieval with exact-text search, metadata and range filtering, and…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=MongrelDB-Hermes&amp;subtitle=AI-native+long-term+memory+for+Hermes+Agent+with+AES-256-GCM+encryption+at+rest%2C+dense+HNSW+ANN%2C+sparse+and+exact-text+recall%2C+metadata%2Frange+filters%2C+and+MinHash+dedup%2C+backed+by+&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "mongreldb-hermes" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "mongreldb-hermes"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/visorcraft/MongrelDB-Hermes",
   "codeRepository": "https://github.com/visorcraft/MongrelDB-Hermes",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "visorcraft",
     "url": "https://github.com/visorcraft"
   },
@@ -156,21 +165,21 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <p align="center">
-  <img src="https://raw.githubusercontent.com/visorcraft/MongrelDB-Hermes/main/assets/mongrel.png" alt="MongrelDB logo" width="250">
+  <img src="https://raw.githubusercontent.com/visorcraft/MongrelDB-Hermes/HEAD/assets/mongrel.png" alt="MongrelDB logo" width="250" loading="lazy" decoding="async">
 </p>
 
-<h1 align="center">MongrelDB plugin for Hermes</h1>
+<h2 align="center" id="readme-mongreldb-plugin-for-hermes">MongrelDB plugin for Hermes</h2>
 
 <p align="center">
   <b>MongrelDB-backed memory for Hermes Agent - hybrid long-term memory with dense ANN, sparse retrieval, exact text, bitmaps, learned ranges, and MinHash dedup in one engine.</b>
 </p>
 
 <p align="center">
-  <a href="https://github.com/visorcraft/MongrelDB"><img src="https://img.shields.io/badge/engine-MongrelDB-blue.svg" alt="MongrelDB"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License"></a>
+  <a href="https://github.com/visorcraft/MongrelDB"><img src="https://img.shields.io/badge/engine-MongrelDB-blue.svg" alt="MongrelDB" loading="lazy" decoding="async"></a>
+  <a href="#readme-license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License" loading="lazy" decoding="async"></a>
 </p>
 
-<h3>Quick Start</h3>
+<h3 id="readme-quick-start">Quick Start</h3>
 <ol>
 <li>Install the memory provider:</li>
 </ol>
@@ -192,7 +201,7 @@ Restart the gateway for the plugin to take effect:
 </code></pre>
 <p>Select <code>mongreldb_hermes</code>, listed as <code>local</code>. No API key is required. Choose <code>dense</code> (default) for semantic ANN with <code>all-MiniLM-L6-v2</code>, or <code>sparse</code> for model-free retrieval. Dense setup installs <code>sentence-transformers</code> and downloads the model automatically. Memory setup also downloads both MongrelDB runtimes and activates the provider.</p>
 <p>Keep <code>heuristic</code> enrichment (default) for local, fast, private operation. <code>llm</code> enrichment is slower, requires an OpenAI-compatible API key, and sends memory text to that configured provider.</p>
-<h3>Why MongrelDB for Hermes?</h3>
+<h3 id="readme-why-mongreldb-for-hermes">Why MongrelDB for Hermes?</h3>
 <p>Hermes memory needs more than a plain vector store. Useful long-term memory for an agent must:</p>
 <ul>
 <li>Recall facts the user explicitly mentions, including exact wording.</li>
@@ -204,7 +213,7 @@ Restart the gateway for the plugin to take effect:
 </ul>
 <p>MongrelDB is built around multiple AI-native indexes in one engine, so a single query can combine all of these signals. Most alternatives only provide dense vector search; frameworks like Mem0 compose several separate databases to approximate the same thing.</p>
 <p><strong>Encryption at rest is on by default:</strong> the plugin creates a random passphrase in <code>~/.hermes/mongreldb_hermes.key</code> with mode <code>0600</code>, then uses MongrelDB's <strong>AES-256-GCM</strong> encrypted create path for new data directories in both native and daemon modes. Existing directories are opened by on-disk layout (<code>_meta/keys</code> means encrypted); a passphrase is required only when the directory is already encrypted. Set <code>encryption: disabled</code> only when plaintext storage is intentional.</p>
-<h3>What It Provides</h3>
+<h3 id="readme-what-it-provides">What It Provides</h3>
 <p>A hybrid memory store with multiple index types:</p>
 <table>
 <thead>
@@ -262,7 +271,7 @@ Restart the gateway for the plugin to take effect:
 </ul>
 <p><strong>Dense ANN is enabled by default</strong> with <code>all-MiniLM-L6-v2</code> at 384 dimensions. Select <code>sparse</code> during setup, or set <code>embedding_model: ""</code>, for model-free sparse + lexical retrieval. MongrelDB core keeps embedding generation as a pluggable layer: applications may supply vectors, Kit/server may register providers, and ANN indexes operate only on stored vectors plus model metadata.</p>
 <p><strong>Locking (0.70.4):</strong> only one process may exclusively open a given MongrelDB data directory. In-process multi-handle/thread sharing is fine. Multi-process sharing goes through the daemon, not multiple native opens of the same path.</p>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> with standalone plugin support</li>
 <li>Python 3.10+ for the plugin runtime</li>
@@ -271,7 +280,7 @@ Restart the gateway for the plugin to take effect:
 </ul>
 <p>Plugin 1.7.2 targets MongrelDB 0.70.4 and <a href="https://crates.io/crates/mongreldb-kit/0.70.4">MongrelDB Kit 0.70.4</a>. When memory settings are saved, or on first provider start if setup was skipped, it downloads the matching native archive and daemon binary from the <a href="https://github.com/visorcraft/MongrelDB/releases/tag/v0.70.4">MongrelDB 0.70.4 release</a>. It verifies both SHA-256 digests, keeps only the shared library and <code>mongreldb-server</code>, and deletes the downloads. The plugin uses Kit through the daemon HTTP API, so no separate Kit library is installed.</p>
 <p>Dense setup automatically installs <code>sentence-transformers</code> into the Hermes environment and downloads <code>all-MiniLM-L6-v2</code>. Sparse setup skips both.</p>
-<h3>Manual Configuration</h3>
+<h3 id="readme-manual-configuration">Manual Configuration</h3>
 <p>Run <code>hermes memory setup</code>, select <code>mongreldb_hermes</code>, then choose native or daemon mode. For
 manual or advanced configuration, edit <code>/home/user/.hermes/config.yaml</code>:</p>
 <pre><code class="language-yaml">memory:
@@ -310,7 +319,7 @@ manual or advanced configuration, edit <code>/home/user/.hermes/config.yaml</cod
     embedding_model: ""
     dim: 384
 </code></pre>
-<h4>Encryption key and credentials</h4>
+<h4 id="readme-encryption-key-and-credentials">Encryption key and credentials</h4>
 <p>Encryption at rest and username/password credentials are <strong>orthogonal</strong>. With encryption enabled, a missing passphrase creates and reuses <code>~/.hermes/mongreldb_hermes.key</code> in both modes for new creates. Back up this file with the database. Losing it makes an encrypted database unreadable.</p>
 <p><strong>Open rules for an existing data directory:</strong></p>
 <ul>
@@ -338,7 +347,7 @@ manual or advanced configuration, edit <code>/home/user/.hermes/config.yaml</cod
 </tr>
 </tbody></table>
 <p>You can (and usually should) use <strong>both</strong>: losing the passphrase means the on-disk bytes are unreadable; losing the credentials means the process cannot open an auth-enforced database even with the passphrase.</p>
-<h5>Daemon mode (<code>mongreldb-server</code>)</h5>
+<h5 id="readme-daemon-mode-mongreldb-server">Daemon mode (<code>mongreldb-server</code>)</h5>
 <p>Start the server with a passphrase so the data directory is encrypted, and optionally with DB credentials:</p>
 <pre><code class="language-bash">export MONGRELDB_PASSPHRASE='choose-a-long-random-passphrase'
 export MONGRELDB_DB_USERNAME='admin'
@@ -358,19 +367,19 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
 <li>Set <code>MONGRELDB_DAEMON_AUTH_TOKEN</code> when the daemon uses <code>--auth-token</code>.</li>
 </ul>
 <p>See the engine docs: <a href="https://github.com/visorcraft/MongrelDB/blob/v0.70.4/docs/07-encryption.md">Encryption</a> and <a href="https://github.com/visorcraft/MongrelDB/blob/v0.70.4/docs/15-credential-enforcement.md">Credential enforcement</a>.</p>
-<h5>Native mode (<code>libmongreldb.so</code>)</h5>
+<h5 id="readme-native-mode-libmongreldbso">Native mode (<code>libmongreldb.so</code>)</h5>
 <p>Native mode generates or loads the passphrase when encryption is enabled, then creates new roots with the encrypted C ABI. Existing roots follow the open rules above (encrypted only when <code>_meta/keys</code> is present). A missing secret never silently creates a <em>new</em> plaintext root under <code>encryption: enabled</code>. Set <code>encryption: disabled</code> or <code>MONGRELDB_ENCRYPTION=disabled</code> to opt out explicitly. Prefer environment variables (<code>MONGRELDB_PASSPHRASE</code>, <code>MONGRELDB_DB_USERNAME</code>, <code>MONGRELDB_DB_PASSWORD</code>) over committing secrets in <code>config.yaml</code>.</p>
-<h4>Restart Hermes</h4>
+<h4 id="readme-restart-hermes">Restart Hermes</h4>
 <p>The plugin creates the database and table on first use.</p>
-<h3>Documentation</h3>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
-<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/main/MongrelDB_setup.md">MongrelDB setup</a> - install and configure</li>
-<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/main/MongrelDB_modes.md">Modes</a> - native FFI vs HTTP daemon</li>
-<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/main/MongrelDB_dense.md">Dense ANN</a> - default <code>all-MiniLM-L6-v2</code> setup and model policy</li>
-<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/main/MongrelDB_standalone.md">Standalone Rust</a> - using MongrelDB directly outside Hermes</li>
+<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/HEAD/MongrelDB_setup.md">MongrelDB setup</a> - install and configure</li>
+<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/HEAD/MongrelDB_modes.md">Modes</a> - native FFI vs HTTP daemon</li>
+<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/HEAD/MongrelDB_dense.md">Dense ANN</a> - default <code>all-MiniLM-L6-v2</code> setup and model policy</li>
+<li><a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/HEAD/MongrelDB_standalone.md">Standalone Rust</a> - using MongrelDB directly outside Hermes</li>
 <li><a href="https://github.com/visorcraft/MongrelDB/blob/v0.70.4/docs/22-embeddings-and-retrieval.md">Engine embeddings &amp; retrieval</a> - pluggable <code>EmbeddingSource</code> / provider registry</li>
 </ul>
-<h3>Modes</h3>
+<h3 id="readme-modes">Modes</h3>
 <table>
 <thead>
 <tr>
@@ -390,8 +399,8 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
 <td>Warm cache; DB shared across processes / restarts</td>
 </tr>
 </tbody></table>
-<p>See <a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/main/MongrelDB_modes.md">MongrelDB_modes.md</a>. Helper scripts: <code>start_daemon.sh</code>, <code>stop_daemon.sh</code>.</p>
-<h3>Comparison with Alternatives</h3>
+<p>See <a href="https://github.com/visorcraft/MongrelDB-Hermes/blob/HEAD/MongrelDB_modes.md">MongrelDB_modes.md</a>. Helper scripts: <code>start_daemon.sh</code>, <code>stop_daemon.sh</code>.</p>
+<h3 id="readme-comparison-with-alternatives">Comparison with Alternatives</h3>
 <table>
 <thead>
 <tr>
@@ -449,7 +458,7 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
 <li><strong>ChromaDB</strong> is primarily a vector database; metadata and exact text are secondary; no native sparse / MinHash / learned-range stack.</li>
 <li>MongrelDB combines the signals Hermes needs in one engine and one query planner.</li>
 </ul>
-<h3>Layout</h3>
+<h3 id="readme-layout">Layout</h3>
 <table>
 <thead>
 <tr>
@@ -502,24 +511,24 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
 <td>Logo</td>
 </tr>
 </tbody></table>
-<h3>Current State</h3>
+<h3 id="readme-current-state">Current State</h3>
 <ul>
 <li><strong>Native FFI</strong> path is the primary, tested mode (model-free and dense ANN with MiniLM).</li>
 <li><strong>Daemon mode</strong> uses the server's typed <code>/kit/*</code> HTTP API for schema creation, writes, hybrid search, filtering, and deletion. The bundled daemon starts automatically when needed.</li>
 <li>Native mode requires MongrelDB 0.70.4. Daemon mode requires <code>mongreldb-server</code> 0.70.4 and is compatible with MongrelDB Kit 0.70.4.</li>
 </ul>
-<h3>Development Notes</h3>
+<h3 id="readme-development-notes">Development Notes</h3>
 <ul>
 <li>Set <code>MONGRELDB_LIB</code> only to override the bundled shared library.</li>
 <li>A MongrelDB path is a <strong>data directory</strong>, not a single file.</li>
 <li>Do not invent weak hashed dense vectors to "fake" ANN; prefer sparse retrieval when no real model is available.</li>
 </ul>
-<h3>Related tools</h3>
+<h3 id="readme-related-tools">Related tools</h3>
 <ul>
 <li><a href="https://visorcraft.com/mongreldb">Mongrel</a> — Commercial multi-system workbench with native MongrelDB support.</li>
 <li><a href="https://github.com/visorcraft/MongrelDB-Viewer">MongrelDB Viewer</a> — Free, open-source MongrelDB GUI and MCP server.</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT OR Apache-2.0</p>
 
   </section>
@@ -532,37 +541,37 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -573,7 +582,6 @@ export MONGRELDB_DB_PASSWORD='choose-a-strong-password'
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCatalogYaml, repoKey, diffPick, formatReport, STALE_DAYS } from "../scripts/audit-plugins.js";
+import { auditPlugins, parseCatalogYaml, repoKey, diffPick, formatReport, STALE_DAYS } from "../scripts/audit-plugins.js";
 
 const YAML = `name: hermes_otel
 repo: https://github.com/briancaffey/hermes-otel
@@ -8,9 +8,6 @@ sha: 0123456789abcdef0123456789abcdef01234567
 tier: community        # official | verified | community
 category: general
 requires_hermes: ">=0.21"
-known_issues:
-  - First issue.
-  - "Second issue."
 capabilities:
   provides_tools: []
 `;
@@ -24,19 +21,16 @@ const pick = {
 const now = new Date("2026-11-16T00:00:00Z");
 const fresh = { archived: false, pushedAt: "2026-11-10T00:00:00Z" };
 
-test("parseCatalogYaml reads scalars, strips quotes and comments, counts known issues", () => {
+test("parseCatalogYaml reads scalars, strips quotes and comments", () => {
   const e = parseCatalogYaml(YAML);
-  assert.equal(e.name, "hermes_otel");
   assert.equal(e.tier, "community");
   assert.equal(e.requiresHermes, ">=0.21");
-  assert.equal(e.knownIssues, 2);
 });
 
 test("parseCatalogYaml defaults a missing tier to community and a missing floor to null", () => {
   const e = parseCatalogYaml("name: x\nrepo: https://github.com/a/b\n");
   assert.equal(e.tier, "community");
   assert.equal(e.requiresHermes, null);
-  assert.equal(e.knownIssues, 0);
 });
 
 test("repoKey normalizes GitHub URLs", () => {
@@ -91,4 +85,24 @@ test("formatReport lists only picks needing attention and reports an unchecked c
   assert.match(md, /`b` \[unchecked\]/);
   assert.doesNotMatch(md, /`a`/);
   assert.match(md, /count: unchecked \(500 boom\)/);
+});
+
+test("auditPlugins reports a deleted repo as drift and keeps the catalog findings", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.startsWith("https://raw.githubusercontent.com/")) return new Response(YAML);
+    if (url.endsWith("/repos/briancaffey/hermes-otel")) return new Response("", { status: 404 });
+    return new Response("", { status: 500 });
+  });
+  const { results } = await auditPlugins({
+    plugins: [{ ...pick, tier: "official" }, { ...pick, name: "other", repo: "a/b" }],
+  }, { now });
+  assert.deepEqual(results[0], {
+    name: "hermes_otel",
+    status: "drift",
+    findings: [
+      'tier is now "community" (hub says "official")',
+      "repo not found on GitHub (deleted or private)",
+    ],
+  });
+  assert.equal(results[1].status, "unchecked");
 });

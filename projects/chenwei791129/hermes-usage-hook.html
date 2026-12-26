@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="chenwei791129/hermes-usage-hook — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-usage-hook&amp;subtitle=Hermes+Agent+footer+hook%3A+append+your+AI+provider%27s+rate-limit+usage+%28Codex%2C+MiniMax%2C+%E2%80%A6%29+under+each+reply.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-usage-hook" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-usage-hook"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Hermes Usage Hook is a Hermes Agent plugin that adds the detected LLM provider’s rate-limit usage to the end of each reply. It supports Codex and MiniMax, skips the footer if usage retrieval fails or the provider’s required credentials are unavailable, and provides installer and Hermes plugin-manager installation options.",
   "url": "https://hermesatlas.com/projects/chenwei791129/hermes-usage-hook",
   "codeRepository": "https://github.com/chenwei791129/hermes-usage-hook",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "chenwei791129",
     "url": "https://github.com/chenwei791129"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-usage-hook
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-usage-hook
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Usage Hook</h2>
+    <h2 id="readme-hermes-usage-hook">Hermes Usage Hook</h2>
 <p><a href="https://github.com/chenwei791129/hermes-usage-hook/actions/workflows/release-please.yml"><img src="https://github.com/chenwei791129/hermes-usage-hook/actions/workflows/release-please.yml/badge.svg?branch=main" alt="release-please" loading="lazy" decoding="async"></a></p>
 <p>A <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> plugin that
 appends your <strong>LLM provider's rate-limit usage</strong> to the end of every reply.</p>
@@ -171,7 +180,7 @@ MiniMax weekly | used 30%, left 70% (resets in 6d)
 conversation came from (Telegram → that chat, Discord → that channel) — no bot
 tokens and no per-platform code. A failed usage fetch never breaks the reply;
 the footer is simply skipped.</p>
-<h3>Supported providers</h3>
+<h3 id="readme-supported-providers">Supported providers</h3>
 <p>The provider is detected from the reply's <code>model</code> name (case-insensitive), and
 only that provider's usage is fetched:</p>
 <table>
@@ -198,7 +207,7 @@ only that provider's usage is fetched:</p>
 <td><code>claude-opus-4</code> → reply unchanged</td>
 </tr>
 </tbody></table>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Run the installer straight from its raw URL — no clone required:</p>
 <pre><code class="language-bash">uv run https://raw.githubusercontent.com/chenwei791129/hermes-usage-hook/main/install.py
 </code></pre>
@@ -255,7 +264,7 @@ Python standard library.</p>
 <p><code>--local</code>, <code>--version</code>, and <code>--ref</code> are mutually exclusive — each names a
 different install source. The default install needs network access to reach
 GitHub; offline, clone the repo and use <code>--local</code>.</p>
-<h4>Installing through Hermes' own plugin manager</h4>
+<h4 id="readme-installing-through-hermes-own-plugin-manager">Installing through Hermes' own plugin manager</h4>
 <p><code>hermes plugins install</code> and the dashboard's Git install field take the same
 identifier. The plugin lives in this repo's <code>plugin/</code> subdirectory, so the
 identifier <strong>must name that subdirectory</strong>:</p>
@@ -282,7 +291,7 @@ changing the pin requires an explicit reinstall. Unlike this repo's
 <code>install.py --ref</code>, Hermes's <code>--ref</code> accepts only a full commit SHA, not a
 branch or tag. Catalog-managed pins have a separate reviewed-update workflow.</p>
 <p>If you installed with <code>install.py</code>, update by re-running that installer.</p>
-<h3>After installing</h3>
+<h3 id="readme-after-installing">After installing</h3>
 <p>Each provider reads its own credentials, and without them that provider's
 footer is skipped:</p>
 <ul>
@@ -292,15 +301,15 @@ footer is skipped:</p>
 <li><strong>MiniMax</strong> needs <code>MINIMAX_API_KEY</code>, from the environment or a
 <code>MINIMAX_API_KEY=&lt;value&gt;</code> line in <code>$HERMES_HOME/.env</code>.</li>
 </ul>
-<p>See <a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/plugin/after-install.md"><code>plugin/after-install.md</code></a> for the full setup
+<p>See <a href="https://github.com/chenwei791129/hermes-usage-hook/blob/HEAD/plugin/after-install.md"><code>plugin/after-install.md</code></a> for the full setup
 notes, including optional Codex auto reset.</p>
-<h3>Development documentation</h3>
+<h3 id="readme-development-documentation">Development documentation</h3>
 <ul>
-<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/CONTEXT.md">Domain vocabulary</a></li>
-<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/docs/behavior.md">Current behavior and known limitations</a></li>
-<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/main/AGENTS.md#%E6%96%87%E4%BB%B6%E5%88%86%E5%B7%A5">Architecture decision index</a></li>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/HEAD/CONTEXT.md">Domain vocabulary</a></li>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/HEAD/docs/behavior.md">Current behavior and known limitations</a></li>
+<li><a href="https://github.com/chenwei791129/hermes-usage-hook/blob/HEAD/AGENTS.md#%E6%96%87%E4%BB%B6%E5%88%86%E5%B7%A5">Architecture decision index</a></li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -313,37 +322,37 @@ notes, including optional Codex auto reset.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -354,7 +363,6 @@ notes, including optional Codex auto reset.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

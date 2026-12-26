@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-plugin-holographic — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
+<meta name="description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta property="og:description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
+<meta property="og:description" content="Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="itpartypattaya/hermes-plugin-holographic — Hermes Atlas">
-<meta name="twitter:description" content="Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-holographic&amp;subtitle=Holographic+memory+provider+for+Hermes+Agent%3A+local+SQLite+fact+store%2C+HRR+retrieval%2C+30+languages.+Maintained+by+itpartypattaya.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-plugin-holographic" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-plugin-holographic"
+    }
   ]
 }
 </script>
@@ -35,19 +46,17 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic#software",
   "name": "hermes-plugin-holographic",
-  "description": "Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; optional online features include search by meaning and rescoring.",
+  "description": "Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without API keys, network access, or model calls; meaning-based search and other listed add-ons are optional.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-plugin-holographic",
   "codeRepository": "https://github.com/itpartypattaya/hermes-plugin-holographic",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
-  "dateModified": "2026-12-25T18:41:40.000Z",
+  "dateModified": "2026-12-26T14:29:03.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -124,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-25</span>
+    <span><span class="meta-label">updated</span>2026-12-26</span>
   </div>
 
   <div class="actions">
@@ -141,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Holographic Memory Provider is a local memory plugin for Hermes Agent that stores facts in SQLite and retrieves them using FTS5 search, trust scoring, entity resolution, and holographic reduced representation retrieval. By default, it works without an API key, network access, or model calls; optional online features include search by meaning and rescoring.</p>
+    <p class="summary-text">Holographic is a local memory provider for Hermes Agent that stores facts in SQLite and supports FTS5 search, trust scoring, entity resolution, and holographic retrieval. By default, it runs without API keys, network access, or model calls; meaning-based search and other listed add-ons are optional.</p>
     <ul class="summary-highlights">
-      <li>Recalls up to five relevant facts before a turn.</li>
-      <li>Tracks fact history, sources, and changing trust.</li>
-      <li>Supports separate stores by profile, person, chat, or topic.</li>
+      <li>Stores fact history and supports forgetting.</li>
+      <li>Can keep separate stores by profile, person, chat, or topic.</li>
+      <li>Optional online meaning-based search is off by default.</li>
     </ul>
   </div>
 </section>
@@ -155,41 +164,41 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Holographic Memory Provider</h2>
+    <h2 id="readme-holographic-memory-provider">Holographic Memory Provider</h2>
 <p><a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes%20Agent-Plugin-purple" alt="Hermes Agent: Plugin" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
-<a href="#install"><img src="https://img.shields.io/badge/Hermes-v0.21.7%2B-green" alt="Hermes: v0.21.7+" loading="lazy" decoding="async"></a>
+<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="#readme-install"><img src="https://img.shields.io/badge/Hermes-v0.21.7%2B-green" alt="Hermes: v0.21.7+" loading="lazy" decoding="async"></a>
 <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/actions/workflows/tests.yml"><img src="https://github.com/itpartypattaya/hermes-plugin-holographic/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests" loading="lazy" decoding="async"></a>
 <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/releases/latest"><img src="https://img.shields.io/github/v/release/itpartypattaya/hermes-plugin-holographic" alt="Release" loading="lazy" decoding="async"></a></p>
-<p><strong>English</strong> · <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/README.ru.md">Русский</a> · <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/README.zh.md">中文</a></p>
+<p><strong>English</strong> · <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/README.ru.md">Русский</a> · <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/README.zh.md">中文</a></p>
 <p>Local memory provider for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>: a SQLite fact store with
 FTS5 search, trust scoring, entity resolution and HRR (holographic reduced representation) retrieval. By default
-everything stays on your machine: no API key, no network, no model calls. <a href="#search-by-meaning-optional-online">Search by
+everything stays on your machine: no API key, no network, no model calls. <a href="#readme-search-by-meaning-optional-online">Search by
 meaning</a> is an optional online add-on, off unless you turn it on.</p>
 <p><strong>Maintained by <a href="https://github.com/itpartypattaya">itpartypattaya</a></strong> since October 2026. This is the provider that
 shipped inside Hermes core as <code>plugins/memory/holographic/</code>; Nous Research
 <a href="https://github.com/NousResearch/hermes-plugin-holographic/blob/main/HANDOFF.md">handed it off</a> when the bundled
 copy was scheduled to leave core (announced for October 15, 2026). Same provider name, same config, same database:
-users who have <code>memory.provider: holographic</code> keep their facts. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/CHANGELOG.md">CHANGELOG.md</a> for what changed.</p>
-<h3>What it does</h3>
+users who have <code>memory.provider: holographic</code> keep their facts. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a> for what changed.</p>
+<h3 id="readme-what-it-does">What it does</h3>
 <ul>
 <li><strong>Recalls before a turn</strong> up to five facts the message is about, as data and without repeating them; tells the agent
-when a fact it was shown has changed since (<a href="#tools">Tools</a>).</li>
+when a fact it was shown has changed since (<a href="#readme-tools">Tools</a>).</li>
 <li><strong>Keeps the history of a fact</strong>: change, end, correct, revert, merge, what held on a date; <code>forget</code> erases every version
-(<a href="#history-sources-and-forgetting-080">History</a>).</li>
+(<a href="#readme-history-sources-and-forgetting-080">History</a>).</li>
 <li><strong>Knows who stands behind a fact</strong>: said, confirmed or inferred, with trust that moves with feedback
-(<a href="#who-stands-behind-a-fact-0150">Origin</a>).</li>
+(<a href="#readme-who-stands-behind-a-fact-0150">Origin</a>).</li>
 <li><strong>Links people and things</strong> under all their names, and finds facts about several of them at once.</li>
-<li><strong>Matches word forms in thirty languages</strong> (<a href="#languages">Languages</a>); synonyms come through
-<a href="#synonyms-and-other-roots-keywords">keywords</a>.</li>
+<li><strong>Matches word forms in thirty languages</strong> (<a href="#readme-languages">Languages</a>); synonyms come through
+<a href="#readme-synonyms-and-other-roots-keywords">keywords</a>.</li>
 <li><strong>Refuses secrets and orders to the agent</strong> when storing, recalling and sending, by pattern, best effort.</li>
 <li><strong>Separate stores</strong> per profile, person, chat or topic (<code>scope</code>).</li>
-<li><strong>Optional, off by default</strong>: <a href="#search-by-meaning-optional-online">search by meaning</a>,
-<a href="#rescoring-by-a-cross-encoder-optional-online">rescoring</a>, <a href="#config">auto-extraction</a> (<code>auto_extract</code>), a
-<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/memory-graph.md">memory graph</a>, a <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/experience.md">journal of task outcomes</a>, a
-<a href="#fact-bridge-with-holographic-memory-0490">fact bridge</a> with your PC, and a <a href="#memory-map-experimental">memory map</a>.</li>
+<li><strong>Optional, off by default</strong>: <a href="#readme-search-by-meaning-optional-online">search by meaning</a>,
+<a href="#readme-rescoring-by-a-cross-encoder-optional-online">rescoring</a>, <a href="#readme-config">auto-extraction</a> (<code>auto_extract</code>), a
+<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/memory-graph.md">memory graph</a>, a <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/experience.md">journal of task outcomes</a>, a
+<a href="#readme-fact-bridge-with-holographic-memory-0490">fact bridge</a> with your PC, and a <a href="#readme-memory-map-experimental">memory map</a>.</li>
 </ul>
-<h3>Task outcomes and memory explanations (0.20.0)</h3>
+<h3 id="readme-task-outcomes-and-memory-explanations-0200">Task outcomes and memory explanations (0.20.0)</h3>
 <p>An accurate fact can still be the wrong answer to a task — for example, a fact about another person with the same
 name. The optional local experience journal records the actual fact versions returned, the task outcome and a
 short correction separately from truth/trust. It does not change ranking or automatically correct a fact.</p>
@@ -210,14 +219,14 @@ costs local storage and synchronous writes; no fixed latency or token-saving per
 If the journal encounters a busy SQLite writer, it retries briefly with limited SQLite busy waits. After repeated
 failure the search still returns, but that attempt has no <code>memory_attempt</code> and cannot
 receive an outcome. Slow-operation warnings contain stage timings only, not fact or query text. This is best-effort
-recording, not a guarantee against long locks, disk failures or process termination. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/experience.md">the full behavior</a>.
-Dreaming 3.6.0 can read live summaries without another correction-text cache. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/experience.md">the full contract and examples</a>.</p>
-<h3>How it works</h3>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/main/diagram/architecture.svg" alt="Architecture: before each turn Hermes core sends the message through the relevance gate and search (FTS5, n-grams,
+recording, not a guarantee against long locks, disk failures or process termination. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/experience.md">the full behavior</a>.
+Dreaming 3.6.0 can read live summaries without another correction-text cache. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/experience.md">the full contract and examples</a>.</p>
+<h3 id="readme-how-it-works">How it works</h3>
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/HEAD/diagram/architecture.svg" alt="Architecture: before each turn Hermes core sends the message through the relevance gate and search (FTS5, n-grams,
 a word scan; a graph hop and a local reranker optional); writes pass a validator that refuses instructions, credentials
 and step reports and land in one SQLite transaction with the fact's history; recall and history tools read the same
 file; search by meaning and a fact bridge to the owner's PC are optional add-ons" loading="lazy" decoding="async"></p>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/main/diagram/recall.svg" alt="Recall before a turn: the message's own words become keys; 15 candidates come from FTS5, character n-grams or a word
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-plugin-holographic/HEAD/diagram/recall.svg" alt="Recall before a turn: the message's own words become keys; 15 candidates come from FTS5, character n-grams or a word
 scan, reordered by meaning if that is on; greetings recall nothing by words or meaning; a relevance gate (word coverage,
 one common word not enough, identifiers), a repeat window and the screen decide; a message that is one of your skip
 phrases recalls nothing; up to five facts by their words, one by
@@ -226,7 +235,7 @@ meaning alone and two of named entities go into the turn as data" loading="lazy"
 neighbours, and a search walks a single hop out of the entities its words resolve to, so a fact about a neighbouring
 entity is reachable without sharing a word with the query. Hub entities — a namespace, a project every fact mentions —
 are never traversed, and inside <code>search()</code> a discovery only fills the tail of the result list, never displacing a text
-hit (a reranker run afterwards may reorder the pool). Bounds, measurements and repair: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/memory-graph.md">docs/memory-graph.md</a>.</p>
+hit (a reranker run afterwards may reorder the pool). Bounds, measurements and repair: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/memory-graph.md">docs/memory-graph.md</a>.</p>
 <p><strong>Standing rules belong in the built-in memory.</strong> Recall is by relevance: a fact comes in when the message shares its
 words, a named entity or, with search by meaning on, its sense. A rule meant for every turn ("always answer in
 Russian", "never delete files without asking", "don't message Alice after 22:00") is easily missed by a message that
@@ -236,7 +245,7 @@ when they matter. The core reads the built-in memory once, at the start of a ses
 the next session on; it is small (2,200 and 1,375 characters by default, <code>memory_char_limit</code> / <code>user_char_limit</code>)
 and one per profile, so with <code>scope: user</code>, <code>chat</code> or <code>thread</code> a rule written there reaches every person and chat of
 the profile.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>While your Hermes still bundles <code>holographic</code>, the bundled copy is used and this plugin stays dormant. After core
 drops it, <code>hermes update</code> installs the catalog plugin named <code>holographic</code> for every profile that has it configured.
 To install by hand:</p>
@@ -246,7 +255,7 @@ hermes config set memory.provider holographic
 <p>or <code>hermes memory setup</code> and pick <code>holographic</code>.</p>
 <p>The catalog entry may still pin an older release while a version bump waits for review; to install a given release
 exactly, pass its commit: <code>hermes plugins install holographic --ref &lt;40-character sha of the tag&gt; --force</code>.</p>
-<h4>Memory went off after <code>hermes update</code></h4>
+<h4 id="readme-memory-went-off-after-hermes-update">Memory went off after <code>hermes update</code></h4>
 <p>Core dropped its bundled copy on 2026-10-11 (Hermes v0.21.7) and installs this plugin in its place. If that
 install fails (a dependency resolution error in the plugin workspace, a network error), Hermes reports "Memory
 provider 'holographic' is not installed, so external memory is off", and a failed install may leave <code>memory.provider</code>
@@ -258,7 +267,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <li>In <code>config.yaml</code>: remove <code>holographic</code> from <code>plugins.disabled</code>, and set <code>memory.provider: holographic</code>.</li>
 <li>Restart the gateway (or start a new CLI session) and check with <code>hermes memory status</code>.</li>
 </ol>
-<h3>Config</h3>
+<h3 id="readme-config">Config</h3>
 <p>In <code>config.yaml</code> under <code>plugins.hermes-memory-store</code>:</p>
 <table>
 <thead>
@@ -316,12 +325,12 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>prefetch_clause_coverage</code></td>
 <td><code>off</code></td>
-<td><strong>Experimental.</strong> <code>on</code>: a message that asks two separate questions (Russian or English) gives each of them a second look at the facts the coverage gate left out, so the answer to the shorter question is not lost. Only for a fact that holds two words of its question and names the person that question is about. Not in the setup wizard; a value it does not recognise reads as off. See <a href="#two-questions-in-one-message-experimental">Two questions in one message</a></td>
+<td><strong>Experimental.</strong> <code>on</code>: a message that asks two separate questions (Russian or English) gives each of them a second look at the facts the coverage gate left out, so the answer to the shorter question is not lost. Only for a fact that holds two words of its question and names the person that question is about. Not in the setup wizard; a value it does not recognise reads as off. See <a href="#readme-two-questions-in-one-message-experimental">Two questions in one message</a></td>
 </tr>
 <tr>
 <td><code>graph_expansion</code></td>
 <td><code>off</code></td>
-<td><code>on</code>: search adds facts one co-occurrence edge out of the entities the message names, as discoveries in the tail of the result list. Off by default until it is measured on a real store; not in the setup wizard, and a value it does not recognise reads as off. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/memory-graph.md">docs/memory-graph.md</a></td>
+<td><code>on</code>: search adds facts one co-occurrence edge out of the entities the message names, as discoveries in the tail of the result list. Off by default until it is measured on a real store; not in the setup wizard, and a value it does not recognise reads as off. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/memory-graph.md">docs/memory-graph.md</a></td>
 </tr>
 <tr>
 <td><code>prefetch_repeat_turns</code></td>
@@ -331,12 +340,12 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>prefetch_presence_gate</code></td>
 <td><code>false</code></td>
-<td><strong>Experimental.</strong> <code>true</code>: a fact this session already injected is held back for as long as the model still sees it, even past <code>prefetch_repeat_turns</code>, and a compaction does not bring it in again while its line is still in the context. <code>false</code>: the repeat window alone. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/presence-gate.md">docs/presence-gate.md</a></td>
+<td><strong>Experimental.</strong> <code>true</code>: a fact this session already injected is held back for as long as the model still sees it, even past <code>prefetch_repeat_turns</code>, and a compaction does not bring it in again while its line is still in the context. <code>false</code>: the repeat window alone. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/presence-gate.md">docs/presence-gate.md</a></td>
 </tr>
 <tr>
 <td><code>prefetch_max_tokens</code></td>
 <td><code>0</code></td>
-<td>Approximate tokens the block recalled before a turn may take, header and every line included (0.21.0). The budget never shortens a line: a fact whose line does not fit is left out whole; the rest keep their order. <code>prefetch_line_chars</code> applies with or without a budget; <code>stats</code> counts what was left out. <code>0</code> = off: up to five facts as before. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md">docs/context-budget.md</a></td>
+<td>Approximate tokens the block recalled before a turn may take, header and every line included (0.21.0). The budget never shortens a line: a fact whose line does not fit is left out whole; the rest keep their order. <code>prefetch_line_chars</code> applies with or without a budget; <code>stats</code> counts what was left out. <code>0</code> = off: up to five facts as before. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/context-budget.md">docs/context-budget.md</a></td>
 </tr>
 <tr>
 <td><code>prefetch_line_chars</code></td>
@@ -381,7 +390,7 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>compact_tools</code></td>
 <td><code>false</code></td>
-<td><code>true</code>: short descriptions of <code>fact_store</code> and <code>fact_feedback</code>, about 2.5 KB of the tool list sent with every request instead of 9.7 KB. For a small context window or a model without a prompt cache. The everyday actions stay described; the agent reads the rest with <code>fact_store</code> action <code>help</code> (8.8 KB, once, when it needs it), and nothing the tools can do is switched off. Compared on one model only (gpt-6.2-sol, 25 pairs of dialogues): the same facts were stored, see the link. A received store (<code>bridge_received</code>) adds its <code>store</code> field on top. Takes effect in a new session. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md#the-tools-themselves-compact_tools">docs/context-budget.md</a></td>
+<td><code>true</code>: short descriptions of <code>fact_store</code> and <code>fact_feedback</code>, about 2.5 KB of the tool list sent with every request instead of 9.7 KB. For a small context window or a model without a prompt cache. The everyday actions stay described; the agent reads the rest with <code>fact_store</code> action <code>help</code> (8.8 KB, once, when it needs it), and nothing the tools can do is switched off. Compared on one model only (gpt-6.2-sol, 25 pairs of dialogues): the same facts were stored, see the link. A received store (<code>bridge_received</code>) adds its <code>store</code> field on top. Takes effect in a new session. See <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/context-budget.md#the-tools-themselves-compact_tools">docs/context-budget.md</a></td>
 </tr>
 <tr>
 <td><code>cron_writes</code></td>
@@ -396,12 +405,12 @@ if it fails on dependencies, update Hermes first — the cause is usually in cor
 <tr>
 <td><code>embeddings</code></td>
 <td><code>off</code></td>
-<td><code>on</code>: search by meaning through an embeddings API you name (<code>embedding_url</code>, <code>embedding_model</code>, <code>embedding_key_env</code>, …) — ONLINE: fact texts and messages are sent there. See <a href="#search-by-meaning-optional-online">Search by meaning</a></td>
+<td><code>on</code>: search by meaning through an embeddings API you name (<code>embedding_url</code>, <code>embedding_model</code>, <code>embedding_key_env</code>, …) — ONLINE: fact texts and messages are sent there. See <a href="#readme-search-by-meaning-optional-online">Search by meaning</a></td>
 </tr>
 <tr>
 <td><code>rerank</code></td>
 <td><code>off</code></td>
-<td><code>on</code>: rescore the candidate pool before a turn with a cross-encoder (<code>rerank_url</code>, <code>rerank_model</code>, <code>rerank_window</code>, …) — ONLINE: candidate texts and the message are sent there. See <a href="#rescoring-by-a-cross-encoder-optional-online">Rescoring by a cross-encoder</a></td>
+<td><code>on</code>: rescore the candidate pool before a turn with a cross-encoder (<code>rerank_url</code>, <code>rerank_model</code>, <code>rerank_window</code>, …) — ONLINE: candidate texts and the message are sent there. See <a href="#readme-rescoring-by-a-cross-encoder-optional-online">Rescoring by a cross-encoder</a></td>
 </tr>
 <tr>
 <td><code>scope</code></td>
@@ -419,8 +428,8 @@ the plugin uses its settings from it with a warning; with no such copy (or a cor
 <code>scope</code> was, so memory is off until the file reads (0.17.8; it used to run on the defaults). Warnings give the error's
 type only: a YAML error quotes the line it stopped at, which may hold a key.</p>
 <p>Optional task outcomes and recorded explanations (separate from trust, off by default):
-<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/experience.md">docs/experience.md</a>.</p>
-<h4>Two questions in one message (experimental)</h4>
+<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/experience.md">docs/experience.md</a>.</p>
+<h4 id="readme-two-questions-in-one-message-experimental">Two questions in one message (experimental)</h4>
 <p>«что Злате нужно взять с собой на плавание в четверг и какой чай она любит?» asks two things; the fact about tea holds
 every word of its question and still covers too little of the whole message to be recalled. With
 <code>prefetch_clause_coverage: on</code> (off by default) a fact the coverage gate left out gets a second look against each of
@@ -429,8 +438,8 @@ at least two words of its question, and, for a question about a person, that per
 the fact names them. A rescued fact never takes the place of one that would be recalled anyway, with or without the
 reranker. On a synthetic set it brought both answers into the top five in 15 of 16 two-question messages instead of 12, and changed
 no answer on about 620 older test questions; it has not been checked on real conversations. What it misses and every
-risk: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/two-topics.md">docs/two-topics.md</a>.</p>
-<h3>Tools</h3>
+risk: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/two-topics.md">docs/two-topics.md</a>.</p>
+<h3 id="readme-tools">Tools</h3>
 <table>
 <thead>
 <tr>
@@ -452,21 +461,21 @@ risk: <a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/
 </tr>
 <tr>
 <td><code>fact_experience</code></td>
-<td>Only with <code>experience: on</code>: <code>recent</code>, <code>explain</code>, <code>outcome</code> — what was recalled for a task and how the task went (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/experience.md">docs/experience.md</a>)</td>
+<td>Only with <code>experience: on</code>: <code>recent</code>, <code>explain</code>, <code>outcome</code> — what was recalled for a task and how the task went (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/experience.md">docs/experience.md</a>)</td>
 </tr>
 <tr>
 <td><code>fact_bridge</code></td>
-<td>Only while a bridge pair sends from Hermes (<code>send_from</code>), and only for the owner in the DM: <code>show</code>, <code>exclude</code>, <code>resolve</code>, <code>undo</code> (<a href="#fact-bridge-with-holographic-memory-0490">Fact bridge</a>)</td>
+<td>Only while a bridge pair sends from Hermes (<code>send_from</code>), and only for the owner in the DM: <code>show</code>, <code>exclude</code>, <code>resolve</code>, <code>undo</code> (<a href="#readme-fact-bridge-with-holographic-memory-0490">Fact bridge</a>)</td>
 </tr>
 </tbody></table>
 <ul>
 <li><strong>search</strong>: keyword candidates in any word form (<code>Маши</code> finds <code>Маша</code>, <code>deploys</code> finds <code>deploy</code>, <code>kucingnya</code> finds
-<code>kucing</code>; see <a href="#languages">Languages</a>), reranked by word overlap and HRR similarity, weighted by trust.</li>
+<code>kucing</code>; see <a href="#readme-languages">Languages</a>), reranked by word overlap and HRR similarity, weighted by trust.</li>
 <li><strong>Before each turn</strong> the provider recalls up to five facts: search candidates that pass a relevance gate (the fact
 must cover enough of the message's informative words; "ok, thanks" recalls nothing) plus the top facts of entities
 the message names. A fact already injected in this session is not repeated for <code>prefetch_repeat_turns</code> turns.
 Facts are framed as data (<code>#id [trust] text</code>), one line each. <code>prefetch_max_tokens</code> caps the block in approximate
-tokens by leaving whole facts out (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/context-budget.md">docs/context-budget.md</a>).</li>
+tokens by leaving whole facts out (<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/context-budget.md">docs/context-budget.md</a>).</li>
 <li><strong>A fact that changed after it was shown</strong> gets a line with the next message, also when no fact is relevant to it:
 <code>- #12 [changed since it was shown] …</code>, or corrected, ended, merged, deleted, with its present text (none for a
 deleted one). So an agent does not go on with a text another chat, a nightly job or the bridge has replaced. Once per
@@ -474,7 +483,7 @@ change, at most five lines a message, the rest with the next one; they count in 
 facts. What the agent changed itself in this session is not told to it. Only facts recalled before a turn are
 followed, not those a tool read showed, and only until the conversation is compacted, reset or the agent restarts.</li>
 <li><strong>add</strong> takes <code>entities</code> (who the fact is about; needed for one-word names such as a first name, so later facts
-mentioning it in any form link to it), <code>keywords</code> (see <a href="#synonyms-and-other-roots-keywords">Synonyms</a>) and
+mentioning it in any form link to it), <code>keywords</code> (see <a href="#readme-synonyms-and-other-roots-keywords">Synonyms</a>) and
 <code>valid_from</code> (the date it started to hold, when the message says; a day in the text alone is not read as the start;
 a deadline or the day of a check is not one either, and the caller has to leave it out).
 A name in <code>entities</code> that cannot be one (a
@@ -483,13 +492,13 @@ correct lists it under <code>entities_not_linked</code> by its position in the l
 the name itself (a refused name may be <code>KEY=secret</code>); the fact is stored all the same. <code>entities</code> given with a new
 text (change, correct, update) replace the names declared on the fact before; without them those stay, but for a
 name only the old text gave; revert brings back the names of the version it restores (see
-<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/main/docs/history.md#who-a-new-text-is-about-0220">Who a new text is about</a>). Its answer lists <code>similar</code> facts,
+<a href="https://github.com/itpartypattaya/hermes-plugin-holographic/blob/HEAD/docs/history.md#who-a-new-text-is-about-0220">Who a new text is about</a>). Its answer lists <code>similar</code> facts,
 <code>possible_conflicts</code> (same subject, a different claim) and <code>past_versions</code>; the agent decides. Text that is not a
 fact (JSON, tool or chat-role markup, instruction-like phrasing, a credential with its value, also with its accents or
 Hangul syllables written in parts, as macOS file names are (0.54.1), or a token whose shape
 alone says it is one — an API key prefix, a Telegram bot token (also inside a Bot API address), a JWT, a private key
 (0.14.5) —; instructions and credentials in the eighteen languages of 0.15.1 (not the ten added in 0.33, see
-<a href="#languages">Languages</a>), also glued
+<a href="#readme-languages">Languages</a>), also glued
 to Chinese text (0.15.1); an environment variable that holds a key, a token or a password, by its name — any in
 capitals ending like <code>…_KEY</code> or <code>…_TOKEN</code> and 310 popular ones of model and service providers — and an address
 with a password in it (0.15.2) —, an image (markdown or
@@ -594,7 +603,7 @@ stay as they are.</li>
 <li><strong>contradict</strong>: candidate conflicts, i.e. pairs about the same subject that make a similar but not identical
 claim ("lives in Paris" / "lives in London"). It suggests; it never edits.</li>
 </ul>
-<h4>History, sources and forgetting (0.8.0)</h4>
+<h4 id="readme-history-sources-and-forgetting-080">History, sources and forgetting (0.8.0)</h4>
 <p>A fact that stops being current is not overwritten. The agent says what happened, and the store keeps the history:</p>
 <table>
 <thead>
@@ -698,39 +707,13 @@ unit with a slash ("km/h") reads as a path and a negation said by a word of anot
 not eat meat") counts as a difference — both refusals, <code>accept_loss</code> is the way through.
 There is no unmerge; <code>forget</code> of
 the keep forgets its copies too. The first merge raises the history schema (see
-<a href="#database-and-downgrades">Database and downgrades</a>).</li>
+<a href="#readme-database-and-downgrades">Database and downgrades</a>).</li>
 <li>Older prompts keep working: <code>add supersedes=X</code> is <code>change X</code> (the id now stays <code>X</code>), <code>update content=</code> is <code>correct</code>,
 <code>remove</code> is <code>forget</code> (<code>expect</code> included, since 0.44.1).</li>
 </ul>
-<h4>Who stands behind a fact (0.15.0)</h4>
+<h4 id="readme-who-stands-behind-a-fact-0150">Who stands behind a fact (0.15.0)</h4>
 <p>The source says where a fact was written; it did not say whether the person said it or the agent concluded it. Six
 months on, a rule the user set and a guess the agent made looked the same.</p>
-<ul>
-<li><strong>Origin.</strong> <code>add</code>, <code>change</code> and <code>correct</code> take <code>origin</code>: <code>said</code> (the person said it), <code>confirmed</code> (the agent's
-conclusion, and the person agreed) or <code>inferred</code> (the agent's own conclusion). It is kept with the version, shown
-by <code>history</code>, <code>list</code>, <code>export</code> and <code>search</code>, and counted in <code>stats</code>. Auto-extracted sentences are <code>said</code> (they are
-the user's own words); facts stored before 0.15.0 and mirrored memory entries have no origin. A <code>correct</code> that
-names no origin keeps the version's (fixing a typo does not make a fact nobody's); a <code>change</code> is a new claim and
-takes only the origin it is given. A session opened before an update keeps the tools it was given and offers no
-<code>origin</code> until a new session starts: its facts land without one. A new fact or a changed version stored with no
-origin has none (<code>unknown</code> in <code>stats</code>), and the tool description says so; an <code>add</code> of a text already stored
-keeps that fact's origin and trust, unless it comes with <code>origin: said</code> or <code>confirmed</code> in a later session: that
-confirms the fact (see Confirmations below). In the database the origin is kept with
-the version, in <code>fact_versions.src_origin</code> of the current row (<code>status = 'current'</code>), not on <code>facts</code>. Stored
-times are UTC (<code>fact_versions.recorded_at</code>, <code>facts.created_at</code> / <code>updated_at</code>); for a window in local days use
-<code>fact_versions.recorded_on</code>, the same moment as a date in Hermes's timezone (the machine's own when
-none is set; without one, 0.59.2 and older recorded the UTC day). Machines in different time zones that share one
-store should all have <code>timezone</code> set, or they disagree on what day it is for a few hours.</li>
-<li><strong>Starting trust.</strong> What the person said or confirmed starts 0.1 above <code>default_trust</code>, the agent's conclusion 0.1
-below it (within 0 and 1), a fact without an origin at <code>default_trust</code> as before; a <code>change</code> starts over at its
-new origin's trust, and so does a new text through <code>correct</code> or <code>update</code> (its origin is the version's unless the
-call names one), without the old text's helpful marks and recall count; a new date alone keeps them. Measured on 40 pairs of conflicting facts about the
-same person (one said, one inferred, stored in alternating order): without origins the one said came first in 17;
-with a step of 0.05, 0.1 or 0.15, in 40 of 40, in <code>search</code> and before a turn alike. An inference with no rival
-was still recalled every time (10 of 10). 0.1 keeps the order after a helpful vote or two on the inference.</li>
-<li><strong>Confirmations.</strong> <code>fact_feedback {action: confirmed, fact_id}</code> records that the person confirmed a fact — said it
-again or</li>
-</ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-plugin-holographic#readme">Continue reading on GitHub</a></em></p>
 
@@ -744,37 +727,37 @@ again or</li>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -785,7 +768,6 @@ again or</li>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

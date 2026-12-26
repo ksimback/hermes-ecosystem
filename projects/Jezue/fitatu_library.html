@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jezue/fitatu_library — Hermes Atlas">
-<meta name="twitter:description" content="fitatu-api is an unofficial Python client for Fitatu that reads and writes food diary entries, activities, body measurements, water, and goals, and reads…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=fitatu_library&amp;subtitle=Unofficial+Python+client+and+MCP+server+for+your+own+Fitatu+food+diary+%E2%80%94+for+scripts+and+AI+assistants.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "integrations &amp; bridges", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "fitatu_library" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "integrations & bridges",
+      "item": "https://hermesatlas.com/ecosystem/#integrations-bridges"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "fitatu_library"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/Jezue/fitatu_library",
   "codeRepository": "https://github.com/Jezue/fitatu_library",
   "applicationCategory": "CommunicationApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Jezue",
     "url": "https://github.com/Jezue"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">integrations &amp; bridges</a><span class="sep">/</span>fitatu_library
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#integrations-bridges">integrations &amp; bridges</a><span class="sep">/</span>fitatu_library
 </div>
 
 <main id="main">
@@ -156,10 +165,10 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <p align="center">
-  <img src="https://raw.githubusercontent.com/Jezue/fitatu_library/main/docs/assets/banner.png" alt="fitatu-api: your Fitatu food diary for AI agents (unofficial)" width="100%">
+  <img src="https://raw.githubusercontent.com/Jezue/fitatu_library/main/docs/assets/banner.png" alt="fitatu-api: your Fitatu food diary for AI agents (unofficial)" width="100%" loading="lazy" decoding="async">
 </p>
 
-<h2>fitatu-api</h2>
+<h2 id="readme-fitatu-api">fitatu-api</h2>
 
 
 <p><img src="https://img.shields.io/pypi/v/fitatu-api" alt="PyPI" loading="lazy" decoding="async">
@@ -183,19 +192,19 @@ may break Fitatu's Terms of Service; check them, and use the library only with y
 account and at your own risk. The MIT licence covers this code, not the Fitatu service, its
 API or its data.</p>
 </blockquote>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Python 3.11 or newer; the only dependency is <code>requests</code> (and <code>tzdata</code> on Windows).</p>
 <pre><code class="language-bash">pip install fitatu-api                                     # the library and the fitatu-api command
 pip install "fitatu-api[mcp]"                              # plus fitatu-mcp, the MCP server
 pip install "git+https://github.com/Jezue/fitatu_library"   # unreleased changes from main
 </code></pre>
 <p>To work on the library or run its tests offline, clone it instead: <code>git clone https://github.com/Jezue/fitatu_library &amp;&amp; cd fitatu_library &amp;&amp; pip install -e ".[dev]"</code>.</p>
-<h3>Quick start</h3>
+<h3 id="readme-quick-start">Quick start</h3>
 <pre><code class="language-bash">fitatu-api login   # asks for e-mail and password, writes ~/.fitatu/session.json
 </code></pre>
 <p>Signed up with Apple or Facebook? Then the account has no password: copy the session from the
 web app with <code>fitatu-api import-session</code> instead, as described under
-<a href="#authentication--session-file">Authentication &amp; session file</a>.</p>
+<a href="#readme-authentication--session-file">Authentication &amp; session file</a>.</p>
 <pre><code class="language-python">from datetime import date
 
 from fitatu_api import FitatuApiClient
@@ -219,7 +228,7 @@ with FitatuApiClient.from_session() as client:  # closes the HTTP connections at
 <p>How writes, row ids and removals work: <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/PLANNER.md">docs/PLANNER.md</a>.</p>
 <p>To copy a catering diet's menu into the diary (safe to run again), use <code>catering_sync.py</code> from
 the repository: <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/PLANNER.md#importing-a-catering-menu">Importing a catering menu</a>.</p>
-<h3>For AI agents</h3>
+<h3 id="readme-for-ai-agents">For AI agents</h3>
 <p><code>FitatuTools</code> exposes 47 tools (read the day, search food, log food, weight, water,
 workouts, private recipes and products, ...) with JSON Schema inputs and read-only / destructive / idempotent annotations.
 <code>call()</code> never raises: it returns <code>{"ok": true, "data": ...}</code> or <code>{"ok": false, "error": {"error_type", "message", "retryable", "hint", ...}}</code>, so the model can read what went wrong.
@@ -270,7 +279,7 @@ that asks the user before destructive calls; it is in
 tool table, the calls never to expose (session tokens, catalog writes), how to make writes safe
 to repeat, what to do per <code>error_type</code>, the OpenAI variant, long-running hosts, and how to try
 the tools without an account against the offline test backend.</p>
-<h4>MCP</h4>
+<h4 id="readme-mcp">MCP</h4>
 <p><code>fitatu-mcp</code> serves the same tools to Claude Code, Claude Desktop and other MCP hosts over
 stdio, with <code>SYSTEM_PROMPT</code> as its instructions and three Polish slash commands
 (<code>podsumowanie_dnia</code>, <code>przeglad_tygodnia</code>, <code>zaloguj_posilek</code>):</p>
@@ -296,7 +305,7 @@ tells the agent how to set the server up and use its tools well.</p>
 <p>The host's permission prompt is the confirmation step, so keep it on for the destructive tools.
 Claude Desktop, uvx and what the server does:
 <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md#mcp">docs/AGENTS.md</a>.</p>
-<h3>What it covers</h3>
+<h3 id="readme-what-it-covers">What it covers</h3>
 <table>
 <thead>
 <tr>
@@ -360,7 +369,7 @@ Claude Desktop, uvx and what the server does:
 instead of raising, is deprecated and will be removed in 1.0: for results that never raise use
 <code>FitatuTools</code> (<code>{"ok": true, "data": ...}</code>), otherwise the client. Every public call with its stability is listed in
 <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/API_REFERENCE.md">docs/API_REFERENCE.md</a>.</p>
-<h4>Free and Premium accounts</h4>
+<h4 id="readme-free-and-premium-accounts">Free and Premium accounts</h4>
 <table>
 <thead>
 <tr>
@@ -430,7 +439,7 @@ macro goals are single numbers. <code>fitatu-api doctor</code>
 says whether the account has a premium plan. See
 <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md#free-and-premium-accounts">Free and Premium accounts</a>
 in docs/AGENTS.md for the tools.</p>
-<h3>Command line</h3>
+<h3 id="readme-command-line">Command line</h3>
 <p><code>fitatu-api</code> (also <code>python -m fitatu_api</code>) works on the session file, <code>$FITATU_SESSION</code> or
 <code>~/.fitatu/session.json</code>:</p>
 <pre><code class="language-bash">fitatu-api login            # or import-session, see Authentication &amp; session file below
@@ -460,8 +469,8 @@ or <code>txt</code>) to a new file readable only by you (0600); it does not repl
 without <code>--overwrite</code>, and a range with nothing logged writes no file and exits with 1.
 <code>fitatu-api COMMAND --help</code> describes each command. Logs go to stderr, from WARNING unless
 <code>fitatu-api --log-level DEBUG COMMAND</code> or <code>FITATU_LOG_LEVEL</code> says otherwise (see
-<a href="#privacy--logging">Privacy &amp; logging</a>).</p>
-<h3>Authentication &amp; session file</h3>
+<a href="#readme-privacy--logging">Privacy &amp; logging</a>).</p>
+<h3 id="readme-authentication--session-file">Authentication &amp; session file</h3>
 <p><code>fitatu-api login [--email ADDRESS] [-o PATH] [--base-url URL]</code> (also <code>python -m fitatu_api login</code>) logs in, reads your profile for the account's locales and timezone, and writes the
 session file. It reads <code>FITATU_EMAIL</code> and
 <code>FITATU_PASSWORD</code> when they are set and prompts otherwise. Accounts without a password use
@@ -543,7 +552,7 @@ dict, and copies the current pair into <code>session_data</code> after every cal
 merges the whole session into <code>path</code>.</p>
 </li>
 </ul>
-<h3>Regions &amp; headers</h3>
+<h3 id="readme-regions--headers">Regions &amp; headers</h3>
 <p>The API host is the session's <code>base_url</code>, else the host of the account's storage locale:
 <code>pl_PL</code> becomes <code>https://pl-pl.fitatu.com/api</code>, <code>de_DE</code> becomes <code>https://de-de.fitatu.com/api</code>.
 <code>fitatu-api login</code> logs in on <code>https://pl-pl.fitatu.com/api</code> and stores the storage locale's
@@ -586,7 +595,7 @@ request signing, and Firebase App Check is not enforced; the library does not se
 raises <code>FitatuValidationError</code> before a request is made, and <code>Authorization</code> is only sent to
 URLs under <code>base_url</code> or <code>https://fitatu.com/api</code>. Redirects are not followed: a 3xx answer is
 a <code>FitatuApiError</code>, so a request body never goes on to another host.</p>
-<h3>Errors, retries, rate limits</h3>
+<h3 id="readme-errors-retries-rate-limits">Errors, retries, rate limits</h3>
 <p>The library's errors are <code>FitatuApiError</code> subclasses. <code>describe_error(exc)</code> turns any
 exception into the JSON-safe dict that <code>FitatuTools.call()</code> (and the deprecated <code>FitatuLibrary</code>) return.</p>
 <table>
@@ -707,7 +716,7 @@ again afterwards to set <code>ok</code>. Requests per agent tool call, before re
 <td><code>get_shopping_list</code>, plus 1 for each recipe planned in the range (and 1 for the Premium flags when one is premium); <code>get_progress</code> and <code>get_report</code> without Fitatu Premium, plus 1 for the range (none for a single day) and <code>get_report</code>'s weigh-ins, and the first such call on a <code>FitatuTools</code> in 10 minutes 1 more, which Fitatu refuses</td>
 </tr>
 </tbody></table>
-<h3>Privacy &amp; logging</h3>
+<h3 id="readme-privacy--logging">Privacy &amp; logging</h3>
 <p>The library logs through the standard <code>logging</code> module and configures no handlers. The
 <code>fitatu-api</code> command and <code>fitatu-mcp</code> log to stderr, never stdout (which carries the command's
 result, or the MCP protocol): the library from WARNING, or from the level that <code>--log-level DEBUG|INFO|WARNING|ERROR</code> (for <code>fitatu-api</code> before the command, e.g. <code>fitatu-api --log-level DEBUG call get_today</code>) or <code>FITATU_LOG_LEVEL</code> sets; other libraries from WARNING.</p>
@@ -741,7 +750,7 @@ keeps tokens and the API secret out of its <code>repr</code>. Error messages car
 the server's message; the full response body is in <code>exc.body</code>, which <code>describe_error()</code> and
 the error results of <code>FitatuTools</code> (and the deprecated <code>FitatuLibrary</code>) leave out. A token that is not a valid header value (e.g. pasted with a
 newline) is reported without quoting it.</p>
-<h3>Testing</h3>
+<h3 id="readme-testing">Testing</h3>
 <pre><code class="language-bash">pip install -e ".[dev]"
 pytest -q
 </code></pre>
@@ -780,7 +789,7 @@ secret, and skips without it:
 <p><code>scripts/eval_agent.py</code> scores how well a Claude model uses the tools on the demo diary (29
 tasks in Polish and English; needs <code>ANTHROPIC_API_KEY</code> and costs API usage, so CI does not run
 it): <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md#evaluating-a-model">docs/AGENTS.md</a>.</p>
-<h3>Documentation</h3>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
 <li><a href="https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md">docs/AGENTS.md</a>: tools, safe writes, error handling and the MCP server for agents.</li>
 <li><a href="https://github.com/Jezue/fitatu_library/blob/main/docs/PLANNER.md">docs/PLANNER.md</a>: the day sync contract, ids, and the result of every diary write.</li>
@@ -792,7 +801,7 @@ it): <a href="https://github.com/Jezue/fitatu_library/blob/main/docs/AGENTS.md#e
 problems are reported privately: <a href="https://github.com/Jezue/fitatu_library/blob/main/SECURITY.md">SECURITY.md</a>.
 Setup, checks and rules for pull requests:
 <a href="https://github.com/Jezue/fitatu_library/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT, see <a href="https://github.com/Jezue/fitatu_library/blob/main/LICENSE">LICENSE</a>. It covers this
 code only, not the Fitatu service, its API or the data it returns.</p>
 
@@ -806,37 +815,37 @@ code only, not the Fitatu service, its API or the data it returns.</p>
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 409</div>
-        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
-      </a>
-      <a class="related-row" href="/projects/teknium1/hermes-miniverse">
-        <div class="stars">★ 59</div>
-        <div class="name"><span class="org">teknium1 /</span> hermes-miniverse</div>
-      </a>
-      <a class="related-row" href="/projects/Ridwannurudeen/hermes-council">
-        <div class="stars">★ 55</div>
-        <div class="name"><span class="org">Ridwannurudeen /</span> hermes-council</div>
-      </a>
-      <a class="related-row" href="/projects/gizdusum/hermes-blockchain-oracle">
-        <div class="stars">★ 6</div>
-        <div class="name"><span class="org">gizdusum /</span> hermes-blockchain-oracle</div>
-      </a>
-      <a class="related-row" href="/projects/kevinmarmstrong/hermes-claude-code-rc">
-        <div class="stars">★ 4</div>
-        <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
-      </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
         <div class="stars">★ 773</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/chainbase-labs/Agentkey">
+        <div class="stars">★ 695</div>
+        <div class="name"><span class="org">chainbase-labs /</span> Agentkey</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
         <div class="stars">★ 487</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
+      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
+        <div class="stars">★ 409</div>
+        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/fish-audio-hermes">
+        <div class="stars">★ 366</div>
+        <div class="name"><span class="org">100yenadmin /</span> fish-audio-hermes</div>
+      </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
         <div class="stars">★ 243</div>
         <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
+      </a>
+      <a class="related-row" href="/projects/sandbaseai/cli">
+        <div class="stars">★ 184</div>
+        <div class="name"><span class="org">sandbaseai /</span> cli</div>
+      </a>
+      <a class="related-row" href="/projects/xP3ta/hermes-console">
+        <div class="stars">★ 155</div>
+        <div class="name"><span class="org">xP3ta /</span> hermes-console</div>
       </a>
     </div>
     
@@ -847,7 +856,6 @@ code only, not the Fitatu service, its API or the data it returns.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

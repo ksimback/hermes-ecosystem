@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NousResearch/hermes-paperclip-adapter — Hermes Atlas">
-<meta name="twitter:description" content="The hermes-paperclip-adapter is a bridge that integrates Hermes Agent into the Paperclip company management system as a managed employee. It functions by…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-paperclip-adapter&amp;subtitle=Paperclip+adapter+for+Hermes+Agent+%E2%80%94+run+Hermes+as+a+managed+employee+in+a+Paperclip+company&amp;kind=project+%C2%B7+core">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "core &amp; official", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-paperclip-adapter" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "core & official",
+      "item": "https://hermesatlas.com/ecosystem/#core-official"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-paperclip-adapter"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/NousResearch/hermes-paperclip-adapter#software",
   "name": "hermes-paperclip-adapter",
-  "description": "The hermes-paperclip-adapter is a bridge that integrates Hermes Agent into the Paperclip company management system as a managed employee. It functions by wrapping the Hermes CLI, parsing raw terminal output into structured transcript entries and clean markdown for the Paperclip UI. This allows the agent to respond to task assignments and issue comments while utilizing its native suite of 30+ tools and persistent memory. The adapter also manages session state, skill synchronization, and multi-pro",
+  "description": "The hermes-paperclip-adapter is a bridge that integrates Hermes Agent into the Paperclip company management system as a managed employee. It functions by wrapping the Hermes CLI, parsing raw terminal output into structured transcript entries and clean markdown for the Paperclip UI. This allows the agent to respond to task assignments and issue comments while utilizing its native suite of 30+ tools and persistent memory. The adapter also manages session state, skill synchronization, and…",
   "url": "https://hermesatlas.com/projects/NousResearch/hermes-paperclip-adapter",
   "codeRepository": "https://github.com/NousResearch/hermes-paperclip-adapter",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "TypeScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "NousResearch",
     "url": "https://github.com/NousResearch"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">core &amp; official</a><span class="sep">/</span>hermes-paperclip-adapter
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#core-official">core &amp; official</a><span class="sep">/</span>hermes-paperclip-adapter
 </div>
 
 <main id="main">
@@ -155,10 +164,10 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Paperclip Adapter for Hermes Agent</h2>
+    <h2 id="readme-paperclip-adapter-for-hermes-agent">Paperclip Adapter for Hermes Agent</h2>
 <p>A <a href="https://paperclip.ing">Paperclip</a> adapter that lets you run <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> as a managed employee in a Paperclip company.</p>
 <p>Hermes Agent is a full-featured AI agent by <a href="https://nousresearch.com">Nous Research</a> with 30+ native tools, persistent memory, session persistence, 80+ skills, MCP support, and multi-provider model access.</p>
-<h3>Key Features</h3>
+<h3 id="readme-key-features">Key Features</h3>
 <p>This adapter provides:</p>
 <ul>
 <li><strong>8 inference providers</strong> — Anthropic, OpenRouter, OpenAI, Nous, OpenAI Codex, ZAI, Kimi Coding, MiniMax</li>
@@ -173,7 +182,7 @@
 <li><strong>Filesystem checkpoints</strong> — Optional <code>--checkpoints</code> for rollback safety</li>
 <li><strong>Thinking effort control</strong> — Passes <code>--reasoning-effort</code> for thinking/reasoning models</li>
 </ul>
-<h4>Hermes Agent Capabilities</h4>
+<h4 id="readme-hermes-agent-capabilities">Hermes Agent Capabilities</h4>
 <table>
 <thead>
 <tr>
@@ -232,17 +241,17 @@
 <td>✅ 8 providers out of the box</td>
 </tr>
 </tbody></table>
-<h3>Installation</h3>
+<h3 id="readme-installation">Installation</h3>
 <pre><code class="language-bash">npm install hermes-paperclip-adapter
 </code></pre>
-<h4>Prerequisites</h4>
+<h4 id="readme-prerequisites">Prerequisites</h4>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> installed (<code>pip install hermes-agent</code>)</li>
 <li>Python 3.10+</li>
 <li>At least one LLM API key (Anthropic, OpenRouter, or OpenAI)</li>
 </ul>
-<h3>Quick Start</h3>
-<h4>1. Register the adapter in your Paperclip server</h4>
+<h3 id="readme-quick-start">Quick Start</h3>
+<h4 id="readme-1-register-the-adapter-in-your-paperclip-server">1. Register the adapter in your Paperclip server</h4>
 <p>Add to your Paperclip server's adapter registry (<code>server/src/adapters/registry.ts</code>):</p>
 <pre><code class="language-typescript">import * as hermesLocal from "hermes-paperclip-adapter";
 import {
@@ -264,7 +273,7 @@ registry.set("hermes_local", {
   sessionCodec,
 });
 </code></pre>
-<h4>2. Create a Hermes agent in Paperclip</h4>
+<h4 id="readme-2-create-a-hermes-agent-in-paperclip">2. Create a Hermes agent in Paperclip</h4>
 <p>In the Paperclip UI or via API, create an agent with adapter type <code>hermes_local</code>:</p>
 <pre><code class="language-json">{
   "name": "Hermes Engineer",
@@ -278,7 +287,7 @@ registry.set("hermes_local", {
   }
 }
 </code></pre>
-<h4>3. Assign work</h4>
+<h4 id="readme-3-assign-work">3. Assign work</h4>
 <p>Create issues in Paperclip and assign them to your Hermes agent. On each heartbeat, Hermes will:</p>
 <ol>
 <li>Receive the task instructions</li>
@@ -286,8 +295,8 @@ registry.set("hermes_local", {
 <li>Report results back to Paperclip</li>
 <li>Persist session state for continuity</li>
 </ol>
-<h3>Configuration Reference</h3>
-<h4>Core</h4>
+<h3 id="readme-configuration-reference">Configuration Reference</h3>
+<h4 id="readme-core">Core</h4>
 <table>
 <thead>
 <tr>
@@ -322,7 +331,7 @@ registry.set("hermes_local", {
 <td>Grace period before SIGKILL</td>
 </tr>
 </tbody></table>
-<h4>Tools</h4>
+<h4 id="readme-tools">Tools</h4>
 <table>
 <thead>
 <tr>
@@ -340,7 +349,7 @@ registry.set("hermes_local", {
 </tr>
 </tbody></table>
 <p>Available toolsets: <code>terminal</code>, <code>file</code>, <code>web</code>, <code>browser</code>, <code>code_execution</code>, <code>vision</code>, <code>mcp</code>, <code>creative</code>, <code>productivity</code></p>
-<h4>Session &amp; Workspace</h4>
+<h4 id="readme-session--workspace">Session &amp; Workspace</h4>
 <table>
 <thead>
 <tr>
@@ -369,7 +378,7 @@ registry.set("hermes_local", {
 <td>Enable filesystem checkpoints for rollback</td>
 </tr>
 </tbody></table>
-<h4>Advanced</h4>
+<h4 id="readme-advanced">Advanced</h4>
 <table>
 <thead>
 <tr>
@@ -422,7 +431,7 @@ registry.set("hermes_local", {
 <td>Paperclip API base URL</td>
 </tr>
 </tbody></table>
-<h4>Prompt Template Variables</h4>
+<h4 id="readme-prompt-template-variables">Prompt Template Variables</h4>
 <p>Use <code>{{variable}}</code> syntax in <code>promptTemplate</code>:</p>
 <table>
 <thead>
@@ -486,7 +495,7 @@ registry.set("hermes_local", {
 <li><code>{{#noTask}}...{{/noTask}}</code> — included only when no task (heartbeat check)</li>
 <li><code>{{#commentId}}...{{/commentId}}</code> — included only when woken by a comment</li>
 </ul>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>Paperclip                          Hermes Agent
 ┌──────────────────┐               ┌──────────────────┐
 │  Heartbeat       │               │                  │
@@ -515,7 +524,7 @@ processes the task using its full tool suite, then exits. The adapter:</p>
 up where the last one left off, maintaining conversation context,
 memories, and tool state across heartbeats. The <code>sessionCodec</code> validates
 and migrates session state between runs.</p>
-<h4>Skills Integration</h4>
+<h4 id="readme-skills-integration">Skills Integration</h4>
 <p>The adapter scans two skill sources and merges them:</p>
 <ul>
 <li><strong>Paperclip-managed skills</strong> — bundled with the adapter, togglable from the UI</li>
@@ -523,15 +532,15 @@ and migrates session state between runs.</p>
 </ul>
 <p>The <code>listSkills</code> / <code>syncSkills</code> APIs expose a unified snapshot so the
 Paperclip UI can display both managed and native skills in one view.</p>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">git clone https://github.com/NousResearch/hermes-paperclip-adapter
 cd hermes-paperclip-adapter
 npm install
 npm run build
 </code></pre>
-<h3>License</h3>
-<p>MIT — see <a href="LICENSE">LICENSE</a></p>
-<h3>Links</h3>
+<h3 id="readme-license">License</h3>
+<p>MIT — see <a href="https://github.com/NousResearch/hermes-paperclip-adapter/blob/HEAD/LICENSE">LICENSE</a></p>
+<h3 id="readme-links">Links</h3>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> — The AI agent this adapter runs</li>
 <li><a href="https://github.com/paperclipai/paperclip">Paperclip</a> — The orchestration platform</li>
@@ -553,10 +562,6 @@ npm run build
         <div class="stars">★ 276.4K</div>
         <div class="name"><span class="org">NousResearch /</span> hermes-agent</div>
       </a>
-      <a class="related-row" href="/projects/NousResearch/Hermes-Function-Calling">
-        <div class="stars">★ 1.5K</div>
-        <div class="name"><span class="org">NousResearch /</span> Hermes-Function-Calling</div>
-      </a>
       <a class="related-row" href="/projects/NousResearch/hermes-agent-self-evolution">
         <div class="stars">★ 6.2K</div>
         <div class="name"><span class="org">NousResearch /</span> hermes-agent-self-evolution</div>
@@ -564,6 +569,10 @@ npm run build
       <a class="related-row" href="/projects/NousResearch/autonovel">
         <div class="stars">★ 1.8K</div>
         <div class="name"><span class="org">NousResearch /</span> autonovel</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/Hermes-Function-Calling">
+        <div class="stars">★ 1.5K</div>
+        <div class="name"><span class="org">NousResearch /</span> Hermes-Function-Calling</div>
       </a>
     </div>
     
@@ -574,7 +583,6 @@ npm run build
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

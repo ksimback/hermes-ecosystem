@@ -5,9 +5,6 @@ name: Ops Watchdog
 # assigns OPS_ESCALATE_TO after 24h (GitHub emails the assignee), and closes
 # the issue on recovery.
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     - cron: '23 */3 * * *'
@@ -38,5 +35,4 @@ jobs:
       - name: Check workflow health
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OPS_ESCALATE_TO: ksimback
         run: node scripts/ops-watchdog.js

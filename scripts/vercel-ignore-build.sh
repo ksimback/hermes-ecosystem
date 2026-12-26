@@ -21,7 +21,8 @@ prev="${VERCEL_GIT_PREVIOUS_SHA:-}"
 git cat-file -e "$prev^{commit}" 2>/dev/null ||
   git fetch --quiet --depth=200 origin "$prev" 2>/dev/null ||
   exit 1
-changed=$(git diff --name-only "$prev" HEAD) || exit 1
+# --no-renames: a file moved into a skipped folder still lists its old path.
+changed=$(git diff --no-renames --name-only "$prev" HEAD) || exit 1
 [ -n "$changed" ] || exit 1
 
 if printf '%s\n' "$changed" | grep -qvE "$SKIP_RE"; then exit 1; fi

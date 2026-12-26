@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Atlara/hermes-atlara-provider — Hermes Atlas">
-<meta name="twitter:description" content="Atlara provider for Hermes Agent lets users select Atlara models or specify another Atlara model ID, including `auto`. Chat requests use the Atlara API or a…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-atlara-provider&amp;subtitle=Atlara+model+provider+for+Hermes+Agent%3A+local-first%2C+OpenAI-compatible+API+for+open+models&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-atlara-provider" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-atlara-provider"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Atlara provider for Hermes Agent lets users select Atlara models or specify another Atlara model ID, including `auto`. Chat requests use the Atlara API or a URL set with `ATLARA_BASE_URL`; the plugin also fetches and caches the public model catalogue.",
   "url": "https://hermesatlas.com/projects/Atlara/hermes-atlara-provider",
   "codeRepository": "https://github.com/Atlara/hermes-atlara-provider",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Atlara",
     "url": "https://github.com/Atlara"
   },
@@ -101,7 +110,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-atlara-provider
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-atlara-provider
 </div>
 
 <main id="main">
@@ -148,20 +157,20 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Atlara provider for Hermes Agent</h2>
+    <h2 id="readme-atlara-provider-for-hermes-agent">Atlara provider for Hermes Agent</h2>
 <p>Use <a href="https://atlara.ai">Atlara</a> models in <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</p>
 <p>Atlara is a local-first, OpenAI-compatible AI API. The Atlara desktop app runs open models on your own computer, and the same API at <code>https://api.atlara.ai/v1</code> serves them in the cloud when you need more: DeepSeek V4.1 Flash, Nemotron 3 Ultra, GLM 5.3, DeepSeek V4 Pro, Kimi K3.1 Pro, Qwen3.5, Gemma 4 and Llama 4 Maverick, all with tool calling.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install atlara-provider
 </code></pre>
-<h3>Set up</h3>
+<h3 id="readme-set-up">Set up</h3>
 <ol>
 <li>Sign up at <a href="https://cloud.atlara.ai">cloud.atlara.ai</a> and create an API key.</li>
 <li>Set it with <code>export ATLARA_API_KEY=...</code>, or enter it when <code>hermes model</code> asks.</li>
 <li>Pick <strong>Atlara</strong> in <code>hermes model</code>, or run <code>hermes --provider atlara</code>.</li>
 </ol>
 <p>The model picker lists the models above that Atlara's public catalogue (<code>https://api.atlara.ai/v1/model-catalogue</code>) currently shows as live with tool calling. Any other Atlara model id can still be typed in, including <code>auto</code>, which lets Atlara pick a model for each request. Each model's context window comes from the same catalogue. <code>ATLARA_BASE_URL</code> overrides the API address.</p>
-<h3>What it does</h3>
+<h3 id="readme-what-it-does">What it does</h3>
 <p>The plugin registers one model provider (<code>atlara</code>) and nothing else: no tools, hooks, middleware, commands or background work.</p>
 <p><strong>Data flow:</strong></p>
 <ul>
@@ -170,9 +179,9 @@
 <li>The plugin's only network call of its own is an unauthenticated <code>GET</code> of the public model catalogue, cached for ten minutes.</li>
 </ul>
 <p>Docs: <a href="https://cloud.atlara.ai/docs">cloud.atlara.ai/docs</a></p>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <p>From a Hermes Agent checkout, run <code>python -m pytest /path/to/hermes-atlara-provider/tests</code>.</p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -185,37 +194,37 @@
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -226,7 +235,6 @@
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

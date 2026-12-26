@@ -9,30 +9,20 @@ name: Post-Deploy Smoke Test
 # Trigger paths are intentionally broad - it's cheaper to run smoke unnecessarily
 # than to miss a real regression. Add new paths here if you introduce a new
 # build input that can affect rendered pages.
-#
-# Override the target URL for manual runs via workflow_dispatch (handy for
-# testing against a Vercel preview deployment before merging).
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
 
 on:
   schedule:
-    # Daily at 07:00 UTC, roughly 30 minutes after build-pages.yml finishes.
+    # Daily at 07:00 UTC, 30 minutes after build-pages.yml is scheduled to start.
     - cron: '0 7 * * *'
   push:
     branches: [main]
     paths:
       - 'data/**'
-      - 'projects/**'
-      - 'guide/**'
-      - 'dev/**'
-      - 'lists/**'
-      - '*.html'
+      - 'assets/**'
+      - '**/*.html'
       - '*.xml'
       - 'llms.txt'
       - 'robots.txt'
-      - 'index.html'
       - 'vercel.json'
       - 'lib/**'
       - 'api/**'
@@ -42,18 +32,11 @@ on:
       - '.github/workflows/post-deploy-smoke.yml'
   workflow_dispatch:
     inputs:
-      base:
-        description: 'Base URL to test (default https://hermesatlas.com)'
-        required: false
-        default: 'https://hermesatlas.com'
       sample:
         description: 'Number of project pages to sample'
-        required: false
         default: '25'
       target_sha:
         description: 'Commit SHA whose Vercel deployment must be ready before smoke'
-        required: false
-        default: ''
 
 # Serialize - we don't want two smoke runs racing each other against the same
 # deploy. Cancel pending duplicate runs since only the latest deploy matters.
@@ -80,8 +63,8 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       # Vercel posts a commit status with context="Vercel" once the deploy
-      # completes. Poll for it. On workflow_dispatch we skip the wait because
-      # the user-supplied base URL might already be live.
+      # completes. Poll for it. Manual runs without a target_sha test
+      # whatever is live.
       - name: Wait for Vercel deploy to be ready
         if: github.event_name == 'push' || inputs.target_sha != ''
         uses: actions/github-script@v8
@@ -135,16 +118,15 @@ jobs:
         run: node scripts/push-stars-snapshot.js
 
       - name: Run smoke test
-        id: smoke
         # Pass dispatch inputs via env, never interpolated straight into the
-        # shell command (a crafted `base`/`sample` could otherwise inject shell).
+        # shell command (a crafted `sample` could otherwise inject shell).
         #
         # `set -o pipefail`: GitHub's default run shell is `bash -e` WITHOUT
         # pipefail, so `node ... | tee` otherwise reports tee's exit code and a
         # failing smoke run becomes a green check (bit the PR-preview gate for
         # weeks before being caught on 2026-07-07).
         env:
-          SMOKE_BASE: ${{ inputs.base || 'https://hermesatlas.com' }}
+          SMOKE_BASE: https://hermesatlas.com
           SMOKE_SAMPLE: ${{ inputs.sample || '25' }}
           # Raises the upstream release-freshness call from 60 req/hour per
           # shared runner IP to 5000, which is what was intermittently 403ing.
@@ -158,7 +140,6 @@ jobs:
             | tee smoke-output.txt
 
       - name: Close smoke alert after recovery
-        if: success()
         uses: actions/github-script@v8
         with:
           script: |
@@ -236,9 +217,7 @@ jobs:
 
             // Find or open the tracking issue. We keep one issue open at a time
             // so successive failures comment on the same thread instead of
-            // spamming N separate issues. Uses the repo-standard workflow-issue
-            // label + exact-title dedup (same pattern as build-pages et al.);
-            // the old smoke-test-failure label was never created in the repo.
+            // spamming N separate issues.
             const title = 'Smoke test failure on production';
             const issues = await github.rest.issues.listForRepo({
               owner: context.repo.owner,

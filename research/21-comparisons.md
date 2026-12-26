@@ -19,9 +19,9 @@
 | **Architecture** | IDE-integrated | Gateway control plane (Node.js) | AIAgent runtime loop (Python) |
 | **Memory** | Auto-memory notes to disk | File-based Markdown, unbounded | Bounded char limits (2,200 + 1,375), FTS5 search |
 | **Skills** | Static, human-authored | Static, human-authored (ClawHub marketplace) | Autonomously created by the agent, refined over time |
-| **Channels** | IDE only | 22+ including iMessage, IRC, LINE, Nostr | 14 with strong enterprise Asian support (DingTalk, WeCom, Feishu) |
+| **Channels (April 2026)** | IDE only | 22+ including iMessage, IRC, LINE, Nostr | 14 with strong enterprise Asian support (DingTalk, WeCom, Feishu) |
 | **Language** | TypeScript | TypeScript/Node.js | Python 3.11 |
-| **Stars** | N/A (Anthropic product) | 345,000+ | 36,400+ |
+| **Stars (April 2026)** | N/A (Anthropic product) | 345,000+ | 36,400+ |
 | **License** | Proprietary | MIT | MIT |
 
 ## Hermes vs OpenClaw: Key Architectural Differences

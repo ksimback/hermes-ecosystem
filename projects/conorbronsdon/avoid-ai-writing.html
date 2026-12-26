@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta name="twitter:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=avoid-ai-writing&amp;subtitle=Skill+that+audits+and+rewrites+content+to+remove+AI+writing+patterns.+Use+it+with+your+favorite+agents+including+Claude+Code%2C+OpenClaw%2C+Codex%2C+and+Hermes.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "avoid-ai-writing" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "avoid-ai-writing"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "JavaScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
@@ -53,7 +62,7 @@
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 7066
+    "userInteractionCount": 7068
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -164,22 +173,22 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>avoid-ai-writing</h2>
+<h2 id="readme-avoid-ai-writing">avoid-ai-writing</h2>
 <p>Audit &amp; rewrite content to remove AI writing patterns. A practical skill for any AI agent. Supports detect-only and edit-in-place modes, plus voice profiles.</p>
 <p><a href="https://github.com/conorbronsdon/avoid-ai-writing/stargazers"><img src="https://img.shields.io/github/stars/conorbronsdon/avoid-ai-writing?style=social" alt="GitHub stars" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://www.npmjs.com/package/avoid-ai-writing-detector"><img src="https://img.shields.io/npm/v/avoid-ai-writing-detector.svg" alt="npm version" loading="lazy" decoding="async"></a>
 <a href="https://github.com/conorbronsdon/avoid-ai-writing/actions/workflows/detector-test.yml"><img src="https://github.com/conorbronsdon/avoid-ai-writing/actions/workflows/detector-test.yml/badge.svg" alt="detector" loading="lazy" decoding="async"></a>
 <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing"><img src="https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square" alt="Podcast" loading="lazy" decoding="async"></a>
 <a href="https://x.com/ConorBronsdon"><img src="https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&amp;logo=x" alt="X" loading="lazy" decoding="async"></a></p>
-<img src="https://raw.githubusercontent.com/conorbronsdon/avoid-ai-writing/main/docs/demo.gif" alt="The bundled detector engine flagging 13 AI-writing patterns by category in a sample paragraph, then scoring the clean rewrite 0/100" width="800">
+<img src="https://raw.githubusercontent.com/conorbronsdon/avoid-ai-writing/HEAD/docs/demo.gif" alt="The bundled detector engine flagging 13 AI-writing patterns by category in a sample paragraph, then scoring the clean rewrite 0/100" width="800" loading="lazy" decoding="async">
 </div>
 
 <hr>
 <p>A portable writing skill for <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>, Codex,  <a href="https://github.com/openclaw/openclaw">OpenClaw</a>, <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>, and any other <a href="https://agentskills.io">agentskills.io</a>-compatible agent. Audits and rewrites content to remove AI writing patterns ("AI-isms").</p>
-<p>The rules and bundled detector are calibrated for English. See <a href="#community--multilingual">community language adaptations</a> for independently maintained versions in other languages.</p>
+<p>The rules and bundled detector are calibrated for English. See <a href="#readme-community--multilingual">community language adaptations</a> for independently maintained versions in other languages.</p>
 <blockquote>
-<p><strong>Signals, not proof.</strong> This is a writing-quality tool, not a verdict on who wrote something. The patterns it flags are more common in AI output, but people produce them too, especially under deadline, in an unfamiliar genre, or in a second language. Don't use its findings or score as the sole basis for a decision about a person: grading, academic integrity, hiring, publication, or attribution. See <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/SKILL.md#what-this-skill-is-and-isnt">What this skill is and isn't</a>.</p>
+<p><strong>Signals, not proof.</strong> This is a writing-quality tool, not a verdict on who wrote something. The patterns it flags are more common in AI output, but people produce them too, especially under deadline, in an unfamiliar genre, or in a second language. Don't use its findings or score as the sole basis for a decision about a person: grading, academic integrity, hiring, publication, or attribution. See <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/SKILL.md#what-this-skill-is-and-isnt">What this skill is and isn't</a>.</p>
 </blockquote>
 <p><strong>Four modes:</strong></p>
 <ul>
@@ -190,64 +199,64 @@
 </ul>
 <p>Use <code>--iterate 1|2</code> to set the editing-pass ceiling. <code>--iterate 1</code> allows the initial rewrite only. <code>--iterate 2</code> uses the default maximum of an initial rewrite plus one correction or preservation repair, and stops early when no justified in-scope edit remains. Checks do not consume a pass, but any change they prompt does. The skill reports how many editing passes it used and any intentional, protected, or unresolved finding.</p>
 <p>An optional <strong>voice profile</strong> (casual / professional / technical / warm / blunt) sets how the prose should sound, independent of the audience context profile.</p>
-<p>The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/GLOSSARY.md">glossary</a> defines the terms these docs use: word tiers, severity tiers, modes, profiles, and detector options.</p>
+<p>The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/GLOSSARY.md">glossary</a> defines the terms these docs use: word tiers, severity tiers, modes, profiles, and detector options.</p>
 <p>For your own voice, give the agent a <a href="https://github.com/conorbronsdon/write-like-me">Write Like Me</a> profile or one piece you wrote for the same audience.</p>
 <pre><code class="language-text">/avoid-ai-writing --mode rewrite --voice-profile voice.newsletter.md --file draft.md
 /avoid-ai-writing --mode edit --sample previous-post.md --file draft.md
 </code></pre>
-<p>These options belong to the agent skill. The detector CLI does not read your writing samples. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/SKILL.md#personal-voice-in-rewrite-and-edit">How personal voice works</a></p>
-<p><strong><a href="https://chainofthought.show/ai-writing/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Check a draft in your browser</a></strong>, no install needed. To compare a revision with its original, <a href="playground/">run the playground offline</a>. Text stays in the browser. Exported reports contain excerpts.</p>
-<p>For a record of each edit, request <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/edit-receipts.md">an edit receipt</a> with <code>--receipt</code> or <code>--receipt json</code>. To look for repeated passages across sections, run the <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/repetition.md">experimental repetition review</a> separately.</p>
-<h3>Table of contents</h3>
+<p>These options belong to the agent skill. The detector CLI does not read your writing samples. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/SKILL.md#personal-voice-in-rewrite-and-edit">How personal voice works</a></p>
+<p><strong><a href="https://chainofthought.show/ai-writing/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Check a draft in your browser</a></strong>, no install needed. To compare a revision with its original, <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/playground/">run the playground offline</a>. Text stays in the browser. Exported reports contain excerpts.</p>
+<p>For a record of each edit, request <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/edit-receipts.md">an edit receipt</a> with <code>--receipt</code> or <code>--receipt json</code>. To look for repeated passages across sections, run the <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/repetition.md">experimental repetition review</a> separately.</p>
+<h3 id="readme-table-of-contents">Table of contents</h3>
 <ul>
-<li><a href="#quick-demo">Quick demo</a></li>
-<li><a href="#why-a-skill-not-just-a-prompt">Why a skill, not just a prompt</a></li>
-<li><a href="#installation--usage">Installation &amp; Usage</a><ul>
-<li><a href="#install-the-complete-skill-directory">Install the complete skill directory</a></li>
-<li><a href="#claude-code">Claude Code</a></li>
-<li><a href="#claude-cowork--install-as-a-plugin">Claude Cowork — install as a plugin</a></li>
-<li><a href="#openai-codex">OpenAI Codex</a></li>
-<li><a href="#native-chatgpt-and-codex-plugin-package">Native ChatGPT and Codex plugin package</a></li>
-<li><a href="#openclaw">OpenClaw</a></li>
-<li><a href="#google-antigravity">Google Antigravity</a></li>
-<li><a href="#cursor">Cursor</a></li>
-<li><a href="#hermes">Hermes</a></li>
-<li><a href="#other-agents">Other agents</a></li>
-<li><a href="#triggering-the-skill">Triggering the skill</a></li>
+<li><a href="#readme-quick-demo">Quick demo</a></li>
+<li><a href="#readme-why-a-skill-not-just-a-prompt">Why a skill, not just a prompt</a></li>
+<li><a href="#readme-installation--usage">Installation &amp; Usage</a><ul>
+<li><a href="#readme-install-the-complete-skill-directory">Install the complete skill directory</a></li>
+<li><a href="#readme-claude-code">Claude Code</a></li>
+<li><a href="#readme-claude-cowork--install-as-a-plugin">Claude Cowork — install as a plugin</a></li>
+<li><a href="#readme-openai-codex">OpenAI Codex</a></li>
+<li><a href="#readme-native-chatgpt-and-codex-plugin-package">Native ChatGPT and Codex plugin package</a></li>
+<li><a href="#readme-openclaw">OpenClaw</a></li>
+<li><a href="#readme-google-antigravity">Google Antigravity</a></li>
+<li><a href="#readme-cursor">Cursor</a></li>
+<li><a href="#readme-hermes">Hermes</a></li>
+<li><a href="#readme-other-agents">Other agents</a></li>
+<li><a href="#readme-triggering-the-skill">Triggering the skill</a></li>
 </ul>
 </li>
-<li><a href="#pattern-reference">Pattern reference</a><ul>
-<li><a href="#content-patterns">Content Patterns</a></li>
-<li><a href="#language-patterns">Language Patterns</a></li>
-<li><a href="#structure-patterns">Structure Patterns</a></li>
-<li><a href="#communication-patterns">Communication Patterns</a></li>
-<li><a href="#meta-patterns">Meta Patterns</a></li>
-<li><a href="#structural-detection-v34">Structural Detection (v3.4)</a></li>
-<li><a href="#ai-tool-fingerprints--later-additions-v3538">AI-tool fingerprints &amp; later additions (v3.5–3.8)</a></li>
-<li><a href="#conversational-register-patterns-v315">Conversational-register patterns (v3.15)</a></li>
-<li><a href="#share-post-framing-v320">Share-post framing (v3.20)</a></li>
-<li><a href="#narrated-candor-v321">Narrated candor (v3.21)</a></li>
-<li><a href="#unnecessary-hyphenation-v324">Unnecessary hyphenation (v3.24)</a></li>
+<li><a href="#readme-pattern-reference">Pattern reference</a><ul>
+<li><a href="#readme-content-patterns">Content Patterns</a></li>
+<li><a href="#readme-language-patterns">Language Patterns</a></li>
+<li><a href="#readme-structure-patterns">Structure Patterns</a></li>
+<li><a href="#readme-communication-patterns">Communication Patterns</a></li>
+<li><a href="#readme-meta-patterns">Meta Patterns</a></li>
+<li><a href="#readme-structural-detection-v34">Structural Detection (v3.4)</a></li>
+<li><a href="#readme-ai-tool-fingerprints--later-additions-v3538">AI-tool fingerprints &amp; later additions (v3.5–3.8)</a></li>
+<li><a href="#readme-conversational-register-patterns-v315">Conversational-register patterns (v3.15)</a></li>
+<li><a href="#readme-share-post-framing-v320">Share-post framing (v3.20)</a></li>
+<li><a href="#readme-narrated-candor-v321">Narrated candor (v3.21)</a></li>
+<li><a href="#readme-unnecessary-hyphenation-v324">Unnecessary hyphenation (v3.24)</a></li>
 </ul>
 </li>
-<li><a href="#full-example">Full Example</a></li>
-<li><a href="#run-the-detector">Run the detector</a><ul>
-<li><a href="#score-a-file-or-piped-text-from-the-command-line">Score a file or piped text from the command line</a></li>
-<li><a href="#gate-prose-in-github-actions-or-pre-commit">Gate prose in GitHub Actions or pre-commit</a></li>
-<li><a href="#use-the-detector-over-mcp">Use the detector over MCP</a></li>
-<li><a href="#check-protected-content-after-a-rewrite">Check protected content after a rewrite</a></li>
+<li><a href="#readme-full-example">Full Example</a></li>
+<li><a href="#readme-run-the-detector">Run the detector</a><ul>
+<li><a href="#readme-score-a-file-or-piped-text-from-the-command-line">Score a file or piped text from the command line</a></li>
+<li><a href="#readme-gate-prose-in-github-actions-or-pre-commit">Gate prose in GitHub Actions or pre-commit</a></li>
+<li><a href="#readme-use-the-detector-over-mcp">Use the detector over MCP</a></li>
+<li><a href="#readme-check-protected-content-after-a-rewrite">Check protected content after a rewrite</a></li>
 </ul>
 </li>
-<li><a href="#pre-publish-pipeline">Pre-publish pipeline</a></li>
-<li><a href="#house-style-is-a-different-job">House style is a different job</a></li>
-<li><a href="#more-from-me">More from me</a></li>
-<li><a href="#credits">Credits</a></li>
-<li><a href="#community--multilingual">Community / Multilingual</a></li>
-<li><a href="#official-sources-and-sponsorship">Official sources and sponsorship</a></li>
-<li><a href="#disclaimer">Disclaimer</a></li>
-<li><a href="#license">License</a></li>
+<li><a href="#readme-pre-publish-pipeline">Pre-publish pipeline</a></li>
+<li><a href="#readme-house-style-is-a-different-job">House style is a different job</a></li>
+<li><a href="#readme-more-from-me">More from me</a></li>
+<li><a href="#readme-credits">Credits</a></li>
+<li><a href="#readme-community--multilingual">Community / Multilingual</a></li>
+<li><a href="#readme-official-sources-and-sponsorship">Official sources and sponsorship</a></li>
+<li><a href="#readme-disclaimer">Disclaimer</a></li>
+<li><a href="#readme-license">License</a></li>
 </ul>
-<h3>Quick demo</h3>
+<h3 id="readme-quick-demo">Quick demo</h3>
 <p><strong>Input:</strong></p>
 <blockquote>
 <p>Certainly! Acme Analytics, a vibrant startup nestled in the heart of Boulder's thriving tech ecosystem, has secured $40M in Series B funding — marking a watershed moment for the observability landscape. The platform serves as a unified hub, featuring real-time dashboards, boasting sub-second queries, and presenting a seamless integration layer. Moreover, experts believe Acme is poised to disrupt the market. In conclusion, the future looks bright!</p>
@@ -258,54 +267,54 @@
 </blockquote>
 <p><strong>Verification:</strong> One editing pass. Review found no further justified in-scope edit; no deterministic preservation check ran in this prose-only demo.</p>
 <p><strong>What it caught:</strong> the chatbot opener ("Certainly!"), promotional modifiers, inflated significance, roundabout verbs, vague attribution, and the generic conclusion. The rewrite keeps the funding, location, and three product capabilities. It removes the unsupported market prediction without inventing an investor or an integration mechanism.</p>
-<h3>Why a skill, not just a prompt</h3>
+<h3 id="readme-why-a-skill-not-just-a-prompt">Why a skill, not just a prompt</h3>
 <p>A one-shot "make this sound human" prompt catches the obvious stuff. This skill is different:</p>
 <ul>
 <li><strong>Single final rewrite</strong> — completes its audit, correction, and available verification before returning one full version. A short change summary follows when useful; a detailed audit remains available on request without adding a competing draft.</li>
 <li><strong>Two-pass editing</strong> — review can catch patterns that survive the first edit, while one shared limit covers both corrective edits and preservation repairs.</li>
 <li><strong>Surface-aware delivery</strong> — checks how the destination renders single newlines before returning prose, unwraps accidental hard-wrapped paragraphs only when those breaks would show, and preserves intentional structure such as lists, poetry, code, and addresses.</li>
 <li><strong>116-entry word replacement table across 3 tiers + 10 Tier 3 phrases</strong> — not vibes-based. Every flagged word has a specific, plainer alternative. "Leverage" → "use." "Commence" → "start." Tier 1 matches flag unless a listed exception applies, Tier 2 words flag when they cluster, Tier 3 words flag only at high density. Tier 1 itself splits into <strong>1A frequency markers</strong> (<code>delve</code>, <code>tapestry</code>) and <strong>1B clarity edits</strong> (<code>in order to</code>, <code>utilize</code>) — same fix, but only 1A is evidence about how a passage was produced, and 1B is weighted lower so a wordiness fix cannot push a document toward an AI classification. Tier 3 <em>phrases</em> (multi-word boilerplate like "the integration of," "decentralized compute") flag on per-phrase repetition or when 3+ distinct phrases stack in one piece — the LLM-self-varies-boilerplate shape.</li>
-<li><strong>78 pattern categories</strong> — representative examples below, each with before/after. Includes structural detection (hashtag stuffing, bare-NP bullet lists, hedge-stacked predictions), AI-tool fingerprints (placeholders, citation markup, UTM params), rhythm/uniformity checks, conversational-register tells, and writer-side tests. The full catalog lives in <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"><code>references/patterns.md</code></a>; this count is enforced against it in CI.</li>
+<li><strong>78 pattern categories</strong> — representative examples below, each with before/after. Includes structural detection (hashtag stuffing, bare-NP bullet lists, hedge-stacked predictions), AI-tool fingerprints (placeholders, citation markup, UTM params), rhythm/uniformity checks, conversational-register tells, and writer-side tests. The full catalog lives in <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/references/patterns.md"><code>references/patterns.md</code></a>; this count is enforced against it in CI.</li>
 <li><strong>Detect mode</strong> — flag patterns without rewriting. See which flags are real problems vs. judgment calls. Useful when patterns might be intentional or you're auditing content you don't want altered.</li>
 <li><strong>Works across platforms</strong> — a directory-based skill runs in Claude Code, Cowork (as a plugin), Google Antigravity (as a plugin), OpenClaw, Cursor (as a ported rule), and other directory-aware agents. See the install paths below.</li>
 </ul>
-<h3>Installation &amp; Usage</h3>
-<h4>Install the complete skill directory</h4>
-<p>Use a plugin install or clone the repository into your agent's skills directory. Keep <code>SKILL.md</code> with <code>references/patterns.md</code>: the entry file loads the catalog before auditing. Don't copy the entry file alone. The commands below are the quickest path for each host; <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md"><code>docs/install.md</code></a> has the full steps, including a single-file version for rules fields.</p>
-<h4>Claude Code</h4>
+<h3 id="readme-installation--usage">Installation &amp; Usage</h3>
+<h4 id="readme-install-the-complete-skill-directory">Install the complete skill directory</h4>
+<p>Use a plugin install or clone the repository into your agent's skills directory. Keep <code>SKILL.md</code> with <code>references/patterns.md</code>: the entry file loads the catalog before auditing. Don't copy the entry file alone. The commands below are the quickest path for each host; <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md"><code>docs/install.md</code></a> has the full steps, including a single-file version for rules fields.</p>
+<h4 id="readme-claude-code">Claude Code</h4>
 <pre><code class="language-bash">git clone https://github.com/conorbronsdon/avoid-ai-writing ~/.claude/skills/avoid-ai-writing
 </code></pre>
-<p>Then invoke it with <code>/avoid-ai-writing &lt;your text&gt;</code>. For a versioned plugin you can update with <code>/plugin marketplace update</code>, use the marketplace commands under Cowork below instead. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#claude-code">Claude Code options</a> also cover a self-contained file and a slash-command alias.</p>
-<h4>Claude Cowork — install as a plugin</h4>
+<p>Then invoke it with <code>/avoid-ai-writing &lt;your text&gt;</code>. For a versioned plugin you can update with <code>/plugin marketplace update</code>, use the marketplace commands under Cowork below instead. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#claude-code">Claude Code options</a> also cover a self-contained file and a slash-command alias.</p>
+<h4 id="readme-claude-cowork--install-as-a-plugin">Claude Cowork — install as a plugin</h4>
 <p>Cowork loads skills only from installed plugins, so install this repository's marketplace plugin:</p>
 <pre><code class="language-bash">/plugin marketplace add conorbronsdon/avoid-ai-writing
 /plugin install avoid-ai-writing@conorbronsdon-skills
 /reload-plugins   # or restart the session, to activate the skill
 </code></pre>
-<p>In the Cowork desktop app, use <strong>Customize → Plugins → Add marketplace from GitHub</strong> (<code>conorbronsdon/avoid-ai-writing</code>), then install <strong>avoid-ai-writing</strong>. The same plugin works in Claude Code. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#claude-cowork--install-as-a-plugin">Plugin details</a> cover updates and the plugin-directory version.</p>
-<h4>OpenAI Codex</h4>
+<p>In the Cowork desktop app, use <strong>Customize → Plugins → Add marketplace from GitHub</strong> (<code>conorbronsdon/avoid-ai-writing</code>), then install <strong>avoid-ai-writing</strong>. The same plugin works in Claude Code. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#claude-cowork--install-as-a-plugin">Plugin details</a> cover updates and the plugin-directory version.</p>
+<h4 id="readme-openai-codex">OpenAI Codex</h4>
 <pre><code class="language-bash">git clone https://github.com/conorbronsdon/avoid-ai-writing .agents/skills/avoid-ai-writing
 </code></pre>
 <p>Run it from your repository's root. Clone into <code>~/.agents/skills/</code> instead to use it across all your projects.</p>
-<h4>Native ChatGPT and Codex plugin package</h4>
-<p>Published in the <a href="https://chatgpt.com/plugins/plugins_6a9b77b18b8881918efa9c1255868164">OpenAI Plugins Directory</a>; install it there for ChatGPT or Codex. The install guide lists <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#native-chatgpt-and-codex-plugin-package">the package's seven Skills and build commands</a>.</p>
-<h4>OpenClaw</h4>
+<h4 id="readme-native-chatgpt-and-codex-plugin-package">Native ChatGPT and Codex plugin package</h4>
+<p>Published in the <a href="https://chatgpt.com/plugins/plugins_6a9b77b18b8881918efa9c1255868164">OpenAI Plugins Directory</a>; install it there for ChatGPT or Codex. The install guide lists <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#native-chatgpt-and-codex-plugin-package">the package's seven Skills and build commands</a>.</p>
+<h4 id="readme-openclaw">OpenClaw</h4>
 <pre><code class="language-bash">npx clawhub install avoid-ai-writing
 </code></pre>
-<p>Run it from your OpenClaw workspace: it installs into <code>./skills</code> under the current directory. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#openclaw">OpenClaw details</a> cover a global <code>clawhub</code> install, other target directories, and the clone option.</p>
-<h4>Google Antigravity</h4>
-<p>With the Antigravity CLI, run <code>agy plugin install ./plugins/avoid-ai-writing</code> from a clone. Without the CLI, copy the <code>plugins/avoid-ai-writing</code> folder into <code>.agents/plugins/</code> in a workspace or <code>~/.gemini/config/plugins/</code> for every workspace. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#google-antigravity">Antigravity details</a> cover validation and enabling the plugin.</p>
-<h4>Cursor</h4>
+<p>Run it from your OpenClaw workspace: it installs into <code>./skills</code> under the current directory. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#openclaw">OpenClaw details</a> cover a global <code>clawhub</code> install, other target directories, and the clone option.</p>
+<h4 id="readme-google-antigravity">Google Antigravity</h4>
+<p>With the Antigravity CLI, run <code>agy plugin install ./plugins/avoid-ai-writing</code> from a clone. Without the CLI, copy the <code>plugins/avoid-ai-writing</code> folder into <code>.agents/plugins/</code> in a workspace or <code>~/.gemini/config/plugins/</code> for every workspace. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#google-antigravity">Antigravity details</a> cover validation and enabling the plugin.</p>
+<h4 id="readme-cursor">Cursor</h4>
 <pre><code class="language-bash">mkdir -p .cursor/rules
 curl -o .cursor/rules/avoid-ai-writing.mdc \
   https://raw.githubusercontent.com/conorbronsdon/avoid-ai-writing/main/cursor-rules/avoid-ai-writing.mdc
 </code></pre>
-<p>The port has no detector or scripts, so audits are model-only (<a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#cursor">Cursor details</a>).</p>
-<h4>Hermes</h4>
+<p>The port has no detector or scripts, so audits are model-only (<a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#cursor">Cursor details</a>).</p>
+<h4 id="readme-hermes">Hermes</h4>
 <pre><code class="language-bash">git clone https://github.com/conorbronsdon/avoid-ai-writing ~/.hermes/skills/writing/avoid-ai-writing
 </code></pre>
 <p>It then appears as <code>/avoid-ai-writing</code>.</p>
-<h4>Other agents</h4>
+<h4 id="readme-other-agents">Other agents</h4>
 <ul>
 <li><strong>Windsurf:</strong> clone the skill directory into <code>.devin/skills/avoid-ai-writing/</code>. The single file is too large for a Windsurf rule.</li>
 <li><strong>Cline:</strong> save <code>dist/avoid-ai-writing.md</code> as <code>.clinerules/avoid-ai-writing.md</code>.</li>
@@ -313,8 +322,8 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <li><strong>Claude.ai Projects:</strong> paste the file into the project's custom instructions.</li>
 <li><strong>ChatGPT Custom GPT:</strong> upload the file as a Knowledge file and add an instruction to consult it.</li>
 </ul>
-<p>The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/install.md#other-agents">install guide</a> has each tool's size limit and documentation link.</p>
-<h4>Triggering the skill</h4>
+<p>The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/install.md#other-agents">install guide</a> has each tool's size limit and documentation link.</p>
+<h4 id="readme-triggering-the-skill">Triggering the skill</h4>
 <p>Once installed, ask your assistant to clean up AI writing:</p>
 <ul>
 <li>"Remove AI-isms from this post"</li>
@@ -335,12 +344,12 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <li><strong>Assessment</strong> — which flags are clear problems vs. patterns that may be intentional or effective in context</li>
 </ol>
 <p>Trigger detect mode with: "detect," "flag only," "audit only," "just flag," "scan," or similar.</p>
-<p>In <strong>structure mode</strong> (<code>--mode structure</code>), the skill returns the numbered <strong>Skeleton</strong>, <strong>Findings</strong> from five checks (beat order, thesis statements, threads, tangents, named versus vague references), and an <strong>Assessment</strong>. A check with no problem says so. It never edits the text. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md#tolerance-matrix">tolerance matrix</a> sets which context profiles it applies to.</p>
-<h3>Pattern reference</h3>
+<p>In <strong>structure mode</strong> (<code>--mode structure</code>), the skill returns the numbered <strong>Skeleton</strong>, <strong>Findings</strong> from five checks (beat order, thesis statements, threads, tangents, named versus vague references), and an <strong>Assessment</strong>. A check with no problem says so. It never edits the text. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/references/patterns.md#tolerance-matrix">tolerance matrix</a> sets which context profiles it applies to.</p>
+<h3 id="readme-pattern-reference">Pattern reference</h3>
 <blockquote>
-<p>Representative examples from the catalog — not the exhaustive list (that's <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/references/patterns.md"><code>references/patterns.md</code></a>). The skill's human-facing prose catalog and the <a href="./detector/">detector engine</a> use <strong>different counts on purpose</strong>: the engine implements 59 <code>type</code> categories because it splits the vocabulary tiers and adds stylometric/fingerprint signals (punctuation distribution, function-word entropy, bypass-trick detection) that work as math over a document rather than as a rule you'd look up. The two are mapped in <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/detector/CATEGORIES.md"><code>detector/CATEGORIES.md</code></a>; don't "fix" one count to match the other.</p>
+<p>Representative examples from the catalog — not the exhaustive list (that's <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/references/patterns.md"><code>references/patterns.md</code></a>). The skill's human-facing prose catalog and the <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/detector/">detector engine</a> use <strong>different counts on purpose</strong>: the engine implements 59 <code>type</code> categories because it splits the vocabulary tiers and adds stylometric/fingerprint signals (punctuation distribution, function-word entropy, bypass-trick detection) that work as math over a document rather than as a rule you'd look up. The two are mapped in <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/detector/CATEGORIES.md"><code>detector/CATEGORIES.md</code></a>; don't "fix" one count to match the other.</p>
 </blockquote>
-<h4>Content Patterns</h4>
+<h4 id="readme-content-patterns">Content Patterns</h4>
 <table>
 <thead>
 <tr>
@@ -393,7 +402,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Keep the personal observation if it matters; do not invent an explanation</td>
 </tr>
 </tbody></table>
-<h4>Language Patterns</h4>
+<h4 id="readme-language-patterns">Language Patterns</h4>
 <table>
 <thead>
 <tr>
@@ -446,7 +455,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Name them directly or cut</td>
 </tr>
 </tbody></table>
-<h4>Structure Patterns</h4>
+<h4 id="readme-structure-patterns">Structure Patterns</h4>
 <table>
 <thead>
 <tr>
@@ -511,7 +520,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Lead with the claim</td>
 </tr>
 </tbody></table>
-<h4>Communication Patterns</h4>
+<h4 id="readme-communication-patterns">Communication Patterns</h4>
 <table>
 <thead>
 <tr>
@@ -576,7 +585,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Let the fact speak for itself</td>
 </tr>
 </tbody></table>
-<h4>Meta Patterns</h4>
+<h4 id="readme-meta-patterns">Meta Patterns</h4>
 <table>
 <thead>
 <tr>
@@ -611,7 +620,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Advise full rewrite, not patching</td>
 </tr>
 </tbody></table>
-<h4>Structural Detection (v3.4)</h4>
+<h4 id="readme-structural-detection-v34">Structural Detection (v3.4)</h4>
 <p>Added in v3.4 to catch LLM output that sidesteps the vocabulary tables by substituting synonyms but still leans on structural shapes detectors can identify. Crypto/web3/AI-infra content is where these patterns concentrate most heavily, but the rules generalize to any social-length post.</p>
 <table>
 <thead>
@@ -659,7 +668,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Convert to prose, or rewrite each item as a full claim with a verb and a number. Carve-out: genuine list content (changelogs, parameter docs, ingredient lists) where bare NPs are correct</td>
 </tr>
 </tbody></table>
-<h4>AI-tool fingerprints &amp; later additions (v3.5–3.8)</h4>
+<h4 id="readme-ai-tool-fingerprints--later-additions-v3538">AI-tool fingerprints &amp; later additions (v3.5–3.8)</h4>
 <table>
 <thead>
 <tr>
@@ -724,7 +733,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Use a colon, not a period, on a list label: <code>- **Intros:** years of conferences and operator network.</code></td>
 </tr>
 </tbody></table>
-<h4>Conversational-register patterns (v3.15)</h4>
+<h4 id="readme-conversational-register-patterns-v315">Conversational-register patterns (v3.15)</h4>
 <p>Added after a real-world exchange in which a maintainer called out an assisted-sounding GitHub issue reply with "I prefer to talk human to human." Both are judgment calls rather than regex-detectable (an ordinary human paragraph and an AI-generated one can look structurally identical; the tell is the register and the redundant context, not a fixed shape) — see the <code>detector/CATEGORIES.md</code> §C note for why a first attempt at a wall-of-text detector was reverted.</p>
 <table>
 <thead>
@@ -748,7 +757,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Substance first. If thanks is warranted, one plain clause without the recap: "Thanks for the legwork — this looks right to me"</td>
 </tr>
 </tbody></table>
-<h4>Share-post framing (v3.20)</h4>
+<h4 id="readme-share-post-framing-v320">Share-post framing (v3.20)</h4>
 <table>
 <thead>
 <tr>
@@ -765,7 +774,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>Open on the thing itself. Carve-out: keep the frame when a reason follows ("I keep coming back to exit-voice because it predicts who quits")</td>
 </tr>
 </tbody></table>
-<h4>Narrated candor (v3.21)</h4>
+<h4 id="readme-narrated-candor-v321">Narrated candor (v3.21)</h4>
 <table>
 <thead>
 <tr>
@@ -782,7 +791,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <td>State the caveats. Judgment-only: the same words carry real content in conflict-of-interest disclosure ("in the interest of full disclosure, I own shares in…"), which a regex cannot separate from the empty frame</td>
 </tr>
 </tbody></table>
-<h4>Unnecessary hyphenation (v3.24)</h4>
+<h4 id="readme-unnecessary-hyphenation-v324">Unnecessary hyphenation (v3.24)</h4>
 <table>
 <thead>
 <tr>
@@ -800,7 +809,7 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 </tr>
 </tbody></table>
 <p>Two writer-side <strong>tests</strong> round out the catalog (judgment checks, not auto-detected): <strong>paragraph-reshuffle immunity</strong> (can you swap two body paragraphs without breaking the piece?) and the <strong>treadmill effect</strong> ("what's actually new in this paragraph?").</p>
-<h3>Full Example</h3>
+<h3 id="readme-full-example">Full Example</h3>
 <p><strong>Before (AI-generated):</strong></p>
 <blockquote>
 <p>Certainly! Here's a comprehensive overview of Acme's Series B.</p>
@@ -822,9 +831,9 @@ curl -o .cursor/rules/avoid-ai-writing.mdc \
 <p><strong>Claims needing sources:</strong> The input attributes a prediction about a $15B market to unnamed experts and a 40% improvement in issue identification to unspecified studies. Verify those sources before publishing the claims. The rewrite leaves them out; it does not replace them with invented benchmarks, customers, or plans. The product and adoption statements above also remain supplied claims, not independently verified facts.</p>
 <p><strong>What the skill caught:</strong> chatbot framing, promotional modifiers, inflated significance, roundabout verbs, repeated role synonyms, empty contrast, list decoration, vague attribution, filler, and generic closing language. The rewrite preserves the named investors and supplied capabilities, consolidates the team list, and flags the unsupported market and study claims for verification.</p>
 <p>That's 35+ AI tells.</p>
-<h3>Run the detector</h3>
+<h3 id="readme-run-the-detector">Run the detector</h3>
 <p>The skill ships a deterministic, zero-dependency detection engine in
-<a href="./detector/"><code>detector/</code></a> — the same engine the rules above
+<a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/detector/"><code>detector/</code></a> — the same engine the rules above
 describe, as runnable code. It works in Node (<code>&gt;=18</code>) and the browser with no
 build step.</p>
 <p>It's also the single source of the numeric score: the skill itself (and <code>detect</code> mode) report <em>which</em> patterns are present and how severe (P0/P1/P2), and the engine is what turns those into one computed 0–100 <code>score</code>. There's deliberately no second, prose-estimated score in <code>SKILL.md</code> — one scorer, not two.</p>
@@ -836,21 +845,21 @@ repository's <code>scripts/</code> utilities. Clone the repository to run those 
 const { score, label, issues } = AIDetector.analyzeText("Your text here…");
 console.log(score, label, issues.length);
 </code></pre>
-<h4>Score a file or piped text from the command line</h4>
+<h4 id="readme-score-a-file-or-piped-text-from-the-command-line">Score a file or piped text from the command line</h4>
 <pre><code class="language-bash">npx --package avoid-ai-writing-detector avoid-ai-writing draft.md
 </code></pre>
-<p>The CLI prints the <code>analyzeText()</code> result as JSON. The detector guide covers <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/detector-cli-and-action.md#score-a-file-or-piped-text-from-the-command-line">piped input, global install, and exit codes</a>.</p>
-<h4>Gate prose in GitHub Actions or pre-commit</h4>
-<p>The gate fails a file whose deterministic finding count exceeds a threshold, as a GitHub Action or a pre-commit hook. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/detector-cli-and-action.md#gate-prose-in-github-actions-or-pre-commit">gate guide</a> has the workflow and hook config, step outputs, the <code>--json</code> schema, threshold calibration, Markdown source masking, and ignore markers.</p>
-<h4>Use the detector over MCP</h4>
-<p><a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp"><code>avoid-ai-writing-mcp</code></a> wraps the published detector as a local stdio MCP server with three read-only tools and no rewrite tool. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/mcp.md"><code>docs/mcp.md</code></a> covers what it exposes and how it pins its detector version; the MCP repository owns the install steps.</p>
-<h4>Check protected content after a rewrite</h4>
-<p><code>detector/validate.js</code> compares an original and a rewritten file and checks protected content and structure, such as code, frontmatter, URLs, and headings. A pass does not verify meaning. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/preservation-validator.md"><code>docs/preservation-validator.md</code></a> has the commands and the advisory policy.</p>
-<p><strong>Does it pass its own pass?</strong> <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/PROOF.md"><code>PROOF.md</code></a> scores this repo's
+<p>The CLI prints the <code>analyzeText()</code> result as JSON. The detector guide covers <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/detector-cli-and-action.md#score-a-file-or-piped-text-from-the-command-line">piped input, global install, and exit codes</a>.</p>
+<h4 id="readme-gate-prose-in-github-actions-or-pre-commit">Gate prose in GitHub Actions or pre-commit</h4>
+<p>The gate fails a file whose deterministic finding count exceeds a threshold, as a GitHub Action or a pre-commit hook. The <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/detector-cli-and-action.md#gate-prose-in-github-actions-or-pre-commit">gate guide</a> has the workflow and hook config, step outputs, the <code>--json</code> schema, threshold calibration, Markdown source masking, and ignore markers.</p>
+<h4 id="readme-use-the-detector-over-mcp">Use the detector over MCP</h4>
+<p><a href="https://github.com/conorbronsdon/avoid-ai-writing-mcp"><code>avoid-ai-writing-mcp</code></a> wraps the published detector as a local stdio MCP server with three read-only tools and no rewrite tool. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/mcp.md"><code>docs/mcp.md</code></a> covers what it exposes and how it pins its detector version; the MCP repository owns the install steps.</p>
+<h4 id="readme-check-protected-content-after-a-rewrite">Check protected content after a rewrite</h4>
+<p><code>detector/validate.js</code> compares an original and a rewritten file and checks protected content and structure, such as code, frontmatter, URLs, and headings. A pass does not verify meaning. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/preservation-validator.md"><code>docs/preservation-validator.md</code></a> has the commands and the advisory policy.</p>
+<p><strong>Does it pass its own pass?</strong> <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/PROOF.md"><code>PROOF.md</code></a> scores this repo's
 documentation with this repo's detector and publishes the result, including two
 defects the scan found in our own work. <code>npm run self-scan</code> reproduces it, and
 CI fails when a document drifts past its budget.</p>
-<h3>Pre-publish pipeline</h3>
+<h3 id="readme-pre-publish-pipeline">Pre-publish pipeline</h3>
 <p>This skill answers one question: does the draft sound like a model? Run <a href="https://github.com/conorbronsdon/fact-check?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">fact-check</a> first to answer the other one: are the claims true? It pulls out the specific claims it can check (numbers, dates, names, quotes, firsts), tries to refute each against a primary source, and returns a verdict per claim. It flags and never edits, and a claim it couldn't settle is marked unverified, not passed.</p>
 <p>Run it before this skill, so the rewrite starts from claims you've already fixed. A rewrite can still change or add a claim, so check any claim that changed before you publish: the first pass covered the earlier draft, not the final text.</p>
 <p>Install both as Claude Code plugins from this repo's marketplace:</p>
@@ -858,11 +867,11 @@ CI fails when a document drifts past its budget.</p>
 /plugin install avoid-ai-writing@conorbronsdon-skills
 /plugin install fact-check@conorbronsdon-skills
 </code></pre>
-<p>For other agents, clone each repo into your skills directory, as in <a href="#installation--usage">Installation &amp; Usage</a>.</p>
-<p>For a second opinion, draft with one model family and audit with another: <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/cross-model-workflow.md"><code>docs/cross-model-workflow.md</code></a> explains why and how.</p>
-<h3>House style is a different job</h3>
-<p>This skill removes AI-writing tells. It doesn't enforce a published style guide and ships none; the optional <code>--style</code> input takes a house-style config you supply. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/house-style.md"><code>docs/house-style.md</code></a> covers that config, the quote normalizer, and why paywalled guides get no implementation here. For Google, Microsoft, Red Hat, or Salesforce style in CI, use <a href="https://github.com/vale-cli/vale">Vale</a>. This repository also generates a Vale style from the detector's pattern tables; <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/vale/README.md"><code>vale/README.md</code></a> covers it.</p>
-<h3>More from me</h3>
+<p>For other agents, clone each repo into your skills directory, as in <a href="#readme-installation--usage">Installation &amp; Usage</a>.</p>
+<p>For a second opinion, draft with one model family and audit with another: <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/cross-model-workflow.md"><code>docs/cross-model-workflow.md</code></a> explains why and how.</p>
+<h3 id="readme-house-style-is-a-different-job">House style is a different job</h3>
+<p>This skill removes AI-writing tells. It doesn't enforce a published style guide and ships none; the optional <code>--style</code> input takes a house-style config you supply. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/house-style.md"><code>docs/house-style.md</code></a> covers that config, the quote normalizer, and why paywalled guides get no implementation here. For Google, Microsoft, Red Hat, or Salesforce style in CI, use <a href="https://github.com/vale-cli/vale">Vale</a>. This repository also generates a Vale style from the detector's pattern tables; <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/vale/README.md"><code>vale/README.md</code></a> covers it.</p>
+<h3 id="readme-more-from-me">More from me</h3>
 <p>I run agents against my own email, money, and publishing, so I build the
 guardrails first.</p>
 <p><a href="https://github.com/conorbronsdon">Follow me on GitHub</a> for new tools and practical examples from maintaining them.</p>
@@ -878,7 +887,7 @@ guardrails first.</p>
 <li><a href="https://github.com/conorbronsdon/demo-gif-skill">demo-gif-skill</a> — adds a reproducible demo GIF to a repo's README.</li>
 <li><a href="https://github.com/conorbronsdon/postlint-mcp">postlint-mcp</a> — checks a social post against each platform's real character limits over MCP.</li>
 </ul>
-<h3>Credits</h3>
+<h3 id="readme-credits">Credits</h3>
 <p>Pattern research informed by:</p>
 <ul>
 <li><a href="https://www.pangram.com/">Pangram Labs</a> AI detection research — structural regularity insights, vocabulary flags from a decoder-only classifier trained on 28M human documents</li>
@@ -889,9 +898,9 @@ guardrails first.</p>
 </ul>
 <p>Pull requests get an automated first-pass review from <a href="https://github.com/marketplace/qodo-merge-pro-for-open-source">Qodo Merge</a>, free through Qodo's open source program. Thanks to the Qodo team for supporting OSS maintainers.</p>
 <p>Authored by <a href="https://github.com/conorbronsdon">Conor Bronsdon</a> · <a href="https://www.linkedin.com/in/conorbronsdon/">LinkedIn</a> · <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Chain of Thought podcast</a></p>
-<h3>Community / Multilingual</h3>
-<p>Independently maintained adaptations cover German, French, Italian, Romanian, Swedish, European Portuguese, and Russian. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/main/docs/community.md"><code>docs/community.md</code></a> lists them with their maintainers and limitations, and explains how to get an adaptation linked.</p>
-<h3>Official sources and sponsorship</h3>
+<h3 id="readme-community--multilingual">Community / Multilingual</h3>
+<p>Independently maintained adaptations cover German, French, Italian, Romanian, Swedish, European Portuguese, and Russian. <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/docs/community.md"><code>docs/community.md</code></a> lists them with their maintainers and limitations, and explains how to get an adaptation linked.</p>
+<h3 id="readme-official-sources-and-sponsorship">Official sources and sponsorship</h3>
 <p>I publish this project through these channels only:</p>
 <ul>
 <li>This repository, <a href="https://github.com/conorbronsdon/avoid-ai-writing"><code>conorbronsdon/avoid-ai-writing</code></a>, including its <a href="https://github.com/conorbronsdon/avoid-ai-writing/releases">releases</a> and the Claude plugin marketplace it hosts</li>
@@ -903,9 +912,9 @@ guardrails first.</p>
 <p><strong>No paid placements.</strong> The skill, pattern catalog, detector, and docs contain no paid mentions, links, or product recommendations, and I decline requests to add them.</p>
 <p><strong>Sponsorship.</strong> If this project saves you or your team time, you can support it through <a href="https://github.com/sponsors/conorbronsdon">GitHub Sponsors</a>. Company sponsors get a disclosed acknowledgment in this README. Sponsorship buys no say over rules, categories, detector output, or recommendations. Products whose main purpose is AI-text detection or getting past detectors aren't a fit, because the skill's flags are signals, not proof of authorship.</p>
 <hr>
-<h3>Disclaimer</h3>
+<h3 id="readme-disclaimer">Disclaimer</h3>
 <p><em>This is an independent personal project, not affiliated with, sponsored by, or endorsed by any company. All views expressed are my own.</em></p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -918,37 +927,37 @@ guardrails first.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
-      </a>
-      <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 4.1K</div>
-        <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
       </a>
       <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
         <div class="stars">★ 11.5K</div>
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
       </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
-      <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 162</div>
-        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
+      <a class="related-row" href="/projects/wondelai/skills">
+        <div class="stars">★ 4.1K</div>
+        <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
-      <a class="related-row" href="/projects/chigwell/skilldock.io">
-        <div class="stars">★ 87</div>
-        <div class="name"><span class="org">chigwell /</span> skilldock.io</div>
+      <a class="related-row" href="/projects/AMAP-ML/SkillClaw">
+        <div class="stars">★ 2.8K</div>
+        <div class="name"><span class="org">AMAP-ML /</span> SkillClaw</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -959,7 +968,6 @@ guardrails first.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

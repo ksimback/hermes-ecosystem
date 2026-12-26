@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 
 import { validateSkills, MIN_GROUP_SKILLS, SKILLS_CATEGORY } from "../scripts/validate-skills-json.js";
 
-// ── fixtures ──────────────────────────────────────────────────────────────
-
 const repos = [
   { owner: "acme", repo: "coder-skill", category: SKILLS_CATEGORY },
   { owner: "acme", repo: "coder-plugin", category: SKILLS_CATEGORY },
@@ -74,8 +72,6 @@ function makeSkillsData() {
     ],
   };
 }
-
-// ── validate-skills-json ─────────────────────────────────────────────────
 
 test("accepts a well-formed skills.json fixture", () => {
   assert.deepEqual(validateSkills(makeSkillsData(), repos, existingUseCases), []);
@@ -157,6 +153,32 @@ test("rejects a future updatedAt", () => {
   data.updatedAt = "2099-01-01";
   const errors = validateSkills(data, repos, existingUseCases);
   assert.ok(errors.some((e) => /is in the future/.test(e)));
+});
+
+test("rejects an updatedAt that is not a calendar date", () => {
+  for (const updatedAt of ["2026-02-31", "2025-99-99", "Aug 20", undefined]) {
+    const errors = validateSkills({ ...makeSkillsData(), updatedAt }, repos, existingUseCases);
+    assert.deepEqual(errors, ["updatedAt must be a YYYY-MM-DD date string"]);
+  }
+});
+
+test("rejects a non-boolean topPick", () => {
+  const data = makeSkillsData();
+  data.skills[0].topPick = "true";
+  assert.deepEqual(validateSkills(data, repos, existingUseCases), [
+    "skills[acme/coder-skill] topPick, when present, must be a boolean",
+  ]);
+});
+
+test("listing a group twice does not count as two skills", () => {
+  const data = makeSkillsData();
+  data.skills[0].useCases = ["coding", "coding"];
+  data.skills[1].useCases = ["writing"];
+  const errors = validateSkills(data, repos, existingUseCases);
+  assert.deepEqual(errors, [
+    'skills[acme/coder-skill] useCases lists "coding" more than once',
+    "useCases[coding] has only 1 skill(s) referencing it — needs at least 2",
+  ]);
 });
 
 test("rejects a skill of type 'skill' missing install", () => {

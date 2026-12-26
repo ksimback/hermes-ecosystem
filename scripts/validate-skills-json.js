@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Gate for data/skills.json — the curated Skills Hub join between hand-picked
 // use-case groups ("coding", "writing", ...) and the Atlas catalog
 // (data/repos.json). Mirrors scripts/validate-use-cases.js.
@@ -10,31 +9,16 @@
 //  2. A skill's repo must actually be categorized under "Skills & Skill
 //     Registries" unless the curator explicitly flags it crossCategory —
 //     otherwise the hub silently pulls in unrelated tooling.
-//  3. Use-case group slugs must not collide with data/use-cases.json slugs —
-//     the two "I want to build X" surfaces share a URL namespace.
+//  3. Use-case group slugs must not collide with data/use-cases.json slugs, so
+//     a slug names one thing across the two "I want to build X" surfaces.
 //  4. Each group needs >=2 skills (a group of one is a single card, not a
 //     grouping) and at most one topPick (the hub renders one hero per group).
 
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { checkGroupMembership, checkGroups, checkIsoDate, isNonEmptyString, isPlainObject } from "../lib/validation.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-
-export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const SKILLS_CATEGORY = "Skills & Skill Registries";
 export const VALID_TYPES = ["skill", "plugin", "registry", "collection"];
 export const MIN_GROUP_SKILLS = 2;
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-function isPlainObject(value) {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
 
 /**
  * @param {unknown} skillsData     parsed data/skills.json
@@ -50,14 +34,7 @@ export function validateSkills(skillsData, reposData, useCasesData) {
   }
 
   // ── top-level fields ──
-  if (!isNonEmptyString(skillsData.updatedAt) || !ISO_DATE_RE.test(skillsData.updatedAt)) {
-    errors.push("updatedAt must be a YYYY-MM-DD date string");
-  } else {
-    const today = new Date().toISOString().slice(0, 10);
-    if (skillsData.updatedAt > today) {
-      errors.push(`updatedAt "${skillsData.updatedAt}" is in the future`);
-    }
-  }
+  checkIsoDate(errors, "updatedAt", skillsData.updatedAt);
 
   if (!isNonEmptyString(skillsData.testedAgainst) || !skillsData.testedAgainst.trim().startsWith("v")) {
     errors.push('testedAgainst must be a non-empty string starting with "v" (e.g. "v0.20.4")');
@@ -77,49 +54,12 @@ export function validateSkills(skillsData, reposData, useCasesData) {
     return errors;
   }
 
-  // ── use-case groups ──
-  const existingUseCaseSlugs = new Set(
-    (Array.isArray(useCasesData) ? useCasesData : [])
-      .map((uc) => uc?.slug)
-      .filter(isNonEmptyString)
-  );
-
-  const groupSlugs = new Set();
-  const groupCounts = new Map();
-  const groupTopPicks = new Map();
-
-  useCases.forEach((group, index) => {
-    const label = isNonEmptyString(group?.slug) ? `useCases[${group.slug}]` : `useCases[${index}]`;
-
-    if (!isPlainObject(group)) {
-      errors.push(`${label} entry must be an object`);
-      return;
+  const groupSlugs = checkGroups(errors, useCases);
+  for (const { slug } of Array.isArray(useCasesData) ? useCasesData : []) {
+    if (groupSlugs.has(slug)) {
+      errors.push(`useCases[${slug}] slug "${slug}" collides with a slug already defined in data/use-cases.json`);
     }
-
-    if (!isNonEmptyString(group.slug)) {
-      errors.push(`${label} slug must be a non-empty string`);
-    } else {
-      if (!SLUG_RE.test(group.slug)) {
-        errors.push(`${label} slug must be lowercase kebab-case`);
-      }
-      if (groupSlugs.has(group.slug)) {
-        errors.push(`${label} duplicate slug`);
-      } else {
-        groupSlugs.add(group.slug);
-      }
-      if (existingUseCaseSlugs.has(group.slug)) {
-        errors.push(
-          `${label} slug "${group.slug}" collides with a slug already defined in data/use-cases.json`
-        );
-      }
-    }
-
-    for (const field of ["title", "intent", "description"]) {
-      if (!isNonEmptyString(group[field])) {
-        errors.push(`${label} ${field} must be a non-empty string`);
-      }
-    }
-  });
+  }
 
   // ── skills ──
   const repoCategory = new Map(
@@ -127,6 +67,7 @@ export function validateSkills(skillsData, reposData, useCasesData) {
   );
 
   const seenRepoEntries = new Set();
+  const members = [];
 
   skills.forEach((skill, index) => {
     const key = isNonEmptyString(skill?.owner) && isNonEmptyString(skill?.repo)
@@ -143,6 +84,7 @@ export function validateSkills(skillsData, reposData, useCasesData) {
       errors.push(`${label} owner and repo must both be non-empty strings`);
       return;
     }
+    members.push({ label, name: key, entry: skill });
 
     if (seenRepoEntries.has(key)) {
       errors.push(`${label} duplicate skill entry for ${key}`);
@@ -174,74 +116,9 @@ export function validateSkills(skillsData, reposData, useCasesData) {
     if (!isNonEmptyString(skill.verdict)) {
       errors.push(`${label} verdict must be a non-empty string`);
     }
-
-    if (!Array.isArray(skill.useCases) || skill.useCases.length === 0) {
-      errors.push(`${label} useCases must be a non-empty array of group slugs`);
-    } else {
-      for (const slug of skill.useCases) {
-        if (!isNonEmptyString(slug) || !groupSlugs.has(slug)) {
-          errors.push(`${label} useCases references undefined group slug "${slug}"`);
-          continue;
-        }
-        groupCounts.set(slug, (groupCounts.get(slug) || 0) + 1);
-        if (skill.topPick === true) {
-          const existing = groupTopPicks.get(slug);
-          if (existing) {
-            errors.push(
-              `${label} sets topPick alongside ${existing} — only one topPick allowed per group [${slug}]`
-            );
-          } else {
-            groupTopPicks.set(slug, key);
-          }
-        }
-      }
-    }
   });
 
-  for (const slug of groupSlugs) {
-    const count = groupCounts.get(slug) || 0;
-    if (count < MIN_GROUP_SKILLS) {
-      errors.push(`useCases[${slug}] has only ${count} skill(s) referencing it — needs at least ${MIN_GROUP_SKILLS}`);
-    }
-  }
+  checkGroupMembership(errors, members, groupSlugs, { noun: "skill", minimum: MIN_GROUP_SKILLS });
 
   return errors;
-}
-
-function readJson(filePath, description) {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch (error) {
-    console.error(`${description} could not be read: ${error.message}`);
-    process.exit(1);
-  }
-}
-
-function main() {
-  const skillsPath = path.join(ROOT, "data", "skills.json");
-  if (!fs.existsSync(skillsPath)) {
-    console.error("data/skills.json not found — nothing to validate");
-    process.exit(1);
-  }
-
-  const skillsData = readJson(skillsPath, "data/skills.json");
-  const reposData = readJson(path.join(ROOT, "data", "repos.json"), "data/repos.json");
-  const useCasesData = readJson(path.join(ROOT, "data", "use-cases.json"), "data/use-cases.json");
-
-  const errors = validateSkills(skillsData, reposData, useCasesData);
-  if (errors.length > 0) {
-    console.error("data/skills.json validation failed:");
-    for (const error of errors) console.error(`- ${error}`);
-    process.exit(1);
-  }
-
-  console.log(
-    `data/skills.json validation passed ` +
-    `(${skillsData.useCases.length} use-case groups, ${skillsData.skills.length} skills)`
-  );
-}
-
-// Windows-safe entry check — see scripts/validate-repos-json.js:176
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main();
 }

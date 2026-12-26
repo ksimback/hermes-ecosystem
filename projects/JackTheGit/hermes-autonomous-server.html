@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JackTheGit/hermes-autonomous-server — Hermes Atlas">
-<meta name="twitter:description" content="This project provides a deployment framework for running Hermes Agent as a persistent, headless Linux service. It utilizes systemd to manage the Hermes…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-autonomous-server&amp;subtitle=Run+Hermes+Agent+autonomously+on+your+Linux+server+using+systemd+and+native+cron+scheduler.+Production-ready%2C+headless+setup+with+Nous+Portal+integration.&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "deployment &amp; infra", "item": "https://hermesatlas.com/lists/deployment-options" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-autonomous-server" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "deployment & infra",
+      "item": "https://hermesatlas.com/lists/deployment-options"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-autonomous-server"
+    }
   ]
 }
 </script>
@@ -35,13 +46,11 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/JackTheGit/hermes-autonomous-server#software",
   "name": "hermes-autonomous-server",
-  "description": "This project provides a deployment framework for running Hermes Agent as a persistent, headless Linux service. It utilizes systemd to manage the Hermes Gateway, ensuring the agent remains active across reboots without requiring an open terminal session. The setup integrates with the Nous Portal for model access and leverages the native Hermes cron scheduler to automate recurring AI tasks. This approach offers a stable, self-hosted alternative to manual shell loops or third-party hosting for auto",
+  "description": "This project provides a deployment framework for running Hermes Agent as a persistent, headless Linux service. It utilizes systemd to manage the Hermes Gateway, ensuring the agent remains active across reboots without requiring an open terminal session. The setup integrates with the Nous Portal for model access and leverages the native Hermes cron scheduler to automate recurring AI tasks. This approach offers a stable, self-hosted alternative to manual shell loops or third-party hosting for…",
   "url": "https://hermesatlas.com/projects/JackTheGit/hermes-autonomous-server",
   "codeRepository": "https://github.com/JackTheGit/hermes-autonomous-server",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "author": {
-    "@type": "Organization",
     "name": "JackTheGit",
     "url": "https://github.com/JackTheGit"
   },
@@ -153,7 +162,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>🚀 Hermes Agent – Autonomous Linux Server Setup</h2>
+    <h2 id="readme--hermes-agent--autonomous-linux-server-setup">🚀 Hermes Agent – Autonomous Linux Server Setup</h2>
 <p align="center">
   A clean, reboot-safe, headless deployment guide for Hermes Agent.
 </p>
@@ -171,7 +180,7 @@
 <p>No shell loops.<br>No fragile TTY hacks.<br>No third-party hosting required.</p>
 <p>Clean, production-ready architecture.</p>
 <hr>
-<h2>📌 Overview</h2>
+<h2 id="readme--overview">📌 Overview</h2>
 <p>This guide shows how to:</p>
 <ul>
 <li>Install Hermes Agent</li>
@@ -183,7 +192,7 @@
 </ul>
 <p>Once configured, Hermes runs fully autonomous.</p>
 <hr>
-<h2>🧩 What This Is Not</h2>
+<h2 id="readme--what-this-is-not">🧩 What This Is Not</h2>
 <ul>
 <li>Not an official Hermes project</li>
 <li>Not affiliated with Nous Research</li>
@@ -191,7 +200,7 @@
 </ul>
 <p>This is a deployment guide for running Hermes autonomously on your own infrastructure.</p>
 <hr>
-<h2>🔑 Requirements</h2>
+<h2 id="readme--requirements">🔑 Requirements</h2>
 <p>You need an active <strong>Nous Portal subscription</strong>:</p>
 <p>👉 <a href="https://portal.nousresearch.com/billing">https://portal.nousresearch.com/billing</a></p>
 <p>Hermes uses Nous Portal for model access.</p>
@@ -204,7 +213,7 @@
 <p>💡 At the time of writing, the basic subscription may be activated using the promotional code <code>HERMESAGENT</code> (availability subject to change).<br>Check the billing page for current eligibility.</p>
 </blockquote>
 <hr>
-<h2>🖥 Supported Environment</h2>
+<h2 id="readme--supported-environment">🖥 Supported Environment</h2>
 <ul>
 <li>Ubuntu / Debian (tested)</li>
 <li>Dedicated server or VPS</li>
@@ -212,14 +221,14 @@
 <li>Non-root user recommended</li>
 </ul>
 <hr>
-<h2>📦 Installation</h2>
-<h3>1️⃣ Create a Dedicated User</h3>
+<h2 id="readme--installation">📦 Installation</h2>
+<h3 id="readme-1️⃣-create-a-dedicated-user">1️⃣ Create a Dedicated User</h3>
 <pre><code class="language-bash">sudo adduser hermes
 sudo usermod -aG sudo hermes
 su - hermes
 </code></pre>
 <hr>
-<h3>2️⃣ Install Hermes Agent</h3>
+<h3 id="readme-2️⃣-install-hermes-agent">2️⃣ Install Hermes Agent</h3>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 </code></pre>
 <p>Verify installation:</p>
@@ -229,7 +238,7 @@ su - hermes
 <pre><code>/home/hermes/.local/bin/hermes
 </code></pre>
 <hr>
-<h3>3️⃣ Authenticate with Nous Portal</h3>
+<h3 id="readme-3️⃣-authenticate-with-nous-portal">3️⃣ Authenticate with Nous Portal</h3>
 <pre><code class="language-bash">hermes login
 </code></pre>
 <p>Complete browser authentication.</p>
@@ -240,7 +249,7 @@ su - hermes
 <pre><code>Nous Portal ✓ logged in
 </code></pre>
 <hr>
-<h2>⏰ Create Autonomous Cron Job</h2>
+<h2 id="readme--create-autonomous-cron-job">⏰ Create Autonomous Cron Job</h2>
 <p>Start Hermes:</p>
 <pre><code class="language-bash">hermes chat
 </code></pre>
@@ -255,7 +264,7 @@ Limit response to 180 words.
 <pre><code>Ctrl + C
 </code></pre>
 <hr>
-<h2>⚙ Enable Hermes Gateway (System-Level Service)</h2>
+<h2 id="readme--enable-hermes-gateway-system-level-service">⚙ Enable Hermes Gateway (System-Level Service)</h2>
 <p>Some VPS environments do not support <code>systemctl --user</code>.
 Use a system-level service instead.</p>
 <p>Create service file:</p>
@@ -283,7 +292,7 @@ sudo systemctl enable hermes-gateway
 sudo systemctl start hermes-gateway
 </code></pre>
 <hr>
-<h2>✅ Verify Everything</h2>
+<h2 id="readme--verify-everything">✅ Verify Everything</h2>
 <p>Check gateway:</p>
 <pre><code class="language-bash">sudo systemctl status hermes-gateway
 </code></pre>
@@ -294,7 +303,7 @@ sudo systemctl start hermes-gateway
 <pre><code>✓ Gateway is running — cron jobs will fire automatically
 </code></pre>
 <hr>
-<h2>🏗 Architecture</h2>
+<h2 id="readme--architecture">🏗 Architecture</h2>
 <pre><code>Systemd (system service)
         ↓
 Hermes Gateway
@@ -306,7 +315,7 @@ Claude Model (Nous Portal)
 Local Output Files
 </code></pre>
 <hr>
-<h2>💰 Cost Considerations</h2>
+<h2 id="readme--cost-considerations">💰 Cost Considerations</h2>
 <p>Example configuration:</p>
 <ul>
 <li>10-minute interval</li>
@@ -319,7 +328,7 @@ Typically ~$8–12/month depending on model and output size.</p>
 <pre><code>Update cronjob &lt;job_id&gt; to run every 15 minutes.
 </code></pre>
 <hr>
-<h2>📊 Monitoring</h2>
+<h2 id="readme--monitoring">📊 Monitoring</h2>
 <p>Gateway logs:</p>
 <pre><code class="language-bash">journalctl -u hermes-gateway -f
 </code></pre>
@@ -330,7 +339,7 @@ Typically ~$8–12/month depending on model and output size.</p>
 <pre><code class="language-bash">hermes cron status
 </code></pre>
 <hr>
-<h2>🔄 Reboot Safety</h2>
+<h2 id="readme--reboot-safety">🔄 Reboot Safety</h2>
 <p>This setup:</p>
 <ul>
 <li>Auto-starts on reboot</li>
@@ -339,13 +348,13 @@ Typically ~$8–12/month depending on model and output size.</p>
 <li>Automatically restarts if gateway crashes</li>
 </ul>
 <hr>
-<h2>🧼 Uninstall</h2>
+<h2 id="readme--uninstall">🧼 Uninstall</h2>
 <pre><code class="language-bash">sudo systemctl stop hermes-gateway
 sudo systemctl disable hermes-gateway
 hermes uninstall
 </code></pre>
 <hr>
-<h2>🎯 Why This Approach?</h2>
+<h2 id="readme--why-this-approach">🎯 Why This Approach?</h2>
 <p>✔ Uses native Hermes scheduler
 ✔ Avoids shell-based infinite loops
 ✔ Avoids TTY emulation hacks
@@ -353,7 +362,7 @@ hermes uninstall
 ✔ Minimal operational complexity
 ✔ Fully self-hosted</p>
 <hr>
-<h2>⚠ Important Notes</h2>
+<h2 id="readme--important-notes">⚠ Important Notes</h2>
 <ul>
 <li>Nous Portal subscription required:
 <a href="https://portal.nousresearch.com/billing">https://portal.nousresearch.com/billing</a></li>
@@ -362,7 +371,7 @@ hermes uninstall
 <li>Monitor billing regularly</li>
 </ul>
 <hr>
-<h2>🔒 Security Considerations</h2>
+<h2 id="readme--security-considerations">🔒 Security Considerations</h2>
 <ul>
 <li>Do not expose your server publicly without firewall rules.</li>
 <li>Avoid running Hermes as root.</li>
@@ -371,7 +380,7 @@ hermes uninstall
 </ul>
 <p>This guide assumes a trusted VPS or dedicated environment.</p>
 <hr>
-<h3>Disclaimer</h3>
+<h3 id="readme-disclaimer">Disclaimer</h3>
 <p>This repository is an independent deployment guide and is not affiliated with or endorsed by Nous Research.</p>
 
   </section>
@@ -384,6 +393,18 @@ hermes uninstall
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/numtide/llm-agents.nix">
+        <div class="stars">★ 2.4K</div>
+        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      </a>
+      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
+        <div class="stars">★ 552</div>
+        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      </a>
+      <a class="related-row" href="/projects/praveen-ks-2001/hermes-agent-template">
+        <div class="stars">★ 331</div>
+        <div class="name"><span class="org">praveen-ks-2001 /</span> hermes-agent-template</div>
+      </a>
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
         <div class="stars">★ 320</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
@@ -392,29 +413,17 @@ hermes uninstall
         <div class="stars">★ 150</div>
         <div class="name"><span class="org">ultraworkers /</span> hermes-agent-helm-chart</div>
       </a>
-      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
-        <div class="stars">★ 552</div>
-        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      <a class="related-row" href="/projects/aai-labs/agent-barn">
+        <div class="stars">★ 122</div>
+        <div class="name"><span class="org">aai-labs /</span> agent-barn</div>
       </a>
-      <a class="related-row" href="/projects/numtide/llm-agents.nix">
-        <div class="stars">★ 2.4K</div>
-        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      <a class="related-row" href="/projects/amirghm/hermes-agent-mobile">
+        <div class="stars">★ 105</div>
+        <div class="name"><span class="org">amirghm /</span> hermes-agent-mobile</div>
       </a>
       <a class="related-row" href="/projects/TheAiSingularity/hermesclaw">
         <div class="stars">★ 78</div>
         <div class="name"><span class="org">TheAiSingularity /</span> hermesclaw</div>
-      </a>
-      <a class="related-row" href="/projects/0xrsydn/nix-hermes-agent">
-        <div class="stars">★ 49</div>
-        <div class="name"><span class="org">0xrsydn /</span> nix-hermes-agent</div>
-      </a>
-      <a class="related-row" href="/projects/xmbshwll/hermes-agent-docker">
-        <div class="stars">★ 47</div>
-        <div class="name"><span class="org">xmbshwll /</span> hermes-agent-docker</div>
-      </a>
-      <a class="related-row" href="/projects/jpalmae/hermeshq">
-        <div class="stars">★ 34</div>
-        <div class="name"><span class="org">jpalmae /</span> hermeshq</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/deployment-options">see all deployment &amp; infra →</a></p>
@@ -425,7 +434,6 @@ hermes uninstall
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

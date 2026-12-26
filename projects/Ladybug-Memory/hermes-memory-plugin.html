@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ladybug-Memory/hermes-memory-plugin — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services or…">
+<meta name="description" content="Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Ladybug-Memory/hermes-memory-plugin">
 <meta property="og:title" content="Ladybug-Memory/hermes-memory-plugin — Hermes Atlas">
-<meta property="og:description" content="Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services or…">
+<meta property="og:description" content="Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Ladybug-Memory/hermes-memory-plugin">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ladybug-Memory/hermes-memory-plugin — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services or…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-memory-plugin&amp;subtitle=Ladybug+memory+plugin+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-memory-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-memory-plugin"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Ladybug-Memory/hermes-memory-plugin#software",
   "name": "hermes-memory-plugin",
-  "description": "Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services or external APIs. It utilizes a columnar embedded graph database to manage typed memory entries, named relationships, and importance-weighted recall. The system prioritizes high-value information using a 1-10 importance scale and supports BM25 keyword search for precise retrieval. Users can also enable optional entity extraction via GLiNER2 ",
+  "description": "Hermes Ladybug Memory is a local-first memory provider plugin that enables Hermes agents to store and retrieve information without relying on cloud services or external APIs. It utilizes a columnar embedded graph database to manage typed memory entries, named relationships, and importance-weighted recall. The system prioritizes high-value information using a 1-10 importance scale and supports BM25 keyword search for precise retrieval. Users can also enable optional entity extraction via…",
   "url": "https://hermesatlas.com/projects/Ladybug-Memory/hermes-memory-plugin",
   "codeRepository": "https://github.com/Ladybug-Memory/hermes-memory-plugin",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Ladybug-Memory",
     "url": "https://github.com/Ladybug-Memory"
   },
@@ -155,19 +164,19 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Ladybug Memory</h2>
+    <h2 id="readme-hermes-ladybug-memory">Hermes Ladybug Memory</h2>
 <p>Ladybug Memory as a standalone Hermes memory-provider plugin.</p>
 <p>It gives Hermes a fully local, file-based memory store backed by <a href="https://github.com/Ladybug-Memory/ladybug-memory/">LadybugMemory</a> — a columnar embedded graph database (<code>.lbdb</code>). No API keys, no cloud, no sync service. Everything stays on disk in <code>HERMES_HOME</code>.</p>
-<h3>Why Ladybug Memory</h3>
+<h3 id="readme-why-ladybug-memory">Why Ladybug Memory</h3>
 <p>Ladybug Memory is a local-first memory backend for Hermes that keeps all data in a single <code>.lbdb</code> file on your machine. It supports BM25 keyword search, importance-weighted recall, typed memory entries, named graph edges between entries, and optional GLiNER2 entity extraction — all without any external service.</p>
-<h4>Where It Fits</h4>
+<h4 id="readme-where-it-fits">Where It Fits</h4>
 <ul>
 <li>Best fit if you want local, inspectable memory with structured recall and graph relationships, and no SaaS dependency.</li>
 <li>Compared with Honcho, Mem0, and RetainDB, this is fully local with no hosted component.</li>
 <li>Compared with Observational Memory and Holographic, this is less about shared cross-agent markdown stores and more about a typed, searchable, graph-linked memory store owned entirely by Hermes.</li>
 <li>Compared with OpenViking and ByteRover, this is simpler and more direct — no hierarchical browser or knowledge-graph UI, just a fast embedded database with the tools the agent needs.</li>
 </ul>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Install the plugin and its Python dependency:</p>
 <pre><code class="language-bash">hermes plugins install Ladybug-Memory/hermes-memory-plugin
 pip install ladybug-memory
@@ -182,7 +191,7 @@ pip install ladybug-memory
 <p>Finally, configure it:</p>
 <pre><code class="language-bash">hermes memory setup    # select "ladybug"
 </code></pre>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>Hermes with the memory-provider plugin system</li>
 <li><code>ladybug-memory</code> &gt;= 0.1.4</li>
@@ -193,7 +202,7 @@ pip install ladybug-memory
 <p>For GLiNER2 entity extraction (optional):</p>
 <pre><code class="language-bash">pip install ladybug-memory[extract]
 </code></pre>
-<h3>Manual Install</h3>
+<h3 id="readme-manual-install">Manual Install</h3>
 <p>If you prefer cloning manually:</p>
 <pre><code class="language-bash">git clone https://github.com/Ladybug-Memory/hermes-memory-plugin.git \
   ~/.hermes/plugins/ladybug
@@ -202,7 +211,7 @@ ln -s ~/.hermes/plugins/ladybug \
 pip install ladybug-memory
 hermes memory setup
 </code></pre>
-<h3>What It Adds</h3>
+<h3 id="readme-what-it-adds">What It Adds</h3>
 <p><strong>Tools:</strong></p>
 <ul>
 <li><code>ladybug_store</code>: persist a new memory entry with type and importance score</li>
@@ -220,7 +229,7 @@ hermes memory setup
 <li>mirrors built-in <code>MEMORY.md</code> / <code>USER.md</code> writes into Ladybug automatically</li>
 <li>surfaces high-importance memories during context compression</li>
 </ul>
-<h3>Config</h3>
+<h3 id="readme-config">Config</h3>
 <p>All keys go under <code>memory.ladybug</code> in <code>~/.hermes/config.yaml</code>:</p>
 <table>
 <thead>
@@ -251,15 +260,15 @@ hermes memory setup
 <td>Auto-link mirrored built-in memory writes</td>
 </tr>
 </tbody></table>
-<h3>Memory Types</h3>
+<h3 id="readme-memory-types">Memory Types</h3>
 <p><code>general</code> · <code>preference</code> · <code>fact</code> · <code>project</code> · <code>person</code> · <code>event</code> · <code>task</code></p>
-<h3>Importance Scores</h3>
+<h3 id="readme-importance-scores">Importance Scores</h3>
 <p>1–10 scale. Higher scores surface more often in prefetch recall. Built-in <code>MEMORY.md</code> / <code>USER.md</code> mirrors use importance <strong>6</strong> (explicit user signal). Tune with <code>ladybug_update</code> over time.</p>
-<h3>Validation</h3>
+<h3 id="readme-validation">Validation</h3>
 <p>This repository ships standalone tests for the provider behavior. Run them with:</p>
 <pre><code class="language-bash">uv run --with pytest pytest tests -q
 </code></pre>
-<h3>Notes</h3>
+<h3 id="readme-notes">Notes</h3>
 <ul>
 <li>This repository is laid out as a Hermes directory plugin, so the repo root is the plugin root.</li>
 <li>The installed plugin name is <code>ladybug</code>, matching the GitHub repo's directory name.</li>
@@ -276,37 +285,37 @@ hermes memory setup
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -317,7 +326,6 @@ hermes memory setup
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

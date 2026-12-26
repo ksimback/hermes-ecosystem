@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="tenuo-ai/hermes-tenuo — Hermes Atlas">
-<meta name="twitter:description" content="hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs. It can restrict tools, paths, argument values,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-tenuo&amp;subtitle=Guardrails+Hermes+Agent+can%27t+talk+its+way+past%3A+enforce+tool+permissions+and+argument+limits+in+code%2C+and+give+subagents+and+Kanban+workers+only+what+their+task+needs.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-tenuo" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-tenuo"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "hermes-tenuo checks Hermes tool calls and arguments against signed, expiring permissions before the tool runs. It can restrict tools, paths, argument values, and delegated agents; it also includes Hands, which connects a remote Hermes to a folder on your laptop and adds an OS sandbox.",
   "url": "https://hermesatlas.com/projects/tenuo-ai/hermes-tenuo",
   "codeRepository": "https://github.com/tenuo-ai/hermes-tenuo",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "tenuo-ai",
     "url": "https://github.com/tenuo-ai"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-tenuo
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-tenuo
 </div>
 
 <main id="main">
@@ -155,10 +164,10 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Tenuo for Hermes Agent</h2>
+    <h2 id="readme-tenuo-for-hermes-agent">Tenuo for Hermes Agent</h2>
 <p><strong>Let Hermes work on its own, with rules it can't simply ignore.</strong></p>
 <p>Instructions in a prompt are requests. A model can forget them, misread them, or be talked out of them by a web page or email it reads. hermes-tenuo checks each tool call in code, before it runs, against a signed, expiring permission you create. A call outside it never reaches the tool, and Hermes is told why. With that in place you can leave Hermes to run a nightly job, share one bot with a team, or hand a subagent a single task.</p>
-<h3>What you can do</h3>
+<h3 id="readme-what-you-can-do">What you can do</h3>
 <ul>
 <li><strong>Allow only the tools a task needs.</strong> Anything not on the list, such as <code>terminal</code> or <code>write_file</code>, is refused.</li>
 <li><strong>Limit the arguments too.</strong> Read files only under <code>/data/reports</code>, write only under <code>/tmp/nightly</code>, keep a number in a range. Path checks resist <code>../</code> tricks.</li>
@@ -182,18 +191,18 @@
 </thead>
 <tbody><tr>
 <td>Limit tools, files and duration for a task</td>
-<td><a href="#try-tenuo-warrants">Try Tenuo warrants</a></td>
+<td><a href="#readme-try-tenuo-warrants">Try Tenuo warrants</a></td>
 </tr>
 <tr>
 <td>Let your remote Hermes work in a folder on your laptop</td>
-<td><a href="#try-hands">Try Hands</a></td>
+<td><a href="#readme-try-hands">Try Hands</a></td>
 </tr>
 <tr>
 <td>Wrap MCP servers you already use and trace scoped calls</td>
-<td><a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/mcp-wrapper.md">Verify delegated MCP calls</a></td>
+<td><a href="https://github.com/tenuo-ai/hermes-tenuo/blob/HEAD/docs/mcp-wrapper.md">Verify delegated MCP calls</a></td>
 </tr>
 </tbody></table>
-<h3>Try Tenuo warrants</h3>
+<h3 id="readme-try-tenuo-warrants">Try Tenuo warrants</h3>
 <p>Let a research task search without writing files, keep a reporting session to its
 reports folder, or give a delegated agent fewer permissions than its parent. The
 limits are checked before the tool handler runs.</p>
@@ -219,11 +228,11 @@ that profile. In ordinary sessions, installing the plugin alone does not activat
 or explore <a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/reference.md#scoping-arguments">argument constraints and delegation</a>.
 Tool-call authorization checks the calls and arguments it covers; Hands adds
 an OS sandbox for work on the connected device.</p>
-<h3>Give your remote Hermes hands</h3>
+<h3 id="readme-give-your-remote-hermes-hands">Give your remote Hermes hands</h3>
 <p><strong>Your Hermes lives on a server. Your project is on your laptop.</strong></p>
 <p>Open the Hermes chat you already use, connect a folder, and ask it to get to work.
 You keep the same agent, memory and skills. Hands needs no manually minted warrant.</p>
-<h4>From your chat to your local files</h4>
+<h4 id="readme-from-your-chat-to-your-local-files">From your chat to your local files</h4>
 <p>Ask Hermes:</p>
 <blockquote>
 <p>Run the tests in this folder. Fix the invoice calculation without changing
@@ -247,7 +256,7 @@ failure, review local changes, or write a script for files in the shared folder.
 Press <strong>Ctrl-C on your laptop to end access</strong>. Commands and results are sent to
 your remote Hermes and its model; keep private files out with
 <a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/hands-first-session.md#preview-and-keep-private-files-out">personal exclusions</a>.</p>
-<h3>Try Hands</h3>
+<h3 id="readme-try-hands">Try Hands</h3>
 <p>You'll need a running Hermes with terminal-provider and tool-middleware support,
 and a Mac or Linux laptop with Python 3. macOS uses its built-in sandbox;
 Linux needs <a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/reference.md#hands-let-your-servers-agent-use-your-own-machine">bubblewrap</a>.
@@ -279,7 +288,7 @@ in invoice.py without changing the tests, then rerun the tests.</p>
 sharing terminal, then <code>/hands off</code> in chat to return tools to the server.
 <code>/hands off</code> alone changes routing; it does not end the laptop grant.</p>
 <p><strong><a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/hands-first-session.md">Troubleshooting and the full walkthrough →</a></strong></p>
-<h3>Keep using the Hermes you know</h3>
+<h3 id="readme-keep-using-the-hermes-you-know">Keep using the Hermes you know</h3>
 <p>Hands adds a local workspace to your existing remote Hermes. Your laptop connects
 outward, so it needs no incoming port or SSH server. You approve the connection
 locally and can switch the conversation back to server tools when you're done.</p>
@@ -290,16 +299,16 @@ conversation. Browser and MCP tools stay on the server.</p>
 choose <code>/hands setup online</code> explicitly. Linux online shares also require
 Landlock ABI 6. Secret redaction is best effort; exclude files that must not be
 sent to Hermes or its model.</p>
-<h3>Delegate between Hermes agents (preview)</h3>
+<h3 id="readme-delegate-between-hermes-agents-preview">Delegate between Hermes agents (preview)</h3>
 <p>One Hermes can hand a bounded task to another over native A2A with <code>tenuo_delegate</code>. The receiver
 gets a signed, short-lived grant held by its own key, covering only the tools and argument values you
 name, and checks it before its model sees the task and at every tool call.
 <a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/a2a-delegation.md">Set up two agents →</a></p>
-<h3>Share your Hermes with other people</h3>
+<h3 id="readme-share-your-hermes-with-other-people">Share your Hermes with other people</h3>
 <p><a href="https://github.com/tenuo-ai/hermes-guests">Hermes Guests</a> uses Tenuo to let people you
 choose use part of your Hermes from their own Telegram chat, for as long as you choose:
 chat only, or chosen tools narrowed to one device or folder.</p>
-<h3>More</h3>
+<h3 id="readme-more">More</h3>
 <ul>
 <li><a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/reference.md#hands-let-your-servers-agent-use-your-own-machine">Hands settings, platform requirements and troubleshooting</a></li>
 <li><a href="https://github.com/tenuo-ai/hermes-tenuo/blob/main/docs/reference.md#install-into-hermes">Warrants, tool authorization, delegation and advanced configuration</a></li>
@@ -318,37 +327,37 @@ chat only, or chosen tools narrowed to one device or folder.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -359,7 +368,6 @@ chat only, or chosen tools narrowed to one device or folder.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

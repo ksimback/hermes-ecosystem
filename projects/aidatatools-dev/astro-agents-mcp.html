@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="aidatatools-dev/astro-agents-mcp — Hermes Atlas">
-<meta name="twitter:description" content="Astro Agents provides a remote MCP API for astronomical data and calculations based on NASA/JPL DE440 ephemerides. Its tools cover sky conditions, celestial…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=astro-agents-mcp&amp;subtitle=Astronomical+data+MCP+server%3A+NASA%2FJPL+DE440+ephemerides%2C+rise%2Fset+and+twilight%2C+alt-az%2C+Moon%2C+eclipses%2C+planetary+phenomena.+Remote%2C+23+tools%2C+SHA-256+verifiable.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "astro-agents-mcp" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "astro-agents-mcp"
+    }
   ]
 }
 </script>
@@ -39,10 +50,8 @@
   "url": "https://hermesatlas.com/projects/aidatatools-dev/astro-agents-mcp",
   "codeRepository": "https://github.com/aidatatools-dev/astro-agents-mcp",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "aidatatools-dev",
     "url": "https://github.com/aidatatools-dev"
   },
@@ -154,7 +163,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Astro Agents: astronomical data MCP server (NASA/JPL DE440)</h2>
+    <h2 id="readme-astro-agents-astronomical-data-mcp-server-nasajpl-de440">Astro Agents: astronomical data MCP server (NASA/JPL DE440)</h2>
 <p><strong>Research-grade astronomical data &amp; computation API — NASA/JPL DE440 ephemerides for any date, past, present or future, reproducible and SHA-256 verifiable.</strong></p>
 <p>Astro Agents — a research-grade, verifiable astronomical data and computation API for developers, researchers and astronomy, calendar, observation and data applications. From the NASA/JPL DE440 ephemeris: sunrise, sunset and twilight, altitude and azimuth, observation windows, the Moon's phase and distance, the day's sky for a place, planetary positions (geocentric &amp; heliocentric, ecliptic &amp; equatorial), angular separations, longitude time series, eclipses with local circumstances, planetary phenomena, seasons, time scales and coordinate conversion, and a to-the-minute celestial event calendar (solar and lunar eclipses, stations, lunations), 1800-2200. Any date — past, present or future — reproducible: no LLM, historical time zones resolved for you, every result SHA-256 hashed and checkable, accuracy benchmarked against NASA/JPL Horizons. A free key with an email, plans by card, or, for software agents, prepaid credits or pay per call in USDC (x402, MPP). Data only — no predictions, never a signal or forecast.</p>
 <ul>
@@ -165,7 +174,7 @@
 <li><strong>Accuracy:</strong> benchmarked against NASA/JPL Horizons (<a href="https://astro-agent.dev/benchmark.md">benchmark.md</a>)</li>
 <li><strong>Tags:</strong> astronomy, ephemeris, nasa-jpl, celestial-events, data</li>
 </ul>
-<h3>Connect</h3>
+<h3 id="readme-connect">Connect</h3>
 <p>Claude Code:</p>
 <pre><code class="language-bash">claude mcp add --transport http astro-agents https://astro-agent.dev/mcp
 # with a key (free key on https://astro-agent.dev/pricing):
@@ -183,11 +192,11 @@ claude mcp add --transport http astro-agents https://astro-agent.dev/mcp --heade
   }
 }
 </code></pre>
-<p>Cline: see <a href="https://github.com/aidatatools-dev/astro-agents-mcp/blob/main/llms-install.md">llms-install.md</a>. LangChain / LangGraph (<code>langchain-mcp-adapters</code>):</p>
+<p>Cline: see <a href="https://github.com/aidatatools-dev/astro-agents-mcp/blob/HEAD/llms-install.md">llms-install.md</a>. LangChain / LangGraph (<code>langchain-mcp-adapters</code>):</p>
 <pre><code class="language-python">MultiServerMCPClient({"astro": {"transport": "streamable_http", "url": "https://astro-agent.dev/mcp"}})
 </code></pre>
-<h3>Tools</h3>
-<h4>For a place and a day</h4>
+<h3 id="readme-tools">Tools</h3>
+<h4 id="readme-for-a-place-and-a-day">For a place and a day</h4>
 <table>
 <thead>
 <tr>
@@ -227,7 +236,7 @@ claude mcp add --transport http astro-agents https://astro-agent.dev/mcp --heade
 <td>Solunar periods for a place and day: major periods around the Moon's upper and lower transits, minor periods around moonrise and moonset, in local time.</td>
 </tr>
 </tbody></table>
-<h4>Positions and angles</h4>
+<h4 id="readme-positions-and-angles">Positions and angles</h4>
 <table>
 <thead>
 <tr>
@@ -257,7 +266,7 @@ claude mcp add --transport http astro-agents https://astro-agent.dev/mcp --heade
 <td>Local time to UTC conversion: convert a local date, time and place into exact Universal Time, with the historical time zone and UTC offset, Delta T, Local Mean Time and true solar time.</td>
 </tr>
 </tbody></table>
-<h4>Calendars and long ranges</h4>
+<h4 id="readme-calendars-and-long-ranges">Calendars and long ranges</h4>
 <table>
 <thead>
 <tr>
@@ -297,7 +306,7 @@ claude mcp add --transport http astro-agents https://astro-agent.dev/mcp --heade
 <td>Sky similarity search: find the past or future dates whose planetary positions best match a reference sky, ranked by a stated angular distance in degrees.</td>
 </tr>
 </tbody></table>
-<h4>Time and coordinates</h4>
+<h4 id="readme-time-and-coordinates">Time and coordinates</h4>
 <table>
 <thead>
 <tr>
@@ -319,11 +328,11 @@ claude mcp add --transport http astro-agents https://astro-agent.dev/mcp --heade
 </tbody></table>
 <p><code>astro_catalog</code> (free) lists every tool with its price and an example; <code>verify_result_hash</code> (free) recomputes a
 result's SHA-256.</p>
-<h3>Example</h3>
+<h3 id="readme-example">Example</h3>
 <p><code>day_summary</code> with <code>{"date": "2026-08-10", "latitude": 48.8566, "longitude": 2.3522}</code> returns the Sun (sunrise, sunset, twilight, golden hour), the Moon (phase,
 illumination, moonrise), the planets observable that night and the next eclipse, in local time with offsets. Full
-real outputs: <a href="examples/">examples/</a>.</p>
-<h3>Pricing and keys</h3>
+real outputs: <a href="https://github.com/aidatatools-dev/astro-agents-mcp/blob/HEAD/examples/">examples/</a>.</p>
+<h3 id="readme-pricing-and-keys">Pricing and keys</h3>
 <ul>
 <li><strong>Free:</strong> each client gets 1 free call on the $0.01-0.02 tools; a free key (Free plan on <a href="https://astro-agent.dev/pricing">https://astro-agent.dev/pricing</a>)
 gives 1,000 calls a month, up to 100 of them on the premium data routes.</li>
@@ -331,12 +340,12 @@ gives 1,000 calls a month, up to 100 of them on the premium data routes.</li>
 <li><strong>Pay per call:</strong> an unpaid paid tool returns a standard x402 offer (USDC on Base or Solana) in <code>structuredContent</code>;
 an x402 MCP client pays and retries with it in <code>_meta["x402/payment"]</code>.</li>
 </ul>
-<h3>Reproducible</h3>
+<h3 id="readme-reproducible">Reproducible</h3>
 <p>No language model computes anything: positions come from NASA/JPL DE440, and every result carries
 <code>meta.input_sha256</code> and <code>meta.result_sha256</code>. The same request returns the same bytes; <code>verify_result_hash</code> (or
 <code>POST https://astro-agent.dev/v1/verify</code>) recomputes the hash. Every convention (frame, refraction, horizon, twilight depth) is stated
 in the result. Data only: no predictions, never a signal or forecast.</p>
-<h3>Server details</h3>
+<h3 id="readme-server-details">Server details</h3>
 <table>
 <thead>
 <tr>
@@ -369,8 +378,8 @@ in the result. Data only: no predictions, never a signal or forecast.</p>
 <td>MIT (this repository); the hosted service has its own <a href="https://astro-agent.dev/terms">terms</a></td>
 </tr>
 </tbody></table>
-<h3>Agent skill</h3>
-<p><a href="https://github.com/aidatatools-dev/astro-agents-mcp/blob/main/skills/astronomy-data/SKILL.md"><code>skills/astronomy-data/SKILL.md</code></a> (<a href="https://agentskills.io">agentskills.io</a> format), also
+<h3 id="readme-agent-skill">Agent skill</h3>
+<p><a href="https://github.com/aidatatools-dev/astro-agents-mcp/blob/HEAD/skills/astronomy-data/SKILL.md"><code>skills/astronomy-data/SKILL.md</code></a> (<a href="https://agentskills.io">agentskills.io</a> format), also
 served at <a href="https://astro-agent.dev/SKILL.md">https://astro-agent.dev/SKILL.md</a> and <a href="https://astro-agent.dev/.well-known/skills/index.json">https://astro-agent.dev/.well-known/skills/index.json</a>: what to call, prices, payment, real examples.</p>
 <p>Support: <a href="https://astro-agent.dev/support">https://astro-agent.dev/support</a></p>
 
@@ -384,9 +393,29 @@ served at <a href="https://astro-agent.dev/SKILL.md">https://astro-agent.dev/SKI
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.5K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
+      </a>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
         <div class="stars">★ 7.1K</div>
@@ -395,26 +424,6 @@ served at <a href="https://astro-agent.dev/SKILL.md">https://astro-agent.dev/SKI
       <a class="related-row" href="/projects/wondelai/skills">
         <div class="stars">★ 4.1K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
-      </a>
-      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
-        <div class="stars">★ 11.5K</div>
-        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
-      </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
-      </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
-      </a>
-      <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 162</div>
-        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -425,7 +434,6 @@ served at <a href="https://astro-agent.dev/SKILL.md">https://astro-agent.dev/SKI
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

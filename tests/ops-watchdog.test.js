@@ -3,14 +3,14 @@ import fs from "node:fs";
 import test from "node:test";
 
 import { WATCHED, LABELS, assessWorkflow, planActions, titleFor } from "../lib/ops-watchdog.js";
+import { runWithGitHub } from "./helpers.js";
 
 const H = 3600 * 1000;
 const now = new Date("2026-11-22T12:00:00Z");
 const ago = (h) => new Date(now - h * H).toISOString();
-const run = (conclusion, hoursAgo, event = "schedule") => ({
+const run = (conclusion, hoursAgo) => ({
   status: "completed",
   conclusion,
-  event,
   created_at: ago(hoursAgo),
   html_url: `https://example.invalid/run/${hoursAgo}`,
 });
@@ -46,9 +46,31 @@ test("a workflow that stops running goes red once past its gap", () => {
   assert.match(stale.reason, /stopped running/);
 });
 
-test("event filter ignores issue-triggered runs", () => {
-  const entry = { file: "validate-repo-suggestion.yml", maxGapHours: 36, events: ["schedule"] };
-  assert.equal(assessWorkflow(entry, [run("failure", 1, "issues"), run("success", 5)], now).healthy, true);
+test("a six-hourly workflow may skip a day of runs, as GitHub regularly does", () => {
+  const monitor = WATCHED.find((entry) => entry.file === "release-monitor.yml");
+  assert.equal(assessWorkflow(monitor, [run("success", 27)], now).healthy, true);
+  assert.equal(assessWorkflow(monitor, [run("success", 48)], now).healthy, false);
+});
+
+test("the watchdog does not report its own gap once it is running again", () => {
+  const self = WATCHED.find((entry) => entry.file === "ops-watchdog.yml");
+  assert.equal(assessWorkflow(self, [run("success", 100)], now).healthy, true);
+  assert.equal(assessWorkflow(self, [run("failure", 1)], now).healthy, false);
+});
+
+test("intake health is read from the daily sweep alone, however many issue runs there are", () => {
+  const recent = (conclusion) => ({ ...run(conclusion, 0), created_at: new Date().toISOString() });
+  const { status, stderr, writes } = runWithGitHub("scripts/ops-watchdog.js", {
+    routes: [
+      ["validate-repo-suggestion.yml/runs.*&event=schedule", { workflow_runs: [recent("failure")] }],
+      ["/actions/workflows/", { workflow_runs: [recent("success")] }],
+      ["GET /issues", []],
+    ],
+  });
+  assert.equal(status, 0, stderr);
+  assert.deepEqual(writes.filter((w) => w.path === "/issues").map((w) => w.body.title), [
+    titleFor(WATCHED.find((entry) => entry.file === "validate-repo-suggestion.yml")),
+  ]);
 });
 
 test("no runs yet is not an alarm", () => {

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="basilisk-labs/agentplane-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="This plugin acts as a transport adapter to bridge AgentPlane with Hermes as a native worker-lane. It manages the execution of AgentPlane tasks while Hermes…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agentplane-hermes-plugin&amp;subtitle=%F0%9F%94%8C+Hermes+plugin+for+spawning+AgentPlane+as+an+external+worker+lane.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "agentplane-hermes-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "agentplane-hermes-plugin"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "This plugin acts as a transport adapter to bridge AgentPlane with Hermes as a native worker-lane. It manages the execution of AgentPlane tasks while Hermes maintains ownership of Kanban task state and LLM episodes.",
   "url": "https://hermesatlas.com/projects/basilisk-labs/agentplane-hermes-plugin",
   "codeRepository": "https://github.com/basilisk-labs/agentplane-hermes-plugin",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "basilisk-labs",
     "url": "https://github.com/basilisk-labs"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>agentplane-hermes-plugin
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>agentplane-hermes-plugin
 </div>
 
 <main id="main">
@@ -155,9 +164,9 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>AgentPlane Hermes Plugin</h2>
+    <h2 id="readme-agentplane-hermes-plugin">AgentPlane Hermes Plugin</h2>
 <p><a href="https://github.com/basilisk-labs/agentplane-hermes-plugin/actions/workflows/ci.yml"><img src="https://github.com/basilisk-labs/agentplane-hermes-plugin/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/basilisk-labs/agentplane-hermes-plugin/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://github.com/basilisk-labs/agentplane"><img src="https://img.shields.io/badge/AgentPlane-0.7.6%2B-111827" alt="AgentPlane" loading="lazy" decoding="async"></a></p>
 <p>Hermes native worker-lane bridge for AgentPlane protocol v2.</p>
 <p>The division of responsibility is deliberate:</p>
@@ -169,7 +178,7 @@ repository routing, verification, publication, integration, and the terminal dec
 <li>The plugin is a transport adapter. It never edits AgentPlane task files, reconstructs lifecycle
 transitions from prose, or writes directly to the Hermes database.</li>
 </ul>
-<h3>Commands</h3>
+<h3 id="readme-commands">Commands</h3>
 <p>The plugin registers one native Hermes command group:</p>
 <pre><code class="language-bash">hermes agentplane doctor --json
 hermes agentplane run
@@ -191,7 +200,7 @@ inside a Hermes conversation without copying a state fingerprint or running a te
 It signs only the packet's exact <code>operator_action.approval_receipt.request</code>, substitutes only the
 receipt placeholder in the supplied argv, executes it, and requests a fresh packet. Provider merge
 packets deliberately have no executable argv and are rejected by this bridge.</p>
-<h3>Runtime contract</h3>
+<h3 id="readme-runtime-contract">Runtime contract</h3>
 <p>Hermes must expose <code>register_worker_lane(match, spawn_fn)</code> and plugin CLI discovery. The runtime
 also needs AgentPlane 0.7.6 or newer and the following configuration:</p>
 <pre><code class="language-bash">export AGENTPLANE_HERMES_LANE_REGISTRY=/opt/agentplane/lane-registry.json
@@ -227,7 +236,7 @@ AGENTPLANE_HERMES_APPROVAL_RECEIPT_BRIDGE=1
 </code></pre>
 <p>The third assertion is emitted only when the trusted host process loaded a valid Ed25519 key. The
 private key variable itself is never forwarded.</p>
-<h3>Approval and autonomous side effects</h3>
+<h3 id="readme-approval-and-autonomous-side-effects">Approval and autonomous side effects</h3>
 <p>The primary AgentPlane plan always requires an explicit user decision. The user invokes
 <code>/agentplane_approve</code> from Hermes, and the trusted plugin records the signed, short-lived,
 state-bound receipt. The LLM cannot infer approval from prose or manufacture this receipt.</p>
@@ -235,7 +244,7 @@ state-bound receipt. The LLM cannot infer approval from prose or manufacture thi
 another Hermes prompt. <code>policy</code> allows only <code>allow_operations</code>; <code>all</code> allows every side effect
 except <code>deny_operations</code>; the denylist wins. Drift, unconfigured or denied effects, provider merge,
 destructive or credential boundaries, and unsafe authority recovery still return to the user.</p>
-<h3>Lane registry</h3>
+<h3 id="readme-lane-registry">Lane registry</h3>
 <p>Cards must carry an explicit AgentPlane task id in <code>agentplane_task_id</code>, <code>agentplaneTaskId</code>, or
 <code>metadata.agentplane.task_id</code>. A Hermes card id is never treated as an AgentPlane task id.</p>
 <pre><code class="language-json">{
@@ -271,7 +280,7 @@ destructive or credential boundaries, and unsafe authority recovery still return
 Hermes <code>kanban heartbeat</code> lifecycle command with the current run id before and after the episode and
 periodically while it runs. A rejected heartbeat aborts result submission, preventing a stale run
 from writing into a newer AgentPlane exchange.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Copy or install this package into a Hermes plugin path and enable <code>agentplane</code> in Hermes config:</p>
 <pre><code class="language-bash">mkdir -p ~/.hermes/plugins/agentplane
 cp -R __init__.py agentplane_hermes_plugin plugin.yaml ~/.hermes/plugins/agentplane/
@@ -290,12 +299,12 @@ cp -R __init__.py agentplane_hermes_plugin plugin.yaml ~/.hermes/plugins/agentpl
 </ul>
 <p>AgentPlane's own <code>agentplane hermes doctor --json</code> additionally checks the repository workflow and
 the protocol assertion passed by this plugin.</p>
-<h3>Completion</h3>
+<h3 id="readme-completion">Completion</h3>
 <p>The Hermes root card may close only from an AgentPlane
 <code>agentplane.hermes.terminal-attestation.v1</code> whose canonical route outcome is <code>done</code>. A local
 <code>status=DONE</code> or <code>verification=ok</code> check is insufficient because provider, integration, ACR, or
 cleanup work may still remain.</p>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -313,37 +322,37 @@ python -m pytest
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -354,7 +363,6 @@ python -m pytest
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

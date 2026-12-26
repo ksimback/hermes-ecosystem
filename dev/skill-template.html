@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/skill-template">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Skill+Authoring+Template&amp;subtitle=A+copy-paste+SKILL.md+with+annotated+frontmatter+%E2%80%94+no+Python.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "A copy-paste SKILL.md with annotated frontmatter and a finished example — write a Hermes skill with no Python.",
   "image": "https://hermesatlas.com/api/og?title=Skill+Authoring+Template&subtitle=A+copy-paste+SKILL.md+with+annotated+frontmatter+%E2%80%94+no+Python.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/skill-template" }
@@ -201,13 +201,13 @@ branch list stays readable after a round of PRs.
    (usually `origin/main`). Switch to it: `git checkout main`.
 3. Update it: `git pull --ff-only`.
 4. List merged branches, excluding the current one and main:
-   `git branch --merged | grep -vE '^\*|main|master'`.
+   `git branch --merged | grep -vE '^\*|^ *(main|master)$'`.
 5. Show that list to the user and confirm before deleting.
 6. Delete each: `git branch -d &lt;branch&gt;`.
 
 ## Examples
 ```
-$ git branch --merged | grep -vE '^\*|main|master'
+$ git branch --merged | grep -vE '^\*|^ *(main|master)$'
   feature/login-form
   fix/typo
 $ git branch -d feature/login-form fix/typo
@@ -255,5 +255,7 @@ Deleted branch fix/typo (was e4f5g6h).
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

@@ -9,13 +9,14 @@ deploy).
 
 | When | What runs | What it catches |
 |---|---|---|
-| Pre-merge | Existing workflows (`audit-repos`, `validate-repo-suggestion`, Vercel preview build) | Schema errors, dead repos, build failures, bad submissions |
+| Pre-merge | `test.yml`, `smoke-test-pr.yml`, `validate-repo-suggestion.yml`, Vercel preview build | Invalid data files, build failures, broken previews, bad submissions |
 | Post-deploy | `post-deploy-smoke.yml` | Stale release data, unhealthy chat/stars/OG contracts, drift between `data/repos.json` and rendered HTML, missing project pages, broken sitemap/RSS, 404s, and broken internal links |
 
 The post-deploy smoke test runs automatically on every push to `main` that
 touches site-affecting files. Results show up as a commit status next to
-the Vercel deploy. Failures open (or update) a tracking issue labeled
-`smoke-test-failure` so nothing rots silently in the Actions tab.
+the Vercel deploy. Failures open (or update) an issue titled "Smoke test
+failure on production", labeled `workflow-issue`, so nothing rots silently in
+the Actions tab.
 
 ## Running the smoke test locally
 
@@ -48,58 +49,66 @@ the existing ones don't catch.
 
 ### 1. Critical pages return 2xx
 
-Hits `/`, `/guide/`, `/lists/`, `/reports/`, `/privacy/`, `/sitemap.xml`,
-`/rss.xml`, `/robots.txt`. Catches:
+Hits `/`, `/ecosystem/`, `/guide/`, `/lists/`, `/skills/`, `/plugins/`,
+`/use-cases/`, `/reports/`, `/privacy/`, `/sitemap.xml`, `/rss.xml`,
+`/robots.txt`. Catches:
 
 - A redirect chain breaking
 - A build skipping a top-level page
 - Vercel routing config (`vercel.json`) regressing
 - A page rename that wasn't propagated to the menu
 
-### Public API and release contracts are semantically healthy
+### 2. Public API and release contracts are semantically healthy
 
 Checks Ask the Atlas, stars, star history, and OG image responses rather than
-accepting HTTP 200 alone. On production it also compares
-`/data/latest-release.json` with the latest stable calendar-tagged release from
-`NousResearch/hermes-agent`; preview runs compare the deployed artifact with the
-PR checkout. This catches a release that reached `research/` but never reached
-the RAG artifact or generated site.
+accepting HTTP 200 alone. The chat check passes only when the response names
+the model that answered, because `/api/chat` also returns 200 when every model
+is down. On production it also compares `/data/latest-release.json` with the
+latest stable release of `NousResearch/hermes-agent`; preview runs compare the
+deployed artifact with the PR checkout. This catches a release that reached
+`research/` but never reached the RAG artifact or generated site.
 
-### 2. Homepage category counts match `data/repos.json`
+### 3. Generated discovery artifacts are current
 
-For each `<section class="cat" data-category="...">` on the homepage, asserts
+Asserts that `/sitemap.xml` has a `lastmod` within the last 30 days and that
+`/llms.txt` states this checkout's catalog size. Catches a build that stopped
+running.
+
+### 4. `/ecosystem/` category counts match `data/repos.json`
+
+For each `<section class="cat" data-category="...">` on `/ecosystem/`, asserts
 the count in `<span class="cat-count-n">N</span>` equals the number of repos
-in `data/repos.json` with that category. Catches:
+in `data/repos.json` with that category. The page is generated, so the fix for
+a mismatch is to rerun `build-pages.yml`. Catches:
 
-- The exact drift that bit PR #231 (bumped JSON, forgot to bump the
-  homepage count span)
-- A category renamed in JSON but not on homepage
-- A category added in JSON with no homepage section yet
+- A catalog change whose page rebuild failed or never ran
+- A category in JSON with no section on the page
 
-### 3. Project pages return 2xx (sample + recent)
+### 5. Project pages return 2xx (newest + random)
 
-Hits a sample of `/projects/<owner>/<repo>` URLs - all entries newer than
-14 days plus a random 25 from the rest. Catches:
+Hits `/projects/<owner>/<repo>` for the 25 newest entries (the end of
+`data/repos.json`) plus 25 random others; `--sample` changes both numbers.
+Catches:
 
 - `build-pages.js` skipped a repo
 - A renamed `owner` or `repo` field left a stale page reference
 - Vercel cache serving a stale 404 for a new project
 
-### 4. Sitemap covers every project URL in `data/repos.json`
+### 6. Sitemap covers every project URL in `data/repos.json`
 
 Parses `/sitemap.xml`, extracts every `<loc>` starting with `/projects/`,
 asserts every repo in `data/repos.json` has a corresponding entry.
 Catches sitemap generation drift.
 
-### 5. RSS feed is well-formed
+### 7. RSS feed is well-formed
 
 Quick XML well-formedness check on `/rss.xml`. Catches broken templating in
 the RSS generator without needing a full XML schema validator.
 
-### 6. Sample of internal links from homepage resolve
+### 8. Sample of internal links resolve
 
-Pulls every `<a href="/...">` on the homepage, samples 25, asserts each
-resolves. Catches stale internal anchor refs (e.g. a list URL pointing at a
+Pulls every `<a href="/...">` on the homepage and `/ecosystem/`, samples 25,
+asserts each resolves. Catches stale internal anchor refs (e.g. a list URL pointing at a
 slug we renamed).
 
 ## Adding a check
@@ -108,7 +117,7 @@ Open `scripts/smoke-test-prod.js`. Each check is a `section("label", async () =>
 block. Add a new one following the pattern:
 
 ```js
-await section("7. My new check description", async () => {
+await section("9. My new check description", async () => {
   // ...do the check...
   if (somethingIsBroken) {
     fail("specific check id", "what went wrong", "extra detail for triage");
@@ -119,7 +128,9 @@ await section("7. My new check description", async () => {
 ```
 
 Use unique strings for the check ID - the allow-list mechanism uses substring
-match on it.
+match on it. A request that throws fails its section and the remaining checks
+in that section are skipped; wrap independent checks in `attempt("check id", fn)`
+to keep them apart.
 
 ## Acknowledged failures
 
@@ -128,26 +139,15 @@ to fix, we acknowledge it via the `SMOKE_ALLOW_FAILURES` env var in the
 workflow. Acknowledgements convert FAIL → WARN (still reported, doesn't
 block CI).
 
-**Current acknowledgements** (audit quarterly; either fix or document why
-they're permanent):
-
-| Check ID | What | Fix path |
-|---|---|---|
-| `/lists/` | The `/lists/` index page 404s; only `/lists/<slug>` pages exist | Decide: build a list-index page, or remove from critical-pages set |
-| `Core & Official count` | Homepage shows 5 in Core & Official; `data/repos.json` has 6 entries | Bump `<span class="cat-count-n">` from 5 to 6 in `index.html` Core & Official section |
-
-When adding or removing entries from this list, **update the comment block in
-`.github/workflows/post-deploy-smoke.yml` to match.** That comment block is
-the human-readable triage source for what we're knowingly carrying.
-
 ## Pre-merge gates that already exist
 
 These run on PRs and pushes:
 
 | Workflow | What it does |
 |---|---|
-| `validate-repo-suggestion.yml` | Validates incoming repo-suggestion issues, generates a PR if they pass |
-| `audit-repos.yml` | Periodic dead-repo check (GraphQL against GitHub) |
+| `test.yml` | Rebuilds the pages from the PR's own data, then lints and runs the full unit suite |
+| `smoke-test-pr.yml` | Runs the production smoke test against the PR's Vercel preview |
+| `validate-repo-suggestion.yml` | Validates incoming repo-suggestion issues; publishes a repo that raises no warnings, opens a draft PR for a maintainer otherwise |
 | `audit-summaries.yml` | Weekly LLM audit of generated summaries against current READMEs |
 | `build-pages.yml` | Rebuilds project pages on push to `main` |
 | `rebuild-chunks.yml` | Rebuilds the RAG chunks corpus on source changes/dispatch and reconciles daily at 06:20 UTC |
@@ -157,53 +157,28 @@ These run on PRs and pushes:
 
 In priority order, these are worth adding when the site complexity warrants:
 
-### High value, low cost
-
-1. **JSON schema validation for `data/repos.json`** as a PR gate. Catch
-   missing required fields, invalid category names, duplicates, and bad
-   URLs *before* CI merges them. Add a `pre-commit` hook or a tiny
-   `validate-repos.yml` workflow that runs on PRs touching `data/repos.json`.
-   Failure mode it would catch: a bad entry that builds but produces a
-   misshapen project page.
-
-2. **Run the smoke test against the Vercel preview deploy on every PR**, not
-   just on `main` after deploy. Today the smoke test runs *after* merge,
-   which means a regression has to be caught and reverted. If it ran on the
-   preview URL, we'd catch the regression in the PR review cycle.
-   Implementation: add a second job in `post-deploy-smoke.yml` triggered on
-   `pull_request`, with `base` set to the Vercel preview URL pulled from
-   the deploy event.
-
-3. **Daily scheduled smoke run** (cron). Catches drift introduced by
-   external sources (a project repo we list got deleted; GitHub renamed an
-   org; Vercel cache poisoned). Already a known pattern via `audit-repos`.
-
 ### Medium value, medium cost
 
-4. **HTML lint** on PRs. Use `html-validate` or similar to catch broken
+1. **HTML lint** on PRs. Use `html-validate` or similar to catch broken
    markup, unclosed tags, missing alt text, etc. The site is hand-edited
    HTML; this is a real failure mode.
 
-5. **Lighthouse CI** as a PR comment. Track Core Web Vitals trends so we
+2. **Lighthouse CI** as a PR comment. Track Core Web Vitals trends so we
    notice when something regresses page load or accessibility.
 
-6. **Visual regression test** on the homepage and a sample of project pages
+3. **Visual regression test** on the homepage and a sample of project pages
    (Playwright + Percy or Argos). Worth it if you start doing meaningful
    CSS/layout work; overkill until then.
 
 ### Lower priority / situational
 
-7. **API smoke test** for `/api/chat` (the RAG chatbot). Needs an
-   `NOUS_API_KEY` secret in the workflow and consumes credits, so add
-   only if the chatbot becomes load-bearing for the value proposition.
-
-8. **External-link audit** (separate workflow, daily). Walk `data/repos.json`
+4. **External-link audit** (separate workflow, daily). Walk `data/repos.json`
    URLs and a sample of citation links in `research/` markdown. Distinct
    from `check-dead-repos.js` (which only checks the repo entries
    themselves); this would cover documentation rot.
 
-9. **Status page** at `/status` (or a separate domain) that shows the last
-   smoke run, last `build-pages` run, and any open `smoke-test-failure`
+5. **Status page** at `/status` (or a separate domain) that shows the last
+   smoke run, last `build-pages` run, and any open `workflow-issue`
    issues. Useful once we get other people contributing.
 
 ## When the smoke test fails
@@ -213,8 +188,8 @@ In priority order, these are worth adding when the site complexity warrants:
 3. If it's a real regression: revert the offending commit or push a fix
 4. If it's a flake (network blip): rerun the workflow
 5. If it's a known-issue we're deferring: add it to `SMOKE_ALLOW_FAILURES`
-   in `.github/workflows/post-deploy-smoke.yml` with a comment in the
-   triage block above explaining why and what would resolve it
+   in `.github/workflows/post-deploy-smoke.yml` with a comment
+   explaining why and what would resolve it
 
-The tracking issue (labeled `smoke-test-failure`) gets a new comment per
-failed run, so check the timestamp before assuming it's the most recent.
+The tracking issue gets a new comment per failed run, so check the timestamp
+before assuming it's the most recent.

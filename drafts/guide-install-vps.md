@@ -42,7 +42,7 @@ Exposing the dashboard or API server on a VPS means a non-loopback bind, and tha
 
 ## Using the VPS from your desktop and phone
 
-- **Hermes Desktop** connects to the VPS as a remote gateway: keep `hermes serve` running on the VPS (systemd), then add it under Settings → Gateways in the app — OAuth (Nous Portal) is the preferred provider for a VPS backend. One connection serves every profile on the box.
+- **Hermes Desktop** connects to the Hermes gateway running on the VPS, through its Webapp listener on port 9120. Keep that port on loopback, put HTTPS in front of it with Tailscale Serve or Cloudflare Tunnel, register the address with `hermes webapp register --public-url` for Nous Portal sign-in, then add the `https://` URL under Settings → Machines in the app. One connection serves every profile on the box.
 - **Phone**: configure the messaging gateway (`hermes gateway setup`) and talk to your agent over Telegram/Discord/WhatsApp — the reason most people put Hermes on a VPS in the first place.
 
 ## FAQ
@@ -55,6 +55,6 @@ Exposing the dashboard or API server on a VPS means a non-loopback bind, and tha
 
 **Is it safe to expose the Hermes dashboard on a VPS?** Only behind the mandatory auth gate — OAuth (Nous Portal) for public reachability; username/password strictly for LAN/VPN; or keep it loopback-only behind an SSH tunnel. `--insecure` no longer bypasses anything.
 
-**Can Hermes Desktop connect to my VPS?** Yes — run `hermes serve` on the VPS and add it as a remote gateway in Desktop's Settings → Gateways, protected by OAuth.
+**Can Hermes Desktop connect to my VPS?** Yes — keep the Hermes gateway running on the VPS with its Webapp listener behind HTTPS and Nous Portal OAuth, then add its URL in Desktop's Settings → Machines. One connection serves every profile on the box.
 
 **How do I update Hermes on the VPS?** Docker: `docker pull nousresearch/hermes-agent:latest`, then recreate the container (data persists in `~/.hermes`). Direct install: `hermes update`.

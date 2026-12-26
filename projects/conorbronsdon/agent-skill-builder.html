@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="conorbronsdon/agent-skill-builder — Hermes Atlas">
-<meta name="twitter:description" content="agent-skill-builder creates Claude Code skills and can target the portable Agent Skills core. It includes separate validators for each runtime, plus a weekly…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-skill-builder&amp;subtitle=A+skill+that+builds+agent+skills+%E2%80%94+and+doesn%27t+rot.+Spec-current+frontmatter+plus+a+validator+that+fails+on+drift.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "agent-skill-builder" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "agent-skill-builder"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder",
   "codeRepository": "https://github.com/conorbronsdon/agent-skill-builder",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
@@ -157,22 +166,22 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>agent-skill-builder</h2>
+<h2 id="readme-agent-skill-builder">agent-skill-builder</h2>
 <blockquote>
 <p><strong>Maintenance mode.</strong> This project is stable and receives security fixes. New features aren't planned, but issues and pull requests are still welcome.</p>
 </blockquote>
 <p>A Claude Code-first skill builder with portable Agent Skills validation and drift detection that can fail.</p>
 <p><a href="https://github.com/conorbronsdon/agent-skill-builder/stargazers"><img src="https://img.shields.io/github/stars/conorbronsdon/agent-skill-builder?style=social" alt="GitHub stars" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/conorbronsdon/agent-skill-builder/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-skill-builder"><img src="https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square" alt="Podcast" loading="lazy" decoding="async"></a>
 <a href="https://x.com/ConorBronsdon"><img src="https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&amp;logo=x" alt="X" loading="lazy" decoding="async"></a></p>
-<p><img src="https://raw.githubusercontent.com/conorbronsdon/agent-skill-builder/main/docs/demo.gif" width="820" alt="Terminal demo showing the validator pass valid skills and fail a deliberately broken one."></p>
+<p><img src="https://raw.githubusercontent.com/conorbronsdon/agent-skill-builder/HEAD/docs/demo.gif" width="820" alt="Terminal demo showing the validator pass valid skills and fail a deliberately broken one." loading="lazy" decoding="async"></p>
 </div>
 
 <hr>
 <p>Skill generators age fast. Frontmatter changes, runtime-specific fields leak into portable skills, and structural validators pass because nobody tested whether they can fail.</p>
 <p><code>agent-skill-builder</code> handles those as explicit design decisions. It builds Claude Code skills by default, can target the portable <a href="https://agentskills.io">Agent Skills</a> core, validates each runtime separately, and checks the live Claude Code field set every week.</p>
-<h3>What it does</h3>
+<h3 id="readme-what-it-does">What it does</h3>
 <p>Describe the skill you want in plain language. The builder decides:</p>
 <ul>
 <li><strong>Runtime</strong>: Claude Code extensions or the portable Agent Skills core.</li>
@@ -187,13 +196,13 @@
 /agent-skill-builder review path/to/SKILL.md
 /agent-skill-builder migrate path/to/legacy-command.md
 </code></pre>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">git clone https://github.com/conorbronsdon/agent-skill-builder
 mkdir -p your-project/.claude/skills
 cp -r agent-skill-builder your-project/.claude/skills/agent-skill-builder
 </code></pre>
 <p>Use <code>~/.claude/skills/</code> instead to make it available across projects. The builder itself uses Claude Code extensions; skills it generates in portable mode stay within the Agent Skills core.</p>
-<h3>Runtime-aware validation</h3>
+<h3 id="readme-runtime-aware-validation">Runtime-aware validation</h3>
 <p>The validator has two profiles. Run it from the <code>agent-skill-builder</code> directory (the clone or the installed copy):</p>
 <pre><code class="language-bash">python3 scripts/validate_skill.py --profile claude-code path/to/skill-dir
 python3 scripts/validate_skill.py --profile agentskills path/to/skill-dir
@@ -221,30 +230,30 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
 </code></pre>
 <p>The PyPI release (<code>pip install skills-ref</code>, 0.1.1) installs the same validator under the command name <code>agentskills</code>, so run <code>agentskills validate path/to/skill-dir</code> instead.</p>
 <p>Both profiles check broken links, unscoped tool grants, argument wiring, duplicate frontmatter keys, unsafe dynamic commands, oversized bodies, scaffold placeholders, and credential-shaped strings. Output is <code>PASS</code> or <code>FAIL</code> with CI-friendly exit codes.</p>
-<h3>Tests that prove the checks can fail</h3>
+<h3 id="readme-tests-that-prove-the-checks-can-fail">Tests that prove the checks can fail</h3>
 <p>The test suite includes paired valid and invalid cases rather than validating only bundled examples:</p>
 <pre><code class="language-bash">python3 -m unittest discover -s tests -v
 </code></pre>
 <p>Coverage includes both runtime profiles, added and removed spec fields, network failures, boolean aliases, named arguments, gated and ungated mutations, dynamic command injection, links, duplicate keys, and credential detection.</p>
-<h3>Staying current</h3>
-<p><a href="https://github.com/conorbronsdon/agent-skill-builder/blob/main/references/claude-code-frontmatter.md">references/claude-code-frontmatter.md</a> is a dated snapshot used during deterministic generation. The <a href="https://github.com/conorbronsdon/agent-skill-builder/blob/main/.github/workflows/spec-drift.yml"><code>spec-drift</code> workflow</a> fetches the official Markdown source weekly and compares the complete frontmatter field set in both directions. Added fields, removed fields, stale snapshots, fetch failures, and parser failures all require maintainer review.</p>
+<h3 id="readme-staying-current">Staying current</h3>
+<p><a href="https://github.com/conorbronsdon/agent-skill-builder/blob/HEAD/references/claude-code-frontmatter.md">references/claude-code-frontmatter.md</a> is a dated snapshot used during deterministic generation. The <a href="https://github.com/conorbronsdon/agent-skill-builder/blob/HEAD/.github/workflows/spec-drift.yml"><code>spec-drift</code> workflow</a> fetches the official Markdown source weekly and compares the complete frontmatter field set in both directions. Added fields, removed fields, stale snapshots, fetch failures, and parser failures all require maintainer review.</p>
 <p>Field equality does not prove semantic equality. The 90-day snapshot review separately rechecks allowed values, limits, defaults, and lifecycle behavior. That boundary is deliberate and documented instead of hidden behind a green CI check.</p>
-<p>Portable rules live in <a href="https://github.com/conorbronsdon/agent-skill-builder/blob/main/references/portable-agent-skills.md">references/portable-agent-skills.md</a>, with the upstream <code>skills-ref</code> validator remaining authoritative for the open standard.</p>
-<h3>Relationship to other tools</h3>
+<p>Portable rules live in <a href="https://github.com/conorbronsdon/agent-skill-builder/blob/HEAD/references/portable-agent-skills.md">references/portable-agent-skills.md</a>, with the upstream <code>skills-ref</code> validator remaining authoritative for the open standard.</p>
+<h3 id="readme-relationship-to-other-tools">Relationship to other tools</h3>
 <ul>
 <li><a href="https://github.com/conorbronsdon/claude-code-skills">claude-code-skills</a> is my collection of production skills. This repository is the hardened home of its skill builder.</li>
 <li>Anthropic's official <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator"><code>skill-creator</code> plugin</a> evaluates output quality through benchmarks and trigger tuning. This repository handles design and structural validation. Use both for skills worth hardening.</li>
 </ul>
-<h3>Author</h3>
+<h3 id="readme-author">Author</h3>
 <p>Authored by <a href="https://github.com/conorbronsdon">Conor Bronsdon</a> · <a href="https://www.linkedin.com/in/conorbronsdon/">LinkedIn</a> · <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-skill-builder">Chain of Thought podcast</a></p>
-<h3>Disclaimer</h3>
+<h3 id="readme-disclaimer">Disclaimer</h3>
 <p><em>This is an independent personal project, not affiliated with, sponsored by, or endorsed by any company. All views expressed are my own.</em></p>
-<h3>More from me</h3>
+<h3 id="readme-more-from-me">More from me</h3>
 <ul>
 <li><a href="https://github.com/conorbronsdon/avoid-ai-writing?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-skill-builder">avoid-ai-writing</a>: a skill that audits and rewrites text to remove AI writing patterns.</li>
 <li><a href="https://conorbronsdon.com/builds/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-skill-builder">What I'm building</a>: agent skills, MCP servers and creator tools.</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -257,9 +266,29 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.5K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
+      </a>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
         <div class="stars">★ 7.1K</div>
@@ -268,26 +297,6 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
       <a class="related-row" href="/projects/wondelai/skills">
         <div class="stars">★ 4.1K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
-      </a>
-      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
-        <div class="stars">★ 11.5K</div>
-        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
-      </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
-      </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
-      </a>
-      <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 162</div>
-        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -298,7 +307,6 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

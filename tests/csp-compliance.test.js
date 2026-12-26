@@ -30,12 +30,9 @@ function walk(dir, acc) {
 const HAND_WRITTEN = [
   path.join(root, "index.html"),
   path.join(root, "404.html"),
+  path.join(root, "about", "index.html"),
   path.join(root, "privacy", "index.html"),
-  path.join(root, "reports", "state-of-hermes-april-2026.html"),
-  path.join(root, "reports", "state-of-hermes-may-2026.html"),
-  path.join(root, "reports", "state-of-hermes-july-2026.html"),
-  path.join(root, "reports", "state-of-hermes-september-2026.html"),
-  path.join(root, "reports", "state-of-hermes-november-2026.html"),
+  ...walk(path.join(root, "reports"), []).filter((file) => path.basename(file) !== "index.html"),
   ...walk(path.join(root, "guide"), []),
   ...walk(path.join(root, "dev"), []).filter((file) =>
     !file.includes(`${path.sep}_repo${path.sep}`) &&
@@ -83,7 +80,7 @@ for (const file of HAND_WRITTEN) {
 }
 
 // ── build-pages.js templates ────────────────────────────────────────────────
-test("build-pages.js emits no inline <script> (src or JSON-LD only) and no style=", () => {
+test("build-pages.js emits no inline <script> (src or JSON-LD only), style= or on*=", () => {
   const src = fs.readFileSync(
     path.join(root, "scripts", "build-pages.js"),
     "utf8",
@@ -106,4 +103,7 @@ test("build-pages.js emits no inline <script> (src or JSON-LD only) and no style
     !/style="/.test(src),
     'build-pages.js emits a style="..." attribute — use a CSS utility class (CSP)',
   );
+
+  const handler = src.match(/\son[a-z]+\s*=\s*["'`]/i);
+  assert.equal(handler, null, `build-pages.js emits an inline event handler (${handler?.[0].trim()}) — wire it in JS (CSP)`);
 });

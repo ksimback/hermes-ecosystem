@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="181079342/hermes-memoss — Hermes Atlas">
-<meta name="twitter:description" content="MemOS Memory Plugin for Hermes Agent connects to a self-hosted MemOS instance to provide persistent memory storage. It enables semantic search, fact…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-memoss&amp;subtitle=hemes+%E7%9A%84memos%E8%AE%B0%E5%BF%86%E6%8F%92%E4%BB%B6&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-memoss" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-memoss"
+    }
   ]
 }
 </script>
@@ -39,10 +50,8 @@
   "url": "https://hermesatlas.com/projects/181079342/hermes-memoss",
   "codeRepository": "https://github.com/181079342/hermes-memoss",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "author": {
-    "@type": "Organization",
     "name": "181079342",
     "url": "https://github.com/181079342"
   },
@@ -147,9 +156,9 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>MemOS Memory Plugin for Hermes Agent</h2>
+    <h2 id="readme-memos-memory-plugin-for-hermes-agent">MemOS Memory Plugin for Hermes Agent</h2>
 <p>A Hermes Agent plugin that connects to a self-hosted <a href="https://github.com/MemTensor/MemOS">MemOS</a> instance for persistent memory storage with semantic search, fact extraction, and multi-dimensional memory.</p>
-<h3>Features</h3>
+<h3 id="readme-features">Features</h3>
 <ul>
 <li><strong>Semantic Search</strong>: Query memories by meaning, not just keywords</li>
 <li><strong>Multi-dimensional Storage</strong>: Text, preference, tool, skill, parameteric memories</li>
@@ -157,7 +166,7 @@
 <li><strong>Prefetch</strong>: Background recall before each turn</li>
 <li><strong>Circuit Breaker</strong>: Handles MemOS API outages gracefully</li>
 </ul>
-<h3>Installation</h3>
+<h3 id="readme-installation">Installation</h3>
 <pre><code class="language-bash"># Install into Hermes plugins directory
 mkdir -p ~/.hermes/plugins/memoss
 cp -r &lt;this-repo&gt;/plugins/memoss/* ~/.hermes/plugins/memoss/
@@ -165,26 +174,26 @@ cp -r &lt;this-repo&gt;/plugins/memoss/* ~/.hermes/plugins/memoss/
 <p>Or clone directly:</p>
 <pre><code class="language-bash">git clone https://github.com/&lt;your-org&gt;/hermes-memoss.git ~/.hermes/plugins/memoss
 </code></pre>
-<h3>Configuration</h3>
-<h4>1. Set Environment Variables (in <code>~/.hermes/.env</code>)</h4>
+<h3 id="readme-configuration">Configuration</h3>
+<h4 id="readme-1-set-environment-variables-in-hermesenv">1. Set Environment Variables (in <code>~/.hermes/.env</code>)</h4>
 <pre><code class="language-bash">MEMOSS_HOST=http://localhost:8002
 MEMOSS_API_KEY=your-api-key   # optional if MemOS AUTH_DISABLED
 MEMOSS_USER_ID=yangzj         # optional, for memory isolation
 MEMOSS_AGENT_ID=hermes        # optional
 </code></pre>
-<h4>2. Enable in config.yaml</h4>
+<h4 id="readme-2-enable-in-configyaml">2. Enable in config.yaml</h4>
 <pre><code class="language-yaml">memory:
   provider: memoss
   memory_enabled: true
 </code></pre>
-<h4>3. Restart Hermes</h4>
+<h4 id="readme-3-restart-hermes">3. Restart Hermes</h4>
 <pre><code class="language-bash"># CLI mode
 hermes
 
 # Gateway mode
 hermes gateway restart
 </code></pre>
-<h3>Tools</h3>
+<h3 id="readme-tools">Tools</h3>
 <table>
 <thead>
 <tr>
@@ -205,7 +214,7 @@ hermes gateway restart
 <td>Delete memory by ID</td>
 </tr>
 </tbody></table>
-<h3>MemOS API Reference</h3>
+<h3 id="readme-memos-api-reference">MemOS API Reference</h3>
 <p>This plugin connects to MemOS APIs:</p>
 <ul>
 <li><code>POST /product/search</code> - Semantic search</li>
@@ -213,13 +222,13 @@ hermes gateway restart
 <li><code>POST /product/delete_memory</code> - Delete memory</li>
 <li><code>POST /product/get_memory</code> - Get all memories for a cube</li>
 </ul>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>MemOS server running (default: <code>http://localhost:8002</code>)</li>
 <li>Python 3.9+</li>
 <li>httpx (included in Hermes venv)</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>Apache-2.0 (same as MemOS)</p>
 
   </section>
@@ -232,37 +241,37 @@ hermes gateway restart
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -273,7 +282,6 @@ hermes gateway restart
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

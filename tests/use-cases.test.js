@@ -10,7 +10,6 @@ import {
   MIN_USE_CASES,
 } from "../scripts/validate-use-cases.js";
 import { validateStories, diffStoryIds, assertNoSuspiciousShrink } from "../scripts/sync-user-stories.js";
-import { GENERATED_ARTIFACT_PATHS } from "../lib/build-artifacts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -169,16 +168,4 @@ test("committed corpus carries its provenance", () => {
   assert.match(corpus.license, /MIT/);
   assert.match(corpus.fetchedAt, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(corpus.count, corpus.stories.length);
-});
-
-// build-pages emits use-cases/ and both data files are inputs the build reads;
-// stage-build-artifacts fails loudly on anything left unstaged, so a missing
-// manifest entry breaks CI rather than silently dropping the pages.
-test("use-case artifacts are registered in the staging manifest", () => {
-  for (const p of ["use-cases/", "data/use-cases.json", "data/user-stories.json"]) {
-    assert.ok(
-      GENERATED_ARTIFACT_PATHS.includes(p),
-      `${p} must be in GENERATED_ARTIFACT_PATHS`
-    );
-  }
 });

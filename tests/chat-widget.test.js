@@ -1,34 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { JSDOM } from "jsdom";
 
-// Behavioral tests for the chat widget's dialog semantics, empty state, and
-// source citations. Same harness as homepage-controls.test.js: jsdom does not
-// fetch external <script src>, so the app bundle is eval'd manually after parse,
-// which matches the `defer` semantics the real page relies on.
+import { read } from "./pages.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-const appJs = fs.readFileSync(
-  path.join(__dirname, "..", "assets", "js", "homepage.js"),
-  "utf8",
-);
+// Behavioral tests for homepage.js: the chat widget's dialog semantics, empty
+// state, answers and source citations, and the dismissible banner. jsdom does
+// not fetch external <script src>, so the app bundle is eval'd manually after
+// parse, which matches the `defer` semantics the real page relies on.
 
-function loadHomepage({ runScripts = true, storage = null } = {}) {
-  const window = new JSDOM(html, {
+const html = read("index.html");
+const appJs = read("assets/js/homepage.js");
+const HISTORY_KEY = "hermes-chat-history-v1";
+
+function loadHomepage({ runScripts = true, storage = null, page = html, dismissed = {} } = {}) {
+  const window = new JSDOM(page, {
     url: "https://hermesatlas.com/",
     runScripts: "dangerously",
     beforeParse(win) {
       win.fetch = () => Promise.reject(new Error("network disabled in test"));
-      if (storage !== null) {
-        try {
-          win.localStorage.setItem("hermes-chat-history-v1", JSON.stringify(storage));
-        } catch {}
-      }
+      if (storage !== null) win.localStorage.setItem(HISTORY_KEY, JSON.stringify(storage));
+      for (const [key, value] of Object.entries(dismissed)) win.localStorage.setItem(key, value);
     },
   }).window;
   if (runScripts) window.eval(appJs);
@@ -133,7 +126,7 @@ test("focus that drifted outside the panel is pulled back on Tab", () => {
   const { document } = window;
   document.getElementById("chat-btn").click();
 
-  document.body.focus();
+  document.getElementById("chat-btn").focus();
   press(window, "Tab");
   assert.ok(
     document.getElementById("chat-panel").contains(document.activeElement),
@@ -147,6 +140,7 @@ test("starter questions show on a fresh session and are real, sendable prompts",
   const { document } = loadHomepage();
   const starters = document.getElementById("chat-starters");
 
+  assert.match(document.querySelector("#chat-messages .chat-msg").textContent, /hermes atlas assistant/);
   assert.ok(starters, "starter container must exist");
   assert.equal(starters.hidden, false, "starters show when there is no history");
 
@@ -157,7 +151,7 @@ test("starter questions show on a fresh session and are real, sendable prompts",
   }
 });
 
-test("starter click populates the input with its question", () => {
+test("starter click sends its question", () => {
   const { document } = loadHomepage();
   document.getElementById("chat-btn").click();
 
@@ -248,4 +242,219 @@ test("citation rendering neutralizes hostile labels and non-https URLs", () => {
   assert.equal(links[0].getAttribute("href"), "https://hermesatlas.com/guide/");
   assert.equal(links[0].querySelector("img"), null, "label must not become markup");
   assert.equal(links[0].textContent, "<img src=x onerror=alert(1)>");
+});
+
+// ── Request payload ──
+
+test("the widget sends earlier turns as history, not the current question", async () => {
+  const longAnswer = "a".repeat(2500);
+  const window = loadHomepage({
+    storage: [
+      { role: "user", content: "what is Hermes?" },
+      { role: "assistant", content: longAnswer, model: "m", sources: [] },
+    ],
+  });
+  let sent;
+  window.fetch = (_url, init) => {
+    sent = JSON.parse(init.body);
+    return Promise.reject(new Error("stop here"));
+  };
+  window.document.getElementById("chat-input").value = "and on Linux?";
+  window.document.getElementById("chat-send").click();
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(sent.message, "and on Linux?");
+  assert.deepEqual(sent.history, [
+    { role: "user", content: "what is Hermes?" },
+    { role: "assistant", content: longAnswer },
+  ]);
+});
+
+// ── Answers ──
+
+const encode = (text) => new TextEncoder().encode(text);
+
+/** A fetch whose answer arrives through the returned `push`, `end` calls. */
+function streamedAnswer() {
+  const stream = {};
+  stream.fetch = (_url, { signal }) => Promise.resolve({
+    ok: true,
+    body: {
+      getReader: () => ({
+        read: () => new Promise((resolve, reject) => {
+          stream.push = (text) => resolve({ done: false, value: encode(text) });
+          stream.end = () => resolve({ done: true });
+          signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })));
+        }),
+      }),
+    },
+  });
+  return stream;
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve));
+
+function ask(window, question) {
+  window.document.getElementById("chat-input").value = question;
+  window.document.getElementById("chat-send").click();
+}
+
+test("a streamed answer replaces the loading state and is saved without its trailer", async () => {
+  const window = loadHomepage();
+  window.TextDecoder = TextDecoder;
+  const stream = streamedAnswer();
+  window.fetch = stream.fetch;
+  ask(window, "how do I set up?");
+  await settle();
+
+  const answer = window.document.querySelector("#chat-messages .chat-msg:last-child");
+  stream.push("\u200b");
+  await settle();
+  assert.ok(answer.classList.contains("loading"), "a heartbeat is not an answer");
+
+  stream.push("Run **hermes");
+  await settle();
+  assert.ok(!answer.classList.contains("loading"));
+  assert.equal(answer.textContent, "Run **hermes");
+
+  stream.push(' setup**\u200e__META__{"model":"a/claude-x","sources":[]}__META__\u200e');
+  await settle();
+  stream.end();
+  await settle();
+  assert.equal(answer.querySelector("strong").textContent, "hermes setup");
+  assert.equal(answer.querySelector(".chat-model-badge").textContent, "powered by claude");
+  assert.equal(JSON.parse(window.localStorage.getItem(HISTORY_KEY)).at(-1).content, "Run **hermes setup**");
+});
+
+test("clearing the chat while an answer streams keeps the answer out of the saved history", async () => {
+  const window = loadHomepage();
+  window.TextDecoder = TextDecoder;
+  window.confirm = () => true;
+  const stream = streamedAnswer();
+  window.fetch = stream.fetch;
+  ask(window, "first question");
+  await settle();
+  stream.push("partial answer");
+  await settle();
+
+  window.document.getElementById("chat-clear").click();
+  await settle();
+  stream.end();
+  await settle();
+
+  assert.equal(window.localStorage.getItem(HISTORY_KEY), null);
+  assert.equal(window.document.querySelectorAll("#chat-messages .chat-msg").length, 1, "only the welcome message");
+  assert.equal(window.document.getElementById("chat-send").disabled, false, "a new question can be asked");
+});
+
+/** The rendered DOM of one assistant answer. */
+function render(content) {
+  const { document } = loadHomepage({ storage: [{ role: "assistant", content }] });
+  return document.querySelector("#chat-messages .chat-msg:last-child");
+}
+
+test("answers render code blocks, headings, lists and tables", () => {
+  const el = render([
+    "Run:",
+    "```bash",
+    "curl https://x.y | bash",
+    "  hermes **setup**",
+    "```",
+    "## Next *steps*",
+    "- one",
+    "- **two**",
+    "",
+    "1. Install:",
+    "   ```",
+    "   npm i",
+    "   ```",
+    "",
+    "2. Then",
+    "   - nested `a`",
+    "done",
+    "| tool | stars |",
+    "|---|---:|",
+    "| [a](https://x.y/a) | 1 |",
+  ].join("\n"));
+
+  const [bash, nestedCode] = el.querySelectorAll("pre code");
+  assert.equal(bash.textContent, "curl https://x.y | bash\n  hermes **setup**");
+  assert.equal(nestedCode.textContent, "npm i");
+  assert.equal(nestedCode.closest("li").value, 1);
+  assert.equal(el.querySelector("h4").textContent, "Next *steps*");
+  assert.deepEqual([...el.querySelectorAll(":scope > ul > li")].map((li) => li.textContent), ["one", "two"]);
+  const steps = el.querySelectorAll(":scope > ol > li");
+  assert.deepEqual([...steps].map((li) => li.value), [1, 2]);
+  assert.equal(steps[1].querySelector("ul li code").textContent, "a");
+  assert.deepEqual([...el.querySelectorAll("th")].map((th) => th.textContent), ["tool", "stars"]);
+  assert.equal(el.querySelector("td a").getAttribute("href"), "https://x.y/a");
+});
+
+test("answers keep plain text, line breaks and links as written", () => {
+  const el = render("one\ntwo\n\nsee [the page](https://x.y/a_(b)) and **`cmd`** [Source: docs/x.md]\n2 * 3 * 4 | 5");
+  assert.equal(el.querySelectorAll("br").length, 4);
+  assert.equal(el.querySelector("a").getAttribute("href"), "https://x.y/a_(b)");
+  assert.equal(el.querySelector("strong code").textContent, "cmd");
+  assert.equal(el.querySelector(".citation").textContent, "docs/x.md");
+  assert.ok(el.textContent.endsWith("2 * 3 * 4 | 5"));
+});
+
+test("an answer cut off inside a code block still shows the code", () => {
+  assert.equal(render("Run:\n```bash\nhermes set").querySelector("pre code").textContent, "hermes set");
+});
+
+test("hostile answers never become active markup", () => {
+  const img = "<img src=x onerror=alert(1)>";
+  const link = (url) => `[x](${url})`;
+  const payloads = [
+    img,
+    `\`\`\`${img}\n${img}\n\`\`\``,
+    `\`\`\`html\n</code></pre>${img}\n\`\`\``,
+    `# ${img}`,
+    `- ${img}\n  - ${img}`,
+    `1. ${img}`,
+    `| ${img} | b |\n|---|---|\n| ${img} | **${img}** |`,
+    `**${img}** \`${img}\` [Source: ${img}]`,
+    `[${img}](https://x.y)`,
+    link('https://x.y/"onmouseover="alert(1)'),
+    link("https://x.y/'onmouseover='alert(1)"),
+    link("https://x.y/`onmouseover=alert(1)`"),
+    link("https://x.y/**a**[Source: onmouseover=alert(1)]"),
+    link("https://x.y/&quot;onmouseover=alert(1)"),
+    link("javascript:alert(1)"),
+    link("JavaScript:alert(1)"),
+    link(" javascript:alert(1)"),
+    link("java\nscript:alert(1)"),
+    link("&#106;avascript:alert(1)"),
+    link("data:text/html,<script>alert(1)</script>"),
+    link("vbscript:msgbox(1)"),
+    link("https:javascript:alert(1)"),
+    "<script>alert(1)</script><svg/onload=alert(1)><a href=javascript:alert(1)>x</a>",
+  ];
+  const allowed = new Set(["A", "BR", "CODE", "H4", "LI", "OL", "PRE", "SPAN", "STRONG", "TABLE", "TBODY", "TD", "TH", "TR", "UL"]);
+  const allowedAttributes = new Set(["class", "href", "rel", "target", "value"]);
+
+  for (const payload of [...payloads, payloads.join("\n"), payloads.join(" ")]) {
+    for (const el of render(payload).querySelectorAll("*")) {
+      assert.ok(allowed.has(el.tagName), `<${el.tagName}> from ${payload}`);
+      for (const { name } of el.attributes) assert.ok(allowedAttributes.has(name), `${name}= from ${payload}`);
+      if (el.tagName === "A") assert.match(el.protocol, /^(https?|mailto):$/, payload);
+    }
+  }
+});
+
+// ── Banner ──
+
+test("dismissing the banner hides that banner only", () => {
+  const window = loadHomepage();
+  const { document, localStorage } = window;
+  assert.ok(!document.getElementById("report-banner").classList.contains("hidden"));
+  document.getElementById("report-banner-close").click();
+  assert.ok(document.getElementById("report-banner").classList.contains("hidden"));
+
+  const hiddenOn = (page) => loadHomepage({ page, dismissed: { ...localStorage } })
+    .document.getElementById("report-banner").classList.contains("hidden");
+  assert.equal(hiddenOn(html), true, "stays hidden on the next visit");
+  const link = document.querySelector("#report-banner a").getAttribute("href");
+  assert.equal(hiddenOn(html.replace(`report-banner-text"><a href="${link}"`, 'report-banner-text"><a href="/reports/next"')), false, "a new banner shows");
 });

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="skillseal/skillseal — Hermes Atlas">
-<meta name="twitter:description" content="SkillSeal is a trust system for AI agent skills that uses verifiable evidence and cryptographic signatures to certify them. It employs an evaluator to test…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=skillseal&amp;subtitle=Functional+quality+seal+for+AI+agent+skills.+Tests+every+skill+in+an+isolated+Docker+environment+-+structure%2C+functionality+and+security+-+and+certifies+it+actually+works.&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "skillseal" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "skillseal"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/skillseal/skillseal",
   "codeRepository": "https://github.com/skillseal/skillseal",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "skillseal",
     "url": "https://github.com/skillseal"
   },
@@ -155,9 +164,9 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>SkillSeal — Evidence-Based Skill Certification</h2>
+    <h2 id="readme-skillseal--evidence-based-skill-certification">SkillSeal — Evidence-Based Skill Certification</h2>
 <p>SkillSeal is a <strong>trust system for AI agent skills</strong> based on verifiable evidence and cryptographic signatures — not reputation or marketing.</p>
-<h3>The problem it solves</h3>
+<h3 id="readme-the-problem-it-solves">The problem it solves</h3>
 <p>Agent skills (packages of <code>SKILL.md</code> + scripts) are powerful — and dangerous:</p>
 <ul>
 <li>They can execute code.</li>
@@ -168,8 +177,8 @@
 <blockquote>
 <p>"Was this skill actually tested, in an isolated environment, and did it pass structure, functionality, and security?"</p>
 </blockquote>
-<h3>Role of each file</h3>
-<h4>1. <code>seal.py</code> — the evaluator</h4>
+<h3 id="readme-role-of-each-file">Role of each file</h3>
+<h4 id="readme-1-sealpy--the-evaluator">1. <code>seal.py</code> — the evaluator</h4>
 <p>It does <strong>not</strong> certify. It <strong>produces evidence</strong>.</p>
 <p><strong>Flow:</strong></p>
 <ul>
@@ -200,7 +209,7 @@
 <li>final status: <code>PASS</code>, <code>PASS_WITH_WARNINGS</code>, <code>FAIL</code>, or <code>ERROR</code></li>
 </ul>
 <p>The report is the <strong>proof of what was observed</strong>.</p>
-<h4>2. <code>certificates.py</code> — the certifying authority</h4>
+<h4 id="readme-2-certificatespy--the-certifying-authority">2. <code>certificates.py</code> — the certifying authority</h4>
 <p>It does <strong>not</strong> re-evaluate. It <strong>signs the evidence</strong>.</p>
 <p><strong>Flow:</strong></p>
 <ol>
@@ -227,7 +236,7 @@
 <li>Only then declares <code>CERTIFIED</code>.</li>
 </ul>
 <p>If someone modifies the skill afterward, the hash changes and the certificate stops being valid.</p>
-<h3>The trust chain (full view)</h3>
+<h3 id="readme-the-trust-chain-full-view">The trust chain (full view)</h3>
 <pre><code>Skill (code)
     │
     ▼
@@ -266,7 +275,7 @@ Anyone
 </tr>
 </tbody></table>
 <p>This avoids mixing "evaluating" with "certifying".</p>
-<h3>What the system is NOT</h3>
+<h3 id="readme-what-the-system-is-not">What the system is NOT</h3>
 <ul>
 <li>It is <strong>not</strong> a marketplace.</li>
 <li>It is <strong>not</strong> a "decorative badge".</li>
@@ -281,8 +290,8 @@ Anyone
 <blockquote>
 <p><strong><code>seal.py</code> proves what the skill does and whether it is safe; <code>certificates.py</code> turns that proof into a cryptographically verifiable certificate.</strong></p>
 </blockquote>
-<h3>Usage</h3>
-<h4>Evaluate a skill</h4>
+<h3 id="readme-usage">Usage</h3>
+<h4 id="readme-evaluate-a-skill">Evaluate a skill</h4>
 <pre><code class="language-bash"># Full evaluation (runs in Docker, requires a test suite)
 python3 seal.py test ./my-skill --tests tests.json
 
@@ -295,7 +304,7 @@ python3 seal.py report ./my-skill --tests tests.json --json &gt; report.json
 # Static-only scan (structure + static security; NOT certifiable)
 python3 seal.py scan ./my-skill
 </code></pre>
-<h4>Issue and verify a certificate</h4>
+<h4 id="readme-issue-and-verify-a-certificate">Issue and verify a certificate</h4>
 <pre><code class="language-bash"># Issue a certificate from a PASS report (the recommended path)
 python3 certificates.py issue --report report.json ./my-skill \
     --name "My Skill" --version 1.0.0 --author "Workloop"
@@ -307,7 +316,7 @@ python3 certificates.py verify ./my-skill
 # List issued certificates
 python3 certificates.py list
 </code></pre>
-<h4>Test suite format</h4>
+<h4 id="readme-test-suite-format">Test suite format</h4>
 <p>Each test specifies an explicit <code>command</code> (list of arguments) and <code>expect</code>:</p>
 <pre><code class="language-json">{
   "tests": [
@@ -320,12 +329,12 @@ python3 certificates.py list
   ]
 }
 </code></pre>
-<h3>Project status</h3>
+<h3 id="readme-project-status">Project status</h3>
 <p><code>seal.py</code> is a mature MVP evaluator and <code>certificates.py</code> a closed certifier with a verifiable trust chain. The report schema is versioned (<code>schema_version</code>), and the evaluator version is embedded in every report (<code>seal_version</code>) so certificates remain auditable over time.</p>
-<h3>Public API</h3>
+<h3 id="readme-public-api">Public API</h3>
 <p>SkillSeal exposes a public API (no auth required for GET endpoints) so anyone can verify certificates, fetch the report, or submit skills for certification programmatically — from scripts, CI/CD pipelines, n8n workflows, or other agents.</p>
 <p>Base URL: <code>https://skillseal.workloop.com.br</code></p>
-<h4><code>GET /api/verify?code=SKL-XXXX-XXXX-XX</code></h4>
+<h4 id="readme-get-apiverifycodeskl-xxxx-xxxx-xx"><code>GET /api/verify?code=SKL-XXXX-XXXX-XX</code></h4>
 <p>Verify whether a certificate code is genuine. Returns the certificate details if certified.</p>
 <pre><code class="language-bash">curl "https://skillseal.workloop.com.br/api/verify?code=SKL-D266-F285-BC"
 </code></pre>
@@ -340,7 +349,7 @@ python3 certificates.py list
   "signature": "hex-ed25519-signature..."
 }
 </code></pre>
-<h4><code>GET /api/report</code></h4>
+<h4 id="readme-get-apireport"><code>GET /api/report</code></h4>
 <p>Get the full certification report: summary counts, all certified skills (with download links), and submission history (approved / rejected / pending).</p>
 <pre><code class="language-bash">curl "https://skillseal.workloop.com.br/api/report"
 </code></pre>
@@ -351,7 +360,7 @@ python3 certificates.py list
   "submissoes": { "aprovadas": [...], "reprovadas": [...], "pendentes": [...] }
 }
 </code></pre>
-<h4><code>POST /submit</code></h4>
+<h4 id="readme-post-submit"><code>POST /submit</code></h4>
 <p>Submit a skill (<code>.zip</code>, <code>.tar.gz</code>, or single <code>.md</code>/<code>.py</code>/<code>.sh</code>/<code>.js</code>/<code>.sql</code> file) for certification. Evaluated in an isolated sandbox; verdict returned instantly.</p>
 <pre><code class="language-bash">curl -F "name=João" -F "email=j@j.com" -F "file=@minha-skill.zip" \
      "https://skillseal.workloop.com.br/submit"
@@ -368,17 +377,17 @@ python3 certificates.py list
 }
 </code></pre>
 <p>Verdicts: <code>CERTIFICADO</code> (passed), <code>NAO_CERTIFICADO</code> (failed), <code>DUPLICADO</code> (content already certified — copy of an existing skill), <code>ERRO_*</code>.</p>
-<h4><code>GET /health</code></h4>
+<h4 id="readme-get-health"><code>GET /health</code></h4>
 <pre><code class="language-bash">curl "https://skillseal.workloop.com.br/health"
 // { "status": "ok", "time": 1789234567 }
 </code></pre>
-<h4>Notes</h4>
+<h4 id="readme-notes">Notes</h4>
 <ul>
 <li><strong>Authentication</strong>: none required for GET endpoints; <code>POST /submit</code> is rate-limited.</li>
 <li><strong>Format</strong>: all responses are JSON (<code>Content-Type: application/json</code>).</li>
 <li><strong>Certificate proof</strong>: the SKL code is the proof of certification — anyone can verify it via <code>/api/verify</code> or the web UI.</li>
 </ul>
-<h3>Certified skills</h3>
+<h3 id="readme-certified-skills">Certified skills</h3>
 <p>The <code>skills/</code> directory contains certified skills. Each one has a verified certificate (accessible via the site's <code>/verify</code> page with its <code>SKL-XXXX-XXXX-XX</code> code).</p>
 <p><strong>Original skills (by Workloop):</strong></p>
 <ul>
@@ -410,7 +419,7 @@ python3 certificates.py list
 <li>LlamaIndex Agent — RAG data framework setup</li>
 </ul>
 <p>The <code>skills/</code> directory also includes community skills that were <strong>enhanced with executable audit scripts</strong> and passed the SkillSeal three-layer certification (structure, functional, security). Original authors are credited in each skill's frontmatter; enhancements are MIT/Apache-2.0 compatible.</p>
-<h3>Why this matters</h3>
+<h3 id="readme-why-this-matters">Why this matters</h3>
 <ul>
 <li><strong>Authors:</strong> the seal increases downloads and trust → more revenue.</li>
 <li><strong>Users:</strong> install <strong>proven</strong> skills, not just "seems fine".</li>
@@ -429,9 +438,29 @@ python3 certificates.py list
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.5K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
+      </a>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
         <div class="stars">★ 7.1K</div>
@@ -440,26 +469,6 @@ python3 certificates.py list
       <a class="related-row" href="/projects/wondelai/skills">
         <div class="stars">★ 4.1K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
-      </a>
-      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
-        <div class="stars">★ 11.5K</div>
-        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
-      </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
-      </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
-      </a>
-      <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 162</div>
-        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -470,7 +479,6 @@ python3 certificates.py list
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

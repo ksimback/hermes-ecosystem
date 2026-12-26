@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>stephenschoettler/hermes-lcm — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-lcm is a context management plugin for Hermes Agent that replaces standard one-shot compression with a SQLite-backed, DAG-based engine. It preserves raw…">
+<meta name="description" content="hermes-lcm is a context management plugin for Hermes Agent that replaces standard one-shot compression with a SQLite-backed, DAG-based engine. It preserves…">
 <link rel="canonical" href="https://hermesatlas.com/projects/stephenschoettler/hermes-lcm">
 <meta property="og:title" content="stephenschoettler/hermes-lcm — Hermes Atlas">
-<meta property="og:description" content="hermes-lcm is a context management plugin for Hermes Agent that replaces standard one-shot compression with a SQLite-backed, DAG-based engine. It preserves raw…">
+<meta property="og:description" content="hermes-lcm is a context management plugin for Hermes Agent that replaces standard one-shot compression with a SQLite-backed, DAG-based engine. It preserves…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/stephenschoettler/hermes-lcm">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="stephenschoettler/hermes-lcm — Hermes Atlas">
-<meta name="twitter:description" content="hermes-lcm is a context management plugin for Hermes Agent that replaces standard one-shot compression with a SQLite-backed, DAG-based engine. It preserves raw…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-lcm&amp;subtitle=Lossless+Context+Management+plugin+for+Hermes+Agent+%E2%80%94+DAG-based+context+engine+that+never+loses+a+message&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-lcm" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-lcm"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/stephenschoettler/hermes-lcm",
   "codeRepository": "https://github.com/stephenschoettler/hermes-lcm",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "stephenschoettler",
     "url": "https://github.com/stephenschoettler"
   },
@@ -156,13 +165,13 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <p align="center">
-  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/main/docs/banner.png" alt="HERMES-LCM" width="800">
+  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/HEAD/docs/banner.png" alt="HERMES-LCM" width="800" loading="lazy" decoding="async">
 </p>
 
 <p><a href="https://github.com/stephenschoettler/hermes-lcm/actions/workflows/ci.yml"><img src="https://github.com/stephenschoettler/hermes-lcm/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/stephenschoettler/hermes-lcm/releases"><img src="https://img.shields.io/github/v/release/stephenschoettler/hermes-lcm" alt="Release" loading="lazy" decoding="async"></a>
 <a href="https://github.com/stephenschoettler/hermes-lcm/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/Python-3.11--3.14-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11-3.14" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
 <p><strong>Lossless Context Management plugin for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</strong></p>
 <blockquote>
 <p>Bounded context, unbounded memory. Nothing is ever lost.</p>
@@ -175,25 +184,25 @@ messages, and gives the agent tools to recover exact detail after compaction.</p
 <a href="https://github.com/martian-engineering/lossless-claw">lossless-claw</a> for
 OpenClaw. For an interactive visualization of the LCM idea, see
 <a href="https://losslesscontext.ai/">losslesscontext.ai</a>.</p>
-<h3>Table of contents</h3>
+<h3 id="readme-table-of-contents">Table of contents</h3>
 <ul>
-<li><a href="#what-it-does">What it does</a></li>
-<li><a href="#lcm-vs-built-in-compression">LCM vs built-in compression</a></li>
-<li><a href="#quick-start">Quick start</a></li>
-<li><a href="#commands-and-tools">Commands and tools</a></li>
-<li><a href="#recall-skill-and-policy">Recall skill and policy</a></li>
-<li><a href="#configuration">Configuration</a></li>
-<li><a href="#retrieval-contract">Retrieval contract</a></li>
-<li><a href="#openclawlossless-claw-import">OpenClaw/lossless-claw import</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
-<li><a href="#architecture">Architecture</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#development">Development</a></li>
-<li><a href="#contributing">Contributing</a></li>
-<li><a href="#license">License</a></li>
+<li><a href="#readme-what-it-does">What it does</a></li>
+<li><a href="#readme-lcm-vs-built-in-compression">LCM vs built-in compression</a></li>
+<li><a href="#readme-quick-start">Quick start</a></li>
+<li><a href="#readme-commands-and-tools">Commands and tools</a></li>
+<li><a href="#readme-recall-skill-and-policy">Recall skill and policy</a></li>
+<li><a href="#readme-configuration">Configuration</a></li>
+<li><a href="#readme-retrieval-contract">Retrieval contract</a></li>
+<li><a href="#readme-openclawlossless-claw-import">OpenClaw/lossless-claw import</a></li>
+<li><a href="#readme-troubleshooting">Troubleshooting</a></li>
+<li><a href="#readme-architecture">Architecture</a></li>
+<li><a href="#readme-how-it-works">How it works</a></li>
+<li><a href="#readme-documentation">Documentation</a></li>
+<li><a href="#readme-development">Development</a></li>
+<li><a href="#readme-contributing">Contributing</a></li>
+<li><a href="#readme-license">License</a></li>
 </ul>
-<h3>What it does</h3>
+<h3 id="readme-what-it-does">What it does</h3>
 <p>Hermes Agent's built-in compressor is a practical continuity layer: when the
 prompt crosses its configured threshold, it prunes older tool results, asks an
 auxiliary model to summarize the middle/older conversation, and rebuilds the
@@ -216,11 +225,11 @@ material without flooding the main prompt.</li>
 pages, summaries retain source lineage, and oversized externalized payloads keep
 stable refs for later expansion.</p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/main/docs/standard_compression.png" alt="Standard compression" width="700">
+  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/HEAD/docs/standard_compression.png" alt="Standard compression" width="700" loading="lazy" decoding="async">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/main/docs/lcm_compression.png" alt="LCM compression" width="700">
+  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/HEAD/docs/lcm_compression.png" alt="LCM compression" width="700" loading="lazy" decoding="async">
 </p>
 
 <p>Core capabilities:</p>
@@ -250,10 +259,10 @@ instead of crowding the prompt), <strong>temporal memory</strong> (day/week/mont
 plus natural-time recall through <code>lcm_recent</code>), and <strong>semantic retrieval</strong>
 (embedding-backed <code>lcm_grep</code> semantic/hybrid modes with free-tier cloud or
 fully-local providers). See the
-<a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/features-overview.md">Feature overview</a> for what each family does and
-why, and <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/agent-config-profiles.md">Agent configuration profiles</a> for
+<a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/features-overview.md">Feature overview</a> for what each family does and
+why, and <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/agent-config-profiles.md">Agent configuration profiles</a> for
 copy-paste setups per agent type.</p>
-<h3>LCM vs built-in compression</h3>
+<h3 id="readme-lcm-vs-built-in-compression">LCM vs built-in compression</h3>
 <p>Hermes core may persist original conversation history in <code>state.db</code> before
 built-in compression rewrites the active prompt. Built-in compression can still
 be lossy in the active context, but previous content may be recoverable later
@@ -267,8 +276,8 @@ search step</li>
 </ul>
 <p>Position LCM around retrieval quality, autonomy, and drill-down behavior. Do not
 claim that Hermes core has no persisted record of pre-compression history.</p>
-<h3>Quick start</h3>
-<h4>Prerequisites</h4>
+<h3 id="readme-quick-start">Quick start</h3>
+<h4 id="readme-prerequisites">Prerequisites</h4>
 <ul>
 <li>Hermes Agent</li>
 <li>Python 3.11+</li>
@@ -278,11 +287,11 @@ claim that Hermes core has no persisted record of pre-compression history.</p>
 token estimates. <code>regex</code> is used if available to apply timeouts to message ignore
 patterns; without it, message-level regex filtering is disabled with a warning
 rather than running unbounded stdlib <code>re</code> matches.</p>
-<p>The versioned <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/dependency-assurance.md">host-owned dependency contract</a>
+<p>The versioned <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/dependency-assurance.md">host-owned dependency contract</a>
 lists every shipped runtime import, supported host/Python versions, ownership,
 and the mechanical validation command. It is an assurance boundary, not a claim
 that the host's resolved environment is free of known vulnerabilities.</p>
-<h4>Install the plugin</h4>
+<h4 id="readme-install-the-plugin">Install the plugin</h4>
 <p>Canonical install path: clone <code>hermes-lcm</code> as a general user plugin.</p>
 <pre><code class="language-bash">git clone https://github.com/stephenschoettler/hermes-lcm \
   ~/.hermes/plugins/hermes-lcm
@@ -301,7 +310,7 @@ HERMES_PROFILE=myprofile ./scripts/install.sh
 plugin path. It leaves that checkout in place and exposes the bundled
 <code>hermes-lcm</code> skill in the matching global/profile <code>skills/</code> directory. The
 installer preflights both paths and refuses conflicts before creating links.</p>
-<h4>Activate it</h4>
+<h4 id="readme-activate-it">Activate it</h4>
 <p>The plugin has two names:</p>
 <ul>
 <li>plugin manifest name: <code>hermes-lcm</code></li>
@@ -316,7 +325,7 @@ context:
   engine: lcm
 </code></pre>
 <p>Restart Hermes after changing plugin or context-engine config.</p>
-<h4>Verify it loaded</h4>
+<h4 id="readme-verify-it-loaded">Verify it loaded</h4>
 <p>Run:</p>
 <pre><code class="language-bash">hermes plugins
 </code></pre>
@@ -346,7 +355,7 @@ mention the <code>Path B fallback</code>, that is expected on older Hermes hosts
 Hermes Agent v0.16. All 15 <code>lcm_*</code> tools remain available through the
 context-engine path; standalone plugin-registry registration is not required
 there.</p>
-<h4>Update it</h4>
+<h4 id="readme-update-it">Update it</h4>
 <p>If you cloned directly into the plugin directory:</p>
 <pre><code class="language-bash">cd ~/.hermes/plugins/hermes-lcm &amp;&amp; git pull --ff-only
 </code></pre>
@@ -365,10 +374,10 @@ corresponding opt-in is enabled, and stored in the same profile database under
 named feature markers. The five new query/evidence tool schemas are visible in
 the tool list on stock installs, but automatic extraction, pre-answer evidence,
 assertion storage, query-view storage, and adaptive retrieval remain off. See
-<a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/operator-guide.md#upgrade-from-v0200-or-v0210-rc2-to-v100-rc1">the operator upgrade and opt-in notes</a>
+<a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/operator-guide.md#upgrade-from-v0200-or-v0210-rc2-to-v100-rc1">the operator upgrade and opt-in notes</a>
 before enabling them.</p>
-<h3>Commands and tools</h3>
-<h4>Agent tools</h4>
+<h3 id="readme-commands-and-tools">Commands and tools</h3>
+<h4 id="readme-agent-tools">Agent tools</h4>
 <p>Use these tools for current-session recall after compaction. Use Hermes
 <code>session_search</code> for earlier separate sessions or broad cross-session history
 outside the LCM database.</p>
@@ -440,7 +449,7 @@ outside the LCM database.</p>
 <td>Run database, FTS, lifecycle, config, and context-pressure diagnostics.</td>
 </tr>
 </tbody></table>
-<h3>Recall skill and policy</h3>
+<h3 id="readme-recall-skill-and-policy">Recall skill and policy</h3>
 <p>Hermes-LCM ships <code>skills/hermes-lcm/SKILL.md</code> plus progressive-disclosure
 references for configuration, architecture, diagnostics, recall routing, and
 session lifecycle. The installer links that directory into the active Hermes
@@ -462,7 +471,7 @@ through the appropriate existing tools;</li>
 <code>skills/hermes-lcm/references/recall-policy.md</code>. Merely loading the plugin does
 not inject them when another context engine is serving the session. Older hosts
 without skill or hook registration keep their existing schema-driven behavior.</p>
-<h4>Slash commands</h4>
+<h4 id="readme-slash-commands">Slash commands</h4>
 <p>Slash commands are disabled by default. Enable them only in trusted operator
 contexts:</p>
 <pre><code class="language-bash">export LCM_ENABLE_SLASH_COMMAND=1
@@ -489,7 +498,7 @@ past pre-tail raw messages</li>
 </ul>
 <p>Apply paths are intentionally narrow and backup-first. Start with diagnostics
 before cleanup or repair.</p>
-<h4>Rotate: compact in place without changing session identity</h4>
+<h4 id="readme-rotate-compact-in-place-without-changing-session-identity">Rotate: compact in place without changing session identity</h4>
 <p><code>/lcm rotate</code> compacts a long-running session in place without changing
 <code>session_id</code> or <code>conversation_id</code>. It is the in-session counterpart to
 Hermes-level <code>/new</code> and to <code>/lcm doctor clean</code>.</p>
@@ -515,9 +524,9 @@ stateless sessions with a clear reason</li>
 path. Re-running <code>/lcm rotate apply</code> after the frontier is already at or ahead of
 the target boundary reports <code>status: noop</code> and does not overwrite the previous
 known-good rolling backup.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Most installs only need <code>plugins.enabled</code> and <code>context.engine: lcm</code>.</p>
-<h4>Common settings</h4>
+<h4 id="readme-common-settings">Common settings</h4>
 <table>
 <thead>
 <tr>
@@ -596,7 +605,7 @@ known-good rolling backup.</p>
 both the message-count and token bounds. The newest message is never dropped,
 and a boundary that would begin inside an assistant tool-call/result group is
 moved back to that assistant even when doing so exceeds a configured bound.</p>
-<h4>Filtering and storage settings</h4>
+<h4 id="readme-filtering-and-storage-settings">Filtering and storage settings</h4>
 <table>
 <thead>
 <tr>
@@ -676,7 +685,7 @@ moved back to that assistant even when doing so exceeds a configured bound.</p>
 <td>Automatic GC only deletes empty lifecycle rows at least this old; set <code>0</code> only in trusted/test environments that intentionally want immediate empty-row pruning</td>
 </tr>
 </tbody></table>
-<h4>Model and timeout settings</h4>
+<h4 id="readme-model-and-timeout-settings">Model and timeout settings</h4>
 <table>
 <thead>
 <tr>
@@ -732,7 +741,7 @@ moved back to that assistant even when doing so exceeds a configured bound.</p>
 </tr>
 </tbody></table>
 <p>Advanced compaction, assembly, and extraction knobs are defined in <code>config.py</code>.</p>
-<h4>Sensitive-pattern redaction</h4>
+<h4 id="readme-sensitive-pattern-redaction">Sensitive-pattern redaction</h4>
 <p>Sensitive-pattern handling is disabled by default so ordinary LCM storage and
 <code>lcm_expand</code> remain lossless. When <code>LCM_SENSITIVE_PATTERNS_ENABLED=true</code>, matched
 secret values are replaced with metadata-only placeholders before SQLite, FTS,
@@ -755,7 +764,7 @@ truncated SHA-256 digest for correlation. <code>password_assignment</code> place
 the digest to avoid making password-like values easier to dictionary-check.
 <code>lcm_status</code>, <code>lcm_inspect</code>, and <code>lcm_doctor</code> expose the enabled state, configured pattern names,
 unknown names, source, and placeholder format without exposing raw secret values.</p>
-<h4>Threshold ownership</h4>
+<h4 id="readme-threshold-ownership">Threshold ownership</h4>
 <p>When <code>context.engine: lcm</code> is active, <code>LCM_CONTEXT_THRESHOLD</code> is the compaction
 threshold LCM uses. Hermes core <code>compression.threshold</code> belongs to the built-in
 compressor. Hermes core <code>compression.enabled</code> is still the global gate that
@@ -763,7 +772,7 @@ allows compaction, so leave it enabled when using LCM.</p>
 <p>If startup/status output shows a host-side compression percentage that disagrees
 with LCM, trust live LCM status after a normal message has initialized the
 session.</p>
-<h4>Tuning for large context windows</h4>
+<h4 id="readme-tuning-for-large-context-windows">Tuning for large context windows</h4>
 <p>Long-context models change the tuning problem. A 1M-token model does not mean
 you always want to spend 750k prompt tokens before LCM starts compacting. Start
 with the active prompt budget you are willing to pay for, then tune the threshold
@@ -854,7 +863,7 @@ budget when the target is <code>0</code>). One invocation is bounded to 12 total
 condensation calls and 120 seconds between calls, persists each completed DAG
 pass, and publishes one newly assembled active context at the end. It is
 synchronous and independent of deferred/background maintenance.</p>
-<h4>Cache policy boundary</h4>
+<h4 id="readme-cache-policy-boundary">Cache policy boundary</h4>
 <p>LCM is <strong>cache-friendly</strong>, not fully cache-aware. It may avoid some follow-on
 condensation churn, but current cache usage counters are retrospective status
 data only; they do not tell the plugin whether the next prompt mutation will
@@ -865,7 +874,7 @@ window and only at or above that ratio may bypass existing polite gates for
 bounded deferred maintenance catch-up and cache-friendly follow-on condensation.
 Revisit full cache-aware deferred compaction only after Hermes core exposes
 reliable cache state / cache-break signals.</p>
-<h4>Session pattern syntax</h4>
+<h4 id="readme-session-pattern-syntax">Session pattern syntax</h4>
 <p>Pattern matching checks multiple keys: raw <code>session_id</code>, <code>platform</code>, and
 <code>platform:session_id</code>.</p>
 <ul>
@@ -874,7 +883,7 @@ reliable cache state / cache-break signals.</p>
 </ul>
 <p>Example: <code>cron:*</code> can match Hermes cron sessions, while exact raw session IDs
 still work.</p>
-<h4>Noise suppression</h4>
+<h4 id="readme-noise-suppression">Noise suppression</h4>
 <p>LCM offers two layers of noise filtering:</p>
 <ul>
 <li><strong>Session-level filters</strong> (<code>LCM_IGNORE_SESSION_PATTERNS</code>,
@@ -912,7 +921,7 @@ context threshold, LCM delegates the compaction call to Hermes' native
 If the native compressor is unavailable, LCM falls back to a deterministic
 head/tail trim as a last-resort safety net, still without writing the bypassed
 session to <code>lcm.db</code>.</p>
-<h4>Large tool-output handling</h4>
+<h4 id="readme-large-tool-output-handling">Large tool-output handling</h4>
 <p>Storage-boundary payload guard contract: LCM prevents media-ish inline payloads from being written into plugin-local SQLite rows at the storage boundary.</p>
 <p>Externalization for ordinary large tool output is opt-in. When enabled,
 oversized tool results are written to plugin-managed JSON files and referenced
@@ -955,7 +964,7 @@ rows.</p>
 already-summarized tool-role rows to compact placeholders. It keeps the same
 <code>store_id</code>, keeps payload files, skips pinned messages, and preserves lossless
 recovery through <code>externalized_ref</code>.</p>
-<h3>Retrieval contract</h3>
+<h3 id="readme-retrieval-contract">Retrieval contract</h3>
 <p>LCM retrieval tools default to current-session scope. <code>lcm_grep</code> accepts
 <code>session_scope='all'</code> or <code>session_scope='session'</code> as an explicit opt-in for
 bounded archive search over rows already present in <code>lcm.db</code> (raw-message hits
@@ -970,7 +979,7 @@ source value, not a wildcard. Legacy blank-source rows are treated as <code>unkn
 search query before result limiting. When a raw-message filter is active,
 <code>lcm_grep</code> returns raw rows only and reports <code>summary_results_omitted</code>.</p>
 <p>Tool responses are bounded so one retrieval call cannot flood the main context.</p>
-<h4>Lossless raw recovery contract</h4>
+<h4 id="readme-lossless-raw-recovery-contract">Lossless raw recovery contract</h4>
 <p>Lossless recovery means raw content is stored with stable source lineage and can
 be recovered in deterministic pages:</p>
 <ul>
@@ -987,7 +996,7 @@ truncation/pagination hints when needed</li>
 their source eligibility still comes from descendant raw messages. Expanding a
 carried-over current-session node recovers the original raw message sources even
 when those sources still belong to a previous session.</p>
-<h3>OpenClaw/lossless-claw import</h3>
+<h3 id="readme-openclawlossless-claw-import">OpenClaw/lossless-claw import</h3>
 <p><code>hermes-lcm</code> includes an opt-in operator script for backfilling OpenClaw history
 into the local hermes-lcm SQLite store. It supports two source shapes:</p>
 <ol>
@@ -1054,28 +1063,28 @@ agent tools.</p>
 <code>scripts/backfill_externalized_tool_outputs.py</code> can pre-create native recovery
 sidecars without rewriting SQLite. It is dry-run by default, writes a scrubbed
 digest/count manifest, is idempotent on repeat apply, and supports guarded
-manifest-based rollback. See the <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/operator-guide.md#historical-tool-output-sidecars">operator guide</a>.</p>
-<h3>Troubleshooting</h3>
-<h4><code>hermes plugins</code> shows <code>lcm (not found)</code> but LCM tools exist</h4>
+manifest-based rollback. See the <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/operator-guide.md#historical-tool-output-sidecars">operator guide</a>.</p>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
+<h4 id="readme-hermes-plugins-shows-lcm-not-found-but-lcm-tools-exist"><code>hermes plugins</code> shows <code>lcm (not found)</code> but LCM tools exist</h4>
 <p>If <code>plugins.enabled</code> contains <code>hermes-lcm</code>, <code>context.engine: lcm</code> is set, and
 the runtime exposes LCM tools, LCM is loaded. The <code>lcm (not found)</code> line is a
 Hermes host discovery/status mismatch, not an LCM storage or compaction failure.</p>
-<h4><code>/lcm status</code> looks unbound after restart</h4>
+<h4 id="readme-lcm-status-looks-unbound-after-restart"><code>/lcm status</code> looks unbound after restart</h4>
 <p>Compatible Hermes gateway hosts expose task-local lane metadata while
 dispatching <code>/lcm</code>. Once that lane has constructed an agent, <code>/lcm status</code>
 resolves the same active LCM runtime as <code>lcm_status</code>, including its foreground
 view while an ignored or stateless side channel is bound. Before the first
 normal message constructs an agent, or in a genuinely sessionless process,
 <code>session_id: (unbound)</code> and <code>threshold_tokens: (uninitialized)</code> remain expected.</p>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <p>The engine sits between Hermes context assembly and the backing conversation
 store. It records raw messages, compacts old material into a summary DAG, and
 exposes retrieval tools that can drill back into exact stored sources.</p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/main/docs/architecture.png" alt="hermes-lcm architecture" width="700">
+  <img src="https://raw.githubusercontent.com/stephenschoettler/hermes-lcm/HEAD/docs/architecture.png" alt="hermes-lcm architecture" width="700" loading="lazy" decoding="async">
 </p>
 
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <ol>
 <li><strong>Ingest</strong> - persist each message in SQLite with FTS metadata</li>
 <li><strong>Compact</strong> - summarize older messages outside the fresh tail into D0 leaf
@@ -1087,27 +1096,27 @@ deterministic truncate</li>
 <li><strong>Retrieve</strong> - use LCM tools to drill into compacted history or synthesize
 from expanded context</li>
 </ol>
-<h3>Documentation</h3>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/features-overview.md">Feature overview</a> — every feature family, what
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/features-overview.md">Feature overview</a> — every feature family, what
 it does, why it exists, and the switch that enables it</li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/agent-config-profiles.md">Agent configuration profiles</a> — copy-paste
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/agent-config-profiles.md">Agent configuration profiles</a> — copy-paste
 env profiles: coding agent, long-horizon assistant, fully-local, cost-guarded</li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/operator-guide.md">Operator guide</a> — install, activation, full
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/operator-guide.md">Operator guide</a> — install, activation, full
 configuration reference, diagnostics</li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/retrieval-tools.md">Retrieval tools reference</a> — exact tool contracts</li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/docs/embeddings-setup.md">Embeddings setup</a> — free-tier and local embedding
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/retrieval-tools.md">Retrieval tools reference</a> — exact tool contracts</li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/embeddings-setup.md">Embeddings setup</a> — free-tier and local embedding
 providers, warmup, backfill</li>
 <li><a href="https://papers.voltropy.com/LCM">LCM paper</a></li>
-<li><a href="docs/architecture.png">Architecture diagram</a></li>
-<li><a href="docs/standard_compression.png">Standard compression diagram</a></li>
-<li><a href="docs/lcm_compression.png">LCM compression diagram</a></li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/CONTRIBUTING.md">Contributing guide</a></li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
-<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/SECURITY.md">Security policy</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/architecture.png">Architecture diagram</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/standard_compression.png">Standard compression diagram</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/docs/lcm_compression.png">LCM compression diagram</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/CONTRIBUTING.md">Contributing guide</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+<li><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/SECURITY.md">Security policy</a></li>
 <li><a href="https://github.com/stephenschoettler/hermes-lcm/releases">Releases</a></li>
 </ul>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <p>Important files:</p>
 <pre><code class="language-text">plugin.yaml      manifest
 __init__.py      plugin registration and optional slash-command registration
@@ -1126,22 +1135,22 @@ python -m pytest tests/ -v
 </code></pre>
 <p>No Hermes Agent checkout is required for the test suite; tests include a
 lightweight ABC stub.</p>
-<h3>Contributing</h3>
+<h3 id="readme-contributing">Contributing</h3>
 <p>Issues and PRs welcome. Bug fixes and correctness improvements are highest
 priority. New features should be scoped, backwards-compatible, and tested.</p>
-<p>See <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for branch, validation, and PR guidance.
-See <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a> for project conduct expectations
-and <a href="https://github.com/stephenschoettler/hermes-lcm/blob/main/SECURITY.md">SECURITY.md</a> for vulnerability reporting.
+<p>See <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a> for branch, validation, and PR guidance.
+See <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a> for project conduct expectations
+and <a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/SECURITY.md">SECURITY.md</a> for vulnerability reporting.
 See the <a href="https://github.com/stephenschoettler/hermes-lcm/releases">releases page</a>
 for changelogs.</p>
-<h3>License</h3>
-<p><a href="LICENSE">MIT</a></p>
-<h3>Star history</h3>
+<h3 id="readme-license">License</h3>
+<p><a href="https://github.com/stephenschoettler/hermes-lcm/blob/HEAD/LICENSE">MIT</a></p>
+<h3 id="readme-star-history">Star history</h3>
 <a href="https://www.star-history.com/?repos=stephenschoettler%2Fhermes-lcm&amp;type=timeline&amp;legend=top-left">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=stephenschoettler/hermes-lcm&amp;type=timeline&amp;theme=dark&amp;legend=top-left">
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=stephenschoettler/hermes-lcm&amp;type=timeline&amp;legend=top-left">
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=stephenschoettler/hermes-lcm&amp;type=timeline&amp;legend=top-left">
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=stephenschoettler/hermes-lcm&amp;type=timeline&amp;legend=top-left" loading="lazy" decoding="async">
  </picture>
 </a>
 
@@ -1155,37 +1164,37 @@ for changelogs.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -1196,7 +1205,6 @@ for changelogs.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

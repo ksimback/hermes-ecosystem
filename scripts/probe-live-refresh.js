@@ -22,6 +22,8 @@ import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const STARS_ENDPOINT = "https://hermesatlas.com/api/stars?cron=1";
+
 export function buildProbeReport({ reason, endpoint }) {
   return (
     `## Live star refresh probe failed\n\n` +
@@ -50,7 +52,7 @@ export function buildProbeReport({ reason, endpoint }) {
 
 export async function probeLiveRefresh({
   cronSecret,
-  endpoint = "https://hermesatlas.com/api/stars?cron=1",
+  endpoint = STARS_ENDPOINT,
   fetchImpl = fetch,
 } = {}) {
   if (!cronSecret) throw new Error("CRON_SECRET is required");
@@ -70,9 +72,7 @@ export async function probeLiveRefresh({
 
   const result = await response.json();
 
-  // The cron flag bypasses the cache, so a healthy probe must come back from a
-  // live fetch. "last-good" here means the live path failed and the handler
-  // quietly degraded — precisely the condition this probe exists to catch.
+  // The cron flag bypasses the cache, so a healthy probe must be a live fetch.
   if (result.source !== "github-api") {
     throw new Error(
       `expected a live snapshot (source "github-api"), got "${result.source}"` +
@@ -93,19 +93,14 @@ export async function probeLiveRefresh({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const endpoint =
-    process.env.STARS_ENDPOINT || "https://hermesatlas.com/api/stars?cron=1";
   try {
-    const result = await probeLiveRefresh({
-      cronSecret: process.env.CRON_SECRET,
-      endpoint,
-    });
+    const result = await probeLiveRefresh({ cronSecret: process.env.CRON_SECRET });
     console.log(
       `Live refresh probe OK: ${result.totals?.count ?? "?"} repos from ${result.source} at ${result.fetchedAt}`
     );
   } catch (error) {
     console.error(`Live refresh probe failed: ${error.message}`);
-    await writeFile("stars-probe.md", buildProbeReport({ reason: error.message, endpoint }));
+    await writeFile("stars-probe.md", buildProbeReport({ reason: error.message, endpoint: STARS_ENDPOINT }));
     process.exit(1);
   }
 }

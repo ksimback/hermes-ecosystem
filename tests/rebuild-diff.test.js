@@ -82,3 +82,39 @@ test("fails open on anything it cannot account for", () => {
     false,
   );
 });
+
+test("numbers other than star counts are structural", () => {
+  for (const [before, after] of [
+    ["supports 5 providers, $10", "supports 12 providers, $99"],
+    ["pip install hermes==0.21.5 port 8080", "pip install hermes==1.4.0 port 9119"],
+    ["★ 120 · needs 8GB", "★ 125 · needs 16GB"],
+  ]) {
+    const result = classifyRebuildDiff("M\ta.html\n", patchFor("a.html", [[[before], [after]]]));
+    assert.equal(result.noiseOnly, false, after);
+  }
+});
+
+test("every star count the build writes is noise", () => {
+  for (const [before, after] of [
+    ["- [a/b](https://x): A thing. (253,047 stars, official)", "- [a/b](https://x): A thing. (253,112 stars, official)"],
+    ["Stars: 1,204", "Stars: 1,210"],
+    ["yes, with caveats. 253,047 GitHub stars", "yes, with caveats. 253,112 GitHub stars"],
+    ['<div class="list-cell-stars">★ 999</div>', '<div class="list-cell-stars">★ 1.0K</div>'],
+  ]) {
+    const result = classifyRebuildDiff("M\ta.html\n", patchFor("a.html", [[[before], [after]]]));
+    assert.equal(result.noiseOnly, true, result.reason);
+  }
+});
+
+test("changed lines that start with -- or ++ are not mistaken for file headers", () => {
+  const removed = "diff --git a/a.html b/a.html\n--- a/a.html\n+++ b/a.html\n@@ -3 +2,0 @@\n---dangerous-flag\n";
+  const added = "diff --git a/a.html b/a.html\n--- a/a.html\n+++ b/a.html\n@@ -2,0 +3 @@\n+++counter\n";
+  for (const patch of [removed, added]) {
+    assert.equal(classifyRebuildDiff("M\ta.html\n", patch).noiseOnly, false, patch);
+  }
+});
+
+test("a file mode change is structural", () => {
+  const patch = "diff --git a/a.html b/a.html\nold mode 100644\nnew mode 100755\n";
+  assert.equal(classifyRebuildDiff("M\ta.html\n", patch).noiseOnly, false);
+});

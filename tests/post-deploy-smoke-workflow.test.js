@@ -38,5 +38,10 @@ test("post-deploy smoke closes the one active alert after recovery", () => {
   const recovery = workflow.indexOf("Close smoke alert after recovery");
 
   assert.ok(recovery > smoke, "recovery close must run only after smoke succeeds");
-  assert.match(workflow, /if: success\(\)[\s\S]*?title = 'Smoke test failure on production'[\s\S]*?labels: 'workflow-issue'[\s\S]*?state: 'closed'[\s\S]*?state_reason: 'completed'/);
+  assert.match(workflow, /title = 'Smoke test failure on production'[\s\S]*?labels: 'workflow-issue'[\s\S]*?state: 'closed'[\s\S]*?state_reason: 'completed'/);
+});
+
+test("a manual run can only test production, whose alert it closes", () => {
+  assert.match(workflow, /SMOKE_BASE: https:\/\/hermesatlas\.com\n/);
+  assert.doesNotMatch(workflow, /inputs\.base/);
 });

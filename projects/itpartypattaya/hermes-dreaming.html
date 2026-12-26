@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itpartypattaya/hermes-dreaming — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its rules identify and screen candidate facts, check…">
+<meta name="description" content="hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report…">
 <link rel="canonical" href="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta property="og:description" content="hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its rules identify and screen candidate facts, check…">
+<meta property="og:description" content="hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="itpartypattaya/hermes-dreaming — Hermes Atlas">
-<meta name="twitter:description" content="hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its rules identify and screen candidate facts, check…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-dreaming&amp;subtitle=Nightly+deterministic+memory+consolidation+%28%22dreaming%22%29+skill+for+Hermes+Agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-dreaming" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-dreaming"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming#software",
   "name": "hermes-dreaming",
-  "description": "hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its rules identify and screen candidate facts, check corroboration and possible duplicates, and wake the agent only when a decision is needed; the agent applies proposals through the regular memory tool.",
+  "description": "hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report proposed additions, updates, or cleanup for the agent to handle through its regular memory tool; on quiet nights, it can avoid waking the model.",
   "url": "https://hermesatlas.com/projects/itpartypattaya/hermes-dreaming",
   "codeRepository": "https://github.com/itpartypattaya/hermes-dreaming",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "itpartypattaya",
     "url": "https://github.com/itpartypattaya"
   },
@@ -141,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-dreaming is a plugin for Hermes Agent that runs nightly, deterministic memory consolidation. Its rules identify and screen candidate facts, check corroboration and possible duplicates, and wake the agent only when a decision is needed; the agent applies proposals through the regular memory tool.</p>
+    <p class="summary-text">hermes-dreaming is a scheduled memory-consolidation plugin for Hermes Agent. Its deterministic rules review conversations and stored facts, then report proposed additions, updates, or cleanup for the agent to handle through its regular memory tool; on quiet nights, it can avoid waking the model.</p>
     <ul class="summary-highlights">
-      <li>Corroborates facts from human conversations on distinct days.</li>
-      <li>Screens secrets, prompt injection, and dated events.</li>
-      <li>Can report memory pressure and possible losses.</li>
+      <li>Corroborates facts using mentions on distinct days.</li>
+      <li>Screens candidate memories for secrets and prompt injection.</li>
+      <li>Reports possible duplicates, conflicts, and memory loss.</li>
     </ul>
   </div>
 </section>
@@ -155,14 +164,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hermes-dreaming</h2>
+    <h2 id="readme-hermes-dreaming">hermes-dreaming</h2>
 <p><a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes%20Agent-Plugin-purple" alt="Hermes Agent: Plugin" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
-<a href="#install"><img src="https://img.shields.io/badge/Hermes-v0.21%2B-green" alt="Hermes: v0.21+" loading="lazy" decoding="async"></a>
+<a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="#readme-install"><img src="https://img.shields.io/badge/Hermes-v0.21%2B-green" alt="Hermes: v0.21+" loading="lazy" decoding="async"></a>
 <a href="https://github.com/itpartypattaya/hermes-dreaming/actions/workflows/tests.yml"><img src="https://github.com/itpartypattaya/hermes-dreaming/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests" loading="lazy" decoding="async"></a>
 <a href="https://github.com/itpartypattaya/hermes-dreaming/releases/latest"><img src="https://img.shields.io/github/v/release/itpartypattaya/hermes-dreaming" alt="Release" loading="lazy" decoding="async"></a></p>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/banner.png" alt="hermes-dreaming — nightly memory consolidation for Hermes Agent" loading="lazy" decoding="async"></p>
-<p><strong>English</strong> · <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/README.ru.md">Русский</a> · <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/README.zh.md">中文</a></p>
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/HEAD/docs/banner.png" alt="hermes-dreaming — nightly memory consolidation for Hermes Agent" loading="lazy" decoding="async"></p>
+<p><strong>English</strong> · <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/README.ru.md">Русский</a> · <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/README.zh.md">中文</a></p>
 <p>Nightly, deterministic <strong>memory consolidation ("dreaming")</strong> for
 <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, in the spirit of OpenClaw dreaming.</p>
 <p>An agent's memory goes wrong in two quiet ways: useful facts never make it into durable memory, and
@@ -171,8 +180,8 @@ char limit. Every night a Python script looks at what the agent knows and what p
 wakes the agent only when there is something to decide. The rules call no LLM and the script never writes
 memory; the agent applies its proposals through the regular <code>memory</code> tool and reports in a few lines. An
 optional cloud judge, off by default, can second-guess the rules' mention count — see
-<a href="#optional-cloud-judge-off-by-default">below</a>.</p>
-<h3>Task outcomes and recorded explanations (3.6.0)</h3>
+<a href="#readme-optional-cloud-judge-off-by-default">below</a>.</p>
+<h3 id="readme-task-outcomes-and-recorded-explanations-360">Task outcomes and recorded explanations (3.6.0)</h3>
 <p>With holographic <strong>0.20.0 or later</strong>, read how stored facts helped or failed a task, separately from their truth/trust:</p>
 <pre><code class="language-bash">python3 skills/dreaming/scripts/dream.py --memory-outcomes
 python3 skills/dreaming/scripts/dream.py --memory-explain ATTEMPT_ID --memory-format text
@@ -183,9 +192,9 @@ wakeup or network call is added, no correction text is copied into a lesson cach
 trust, ranking or MEMORY.md. Revisions count as one active outcome per attempt; these remain agent reports.</p>
 <p>The default is the configured profile store. A scoped store requires an explicit <code>--memory-store</code> already allowed by
 <code>chat_stores.promote_from</code>; reports never join stores, and since 3.7.0 the JSON summary names its store (<code>"store"</code>). Old providers report <code>unsupported</code> and continue normal dreaming.
-See <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/docs/experience.md">docs/experience.md</a> for retention, erase boundaries, JSON output and limitations.</p>
-<h3>How it works</h3>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/overview.png" alt="One night: inputs, the deterministic pass with the screen, the wake gate and the agent's turn; the weekly extraction
+See <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/docs/experience.md">docs/experience.md</a> for retention, erase boundaries, JSON output and limitations.</p>
+<h3 id="readme-how-it-works">How it works</h3>
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/HEAD/docs/overview.png" alt="One night: inputs, the deterministic pass with the screen, the wake gate and the agent's turn; the weekly extraction
 and the forget sweep beside it" loading="lazy" decoding="async"></p>
 <ul>
 <li><strong>Corroboration from real conversations.</strong> A fact counts only if humans mention it on distinct
@@ -245,8 +254,8 @@ A fact that only says more than the other is: the longer one stays. The extracti
 has just stored into the old fact itself, when the provider's hint offers it and nothing new is in it.</li>
 <li><strong>A diary</strong> (<code>memories/DREAMS.md</code>) with provenance for every candidate.</li>
 </ul>
-<h3>Every item gets an outcome</h3>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/lifecycle.png" alt="A candidate is written, rejected or comes back; a memory entry is removed or confirmed" loading="lazy" decoding="async"></p>
+<h3 id="readme-every-item-gets-an-outcome">Every item gets an outcome</h3>
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/HEAD/docs/lifecycle.png" alt="A candidate is written, rejected or comes back; a memory entry is removed or confirmed" loading="lazy" decoding="async"></p>
 <p>Nothing is asked forever. A promotion is either written or put on the reject list (matched by text;
 <code>dream-reject.py --undo</code> lifts a rejection, by the fact's id every one of its text, and a fact people said again after 180 days comes back as a
 question, <code>reject_reask_days</code>); with no outcome it comes back in 3 days. New facts, conflicts and decay
@@ -278,7 +287,7 @@ that only the copy holds: the agent says what would be lost, and "D-17: merge, I
 "They are different" → <code>dream-reject.py --not-duplicates D-17</code>, never asked again (<code>--undo D-17</code>); with
 no terminal in the session the pair simply rests 180 days. A question the agent's report did not name comes back the
 next night. A merge is no forget: the diary keeps its lines, and only the skill's live state lets the copy go.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Requirements: Hermes Agent ≥ 0.21, Python ≥ 3.9 (standard library only).</p>
 <p><strong>1. The plugin</strong> — a portable Agent Plugins v1 package (<code>plugin.json</code> + <code>skills/dreaming/</code>):</p>
 <pre><code class="language-bash">hermes plugins install hermes-dreaming      # the reviewed, pinned catalog entry
@@ -401,13 +410,13 @@ plugin, the job runs without its skill, and Hermes starts the nightly report wit
 run <code>install_cron.py --rebind</code> against the install you kept. The check reads Hermes' plugin
 registry, so run it with Hermes' interpreter (<code>~/.hermes/hermes-agent/venv/bin/python</code>) — a plain
 <code>python3</code> only gets a warning that it cannot tell.</p>
-<h4>Install from the catalog, not from a URL</h4>
+<h4 id="readme-install-from-the-catalog-not-from-a-url">Install from the catalog, not from a URL</h4>
 <pre><code class="language-bash">hermes plugins install hermes-dreaming      # the reviewed, pinned catalog entry
 </code></pre>
 <p><code>hermes plugins install itpartypattaya/hermes-dreaming</code> installs HEAD as a custom, unreviewed
 source, and the next <code>plugins update</code> does a <code>git pull</code> past the pinned SHA. Same code today,
 different trust tomorrow.</p>
-<h4>Docker</h4>
+<h4 id="readme-docker">Docker</h4>
 <p>In a container install the paths differ: the plugin lands under <code>/opt/hermes</code>
 (or wherever <code>HERMES_HOME</code> points) and Hermes' own interpreter is
 <code>/opt/hermes/.venv/bin/python</code>. Run the installers with that interpreter and as
@@ -415,21 +424,21 @@ the uid the gateway runs under — a <code>docker exec</code> as root would leav
 <code>cache/*.json</code> owned by root, and the gateway's own pass then reads them as
 missing. The scripts restore the previous owner when they can, but starting as
 the right user is cleaner.</p>
-<h4>Upgrading to 3.17 with the cloud judge on</h4>
+<h4 id="readme-upgrading-to-317-with-the-cloud-judge-on">Upgrading to 3.17 with the cloud judge on</h4>
 <p>Since 3.17.0 the plugin does not read <code>~/.hermes/.env</code>, and the judge's keys have names of their own. Until you do what
-<a href="#turning-it-on">Turning it on</a> says, the judge has no key: the nights run on the rules alone, and the third such night
+<a href="#readme-turning-it-on">Turning it on</a> says, the judge has no key: the nights run on the rules alone, and the third such night
 raises an alert. With the judge off (the default) there is nothing to do.</p>
-<h4>Upgrading from 2.0</h4>
+<h4 id="readme-upgrading-from-20">Upgrading from 2.0</h4>
 <p>2.0 bound the jobs to a regular <code>dreaming</code> skill. After installing the plugin, re-run step 2 (the
 gates changed) and then step 4 with <code>--rebind</code>: the existing jobs switch to the plugin's skill without
 losing their schedule, delivery or history.</p>
-<h4>Upgrading from 1.x</h4>
+<h4 id="readme-upgrading-from-1x">Upgrading from 1.x</h4>
 <p>Version 1 was installed by cloning the repository straight into <code>~/.hermes/skills/dreaming</code>. Version
 2 keeps the skill in <code>skills/dreaming/</code>, so a <code>git pull</code> there would hide <code>SKILL.md</code> one level down.
 Move the old clone away, install with step 1, re-run step 2 (the gates are replaced), and run step 4
 with <code>--rebind</code> so the existing jobs point at the plugin's skill. Your config and state in <code>~/.hermes/cache/</code> stay as they are. The <code>allow_memory</code>
 flag of 1.x jobs is unused since Hermes 0.21 and can stay or go.</p>
-<h3>Writes that wait for a human</h3>
+<h3 id="readme-writes-that-wait-for-a-human">Writes that wait for a human</h3>
 <p>If your Hermes runs with <code>memory.write_approval: true</code>, a write from a cron session answers
 <code>success: true, staged: true</code> and the file on disk does not change: the entry sits in
 <code>pending/memory/</code> until you approve it. The pass reads that queue, so a candidate already waiting
@@ -443,7 +452,7 @@ from cron, and its prefetch then feeds those facts into ordinary turns. With the
 <code>fact_source: none</code> (the nightly memory review keeps working) — <code>install.py --check</code> says this out
 loud too.</li>
 </ul>
-<h3>Fact sources</h3>
+<h3 id="readme-fact-sources">Fact sources</h3>
 <p>The dream consolidates <em>candidate</em> facts; where they come from is <code>fact_source</code> in <code>dreaming.json</code>.</p>
 <table>
 <thead>
@@ -458,7 +467,7 @@ loud too.</li>
 <td><code>holographic</code> (default)</td>
 <td>the Hermes holographic provider's SQLite store (<code>memory_store.db</code>, or <code>plugins.hermes-memory-store.db_path</code>)</td>
 <td>✅ via <code>fact_store</code></td>
-<td>enable with <code>memory.provider: holographic</code>; use <strong>0.8.0 or later</strong> — 0.2.0–0.7.x refuse every <code>fact_store</code> write from a cron job, so extraction and keywords store nothing (<code>install.py --check</code> warns). ⚠️ It <strong>left the Hermes core on 2026-10-11</strong> (Hermes v0.21.7): <code>hermes update</code> installs the plugin <a href="https://github.com/itpartypattaya/hermes-plugin-holographic">itpartypattaya/hermes-plugin-holographic</a> from the catalog in its place. The catalog entry may pin an older release than the newest one — <code>install.py --check</code> names the version you have; if that install failed and memory went off, see the plugin's README, "Memory went off after <code>hermes update</code>". With holographic <code>scope: user / chat / thread</code> the facts live in per-user / per-chat files the dream does not read by default and a cron job stores nothing — the report says so; see <a href="#one-database-per-chat">One database per chat</a>. Nothing else about this skill changes</td>
+<td>enable with <code>memory.provider: holographic</code>; use <strong>0.8.0 or later</strong> — 0.2.0–0.7.x refuse every <code>fact_store</code> write from a cron job, so extraction and keywords store nothing (<code>install.py --check</code> warns). ⚠️ It <strong>left the Hermes core on 2026-10-11</strong> (Hermes v0.21.7): <code>hermes update</code> installs the plugin <a href="https://github.com/itpartypattaya/hermes-plugin-holographic">itpartypattaya/hermes-plugin-holographic</a> from the catalog in its place. The catalog entry may pin an older release than the newest one — <code>install.py --check</code> names the version you have; if that install failed and memory went off, see the plugin's README, "Memory went off after <code>hermes update</code>". With holographic <code>scope: user / chat / thread</code> the facts live in per-user / per-chat files the dream does not read by default and a cron job stores nothing — the report says so; see <a href="#readme-one-database-per-chat">One database per chat</a>. Nothing else about this skill changes</td>
 </tr>
 <tr>
 <td><code>sqlite</code></td>
@@ -485,13 +494,13 @@ loud too.</li>
 <p>Hosted providers (mem0, Honcho, Supermemory, RetainDB) extract and deduplicate facts on their own
 servers; reading them would need API keys in a cron job for little gain, so there is no adapter. If
 you still want the dream's corroboration over them, export to <code>jsonl</code>.</p>
-<h4>Extra fact sources</h4>
+<h4 id="readme-extra-fact-sources">Extra fact sources</h4>
 <p><code>extra_fact_sources</code> in <code>dreaming.json</code> reads more fact stores <em>in addition to</em> the main one above. Each entry is read-only, takes the formats of the <code>sqlite</code> and <code>jsonl</code> sources, and has its own <code>fact_table</code> and <code>fact_columns</code>:</p>
 <pre><code class="language-json">"extra_fact_sources": [
   {"label": "kanban", "fact_source": "jsonl", "fact_store_path": "state/kanban.jsonl", "fact_columns": {"content": "memory"}}
 ]
 </code></pre>
-<p><code>label</code> is a plain name (<code>A-Z a-z 0-9 _ . -</code>), unique in the list, and not the key of a chat store promoted now or before (<a href="#one-database-per-chat">One database per chat</a>): both would give the same ids. The facts of that source get the ids <code>&lt;label&gt;#&lt;id&gt;</code> (<code>kanban#17</code>, <code>kanban#card-3f2b</code>) and the mark <code>source: &lt;label&gt;</code>, so the reports and <code>dream-reject.py</code> can tell them apart. The id of a row is a plain token as well: <code>A-Z a-z 0-9 _ . -</code>, at most 64 characters — a number, a word, a slug or a UUID. A row keyed otherwise (a link, free text) is left out with a warning that counts such rows and never prints them: an id goes verbatim into the night's JSON and the agent's prompt, past the screen, which reads the text only. The rules:</p>
+<p><code>label</code> is a plain name (<code>A-Z a-z 0-9 _ . -</code>), unique in the list, and not the key of a chat store promoted now or before (<a href="#readme-one-database-per-chat">One database per chat</a>): both would give the same ids. The facts of that source get the ids <code>&lt;label&gt;#&lt;id&gt;</code> (<code>kanban#17</code>, <code>kanban#card-3f2b</code>) and the mark <code>source: &lt;label&gt;</code>, so the reports and <code>dream-reject.py</code> can tell them apart. The id of a row is a plain token as well: <code>A-Z a-z 0-9 _ . -</code>, at most 64 characters — a number, a word, a slug or a UUID. A row keyed otherwise (a link, free text) is left out with a warning that counts such rows and never prints them: an id goes verbatim into the night's JSON and the agent's prompt, past the screen, which reads the text only. The rules:</p>
 <ul>
 <li><strong>Corroboration</strong>: ordinary trusted messages corroborate them, as they do a main fact.</li>
 <li><strong>Promotion</strong>: only through the <code>memory</code> tool. Never <code>fact_store</code> or <code>fact_feedback</code>, and no confirmation, keyword, merge, conflict or decay write, since their ids do not exist in the holographic store. They are also left out of the household and rules context.</li>
@@ -503,7 +512,7 @@ you still want the dream's corroboration over them, export to <code>jsonl</code>
 <li><strong>Forgetting</strong>: the forget sweep follows the tombstones of the holographic store and its chat stores only. A card deleted from an extra source keeps its copies in the diary, the reject list and the dream jobs' logs, as a fact deleted from a <code>sqlite</code> or <code>jsonl</code> source above does.</li>
 <li>Without the key, nothing changes.</li>
 </ul>
-<h4>One database per chat</h4>
+<h4 id="readme-one-database-per-chat">One database per chat</h4>
 <p>holographic with <code>scope: chat</code>, <code>thread</code> or <code>user</code> keeps one database per chat (topic, user) — a bot that serves
 many unrelated groups keeps them apart. Memory files are one for all chats, so the dream does not read those
 databases unless told to, and then only in two steps:</p>
@@ -523,8 +532,8 @@ shared store. The trust rules do not change: chats in <code>trusted_chat_ids</co
 <code>trust_private_chats: false</code>) still corroborate shared facts and memory entries — on a bot serving many unrelated
 people, trust only the owner's chats.</p>
 <p>Optional live task-outcome reports and recorded retrieval explanations (no second text cache or model calls):
-<a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/docs/experience.md">docs/experience.md</a>. These reports do not change trust or ranking.</p>
-<h4>Facts that may go to your PC (the fact bridge)</h4>
+<a href="https://github.com/itpartypattaya/hermes-dreaming/blob/HEAD/docs/experience.md">docs/experience.md</a>. These reports do not change trust or ranking.</p>
+<h4 id="readme-facts-that-may-go-to-your-pc-the-fact-bridge">Facts that may go to your PC (the fact bridge)</h4>
 <p>holographic's fact bridge (holographic ≥ 0.49.0) passes facts between this store and holographic-memory on the owner's
 computer; a fact leaves only after its owner approved that exact text. When the plugin's configuration says a pair sends from here
 (<code>bridge_received.&lt;pair&gt;.send_from</code> in <code>config.yaml</code>), each pass asks the plugin how many facts wait
@@ -542,7 +551,7 @@ process; <code>"bridge": {"enabled": false}</code> in <code>dreaming.json</code>
 A turn with a photo keeps the recall Hermes injected into it inside the message row itself; the pass and the extraction
 read messages without that <code>&lt;memory-context&gt;</code> block, so a recalled fact — a received one included — is never taken
 for the owner's words and never stored again from there.</p>
-<h3>Optional cloud judge (off by default)</h3>
+<h3 id="readme-optional-cloud-judge-off-by-default">Optional cloud judge (off by default)</h3>
 <p>The rules decide that a message mentions a fact when the two share enough words. That is cheap and predictable,
 and often wrong: "Гоша тренирует юниоров" counted for "Гоша не пьёт кофе", a pasted report counted for every fact
 it brushed against. On a frozen test set of 360 pairs, only 37 % of the pairs the rules counted were real
@@ -552,10 +561,9 @@ decision model one question — does the message confirm the fact, contradict it
 is a confident "no", it takes the pair out of the count. It can never add a pair: what is a candidate is still the
 rules' call, and a night without the judge is decided exactly as before. It is off by default; turned off, its
 code is not even loaded and nothing leaves the machine.</p>
-<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/main/docs/judge.png" alt="A night with the cloud judge: the rules count pairs, the ones that may leave go to Jev (OpenAI as the fallback), a
-confident &quot;no&quot; takes a pair out; shadow only reports, veto decides the night again; a night covered under half
-applies no veto" loading="lazy" decoding="async"></p>
-<h4>How a night with the judge goes</h4>
+<p><img src="https://raw.githubusercontent.com/itpartypattaya/hermes-dreaming/HEAD/docs/judge.png" alt="A night with the cloud judge: the rules count pairs, the ones that may leave go to Jev (OpenAI as the fallback), a
+confident" loading="lazy" decoding="async"></p>
+<h4 id="readme-how-a-night-with-the-judge-goes">How a night with the judge goes</h4>
 <ol>
 <li><p>The rules decide the night as always and note every pair they counted.</p>
 </li>
@@ -581,7 +589,7 @@ applies no veto at all (<code>effective: degraded</code>). Three such nights wit
 <code>judge_degraded</code> alert a week, so a lost key or a dead network does not go unnoticed.</p>
 </li>
 </ol>
-<h4>The models</h4>
+<h4 id="readme-the-models">The models</h4>
 <p>A decision model is a classifier behind an API: it reads a text, chooses one of the answers it is given and returns
 a probability for each. It writes no text, answers in a few hundred milliseconds and costs a fraction of a cent per
 call. Two are supported; the first one listed in <code>providers</code> is asked first, the second only when the first gives
@@ -658,7 +666,7 @@ one. The whole measurement cost $0.023.</p>
 than written examples. <code>shadow</code> and a labelled sample (below) are how you find out on your own chats. Local models
 were tried first, on the 3.2.0 experiment: Laya (multilingual, on a CPU) was the weakest of all, mDeBERTa-xnli was
 better on its own but added almost nothing as a veto — hence a cloud option, off by default.</p>
-<h4>Turning it on</h4>
+<h4 id="readme-turning-it-on">Turning it on</h4>
 <pre><code class="language-json">"judge": {"mode": "shadow", "providers": ["jev", "openai"], "send_from": "trusted", "send_sources": ["telegram"]}
 </code></pre>
 <p>The judge has key names of its own. Put the values in <code>~/.hermes/.env</code>:</p>
@@ -677,7 +685,7 @@ visible to the commands the agent runs in its terminal, so use a separate key wi
 <p>The plugin never opens <code>.env</code>, and a key is never printed, logged or written anywhere. <code>install.py --check</code> shows the
 mode, where pairs may go and whether the last night had each key; before the first night with the judge on it says that
 it cannot know yet. A section that breaks the schema turns the judge off and says why.</p>
-<h4>What leaves the machine</h4>
+<h4 id="readme-what-leaves-the-machine">What leaves the machine</h4>
 <ul>
 <li><strong>Only from what you list.</strong> <code>send_from</code> is <code>"trusted"</code> (the trusted group chats and, with
 <code>trust_private_chats</code>, private chats) or a list of chat ids; <code>send_sources</code> names the session sources
@@ -691,7 +699,7 @@ one (a fact over 400 characters, words over 600) — such pairs stay counted wit
 are a large share of what the rules count on a busy chat, and the judge does not see them.</li>
 <li><strong>To whom.</strong> OpenRouter for <code>jev</code>, OpenAI for <code>openai</code>; with both listed, one pair may reach both.</li>
 </ul>
-<h4>Limits, failures and files</h4>
+<h4 id="readme-limits-failures-and-files">Limits, failures and files</h4>
 <ul>
 <li>At most <code>max_attempts</code> (250) calls, <code>max_cost_usd</code> ($0.05, by the price the provider reports; soft — the last call
 may pass it) and 120 seconds a night, never past the gate's deadline. HTTPS to fixed endpoints, no proxy, no
@@ -710,7 +718,7 @@ puts it in other words is not recognised.</li>
 <code>--judge-replay FILE</code> judges from recorded answers (JSON lines <code>{"provider", "fact", "words", "response"}</code>) and
 writes nothing of the judge. A real night — the gate, <code>hermes cron run</code>, <code>dream.py</code> without <code>--dry-run</code> — sends.</li>
 </ul>
-<h4>From shadow to veto</h4>
+<h4 id="readme-from-shadow-to-veto">From shadow to veto</h4>
 <p>Run <code>shadow</code> for a couple of weeks, then take a blind sample: <code>dream.py --judge-export sample.jsonl</code> writes one
 judged pair per fact, each line only <code>{"id", "fact", "message"}</code>. Label every line in a JSON-lines file
 <code>{"id", "label"}</code> — <code>S</code> (confirms), <code>C</code> (contradicts), <code>U</code> (neither) or <code>?</code> (for someone else to decide) — and run
@@ -718,7 +726,7 @@ judged pair per fact, each line only <code>{"id", "fact", "message"}</code>. Lab
 of lost confirmations at most 20 %, coverage at least 90 % and no wrong veto changed a decision; <code>not_ready</code> when
 the lower bound of wrong vetoes is over 10 %; otherwise <code>continue</code> — label more. When the fallback gave over a fifth
 of the verdicts, each provider in <code>judge.providers</code> has to pass on its own, the first one too. Switch <code>mode</code> to <code>veto</code> only on <code>ready</code>.</p>
-<h3>Using it by hand</h3>
+<h3 id="readme-using-it-by-hand">Using it by hand</h3>
 <pre><code class="language-bash">S=~/.hermes/plugins/hermes-dreaming/skills/dreaming/scripts
 python3 $S/dream.py --dry-run                 # what tonight's pass would show; writes nothing
 python3 $S/dream.py --explain 42              # why fact 42 scored like that
@@ -742,187 +750,8 @@ covers block <code>key: value</code> lines, comments and one-line <code>{…}</c
 <p>Forms it leaves unread include a <code>{…}</code> over several lines, a value on the line after its key, tags, anchors and
 block scalars (<code>|</code>). To read such a config, run the scripts with Hermes' interpreter
 (<code>~/.hermes/hermes-agent/venv/bin/python</code>, which has PyYAML). The scheduled jobs always use it.</p>
-<h4>Commands</h4>
+<h4 id="readme-commands">Commands</h4>
 <p>The scripts are in the plugin's <code>skills/dreaming/scripts/</code>. <code>--help</code> prints the options of the four below.</p>
-<table>
-<thead>
-<tr>
-<th>script</th>
-<th>option</th>
-<th>what it does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>dream.py</code></td>
-<td>no option</td>
-<td>a real pass, as at night: prints the JSON, writes the state, sends pairs if the cloud judge is on</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--dry-run</code></td>
-<td>a short text report of what tonight would show; writes and sends nothing</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--explain FACT_ID</code></td>
-<td>why one fact scored like that</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--nightly-status</code></td>
-<td>whether a cron job will run the night: exit code 0, or 1 with a line per problem</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--forget-sweep</code></td>
-<td>only clean the copies of facts the store has forgotten</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--memory-outcomes</code>, <code>--memory-explain ATTEMPT_ID</code></td>
-<td>the <a href="https://github.com/itpartypattaya/hermes-dreaming/blob/main/docs/experience.md">task-outcome</a> summary; one recorded attempt</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--memory-format</code>, <code>--memory-store STORE_KEY</code></td>
-<td>for those two: <code>json</code> (default) or <code>text</code>; one chat store listed in <code>chat_stores.promote_from</code></td>
-</tr>
-<tr>
-<td></td>
-<td><code>--judge-export OUT</code>, <code>--judge-score LABELS</code></td>
-<td>a blind sample of the judge's work; whether its labels allow <code>veto</code></td>
-</tr>
-<tr>
-<td></td>
-<td><code>--judge-replay FILE</code></td>
-<td>a pass with the judge's answers taken from a file, not from the network</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--window</code>, <code>--corr-window</code>, <code>--md-decay-days</code></td>
-<td>days, for this run only: <code>windows.themes_days</code>, <code>windows.corroboration_days</code>, <code>windows.md_decay_days</code></td>
-</tr>
-<tr>
-<td></td>
-<td><code>--out</code>, <code>--diary</code>, <code>--memory-md</code></td>
-<td>where the JSON goes (default: standard output); the diary to write to (default: none, the gate passes <code>diary.path</code>); another MEMORY.md</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--asked-state</code>, <code>--rejected-state</code>, <code>--seen-state</code>, <code>--snapshot-state</code></td>
-<td>another state file; an empty string turns that state off</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--config</code>, <code>--hermes-home</code></td>
-<td>another config; another Hermes home</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--deadline EPOCH</code></td>
-<td>for the gate: when it stops the pass, so that the judge ends in time</td>
-</tr>
-<tr>
-<td><code>dream-reject.py</code></td>
-<td><code>FACT_ID</code>, <code>--reason</code></td>
-<td>reject a fact as not worth a memory entry; the reason is for the record</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--wrong</code></td>
-<td>the fact is not true (any more): recall should trust it less</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--content</code></td>
-<td>the text of the fact, when it is no longer in the store</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--list</code>, <code>--undo</code></td>
-<td>show the reject list; lift a rejection by its key or the fact's id, or reopen a merge question (<code>--undo D-17</code>)</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--from-report</code></td>
-<td>reject every promotion of the last report (or of the JSON file you name)</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--not-duplicates D-N</code>, <code>--stale D-N</code></td>
-<td>close a merge question: the facts are different, for good; the texts changed, ask anew</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--state</code>, <code>--hermes-home</code></td>
-<td>another reject list; the Hermes home the dream ran with</td>
-</tr>
-<tr>
-<td><code>install.py</code></td>
-<td>no option</td>
-<td>copy the gates, seed the config, check everything</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--check</code></td>
-<td>check only; exit code 1 on a problem</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--hermes-home</code></td>
-<td>another Hermes home</td>
-</tr>
-<tr>
-<td><code>install_cron.py</code></td>
-<td>no option</td>
-<td>create the missing jobs, bring stock prompts of existing ones up to date</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--dream-schedule</code>, <code>--extract-schedule</code>, <code>--sweep-schedule</code></td>
-<td>when the jobs run: <code>0 3 * * *</code>, <code>30 2 * * 1</code>, <code>*/15 * * * *</code>; an empty string skips that job</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--deliver</code></td>
-<td>where reports go: <code>local</code> (default), <code>origin</code> or <code>telegram:&lt;chat_id&gt;:&lt;thread_id&gt;</code></td>
-</tr>
-<tr>
-<td></td>
-<td><code>--model</code>, <code>--provider</code></td>
-<td>pin a model and its provider for the night and the extraction</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--name-prefix</code></td>
-<td>the start of the jobs' names (default <code>Dreaming</code>)</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--dry-run</code></td>
-<td>print the plan, change nothing</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--update-existing</code></td>
-<td>apply the settings you gave to existing jobs</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--inherit-model</code></td>
-<td>with <code>--update-existing</code>: remove the model and provider pins</td>
-</tr>
-<tr>
-<td></td>
-<td><code>--rebind</code></td>
-<td>point existing jobs at the skill of this install</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody></table>
 <hr>
 <p><em>README truncated. <a href="https://github.com/itpartypattaya/hermes-dreaming#readme">Continue reading on GitHub</a></em></p>
 
@@ -936,37 +765,37 @@ block scalars (<code>|</code>). To read such a config, run the scripts with Herm
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -977,7 +806,6 @@ block scalars (<code>|</code>). To read such a config, run the scripts with Herm
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="penfieldlabs/hermes-penfield — Hermes Atlas">
-<meta name="twitter:description" content="hermes-penfield makes Penfield the memory provider for Hermes Agent. It adds a Penfield briefing at session start, recalls relevant memories before each turn,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-penfield&amp;subtitle=%F0%9F%A7%A0+Penfield+memory+provider+for+Hermes+agent&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-penfield" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-penfield"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/penfieldlabs/hermes-penfield",
   "codeRepository": "https://github.com/penfieldlabs/hermes-penfield",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "penfieldlabs",
     "url": "https://github.com/penfieldlabs"
   },
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hermes-penfield</h2>
+    <h2 id="readme-hermes-penfield">hermes-penfield</h2>
 <p><strong>Penfield persistent memory for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</strong></p>
 <p>Penfield gives an agent a memory that outlives the session: a knowledge
 graph with hybrid search (keyword, vector and graph), typed connections
@@ -165,14 +174,14 @@ memory is shared with every other agent connected to your Penfield account.</p>
 loads your Penfield briefing at session start, recalls relevant memories
 before each turn, and gives the agent 17 <code>penfield_*</code> tools to store,
 search and connect what it learns.</p>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>Hermes Agent 0.21.6 or newer.</li>
 <li>A Penfield account.</li>
 </ul>
 <p>The plugin has no dependencies of its own. It uses the Python standard
 library only.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install penfieldlabs/hermes-penfield --enable
 </code></pre>
 <p>Hermes copies the plugin into your profile's <code>plugins/penfield/</code> directory
@@ -180,7 +189,7 @@ and selects it as the memory provider.</p>
 <p>To upgrade an existing install:</p>
 <pre><code class="language-bash">hermes plugins update penfield
 </code></pre>
-<h3>Connect</h3>
+<h3 id="readme-connect">Connect</h3>
 <pre><code class="language-bash">hermes memory setup penfield
 </code></pre>
 <p>Press Enter to sign in with your browser, the recommended way. The
@@ -204,7 +213,7 @@ and Penfield is active.</p>
 the sign-in still works and offers to keep it, or to sign in again when
 it has run out or was revoked. Signing in again ends the earlier sign-in
 at Penfield.</p>
-<h4>Using an API key instead</h4>
+<h4 id="readme-using-an-api-key-instead">Using an API key instead</h4>
 <p>An API key is the backup for a machine nobody sits at, and the way to
 limit what the agent may do: a key can be read-only, read and write, or
 read, write and delete. Create one at
@@ -227,14 +236,14 @@ accepted ends a saved sign-in. If Penfield could not be reached to check
 the key, the sign-in is kept; run the setup command again later and
 enter the key again to end it. To go back to a browser sign-in, remove
 the key from <code>.env</code> and run the setup command again.</p>
-<h4>Without a terminal, and with plugin isolation</h4>
+<h4 id="readme-without-a-terminal-and-with-plugin-isolation">Without a terminal, and with plugin isolation</h4>
 <p>The setup command asks its questions on a terminal. Run from a script or
 a service it only selects Penfield, and the profile needs
 <code>PENFIELD_API_KEY</code> in its <code>.env</code>.</p>
 <p>With <code>plugins.isolation: host</code>, <code>hermes memory setup penfield</code> works as
 described above. The <code>hermes penfield</code> commands exist only when Hermes
 runs plugins in-process, which is the default.</p>
-<h3>What it does in a session</h3>
+<h3 id="readme-what-it-does-in-a-session">What it does in a session</h3>
 <table>
 <thead>
 <tr>
@@ -268,7 +277,7 @@ checkpoint. A tool call reports a failure to the agent instead of
 hanging. Recall on the current message normally adds about a second to a
 turn. A session that had to start without your briefing says so, with the
 reason, in Hermes's log.</p>
-<h3>Tools</h3>
+<h3 id="readme-tools">Tools</h3>
 <table>
 <thead>
 <tr>
@@ -357,7 +366,7 @@ has to be 2 to 50 characters long, and a memory can have up to 10 tags.
 left shorter or longer than that, naming it by its position in the list,
 and refuse more than 10 tags, so the agent can correct the call and make
 it again.</p>
-<h3>Settings</h3>
+<h3 id="readme-settings">Settings</h3>
 <p>Everything works without configuration. To change behaviour, create
 <code>penfield/config.json</code> in your Hermes profile directory (<code>~/.hermes</code> unless
 you use profiles):</p>
@@ -426,7 +435,7 @@ you use profiles):</p>
 <td><code>prod</code> (default) or <code>dev</code>.</td>
 </tr>
 </tbody></table>
-<h3>What is sent to Penfield</h3>
+<h3 id="readme-what-is-sent-to-penfield">What is sent to Penfield</h3>
 <p>The plugin talks to the Penfield API at <code>api.penfield.app</code> and to nothing
 else. Browser sign-in also contacts <code>auth.penfield.app</code>. It does not
 follow redirects. There is no telemetry. Requests identify themselves as
@@ -462,7 +471,7 @@ directory: <code>penfield/config.json</code> (settings, never the API key), afte
 browser sign-in or a token exchange <code>penfield/tokens.json</code>, and after a
 browser sign-in <code>penfield/client.json</code>, the profile's registration with
 Penfield's sign-in server. The last two have mode <code>0600</code>.</p>
-<h3>Command line</h3>
+<h3 id="readme-command-line">Command line</h3>
 <p>Available when plugins run in-process (the default):</p>
 <pre><code class="language-bash">hermes penfield status     # the login in use, what it may do, whether it works
 hermes penfield search "launch checklist" --limit 5
@@ -471,7 +480,7 @@ hermes penfield login      # browser sign-in
 hermes penfield logout     # revoke the sign-in and forget cached tokens
 hermes penfield version
 </code></pre>
-<h3>Troubleshooting</h3>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
 <ul>
 <li><code>hermes memory status</code> shows whether the provider is available, which
 login and settings are in effect, and what the login may do.</li>
@@ -496,10 +505,10 @@ The message says what it may do.</li>
 says whether Penfield accepts it.</li>
 <li><code>hermes plugins doctor penfield</code> checks the installed plugin.</li>
 </ul>
-<h3>Development</h3>
-<p>See <a href="https://github.com/penfieldlabs/hermes-penfield/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Design decisions are recorded in
-<a href="https://github.com/penfieldlabs/hermes-penfield/blob/main/docs/adr/README.md">docs/adr</a>.</p>
-<h3>License</h3>
+<h3 id="readme-development">Development</h3>
+<p>See <a href="https://github.com/penfieldlabs/hermes-penfield/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a>. Design decisions are recorded in
+<a href="https://github.com/penfieldlabs/hermes-penfield/blob/HEAD/docs/adr/README.md">docs/adr</a>.</p>
+<h3 id="readme-license">License</h3>
 <p>MIT. Copyright (C) 2026 Penfield.</p>
 
   </section>
@@ -512,37 +521,37 @@ says whether Penfield accepts it.</li>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -553,7 +562,6 @@ says whether Penfield accepts it.</li>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

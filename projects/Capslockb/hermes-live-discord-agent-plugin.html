@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Capslockb/hermes-live-discord-agent-plugin — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Live is a self-hosted Hermes Agent plugin that connects Discord voice channels with Google Gemini Multimodal Live for real-time, full-duplex voice…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-live-discord-agent-plugin&amp;subtitle=Hermes+Live+Discord+Agent+Plugin+%E2%80%94+full-duplex+Discord+voice+%E2%86%94+Google+Gemini+Multimodal+Live+API%2C+with+function+calling%2C+idle+hangup%2C+transcripts%2C+and+a+3-min+oneshot+installer.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-live-discord-agent-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-live-discord-agent-plugin"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Hermes Live is a self-hosted Hermes Agent plugin that connects Discord voice channels with Google Gemini Multimodal Live for real-time, full-duplex voice conversations. It supports optional tool integrations, notifications, and transcript event records; the README notes that several optional features and control paths remain under development.",
   "url": "https://hermesatlas.com/projects/Capslockb/hermes-live-discord-agent-plugin",
   "codeRepository": "https://github.com/Capslockb/hermes-live-discord-agent-plugin",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Capslockb",
     "url": "https://github.com/Capslockb"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-live-discord-agent-plugin
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-live-discord-agent-plugin
 </div>
 
 <main id="main">
@@ -155,13 +164,13 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Live — Discord Voice Agent</h2>
-<p><img src="https://raw.githubusercontent.com/Capslockb/hermes-live-discord-agent-plugin/main/docs/banner.png" alt="Hermes Live Banner" loading="lazy" decoding="async"></p>
+    <h2 id="readme-hermes-live--discord-voice-agent">Hermes Live — Discord Voice Agent</h2>
+<p><img src="https://raw.githubusercontent.com/Capslockb/hermes-live-discord-agent-plugin/HEAD/docs/banner.png" alt="Hermes Live Banner" loading="lazy" decoding="async"></p>
 <p>Hermes Live is a self-hosted Hermes Agent plugin that connects Discord voice channels to Google Gemini Multimodal Live. It provides real-time voice conversation, optional tool integrations, notifications, and local bridge controls while running inside an existing Hermes gateway.</p>
-<h3>Project status</h3>
+<h3 id="readme-project-status">Project status</h3>
 <p>The core Discord-to-Gemini voice path is available for self-hosted use. Several optional integrations and control paths remain under active development, including frame delivery, notification recovery, email-brief delivery guarantees, identity migration, trusted control-client authentication, and some installer/documentation paths.</p>
 <p>Review the open issues before production deployment. Keep the local control API bound to loopback and do not treat optional integrations as multi-user safe unless their authorization boundaries have been reviewed.</p>
-<h3>Supported capabilities</h3>
+<h3 id="readme-supported-capabilities">Supported capabilities</h3>
 <ul>
 <li>Full-duplex Discord voice input and output.</li>
 <li>Gemini Multimodal Live sessions.</li>
@@ -174,7 +183,7 @@
 <li>Optional integrations such as Home Assistant, Spotify, calendar, mail, search, and GitHub.</li>
 </ul>
 <p>Availability depends on the selected providers, credentials, network, gateway configuration, and optional services.</p>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>A working Hermes Agent gateway.</li>
 <li>A Discord bot token with the required voice permissions.</li>
@@ -182,7 +191,7 @@
 <li>Python and system dependencies used by the Hermes gateway.</li>
 <li>Explicit Discord user and owner identifiers for single-owner deployments.</li>
 </ul>
-<h3>Installation from a local checkout</h3>
+<h3 id="readme-installation-from-a-local-checkout">Installation from a local checkout</h3>
 <pre><code class="language-bash">git clone https://github.com/Capslockb/hermes-live-discord-agent-plugin.git
 cd hermes-live-discord-agent-plugin
 ./install.sh --from-local
@@ -194,14 +203,14 @@ systemctl --user restart hermes-gateway
 </code></pre>
 <p>Use <code>./install.sh --uninstall</code> to remove the plugin.</p>
 <p>The canonical clone-target correction landed through <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/pull/7">PR #7</a>. A local checkout with <code>--from-local</code> remains the recommended path until clean remote installation, rerun/no-overwrite behavior, uninstall boundaries, and custom <code>HERMES_HOME</code> handling have exact-head validation; that remaining work is tracked in <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/6">Issue #6</a>.</p>
-<h3>Minimum configuration</h3>
+<h3 id="readme-minimum-configuration">Minimum configuration</h3>
 <pre><code class="language-bash">DISCORD_BOT_TOKEN=***
 GEMINI_API_KEY=***
 DISCORD_VOICE_LIVE_USER_ID=&lt;your-discord-user-id&gt;
 VOICE_OWNER_DISCORD_ID=&lt;your-discord-user-id&gt;
 </code></pre>
-<p>Set both identity values explicitly. Repository-embedded identity defaults have been removed, while persisted-owner migration, strict identity validation, canonical identity handling, and recipientless background routing remain tracked in <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/18">Issue #18</a>. See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/env-vars.md"><code>docs/env-vars.md</code></a> for the full configuration reference.</p>
-<h3>Basic architecture</h3>
+<p>Set both identity values explicitly. Repository-embedded identity defaults have been removed, while persisted-owner migration, strict identity validation, canonical identity handling, and recipientless background routing remain tracked in <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/18">Issue #18</a>. See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/env-vars.md"><code>docs/env-vars.md</code></a> for the full configuration reference.</p>
+<h3 id="readme-basic-architecture">Basic architecture</h3>
 <pre><code class="language-text">Discord Voice
     ↓ Opus decode
 48 kHz PCM
@@ -215,8 +224,8 @@ Gemini Multimodal Live
 Discord Voice
 </code></pre>
 <p>The bridge runs inside the Hermes gateway asyncio loop. Discord, Gemini, and optional integrations remain external services and are subject to their own availability, pricing, and data-handling terms.</p>
-<p>See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/architecture.md"><code>docs/architecture.md</code></a> for implementation details.</p>
-<h3>Local control API</h3>
+<p>See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/architecture.md"><code>docs/architecture.md</code></a> for implementation details.</p>
+<h3 id="readme-local-control-api">Local control API</h3>
 <p>The bridge exposes a local HTTP interface on <code>127.0.0.1:18943</code>.</p>
 <table>
 <thead>
@@ -258,7 +267,7 @@ Discord Voice
 </tr>
 </tbody></table>
 <p>Keep this interface loopback-only. Mutating routes require <code>X-API-Secret</code>. The runtime now generates an ephemeral process-scoped control secret that rotates on every process start and ignores the historical secret files. Trusted built-in clients still need a narrow current-process credential handoff, and the standalone frame feeder requires a separate owner-reviewed design. Those remaining boundaries are tracked in <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/17">Issues #17</a>, <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/14">#14</a>, and <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/9">#9</a>.</p>
-<h3>Current limitations</h3>
+<h3 id="readme-current-limitations">Current limitations</h3>
 <ul>
 <li>Bundled frame clients are not currently operational; see <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/9">Issue #9</a>.</li>
 <li>Scheduled notification persistence and retry behavior are incomplete; see <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/13">Issue #13</a>.</li>
@@ -269,22 +278,22 @@ Discord Voice
 <li>No genuine sanitized demonstration recording is currently available; see <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/issues/5">Issue #5</a>.</li>
 </ul>
 <p>The issue tracker is the authoritative source for active limitations and fixes.</p>
-<h3>Sound effects</h3>
+<h3 id="readme-sound-effects">Sound effects</h3>
 <p>SFX support is optional. Runtime slots can be populated with operator-created or explicitly licensed WAV files. Missing or disabled SFX should be treated as a controlled no-op. The repository's existing unverified bundled media must not be redistributed as licensed project assets.</p>
-<p>See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/sfx-library.md"><code>docs/sfx-library.md</code></a> for configuration details.</p>
-<h3>Documentation</h3>
+<p>See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/sfx-library.md"><code>docs/sfx-library.md</code></a> for configuration details.</p>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/architecture.md"><code>docs/architecture.md</code></a> — audio path and lifecycle</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/notification.md"><code>docs/notification.md</code></a> — notifications</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/email-brief.md"><code>docs/email-brief.md</code></a> — email briefs</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/sfx-library.md"><code>docs/sfx-library.md</code></a> — sound-effect configuration</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/webhooks.md"><code>docs/webhooks.md</code></a> — webhook delivery</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/video.md"><code>docs/video.md</code></a> — frame input</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/env-vars.md"><code>docs/env-vars.md</code></a> — environment variables</li>
-<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/troubleshooting.md"><code>docs/troubleshooting.md</code></a> — troubleshooting</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/architecture.md"><code>docs/architecture.md</code></a> — audio path and lifecycle</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/notification.md"><code>docs/notification.md</code></a> — notifications</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/email-brief.md"><code>docs/email-brief.md</code></a> — email briefs</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/sfx-library.md"><code>docs/sfx-library.md</code></a> — sound-effect configuration</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/webhooks.md"><code>docs/webhooks.md</code></a> — webhook delivery</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/video.md"><code>docs/video.md</code></a> — frame input</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/env-vars.md"><code>docs/env-vars.md</code></a> — environment variables</li>
+<li><a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/troubleshooting.md"><code>docs/troubleshooting.md</code></a> — troubleshooting</li>
 </ul>
 <p>Markdown documentation under <code>docs/</code> and this README are canonical until the generated site is rebuilt from corrected sources.</p>
-<h3>Security</h3>
+<h3 id="readme-security">Security</h3>
 <ul>
 <li>Keep the control API bound to loopback.</li>
 <li>Use explicit Discord identity configuration.</li>
@@ -293,11 +302,11 @@ Discord Voice
 <li>Do not assume optional tools are safe for multi-user use without authorization controls.</li>
 <li>Report security concerns privately to the repository owner rather than publishing credentials or exploit details.</li>
 </ul>
-<h3>Contributing</h3>
+<h3 id="readme-contributing">Contributing</h3>
 <p>Use focused pull requests, preserve truthful capability labels, add tests for behavior changes, and avoid committing credentials, private identifiers, transcripts, or generated artifacts containing sensitive data.</p>
-<h3>License</h3>
-<p>The plugin code and accompanying documentation are available under the <a href="LICENSE">MIT License</a>.</p>
-<p>The MIT License does <strong>not</strong> cover the third-party WAV files in <code>sfx/</code>. Omit or replace them before redistributing the plugin unless you have separate permission. See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/main/docs/sfx-credits.md">sound effect credits</a>.</p>
+<h3 id="readme-license">License</h3>
+<p>The plugin code and accompanying documentation are available under the <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/LICENSE">MIT License</a>.</p>
+<p>The MIT License does <strong>not</strong> cover the third-party WAV files in <code>sfx/</code>. Omit or replace them before redistributing the plugin unless you have separate permission. See <a href="https://github.com/Capslockb/hermes-live-discord-agent-plugin/blob/HEAD/docs/sfx-credits.md">sound effect credits</a>.</p>
 
   </section>
 </details>
@@ -309,37 +318,37 @@ Discord Voice
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -350,7 +359,6 @@ Discord Voice
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

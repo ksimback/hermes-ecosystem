@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="shannhk/hermes-agent-control-room — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Agent Control Room is a template-based framework designed to organize and govern Hermes agents across VPS environments. It functions as a sidecar…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-control-room&amp;subtitle=Control+Room-first+template+for+managing+Hermes+agents+from+one+VPS+agent+to+specialist+teams+and+orchestrated+workflows&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "multi-agent &amp; orchestration", "item": "https://hermesatlas.com/lists/multi-agent-frameworks" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-agent-control-room" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "multi-agent & orchestration",
+      "item": "https://hermesatlas.com/lists/multi-agent-frameworks"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-agent-control-room"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/shannhk/hermes-agent-control-room#software",
   "name": "hermes-agent-control-room",
-  "description": "Hermes Agent Control Room is a template-based framework designed to organize and govern Hermes agents across VPS environments. It functions as a sidecar control plane that provides a structured system map, registry, and runbook library to manage agent operations. The architecture supports scaling from a single agent to specialized teams using a task bus pattern for delegation and synthesis. Users can interact with agents directly or through an optional orchestrator that serves as a central front",
+  "description": "Hermes Agent Control Room is a template-based framework designed to organize and govern Hermes agents across VPS environments. It functions as a sidecar control plane that provides a structured system map, registry, and runbook library to manage agent operations. The architecture supports scaling from a single agent to specialized teams using a task bus pattern for delegation and synthesis. Users can interact with agents directly or through an optional orchestrator that serves as a central…",
   "url": "https://hermesatlas.com/projects/shannhk/hermes-agent-control-room",
   "codeRepository": "https://github.com/shannhk/hermes-agent-control-room",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Shell",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "shannhk",
     "url": "https://github.com/shannhk"
   },
@@ -155,14 +164,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Agent Control Room</h2>
-<p><img src="https://raw.githubusercontent.com/shannhk/hermes-agent-control-room/main/assets/hermes-agent-control-room.png" alt="Hermes Agent Control Room" loading="lazy" decoding="async"></p>
+    <h2 id="readme-hermes-agent-control-room">Hermes Agent Control Room</h2>
+<p><img src="https://raw.githubusercontent.com/shannhk/hermes-agent-control-room/HEAD/assets/hermes-agent-control-room.png" alt="Hermes Agent Control Room" loading="lazy" decoding="async"></p>
 <p>A public template for setting up an <strong>Agent Control Room</strong> first, then scaling from one Hermes agent to direct specialists, orchestrated teams, and automated workflows.</p>
 <p>The Agent Control Room is a sidecar repo/folder that documents and governs your Hermes agents. It is <strong>not</strong> an agent itself. It is the system map, operating manual, registry, runbook library, and recovery notebook for the agents you run.</p>
 <p>It gives you a clean path from:</p>
 <pre><code class="language-text">one agent -&gt; direct specialists -&gt; orchestrator -&gt; automated agent team
 </code></pre>
-<h3>About</h3>
+<h3 id="readme-about">About</h3>
 <p>Hermes Agent Control Room is a starter kit for people who want to run Hermes agents like an operating system instead of a pile of disconnected bots.</p>
 <p>The repo gives you:</p>
 <ul>
@@ -173,7 +182,7 @@
 <li>Bundled setup and operations skills an agent can use to build or manage the system.</li>
 </ul>
 <p>The key idea is simple: <strong>set up the Control Room first, then plug agents into it.</strong></p>
-<h3>Core Idea</h3>
+<h3 id="readme-core-idea">Core Idea</h3>
 <pre><code class="language-text">Create a VPS or choose an existing one.
 Bootstrap the Agent Control Room.
 Register one Hermes agent.
@@ -188,7 +197,7 @@ Specialists        = focused Hermes agents with role-specific tools
 Task Bus           = handoff desk between orchestrator and specialists
 You                = owner/operator with direct access to everything
 </code></pre>
-<h3>Full System Shape</h3>
+<h3 id="readme-full-system-shape">Full System Shape</h3>
 <pre><code class="language-mermaid">flowchart LR
   user["You / Operator"]
 
@@ -230,7 +239,7 @@ You                = owner/operator with direct access to everything
   bus --&gt;|"summaries / artifacts"| orch
   orch --&gt;|"final synthesis"| user
 </code></pre>
-<h3>Access Paths</h3>
+<h3 id="readme-access-paths">Access Paths</h3>
 <p>You are never locked into one workflow.</p>
 <pre><code class="language-text">Control path:
   You -&gt; Agent Control Room
@@ -243,8 +252,8 @@ Direct path:
 Orchestrated path:
   You -&gt; hermes-orchestrator -&gt; Agent Task Bus -&gt; Specialists -&gt; You
 </code></pre>
-<h3>Architecture Levels</h3>
-<h4>Level 1: Agent Control Room + One Agent</h4>
+<h3 id="readme-architecture-levels">Architecture Levels</h3>
+<h4 id="readme-level-1-agent-control-room--one-agent">Level 1: Agent Control Room + One Agent</h4>
 <p>Set up the Control Room and register one Hermes agent.</p>
 <p>Best for:</p>
 <ul>
@@ -254,7 +263,7 @@ Orchestrated path:
 <li>Keeping runbooks and secret maps organized</li>
 </ul>
 <p>You do not need an orchestrator or task bus yet.</p>
-<h4>Level 2: Direct Specialist Agents</h4>
+<h4 id="readme-level-2-direct-specialist-agents">Level 2: Direct Specialist Agents</h4>
 <p>Add multiple role-specific Hermes agents and talk to them directly.</p>
 <p>Examples:</p>
 <ul>
@@ -265,13 +274,13 @@ Orchestrated path:
 <li><code>hermes-ops</code></li>
 </ul>
 <p>The Control Room documents all of them. You choose which agent to talk to.</p>
-<h4>Level 3: Orchestrator + Specialists</h4>
+<h4 id="readme-level-3-orchestrator--specialists">Level 3: Orchestrator + Specialists</h4>
 <p>Add <code>hermes-orchestrator</code> as an optional front door. You can still talk directly to specialists, but the orchestrator can route and synthesize work.</p>
 <p>The orchestrator follows the Control Room. It should not become a giant agent with every credential.</p>
-<h4>Level 4: Automated Agent Team</h4>
+<h4 id="readme-level-4-automated-agent-team">Level 4: Automated Agent Team</h4>
 <p>Add recurring workflows, audits, backup checks, task routing, and optional direct gateway/API calls.</p>
 <p>Only add automation after the manual workflow works.</p>
-<h3>Bundled Skills</h3>
+<h3 id="readme-bundled-skills">Bundled Skills</h3>
 <p>This repo includes skills that can be linked into Claude Code or adapted for Hermes.</p>
 <pre><code class="language-text">create-vps
   Create a fresh Hetzner VPS, SSH key, SSH alias, and local provisioning folder.
@@ -298,7 +307,7 @@ agent-security-auditor
 agent-team-cron-planner
   Plan recurring multi-agent workflows after manual workflows work.
 </code></pre>
-<h3>Suggested Folder Structure</h3>
+<h3 id="readme-suggested-folder-structure">Suggested Folder Structure</h3>
 <pre><code class="language-text">agent-control-room/
   README.md
   agents/
@@ -344,9 +353,9 @@ agent-team-cron-planner
     level-3-orchestrator-specialists/
     level-4-automated-team/
 </code></pre>
-<h3>Setup</h3>
+<h3 id="readme-setup">Setup</h3>
 <p>There are three ways to use this repo.</p>
-<h4>Option A: Point An Agent At This Repo</h4>
+<h4 id="readme-option-a-point-an-agent-at-this-repo">Option A: Point An Agent At This Repo</h4>
 <p>This repo is designed to be agent-readable.</p>
 <p>If your agent can read a GitHub repo or a local clone, point it here and ask:</p>
 <pre><code class="language-text">Read this repo and help me set up an Agent Control Room.
@@ -369,7 +378,7 @@ agent-control-room
   -&gt; helps register and manage agents inside the Control Room
 </code></pre>
 <p>Important: the repo does not magically run code when opened. It gives your agent the setup instructions, templates, and skills. You still ask the agent to run the setup flow.</p>
-<h4>Option B: Manual Setup On An Existing VPS</h4>
+<h4 id="readme-option-b-manual-setup-on-an-existing-vps">Option B: Manual Setup On An Existing VPS</h4>
 <p>Use this if you already have an Ubuntu/Debian VPS you can SSH into.</p>
 <p>SSH in:</p>
 <pre><code class="language-bash">ssh root@YOUR_SERVER
@@ -393,7 +402,7 @@ agents/hermes-life/runbook.md
 agents/hermes-life/backup.md
 </code></pre>
 <p>Keep raw secrets out of those files.</p>
-<h4>Option C: Bootstrap With The Setup Skill</h4>
+<h4 id="readme-option-c-bootstrap-with-the-setup-skill">Option C: Bootstrap With The Setup Skill</h4>
 <p>Use this if you have an SSH alias already configured locally.</p>
 <p>The bundled <code>setup-control-room</code> skill is meant to:</p>
 <ul>
@@ -419,7 +428,7 @@ cat README.md
 ls templates/agent/
 ls skills/
 </code></pre>
-<h4>Recommended First Milestone</h4>
+<h4 id="readme-recommended-first-milestone">Recommended First Milestone</h4>
 <p>Do not start by building a whole agent team.</p>
 <p>First milestone:</p>
 <pre><code class="language-text">1. Control Room exists on the VPS.
@@ -428,7 +437,7 @@ ls skills/
 4. You can restart/debug/recover that one agent using its runbook.
 </code></pre>
 <p>Then move to Level 2 and add direct specialists.</p>
-<h3>Runtime Split</h3>
+<h3 id="readme-runtime-split">Runtime Split</h3>
 <p>Keep the control plane separate from live runtime state.</p>
 <pre><code class="language-text">/root/agent-control-room
   docs, templates, runbooks, registry, architecture
@@ -438,7 +447,7 @@ ls skills/
   live Hermes runtime
   .env, memory, skills, sessions, crons, logs
 </code></pre>
-<h3>Security Rule</h3>
+<h3 id="readme-security-rule">Security Rule</h3>
 <p>Never commit raw secrets.</p>
 <p>The control room may record:</p>
 <ul>
@@ -455,7 +464,7 @@ ls skills/
 <li>passwords</li>
 <li>private keys</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT. See <code>LICENSE</code>.</p>
 
   </section>
@@ -468,37 +477,37 @@ ls skills/
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/rlaope/oh-my-hermes">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">rlaope /</span> oh-my-hermes</div>
+      </a>
       <a class="related-row" href="/projects/builderz-labs/mission-control">
         <div class="stars">★ 6.6K</div>
         <div class="name"><span class="org">builderz-labs /</span> mission-control</div>
+      </a>
+      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
+      </a>
+      <a class="related-row" href="/projects/Orkas-AI/Orkas">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">Orkas-AI /</span> Orkas</div>
+      </a>
+      <a class="related-row" href="/projects/tutti-os/tutti">
+        <div class="stars">★ 4.0K</div>
+        <div class="name"><span class="org">tutti-os /</span> tutti</div>
       </a>
       <a class="related-row" href="/projects/swarmclawai/swarmclaw">
         <div class="stars">★ 732</div>
         <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
       </a>
-      <a class="related-row" href="/projects/howdymary/hermes-agent-metaharness">
-        <div class="stars">★ 120</div>
-        <div class="name"><span class="org">howdymary /</span> hermes-agent-metaharness</div>
-      </a>
-      <a class="related-row" href="/projects/runtimenoteslabs/gladiator">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">runtimenoteslabs /</span> gladiator</div>
-      </a>
-      <a class="related-row" href="/projects/1ilkhamov/opencode-hermes-multiagent">
-        <div class="stars">★ 203</div>
-        <div class="name"><span class="org">1ilkhamov /</span> opencode-hermes-multiagent</div>
-      </a>
-      <a class="related-row" href="/projects/linke-ai/hermes-agent-team">
-        <div class="stars">★ 191</div>
-        <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
-      </a>
       <a class="related-row" href="/projects/agent37-platform/minions">
         <div class="stars">★ 634</div>
         <div class="name"><span class="org">agent37-platform /</span> minions</div>
       </a>
-      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
-        <div class="stars">★ 5.5K</div>
-        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-teammates">
+        <div class="stars">★ 217</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-teammates</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/multi-agent-frameworks">see all multi-agent &amp; orchestration →</a></p>
@@ -509,7 +518,6 @@ ls skills/
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

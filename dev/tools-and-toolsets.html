@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/tools-and-toolsets">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Tools+%26+Toolsets&amp;subtitle=The+self-registering+registry%2C+toolsets%2C+and+the+approval+safety+model.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "What a tool actually is in Hermes Agent, how the self-registering registry works, how toolsets compose, and the command-approval safety model. Module 3 of the Hermes Agent developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=Tools+%26+Toolsets&subtitle=The+self-registering+registry%2C+toolsets%2C+and+the+approval+safety+model.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/tools-and-toolsets" }
@@ -111,10 +111,10 @@
 <blockquote><strong>Mental model</strong> — A tool's <strong>schema</strong> is a labeled button with a tooltip. The label and tooltip (name + description + parameters) are what the model reads to decide whether to press it. The <strong>handler</strong> is the wiring behind the button — what physically happens when it's pressed. The model only ever sees the label; it never sees your Python. So a vague, sloppy description is a button with no tooltip — the model won't know when to press it.</blockquote>
 
 <h2>The registry: tools that register themselves</h2>
-<p>Here's the elegant part. There is <strong>no central list of tools to edit</strong>. Every tool lives as its own file in <code>tools/</code>, and at the moment Python imports that file, the file calls <code>registry.register(...)</code> to announce itself. Drop a file in, and it's on the team.</p>
-<p>This machinery lives in <code>tools/registry.py</code>. On startup, <code>discover_builtin_tools()</code> scans the <code>tools/</code> folder, finds every module that contains a top-level <code>registry.register(...)</code> call, and imports them. Each registration creates a <code>ToolEntry</code> — a small record holding the name, schema, handler, and metadata. From then on the rest of the agent just asks the registry, "what tools do I have, and what are their schemas?"</p>
+<p>Here's the elegant part. Every tool lives as its own file in <code>tools/</code>, and at the moment Python imports that file, the file calls <code>registry.register(...)</code> to announce itself. The only central list is <code>_TOOL_MODULES</code> in <code>tools/registry.py</code>, which names the modules to import. Drop a file in, add one line to that list, and it's on the team.</p>
+<p>This machinery lives in <code>tools/registry.py</code>. On startup, <code>discover_builtin_tools()</code> imports every module named in <code>_TOOL_MODULES</code>, in order. Nothing is scanned, so a tool file missing from the list never loads. Each registration creates a <code>ToolEntry</code> — a small record holding the name, schema, handler, and metadata. From then on the rest of the agent just asks the registry, "what tools do I have, and what are their schemas?"</p>
 
-<blockquote><strong>Why self-registration is a gift to you</strong> — It means adding a tool never requires editing some giant shared file that everyone else also edits (and that causes merge conflicts). Your new ability is fully described in <em>one</em> new file. This is the "narrow waist, capability at the edges" rule from <a href="/dev/what-is-hermes-agent">Module 1</a>, made literal.</blockquote>
+<blockquote><strong>Why self-registration is a gift to you</strong> — It means the shared files only ever hold <em>names</em>: the module name in <code>_TOOL_MODULES</code> and the tool name in a toolset. Your new ability is fully described in <em>one</em> new file. This is the "narrow waist, capability at the edges" rule from <a href="/dev/what-is-hermes-agent">Module 1</a>, made literal.</blockquote>
 
 <h2>Anatomy of a tool (a real, minimal example)</h2>
 <p>Let's build the smallest possible tool so the four pieces are concrete. It greets someone by name. Notice the three sections — handler, schema, registration — and the two helpers <code>tool_result()</code> / <code>tool_error()</code> imported from the registry (they save you writing <code>json.dumps(...)</code> by hand):</p>
@@ -164,7 +164,7 @@ registry.register(
 <blockquote><strong>Foreshadow</strong> — This "the toolbox changes based on what's configured" behavior is rung 3 of the <strong>Footprint Ladder</strong> we'll climb in <a href="/dev/building-on-hermes">Module 7</a>. For now, just know: a tool can be present in the code but absent from the model's view, and <code>check_fn</code> is the switch.</blockquote>
 
 <h2>Toolsets: bundles of tools</h2>
-<p>A <strong>toolset</strong> is just a named bundle of tools — and crucially, a bundle can include <em>other</em> bundles. They're defined in <code>toolsets.py</code>. When the agent needs the actual list of tools for a bundle, <code>resolve_toolset()</code> flattens it: it follows every <code>includes</code> reference recursively and returns the full, de-duplicated set of tool names.</p>
+<p>A <strong>toolset</strong> is just a named bundle of tools — and crucially, a bundle can include <em>other</em> bundles. They're defined in <code>tools/toolsets.py</code>. When the agent needs the actual list of tools for a bundle, <code>resolve_toolset()</code> flattens it: it follows every <code>includes</code> reference recursively and returns the full, de-duplicated set of tool names.</p>
 <p>This composition is why you can say "give me the <code>coding</code> bundle" instead of listing twenty tools by hand. Some you'll meet often:</p>
 
 <table>
@@ -185,7 +185,7 @@ registry.register(
 <p>You choose what's enabled with <code>hermes tools</code> at the command line, or <code>/tools</code> inside a session. Your choice persists to <code>config.yaml</code> in <code>~/.hermes/</code>, so it sticks across restarts. (Reference: <a href="https://hermes-agent.nousresearch.com/docs/reference/toolsets-reference" target="_blank" rel="noopener">toolsets reference</a>.)</p>
 
 <h2>The safety model: approvals before destruction</h2>
-<p>An agent that can run <code>terminal</code> can, in principle, run <code>rm -rf</code> or <code>DROP TABLE</code>. Hermes does not just trust the model here. Genuinely dangerous commands are gated by an <strong>approval system</strong> in <code>tools/approval.py</code>:</p>
+<p>An agent that can run <code>terminal</code> can, in principle, run <code>rm -rf</code> or <code>DROP TABLE</code>. Hermes does not just trust the model here. Genuinely dangerous commands are gated by an <strong>approval system</strong> in <code>approval/gate.py</code>:</p>
 <ul>
   <li>In the <strong>CLI</strong>, it pauses and asks <em>you</em> to approve before the command runs.</li>
   <li>In the <strong>gateway</strong> (Telegram, Discord, etc.), it queues an approval request rather than silently executing.</li>
@@ -203,7 +203,8 @@ registry.register(
   <li><strong>Define the schema.</strong> A dict with <code>name</code>, a crisp <code>description</code> (this is your tooltip — make it earn its place), and <code>parameters</code> describing the inputs.</li>
   <li><strong>Add a <code>check_fn</code> (optional).</strong> If your tool needs a key or a binary, gate it so it only appears when usable.</li>
   <li><strong>Register it.</strong> Call <code>registry.register(name=..., toolset=..., schema=..., handler=..., check_fn=..., emoji=...)</code> at the top level of the file.</li>
-  <li><strong>Put it in a toolset.</strong> Add the tool name to the relevant bundle in <code>toolsets.py</code> so it ships with a bundle people actually enable.</li>
+  <li><strong>List the module.</strong> Add <code>"tools.my_tool"</code> to <code>_TOOL_MODULES</code> in <code>tools/registry.py</code>. Skip this and the file is never imported.</li>
+  <li><strong>Put it in a toolset.</strong> Add the tool name to the relevant bundle in <code>tools/toolsets.py</code> so it ships with a bundle people actually enable.</li>
   <li><strong>Enable it.</strong> Run <code>hermes tools</code> (or <code>/tools</code>) to turn its toolset on, then ask the agent to use it and watch the loop call it.</li>
 </ol>
 
@@ -215,15 +216,15 @@ registry.register(
 <h2>Key takeaways</h2>
 <ul>
   <li>A <strong>tool = name + JSON schema + handler + metadata</strong>. The model only ever sees the schema.</li>
-  <li>Tools <strong>self-register</strong> at import time via <code>registry.register(...)</code> — no central list to edit.</li>
+  <li>Tools <strong>self-register</strong> at import time via <code>registry.register(...)</code>; the module must be listed in <code>_TOOL_MODULES</code> to be imported.</li>
   <li>The handler must return a <strong>JSON string</strong>; use <code>tool_result()</code> / <code>tool_error()</code>.</li>
   <li><code>check_fn</code> gates availability — that's why your toolbox changes with what's configured.</li>
   <li><strong>Toolsets</strong> are composable bundles; <code>resolve_toolset()</code> flattens them. Enable with <code>hermes tools</code>.</li>
-  <li>Dangerous commands go through <code>tools/approval.py</code>; <code>HERMES_YOLO_MODE</code> bypasses it and is dangerous on real machines.</li>
+  <li>Dangerous commands go through <code>approval/gate.py</code>; <code>HERMES_YOLO_MODE</code> bypasses it and is dangerous on real machines.</li>
   <li>Adding a core tool is rarely the right move — prefer a skill, plugin, or MCP server (Module 7).</li>
 </ul>
 
-<blockquote><strong>Quick check</strong> — You add a perfectly working <code>handler</code> and call <code>registry.register(...)</code>, but the model never uses your tool. What are the two most likely causes?<br><br><em>Answer:</em> (1) Its toolset isn't <em>enabled</em> — registering a tool only makes it <em>available</em>; you still have to turn its toolset on with <code>hermes tools</code> / <code>/tools</code> (and add it to a bundle in <code>toolsets.py</code>). (2) Your <code>check_fn</code> is returning <code>False</code> (a missing key/binary), so the tool is filtered out of the schema the model sees. Bonus third cause: a thin, vague <code>description</code> means the model doesn't realize when to press the button.</blockquote>
+<blockquote><strong>Quick check</strong> — You add a perfectly working <code>handler</code> and call <code>registry.register(...)</code>, but the model never uses your tool. What are the three most likely causes?<br><br><em>Answer:</em> (1) The module isn't listed in <code>_TOOL_MODULES</code> in <code>tools/registry.py</code>, so the file is never imported and never registers. (2) Its toolset isn't <em>enabled</em> — registering a tool only makes it <em>available</em>; you still have to turn its toolset on with <code>hermes tools</code> / <code>/tools</code> (and add it to a bundle in <code>tools/toolsets.py</code>). (3) Your <code>check_fn</code> is returning <code>False</code> (a missing key/binary), so the tool is filtered out of the schema the model sees. Bonus fourth cause: a thin, vague <code>description</code> means the model doesn't realize when to press the button.</blockquote>
 
 <blockquote><strong>Pair with your AI</strong> — make it concrete in the real repo. Try: <em>"In the hermes-agent repo, open tools/registry.py and one simple tool file (like tools/memory_tool.py). Walk me through, for that tool, exactly what its name, schema, handler, and check_fn are — and show me the line where it calls registry.register(). I'm learning how tools are wired, keep it concrete and point at line numbers."</em></blockquote>
 
@@ -253,5 +254,7 @@ registry.register(
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="nicolasestrem/hermes-model-switcher — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Model Switcher is a community plugin for the Hermes Web Dashboard that displays supported model routes across profiles in a searchable, filterable…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-model-switcher&amp;subtitle=One-click+cross-profile+model+switching+plugin+for+the+Hermes+Agent+Web+Dashboard&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-model-switcher" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-model-switcher"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Hermes Model Switcher is a community plugin for the Hermes Web Dashboard that displays supported model routes across profiles in a searchable, filterable table. Users can preview model changes, apply them, save choices as presets, review per-profile results, and use revision-guarded Undo.",
   "url": "https://hermesatlas.com/projects/nicolasestrem/hermes-model-switcher",
   "codeRepository": "https://github.com/nicolasestrem/hermes-model-switcher",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "nicolasestrem",
     "url": "https://github.com/nicolasestrem"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-model-switcher
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-model-switcher
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Model Switcher</h2>
+    <h2 id="readme-hermes-model-switcher">Hermes Model Switcher</h2>
 <p><strong>Choose your models without hunting through config files.</strong></p>
 <p>Model Switcher is a community plugin for the Hermes Web Dashboard. It brings the
 supported model routes in your profiles into one searchable table. Pick a model,
@@ -165,7 +174,7 @@ you need to revert.</p>
 tasks, judges/reviewers, fallback chains, Mixture of Agents, cron automation and
 specialist routes like speech. Model Switcher puts them together so you can see
 what is configured and check a change before writing it.</p>
-<h3>What you can do</h3>
+<h3 id="readme-what-you-can-do">What you can do</h3>
 <ul>
 <li>Inspect supported routes across profiles in one filterable matrix. A route reads
 <code>provider · model</code> — the model id exactly as Hermes spells it (e.g.
@@ -189,7 +198,7 @@ If a write fails, the engine attempts to restore completed steps and flags any
 unresolved conflict as <code>recovery_required</code>.</li>
 </ul>
 <p>Built for the Hermes Dashboard, using its themes and authenticated transport. MIT licensed.</p>
-<h3>Screenshots</h3>
+<h3 id="readme-screenshots">Screenshots</h3>
 <p>Current <strong>0.3.2</strong> captures, taken 2026-10-21 at 1280x800 (the last one at 390x844).
 Boundary: <em>Dashboard SDK fixture with the plugin's real backend and Hermes' own
 <code>/api/model/*</code> routers over an isolated lab home.</em> That is not a live Dashboard
@@ -199,67 +208,67 @@ touched. The lab uses two synthetic profiles (<code>default</code>, <code>resear
 profile data, credentials, host paths or ports appear in the images. Every capture
 is a viewport screenshot at device scale 1, and the run asserts no console errors,
 no failed requests and no page-level horizontal overflow.</p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-dashboard.png" alt="Model Switcher routing matrix and change editor in the host's dark theme" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-dashboard.png" alt="Model Switcher routing matrix and change editor in the host's dark theme" loading="lazy" decoding="async"></p>
 <p><em>Idle workspace in the host's dark theme: the profile filter, the routing matrix
 and the change editor before any target is selected.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-preview.png" alt="A reviewed change from anthropic/claude-sonnet-4-6 to zhipu/glm-5.3-flash" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-preview.png" alt="A reviewed change from anthropic/claude-sonnet-4-6 to zhipu/glm-5.3-flash" loading="lazy" decoding="async"></p>
 <p><em>Preview before Apply: the semantic <code>default/main</code> intent — <code>model.provider</code> and
 <code>model.default</code> before → after — with the unknown-cost acknowledgement in place;
 the exact persisted config diff appears only after Apply readback.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-operation.png" alt="Operation drawer after Apply showing Applied + read back" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-operation.png" alt="Operation drawer after Apply showing Applied + read back" loading="lazy" decoding="async"></p>
 <p><em>After Apply: per-profile <code>Applied + read back</code>, the operation reference, the
 revision transition, and the guarded Undo control.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-catalog.png" alt="Provider-grouped model catalog with per-1M-token price columns" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-catalog.png" alt="Provider-grouped model catalog with per-1M-token price columns" loading="lazy" decoding="async"></p>
 <p><em>The bird's-eye catalog, grouped by provider, with input/output price columns and a
 status per row. This offline lab host publishes no pricing fields, so rows read
 "price not published" — unknown is never treated as free. Prices, when a host
 supplies them, come from the public host options payload.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-light.png" alt="The same interface following the host's light theme" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-light.png" alt="The same interface following the host's light theme" loading="lazy" decoding="async"></p>
 <p><em>The plugin follows the host Dashboard theme; the same idle workspace under the
 light host tokens.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-0.3.2-narrow.png" alt="The routing matrix on a 390px-wide viewport" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-0.3.2-narrow.png" alt="The routing matrix on a 390px-wide viewport" loading="lazy" decoding="async"></p>
 <p><em>At 390x844 the editor stacks above the matrix and the matrix scrolls horizontally
 inside its own region; the page itself does not overflow.</em></p>
 <p>The images and their digests are recorded in
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/images/catalog-captures.json"><code>docs/images/catalog-captures.json</code></a>; they are
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/images/catalog-captures.json"><code>docs/images/catalog-captures.json</code></a>; they are
 reproducible with <code>HMS_WRITE_CATALOG_CAPTURES=1</code> against the real-router harness.</p>
 <details>
 <summary>Earlier captures (pre-0.3.0, kept as history)</summary>
 
 <p>These predate 0.3.0 and are kept unchanged for comparison. Their captions describe
 the older interface.</p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-dark-1440.png" alt="Model Switcher showing synthetic Hermes profiles in a dark theme" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-dark-1440.png" alt="Model Switcher showing synthetic Hermes profiles in a dark theme" loading="lazy" decoding="async"></p>
 <p><em>Pre-0.3.0 capture: the compiled plugin in a Dashboard SDK fixture with synthetic
 lab profiles. This screenshot demonstrates the interface; it is not evidence of live
 Dashboard deployment or provider inference.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-light-1440.png" alt="The same interface following the host's light theme" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-light-1440.png" alt="The same interface following the host's light theme" loading="lazy" decoding="async"></p>
 <p><em>Pre-0.3.0 capture: the plugin follows the host Dashboard's theme; the light theme
 is shown here.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-catalog-1440.png" alt="Model catalog with list prices per 1M tokens" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-catalog-1440.png" alt="Model catalog with list prices per 1M tokens" loading="lazy" decoding="async"></p>
 <p><em>Pre-0.3.0 capture: the provider-grouped catalog in the Dashboard SDK fixture with
 synthetic lab profiles. Catalog prices come from the public host options payload,
 not direct plugin cache reads, inference or recorded spend.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-catalog-375.png" alt="Model catalog on a narrow screen" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-catalog-375.png" alt="Model catalog on a narrow screen" loading="lazy" decoding="async"></p>
 <p><em>Pre-0.3.0 capture: the same catalog on a narrow screen; a fixture render of the
 compiled plugin, not a live Dashboard deployment or provider execution.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-dark-375.png" alt="The routing matrix on a narrow screen" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-dark-375.png" alt="The routing matrix on a narrow screen" loading="lazy" decoding="async"></p>
 <p><em>Pre-0.3.0 capture: on a narrow screen the matrix scrolls horizontally inside its
 own region.</em></p>
-<h5>Isolated lab Dashboard captures (pre-0.3.0)</h5>
+<h5 id="readme-isolated-lab-dashboard-captures-pre-030">Isolated lab Dashboard captures (pre-0.3.0)</h5>
 <p>Captured at commit <code>02703e3</code> from an isolated lab Hermes Dashboard with two synthetic
 profiles (default and research) and synthetic routes. They are historical evidence,
 not verification of the current host-step protocol:</p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-real-dashboard.png" alt="Routing matrix in the lab Hermes Dashboard" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-real-dashboard.png" alt="Routing matrix in the lab Hermes Dashboard" loading="lazy" decoding="async"></p>
 <p><em>Choose the slots you want to change; filters do not select edit targets.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-real-preview.png" alt="A lab preview of one synthetic main-model change" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-real-preview.png" alt="A lab preview of one synthetic main-model change" loading="lazy" decoding="async"></p>
 <p><em>Review provider/model intent before writing. In 0.3.0, the main slot shows semantic
 intent; the exact persisted config diff appears only after readback.</em></p>
-<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/main/docs/images/model-switcher-real-operation.png" alt="A committed lab operation with verified readback" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/nicolasestrem/hermes-model-switcher/HEAD/docs/images/model-switcher-real-operation.png" alt="A committed lab operation with verified readback" loading="lazy" decoding="async"></p>
 <p><em>Applied and read back. The lab's subsequent Undo restored the original configuration
 bytes exactly. These captures show configuration changes, not provider inference.</em></p>
 </details>
 
-<h3>Setup</h3>
+<h3 id="readme-setup">Setup</h3>
 <p>You need a running Hermes installation with the Web Dashboard and plugin support, and
 a Python version compatible with your Hermes release. This plugin declares Python
 <code>&gt;=3.10</code>; the Hermes runtime it integrates with requires Python <code>&gt;=3.11</code>. Linux is the
@@ -271,8 +280,8 @@ reads are used by plugin runtime code. Missing required capabilities or host wri
 routes leave affected changes read-only/unavailable. Compatibility is capability-based,
 not a minimum-version comparison. The tested reference is Hermes
 <strong>v0.22.3</strong>, commit <code>5b147ab0</code>; see
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/release-readiness.md">release readiness</a> for evidence and remaining checks.</p>
-<h4>From this repository</h4>
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/release-readiness.md">release readiness</a> for evidence and remaining checks.</p>
+<h4 id="readme-from-this-repository">From this repository</h4>
 <blockquote>
 <p>This plugin is <strong>not yet in the curated Hermes plugin catalog</strong>, so the bare name
 <code>hermes plugins install hermes-model-switcher</code> does not resolve. Use the
@@ -299,19 +308,19 @@ full 40-character SHA.</p>
 <p>The Dashboard bundle is already built and committed. If the installer reports that
 build-time Node dependencies were skipped, you do not need to install them to use
 these shipped assets; Node.js is needed when rebuilding the UI from source.</p>
-<h4>From the built package</h4>
+<h4 id="readme-from-the-built-package">From the built package</h4>
 <pre><code class="language-sh">python scripts/build_package.py        # in the source repository; assembles dist-package/ (needs a built UI)
 </code></pre>
 <p><code>dist-package/</code> contains the backend, the prebuilt Dashboard assets, and the
 documentation, and can be pointed at a Hermes plugin directory. The builder refuses
 an existing destination unless you pass <code>--replace</code>.</p>
-<h4>Manual</h4>
+<h4 id="readme-manual">Manual</h4>
 <p>Clone or copy this repository into your Hermes plugins directory as
 <code>hermes-model-switcher</code>, keeping the root <code>plugin.yaml</code> and <code>__init__.py</code> together,
 then enable <strong>hermes-model-switcher</strong> in Dashboard plugin settings and reload the
 Dashboard. The repository ships the built Dashboard assets, so Node.js is needed only
 when you rebuild the UI yourself.</p>
-<h3>Make your first switch</h3>
+<h3 id="readme-make-your-first-switch">Make your first switch</h3>
 <ol>
 <li><strong>Select your targets.</strong> Narrow the matrix with the <strong>Profiles shown</strong> selector
 and the <strong>Family</strong>, <strong>Task</strong>, <strong>Provider</strong>, <strong>Model</strong>, and <strong>State</strong> filters, then
@@ -336,8 +345,8 @@ readback and exact persisted diff, then save the setup as a preset for next time
 </ol>
 <p>Favorites open a preset preview before application. <strong>Refresh state</strong> reloads external
 edits. Advanced controls cover inherited/default routing, ordered fallback sequences,
-and exact-model removal; see <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/technical-reference.md">advanced routing</a>.</p>
-<h3>FAQ</h3>
+and exact-model removal; see <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/technical-reference.md">advanced routing</a>.</p>
+<h3 id="readme-faq">FAQ</h3>
 <ul>
 <li><strong>Does switching a model here start using it right away?</strong> No. Changes update saved
 configuration; an already-running session keeps its previous routing until a new
@@ -377,7 +386,7 @@ that setting.</li>
 <li><strong>Why are some slots read-only?</strong> Unknown model-like keys and unsupported plugin
 selectors remain coverage gaps and never receive write access.</li>
 </ul>
-<h3>Limitations</h3>
+<h3 id="readme-limitations">Limitations</h3>
 <ul>
 <li><strong>Configured ≠ live.</strong> Applying a change writes configuration. It is not evidence
 that a provider accepted it, that inference happened, or that a running session
@@ -392,8 +401,8 @@ not spend estimates, not cost approvals, and unknown cost is never treated as fr
 <li><strong>Scale.</strong> Large profile sets increase first-request (cold discovery) time. No
 performance measurement from the pre-refactor candidate is carried forward as
 0.3.2 acceptance. See
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/release-readiness.md">release readiness</a> and
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/backlog.md">backlog</a>.</li>
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/release-readiness.md">release readiness</a> and
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/backlog.md">backlog</a>.</li>
 <li><strong>Platform scope.</strong> Linux is the verification target; macOS and native Windows are
 unverified. Earlier green results do not establish final 0.3.2 compatibility.</li>
 <li><strong>Host capabilities required.</strong> Missing public config, home or secret capabilities make
@@ -401,7 +410,7 @@ the plugin read-only; missing host payloads show notices and unknown data. Main 
 compatible auxiliary writes need <code>/api/model/set</code>; other slots use public config
 load/save under the target home. No private-core compatibility shim is used.</li>
 </ul>
-<h3>Privacy</h3>
+<h3 id="readme-privacy">Privacy</h3>
 <p>The plugin does not copy credentials between profiles or rewrite authentication stores,
 memories, skills, or transcripts. It uses the Dashboard's authenticated transport.
 Before writing, it copies each complete pre-change config into the private undo
@@ -409,8 +418,8 @@ journal described above. Those snapshots can contain sensitive data even if only
 the model was changed; never publish journals, sidecars or backups. Public operation
 responses expose status, outcomes and only the current host call's allowlisted
 fields/token, without raw configurations, snapshots, store paths or exception strings. Read the
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/privacy-audit.md">privacy audit</a> for scope and limits.</p>
-<h3>Recovery</h3>
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/privacy-audit.md">privacy audit</a> for scope and limits.</p>
+<h3 id="readme-recovery">Recovery</h3>
 <p><strong>There is no fleet-wide transaction and no always-undo promise.</strong> Applying across
 several profiles is a journalled sequence, not one atomic transaction. When a step
 fails, the engine compensates in reverse order only while each profile's revision still
@@ -428,9 +437,9 @@ readback require recovery rather than blind restoration.</p>
 edits. After a crash, recovery reconciles recorded intent with the actual files. Keep
 recovery data until any outstanding operation is resolved; disabling or uninstalling the
 plugin does not reverse changes already applied.</p>
-<h3>Develop and contribute</h3>
+<h3 id="readme-develop-and-contribute">Develop and contribute</h3>
 <p>See
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a>
 for dependency setup, the portable vs real-runtime test split, and the CI workflow. In
 short:</p>
 <pre><code class="language-sh">python -m pip install -e '.[test]'
@@ -439,13 +448,13 @@ python -m pytest tests/
 npm test
 python scripts/privacy_guard.py
 </code></pre>
-<p>Read the <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/DESIGN.md">design contract</a>, <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/usability-polish.md">usability notes</a>,
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/technical-reference.md">technical reference</a>,
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/verification.md">verification scope</a>, and
-<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/main/docs/release-readiness.md">release findings</a>. Changes should preserve preview, apply,
+<p>Read the <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/DESIGN.md">design contract</a>, <a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/usability-polish.md">usability notes</a>,
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/technical-reference.md">technical reference</a>,
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/verification.md">verification scope</a>, and
+<a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/docs/release-readiness.md">release findings</a>. Changes should preserve preview, apply,
 readback, and guarded Undo.</p>
-<h3>License</h3>
-<p><a href="LICENSE">MIT</a>. This is a community project and does not claim official Hermes
+<h3 id="readme-license">License</h3>
+<p><a href="https://github.com/nicolasestrem/hermes-model-switcher/blob/HEAD/LICENSE">MIT</a>. This is a community project and does not claim official Hermes
 endorsement or catalog listing.</p>
 
   </section>
@@ -458,37 +467,37 @@ endorsement or catalog listing.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -499,7 +508,6 @@ endorsement or catalog listing.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

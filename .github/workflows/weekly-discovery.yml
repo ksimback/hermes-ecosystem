@@ -1,8 +1,5 @@
 name: Weekly Repo Discovery
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     # Run every Monday at 08:00 UTC
@@ -31,7 +28,7 @@ jobs:
             const knownRepos = new Set(currentRepos.map(r => `${r.owner}/${r.repo}`.toLowerCase()));
 
             // Also check for repos we've already opened issues about
-            const { data: existingIssues } = await github.rest.issues.listForRepo({
+            const existingIssues = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               labels: 'repo-discovery',
@@ -44,67 +41,66 @@ jobs:
                 .filter(Boolean)
             );
 
-            // Search strategies
             const queries = [
               'topic:hermes-agent fork:false created:>2025-07-22',
               '"hermes-agent" in:name fork:false created:>2025-07-22',
               '"hermes agent" in:description fork:false created:>2025-07-22',
             ];
 
+            const MAX_ISSUES = 10; // per run, to avoid spam
+            const failedQueries = [];
             const candidates = new Map(); // key: owner/repo, value: repo data
 
             for (const q of queries) {
               try {
-                const { data } = await github.rest.search.repos({
-                  q,
-                  sort: 'stars',
-                  order: 'desc',
-                  per_page: 30
-                });
-
-                for (const repo of data.items) {
-                  const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
-
-                  // Skip if we already know about it
-                  if (knownRepos.has(key)) continue;
-                  if (issuedRepos.has(key)) continue;
-                  if (candidates.has(key)) continue;
-
-                  // Skip repos we don't want to discover
-                  if (key === 'nousresearch/hermes-agent') continue;
-                  if (key === 'ksimback/hermes-ecosystem') continue;
-
-                  // Basic filters
-                  if (repo.fork && repo.owner.login !== 'NousResearch') continue;
-                  if (!repo.description) continue;
-                  if (repo.stargazers_count < 1) continue;
-
-                  candidates.set(key, {
-                    owner: repo.owner.login,
-                    name: repo.name,
-                    stars: repo.stargazers_count,
-                    description: repo.description,
-                    url: repo.html_url,
-                    language: repo.language,
-                    created: repo.created_at,
-                    updated: repo.pushed_at,
+                // Known repos fill the first pages, so keep paging until this
+                // query has produced enough new ones. Search stops at 1000 results.
+                let fresh = 0;
+                for (let page = 1; page <= 10 && fresh < MAX_ISSUES; page++) {
+                  const { data } = await github.rest.search.repos({
+                    q,
+                    sort: 'stars',
+                    order: 'desc',
+                    per_page: 100,
+                    page
                   });
-                }
 
-                // Respect rate limits between searches
-                await new Promise(r => setTimeout(r, 2000));
+                  for (const repo of data.items) {
+                    const key = `${repo.owner.login}/${repo.name}`.toLowerCase();
+
+                    if (knownRepos.has(key)) continue;
+                    if (issuedRepos.has(key)) continue;
+                    if (!repo.description) continue;
+                    if (repo.stargazers_count < 1) continue;
+
+                    fresh++;
+                    candidates.set(key, {
+                      owner: repo.owner.login,
+                      name: repo.name,
+                      stars: repo.stargazers_count,
+                      description: repo.description,
+                      url: repo.html_url,
+                      language: repo.language,
+                      created: repo.created_at,
+                      updated: repo.pushed_at,
+                    });
+                  }
+
+                  // Respect rate limits between searches
+                  await new Promise(r => setTimeout(r, 2000));
+                  if (data.items.length < 100) break;
+                }
               } catch (e) {
-                console.log(`Search failed for "${q}":`, e.message);
+                failedQueries.push(`"${q}": ${e.message}`);
               }
             }
 
             console.log(`Found ${candidates.size} new candidate repos`);
 
-            // Create an issue for each candidate (max 10 per run to avoid spam)
             let created = 0;
             const sorted = [...candidates.values()].sort((a, b) => b.stars - a.stars);
 
-            for (const repo of sorted.slice(0, 10)) {
+            for (const repo of sorted.slice(0, MAX_ISSUES)) {
               const daysOld = Math.floor((Date.now() - new Date(repo.updated).getTime()) / 86400000);
 
               await github.rest.issues.create({
@@ -118,7 +114,7 @@ jobs:
                   `| **Language** | ${repo.language || 'Unknown'} |\n` +
                   `| **Created** | ${repo.created.slice(0,10)} |\n` +
                   `| **Last push** | ${repo.updated.slice(0,10)} (${daysOld} days ago) |\n` +
-                  `| **Description** | ${repo.description} |\n\n` +
+                  `| **Description** | \`${repo.description.replace(/[\s`|]+/g, ' ')}\` |\n\n` +
                   `**Action:** Review this repo. If it adds value to the Hermes ecosystem, ` +
                   `convert this to a repo suggestion by editing the title to start with "[Repo]" ` +
                   `and adding the "repo-suggestion" label, or close if not relevant.\n\n` +
@@ -135,6 +131,9 @@ jobs:
 
             console.log(`Created ${created} discovery issues`);
 
-            if (candidates.size > 10) {
-              console.log(`Note: ${candidates.size - 10} additional candidates were found but not issued (max 10 per run)`);
+            if (candidates.size > MAX_ISSUES) {
+              console.log(`Note: ${candidates.size - MAX_ISSUES} additional candidates were found but not issued`);
+            }
+            if (failedQueries.length > 0) {
+              core.setFailed(`${failedQueries.length} of ${queries.length} searches failed:\n${failedQueries.join('\n')}`);
             }

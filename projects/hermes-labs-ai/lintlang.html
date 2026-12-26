@@ -4,28 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a static linter for AI agent instruction files, prompts, skills, and tool definitions. It runs locally without a model or API key and can flag…">
+<meta name="description" content="LintLang is a local static linter for AI-agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can check files…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a static linter for AI agent instruction files, prompts, skills, and tool definitions. It runs locally without a model or API key and can flag…">
+<meta property="og:description" content="LintLang is a local static linter for AI-agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can check files…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Linter+for+AI+agent+instructions%2C+system+prompts+and+MCP+tool+definitions.+Scans+AGENTS.md%2C+CLAUDE.md+and+SKILL.md.+Flags+unbounded+retries%2C+vague+tool+descriptions+and+schema+gaps&amp;kind=project+%C2%B7+developer+tools">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Linter+for+AI+agent+instructions%2C+system+prompts+and+MCP+tool+definitions.+Scans+AGENTS.md%2C+CLAUDE.md+and+SKILL.md.+Flags+unbounded+retries%2C+vague+tool+descriptions+and+schema%E2%80%A6&amp;kind=project+%C2%B7+developer+tools">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta name="twitter:description" content="LintLang is a static linter for AI agent instruction files, prompts, skills, and tool definitions. It runs locally without a model or API key and can flag…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lintlang&amp;subtitle=Linter+for+AI+agent+instructions%2C+system+prompts+and+MCP+tool+definitions.+Scans+AGENTS.md%2C+CLAUDE.md+and+SKILL.md.+Flags+unbounded+retries%2C+vague+tool+descriptions+and+schema+gaps&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "developer tools", "item": "https://hermesatlas.com/lists/developer-tools" },
-    { "@type": "ListItem", "position": 3, "name": "lintlang" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "developer tools",
+      "item": "https://hermesatlas.com/lists/developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "lintlang"
+    }
   ]
 }
 </script>
@@ -35,19 +46,17 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a static linter for AI agent instruction files, prompts, skills, and tool definitions. It runs locally without a model or API key and can flag issues such as broken paths, conflicting instructions, and missing tool descriptions.",
+  "description": "LintLang is a local static linter for AI-agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can check files individually or compare instructions across files with `--orchestration`.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-26T06:22:48.000Z",
+  "dateModified": "2026-12-26T19:37:10.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a static linter for AI agent instruction files, prompts, skills, and tool definitions. It runs locally without a model or API key and can flag issues such as broken paths, conflicting instructions, and missing tool descriptions.</p>
+    <p class="summary-text">LintLang is a local static linter for AI-agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can check files individually or compare instructions across files with `--orchestration`.</p>
     <ul class="summary-highlights">
-      <li>Run scans with the LintLang CLI.</li>
-      <li>Compare instructions across files with --orchestration.</li>
-      <li>Can be used for read-only pull request checks.</li>
+      <li>Checks AGENTS.md, CLAUDE.md, SKILL.md, prompts, and tool definitions.</li>
+      <li>Can run in CI as a read-only pull request check.</li>
     </ul>
   </div>
 </section>
@@ -157,48 +165,49 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>LintLang</h2>
-<img src="https://raw.githubusercontent.com/hermes-labs-ai/lintlang/main/assets/lintlang-header.jpg" alt="LintLang — Don’t play language games." width="460">
+<h2 id="readme-lintlang">LintLang</h2>
+<img src="https://raw.githubusercontent.com/hermes-labs-ai/lintlang/main/assets/lintlang-header.jpg" alt="LintLang — Don’t play language games." width="460" loading="lazy" decoding="async">
 
 </div>
 
 <p><strong>Catch broken paths, conflicting instructions and missing tool descriptions before your agent runs.</strong></p>
 <p><a href="https://lintlang.ai/">LintLang</a> is a static linter for AI agents. It checks <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code>, prompts and tool definitions locally, without a model or API key.</p>
-<h3>Quickstart</h3>
+<p><strong>Testing 1.0?</strong> <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/rc1.md">Try <code>lintlang 1.0.0rc1</code> in a separate environment</a> and <a href="https://github.com/hermes-labs-ai/lintlang/issues/new?template=release_feedback.yml">share a result</a>. The default install still selects 0.10.0.</p>
+<h3 id="readme-quickstart">Quickstart</h3>
 <p>From the project root, run this with <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.10+.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover .
 </code></pre>
 <p>For <code>REV</code> (review) or <code>FAIL</code>, read the file’s report above the table. Check the suggested fix, edit the file and scan again.</p>
-<p><a name="try-one-instruction"></a>
+<p><a name="readme-try-one-instruction"></a>
 No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#try-one-instruction">Try one instruction</a> in an empty folder.</p>
-<h3>What LintLang catches</h3>
+<h3 id="readme-what-lintlang-catches">What LintLang catches</h3>
 <p>DeerFlow could select the right skill and still look for its script in the wrong folder. LintLang <a href="https://github.com/bytedance/deer-flow/pull/5656">flagged the mismatch</a> between <code>vercel-deploy</code> and <code>vercel-deploy-claimable</code>.</p>
 <p><strong><a href="https://lintlang.ai/playground#deerflow-before">Try the original</a></strong> → <code>REVIEW</code> (<code>H1.9</code>) · <strong><a href="https://lintlang.ai/playground#deerflow-after">Try the merged fix</a></strong> → <code>PASS</code></p>
 <p>In your browser, choose <strong>Load file</strong>, then <strong>Run scan</strong>.</p>
 <p>A default scan checks files separately. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#check-the-files-your-agent-reads">Compare instructions across files</a> with <code>--orchestration</code>. A <code>PASS</code> means no covered issue was found in the text inspected.</p>
 <p>Still seeing the wrong tool called? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#when-the-wrong-tool-passes">Check the description against a real result</a>.</p>
-<h3>Put it in CI</h3>
+<h3 id="readme-put-it-in-ci">Put it in CI</h3>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#check-one-skill">Add a read-only pull request check for one skill</a>. Review findings before you <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#put-it-in-ci">set a failure threshold</a>.</p>
 <p><a href="https://github.com/character-ai/larch/blob/21d2c3ed5aef5fdde5c550a7d1788e8e680693dc/.github/workflows/ci.yaml#L346-L347">Character.AI’s Larch</a> uses LintLang to flag high and critical findings in its agents and skills.</p>
-<h3>Documentation</h3>
+<h3 id="readme-documentation">Documentation</h3>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#quickstart">Install the CLI</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md">Guide</a> · <a href="https://lintlang.ai/rules">Rules</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/integrations.md">Integrations</a> · <a href="https://lintlang.ai/llms-full.txt">Technical reference</a></p>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/research.md">Research</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/zh-CN/README.md">简体中文</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/ru/README.md">Русский</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/pt-BR/README.md">Português (Brasil)</a></p>
-<p><a name="install-the-codex-skill"></a>
+<p><a name="readme-install-the-codex-skill"></a>
 <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#install-the-codex-skill">Install the Codex skill</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#install-the-pi-skill">Install the Pi skill</a></p>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/actions/workflows/ci.yml"><img src="https://github.com/hermes-labs-ai/lintlang/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/lintlang/"><img src="https://img.shields.io/pypi/v/lintlang" alt="PyPI" loading="lazy" decoding="async"></a>
 <a href="https://pypistats.org/packages/lintlang"><img src="https://img.shields.io/pypi/dm/lintlang" alt="Monthly LintLang PyPI downloads" loading="lazy" decoding="async"></a>
 <a href="https://scorecard.dev/viewer/?uri=github.com/hermes-labs-ai/lintlang"><img src="https://api.securityscorecards.dev/projects/github.com/hermes-labs-ai/lintlang/badge" alt="OpenSSF Scorecard" loading="lazy" decoding="async"></a></p>
-<h3>Project support</h3>
+<h3 id="readme-project-support">Project support</h3>
 <p><a href="https://discover.vultr.com/open-source-credits">Vultr</a> is a Cloud Infrastructure Partner of LintLang.</p>
-<p><a href="https://discover.vultr.com/open-source-credits"><img src="https://raw.githubusercontent.com/hermes-labs-ai/lintlang/main/assets/vultr.svg" alt="Vultr" height="28"></a></p>
+<p><a href="https://discover.vultr.com/open-source-credits"><img src="https://raw.githubusercontent.com/hermes-labs-ai/lintlang/main/assets/vultr.svg" alt="Vultr" height="28" loading="lazy" decoding="async"></a></p>
 <p><a href="https://transglot.ai/oss">Transglot</a> provides our documentation workspace. The badge counts target languages.</p>
 <p><a href="https://transglot.ai/oss"><img src="https://api.transglot.ai/badge/lintlang/lintlang-documentation.svg" alt="LintLang documentation target languages on Transglot" loading="lazy" decoding="async"></a></p>
 <a href="https://latchkey.dev/open-source?utm_source=oss-badge">
-  <img src="https://raw.githubusercontent.com/latchkey-dev/badges/main/latchkey-open-source-badge.png" alt="Latchkey Open Source Program" height="28">
+  <img src="https://raw.githubusercontent.com/latchkey-dev/badges/main/latchkey-open-source-badge.png" alt="Latchkey Open Source Program" height="28" loading="lazy" decoding="async">
 </a>
 
-<h3>Contributing</h3>
+<h3 id="readme-contributing">Contributing</h3>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/CONTRIBUTING.md">Report a false positive or contribute</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/SECURITY.md">Security policy</a> · <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/LICENSE">Apache 2.0</a></p>
 <p>Built and maintained by <a href="https://hermes-labs.ai/">Hermes Labs</a>, a <a href="https://github.com/marketplace/actions/lintlang-agent-config-linter">GitHub Technology Partner</a>.</p>
 
@@ -216,33 +225,33 @@ No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/do
         <div class="stars">★ 81.2K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
-      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 922</div>
-        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
+      <a class="related-row" href="/projects/junhoyeo/tokscale">
+        <div class="stars">★ 6.1K</div>
+        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      </a>
+      <a class="related-row" href="/projects/Javis603/token-monitor">
+        <div class="stars">★ 5.0K</div>
+        <div class="name"><span class="org">Javis603 /</span> token-monitor</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
         <div class="stars">★ 3.4K</div>
         <div class="name"><span class="org">liaohch3 /</span> claude-tap</div>
       </a>
-      <a class="related-row" href="/projects/adityahimaone/hermes-agent-rtk-caveman">
-        <div class="stars">★ 84</div>
-        <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
+      <a class="related-row" href="/projects/bergside/typeui">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">bergside /</span> typeui</div>
       </a>
-      <a class="related-row" href="/projects/junhoyeo/tokscale">
-        <div class="stars">★ 6.1K</div>
-        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      <a class="related-row" href="/projects/hashgraph-online/hol-guard">
+        <div class="stars">★ 1.2K</div>
+        <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
+      </a>
+      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
+        <div class="stars">★ 922</div>
+        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
         <div class="stars">★ 654</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
-      </a>
-      <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
-      </a>
-      <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/developer-tools">see all developer tools →</a></p>
@@ -253,7 +262,6 @@ No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/do
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

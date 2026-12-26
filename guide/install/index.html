@@ -57,7 +57,7 @@
     "url": "https://hermesatlas.com",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://hermesatlas.com/assets/logo.png"
+      "url": "https://hermesatlas.com/icon-512.png"
     }
   },
   "mainEntityOfPage": {
@@ -77,7 +77,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to install Hermes Agent",
-  "description": "Install Hermes Agent v1.1.1 on macOS, Linux, WSL2, native Windows (PowerShell), Raspberry Pi, a VPS, or Termux on Android.",
+  "description": "Install Hermes Agent v1.1.1 on macOS, Linux, WSL2, native Windows (PowerShell), Raspberry Pi, or a VPS.",
   "totalTime": "PT2M",
   "tool": [
     { "@type": "HowToTool", "name": "Terminal (bash, zsh, or PowerShell)" },
@@ -126,7 +126,7 @@
       "name": "Does Hermes Agent work on bare Windows?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — native Windows 10/11 is a Tier 1 platform in the official support matrix. Run the PowerShell installer (iex (irm https://hermes-agent.nousresearch.com/install.ps1)) or the Hermes Desktop installer; no admin rights needed. WSL2 is equally supported if you want a POSIX environment. Everything except the dashboard's embedded terminal pane runs natively."
+        "text": "Yes — native Windows 10/11 is a Tier 1 platform. Run `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell (no admin rights), or use the Desktop installer. It installs to `%LOCALAPPDATA%\\hermes` and bundles a portable Git Bash. Everything except the dashboard's embedded terminal runs natively; WSL2 is equally supported for POSIX workflows. Full details: the Windows install guide."
       }
     },
     {
@@ -134,7 +134,7 @@
       "name": "Does Hermes work on Apple Silicon (M1, M2, M3, M4)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, natively — Apple Silicon is Tier 1. The installer detects arm64 and pulls native binaries; no Rosetta required. Note that Intel (x86) Macs are explicitly unsupported in the official platform matrix."
+        "text": "Yes, natively — Apple Silicon is Tier 1. The installer detects `arm64` and pulls native binaries; no Rosetta required. Intel Macs use the same `install.sh` installer but have no desktop app — see the macOS install guide."
       }
     },
     {
@@ -142,7 +142,7 @@
       "name": "Can I run Hermes Agent on a Raspberry Pi or low-end VPS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Hermes itself runs comfortably on a $5 VPS (1 CPU, 1 GB RAM) or a Raspberry Pi 4 or 5 with 4+ GB RAM — we maintain dedicated setup guides for both. The practical constraint is not Hermes but the model you pair with it — if you use a hosted API like Nous Portal or Anthropic, the agent host is lightweight."
+        "text": "Yes. Hermes itself runs comfortably on a $5 VPS (1 CPU, 1 GB RAM) or a Raspberry Pi 4/5 with 4+ GB RAM — we maintain dedicated Raspberry Pi and VPS setup guides. The practical constraint is not Hermes but the model — pair it with a hosted API (Nous Portal, Anthropic) and the agent host stays lightweight."
       }
     },
     {
@@ -150,7 +150,7 @@
       "name": "How much disk space does Hermes Agent use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "About 200 MB for a fresh install (Python venv, Node modules, Hermes binary). Memory, skills, and session logs accumulate in ~/.hermes/ over time — budget another 100–500 MB depending on how heavily you use it."
+        "text": "About 200 MB for a fresh install. Memory, skills, and session logs accumulate in `~/.hermes/` over time — budget another 100–500 MB depending on how heavily you use it."
       }
     },
     {
@@ -158,7 +158,7 @@
       "name": "Can I run Hermes Agent fully offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Install Hermes, pair it with Ollama or LM Studio, and disconnect the network. Memory, skills, cron, and file tools all work offline. Local models are weaker at multi-step tool calling, so complex workflows may degrade — but single-shot chat and coding work fine."
+        "text": "Yes. Install Hermes, pair it with Ollama or LM Studio, disconnect the network. Memory, skills, cron, and file tools all work offline. Local models are weaker at multi-step tool chains, so complex workflows may degrade — but single-shot chat and coding work fine."
       }
     },
     {
@@ -166,7 +166,7 @@
       "name": "Do I need Docker to install Hermes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The official installer is a native binary install; Docker is not required. Community-maintained Docker images exist (search the Hermes Atlas ecosystem for deployment templates) if you prefer containerized deploys, but the path of least resistance is the curl installer."
+        "text": "No. The official installer is a native binary install; Docker is not required. Community-maintained Docker images exist (browse the deployment options list on Hermes Atlas) if you prefer containerized deploys, but the path of least resistance is the curl installer."
       }
     },
     {
@@ -174,7 +174,7 @@
       "name": "What if the curl install fails mid-way?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Re-running the same curl command is safe — the installer is idempotent. If it fails again, fall back to the manual install steps further down this page, which give you step-by-step control over the source checkout and its activation."
+        "text": "Re-running the same curl command is safe — the installer is idempotent. If it fails a second time, fall back to the manual install above."
       }
     }
   ]
@@ -239,11 +239,7 @@
   <p class="meta">By <a href="https://x.com/ksimback">Kevin Simback</a> · Hermes Atlas maintainer · Updated 2026-12-26 · ~8 min read</p>
 </header>
 
-<blockquote><strong>TL;DR</strong> — Hermes Agent installs with a single curl command on macOS, Linux, or Windows via WSL2. The installer takes two to three minutes end-to-end and is maintained in lockstep with the main repo. This guide covers Hermes Agent <strong>v1.1.1</strong> (<a href="https://github.com/NousResearch/hermes-agent/releases" target="_blank" rel="noopener">current release</a> as of December 2026; 276,351 GitHub stars as of 2026-12-26).</blockquote>
-
-<h2>TL;DR</h2>
-
-<p><strong>One curl command. Two to three minutes. Works on macOS, Linux, and Windows via WSL2.</strong></p>
+<blockquote><strong>TL;DR</strong> — Hermes Agent installs with a single command on macOS, Linux, or Windows (native PowerShell or WSL2). The installer takes two to three minutes end-to-end and is maintained in lockstep with the main repo. This guide covers Hermes Agent <strong>v1.1.1</strong> (<a href="https://github.com/NousResearch/hermes-agent/releases" target="_blank" rel="noopener">current release</a> as of December 2026; 276,419 GitHub stars as of 2026-12-26).</blockquote>
 
 <pre><code>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 source ~/.bashrc   # or: source ~/.zshrc
@@ -260,11 +256,11 @@ hermes             # start chatting</code></pre>
 <p><strong>Supported OSes</strong> (as of v1.1.1):</p>
 
 <ul>
-<li><strong>macOS</strong> — <strong>Apple Silicon (M1/M2/M3/M4) only</strong>, Tier 1. Intel (x86) Macs are explicitly <a href="https://hermes-agent.nousresearch.com/docs/getting-started/platform-support" target="_blank" rel="noopener">unsupported</a>, as are <code>brew</code> and <code>pip</code> installs. Details: <a href="/guide/install/macos/">macOS install guide</a>.</li>
+<li><strong>macOS</strong> — <strong>Apple Silicon (M1/M2/M3/M4)</strong> is Tier 1. Intel Macs have no desktop app and use the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/platform-support" target="_blank" rel="noopener"><code>install.sh</code> CLI installer</a>; <code>brew</code> and <code>pip</code> installs are unsupported. Details: <a href="/guide/install/macos/">macOS install guide</a>.</li>
 <li><strong>Windows 10/11</strong> — <strong>native is Tier 1</strong> (x86_64 and aarch64), via the PowerShell installer or the Hermes Desktop installer; WSL2 is equally Tier 1 for POSIX workflows. Details: <a href="/guide/install/windows/">Windows install guide</a>.</li>
 <li><strong>Linux &amp; WSL2</strong> — Tier 1 (x86_64 and aarch64). Nous tests on the latest Ubuntu; any glibc + systemd + FHS distro is expected to work. Details: <a href="/guide/install/linux/">Linux install guide</a>.</li>
 <li><strong>Docker</strong> — Tier 1 (x86_64 and aarch64); the always-on path for <a href="/guide/install/vps/">VPS boxes</a> and <a href="/guide/install/raspberry-pi/">Raspberry Pis</a>. Updates by pulling a new image, not <code>hermes update</code>.</li>
-<li><strong>Termux (Android)</strong> and <strong>Nix</strong> — Tier 2, best-effort. The same curl one-liner works inside Termux (voice excluded); Nix is no longer an explicitly supported path.</li>
+<li><strong>Termux (Android)</strong> and <strong>Nix</strong> — Tier 2, best-effort. On Termux, install the prerelease APT package (aarch64 only) as described in the <a href="https://hermes-agent.nousresearch.com/docs/getting-started/termux" target="_blank" rel="noopener">official Termux guide</a>, which currently marks it as broken; the curl one-liner is not for Termux. Nix is no longer an explicitly supported path.</li>
 </ul>
 
 <p><strong>Prerequisites</strong> — Hermes's installer is aggressive about setting up its own stack, so you need almost nothing pre-installed:</p>
@@ -282,13 +278,13 @@ hermes             # start chatting</code></pre>
 
 <h2 id="install-macos">Install on macOS</h2>
 
-<p><strong>Apple Silicon only (Tier 1)</strong> — Intel Macs, <code>brew</code>, and <code>pip</code> installs are officially unsupported. Two paths: the <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Desktop installer</a> (recommended — app + CLI in one), or terminal-only:</p>
+<p><strong>Apple Silicon is Tier 1</strong>; <code>brew</code> and <code>pip</code> installs are officially unsupported. Two paths: the <a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Desktop installer</a> (recommended — app + CLI in one; needs Apple Silicon and macOS 13+), or terminal-only, which is also the path for Intel Macs:</p>
 
 <pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 source ~/.zshrc   # macOS default since Catalina
 hermes version</code></pre>
 
-<p><strong><a href="/guide/install/macos/">Full macOS guide →</a></strong> — Desktop vs CLI install, the Intel-Mac situation, Mac-specific pitfalls, and the Mac mini always-on setup.</p>
+<p><strong><a href="/guide/install/macos/">Full macOS guide →</a></strong> — Desktop vs CLI install, Intel Macs, Mac-specific pitfalls, and the Mac mini always-on setup.</p>
 
 <hr>
 
@@ -299,7 +295,7 @@ hermes version</code></pre>
 <pre><code>curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 source ~/.bashrc</code></pre>
 
-<p><strong><a href="/guide/install/linux/">Full Linux guide →</a></strong> — distro notes (Ubuntu, Debian, Fedora, Arch — and why the AUR is a trap), per-user vs FHS layouts, and the complete Ubuntu Server / headless / systemd service-user recipe.</p>
+<p><strong><a href="/guide/install/linux/">Full Linux guide →</a></strong> — distro notes (Ubuntu, Debian, Fedora, Arch — and why the AUR is a trap), where files live, and the complete Ubuntu Server / headless / systemd service-user recipe.</p>
 
 <hr>
 
@@ -391,7 +387,7 @@ hermes status       # current config + running daemons</code></pre>
 
 <h3>4. "Permission denied" during install</h3>
 
-<p>Usually caused by running the curl command under <code>sudo</code>. Don't. Hermes installs per-user under <code>~/.hermes/</code> and doesn't need root. If you already ran it as root, <code>sudo rm -rf ~/.hermes/ /root/.hermes/</code> and retry as your normal user.</p>
+<p>Usually caused by running the curl command under <code>sudo</code>. Don't. Hermes installs per-user under <code>~/.hermes/</code> and doesn't need root. If you already ran it as root, move the root-owned files aside with <code>sudo mv ~/.hermes ~/.hermes.backup</code>, then retry as your normal user. Don't delete the folder: it also holds your config, API keys, sessions, skills, and memory. Copy back what you need once the new install works.</p>
 
 <h3>5. "uv: command not found" mid-install</h3>
 
@@ -403,7 +399,7 @@ hermes status       # current config + running daemons</code></pre>
 
 <h3>7. npm errors ("ENOENT", "EACCES")</h3>
 
-<p>Node.js didn't install cleanly. Delete <code>~/.hermes/</code>, reinstall Node via your OS package manager (<code>brew install node</code> on Mac, <code>apt install nodejs npm</code> on Ubuntu), then rerun the Hermes curl installer.</p>
+<p>Node.js didn't install cleanly. Hermes downloads its own pinned Node, so reinstalling Node with <code>brew</code> or <code>apt</code> won't help. Rerun the Hermes curl installer. If it still fails, move only the application aside with <code>mv ~/.hermes/hermes-agent ~/.hermes/hermes-agent.backup</code> and rerun it. Don't delete <code>~/.hermes</code> itself: it holds your config, API keys, sessions, skills, and memory.</p>
 
 <h3>8. ffmpeg / ripgrep missing (macOS Apple Silicon)</h3>
 
@@ -435,17 +431,20 @@ source ./activate</code></pre>
 
 <h2 id="uninstall">Uninstall or clean reinstall</h2>
 
-<p><strong>Complete uninstall</strong> — removes everything including memory, skills, and config:</p>
+<p><strong>Complete uninstall</strong> — permanently deletes everything, including memory, skills, sessions, API keys, and config:</p>
 
 <pre><code>rm -rf ~/.hermes/</code></pre>
 
 <p><strong>Reset config but keep memory and skills</strong>:</p>
 
-<pre><code>hermes config reset</code></pre>
+<pre><code>mv ~/.hermes/config.yaml ~/.hermes/config.yaml.backup
+hermes setup</code></pre>
 
-<p><strong>Clean reinstall</strong> — useful when something is wedged:</p>
+<p>To put a single setting back to its default, use <code>hermes config unset &lt;key&gt;</code>.</p>
 
-<pre><code>rm -rf ~/.hermes/
+<p><strong>Clean reinstall</strong> — useful when something is wedged. This keeps your old config, API keys, sessions, skills, and memory in <code>~/.hermes.backup</code>:</p>
+
+<pre><code>mv ~/.hermes ~/.hermes.backup
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash</code></pre>
 
 <hr>
@@ -570,7 +569,7 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 
 <p>Any MCP-compatible client works the same way. Configure a server named <code>hermes-atlas</code> that runs <code>npx -y hermes-atlas-mcp</code> via stdio. The client docs will point you at the right config file.</p>
 
-<p>Source: <a href="https://github.com/ksimback/hermes-atlas-mcp" target="_blank" rel="noopener">github.com/ksimback/hermes-atlas-mcp</a> · <a href="https://www.npmjs.com/package/hermes-atlas-mcp" target="_blank" rel="noopener">npm</a>. MIT-licensed, experimental (0.x), batch releases weekly.</p>
+<p>Source: <a href="https://github.com/ksimback/hermes-atlas-mcp" target="_blank" rel="noopener">github.com/ksimback/hermes-atlas-mcp</a> · <a href="https://www.npmjs.com/package/hermes-atlas-mcp" target="_blank" rel="noopener">npm</a>. MIT-licensed, experimental (0.x).</p>
 
 <hr>
 
@@ -594,7 +593,7 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 
 <h3>Does Hermes work on Apple Silicon (M1, M2, M3, M4)?</h3>
 
-<p>Yes, natively — Apple Silicon is Tier 1. The installer detects <code>arm64</code> and pulls native binaries; no Rosetta required. Intel (x86) Macs are explicitly unsupported — see <a href="/guide/install/macos/">the macOS install guide</a>.</p>
+<p>Yes, natively — Apple Silicon is Tier 1. The installer detects <code>arm64</code> and pulls native binaries; no Rosetta required. Intel Macs use the same <code>install.sh</code> installer but have no desktop app — see <a href="/guide/install/macos/">the macOS install guide</a>.</p>
 
 <h3>Can I run Hermes Agent on a Raspberry Pi or low-end VPS?</h3>
 
@@ -621,7 +620,7 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
   <p><strong>Last updated:</strong> 2026-12-26 · Version and star figures re-stamp automatically with every site build.</p>
   <p><strong>Cited stats:</strong></p>
   <ul>
-    <li>276,351 GitHub stars (as of 2026-12-26) — source: <code>api.github.com/repos/NousResearch/hermes-agent</code></li>
+    <li>276,419 GitHub stars (as of 2026-12-26) — source: <code>api.github.com/repos/NousResearch/hermes-agent</code></li>
     <li>Hermes Agent v1.1.1 — <a href="https://github.com/NousResearch/hermes-agent/releases" target="_blank" rel="noopener">release notes</a></li>
   </ul>
   <p><strong>Corrections and feedback:</strong> <a href="https://github.com/ksimback/hermes-ecosystem/issues/new">open an issue</a> or message <a href="https://x.com/ksimback">@ksimback</a> on X.</p>
@@ -631,7 +630,6 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 
 </main>
 
-<!-- Email capture -->
 <aside class="email-cta email-cta--compact" id="newsletter" aria-label="Newsletter signup">
   <div class="email-cta-kicker">newsletter · free · 1–2× / month</div>
   <form class="email-cta-form" data-email-form novalidate>
@@ -645,7 +643,6 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

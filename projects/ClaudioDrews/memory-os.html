@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ClaudioDrews/memory-os">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=Memory+OS&amp;subtitle=A+7-layer+memory+operating+system+for+Hermes+Agent+%E2%80%94+persistent+memory+with+Qdrant%2C+structured+facts%2C+fabric+recall%2C+auto-curated+wiki%2C+and+surgical+context+injection.+Runs+locally&amp;kind=project+%C2%B7+memory">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=Memory+OS&amp;subtitle=A+7-layer+memory+operating+system+for+Hermes+Agent+%E2%80%94+persistent+memory+with+Qdrant%2C+structured+facts%2C+fabric+recall%2C+auto-curated+wiki%2C+and+surgical+context+injection.+Runs%E2%80%A6&amp;kind=project+%C2%B7+memory">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ClaudioDrews/Memory OS — Hermes Atlas">
-<meta name="twitter:description" content="Memory OS adds long-term memory to Hermes Agent using seven memory layers, including semantic search over conversations, structured facts, and a self-curating…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Memory+OS&amp;subtitle=A+7-layer+memory+operating+system+for+Hermes+Agent+%E2%80%94+persistent+memory+with+Qdrant%2C+structured+facts%2C+fabric+recall%2C+auto-curated+wiki%2C+and+surgical+context+injection.+Runs+locally&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "memory-os" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "memory-os"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/ClaudioDrews/memory-os",
   "codeRepository": "https://github.com/ClaudioDrews/memory-os",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "ClaudioDrews",
     "url": "https://github.com/ClaudioDrews"
   },
@@ -155,8 +164,8 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Memory OS — Hermes Agent Memory Operating System</h2>
-<p><img src="https://raw.githubusercontent.com/ClaudioDrews/memory-os/main/assets/banner.jpg" alt="Memory OS Banner" loading="lazy" decoding="async"></p>
+    <h2 id="readme-memory-os--hermes-agent-memory-operating-system">Memory OS — Hermes Agent Memory Operating System</h2>
+<p><img src="https://raw.githubusercontent.com/ClaudioDrews/memory-os/HEAD/assets/banner.jpg" alt="Memory OS Banner" loading="lazy" decoding="async"></p>
 <blockquote>
 <p><strong>Your agent finally stops forgetting.</strong>  <br>Permanent memory. Local memory infrastructure. API-provider agnostic. Surgically token-efficient.</p>
 </blockquote>
@@ -164,8 +173,8 @@
 <p>Memory OS turns Hermes Agent into a real long-term collaborator — one that remembers your projects, your decisions, your reasoning, and brings exactly the right context back at exactly the right moment. Like talking to a colleague who was there for every session.</p>
 <p><strong>Memory infrastructure runs entirely on your machine. Works with any LLM provider — OpenRouter, OpenAI, Anthropic, Ollama, or local models. No memory subscription. No vendor lock-in.</strong></p>
 <hr>
-<h3>What's New in v0.4.0</h3>
-<p><strong>Memory OS now does what this README says — and what live sessions showed it did not.</strong> A line-by-line review of the README against the code found promises the code did not keep; v0.4.0 keeps them. Sixteen live sessions on a disposable VM then found twelve more defects, and the retest of those fixes found two more. Twelve of the fourteen are fixed on this branch with a regression test each; the other two are limits of the fact provider and of the embedding model, and the installer now says so on install. Full record: <a href="https://github.com/ClaudioDrews/memory-os/blob/main/docs/validation/v0.4.0.summary.md">docs/validation/v0.4.0.summary.md</a>.</p>
+<h3 id="readme-whats-new-in-v040">What's New in v0.4.0</h3>
+<p><strong>Memory OS now does what this README says — and what live sessions showed it did not.</strong> A line-by-line review of the README against the code found promises the code did not keep; v0.4.0 keeps them. Sixteen live sessions on a disposable VM then found twelve more defects, and the retest of those fixes found two more. Twelve of the fourteen are fixed on this branch with a regression test each; the other two are limits of the fact provider and of the embedding model, and the installer now says so on install. Full record: <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/validation/v0.4.0.summary.md">docs/validation/v0.4.0.summary.md</a>.</p>
 <ul>
 <li><strong>Semantic search across your conversations.</strong> Conversations were only searched by keyword. The worker now indexes the Hermes session history in Qdrant every 10 minutes: each user message with the replies that follow it, closed when a later user message follows a reply or 10 minutes after its last message, with secrets in known formats redacted from the text and the title. A reply that arrives after its exchange settled is indexed with its question, an edited reply replaces the stale copy, and a conversation deleted, hidden or archived in Hermes leaves the index. Recall finds a past conversation from a question worded differently, next to the keyword matches.</li>
 <li><strong>Relevance gates on every source.</strong> An unrelated question no longer pulls Fabric entries (the v0.3.0 known limit) or wiki chunks: a Fabric entry needs the question's specific words — a common word, an instruction or format word, an adverb, a contraction, or one most entries of the fabric share, is not evidence — a stored fact needs the question's own content words in its text or tags, wiki and conversation results need a cosine threshold in every search mode, and the lexical fallback runs when Qdrant or the embedding endpoint is down. The installer writes the thresholds measured for the configured embedding model.</li>
@@ -199,15 +208,15 @@
 </ul>
 <p><strong>Credits.</strong> The corrections in this release, both test rounds on the VM and this README were produced in a single day-long session with MiniMax Code (Mavis) running the MiniMax M4 model: reading the code, writing the regression tests, driving the disposable VM and writing down what the runs showed. Without that tooling this release would not have been possible.</p>
 <hr>
-<h3>What's New in v0.3.1</h3>
+<h3 id="readme-whats-new-in-v031">What's New in v0.3.1</h3>
 <p>Two contributed fixes, with tests:</p>
 <ul>
 <li><strong>The worker no longer crash-loops when the collection name is a Qdrant alias.</strong> It checked the name against the list of real collections, which never includes aliases, and then tried to create a collection that already existed. It now asks Qdrant whether the name exists. Thanks to @mkadrlik (PR #40).</li>
 <li><strong><code>scripts/bulk_wiki_ingest.py</code> uses the configured embedding backend.</strong> It read <code>EMBEDDING_API_BASE</code>, <code>EMBEDDING_API_KEY</code> and <code>EMBEDDING_DIMS</code> nowhere, so bulk ingestion always called OpenRouter with 4096 dimensions, even when the worker used a local model. It now follows the worker's settings, and a local endpoint needs no key. Thanks to @johnkattenhorn (PR #43).</li>
 </ul>
 <hr>
-<h3>What's New in v0.3.0</h3>
-<p><strong>Fixes from a full acceptance review: 60 commits since v0.2.0.</strong> Every defect below was reproduced first, then fixed and re-tested, most of them on clean disposable machines through the documented install path. The full record is in <a href="https://github.com/ClaudioDrews/memory-os/blob/main/docs/CONSOLIDATION.md">docs/CONSOLIDATION.md</a> and <a href="docs/validation/">docs/validation/</a>.</p>
+<h3 id="readme-whats-new-in-v030">What's New in v0.3.0</h3>
+<p><strong>Fixes from a full acceptance review: 60 commits since v0.2.0.</strong> Every defect below was reproduced first, then fixed and re-tested, most of them on clean disposable machines through the documented install path. The full record is in <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/CONSOLIDATION.md">docs/CONSOLIDATION.md</a> and <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/validation/">docs/validation/</a>.</p>
 <ul>
 <li><strong>Security.</strong> The wiki path guard uses <code>Path.is_relative_to</code>, so a sibling path such as <code>/wiki-shared</code> no longer passes it (#26). The Redis password no longer shows in <code>docker inspect</code>. Every direct Qdrant call now sends the API key. An empty Qdrant or Redis secret no longer switches authentication on by accident.</li>
 <li><strong>Installation.</strong> <code>setup.sh</code> works on a clean Ubuntu 24.04 without pip or sudo, and on both the older Hermes layout and Hermes v1.0 (uv and the interpreter under <code>~/.hermes/tools</code>). With no embedding key and no local endpoint it stops and says how to fix it, instead of reporting success with a worker that refuses every job. A second run keeps the worker's endpoints instead of handing it the host-only <code>127.0.0.1</code> form. Icarus is enabled on Hermes 0.21+, where user plugins are opt-in. The installer no longer hangs on <code>hermes gateway restart</code>, and it accepts a ZIP or tarball checkout. Embedding settings now reach the worker (#29), and the worker runs with the host user's UID so it can read the wiki.</li>
@@ -220,9 +229,9 @@
 </ul>
 <p><strong>How it was tested.</strong></p>
 <ul>
-<li>The offline suites, plus a real Redis/Qdrant/worker stack behind a local fake provider (<a href="https://github.com/ClaudioDrews/memory-os/blob/main/docs/ACCEPTANCE.md">docs/ACCEPTANCE.md</a>).</li>
-<li>On a clean disposable VM with Hermes v0.21.3: four clean installs, an idempotent second run, a reboot with data persisting, and a live Hermes session with Icarus against a real provider (<a href="https://github.com/ClaudioDrews/memory-os/blob/main/docs/validation/phase6-closure.summary.md">phase 6 record</a>).</li>
-<li>On a disposable container with Hermes v1.0.0, against this release itself: the one-command installer served from a local HTTP endpoint (no key: stops with exit 1; local embedding: 20 passed, 0 failed, 0 warnings, smoke test 9/9; second run with nothing exported, with and without the Compose env file: 9/9), and the Fabric index with tagged and deleted entries (<a href="https://github.com/ClaudioDrews/memory-os/blob/main/docs/validation/phase7-release-candidate.summary.md">phase 7 record</a>).</li>
+<li>The offline suites, plus a real Redis/Qdrant/worker stack behind a local fake provider (<a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/ACCEPTANCE.md">docs/ACCEPTANCE.md</a>).</li>
+<li>On a clean disposable VM with Hermes v0.21.3: four clean installs, an idempotent second run, a reboot with data persisting, and a live Hermes session with Icarus against a real provider (<a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/validation/phase6-closure.summary.md">phase 6 record</a>).</li>
+<li>On a disposable container with Hermes v1.0.0, against this release itself: the one-command installer served from a local HTTP endpoint (no key: stops with exit 1; local embedding: 20 passed, 0 failed, 0 warnings, smoke test 9/9; second run with nothing exported, with and without the Compose env file: 9/9), and the Fabric index with tagged and deleted entries (<a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/docs/validation/phase7-release-candidate.summary.md">phase 7 record</a>).</li>
 <li>A controlled recall comparison on that container: six synthetic values that exist only in Fabric entry bodies, one question each, in a fresh session with capture off. With memory: 6/6, both when the entry's <code>## Context</code> restates the request and when it does not. Without memory: 0/6.</li>
 </ul>
 <p><strong>Known limits.</strong></p>
@@ -233,13 +242,13 @@
 <li>With an OpenRouter key in <code>~/.hermes/.env</code>, embeddings default to a paid OpenRouter model (<code>qwen/qwen3-embedding-8b</code>); that path was not part of these tests.</li>
 </ul>
 <hr>
-<h3>What's New in v0.2.0</h3>
+<h3 id="readme-whats-new-in-v020">What's New in v0.2.0</h3>
 <p><strong>One-command install.</strong> <code>curl -sSL https://raw.githubusercontent.com/ClaudioDrews/memory-os/main/setup.sh | bash</code> sets up the entire stack — Docker services, SQLite databases, Icarus plugin, environment — in one shot. The 10-step manual guide is now a fallback for troubleshooting.</p>
 <p><strong>Community infrastructure.</strong> Issue templates (bug report + feature request), PR checklist, and contributing guide. Project is ready for external contributors — and already has them.</p>
 <p><strong>20+ fixes from systematic audit.</strong> Community-driven review across setup, configuration, performance, and resilience. Highlights: provider-agnostic LLM extraction, O(1) path lookups, FTS5-powered session search, semantic dedup at scale, and idempotent database initialization.</p>
 <p><strong>Installation verified on real hardware.</strong> Smoke tests (<code>setup/smoke_test.sh</code>) and an end-to-end ingestion test (<code>scripts/test_ingestion.py</code>) ship with the repo and are meant to be run against your own stack.</p>
 <hr>
-<h3>The problem every serious Hermes user knows</h3>
+<h3 id="readme-the-problem-every-serious-hermes-user-knows">The problem every serious Hermes user knows</h3>
 <p>You spend hours configuring the agent, teaching it your preferences, solving hard problems together — and in the next session it acts like it's meeting you for the first time.</p>
 <ul>
 <li>Repeating context at the start of every conversation</li>
@@ -249,12 +258,12 @@
 </ul>
 <p>After months of hitting these walls in production, I built something that actually works.</p>
 <hr>
-<h3>What Memory OS is</h3>
+<h3 id="readme-what-memory-os-is">What Memory OS is</h3>
 <p>Not just another plugin. A complete <strong>memory operating system</strong> — 7 layers working in concert, from flat files to a vector database, with surgical context injection, a knowledge pipeline that organizes itself, <strong>and an explicit Ground Truth hierarchy that tells the agent to actually use the injected memory</strong>.</p>
 <p>Designed and refined by someone who ran headfirst into every limitation of stock Hermes and every existing memory solution.</p>
 <p><strong>Requirements:</strong> Hermes Agent + Docker (Qdrant + Redis + ARQ Worker) + Python 3.11+.<br>Compatible with any LLM provider Hermes supports — OpenRouter, OpenAI, Anthropic, Ollama, and more.</p>
 <hr>
-<h3>Architecture: 7 memory layers</h3>
+<h3 id="readme-architecture-7-memory-layers">Architecture: 7 memory layers</h3>
 <pre><code>┌──────────────────────────────────────────────────────────────────┐
 │  LAYER 1 · WORKSPACE                                              │
 │  MEMORY.md · USER.md · CREATIVE.md                               │
@@ -295,11 +304,11 @@
 </code></pre>
 <p><strong>How it flows:</strong></p>
 <p><code>pre_llm_call</code> → surgical recall from all four sources (Fabric + Qdrant + Sessions + Facts)</p>
-<p><strong>But recall is not enough.</strong> The agent must be explicitly instructed to treat this injected context as authoritative. That's what <a href="https://github.com/ClaudioDrews/memory-os/blob/main/layers/07-ground-truth.md">Layer 7</a> provides — without it, the agent rediscovers knowledge that's already in the prompt.</p>
+<p><strong>But recall is not enough.</strong> The agent must be explicitly instructed to treat this injected context as authoritative. That's what <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/layers/07-ground-truth.md">Layer 7</a> provides — without it, the agent rediscovers knowledge that's already in the prompt.</p>
 <p><code>post_llm_call</code> + <code>on_session_end</code> → automatic learning extraction and capture</p>
 <p>Each source is gated by relevance thresholds. Per-session deduplication prevents the same context from appearing twice. A social-closer filter skips the Qdrant, session and fact searches for trivial messages. No padding. No firehose. The LLM gets exactly what it needs — nothing more.</p>
 <hr>
-<h3>Why Layer 7 is the most important layer</h3>
+<h3 id="readme-why-layer-7-is-the-most-important-layer">Why Layer 7 is the most important layer</h3>
 <p>Layers 1-6 ensure memory is <strong>captured, stored, and injected</strong>. Layer 7 ensures the injected memory is <strong>used</strong>.</p>
 <p>Without the Ground Truth hierarchy:</p>
 <ul>
@@ -309,9 +318,9 @@
 <li>Facts are injected but the agent probes <code>fact_store</code> to confirm them</li>
 </ul>
 <p>The result: <strong>memory-zero behavior</strong> despite perfect injection. Every rediscovery burns tokens, context, and time.</p>
-<p>→ <strong><a href="https://github.com/ClaudioDrews/memory-os/blob/main/layers/07-ground-truth.md">Read Layer 7: Ground Truth Hierarchy</a></strong> — the critical fix.</p>
+<p>→ <strong><a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/layers/07-ground-truth.md">Read Layer 7: Ground Truth Hierarchy</a></strong> — the critical fix.</p>
 <hr>
-<h3>Memory OS vs. stock Hermes</h3>
+<h3 id="readme-memory-os-vs-stock-hermes">Memory OS vs. stock Hermes</h3>
 <table>
 <thead>
 <tr>
@@ -372,7 +381,7 @@
 </tr>
 </tbody></table>
 <hr>
-<h3>Why not mem0, Zep, Letta, or other providers?</h3>
+<h3 id="readme-why-not-mem0-zep-letta-or-other-providers">Why not mem0, Zep, Letta, or other providers?</h3>
 <p>They are good memory systems, and most can run locally: mem0's open-source
 library works with Ollama and Qdrant and is also a Hermes memory provider,
 Letta runs locally with Ollama, and Zep's local option is now its open-source
@@ -454,7 +463,7 @@ Platform (paid) feature.</p>
 <a href="https://help.getzep.com/faq">Zep FAQ</a>, <a href="https://github.com/getzep/graphiti">Graphiti</a>,
 <a href="https://hermes-agent.nousresearch.com/marketplace/graphiti">Hermes plugin marketplace: Graphiti</a>.</p>
 <hr>
-<h3>Included components</h3>
+<h3 id="readme-included-components">Included components</h3>
 <ul>
 <li><p><strong>Icarus Plugin (heavily modified fork)</strong> — bundled in <code>icarus/</code><br>The upstream <a href="https://github.com/esaradev/icarus-plugin">esaradev/icarus-plugin</a> is the base, but this fork is not upstream-compatible. Key additions: LLM-powered session extraction (replaces <code>text[:500]</code> truncation), multi-source injection (Qdrant + sessions + facts — upstream is fabric only), CREATIVE.md isolation (fixes <code>§</code> delimiter corruption from dual-writer conflict), backtick sanitization, system injection filter, and social closer detection.</p>
 </li>
@@ -462,12 +471,12 @@ Platform (paid) feature.</p>
 </li>
 </ul>
 <hr>
-<h3>Who this is for</h3>
+<h3 id="readme-who-this-is-for">Who this is for</h3>
 <p>For people who take Hermes Agent seriously.<br>For people who want an agent that <strong>actually evolves</strong> over time — one that doesn't need the world re-explained every session.<br>For people who value clean engineering, extreme efficiency, and solutions that hold up in real local production.</p>
 <p>If you're like me — tired of amnesiac agents — Memory OS was built for you.</p>
 <hr>
 <p><strong>Want to see the agent remember for real?</strong><br>Clone it, run it, feel the difference.</p>
-<p>→ <a href="https://github.com/ClaudioDrews/memory-os/blob/main/setup.sh">Quick install</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/main/setup/install.md">Manual guide</a> · <a href="layers/">Layer deep-dives</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/main/infrastructure/architecture.md">Infrastructure docs</a> · <a href="skills/">Operational skills</a> · <a href="LICENSE">License</a></p>
+<p>→ <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/setup.sh">Quick install</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/setup/install.md">Manual guide</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/layers/">Layer deep-dives</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/infrastructure/architecture.md">Infrastructure docs</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/skills/">Operational skills</a> · <a href="https://github.com/ClaudioDrews/memory-os/blob/HEAD/LICENSE">License</a></p>
 <p>MIT License · Built with obsession by someone who runs Hermes every single day.</p>
 
   </section>
@@ -480,37 +489,37 @@ Platform (paid) feature.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -521,7 +530,6 @@ Platform (paid) feature.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

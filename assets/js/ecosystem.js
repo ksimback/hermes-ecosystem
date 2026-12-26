@@ -1,5 +1,4 @@
-// /ecosystem/ catalog behavior — carved out of homepage.js when the catalog
-// moved to its own generated page. Covers: repo-row tooltips, live star
+// /ecosystem/ catalog behavior. Covers: repo-row tooltips, live star
 // counts + weekly deltas + trending badges from /api/stars(-history), and the
 // progressive-enhancement search/sort controls. Masthead values are handled
 // by masthead-fetch.js; the theme toggle by theme-toggle.js.
@@ -20,11 +19,11 @@
   }
 
   function initTooltips() {
-    if (!tooltip) return;
     document.querySelectorAll('.repo-row[data-desc]').forEach(item => {
       item.addEventListener('mouseenter', e => {
-        const nameEl = item.querySelector('.repo-name');
-        ttName.textContent = nameEl ? nameEl.textContent.replace('official', '').trim() : '';
+        const nameEl = item.querySelector('.repo-name').cloneNode(true);
+        nameEl.querySelector('.repo-flag')?.remove();
+        ttName.textContent = nameEl.textContent.trim();
         ttDesc.textContent = item.getAttribute('data-desc') || '';
         tooltip.style.display = 'block';
         positionTooltip(e);
@@ -35,19 +34,13 @@
   }
   initTooltips();
 
-  // ── Add data-repo attributes to repo rows ──
-  document.querySelectorAll('.repo-row[data-github]').forEach(item => {
-    const match = item.getAttribute('data-github').match(/github\.com\/([^/]+\/[^/]+)/);
-    if (match) item.setAttribute('data-repo', match[1]);
-  });
-
   function formatStars(n) {
     if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
     return String(n);
   }
 
   // ── Live star counts + weekly deltas + trending ──
-  async function fetchStars() {
+  async function fetchStars(applySort) {
     try {
       const [starsRes, historyRes] = await Promise.all([
         fetch('/api/stars'),
@@ -95,14 +88,14 @@
 
       const trendingSet = new Set(
         Object.entries(growthPct)
-          .filter(([_, pct]) => pct > 0)
+          .filter(([, pct]) => pct > 0)
           .sort((a, b) => b[1] - a[1])
           .slice(0, 5)
           .map(([key]) => key)
       );
 
-      document.querySelectorAll('.repo-row[data-repo]').forEach(item => {
-        const key = item.getAttribute('data-repo');
+      document.querySelectorAll('.repo-row[data-github]').forEach(item => {
+        const key = item.getAttribute('href').replace('/projects/', '');
         const info = data.repos?.[key];
         if (!info) return;
 
@@ -129,6 +122,11 @@
           }
         }
       });
+
+      const active = document.querySelector('#catalog-sort option[value="active"]');
+      active.disabled = !document.querySelector('.repo-row[data-updated]');
+      // A browser can restore this choice before the dates it needs arrive.
+      if (active.selected) applySort();
     } catch (e) {
       console.log('Stars API unavailable, using static counts', e);
     }
@@ -139,7 +137,6 @@
   // live text filtering + within-category sorting over the existing repo rows.
   function initCatalogControls() {
     const controls = document.getElementById('catalog-controls');
-    if (!controls) return;
     const search = document.getElementById('catalog-search');
     const sortSel = document.getElementById('catalog-sort');
     const countEl = document.getElementById('catalog-result-count');
@@ -152,12 +149,7 @@
         rows.push({ row, sec, hay: slug + ' ' + desc });
       });
     });
-    const starsOf = row => {
-      const attr = row.getAttribute('data-stars');
-      if (attr) return parseInt(attr, 10) || 0;
-      const el = row.querySelector('.repo-stars');
-      return el ? parseInt(el.textContent.replace(/[^0-9]/g, ''), 10) || 0 : 0;
-    };
+    const starsOf = row => Number(row.getAttribute('data-stars'));
     const nameOf = row => (row.getAttribute('href') || '').toLowerCase();
     const updatedOf = row => row.getAttribute('data-updated') || '';
     function applyFilter() {
@@ -188,24 +180,18 @@
     }
     search.addEventListener('input', applyFilter);
     sortSel.addEventListener('change', applySort);
+    // "active" sorts on dates that only the live data carries.
+    sortSel.querySelector('option[value="active"]').disabled = true;
     controls.hidden = false;
     applySort();
+    return applySort;
   }
 
-  // Initialize data-stars from current star text. Must run before
-  // initCatalogControls(): its initial sort reads data-stars, and its
-  // text-parsing fallback can't handle "1.2K"-style abbreviations.
+  // Baked rows show the full count ("★ 12,345"). Must run before the initial
+  // sort, which reads data-stars.
   document.querySelectorAll('.repo-row').forEach(item => {
-    const starsEl = item.querySelector('.repo-stars');
-    if (starsEl && !item.getAttribute('data-stars')) {
-      const text = starsEl.textContent.replace('★', '').trim().replace(',', '');
-      let val = 0;
-      if (text.includes('K')) val = parseFloat(text) * 1000;
-      else val = parseInt(text) || 0;
-      item.setAttribute('data-stars', val);
-    }
+    item.setAttribute('data-stars', item.querySelector('.repo-stars').textContent.replace(/\D/g, ''));
   });
 
-  fetchStars();
-  initCatalogControls();
+  fetchStars(initCatalogControls());
 })();

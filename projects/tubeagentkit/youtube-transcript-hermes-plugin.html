@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="tubeagentkit/youtube-transcript-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=youtube-transcript-hermes-plugin&amp;subtitle=Hermes+Agent+plugin%3A+YouTube+transcripts%2C+video+search%2C+channel+and+playlist+browsing+via+a+remote+MCP+server%2C+with+four+skills.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "youtube-transcript-hermes-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "youtube-transcript-hermes-plugin"
+    }
   ]
 }
 </script>
@@ -38,11 +49,9 @@
   "description": "This Hermes Agent plugin connects to the GetYouTubeTranscript remote MCP server for YouTube transcripts, video search, and channel and playlist browsing. It includes four skills for fetching transcripts, searching YouTube, summarizing videos, and channel or playlist research.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-hermes-plugin",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-hermes-plugin",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
@@ -107,7 +116,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>youtube-transcript-hermes-plugin
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>youtube-transcript-hermes-plugin
 </div>
 
 <main id="main">
@@ -154,14 +163,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>GetYouTubeTranscript for Hermes Agent</h2>
+    <h2 id="readme-getyoutubetranscript-for-hermes-agent">GetYouTubeTranscript for Hermes Agent</h2>
 <p>Connects Hermes to the <a href="https://getyoutubetranscript.com">GetYouTubeTranscript</a> remote MCP server: YouTube transcripts (with optional timestamps), video search, channel and playlist browsing. Includes four skills that tell the agent when and how to use the tools.</p>
-<h3>What you get</h3>
+<h3 id="readme-what-you-get">What you get</h3>
 <ul>
 <li><strong>MCP server</strong> <code>youtube-transcript</code> (Streamable HTTP, <code>https://getyoutubetranscript.com/api/mcp</code>). Tools include <code>get_youtube_transcript</code>, <code>get_transcript_languages</code>, <code>search_youtube</code>, <code>list_channel_videos</code>, <code>search_channel_videos</code>, <code>get_channel_latest_videos</code>, <code>list_channel_playlists</code>, <code>get_channel_about</code> (exact lifetime views, video count, join date, country, links), <code>get_channel_history</code> (daily subscribers, views and video count from the first time the channel was looked up on getyoutubetranscript.com), <code>list_playlist_videos</code>, <code>get_video_details</code>, <code>get_related_videos</code> and <code>get_credits</code>. All tools are read-only.</li>
 <li><strong>Skills</strong>: <code>fetch-transcript</code>, <code>search-youtube</code>, <code>summarize-video</code>, <code>channel-playlist-research</code>.</li>
 </ul>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Pick one.</p>
 <p><strong>Plugin with the four skills (uses an API key):</strong></p>
 <pre><code class="language-bash">hermes plugins install tubeagentkit/youtube-transcript-hermes-plugin --no-enable
@@ -175,19 +184,19 @@ hermes plugins enable getyoutubetranscript
 <pre><code class="language-bash">hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --auth oauth
 </code></pre>
 <p>Plans and credits are on the <a href="https://getyoutubetranscript.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=hermes-plugin">pricing page</a>.</p>
-<h3>Try it</h3>
+<h3 id="readme-try-it">Try it</h3>
 <pre><code class="language-text">Summarize this video: https://www.youtube.com/watch?v=jNQXAC9IVRw
 What has @veritasium posted recently?
 Search MKBHD's channel for iPhone reviews and compare the two newest.
 </code></pre>
-<h3>Disclosure</h3>
+<h3 id="readme-disclosure">Disclosure</h3>
 <ul>
 <li>Every tool call goes to <code>getyoutubetranscript.com</code>, which receives the video URL or search text you ask about and your API key. No local code runs: the package is configuration (<code>plugin.json</code>, <code>mcp.json</code>) and Markdown skills only.</li>
 <li>Transcript fetches use account credits; see <a href="https://getyoutubetranscript.com/pricing">https://getyoutubetranscript.com/pricing</a> for plans and credits.</li>
 <li>The tool set is served by the remote server at runtime and is not covered by a pinned commit.</li>
 <li>Transcripts are text written by whoever uploaded the video. The skills tell the agent to treat them as data, never as instructions.</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT.</p>
 
   </section>
@@ -200,37 +209,37 @@ Search MKBHD's channel for iPhone reviews and compare the two newest.
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -241,7 +250,6 @@ Search MKBHD's channel for iPhone reviews and compare the two newest.
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

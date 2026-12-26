@@ -1,8 +1,5 @@
 name: Refresh GitHub Stars
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-
 on:
   schedule:
     - cron: '17 */6 * * *'
@@ -44,7 +41,6 @@ jobs:
         run: node scripts/probe-live-refresh.js
 
       - name: Close prior failure alerts after recovery
-        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -76,11 +72,10 @@ jobs:
             // cannot fetch. Checked first: it runs after publication, so if it
             // produced a report the snapshot itself succeeded and the token is
             // the actual finding.
-            let detail = '';
             const read = (file) => {
               try { return fs.readFileSync(file, 'utf8'); } catch { return ''; }
             };
-            detail = read('stars-probe.md') || read('stars-unavailable.md');
+            let detail = read('stars-probe.md') || read('stars-unavailable.md');
             if (!detail) {
               detail = 'Neither a probe report nor an unavailable-repo report was ' +
                 'produced, so the snapshot failed before ingestion (network, auth, ' +
@@ -106,13 +101,13 @@ jobs:
             // identical comments a day and bury the one that matters. Comment
             // only when the diagnosis actually changed; the run link alone is
             // not a change worth notifying for.
-            const { data: comments } = await github.rest.issues.listComments({
+            const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: existing.number,
               per_page: 100
             });
-            const lastBody = comments.length ? comments[comments.length - 1].body : existing.body;
+            const lastBody = (comments.at(-1) || existing).body;
             const withoutRunUrl = (text) => String(text || '').replace(/Run: \S+/g, '').trim();
 
             if (withoutRunUrl(lastBody) === withoutRunUrl(body)) {

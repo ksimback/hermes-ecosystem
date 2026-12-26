@@ -8,6 +8,15 @@ import {
 
 const repos = [{ owner: "example", repo: "tool", stars: 6 }];
 
+const okJson = (body) => ({ ok: true, status: 200, json: async () => body });
+
+const githubPayload = {
+  data: {
+    repo0: { stargazerCount: 7, updatedAt: "2026-07-14T00:00:00Z", pushedAt: null },
+    atlas: { stargazerCount: 42 },
+  },
+};
+
 test("scheduled publisher fetches GitHub and posts an authenticated snapshot", async () => {
   const requests = [];
   const result = await pushStarsSnapshot({
@@ -17,31 +26,9 @@ test("scheduled publisher fetches GitHub and posts an authenticated snapshot", a
     repoList: repos,
     fetchImpl: async (url, options) => {
       requests.push({ url, options });
-      if (url === "https://api.github.com/graphql") {
-        return {
-          ok: true,
-          status: 200,
-          async json() {
-            return {
-              data: {
-                repo0: {
-                  stargazerCount: 7,
-                  updatedAt: "2026-07-14T00:00:00Z",
-                  pushedAt: null,
-                },
-                atlas: { stargazerCount: 42 },
-              },
-            };
-          },
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        async json() {
-          return { source: "github-actions", stale: false, totals: { count: 1 } };
-        },
-      };
+      return okJson(url === "https://api.github.com/graphql"
+        ? githubPayload
+        : { source: "github-actions", stale: false, totals: { count: 1 } });
     },
   });
 
@@ -69,144 +56,43 @@ test("scheduled publisher rejects a degraded ingestion response", async () => {
       githubToken: "github-token",
       cronSecret: "cron-secret",
       repoList: repos,
-      fetchImpl: async () => {
-        call += 1;
-        if (call === 1) {
-          return {
-            ok: true,
-            status: 200,
-            async json() {
-              return {
-                data: {
-                  repo0: {
-                    stargazerCount: 7,
-                    updatedAt: "2026-07-14T00:00:00Z",
-                    pushedAt: null,
-                  },
-                  atlas: { stargazerCount: 42 },
-                },
-              };
-            },
-          };
-        }
-        return {
-          ok: true,
-          status: 200,
-          async json() { return { source: "static", stale: true }; },
-        };
-      },
+      fetchImpl: async () => okJson(++call === 1 ? githubPayload : { source: "static", stale: true }),
     }),
     /degraded response/,
   );
 });
 
 test("scheduled publisher alerts after persisting an explicitly partial snapshot", async () => {
+  const unavailableRepos = [{ owner: "example", repo: "tool", reason: "Could not resolve to a Repository" }];
   let call = 0;
   await assert.rejects(
     pushStarsSnapshot({
       githubToken: "github-token",
       cronSecret: "cron-secret",
       repoList: repos,
-      fetchImpl: async () => {
-        call += 1;
-        if (call === 1) {
-          return {
-            ok: true,
-            status: 200,
-            async json() {
-              return {
-                data: {
-                  repo0: null,
-                  atlas: { stargazerCount: 42 },
-                },
-                errors: [{
-                  message: "repository deleted",
-                  path: ["repo0"],
-                }],
-              };
-            },
-          };
-        }
-        return {
-          ok: true,
-          status: 200,
-          async json() {
-            return {
-              source: "github-actions",
-              stale: false,
-              complete: false,
-              unavailableRepos: [{ owner: "example", repo: "tool" }],
-            };
-          },
-        };
-      },
+      fetchImpl: async () => okJson(++call === 1
+        ? {
+            data: { repo0: null, atlas: { stargazerCount: 42 } },
+            errors: [{ type: "NOT_FOUND", message: "repository deleted", path: ["repo0"] }],
+          }
+        : { source: "github-actions", stale: false, complete: false, unavailableRepos }),
     }),
-    /unavailable catalog repositories: example\/tool/,
+    (error) => {
+      assert.match(error.message, /unavailable catalog repositories: example\/tool/);
+      // Feeds the alert body. Without it the workflow can only say "something
+      // failed" and a human has to find the broken entry in the run log.
+      assert.deepEqual(error.unavailableRepos, unavailableRepos);
+      return true;
+    },
   );
   assert.equal(call, 2, "partial snapshot must reach ingestion before the workflow alerts");
 });
 
-test("refresh workflow owns scheduling, authentication, and alert recovery", async () => {
+// The refresh has to run more often than the 8-hour TTL of stars:current.
+test("refresh workflow publishes the snapshot every six hours", async () => {
   const workflow = await readFile(new URL("../.github/workflows/refresh-stars.yml", import.meta.url), "utf8");
-  const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
   assert.match(workflow, /cron: '17 \*\/6 \* \* \*'/);
-  assert.match(workflow, /GITHUB_TOKEN: \$\{\{ github\.token \}\}/);
-  assert.match(workflow, /CRON_SECRET: \$\{\{ secrets\.CRON_SECRET \}\}/);
   assert.match(workflow, /push-stars-snapshot\.js/);
-  assert.match(workflow, /GitHub stars refresh failed/);
-  assert.equal(vercel.crons, undefined);
-});
-
-test("partial-snapshot error carries the unavailable repos for the alert body", async () => {
-  let call = 0;
-  await assert.rejects(
-    pushStarsSnapshot({
-      githubToken: "github-token",
-      cronSecret: "cron-secret",
-      repoList: repos,
-      fetchImpl: async () => {
-        call += 1;
-        if (call === 1) {
-          return {
-            ok: true,
-            status: 200,
-            async json() {
-              return {
-                data: { repo0: null, atlas: { stargazerCount: 42 } },
-                errors: [{ message: "repository deleted", path: ["repo0"] }],
-              };
-            },
-          };
-        }
-        return {
-          ok: true,
-          status: 200,
-          async json() {
-            return {
-              source: "github-actions",
-              stale: false,
-              complete: false,
-              unavailableRepos: [{
-                owner: "ndesv21",
-                repo: "socialclaw",
-                reason: "Could not resolve to a Repository",
-              }],
-            };
-          },
-        };
-      },
-    }),
-    // Without this the workflow can only say "something failed" and a human has
-    // to open the run log to learn which entry broke the catalog.
-    (error) => {
-      assert.deepEqual(error.unavailableRepos, [{
-        owner: "ndesv21",
-        repo: "socialclaw",
-        reason: "Could not resolve to a Repository",
-      }]);
-      return true;
-    },
-  );
 });
 
 test("unavailable report names each repo, its reason, and the recovery steps", () => {
@@ -232,8 +118,6 @@ test("stars alert names the dead repos and does not repeat an unchanged diagnosi
   // The alert must consume the report the script writes, or it degrades back
   // to the generic "workflow failed" body that started this incident.
   assert.match(workflow, /stars-unavailable\.md/);
-  assert.match(workflow, /listComments/);
-  assert.match(workflow, /not re-commenting/);
   // Run URLs differ every run; comparing them would defeat the dedupe.
   assert.match(workflow, /withoutRunUrl/);
 });

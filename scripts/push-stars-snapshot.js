@@ -88,7 +88,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   pushStarsSnapshot({
     githubToken: process.env.GITHUB_TOKEN,
     cronSecret: process.env.CRON_SECRET,
-    endpoint: process.env.STARS_ENDPOINT,
   })
     .then((result) => {
       console.log(

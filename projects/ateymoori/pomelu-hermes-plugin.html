@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ateymoori/pomelu-hermes-plugin — Hermes Atlas">
-<meta name="twitter:description" content="This Hermes plugin routes certain scheduled messages created in Pomelu chats back to the bot chat and tells the bot how to message users later. It can also…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=pomelu-hermes-plugin&amp;subtitle=Pomelu+plugin+for+Hermes+Agent%3A+bots+message+you+in+the+Pomelu+app%2C+the+phone+rings+by+push+%28unofficial%2C+by+Royan+AB%29&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "pomelu-hermes-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "pomelu-hermes-plugin"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "This Hermes plugin routes certain scheduled messages created in Pomelu chats back to the bot chat and tells the bot how to message users later. It can also send push notifications with the bot’s name and the start of its reply to registered phones when Pomelu is not open.",
   "url": "https://hermesatlas.com/projects/ateymoori/pomelu-hermes-plugin",
   "codeRepository": "https://github.com/ateymoori/pomelu-hermes-plugin",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "ateymoori",
     "url": "https://github.com/ateymoori"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>pomelu-hermes-plugin
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>pomelu-hermes-plugin
 </div>
 
 <main id="main">
@@ -155,14 +164,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Pomelu plugin for Hermes Agent</h2>
+    <h2 id="readme-pomelu-plugin-for-hermes-agent">Pomelu plugin for Hermes Agent</h2>
 <p>Lets your Hermes bots message you in <a href="https://github.com/ateymoori/pomelu">Pomelu</a>,
 the mobile app for Hermes, the way they message you on Telegram or Slack:
 the phone rings, also while the app is closed.</p>
 <p>Without it, a reminder or a scheduled job that you make in Pomelu ("message
 me every day at 7") goes to your Telegram home channel, or is only saved on
 the server, and the phone learns about a new message only when Pomelu runs.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>On the machine that runs Hermes (0.22 or later):</p>
 <pre><code class="language-bash">hermes plugins install ateymoori/pomelu-hermes-plugin --enable
 hermes pomelu setup
@@ -172,7 +181,7 @@ hermes pomelu setup
 profile). Then restart Hermes (<code>hermes serve</code>, the gateway service, or the
 Hermes desktop app). Nothing else to set up: no account, no keys. Pomelu
 finds the plugin on its next connection and registers the phone.</p>
-<h3>What it does</h3>
+<h3 id="readme-what-it-does">What it does</h3>
 <ul>
 <li><strong>Scheduled messages come back to the app.</strong> When a bot makes a cron job
 from a Pomelu chat and no target is given (or the target is <code>origin</code>), the
@@ -189,10 +198,10 @@ plugin turned on (a bot where you turned it off stays off).</li>
 <p>Jobs made before you installed the plugin keep their target. Ask the bot to
 change one: "deliver the 7:00 job to bot-chat".</p>
 <p><code>hermes pomelu status</code> lists the phones and any bot without the plugin.</p>
-<h3>How push works, and what leaves your machine</h3>
+<h3 id="readme-how-push-works-and-what-leaves-your-machine">How push works, and what leaves your machine</h3>
 <p>Apple and Google deliver pushes only for the app's owner, who holds the
 app's push keys. So the plugin sends each push through the <strong>Pomelu push
-relay</strong>, a small Cloudflare Worker run by Royan AB (source: <a href="relay"><code>relay/</code></a>).</p>
+relay</strong>, a small Cloudflare Worker run by Royan AB (source: <a href="https://github.com/ateymoori/pomelu-hermes-plugin/blob/HEAD/relay"><code>relay/</code></a>).</p>
 <ul>
 <li>Pomelu makes a random key on the phone and gives it to your Hermes with
 the phone's push token. Phones are kept in <code>~/.hermes/pomelu/devices.json</code>
@@ -204,10 +213,10 @@ never the text. The phone opens it.</li>
 phone that removed the app; the plugin then forgets that phone.</li>
 </ul>
 <p>Set <code>POMELU_PUSH_URL</code> to use another relay (one with the same keys).</p>
-<h3>Remove</h3>
+<h3 id="readme-remove">Remove</h3>
 <pre><code class="language-bash">hermes plugins remove pomelu
 </code></pre>
-<h3>Develop</h3>
+<h3 id="readme-develop">Develop</h3>
 <pre><code class="language-bash">HERMES_HOME=$(mktemp -d) PYTHONPATH=&lt;hermes checkout&gt; &lt;hermes venv&gt;/bin/python -m pytest tests
 cd relay &amp;&amp; npm test          # relay unit tests (Node 22+)
 npx wrangler deploy           # relay deploy (Royan AB account)
@@ -224,37 +233,37 @@ npx wrangler deploy           # relay deploy (Royan AB account)
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -265,7 +274,6 @@ npx wrangler deploy           # relay deploy (Royan AB account)
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

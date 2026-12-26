@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yoloshii/ClawMem — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, captures information from sessions,…">
+<meta name="description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:title" content="yoloshii/ClawMem — Hermes Atlas">
-<meta property="og:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, captures information from sessions,…">
+<meta property="og:description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="yoloshii/ClawMem — Hermes Atlas">
-<meta name="twitter:description" content="ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, captures information from sessions,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=ClawMem&amp;subtitle=On-device+memory+layer+for+AI+agents.+Claude+Code%2C+OpenClaw+and+Hermes.+Hooks+%2B+MCP+server+%2B+hybrid+RAG+search.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "clawmem" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "clawmem"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yoloshii/ClawMem#software",
   "name": "ClawMem",
-  "description": "ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, captures information from sessions, and provides context through hooks, an MCP server, and agent plugins, using a shared local SQLite vault without cloud dependencies.",
+  "description": "ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during sessions, and can capture session information and generate handoffs; integrations share a local SQLite vault.",
   "url": "https://hermesatlas.com/projects/yoloshii/ClawMem",
   "codeRepository": "https://github.com/yoloshii/ClawMem",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "TypeScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "yoloshii",
     "url": "https://github.com/yoloshii"
   },
@@ -141,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ClawMem is a local memory layer for Claude Code, OpenClaw, Hermes, and other AI agents. It searches notes and documents, captures information from sessions, and provides context through hooks, an MCP server, and agent plugins, using a shared local SQLite vault without cloud dependencies.</p>
+    <p class="summary-text">ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during sessions, and can capture session information and generate handoffs; integrations share a local SQLite vault.</p>
     <ul class="summary-highlights">
-      <li>Combines keyword and vector search with reranking.</li>
-      <li>Imports conversation exports and generates session handoffs.</li>
-      <li>Supports Claude Code hooks, MCP, OpenClaw, and Hermes integrations.</li>
+      <li>Offers Claude Code hooks, an MCP server, and OpenClaw and Hermes plugins</li>
+      <li>Imports notes, documents, and conversation exports</li>
+      <li>Uses hybrid search and memory scoring</li>
     </ul>
   </div>
 </section>
@@ -155,16 +164,16 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>ClawMem — On-device memory layer for Claude Code, OpenClaw, and Hermes agents</h2>
+    <h2 id="readme-clawmem--on-device-memory-layer-for-claude-code-openclaw-and-hermes-agents">ClawMem — On-device memory layer for Claude Code, OpenClaw, and Hermes agents</h2>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/yoloshii/ClawMem/main/docs/clawmem_hero.jpg" alt="ClawMem" width="100%">
+  <img src="https://raw.githubusercontent.com/yoloshii/ClawMem/HEAD/docs/clawmem_hero.jpg" alt="ClawMem" width="100%" loading="lazy" decoding="async">
 </p>
 
 <p><strong>On-device memory for Claude Code, OpenClaw, Hermes, and AI agents.</strong> Retrieval-augmented search, hooks, and an MCP server in a single local system. No API keys, no cloud dependencies.</p>
 <p>ClawMem fuses recent research into a retrieval-augmented memory layer that agents actually use. The hybrid architecture combines <a href="https://github.com/tobi/qmd">QMD</a>-derived multi-signal retrieval (BM25 + vector search + reciprocal rank fusion + query expansion + cross-encoder reranking), <a href="https://github.com/sgx-labs/statelessagent">SAME</a>-inspired composite scoring (recency decay, confidence, content-type half-lives, co-activation reinforcement), <a href="https://arxiv.org/abs/2501.13956">MAGMA</a>-style intent classification with multi-graph traversal (semantic, temporal, and causal beam search), and <a href="https://arxiv.org/abs/2510.02178">A-MEM</a> self-evolving memory notes that enrich documents with keywords, tags, and causal links between entries. Pattern extraction from <a href="https://github.com/Gentleman-Programming/engram">Engram</a> adds deduplication windows, frequency-based durability scoring, and temporal navigation.</p>
 <p>Integrates via Claude Code hooks, an MCP server (works with any MCP-compatible client), a native OpenClaw plugin, or a Hermes Agent <code>MemoryProvider</code> plugin. All paths write to the same local SQLite vault. A decision captured during a Claude Code session shows up immediately when an OpenClaw or Hermes agent picks up the same project.</p>
 <p>TypeScript on Bun. MIT License.</p>
-<h3>What It Does</h3>
+<h3 id="readme-what-it-does">What It Does</h3>
 <p>ClawMem turns your markdown notes, project docs, and research dumps into persistent memory for AI coding agents. It automatically:</p>
 <ul>
 <li><strong>Surfaces relevant context</strong> on every prompt (context-surfacing hook)</li>
@@ -180,7 +189,7 @@
 <li><strong>Infers causal relationships</strong> between facts extracted from session observations</li>
 <li><strong>Detects contradictions</strong> between new and prior decisions, auto-decaying superseded ones — when a contradiction <strong>judge</strong> is configured (<code>CLAWMEM_JUDGE_*</code>, v0.29.0; disabled otherwise) (with an additional merge-time contradiction gate in the consolidation worker that blocks cross-observation contradictions before they land, v0.7.1)</li>
 <li><strong>Guards against cross-entity merges</strong> during consolidation — name-aware dual-threshold merge safety compares entity anchors before merging similar observations, preventing "Alice decided X" from merging into "Bob decided X" (v0.7.1)</li>
-<li><strong>Prevents context bleed in derived insights</strong> — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator, or a stronger <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md#deduction-writer">writer model</a> + dedupe) before writing cross-session deductive observations (v0.7.1)</li>
+<li><strong>Prevents context bleed in derived insights</strong> — the Phase 3 deductive synthesis pipeline validates every draft against an anti-contamination wrapper (deterministic entity contamination check + LLM validator, or a stronger <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/inference-services.md#deduction-writer">writer model</a> + dedupe) before writing cross-session deductive observations (v0.7.1)</li>
 <li><strong>Frames surfaced facts as background knowledge</strong> — <code>context-surfacing</code> wraps injected content in <code>&lt;instruction&gt;</code> + <code>&lt;facts&gt;</code> + <code>&lt;relationships&gt;</code> blocks, telling the model to treat facts as already-known and exposing memory-graph edges between surfaced docs directly in-prompt (v0.7.1)</li>
 <li><strong>Injects knowledge-graph facts as structured triples</strong> — when the user's prompt mentions entities already known to the vault, <code>context-surfacing</code> resolves them via a three-path prompt-only extractor (canonical IDs, proper nouns, lowercased n-grams), queries the SPO graph for current-state triples, and appends a <code>&lt;vault-facts&gt;</code> block of raw <code>subject predicate object</code> lines to <code>&lt;vault-context&gt;</code> — off for <code>speed</code>, 200 tokens on <code>balanced</code>, 250 on <code>deep</code>, token-truncated at the triple boundary (v0.9.0)</li>
 <li><strong>Session-scoped focus topic</strong> — <code>clawmem focus set "&lt;topic&gt;" --session-id &lt;id&gt;</code> writes a per-session focus file used as a snippet-selection intent: surfaced docs prefer sentences matching the topic. Presentation only since v0.38.0 — a focus never changes expansion, reranking, scoring, ordering, or the surfaced set — session-isolated, fail-open, never writes to SQLite or lifecycle columns (v0.9.0, narrowed v0.38.0)</li>
@@ -203,14 +212,14 @@
 <li><strong>Runs a quiet-window heavy maintenance lane</strong> — a second consolidation worker, off by default behind <code>CLAWMEM_HEAVY_LANE=true</code>, that runs on a longer interval only inside a configurable hour window. Gated by <code>context_usage</code> query-rate so it never competes for CPU/GPU with interactive sessions, scoped exclusively via DB-backed <code>worker_leases</code>, stale-first by default with an optional surprisal selector, and journals every attempt in <code>maintenance_runs</code> for operator visibility (v0.8.0)</li>
 </ul>
 <p>Runs fully local with no API keys and no cloud services. Integrates via Claude Code hooks and MCP tools, as a native OpenClaw plugin, or as a Hermes Agent <code>MemoryProvider</code> plugin. All modes share the same vault for cross-runtime memory. Works with any MCP-compatible client.</p>
-<p>Full version history is in <a href="https://github.com/yoloshii/ClawMem/blob/main/RELEASE_NOTES.md">RELEASE_NOTES.md</a>. Upgrade instructions for existing vaults are in <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/upgrading.md">docs/guides/upgrading.md</a>.</p>
-<h3>Architecture</h3>
+<p>Full version history is in <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/RELEASE_NOTES.md">RELEASE_NOTES.md</a>. Upgrade instructions for existing vaults are in <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/upgrading.md">docs/guides/upgrading.md</a>.</p>
+<h3 id="readme-architecture">Architecture</h3>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/yoloshii/ClawMem/main/docs/clawmem-architecture.png" alt="ClawMem Architecture" width="100%">
+  <img src="https://raw.githubusercontent.com/yoloshii/ClawMem/HEAD/docs/clawmem-architecture.png" alt="ClawMem Architecture" width="100%" loading="lazy" decoding="async">
 </p>
 
-<h3>Install</h3>
-<h4>Platform Support</h4>
+<h3 id="readme-install">Install</h3>
+<h4 id="readme-platform-support">Platform Support</h4>
 <table>
 <thead>
 <tr>
@@ -240,7 +249,7 @@
 <td>Bun and sqlite-vec work, but <code>bin/clawmem</code> wrapper is bash, hooks expect bash commands, and systemd services have no equivalent. Use WSL2 instead.</td>
 </tr>
 </tbody></table>
-<h4>Prerequisites</h4>
+<h4 id="readme-prerequisites">Prerequisites</h4>
 <p><strong>Required:</strong></p>
 <ul>
 <li><a href="https://bun.sh">Bun</a> v1.3.14+ — runtime for ClawMem (1.4.0 or later recommended; before 1.2.21 ClawMem refuses to open a vault). On Linux, install via <code>curl -fsSL https://bun.sh/install | bash</code> (not snap — snap Bun cannot read stdin, which breaks hooks).</li>
@@ -249,7 +258,7 @@
 <p><strong>Optional (for better performance):</strong></p>
 <ul>
 <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (<code>llama-server</code>) — for dedicated GPU inference. Without it, <code>node-llama-cpp</code> runs models in-process (auto-downloads on first use). GPU servers give better throughput and prevent silent CPU fallback.</li>
-<li>systemd (Linux) or launchd (macOS) — for persistent background services (watcher, embed timer, GPU servers). ClawMem ships systemd unit templates; macOS users can create equivalent launchd plists. See <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/systemd-services.md">systemd services</a>.</li>
+<li>systemd (Linux) or launchd (macOS) — for persistent background services (watcher, embed timer, GPU servers). ClawMem ships systemd unit templates; macOS users can create equivalent launchd plists. See <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/systemd-services.md">systemd services</a>.</li>
 </ul>
 <p><strong>Optional integrations:</strong></p>
 <ul>
@@ -258,18 +267,18 @@
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> — for <code>MemoryProvider</code> plugin integration</li>
 <li><a href="https://github.com/gastownhall/beads">bd CLI</a> v0.58.0+ (verified through v1.1.0) — for Beads issue tracker sync (only if using Beads)</li>
 </ul>
-<h4>Install from npm (recommended)</h4>
+<h4 id="readme-install-from-npm-recommended">Install from npm (recommended)</h4>
 <pre><code class="language-bash">npm install -g clawmem
 </code></pre>
 <p>If you use Bun as your package manager:</p>
 <pre><code class="language-bash">bun add -g clawmem
 </code></pre>
-<h4>Install from source</h4>
+<h4 id="readme-install-from-source">Install from source</h4>
 <pre><code class="language-bash">git clone https://github.com/yoloshii/clawmem.git ~/clawmem
 cd ~/clawmem &amp;&amp; bun install
 ln -sf ~/clawmem/bin/clawmem ~/.bun/bin/clawmem
 </code></pre>
-<h4>Setup roadmap</h4>
+<h4 id="readme-setup-roadmap">Setup roadmap</h4>
 <p>After installing, here's the full journey from zero to working memory:</p>
 <table>
 <thead>
@@ -290,42 +299,42 @@ ln -sf ~/clawmem/bin/clawmem ~/.bun/bin/clawmem
 <td><strong>2. Choose models</strong></td>
 <td>Pick embedding + reranker models based on your hardware</td>
 <td>16GB+ VRAM → SOTA stack (zembed-1 + zerank-2). Less → QMD native combo. No GPU → cloud embedding or CPU fallback.</td>
-<td><a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md">Inference services</a></td>
+<td><a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/inference-services.md">Inference services</a></td>
 </tr>
 <tr>
 <td><strong>3. Download models</strong></td>
 <td>Get the model files for your chosen stack (GGUFs for all three services; for zerank-2, only a GGUF that carries its score head works)</td>
 <td><code>wget</code> from HuggingFace, let <code>node-llama-cpp</code> auto-download the QMD native models, or build the zerank-2 bf16 sidecar</td>
-<td><a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md">Inference services</a></td>
+<td><a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/inference-services.md">Inference services</a></td>
 </tr>
 <tr>
 <td><strong>4. Start services</strong></td>
 <td>Run GPU servers (if using dedicated GPU) and background services. Optionally enable the v0.8.2 background maintenance workers in the watcher unit so consolidation + deductive synthesis run automatically.</td>
 <td><code>llama-server</code> for each model. systemd units for watcher + embed timer. Drop-in for the watcher to enable workers + tune intervals + set the quiet window.</td>
-<td><a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/systemd-services.md">systemd services</a>, <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/systemd-services.md#background-maintenance-workers-v082">background workers</a></td>
+<td><a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/systemd-services.md">systemd services</a>, <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/systemd-services.md#background-maintenance-workers-v082">background workers</a></td>
 </tr>
 <tr>
 <td><strong>5. Decide what to index</strong></td>
 <td>Add collections for your projects, notes, research, and domain docs</td>
 <td><code>clawmem collection add ~/project --name project</code></td>
-<td>The more relevant markdown you index, the better retrieval works. See <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/introduction.md#building-a-rich-context-field">building a rich context field</a>.</td>
+<td>The more relevant markdown you index, the better retrieval works. See <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/introduction.md#building-a-rich-context-field">building a rich context field</a>.</td>
 </tr>
 <tr>
 <td><strong>6. Connect your agent</strong></td>
 <td>Hook into Claude Code, OpenClaw, Hermes, or any MCP client</td>
 <td><code>clawmem setup hooks &amp;&amp; clawmem setup mcp</code> for Claude Code. <code>clawmem setup openclaw</code> for OpenClaw. Copy <code>src/hermes/</code> to Hermes plugins for Hermes.</td>
-<td><a href="#integration">Integration</a></td>
+<td><a href="#readme-integration">Integration</a></td>
 </tr>
 <tr>
 <td><strong>7. Verify</strong></td>
 <td>Confirm everything is working</td>
 <td><code>clawmem doctor</code> (full health check) or <code>clawmem status</code> (quick index stats)</td>
-<td><a href="#verify-installation">Verify Installation</a></td>
+<td><a href="#readme-verify-installation">Verify Installation</a></td>
 </tr>
 </tbody></table>
 <p><strong>Fastest path:</strong> Step 1 alone gets you a working system with in-process CPU/GPU inference and default models — no manual model downloads or service configuration needed. Steps 2-4 are optional upgrades for better performance. Steps 5-6 are where you customize what gets indexed and how your agent connects.</p>
-<p><strong>Customize what gets indexed:</strong> Each collection has a <code>pattern</code> field in <code>~/.config/clawmem/config.yaml</code> (default: <code>**/*.md</code>). Tailor it per collection — index project docs, research notes, decision records, Obsidian vaults, or anything else your agents should know about. The more relevant content in the vault, the better retrieval works. See the <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/quickstart.md#customize-index-patterns">quickstart</a> for config examples.</p>
-<h4>Quick start commands</h4>
+<p><strong>Customize what gets indexed:</strong> Each collection has a <code>pattern</code> field in <code>~/.config/clawmem/config.yaml</code> (default: <code>**/*.md</code>). Tailor it per collection — index project docs, research notes, decision records, Obsidian vaults, or anything else your agents should know about. The more relevant content in the vault, the better retrieval works. See the <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/quickstart.md#customize-index-patterns">quickstart</a> for config examples.</p>
+<h4 id="readme-quick-start-commands">Quick start commands</h4>
 <pre><code class="language-bash"># One command: init + index + embed + hooks + MCP
 clawmem bootstrap ~/notes --name notes
 
@@ -344,7 +353,7 @@ clawmem update --embed
 # Verify
 clawmem doctor
 </code></pre>
-<h4>Upgrading</h4>
+<h4 id="readme-upgrading">Upgrading</h4>
 <pre><code class="language-bash">bun update -g clawmem   # or: npm update -g clawmem
 </code></pre>
 <p>Database schema migrates automatically on next startup (new tables and columns are added via <code>CREATE IF NOT EXISTS</code> / <code>ALTER TABLE ADD COLUMN</code>).</p>
@@ -352,18 +361,18 @@ clawmem doctor
 <pre><code class="language-bash">clawmem reindex --enrich  # Full enrichment: entity extraction (backfill) + links + evolution for all docs
 clawmem embed             # Re-embed if upgrading embedding models (not needed for most updates)
 </code></pre>
-<p><code>--enrich</code> runs the complete A-MEM pipeline (entity extraction, link generation, with <code>CLAWMEM_AMEM_LLM=true</code> also memory evolution) on all documents, not just new ones; entity extraction inside it skips a document unchanged since its last extraction (<a href="https://github.com/yoloshii/ClawMem/blob/main/docs/internals/entity-resolution.md#enrichment-lifecycle">enrichment lifecycle</a>). Without it, reindex only refreshes metadata for existing docs.</p>
+<p><code>--enrich</code> runs the complete A-MEM pipeline (entity extraction, link generation, with <code>CLAWMEM_AMEM_LLM=true</code> also memory evolution) on all documents, not just new ones; entity extraction inside it skips a document unchanged since its last extraction (<a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/internals/entity-resolution.md#enrichment-lifecycle">enrichment lifecycle</a>). Without it, reindex only refreshes metadata for existing docs.</p>
 <p>Routine patch updates (e.g. 0.2.0 → 0.2.1) do not require reindexing.</p>
-<p>For version-specific upgrade notes (opt-in features, optional cleanup steps, verification commands), see <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/upgrading.md">docs/guides/upgrading.md</a>.</p>
-<h4>Integration</h4>
-<h5>Claude Code</h5>
+<p>For version-specific upgrade notes (opt-in features, optional cleanup steps, verification commands), see <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/upgrading.md">docs/guides/upgrading.md</a>.</p>
+<h4 id="readme-integration">Integration</h4>
+<h5 id="readme-claude-code">Claude Code</h5>
 <p>ClawMem integrates via hooks (<code>settings.json</code>) and an MCP stdio server. Hooks handle 90% of retrieval automatically - the agent never needs to call tools for routine context.</p>
 <pre><code class="language-bash">clawmem setup hooks    # Install lifecycle hooks (SessionStart, UserPromptSubmit, Stop, PreCompact)
 clawmem setup mcp      # Register MCP server in ~/.claude.json (33 tools)
 </code></pre>
 <p><strong>Automatic (90%):</strong> <code>context-surfacing</code> injects relevant memory on every prompt. <code>postcompact-inject</code> re-injects state after compaction. <code>decision-extractor</code>, <code>handoff-generator</code>, <code>feedback-loop</code> capture session state on stop.</p>
 <p><strong>Agent-initiated (10%):</strong> MCP tools (<code>query</code>, <code>intent_search</code>, <code>find_causal_links</code>, <code>timeline</code>, etc.) for targeted retrieval when hooks don't surface what's needed.</p>
-<h5>OpenClaw</h5>
+<h5 id="readme-openclaw">OpenClaw</h5>
 <p>ClawMem registers as a native OpenClaw memory plugin (<code>kind: memory</code>, v0.10.0+). Same 90/10 automatic retrieval, delivered through OpenClaw's plugin-hook bus instead of Claude Code hooks.</p>
 <pre><code class="language-bash"># v0.10.4+: profile-aware. Delegates to `openclaw plugins install --force` when the OpenClaw CLI
 # is on PATH (auto-enables the plugin, honors OPENCLAW_STATE_DIR, OPENCLAW_CONFIG_PATH, --profile).
@@ -384,13 +393,13 @@ OPENCLAW_STATE_DIR=~/.openclaw-dev clawmem setup openclaw
 <p>Disable OpenClaw's native memory search to avoid duplicate injection:</p>
 <pre><code class="language-bash">openclaw config set agents.defaults.memorySearch.extraPaths "[]"
 </code></pre>
-<p>ClawMem coexists cleanly with OpenClaw's <a href="https://docs.openclaw.ai/concepts/active-memory">Active Memory</a> plugin (v2026.4.10+) and, on OpenClaw v2026.4.18+ (#65411), with the <code>memory-core</code> dreaming sidecar — both run alongside ClawMem instead of being mutually exclusive. They search different backends and inject into different prompt regions, so they do not conflict. See the <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/openclaw-plugin.md#coexistence-with-openclaw-active-memory">OpenClaw plugin guide — Active Memory coexistence</a> and the <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/openclaw-plugin.md#coexistence-with-memory-core-dreaming-sidecar">memory-core dreaming sidecar section</a> for the two patterns.</p>
-<p><strong>Pair ClawMem (memory) with a context-engine plugin (v0.10.0+).</strong> OpenClaw and Hermes maintainers have converged on a two-surface plugin model: one slot for memory plugins (cross-session, retrieval-first) and a separate slot for context-engine plugins (in-session, compression/compaction-first). Under that model ClawMem is a memory layer — it has always been one in Hermes via the <code>MemoryProvider</code> ABC, and v0.10.0 moves the OpenClaw integration to the same semantic slot. You can now run ClawMem in the <code>memory</code> slot alongside an LCM-style compression plugin (for example, <code>lossless-claw</code>) in the <code>context-engine</code> slot. The two plugins do not overlap: one persists across sessions, the other reshapes the live window. See the <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/openclaw-plugin.md#memory-vs-context-engine--the-dual-plugin-surface">OpenClaw plugin guide — memory vs context engine</a> for the full rationale.</p>
+<p>ClawMem coexists cleanly with OpenClaw's <a href="https://docs.openclaw.ai/concepts/active-memory">Active Memory</a> plugin (v2026.4.10+) and, on OpenClaw v2026.4.18+ (#65411), with the <code>memory-core</code> dreaming sidecar — both run alongside ClawMem instead of being mutually exclusive. They search different backends and inject into different prompt regions, so they do not conflict. See the <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/openclaw-plugin.md#coexistence-with-openclaw-active-memory">OpenClaw plugin guide — Active Memory coexistence</a> and the <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/openclaw-plugin.md#coexistence-with-memory-core-dreaming-sidecar">memory-core dreaming sidecar section</a> for the two patterns.</p>
+<p><strong>Pair ClawMem (memory) with a context-engine plugin (v0.10.0+).</strong> OpenClaw and Hermes maintainers have converged on a two-surface plugin model: one slot for memory plugins (cross-session, retrieval-first) and a separate slot for context-engine plugins (in-session, compression/compaction-first). Under that model ClawMem is a memory layer — it has always been one in Hermes via the <code>MemoryProvider</code> ABC, and v0.10.0 moves the OpenClaw integration to the same semantic slot. You can now run ClawMem in the <code>memory</code> slot alongside an LCM-style compression plugin (for example, <code>lossless-claw</code>) in the <code>context-engine</code> slot. The two plugins do not overlap: one persists across sessions, the other reshapes the live window. See the <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/openclaw-plugin.md#memory-vs-context-engine--the-dual-plugin-surface">OpenClaw plugin guide — memory vs context engine</a> for the full rationale.</p>
 <blockquote>
-<p><strong>OpenClaw v2026.4.11+ recommended (required for ClawMem v0.10.0+).</strong> v2026.4.11 introduced a new plugin discovery contract that requires each plugin directory to ship a <code>package.json</code> with <code>openclaw.extensions</code> declared, and that rejects symlinked plugin directories. ClawMem v0.10.0 includes both fixes. Older ClawMem versions (&lt; v0.10.0) on OpenClaw v2026.4.11+ will fail to discover silently — upgrade ClawMem, then re-run <code>clawmem setup openclaw</code>. See <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/upgrading.md#v090--v0100">docs/guides/upgrading.md</a>.</p>
+<p><strong>OpenClaw v2026.4.11+ recommended (required for ClawMem v0.10.0+).</strong> v2026.4.11 introduced a new plugin discovery contract that requires each plugin directory to ship a <code>package.json</code> with <code>openclaw.extensions</code> declared, and that rejects symlinked plugin directories. ClawMem v0.10.0 includes both fixes. Older ClawMem versions (&lt; v0.10.0) on OpenClaw v2026.4.11+ will fail to discover silently — upgrade ClawMem, then re-run <code>clawmem setup openclaw</code>. See <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/upgrading.md#v090--v0100">docs/guides/upgrading.md</a>.</p>
 </blockquote>
 <p><strong>Alternative:</strong> OpenClaw agents can also use ClawMem's MCP server directly (<code>clawmem setup mcp</code>), with or without hooks. This gives full access to all 33 MCP tools but bypasses OpenClaw's plugin lifecycle, so you lose token budget awareness, native compaction orchestration, and the <code>agent_end</code> message pipeline. The native OpenClaw plugin is recommended for new setups; MCP is available as an additional or standalone integration.</p>
-<h5>Hermes Agent</h5>
+<h5 id="readme-hermes-agent">Hermes Agent</h5>
 <p>ClawMem integrates as a native MemoryProvider plugin — Hermes's pluggable interface for agent memory. Same automatic retrieval and extraction, delivered through Hermes's memory lifecycle instead of Claude Code hooks.</p>
 <p><strong>Install:</strong></p>
 <pre><code class="language-bash"># Preferred — user-plugin path (Hermes #10529, v2026.4.13+).
@@ -426,10 +435,10 @@ CLAWMEM_PROFILE=balanced               # speed | balanced | deep
 </ul>
 <p><strong>Requirements:</strong> <code>clawmem</code> binary on PATH and <code>clawmem serve</code> running (external mode) or the plugin starts it automatically (managed mode). Python 3.10+. No pip dependencies beyond Hermes itself (uses <code>urllib</code> for REST calls, <code>httpx</code> optional for better performance).</p>
 <p><strong>Alternative:</strong> Hermes also has built-in MCP client support. You can add ClawMem as an MCP server in Hermes's <code>config.yaml</code> under <code>mcp_servers</code> for tool-only access. But this misses the lifecycle hooks (prefetch, session_end, pre_compress), so the native plugin is recommended.</p>
-<p>See <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/hermes-plugin.md">Hermes plugin guide</a> for architecture details, lifecycle mapping, and troubleshooting.</p>
-<h5>Multi-Framework Operation</h5>
+<p>See <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/hermes-plugin.md">Hermes plugin guide</a> for architecture details, lifecycle mapping, and troubleshooting.</p>
+<h5 id="readme-multi-framework-operation">Multi-Framework Operation</h5>
 <p>All three integrations share the same SQLite vault by default. Claude Code, OpenClaw, and Hermes can run simultaneously — decisions captured in one runtime are immediately available in the others, giving agents persistent shared memory across sessions and platforms. WAL mode + busy_timeout handles concurrent access.</p>
-<h5>Multi-Vault (Optional)</h5>
+<h5 id="readme-multi-vault-optional">Multi-Vault (Optional)</h5>
 <p>By default, ClawMem uses a single vault at <code>~/.cache/clawmem/index.sqlite</code>. For users who want separate memory domains (e.g., work vs personal, or isolated vaults per project), ClawMem supports named vaults.</p>
 <p><strong>Configure in <code>~/.config/clawmem/config.yaml</code>:</strong></p>
 <pre><code class="language-yaml">vaults:
@@ -454,7 +463,7 @@ list_vaults()
 vault_sync(vault="work", content_root="~/work/docs")
 </code></pre>
 <p><strong>Single-vault users:</strong> No action needed. Everything works without configuration. The <code>vault</code> parameter is always optional and ignored when no vaults are configured.</p>
-<h4>Inference services (GPU, in-process, or cloud)</h4>
+<h4 id="readme-inference-services-gpu-in-process-or-cloud">Inference services (GPU, in-process, or cloud)</h4>
 <p>ClawMem uses three inference services — <strong>embedding</strong>, <strong>LLM</strong> (query expansion / intent / A-MEM / the Stop hooks' observer), and <strong>reranker</strong>. In the <strong>default</strong> stack all three run as <code>llama-server</code> instances, each with an in-process <code>node-llama-cpp</code> fallback that auto-downloads on first use, so ClawMem works without a dedicated GPU (Metal on Apple Silicon, Vulkan where available, CPU as last resort). The <code>bin/clawmem</code> wrapper points at <code>localhost:8088/8089/8090</code>. <strong>Always run via <code>bin/clawmem</code></strong> — it sets the endpoints.</p>
 <p><strong>Choose a stack:</strong></p>
 <table>
@@ -489,9 +498,9 @@ vault_sync(vault="work", content_root="~/work/docs")
 <td>No local GPU for embedding; LLM + reranker stay local</td>
 </tr>
 </tbody></table>
-<p><strong>Heads-up before you serve:</strong> most zerank-2 <strong>GGUFs are inert</strong> — llama.cpp's standard converter drops the score head. Serve the Q8_0 GGUF that carries it (<a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md#sota-stack--z-models-16-gb-gpu-apache-20">launch line</a>) or the bf16 <a href="extras/rerankers/zerank-2-seq/">seq-cls sidecar</a>, and verify with <code>clawmem rerank-health</code>. zembed-1 / reranking need <code>-ub</code> = <code>-b</code> (non-causal attention). Changing embedding dimensions requires <code>clawmem embed --force</code>. Set <code>CLAWMEM_NO_LOCAL_MODELS=true</code> to fail fast instead of silent CPU fallback.</p>
-<p>→ <strong>Full stack decision matrix, model/VRAM tables, and server-setup commands:</strong> <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/inference-services.md">docs/guides/inference-services.md</a>. Cloud providers, batch + TPM behavior: <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/cloud-embedding.md">docs/guides/cloud-embedding.md</a>. All environment variables: <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/reference/configuration.md">docs/reference/configuration.md</a>. Keeping servers running: <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/systemd-services.md">docs/guides/systemd-services.md</a>.</p>
-<h4>MCP Server</h4>
+<p><strong>Heads-up before you serve:</strong> most zerank-2 <strong>GGUFs are inert</strong> — llama.cpp's standard converter drops the score head. Serve the Q8_0 GGUF that carries it (<a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/inference-services.md#sota-stack--z-models-16-gb-gpu-apache-20">launch line</a>) or the bf16 <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/extras/rerankers/zerank-2-seq/">seq-cls sidecar</a>, and verify with <code>clawmem rerank-health</code>. zembed-1 / reranking need <code>-ub</code> = <code>-b</code> (non-causal attention). Changing embedding dimensions requires <code>clawmem embed --force</code>. Set <code>CLAWMEM_NO_LOCAL_MODELS=true</code> to fail fast instead of silent CPU fallback.</p>
+<p>→ <strong>Full stack decision matrix, model/VRAM tables, and server-setup commands:</strong> <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/inference-services.md">docs/guides/inference-services.md</a>. Cloud providers, batch + TPM behavior: <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/cloud-embedding.md">docs/guides/cloud-embedding.md</a>. All environment variables: <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/reference/configuration.md">docs/reference/configuration.md</a>. Keeping servers running: <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/systemd-services.md">docs/guides/systemd-services.md</a>.</p>
+<h4 id="readme-mcp-server">MCP Server</h4>
 <p>ClawMem exposes 33 MCP tools via the <a href="https://modelcontextprotocol.io">Model Context Protocol</a> and an optional HTTP REST API. Any MCP-compatible client or HTTP client can use it.</p>
 <p><strong>Claude Code (automatic):</strong></p>
 <pre><code class="language-bash">./bin/clawmem setup mcp   # Registers in ~/.claude.json
@@ -509,7 +518,7 @@ vault_sync(vault="work", content_root="~/work/docs")
 </code></pre>
 <p>The server runs via stdio — no network port needed. The <code>bin/clawmem</code> wrapper sets the GPU endpoint env vars automatically.</p>
 <p><strong>Verify:</strong> After registering, your client should see tools including <code>memory_retrieve</code>, <code>search</code>, <code>vsearch</code>, <code>query</code>, <code>query_plan</code>, <code>intent_search</code>, <code>timeline</code>, etc.</p>
-<h4>HTTP REST API (optional)</h4>
+<h4 id="readme-http-rest-api-optional">HTTP REST API (optional)</h4>
 <p>For web dashboards, non-MCP agents, cross-machine access, or programmatic use:</p>
 <pre><code class="language-bash">./bin/clawmem serve                          # localhost:7438; every request needs the token (below)
 ./bin/clawmem serve --port 8080              # custom port
@@ -620,19 +629,19 @@ vault_sync(vault="work", content_root="~/work/docs")
 <td>Rebuild temporal + semantic graphs</td>
 </tr>
 </tbody></table>
-<p><strong>Auth (v0.42.0):</strong> every request needs <code>Authorization: Bearer &lt;token&gt;</code>: <code>CLAWMEM_API_TOKEN</code> when set (32+ characters), otherwise the token file <code>serve</code> generates at <code>~/.config/clawmem/serve-token</code>; <code>clawmem serve-token</code> prints it. Every POST needs <code>Content-Type: application/json</code>, and requests from web pages (a foreign <code>Origin</code> or <code>Host</code>) are refused. See the <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/reference/rest-api.md#authentication-v0420">REST API reference</a>.</p>
+<p><strong>Auth (v0.42.0):</strong> every request needs <code>Authorization: Bearer &lt;token&gt;</code>: <code>CLAWMEM_API_TOKEN</code> when set (32+ characters), otherwise the token file <code>serve</code> generates at <code>~/.config/clawmem/serve-token</code>; <code>clawmem serve-token</code> prints it. Every POST needs <code>Content-Type: application/json</code>, and requests from web pages (a foreign <code>Origin</code> or <code>Host</code>) are refused. See the <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/reference/rest-api.md#authentication-v0420">REST API reference</a>.</p>
 <p><strong>Search example:</strong></p>
 <pre><code class="language-bash">curl -X POST http://localhost:7438/search \
   -H "Authorization: Bearer $(clawmem serve-token)" \
   -H 'Content-Type: application/json' \
   -d '{"query": "authentication decisions", "mode": "hybrid", "compact": true}'
 </code></pre>
-<h4>Verify Installation</h4>
+<h4 id="readme-verify-installation">Verify Installation</h4>
 <pre><code class="language-bash">./bin/clawmem doctor   # Full health check
 ./bin/clawmem status   # Quick index status
 bun test               # Run test suite (from the repository root)
 </code></pre>
-<h3>Agent Instructions</h3>
+<h3 id="readme-agent-instructions">Agent Instructions</h3>
 <p>ClawMem ships agent instruction files and an optional maintenance agent:</p>
 <table>
 <thead>
@@ -670,9 +679,9 @@ bun test               # Run test suite (from the repository root)
 </tbody></table>
 <p><strong>Working in the ClawMem repo:</strong> No action needed — <code>CLAUDE.md</code> (which imports <code>AGENTS.md</code>) loads automatically.</p>
 <p><strong>Using ClawMem from other projects:</strong> Your agent needs instructions on how to use ClawMem's hooks and MCP tools. Two options:</p>
-<h4>Option A: Copy instructions into your project</h4>
+<h4 id="readme-option-a-copy-instructions-into-your-project">Option A: Copy instructions into your project</h4>
 <p>Copy the contents of <code>AGENTS.md</code> (or the relevant sections) into your project's own <code>AGENTS.md</code> or <code>CLAUDE.md</code>. Simple but requires manual updates when ClawMem changes.</p>
-<h4>Option B: Add a trigger block (recommended)</h4>
+<h4 id="readme-option-b-add-a-trigger-block-recommended">Option B: Add a trigger block (recommended)</h4>
 <p>Add this minimal trigger block to your global <code>~/.claude/CLAUDE.md</code>. It gives the agent routing rules always loaded, and tells it how to find the full reference (SKILL.md) shipped with your installation when deeper guidance is needed:</p>
 <pre><code class="language-markdown">## ClawMem
 
@@ -729,7 +738,7 @@ For detailed operating guidance (escalation gate, tool routing, query-optimizati
 </code></pre>
 <p>This gives your agent the 3-rule gate, tool routing, and proactive behaviors always loaded. When it needs deeper guidance, it locates and reads the full SKILL.md reference shipped with your installation — no symlinks or skill registration required.</p>
 <hr>
-<h3>CLI Reference</h3>
+<h3 id="readme-cli-reference">CLI Reference</h3>
 <pre><code>clawmem init                                    Create DB + config
 clawmem bootstrap &lt;vault&gt; [--name N] [--skip-embed]  One-command setup
 clawmem collection add &lt;path&gt; --name &lt;name&gt;     Add a collection
@@ -773,9 +782,9 @@ clawmem path                                    Print database path
 clawmem doctor                                  Full health check
 clawmem status                                  Quick index status
 </code></pre>
-<h3>MCP Tools (31)</h3>
+<h3 id="readme-mcp-tools-31">MCP Tools (31)</h3>
 <p>Registered by <code>clawmem setup mcp</code>. Available to any MCP-compatible client.</p>
-<p><strong>Internal-collection visibility (v0.21.0):</strong> the retrieval tools <code>search</code>, <code>vsearch</code>, <code>query</code>, <code>query_plan</code>, <code>memory_retrieve</code>, and <code>find_similar</code> (plus <code>memory_rank</code> since v0.36.0) exclude the system-internal <code>_clawmem</code> collection by default — pass <code>includeInternal: true</code> (or name <code>_clawmem</code> in an explicit <code>collection</code> filter where the tool has one) to include it. <code>find_similar</code> auto-includes internal neighbors when the reference document is itself internal; <code>intent_search</code>, <code>find_causal_links</code>, <code>kg_query</code>, <code>session_log</code>, and <code>timeline</code> are unfiltered by design. Full contract (including the <code>degraded</code> under-fill markers): <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/reference/mcp-tools.md">docs/reference/mcp-tools.md</a>.</p>
+<p><strong>Internal-collection visibility (v0.21.0):</strong> the retrieval tools <code>search</code>, <code>vsearch</code>, <code>query</code>, <code>query_plan</code>, <code>memory_retrieve</code>, and <code>find_similar</code> (plus <code>memory_rank</code> since v0.36.0) exclude the system-internal <code>_clawmem</code> collection by default — pass <code>includeInternal: true</code> (or name <code>_clawmem</code> in an explicit <code>collection</code> filter where the tool has one) to include it. <code>find_similar</code> auto-includes internal neighbors when the reference document is itself internal; <code>intent_search</code>, <code>find_causal_links</code>, <code>kg_query</code>, <code>session_log</code>, and <code>timeline</code> are unfiltered by design. Full contract (including the <code>degraded</code> under-fill markers): <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/reference/mcp-tools.md">docs/reference/mcp-tools.md</a>.</p>
 <table>
 <thead>
 <tr>
@@ -788,7 +797,7 @@ clawmem status                                  Quick index status
 <td>Workflow guide: prefer <code>memory_retrieve</code> → match query type to tool → <code>multi_get</code> for full content</td>
 </tr>
 </tbody></table>
-<h4>Core Search &amp; Retrieval</h4>
+<h4 id="readme-core-search--retrieval">Core Search &amp; Retrieval</h4>
 <table>
 <thead>
 <tr>
@@ -825,7 +834,7 @@ clawmem status                                  Quick index status
 <td>USE THIS for "what else relates to X", "show me similar docs". Finds k-NN vector neighbors — discovers connections beyond keyword overlap that search/query cannot find.</td>
 </tr>
 </tbody></table>
-<h4>Intent-Aware Search</h4>
+<h4 id="readme-intent-aware-search">Intent-Aware Search</h4>
 <table>
 <thead>
 <tr>
@@ -844,7 +853,7 @@ clawmem status                                  Quick index status
 </tbody></table>
 <p><strong><code>intent_search</code> pipeline:</strong> Query → Intent Classification → BM25 + Vector → Intent-Weighted RRF → Graph Expansion (WHY/ENTITY intents) → Cross-Encoder Reranking → Composite Scoring</p>
 <p><strong><code>query_plan</code> pipeline:</strong> Query → LLM decomposition into 2-4 typed clauses → Parallel execution (BM25/vector/graph per clause) → RRF merge across clauses → Composite scoring. Falls back to single-query for simple inputs.</p>
-<h4>Multi-Graph &amp; Causal</h4>
+<h4 id="readme-multi-graph--causal">Multi-Graph &amp; Causal</h4>
 <table>
 <thead>
 <tr>
@@ -862,7 +871,7 @@ clawmem status                                  Quick index status
 </tr>
 <tr>
 <td><code>kg_query</code></td>
-<td>Query the SPO knowledge graph: "what does X relate to?", "what was true about X when?". Returns temporal entity-relationship triples with validity windows. Accepts an entity name or a canonical ID in <code>vault:type:slug</code> form; an exact name wins over a partial match, and entities that share the name are listed separately (<a href="https://github.com/yoloshii/ClawMem/blob/main/docs/reference/mcp-tools.md#kg_query">resolution</a>). Triples are populated by the decision-extractor hook from observer-emitted <code>&lt;triples&gt;</code> blocks.</td>
+<td>Query the SPO knowledge graph: "what does X relate to?", "what was true about X when?". Returns temporal entity-relationship triples with validity windows. Accepts an entity name or a canonical ID in <code>vault:type:slug</code> form; an exact name wins over a partial match, and entities that share the name are listed separately (<a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/reference/mcp-tools.md#kg_query">resolution</a>). Triples are populated by the decision-extractor hook from observer-emitted <code>&lt;triples&gt;</code> blocks.</td>
 </tr>
 <tr>
 <td><code>memory_evolution_status</code></td>
@@ -873,7 +882,7 @@ clawmem status                                  Quick index status
 <td>Show the temporal neighborhood around a document — what was created/modified before and after it. Progressive disclosure: search → timeline (context) → get (full content). Supports same-collection scoping and session correlation.</td>
 </tr>
 </tbody></table>
-<h4>Beads Integration</h4>
+<h4 id="readme-beads-integration">Beads Integration</h4>
 <table>
 <thead>
 <tr>
@@ -886,7 +895,7 @@ clawmem status                                  Quick index status
 <td>Sync Beads issues from Dolt backend (<code>bd</code> CLI) into memory: syncs the full backlog (no 50-issue cap), creates docs, bridges all dep types to <code>memory_relations</code>, surfaces bd ≥1.1.0 claim leases, runs A-MEM enrichment</td>
 </tr>
 </tbody></table>
-<h4>Vault Management</h4>
+<h4 id="readme-vault-management">Vault Management</h4>
 <table>
 <thead>
 <tr>
@@ -903,7 +912,7 @@ clawmem status                                  Quick index status
 <td>Index markdown from a directory into a named vault. Restricted-path validation rejects sensitive directories.</td>
 </tr>
 </tbody></table>
-<h4>Agent Diary</h4>
+<h4 id="readme-agent-diary">Agent Diary</h4>
 <table>
 <thead>
 <tr>
@@ -920,7 +929,7 @@ clawmem status                                  Quick index status
 <td>Read recent diary entries. Filter by agent name.</td>
 </tr>
 </tbody></table>
-<h4>Memory Management &amp; Lifecycle</h4>
+<h4 id="readme-memory-management--lifecycle">Memory Management &amp; Lifecycle</h4>
 <table>
 <thead>
 <tr>
@@ -981,45 +990,11 @@ clawmem status                                  Quick index status
 <td>Restore documents that were auto-archived by lifecycle policies. Filter by query, collection, or restore all</td>
 </tr>
 </tbody></table>
-<p><strong>ClawMem never physically deletes a document row (v0.30.0).</strong> Forget and archive deactivate; <code>lifecycle_restore</code> reverses archival; <code>purge_after_days</code> is inert. Through v0.29.0 a configured retention window permanently deleted archived rows from a non-dry-run sweep and from the SessionStart hook, without reporting it — see <a href="https://github.com/yoloshii/ClawMem/blob/main/docs/guides/upgrading.md#v0300-clawmem-no-longer-deletes-document-rows">upgrading</a>.</p>
-<h4>Compact Mode</h4>
+<p><strong>ClawMem never physically deletes a document row (v0.30.0).</strong> Forget and archive deactivate; <code>lifecycle_restore</code> reverses archival; <code>purge_after_days</code> is inert. Through v0.29.0 a configured retention window permanently deleted archived rows from a non-dry-run sweep and from the SessionStart hook, without reporting it — see <a href="https://github.com/yoloshii/ClawMem/blob/HEAD/docs/guides/upgrading.md#v0300-clawmem-no-longer-deletes-document-rows">upgrading</a>.</p>
+<h4 id="readme-compact-mode">Compact Mode</h4>
 <p><code>search</code>, <code>vsearch</code>, and <code>query</code> accept <code>compact: true</code> to return <code>{ id, path, title, score, snippet, content_type, fragment }</code> instead of full content. Saves ~5x tokens for initial filtering.</p>
-<h3>Hooks (Claude Code Integration)</h3>
+<h3 id="readme-hooks-claude-code-integration">Hooks (Claude Code Integration)</h3>
 <p>Hooks installed by <code>clawmem setup hooks</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Hook</th>
-<th>Event</th>
-<th>What It Does</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>context-surfacing</code></td>
-<td>UserPromptSubmit</td>
-<td>Retrieval gate → lane-based hybrid search (BM25 + vector + file-aware (E13) + gated prior-turn + deep expansion variants) → weighted RRF fusion onto one channel-aware ordering key → snooze/noise filters → relevance admission with query-level abstention (v0.38.0) → tiered injection (HOT/WARM/COLD) → <code>&lt;vault-context&gt;</code> + <code>&lt;vault-routing&gt;</code> hint. Profile-driven budget/results/timeout; <code>CLAWMEM_HOOK_BUDGET_MS</code> is the authoritative internal deadline.</td>
-</tr>
-<tr>
-<td><code>postcompact-inject</code></td>
-<td>SessionStart (compact)</td>
-<td>Re-injects context after compaction, framed as reference data: this session's pre-compaction state + recent decisions + antipatterns + vault context (1200 token budget)</td>
-</tr>
-<tr>
-<td><code>curator-nudge</code></td>
-<td>SessionStart</td>
-<td>Surfaces curator report actions, nudges when report is stale (&gt;7 days)</td>
-</tr>
-<tr>
-<td><code>precompact-extract</code></td>
-<td>PreCompact</td>
-<td>Extracts the last typed request, decisions, file paths and open questions before compaction → the vault's session-keyed <code>compaction_state</code> row, taken once by the same session's <code>postcompact-inject</code></td>
-</tr>
-<tr>
-<td><code>decision-extractor</code></td>
-<td>Stop</td>
-<td>GGUF observer extracts structured observations (decisions, preferences, milestones, problems, bugfixes, features, refactors, discoveries) from the turns after its per-transcript cursor, each turn once (v0.41.0), into the session's own decisi</td>
-</tr>
-</tbody></table>
 <hr>
 <p><em>README truncated. <a href="https://github.com/yoloshii/ClawMem#readme">Continue reading on GitHub</a></em></p>
 
@@ -1033,37 +1008,37 @@ clawmem status                                  Quick index status
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
-      </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
-      </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
-      </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
-      </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 34.7K</div>
+        <div class="stars">★ 34.8K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
+      </a>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
+      </a>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
+      </a>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
+      </a>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -1074,7 +1049,6 @@ clawmem status                                  Quick index status
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

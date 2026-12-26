@@ -18,7 +18,6 @@
   const rows = Array.from(list.querySelectorAll('.uc-index-row'));
   if (rows.length === 0) return;
 
-  // data-match is pre-lowercased at build time (title + intent + aliases).
   const rowWords = new WeakMap();
   for (const row of rows) {
     rowWords.set(
@@ -31,12 +30,13 @@
 
   // Words that appear in nearly every intent phrasing and would otherwise let a
   // query match everything. Dropping them is what makes "I want to build a
-  // telegram bot" behave like "telegram bot".
+  // telegram bot" behave like "telegram bot". Same list as lib/use-case-match.js.
   const STOP_WORDS = new Set([
     'i', 'a', 'an', 'the', 'to', 'my', 'me', 'want', 'wants', 'wanted', 'need',
     'needs', 'build', 'building', 'make', 'making', 'get', 'have', 'for', 'with',
     'and', 'or', 'of', 'on', 'in', 'it', 'that', 'this', 'how', 'do', 'can',
-    'hermes', 'agent', 'something', 'some', 'like',
+    'hermes', 'agent', 'something', 'some', 'like', 'should', 'use', 'using',
+    'best', 'good', 'any', 'there', 'are', 'is', 'what', 'which', 'recommend',
   ]);
 
   function terms(query) {

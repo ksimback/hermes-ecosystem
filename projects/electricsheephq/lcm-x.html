@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta name="twitter:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=lcm-x&amp;subtitle=Lossless+memory+for+Hermes+Agent%3A+every+turn+kept+in+a+local+store%2C+not+compacted+away%2C+and+searchable+by+your+agent.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "lcm-x" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "lcm-x"
+    }
   ]
 }
 </script>
@@ -35,19 +46,17 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction, it provides tools for the agent to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, the agent can use tools to retrieve exact details from the stored messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-26T05:34:14.000Z",
+  "dateModified": "2026-12-26T19:29:21.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -141,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses DAG-based summaries to keep the live prompt bounded. After compaction, it provides tools for the agent to retrieve exact details from preserved messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and offers five recall tools.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. After compaction, the agent can use tools to retrieve exact details from the stored messages. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a SQLite-backed store</li>
-      <li>Uses DAG-based summaries to manage active context</li>
-      <li>Includes a Claude Code plugin with five recall tools</li>
+      <li>Stores raw messages in SQLite</li>
+      <li>Uses a DAG-based context engine</li>
+      <li>Includes a Claude Code plugin</li>
     </ul>
   </div>
 </section>
@@ -155,22 +164,22 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <p><img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/main/docs/media/banner.png" alt="LCM-X" loading="lazy" decoding="async"></p>
+    <p><img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/HEAD/docs/media/banner.png" alt="LCM-X" loading="lazy" decoding="async"></p>
 <p>Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.
 <a href="https://x.com/ElectricSheepIO/status/2119777119873925155">Watch the demo</a></p>
 <p><a href="https://github.com/user-attachments/assets/c215bf7f-e8c8-428f-9510-ba1da3571f53">https://github.com/user-attachments/assets/c215bf7f-e8c8-428f-9510-ba1da3571f53</a></p>
 <p><a href="https://github.com/electricsheephq/lcm-x/actions/workflows/ci.yml"><img src="https://github.com/electricsheephq/lcm-x/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/electricsheephq/lcm-x/releases/latest"><img src="https://img.shields.io/github/v/release/electricsheephq/lcm-x" alt="Latest release" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
-<a href="plugin.yaml"><img src="https://img.shields.io/badge/Hermes-%3E%3D1.0.3-blue" alt="Hermes >= 1.0.3" loading="lazy" decoding="async"></a></p>
-<h3>Install</h3>
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/plugin.yaml"><img src="https://img.shields.io/badge/Hermes-%3E%3D1.0.3-blue" alt="Hermes >= 1.0.3" loading="lazy" decoding="async"></a></p>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install hermes-lcm-x --enable
 hermes config set context.engine lcm-x
 </code></pre>
-<p>This installs the version the Hermes catalog currently pins, which can trail the <a href="https://github.com/electricsheephq/lcm-x/releases/latest">latest release</a> by a few days (see <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operations/catalog-payload.md">catalog payload</a>).
-The default local setup needs no API key; optional cloud embeddings and Voyage reranking use configured provider keys (see <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/embeddings-setup.md">embeddings setup</a>).
+<p>This installs the version the Hermes catalog currently pins, which can trail the <a href="https://github.com/electricsheephq/lcm-x/releases/latest">latest release</a> by a few days (see <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operations/catalog-payload.md">catalog payload</a>).
+The default local setup needs no API key; optional cloud embeddings and Voyage reranking use configured provider keys (see <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/embeddings-setup.md">embeddings setup</a>).
 The first line installs and enables the plugin; the second selects it as the context engine (both checked on a clean Hermes 0.23.0 home). Restart Hermes afterwards.</p>
-<h4>Activate it</h4>
+<h4 id="readme-activate-it">Activate it</h4>
 <p>The plugin has two names:</p>
 <ul>
 <li>plugin manifest name: <code>hermes-lcm-x</code></li>
@@ -186,7 +195,7 @@ hermes config set context.engine lcm-x
 name twice, Hermes can't read the file and goes on with its last good settings,
 or with its defaults if it has none.</p>
 <p>Restart Hermes after changing plugin or context-engine config.</p>
-<h4>Claude Code</h4>
+<h4 id="readme-claude-code">Claude Code</h4>
 <p>For Claude Code, use LCM-X for Claude Code, which we recommend for every Claude Code user on macOS
 and Linux. It captures your Claude Code sessions into their own local, lossless store and gives the
 agent the same five recall tools. Download the asset from the newest
@@ -194,10 +203,10 @@ release titled
 <a href="https://github.com/electricsheephq/lcm-x/releases?q=%22LCM-X+for+Claude+Code%22&amp;expanded=true">LCM-X for Claude Code</a>
 (these releases are never marked Latest, which stays with the Hermes plugin), unpack it, and start Claude Code
 with <code>claude --plugin-dir &lt;unpacked folder&gt;</code>; the steps are in the release notes and in
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/adapters/claude-code/README.md">its README</a>. The read-only server under
-<a href="#use-lcm-x-memory-from-claude-code-read-only">Use LCM-X memory from Claude Code</a> is a different
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/adapters/claude-code/README.md">its README</a>. The read-only server under
+<a href="#readme-use-lcm-x-memory-from-claude-code-read-only">Use LCM-X memory from Claude Code</a> is a different
 thing: it reads a Hermes profile's store from Claude Code.</p>
-<h3>Try it</h3>
+<h3 id="readme-try-it">Try it</h3>
 <ol>
 <li>Run the two commands above and restart Hermes.</li>
 <li>Send a message, then ask your agent to call <code>lcm_status</code>.</li>
@@ -206,10 +215,10 @@ thing: it reads a Hermes profile's store from Claude Code.</p>
 <blockquote>
 <p>Bounded context, unbounded memory. Nothing is ever lost.</p>
 </blockquote>
-<p>That is <a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md#the-promise">the promise</a>. We are not there yet: the same page names the ways a message can still be lost today.</p>
+<p>That is <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md#the-promise">the promise</a>. We are not there yet: the same page names the ways a message can still be lost today.</p>
 <p>Two opt-ins discard content by design: durable sensitive-pattern redaction (<code>LCM_SENSITIVE_PATTERNS_ENABLED</code>) and message ignore patterns (<code>LCM_IGNORE_MESSAGE_PATTERNS</code>); the operator's <code>/lcm doctor clean apply</code> deletes on purpose (off by default, takes a backup first). Sessions matched by <code>LCM_IGNORE_SESSION_PATTERNS</code> or <code>LCM_STATELESS_SESSION_PATTERNS</code> (both empty by default) are not stored at all.</p>
 
-<p><a id="benchmark-highlights"></a>
+<p><a id="readme-benchmark-highlights"></a>
 <strong>Benchmark highlights</strong> (<a href="https://github.com/MemTensor/OmniMemEval/blob/8d1ff33904abccbcdef9363cf8ae82fc97574b26/docs/user_memory/results.md">OmniMemEval</a>, contributor-run, accepted upstream)</p>
 <table>
 <thead>
@@ -250,20 +259,20 @@ thing: it reads a Hermes profile's store from Claude Code.</p>
 <td><a href="https://github.com/MemTensor/OmniMemEval/blob/8d1ff33904abccbcdef9363cf8ae82fc97574b26/docs/user_memory/results.md#result-summary">8th of 13</a></td>
 </tr>
 </tbody></table>
-<p>Configuration, evidence and disclosures: <a href="https://github.com/electricsheephq/lcm-x/blob/main/benchmarks/RESULTS.md">benchmarks/RESULTS.md</a>.</p>
+<p>Configuration, evidence and disclosures: <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/benchmarks/RESULTS.md">benchmarks/RESULTS.md</a>.</p>
 
 
 <p>LCM-X replaces one-shot active-context compression with a SQLite-backed,
 DAG-based context engine. It keeps the live prompt bounded, preserves raw
 messages, and gives the agent tools to recover exact detail after compaction.
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md#the-promise">The promise</a> says exactly what "nothing is ever lost" covers and where
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md#the-promise">The promise</a> says exactly what "nothing is ever lost" covers and where
 we are not there yet; known exceptions are bugs against it, listed in the latest release's
 <a href="https://github.com/electricsheephq/lcm-x/releases/latest">Known issues</a>.</p>
 <p>The project name is <strong>LCM-X</strong>. From v0.24.0 the plugin is named
 <code>hermes-lcm-x</code> and the runtime context engine <code>lcm-x</code>
 (<a href="https://github.com/electricsheephq/lcm-x/issues/471">#471</a>); this is a
 <strong>breaking change</strong> for existing installs — see
-<a href="#migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm</a>.
+<a href="#readme-migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm</a>.
 Unchanged: <code>lcm.db</code>, the <code>lcm:</code> config block, <code>LCM_*</code> environment variables,
 the <code>lcm_*</code> tools, <code>/lcm</code>, and the bundled skill name <code>hermes-lcm</code>.</p>
 <p>Based on the <a href="https://papers.voltropy.com/LCM">LCM paper</a> by Ehrlich &amp; Blackman
@@ -272,30 +281,30 @@ the <code>lcm_*</code> tools, <code>/lcm</code>, and the bundled skill name <cod
 OpenClaw. For an interactive visualization of the LCM idea, see
 <a href="https://losslesscontext.ai/">losslesscontext.ai</a>. Project site:
 <a href="https://losslesscontext.com/">losslesscontext.com</a>.</p>
-<p>What we are building and why: <a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md">VISION.md</a>. What ships when:
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/ROADMAP.md">ROADMAP.md</a> and the tracker
+<p>What we are building and why: <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md">VISION.md</a>. What ships when:
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/ROADMAP.md">ROADMAP.md</a> and the tracker
 <a href="https://github.com/electricsheephq/lcm-x/issues/658">#658</a>.</p>
-<h3>Table of contents</h3>
+<h3 id="readme-table-of-contents">Table of contents</h3>
 <ul>
-<li><a href="#what-it-does">What it does</a></li>
-<li><a href="#project-status">Project status</a></li>
-<li><a href="#lcm-vs-built-in-compression">LCM vs built-in compression</a></li>
-<li><a href="#quick-start">Quick start</a></li>
-<li><a href="#commands-and-tools">Commands and tools</a></li>
-<li><a href="#recall-skill-and-policy">Recall skill and policy</a></li>
-<li><a href="#configuration">Configuration</a></li>
-<li><a href="#retrieval-contract">Retrieval contract</a></li>
-<li><a href="#use-lcm-x-memory-from-claude-code-read-only">Use LCM-X memory from Claude Code (read-only)</a></li>
-<li><a href="#openclawlossless-claw-import">OpenClaw/lossless-claw import</a></li>
-<li><a href="#troubleshooting">Troubleshooting</a></li>
-<li><a href="#architecture">Architecture</a></li>
-<li><a href="#how-it-works">How it works</a></li>
-<li><a href="#documentation">Documentation</a></li>
-<li><a href="#development">Development</a></li>
-<li><a href="#contributing">Contributing</a></li>
-<li><a href="#license">License</a></li>
+<li><a href="#readme-what-it-does">What it does</a></li>
+<li><a href="#readme-project-status">Project status</a></li>
+<li><a href="#readme-lcm-vs-built-in-compression">LCM vs built-in compression</a></li>
+<li><a href="#readme-quick-start">Quick start</a></li>
+<li><a href="#readme-commands-and-tools">Commands and tools</a></li>
+<li><a href="#readme-recall-skill-and-policy">Recall skill and policy</a></li>
+<li><a href="#readme-configuration">Configuration</a></li>
+<li><a href="#readme-retrieval-contract">Retrieval contract</a></li>
+<li><a href="#readme-use-lcm-x-memory-from-claude-code-read-only">Use LCM-X memory from Claude Code (read-only)</a></li>
+<li><a href="#readme-openclawlossless-claw-import">OpenClaw/lossless-claw import</a></li>
+<li><a href="#readme-troubleshooting">Troubleshooting</a></li>
+<li><a href="#readme-architecture">Architecture</a></li>
+<li><a href="#readme-how-it-works">How it works</a></li>
+<li><a href="#readme-documentation">Documentation</a></li>
+<li><a href="#readme-development">Development</a></li>
+<li><a href="#readme-contributing">Contributing</a></li>
+<li><a href="#readme-license">License</a></li>
 </ul>
-<h3>What it does</h3>
+<h3 id="readme-what-it-does">What it does</h3>
 <p>Hermes Agent's built-in compressor is a practical continuity layer: when the
 prompt crosses its configured threshold, it prunes older tool results, asks an
 auxiliary model to summarize the middle/older conversation, and rebuilds the
@@ -318,14 +327,14 @@ material without flooding the main prompt.</li>
 stable refs for later expansion.
 Two opt-ins discard content by design: durable sensitive-pattern redaction (<code>LCM_SENSITIVE_PATTERNS_ENABLED</code>) and message ignore patterns (<code>LCM_IGNORE_MESSAGE_PATTERNS</code>); the operator's <code>/lcm doctor clean apply</code> deletes on purpose (off by default, takes a backup first). Sessions matched by <code>LCM_IGNORE_SESSION_PATTERNS</code> or <code>LCM_STATELESS_SESSION_PATTERNS</code> (both empty by default) are not stored at all.</p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/main/docs/standard_compression.png" alt="Standard compression" width="700">
+  <img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/HEAD/docs/standard_compression.png" alt="Standard compression" width="700" loading="lazy" decoding="async">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/main/docs/lcm_compression.png" alt="LCM compression" width="700">
+  <img src="https://raw.githubusercontent.com/electricsheephq/lcm-x/HEAD/docs/lcm_compression.png" alt="LCM compression" width="700" loading="lazy" decoding="async">
 </p>
 
-<p align="center"><sub>Illustration. The protected fresh tail is configurable: by default it is the last 24 messages (<code>LCM_FRESH_TAIL_COUNT</code>) within a token cap (<code>LCM_FRESH_TAIL_MAX_TOKENS</code>). Under host-observed context pressure it yields once it alone has blocked compaction three times in a row (the default). See <a href="#common-settings">Common settings</a>.</sub></p>
+<p align="center"><sub>Illustration. The protected fresh tail is configurable: by default it is the last 24 messages (<code>LCM_FRESH_TAIL_COUNT</code>) within a token cap (<code>LCM_FRESH_TAIL_MAX_TOKENS</code>). Under host-observed context pressure it yields once it alone has blocked compaction three times in a row (the default). See <a href="#readme-common-settings">Common settings</a>.</sub></p>
 
 <p>Core capabilities:</p>
 <ul>
@@ -356,14 +365,14 @@ instead of crowding the prompt), <strong>temporal memory</strong> (day/week/mont
 plus natural-time recall through <code>lcm_recent</code>), and <strong>semantic retrieval</strong>
 (automatic local recall with in-process FastEmbed, plus <code>lcm_grep</code>
 semantic/hybrid modes and explicit Voyage, OpenAI-compatible or Ollama options). See the
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/features-overview.md">Feature overview</a> for what each family does and
-why, and <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/agent-config-profiles.md">Agent configuration profiles</a> for
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/features-overview.md">Feature overview</a> for what each family does and
+why, and <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/agent-config-profiles.md">Agent configuration profiles</a> for
 copy-paste setups per agent type. Externalization and temporal rollups are on by default.</p>
-<h3>Project status</h3>
+<h3 id="readme-project-status">Project status</h3>
 <p>The latest stable release is the one marked <strong>Latest</strong> on the
 <a href="https://github.com/electricsheephq/lcm-x/releases/latest">releases page</a> (plugin
 <code>hermes-lcm-x</code>, engine <code>lcm-x</code>). Its notes say what changed, what is still open and how
-to go back. See <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/project-status.md">project status</a> for how releases are made and qualified.
+to go back. See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/project-status.md">project status</a> for how releases are made and qualified.
 From LCM-X v0.33.0, LCM-X requires Hermes 1.0.3 or newer (#3586); v0.32.x supports older Hermes, so on an older
 Hermes stay on LCM-X v0.32.x. The latest release carries
 the v0.23.2 lossless
@@ -385,12 +394,12 @@ unless <code>LCM_DISABLED_TOOLS</code> hides tools.</p>
 <p>Every compaction LCM-X starts today runs on the turn thread, so the user waits
 for it. LCM-X can also prepare summaries in the background and publish them
 at the threshold (#787); this is off by default (<code>LCM_BACKGROUND_LEAF_PREP_ENABLED</code>).
-See <a href="https://github.com/electricsheephq/lcm-x/blob/main/VISION.md">VISION.md</a>, the <a href="https://github.com/electricsheephq/lcm-x/blob/main/ROADMAP.md">roadmap</a>, the tracker
+See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md">VISION.md</a>, the <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/ROADMAP.md">roadmap</a>, the tracker
 <a href="https://github.com/electricsheephq/lcm-x/issues/658">#658</a>,
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/project-status.md">Current project state</a> and
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/benchmarks/METHODOLOGY.md">Benchmark methodology</a> for current identities,
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/project-status.md">Current project state</a> and
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/benchmarks/METHODOLOGY.md">Benchmark methodology</a> for current identities,
 gaps, and proof boundaries.</p>
-<h4>AML Cycle 2</h4>
+<h4 id="readme-aml-cycle-2">AML Cycle 2</h4>
 <p>Both entries ran the LCM-X v0.28.0 engine (<a href="https://github.com/electricsheephq/lcm-x/tree/v0.28.0"><code>v0.28.0</code></a>, <code>709099b3</code>) behind our AML gateway, <code>bench/aml/aml_server.py</code>. They used the OmniMemEval client adapter in <a href="https://github.com/electricsheephq/OmniMemEval/tree/162640314863db64b5af62138b5b81776516d1ff">our OmniMemEval fork</a> (<code>scripts/client_factory/lcmx_client.py</code>, commit <code>16264031</code>).</p>
 <ul>
 <li>Coding: tag <a href="https://github.com/electricsheephq/lcm-x/tree/v0.28.0-coding-r3"><code>v0.28.0-coding-r3</code></a> at <code>9917c35b</code>. The gateway file is byte-identical to the one that ran.</li>
@@ -398,10 +407,10 @@ gaps, and proof boundaries.</p>
 <li>Embedder: a local BAAI/bge-small-en-v1.5 through FastEmbed, with no generative LLM in the memory path. We disclosed this deviation to AML, which acknowledged it in writing on 6 November 2026.</li>
 <li>Prior work: the <a href="https://papers.voltropy.com/LCM">LCM paper</a> by Ehrlich &amp; Blackman; <a href="https://github.com/martian-engineering/lossless-claw">lossless-claw</a>; and <a href="https://github.com/stephenschoettler/hermes-lcm">stephenschoettler/hermes-lcm</a>, the repository LCM-X continues (its root commit is <code>d6c32609</code>).</li>
 </ul>
-<h4>Results</h4>
+<h4 id="readme-results">Results</h4>
 <p>BEAM 100K 1st of 12; BEAM 10M 1st of 12 among backends in the upstream reproduced Result Summary.
-See the <a href="#benchmark-highlights">benchmark highlights</a> above and <a href="https://github.com/electricsheephq/lcm-x/blob/main/benchmarks/RESULTS.md">results, configuration, evidence and disclosures</a>.</p>
-<h3>LCM vs built-in compression</h3>
+See the <a href="#readme-benchmark-highlights">benchmark highlights</a> above and <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/benchmarks/RESULTS.md">results, configuration, evidence and disclosures</a>.</p>
+<h3 id="readme-lcm-vs-built-in-compression">LCM vs built-in compression</h3>
 <p>Hermes core may persist original conversation history in <code>state.db</code> before
 built-in compression rewrites the active prompt. Built-in compression can still
 be lossy in the active context, but previous content may be recoverable later
@@ -415,8 +424,8 @@ search step</li>
 </ul>
 <p>Position LCM around retrieval quality, autonomy, and drill-down behavior. Do not
 claim that Hermes core has no persisted record of pre-compression history.</p>
-<h3>Quick start</h3>
-<h4>Prerequisites</h4>
+<h3 id="readme-quick-start">Quick start</h3>
+<h4 id="readme-prerequisites">Prerequisites</h4>
 <ul>
 <li>Hermes Agent 1.0.3 or later (<code>requires_hermes</code> in <code>plugin.yaml</code>); on an older Hermes, stay on LCM-X v0.32.x</li>
 <li>Not supported: Hermes' opt-in Codex app-server runtime (<code>model.openai_runtime: codex_app_server</code>, or <code>model.api_mode: codex_app_server</code>). Codex and GPT models work with LCM-X in Hermes' default runtime: unset <code>model.openai_runtime</code> or set it to <code>auto</code>, set <code>model.api_mode</code> to another mode or unset it, then start a new session (<a href="https://github.com/electricsheephq/lcm-x/issues/3653">#3653</a>)</li>
@@ -431,9 +440,9 @@ anything has been counted in the process).
 <code>regex</code> is used if available to apply timeouts to message ignore
 patterns; without it, message-level regex filtering is disabled with a warning
 rather than running unbounded stdlib <code>re</code> matches.</p>
-<h4>Install the plugin</h4>
-<p>Catalog installs use the <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operations/catalog-payload.md">generated runtime payload</a> pinned to an immutable dist commit.</p>
-<h5>Developers and profile installs</h5>
+<h4 id="readme-install-the-plugin">Install the plugin</h4>
+<p>Catalog installs use the <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operations/catalog-payload.md">generated runtime payload</a> pinned to an immutable dist commit.</p>
+<h5 id="readme-developers-and-profile-installs">Developers and profile installs</h5>
 <p>Clone LCM-X as a general user plugin into
 <code>plugins/hermes-lcm-x</code>.</p>
 <pre><code class="language-bash">git clone https://github.com/electricsheephq/lcm-x \
@@ -476,7 +485,7 @@ Non-local providers require <code>LCM_EMBEDDINGS_ENABLED=true</code>, an explici
 their existing privacy/consent steps. Invalid enable values fall back to OFF with
 a warning; a set-but-blank value also means OFF, without a warning, so leave the
 variable unset to keep the local default. The companion uses the host's normal dependency consent;
-see <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/embeddings-setup.md#install-consent-updates-and-recovery">installation and recovery</a>.
+see <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/embeddings-setup.md#install-consent-updates-and-recovery">installation and recovery</a>.
 After it is enabled and Hermes restarts, model warmup and index catch-up run in
 the background. While the dependency, model or index is unavailable or preparing,
 recall uses full text with <code>degraded=true</code>, a reason and actual arm coverage;
@@ -487,8 +496,8 @@ Set <code>LCM_EMBEDDINGS_ENABLED=false</code> to opt out without loading or down
 Under the product default, hosts with at most 2 effective CPUs use full-text recall
 immediately while background catch-up continues. An explicit
 <code>LCM_EMBEDDINGS_ENABLED</code> value or programmatic config keeps control;
-see <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/embeddings-setup.md">small-host behavior</a>.</p>
-<h4>Optional: free Voyage AI embeddings</h4>
+see <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/embeddings-setup.md">small-host behavior</a>.</p>
+<h4 id="readme-optional-free-voyage-ai-embeddings">Optional: free Voyage AI embeddings</h4>
 <p>For stronger recall, Voyage AI offers every account free tokens per model; local FastEmbed stays the default and needs no account.</p>
 <pre><code class="language-bash">export LCM_EMBEDDINGS_ENABLED=true
 export LCM_EMBEDDING_PROVIDER=voyage
@@ -499,8 +508,8 @@ export LCM_ENABLE_SLASH_COMMAND=1   # unlocks every /lcm command, for everybody 
 <p>Set these in Hermes' environment and restart. On session bind the worker registers
 the configured profiles and indexes eligible history using your provider key.
 Use <code>/lcm status</code> to check progress. A change to <code>LCM_EMBEDDING_STORE_DIM</code> alone
-needs <code>/lcm embed warmup</code>. See <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/embeddings-setup.md#option-1--voyage-ai-free-tier">Voyage setup and key creation</a> and <a href="#cloud-embedding-privacy">cloud privacy</a>.</p>
-<h4>Verify it loaded</h4>
+needs <code>/lcm embed warmup</code>. See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/embeddings-setup.md#option-1--voyage-ai-free-tier">Voyage setup and key creation</a> and <a href="#readme-cloud-embedding-privacy">cloud privacy</a>.</p>
+<h4 id="readme-verify-it-loaded">Verify it loaded</h4>
 <p>Run:</p>
 <pre><code class="language-bash">hermes plugins list
 </code></pre>
@@ -534,7 +543,7 @@ mention the <code>Path B fallback</code>, that is expected: it is the normal pat
 supported Hermes (1.0.3 and later), none of which advertises the registry route.
 The 13 default <code>lcm_*</code> tools and any flag-enabled tools are served through the
 context-engine path; standalone plugin-registry registration is not required.</p>
-<h4>Update it</h4>
+<h4 id="readme-update-it">Update it</h4>
 <p>Stop Hermes first, every process that uses the profile: one that handles a turn while the files change
 mixes old and new modules. Then check out the release that the
 <a href="https://github.com/electricsheephq/lcm-x/releases/latest">releases page</a> marks <strong>Latest</strong>, and start Hermes
@@ -548,7 +557,7 @@ again. <code>git pull</code> would follow <code>main</code>, the development lin
 <p>A clone from v0.23.x or earlier still lives at <code>plugins/hermes-lcm</code>. Stop
 Hermes, update that clone in place (Hermes matches the manifest name, not the
 directory), then make the config change in
-<a href="#migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm</a>
+<a href="#readme-migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm</a>
 before you start Hermes again:</p>
 <pre><code class="language-bash">cd "${HOME}/.hermes/plugins/hermes-lcm" &amp;&amp; git fetch --tags &amp;&amp; git checkout &lt;tag&gt;
 # profile-specific:
@@ -570,7 +579,7 @@ launched web UI, dashboard, or custom runner. This applies after <code>hermes up
 as well as after an LCM-X update. A process that keeps running holds the old
 modules in memory and mixes them with the new files on disk the next time it
 imports one lazily. See
-<a href="#errors-in-one-process-after-hermes-update-or-an-lcm-x-update">Troubleshooting</a>.</p>
+<a href="#readme-errors-in-one-process-after-hermes-update-or-an-lcm-x-update">Troubleshooting</a>.</p>
 <p>Before upgrading to v0.23.1, resolve the effective database path from
 <code>LCM_DATABASE_PATH</code> or <code>lcm_status</code>. For an online backup, set
 <code>LCM_ENABLE_SLASH_COMMAND=true</code> in the old runtime's launch environment,
@@ -578,13 +587,13 @@ restart that runtime so <code>/lcm</code> is registered, then run <code>/lcm bac
 Otherwise stop every SQLite writer and copy that configured database with its
 WAL/SHM companions as one cold set. While Hermes runs, a script or plugin inside
 a Hermes process must not open, copy or hash these files itself
-(<a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operator-guide.md#while-hermes-runs-leave-the-stores-files-alone">why</a>). Check out the exact stable tag/SHA, restart
+(<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operator-guide.md#while-hermes-runs-leave-the-stores-files-alone">why</a>). Check out the exact stable tag/SHA, restart
 Hermes, and verify the loaded path, version, database path, schema 5, and the
 tools advertised by that release and its enabled flags. No manual core migration
 is required for the upgrade itself. Existing cloud vectors from a pre-v0.23.1 identity require privacy-policy warmup, an
 identity check from the warmup/profile output, and the finite monotonic
 dry-run/apply loop in the operator guide before semantic coverage is complete.</p>
-<p><a id="cloud-embedding-privacy"></a>
+<p><a id="readme-cloud-embedding-privacy"></a>
 Cloud embeddings are a separate opt-in. The experimental provider-input filter
 defaults to off, which sends unfiltered copies under the <code>privacy:off</code> vector
 revision. Set <code>LCM_EMBEDDING_PRIVACY_ENABLED=true</code> to opt in to filtering through
@@ -592,9 +601,9 @@ the configured sensitive-pattern catalog. When the filter is on, the
 catalog must be nonempty and contain only supported pattern names (any unknown
 name fails warmup and dispatch loudly). Dry-run the backfill first;
 raw-chunk cloud backfill also requires explicit raw-text consent.
-See <a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operator-guide.md#upgrade-to-v0231">the operator upgrade and privacy notes</a>
+See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operator-guide.md#upgrade-to-v0231">the operator upgrade and privacy notes</a>
 before selecting a cloud embedding provider.</p>
-<h4>Migrating from hermes-lcm (v0.23.x and earlier)</h4>
+<h4 id="readme-migrating-from-hermes-lcm-v023x-and-earlier">Migrating from hermes-lcm (v0.23.x and earlier)</h4>
 <p><strong>BREAKING in v0.24.0.</strong> The plugin manifest is now <code>hermes-lcm-x</code> and the
 context engine <code>lcm-x</code> (#471). Hermes matches <code>plugins.enabled</code> against the
 manifest name, not the install directory, so a config that enables only
@@ -604,7 +613,7 @@ change the config while Hermes is stopped:</p>
 <li><p><strong>Stop Hermes</strong> (every process that uses this profile).</p>
 </li>
 <li><p><strong>Update the code:</strong> <code>git fetch --tags &amp;&amp; git checkout &lt;tag&gt;</code> in the existing
-clone (it may stay at <code>plugins/hermes-lcm</code>; see <a href="#update-it">Update it</a>), or
+clone (it may stay at <code>plugins/hermes-lcm</code>; see <a href="#readme-update-it">Update it</a>), or
 install a new checkout with <code>scripts/install.sh</code>.</p>
 </li>
 <li><p><strong>Config:</strong> in <code>plugins.enabled</code>, replace <code>hermes-lcm</code> with <code>hermes-lcm-x</code>,
@@ -643,7 +652,7 @@ may still be listed), and the log shows
 <li><p><strong>Later, by hand:</strong> after verifying, remove a separate old directory (and
 its <code>skills/hermes-lcm</code> link). Keep it until then for rollback (a rollback
 also needs the steps in the
-<a href="https://github.com/electricsheephq/lcm-x/blob/main/docs/operator-guide.md#rollback">operator guide</a>). The installer never
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operator-guide.md#rollback">operator guide</a>). The installer never
 deletes anything. Host-owned core enablement updates <code>config.yaml</code>, except
 when a separate older copy requires the manual migration above first.</p>
 </li>
@@ -657,7 +666,7 @@ restarting Hermes after the update.</p>
 <p><strong>Managed fleets</strong> (PCS / managed-plugin payloads) stay pinned to v0.23.x until
 their config stages <code>hermes-lcm-x</code> in <code>plugins.enabled</code>. That staging is a
 separate fleet-migration change owned outside this repository.</p>
-<h4>Hermes plugin catalog and install-scanner notes</h4>
+<h4 id="readme-hermes-plugin-catalog-and-install-scanner-notes">Hermes plugin catalog and install-scanner notes</h4>
 <p>The catalog build follows the plugin-catalog admission rules: no self-updater
 (<code>scripts/update.sh</code> was removed; catalog installs update only through
 <code>hermes plugins update hermes-lcm-x</code>), <code>provides_hooks</code> lists every hook that
@@ -697,10 +706,10 @@ maintainer skills and config examples that reference <code>AGENTS.md</code>,
 <p><code>hermes plugins validate</code> also warns that the 16 <code>provides_tools</code> are not
 registered by <code>register()</code>: LCM-X serves its tools through the context-engine
 tool schemas (<code>ContextEngine.get_tool_schemas</code>), which is the intended path.</p>
-<h3>Commands and tools</h3>
-<h4>Agent tools</h4>
+<h3 id="readme-commands-and-tools">Commands and tools</h3>
+<h4 id="readme-agent-tools">Agent tools</h4>
 <p>Use these tools for recall after compaction; their default scopes differ
-(see <a href="#retrieval-contract">Retrieval contract</a>). Use Hermes <code>session_search</code>
+(see <a href="#readme-retrieval-contract">Retrieval contract</a>). Use Hermes <code>session_search</code>
 for cross-session history outside the LCM database.</p>
 <p>Both host paths hide <code>lcm_query_state</code> until <code>LCM_ASSERTIONS_ENABLED=true</code>
 and <code>lcm_retrieve</code> until <code>LCM_ADAPTIVE_RETRIEVAL_ENABLED=true</code>, plus
@@ -780,7 +789,7 @@ The manifest still declares all 16 tools.</p>
 <td>Default-off read-only <code>lookup</code>/<code>list</code> over this profile. Lookup accepts a name and up to 8 aliases; returns mention counts, event/write-labelled first/last times (carried times marked <code>time_uncertain: carried</code>) and sessions over all matching rows, plus capped cited snippets and compatible assertion facts. Optional question ranks up to 5 mentions across all entity matches, independently of the card limit. List groups assertion subjects by namespace; without assertions there is no registry until E2. No writes or model calls.</td>
 </tr>
 </tbody></table>
-<h3>Recall skill and policy</h3>
+<h3 id="readme-recall-skill-and-policy">Recall skill and policy</h3>
 <p>LCM-X ships <code>skills/hermes-lcm/SKILL.md</code> plus progressive-disclosure
 references for configuration, architecture, diagnostics, recall routing, and
 session lifecycle. The installer links that directory into the active Hermes
@@ -805,7 +814,7 @@ through the appropriate existing tools;</li>
 feature is explicitly enabled, but it never prepends the recall policy. Older
 hosts without skill or hook registration keep their existing schema-driven
 behavior.</p>
-<h4>Slash commands</h4>
+<h4 id="readme-slash-commands">Slash commands</h4>
 <p>You can type <code>/lcm status</code>, <code>/lcm map</code>, <code>/lcm doctor</code> and <code>/lcm help</code> right after the install. They change
 nothing themselves. Typed in a chat app, status and doctor give a short form without folders, chat keys or other chats;
 Hermes' terminal and desktop app show the full one. The short doctor also leaves out two checks, because
@@ -846,7 +855,7 @@ the active session</li>
 </ul>
 <p>Apply paths are intentionally narrow and backup-first. Start with diagnostics
 before cleanup or repair.</p>
-<h4>Rotate: read-only preview</h4>
+<h4 id="readme-rotate-read-only-preview">Rotate: read-only preview</h4>
 <p><code>/lcm rotate</code> previews the tail-preserving frontier for the active session
 without changing <code>session_id</code> or <code>conversation_id</code>. It reports the configured
 fresh tail, pre-tail message count, current and planned lifecycle frontier, and
@@ -859,8 +868,8 @@ If an earlier LCM-X already rotated this session and Hermes restarted since, com
 Raw source rows remain recoverable through <code>lcm_load_session</code> and <code>lcm_expand</code>.</p>
 <p><code>lcm_status</code> and <code>/lcm status</code> still surface <code>last_rotate_at</code> and the rolling
 backup path for existing stores.</p>
-<h3>Configuration</h3>
-<p>The <a href="https://github.com/electricsheephq/lcm-x/blob/main/skills/hermes-lcm/references/configuration.md#generated-scalar-environment-reference">generated scalar environment reference</a> lists every scalar registry key, type, declared default, diagnostic range/choice, and deprecation release. The tables below provide behavior and tuning guidance.</p>
+<h3 id="readme-configuration">Configuration</h3>
+<p>The <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/skills/hermes-lcm/references/configuration.md#generated-scalar-environment-reference">generated scalar environment reference</a> lists every scalar registry key, type, declared default, diagnostic range/choice, and deprecation release. The tables below provide behavior and tuning guidance.</p>
 <p>Most installs only need <code>plugins.enabled</code> and <code>context.engine: lcm-x</code>.</p>
 <p>In Hermes Desktop, Settings ▸ Plugins ▸ hermes-lcm-x offers masked inputs for <code>VOYAGE_API_KEY</code> and <code>LCM_EMBEDDING_API_KEY</code>; secret values are stored in the profile's <code>.env</code>, never <code>config.yaml</code>.</p>
 <p><code>LCM_SQLITE_MMAP_SIZE</code> sets the SQLite memory-map size in bytes (default
@@ -869,96 +878,7 @@ backup path for existing stores.</p>
 with SIGBUS, while <code>0</code> returns a catchable I/O error. Invalid or negative values
 use the default with one WARNING per process. <code>/lcm doctor</code> shows the effective
 <code>sqlite_mmap_bytes</code> value; SQLite may cap it below the requested size.</p>
-<h4>Common settings</h4>
-<table>
-<thead>
-<tr>
-<th>Variable</th>
-<th>Default</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>LCM_CONTEXT_THRESHOLD</code></td>
-<td><code>0.75</code></td>
-<td>Fraction of the context window that triggers LCM compaction; the survival fit (<code>LCM_SURVIVAL_FIT</code>) protects against overflow, so the trigger does not need to be low for safety</td>
-</tr>
-<tr>
-<td><code>LCM_TURN_START_DEFER_CEILING</code></td>
-<td><code>0</code></td>
-<td>Opt-in share of the model window below which automatic compaction waits during a tool turn. The Hermes <code>post_api_request</code> hook arms the tool-turn phase when its <code>finish_reason</code> is <code>tool_use</code> or <code>tool_calls</code>. Use <code>0</code> to disable or a finite ratio greater than zero and below <code>1 - LCM_SURVIVAL_RESERVE</code>.</td>
-</tr>
-<tr>
-<td><code>LCM_ABSOLUTE_THRESHOLD_TOKENS</code></td>
-<td><code>0</code></td>
-<td>If <code>&gt; 0</code>, force compaction at this absolute prompt-token count instead of <code>context_length × LCM_CONTEXT_THRESHOLD</code>. Cross-model context-health setpoint (common coding default: <code>130000</code>) so large windows do not delay compaction and degrade recall. Also settable as <code>lcm.context_threshold_tokens</code> in config.yaml; the environment variable wins when it holds an integer (<code>0</code> turns the YAML value off); an empty or non-integer value falls back to the YAML key.</td>
-</tr>
-<tr>
-<td><code>LCM_MODEL_THRESHOLDS</code></td>
-<td>empty</td>
-<td>Per-model threshold overrides. Format: <code>"glm-5.2:0.70,glm-5.2-1M:0.25"</code>. Keys matched as substrings (longest wins). Also settable as <code>lcm.model_thresholds</code> in config.yaml.</td>
-</tr>
-<tr>
-<td><code>LCM_FRESH_TAIL_COUNT</code></td>
-<td><code>24</code></td>
-<td>Recent messages protected from compaction</td>
-</tr>
-<tr>
-<td><code>LCM_FRESH_TAIL_MAX_TOKENS</code></td>
-<td><code>24000</code></td>
-<td>Token cap for the protected fresh tail; while <code>LCM_FRESH_TAIL_COUNT</code> is nonzero it always retains the newest message and complete assistant/tool-result groups (<code>LCM_FRESH_TAIL_COUNT=0</code> keeps no fresh tail, whatever the cap). <code>0</code> removes the explicit cap (on a window of 50k tokens or more the engine then derives one at half the window)</td>
-</tr>
-<tr>
-<td><code>LCM_FRESH_TAIL_PRESSURE_YIELD_ENABLED</code></td>
-<td><code>true</code></td>
-<td>Default-on: when compaction is deadlocked because the count-protected tail covers the whole over-threshold session (#441), the tail yields to a derived token bound so compaction can progress; <code>false</code> restores the strict count tail (rollback switch)</td>
-</tr>
-<tr>
-<td><code>LCM_FRESH_TAIL_PRESSURE_YIELD_MIN_OBSERVATIONS</code></td>
-<td><code>3</code></td>
-<td>Consecutive tail-blocked compaction attempts under host-observed pressure before the yield engages; any attempt not blocked by the tail resets the count; <code>1</code> yields on first observation</td>
-</tr>
-<tr>
-<td><code>LCM_INCREMENTAL_MAX_DEPTH</code></td>
-<td><code>3</code></td>
-<td>Max DAG condensation depth (<code>-1</code> = unlimited, <code>0</code> = leaf only); enables hierarchical summarization</td>
-</tr>
-<tr>
-<td><code>LCM_LEAF_CHUNK_TOKENS</code></td>
-<td><code>24000</code></td>
-<td>Raw-backlog floor before leaf compaction; with dynamic chunking enabled, the base chunk target</td>
-</tr>
-<tr>
-<td><code>LCM_LEAF_TARGET_RATIO</code></td>
-<td><code>0.20</code></td>
-<td>Leaf summary target as a share of the leaf's source tokens (<code>&gt; 0</code> and <code>&lt;= 1</code>); target = <code>min(MAX, max(MIN, int(source_tokens * RATIO)))</code> and the first summary call gets <code>max_tokens</code> = 2 × target (#614). Setting only the ratio has no effect while MIN equals MAX and emits a warning; set <code>LCM_LEAF_TARGET_MAX_TOKENS</code> above MIN to enable the ratio</td>
-</tr>
-<tr>
-<td><code>LCM_LEAF_TARGET_MIN_TOKENS</code></td>
-<td><code>2000</code></td>
-<td>Floor of the leaf summary target (<code>&gt;= 1</code>); a minimum above the default cap also needs <code>LCM_LEAF_TARGET_MAX_TOKENS</code>, otherwise it resets with a warning naming that key</td>
-</tr>
-<tr>
-<td><code>LCM_LEAF_TARGET_MAX_TOKENS</code></td>
-<td><code>2000</code></td>
-<td>Cap of the leaf summary target (<code>&gt;=</code> the floor); an out-of-range value of any of the three keys falls back to its default with a config warning</td>
-</tr>
-<tr>
-<td><code>LCM_DYNAMIC_LEAF_CHUNK_ENABLED</code></td>
-<td><code>false</code></td>
-<td>Enable backlog-sized leaf chunk targets; when off, one leaf takes at most max(<code>LCM_LEAF_CHUNK_TOKENS</code>, <code>LCM_DYNAMIC_LEAF_CHUNK_MAX</code>) of the oldest non-tail raw backlog, capped at 40% of a known window</td>
-</tr>
-<tr>
-<td><code>LCM_DYNAMIC_LEAF_CHUNK_MAX</code></td>
-<td><code>40000</code></td>
-<td>Upper bound for dynamic leaf chunk targets</td>
-</tr>
-<tr>
-<td>`</td>
-<td></td>
-<td></td>
-</tr>
-</tbody></table>
+<h4 id="readme-common-settings">Common settings</h4>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/lcm-x#readme">Continue reading on GitHub</a></em></p>
 
@@ -972,37 +892,37 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -1013,7 +933,6 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

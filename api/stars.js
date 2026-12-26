@@ -48,6 +48,10 @@ function wantsRefresh(req) {
   return req.query?.cron === "true" || req.query?.cron === "1";
 }
 
+function repoKey({ owner, repo }) {
+  return `${owner}/${repo}`;
+}
+
 function staticSnapshot(repoList) {
   return repoList.map((repo) => ({
     owner: repo.owner,
@@ -70,7 +74,7 @@ export function buildStarsResponse({
 }) {
   const repos = Object.fromEntries(
     starData.map((item) => [
-      `${item.owner}/${item.repo}`,
+      repoKey(item),
       { stars: item.stars, updatedAt: item.updatedAt },
     ]),
   );
@@ -118,13 +122,29 @@ function storedResponseIsValid(value, repoList) {
   }
 }
 
-function markFallback(value, reason) {
-  return {
-    ...value,
+// The catalog may have changed since the snapshot was stored. Removed repos are
+// dropped; added ones get their catalog count and are listed as unavailable.
+function lastGoodResponse(stored, repoList, degradedReason) {
+  if (!stored?.repos) return null;
+  const missing = repoList.filter((repo) => !stored.repos[repoKey(repo)]);
+  if (missing.length === repoList.length) return null;
+  const catalogKeys = new Set(repoList.map(repoKey));
+  const unavailableRepos = [
+    ...(stored.unavailableRepos || []).filter((item) => catalogKeys.has(repoKey(item))),
+    ...missing.map(({ owner, repo }) => ({ owner, repo, reason: "Not in the last stored snapshot" })),
+  ];
+  const response = buildStarsResponse({
+    starData: staticSnapshot(repoList).map((item) => ({ ...item, ...stored.repos[repoKey(item)] })),
+    hermesRelease: stored.hermes,
+    atlasStars: stored.atlas?.stars,
+    fetchedAt: stored.fetchedAt,
     source: "last-good",
     stale: true,
-    degradedReason: reason,
-  };
+    degradedReason,
+    complete: unavailableRepos.length === 0,
+    unavailableRepos,
+  });
+  return storedResponseIsValid(response, repoList) ? response : null;
 }
 
 export function createStarsHandler({
@@ -136,25 +156,24 @@ export function createStarsHandler({
   env = process.env,
   now = () => new Date(),
 } = {}) {
-  async function persistSnapshot(repoList, snapshot, source) {
-    const normalizedSnapshot = {
-      ...snapshot,
-      complete: snapshot.complete ?? (snapshot.unavailableRepos || []).length === 0,
-      unavailableRepos: snapshot.unavailableRepos || [],
-    };
-    validateStarSnapshot(normalizedSnapshot, repoList);
+  async function publishSnapshot(snapshot, source) {
     const fetchedAt = now().toISOString();
     const response = buildStarsResponse({
-      ...normalizedSnapshot,
-      hermesRelease: normalizedSnapshot.hermesRelease || loadLatestReleaseImpl(),
+      ...snapshot,
+      hermesRelease: snapshot.hermesRelease || loadLatestReleaseImpl(),
       fetchedAt,
       source,
       stale: false,
     });
+    // Unavailable repos carry a catalog count, which would show up later as a
+    // false jump in weekly growth.
+    const unavailableKeys = new Set(snapshot.unavailableRepos.map(repoKey));
     const history = {
       fetchedAt,
       data: Object.fromEntries(
-        normalizedSnapshot.starData.map((item) => [`${item.owner}/${item.repo}`, item.stars]),
+        snapshot.starData
+          .filter((item) => !unavailableKeys.has(repoKey(item)))
+          .map((item) => [repoKey(item), item.stars]),
       ),
     };
     const historyKey = `stars:history:${fetchedAt.slice(0, 10)}`;
@@ -163,10 +182,7 @@ export function createStarsHandler({
       kvSetImpl(STAR_KEYS.lastGood, response),
       kvSetImpl(historyKey, history, { ex: HISTORY_TTL_SECONDS }),
     ]);
-    if (writes.some((written) => written !== true)) {
-      throw new Error("Star snapshot persistence failed");
-    }
-    return response;
+    return { response, persisted: writes.every((written) => written === true) };
   }
 
   return async function starsHandler(req, res) {
@@ -179,22 +195,41 @@ export function createStarsHandler({
 
       const refresh = wantsRefresh(req);
       if ((refresh || req.method === "POST") && !isAuthorized(req, env)) {
+        res.setHeader("Cache-Control", "no-store");
         return res.status(401).json({ error: "Unauthorized" });
       }
 
       if (req.method === "POST") {
+        res.setHeader("Cache-Control", "no-store");
         if (!refresh) return res.status(400).json({ error: "Missing cron refresh flag" });
-        const snapshot = req.body;
-        if (!snapshot || typeof snapshot !== "object") {
+        if (!req.body || typeof req.body !== "object") {
           return res.status(400).json({ error: "Invalid star snapshot" });
         }
-        const response = await persistSnapshot(repoList, snapshot, "github-actions");
-        res.setHeader("Cache-Control", "no-store");
+        const unavailableRepos = req.body.unavailableRepos || [];
+        const snapshot = {
+          ...req.body,
+          complete: req.body.complete ?? unavailableRepos.length === 0,
+          unavailableRepos,
+        };
+        try {
+          validateStarSnapshot(snapshot, repoList);
+        } catch (error) {
+          return res.status(422).json({ error: "Invalid star snapshot", reason: error.message });
+        }
+        const { response, persisted } = await publishSnapshot(snapshot, "github-actions");
+        if (!persisted) {
+          return res.status(503).json({
+            error: "Stars service unavailable",
+            reason: "Star snapshot persistence failed",
+            stale: true,
+          });
+        }
         return res.status(200).json(response);
       }
 
-      if (req.method && req.method !== "GET") {
-        res.setHeader("Allow", "GET, POST");
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        res.setHeader("Allow", "GET, HEAD, POST");
+        res.setHeader("Cache-Control", "no-store");
         return res.status(405).json({ error: "Method not allowed" });
       }
 
@@ -203,10 +238,7 @@ export function createStarsHandler({
         return res.status(200).json(cached);
       }
 
-      // Why the fallback below is degraded. A live-refresh failure used to
-      // collapse into the generic "Live refresh unavailable", so an expired
-      // GITHUB_TOKEN was indistinguishable from a transient GitHub outage —
-      // the response looked identical either way and nothing named the cause.
+      // Names why the response is degraded, for example an expired GITHUB_TOKEN.
       let refreshError = null;
 
       if (env.GITHUB_TOKEN) {
@@ -216,7 +248,14 @@ export function createStarsHandler({
             token: env.GITHUB_TOKEN,
             fetchImpl,
           });
-          const response = await persistSnapshot(repoList, snapshot, "github-api");
+          const { response, persisted } = await publishSnapshot(snapshot, "github-api");
+          if (!persisted) {
+            if (refresh) throw new Error("Star snapshot persistence failed");
+            // Fresh counts still beat old ones. The short CDN lifetime keeps a
+            // Redis outage from turning every page view into a GitHub fetch.
+            response.degradedReason = "Star snapshot could not be stored";
+            res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300");
+          }
           return res.status(200).json(response);
         } catch (error) {
           refreshError = error.message;
@@ -235,20 +274,14 @@ export function createStarsHandler({
         refreshError = "GITHUB_TOKEN is not configured";
       }
 
-      const lastGood = await kvGetImpl(STAR_KEYS.lastGood);
-      if (storedResponseIsValid(lastGood, repoList)) {
-        res.setHeader("Cache-Control", "no-store");
-        return res
-          .status(200)
-          .json(
-            markFallback(
-              lastGood,
-              refreshError ? `Live refresh failed: ${refreshError}` : "Live refresh unavailable",
-            ),
-          );
-      }
-
       res.setHeader("Cache-Control", "no-store");
+      const lastGood = lastGoodResponse(
+        await kvGetImpl(STAR_KEYS.lastGood),
+        repoList,
+        `Live refresh failed: ${refreshError}`,
+      );
+      if (lastGood) return res.status(200).json(lastGood);
+
       return res.status(200).json(
         buildStarsResponse({
           starData: staticSnapshot(repoList),
@@ -265,7 +298,7 @@ export function createStarsHandler({
             repo: repo.repo,
             reason: "No live star snapshot is available",
           })),
-          degradedReason: "No live star snapshot is available",
+          degradedReason: `No live star snapshot is available: ${refreshError}`,
         }),
       );
     } catch (error) {

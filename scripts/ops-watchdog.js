@@ -37,7 +37,8 @@ const now = new Date();
 const assessments = {};
 for (const entry of WATCHED) {
   try {
-    const data = await gh("GET", `/actions/workflows/${entry.file}/runs?branch=main&per_page=30`);
+    const event = entry.event ? `&event=${entry.event}` : "";
+    const data = await gh("GET", `/actions/workflows/${entry.file}/runs?branch=main&per_page=30${event}`);
     assessments[entry.file] = assessWorkflow(entry, data.workflow_runs || [], now);
   } catch (err) {
     if (!/-> 404 /.test(err.message)) throw err;

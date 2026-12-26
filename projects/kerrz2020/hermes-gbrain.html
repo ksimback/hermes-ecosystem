@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="kerrz2020/hermes-gbrain — Hermes Atlas">
-<meta name="twitter:description" content="Community Hermes plugin connecting GBrain memory over MCP, with profile setup and maintenance helpers.">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-gbrain&amp;subtitle=Community+%28non-official%29+Hermes+plugin+wiring+GBrain+%28garrytan%2Fgbrain%2C+MIT%29+into+Hermes+as+a+memory+layer+over+MCP.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-gbrain" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-gbrain"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/kerrz2020/hermes-gbrain",
   "codeRepository": "https://github.com/kerrz2020/hermes-gbrain",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Shell",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "kerrz2020",
     "url": "https://github.com/kerrz2020"
   },
@@ -155,10 +164,10 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hermes-gbrain</h2>
+    <h2 id="readme-hermes-gbrain">hermes-gbrain</h2>
 <p><a href="https://github.com/kerrz2020/hermes-gbrain/actions/workflows/ci.yml"><img src="https://github.com/kerrz2020/hermes-gbrain/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/kerrz2020/hermes-gbrain/actions/workflows/security.yml"><img src="https://github.com/kerrz2020/hermes-gbrain/actions/workflows/security.yml/badge.svg" alt="Security scans" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/kerrz2020/hermes-gbrain/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
 <p>Community (non-official) Hermes plugin that wires <strong>GBrain</strong> into Hermes as a memory
 layer. It provides a unified package modeled on the pattern of one-link install,
 per-profile setup, easy updates, and a small desktop starter UI.</p>
@@ -166,7 +175,7 @@ per-profile setup, easy updates, and a small desktop starter UI.</p>
 (<code>garrytan/gbrain</code>, MIT). This plugin is an independent community add-on: it is <strong>not</strong>
 affiliated with, endorsed by, or maintained by the upstream GBrain project.</p>
 <blockquote>
-<p>Upstream: <code>garrytan/gbrain</code> — see the <a href="#credits">Credits</a> section below.</p>
+<p>Upstream: <code>garrytan/gbrain</code> — see the <a href="#readme-credits">Credits</a> section below.</p>
 </blockquote>
 <p>GBrain connects to Hermes over <strong>MCP</strong> (<code>gbrain serve</code>). This plugin adds:</p>
 <ul>
@@ -180,7 +189,7 @@ affiliated with, endorsed by, or maintained by the upstream GBrain project.</p>
 <p><strong>Important:</strong> installing the plugin alone is not enough — the <code>mcp_servers.gbrain</code>
 entry in the profile config is also required. <code>setup.sh</code> handles both.</p>
 </blockquote>
-<h3>Install (fresh VPS / migration)</h3>
+<h3 id="readme-install-fresh-vps--migration">Install (fresh VPS / migration)</h3>
 <p>For <strong>agents</strong>: follow <code>docs/AGENT-GUIDE.md</code> (read it once the plugin is cloned).
 Manual (default profile, shared source):</p>
 <pre><code class="language-bash"># 1. install the plugin from git (--force: security scanner flags the bun-installer
@@ -199,12 +208,12 @@ Suited to fully-offline use. <code>setup.sh</code> provisions Postgres itself
 (role/db/extension/grant/BYPASSRLS/v35 objects). Semantic upgrade later without
 rework: <code>gbrain init --force --embedding-model voyage:voyage-4</code>.</p>
 </blockquote>
-<h3>Validation</h3>
+<h3 id="readme-validation">Validation</h3>
 <p><code>bash scripts/verify-install-fresh.sh</code> runs a drill in an isolated HOME sandbox with a
 throwaway role/database: full provisioning path, 20 positive-state checks (including the
 keyless posture and the keyless timeline path), then cleanup. Your real brain is never
 touched. Expected values for every check are in <code>docs/VALIDATION.md</code>.</p>
-<h3>Per-profile &amp; source</h3>
+<h3 id="readme-per-profile--source">Per-profile &amp; source</h3>
 <pre><code class="language-bash">bash scripts/setup.sh --profile myprofile                 # a specific profile
 bash scripts/setup.sh --source dedicated:work --profile friday  # isolated source (work brain)
 bash scripts/setup.sh --migrate ~/brain                   # OPTIONAL: reuse an existing brain repo
@@ -216,11 +225,11 @@ bash scripts/setup.sh --engine pglite --profile myprofile # single-writer option
 the MCP profile → reads/writes stay inside that source. Good for a separate domain brain.</li>
 <li>Default migration is fresh-empty; <code>--migrate &lt;dir&gt;</code> syncs an existing brain repo.</li>
 </ul>
-<h3>Update (always latest)</h3>
+<h3 id="readme-update-always-latest">Update (always latest)</h3>
 <pre><code class="language-bash">bash scripts/update.sh    # gbrain self-upgrade + sync + hermes plugins update gbrain-plugin
 </code></pre>
 <p>Silent when already up to date → safe for unattended cron.</p>
-<h3>Structure</h3>
+<h3 id="readme-structure">Structure</h3>
 <pre><code>hermes-gbrain/
 ├── plugin.yaml          # manifest (v1-compat) + /gbrain command
 ├── __init__.py          # /gbrain status (fail-open)
@@ -232,7 +241,7 @@ the MCP profile → reads/writes stay inside that source. Good for a separate do
 ├── scripts/update.sh    # self-upgrade + sync (--no-pull) + plugin update
 └── scripts/maintenance/ # brain-sync.sh · gbrain-maintain.sh · gbrain-weekly-backup.sh (cron set)
 </code></pre>
-<h3>Credits</h3>
+<h3 id="readme-credits">Credits</h3>
 <ul>
 <li><strong>GBrain</strong> — developed and maintained by <a href="https://github.com/garrytan">garrytan</a>;
 <code>garrytan/gbrain</code>, MIT licensed. Install it from GitHub, <strong>never from npm</strong> (npm has an
@@ -250,37 +259,37 @@ unrelated package that shadows it): <code>bun install -g github:garrytan/gbrain<
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -291,7 +300,6 @@ unrelated package that shadows it): <code>bun install -g github:garrytan/gbrain<
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

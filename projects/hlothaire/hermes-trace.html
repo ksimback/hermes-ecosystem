@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="hlothaire/hermes-trace — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Trace is a plugin that provides visibility into agent execution by building structured trace graphs of session activity. It utilizes 18 lifecycle hooks…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-trace&amp;subtitle=A+Hermes+Agent+plugin+that+builds+execution+trace+graphs+using+agent+lifecycle+hooks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-trace" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-trace"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hlothaire/hermes-trace#software",
   "name": "hermes-trace",
-  "description": "Hermes Trace is a plugin that provides visibility into agent execution by building structured trace graphs of session activity. It utilizes 18 lifecycle hooks to automatically capture LLM calls, tool usage, subagent spawns, and approval requests. Users can analyze these traces via a dedicated CLI or an in-session slash command to identify bottlenecks and track token usage. The system ensures reliability by wrapping all hooks in error-handling blocks and requires no runtime dependencies beyond th",
+  "description": "Hermes Trace is a plugin that provides visibility into agent execution by building structured trace graphs of session activity. It utilizes 18 lifecycle hooks to automatically capture LLM calls, tool usage, subagent spawns, and approval requests. Users can analyze these traces via a dedicated CLI or an in-session slash command to identify bottlenecks and track token usage. The system ensures reliability by wrapping all hooks in error-handling blocks and requires no runtime dependencies beyond…",
   "url": "https://hermesatlas.com/projects/hlothaire/hermes-trace",
   "codeRepository": "https://github.com/hlothaire/hermes-trace",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "hlothaire",
     "url": "https://github.com/hlothaire"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-trace
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-trace
 </div>
 
 <main id="main">
@@ -155,12 +164,12 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Trace</h2>
+    <h2 id="readme-hermes-trace">Hermes Trace</h2>
 <p>A Hermes Agent plugin that builds <strong>execution trace graphs</strong> — capturing every
 turn, LLM call, tool call, subagent spawn, and approval request as a structured
 directed graph.  View traces interactively with <code>/trace</code>, export them as JSON
 or Mermaid diagrams, or query them from the terminal with <code>hermes trace</code>.</p>
-<h3>Features</h3>
+<h3 id="readme-features">Features</h3>
 <ul>
 <li><p><strong>18 lifecycle hooks</strong> — automatic tracing of every agent event: sessions,
 turns, API requests, tool calls, subagents, approvals, gateway dispatch,
@@ -205,26 +214,26 @@ even after context compression.</p>
 <li><p><strong>Zero runtime dependencies</strong> — pure Python stdlib.</p>
 </li>
 </ul>
-<h3>Installation</h3>
-<h4>hermes plugins install (recommended)</h4>
+<h3 id="readme-installation">Installation</h3>
+<h4 id="readme-hermes-plugins-install-recommended">hermes plugins install (recommended)</h4>
 <pre><code class="language-bash">hermes plugins install hlothaire/hermes-trace
 hermes plugins enable hermes-trace
 </code></pre>
 <p>This is the official Hermes plugin distribution mechanism — no pip, no PyPI,
 no additional tooling needed.</p>
-<h4>pip (alternative)</h4>
+<h4 id="readme-pip-alternative">pip (alternative)</h4>
 <pre><code class="language-bash">pip install hermes-trace
 </code></pre>
 <p>Hermes auto-discovers the plugin via the <code>hermes_agent.plugins</code> entry point.
 Then enable it:</p>
 <pre><code class="language-bash">hermes plugins enable hermes-trace
 </code></pre>
-<h4>Manual (development)</h4>
+<h4 id="readme-manual-development">Manual (development)</h4>
 <pre><code class="language-bash">git clone https://github.com/hlothaire/hermes-trace
 ln -s "$PWD/hermes-trace/hermes_trace" ~/.hermes/plugins/hermes-trace/
 hermes plugins enable hermes-trace
 </code></pre>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>Session
   └── Turn 1
   │     ├── User message
@@ -237,7 +246,7 @@ hermes plugins enable hermes-trace
   └── Subagents
         └── child_session_id (goal, status, duration)
 </code></pre>
-<h4>Source files</h4>
+<h4 id="readme-source-files">Source files</h4>
 <table>
 <thead>
 <tr>
@@ -262,7 +271,7 @@ hermes plugins enable hermes-trace
 <td><code>hermes trace</code> subcommand handlers (list, view, stats, clean)</td>
 </tr>
 </tbody></table>
-<h4>Hooks</h4>
+<h4 id="readme-hooks">Hooks</h4>
 <table>
 <thead>
 <tr>
@@ -343,8 +352,8 @@ hermes plugins enable hermes-trace
 <td>Inbound gateway message (logged)</td>
 </tr>
 </tbody></table>
-<h3>Usage</h3>
-<h4>In a session</h4>
+<h3 id="readme-usage">Usage</h3>
+<h4 id="readme-in-a-session">In a session</h4>
 <pre><code>/trace                 # show current trace as text tree
 /trace view &lt;id&gt;       # view a specific session
 /trace list            # list active traces
@@ -354,21 +363,21 @@ hermes plugins enable hermes-trace
 /trace mermaid         # output Mermaid flowchart
 /trace clear           # remove in-memory trace
 </code></pre>
-<h4>From the terminal</h4>
+<h4 id="readme-from-the-terminal">From the terminal</h4>
 <pre><code>hermes trace list                    # table of all saved traces
 hermes trace view 20260608_101004   # text tree (supports prefix matching)
 hermes trace stats 20260608_101004  # aggregate statistics
 hermes trace gantt 20260608_101004  # ASCII Gantt timeline
 hermes trace clean --keep 20        # keep the 20 most recent, delete the rest
 </code></pre>
-<h4>Output files</h4>
+<h4 id="readme-output-files">Output files</h4>
 <p>Traces are saved to <code>~/.hermes/traces/</code>:</p>
 <pre><code>~/.hermes/traces/
 ├── 20260609_203712_a15113.json   # full trace graph
 ├── 20260609_203712_a15113.mmd    # Mermaid flowchart
 └── ...
 </code></pre>
-<h3>Example trace</h3>
+<h3 id="readme-example-trace">Example trace</h3>
 <pre><code>Trace: 20260609_203712_a15113
 ├── Model: deepseek-v4-pro | Platform: cli | Duration: 720.9s
 ├── Turns: 5
@@ -390,7 +399,7 @@ Tokens: 48,250 in / 7,894 out
 Slowest LLM: #19 (71.8s)
 Slowest tool: execute_code (300.0s)
 </code></pre>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash"># Install dev dependencies
 pip install -e ".[dev]"
 
@@ -405,7 +414,7 @@ ruff format hermes_trace/
 </code></pre>
 <p>Python 3.12+ required.  Zero runtime dependencies — only <code>pytest</code> and <code>ruff</code> for
 development.</p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -418,37 +427,37 @@ development.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -459,7 +468,6 @@ development.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

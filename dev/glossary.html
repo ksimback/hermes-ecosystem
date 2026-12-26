@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://hermesatlas.com/dev/glossary">
 <meta property="og:site_name" content="Hermes Atlas">
 <meta property="article:published_time" content="2026-06-15T00:00:00Z">
-<meta property="article:modified_time" content="2026-06-15T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 <meta property="article:author" content="https://x.com/ksimback">
 <meta property="og:image" content="https://hermesatlas.com/api/og?title=Hermes+Agent+Glossary&amp;subtitle=Every+tutorial+term%2C+in+plain+English.&amp;kind=handbook">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
   "description": "A plain-English glossary of every Hermes Agent term used across the developer tutorial.",
   "image": "https://hermesatlas.com/api/og?title=Hermes+Agent+Glossary&subtitle=Every+tutorial+term%2C+in+plain+English.&kind=handbook",
   "datePublished": "2026-06-15T00:00:00Z",
-  "dateModified": "2026-06-15T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": { "@type": "Person", "name": "Kevin Simback", "url": "https://x.com/ksimback" },
   "publisher": { "@type": "Organization", "name": "Hermes Atlas", "url": "https://hermesatlas.com" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://hermesatlas.com/dev/glossary" }
@@ -104,7 +104,7 @@
 <tbody>
 <tr>
   <td><strong>Adapter (gateway)</strong></td>
-  <td>A per-platform connector (Telegram, Discord, and so on) that translates messages between an outside platform and the agent. Each adapter lives in <code>gateway/</code>.</td>
+  <td>A per-platform connector (Telegram, Discord, and so on) that translates messages between an outside platform and the agent. The bundled ones live in <code>plugins/platforms/</code>.</td>
 </tr>
 <tr>
   <td><strong>Agent</strong></td>
@@ -136,11 +136,11 @@
 </tr>
 <tr>
   <td><strong>Delegation / subagent</strong></td>
-  <td>Spawning an isolated child agent with its own fresh context to handle a parallel workstream. Implemented in <code>tools/delegate_tool.py</code>.</td>
+  <td>Spawning an isolated child agent with its own fresh context to handle a parallel workstream. Implemented in <code>tools/delegate_task_tool.py</code>.</td>
 </tr>
 <tr>
   <td><strong>Footprint Ladder</strong></td>
-  <td>The project's decision tool for choosing the lightest way to add a capability, in order: config → skill → tool → plugin → MCP → core. Documented in <code>AGENTS.md</code>.</td>
+  <td>The project's decision tool for choosing the lightest way to add a capability, in order: extend existing code → CLI command + skill → service-gated tool → plugin (including MCP servers) → core tool. Documented in <code>AGENTS.md</code>.</td>
 </tr>
 <tr>
   <td><strong>Frontmatter</strong></td>
@@ -148,7 +148,7 @@
 </tr>
 <tr>
   <td><strong>Gateway</strong></td>
-  <td>The single process that lets the agent live on many messaging platforms at once. It is the home of the platform adapters in <code>gateway/</code>.</td>
+  <td>The single process that lets the agent live on many messaging platforms at once. It lives in <code>gateway/</code> and runs one adapter per platform.</td>
 </tr>
 <tr>
   <td><strong>Hook</strong></td>
@@ -160,7 +160,7 @@
 </tr>
 <tr>
   <td><strong>MCP (Model Context Protocol)</strong></td>
-  <td>An open standard for plugging external tool "servers" into any AI host. Hermes is both an MCP client and an MCP server. See <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</td>
+  <td>An open standard for plugging external tool "servers" into any AI host. Hermes is an MCP client, and can act as an MCP server through the <code>mcp-serve</code> plugin. See <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</td>
 </tr>
 <tr>
   <td><strong>MEMORY.md</strong></td>
@@ -192,7 +192,7 @@
 </tr>
 <tr>
   <td><strong>Registry</strong></td>
-  <td>The mechanism through which tools self-register at import time, so the agent discovers them automatically. See <code>tools/registry.py</code>.</td>
+  <td>The mechanism through which tools self-register at import time. It imports the modules named in its <code>_TOOL_MODULES</code> list. See <code>tools/registry.py</code>.</td>
 </tr>
 <tr>
   <td><strong>Session</strong></td>
@@ -208,7 +208,7 @@
 </tr>
 <tr>
   <td><strong>Toolset</strong></td>
-  <td>A named bundle of tools, which can itself include other bundles. Defined in <code>toolsets.py</code>.</td>
+  <td>A named bundle of tools, which can itself include other bundles. Defined in <code>tools/toolsets.py</code>.</td>
 </tr>
 <tr>
   <td><strong>Trajectory</strong></td>
@@ -220,7 +220,7 @@
 </tr>
 <tr>
   <td><strong>YOLO mode</strong></td>
-  <td>A setting (<code>HERMES_YOLO_MODE</code>) that bypasses command-approval prompts. Useful for sandboxes and automation, but dangerous on a real machine. See <code>tools/approval.py</code>.</td>
+  <td>A setting (<code>HERMES_YOLO_MODE</code>) that bypasses command-approval prompts. Useful for sandboxes and automation, but dangerous on a real machine. See <code>approval/gate.py</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -252,5 +252,7 @@
 <script src="/assets/js/theme-toggle.js" defer></script>
 <script src="/assets/js/email-capture.js" defer></script>
 <script src="/assets/js/masthead-fetch.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
 </body>
 </html>

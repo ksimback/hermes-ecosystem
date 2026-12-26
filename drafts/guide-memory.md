@@ -50,7 +50,7 @@ Note: if you already understand the out of box setup or want to skip to the opti
 
 ## The two markdown files
 
-When you install Hermes, it creates two text files in your home directory at ~/.hermes/:
+When you install Hermes, it creates two text files in ~/.hermes/memories/ in your home directory:
 
 MEMORY.md - the agent's general knowledge notebook. Project context, technical decisions, things worth remembering across sessions. Capped at about 2,200 characters, roughly a paragraph and a half.
 
@@ -76,7 +76,7 @@ A related point of confusion worth clearing up before we go on: v0.12 introduced
 
 The two markdown files are the agent's always-visible notes. The database is the agent's full archive of everything that has ever happened.
 
-Hermes stores every session in a SQLite database file at ~/.hermes/hermes_state.db. Every user message, every agent response, every tool call, every reasoning step, plus economic data like token counts and dollar cost per session - all of it lands here. Default retention is 90 days; older sessions get pruned automatically every 24 hours unless you change the setting.
+Hermes stores every session in a SQLite database file at ~/.hermes/state.db. Every user message, every agent response, every tool call, every reasoning step, plus economic data like token counts and dollar cost per session - all of it lands here. Nothing is pruned by default. Set sessions.auto_prune to true to delete ended sessions that have been inactive for longer than sessions.retention_days (90 by default).
 
 This database is not auto-injected into prompts. It would be enormous - imagine pasting your entire chat history into every new conversation. Instead, the agent searches it on demand when it needs to find something specific.
 

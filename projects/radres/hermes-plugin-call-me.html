@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="radres/hermes-plugin-call-me — Hermes Atlas">
-<meta name="twitter:description" content="This Hermes plugin connects the agent to the /call-me phone app, letting approved phone numbers text the agent and receive replies. The agent can also call an…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-call-me&amp;subtitle=%2Fcall-me+for+Hermes+Agent%3A+text+your+agent+from+your+phone+%28iPhone+or+Android%29%2C+and+let+it+ring+you+and+hear+your+spoken+answer&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-plugin-call-me" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-plugin-call-me"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "This Hermes plugin connects the agent to the /call-me phone app, letting approved phone numbers text the agent and receive replies. The agent can also call an allowed number, speak a message, and return the person's spoken answer as a transcript.",
   "url": "https://hermesatlas.com/projects/radres/hermes-plugin-call-me",
   "codeRepository": "https://github.com/radres/hermes-plugin-call-me",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "radres",
     "url": "https://github.com/radres"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-plugin-call-me
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-plugin-call-me
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>/call-me for Hermes Agent</h2>
+    <h2 id="readme-call-me-for-hermes-agent">/call-me for Hermes Agent</h2>
 <p><strong>Text your Hermes agent from your phone. It texts back, and when a text is not
 enough it rings your phone, asks out loud, and turns your spoken answer into text.</strong></p>
 <p><strong>Install the /call-me phone app first. Nothing works without it:</strong>
@@ -189,7 +198,7 @@ Hermes:             "Done, I'll text you at 9."
 Hermes (spoken):    "The plumber opens at 9. Want me to draft the message?"
 you:                "Yes, ask about Thursday"
 </code></pre>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <ol>
 <li><p>Install /call-me on each phone that should reach the agent:
 <a href="https://callmemcp.com/go/hermes">App Store</a> or
@@ -214,7 +223,7 @@ hermes gateway restart
 </ol>
 <p>On first start the agent texts each listed number a short hello. That thread is
 the agent: reply to it to talk to Hermes.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <table>
 <thead>
 <tr>
@@ -261,7 +270,7 @@ the agent: reply to it to talk to Hermes.</p>
 </tbody></table>
 <p>Numbers can be written with dashes or spaces (<code>555-123-4567</code>); the plugin and the
 gateway's own sender check both compare digits only.</p>
-<h4>Gateway status lines stay off the phone</h4>
+<h4 id="readme-gateway-status-lines-stay-off-the-phone">Gateway status lines stay off the phone</h4>
 <p>Hermes sends its own lifecycle and progress lines through every platform: "Hermes
 is restarting", "Gateway online", "Working — 3 min", provider retry ladders, the
 self-improvement summary. On a phone each one is a notification. The plugin does
@@ -271,7 +280,7 @@ restart notification for this platform. A line that says the request failed
 what was asked. The table is built from Hermes's own locales
 (<code>hermes_status.json</code>, every language Hermes ships); anything it does not match
 exactly is treated as a real message and sent.</p>
-<h3>Security model</h3>
+<h3 id="readme-security-model">Security model</h3>
 <ul>
 <li><strong>Deny by default.</strong> Inbound messages are accepted only from numbers in
 <code>CALLME_ALLOWED_USERS</code>. Pairing codes are not used.</li>
@@ -285,7 +294,7 @@ or ring a stranger.</li>
 <li>A /call-me number is a capability: anyone who knows it can text or ring that
 phone through the service. Treat the numbers in <code>.env</code> like any other secret.</li>
 </ul>
-<h3>What this plugin does that you should know about</h3>
+<h3 id="readme-what-this-plugin-does-that-you-should-know-about">What this plugin does that you should know about</h3>
 <ul>
 <li><strong>Network calls.</strong> It talks to the /call-me service at <code>https://callmemcp.com/aiphone</code>
 (operated by the plugin author) and nowhere else. It creates one agent session
@@ -310,10 +319,10 @@ agent goes quiet on an open line, /call-me says goodbye and ends the call
 itself after two minutes.</li>
 <li>No shell commands, no telemetry, no self-update.</li>
 </ul>
-<h3>Cost</h3>
+<h3 id="readme-cost">Cost</h3>
 <p>/call-me is a subscription app on the receiving phone. The plugin itself is free
 and MIT-licensed.</p>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">PYTHONPATH=/path/to/hermes-agent /path/to/hermes-agent/.venv/bin/python -m unittest discover -s tests
 hermes plugins validate .
 </code></pre>
@@ -330,37 +339,37 @@ network or a real phone.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -371,7 +380,6 @@ network or a real phone.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

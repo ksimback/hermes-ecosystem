@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hiutaky/token-saver — Hermes Atlas">
-<meta name="twitter:description" content="Token Saver is a Hermes Agent plugin that calculates the hypothetical cost of local AI inference based on live OpenRouter pricing. It tracks token usage from…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=token-saver&amp;subtitle=Hermes+Agent+plugin%3A+measure+the+money+your+local+%28free%29+AI+saves+you+vs+OpenRouter+pricing&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "token-saver" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "token-saver"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Token Saver is a Hermes Agent plugin that calculates the hypothetical cost of local AI inference based on live OpenRouter pricing. It tracks token usage from local providers like Ollama and LM Studio to visualize simulated savings through a web dashboard, TUI widget, and slash commands.",
   "url": "https://hermesatlas.com/projects/Hiutaky/token-saver",
   "codeRepository": "https://github.com/Hiutaky/token-saver",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Hiutaky",
     "url": "https://github.com/Hiutaky"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>token-saver
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>token-saver
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>💸 Token Saver</h2>
+    <h2 id="readme--token-saver">💸 Token Saver</h2>
 <p><strong>See how much money your local (free) AI actually saves you.</strong></p>
 <p>Token Saver is a drop-in <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a> plugin.
 If you run Hermes on a <strong>local model</strong> — Ollama, LM Studio, llama.cpp, or any
@@ -164,7 +173,7 @@ per-request token usage into the <strong>dollar amount it would have cost on hos
 pricing</strong>, and shows you the gap: <em>that's what you just saved.</em></p>
 <p>No keys. No telemetry. No build step. Pure stdlib, all local. (◕‿◕)</p>
 <hr>
-<h3>Why "saver"?</h3>
+<h3 id="readme-why-saver">Why "saver"?</h3>
 <p>Running a model locally is free — but "free" is hard to feel. You type, the
 model answers, and nothing on your bill changes. You never see the value.</p>
 <p>Token Saver makes the value visible. It prices every request you make with the
@@ -179,7 +188,7 @@ accumulates the hypothetical cost across your session, and shows it three ways:<
 been spent if you were paying for this inference. Since your local inference
 costs you nothing, <strong>that number is your savings.</strong></p>
 <hr>
-<h3>How the numbers are computed</h3>
+<h3 id="readme-how-the-numbers-are-computed">How the numbers are computed</h3>
 <p>Honesty about the math, because it's the whole point:</p>
 <ul>
 <li><strong>Input / output tokens</strong> are read from your provider's usage block. For
@@ -198,11 +207,11 @@ so per-slot cost tracks how you actually use the model.</li>
 your provider's real usage. It is a yardstick.</li>
 </ul>
 <hr>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>You need <a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">Hermes Agent</a>
 already installed. There are no Python dependencies to install (stdlib only)
 and nothing to compile — the dashboard ships as plain JS.</p>
-<h4>Option A — one command (recommended)</h4>
+<h4 id="readme-option-a--one-command-recommended">Option A — one command (recommended)</h4>
 <pre><code class="language-bash">hermes plugins install Hiutaky/token-saver
 hermes plugins enable token-saver
 </code></pre>
@@ -210,7 +219,7 @@ hermes plugins enable token-saver
 <code>~/.hermes/plugins/</code> and <code>hermes plugins enable</code> adds it to your
 <code>plugins.enabled</code> allow-list (Hermes only loads plugins that are explicitly
 enabled).</p>
-<h4>Option B — manual clone</h4>
+<h4 id="readme-option-b--manual-clone">Option B — manual clone</h4>
 <pre><code class="language-bash">git clone https://github.com/Hiutaky/token-saver ~/.hermes/plugins/token-saver
 </code></pre>
 <p>then enable it:</p>
@@ -221,7 +230,7 @@ enabled).</p>
   enabled:
     - token-saver
 </code></pre>
-<h4>Restart</h4>
+<h4 id="readme-restart">Restart</h4>
 <p>Hermes loads plugins at startup. <strong>Restart your Hermes session</strong> (or run
 <code>hermes dashboard</code> again) after installing so the tracker starts.</p>
 <blockquote>
@@ -231,8 +240,8 @@ its data is carried over automatically on first start — nothing to migrate by
 hand.</p>
 </blockquote>
 <hr>
-<h3>Use it</h3>
-<h4>The dashboard (the good part)</h4>
+<h3 id="readme-use-it">Use it</h3>
+<h4 id="readme-the-dashboard-the-good-part">The dashboard (the good part)</h4>
 <p>Open the Hermes web dashboard (<code>hermes dashboard</code>) and find the
 <strong>Token Saver</strong> tab. It shows:</p>
 <ul>
@@ -246,11 +255,11 @@ priced with the session's measured input:output ratio. A grey <strong>"earlier"<
 bar holds any usage outside the recent window, and a <strong>Total</strong> row ties the
 bars back to the headline number.</li>
 </ul>
-<h4>The slash command</h4>
+<h4 id="readme-the-slash-command">The slash command</h4>
 <pre><code>/token-saver           # live session report
 /token-saver refresh   # re-fetch OpenRouter prices now
 </code></pre>
-<h4>The TUI status widget (optional)</h4>
+<h4 id="readme-the-tui-status-widget-optional">The TUI status widget (optional)</h4>
 <p>A compact status card that shows your current simulated savings live in the
 TUI dock. The plugin ships it bundled (<code>tui-widget/token-saver.mjs</code>) and
 installs it into <code>~/.hermes/tui-widgets/</code> automatically on startup — <strong>no
@@ -261,7 +270,7 @@ run:</p>
 <p>The widget reads the local loopback snapshot served by the plugin
 (<code>127.0.0.1:8791</code>) — no data ever leaves your machine.</p>
 <hr>
-<h3>Where data lives</h3>
+<h3 id="readme-where-data-lives">Where data lives</h3>
 <ul>
 <li><strong>Session state &amp; snapshot:</strong> <code>~/.hermes/plugin-data/token-saver/</code>
 (<code>state.json</code> = current session aggregates, <code>snapshot.json</code> = the loopback
@@ -274,14 +283,14 @@ endpoint (<code>127.0.0.1:8791</code>) for the UI; it is not reachable from the 
 No API keys, no credentials, no connection strings — the only network call it
 makes is a public GET to OpenRouter's public pricing catalog.</p>
 <hr>
-<h3>Uninstall</h3>
+<h3 id="readme-uninstall">Uninstall</h3>
 <pre><code class="language-bash">hermes plugins remove token-saver
 </code></pre>
 <p>This removes the plugin and its <code>~/.hermes/plugin-data/token-saver/</code> data.
 Removing the widget is just deleting the <code>widgets.token-saver</code> line from your
 config.</p>
 <hr>
-<h3>How it fits in Hermes</h3>
+<h3 id="readme-how-it-fits-in-hermes">How it fits in Hermes</h3>
 <ul>
 <li>It hooks <code>post_api_request</code> to capture usage (read-only; it never modifies
 your requests or responses).</li>
@@ -293,7 +302,7 @@ to break and nothing for Hermes to auto-install.</li>
 <p><strong>MIT licensed.</strong> Do whatever you want with it — just tell us if you build
 something cool with it.</p>
 <hr>
-<h3>Project layout</h3>
+<h3 id="readme-project-layout">Project layout</h3>
 <pre><code>token-saver/
 ├── plugin.yaml          # native plugin manifest (hooks, command, deps)
 ├── __init__.py          # tracker: post_api_request hook, loopback bridge,
@@ -325,37 +334,37 @@ Nous Research Discord (<code>#plugins-skills-and-skins</code>). ★</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -366,7 +375,6 @@ Nous Research Discord (<code>#plugins-skills-and-skins</code>). ★</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

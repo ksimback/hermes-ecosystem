@@ -13,13 +13,13 @@ Two paths that are explicitly **unsupported**: `brew install hermes-agent` and `
 
 This guide covers Hermes Agent **v1.1.1**.
 
-## Intel Macs are unsupported
+## Intel Macs: CLI installer only
 
-The official support matrix lists **macOS on Intel (x86) processors as unsupported** — only Apple Silicon is Tier 1. If you're on an Intel Mac, the practical alternatives are running Hermes on a Linux box/VPS you SSH into, or the Docker image (Tier 1 on x86_64) on other hardware. Don't expect the installer to keep working on Intel.
+The desktop app needs **Apple Silicon and macOS 13 or later**. On an Intel Mac, or on macOS 12 or earlier, the official platform docs say to use the `install.sh` CLI installer instead. Tier 1 names Apple Silicon only.
 
 ## Prerequisites
 
-Just **Git** (`git --version`). The installer handles the rest: `uv`, Python 3.14 (no sudo), Node.js 26 (existing Node 22.22+/24.11+/26+ is used as-is), ripgrep, and ffmpeg. If you build the desktop app from source with `hermes desktop`, it also needs a working compiler toolchain to build native modules; the signed desktop package builds nothing on first launch.
+Just **Git** (`git --version`). The installer handles the rest: `uv`, Python 3.14 (no sudo), its own pinned Node.js 26 (a Node you already have is not used), ripgrep, and ffmpeg. If you build the desktop app from source with `hermes desktop`, it also needs a working compiler toolchain to build native modules; the signed desktop package builds nothing on first launch.
 
 ## Install and verify
 
@@ -40,7 +40,7 @@ If you installed CLI-only and want the app later: `hermes desktop` installs and 
 
 **Does Hermes work on Apple Silicon (M1, M2, M3, M4)?** Yes — macOS on Apple Silicon is Tier 1. The installer pulls native arm64 binaries; no Rosetta.
 
-**Does Hermes work on Intel Macs?** No — Intel Macs are explicitly listed as unsupported in the official platform matrix. Use a Linux machine, a VPS, or Docker on other hardware instead.
+**Does Hermes work on Intel Macs?** Yes, from the terminal: the platform docs send Intel Macs to the `install.sh` CLI installer. The desktop app is built for Apple Silicon only, and Tier 1 names Apple Silicon only.
 
 **Can I install Hermes with Homebrew?** No — `brew install hermes-agent` is an unsupported path per the official docs. Use the Desktop installer or the curl one-liner.
 

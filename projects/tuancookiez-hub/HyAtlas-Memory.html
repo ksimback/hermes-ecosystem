@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tuancookiez-hub/HyAtlas-Memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
+<meta name="description" content="HyAtlas Memory is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It supports layered memory, LLM-based extraction and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory">
 <meta property="og:title" content="tuancookiez-hub/HyAtlas-Memory — Hermes Atlas">
-<meta property="og:description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
+<meta property="og:description" content="HyAtlas Memory is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It supports layered memory, LLM-based extraction and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="tuancookiez-hub/HyAtlas-Memory — Hermes Atlas">
-<meta name="twitter:description" content="HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=HyAtlas-Memory&amp;subtitle=A+plugin+for+Hermes+to+connect+Hy-Memory+as+a+memory+provider+as+well+as+a+dashboard+view&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hyatlas-memory" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hyatlas-memory"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory#software",
   "name": "HyAtlas-Memory",
-  "description": "HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable extraction modes, search, and reversible memory retirement; the README states that the project is no longer maintained.",
+  "description": "HyAtlas Memory is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It supports layered memory, LLM-based extraction and recall, and reversible retirement of replaced or forgotten memories. The README says the project is no longer maintained.",
   "url": "https://hermesatlas.com/projects/tuancookiez-hub/HyAtlas-Memory",
   "codeRepository": "https://github.com/tuancookiez-hub/HyAtlas-Memory",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Go",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "tuancookiez-hub",
     "url": "https://github.com/tuancookiez-hub"
   },
@@ -141,10 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HyAtlas Memory is a Go memory server with an eight-layer memory model, local BGE-small embeddings, and an embedded vector store. It supports configurable extraction modes, search, and reversible memory retirement; the README states that the project is no longer maintained.</p>
+    <p class="summary-text">HyAtlas Memory is a Go memory server with an embedded vector store and in-process BGE-small embeddings. It supports layered memory, LLM-based extraction and recall, and reversible retirement of replaced or forgotten memories. The README says the project is no longer maintained.</p>
     <ul class="summary-highlights">
-      <li>Eight layers cover raw entries, facts, summaries, and more.</li>
-      <li>Uses in-process BGE-small embeddings and an embedded vector store.</li>
+      <li>Eight memory layers, from raw entries to entities and knowledge.</li>
+      <li>Supports Lite, Pro, and Ultra extraction modes.</li>
       <li>Retired memories can be restored.</li>
     </ul>
   </div>
@@ -156,29 +165,28 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <blockquote>
-<p>[!IMPORTANT]
-<strong>This project is no longer maintained.</strong> If anybody wants to take it over, feel free: fork it and carry on, or open an issue to let me know.</p>
+<p><strong>Important:</strong> <strong>This project is no longer maintained.</strong> If anybody wants to take it over, feel free: fork it and carry on, or open an issue to let me know.</p>
 </blockquote>
-<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/assets/hyatlas-v5.0.0-hero.png" alt="HyAtlas Memory 5.0: memory you can take back" loading="lazy" decoding="async"></p>
-<h2>HyAtlas Memory: memory you can take back</h2>
+<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/HEAD/assets/hyatlas-v5.0.0-hero.png" alt="HyAtlas Memory 5.0: memory you can take back" loading="lazy" decoding="async"></p>
+<h2 id="readme-hyatlas-memory-memory-you-can-take-back">HyAtlas Memory: memory you can take back</h2>
 <blockquote>
 <p><strong>One binary. Eight layers. Three extraction modes.</strong> One Go binary (the embedded release build is about 160 MB because it carries the BGE model), no Python at runtime, in-process BGE embeddings. Release binaries: <strong>Linux amd64 · macOS arm64 · Windows amd64</strong>. Other platforms build from source.</p>
 </blockquote>
 <p>HyAtlas is a complete rewrite of the HyAtlas memory system in pure Go (since v4.0). It replaces the Python floor (venv, zvec, Kuzu, FastAPI, HTTP embed subprocess) with a single binary: an embedded Chromem vector store, in-process BGE-small embeddings via onnxruntime-go, and LLM fact extraction, where <code>HYATLAS_MODE</code> sets how much the server reasons and <code>HYATLAS_SYNC_EXTRACT</code> sets whether a write waits for extraction. The 8-layer memory model (Profile · Raw · Fact · Summary · Knowledge · Schema · Intention · Entity) is implemented in full.</p>
-<p><strong>Current release:</strong> <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/releases/tag/v5.0.0">v5.0.0</a>, the stable floor; what it changes is in <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<p><strong>Current release:</strong> <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/releases/tag/v5.0.0">v5.0.0</a>, the stable floor; what it changes is in <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a>.</p>
 <p><strong>What it does, in short:</strong></p>
 <ul>
 <li><strong>Writing.</strong> Each conversation turn goes through one LLM call that extracts dated facts, updates or replaces older ones, open intentions with due dates, entity pages and reusable task experiences.</li>
 <li><strong>Remembering in the background.</strong> Summaries are written per episode of work. A background pass merges and retires stale facts (with a reason, reversible), and builds a knowledge graph and patterns that record the facts behind them.</li>
 <li><strong>Recall.</strong> Search understands dates ("last week") and the entities you name, finds long facts by any of their sentences, and shows what a fact replaced.</li>
 <li><strong>Reversible by design.</strong> Replaced, merged, dropped and forgotten memories are retired with a reason, not erased, and can be restored; a note you replace or remove with Hermes's memory tool is forgotten here too. Rows are deleted only when you ask: a delete by id, a bulk delete with <code>HYATLAS_ADMIN=on</code>, or opt-in raw retention.</li>
-<li><strong>Credentials.</strong> HyAtlas uses only the extraction key you give it (<code>llm_key</code>, or <code>HYATLAS_LLM_KEY</code>); it never reads another application's credentials or takes Hermes's sign-in token. The last Python release was <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/releases/tag/v3.5.0">v3.5.0</a> (Zvec/Kuzu); it is no longer maintained. <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/main/CHANGELOG.md">CHANGELOG.md</a> has the full history.</li>
+<li><strong>Credentials.</strong> HyAtlas uses only the extraction key you give it (<code>llm_key</code>, or <code>HYATLAS_LLM_KEY</code>); it never reads another application's credentials or takes Hermes's sign-in token. The last Python release was <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/releases/tag/v3.5.0">v3.5.0</a> (Zvec/Kuzu); it is no longer maintained. <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a> has the full history.</li>
 </ul>
-<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/docs/images/whats-new-5.png" alt="What's new in HyAtlas 5.0" loading="lazy" decoding="async"></p>
-<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/docs/images/modes.png" alt="Three modes across an eight-layer memory: Lite 1/8, Pro 6/8, Ultra 8/8" loading="lazy" decoding="async"></p>
-<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/docs/images/how-it-works.png" alt="How HyAtlas works: remember, reflect, remind" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/HEAD/docs/images/whats-new-5.png" alt="What's new in HyAtlas 5.0" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/HEAD/docs/images/modes.png" alt="Three modes across an eight-layer memory: Lite 1/8, Pro 6/8, Ultra 8/8" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/HEAD/docs/images/how-it-works.png" alt="How HyAtlas works: remember, reflect, remind" loading="lazy" decoding="async"></p>
 <hr>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code class="language-mermaid">flowchart TD
   H["Hermes turn (plugin)"] --&gt; A["POST /api/v1/add"]
   A --&gt; RAW["Embed + store L2 raw"]
@@ -250,7 +258,7 @@ Every LLM step goes to the endpoint you configure; nothing else leaves the machi
 <td>One page per thing that matters (a project, tool, person, place): its current state plus a dated history. Written by each extraction; a changed value moves the old one into history</td>
 </tr>
 </tbody></table>
-<h4>Stack</h4>
+<h4 id="readme-stack">Stack</h4>
 <ul>
 <li><strong>Vector store:</strong> <a href="https://github.com/philippgille/chromem-go">Chromem-go</a> v0.7.0 — embedded, disk-persisted, no server process</li>
 <li><strong>Embeddings:</strong> <code>bge/bge.go</code> — BGE-small-en-v1.5 (384-dim) via onnxruntime-go (cgo). WordPiece tokenizer, mean-pool, L2-normalize. No Python.</li>
@@ -258,7 +266,7 @@ Every LLM step goes to the endpoint you configure; nothing else leaves the machi
 <li><strong>Graph:</strong> <code>graph/graph.go</code> — exact-match traversal over JSON-persisted nodes and relations, scoped per owner</li>
 <li><strong>HTTP:</strong> Standard Go <code>net/http</code>. No framework.</li>
 </ul>
-<h4>Differences from v3.5 (historical)</h4>
+<h4 id="readme-differences-from-v35-historical">Differences from v3.5 (historical)</h4>
 <p>This table lists differences that the code in this repository shows. It does not
 include benchmark numbers.</p>
 <table>
@@ -295,7 +303,7 @@ include benchmark numbers.</p>
 <td>Reloads the doc index and graph from the data directory</td>
 </tr>
 </tbody></table>
-<h4>Repository layout</h4>
+<h4 id="readme-repository-layout">Repository layout</h4>
 <pre><code>cmd/hyatlas-go/   the server (package main): HTTP API, extraction, consolidation, search;
                   dashboard/dist is the embedded web dashboard
 bge/              in-process BGE-small embedder (onnxruntime-go)
@@ -306,8 +314,8 @@ scripts/          the one-line installer and the ONNX export script
 docs/             images and infographic sources
 </code></pre>
 <hr>
-<h3>Quick start (Linux / macOS / Windows)</h3>
-<h4>The one-liner (recommended)</h4>
+<h3 id="readme-quick-start-linux--macos--windows">Quick start (Linux / macOS / Windows)</h3>
+<h4 id="readme-the-one-liner-recommended">The one-liner (recommended)</h4>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/tuancookiez-hub/HyAtlas-Memory/main/scripts/install.sh | bash
 </code></pre>
 <p>The script looks for a prebuilt release asset for your platform
@@ -420,7 +428,7 @@ it asks nothing. Any <code>HYATLAS_MODE</code>, <code>HYATLAS_LLM_BASE</code>, <
 <p>The server's own variables (<code>HYATLAS_SYNC_EXTRACT</code>, <code>HYATLAS_CONSOLIDATE_*</code>,
 <code>HYATLAS_RAW_RETENTION</code>, and the rest) are listed in the configuration table below.</p>
 <hr>
-<h4>Manual install (3 steps)</h4>
+<h4 id="readme-manual-install-3-steps">Manual install (3 steps)</h4>
 <details>
 <summary><strong>Step 1 — Prerequisites</strong> (click to expand)</summary>
 
@@ -467,7 +475,7 @@ go build -tags embedded -o hyatlas-go ./cmd/hyatlas-go       # embedded build (a
 <code>bge-small-en-v1.5.onnx</code>, <code>bge-small-en-v1.5.onnx.data</code> (an empty file is fine),
 <code>vocab.txt</code>, and the onnxruntime library for your platform: <code>libonnxruntime.so</code>
 on Linux, <code>libonnxruntime.dylib</code> on macOS, <code>onnxruntime.dll</code> on Windows. See
-<a href="#model-assets">Model assets</a> for where to get them.</p>
+<a href="#readme-model-assets">Model assets</a> for where to get them.</p>
 </blockquote>
 </details>
 
@@ -509,7 +517,7 @@ the allowlist is refused with 403. A <code>null</code> or non-http(s) origin is 
 <p>Each write returns an <code>extraction_status</code>: <code>pending</code> (extraction runs in the
 background), <code>done</code> or <code>failed</code> (the write waited for extraction), <code>unconfigured</code>
 (no LLM endpoint, model or key), or <code>skipped</code> (lite mode).</p>
-<h4>Privacy — what leaves your machine</h4>
+<h4 id="readme-privacy--what-leaves-your-machine">Privacy — what leaves your machine</h4>
 <p>The server binds loopback only, but <strong>loopback is not the whole story</strong>, and the
 default configuration is not fully local:</p>
 <table>
@@ -1077,7 +1085,7 @@ picked up by the catch-up loop on the next start. A hard kill skips all of this,
 the Windows launcher (<code>hyatlas-go.ps1 stop</code>) and the Hermes plugin's stop on Windows
 call <code>POST /api/v1/flush</code> before they stop the process.</p>
 <hr>
-<h3>Model assets</h3>
+<h3 id="readme-model-assets">Model assets</h3>
 <p>The BGE-small model + the platform-matching onnxruntime shared library live in <code>models/</code> (gitignored). For a plain build, the server reads them at runtime. For an embedded build, <code>go:embed</code> bundles them into the binary at compile time from <code>cmd/hyatlas-go/models/</code> (copy the same files there before building), so the release binary (built with <code>-tags embedded</code>) needs no model folder at all.</p>
 <p><strong>Where a plain build looks</strong> (when <code>HYATLAS_MODEL_DIR</code> is unset), in order:</p>
 <ol>
@@ -1113,85 +1121,31 @@ call <code>POST /api/v1/flush</code> before they stop the process.</p>
 <li>onnxruntime 1.28.1: the release archives that <code>.github/workflows/release.yml</code> downloads, <code>onnxruntime-&lt;platform&gt;-1.28.1</code> from <a href="https://github.com/microsoft/onnxruntime/releases">microsoft/onnxruntime releases</a>. Take the <code>lib/</code> file for your platform (<code>onnxruntime.dll</code>, <code>libonnxruntime.so</code> or <code>libonnxruntime.dylib</code>).</li>
 </ul>
 <p><strong>To regenerate the ONNX from the HuggingFace model</strong>, see <code>scripts/export_bge_onnx.py</code>.</p>
-<h4>Version pins (critical)</h4>
+<h4 id="readme-version-pins-critical">Version pins (critical)</h4>
 <ul>
 <li><code>onnxruntime_go</code> <strong>v1.32.0</strong> — declares ONNX API 28</li>
 <li><code>onnxruntime</code> <strong>1.28.1</strong> shared library — must expose API 28</li>
 <li>The <code>.data</code> external weights resolve relative to the process <strong>CWD</strong>. The embedder <code>chdir</code>s to the model dir while it loads the model, then changes back.</li>
 </ul>
 <hr>
-<h3>What changed since v3.5.0</h3>
+<h3 id="readme-what-changed-since-v350">What changed since v3.5.0</h3>
 <ul>
 <li><strong>Pure Go rewrite</strong> — single binary (about 160 MB embedded release), no Python venv, no zvec, no Kuzu, no FastAPI</li>
 <li><strong>In-process BGE embeddings</strong> via onnxruntime-go (cgo) — no HTTP embed subprocess</li>
 <li><strong>L4 Summary enabled</strong> — was dormant in v3.5</li>
 <li><strong>L5 bitemporal graph (v4.1.0+)</strong> — every L5 relation carries its source L2 memory IDs plus a bitemporal timestamp; the <code>/api/v1/graph-as-of?ts=&lt;unix&gt;</code> endpoint lets you rewind the graph to any past moment.</li>
-<li><strong>Mind Palace (v4.1.0+)</strong> — a temporal visualization of the L5 knowledge graph in the Hermes Desktop <code>hyatlas</code> pane. Its design is in <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/main/plugins/hyatlas/desktop/SPEC.md"><code>plugins/hyatlas/desktop/SPEC.md</code></a>. The Desktop app itself is not part of this repository.</li>
+<li><strong>Mind Palace (v4.1.0+)</strong> — a temporal visualization of the L5 knowledge graph in the Hermes Desktop <code>hyatlas</code> pane. Its design is in <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory/blob/HEAD/plugins/hyatlas/desktop/SPEC.md"><code>plugins/hyatlas/desktop/SPEC.md</code></a>. The Desktop app itself is not part of this repository.</li>
 <li><strong>Living memory (v4.6.0–v4.7.x)</strong> — the Now page, L8 entity pages, usage learning, topic-clustered consolidation with drop reasons, guards and restore.</li>
 <li><strong>Precision per fact (v4.8.0)</strong> — event dates and date-aware search, updates with counts, intention due dates, episode summaries, history on read, near-duplicate demotion, idle-time recency, and the localhost key hand-over that replaced reading <code>auth.json</code>.</li>
 <li><strong>A stable floor (v5.0.0)</strong> — turns that were never extracted are caught up, forgetting mirrored from Hermes's memory tool, linked facts and recurring events under <code>HYATLAS_RECONCILE</code>, the current session's intentions first, one alias rule everywhere, a clean shutdown, and a faster, inverted-index search.</li>
 <li><strong>Smarter recall (v4.9.0)</strong> — task experiences, schemas with evidence, long facts found by their sentences, an entity boost and graph-assisted recall, query-kind weighting, and an opt-in second reconcile call for local models.</li>
 </ul>
-<h3>API Reference</h3>
+<h3 id="readme-api-reference">API Reference</h3>
 <p>Base URL: <code>http://127.0.0.1:19528</code></p>
 <p>Method notes: the handlers read their parameters from the query string, the JSON
 body, or both. Where a method is shown, that is the one the Hermes plugin and the
 docs use. Some handlers also accept other methods, so check <code>routes()</code> in <code>cmd/hyatlas-go/server.go</code>
 if you depend on that. Every route is behind the Host/Origin guard described above.</p>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Path</th>
-<th>Parameters and response</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>GET</code></td>
-<td><code>/healthz</code></td>
-<td>Liveness. Returns <code>{"status":"ok"}</code>.</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/api/v1/status</code></td>
-<td><code>status</code>, <code>version</code>, <code>vdb</code>, <code>embed</code>, <code>llm</code> (<code>ok</code> | <code>unconfigured</code> | <code>unused</code>), <code>llm_model</code>, <code>llm_base</code>, <code>mode</code>, <code>mode_detail</code>, <code>uses_llm</code>, <code>extract_sync</code>, <code>write_pipeline</code> (<code>ok</code> or <code>degraded: …</code>), <code>writes</code>, <code>searches</code>, <code>layers</code> (per layer, live rows; L5 = graph node count), <code>graph_nodes</code>, <code>graph_edges</code>, <code>unextracted</code> (live raw rows that extraction has not reached; the catch-up loop works through them, and lite always reports 0), <code>consolidations</code> (<code>-1</code> without a slow path; resets on restart), <code>last_consolidated</code> (last report; omitted until a pass has run). <code>graph_nodes</code> and <code>graph_edges</code> count all owners.</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/api/v1/metrics</code></td>
-<td><code>layers</code>, <code>total</code>, <code>graph_nodes</code>, <code>graph_edges</code> (all owners).</td>
-</tr>
-<tr>
-<td><code>POST</code></td>
-<td><code>/api/v1/add</code></td>
-<td>Body: <code>text</code> (or <code>data</code>, required), <code>user_id</code>, <code>agent_id</code>, <code>session_id</code>, <code>metadata</code>. Returns <code>success</code>, <code>memory_id</code>, <code>extraction_status</code> (<code>done</code> | <code>failed</code> | <code>pending</code> | <code>unconfigured</code> | <code>skipped</code>). A missing text returns 400.</td>
-</tr>
-<tr>
-<td><code>POST</code></td>
-<td><code>/api/v1/search</code></td>
-<td>Body: <code>query</code> (required), <code>limit</code>, <code>layer</code>, <code>user_id</code> and <code>agent_id</code> (strings, as the Hermes plugin sends them), <code>user_ids</code> and <code>agent_ids</code> (arrays; only the first entry of each is used), <code>min_score</code> (float, overrides <code>HYATLAS_MIN_SCORE</code>; <code>0</code> disables the floor), <code>reader</code> (ranking: <code>legacy</code>, <code>hybrid_tag</code> or hybrid by default; see <em>Search</em>), <code>session_id</code> (the caller's session: its own L7 intentions rank above other sessions'). Returns <code>memories</code>: <code>pages</code>, <code>profile</code>, <code>proactive</code>, <code>experiences</code> and <code>normal</code> lists, each item with <code>memory_id</code>, <code>content</code>, <code>score</code>, <code>layer</code>, <code>gmt_created</code>, <code>user_id</code>, <code>agent_id</code>; <code>order</code>, the channel names in the order to show them (<code>now</code> first, then the channels); and <code>now</code> when the owner has a Now page.</td>
-</tr>
-<tr>
-<td><code>GET</code> or <code>POST</code></td>
-<td><code>/api/v1/list</code></td>
-<td>Query or body: <code>layer</code>, <code>user_id</code>, <code>agent_id</code>, <code>limit</code> (default 20), <code>offset</code>, <code>include_raw</code> (default on; <code>false</code> hides L2 rows when no layer is given), <code>include_superseded</code> (<code>true</code> also returns rows the ultra pass merged or dropped, with <code>invalid_at</code>, <code>superseded_by</code> and <code>superseded_how</code>, how the row was retired: <code>replaced</code>, <code>updated</code>, <code>merged</code>, <code>restated</code>, <code>dropped</code>, <code>done</code> or <code>forgotten</code>; <code>drop_reason</code> is added when there is one). A <code>user_id</code> lists the rows of every ID in its alias group. The string <code>all</code> is not special here. Returns <code>total</code>, <code>offset</code>, <code>limit</code>, <code>memories</code>, <code>layers</code>, <code>graph_nodes</code>, <code>graph_edges</code>.</td>
-</tr>
-<tr>
-<td><code>GET</code> or <code>POST</code></td>
-<td><code>/api/v1/graph</code></td>
-<td><code>node</code> (the L5 node ID), <code>user_id</code>, <code>agent_id</code>. Read from the query string or the JSON body; the body wins when both are set. <code>all</code> or empty means no owner filter. Returns <code>node</code>, <code>neighbors</code>, <code>node_count</code>, <code>edge_count</code> (for that owner), <code>extract_err</code>.</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/api/v1/edges</code></td>
-<td>Query: <code>n</code> (default 500), <code>k_semantic</code> (default 3), <code>user_id</code>, <code>agent_id</code> (<code>all</code> = no filter). Returns <code>nodes</code>, <code>knowledge</code> (L5 relations, each with <code>sources</code>), <code>co_session</code>, <code>semantic</code>, <code>total_edges</code>.</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/api/v1/learning/graph</code></td>
-<td>Query: <code>n</code>, <code>k_semantic</code>, <code>user_id</code>, <code>agent_id</code>. Returns the starmap feed: <code>nodes</code></td>
-</tr>
-</tbody></table>
 <hr>
 <p><em>README truncated. <a href="https://github.com/tuancookiez-hub/HyAtlas-Memory#readme">Continue reading on GitHub</a></em></p>
 </details>
@@ -1205,37 +1159,37 @@ if you depend on that. Every route is behind the Host/Origin guard described abo
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -1246,7 +1200,6 @@ if you depend on that. Every route is behind the Host/Origin guard described abo
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

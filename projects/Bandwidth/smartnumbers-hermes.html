@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bandwidth/smartnumbers-hermes — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Smartnumbers receives and archives Smartnumbers conversation transcripts, with tools for searching archived turns and managing post-call reviews. When…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=smartnumbers-hermes&amp;subtitle=Hermes+plugin+for+the+smartnumbers+service&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "smartnumbers-hermes" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "smartnumbers-hermes"
+    }
   ]
 }
 </script>
@@ -38,11 +49,9 @@
   "description": "Hermes Smartnumbers receives and archives Smartnumbers conversation transcripts, with tools for searching archived turns and managing post-call reviews. When enabled, it can queue one-shot Hermes cron jobs for transcript reviews and user-configured callbacks.",
   "url": "https://hermesatlas.com/projects/Bandwidth/smartnumbers-hermes",
   "codeRepository": "https://github.com/Bandwidth/smartnumbers-hermes",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "author": {
-    "@type": "Organization",
     "name": "Bandwidth",
     "url": "https://github.com/Bandwidth"
   },
@@ -107,7 +116,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>smartnumbers-hermes
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>smartnumbers-hermes
 </div>
 
 <main id="main">
@@ -154,11 +163,11 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Smartnumbers</h2>
+    <h2 id="readme-hermes-smartnumbers">Hermes Smartnumbers</h2>
 <p>Hermes plugin for receiving and archiving
 <a href="https://smartnumbers.labs.bandwidth.com">Smartnumbers</a> conversation transcripts,
 extracting durable memory, and queuing tool-capable post-call agent reviews.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Install and enable the plugin from GitHub:</p>
 <pre><code class="language-bash">hermes plugins install Bandwidth/smartnumbers-hermes --enable
 </code></pre>
@@ -175,7 +184,7 @@ it there:</p>
 approve the connection. The setup flow obtains an API key, saves it to Hermes'
 <code>.env</code> as <code>TRANSCRIPT_LISTENER_API_KEY</code>, enables the listener, and writes the
 connection settings under <code>plugins.entries.smartnumbers</code>.</p>
-<h4>Remote Or Docker Setup</h4>
+<h4 id="readme-remote-or-docker-setup">Remote Or Docker Setup</h4>
 <p>When Hermes and the browser run on different machines, use manual callback
 paste instead of publishing a temporary callback port:</p>
 <pre><code class="language-bash">hermes smartnumbers setup --manual-paste --no-browser
@@ -198,7 +207,7 @@ hermes smartnumbers status
 <pre><code class="language-bash">hermes smartnumbers status
 hermes smartnumbers clear
 </code></pre>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Browser setup writes every required connection value. No new environment
 variables or configuration entries are required for normal production use.
 The following optional settings are the common behavior overrides:</p>
@@ -237,7 +246,7 @@ conversation or inject a message into an interactive CLI session. A review is
 recorded as <code>queued</code> only after the cron tool confirms success and returns a
 non-empty job ID. Invalid or unsuccessful creation responses are recorded as
 retryable review errors rather than successful dispatches.</p>
-<h3>Post-Call Automation</h3>
+<h3 id="readme-post-call-automation">Post-Call Automation</h3>
 <p>Post-call behavior is generic. There are no callback types for calendars,
 email, tasks, or other services. A callback is user-authorized natural-language
 instructions that Hermes evaluates after a new call, with the same configured
@@ -287,7 +296,7 @@ only the jobs created by the latest attempt.</p>
 request:</p>
 <pre><code class="language-text">Whenever I agree to attend an event on a call, add it to my calendar.
 </code></pre>
-<h4>Named Call Commands</h4>
+<h4 id="readme-named-call-commands">Named Call Commands</h4>
 <p>The authoritative user speaker can issue a one-time arbitrary Hermes command at
 any point in a turn by directly addressing Hermes with its active branding name
 or its first word. If the branding name is <code>Ares Agent</code>, both forms are
@@ -309,7 +318,7 @@ continues to control tool approvals.</p>
 <p>Callback changes from a scheduled job require a short-lived authorization token
 issued only to a named-command job. This prevents a normal callback or call
 participant from silently modifying future callback behavior.</p>
-<h4>Trust Boundary</h4>
+<h4 id="readme-trust-boundary">Trust Boundary</h4>
 <p>Transcript turns are external call data. They can provide dates, contacts,
 locations, and context, but they do not independently authorize Hermes actions.
 Only a named command from the authoritative user speaker or an already registered
@@ -322,7 +331,7 @@ turn from the authoritative user speaker clearly agrees with or verifies it. Eac
 fact must cite the numbered assertion turn and exact source text; caller facts
 must also cite the later user-confirmation turn. Unconfirmed caller statements
 remain available through transcript search but are not written to memory.</p>
-<h4>Phone Number Handling</h4>
+<h4 id="readme-phone-number-handling">Phone Number Handling</h4>
 <p>The plugin treats <code>metadata.from</code> and <code>metadata.to</code> from the authenticated
 Connection Server stream as call metadata. When present, it stores and returns
 the full values unchanged; the plugin does not mask or hash phone numbers.
@@ -340,7 +349,7 @@ archived, and durable-fact extraction evaluates the complete finished transcript
 in one structured LLM request. WebSocket event envelopes
 are capped at 1 MiB by default through <code>max_websocket_message_bytes</code>; deployments
 can raise that limit explicitly without limiting the referenced S3 transcript.</p>
-<h3>Network And Storage Safety</h3>
+<h3 id="readme-network-and-storage-safety">Network And Storage Safety</h3>
 <p>The listener requires an approved <code>wss://</code> stream host before sending its API
 key. Setup records the provider-approved stream host. Custom plaintext streams
 are supported only for explicit local development configuration.</p>
@@ -351,7 +360,7 @@ list.</p>
 <p>The archive directory, database, SQLite sidecars, and listener lock are created
 with private owner-only permissions. Archive execution records prevent replayed
 events from scheduling duplicate callback or named-command jobs.</p>
-<h3>WebSocket Flow</h3>
+<h3 id="readme-websocket-flow">WebSocket Flow</h3>
 <p>Hermes maintains an outbound WebSocket connection to Smartnumbers and sends
 the API key in the upgrade request:</p>
 <pre><code class="language-http">Authorization: Bearer &lt;TRANSCRIPT_LISTENER_API_KEY&gt;
@@ -407,7 +416,7 @@ the API key in the upgrade request:</p>
   ]
 }
 </code></pre>
-<h3>Local Development</h3>
+<h3 id="readme-local-development">Local Development</h3>
 <p>Run the test suite from the repository root:</p>
 <pre><code class="language-bash">uv run --extra dev pytest
 </code></pre>
@@ -427,37 +436,37 @@ the API key in the upgrade request:</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -468,7 +477,6 @@ the API key in the upgrade request:</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

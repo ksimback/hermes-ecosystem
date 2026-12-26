@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="dosbox-automation/dosbox-mcp — Hermes Atlas">
-<meta name="twitter:description" content="dosbox-mcp is an MCP server that connects an MCP-capable agent to a running dosbox-automation emulator. Its tools support session control, screen text and…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=dosbox-mcp&amp;subtitle=MCP+server+for+driving+dosbox-automation+from+Claude+Code+and+other+AI+tools.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "dosbox-mcp" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "dosbox-mcp"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "dosbox-mcp is an MCP server that connects an MCP-capable agent to a running dosbox-automation emulator. Its tools support session control, screen text and captures, video recording, Lua scripting, keyboard and mouse input, and memory access.",
   "url": "https://hermesatlas.com/projects/dosbox-automation/dosbox-mcp",
   "codeRepository": "https://github.com/dosbox-automation/dosbox-mcp",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/GPL-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "dosbox-automation",
     "url": "https://github.com/dosbox-automation"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>dosbox-mcp
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>dosbox-mcp
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>dosbox-mcp</h2>
+    <h2 id="readme-dosbox-mcp">dosbox-mcp</h2>
 
 
 <p>MCP server for <a href="https://dosbox-automation.org">dosbox-automation</a>:
@@ -167,15 +176,15 @@ version 0.85.0. This bridge connects any MCP-capable agent (Claude Code,
 Claude Desktop, or anything that speaks the Model Context Protocol) to a
 running emulator. The agent can type into DOS programs, read the screen,
 capture frames and video, run sandboxed Lua scripts, and inspect memory.</p>
-<h3>Getting started</h3>
+<h3 id="readme-getting-started">Getting started</h3>
 <p>You need the emulator, this bridge, and an MCP client such as Claude
 Code or Claude Desktop. The bridge runs on Python 3.11 or newer.</p>
-<h4>1. Get dosbox-automation</h4>
+<h4 id="readme-1-get-dosbox-automation">1. Get dosbox-automation</h4>
 <p>Download from the <a href="https://github.com/dosbox-automation/dosbox-automation/releases">releases page</a>
 or build from source. Linux and Windows builds are on the releases page;
 on macOS you build from source. The <a href="https://dosbox-automation.org">manual</a>
 has the platform-specific setup.</p>
-<h4>2. Enable the API</h4>
+<h4 id="readme-2-enable-the-api">2. Enable the API</h4>
 <p>Open the primary config file. It lives at
 <code>~/.config/dosbox-automation/dosbox-automation.conf</code> on Linux,
 <code>%LOCALAPPDATA%\dosbox-automation\</code> on Windows and
@@ -193,7 +202,7 @@ the path as <code>C:\Users\you\dos</code>.</p>
 <p>Start dosbox-automation. The DOS prompt appears in its window. To check
 the API is up, open <a href="http://localhost:8386/">http://localhost:8386/</a> in a browser: the API's
 documentation page answers.</p>
-<h4>3. Install the bridge</h4>
+<h4 id="readme-3-install-the-bridge">3. Install the bridge</h4>
 <p>Pick one:</p>
 <pre><code>pipx install dosbox-mcp
 </code></pre>
@@ -205,7 +214,7 @@ folder, and step 4 needs its full path.</p>
 <p>You never start the bridge by hand. Your MCP client launches it when a
 conversation begins and stops it afterwards. Run in a terminal, it
 waits silently for a client that never comes.</p>
-<h4>4. Register with your MCP client</h4>
+<h4 id="readme-4-register-with-your-mcp-client">4. Register with your MCP client</h4>
 <p>Claude Code, available in every project directory:</p>
 <pre><code>claude mcp add --scope user dosbox -- dosbox-mcp
 </code></pre>
@@ -230,7 +239,7 @@ the emulator writes the token under its own config folder from step 2,
 in a <code>webserver</code> subfolder; point the bridge at that file with the
 <code>DOSBOX_TOKEN_FILE</code> environment variable or the <code>token_file</code> setting
 (see Configuration).</p>
-<h4>5. Hello world</h4>
+<h4 id="readme-5-hello-world">5. Hello world</h4>
 <p>Start a new conversation with your agent and ask it something like:</p>
 <blockquote>
 <p>Type DIR in the DOS prompt and tell me what files you see.</p>
@@ -241,7 +250,7 @@ folders you listed in step 2, run and install programs, capture
 screenshots, search memory for values, or write Lua scripts that
 automate entire workflows. The <code>bridge_status</code> tool confirms the
 connection if you want to check first.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Optional. Write a commented config file to tune the port, spawn an
 emulator on demand, or limit what an agent may do:</p>
 <pre><code>dosbox-mcp setup --init
@@ -250,26 +259,26 @@ emulator on demand, or limit what an agent may do:</p>
 variables <code>DOSBOX_API_URL</code>, <code>DOSBOX_API_TOKEN</code> and <code>DOSBOX_TOKEN_FILE</code>
 override it. The bridge talks to loopback addresses only; it will not
 reach out to a remote machine.</p>
-<h3>What the agent gets</h3>
+<h3 id="readme-what-the-agent-gets">What the agent gets</h3>
 <p>Tools for session control, screen text and captures, video recording,
 Lua scripting, keyboard and mouse input, and memory access. You choose
 how much reach an agent has, from read-only observation to full
 control.</p>
-<h3>An open protocol</h3>
+<h3 id="readme-an-open-protocol">An open protocol</h3>
 <p>The contract between this bridge and the emulator is written down in
-<a href="https://github.com/dosbox-automation/dosbox-mcp/blob/main/PROTOCOL.md">PROTOCOL.md</a> and versioned independently. dosbox-automation
+<a href="https://github.com/dosbox-automation/dosbox-mcp/blob/HEAD/PROTOCOL.md">PROTOCOL.md</a> and versioned independently. dosbox-automation
 is the reference implementation; any DOSBox variant that speaks the
 protocol works with this bridge.</p>
-<h3>In the box</h3>
+<h3 id="readme-in-the-box">In the box</h3>
 <p>Like the games it drives, this one ships with its paper. The <code>feelies/</code>
 folder holds the manual, a reference card for every tool, an install
 sheet, and a tech-support page.</p>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>Python 3.11 or newer</li>
 <li>A running dosbox-automation (0.84-da2 or newer) on the same machine</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>GPL-2.0-or-later: the license text is in LICENSE, which parts carry which
 license in NOTICE. The protocol specification (PROTOCOL.md) is licensed
 CC-BY-SA-4.0.</p>
@@ -287,37 +296,37 @@ signed off by a human developer.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -328,7 +337,6 @@ signed off by a human developer.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>
