@@ -1,8 +1,19 @@
 /* =================================================================
    Hermes Atlas — Inner Page Styles (v2 · Industrial Brutalist)
    Loaded by every page except the homepage.
-   Source of truth: DESIGN.md §5 + mock-a-brutalist.html
+   Source of truth: DESIGN.md §5 (private operations vault)
    ================================================================= */
+
+/* ─── Section label ────────────────────────────────────────── */
+.section-label, .article-badge, .notfound .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+}
 
 /* ─── Breadcrumb ───────────────────────────────────────────── */
 .breadcrumb {
@@ -96,7 +107,7 @@
   gap: 12px;
   flex-wrap: wrap;
 }
-.btn-primary, .btn-secondary {
+.btn-primary, .btn-secondary, .article-footer .cta, .notfound .back {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -106,24 +117,24 @@
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   display: inline-block;
 }
-.btn-primary {
+.btn-primary, .article-footer .cta, .notfound .back {
   color: var(--bg);
   background: var(--accent);
 }
-.btn-primary:hover { background: var(--accent-dim); }
+.btn-primary:hover, .article-footer .cta:hover, .notfound .back:hover { background: var(--accent-dim); }
 .btn-secondary {
   border: 1px solid var(--rule-strong);
 }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ─── Handbook mention ─────────────────────────────────────── */
-.handbook-mention {
+/* ─── Handbook mention + install box panels ────────────────── */
+.handbook-mention, .install-box {
   margin: 0 40px 24px;
   padding: 16px 20px;
   border-left: 3px solid var(--accent);
-  background: var(--surface, rgba(212, 154, 79, 0.06));
+  background: rgba(212, 154, 79, 0.06);
 }
-.handbook-mention .hm-label {
+.handbook-mention .hm-label, .install-box .ib-label {
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
@@ -144,27 +155,13 @@
   line-height: 1.55;
 }
 @media (max-width: 768px) {
-  .handbook-mention { margin: 0 20px 20px; padding: 14px 16px; }
+  .handbook-mention, .install-box { margin: 0 20px 20px; padding: 14px 16px; }
 }
 
 /* ─── Install box (skills-hub enriched projects) ────────────
    Rendered on a project page only when data/skills.json carries a curated
-   entry for that repo. Same panel geometry as .handbook-mention so the two
-   stack cleanly when a project has both. */
-.install-box {
-  margin: 0 40px 24px;
-  padding: 16px 20px;
-  border-left: 3px solid var(--accent);
-  background: var(--surface, rgba(212, 154, 79, 0.06));
-}
-.install-box .ib-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
+   entry for that repo. */
+.install-box .ib-label { margin-bottom: 8px; }
 .install-box .ib-type {
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -207,9 +204,6 @@
   border-bottom: 1px solid var(--accent-dim);
 }
 .install-box .ib-more:hover { border-bottom-color: var(--accent); }
-@media (max-width: 768px) {
-  .install-box { margin: 0 20px 20px; padding: 14px 16px; }
-}
 
 /* ─── Summary block ────────────────────────────────────────── */
 .project-summary {
@@ -219,16 +213,7 @@
   grid-template-columns: 220px 1fr;
   gap: 40px;
 }
-.project-summary .section-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-  align-self: start;
-}
+.project-summary .section-label, .listicle .section-label { align-self: start; }
 .summary-text {
   font-size: 17px;
   line-height: 1.6;
@@ -399,16 +384,7 @@
   gap: 40px;
   border-bottom: 1px solid var(--rule);
 }
-.related .section-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-  margin-bottom: 6px;
-}
+.related .section-label { margin-bottom: 6px; }
 .related .section-sub {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -552,16 +528,6 @@
   grid-template-columns: 220px 1fr;
   gap: 40px;
 }
-.listicle .section-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-  align-self: start;
-}
 .listicle-entries {
   display: flex;
   flex-direction: column;
@@ -591,8 +557,8 @@
   text-wrap: pretty;
 }
 
+div.back-link { padding: 28px 40px; }
 .back-link {
-  padding: 28px 40px;
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
@@ -611,29 +577,6 @@
 /* ─── Utilities (replace former inline style= attributes; CSP hardening) ── */
 .text-right { text-align: right; }
 
-/* ─── Page footer (shared) ─────────────────────────────────── */
-.page-footer {
-  padding: 32px 40px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-mute);
-  letter-spacing: 0.05em;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.page-footer .fn-left::before {
-  content: '※';
-  color: var(--accent);
-  margin-right: 8px;
-}
-.page-footer a {
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--rule-strong);
-}
-.page-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
 /* ─── Article (reports) ────────────────────────────────────── */
 .article {
   padding: 64px 40px 48px;
@@ -645,16 +588,7 @@
   margin-bottom: 40px;
   border-bottom: 1px solid var(--rule-strong);
 }
-.article-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-bottom: 20px;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-}
+.article-badge { margin-bottom: 20px; }
 .article-header h1 {
   font-size: clamp(40px, 6vw, 72px);
   font-weight: 500;
@@ -752,7 +686,7 @@
 }
 .article figcaption {
   margin-top: 10px;
-  color: var(--ink-muted);
+  color: var(--ink-mute);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
@@ -782,6 +716,7 @@
   border-bottom: 1px solid var(--rule-strong);
 }
 .article table td:first-child { color: var(--ink); }
+.article table [align="right"], .article table .text-right { text-align: right; }
 .article-table-scroll {
   overflow-x: auto;
 }
@@ -801,20 +736,9 @@
   line-height: 1.6;
 }
 .article-footer .cta {
-  display: inline-block;
   margin-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--bg);
-  background: var(--accent);
-  padding: 12px 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   border-bottom: none;
-  transition: background 0.15s;
 }
-.article-footer .cta:hover { background: var(--accent-dim); border-bottom: none; }
 
 @media (max-width: 900px) {
   .article { padding: 40px 20px 32px; }
@@ -829,16 +753,7 @@
   gap: 64px;
   align-items: end;
 }
-.notfound .label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  margin-bottom: 14px;
-  border-left: 2px solid var(--accent);
-  padding-left: 10px;
-}
+.notfound .label { margin-bottom: 14px; }
 .notfound h1 {
   font-size: clamp(56px, 8vw, 112px);
   font-weight: 500;
@@ -859,19 +774,6 @@
   max-width: 42ch;
   margin-bottom: 18px;
 }
-.notfound .back {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--bg);
-  background: var(--accent);
-  padding: 12px 18px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  display: inline-block;
-  font-weight: 600;
-  transition: background 0.15s;
-}
-.notfound .back:hover { background: var(--accent-dim); }
 
 /* ─── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1100px) {
@@ -896,11 +798,13 @@
     padding: 40px 20px 32px;
     gap: 20px;
   }
-  .back-link { padding: 20px; }
-  .page-footer { padding: 24px 20px; }
+  div.back-link { padding: 20px; }
   .notfound {
     grid-template-columns: 1fr;
     padding: 48px 20px;
     gap: 24px;
   }
 }
+
+/* Report sources are long bare URLs; let them wrap on phones. */
+.source-list a { overflow-wrap: anywhere; }

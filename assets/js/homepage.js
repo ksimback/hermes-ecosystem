@@ -1,50 +1,23 @@
 (function() {
-  // ── Theme toggle ──
-  function renderThemeToggle() {
-    const toggle = document.getElementById('theme-toggle');
-    if (!toggle) return;
-    const current = document.documentElement.getAttribute('data-theme');
-    const isLight = current === 'light';
-    toggle.querySelector('.tt-light').classList.toggle('tt-active', isLight);
-    toggle.querySelector('.tt-dark').classList.toggle('tt-active', !isLight);
-    toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    toggle.setAttribute('title', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-  }
-  renderThemeToggle();
-
-  const themeToggle = document.getElementById('theme-toggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const next = current === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      renderThemeToggle();
-    });
-  }
-
   // ── Report banner dismiss ──
   const reportBanner = document.getElementById('report-banner');
   const reportBannerClose = document.getElementById('report-banner-close');
-  const BANNER_DISMISSED_KEY = 'hermes-banner-dismissed-state-of-hermes-september-2026';
 
   if (reportBanner) {
+    // Keyed by destination, so dismissing one banner never hides the next.
+    const dismissedKey = 'hermes-banner-dismissed:' + reportBanner.querySelector('a')?.getAttribute('href');
     try {
-      if (localStorage.getItem(BANNER_DISMISSED_KEY)) {
+      if (localStorage.getItem(dismissedKey)) {
         reportBanner.classList.add('hidden');
       }
     } catch {}
-  }
-  if (reportBannerClose) {
     reportBannerClose.addEventListener('click', () => {
       reportBanner.classList.add('hidden');
-      try { localStorage.setItem(BANNER_DISMISSED_KEY, '1'); } catch {}
+      try { localStorage.setItem(dismissedKey, '1'); } catch {}
     });
   }
 
   // ── Live ecosystem stats (masthead meta + stats row) ──
-  // Repo-row star/delta/trending updates moved to /assets/js/ecosystem.js
-  // with the catalog (homepage redesign) — this page only shows aggregates.
   async function fetchStars() {
     try {
       const [starsRes, historyRes] = await Promise.all([
@@ -100,9 +73,6 @@
       // Masthead meta
       const metaCount = document.getElementById('meta-count');
       if (metaCount && data.totals?.count) metaCount.textContent = data.totals.count + '·repos';
-
-      // Version is set by fetchVersion() from the authoritative release notes,
-      // not from /api/stars (whose GraphQL release field can null out / cache-lag).
 
       const metaAtlas = document.getElementById('meta-atlas');
       if (metaAtlas && data.atlas?.stars) {
@@ -162,6 +132,7 @@
   const WELCOME_MSG = "hi — i'm the hermes atlas assistant. ask me anything about hermes agent: tools, skills, comparisons, setup.";
 
   let chatHistory = [];
+  let chatRequest = null;
 
   function loadChatHistory() {
     try {
@@ -178,10 +149,7 @@
       const trimmed = chatHistory.slice(-CHAT_MAX_SAVED);
       localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(trimmed));
     } catch (e) {
-      // Previously `catch {}` swallowed everything — including
-      // QuotaExceededError on full-storage devices, where the user's
-      // chat history would silently vanish on reload. Logging gives at
-      // least a console signal so this isn't invisible if it ever fires.
+      // Full-storage devices lose the history on reload; say so in the console.
       if (e?.name === 'QuotaExceededError') {
         console.warn('[chat] localStorage quota exceeded — chat history will not persist this session');
       }
@@ -189,6 +157,8 @@
   }
 
   function clearChatHistory() {
+    // Otherwise an answer still streaming would be saved after the clear.
+    chatRequest?.abort();
     chatHistory = [];
     try { localStorage.removeItem(CHAT_STORAGE_KEY); } catch {}
     chatMessages.innerHTML = '';
@@ -258,27 +228,24 @@
     chatStarters.hidden = chatHistory.length > 0;
   }
 
-    for (const btn of chatStarters.querySelectorAll('.chat-starter')) {
-      btn.addEventListener('click', () => {
-        chatInput.value = btn.textContent.trim();
-        sendMessage();
-      });
-    }
+  for (const btn of chatStarters.querySelectorAll('.chat-starter')) {
+    btn.addEventListener('click', () => {
+      chatInput.value = btn.textContent.trim();
+      sendMessage();
+    });
+  }
 
   function initChat() {
+    appendStaticMessage('assistant', WELCOME_MSG);
     const saved = loadChatHistory();
-    if (saved && saved.length > 0) {
+    if (saved) {
       chatHistory = saved;
-      appendStaticMessage('assistant', WELCOME_MSG);
       for (const msg of saved) {
         appendStaticMessage(msg.role, msg.content, msg.model, msg.sources);
       }
-    } else {
-      appendStaticMessage('assistant', WELCOME_MSG);
     }
     syncStarters();
   }
-  initChat();
 
   // ── Panel open/close, focus management ──
   // The panel is a modal dialog: while it is open, Tab must not escape into the
@@ -302,24 +269,24 @@
 
   function openChat() {
     chatPanel.classList.add('open');
-    if (chatBtn) chatBtn.setAttribute('aria-expanded', 'true');
+    chatBtn.setAttribute('aria-expanded', 'true');
     syncStarters();
     chatInput.focus();
     chatMessages.scrollTop = chatMessages.scrollHeight;
   }
 
-  function closeChat({ restoreFocus = true } = {}) {
+  function closeChat() {
     if (!chatIsOpen()) return;
     chatPanel.classList.remove('open');
-      chatBtn.setAttribute('aria-expanded', 'false');
-      if (restoreFocus) chatBtn.focus();
+    chatBtn.setAttribute('aria-expanded', 'false');
+    chatBtn.focus();
   }
 
-    chatBtn.addEventListener('click', () => {
-      if (chatIsOpen()) closeChat();
-      else openChat();
-    });
-    chatClose.addEventListener('click', () => closeChat());
+  chatBtn.addEventListener('click', () => {
+    if (chatIsOpen()) closeChat();
+    else openChat();
+  });
+  chatClose.addEventListener('click', closeChat);
 
   document.addEventListener('keydown', (e) => {
     if (!chatIsOpen()) return;
@@ -349,15 +316,15 @@
       first.focus();
     }
   });
-    chatClear.addEventListener('click', () => {
-      if (chatHistory.length === 0 || confirm('clear conversation history?')) {
-        clearChatHistory();
-        chatInput.focus();
-      }
-    });
 
-  // Visible "working" state. Replaces the old 'searching the research...'
-  // text, which a screen reader read as if it were the answer.
+  chatClear.addEventListener('click', () => {
+    if (chatHistory.length === 0 || confirm('clear conversation history?')) {
+      clearChatHistory();
+      chatInput.focus();
+    }
+  });
+
+  // Visible "working" state; the text is for screen readers only.
   function buildLoadingSkeleton() {
     const wrap = document.createElement('span');
     wrap.className = 'chat-loading-dots';
@@ -392,6 +359,7 @@
     loadingEl.appendChild(buildLoadingSkeleton());
 
     const controller = new AbortController();
+    chatRequest = controller;
     const timeoutId = setTimeout(() => controller.abort(), 90000);
 
     try {
@@ -413,7 +381,6 @@
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let fullResponse = '';
-      let firstChunk = true;
 
       while (true) {
         const { done, value } = await reader.read();
@@ -422,14 +389,9 @@
         const cleaned = chunk.replace(/​/g, '');
         if (!cleaned) continue;
 
-        if (firstChunk) {
-          loadingEl.textContent = '';
-          loadingEl.classList.remove('loading');
-          firstChunk = false;
-        }
-
         fullResponse += cleaned;
         const displayText = fullResponse.replace(/‎__META__.*?__META__‎/, '');
+        loadingEl.classList.remove('loading');
         loadingEl.innerHTML = renderMarkdown(displayText);
         chatMessages.scrollTop = chatMessages.scrollHeight;
       }
@@ -472,16 +434,13 @@
     }
   }
 
-  if (chatSend) chatSend.addEventListener('click', sendMessage);
-  if (chatInput) chatInput.addEventListener('keydown', e => {
+  chatSend.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   });
 
   function appendMessage(role, text) {
-    const el = document.createElement('div');
-    el.className = 'chat-msg chat-' + role;
-    el.innerHTML = role === 'user' ? escapeHtml(text) : renderMarkdown(text);
-    chatMessages.appendChild(el);
+    const el = appendStaticMessage(role, text);
     chatMessages.scrollTop = chatMessages.scrollHeight;
     return el;
   }
@@ -504,23 +463,93 @@
     return 'powered by ' + lastPart;
   }
 
+  // Everything below works on text that is already HTML-escaped, so only the
+  // tags these functions add become markup: a model reply carrying <script> or
+  // <img onerror=...> (prompt injection, poisoned context) stays inert text.
   function renderMarkdown(text) {
-    // Escape HTML before applying any markdown regex. Without this, an
-    // LLM that emits <script> or <img onerror=...> — whether through
-    // prompt injection, RAG-poisoned context, or just an unlucky
-    // generation — would execute in the user's browser via .innerHTML.
-    // After escaping, only the wrappers we add below become real HTML.
-    return escapeHtml(text)
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\[Source: ([^\]]+)\]/g, '<span class="citation">$1</span>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, url) => {
-        // Whitelist URL schemes — block javascript:, data:, vbscript:.
-        // The URL was already escapeHtml'd above (so quotes are safe in
-        // the href attribute), but scheme validation is still required.
-        if (!/^(https?:|mailto:)/i.test(url)) return match;
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-      })
-      .replace(/\n/g, '<br>');
+    return renderBlocks(escapeHtml(text).split('\n'));
   }
+
+  // One pass, so markup is never inserted inside a link's href. Only http(s)
+  // and mailto URLs match, which keeps javascript: and data: links as text.
+  const INLINE = /`([^`]+)`|\*\*(.+?)\*\*|\[Source: ([^\]]+)\]|\[([^\]]+)\]\(((?:https?:|mailto:)(?:[^\s()]|\([^\s()]*\))+)\)/gi;
+
+  function renderInline(text) {
+    return text.replace(INLINE, (match, code, bold, source, label, url) => {
+      if (code) return `<code>${code}</code>`;
+      if (bold) return `<strong>${renderInline(bold)}</strong>`;
+      if (source) return `<span class="citation">${source}</span>`;
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer">${renderInline(label)}</a>`;
+    });
+  }
+
+  // The lookahead leaves a "* * *" rule as text.
+  const LIST_ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(?!\s|(?:[-*+]|\d{1,9}[.)])\s)(.*)/;
+  const indentOf = (line) => line.search(/\S|$/);
+  const dedent = (line, width) => line.slice(Math.min(width, indentOf(line)));
+  const isTableRule = (line) => /^[\s|:-]+$/.test(line || '') && line.includes('|') && line.includes('-');
+
+  function renderBlocks(lines) {
+    let html = '';
+    let paragraph = [];
+    let i = 0;
+
+    const flush = () => {
+      html += renderInline(paragraph.join('\n').trim()).replace(/\n/g, '<br>');
+      paragraph = [];
+    };
+    const skipBlank = (from) => {
+      while (from < lines.length && !lines[from].trim()) from++;
+      return from;
+    };
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const heading = line.match(/^#{1,6}\s+(.+)/);
+      const item = line.match(LIST_ITEM);
+
+      if (/^\s*```[^`]*$/.test(line)) {
+        flush();
+        const code = [];
+        // An unclosed fence is a reply still streaming: show what has arrived.
+        for (i++; i < lines.length && !/^\s*```\s*$/.test(lines[i]); i++) code.push(dedent(lines[i], indentOf(line)));
+        i++;
+        html += `<pre><code>${code.join('\n')}</code></pre>`;
+      } else if (heading) {
+        flush();
+        html += `<h4>${renderInline(heading[1])}</h4>`;
+        i++;
+      } else if (line.includes('|') && isTableRule(lines[i + 1])) {
+        flush();
+        const row = (source, tag) => `<tr>${source.trim().replace(/^\||\|$/g, '').split('|')
+          .map((cell) => `<${tag}>${renderInline(cell.trim())}</${tag}>`).join('')}</tr>`;
+        html += `<table>${row(line, 'th')}`;
+        for (i += 2; i < lines.length && lines[i].includes('|'); i++) html += row(lines[i], 'td');
+        html += '</table>';
+      } else if (item) {
+        flush();
+        const ordered = /\d/.test(item[2]);
+        const tag = ordered ? 'ol' : 'ul';
+        html += `<${tag}>`;
+        for (let m = item; m && /\d/.test(m[2]) === ordered; m = lines[i]?.match(LIST_ITEM)) {
+          const nested = [];
+          let next = skipBlank(++i);
+          while (next < lines.length && indentOf(lines[next]) > m[1].length) {
+            while (i <= next) nested.push(dedent(lines[i++], m[0].length - m[3].length));
+            next = skipBlank(i);
+          }
+          html += `<li${ordered ? ` value="${parseInt(m[2], 10)}"` : ''}>${renderBlocks([m[3], ...nested])}</li>`;
+          if (LIST_ITEM.test(lines[next])) i = next;
+        }
+        html += `</${tag}>`;
+      } else {
+        paragraph.push(line);
+        i++;
+      }
+    }
+    flush();
+    return html;
+  }
+
+  initChat();
 })();

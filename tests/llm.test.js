@@ -19,50 +19,32 @@ function llmResponse(content) {
 }
 
 test("callLLMJSON regenerates truncated JSON", async () => {
-  const originalFetch = globalThis.fetch;
   const responses = [
     llmResponse('{"summary":"truncated'),
     llmResponse('{"summary":"complete"}'),
   ];
   let calls = 0;
-  globalThis.fetch = async () => responses[calls++];
-
-  try {
-    const result = await callLLMJSON({
-      system: "system",
-      user: "user",
-      apiKey: "test",
-      jsonRetryDelaysMs: [0, 0],
-    });
-    assert.deepEqual(result, { summary: "complete" });
-    assert.equal(calls, 2);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+  const result = await withFetch(
+    async () => responses[calls++],
+    () => callLLMJSON({ system: "system", user: "user", apiKey: "test", jsonRetryDelaysMs: [0, 0] }),
+  );
+  assert.deepEqual(result, { summary: "complete" });
+  assert.equal(calls, 2);
 });
 
 test("callLLMJSON fails after bounded regeneration attempts", async () => {
-  const originalFetch = globalThis.fetch;
   let calls = 0;
-  globalThis.fetch = async () => {
-    calls++;
-    return llmResponse('{"still":"truncated');
-  };
-
-  try {
-    await assert.rejects(
-      callLLMJSON({
-        system: "system",
-        user: "user",
-        apiKey: "test",
-        jsonRetryDelaysMs: [0, 0],
-      }),
+  await withFetch(
+    async () => {
+      calls++;
+      return llmResponse('{"still":"truncated');
+    },
+    () => assert.rejects(
+      callLLMJSON({ system: "system", user: "user", apiKey: "test", jsonRetryDelaysMs: [0, 0] }),
       /Failed to parse JSON from LLM response/,
-    );
-    assert.equal(calls, 3);
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
+    ),
+  );
+  assert.equal(calls, 3);
 });
 
 function errorResponse(status, body = "upstream error") {
@@ -106,6 +88,47 @@ test("callLLM falls back when a model returns empty content", async () => {
   assert.equal(calls, 2);
 });
 
+test("callLLM falls back when the primary times out or drops the connection", async () => {
+  const sent = [];
+  const result = await withFetch(
+    async (_url, init) => {
+      sent.push(JSON.parse(init.body).model);
+      if (sent.length === 1) throw new DOMException("The operation timed out", "TimeoutError");
+      return llmResponse("from fallback");
+    },
+    () => callLLM({ system: "s", user: "u", apiKey: "test" }),
+  );
+  assert.equal(result, "from fallback");
+  assert.deepEqual(sent, [PRIMARY_MODEL, FALLBACK_MODELS[0]]);
+});
+
+test("callLLM retries a rate-limited primary even when the fallback model is gone", async () => {
+  let calls = 0;
+  const result = await withFetch(
+    async () => {
+      calls++;
+      if (calls === 1) return errorResponse(429);
+      if (calls === 2) return errorResponse(404);
+      return llmResponse("second round");
+    },
+    () => callLLM({ system: "s", user: "u", apiKey: "test" }),
+  );
+  assert.equal(result, "second round");
+  assert.equal(calls, 3);
+});
+
+test("callLLM does not retry when every model rejects the request", async () => {
+  let calls = 0;
+  await withFetch(
+    async () => {
+      calls++;
+      return errorResponse(400);
+    },
+    () => assert.rejects(callLLM({ system: "s", user: "u", apiKey: "test" }), (err) => err.status === 400),
+  );
+  assert.equal(calls, 2);
+});
+
 test("callLLM fails loud on out-of-funds instead of masking it with a fallback", async () => {
   let calls = 0;
   await withFetch(
@@ -134,4 +157,14 @@ test("chatRequestBody never disables reasoning on a reasoning-mandatory model", 
   // thinking out of `content`, headroom keeps it from eating the budget.
   assert.deepEqual(body.reasoning, { effort: "low", exclude: true });
   assert.ok(body.max_tokens > 100);
+});
+
+test("onModel names the model that answered", async () => {
+  const used = [];
+  await withFetch(
+    async (_url, init) =>
+      JSON.parse(init.body).model === PRIMARY_MODEL ? errorResponse(404) : llmResponse("ok"),
+    () => callLLM({ system: "s", user: "u", apiKey: "test", onModel: (model) => used.push(model) }),
+  );
+  assert.deepEqual(used, [FALLBACK_MODELS[0]]);
 });

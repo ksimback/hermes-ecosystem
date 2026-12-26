@@ -1,6 +1,6 @@
 /* =================================================================
    Hermes Atlas — Base Styles (v2 · Industrial Brutalist)
-   Universal: reset, body, links, grain overlay, motion guard, masthead.
+   Universal: reset, body, links, grain overlay, motion guard, masthead, footer.
    Google Fonts are loaded via <link rel="stylesheet"> in each HTML head
    (preconnect + stylesheet link — parallel-loadable, unlike CSS @import).
    Loaded by every page.
@@ -207,22 +207,40 @@ body::after {
   .mast-nav { gap: 14px; flex-wrap: wrap; }
 }
 
+/* ─── Page footer ──────────────────────────────────────────── */
+.page-footer {
+  padding: 32px 40px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.page-footer .fn-left::before {
+  content: '※';
+  color: var(--accent);
+  margin-right: 8px;
+}
+.page-footer a {
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.page-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 1100px) {
+  .page-footer { padding: 24px 20px; }
+}
+
 /* Star-the-repo CTA — shared across all page types */
 .mast-star {
   transition: color 0.15s;
 }
 .mast-star:hover { color: var(--accent); }
 
-.star-cta a {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.star-cta a:hover { color: var(--accent); }
-
-/* Email capture CTA — brutalist wrapper around Beehiiv iframe.
-   Used on homepage, handbook hub, vs-claude-code satellite, April report. */
+/* Email capture CTA — native form posting to /api/subscribe (Beehiiv behind it).
+   The text rules carry two classes so they beat `.article p` / `.article a`. */
 .email-cta {
   margin: var(--s-10) auto var(--s-6);
   padding: var(--s-6);
@@ -297,7 +315,7 @@ body::after {
   opacity: 0.55;
   cursor: not-allowed;
 }
-.email-cta-status {
+.email-cta .email-cta-status {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink-dim);
@@ -305,13 +323,13 @@ body::after {
   margin: var(--s-3) 0 0;
   letter-spacing: 0.02em;
 }
-.email-cta-status[data-status="success"] { color: var(--positive); }
-.email-cta-status[data-status="error"] { color: var(--negative); }
+.email-cta .email-cta-status[data-status="success"] { color: var(--positive); }
+.email-cta .email-cta-status[data-status="error"] { color: var(--negative); }
 @media (max-width: 480px) {
   .email-cta-form { flex-direction: column; }
   .email-cta-button { margin-left: 0; margin-top: -1px; }
 }
-.email-cta-foot {
+.email-cta .email-cta-foot {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -319,12 +337,13 @@ body::after {
   color: var(--ink-mute);
   margin: var(--s-3) 0 0;
 }
-.email-cta-foot a {
+.email-cta .email-cta-foot a {
+  color: inherit;
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 1px;
   transition: color 0.15s, border-color 0.15s;
 }
-.email-cta-foot a:hover {
+.email-cta .email-cta-foot a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
