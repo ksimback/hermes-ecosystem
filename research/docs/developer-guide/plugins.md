@@ -466,6 +466,14 @@ Old module
 
 Module now
 
+`agent.compaction_display`
+
+`agent.compaction.compaction_display`
+
+`agent.conversation_compression_manual`
+
+`agent.compaction.conversation_compression_manual`
+
 `tools.ansi_strip`
 
 `utils.text`
@@ -2517,7 +2525,7 @@ Fired by
 
 `post_compaction`
 
-`agent/compaction_events.py` `fire_post_compaction`
+`agent/compaction/compaction_events.py` `fire_post_compaction`
 
 `post_curator_run`
 

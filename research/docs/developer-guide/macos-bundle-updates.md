@@ -4,7 +4,7 @@
 
 Copy MarkdownOpen in AI
 
-Tagged macOS bundles use `electron-updater`. The bundled and Light stamps name that owner. Stable and canary are separate application identities; each updates within its baked channel. Development and bootstrap installs keep checkout updates.
+Tagged macOS bundles use `electron-updater`. The bundled stamp and a Light canary's name that owner; any other Light build has no feed and names `external`. Stable and canary are separate application identities; each updates within its baked channel. Development and bootstrap installs keep checkout updates.
 
 One-off builds carry `source: commit-build` and have no updater. Their package identity includes the short commit SHA, so different commit builds can coexist. Checks and apply requests explain that the developer must provide a new build. This applies to the desktop and its bundled CLI, not to an unrelated remote backend the desktop connects to.
 
@@ -22,7 +22,7 @@ Existing tagged clients retain their native feed URLs. The generic `apps/desktop
 
 Retirement is a different operation from a native update: the old channel points to a qualified official destination, not to a differently named package in its own native feed. The explicit migration action must preserve user state and verify destination readiness before removing the preview application. Keeping the qualified receiver manifest immutable lets an offline preview migrate after the destination channel has advanced; the destination subsequently owns updates.
 
-The current workflow builds the bundled variant on ARM64 runners only; there is no Intel (x64) leg. Light has separate client/feed routing but no release matrix leg in this change.
+The current workflow builds the bundled variant on ARM64 runners only; there is no Intel (x64) leg. Light is built for canaries only, by `desktop-release-light.yml`; its stable feed path is reserved but nothing publishes it yet.
 
 `python -m scripts.releases.r2 finalize` requires exactly one metadata file, named `arm64-CHANNEL-mac.yml`. It rejects wrong versions, variants, architectures, hashes and inconsistent legacy path fields. Each referenced ZIP/DMG is streamed back and checked against its SHA-512 and size. Publication checks the live version, conditionally replaces its ETag, and reads back the resulting feed. Same-tag macOS artifacts cannot be overwritten with different bytes. Mutable feeds use `Cache-Control: no-store`. Canary retention protects the artifacts and blockmaps referenced by live feeds. An unreadable feed prevents pruning.
 
