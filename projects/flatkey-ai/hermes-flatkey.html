@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flatkey-ai/hermes-flatkey — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
+<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available…">
+<link rel="canonical" href="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
+<meta property="og:title" content="flatkey-ai/hermes-flatkey — Hermes Atlas">
+<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
+<meta property="og:site_name" content="Hermes Atlas">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-flatkey&amp;subtitle=Flatkey+model+provider+for+Hermes+Agent%3A+one+key+for+DeepSeek%2C+GLM%2C+Kimi%2C+Qwen%2C+MiniMax+and+more&amp;kind=project+%C2%B7+plugins">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="flatkey-ai/hermes-flatkey — Hermes Atlas">
+<meta name="twitter:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available…">
+<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-flatkey&amp;subtitle=Flatkey+model+provider+for+Hermes+Agent%3A+one+key+for+DeepSeek%2C+GLM%2C+Kimi%2C+Qwen%2C+MiniMax+and+more&amp;kind=project+%C2%B7+plugins">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
+    { "@type": "ListItem", "position": 3, "name": "hermes-flatkey" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey#software",
+  "name": "hermes-flatkey",
+  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available to an API key and supports selecting models in Hermes; requests use the key’s prepaid balance.",
+  "url": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey",
+  "codeRepository": "https://github.com/flatkey-ai/hermes-flatkey",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Cross-platform",
+  "programmingLanguage": "Python",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "author": {
+    "@type": "Organization",
+    "name": "flatkey-ai",
+    "url": "https://github.com/flatkey-ai"
+  },
+  "dateModified": "2026-12-25T04:56:40.000Z",
+  "isPartOf": {
+    "@id": "https://hermesatlas.com/#website"
+  }
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Hermes Atlas — new projects" href="/rss.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/assets/js/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/page.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
+  <div class="mast-meta" aria-label="Site metadata">
+    <span id="meta-count">345·repos</span>
+    <span id="meta-version">hermes·v1.1.1</span>
+    <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
+  </div>
+  <nav class="mast-nav" aria-label="Primary">
+    <a href="/ecosystem/" class="active">ecosystem</a>
+    <a href="/lists/">lists</a>
+    <a href="/skills/">skills</a>
+    <a href="/plugins/">plugins</a>
+    <a href="/use-cases/">use cases</a>
+    <a href="/guide/">handbook</a>
+    <a href="/masterclass/">masterclass</a>
+    <a href="/dev/">dev</a>
+    <a href="/reports/">reports</a>
+    <a href="https://github.com/ksimback/hermes-ecosystem">source</a>
+  </nav>
+  <button id="theme-toggle" class="mast-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+    <span class="tt-icon tt-light" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59"/></svg>
+    </span>
+    <span class="tt-icon tt-dark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+    </span>
+  </button>
+</header>
+
+<div class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-flatkey
+</div>
+
+<main id="main">
+
+<section class="project">
+  <h1 class="project-name">
+    <span class="org">flatkey-ai</span><span class="slash">/</span>hermes-flatkey
+  </h1>
+  <p class="project-desc">Flatkey model provider for Hermes Agent: one key for DeepSeek, GLM, Kimi, Qwen, MiniMax and more</p>
+
+  <div class="meta-row">
+    <span class="stars">★ 0</span>
+    <span><span class="meta-label">lang</span>Python</span>
+    <span><span class="meta-label">license</span>MIT</span>
+    
+    <span><span class="meta-label">updated</span>2026-12-25</span>
+  </div>
+
+  <div class="actions">
+    <a href="https://github.com/flatkey-ai/hermes-flatkey" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
+    
+  </div>
+</section>
+
+
+
+
+
+
+<section class="project-summary">
+  <div class="section-label">overview</div>
+  <div>
+    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available to an API key and supports selecting models in Hermes; requests use the key’s prepaid balance.</p>
+    <ul class="summary-highlights">
+      <li>Install with `hermes plugins install flatkey-ai/hermes-flatkey`.</li>
+      <li>Model options are read from `/v1/models`.</li>
+      <li>The endpoint can be changed with `FLATKEY_BASE_URL`.</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<details class="readme-details">
+  <summary class="readme-toggle">full readme from github</summary>
+  <section class="readme" data-nosnippet>
+    <h2>Flatkey for Hermes Agent</h2>
+<p><a href="https://flatkey.ai/?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">Flatkey</a> is an AI
+infrastructure platform with one API key for AI models and tools. This plugin adds it to
+<a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> as a model provider: DeepSeek, GLM,
+Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compatible endpoint
+<code>https://router.flatkey.ai/v1</code>. There is no subscription. You pay for the tokens you use.</p>
+<p>Written and maintained by Flatkey.</p>
+<h3>Install</h3>
+<pre><code class="language-bash">hermes plugins install flatkey-ai/hermes-flatkey
+</code></pre>
+<h3>Set up</h3>
+<ol>
+<li><p>Create a key: sign in at
+<a href="https://console.flatkey.ai/keys?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">console.flatkey.ai</a>,
+open <strong>API Keys</strong> and choose <strong>Create API Key</strong>. Keys start with <code>sk-</code>.</p>
+</li>
+<li><p>Save it and start Hermes:</p>
+<pre><code class="language-bash">hermes config set FLATKEY_API_KEY sk-your-key
+hermes --provider flatkey --model deepseek-v4-1-flash-1214
+</code></pre>
+</li>
+<li><p>To keep it as the default, run <code>hermes model</code> and pick <strong>Flatkey</strong>. In a chat, change the model
+with <code>/model glm-5.4</code>, or type <code>/model</code> and choose.</p>
+</li>
+</ol>
+<h3>Models</h3>
+<p>The picker shows the chat models your key can use, read live from <code>GET /v1/models</code>. For these the
+plugin also knows the context window, whether they read pictures, and their reasoning levels:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th align="right">Context</th>
+<th>Pictures</th>
+<th>Reasoning levels</th>
+<th>Can stop thinking</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deepseek-v4-1-flash-1214</code> (default for background tasks)</td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, medium, high, max</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>deepseek-v4-1-flash-1017</code>, <code>deepseek-v4-1-flash</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, medium, high, max</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>deepseek-v4-flash</code>, <code>deepseek-v4-pro</code></td>
+<td align="right">1M</td>
+<td>no</td>
+<td>low, medium, high, max</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>deepseek-v4.1-1214-uncensored</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, medium, high, max</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>glm-5.4</code>, <code>glm-5.3-flashx</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, high, max</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>glm-5.3</code></td>
+<td align="right">1M</td>
+<td>no</td>
+<td>low, high, max</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>glm-5.2</code></td>
+<td align="right">1M</td>
+<td>no</td>
+<td>high, max</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>kimi-k3.1-pro</code>, <code>kimi-k3</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, high, max</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>qwen4-max</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, high, xhigh</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>qwen3.8-max</code>, <code>qwen3.8-flash</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, medium, xhigh</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>qwen3.7-flash</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>MiniMax-M4</code>, <code>MiniMax-M3.1-Flash</code></td>
+<td align="right">1M</td>
+<td>yes</td>
+<td>low, medium, high, xhigh, max</td>
+<td>no</td>
+</tr>
+</tbody></table>
+<p><code>deepseek-v4.1-1214-uncensored</code> is a separate model with fewer refusals. Prices per model are on
+<a href="https://flatkey.ai/models?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">flatkey.ai/models</a>.</p>
+<p>If you ask for a level a model does not have, the plugin sends the next weaker one. A model that
+always thinks gets its lowest level when you turn reasoning off.</p>
+<h3>What it does and where your data goes</h3>
+<ul>
+<li>Registers one model provider when Hermes starts. No tools, hooks, middleware, commands,
+background work, file access or telemetry, and it does not update itself.</li>
+<li>Hermes sends your conversation, tool definitions, tool results and attached pictures to
+<code>https://router.flatkey.ai/v1</code>, signed with <code>FLATKEY_API_KEY</code>, and the calls use up your
+prepaid balance.</li>
+<li>The plugin makes one request of its own, <code>GET /v1/models</code>, through Hermes' own function for it.</li>
+<li>Background tasks such as context compression use <code>deepseek-v4-1-flash-1214</code> unless you choose
+another model for them.</li>
+<li><code>FLATKEY_BASE_URL</code> changes the endpoint, for example for a proxy of your own.</li>
+</ul>
+<p>What Flatkey stores is written in its <a href="https://flatkey.ai/privacy">privacy policy</a>.</p>
+<h3>Tests</h3>
+<pre><code class="language-bash">python3 -m unittest discover -s tests
+</code></pre>
+<p>Offline, with the Python standard library only. The model table was checked on the live endpoint on
+2026-12-23.</p>
+<h3>Help</h3>
+<p><a href="https://docs.flatkey.ai">docs.flatkey.ai</a> or <a href="mailto:support@flatkey.ai">support@flatkey.ai</a></p>
+
+  </section>
+</details>
+
+<aside class="related" aria-label="Related repos">
+  <div>
+    <div class="section-label">more in plugins &amp; extensions</div>
+    <div class="section-sub">other repos in this category, ranked by stars.</div>
+  </div>
+  <div>
+    <div class="related-list">
+      <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
+        <div class="stars">★ 455</div>
+        <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 570</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
+        <div class="stars">★ 51</div>
+        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
+        <div class="stars">★ 18</div>
+        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
+      </a>
+      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
+        <div class="stars">★ 14</div>
+        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      </a>
+      <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
+        <div class="stars">★ 313</div>
+        <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
+      </a>
+      <a class="related-row" href="/projects/briancaffey/hermes-otel">
+        <div class="stars">★ 96</div>
+        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
+      </a>
+      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
+        <div class="stars">★ 43</div>
+        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
+      </a>
+    </div>
+    
+  </div>
+</aside>
+
+</main>
+
+<footer class="page-footer">
+  <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
+  <div>v2 · 2026.04</div>
+</footer>
+
+<script src="/assets/js/theme-toggle.js" defer></script>
+<script src="/assets/js/masthead-fetch.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "fe0d4d79280b4386b6b0cd99b2d94dbc"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
