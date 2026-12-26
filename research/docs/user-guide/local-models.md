@@ -69,6 +69,10 @@ The catalog is a curated starting point, not a boundary. The **Find more models*
 
 If a llama-server is already running on your machine, Hermes detects it and uses it instead of starting its own. Point a custom endpoint at any OpenAI-compatible server for full manual control — the managed runtime is a default, not a requirement. You can enter the server root (for example `http://127.0.0.1:8080`) or the full `/v1` URL: the endpoint test tries both and saves the variant that actually served `/models`, so chat requests go to the same prefix the model list came from. For manual setups (Ollama, MLX, custom builds, headless CLI machines), see [Run Hermes Locally with Ollama](/docs/guides/local-ollama-setup) and [Run Local LLMs on Mac](/docs/guides/local-llm-on-mac).
 
+### [Comparing two local servers](#comparing-two-local-servers)Copy Anchor Link
+
+Wondering whether another server (an MLX server on a Mac, say) beats the managed llama-server on your machine? The repository ships an opt-in comparison harness in [`evals/local_inference_compare`](https://github.com/NousResearch/hermes-agent/tree/main/evals/local_inference_compare). It sends the same vision, tool-call and text cases to each local server with matched model, quantization and sampling settings, and records first-token time for cold and warm runs, the server's peak memory, and every failed case. Memory and restart readiness count only for a PID that itself owns the server's loopback listener; any other PID leaves that evidence missing. It refuses mismatched setups, non-local addresses, proxies and redirects, sends nothing until you pass `--run`, and never changes your Hermes settings. A candidate is only reported as clearing the bar when memory, cold timings and the servers' context windows were all measured; missing evidence counts as insufficient, not as a pass. No Apple hardware results have been published from it yet.
+
 ## [Configuration](#configuration)Copy Anchor Link
 
 The managed runtime is controlled by the `local_runtime` section of `config.yaml`. The desktop UI writes these values for you; they're documented for CLI and headless use:

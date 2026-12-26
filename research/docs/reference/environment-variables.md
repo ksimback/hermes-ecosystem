@@ -1738,6 +1738,10 @@ Webhook listener bind address (default: `127.0.0.1`)
 
 Webhook listener port (default: `8645`)
 
+`BLUEBUBBLES_WEBHOOK_URL`
+
+Callback URL registered with BlueBubbles, e.g. HTTPS via a TLS proxy or tunnel (default: built from host/port/path)
+
 `BLUEBUBBLES_HOME_CHANNEL`
 
 Phone/email for cron/notification delivery
@@ -2725,10 +2729,6 @@ Optional gateway endpoint advertised for connector modes that need a callback/pa
 `GATEWAY_RELAY_ROUTE_KEYS`
 
 Comma-separated relay route keys advertised to the connector. Mirrors `gateway.relay_route_keys`.
-
-`HERMES_FILE_MUTATION_VERIFIER`
-
-Enable the per-turn file-mutation verifier footer (default: `true`). When enabled, Hermes appends an advisory listing any `write_file` / `patch` calls that failed during the turn and were not superseded by a successful write. Set to `0`, `false`, `no`, or `off` to suppress. Mirrors `display.file_mutation_verifier` in `config.yaml`; the env var wins when set.
 
 `HERMES_CRON_TIMEOUT`
 

@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_secret_source` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`SecretSource`](/docs/developer-guide/plugins/sdk/providers#secret-source); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Secret sources resolve provider credentials from an external secret manager (a vault, a password manager, an OS keystore, a custom script) into environment variables at process startup — after `~/.hermes/.env` loads, before Hermes reads credentials. Bitwarden, 1Password, and a generic command-helper source ship in-tree; **every other backend is a plugin**. This guide covers building one.
 
 tip

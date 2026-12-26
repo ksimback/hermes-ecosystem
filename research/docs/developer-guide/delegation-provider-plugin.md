@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_delegation_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` with [`DelegationProvider`](/docs/developer-guide/plugins/sdk/providers#delegation-provider); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 A delegation provider decides **how each `delegate_task` task becomes a child run**: which model, provider, endpoint and reasoning effort the subagent uses, or which Hermes agent it runs as. It can also add per-task parameters to the `delegate_task` schema, such as an enum of agent names or of titled model options, so the model picks a route per task.
 
 Hermes core keeps the whole subagent lifecycle: spawning, isolation, leaf/orchestrator roles, depth limits, concurrency, background completion units, stop fan-out, result assembly, `output_schema` validation and progress. A provider only answers "which route does this task take".
@@ -129,8 +133,10 @@ A route is a dict with any of:
 -   `service_tier`: `normal`, `fast` or `ultrafast`. Core checks it against the resolved route with the same gates as `/fast` (and, for `ultrafast`, the signed-in Codex account's catalog). A tier the route does not offer refuses the task; otherwise it applies to that child only and is re-applied after the child is built, so a custom provider's `extra_body` cannot restore another tier.
 -   `profile`: the name of a Hermes agent. The child runs **as that agent**: its `config.yaml`, primary model and credentials (a `model.default` alias or named provider resolves exactly as at CLI startup), credential pool, fallback chain, reasoning (`agent.reasoning_effort` and `agent.reasoning_overrides`), skills, `SOUL.md` and terminal policy. Core binds that agent's scope (HERMES\_HOME override, secret scope, multiplex semantics, terminal policy) around the child's construction, its credential lease and every conversation turn, the same binding a multiplexed gateway applies to a routed turn, so a secret missing from the target agent is never read from the launching agent's environment. The child's transcript stays in the launching agent's session database (it is the parent's work) and it keeps the parent's toolset. Other route keys are ignored on an agent route.
 -   `label`: short text identifying the route (an option title, an agent name).
+-   `instructions`: the route's standing instructions, added to the child's system prompt for every task on that route (what to focus on, what to produce, how to report back). The task's goal and context still arrive as its first user turn. Children on one route share one system prompt, so siblings keep reading each other's prompt cache.
+-   `toolsets`: a non-empty list of toolset names that **narrows** the child's tools. Core intersects it with the parent's toolsets, so a route can take tools away and never add one; a list that leaves the child no tool (every listed toolset is missing from, disabled on or unavailable to the parent) refuses that task alone, like any other route refusal. A capped route that does not list `delegation` spawns a leaf, so it never gains `delegate_task`. The parent's MCP toolsets stay unless `delegation.inherit_mcp_toolsets: false` (the same rule as any narrowed child). A malformed `instructions` or `toolsets` value refuses the task rather than running it uncapped.
 
-Unknown keys are dropped. On an agent route, `service_tier` and `reasoning_effort` are ignored too.
+Unknown keys are dropped. On an agent route, `service_tier`, `reasoning_effort`, `instructions` and `toolsets` are ignored too (the agent's own `SOUL.md` and toolset config decide them).
 
 A non-agent route without `fallback_providers` of its own gets `delegation.fallback_providers`; return `"fallback_providers": []` to disable fallback for a route. An agent route keeps its agent's chain.
 

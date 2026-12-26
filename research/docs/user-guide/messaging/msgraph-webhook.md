@@ -111,6 +111,12 @@ Allowlist of Graph resource paths/patterns. Trailing `*` acts as prefix match. L
 
 Dedupe cache size for notification IDs. Oldest entries evicted when the cap is hit.
 
+`prompt`
+
+unset (the whole notification as JSON)
+
+Template for the message the agent receives, with `{resource}`, `{change_type}`, `{subscription_id}` and dotted `{notification.resourceData}` placeholders. The JSON of the notification, or of one placeholder, arrives whole up to 100,000 characters; past that it is cut with a visible marker.
+
 `allowed_source_cidrs`
 
 `[]`

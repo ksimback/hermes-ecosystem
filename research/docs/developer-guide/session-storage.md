@@ -71,6 +71,8 @@ Copy Text
 
 The `runtime_epoch` row is the store's owner fence: the gateway captures it once at boot and every write is checked against it, so bumping it is a takeover. Only the agent's lock holder may take it over — `begin_runtime_epoch()` refuses a bump while another process holds the agent's `gateway.lock` flock, because a stray bump leaves the running gateway permanently behind the fence: every write on that store then fails with `stale_epoch` until it restarts, and `/reset` does not recover it (#142330).
 
+The takeover is also where a build adopts the store's saved state, so the same write first checks that this build can read it (`persistence/sqlite/authority/state_compat.py`, rules in `session_rules/state_compat.py`). A build cannot probe for saved state it does not know, so a feature whose saved state an older build cannot interpret must declare it: it writes the `state_meta` marker `state_compat.feature.v1.<name>` in the transaction that stores that state, deletes it once the state drains, and adds `<name>` to `STATE_FEATURES`. The takeover refuses with `IncompatibleSavedState` (`incompatible_saved_state`) when a marker names a feature outside this build's `STATE_FEATURES`, or when the `state_compat.writer.v1` stamp (the release that last took the store over) does not parse. The takeover's write rolls back with the epoch and the store as they were, before any recovery or dispatch, and the refusal names the blocking features or the unreadable stamp. A refused launch profile fails the boot; a refused served secondary is parked and the gateway serves the others. (The schema setup every writable open runs comes before the takeover and is not gated by the check.) A store this build can read is taken over and stamped with this build in `state_compat.writer.v1`. Only a build that has this check reads the markers, so they guard no move to a release older than this check.
+
 `hermes sessions recover` copies the row-bearing tables above into the recovered database (FTS indexes and `schema_version` are regenerated), including the lazily-created `delivery_obligations` ledger when the source has one — its row count is verified like `sessions`/`messages`. The four runtime-ledger tables (`runtime_epoch`, `session_admissions`, `worker_executions`, `worker_receipts`) are inventoried and reported as excluded, not copied: a partial ledger could replay started effects or adopt another owner's workers. A full `hermes backup` restore keeps the complete ledger for startup reconciliation instead.
 
 Key design decisions:
@@ -205,6 +207,22 @@ Session browsing opens `state.db` read-only. GET listing, search, details, messa
 The agent's gateway initializes and reconciles its store at startup. The standalone `serve` backend retains its existing startup reconciliation worker. Configured `sessions.auto_archive` remains active through gateway startup and housekeeping, or the standalone backend's maintenance ticker, independently of browsing. Explicit mutation endpoints retain their existing write behavior.
 
 SQLite WAL readers still participate in shared-memory coordination: `mode=ro` may create empty WAL/SHM sidecars or update SHM read marks. The read-only contract forbids canonical schema/data writes, repair and checkpointing; it does not make live SQLite coordination files immutable.
+
+## [Making storage changes](#making-storage-changes)Copy Anchor Link
+
+Code outside `persistence/` and `persistence_assembly.py` reaches `state.db` only through the storage interface. Three rules keep it that way:
+
+1.  Need data the interface does not expose: add a verb to the interface with a contract test, and implement it in the backend. Never open the file directly.
+2.  Tables and triggers belong to the backend. Every store gets them through the upgrade step, not whenever something opens the file.
+3.  Before merging a schema change, open a previous-release store with the new code, read-only as well as read-write.
+
+`scripts/ci/check_backend_imports.py` enforces the first rule in CI and in `scripts/check`. A function outside the storage layer fails it when it opens a SQLite connection and names `state.db` (`state-db-connect`); when it runs SQL on a `state.db` table on a connection not known to target another database (`state-db-sql`: a passed-in connection counts, one opened on `kanban.db` does not); or when it reads `sqlite_master` in a file that names `state.db` (`state-db-schema-read`). Each failure names the file, the line and the rule. Tests, eval harnesses under `evals/` and rig harnesses under `scripts/desktop_rig/` are not checked, because they inspect a store from outside on purpose.
+
+The guard reads table names from the backend's `CREATE TABLE` statements, plus `_RUNTIME_TABLES` in the guard for tables whose name is built at run time. When `tests/scripts/test_check_backend_imports.py` reports a table a fresh store creates that the scan misses, add that name to `_RUNTIME_TABLES`.
+
+Files that keep such access until they move onto the storage interface are listed in `scripts/ci/state_db_access_allowlist.tsv`, one `path<TAB>reason` line each. A listed file that no longer reaches `state.db` fails the check until its line is removed.
+
+When the guard flags code that does not touch `state.db`, name the other database where the connection opens: a literal path such as `kanban.db`, or a path helper named for that database, such as `kanban_db_path()`. `gateway.hosted_rooms.default_db_path()` does not count: it returns `shared-state.db`, which the storage layer owns. When the code does read `state.db` and the interface has no verb for it, add the verb. An allowlist line is the exception, and adding one needs a review from a persistence owner.
 
 ## [Schema Version and Migrations](#schema-version-and-migrations)Copy Anchor Link
 

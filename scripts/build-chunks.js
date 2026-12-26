@@ -15,7 +15,7 @@ import path from "path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "url";
 import { chunkText } from "../lib/chunk-text.js";
-import { loadChunkStore, writeChunkStore } from "../lib/chunk-store.js";
+import { checkStoreFileSizes, loadChunkStore, writeChunkStore } from "../lib/chunk-store.js";
 import { findLatestReleaseFromMarkdownFiles } from "../lib/latest-release.js";
 import { EMBEDDINGS_URL, LLM_API_KEY } from "../lib/llm.js";
 
@@ -193,6 +193,10 @@ async function main() {
   for (const f of ["chunks-meta.json", "embeddings.bin"]) {
     const sizeMB = (fs.statSync(path.join(dataDir, f)).size / 1024 / 1024).toFixed(1);
     console.log(`Wrote data/${f} (${sizeMB} MB)`);
+  }
+
+  for (const f of checkStoreFileSizes(dataDir, chunks)) {
+    console.log(`::warning::data/${f.name} is past 75% of GitHub's 100 MB file limit`);
   }
 }
 

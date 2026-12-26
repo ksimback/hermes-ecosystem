@@ -106,6 +106,10 @@ Gemini 4 Neon
 
 `google/gemini-4-neon`
 
+Gemini Helium
+
+`google/gemini-helium`
+
 Gemini 4 Hydrogen
 
 `google/gemini-4-hydrogen`
@@ -163,7 +167,7 @@ Copy Text
 
 ## [Reasoning / Thinking](#reasoning--thinking)Copy Anchor Link
 
-Vertex exposes Gemini's thinking budget through the OpenAI-compatible surface. Hermes maps its reasoning-effort setting onto `extra_body.google.thinking_config` automatically, so `reasoning_effort` works the same way it does on other Gemini surfaces. On Gemini 4 Hydrogen and Neon, the `xhigh`, `max` and `ultra` efforts send the `xhigh` thinking level; Gemini 4 Argon and Carbon stop at `high`. Long decode (output past 64K) is not available on this surface.
+Vertex exposes Gemini's thinking budget through the OpenAI-compatible surface. Hermes maps its reasoning-effort setting onto `extra_body.google.thinking_config` automatically, so `reasoning_effort` works the same way it does on other Gemini surfaces. On Gemini Helium, Gemini 4 Hydrogen, and Gemini 4 Neon, the `xhigh`, `max` and `ultra` efforts send the `xhigh` thinking level; Gemini 4 Argon and Carbon stop at `high`. Gemini Helium also supports `minimal` as its floor (for `none` and `minimal`, with thoughts hidden for `none`); Argon, Carbon, Hydrogen, and Neon stay at `low`. Long decode (output past 64K) is not available on this surface.
 
 ## [Diagnostics](#diagnostics)Copy Anchor Link
 

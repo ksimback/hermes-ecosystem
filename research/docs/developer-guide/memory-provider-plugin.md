@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`ctx.register_memory_provider` is deprecated for new Python plugins. Use `plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider) and the [memory types](/docs/developer-guide/plugins/sdk/memory); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 
 tip
@@ -183,6 +187,12 @@ Do not assume `os.getcwd()` identifies the conversation's workspace: one Desktop
 
 Desktop/TUI workspace changes synchronize the live agent's `session_cwd` through `tui_gateway/session_workdir.py::_register_session_cwd`, including when a deferred agent is attached after a workspace move. This lets a first or restarted Codex app-server session use the current workspace instead of its construction-time cwd. It does not move an already-running Codex thread, reinitialize memory providers, change an existing Honcho session identity, or invalidate the cached system prompt. Provider initialization still receives the construction-time workspace; absent or empty cwd remains unpinned.
 
+## [Session history](#session-history)Copy Anchor Link
+
+Implement `bind_store(self, store: MemoryStore)` to receive a read-only session reader before `initialize` on a primary agent. Import `MemoryStore` from `agent.memory_provider`. `store.recent(20)` looks at the most recent 20 active rows of the current session and returns user and assistant text in chronological order. Each `MemoryMessage` has `role` and `text`. Tool output, structured content and display-only rows are excluded. The host applies the same redaction as for other memory callbacks. The limit must be between 1 and 100.
+
+The reader follows session switches. A missing store, a different profile or a closed manager yields no rows. Do not keep the reader across initializations.
+
 ## [Required Methods](#required-methods)Copy Anchor Link
 
 ### [Core Lifecycle](#core-lifecycle)Copy Anchor Link
@@ -315,9 +325,22 @@ The two agent hooks run on an uninitialized instance with that agent's home and 
 
 For native `replace` and `remove`, `metadata["previous_content"]` contains the full entry selected under the native-store lock. Notifications are emitted only after the complete write or batch succeeds. Batch notifications preserve operation order; each operation's previous content reflects earlier operations in that batch. `old_text` is the caller's search text, not the identity of the changed entry. Older Hermes versions can omit `previous_content`. Providers that require exact identity should skip destructive mirroring when it is absent.
 
+An add whose entry is already in the store changes nothing and is not sent, so repeating the same write reaches your provider once. Staged (awaiting approval) and refused writes are never sent. `metadata["scope_version"]` is a content hash of the target's committed entries after the write: identical content has the same version in every process. A provider that consolidates in the background can record versions with `agent.memory_provider.CommittedScopeVersions`:
+
+Copy Text
+
+```
+self.versions.note(target, metadata["scope_version"])   # in on_memory_write
+examined = self.versions.pending()                       # before a review
+...                                                      # review those scopes
+self.versions.mark_examined(examined)                    # after it succeeds
+```
+
+`mark_examined` clears only the versions that review saw. A scope written again while the review ran stays pending for the next one.
+
 ### [Oversized prefetch results](#oversized-prefetch-results)Copy Anchor Link
 
-External `prefetch()` results are returned in full by default, preserving the provider's relevance-ranked recall, up to a safety ceiling of 10× `hooks.output_spill.max_chars` (at least 100,000 characters) above which they still spill. Keep your own recall budget well under that. To opt into spilling oversized results for the active agent, set:
+External `prefetch()` results are returned in full by default, preserving the provider's relevance-ranked recall, up to a safety ceiling of 100,000 characters (or 10× `hooks.output_spill.max_chars` when that is set and more) above which they still spill. Keep your own recall budget well under that. To opt into spilling oversized results for the active agent, set:
 
 Copy Text
 
@@ -326,7 +349,7 @@ memory:
   prefetch_spill_enabled: true  # default: false
 ```
 
-When enabled, results above the shared `hooks.output_spill.max_chars` threshold (default `10,000` characters) are written to a private spill file and replaced with the configured head/tail preview plus its path. The default preview keeps only the first and last `500` characters; the model must read the file to recover the middle. Results at or below the threshold remain unchanged.
+When enabled, results above `10,000` characters (or above `hooks.output_spill.max_chars` when it is set) are written to a private spill file and replaced with the configured head/tail preview plus its path. The default preview keeps only the first and last `500` characters; the model must read the file to recover the middle. Results at or below the threshold remain unchanged.
 
 The shared `hooks.output_spill` preview lengths and directory still apply, and `hooks.output_spill.enabled: false` disables spilling even with memory opt-in. Both settings are snapshotted when the external provider is registered; restart Hermes to apply changes to existing sessions. Built-in memory and normal plugin-hook spilling are unaffected. See [Plugins — oversized-context spill](/docs/developer-guide/plugins#oversized-context-spill).
 

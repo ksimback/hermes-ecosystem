@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ottosulin/hwiki — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="hwiki turns a folder of Markdown files into long-term memory for Hermes Agent. It indexes wiki pages with SQLite FTS5, injects relevant excerpts before each…">
+<meta name="description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ottosulin/hwiki">
 <meta property="og:title" content="ottosulin/hwiki — Hermes Atlas">
-<meta property="og:description" content="hwiki turns a folder of Markdown files into long-term memory for Hermes Agent. It indexes wiki pages with SQLite FTS5, injects relevant excerpts before each…">
+<meta property="og:description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ottosulin/hwiki">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ottosulin/hwiki — Hermes Atlas">
-<meta name="twitter:description" content="hwiki turns a folder of Markdown files into long-term memory for Hermes Agent. It indexes wiki pages with SQLite FTS5, injects relevant excerpts before each…">
+<meta name="twitter:description" content="hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory…">
 <meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hwiki&amp;subtitle=Markdown+wiki+Hermes+memory+provider+inspired+by+Karpathy%27s+LLM+wiki&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ottosulin/hwiki#software",
   "name": "hwiki",
-  "description": "hwiki turns a folder of Markdown files into long-term memory for Hermes Agent. It indexes wiki pages with SQLite FTS5, injects relevant excerpts before each turn, and stores automatic memory notes as dated bullets in a designated memory folder.",
+  "description": "hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory notes as dated bullets in a designated folder and provides tools for searching, reading, and editing wiki pages.",
   "url": "https://hermesatlas.com/projects/ottosulin/hwiki",
   "codeRepository": "https://github.com/ottosulin/hwiki",
   "applicationCategory": "UtilitiesApplication",
@@ -53,7 +53,7 @@
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 12
+    "userInteractionCount": 13
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -81,8 +81,8 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">341·repos</span>
-    <span id="meta-version">hermes·v1.0.6</span>
+    <span id="meta-count">346·repos</span>
+    <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -120,7 +120,7 @@
   <p class="project-desc">Markdown wiki Hermes memory provider inspired by Karpathy's LLM wiki</p>
 
   <div class="meta-row">
-    <span class="stars">★ 12</span>
+    <span class="stars">★ 13</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -141,11 +141,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hwiki turns a folder of Markdown files into long-term memory for Hermes Agent. It indexes wiki pages with SQLite FTS5, injects relevant excerpts before each turn, and stores automatic memory notes as dated bullets in a designated memory folder.</p>
+    <p class="summary-text">hwiki turns a folder of Markdown files into memory for Hermes Agent, using a local SQLite FTS5 index to retrieve relevant excerpts. It stores automatic memory notes as dated bullets in a designated folder and provides tools for searching, reading, and editing wiki pages.</p>
     <ul class="summary-highlights">
-      <li>Supports optional qmd hybrid search with FTS5 fallback.</li>
-      <li>Keeps raw directories out of indexing and recalled context.</li>
-      <li>Includes CLI commands for status, search, indexing, and linting.</li>
+      <li>Uses heading-scoped SQLite FTS5 search.</li>
+      <li>Automatic writes are limited to the memory folder.</li>
+      <li>Supports Markdown pages, wikilinks, and backlinks.</li>
     </ul>
   </div>
 </section>
@@ -403,11 +403,11 @@ hermes plugins validate .            # Hermes catalog admission checks
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 70.6K</div>
+        <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 74.2K</div>
+        <div class="stars">★ 76.5K</div>
         <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/greyhaven-ai/autocontext">
@@ -415,7 +415,7 @@ hermes plugins validate .            # Hermes catalog admission checks
         <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
       </a>
       <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 393</div>
+        <div class="stars">★ 391</div>
         <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
       </a>
       <a class="related-row" href="/projects/yoloshii/ClawMem">
@@ -423,11 +423,11 @@ hermes plugins validate .            # Hermes catalog admission checks
         <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
       </a>
       <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 324</div>
+        <div class="stars">★ 322</div>
         <div class="name"><span class="org">Signet-AI /</span> signetai</div>
       </a>
       <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 328</div>
+        <div class="stars">★ 330</div>
         <div class="name"><span class="org">plur-ai /</span> plur</div>
       </a>
       <a class="related-row" href="/projects/amanning3390/flowstate-qmd">

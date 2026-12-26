@@ -248,7 +248,7 @@ Restore a Hermes backup from a zip file.
 
 `hermes cloud`
 
-List your Hermes Cloud agents and move this Hermes into one (replace it or create a new one).
+List your Hermes Cloud agents and copy this computer's agents into one, beside the agents already there (`--replace` replaces the whole cloud agent instead).
 
 `hermes logs`
 
@@ -300,7 +300,7 @@ Manage MCP server configurations. Running Hermes as an MCP server is the [mcp-se
 
 `hermes connectors`
 
-List, connect, rename and disconnect hosted connector accounts, and turn apps on or off per agent.
+List, connect, rename and disconnect hosted connector accounts, turn apps on or off per agent, and run read-only app calls from scripts.
 
 `hermes plugins`
 
@@ -524,11 +524,11 @@ Fields
 
 `tool_use`
 
-`name`; `input` when the tool arguments are available
+`name`; `input` when the tool arguments are available; `tool_call_id` when the runtime supplies one
 
 `tool_result`
 
-`name`, `output` (capped at 5000 chars), `duration_ms`, `is_error`
+`name`, `output` (capped at 5000 chars), `duration_ms`, `is_error`; `tool_call_id` when the runtime supplies one (pair it with its `tool_use` by that id: parallel calls of one tool finish in any order)
 
 `result`
 
@@ -705,7 +705,7 @@ Stop the service (or foreground process).
 
 `restart`
 
-Restart the service.
+Restart the service. With `--listener-only`, replace only the Linux Webapp connection acceptor (`webapp.isolate_listener: true`). If unavailable, the command fails rather than restarting the service.
 
 `status`
 
@@ -1918,6 +1918,16 @@ Filter/transform script under `~/.hermes/scripts/`. The webhook payload is passe
 
 Bind the route to a multiplexed agent: it is then reachable only at `/p/<profile>/webhooks/<name>` and the turn runs as that agent. Validated against existing agents; kept on update when omitted. Not the same as the global `-p/--profile`, which selects the gateway whose subscriptions file is written. See [Multi-agent gateways](/docs/user-guide/multi-profile-gateways).
 
+`--batch-window`
+
+With `--cron-job`: queue distinct events and fire the job once for all of them after this many quiet seconds. See [Queueing several events for one run](/docs/user-guide/messaging/webhooks#queueing-several-events-for-one-run).
+
+`--batch-max`
+
+With `--cron-job`: start the queued run as soon as this many events are waiting (default 20).
+
+`hermes webhook pending <name>` shows how many events a batched cron route is holding (with their delivery ids); `hermes webhook flush <name>` starts that run now.
+
 Subscriptions persist to `~/.hermes/webhook_subscriptions.json` and are hot-reloaded by the webhook adapter without a gateway restart. Re-running `subscribe` for an existing name keeps its secret, signature pin and agent binding unless you pass `--secret` / `--signature` / `--route-profile`. `hermes webhook test` signs the way the route's pin expects (V2 for `generic` and unpinned routes).
 
 ## [`hermes doctor`](#hermes-doctor)Copy Anchor Link
@@ -2406,7 +2416,7 @@ Copy Text
 hermes cloud [list|transfer|undo]
 ```
 
-Moves this Hermes into a Hermes Cloud agent from the command line, the way Settings ▸ [Backup & Transfer](/docs/user-guide/backup-and-transfer) does in Desktop. It uses this install's Nous Portal sign-in. That sign-in must carry the Cloud permission: run `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked (a sign-in from before that permission existed needs this once).
+Copies this computer's agents (profiles) into a Hermes Cloud machine from the command line, beside the agents already there, the way Settings ▸ [Backup & Transfer](/docs/user-guide/backup-and-transfer) does in Desktop. It uses this install's Nous Portal sign-in. That sign-in must carry the Cloud permission: run `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked (a sign-in from before that permission existed needs this once).
 
 Subcommand
 
@@ -2418,11 +2428,11 @@ Your team's Hermes Cloud agents: name, status, id.
 
 `transfer`
 
-Backs up this Hermes, copies it to a cloud agent and restores it there with `hermes import --keep-host --messaging-off --routines-paused`. With no flag it asks which agent to replace, or whether to create a new one.
+Packs the chosen agents (files, chats, API keys; never sign-ins), copies them to a cloud machine and adds each as a new agent there. Bots arrive switched off and scheduled jobs paused. With no `--agent`/`--new` it asks which cloud machine.
 
 `undo`
 
-Restores a cloud agent from the undo point a transfer printed.
+Removes the agents a transfer added (`--transfer`), or restores a cloud agent a `--replace` transfer replaced (`--archive`).
 
 Option
 
@@ -2430,27 +2440,40 @@ Description
 
 `transfer --agent <name or id>`
 
-Replace this cloud agent. A stopped or sleeping one is started first.
+The cloud machine to copy into. A stopped or sleeping one is started first.
 
 `transfer --new [name]`
 
-Create a new cloud agent (named after this machine by default) and move into it. Nous Portal checks your team can create one first, and the command waits for it to be running.
+Create a new cloud agent (named after this machine by default) and copy into it. Nous Portal checks your team can create one first, and the command waits for it to be running.
+
+`transfer --only NAME[=NEWNAME]`
+
+Copy only this agent (repeatable; default: every agent), named `NEWNAME` on the cloud machine.
+
+`transfer --replace`
+
+Replace the whole cloud agent with this Hermes instead (`hermes import --keep-host --messaging-off --routines-paused`; it backs itself up first and the command prints the undo point). Cannot be combined with `--only`.
+
+`undo --agent <name or id> --transfer <id>`
+
+Remove exactly the agents that transfer added; an agent made again under one of those names since is kept. `transfer` prints this line when it finishes, and also when the cloud machine stopped answering after the copy was sent (`The transfer stopped: ...`): the run's id is chosen before sending, so the undo finds that copy, or does nothing if it never arrived.
 
 `undo --agent <name or id> --archive <path>`
 
-The cloud agent and the undo point to restore it from.
+Restore a cloud agent from the undo point a `--replace` transfer printed.
 
 `--yes`, `-y`
 
 Do not ask for confirmation (`transfer`, `undo`). Required when not in a terminal.
 
-The cloud agent backs itself up before it changes anything; the command prints that undo point, and on a restore that fails part-way it prints the `hermes cloud undo` line. The local backup it sends is deleted once copied. Messaging bots arrive switched off and scheduled jobs paused on the cloud agent, as in Desktop.
+A name the cloud machine already uses (your `default` agent always collides with the cloud's own) is asked for again in a terminal, with a free suggestion (`<name>-<this computer>`; for `default`, its display name) as the default. With `--yes`, or without a terminal, the command refuses until every colliding agent is named with `--only NAME=NEWNAME`. The cloud machine checks each name again as it adds it; one taken meanwhile is reported and nothing of it is written. When it finishes the command lists the agents added, the bots switched off, the jobs paused, the sign-ins (provider names) to redo on the cloud machine, and the `hermes cloud undo --transfer` line. The local pack is deleted once copied. An older cloud agent is refused with "needs a Hermes update to receive agents side by side".
 
 Copy Text
 
 ```
-hermes cloud transfer --new my-agent --yes
-hermes cloud undo --agent my-agent --archive <the undo point the transfer printed>
+hermes cloud transfer --agent my-cloud --only default=laptop --only work --yes
+hermes cloud undo --agent my-cloud --transfer <the id the transfer printed>
+hermes cloud transfer --replace --new my-agent --yes
 ```
 
 ## [`hermes logs`](#hermes-logs)Copy Anchor Link
@@ -2826,12 +2849,13 @@ Copy Text
 ```
 hermes skills browse
 hermes skills browse --source official
-hermes skills search react --source skills-sh
+hermes skills search react
+hermes skills search airbnb --source browse-sh
 hermes skills search https://mintlify.com/docs --source well-known
 hermes skills inspect official/security/1password
-hermes skills inspect skills-sh/vercel-labs/json-render/json-render-react
+hermes skills inspect anthropics/skills/pdf
 hermes skills install official/mcp/fastmcp
-hermes skills install skills-sh/anthropics/skills/pdf --force
+hermes skills install anthropics/skills/pdf --force
 hermes skills install https://sharethis.chat/SKILL.md                     # Direct URL (+ referenced support files)
 hermes skills install https://example.com/SKILL.md --name my-skill        # Override name when frontmatter has none
 hermes skills check
@@ -2846,9 +2870,10 @@ hermes skills opt-in --sync            # undo: remove marker and re-seed now
 
 Notes:
 
+-   If the destination contains a skill the Hub does not manage, installation fails even with `--yes`. Move the directory first, or use `--force` to replace it and all its files.
 -   `--force` can override non-dangerous policy blocks for third-party/community skills.
 -   `--force` does not override a `dangerous` scan verdict.
--   `--source skills-sh` searches the public `skills.sh` directory.
+-   `--source skills-sh` and `--source clawhub` are refused: Hermes no longer sources skills from the `skills.sh` directory or ClawHub (search, browse, install, inspect, and updates all refuse with a notice). Use plain GitHub `owner/repo/skill` identifiers instead — the same repos that published to those registries install via the `github` source.
 -   `--source well-known` lets you point Hermes at a site exposing `/.well-known/skills/index.json`.
 -   `--source browse-sh` searches [browse.sh](https://browse.sh)'s catalog of 200+ site-specific browser-automation skills. Identifiers look like `browse-sh/airbnb.com/search-listings-ddgioa`.
 -   Passing an `http(s)://…/*.md` URL installs `SKILL.md` plus explicitly referenced files under `references/`, `templates/`, `scripts/`, `assets/`, and `examples/`. When frontmatter has no `name:` and the URL slug isn't a valid identifier, an interactive terminal prompts for a name; non-interactive surfaces (`/skills install` inside the TUI, gateway platforms) require `--name <x>` instead.
@@ -3248,6 +3273,22 @@ Turn an app on or off for this agent (profile) only; other agents keep it. Local
 
 Rename needs a Nous Portal version that supports it. Until then it reports "This Nous Portal cannot rename connector accounts yet."
 
+### [Read an app from a script](#read-an-app-from-a-script)Copy Anchor Link
+
+`hermes connectors call <app> <tool> [--args JSON]` runs one read-only call and prints one JSON document. It uses no model, never prompts or opens a browser, and stops after 90 seconds.
+
+Copy Text
+
+```
+hermes connectors call gmail GMAIL_FETCH_EMAILS --args '{"max_results": 5}'
+hermes connectors call mcp:docs search --args '{"query": "billing"}'
+```
+
+-   A hosted app's tool runs only when Nous Portal classifies it as a read. A configured MCP server is named `mcp:<server>`, and its tool runs only when the server sets `readOnlyHint: true`, is not `trust: untrusted`, and charges nothing for the tool. Everything else is refused.
+-   Success prints `{"connector", "tool", "data"}`, plus `account`, `data_use`, `untrusted` and `files` when they apply. `untrusted` marks text a stranger may have written; `data_use` lists what a model given the data must guarantee. Files are listed by name, not downloaded. Failure prints `{"error": {"code", "message"}}`.
+-   Exit codes: `0` result, `1` failed or refused, `2` bad usage, `3` a person must sign in (to Nous, the app or the MCP server).
+-   Plugin hooks and approval rules for agent tool calls do not run here, because no agent is involved.
+
 ## [`hermes plugins`](#hermes-plugins)Copy Anchor Link
 
 Copy Text
@@ -3285,17 +3326,17 @@ Re-pin catalog installs to the reviewed catalog SHA, or update a custom Git inst
 
 With no name: list every installed plugin that has an update `update <name>` can apply (catalog re-pin or Git pull) plus the ones it skips and why, then ask `Update all N? [Y/n]` and update each through the single-plugin path (per-plugin consent prompts still apply). One failure does not stop the rest; exits 1 if any failed. Without a terminal nothing is updated unless `--yes` is passed; `--yes` keeps consent fail-closed (new capabilities stay ungranted).
 
-`remove <name>` (aliases: `rm`, `uninstall`)
+`remove <name> [--force]` (aliases: `rm`, `uninstall`)
 
-Remove an installed plugin.
+Remove an installed plugin. Refused while the plugin [runs an agent elsewhere](/docs/user-guide/multi-profile-gateways#profiles-a-plugin-runs-elsewhere), unless `--force` is passed.
 
 `enable <name>`
 
 Enable a disabled plugin.
 
-`disable <name>`
+`disable <name> [--force]`
 
-Disable a plugin without removing it.
+Disable a plugin without removing it. Refused while the plugin [runs an agent elsewhere](/docs/user-guide/multi-profile-gateways#profiles-a-plugin-runs-elsewhere), unless `--force` is passed.
 
 `config <name>` (aliases: `configure`, `settings`)
 
@@ -3610,7 +3651,7 @@ Settle session, routing, Telegram-topic and voice-mode state that landed under t
 
 `recover --source <db> --output <new-db>`
 
-Offline, non-destructive recovery of a damaged `state.db` into a separate clean database; the active database is never replaced. `--inspect-only` reports table readability without creating an output. `--allow-partial` salvages what it can across damaged row ranges and records every skipped range in the JSON report (it cannot be combined with `--inspect-only`). See [Session storage recovery](/docs/user-guide/session-storage-recovery).
+Offline, non-destructive recovery of a damaged `state.db` into a separate clean database; the active database is never replaced. `--inspect-only` reports table readability without creating an output. `--allow-partial` salvages what it can across damaged row ranges and records every skipped range in the JSON report (it cannot be combined with `--inspect-only`); last-resort page-level salvage when table schemas are unreadable requires a `sqlite3` 3.55.0+ shell built with `sqlite_dbpage` on `PATH`. See [Session storage recovery](/docs/user-guide/session-storage-recovery).
 
 `set-journal-mode <wal|delete>`
 
@@ -4116,7 +4157,7 @@ See [Package management](/docs/reference/package-management) for every subcomman
 Copy Text
 
 ```
-hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--no-backup] [--backup] [--yes]
+hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--check-state-compat] [--no-backup] [--backup] [--yes]
 ```
 
 Updates an admitted source checkout and prepares dependencies through PM. Use `--check` to compare with its configured source target without applying the update. Desktop bundles, Docker, Nix, and Termux packages retain their external update owner. See [Updating & Uninstalling](/docs/getting-started/updating).
@@ -4172,6 +4213,10 @@ Assume yes for interactive prompts such as config migration and stash restore. A
 `--list-venv-holders`
 
 Windows diagnostic, read-only: print the processes that would block the update as a JSON list (`pid`, `exe`, `argv`, `kind`) and exit `0` when the venv is free or `3` when holders are present, so a scheduled update can stop exactly those processes. Always prints `[]` on other platforms.
+
+`--check-state-compat`
+
+Read-only diagnostic: check every profile's `state.db` against this running build's supported saved-state features, print a JSON report (`schema`, `compatible`, `status`, `stop_class`, `target`, `profiles`, `reason`), and exit `0` when compatible or `4` when blocked or unverified. Never creates or modifies state databases.
 
 `--force`
 

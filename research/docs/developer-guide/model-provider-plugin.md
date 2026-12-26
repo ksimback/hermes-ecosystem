@@ -4,6 +4,10 @@
 
 Copy MarkdownOpen in AI
 
+Legacy native API
+
+`register_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` or `plugin.model_provider(factory)` with [`ModelProvider`](/docs/developer-guide/plugins/sdk/providers#model-provider) or [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+
 Model provider plugins declare an inference backend — an OpenAI-compatible endpoint, an Anthropic Messages server, a Codex-style Responses API, or a Bedrock-native surface — that Hermes can route `AIAgent` calls through. Every built-in provider (OpenRouter, Anthropic, GMI, DeepSeek, Nvidia, …) ships as one of these plugins. Third parties can add their own by dropping a directory under `$HERMES_HOME/plugins/model-providers/` with zero changes to the repo.
 
 tip
@@ -37,6 +41,31 @@ plugins/model-providers/my-provider/
 ```
 
 The only required file is `__init__.py`. `plugin.yaml` is used by `hermes plugins` for introspection and by the general PluginManager to route the plugin to the right loader; without it, the general loader falls back to a source-text heuristic.
+
+## [Typed model declarations](#typed-model-declarations)Copy Anchor Link
+
+Use `ModelProvider` for an OpenAI-compatible endpoint or a command-line provider. The declaration registers with the same discovery and alias rules as `register_provider`. Existing `ProviderProfile` plugins do not need to change.
+
+Copy Text
+
+```
+from providers import ApiEndpoint, ExternalProcess, ModelProvider
+
+ModelProvider(
+    name="example-http",
+    transport=ApiEndpoint("https://api.example.com/v1", env_vars=("EXAMPLE_API_KEY",)),
+).register()
+
+cli = ModelProvider(
+    name="example-cli",
+    transport=ExternalProcess(command="example", args=("--stdio",), login_args=("login",)),
+)
+cli.register()
+```
+
+Hermes resolves endpoint keys and command overrides. The default process transport uses `ACPClient` and its existing subprocess environment policy. For a different wire protocol, supply `client=` on `ExternalProcess`. Isolated discovery accepts the built-in ACP transport. A plugin-supplied client factory requires in-process loading.
+
+The default ACP client uses the CLI's own login. Pooled accounts require a `client=` factory that applies the selected login reference. To sign in from Desktop, also declare `login_dir_env_var`, `login_args` and an `auth_handler`. In that handler, `cli.logins()` opens the current profile's account list. `add()` accepts a login reference, label, kind and optional directory and priority. `logins()` and `find()` return account metadata without the reference. `sign_out()` takes a row out of rotation; `reinstate()` makes it eligible again. Reopen the handle after a profile change.
 
 ## [Minimal example — a simple API-key provider](#minimal-example--a-simple-api-key-provider)Copy Anchor Link
 
@@ -531,6 +560,12 @@ Longest prompt-cache tier the route really keeps (`"5m"`/`"1h"`); Hermes never a
 
 `None`
 
+`prompt_cache_spec`
+
+Cache spec (`"anthropic_spec"`/`"openai_spec"`) of a route whose own runtime places the cache markers, so Hermes' payload carries none (Claude Code behind an external process). The cache clock applies it to the route's marker-less requests and gives the route that spec's expiry even when its base URL reads as local (`process://<name>`). On a marker-less Anthropic route only a reply's `usage.cache_creation` split proves a tier. `None`: markers mean Anthropic spec, none OpenAI spec, and a local URL never expires on the clock
+
+`None`
+
 `native_reasoning_details_type`
 
 Namespaced `<provider>.native_assistant` reasoning carrier only this profile receives
@@ -669,6 +704,18 @@ Effort levels the setup picker offers for a model; `()` = no reasoning control
 
 `None` (generic ladder)
 
+`request_timeout_seconds`
+
+Default for `providers.<name>.request_timeout_seconds`; the user's setting wins
+
+`None`
+
+`stale_timeout_seconds`
+
+Default for `providers.<name>.stale_timeout_seconds`; the user's setting wins and a run budget caps it
+
+`None`
+
 `fetch_account_usage()`
 
 `/usage` snapshot when no built-in usage fetcher owns the provider
@@ -731,7 +778,7 @@ Provider-qualified context bound; explicit user overrides win
 
 `get_usage_cost()`
 
-`CostResult` from canonical usage (estimates are never `actual`)
+`hermes_sdk.models.UsageCost` (or `CostResult`) from canonical usage (estimates are never `actual`)
 
 `None`
 
@@ -1119,7 +1166,7 @@ The model id the native Gemini client sends (`gemini/` and `google/` prefixes st
 
 ## [Account usage](#account-usage)Copy Anchor Link
 
-Model-provider plugins can provide account or plan usage to `/usage` by overriding `ProviderProfile.fetch_account_usage`. Import and return the shared `agent.account_usage.AccountUsageSnapshot` (with any `AccountUsageWindow` entries); do not format output in the plugin. Returning `None`, or raising an exception, leaves `/usage` empty just as it does for providers without usage data. Built-in usage fetchers always take precedence, so this hook cannot replace the account-usage behavior for a built-in provider. The hook runs under a shared 10 s deadline (`agent.account_usage.PLUGIN_USAGE_HOOK_DEADLINE_S`) on every surface; overrunning it renders nothing for that turn rather than stalling `/usage`, so give your own HTTP calls a shorter timeout.
+Model-provider plugins can provide account or plan usage to `/usage` by overriding `ProviderProfile.fetch_account_usage`. Return a `hermes_sdk.models.AccountUsage`, or the shared `agent.account_usage.AccountUsageSnapshot` (with any `AccountUsageWindow` entries); do not format output in the plugin. Returning `None`, or raising an exception, leaves `/usage` empty just as it does for providers without usage data. Built-in usage fetchers always take precedence, so this hook cannot replace the account-usage behavior for a built-in provider. The hook runs under a shared 10 s deadline (`agent.account_usage.PLUGIN_USAGE_HOOK_DEADLINE_S`) on every surface; overrunning it renders nothing for that turn rather than stalling `/usage`, so give your own HTTP calls a shorter timeout.
 
 The bundled `plugins/model-providers/opencode-zen/` profile implements this hook for the OpenCode Go plan windows; every `/usage` surface (CLI `hermes usage` and `/usage`, the messaging gateway, the TUI/Desktop usage feed) renders the snapshot through the same core formatter.
 
@@ -1174,6 +1221,8 @@ The env var the CLI reads for a separate login directory, e.g. `"CLAUDE_CONFIG_D
 **Signing in from Desktop.** A profile that declares `login_args` gets a **Sign in** button on its Desktop card: the gateway runs `<binary> <login_args>` on its own machine (where the provider later runs) with the profile's scrubbed environment plus the profile's `login_env()` assignments when it defines that method (the env its own sign-in needs, e.g. its configured login directory), sets `BROWSER` to a recorder so the CLI opens no browser on that machine, and relays to the app the URL the CLI prints and the one it hands `BROWSER`. The app opens the second when the gateway is the same computer (its loopback callback finishes the sign-in by itself), else the first, and types a code the user pastes into the CLI's stdin. The CLI's exit status completes the sign-in; Hermes never reads its tokens. With `login_dir_env_var`, **Add another account** runs the same login against a fresh `<HERMES_HOME>/cli-logins/<provider>/account-N` directory and then calls the profile's `auth_handler("add", args)` with `args.api_key` set to that directory and `args.keep_profile_login = True` (a handler whose first pooled row would replace the profile's own login should add that login as a row first), so the row is the same one `hermes auth add` makes. Core stores the directory on the row as `login_dir` (a handler may set it itself for rows added from the terminal); a row with one can be signed in again from Desktop, and removing a row deletes a directory under `cli-logins/`.
 
 The `process_command_env_vars` and `process_args_env_var` names are executable authority: Hermes' generic env writers (dashboard, MCP and connector installs, `save_env_value`) refuse them, so set them in `.env` or the shell.
+
+A CLI that caches its own prompts (it places its own `cache_control` markers, as Claude Code does) should declare `prompt_cache_spec` from its upstream's cache contract and report the reply's tier split in the usage it returns. Otherwise the prompt-cache clock cannot see the spec, gives the route no expiry estimate, and never offloads history for it on the clock. Declare it after construction (`profile.prompt_cache_spec = "anthropic_spec"`) when the plugin must also load on a Hermes that predates the field.
 
 The client your `create_client` returns receives `command` and `args` in `client_kwargs`. If it is already complete and async-safe, declare `HERMES_SKIP_TRANSPORT_WRAP = True` / `HERMES_SKIP_ASYNC_WRAP = True` as class attributes so the auxiliary client does not re-dispatch it through an HTTP wire adapter.
 
@@ -1273,7 +1322,7 @@ Native clients may persist private assistant replay in `reasoning_details` with 
 
 Providers may override `get_model_context_length(model)` with a qualified positive token bound, or return `None` for the existing lookup chain. Explicit configuration and endpoint-scoped overrides take precedence; the provider bound is consulted before generic caches and HTTP probes. Do not confuse a catalog maximum with an account entitlement.
 
-For a nonstandard cost surface, `get_usage_cost(model, usage)` may return an `agent.usage_pricing.CostResult`, or `None` for normal pricing. `usage` is a `CanonicalUsage` whose `raw_usage` retains response metadata when available. Classify native list-price totals as `estimated`, never `actual` or `included`; missing invoice information is not proof of zero charges. The default hooks return `None`, preserving existing providers.
+For a nonstandard cost surface, `get_usage_cost(model, usage)` may return a `hermes_sdk.models.UsageCost`, an `agent.usage_pricing.CostResult`, or `None` for normal pricing. `usage` is a `CanonicalUsage` whose `raw_usage` retains response metadata when available. Classify native list-price totals as `estimated`, never `actual` or `included`; missing invoice information is not proof of zero charges. The default hooks return `None`, preserving existing providers.
 
 ## [Hook reference examples](#hook-reference-examples)Copy Anchor Link
 

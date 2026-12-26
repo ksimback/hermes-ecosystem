@@ -346,6 +346,9 @@ plugins:
   # stuck thread is abandoned. Default 10; set 0 to disable; values above 600
   # are clamped.
   load_timeout_seconds: 10
+  # Optional: characters all plugin system-prompt sections share in one prompt.
+  # Default 0: the limit a context file such as AGENTS.md gets for the session's model.
+  system_prompt_sections_max_chars: 0
 ```
 
 Three ways to flip state:
@@ -719,9 +722,11 @@ Hermes records Git install source and revision in `.install-metadata.json`. Unpi
 
 `hermes plugins check-updates` leaves plugin files unchanged. A scheduled gateway check runs when `plugins.auto_update_check_hours` is due: default 24 hours, `0` disables it. Its receipt is available through `hermes pm status` and the desktop sync-status view. This is not a hard once-per-day limit if you configure a different interval.
 
-`hermes plugins update` with no name runs the same check and lists the plugins it can move: catalog installs (re-pinned to the reviewed catalog commit) and tracked Git installs (pulled). It names every plugin it skips and why: pinned, held with `--ref`, needs fixing, status unknown, or a pip distribution Hermes does not upgrade. In a terminal it asks once, then updates each plugin through the same path as `hermes plugins update NAME`, so new capabilities, a widened catalog pin and scan findings still prompt per plugin. One failure does not stop the rest; the summary lists what updated, what was already current and what failed with its reason (exit code 1 if any failed). Without a terminal it prints the list and updates nothing unless you pass `--yes`; with `--yes`, consent prompts fail closed as in any non-interactive update (new capabilities stay ungranted, a widened catalog pin is not applied).
+`hermes plugins update` with no name runs the same check and lists the plugins it can move: catalog installs (re-pinned to the reviewed catalog commit) and tracked Git installs (pulled). It names every plugin it skips and why: pinned, held with `--ref`, needs fixing, status unknown, or a pip distribution Hermes does not upgrade. In a terminal it asks once, then updates each plugin through the same path as `hermes plugins update NAME`, so new capabilities, a widened catalog pin and scan findings still prompt per plugin. One failure does not stop the rest; the summary lists what updated, what was already current and what failed with its reason (exit code 1 if any failed). Without a terminal it prints the list and updates nothing unless you pass `--yes`; with `--yes`, consent prompts fail closed as in any non-interactive update (new capabilities stay ungranted, a widened `verified` or `community` catalog pin or an inactive `tier: official` catalog pin is not applied).
 
-Auto-update is on by default (`plugins.auto_apply: true`): the gateway's scheduled check applies the same catalog re-pins and tracked Git pulls on its own. To turn it off, run `hermes plugins auto-update off` (or use the **Auto-update** switch on the Desktop Plugins tab, or set `plugins.auto_apply: false`); plugins then only update when you run `hermes plugins update`. A value you set explicitly is kept. The next chat you open, in any app, starts with a one-time notice naming each plugin that was updated (old → new commit), and each one that needs your review with the command to run. Both routes use the update security scan, and an unattended update never accepts a widened catalog pin or Git update (new tools, hooks, capabilities), new capabilities or a caution scan verdict on a Git update: those wait for you to run the update yourself. (A catalog re-pin accepts a caution verdict, because a reviewer read that pin when it was admitted to the catalog.) Auto-update does not manage pinned, manual, drifted, or pip-distribution rows, nor a catalog plugin you installed with `--ref` at a commit other than its catalog pin: that stays on the commit you chose until you name it (`hermes plugins update <name>`); every Update all, `hermes plugins update` with no name included, skips it. A `--ref` equal to the catalog pin is recorded as an ordinary catalog install, so auto-update moves it with the catalog. Auto-update never moves a catalog plugin to an older commit: when the live catalog cannot be downloaded (offline, or slower than its 60-second download budget) and the catalog shipped with your Hermes is older than the install, the update is reported as unknown and nothing changes. New Python dependencies are never installed unattended either: that update waits for `hermes plugins update <name>` in a terminal. While `hermes update` has replaced the code under a running gateway, the gateway waits for its restart before applying plugin updates. It runs on the gateway's housekeeping thread, so it never delays starting a session, and an offline check costs one warning. Code the scheduled check updates loads in new sessions; a running session keeps the code it already imported. The setting is per agent.
+Auto-update is on by default (`plugins.auto_apply: true`): the gateway's scheduled check applies the same catalog re-pins and tracked Git pulls on its own. To turn it off, run `hermes plugins auto-update off` (or use the **Auto-update** switch on the Desktop Plugins tab, or set `plugins.auto_apply: false`); plugins then only update when you run `hermes plugins update`. A value you set explicitly is kept. The next chat you open, in any app, starts with a one-time notice naming each plugin that was updated (old → new commit), and each one that needs your review with the command to run. In Desktop, expand **Details** to see why the update paused and copy the command, or choose **Open the Plugins tab** to view that agent’s plugins. Neither action installs the update. Both routes use the update security scan, and an unattended update never accepts a widened `verified` or `community` catalog pin, a widened inactive `tier: official` catalog pin, or a widened Git update (new tools, hooks, capabilities), new capabilities, or a caution scan verdict on a Git update: those wait for you to run the update yourself. (A catalog re-pin accepts a caution verdict, because a reviewer read that pin when it was admitted to the catalog.) Catalog re-pins for active `tier: official` installs skip the widening prompt and the new Python-dependency prompt; `dangerous` scans, `requires_hermes`, `--ref` holds, inactive-to-`model-provider` activation, and the separate host-capability grant store still apply, while disabled or inactive `tier: official` installs, `verified`, `community`, and Git updates still prompt. Auto-update does not manage pinned, manual, drifted, or pip-distribution rows, nor a catalog plugin you installed with `--ref` at a commit other than its catalog pin: that stays on the commit you chose until you name it (`hermes plugins update <name>`); every Update all, `hermes plugins update` with no name included, skips it. A `--ref` equal to the catalog pin is recorded as an ordinary catalog install, so auto-update moves it with the catalog. Auto-update never moves a catalog plugin to an older commit: when the live catalog cannot be downloaded (offline, or slower than its 60-second download budget) and the catalog shipped with your Hermes is older than the install, the update is reported as unknown and nothing changes. New Python dependencies on inactive `tier: official`, `verified`, `community`, or Git updates are never installed unattended either: that update waits for `hermes plugins update <name>` in a terminal. The same goes for an update that turns on a plugin you have not enabled (its new version declares `kind: model-provider`, which loads without a `plugins.enabled` entry): in a terminal the update asks first, and unattended it is not applied. While `hermes update` has replaced the code under a running gateway, the gateway waits for its restart before applying plugin updates. It runs on the gateway's housekeeping thread, so it never delays starting a session, and an offline check costs one warning. Code the scheduled check updates loads in new sessions; a running session keeps the code it already imported. The setting is per agent.
+
+**Desktop connected to Hermes on another computer.** A plugin's page runs in the app, so Desktop keeps its own copy. When the plugin is updated on the other computer, from its terminal, by auto-update or from Desktop, the app fetches the same commit from the plugin's repository the next time it connects, within an hour while connected, or right after an update you start in the app. For a private repository, Git on the computer running Desktop needs a stored sign-in, for example from `gh auth login` followed by `gh auth setup-git`. If the page cannot be fetched, the app keeps the old one and says why. Pages follow the agent they were installed for; another agent on a different version does not change them.
 
 The same switch and an "Update all" action are on every surface:
 
@@ -755,7 +760,7 @@ Plugins page, **Update all**
 
 Plugins page, **Auto-update** switch
 
-`/plugins update`, Desktop and the dashboard update without asking per plugin, so a plugin that needs a review (widened pin or Git update, caution scan of a Git update) is listed as "needs review" with nothing changed; update it by name to review it. Each plugin they update is reloaded right away, as an update from the plugin's own Update action is: its MCP servers and skills reach open chats now, its Python tools load in new sessions. Two updates of the same plugin never run at once: the second one is refused and changes nothing.
+`/plugins update`, Desktop and the dashboard update without asking per plugin, so a plugin that needs a review (widened `verified`/`community` or inactive `tier: official` pin, widened Git update, or caution scan of a Git update) is listed as "needs review" with nothing changed; update it by name to review it. Each plugin they update is reloaded right away, as an update from the plugin's own Update action is: its MCP servers and skills reach open chats now, its Python tools load in new sessions. Two updates of the same plugin never run at once: the second one is refused and changes nothing.
 
 `hermes update` can move catalog pins. Installed catalog plugins stay on their old pin until updated, so the update names them for every agent and asks that agent's gateway to check again on its next tick (which applies them unless auto-update is off).
 
@@ -816,7 +821,7 @@ capabilities:
 
 When a plugin declares capabilities, `hermes plugins install` (and `hermes plugins enable`) shows the list with one-line risk descriptions and asks once. Consenting records the grant under `plugins.entries.<id>.granted_capabilities` together with a consent hash and timestamp. Declining leaves the plugin enabled with those capabilities off — a well-behaved plugin probes with `ctx.has_capability()` and degrades gracefully.
 
-**Update re-consent:** if a plugin update declares capabilities you haven't granted, `hermes plugins update` surfaces the additions and asks again. New capabilities stay off until you consent — a plugin update can never silently widen its access. Catalog re-pins go one step further: when the new pin adds tools, hooks, Python dependencies, host capabilities, a provider sign-in (`requires_auth`), a new or changed OAuth client (`oauth:`) or a Desktop UI half the installed version did not have, the CLI shows the delta and asks `y/N` before anything moves, and the Desktop / dashboard **Update** button opens the same confirmation. Declining (or a non-interactive session) leaves the plugin at the old pin.
+**Update re-consent:** if a plugin update declares capabilities you haven't granted, `hermes plugins update` surfaces the additions and asks again. New capabilities stay off until you consent — a plugin update can never silently widen its access. Catalog re-pins go one step further: when the new pin adds tools, hooks, Python dependencies, host capabilities, a provider sign-in (`requires_auth`), a new or changed OAuth client (`oauth:`) or a Desktop UI half the installed version did not have, the CLI shows the delta and asks `y/N` before anything moves, and the Desktop / dashboard **Update** button opens the same confirmation. Declining (or a non-interactive session) leaves the plugin at the old pin. Active `tier: official` catalog installs skip this widening prompt and new Python-dependency prompts; disabled or inactive `tier: official` installs (like `verified`, `community`, and Git updates) still prompt, and new host capabilities still stay ungranted in the separate grant store until you consent.
 
 **Non-interactive sessions fail closed:** installing or updating without a TTY completes the install, but declared capabilities are _not_ granted. Run `hermes plugins enable <id>` interactively to grant them later.
 
@@ -867,11 +872,19 @@ Legacy key (`plugins.entries.<id>.…`)
 
 —
 
+`llm.session_fork`
+
+—
+
+`skills.catalog`
+
+—
+
 `conversation.cards`
 
 —
 
-A gate is open when _either_ the capability is granted _or_ the legacy key is set — existing configs keep working unchanged. `llm.side_question`, `llm.session_fork` and `conversation.cards` have no legacy key: each is open only when declared and granted through the consent flow.
+A gate is open when _either_ the capability is granted _or_ the legacy key is set — existing configs keep working unchanged. `llm.side_question`, `llm.session_fork`, `skills.catalog` and `conversation.cards` have no legacy key: each is open only when declared and granted through the consent flow.
 
 Not a sandbox
 
@@ -1046,6 +1059,10 @@ What changes in `host` mode:
 -   **A few surfaces need in-process code** and fail that plugin with a clear reason instead of loading: gateway platform adapters (`register_platform`), approval transports, Telegram/platform handlers, model-provider profiles that build their own SDK client (`create_client`; only that profile is refused, the plugin's other profiles keep running in the host), terminal backends (the backend's commands fail with this reason; the `singularity` plugin is one), streaming and websocket dashboard endpoints, and plugins that monkeypatch Hermes modules. Run those with `isolation: in_process`.
 -   **No cookies.** A hosted plugin's API answers are served from the gateway's own address, so Hermes drops any `Set-Cookie` header they carry (logging it once per plugin) rather than let a plugin set or overwrite the dashboard's cookies. This also applies to another agent's plugins, which always run in a host.
 
+**What the launcher confines.** `plugins.host.launcher` confines the plugin's own process: the files it opens, the programs it starts and the connections it makes, as far as your sandbox runner restricts them. That includes the locale files it passes to `ctx.register_locale` and `ctx.register_locale_dir`, which the host reads itself.
+
+It does not confine what a plugin asks Hermes to do through `ctx`. A tool the plugin calls with `ctx.dispatch_tool` runs where Hermes runs that tool, and variables it registers with `ctx.register_session_env` are set for the commands your agent's tools start. So a launcher does not replace reviewing a plugin before you install it, and the terminal needs an isolated backend of its own.
+
 **Locking it for a shared deployment.** `plugins.isolation` is ordinary agent config, so whoever can edit an agent's `config.yaml` can turn it off. When the agents belong to people you are isolating from each other, pin it in the [managed scope](/docs/user-guide/managed-scope) instead; the managed value wins over every agent's own config and `hermes config set` refuses to change it:
 
 Copy Text
@@ -1058,7 +1075,7 @@ plugins:
     launcher: [...]      # pin the sandbox runner too, if you use one
 ```
 
-Run the agents' terminal on an isolated backend (Docker, SSH, ...) as well, so the agent itself cannot reach the operator's files.
+Run the agents' terminal on an isolated backend (Docker, SSH, ...) as well: the launcher does not cover it, and without one the agent's terminal commands can reach the operator's files.
 
 `hermes plugins validate <dir>` and `hermes plugins show <name>` report whether a plugin runs in the host and, if not, why. Across the plugin catalog at the time of writing, 299 of 348 entries run in the host unchanged.
 
@@ -1100,7 +1117,7 @@ context:
 
 ### [Enabled vs. disabled vs. neither](#enabled-vs-disabled-vs-neither)Copy Anchor Link
 
-Plugins occupy one of three states:
+The CLI reports these states:
 
 State
 
@@ -1113,6 +1130,14 @@ In `plugins.disabled`?
 `enabled`
 
 Loaded on next session
+
+Yes
+
+No
+
+`invalid manifest`
+
+Enabled, but `plugin.yaml` cannot be parsed. `list --enabled` keeps this row; `--plain` and `--json` send the reason to stderr.
 
 Yes
 
@@ -1134,7 +1159,7 @@ No
 
 No
 
-The default for a newly-installed or bundled plugin is `not enabled`. `hermes plugins list` shows all three distinct states so you can tell what's been explicitly turned off vs. what's just waiting to be enabled.
+The default for a newly-installed or bundled plugin is `not enabled`. `hermes plugins list` shows these states so you can tell what's been explicitly turned off vs. what's just waiting to be enabled.
 
 In a running session, `/plugins` shows which plugins are currently loaded.
 
@@ -1478,7 +1503,7 @@ else:
 
 **Signature:** `ctx.call_mcp(server: str, tool: str, arguments: dict | None = None, timeout: float = 30) -> dict`
 
-Returns a stable envelope: `{"ok": True, "result": ...}` (plus `structuredContent` when the server provides it) or `{"ok": False, "error": "..."}`. Results over ~64 KB are truncated and flagged with `"truncated": True`.
+Returns a stable envelope: `{"ok": True, "result": ...}` (plus `structuredContent` when the server provides it) or `{"ok": False, "error": "..."}`. A JSON result or `structuredContent` always arrives whole and parseable. A text result or error over 100,000 characters is cut with a visible marker and flagged with `"truncated": True`.
 
 ### [Security: default-off, per-server allowlist](#security-default-off-per-server-allowlist)Copy Anchor Link
 
