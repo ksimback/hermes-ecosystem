@@ -175,6 +175,37 @@ test("recoverRepoSubmissions refreshes a stale PR onto main before merging", asy
   assert.ok(calls.some((call) => call.apiPath.endsWith("/actions/workflows/build-pages.yml/dispatches")));
 });
 
+test("recoverRepoSubmissions leaves a draft submission for the maintainer", async () => {
+  const candidate = repo("example", "candidate");
+  const pull = {
+    number: 900,
+    draft: true,
+    created_at: "2026-07-12T00:00:00Z",
+    body: "Adds [example/candidate](https://github.com/example/candidate) to the ecosystem map.",
+    head: { ref: "add-repo-example-candidate", repo: { full_name: "ksimback/hermes-ecosystem" } },
+  };
+  const encoded = (value) => Buffer.from(JSON.stringify(value)).toString("base64");
+  const writes = [];
+  const client = {
+    async request(method, apiPath) {
+      if (method !== "GET") writes.push(`${method} ${apiPath}`);
+      if (apiPath.endsWith("/pulls?state=open&per_page=100")) return [pull];
+      if (apiPath.includes("/issues?state=open")) return [];
+      if (apiPath.endsWith("/pulls/900/files?per_page=100")) return [{ filename: "data/repos.json" }];
+      if (apiPath.endsWith("/git/ref/heads/main")) return { object: { sha: "main-sha" } };
+      if (apiPath.endsWith("/git/commits/main-sha")) return { tree: { sha: "main-tree" } };
+      if (apiPath.endsWith("ref=main-sha")) return { content: encoded([repo("example", "first")]) };
+      if (apiPath.endsWith("ref=add-repo-example-candidate")) return { content: encoded([candidate]) };
+      if (apiPath === "/repos/example/candidate") return { full_name: "example/candidate" };
+      throw new Error(`Unexpected request: ${method} ${apiPath}`);
+    },
+  };
+
+  const result = await recoverRepoSubmissions({ client, repository: "ksimback/hermes-ecosystem" });
+  assert.equal(result.mergedCount, 0);
+  assert.deepEqual(writes, []);
+});
+
 for (const status of [404, 503]) {
   test(`recoverRepoSubmissions never merges a submission whose repo returns ${status}`, async () => {
     const pull = {

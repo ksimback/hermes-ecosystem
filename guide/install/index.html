@@ -391,7 +391,7 @@ hermes status       # current config + running daemons</code></pre>
 
 <h3>4. "Permission denied" during install</h3>
 
-<p>Usually caused by running the curl command under <code>sudo</code>. Don't. Hermes installs per-user under <code>~/.hermes/</code> and doesn't need root. If you already ran it as root, <code>sudo rm -rf ~/.hermes/ /root/.hermes/</code> and retry as your normal user.</p>
+<p>Usually caused by running the curl command under <code>sudo</code>. Don't. Hermes installs per-user under <code>~/.hermes/</code> and doesn't need root. If you already ran it as root, move the root-owned files aside with <code>sudo mv ~/.hermes ~/.hermes.backup</code>, then retry as your normal user. Don't delete the folder: it also holds your config, API keys, sessions, skills, and memory. Copy back what you need once the new install works.</p>
 
 <h3>5. "uv: command not found" mid-install</h3>
 
@@ -403,7 +403,7 @@ hermes status       # current config + running daemons</code></pre>
 
 <h3>7. npm errors ("ENOENT", "EACCES")</h3>
 
-<p>Node.js didn't install cleanly. Delete <code>~/.hermes/</code>, reinstall Node via your OS package manager (<code>brew install node</code> on Mac, <code>apt install nodejs npm</code> on Ubuntu), then rerun the Hermes curl installer.</p>
+<p>Node.js didn't install cleanly. Move the old install aside with <code>mv ~/.hermes ~/.hermes.backup</code> (it holds your config, API keys, sessions, skills, and memory, so don't delete it), reinstall Node via your OS package manager (<code>brew install node</code> on Mac, <code>apt install nodejs npm</code> on Ubuntu), then rerun the Hermes curl installer.</p>
 
 <h3>8. ffmpeg / ripgrep missing (macOS Apple Silicon)</h3>
 
@@ -435,7 +435,7 @@ source ./activate</code></pre>
 
 <h2 id="uninstall">Uninstall or clean reinstall</h2>
 
-<p><strong>Complete uninstall</strong> — removes everything including memory, skills, and config:</p>
+<p><strong>Complete uninstall</strong> — permanently deletes everything, including memory, skills, sessions, API keys, and config:</p>
 
 <pre><code>rm -rf ~/.hermes/</code></pre>
 
@@ -443,9 +443,9 @@ source ./activate</code></pre>
 
 <pre><code>hermes config reset</code></pre>
 
-<p><strong>Clean reinstall</strong> — useful when something is wedged:</p>
+<p><strong>Clean reinstall</strong> — useful when something is wedged. This keeps your old config, API keys, sessions, skills, and memory in <code>~/.hermes.backup</code>:</p>
 
-<pre><code>rm -rf ~/.hermes/
+<pre><code>mv ~/.hermes ~/.hermes.backup
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash</code></pre>
 
 <hr>

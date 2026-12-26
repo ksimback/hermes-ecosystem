@@ -309,7 +309,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Invalid history" });
   }
   for (const m of history) {
-    if (!m || typeof m.content !== "string" || m.content.length > 2000) {
+    // No length check: our own answers can exceed 2000 characters, the body
+    // cap above bounds the total, and the prompt builders below trim each item.
+    if (!m || typeof m.content !== "string") {
       return res.status(400).json({ error: "Invalid history message" });
     }
     // Whitelist roles. Without this a client can inject {role:"system"}

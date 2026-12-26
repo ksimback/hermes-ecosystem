@@ -402,6 +402,7 @@ jobs:
 
             core.setOutput('passed', passed ? 'true' : 'false');
             core.setOutput('already_in_atlas', alreadyInAtlas ? 'true' : 'false');
+            core.setOutput('has_warnings', hasWarnings ? 'true' : 'false');
             core.setOutput('issues', JSON.stringify(issues));
             core.setOutput('warnings', JSON.stringify(warnings));
 
@@ -425,7 +426,7 @@ jobs:
             if (passed && !hasWarnings) {
               report += `### Result: PASS\nAll checks passed. A PR will be created to add this repo.\n`;
             } else if (passed && hasWarnings) {
-              report += `### Result: PASS with warnings\nNo blocking issues, but please review the warnings above. A PR will be created.\n`;
+              report += `### Result: PASS with warnings\nNo blocking issues, but a maintainer has to review the warnings above before this repo is listed. A draft PR will be created for that review.\n`;
             } else {
               report += `### Result: BLOCKED\nThis repo cannot be auto-added due to the issues above. A maintainer will review manually.\n`;
             }
@@ -487,6 +488,7 @@ jobs:
           REPO_HTML_URL: ${{ steps.metadata.outputs.html_url }}
           REPO_CATEGORY: ${{ steps.extract.outputs.category }}
           INFERRED_CATEGORY: ${{ steps.metadata.outputs.inferred_category }}
+          HAS_WARNINGS: ${{ steps.validate.outputs.has_warnings }}
           MERGE_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           script: |
@@ -587,6 +589,23 @@ jobs:
               ref: 'heads/main'
             });
 
+            // A submission with warnings waits for a maintainer as a draft PR.
+            // GitHub refuses to merge drafts, and recover-repo-submissions.js
+            // skips them until someone marks the PR ready for review.
+            const needsReview = process.env.HAS_WARNINGS !== 'false';
+            if (needsReview) {
+              const { data: openPulls } = await github.rest.pulls.list({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'open',
+                head: `${context.repo.owner}:${branch}`
+              });
+              if (openPulls.length > 0) {
+                console.log(`PR #${openPulls[0].number} already awaits review; leaving it alone.`);
+                return;
+              }
+            }
+
             // Delete existing branch if present (from previous failed runs)
             try {
               await github.rest.git.deleteRef({
@@ -628,8 +647,31 @@ jobs:
               title: `Add ${owner}/${repo} (${stars} stars) to ${category}`,
               body: `Adds [${owner}/${repo}](${htmlUrl}) to the ecosystem map.\n\n**Stars:** ${stars}\n**Category:** ${category}\n**Description:** ${description}\n\nCloses #${process.env.SOURCE_ISSUE_NUMBER}\n\n> Note: This PR only updates repos.json. The HTML map will need a manual update to include the new chip, or will be picked up in the next full refresh.`,
               head: branch,
-              base: 'main'
+              base: 'main',
+              draft: needsReview
             });
+
+            if (needsReview) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                labels: ['needs-kevin']
+              });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: `Validation of #${process.env.SOURCE_ISSUE_NUMBER} raised warnings, so this PR is not merged automatically.\n\nTo approve, click **Ready for review**: the daily recovery run then merges it. To decline, close this PR and the issue.`
+              });
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: Number(process.env.SOURCE_ISSUE_NUMBER),
+                body: `PR created: #${pr.number}\n\nA maintainer needs to review the validation warnings before this repo is added to the ecosystem map.`
+              });
+              return;
+            }
 
             // Merge inside this serialized workflow. The exact candidate was
             // validated above; external contexts may still settle while

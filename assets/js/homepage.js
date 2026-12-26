@@ -382,6 +382,9 @@
     const msg = chatInput.value.trim();
     if (!msg) return;
 
+    // Earlier turns only: the current question travels as `message`.
+    const history = chatHistory.slice(-6).map(({ role, content }) => ({ role, content }));
+
     appendMessage('user', msg);
     chatInput.value = '';
     chatHistory.push({ role: 'user', content: msg });
@@ -397,19 +400,18 @@
     loadingEl.setAttribute('aria-busy', 'true');
     loadingEl.appendChild(buildLoadingSkeleton());
 
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 90000);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 90000);
 
+    try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: msg, history: chatHistory.slice(-6) }),
+        body: JSON.stringify({ message: msg, history }),
         signal: controller.signal
       });
 
       if (!res.ok) {
-        clearTimeout(timeoutId);
         if (res.headers.get('content-type')?.includes('application/json')) {
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.error || 'Error ' + res.status);
@@ -418,7 +420,6 @@
       }
 
       if (!res.body) {
-        clearTimeout(timeoutId);
         throw new Error('Empty response body. Please try again.');
       }
 
@@ -445,8 +446,6 @@
         loadingEl.innerHTML = renderMarkdown(displayText);
         chatMessages.scrollTop = chatMessages.scrollHeight;
       }
-
-      clearTimeout(timeoutId);
 
       let modelUsed = null;
       let sources = null;
@@ -479,6 +478,7 @@
       loadingEl.removeAttribute('aria-busy');
       loadingEl.classList.add('error');
     } finally {
+      clearTimeout(timeoutId);
       chatSend.disabled = false;
       chatInput.disabled = false;
       chatInput.focus();

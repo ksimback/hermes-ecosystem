@@ -276,6 +276,13 @@ export async function recoverRepoSubmissions({ client, repository, mergeClient =
         continue;
       }
 
+      // Drafts carry validation warnings. Marking the PR ready for review is
+      // the maintainer's approval; the next run then merges it.
+      if (pull.draft) {
+        console.log(`PR #${pull.number} awaits maintainer review; skipping.`);
+        continue;
+      }
+
       const nextRepos = mergeSubmissionCandidate(mainRepos, candidate);
       await refreshSubmissionBranch({
         client,

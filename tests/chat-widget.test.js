@@ -249,3 +249,29 @@ test("citation rendering neutralizes hostile labels and non-https URLs", () => {
   assert.equal(links[0].querySelector("img"), null, "label must not become markup");
   assert.equal(links[0].textContent, "<img src=x onerror=alert(1)>");
 });
+
+// ── Request payload ──
+
+test("the widget sends earlier turns as history, not the current question", async () => {
+  const longAnswer = "a".repeat(2500);
+  const window = loadHomepage({
+    storage: [
+      { role: "user", content: "what is Hermes?" },
+      { role: "assistant", content: longAnswer, model: "m", sources: [] },
+    ],
+  });
+  let sent;
+  window.fetch = (_url, init) => {
+    sent = JSON.parse(init.body);
+    return Promise.reject(new Error("stop here"));
+  };
+  window.document.getElementById("chat-input").value = "and on Linux?";
+  window.document.getElementById("chat-send").click();
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(sent.message, "and on Linux?");
+  assert.deepEqual(sent.history, [
+    { role: "user", content: "what is Hermes?" },
+    { role: "assistant", content: longAnswer },
+  ]);
+});
