@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="blok-hamster/hermes-plugin-openloft-memory — Hermes Atlas">
-<meta name="twitter:description" content="OpenLoft Memory is a Hermes memory provider plugin that recalls relevant memories before each turn and ingests completed turns for server-side extraction. It…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-plugin-openloft-memory&amp;subtitle=OpenLoft+Memory+for+Hermes+Agent+%E2%80%94+persistent+long-term+memory%3A+recall+before+every+turn%2C+ingest+after+every+turn%2C+loft_*+memory+tools.+Zero-dependency+memory+provider+plugin.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-plugin-openloft-memory" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-plugin-openloft-memory"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/blok-hamster/hermes-plugin-openloft-memory",
   "codeRepository": "https://github.com/blok-hamster/hermes-plugin-openloft-memory",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "blok-hamster",
     "url": "https://github.com/blok-hamster"
   },
@@ -155,14 +164,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>OpenLoft Memory — a Hermes memory provider plugin</h2>
+    <h2 id="readme-openloft-memory--a-hermes-memory-provider-plugin">OpenLoft Memory — a Hermes memory provider plugin</h2>
 <p>Persistent, graph-backed long-term memory for <strong>any</strong> <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a>
 deployment, backed by OpenLoft Memory. Recall is injected before every turn,
 turns are ingested after every turn, and the agent gets six <code>loft_*</code> memory
 tools. Works with the hosted service or a self-hosted memory backend.</p>
 <p>Zero Python dependencies — the client is pure stdlib, so the plugin installs
 with no dependency consent step anywhere.</p>
-<h3>What the agent gets</h3>
+<h3 id="readme-what-the-agent-gets">What the agent gets</h3>
 <table>
 <thead>
 <tr>
@@ -206,7 +215,7 @@ with no dependency consent step anywhere.</p>
 <p>Facts decay on a curve and consolidation folds duplicates server-side — fading
 is a designed property (OpenLoft's NM-AFC engine), not data loss.</p>
 <p>Only one external memory provider may be active per agent (<code>memory.provider</code>).</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash"># drop-in install (catalog listing is a separate human-reviewed track)
 git clone https://github.com/blok-hamster/hermes-plugin-openloft-memory \
       "$HOME/.hermes/plugins/openloft-memory"
@@ -232,7 +241,7 @@ says can switch tenants after that.</p>
 <p>Then select the provider:</p>
 <pre><code class="language-bash">hermes memory setup        # or the Desktop → Capabilities → Memory panel
 </code></pre>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Stored as the plugin's own flat JSON (the same file the Desktop panel edits):
 <code>$HERMES_HOME/openloft-memory/config.json</code>. The key itself is a secret: it is
 stored as <code>OPENLOFT_MEMORY_API_KEY</code> in the profile <code>.env</code> and read at runtime
@@ -302,7 +311,7 @@ variables, so profile isolation holds under multiplexed gateways.</p>
 <td><strong>Phase 3</strong>: mirror explicit MEMORY.md / USER.md writes into OpenLoft via <code>on_memory_write</code>; destructive writes are skipped when no <code>previous_content</code> is seen</td>
 </tr>
 </tbody></table>
-<h4>Agent ID &amp; Conversation ID</h4>
+<h4 id="readme-agent-id--conversation-id">Agent ID &amp; Conversation ID</h4>
 <p>These two values determine where memories are stored in the OpenLoft substrate.</p>
 <table>
 <thead>
@@ -334,12 +343,12 @@ hermes memory setup   # select openloft-memory, set agent_id
 <pre><code class="language-bash">hermes memory setup   # select openloft-memory, set conversation_scope to session or shared
 </code></pre>
 <p><strong>Defaults:</strong> <code>agent_id</code> resolves to <code>hermes</code> and <code>conversation_scope</code> is <code>agent</code> — all memories go into the default pool for the <code>hermes</code> agent. This works out of the box for single-agent setups.</p>
-<h3>Self-hosting</h3>
+<h3 id="readme-self-hosting">Self-hosting</h3>
 <p>Point <code>base_url</code> at your memory service (<code>http://&lt;host&gt;:8100/v1/memory</code>) and
 mint keys per tenant. As defense-in-depth, this plugin's client validates
 <code>record_id</code>/<code>entity_name</code> identifiers before sending <code>POST /forget</code> requests
 (matching the server's <code>[A-Za-z0-9_-]</code> identifier allowlist).</p>
-<h3>Disclosure</h3>
+<h3 id="readme-disclosure">Disclosure</h3>
 <p>Things you would want to know before installing:</p>
 <ul>
 <li><strong>Network calls</strong>: every memory operation talks HTTPS to your configured
@@ -360,7 +369,7 @@ invalidation (retaining archive history); pass <code>hard_delete: true</code> or
 RAM, Cold ROM (including verbatim source turns), and the EventLog and purge
 deleted bytes from disk.</li>
 </ul>
-<h3>Design notes</h3>
+<h3 id="readme-design-notes">Design notes</h3>
 <ul>
 <li><strong>Reads fail open, writes fail visible.</strong> A recall that hits an unreachable
 backend returns nothing (your turn continues without injected memory — every
@@ -389,7 +398,7 @@ rate-limited / error).</li>
 </ul>
 </li>
 </ul>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">python3 -m pip install pytest        # stdlib-only suite; hermes-dependent tests skip
 python3 -m pytest tests/ -q
 
@@ -403,7 +412,7 @@ hermes plugins validate . --install-deps    # the same check catalog CI runs
 ../backend/memory-service/.venv-test/bin/python scripts/run_contract_suite.py
 # options: --port 8123 --watch   (keep serving to curl by hand)
 </code></pre>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT — see <code>LICENSE</code>.</p>
 
   </section>
@@ -416,37 +425,37 @@ hermes plugins validate . --install-deps    # the same check catalog CI runs
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -457,7 +466,6 @@ hermes plugins validate . --install-deps    # the same check catalog CI runs
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

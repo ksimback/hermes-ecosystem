@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TheAiSingularity/hermesclaw — Hermes Atlas">
-<meta name="twitter:description" content="HermesClaw is a community implementation that runs the Hermes Agent inside an NVIDIA OpenShell sandbox to provide hardware-level security enforcement. It…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermesclaw&amp;subtitle=Hermes+Agent+%28NousResearch%29+sandboxed+by+NVIDIA+OpenShell+%E2%80%94+hardware-enforced+network%2Ffilesystem%2Fsyscall+policy%2C+full+memory+%2B+gateway+stack&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "deployment &amp; infra", "item": "https://hermesatlas.com/lists/deployment-options" },
-    { "@type": "ListItem", "position": 3, "name": "hermesclaw" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "deployment & infra",
+      "item": "https://hermesatlas.com/lists/deployment-options"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermesclaw"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/TheAiSingularity/hermesclaw#software",
   "name": "hermesclaw",
-  "description": "HermesClaw is a community implementation that runs the Hermes Agent inside an NVIDIA OpenShell sandbox to provide hardware-level security enforcement. It utilizes kernel-level mechanisms like Landlock LSM and Seccomp BPF to restrict network egress, filesystem access, and dangerous system calls. This architecture allows the agent to maintain its full capability stack while ensuring that rogue skills are stopped by the operating system. Users can manage security postures through policy presets ran",
+  "description": "HermesClaw is a community implementation that runs the Hermes Agent inside an NVIDIA OpenShell sandbox to provide hardware-level security enforcement. It utilizes kernel-level mechanisms like Landlock LSM and Seccomp BPF to restrict network egress, filesystem access, and dangerous system calls. This architecture allows the agent to maintain its full capability stack while ensuring that rogue skills are stopped by the operating system. Users can manage security postures through policy presets…",
   "url": "https://hermesatlas.com/projects/TheAiSingularity/hermesclaw",
   "codeRepository": "https://github.com/TheAiSingularity/hermesclaw",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Shell",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "TheAiSingularity",
     "url": "https://github.com/TheAiSingularity"
   },
@@ -156,51 +165,51 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <p align="center">
-  <img src="https://raw.githubusercontent.com/TheAiSingularity/hermesclaw/main/assets/banner.png" alt="HermesClaw" width="100%">
+  <img src="https://raw.githubusercontent.com/TheAiSingularity/hermesclaw/HEAD/assets/banner.png" alt="HermesClaw" width="100%" loading="lazy" decoding="async">
 </p>
 
 <p align="center">
-  <a href="https://github.com/TheAiSingularity/hermesclaw/actions/workflows/ci.yml"><img src="https://github.com/TheAiSingularity/hermesclaw/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions welcome"></a>
-  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.4-orange.svg" alt="Version"></a>
+  <a href="https://github.com/TheAiSingularity/hermesclaw/actions/workflows/ci.yml"><img src="https://github.com/TheAiSingularity/hermesclaw/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions welcome" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.4-orange.svg" alt="Version" loading="lazy" decoding="async"></a>
 </p>
 
 <p><strong>Hermes Agent (NousResearch) running inside NVIDIA OpenShell.</strong></p>
 <p>NVIDIA built OpenShell to hardware-enforce AI agent behavior — blocking network egress, filesystem writes, and dangerous syscalls at the kernel level. HermesClaw is a community implementation that puts Hermes Agent inside the same sandbox. The agent gets its full capability stack while the OS enforces hard limits. If a skill goes rogue, the kernel stops it.</p>
 <hr>
-<h3>Table of Contents</h3>
+<h3 id="readme-table-of-contents">Table of Contents</h3>
 <ul>
-<li><a href="#architecture">Architecture</a></li>
-<li><a href="#quick-start">Quick Start</a><ul>
-<li><a href="#recommended--one-command-install">Recommended — one-command install</a></li>
-<li><a href="#build-from-source-if-you-want-to-modify-hermesclaw-itself">Build from source</a></li>
-<li><a href="#openshell-sandbox-full-hardware-enforcement">OpenShell sandbox (full hardware enforcement)</a></li>
+<li><a href="#readme-architecture">Architecture</a></li>
+<li><a href="#readme-quick-start">Quick Start</a><ul>
+<li><a href="#readme-recommended--one-command-install">Recommended — one-command install</a></li>
+<li><a href="#readme-build-from-source-if-you-want-to-modify-hermesclaw-itself">Build from source</a></li>
+<li><a href="#readme-openshell-sandbox-full-hardware-enforcement">OpenShell sandbox (full hardware enforcement)</a></li>
 </ul>
 </li>
-<li><a href="#what-openshell-enforces">What OpenShell Enforces</a></li>
-<li><a href="#policy-presets">Policy Presets</a></li>
-<li><a href="#hermes-features-inside-the-sandbox">Hermes Features</a></li>
-<li><a href="#skills-library">Skills Library</a></li>
-<li><a href="#use-cases">Use Cases</a></li>
-<li><a href="#hermesclaw-vs-nemoclaw">HermesClaw vs NemoClaw</a></li>
-<li><a href="#hermesclaw-cli">CLI Reference</a></li>
-<li><a href="#personalise-hermes">Personalise Hermes</a></li>
-<li><a href="#project-structure">Project Structure</a></li>
-<li><a href="#diagnostics--testing">Diagnostics &amp; Testing</a></li>
-<li><a href="#contributing">Contributing</a></li>
-<li><a href="#related">Related Projects</a></li>
+<li><a href="#readme-what-openshell-enforces">What OpenShell Enforces</a></li>
+<li><a href="#readme-policy-presets">Policy Presets</a></li>
+<li><a href="#readme-hermes-features-inside-the-sandbox">Hermes Features</a></li>
+<li><a href="#readme-skills-library">Skills Library</a></li>
+<li><a href="#readme-use-cases">Use Cases</a></li>
+<li><a href="#readme-hermesclaw-vs-nemoclaw">HermesClaw vs NemoClaw</a></li>
+<li><a href="#readme-hermesclaw-cli">CLI Reference</a></li>
+<li><a href="#readme-personalise-hermes">Personalise Hermes</a></li>
+<li><a href="#readme-project-structure">Project Structure</a></li>
+<li><a href="#readme-diagnostics--testing">Diagnostics &amp; Testing</a></li>
+<li><a href="#readme-contributing">Contributing</a></li>
+<li><a href="#readme-related">Related Projects</a></li>
 </ul>
 <hr>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/TheAiSingularity/hermesclaw/main/assets/architecture.png" alt="HermesClaw Architecture" width="780">
+  <img src="https://raw.githubusercontent.com/TheAiSingularity/hermesclaw/HEAD/assets/architecture.png" alt="HermesClaw Architecture" width="780" loading="lazy" decoding="async">
 </p>
 
 <p>OpenShell intercepts every call to <code>inference.local</code> inside the sandbox and routes it to the configured backend. Hermes never knows it's sandboxed.</p>
 <hr>
-<h3>Quick Start</h3>
-<h4>Recommended — one-command install</h4>
+<h3 id="readme-quick-start">Quick Start</h3>
+<h4 id="readme-recommended--one-command-install">Recommended — one-command install</h4>
 <p>Installs the prebuilt image (multi-arch, <code>linux/amd64</code> + <code>linux/arm64</code>) from GitHub Container Registry, clones the repo to <code>~/.hermesclaw</code>, symlinks the <code>hermesclaw</code> CLI to <code>/usr/local/bin</code>, and prints your next steps:</p>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/TheAiSingularity/hermesclaw/main/scripts/install.sh | bash
 </code></pre>
@@ -222,7 +231,7 @@ hermesclaw chat "hello"
 <p><strong>Why <code>--ctx-size 32768</code>?</strong> Hermes's system prompt alone is ~11k tokens; lower context windows cause overflow on every query.</p>
 </blockquote>
 <hr>
-<h4>Build from source (if you want to modify HermesClaw itself)</h4>
+<h4 id="readme-build-from-source-if-you-want-to-modify-hermesclaw-itself">Build from source (if you want to modify HermesClaw itself)</h4>
 <pre><code class="language-bash">git clone https://github.com/TheAiSingularity/hermesclaw
 cd hermesclaw
 cp .env.example .env                 # edit MODEL_FILE and any messaging tokens
@@ -230,7 +239,7 @@ cp .env.example .env                 # edit MODEL_FILE and any messaging tokens
 # ... then steps 2 and 3 above
 </code></pre>
 <hr>
-<h4>OpenShell sandbox (full hardware enforcement)</h4>
+<h4 id="readme-openshell-sandbox-full-hardware-enforcement">OpenShell sandbox (full hardware enforcement)</h4>
 <p>Requires Linux + NVIDIA GPU + OpenShell installed.</p>
 <pre><code class="language-bash"># Install OpenShell (requires NVIDIA account)
 curl -fsSL https://www.nvidia.com/openshell.sh | bash
@@ -242,9 +251,9 @@ hermesclaw start                     # default: strict policy
 hermesclaw start --gpu --policy gateway  # GPU + messaging enabled
 hermesclaw chat "hello"
 </code></pre>
-<p>Full CLI reference: <a href="#hermesclaw-cli">hermesclaw CLI</a>. Diagnostics: <code>hermesclaw doctor</code>.</p>
+<p>Full CLI reference: <a href="#readme-hermesclaw-cli">hermesclaw CLI</a>. Diagnostics: <code>hermesclaw doctor</code>.</p>
 <hr>
-<h3>What OpenShell Enforces</h3>
+<h3 id="readme-what-openshell-enforces">What OpenShell Enforces</h3>
 <table>
 <thead>
 <tr>
@@ -276,7 +285,7 @@ hermesclaw chat "hello"
 </tbody></table>
 <p>All four layers are enforced <strong>out-of-process</strong> — even a fully compromised Hermes instance cannot override them.</p>
 <hr>
-<h3>Policy Presets</h3>
+<h3 id="readme-policy-presets">Policy Presets</h3>
 <p>Switch security posture <strong>without restarting</strong> the sandbox:</p>
 <pre><code class="language-bash">./scripts/hermesclaw policy-set strict      # inference only (default)
 ./scripts/hermesclaw policy-set gateway     # + Telegram + Discord
@@ -315,7 +324,7 @@ hermesclaw chat "hello"
 </tr>
 </tbody></table>
 <hr>
-<h3>Hermes Features Inside the Sandbox</h3>
+<h3 id="readme-hermes-features-inside-the-sandbox">Hermes Features Inside the Sandbox</h3>
 <table>
 <thead>
 <tr>
@@ -391,7 +400,7 @@ hermesclaw chat "hello"
 </tr>
 </tbody></table>
 <hr>
-<h3>Skills Library</h3>
+<h3 id="readme-skills-library">Skills Library</h3>
 <p>Pre-built skills that encode recurring workflows. Install with one command, invoke via chat:</p>
 <pre><code class="language-bash">./skills/install.sh research-digest     # weekly arXiv digest → Telegram
 ./skills/install.sh code-review         # local code review (CLI or VS Code ACP)
@@ -405,9 +414,9 @@ hermesclaw chat "hello"
 <pre><code class="language-bash">docker exec -it hermesclaw hermes chat -q "run research-digest"
 # or in Telegram: "run the anomaly-detection skill"
 </code></pre>
-<p>Full index: <a href="skills/">skills/README.md</a></p>
+<p>Full index: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/skills/">skills/README.md</a></p>
 <hr>
-<h3>Use Cases</h3>
+<h3 id="readme-use-cases">Use Cases</h3>
 <p>Seven end-to-end guides covering real deployment scenarios — each with prerequisites, setup steps, automated tests, and a NemoClaw comparison:</p>
 <table>
 <thead>
@@ -420,43 +429,43 @@ hermesclaw chat "hello"
 <tbody><tr>
 <td>Researcher / writer</td>
 <td>Docker + Telegram + weekly arXiv digest</td>
-<td><a href="docs/use-cases/01-researcher/">01-researcher</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/01-researcher/">01-researcher</a></td>
 </tr>
 <tr>
 <td>Developer</td>
 <td>Docker + VS Code ACP</td>
-<td><a href="docs/use-cases/02-developer/">02-developer</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/02-developer/">02-developer</a></td>
 </tr>
 <tr>
 <td>Home automation</td>
 <td>Docker + Home Assistant MCP + Telegram</td>
-<td><a href="docs/use-cases/03-home-automation/">03-home-automation</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/03-home-automation/">03-home-automation</a></td>
 </tr>
 <tr>
 <td>Data analyst</td>
 <td>Docker + Postgres MCP + anomaly alerts</td>
-<td><a href="docs/use-cases/04-data-analyst/">04-data-analyst</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/04-data-analyst/">04-data-analyst</a></td>
 </tr>
 <tr>
 <td>Small business</td>
 <td>Docker + Slack support bot + knowledge base</td>
-<td><a href="docs/use-cases/05-small-business/">05-small-business</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/05-small-business/">05-small-business</a></td>
 </tr>
 <tr>
 <td>Privacy-regulated</td>
 <td>OpenShell sandbox + strict policy (HIPAA/legal)</td>
-<td><a href="docs/use-cases/06-privacy-regulated/">06-privacy-regulated</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/06-privacy-regulated/">06-privacy-regulated</a></td>
 </tr>
 <tr>
 <td>Trader / quant</td>
 <td>Docker + local model + Telegram price alerts</td>
-<td><a href="docs/use-cases/07-trader/">07-trader</a></td>
+<td><a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/07-trader/">07-trader</a></td>
 </tr>
 </tbody></table>
-<p>Full index and NemoClaw compatibility table: <a href="docs/use-cases/">docs/use-cases/</a></p>
+<p>Full index and NemoClaw compatibility table: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/use-cases/">docs/use-cases/</a></p>
 <hr>
-<h3>HermesClaw vs NemoClaw</h3>
-<p>Full comparison and test results: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/docs/test-results.md">docs/test-results.md</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/docs/test-results-uc.md">docs/test-results-uc.md</a></p>
+<h3 id="readme-hermesclaw-vs-nemoclaw">HermesClaw vs NemoClaw</h3>
+<p>Full comparison and test results: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/test-results.md">docs/test-results.md</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/docs/test-results-uc.md">docs/test-results-uc.md</a></p>
 <table>
 <thead>
 <tr>
@@ -527,7 +536,7 @@ hermesclaw chat "hello"
 </tr>
 </tbody></table>
 <hr>
-<h3>hermesclaw CLI</h3>
+<h3 id="readme-hermesclaw-cli">hermesclaw CLI</h3>
 <pre><code>hermesclaw onboard                    First-time setup and prerequisite check
 hermesclaw start [--gpu] [--policy]   Start sandbox (OpenShell) or docker compose
 hermesclaw stop                       Stop sandbox (memories + skills preserved)
@@ -542,12 +551,12 @@ hermesclaw version                    Print version
 hermesclaw uninstall                  Remove Docker image (data preserved)
 </code></pre>
 <hr>
-<h3>Personalise Hermes</h3>
+<h3 id="readme-personalise-hermes">Personalise Hermes</h3>
 <pre><code class="language-bash">cp configs/persona.yaml.example configs/persona.yaml
 </code></pre>
 <p>Edit <code>configs/persona.yaml</code> — set your name, role, expertise, ticker watchlist, and response style. Hermes loads this into every session. For deeper personalisation, edit <code>~/.hermes/SOUL.md</code> — this goes directly into the system prompt.</p>
 <hr>
-<h3>Project Structure</h3>
+<h3 id="readme-project-structure">Project Structure</h3>
 <pre><code>hermesclaw/
 ├── Dockerfile                          # Hermes Agent on debian:bookworm-slim
 ├── docker-compose.yml                  # Hermes container (llama-server runs on host)
@@ -586,7 +595,7 @@ hermesclaw uninstall                  Remove Docker image (data preserved)
 └── models/                            # Drop .gguf model weights here
 </code></pre>
 <hr>
-<h3>Diagnostics &amp; Testing</h3>
+<h3 id="readme-diagnostics--testing">Diagnostics &amp; Testing</h3>
 <pre><code class="language-bash"># Check your environment
 ./scripts/doctor.sh           # full diagnostic
 ./scripts/doctor.sh --quick   # skip slow checks
@@ -602,7 +611,7 @@ bash scripts/test-uc-04.sh          # data analyst (Postgres + anomaly detection
 bash scripts/test-uc-07.sh          # trader (latency measurement)
 </code></pre>
 <hr>
-<h3>Contributing</h3>
+<h3 id="readme-contributing">Contributing</h3>
 <p>HermesClaw welcomes contributions — especially:</p>
 <ul>
 <li><strong>OpenShell policy corrections</strong> — if you have access to a real OpenShell environment, correctness fixes are the highest-value contribution</li>
@@ -617,9 +626,9 @@ cd hermesclaw
 ./scripts/test.sh --quick      # run the feature test suite
 shellcheck scripts/hermesclaw  # lint before submitting
 </code></pre>
-<p>Full guide: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/main/CHANGELOG.md">Changelog</a></p>
+<p>Full guide: <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/CODE_OF_CONDUCT.md">Code of Conduct</a> · <a href="https://github.com/TheAiSingularity/hermesclaw/blob/HEAD/CHANGELOG.md">Changelog</a></p>
 <hr>
-<h3>Related</h3>
+<h3 id="readme-related">Related</h3>
 <ul>
 <li><a href="https://github.com/TheAiSingularity/hermes-agent-nemoclaw-openclaw">hermes-agent-nemoclaw-openclaw</a> — The parent repo: Hermes + NemoClaw + lightweight bots in one stack</li>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> — NousResearch's agent (18k ⭐)</li>
@@ -637,6 +646,18 @@ shellcheck scripts/hermesclaw  # lint before submitting
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/numtide/llm-agents.nix">
+        <div class="stars">★ 2.4K</div>
+        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      </a>
+      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
+        <div class="stars">★ 552</div>
+        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      </a>
+      <a class="related-row" href="/projects/praveen-ks-2001/hermes-agent-template">
+        <div class="stars">★ 331</div>
+        <div class="name"><span class="org">praveen-ks-2001 /</span> hermes-agent-template</div>
+      </a>
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
         <div class="stars">★ 320</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
@@ -645,29 +666,17 @@ shellcheck scripts/hermesclaw  # lint before submitting
         <div class="stars">★ 150</div>
         <div class="name"><span class="org">ultraworkers /</span> hermes-agent-helm-chart</div>
       </a>
-      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
-        <div class="stars">★ 552</div>
-        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      <a class="related-row" href="/projects/aai-labs/agent-barn">
+        <div class="stars">★ 122</div>
+        <div class="name"><span class="org">aai-labs /</span> agent-barn</div>
       </a>
-      <a class="related-row" href="/projects/numtide/llm-agents.nix">
-        <div class="stars">★ 2.4K</div>
-        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      <a class="related-row" href="/projects/amirghm/hermes-agent-mobile">
+        <div class="stars">★ 105</div>
+        <div class="name"><span class="org">amirghm /</span> hermes-agent-mobile</div>
       </a>
-      <a class="related-row" href="/projects/0xrsydn/nix-hermes-agent">
-        <div class="stars">★ 49</div>
-        <div class="name"><span class="org">0xrsydn /</span> nix-hermes-agent</div>
-      </a>
-      <a class="related-row" href="/projects/xmbshwll/hermes-agent-docker">
-        <div class="stars">★ 47</div>
-        <div class="name"><span class="org">xmbshwll /</span> hermes-agent-docker</div>
-      </a>
-      <a class="related-row" href="/projects/JackTheGit/hermes-autonomous-server">
-        <div class="stars">★ 24</div>
-        <div class="name"><span class="org">JackTheGit /</span> hermes-autonomous-server</div>
-      </a>
-      <a class="related-row" href="/projects/jpalmae/hermeshq">
-        <div class="stars">★ 34</div>
-        <div class="name"><span class="org">jpalmae /</span> hermeshq</div>
+      <a class="related-row" href="/projects/solomon2773/nora">
+        <div class="stars">★ 65</div>
+        <div class="name"><span class="org">solomon2773 /</span> nora</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/deployment-options">see all deployment &amp; infra →</a></p>
@@ -678,7 +687,6 @@ shellcheck scripts/hermesclaw  # lint before submitting
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

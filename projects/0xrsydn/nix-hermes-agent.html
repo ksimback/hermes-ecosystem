@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>0xrsydn/nix-hermes-agent — Hermes Agent Deployment &amp; Infra | Hermes Atlas</title>
-<meta name="description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
+<meta name="description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional…">
 <link rel="canonical" href="https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent">
 <meta property="og:title" content="0xrsydn/nix-hermes-agent — Hermes Atlas">
-<meta property="og:description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
+<meta property="og:description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="0xrsydn/nix-hermes-agent — Hermes Atlas">
-<meta name="twitter:description" content="A Nix package and NixOS and Home Manager modules for deploying Hermes Agent. It builds on upstream’s package and modules, lets users select optional dependency…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=nix-hermes-agent&amp;subtitle=Nix+package+and+NixOS+module+for+Hermes+Agent+by+Nous+Research&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "deployment &amp; infra", "item": "https://hermesatlas.com/lists/deployment-options" },
-    { "@type": "ListItem", "position": 3, "name": "nix-hermes-agent" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "deployment & infra",
+      "item": "https://hermesatlas.com/lists/deployment-options"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "nix-hermes-agent"
+    }
   ]
 }
 </script>
@@ -39,10 +50,8 @@
   "url": "https://hermesatlas.com/projects/0xrsydn/nix-hermes-agent",
   "codeRepository": "https://github.com/0xrsydn/nix-hermes-agent",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Nix",
   "author": {
-    "@type": "Organization",
     "name": "0xrsydn",
     "url": "https://github.com/0xrsydn"
   },
@@ -154,7 +163,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>nix-hermes-agent</h2>
+    <h2 id="readme-nix-hermes-agent">nix-hermes-agent</h2>
 <p>A lean Nix package and NixOS module for
 <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by Nous Research.</p>
 <p>Upstream ships its own uv2nix package and NixOS module. This flake builds on
@@ -175,7 +184,7 @@ and every launcher points at the patched environment.</li>
 </ul>
 <p>Python dependencies stay exactly as upstream locks them in <code>uv.lock</code>, so you
 run the dependency set upstream tested.</p>
-<h3>Use the NixOS module</h3>
+<h3 id="readme-use-the-nixos-module">Use the NixOS module</h3>
 <pre><code class="language-nix">{
   inputs.nix-hermes.url = "github:0xrsydn/nix-hermes-agent";
 
@@ -201,7 +210,7 @@ with this package as the default <code>services.hermes-agent.package</code> and 
 <code>services.hermes-agent.plugins</code> layer. Every upstream option works unchanged; see
 upstream's <code>nix/moduleCommon.nix</code>, <code>nix/nixosModules.nix</code> and
 <code>nix/homeManagerModules.nix</code>.</p>
-<h3>Composable plugins (NixOS &amp; Home Manager)</h3>
+<h3 id="readme-composable-plugins-nixos--home-manager">Composable plugins (NixOS &amp; Home Manager)</h3>
 <p>Hermes plugins are opt-in (<code>plugins.enabled</code>), and upstream's <code>settings</code> merges
 with <code>lib.recursiveUpdate</code> (which replaces lists across modules). To compose
 plugins cleanly across multiple NixOS or Home Manager modules, declare them under
@@ -238,7 +247,7 @@ reading <code>name</code> and <code>version</code> from <code>plugin.yaml</code>
 plugin directly, and <code>services.hermes-agent.mobilePlugin.enable = true</code> is
 kept as a shorthand alias for <code>plugins.hermes-mobile-app-connector.enable</code>.</li>
 </ul>
-<h3>Choose the integrations</h3>
+<h3 id="readme-choose-the-integrations">Choose the integrations</h3>
 <pre><code class="language-nix">services.hermes-agent.package = nix-hermes.lib.mkHermesAgent {
   inherit pkgs;
   dependencyGroups = [ "messaging" "exa" "fal" "parallel-web" ];
@@ -282,15 +291,15 @@ kept as a shorthand alias for <code>plugins.hermes-mobile-app-connector.enable</
 <p>The result keeps <code>.override</code>, so upstream's module options
 <code>extraDependencyGroups</code> and <code>extraPythonPackages</code> still add to it, and the
 version and patches survive the override.</p>
-<h3>Just the package</h3>
+<h3 id="readme-just-the-package">Just the package</h3>
 <pre><code class="language-bash">nix run github:0xrsydn/nix-hermes-agent -- --version
 </code></pre>
-<h3>Updates</h3>
+<h3 id="readme-updates">Updates</h3>
 <p><code>release.nix</code> names the upstream release, and the <code>hermes-agent</code> input in
 <code>flake.nix</code> pins its tag. A scheduled workflow opens a candidate PR for each new
 release, and a nightly job checks this layer against upstream <code>main</code>. See
-<a href="https://github.com/0xrsydn/nix-hermes-agent/blob/main/docs/UPDATE-POLICY.md">docs/UPDATE-POLICY.md</a>.</p>
-<h3>Upgrading from the 0.21 module</h3>
+<a href="https://github.com/0xrsydn/nix-hermes-agent/blob/HEAD/docs/UPDATE-POLICY.md">docs/UPDATE-POLICY.md</a>.</p>
+<h3 id="readme-upgrading-from-the-021-module">Upgrading from the 0.21 module</h3>
 <p>Up to Hermes 0.21 this flake had its own NixOS module (<code>services.hermes-agent.config</code>,
 <code>skills</code>, rendered <code>cli-config.yaml</code>) and rebuilt the Python dependencies from
 nixpkgs. Upstream's module now covers the same ground, and upstream pins its
@@ -298,7 +307,7 @@ dependencies exactly, so both were replaced. The last version is tagged
 <code>legacy-0.21</code>; pin <code>github:0xrsydn/nix-hermes-agent/legacy-0.21</code> to stay on it.
 To migrate, move <code>config</code> to upstream's <code>settings</code>, and keep <code>documents</code>,
 <code>environment</code> and <code>environmentFiles</code> as they are.</p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -311,6 +320,18 @@ To migrate, move <code>config</code> to upstream's <code>settings</code>, and ke
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/numtide/llm-agents.nix">
+        <div class="stars">★ 2.4K</div>
+        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      </a>
+      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
+        <div class="stars">★ 552</div>
+        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      </a>
+      <a class="related-row" href="/projects/praveen-ks-2001/hermes-agent-template">
+        <div class="stars">★ 331</div>
+        <div class="name"><span class="org">praveen-ks-2001 /</span> hermes-agent-template</div>
+      </a>
       <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
         <div class="stars">★ 320</div>
         <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
@@ -319,29 +340,17 @@ To migrate, move <code>config</code> to upstream's <code>settings</code>, and ke
         <div class="stars">★ 150</div>
         <div class="name"><span class="org">ultraworkers /</span> hermes-agent-helm-chart</div>
       </a>
-      <a class="related-row" href="/projects/marshallrichards/ClawPhone">
-        <div class="stars">★ 552</div>
-        <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
+      <a class="related-row" href="/projects/aai-labs/agent-barn">
+        <div class="stars">★ 122</div>
+        <div class="name"><span class="org">aai-labs /</span> agent-barn</div>
       </a>
-      <a class="related-row" href="/projects/numtide/llm-agents.nix">
-        <div class="stars">★ 2.4K</div>
-        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      <a class="related-row" href="/projects/amirghm/hermes-agent-mobile">
+        <div class="stars">★ 105</div>
+        <div class="name"><span class="org">amirghm /</span> hermes-agent-mobile</div>
       </a>
       <a class="related-row" href="/projects/TheAiSingularity/hermesclaw">
         <div class="stars">★ 78</div>
         <div class="name"><span class="org">TheAiSingularity /</span> hermesclaw</div>
-      </a>
-      <a class="related-row" href="/projects/xmbshwll/hermes-agent-docker">
-        <div class="stars">★ 47</div>
-        <div class="name"><span class="org">xmbshwll /</span> hermes-agent-docker</div>
-      </a>
-      <a class="related-row" href="/projects/JackTheGit/hermes-autonomous-server">
-        <div class="stars">★ 24</div>
-        <div class="name"><span class="org">JackTheGit /</span> hermes-autonomous-server</div>
-      </a>
-      <a class="related-row" href="/projects/jpalmae/hermeshq">
-        <div class="stars">★ 34</div>
-        <div class="name"><span class="org">jpalmae /</span> hermeshq</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/deployment-options">see all deployment &amp; infra →</a></p>
@@ -352,7 +361,6 @@ To migrate, move <code>config</code> to upstream's <code>settings</code>, and ke
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

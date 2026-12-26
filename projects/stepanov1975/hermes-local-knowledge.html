@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="stepanov1975/hermes-local-knowledge — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Local Knowledge is a reusable Hermes Agent plugin that routes local questions to artifacts such as skills, documents, scripts, runbooks, cron jobs, MCP…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-local-knowledge&amp;subtitle=Hermes+Agent+plugin+for+local+knowledge+search+and+artifact+routing%E2%80%94find+the+right+skill%2C+script%2C+runbook%2C+cron+job%2C+MCP+server%2C+or+document.&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-local-knowledge" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-local-knowledge"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/stepanov1975/hermes-local-knowledge",
   "codeRepository": "https://github.com/stepanov1975/hermes-local-knowledge",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "stepanov1975",
     "url": "https://github.com/stepanov1975"
   },
@@ -155,15 +164,15 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Local Knowledge</h2>
+    <h2 id="readme-hermes-local-knowledge">Hermes Local Knowledge</h2>
 <p><a href="https://github.com/stepanov1975/hermes-local-knowledge/actions/workflows/ci.yml"><img src="https://github.com/stepanov1975/hermes-local-knowledge/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/stepanov1975/hermes-local-knowledge/actions/workflows/security.yml"><img src="https://github.com/stepanov1975/hermes-local-knowledge/actions/workflows/security.yml/badge.svg" alt="Security scans" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
-<h3>Goal</h3>
+<a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
+<h3 id="readme-goal">Goal</h3>
 <p>Hermes Local Knowledge is a reusable Hermes Agent plugin that routes a local question to the <strong>whole artifact</strong> the agent should inspect first: a skill, support document, script, runbook, cron job, MCP server, or generated tool routing note.</p>
 <p>It is an artifact router, not chunk RAG. Search results are routing hints; the agent should still read the selected source before acting.</p>
 <p>Unquoted searches recognize narrow artifact-type nouns only when a query ends in one unambiguous type noun and includes at least two high-signal terms: <code>runbook</code>, <code>skill</code>, <code>doc</code>/<code>document</code>/<code>documentation</code>/<code>reference</code>, and <code>memory</code> (including their exact plural forms) join the existing script, cron/job, and MCP/wrapper intent. At most one fully matching artifact family is promoted. The exact target must carry a complete configured entity label in its own ID, title, or path and must match a distinct operation/topic term; body-only mentions and evidence from support siblings do not qualify. Eligibility is resolved across the complete current index, then one stable move keeps an owning skill adjacent to a promoted support document without reordering unrelated results. Topic-only, mixed, underspecified, ambiguous, or conversational uses of those nouns retain baseline ranking exactly. Quoted searches, explicit type filters, script-reference protection, skill-parent lifting, and support-document diversity retain their normal behavior.</p>
-<h3>Sources</h3>
+<h3 id="readme-sources">Sources</h3>
 <p><code>source_root</code> is the curated local tree to index. <code>$HERMES_HOME</code> remains a separate runtime source for skills, cron jobs, and MCP configuration.</p>
 <table>
 <thead>
@@ -202,7 +211,7 @@
 </tr>
 </tbody></table>
 <p>Built-in excluded directory names are <code>.archive</code>, <code>.git</code>, <code>.mypy_cache</code>, <code>.pytest_cache</code>, <code>.venv</code>, <code>.worktrees</code>, <code>__pycache__</code>, <code>htmlcov</code>, <code>logs</code>, <code>node_modules</code>, <code>venv</code>, and <code>worktrees</code>. <code>exclude_dir_names</code> adds deployment-specific exclusions.</p>
-<h3>Five tools</h3>
+<h3 id="readme-five-tools">Five tools</h3>
 <p>The plugin registers these native tools in the <code>local_knowledge</code> toolset:</p>
 <table>
 <thead>
@@ -233,7 +242,7 @@
 </tr>
 </tbody></table>
 <p>Native tool responses are intentionally model-facing and concise. Search, get, and neighbor calls return only routing metadata needed to choose or inspect the next artifact, plus actionable warnings or rebuild state when present. Internal trigger vocabularies, index/configuration diagnostics, hashes, counts, and local database paths remain available to the service, CLI doctor, and local telemetry but are not serialized into routine agent context. The usage-report tool similarly returns a compact improvement-oriented projection rather than the complete telemetry schema. Its observer diagnostics are privacy-safe aggregates for the current root/version/window, explicitly limited to best-effort observed callbacks; overlapping skip reasons are not a complete learning-capture denominator.</p>
-<p>The plugin registers <code>pre_llm_call</code>, <code>on_session_end</code>, and <code>on_session_finalize</code> hooks. On official Hermes v2026.9.14 and newer, public <code>tool_execution</code> middleware captures tool completions into a bounded plugin-owned serial observer while tools remain parallel. Older hosts retain a warned, best-effort <code>post_tool_call</code> fallback; the two transports are never registered together. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/observer-transport.md">observer transport, lifecycle fences, privacy and loss limits</a>. When the configured source is available, Hermes hosts with cache-safe plugin prompt sections add one concise system-prompt hint for each new session: use <code>knowledge_search</code> before broad file search for local Hermes/homelab artifacts, then verify live state directly. Older hosts use the same hint through a deduplicated <code>pre_llm_call</code> compatibility fallback. In either case, <code>pre_llm_call</code> continues to bind optional same-turn implicit search-result feedback; the remaining lifecycle hooks support exact successful consumption through <code>knowledge_get</code>, <code>skill_view</code>, or <code>read_file</code> plus tool-OKF capture/generation while keeping correlation inside the plugin when Hermes dispatches local-knowledge tools through its deferred-tool bridge.</p>
+<p>The plugin registers <code>pre_llm_call</code>, <code>on_session_end</code>, and <code>on_session_finalize</code> hooks. On official Hermes v2026.9.14 and newer, public <code>tool_execution</code> middleware captures tool completions into a bounded plugin-owned serial observer while tools remain parallel. Older hosts retain a warned, best-effort <code>post_tool_call</code> fallback; the two transports are never registered together. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/observer-transport.md">observer transport, lifecycle fences, privacy and loss limits</a>. When the configured source is available, Hermes hosts with cache-safe plugin prompt sections add one concise system-prompt hint for each new session: use <code>knowledge_search</code> before broad file search for local Hermes/homelab artifacts, then verify live state directly. Older hosts use the same hint through a deduplicated <code>pre_llm_call</code> compatibility fallback. In either case, <code>pre_llm_call</code> continues to bind optional same-turn implicit search-result feedback; the remaining lifecycle hooks support exact successful consumption through <code>knowledge_get</code>, <code>skill_view</code>, or <code>read_file</code> plus tool-OKF capture/generation while keeping correlation inside the plugin when Hermes dispatches local-knowledge tools through its deferred-tool bridge.</p>
 <p>Implicit feedback is enabled by default. It learns a local routing hint when the same artifact is consumed after distinct matching searches, with each supported consumer tied to that search's unassisted baseline in the same Hermes session, task, and turn:</p>
 <pre><code class="language-yaml">local_knowledge:
   implicit_feedback:
@@ -242,9 +251,9 @@
     max_generic_queries: 5
 </code></pre>
 <p>Only a recent search from the same Hermes session, task, and turn is eligible. <code>skill_view</code> and <code>read_file</code> must run in a later model request, after the search result is available, and count only when their successful result resolves by canonical source path to exactly one baseline artifact in the same current index snapshot. Repeated consumption from one search is deduplicated, and overly generic artifacts stop receiving implicit promotion. Explicit feedback remains authoritative, and implicit evidence is not used as evaluation ground truth.</p>
-<h3>Install and model-token notice</h3>
-<h4>Hermes compatibility</h4>
-<p>Local Knowledge 0.5.9 supports <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">Hermes Agent 1.1.1</a> on Linux in the default <code>plugins.isolation: in_process</code> mode. The full plugin requires this mode: <code>plugins.isolation: host</code> skips the registered CLI command used by the worker launchers. See the <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/observer-transport.md#verification">official-host observer smoke</a> for test scope. These checks do not cover a fresh PM dependency install, model-backed generation, or desktop bundles.</p>
+<h3 id="readme-install-and-model-token-notice">Install and model-token notice</h3>
+<h4 id="readme-hermes-compatibility">Hermes compatibility</h4>
+<p>Local Knowledge 0.5.9 supports <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">Hermes Agent 1.1.1</a> on Linux in the default <code>plugins.isolation: in_process</code> mode. The full plugin requires this mode: <code>plugins.isolation: host</code> skips the registered CLI command used by the worker launchers. See the <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/observer-transport.md#verification">official-host observer smoke</a> for test scope. These checks do not cover a fresh PM dependency install, model-backed generation, or desktop bundles.</p>
 <p>Local Knowledge 0.5.7 supports <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">Hermes Agent 1.0.0</a>. On an unmodified Linux source installation, we verified plugin validation, native lookup, tool observation, and startup of all three worker commands with no queued model work. No model-backed generation or desktop bundle was tested.</p>
 <p>Version 0.5.4 supports Hermes v0.23.0's managed runtime: detached OKF and routing workers resolve the bootstrap-aware command from the launcher belonging to the loaded host, rather than relying on raw Python or a different <code>hermes</code> on <code>PATH</code>. The release was checked against unmodified official v0.23.0 source for native search/get registration and empty-queue startup of all three worker roles, alongside the legacy PyPI Hermes 0.19.0 test suite. The official-host check verifies loader/worker compatibility, not a fresh full host dependency installation or model-backed generation.</p>
 <p>Legacy Python/venv hosts retain their module-based worker command. A missing or broken managed launcher is reported without silently falling back to a command that cannot load that host. No Hermes core patch is required.</p>
@@ -259,7 +268,7 @@
 <pre><code class="language-bash">hermes plugins update local_knowledge
 hermes plugins enable local_knowledge
 </code></pre>
-<h4>Automatic tool-OKF generation and token use</h4>
+<h4 id="readme-automatic-tool-okf-generation-and-token-use">Automatic tool-OKF generation and token use</h4>
 <p>Existing-artifact lookup works without model calls. <code>local_knowledge.okf.auto_generate</code> defaults to <code>true</code> because generated routing notes significantly improve future tool discovery.</p>
 <p>Installers and agents should tell users that automatic generation:</p>
 <ul>
@@ -272,7 +281,7 @@ hermes plugins enable local_knowledge
 <pre><code class="language-bash">hermes config set local_knowledge.okf.auto_generate false
 </code></pre>
 <p>Generated tool notes use Open Knowledge Format v0.2 concept metadata (<code>type</code> plus structured <code>generated.by</code>/<code>generated.at</code> provenance). When automatic generation is enabled, the same bounded worker opportunistically claims completed generator-v3 notes and converts their deterministic frontmatter to v0.2 without a model call, preserving the existing routing content and generation timestamp. A legacy note that cannot be converted losslessly falls back to normal model-backed regeneration.</p>
-<h4>Install the proactive router skill</h4>
+<h4 id="readme-install-the-proactive-router-skill">Install the proactive router skill</h4>
 <p>The per-turn hook makes the primary search tool discoverable without loading a full routing skill. The bundled skill adds the detailed search/fetch/inspect workflow, freshness guidance, and feedback procedure:</p>
 <pre><code class="language-bash">hermes local-knowledge install-router-skill --json
 </code></pre>
@@ -286,7 +295,7 @@ hermes plugins enable local_knowledge
 <pre><code class="language-bash">python -m hermes_local_knowledge.cli install-router-skill --json
 </code></pre>
 <p>The plugin also exposes the same file as <code>local_knowledge:local-knowledge-router</code> for explicit <code>skill_view(...)</code> loads. That namespaced copy is not a substitute for installing the normal proactive skill. After installing or changing the skill, run <code>/reload-skills</code> and start a new/reset session, or start a fresh Hermes session.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Put non-secret settings in <code>$HERMES_HOME/config.yaml</code>:</p>
 <pre><code class="language-yaml">local_knowledge:
   source_root: ~/repos/local-operations
@@ -417,16 +426,16 @@ hermes plugins enable local_knowledge
 </tr>
 </tbody></table>
 <p>All nested <code>okf</code> keys also accept their flat <code>okf_*</code> form. YAML lists are preferred in <code>config.yaml</code>; comma-separated or bracket-list strings written by <code>hermes config set</code> are normalized.</p>
-<h4>Multiple agents</h4>
+<h4 id="readme-multiple-agents">Multiple agents</h4>
 <p>Set <code>source_root</code> to share a curated source tree, and leave <code>state_dir</code> and <code>hermes_home</code> unset. Each profile uses its own runtime artifacts and builds its own index under its active <code>$HERMES_HOME/local_knowledge</code> on first lookup. Usage, feedback, and generated tool notes stay separate, even when one gateway serves multiple profiles.</p>
 <p>On Hermes versions that copy installed plugins on a config clone, use <strong>Clone from agent</strong> or <code>hermes profile create &lt;name&gt; --clone</code> to inherit the plugin and <code>source_root</code> without copying generated state. An agent created from scratch must have the plugin installed and enabled in its profile; installing the directory plugin in one profile does not install it in every new profile.</p>
 <p>Only set <code>state_dir</code> for a profile-specific placement override. Cloning copies explicit paths, including the <code>index_dir</code> alias. A process-wide <code>LOCAL_KNOWLEDGE_STATE_DIR</code> can also point multiple profiles at one directory. Sharing writable state can replace one profile's cron, MCP, or skill inventory with another's and mix feedback and tool-note queues. <code>hermes -p &lt;name&gt; local-knowledge doctor</code> checks for matching paths in saved profile configs under the same Hermes root, using the current process environment (it does not load other profiles' <code>.env</code> files). The check is advisory: it does not change config or move data. Back up existing state before removing an old override if you want to retain it.</p>
 <p>When <code>source_root</code> is omitted, runtime skills, cron jobs, and MCP configuration are still indexed from <code>$HERMES_HOME</code>, but arbitrary root-level Markdown is not included by default. Generated state belongs outside a source repository and must not be committed.</p>
-<h3>Verified-routing shadow mode (off by default)</h3>
+<h3 id="readme-verified-routing-shadow-mode-off-by-default">Verified-routing shadow mode (off by default)</h3>
 <p>An optional shadow lane captures task-linked searches with separate immediate lookup intent, investigates selected current Markdown/script sources, and verifies useful evidence coverage against the complete baseline. Candidates are leads, not a mandatory reading list; source availability is selection advice. Exact bounded excerpts carry whole-file hashes and line provenance but do not claim complete content inspection. <strong>Search results never change.</strong> Exact recurrence has a cheap freshness/contract gate; a bounded detached-worker applicability check can label paraphrases or changed answer quantities as asynchronous <strong>would-reuse</strong> when the same sources cover them. Lexical shortlisting is not the semantic verdict, and neither path demonstrates savings.</p>
 <p>Eligible turn-end hooks wake a finite detached supervisor (teardown remains a fallback), so ready shadow work can progress across batches without another message. Each supervisor is limited to 15 minutes and 16 child batches; this can spend more tokens than one batch. Child interruptions are recovered only while the supervisor survives, using existing lease expiry and ambiguous-call closure. No permanent scheduler is installed.</p>
-<p>Native <code>knowledge_search</code> accepts optional bounded <code>lookup</code> fields (<code>intent</code>, <code>target</code>, <code>operation</code>, <code>context</code>), explicitly assistant-supplied rather than authority or execution permission. No transcript window is captured. Enabling shadow mode retains bounded private task/lookup text and sends task/source evidence to the configured model provider; it incurs additional model calls. It is independent of OKF and implicit feedback. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/verified-routing-shadow.md">configuration, lifecycle, cost, limitations and operator commands</a> before opting in. Neither installation nor upgrade enables it.</p>
-<h4>Cached applicability veto (candidate, off by default)</h4>
+<p>Native <code>knowledge_search</code> accepts optional bounded <code>lookup</code> fields (<code>intent</code>, <code>target</code>, <code>operation</code>, <code>context</code>), explicitly assistant-supplied rather than authority or execution permission. No transcript window is captured. Enabling shadow mode retains bounded private task/lookup text and sends task/source evidence to the configured model provider; it incurs additional model calls. It is independent of OKF and implicit feedback. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/verified-routing-shadow.md">configuration, lifecycle, cost, limitations and operator commands</a> before opting in. Neither installation nor upgrade enables it.</p>
+<h4 id="readme-cached-applicability-veto-candidate-off-by-default">Cached applicability veto (candidate, off by default)</h4>
 <p><code>local_knowledge.verified_routing.mode: veto</code> opts into source-only background
 review of actual explicit feedback promotions. A fresh, exactly bound, cited
 <code>inapplicable</code> receipt cancels only that promotion and restores the complete
@@ -434,8 +443,8 @@ unassisted page; ordinary retrieval remains available. No positive AI routing is
 enabled, no model runs in search, and <code>off</code>/<code>shadow</code> behavior is unchanged.
 Missing host scope or unusable evidence retains incumbent behavior. This adds
 private source/model disclosure and preparation cost, not demonstrated ranking
-gains. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/verified-routing-shadow.md#cached-applicability-veto">enablement, evidence binding and rollback</a>.</p>
-<h3>CLI</h3>
+gains. See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/verified-routing-shadow.md#cached-applicability-veto">enablement, evidence binding and rollback</a>.</p>
+<h3 id="readme-cli">CLI</h3>
 <p>The primary standalone entry point is:</p>
 <pre><code class="language-bash">python -m hermes_local_knowledge.cli build --from-hermes-config
 python -m hermes_local_knowledge.cli search 'backup runbook' --from-hermes-config --limit 8
@@ -452,7 +461,7 @@ python -m hermes_local_knowledge.cli doctor --hermes-home "${HERMES_HOME:-$HOME/
 hermes local-knowledge doctor --rebuild --query 'backup runbook'
 </code></pre>
 <p>The host also uses an internal bounded worker subcommand for automatic OKF generation.</p>
-<h4>Index freshness</h4>
+<h4 id="readme-index-freshness">Index freshness</h4>
 <p>Managed native lookups, and CLI <code>search</code>/<code>get</code>/<code>neighbors</code> with <code>--from-hermes-config</code> and no explicit <code>--db</code>, rebuild when the index is missing, corrupt, older than format 4, or marked dirty by completed OKF publication. A newer index format is rejected rather than overwritten.</p>
 <p>Ordinary source-file, cron-registry and MCP-config changes are picked up by <strong>opportunistic age refresh</strong>, enabled by default (<code>index_max_age_seconds: 3600</code>; <code>0</code> disables it; values clamp to 0–604800 seconds). Pre-LLM activity and managed lookups cheaply read successful-build metadata and schedule background maintenance when stale. No source scan or model call runs on the trigger path, and idle installations do no work. The initiating lookup can return the old valid index. This is not a fixed freshness deadline or a filesystem watcher.</p>
 <p>A daemon thread captures the resolved profile configuration, independently of the tool observer queue. One thread per process/index is admitted; both existing build locks serialize builders across processes, and freshness is checked again inside those locks. Healthy managed reads do not wait for build locks. During the JSONL-before-SQLite publication window, a busy compatibility gate plus full validation against the existing hash-matched rollback companion permits old-index reads; a busy gate alone never bypasses validation. Missing/corrupt/older-format and OKF-dirty repair remains synchronous. Failed builds retain the prior valid pair and write an error-class-only <code>index_refresh.json</code> receipt with a five-minute retry cooldown, shared across processes; doctor JSON exposes the receipt, and failures are logged. If launching or recording a receipt fails, logging and a process-local cooldown remain best-effort fallbacks. Existing atomic publication/recovery rules remain unchanged.</p>
@@ -462,7 +471,7 @@ hermes local-knowledge doctor --rebuild --query 'backup runbook'
 <li>run <code>python -m hermes_local_knowledge.cli build --from-hermes-config</code> (or <code>doctor --rebuild</code>).</li>
 </ul>
 <p>No rebuild cron is required. Operators who need a fixed freshness interval may optionally schedule the explicit build command. An explicit CLI <code>--db</code> is caller-owned: it is read as supplied and is not rebuilt automatically or used to consume shared OKF-dirty tokens.</p>
-<h3>Generated state</h3>
+<h3 id="readme-generated-state">Generated state</h3>
 <p>The plugin writes local/generated state under <code>state_dir</code>:</p>
 <pre><code class="language-text">index.sqlite
 index.jsonl
@@ -477,7 +486,7 @@ okf_index_dirty/
 </code></pre>
 <p><code>index_build.lock</code> is the regular-file compatibility gate shared with v0.3.12 builders. New builders hold it and the SQLite transaction lock in <code>index_build.sqlite</code> for collection, validation, and publication. SQLite metadata binds <code>index.sqlite</code> to the exact <code>index.jsonl</code> bytes: a caught publication failure restores the prior pair, and a crash-split pair is classified as corrupt and rebuilt by the next managed lookup. <code>okf_index_dirty/</code> contains tokens that make the next managed lookup rebuild; a successful build removes only the tokens it covered.</p>
 <p>None of these files belong in source control.</p>
-<h3>OKF lifecycle</h3>
+<h3 id="readme-okf-lifecycle">OKF lifecycle</h3>
 <p>Tool OKFs are compact routing notes for tools Hermes has actually used. They are hints, not authoritative tool documentation.</p>
 <ol>
 <li>When <code>okf.enabled</code> is true, the observer (or legacy <code>post_tool_call</code> fallback) records only a bounded structural projection: tool identity/toolset, a sanitized schema shape, argument shape, counters, and a redacted error class. It does not persist raw argument values, tool output, transcripts, emails, OCR text, private documents, schema descriptions/examples/defaults, or secret values.</li>
@@ -487,13 +496,13 @@ okf_index_dirty/
 <li>Each result is identity-checked, rendered to a worker-unique temporary file, prevalidated, and published inside a short token/lease-fenced transaction. A stale worker cannot publish. Successful publication marks the managed index dirty.</li>
 </ol>
 <p>Version 0.4.0 reads the current v0.3.12 queue shape by normalizing a selected claim's stored schema into the bounded routing projection. It does not promise a general migration ladder for arbitrary older private schemas.</p>
-<h3>Feedback and evaluation</h3>
+<h3 id="readme-feedback-and-evaluation">Feedback and evaluation</h3>
 <p>Lookup telemetry and feedback stay in <code>&lt;state_dir&gt;/usage.sqlite</code>. Tool handlers fail open for telemetry-only errors; explicit <code>knowledge_feedback</code> writes remain strict so callers know whether feedback was recorded. Do not put secrets or private document text in queries or feedback notes.</p>
 <p>Managed searches may use one deterministic feedback prior when the index was built for the configured source root. Only the latest significant explicit rating for a query/artifact pair is eligible. Among ratings accepted by the current tool, only <code>useful</code> is positive; legacy persisted <code>great</code> rows remain positive compatibility input. A newer rejection for that route or matching current query suppresses an older overlap route. A matching artifact already present in current results may move to rank one. If it is absent, the plugin performs at most one retry with an accepted query no longer than the current query and the mapped artifact type, and promotes only the exact artifact when that live retry rediscovers it. Searches against an explicit caller-owned <code>--db</code> remain unassisted.</p>
 <p>When implicit feedback is enabled and no explicit route matches, mature same-turn evidence may supply the lower-priority route. Consumption through <code>skill_view</code> and <code>read_file</code> is accepted only from a later model request when a successful call resolves to exactly one caller-visible baseline artifact in the same current index snapshot; same-request parallel calls and route-assisted-only results remain ineligible. It uses the same current-index promotion or one verified typed-retry path, and a matching explicit rejection can veto it.</p>
 <p><code>knowledge_usage_report</code> summarizes recent activity before changing ranking, triggers, source coverage, or graph edges. Its model-facing <code>search_quality</code> section isolates live native searches from the current plugin version while excluding known probe queries. When observed consumption exists, the nested <code>implicit_consumed_rank_lower_bound</code> aggregates where it fell in each search's unassisted <code>baseline_top_ids_json</code>; it is a lower-bound operational diagnostic, never evaluation ground truth. <code>event_cohorts</code> separates current searches, probes, hourly doctor runs, other CLI/native activity, and historical-version searches, while the nested feedback summary distinguishes learned <code>knowledge_get</code>, <code>skill_view</code>, and <code>read_file</code> signals. Empty sections and duplicated aggregate/configuration diagnostics are omitted from the native response; the complete local telemetry report remains available to service, CLI, and evaluation code.</p>
 <p><code>evaluate</code> is read-only and intentionally measures the unassisted index ranking to avoid training/evaluation leakage. It replays positive local feedback against the current index and reports exact Hit@k/MRR plus parent-equivalent metrics. Parent equivalence is deliberately limited to a <code>skill_support_doc</code> and its owning skill; generic graph neighbors are not treated as successful equivalents.</p>
-<p>For a bounded blinded benchmark that requires explicit labels for every reviewed case and item, see <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/lean-human-benchmark.md"><code>docs/lean-human-benchmark.md</code></a>. The finalizer creates private benchmark data only; it does not implement or approve a ranking candidate.</p>
+<p>For a bounded blinded benchmark that requires explicit labels for every reviewed case and item, see <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/lean-human-benchmark.md"><code>docs/lean-human-benchmark.md</code></a>. The finalizer creates private benchmark data only; it does not implement or approve a ranking candidate.</p>
 <p>For historical comparisons from a source checkout:</p>
 <pre><code class="language-bash">python scripts/compare_historical_query_versions.py \
   --usage-db ~/.hermes/local_knowledge/usage.sqlite \
@@ -502,7 +511,7 @@ okf_index_dirty/
 <p>The comparator opens live telemetry read-only, freezes one private source/runtime/OKF corpus, and builds each ref with that ref's own code. Nonnegative recorded explicit and enabled implicit feedback boundaries plus a matching index-corpus hash prove that the recorded event inputs are available. Implicit rows are accepted only when their exact successful search event has matching root, query, session, task, non-empty turn, and baseline-result membership. Searches recorded with implicit feedback disabled do not require unused implicit state. The report calls a ref replay event-time exact only when that ref's plugin version and index format also match the recorded event and the replay reproduces its recorded baseline/final pages plus route provenance; a changed candidate otherwise remains a counterfactual replay over exact inputs, not historical output. Migrated legacy rows without complete boundaries and same-turn provenance remain explicitly non-exact best-effort evidence. The machine report counts these evidence classes without exposing raw queries.</p>
 <p>Correction-route acceptance uses <code>explicit_resolution</code> Hit@1 as the primary outcome, then <code>verified_event</code> Hit@1/MRR, while requiring no increase in negative-artifact exposure, no unaccepted production ordering changes, and no replay errors. The comparison assessment distinguishes <code>rejected</code>, <code>accepted_improved</code>, and <code>accepted_unchanged_or_insufficient_evidence</code>. Direct/legacy aggregate metrics remain useful coverage and trend signals, but are not sufficient by themselves to prove a correction. Raw query/artifact report details require <code>--details</code>. Independently, evaluator failure diagnostics can contain raw query context, exception messages, tracebacks, and captured child output; these remain inside the owner-only evaluation directory and must not be published.</p>
 <p>The comparator emits stage/count progress and a five-second elapsed heartbeat on stderr while child evaluation runs; <code>--json</code> stdout remains one JSON document. Each child writes an atomic private <code>requests/*.progress.json</code> status file, owner-only stdout/stderr captures, an invocation receipt, and a failure JSONL sidecar. With private diagnostics configured, API printed output streams immediately to an owner-only <code>*.failures.stdout.log</code> sidecar (the receipt's <code>captured_stdout_file</code>), so it survives a stalled callback killed on parent interruption; normal completion reports only its byte count and hash in the single JSON stdout payload. Nonfatal failure diagnostics point to the same private capture. Without diagnostics, the direct evaluator retains its in-memory capture contract. This exposes ongoing work without forwarding arbitrary child stderr. Fatal errors and failed acceptance retain the private evaluation directory, even without <code>--keep-work-dir</code>, and print its location on stderr. Inspect <code>failure.json</code> for orchestration errors and <code>requests/*.failures.jsonl</code> for lookup exceptions (including errors converted into replay results). Successful temporary runs are still removed unless <code>--keep-work-dir</code> is selected; remove retained failed directories after investigation.</p>
-<h3>Verification</h3>
+<h3 id="readme-verification">Verification</h3>
 <p>Operator checks:</p>
 <pre><code class="language-bash">hermes local-knowledge doctor
 hermes local-knowledge doctor --json
@@ -517,13 +526,13 @@ python -m mypy
 python scripts/check_version_policy.py --base-ref origin/main
 git diff --check
 </code></pre>
-<p>See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/SECURITY.md"><code>SECURITY.md</code></a>, and <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/main/docs/github-security.md"><code>docs/github-security.md</code></a> for contribution, vulnerability-reporting, and repository-security guidance.</p>
-<h3>Acknowledgments</h3>
+<p>See <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/SECURITY.md"><code>SECURITY.md</code></a>, and <a href="https://github.com/stepanov1975/hermes-local-knowledge/blob/HEAD/docs/github-security.md"><code>docs/github-security.md</code></a> for contribution, vulnerability-reporting, and repository-security guidance.</p>
+<h3 id="readme-acknowledgments">Acknowledgments</h3>
 <p>This project benefits from people who contribute code, share ideas, or inspire features:</p>
 <ul>
 <li><a href="https://github.com/xXLODXx">@xXLODXx</a> — contributed the initial opt-in implicit usage-feedback implementation and its confirmation and generic-artifact gates in <a href="https://github.com/stepanov1975/hermes-local-knowledge/pull/27">PR #27</a>, adapting ideas from <a href="https://github.com/xXLODXx/hermes-skill-router">hermes-skill-router</a>.</li>
 </ul>
-<h3>Owner map</h3>
+<h3 id="readme-owner-map">Owner map</h3>
 <ul>
 <li><code>config.py</code> — configuration models, aliases, defaults, and the single resolver.</li>
 <li><code>implicit.py</code> — default-enabled same-turn search-result consumption attribution.</li>
@@ -550,37 +559,37 @@ git diff --check
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -591,7 +600,6 @@ git diff --check
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sahil-SS9/Toolaria — Hermes Atlas">
-<meta name="twitter:description" content="Toolaria is a single-purpose Hermes Agent plugin that stores oversized MCP or web tool results in a SHA256-addressed blob store and returns a compact excerpt…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=Toolaria&amp;subtitle=Rescue+oversized+tool+results+before+they+flood+context.+SHA256-addressed+blob+store+with+per-session+indexes&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "toolaria" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "toolaria"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Toolaria is a single-purpose Hermes Agent plugin that stores oversized MCP or web tool results in a SHA256-addressed blob store and returns a compact excerpt with a fetch handle. The model can retrieve selected slices using `rescuer_fetch`, inspect structural outlines, search content, or pass the full result to another tool by reference.",
   "url": "https://hermesatlas.com/projects/Sahil-SS9/Toolaria",
   "codeRepository": "https://github.com/Sahil-SS9/Toolaria",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "Sahil-SS9",
     "url": "https://github.com/Sahil-SS9"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>toolaria
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>toolaria
 </div>
 
 <main id="main">
@@ -155,10 +164,10 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <img width="1254" height="1254" alt="Toolaria" src="https://github.com/user-attachments/assets/6510e5ef-3c09-4961-a5f2-c87da63a1c22">
+    <img width="1254" height="1254" alt="Toolaria" src="https://github.com/user-attachments/assets/6510e5ef-3c09-4961-a5f2-c87da63a1c22" loading="lazy" decoding="async">
 
 
-<h2>Toolaria: rescue oversized tool results before they flood context</h2>
+<h2 id="readme-toolaria-rescue-oversized-tool-results-before-they-flood-context">Toolaria: rescue oversized tool results before they flood context</h2>
 <p>Toolaria is the spill-to-disk pattern, packaged as a single-purpose, zero-config
 Hermes Agent plugin. When an MCP or web tool returns a result too large for the
 context window, Toolaria stores the full output in a SHA256-addressed blob store
@@ -179,7 +188,7 @@ Toolaria expands it to the full content before that tool runs, so a 200k
 result flows tool to tool and never re-enters the context window.</li>
 </ul>
 <hr>
-<h3>Proof</h3>
+<h3 id="readme-proof">Proof</h3>
 <p>A real <code>web_extract</code> returning 2,000 transaction records, run through Toolaria:</p>
 <table>
 <thead>
@@ -231,7 +240,7 @@ elements: objects (sampled 1000):
 end-to-end stress suite (<code>tests/</code>), which also cover cross-session denial,
 ReDoS-bounded grep, size-cap eviction, and single-line (minified JSON) search.</p>
 <hr>
-<h3>60-second Quickstart</h3>
+<h3 id="readme-60-second-quickstart">60-second Quickstart</h3>
 <pre><code class="language-bash"># Clone into Hermes plugins directory
 git clone https://github.com/Sahil-SS9/Toolaria.git ~/.hermes/plugins/toolaria
 
@@ -266,7 +275,7 @@ not, Toolaria logs a warning at load; add <code>rescuer</code> to those sessions
 worse than no rescue, so Toolaria never fails this silently.</p>
 </blockquote>
 <hr>
-<h3>Prior art</h3>
+<h3 id="readme-prior-art">Prior art</h3>
 <p>Spill-to-disk is a well-established pattern, not a Toolaria invention. Toolaria's
 contribution is packaging, not the idea.</p>
 <ul>
@@ -294,7 +303,7 @@ run Toolaria alongside lcm or alongside Hermes core.</li>
 <p>Toolaria positions against Hermes core's default behaviour (MCP/web results
 bypass the standard truncation), not against lcm.</p>
 <hr>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <pre><code class="language-mermaid">sequenceDiagram
     participant Model
     participant Toolaria as Toolaria (transform_tool_result)
@@ -315,7 +324,7 @@ bypass the standard truncation), not against lcm.</p>
 full output, because the documented failure mode of this pattern is a model
 treating the preview as complete.</p>
 <hr>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>All keys in <code>config.yaml</code> with defaults:</p>
 <table>
 <thead>
@@ -471,7 +480,7 @@ treating the preview as complete.</p>
 <td><code>{tool_name: label}</code> overrides for the built-in tool→label map</td>
 </tr>
 </tbody></table>
-<h4>Shared-store cleanup</h4>
+<h4 id="readme-shared-store-cleanup">Shared-store cleanup</h4>
 <p>On POSIX systems, a private <code>.store.lock</code> serialises cleanup with blob/index
 publication and metadata updates across processes. A sweep cannot delete a
 blob between its byte write and session-reference save, or use a stale live
@@ -486,7 +495,7 @@ is logged without disabling an otherwise usable store.</p>
 clients do not participate in this advisory lock. Use a local filesystem with
 working POSIX <code>flock</code> semantics. Where POSIX locking is unavailable, Toolaria
 logs a warning and coordinates threads only; use one process per store.</p>
-<h4>Excerpt budget contract</h4>
+<h4 id="readme-excerpt-budget-contract">Excerpt budget contract</h4>
 <p><code>excerpt_max_chars</code> is an <strong>exact cap</strong> on the excerpt block that lands in
 the rescue handle — for every payload kind (JSON, HTML, code, text), the
 assembled excerpt including its truncation marker is never longer than the
@@ -500,7 +509,7 @@ A truncated excerpt ends with <code>[... excerpt truncated to excerpt_max_chars]
 "first N / last M lines" to "budget C chars, truncated" so the description
 never claims sections the excerpt does not carry.</p>
 <hr>
-<h3>Sensitivity labels</h3>
+<h3 id="readme-sensitivity-labels">Sensitivity labels</h3>
 <p>Every rescued result carries a label: <code>public</code>, <code>personal</code>, or <code>credential</code>.
 Labels come from a built-in tool map (mail tools default to <code>personal</code>, web
 tools to <code>public</code>), overridable per tool with <code>sensitivity_tool_labels</code>. When
@@ -510,7 +519,7 @@ are masked, per-blob byte budgets apply, and expansion into exec/exfil sinks
 is denied. Enforcement is <strong>audit-first</strong>: it ships off by default and flips
 on only when you configure it.</p>
 <hr>
-<h3>Encryption (optional)</h3>
+<h3 id="readme-encryption-optional">Encryption (optional)</h3>
 <p>Credential-tier blobs can be encrypted at rest with Fernet. It is off by
 default and stays byte-for-byte identical to today's plaintext store until
 you opt in.</p>
@@ -532,7 +541,7 @@ config permissions.</li>
 <li><strong>Back up the key file.</strong> Losing it makes every encrypted blob unreadable.</li>
 </ul>
 <hr>
-<h3>What gets rescued</h3>
+<h3 id="readme-what-gets-rescued">What gets rescued</h3>
 <p>Only MCP server tool results and specific built-in tools:</p>
 <ul>
 <li><code>web_extract</code>, <code>web_search</code></li>
@@ -542,7 +551,7 @@ config permissions.</li>
 hook fires. Tools like <code>delegate_task</code>, <code>session_search</code>, <code>cronjob</code>, and
 memory tools are explicitly excluded and never intercepted.</p>
 <hr>
-<h3>Commands</h3>
+<h3 id="readme-commands">Commands</h3>
 <table>
 <thead>
 <tr>
@@ -555,7 +564,7 @@ memory tools are explicitly excluded and never intercepted.</p>
 <td>Show status: blob count, total size, sessions tracked</td>
 </tr>
 </tbody></table>
-<h3>Tool: <code>rescuer_fetch</code></h3>
+<h3 id="readme-tool-rescuer_fetch">Tool: <code>rescuer_fetch</code></h3>
 <p>The model-facing tool to retrieve slices of a rescued result.</p>
 <table>
 <thead>
@@ -601,7 +610,7 @@ memory tools are explicitly excluded and never intercepted.</p>
 <td>Full content (refused over <code>full_fetch_max_chars</code> by default)</td>
 </tr>
 </tbody></table>
-<h4>JSON and MCP navigation</h4>
+<h4 id="readme-json-and-mcp-navigation">JSON and MCP navigation</h4>
 <p><code>range</code>, <code>grep</code>, <code>chain</code>, <code>search</code>, <code>outline</code> and the inline preview use the
 same derived line view. For a named MCP tool (<code>mcp_…</code>), an envelope containing
 <strong>only</strong> a string-valued <code>result</code> field is decoded once. Single-line JSON
@@ -624,7 +633,7 @@ migration or cache deletion by the operator is required.</p>
 <p>If a blob has been swept after its retention window, <code>rescuer_fetch</code> returns a
 short message naming the source tool and advising the model to re-run it, rather
 than a bare error.</p>
-<h3>Pass-by-reference</h3>
+<h3 id="readme-pass-by-reference">Pass-by-reference</h3>
 <p>A rescued result can be handed to another tool without the model reading it.
 The rescue handle tells the model: to feed the whole result into a downstream
 tool, pass <code>tla:&lt;id&gt;</code> as that tool's argument. A <code>tool_request</code> middleware
@@ -636,7 +645,7 @@ model-emitted args), expansion is <strong>denied by default for exec and exfil s
 setups, set <code>passref_allowed_tools</code> to a strict allowlist. Per-token and
 per-call size caps bound how much content one tool call can pull in.</p>
 <hr>
-<h3>Limitations</h3>
+<h3 id="readme-limitations">Limitations</h3>
 <ul>
 <li><strong>Round-trip blindness, mostly addressed.</strong> The model only sees the excerpt
 inline, so anything the excerpt heuristics drop is invisible unless it fetches
@@ -680,13 +689,13 @@ supported.</li>
 fetch it; ids are content-derived and only revealed in the rescuing session's
 handle. Swept-blob guidance is scoped to the owning session.</li>
 </ul>
-<h3>Contributors</h3>
+<h3 id="readme-contributors">Contributors</h3>
 <ul>
 <li><a href="https://github.com/Dr-Amp">Dr-Amp</a> — session-scoped blob fetch (<a href="https://github.com/Sahil-SS9/Toolaria/pull/1">PR #1</a>)</li>
 <li><a href="https://github.com/Gerkinfeltser">Gerkinfeltser</a> — package-style plugin imports (<a href="https://github.com/Sahil-SS9/Toolaria/pull/2">PR #2</a>)</li>
 <li><a href="https://github.com/Masterlincs">Lincoln Vann-Wakelin (Masterlincs)</a> — excerpt budget enforcement (<a href="https://github.com/Sahil-SS9/Toolaria/pull/4">PR #4</a>/<a href="https://github.com/Sahil-SS9/Toolaria/pull/5">#5</a>)</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT, see <code>LICENSE</code>.</p>
 
   </section>
@@ -699,37 +708,37 @@ handle. Swept-blob guidance is scoped to the owning session.</li>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -740,7 +749,6 @@ handle. Swept-blob guidance is scoped to the owning session.</li>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

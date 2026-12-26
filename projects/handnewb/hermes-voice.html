@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="handnewb/hermes-voice — Hermes Atlas">
-<meta name="twitter:description" content="Hermes-voice is a voice-enabled personal assistant designed for Hermes Agent. It operates entirely locally using speech recognition, voice activity detection,…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-voice&amp;subtitle=Voice-enabled+personal+assistant+for+Hermes+Agent.+Open+mic+with+wake+word%2C+fully+local+%E2%80%94+no+API+keys%2C+no+accounts%2C+35+languages.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "developer tools", "item": "https://hermesatlas.com/lists/developer-tools" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-voice" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "developer tools",
+      "item": "https://hermesatlas.com/lists/developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-voice"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/handnewb/hermes-voice",
   "codeRepository": "https://github.com/handnewb/hermes-voice",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "handnewb",
     "url": "https://github.com/handnewb"
   },
@@ -155,12 +164,12 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hermes-voice</h2>
+    <h2 id="readme-hermes-voice">hermes-voice</h2>
 <p><strong>Voice-enabled personal assistant for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</strong> Open mic with wake word, fully local — no API keys, no accounts, 35 languages.</p>
 <p><a href="https://github.com/handnewb/hermes-voice/actions/workflows/ci.yml"><img src="https://github.com/handnewb/hermes-voice/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/handnewb/hermes-voice/actions/workflows/codeql.yml"><img src="https://github.com/handnewb/hermes-voice/actions/workflows/codeql.yml/badge.svg" alt="CodeQL" loading="lazy" decoding="async"></a>
 <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License: Apache 2.0" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License: Apache 2.0" loading="lazy" decoding="async"></a></p>
 <pre><code>you:     "Jarvis, what ran overnight?"
 hermes:  "One hundred forty-seven thousand events, sir. Three escalated."
 you:     "detail the third"          ← no wake word needed
@@ -193,24 +202,24 @@ Much of what people recognise as "assistant voice" is processing, not timbre.</l
 <li><strong>Voices in 35 languages</strong> via the public Piper index, MD5-verified, plus 9 via
 Kokoro. All default voices permit commercial use.</li>
 <li><strong>Voice cloning of real people is deliberately unsupported.</strong> Reasoning and
-clean alternatives in <a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a>.</li>
+clean alternatives in <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a>.</li>
 </ul>
-<p>Read <a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VERIFICATION.md"><code>docs/VERIFICATION.md</code></a> before trusting it: it states
+<p>Read <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VERIFICATION.md"><code>docs/VERIFICATION.md</code></a> before trusting it: it states
 plainly which parts have run on real hardware and which have not.</p>
 <p>Documentation and the default persona are Brazilian Portuguese; the architecture
 and voice catalog are language-agnostic. Contributions welcome, including
-translations — see <a href="https://github.com/handnewb/hermes-voice/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</p>
+translations — see <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</p>
 </details>
 
 <blockquote>
 <p><strong>Verification status.</strong> The components have 229 automated tests, but parts of
 the project — all audio I/O, the voice engines, and downloads — have never
 been executed on real hardware. Before trusting, read
-<a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VERIFICATION.md"><code>docs/VERIFICATION.md</code></a>: it lists what has been verified,
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VERIFICATION.md"><code>docs/VERIFICATION.md</code></a>: it lists what has been verified,
 what hasn't, and where I would bet there are issues.</p>
 </blockquote>
 <hr>
-<h3>The design point</h3>
+<h3 id="readme-the-design-point">The design point</h3>
 <p>If you have to say the wake word every turn, that's a <strong>remote control</strong>, not a conversation. Here the word opens a <strong>session</strong>, and inside it you speak normally.</p>
 <pre><code>DORMANT ──"Jarvis"──────────► LISTENING
 LISTENING ──700 ms silence──► THINKING ──1st audio──► SPEAKING
@@ -239,7 +248,7 @@ FOLLOW_UP ──20s idle────────► DORMANT
 </tr>
 </tbody></table>
 <p>Adjust by ear, not by intuition.</p>
-<h3>Getting started</h3>
+<h3 id="readme-getting-started">Getting started</h3>
 <pre><code class="language-bash">pip install "hermes-voice[wake,kokoro]"
 hermes-voice voices --install all   # downloads voices and models, ~400 MB, once
 hermes-voice --doctor               # tells you exactly what's missing
@@ -253,7 +262,7 @@ only address the program contacts at runtime is your own Hermes.</p>
 ./scripts/setup.sh             # Linux and macOS
 </code></pre>
 <p><strong>Always start with <code>--doctor</code>.</strong> In a voice project, 90% of problems are environmental: audio driver, missing cuDNN, wheel that didn't compile, absent key, EDR blocking. The doctor checks the eight groups and tells you the fix for each failure, instead of you discovering through trial and error.</p>
-<h3>Three trigger modes</h3>
+<h3 id="readme-three-trigger-modes">Three trigger modes</h3>
 <table>
 <thead>
 <tr>
@@ -278,8 +287,8 @@ only address the program contacts at runtime is your own Hermes.</p>
 <td>Noisy environment</td>
 </tr>
 </tbody></table>
-<p>The <code>console</code> mode exists for a specific reason. A global keyboard hook (<code>SetWindowsHookEx</code>, used by <code>pynput</code> in <code>ptt</code> mode) is the classic keylogger signature; combined with microphone capture and network egress, it forms the behavioral triad of a spyware implant. A behavioral EDR engine will flag it, and it will be right. The <code>console</code> mode installs no hook. See <a href="https://github.com/handnewb/hermes-voice/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-<h3>The wake word</h3>
+<p>The <code>console</code> mode exists for a specific reason. A global keyboard hook (<code>SetWindowsHookEx</code>, used by <code>pynput</code> in <code>ptt</code> mode) is the classic keylogger signature; combined with microphone capture and network egress, it forms the behavioral triad of a spyware implant. A behavioral EDR engine will flag it, and it will be right. The <code>console</code> mode installs no hook. See <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/SECURITY.md">SECURITY.md</a>.</p>
+<h3 id="readme-the-wake-word">The wake word</h3>
 <p>Three modes, with explicit tradeoff. None requires an account.</p>
 <table>
 <thead>
@@ -333,8 +342,8 @@ sees speech, nothing is recorded, and nothing leaves the machine — but the
 guarantee "in <code>DORMANT</code> nothing is transcribed" doesn't hold in this mode. That's
 why it's not the default, and <code>--doctor</code> warns about it.</p>
 <p>For a custom word with trained model accuracy, openWakeWord has a training
-pipeline with synthetic data. See <a href="https://github.com/handnewb/hermes-voice/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
-<h3>Voice</h3>
+pipeline with synthetic data. See <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/ROADMAP.md">roadmap</a>.</p>
+<h3 id="readme-voice">Voice</h3>
 <p>Hundreds of voices in dozens of languages, all free, all with licenses permitting
 commercial use. Two engines, both local.</p>
 <pre><code class="language-bash">hermes-voice voices --languages           # which languages exist
@@ -400,11 +409,11 @@ Portuguese, and Mandarin.</p>
 one drags in PyTorch (~2.5 GB) and this project already has onnxruntime installed
 for the VAD.</p>
 <p>Neither engine does voice cloning — they are fixed voices. This is a project
-choice, and <a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a> explains the
+choice, and <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a> explains the
 legal landscape (personality rights, performer's related rights, voice as
 biometric data) and the clean paths for those who want a specific timbre.</p>
-<h4>Choosing a voice seriously</h4>
-<p><a href="https://github.com/handnewb/hermes-voice/blob/main/docs/script_avaliacao_voz.md"><code>docs/script_avaliacao_voz.md</code></a> has an 11-block
+<h4 id="readme-choosing-a-voice-seriously">Choosing a voice seriously</h4>
+<p><a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/script_avaliacao_voz.md"><code>docs/script_avaliacao_voz.md</code></a> has an 11-block
 script, each isolating a failure mode, with three elimination criteria.</p>
 <p>The two blocks nobody thinks to test: the voice needs to be able to <strong>say no</strong> and
 <strong>admit ignorance</strong> without sounding aggressive or submissive. Pt-BR voices are
@@ -412,9 +421,9 @@ almost all trained for customer service, come with a built-in smile, and fail
 badly precisely on these two — which are the utterances that matter most for an
 assistant that confirms destructive actions.</p>
 <p>For long-form stability there's
-<a href="https://github.com/handnewb/hermes-voice/blob/main/docs/monologo_1000_palavras.txt"><code>docs/monologo_1000_palavras.txt</code></a>: 1,031
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/monologo_1000_palavras.txt"><code>docs/monologo_1000_palavras.txt</code></a>: 1,031
 continuous words, ~7 minutes. Compare the last minute with the first.</p>
-<h3>The stage that makes more difference than timbre</h3>
+<h3 id="readme-the-stage-that-makes-more-difference-than-timbre">The stage that makes more difference than timbre</h3>
 <pre><code class="language-bash">hermes-voice --dsp room
 </code></pre>
 <p>Much of what people identify as "sci-fi assistant voice" isn't in the timbre — it's in the <strong>processing</strong>. Speech is treated as if coming from speakers in a space, and no TTS ships this out of the box.</p>
@@ -427,7 +436,7 @@ continuous words, ~7 minutes. Compare the last minute with the first.</p>
 </ol>
 <p>Five presets: <code>off</code>, <code>room</code>, <code>close</code>, <code>hall</code>, <code>intercom</code>. Start with <code>room</code>. Use <code>hall</code> once just to hear what each parameter does — it exaggerates on purpose.</p>
 <p>Overdoing reverb is the most common mistake and sounds like a bathroom.</p>
-<h3>Fluidity</h3>
+<h3 id="readme-fluidity">Fluidity</h3>
 <p>Three things separate "conversation" from "voice remote control", and none of them
 is timbre.</p>
 <p><strong>Adaptive endpointing.</strong> A fixed silence threshold doesn't work: 400 ms cuts you
@@ -454,8 +463,8 @@ architecture is multilingual and STT, VAD, and voices are too, but the word list
 in <code>endpoint.py</code>, the rules in <code>normalize.py</code>, and the persona are in Portuguese.
 Other languages work with a fixed threshold and without normalization — worse, not
 broken. Adding a language is four points, listed in
-<a href="https://github.com/handnewb/hermes-voice/blob/main/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.</p>
-<h3>Latency</h3>
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/ARCHITECTURE.md"><code>docs/ARCHITECTURE.md</code></a>.</p>
+<h3 id="readme-latency">Latency</h3>
 <p>The gain doesn't come from optimizing each stage — it comes from <strong>pipelining</strong>: the first sentence of the response goes to TTS while the model is still generating the second.</p>
 <table>
 <thead>
@@ -486,9 +495,9 @@ broken. Adding a language is four points, listed in
 </tr>
 </tbody></table>
 <p><code>--verbose</code> prints the real time of each stage per turn. Measure before optimizing: when it feels slow, the culprit is usually the time to Hermes's first token, not STT or TTS — which is where intuition says to look.</p>
-<h3>Privacy</h3>
+<h3 id="readme-privacy">Privacy</h3>
 <p>An open microphone on a personal machine deserves guarantees, not configuration.
-Three properties implemented in <a href="https://github.com/handnewb/hermes-voice/blob/main/src/hermes_voice/session.py"><code>session.py</code></a> <strong>by
+Three properties implemented in <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/src/hermes_voice/session.py"><code>session.py</code></a> <strong>by
 construction</strong> — they can't be turned off by accident:</p>
 <ul>
 <li><strong>In <code>DORMANT</code> nothing is transcribed.</strong> Frames only feed the wake word
@@ -506,7 +515,7 @@ ends; without it you lose the first syllable of what came next.</p>
 <p>No audio or text goes to a voice provider, because there is no voice provider:
 Piper, Kokoro, Silero, and openWakeWord all run locally. The only address
 contacted at runtime is your own Hermes endpoint.</p>
-<h3>Duplex and interruption</h3>
+<h3 id="readme-duplex-and-interruption">Duplex and interruption</h3>
 <p><code>HALF_DUPLEX=1</code> (default): while the assistant speaks, the microphone is not
 evaluated. Robust, and the cost is not being able to interrupt by voice.</p>
 <p><code>HALF_DUPLEX=0</code> enables <strong>echo suppression</strong> and you can interrupt by speaking.</p>
@@ -521,7 +530,7 @@ pure echo, and triggers with overlapping speech.</p>
 <p>Practical consequence: you interrupt by speaking louder than the speaker. No
 low-volume overlapping conversation. With headphones none of this is necessary —
 there's no echo.</p>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <table>
 <thead>
 <tr>
@@ -582,7 +591,7 @@ there's no echo.</p>
 French, GLM-4-Voice is Chinese and English, Qwen-Omni synthesizes only English and
 Mandarin. A chained pipeline is the right choice, not a compromise. Reassess in a
 few months.</p>
-<h3>Tests</h3>
+<h3 id="readme-tests">Tests</h3>
 <pre><code class="language-bash">pip install -e ".[dev]" &amp;&amp; pytest
 </code></pre>
 <p>229 tests, none requiring a sound card, GPU, network, or API key. This is a
@@ -591,7 +600,7 @@ hardware ends up with no tests. The <code>sounddevice</code> imports are lazy on
 <p>The test that matters most: the sentence chunker is verified with deltas of 1 to
 23 characters, requiring identical results. Without this property, the audio
 changes with network speed — which was exactly the bug that cut "12:30" in half.</p>
-<h3>Name and trademarks</h3>
+<h3 id="readme-name-and-trademarks">Name and trademarks</h3>
 <p>The project is called <strong>hermes-voice</strong> and is not affiliated with, sponsored by, or
 endorsed by any trademark holder.</p>
 <p><code>hey_jarvis</code> appears as the default value of <code>WAKE_MODEL</code> because it's the
@@ -602,22 +611,22 @@ Change it in <code>WAKE_MODEL</code> to any other in the catalog (<code>alexa</c
 <p>The <strong>persona name</strong> is configurable in <code>docs/persona.md</code>: what you call your
 assistant on your machine is your decision.</p>
 <p>If you rename a fork, research the trademark before building an audience. There
-are <a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VOICE_LICENSING.md">known cases</a> of AI products that had to be renamed,
+are <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VOICE_LICENSING.md">known cases</a> of AI products that had to be renamed,
 and renaming later costs stars, links, and SEO.</p>
-<h3>Contributing</h3>
-<p><a href="https://github.com/handnewb/hermes-voice/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> for the environment and code rules.
-<a href="https://github.com/handnewb/hermes-voice/blob/main/GOVERNANCE.md"><code>GOVERNANCE.md</code></a> for how decisions are made, who can do what, and
-which process applies at each project stage. <a href="https://github.com/handnewb/hermes-voice/blob/main/SUPPORT.md"><code>SUPPORT.md</code></a> for where
+<h3 id="readme-contributing">Contributing</h3>
+<p><a href="https://github.com/handnewb/hermes-voice/blob/HEAD/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> for the environment and code rules.
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/GOVERNANCE.md"><code>GOVERNANCE.md</code></a> for how decisions are made, who can do what, and
+which process applies at each project stage. <a href="https://github.com/handnewb/hermes-voice/blob/HEAD/SUPPORT.md"><code>SUPPORT.md</code></a> for where
 to ask what.</p>
 <p>Contributing requires no permission: fork plus pull request covers all cases. The
 only mandatory gate is green CI.</p>
-<h3>License</h3>
-<p><a href="LICENSE">Apache 2.0</a> for the code. Downloaded models and voices have their own
+<h3 id="readme-license">License</h3>
+<p><a href="https://github.com/handnewb/hermes-voice/blob/HEAD/LICENSE">Apache 2.0</a> for the code. Downloaded models and voices have their own
 licenses, all permissive: Piper and rhasspy voices are MIT, Kokoro-82M is
 Apache-2.0, Silero VAD is MIT, openWakeWord is Apache-2.0.</p>
 <p>No component in the default path restricts commercial use. See
-<a href="https://github.com/handnewb/hermes-voice/blob/main/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a> for what stays out and why.</p>
-<h3>Acknowledgments</h3>
+<a href="https://github.com/handnewb/hermes-voice/blob/HEAD/docs/VOICE_LICENSING.md"><code>docs/VOICE_LICENSING.md</code></a> for what stays out and why.</p>
+<h3 id="readme-acknowledgments">Acknowledgments</h3>
 <p><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> (Nous Research) • <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> • <a href="https://github.com/snakers4/silero-vad">Silero VAD</a> • <a href="https://github.com/rhasspy/piper">Piper</a> • <a href="https://github.com/dscripka/openWakeWord">openWakeWord</a> • <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> • <a href="https://github.com/thewh1teagle/kokoro-onnx">kokoro-onnx</a></p>
 
   </section>
@@ -634,33 +643,33 @@ Apache-2.0, Silero VAD is MIT, openWakeWord is Apache-2.0.</p>
         <div class="stars">★ 81.2K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
-      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 922</div>
-        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
+      <a class="related-row" href="/projects/junhoyeo/tokscale">
+        <div class="stars">★ 6.1K</div>
+        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      </a>
+      <a class="related-row" href="/projects/Javis603/token-monitor">
+        <div class="stars">★ 5.0K</div>
+        <div class="name"><span class="org">Javis603 /</span> token-monitor</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
         <div class="stars">★ 3.4K</div>
         <div class="name"><span class="org">liaohch3 /</span> claude-tap</div>
       </a>
-      <a class="related-row" href="/projects/adityahimaone/hermes-agent-rtk-caveman">
-        <div class="stars">★ 84</div>
-        <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
+      <a class="related-row" href="/projects/bergside/typeui">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">bergside /</span> typeui</div>
       </a>
-      <a class="related-row" href="/projects/junhoyeo/tokscale">
-        <div class="stars">★ 6.1K</div>
-        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      <a class="related-row" href="/projects/hashgraph-online/hol-guard">
+        <div class="stars">★ 1.2K</div>
+        <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
+      </a>
+      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
+        <div class="stars">★ 922</div>
+        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
         <div class="stars">★ 654</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
-      </a>
-      <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
-      </a>
-      <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/developer-tools">see all developer tools →</a></p>
@@ -671,7 +680,6 @@ Apache-2.0, Silero VAD is MIT, openWakeWord is Apache-2.0.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

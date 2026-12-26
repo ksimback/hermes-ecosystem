@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-teammates — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="Hermes Teammates is a plugin for Hermes Agent that lets you configure named teammates with individual instructions, toolsets and optional models. It supports…">
+<meta name="description" content="Hermes Teammates adds a configurable roster of named teammates, each with its own instructions, toolsets, and optional model. It supports background runs and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-teammates">
 <meta property="og:title" content="100yenadmin/hermes-teammates — Hermes Atlas">
-<meta property="og:description" content="Hermes Teammates is a plugin for Hermes Agent that lets you configure named teammates with individual instructions, toolsets and optional models. It supports…">
+<meta property="og:description" content="Hermes Teammates adds a configurable roster of named teammates, each with its own instructions, toolsets, and optional model. It supports background runs and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-teammates">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="100yenadmin/hermes-teammates — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Teammates is a plugin for Hermes Agent that lets you configure named teammates with individual instructions, toolsets and optional models. It supports…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-teammates&amp;subtitle=Give+your+Hermes+agent+a+fixed+team%3A+named+teammates+with+roles%2C+follow-ups+that+keep+context%2C+and+a+Kanban+review+lane.&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "multi-agent &amp; orchestration", "item": "https://hermesatlas.com/lists/multi-agent-frameworks" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-teammates" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "multi-agent & orchestration",
+      "item": "https://hermesatlas.com/lists/multi-agent-frameworks"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-teammates"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-teammates#software",
   "name": "hermes-teammates",
-  "description": "Hermes Teammates is a plugin for Hermes Agent that lets you configure named teammates with individual instructions, toolsets and optional models. It supports background runs, follow-ups that carry prior results, and Kanban workflows where completed cards wait for review and approval. The README says maintenance ended on December 25, 2026, and identifies version 1.8.0 as the last release.",
+  "description": "Hermes Teammates adds a configurable roster of named teammates, each with its own instructions, toolsets, and optional model. It supports background runs and follow-ups that retain earlier results, plus a Kanban workflow where completed teammate cards wait for review and approval.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-teammates",
   "codeRepository": "https://github.com/100yenadmin/hermes-teammates",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
@@ -141,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Teammates is a plugin for Hermes Agent that lets you configure named teammates with individual instructions, toolsets and optional models. It supports background runs, follow-ups that carry prior results, and Kanban workflows where completed cards wait for review and approval. The README says maintenance ended on December 25, 2026, and identifies version 1.8.0 as the last release.</p>
+    <p class="summary-text">Hermes Teammates adds a configurable roster of named teammates, each with its own instructions, toolsets, and optional model. It supports background runs and follow-ups that retain earlier results, plus a Kanban workflow where completed teammate cards wait for review and approval.</p>
     <ul class="summary-highlights">
-      <li>Configure named teammates with separate instructions and tools</li>
-      <li>Follow up on runs using stored results</li>
-      <li>Review teammate work through Hermes Kanban</li>
+      <li>Configure named teammates and their available toolsets.</li>
+      <li>Follow up with context from earlier runs.</li>
+      <li>Kanban cards wait in Review for approval.</li>
     </ul>
   </div>
 </section>
@@ -155,60 +164,60 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Teammates</h2>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/banner.png" alt="Hermes Teammates" loading="lazy" decoding="async"></p>
+    <h2 id="readme-hermes-teammates">Hermes Teammates</h2>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/banner.png" alt="Hermes Teammates" loading="lazy" decoding="async"></p>
 <blockquote>
 <p><strong>Maintenance ended on 25 December 2026.</strong> Version 1.8.0 is the last release, made for Hermes 0.21.4 through 1.2.
 From Hermes 1.3, a teammate call may keep waiting after you press stop, with no error shown
 (<a href="https://github.com/100yenadmin/hermes-teammates/issues/157">#157</a>), so check before you upgrade. For new setups,
 use Hermes' built-in <code>delegate_task</code> for quick parallel work, or its Kanban board with Hermes profiles for longer
-work. Details are in the <a href="https://github.com/100yenadmin/hermes-teammates/blob/main/ROADMAP.md">roadmap</a>.</p>
+work. Details are in the <a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/ROADMAP.md">roadmap</a>.</p>
 </blockquote>
 <p><strong>Give your Hermes agent a fixed team: named teammates with roles, follow-ups that keep context, and a Kanban review lane.</strong></p>
 <p>▶ <strong><a href="https://x.com/ElectricSheepIO/status/2119799763600306451">Watch the 86-second demo</a></strong></p>
 <p><a href="https://github.com/user-attachments/assets/ee5f610f-32f7-47ab-aa53-31094c485cb1">https://github.com/user-attachments/assets/ee5f610f-32f7-47ab-aa53-31094c485cb1</a></p>
 <p><a href="https://github.com/100yenadmin/hermes-teammates/releases/latest"><img src="https://img.shields.io/github/v/release/100yenadmin/hermes-teammates?label=release" alt="Latest release" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/100yenadmin/hermes-teammates" alt="License: MIT" loading="lazy" decoding="async"></a>
-<a href="#compatibility"><img src="https://img.shields.io/badge/Hermes-0.21.4%20to%201.2-blue" alt="Hermes 0.21.4 to 1.2" loading="lazy" decoding="async"></a>
+<a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/LICENSE"><img src="https://img.shields.io/github/license/100yenadmin/hermes-teammates" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="#readme-compatibility"><img src="https://img.shields.io/badge/Hermes-0.21.4%20to%201.2-blue" alt="Hermes 0.21.4 to 1.2" loading="lazy" decoding="async"></a>
 <a href="https://github.com/100yenadmin/hermes-teammates/actions/workflows/ci.yml"><img src="https://github.com/100yenadmin/hermes-teammates/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a></p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install 100yenadmin/hermes-teammates --enable
 </code></pre>
 <p>It needs <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> 0.21.4 through 1.2, with
 plugins running in process, which is the default. There are no extra packages and no API keys to add: teammates use
 your agent's own provider and credentials. Add a roster, then restart the gateway (or the CLI session) so the tools
 register, and start a new chat.</p>
-<h3>Try it</h3>
+<h3 id="readme-try-it">Try it</h3>
 <ol>
-<li>Add the three-teammate roster from the <a href="#quick-start-the-team-from-the-screenshots">Quick start</a> (a scout, a
+<li>Add the three-teammate roster from the <a href="#readme-quick-start-the-team-from-the-screenshots">Quick start</a> (a scout, a
 writer and a reviewer) to your profile's <code>config.yaml</code>, under the <code>plugins:</code> key the install created (keep its
 <code>enabled</code> list). Turn on Hermes' <code>kanban</code> toolset, which is off on a fresh install, with
 <code>hermes tools enable kanban</code>. <code>web</code>, for the scout's research, is on by default and works without a key. Restart,
 then start a new chat.</li>
 <li>Send one message: <em>"We're launching a weekend coffee pop-up. Put three linked cards on the Kanban board for the
-team…"</em> (the full message is in the <a href="#quick-start-the-team-from-the-screenshots">Quick start</a>).</li>
+team…"</em> (the full message is in the <a href="#readme-quick-start-the-team-from-the-screenshots">Quick start</a>).</li>
 <li>Watch the <code>teammates</code> lane on Hermes Desktop's Kanban page, or with <code>hermes kanban watch</code>. Three linked cards
 appear. Each one lands in <strong>Review</strong>, and the agent approves it and hands its result to the next teammate. The
 agent's last reply says what each teammate did. On a fast model this takes about two minutes.</li>
 </ol>
-<p><strong>Contents:</strong> <a href="#what-it-does">What it does</a> · <a href="#teammates-and-hermes-built-in-delegate_task">Compared with <code>delegate_task</code></a> ·
-<a href="#screenshots">Screenshots</a> · <a href="#how-it-works">How it works</a> · <a href="#quick-start-the-team-from-the-screenshots">Quick start</a> ·
-<a href="#configure">Configure</a> · <a href="#use">Use</a> · <a href="#compatibility">Compatibility</a> · <a href="#benchmarks">Benchmarks</a> ·
-<a href="#limits-honest-list">Limits</a> · <a href="#how-to-test">How to test</a> · <a href="#security">Security</a> ·
-<a href="#troubleshooting-and-reporting-a-bug">Troubleshooting and bugs</a> · <a href="#releases-and-license">Releases and license</a></p>
-<h3>What it does</h3>
+<p><strong>Contents:</strong> <a href="#readme-what-it-does">What it does</a> · <a href="#readme-teammates-and-hermes-built-in-delegate_task">Compared with <code>delegate_task</code></a> ·
+<a href="#readme-screenshots">Screenshots</a> · <a href="#readme-how-it-works">How it works</a> · <a href="#readme-quick-start-the-team-from-the-screenshots">Quick start</a> ·
+<a href="#readme-configure">Configure</a> · <a href="#readme-use">Use</a> · <a href="#readme-compatibility">Compatibility</a> · <a href="#readme-benchmarks">Benchmarks</a> ·
+<a href="#readme-limits-honest-list">Limits</a> · <a href="#readme-how-to-test">How to test</a> · <a href="#readme-security">Security</a> ·
+<a href="#readme-troubleshooting-and-reporting-a-bug">Troubleshooting and bugs</a> · <a href="#readme-releases-and-license">Releases and license</a></p>
+<h3 id="readme-what-it-does">What it does</h3>
 <p>You define a small roster of named teammates, such as a scout, a writer and a reviewer. Each has its own
 instructions, tools and, optionally, its own model. Your agent hands them work, checks on them, steers them mid-task
 and follows up with what they did before. On Hermes' own Kanban board, they work linked cards one after another, and
 each card a teammate finishes waits in Review for approval before the next one starts.</p>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-chain.png" alt="One message, three linked cards: the scout's research is approved and the writer's card is running" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-chain.png" alt="One message, three linked cards: the scout's research is approved and the writer's card is running" loading="lazy" decoding="async"></p>
 <p>One message ran the chain above: research, a one-page plan from the research, then a review of the plan against the
 brief. The agent gave each card to a teammate and waited for it. When the card landed in <strong>Review</strong>, the agent
 approved it and handed the result to the next teammate. The reviewer, with its own brief and no web or file tools,
 marked the plan "Revise" for a pricing claim the research didn't support. It took about 90 seconds, with no further
 input.</p>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-chain-done.png" alt="All three cards done; the agent's summary credits each teammate" loading="lazy" decoding="async"></p>
-<h4>What it adds to Hermes</h4>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-chain-done.png" alt="All three cards done; the agent's summary credits each teammate" loading="lazy" decoding="async"></p>
+<h4 id="readme-what-it-adds-to-hermes">What it adds to Hermes</h4>
 <ul>
 <li><strong>A roster the model can't change.</strong> The model picks only a teammate's <strong>name</strong>; your settings decide what that
 name can do. A teammate's toolsets can only narrow the parent's tools, toolset by toolset, so a reviewer given
@@ -235,7 +244,7 @@ pages through them, and shows each teammate's record: runs, failures and median 
 run's complete result, up to 256 KB of text, and <code>teammate_check</code> reads it 8,000 characters at a time.</li>
 </ul>
 <p>Stock Hermes; no patched core.</p>
-<h4>Teammates and Hermes' built-in <code>delegate_task</code></h4>
+<h4 id="readme-teammates-and-hermes-built-in-delegate_task">Teammates and Hermes' built-in <code>delegate_task</code></h4>
 <p>Hermes already runs subagents in the background and lets the agent list, steer and stop them. Teammates keeps
 that and changes who decides what a subagent is.</p>
 <table>
@@ -281,7 +290,7 @@ handed to review and a durable record of what each teammate did.</li>
 <a href="https://github.com/jacobhausler/hermes-workflows">hermes-workflows</a> for those. Teammates is about who does the
 work; workflows is about the shape of a long job.</li>
 </ul>
-<h3>Screenshots</h3>
+<h3 id="readme-screenshots">Screenshots</h3>
 <table>
 <thead>
 <tr>
@@ -290,19 +299,19 @@ work; workflows is about the shape of a long job.</li>
 </tr>
 </thead>
 <tbody><tr>
-<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-roster.png" alt="Roster" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-assign.png" alt="Assign" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-roster.png" alt="Roster" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-assign.png" alt="Assign" loading="lazy" decoding="async"></td>
 </tr>
 <tr>
 <td><strong>Results; the card moved to review</strong></td>
 <td><strong><code>/teammates</code> in Hermes' dashboard</strong></td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-results.png" alt="Results" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/main/docs/media/screenshot-slash-command.png" alt="Slash command" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-results.png" alt="Results" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/100yenadmin/hermes-teammates/HEAD/docs/media/screenshot-slash-command.png" alt="Slash command" loading="lazy" decoding="async"></td>
 </tr>
 </tbody></table>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <pre><code> you ──► parent agent ──teammate_assign──► teammate (Hermes subagent, your toolsets/model)
               ▲                                  │
               └──────────teammate_check◄─────────┘  result, provider/model, duration
@@ -358,11 +367,11 @@ stops new automatic subscriptions: cards made from a subscribed card still inher
 ones stay until <code>hermes kanban notify-unsubscribe</code> removes them.</p>
 </li>
 </ol>
-<h3>Quick start: the team from the screenshots</h3>
+<h3 id="readme-quick-start-the-team-from-the-screenshots">Quick start: the team from the screenshots</h3>
 <p>This is the roster behind the screenshots above. Merge it into the profile's <code>config.yaml</code>: the install already
 added a <code>plugins:</code> key with an <code>enabled</code> list, so put <code>entries:</code> under that key rather than adding a second
 <code>plugins:</code>. In Hermes Desktop, the same three entries go in the <strong>Teammates</strong> setting as JSON (see
-<a href="#configure">Configure</a>).</p>
+<a href="#readme-configure">Configure</a>).</p>
 <pre><code class="language-yaml">plugins:
   entries:
     hermes-teammates:
@@ -400,7 +409,7 @@ the next card to the next teammate. The agent's last reply sums up what each tea
 chain takes about two minutes: our daily check finished all three cards in 131 seconds with no errors. Watch it on
 Hermes Desktop's Kanban page or with <code>hermes kanban watch</code>. The approvals come from your message: without "approve
 it", each finished card waits in Review for you.</p>
-<h3>Configure</h3>
+<h3 id="readme-configure">Configure</h3>
 <p><strong>In Hermes Desktop</strong> (0.21.5 or newer), open the plugin's settings. On current builds they are under
 <strong>Settings ▸ Plugins</strong>; on 0.21.5 they open inline from the plugin's row under <strong>Capabilities ▸ Plugins</strong>.</p>
 <table>
@@ -452,7 +461,7 @@ it", each finished card waits in Review for you.</p>
 }
 </code></pre>
 <p>Each teammate takes <code>description</code>, <code>instructions</code> and <code>toolsets</code>, plus optional <code>model</code>, <code>route</code> and
-<code>reasoning_effort</code> (see <a href="#compatibility">Compatibility</a>). The form checks types, not ranges. A value it accepts but
+<code>reasoning_effort</code> (see <a href="#readme-compatibility">Compatibility</a>). The form checks types, not ranges. A value it accepts but
 the plugin can't use is listed under <strong>Config problems</strong> in <code>/teammates</code>. Invalid teammates refuse launch:
 unknown keys, wrong field types, and empty or invalid <code>toolsets</code> fail closed. Absent or null <code>toolsets</code> inherit.
 Long descriptions (over 300 characters) and instructions (over 4,000) are clipped with warnings and remain launchable;
@@ -483,7 +492,7 @@ handed-over results, and caller context, within 30,000 characters. Clipped parts
 <p>Settings are read on every call, so edits apply without a restart. The one exception is the list of teammate
 names in the <code>teammate_assign</code> tool description, which is fixed at startup. A teammate you add later works by
 name right away, and <code>teammates_roster</code> always shows the current list; restart to refresh the description.</p>
-<h4>Roster file</h4>
+<h4 id="readme-roster-file">Roster file</h4>
 <p>To keep the roster out of <code>config.yaml</code>, put it in its own YAML file and point <code>roster_file</code> at it:</p>
 <pre><code class="language-yaml">plugins:
   entries:
@@ -498,7 +507,7 @@ never a failed call. <code>/teammates</code> and <code>teammates_roster</code> s
 every call, like the other settings. Several profiles can share one roster by pointing at the same absolute path.
 <code>roster_file</code> is an operator setting: no tool argument can change it. Leave it unset to keep the roster in
 <code>config.yaml</code>.</p>
-<h3>Use</h3>
+<h3 id="readme-use">Use</h3>
 <p>Ask in plain language:</p>
 <blockquote>
 <p>Have the reviewer check the diff in <code>src/parser.py</code>, and the scout find how other projects handle BOM-prefixed
@@ -555,7 +564,7 @@ reasoning effort are inherited, including what an <code>unsupported</code> entry
 plugin skills in the system prompt, name it: "load the skill <code>hermes-teammates:teammates-workflow</code>".</p>
 <p><code>queued</code> means Hermes has accepted the child and is waiting to start it. Queued runs still count toward the
 live-run cap.</p>
-<h4>Hermes tool search</h4>
+<h4 id="readme-hermes-tool-search">Hermes tool search</h4>
 <p>On the inspected Hermes <a href="https://github.com/NousResearch/hermes-agent/blob/1078a4e5f363472c43a50c6738e47e54eab2940c/tools/tool_search.py#L150-L214">compatibility pin</a>
 and <a href="https://github.com/NousResearch/hermes-agent/blob/3b63f7b0a4c7beb9eadbce2f15b9da75d01f5065/tools/tool_search.py#L149-L213">main revision</a>,
 <code>tools.tool_search.enabled: auto</code> defers plugin tools whenever any are available. The default 5% <code>threshold_pct</code>
@@ -583,9 +592,9 @@ Setting <code>tools.tool_search.enabled: "off"</code> also removes discovery of 
 parent calls per request</strong> than C (deferral on), across 60 requests per arm. This compared configuration packages,
 including <code>process_manage</code> visibility; it did not isolate teammate deferral or these new hints.
 Quality/success non-inferiority remains <strong>UNRESOLVED</strong>. See <a href="https://github.com/100yenadmin/hermes-teammates/issues/56">#56</a>
-and the <a href="https://github.com/100yenadmin/hermes-teammates/blob/main/bench/results/slice3/REPORT.md">slice 3 report</a> (the C-eager vs C contrast in its notes).
+and the <a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/bench/results/slice3/REPORT.md">slice 3 report</a> (the C-eager vs C contrast in its notes).
 No new model run or cost claim is made by this change.</p>
-<h4>Results and receipts</h4>
+<h4 id="readme-results-and-receipts">Results and receipts</h4>
 <p>Finished runs report these fields through <code>teammate_assign(wait_seconds=...)</code>, <code>teammate_check</code>, <code>teammate_wait</code> and the roster's recent runs:</p>
 <table>
 <thead>
@@ -688,7 +697,7 @@ Hermes interrupts (<code>/stop</code> or a new user message) end a wait promptly
 <code>timed_out: false</code> with the current finished and pending runs; the teammates keep running. Replies omit
 <code>interrupted</code> otherwise. Hermes's default tool-call timeout (<code>tools.sequential_call</code>) is 420 seconds;
 if you lowered it, keep <code>wait_seconds</code> below your timeout. <code>teammate_check</code> remains bounded to 0–60 seconds.</p>
-<h4>Completion notices (opt-in)</h4>
+<h4 id="readme-completion-notices-opt-in">Completion notices (opt-in)</h4>
 <p>Notices that tell the parent when a run ends are built, but by default no current Hermes build can deliver them safely. Hermes can't
 yet confirm which conversation would receive an injected message. In the CLI it goes to whatever session is open, and in the
 gateway a chat keeps the same routing key after <code>/new</code>. A notice could land in the wrong conversation, so by default the plugin never
@@ -698,7 +707,7 @@ injects one; the roster reports <code>push_completion</code> as <code>unsupporte
 Once Hermes has it, a plugin update can enable notices behind <code>notify_on_completion</code> (off by default; outside the CLI
 also the operator's <code>allow_gateway_injection</code>). A notice contains only the teammate name, run ID and status, never child
 output, goals or child error text. Runs already read with check/wait or stopped by the parent get no notice.</p>
-<h5>Opt-in: notices without a session check</h5>
+<h5 id="readme-opt-in-notices-without-a-session-check">Opt-in: notices without a session check</h5>
 <p>If you don't change sessions while teammates are running, you can turn notices on anyway. With both settings,
 each notice goes to the chat the run was assigned from (its durable session key, recorded at assignment), and
 your agent gets a new turn to read the result:</p>
@@ -722,7 +731,7 @@ another chat, <code>/resume --all</code>, Matrix <code>--cross-room</code>, Desk
 Each notice goes only to the chat its runs were assigned from. A run assigned from a turn with no session key,
 such as a cron turn, gets no notice, except in a classic-CLI process that queues it into its own REPL.
 Runs already read with check/wait get no notice. The roster shows <code>push completion=on (trusted routing ...)</code>.</p>
-<h3>Compatibility</h3>
+<h3 id="readme-compatibility">Compatibility</h3>
 <ul>
 <li>Made for Hermes <strong>0.21.4 through 1.2</strong>. From 1.3 it may miss a stop without showing an error
 (<a href="https://github.com/100yenadmin/hermes-teammates/issues/157">#157</a>).</li>
@@ -788,7 +797,7 @@ substitutes something else:</li>
 </tr>
 <tr>
 <td>push completion</td>
-<td>public session-bound injection (unavailable on tested pinned/main), or the operator opt-in <code>trust_notice_routing</code> (see <a href="#completion-notices-opt-in">Completion notices</a>); Hermes' <code>allow_gateway_injection</code> consent for gateway, TUI and Desktop sessions and the 0.23.1 classic CLI</td>
+<td>public session-bound injection (unavailable on tested pinned/main), or the operator opt-in <code>trust_notice_routing</code> (see <a href="#readme-completion-notices-opt-in">Completion notices</a>); Hermes' <code>allow_gateway_injection</code> consent for gateway, TUI and Desktop sessions and the 0.23.1 classic CLI</td>
 <td>Roster reports unsupported or off; without <code>allow_gateway_injection</code> it still says on but Hermes drops the notices; results remain available via check/wait</td>
 </tr>
 <tr>
@@ -798,7 +807,7 @@ substitutes something else:</li>
 </tr>
 </tbody></table>
 <p>The upstream proposal is tracked in <a href="https://github.com/NousResearch/hermes-agent/issues/133212">NousResearch/hermes-agent#133212</a>.</p>
-<h3>Benchmarks</h3>
+<h3 id="readme-benchmarks">Benchmarks</h3>
 <p>The first live slice ran one code-review task three ways on the same model (GLM <code>glm-5.3</code>, one Hermes build, 3 runs each):
 <strong>A</strong> one agent alone, <strong>B</strong> core <code>delegate_task</code> fan-out to 4 helpers, <strong>C</strong> 4 teammates.</p>
 <table>
@@ -888,12 +897,12 @@ hand finished work to a Kanban review lane.</li>
 and cost were unresolved. A quality or cost advantage is not established.</p>
 </li>
 </ul>
-<p>Full reports, method and per-run data: <a href="https://github.com/100yenadmin/hermes-teammates/blob/main/bench/results/slice1/REPORT.md"><code>bench/results/slice1/REPORT.md</code></a>,
-<a href="https://github.com/100yenadmin/hermes-teammates/blob/main/bench/results/slice2/REPORT.md"><code>bench/results/slice2/REPORT.md</code></a>,
-<a href="https://github.com/100yenadmin/hermes-teammates/blob/main/bench/results/slice3/REPORT.md"><code>bench/results/slice3/REPORT.md</code></a> and
-<a href="https://github.com/100yenadmin/hermes-teammates/blob/main/bench/results/slice3b/REPORT.md"><code>bench/results/slice3b/REPORT.md</code></a>. The <code>$0</code> mechanics benchmarks
+<p>Full reports, method and per-run data: <a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/bench/results/slice1/REPORT.md"><code>bench/results/slice1/REPORT.md</code></a>,
+<a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/bench/results/slice2/REPORT.md"><code>bench/results/slice2/REPORT.md</code></a>,
+<a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/bench/results/slice3/REPORT.md"><code>bench/results/slice3/REPORT.md</code></a> and
+<a href="https://github.com/100yenadmin/hermes-teammates/blob/HEAD/bench/results/slice3b/REPORT.md"><code>bench/results/slice3b/REPORT.md</code></a>. The <code>$0</code> mechanics benchmarks
 (<code>tests/bench_mechanics</code>) run in CI on every change.</p>
-<h3>Limits (honest list)</h3>
+<h3 id="readme-limits-honest-list">Limits (honest list)</h3>
 <ul>
 <li><strong>Follow-ups carry context, not the transcript.</strong> A follow-up starts a fresh subagent with a digest of earlier
 results until Hermes exposes transcript-level follow-up to plugins.</li>
@@ -913,22 +922,10 @@ do. By default Hermes adds the parent's MCP toolsets back to a teammate with nar
 <li>Hermes builds before #137167 cannot grant plugin toolsets (for example Spotify) to teammates; launch returns
 <code>launch_failed</code>. Newer builds accept them.</li>
 </ul>
-<h3>How to test</h3>
+<h3 id="readme-how-to-test">How to test</h3>
 <pre><code class="language-bash">hermes plugins validate --install-deps ./hermes-teammates
 cd hermes-teammates &amp;&amp; python -m pytest -q   # inside a Hermes venv
 </code></pre>
-<p>Manual walkthrough (5 minutes):</p>
-<ol>
-<li>Add the <code>reviewer</code> teammate above, in the plugin settings or <code>config.yaml</code>.</li>
-<li>Ask: "Show me my teammates." You should see the roster with <code>reviewer</code> and a features table.</li>
-<li>Ask: "Have the reviewer summarize README.md in three bullets." You get a <code>run_id</code>, then the result via
-<code>teammate_check</code>.</li>
-<li>Ask: "Follow up with the reviewer: which bullet is weakest?" The run starts with <code>follow_up: true</code>.</li>
-<li>Create a Kanban card assigned to <code>teammates</code>, then ask: "Have the reviewer work Kanban task ." The card
-goes running → review with the summary.</li>
-<li>Hands-off chain, in any chat, with the <code>scout</code> from <code>teammates.example.yaml</code> added too and the
-<code>kanban</code> toolset enabled for that platform (next</li>
-</ol>
 <hr>
 <p><em>README truncated. <a href="https://github.com/100yenadmin/hermes-teammates#readme">Continue reading on GitHub</a></em></p>
 
@@ -942,37 +939,37 @@ goes running → review with the summary.</li>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/rlaope/oh-my-hermes">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">rlaope /</span> oh-my-hermes</div>
+      </a>
       <a class="related-row" href="/projects/builderz-labs/mission-control">
         <div class="stars">★ 6.6K</div>
         <div class="name"><span class="org">builderz-labs /</span> mission-control</div>
+      </a>
+      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
+      </a>
+      <a class="related-row" href="/projects/Orkas-AI/Orkas">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">Orkas-AI /</span> Orkas</div>
+      </a>
+      <a class="related-row" href="/projects/tutti-os/tutti">
+        <div class="stars">★ 4.0K</div>
+        <div class="name"><span class="org">tutti-os /</span> tutti</div>
+      </a>
+      <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">
+        <div class="stars">★ 747</div>
+        <div class="name"><span class="org">shannhk /</span> hermes-agent-control-room</div>
       </a>
       <a class="related-row" href="/projects/swarmclawai/swarmclaw">
         <div class="stars">★ 732</div>
         <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
       </a>
-      <a class="related-row" href="/projects/howdymary/hermes-agent-metaharness">
-        <div class="stars">★ 120</div>
-        <div class="name"><span class="org">howdymary /</span> hermes-agent-metaharness</div>
-      </a>
-      <a class="related-row" href="/projects/runtimenoteslabs/gladiator">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">runtimenoteslabs /</span> gladiator</div>
-      </a>
-      <a class="related-row" href="/projects/1ilkhamov/opencode-hermes-multiagent">
-        <div class="stars">★ 203</div>
-        <div class="name"><span class="org">1ilkhamov /</span> opencode-hermes-multiagent</div>
-      </a>
-      <a class="related-row" href="/projects/linke-ai/hermes-agent-team">
-        <div class="stars">★ 191</div>
-        <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
-      </a>
       <a class="related-row" href="/projects/agent37-platform/minions">
         <div class="stars">★ 634</div>
         <div class="name"><span class="org">agent37-platform /</span> minions</div>
-      </a>
-      <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">
-        <div class="stars">★ 747</div>
-        <div class="name"><span class="org">shannhk /</span> hermes-agent-control-room</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/multi-agent-frameworks">see all multi-agent &amp; orchestration →</a></p>
@@ -983,7 +980,6 @@ goes running → review with the summary.</li>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

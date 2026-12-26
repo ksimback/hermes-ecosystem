@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="rafreid/keryx — Hermes Atlas">
-<meta name="twitter:description" content="Keryx is a live, read-only dashboard for viewing activity recorded by Hermes Agent. It reads the agent’s files and presents them in a 3D force graph, with…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=keryx&amp;subtitle=Live%2C+read-only+3D+activity+monitor+for+Hermes+Agent%3A+sessions%2C+tools%2C+subagents%2C+models+and+cron+jobs+from+the+agent%27s+own+records.+An+Aflux+Systems+LLC+open-source+project.&amp;kind=project+%C2%B7+workspaces">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "workspaces &amp; guis", "item": "https://hermesatlas.com/lists/workspaces-and-guis" },
-    { "@type": "ListItem", "position": 3, "name": "keryx" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "workspaces & guis",
+      "item": "https://hermesatlas.com/lists/workspaces-and-guis"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "keryx"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/rafreid/keryx",
   "codeRepository": "https://github.com/rafreid/keryx",
   "applicationCategory": "DesktopEnhancementApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "JavaScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "rafreid",
     "url": "https://github.com/rafreid"
   },
@@ -155,14 +164,14 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Keryx</h2>
+    <h2 id="readme-keryx">Keryx</h2>
 <p><strong>A live visual activity monitor for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</strong>
 Keryx reads the agent's own records (its SQLite state, cron store and logs) without touching them, and turns them into a 3D force-graph dashboard where shape, colour and position carry meaning. It runs as a small container beside Hermes and serves a web page on port 9120.</p>
 <p><a href="https://github.com/rafreid/keryx/actions/workflows/ci.yml"><img src="https://github.com/rafreid/keryx/actions/workflows/ci.yml/badge.svg" alt="ci" loading="lazy" decoding="async"></a>
 <a href="https://github.com/rafreid/keryx/pkgs/container/keryx"><img src="https://github.com/rafreid/keryx/actions/workflows/release.yml/badge.svg" alt="image" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/rafreid/keryx/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT" loading="lazy" decoding="async"></a></p>
 <p>Named after κῆρυξ, the Greek herald who carried messages for Hermes. Keryx is an open-source project of <a href="https://www.afluxsystems.com">Aflux Systems LLC</a>. Website: <strong><a href="https://rafreid.github.io/keryx/">https://rafreid.github.io/keryx/</a></strong></p>
-<p><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/graph.png" alt="The Keryx dashboard: a health pill, running-session cards, the 3D graph of a Hermes install, and the overview panel with its attention list (sample data)" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/graph.png" alt="The Keryx dashboard: a health pill, running-session cards, the 3D graph of a Hermes install, and the overview panel with its attention list (sample data)" loading="lazy" decoding="async"></p>
 <ul>
 <li><strong>Read-only.</strong> Keryx opens Hermes' files, never writes them, and never talks to the agent.</li>
 <li><strong>Live.</strong> A server-sent-events stream pushes an update whenever a Hermes file changes; every panel refreshes on that one clock.</li>
@@ -171,7 +180,7 @@ Keryx reads the agent's own records (its SQLite state, cron store and logs) with
 <li><strong>Honest about liveness.</strong> A strip under the header says when Keryx last heard from the backend and goes amber, then red, within half a minute of the backend going away. It never shows "live" over a dead connection.</li>
 <li><strong>Works on a phone, from the keyboard, in both themes.</strong> The graph and the panel take turns at full width; every card, row and section is a real control; light and dark are both designed, not inverted; reduced motion is honoured.</li>
 </ul>
-<h3>Screenshots</h3>
+<h3 id="readme-screenshots">Screenshots</h3>
 <p>All screenshots are taken from the synthetic fixture the tests use, never from a real install.</p>
 <table>
 <thead>
@@ -181,34 +190,34 @@ Keryx reads the agent's own records (its SQLite state, cron store and logs) with
 </tr>
 </thead>
 <tbody><tr>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/session.png" alt="A selected session: four summary lines, the resume command, and the trace as turns" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/board.png" alt="The kanban board tab with a running card opened: comments, run history and the event timeline" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/session.png" alt="A selected session: four summary lines, the resume command, and the trace as turns" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/board.png" alt="The kanban board tab with a running card opened: comments, run history and the event timeline" loading="lazy" decoding="async"></td>
 </tr>
 <tr>
 <td>A selected session: status, request, latest step and context, then the trace as turns.</td>
 <td>The kanban board, read-only, with a card open.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/analytics.png" alt="The analytics tab: insight sentences, tiles, provider mix, hour-of-day clock" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/tasks.png" alt="The tasks tab: delegations, scheduled jobs with run history, Hermes' incident ledger" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/analytics.png" alt="The analytics tab: insight sentences, tiles, provider mix, hour-of-day clock" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/tasks.png" alt="The tasks tab: delegations, scheduled jobs with run history, Hermes' incident ledger" loading="lazy" decoding="async"></td>
 </tr>
 <tr>
 <td>Analytics: insights, momentum, cache trend, provider mix, when Hermes works.</td>
 <td>Tasks: delegations, scheduled jobs, incidents, the delivery queue.</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/logs.png" alt="The logs tab: error-level lines on a 24-hour clock, one tagged with the session that logged it" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/light.png" alt="The light theme: the same selected session with every graph and panel colour in the light palette" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/logs.png" alt="The logs tab: error-level lines on a 24-hour clock, one tagged with the session that logged it" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/light.png" alt="The light theme: the same selected session with every graph and panel colour in the light palette" loading="lazy" decoding="async"></td>
 </tr>
 <tr>
 <td>Logs: every file Hermes writes, filtered by level; session-tagged lines link to their session.</td>
 <td>The light theme: every accent reads at 5:1 or better.</td>
 </tr>
 </tbody></table>
-<p align="center"><img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/phone-panel.png" width="280" alt="Keryx on a phone: a one-row header, the health counts in the map / panel bar, and the overview panel with its grouped attention list"> <img src="https://raw.githubusercontent.com/rafreid/keryx/main/docs/img/phone-map.png" width="280" alt="Keryx on a phone: the map view, with the session cards above the 2D graph"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/phone-panel.png" width="280" alt="Keryx on a phone: a one-row header, the health counts in the map / panel bar, and the overview panel with its grouped attention list" loading="lazy" decoding="async"> <img src="https://raw.githubusercontent.com/rafreid/keryx/HEAD/docs/img/phone-map.png" width="280" alt="Keryx on a phone: the map view, with the session cards above the 2D graph" loading="lazy" decoding="async"></p>
 
-<h3>What's new in 2.9</h3>
-<p>2.9 is a graph release that came out of a visual and interaction review of the 3D view (14 findings, all addressed). Nothing changed in what Keryx reads; the picture got honest colours, legible labels and depth. 2.8's usability changes are in the <a href="https://github.com/rafreid/keryx/blob/main/CHANGELOG.md#28">changelog</a>.</p>
+<h3 id="readme-whats-new-in-29">What's new in 2.9</h3>
+<p>2.9 is a graph release that came out of a visual and interaction review of the 3D view (14 findings, all addressed). Nothing changed in what Keryx reads; the picture got honest colours, legible labels and depth. 2.8's usability changes are in the <a href="https://github.com/rafreid/keryx/blob/HEAD/CHANGELOG.md#28">changelog</a>.</p>
 <ul>
 <li><strong>Colours that mean one thing.</strong> A running session is green even while it is busy: "active" (touched in the last 5 min) is now a halo ring and link particles, not a red fill that read as failure. Every node and link colour is a CSS token with a light-theme value that clears 3:1 on the page, where the old dark-theme hexes fell to 1.3:1. Switching theme repaints the 3D background too.</li>
 <li><strong>Labels you can read.</strong> Text stays about 11 px on screen at any zoom. The overview labels the hub, the platforms, running and waiting sessions and the newest four; everything is labelled when you zoom in; a label that would overprint another is hidden; nothing outside the hovered or selected neighbourhood keeps one. Tool labels say <code>write_file ×3 · 1 failed</code>.</li>
@@ -217,9 +226,9 @@ Keryx reads the agent's own records (its SQLite state, cron store and logs) with
 <li><strong>Phone map.</strong> The map refits when the phone rotates or the panel is resized, labels only the sessions that matter when zoomed out, and the history trail stays out of the way (the browser's back button does the same job).</li>
 <li><strong>Less work per frame.</strong> Label textures are redrawn only when their size or colour changes, instead of twice per label per frame; the 2D canvas pauses its loop under reduced motion.</li>
 </ul>
-<h3>Quick start</h3>
+<h3 id="readme-quick-start">Quick start</h3>
 <p>You need a Hermes Agent install whose data directory you can read, on the same machine, and Docker. A prebuilt image is published for every release, so Node is <strong>not</strong> required. (Python 3.11+ works without Docker, but that path builds the front end from source and needs Node 18+ once.)</p>
-<p>Nothing to clone: run the published image against your Hermes data directory (<code>~/.hermes</code> for a native install; for Hermes in Docker use the host directory you mount at <code>/opt/data</code> and the uid that owns it, see <a href="#doing-it-by-hand">Doing it by hand</a>):</p>
+<p>Nothing to clone: run the published image against your Hermes data directory (<code>~/.hermes</code> for a native install; for Hermes in Docker use the host directory you mount at <code>/opt/data</code> and the uid that owns it, see <a href="#readme-doing-it-by-hand">Doing it by hand</a>):</p>
 <pre><code class="language-bash">docker run -d --name keryx --restart unless-stopped \
   --user "$(id -u):$(id -g)" \
   -v ~/.hermes:/opt/data \
@@ -257,7 +266,7 @@ cd keryx
 <td>point at a non-standard data directory</td>
 </tr>
 </tbody></table>
-<h4>Doing it by hand</h4>
+<h4 id="readme-doing-it-by-hand">Doing it by hand</h4>
 <p><strong>Docker.</strong> Hermes keeps its data directory mode 0700, so Keryx must run as the user that owns it. For a native install that is you; for the official Hermes container it is the <code>HERMES_UID</code>/<code>HERMES_GID</code> you gave it (default 10000).</p>
 <pre><code class="language-bash"># native Hermes install, data in ~/.hermes
 HERMES_HOME=~/.hermes HERMES_UID=$(id -u) HERMES_GID=$(id -g) docker compose up -d
@@ -265,21 +274,21 @@ HERMES_HOME=~/.hermes HERMES_UID=$(id -u) HERMES_GID=$(id -g) docker compose up 
 # Hermes in Docker with its data at /opt/hermes-data, owned by uid 10000
 HERMES_HOME=/opt/hermes-data docker compose up -d
 </code></pre>
-<p>If Hermes already runs from a compose file, paste the <code>keryx</code> service from <a href="https://github.com/rafreid/keryx/blob/main/docker-compose.yml">docker-compose.yml</a> into it and mount the same host directory you give Hermes. The image is <code>ghcr.io/rafreid/keryx:latest</code> (or a version tag such as <code>2.9.0</code>, one per <a href="https://github.com/rafreid/keryx/releases">release</a>); add <code>HERMES_DASHBOARD_URL=http://&lt;host&gt;:9119</code> to get links into the Hermes dashboard.</p>
+<p>If Hermes already runs from a compose file, paste the <code>keryx</code> service from <a href="https://github.com/rafreid/keryx/blob/HEAD/docker-compose.yml">docker-compose.yml</a> into it and mount the same host directory you give Hermes. The image is <code>ghcr.io/rafreid/keryx:latest</code> (or a version tag such as <code>2.9.0</code>, one per <a href="https://github.com/rafreid/keryx/releases">release</a>); add <code>HERMES_DASHBOARD_URL=http://&lt;host&gt;:9119</code> to get links into the Hermes dashboard.</p>
 <p><strong>Python.</strong></p>
 <pre><code class="language-bash">cd frontend &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..     # once; writes backend/static
 cd backend
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
 HERMES_DATA=~/.hermes .venv/bin/uvicorn app:app --host 0.0.0.0 --port 9120
 </code></pre>
-<h4>Check it works</h4>
-<p><code>curl http://localhost:9120/api/health</code> should answer with <code>"state_db": true</code>. If it says <code>false</code>, <code>HERMES_DATA</code> does not point at a directory containing <code>state.db</code>, or the Keryx user cannot read it. See <a href="#troubleshooting">Troubleshooting</a>.</p>
-<h4>Updating</h4>
+<h4 id="readme-check-it-works">Check it works</h4>
+<p><code>curl http://localhost:9120/api/health</code> should answer with <code>"state_db": true</code>. If it says <code>false</code>, <code>HERMES_DATA</code> does not point at a directory containing <code>state.db</code>, or the Keryx user cannot read it. See <a href="#readme-troubleshooting">Troubleshooting</a>.</p>
+<h4 id="readme-updating">Updating</h4>
 <pre><code class="language-bash">git pull
 docker compose pull keryx &amp;&amp; docker compose up -d keryx      # Docker
 # or, from source:  cd frontend &amp;&amp; npm run build &amp;&amp; cd .. &amp;&amp; docker compose up -d --build keryx
 </code></pre>
-<h3>What you see</h3>
+<h3 id="readme-what-you-see">What you see</h3>
 <table>
 <thead>
 <tr>
@@ -355,7 +364,7 @@ docker compose pull keryx &amp;&amp; docker compose up -d keryx      # Docker
 <p><strong>Compacted conversations.</strong> When Hermes compacts a long chat it ends the session and continues in a child session. Keryx folds that lineage into one node: it starts when the first segment started, takes its colour from the latest segment, and its trace shows every segment with a ⟲ marker where the context was compacted. The node keeps the first segment's id, so a <code>#session:…</code> link to any segment opens the same node. Branches the user made (<code>/branch</code>) stay separate sessions joined to their origin by a teal link; delegated subagents keep their purple link.</p>
 <p><strong>Reading a session.</strong> The trace is shown as turns: your question, a collapsible <strong>steps · N</strong> block (every tool call with a kind glyph, a one-line title such as the command or path, duration, exit code, and <code>+added −removed</code> for file edits; Hermes' own events; intermediate notes), then Hermes' reply. An <strong>outline</strong> lists every question with its step count, failures and edits and jumps to it. <strong>all / chat / changes</strong> shows the whole thing, the conversation alone, or only the file edits. <strong>find in session</strong> dims everything that does not match. <strong>💭</strong> shows the model's reasoning where the provider returned it (hidden by default, head of each one, searchable and exported while shown). <strong>⎘ md</strong> copies the session as Markdown and <strong>⤓</strong> downloads it. Busy turns start collapsed; failed or running ones start open.</p>
 <p><strong>Session colours:</strong> <strong>running</strong>, <strong>waiting for you</strong> (open, last message is Hermes' reply: the next move is yours), <strong>stale</strong> (mid-turn and idle for 30 min), <strong>ended</strong>, <strong>closed by user</strong>, <strong>orphaned</strong> (killed by a gateway restart), <strong>failed</strong> (ended with tool errors). Tool failures come from the JSON result Hermes stores, not keyword matching.</p>
-<h3>Using it</h3>
+<h3 id="readme-using-it">Using it</h3>
 <p><strong>Reading the graph.</strong> Hover highlights a neighbourhood. Click a node to select it; an accent ring marks it, and sessions fan their tools out in a ring facing you. Click a platform to collapse it. Search dims everything that does not match, and only the matches keep their labels. Anything touched in the last five minutes wears a halo and sends particles along its links; its fill keeps the status colour. The legend in the overview tab has checkboxes to hide any kind or status.</p>
 <p><strong>Time.</strong> The window selector (last hour to all time) sets what is loaded. The replay bar re-queries the graph as of any moment in the window. The ruler along the bottom of the graph is clickable: each label keeps only the sessions that started in that span, and the stats bar reads "showing N of M". Times are shown in your browser's zone on a 24-hour clock (the zone is named at the right end of the connection strip); analytics days are counted in UTC.</p>
 <p><strong>Spacing.</strong> ⇔ spacing scales rings, link lengths and repulsion together (compact / normal / airy / wide, or a slider). ⌖ recenter frames the whole graph again. Both settings are remembered per browser.</p>
@@ -405,7 +414,7 @@ docker compose pull keryx &amp;&amp; docker compose up -d keryx      # Docker
 <p><strong>Other buttons.</strong> The bell enables desktop notifications; the speaker adds a short sound per notification (synthesised in the browser, off by default). The phone icon shows a QR code of the current page for your phone; Keryx ships a web-app manifest, so "add to home screen" keeps it as an app there. <code>?</code> reopens the first-run card. The moon / sun toggles the theme. Screens wider than 1600 px show a word next to each icon. ⤓ diagnostics (overview tab, marked "safe to share") downloads a JSON snapshot of counts, versions and check results to attach to a bug report; it never contains messages, prompts, memory or keys.</p>
 <p><strong>Side panel.</strong> The tabs carry icons and wrap rather than scroll, so none is ever hidden. Drag the panel's left edge to widen it (420 to 640 px); the width is remembered per browser.</p>
 <p><strong>Language.</strong> Keryx is English only. Absolute dates and times follow the browser's locale on a 24-hour clock; relative times ("4m ago"), counts and abbreviations ("58.0k") are English.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>All settings are environment variables.</p>
 <table>
 <thead>
@@ -457,13 +466,13 @@ docker compose pull keryx &amp;&amp; docker compose up -d keryx      # Docker
 </tr>
 </tbody></table>
 <p>Graph colours are the <code>--n-*</code>, <code>--s-*</code>, <code>--l-*</code> and <code>--active</code> tokens in <code>frontend/src/styles.css</code> (one block per theme; the legend, the canvas and the WebGL view all read them) and the labels are in <code>frontend/src/util.js</code>; rebuild after changing either. Light-theme accents read at 5:1 or better at 12 px, and every graph colour at 3:1 or better; <code>tokens.test.js</code> checks both.</p>
-<h3>What Keryx reads</h3>
+<h3 id="readme-what-keryx-reads">What Keryx reads</h3>
 <p>Everything comes from the Hermes data directory, read-only: <code>state.db</code> (and its WAL, including Hermes' full-text index <code>messages_fts</code> when present), <code>gateway_state.json</code> (the gateway's own process and per-platform state), <code>context_length_cache.yaml</code> and the <code>model:</code> section of <code>config.yaml</code> (context windows), <code>kanban.db</code> and <code>kanban/boards/*/kanban.db</code> (the task queue), <code>plugin-data/hermes-achievements/state.json</code> (achievement unlocks), <code>cron/jobs.json</code>, <code>cron/executions.db</code>, <code>cron/incidents.db</code>, <code>cron/deliveries.db</code>, <code>cron/ticker_heartbeat</code>, <code>logs/*.log</code>, <code>skills/.usage.json</code> (the skill ledger) and, only with <code>KERYX_SHOW_MEMORY=1</code>, <code>memories/MEMORY.md</code>, <code>memories/USER.md</code> and the <code>memory:</code> section of <code>config.yaml</code>. Files that an older Hermes does not write are skipped, and columns are feature-detected, so Keryx works across Hermes versions. The volume is mounted read-write only because SQLite in WAL mode must be able to create its <code>-shm</code> file; Keryx itself never writes.</p>
-<h3>Security</h3>
+<h3 id="readme-security">Security</h3>
 <p>Keryx shows everything Hermes recorded, including prompts, replies and tool output. Keep it on a private network: bind the port to <code>127.0.0.1</code> and reach it over an SSH tunnel, or use a VPN such as Tailscale. Do not expose it to the internet.</p>
 <p>Setting <code>KERYX_TOKEN</code> adds a shared secret on top of that: every <code>/api</code> route then needs <code>Authorization: Bearer &lt;token&gt;</code>, a <code>keryx_token</code> cookie, or <code>?token=</code>. The page asks for the token once and keeps it as a cookie; <code>curl</code> and scripts send the header. <code>/api/health</code> stays open for liveness probes but omits the data path without the token. This is a lock on the door, not a user system: there is one token, and anyone with it sees everything.</p>
 <p>The only endpoint designed to be shared is <code>/api/diagnostics</code>, which is redacted (counts, states, ids, error lines with secrets masked; no message content).</p>
-<h3>Troubleshooting</h3>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
 <table>
 <thead>
 <tr>
@@ -529,7 +538,7 @@ docker compose pull keryx &amp;&amp; docker compose up -d keryx      # Docker
 </tr>
 </tbody></table>
 <p>Attach <code>/api/diagnostics</code> (the ⤓ link in the overview tab) to a bug report; it contains no message content.</p>
-<h3>Developing</h3>
+<h3 id="readme-developing">Developing</h3>
 <pre><code class="language-bash">cd frontend
 npm install
 KERYX_API=http://localhost:9120 npm run dev     # Vite dev server with /api proxied to a running backend
@@ -548,7 +557,7 @@ frontend/  Vite + React + react-force-graph source; src/hooks/ holds the camera,
 docs/      the project website (GitHub Pages) and screenshots
 </code></pre>
 <p>After a change, rebuild the front end and rebuild the container (<code>docker compose up -d --build keryx</code>), or restart uvicorn if you run it directly.</p>
-<h3>API</h3>
+<h3 id="readme-api">API</h3>
 <ul>
 <li><code>GET /api/graph?hours=24[&amp;at=&lt;epoch&gt;]</code>  nodes/links; <code>at</code> replays the graph as of that moment; <code>aliases</code> maps compacted segment ids to their node</li>
 <li><code>GET /api/now</code>  running + waiting sessions digest</li>
@@ -569,11 +578,11 @@ docs/      the project website (GitHub Pages) and screenshots
 <li><code>GET /api/stream?hours=24</code>  server-sent events, one <code>update</code> per data change and a <code>ping</code> every 15 s while nothing changes, so a client can tell a quiet stream from a dead one; one watcher serves every connected client</li>
 <li><code>GET /api/health</code>  liveness</li>
 </ul>
-<h3>Credits</h3>
+<h3 id="readme-credits">Credits</h3>
 <p>Built on <a href="https://github.com/vasturiano/3d-force-graph">3d-force-graph</a> through react-force-graph. Some ideas came from <a href="https://github.com/iOfficeAI/AionUi">AionUi</a> (waiting-vs-running state and turn-completed notifications, context usage, task board, files touched, diagnostics export) and <a href="https://github.com/EKKOLearnAI/ekko-studio">Ekko Studio</a> (usage analytics, tool-call traces, log viewer, themes).</p>
 <p>Only the ideas were borrowed. No code, documentation or assets from either project is in Keryx: every feature was written from scratch against Hermes' own data, and a line-by-line and ten-word-shingle comparison of the Keryx sources against both repositories found nothing shared beyond generic boilerplate (Vite's HTML template head, React's import line, common CSS phrases). Keryx is MIT licensed and is not subject to either project's licence. For the record: AionUi is under the Apache License 2.0, and Ekko Studio is under the Business Source License 1.1 (non-commercial use only, converting to Apache 2.0 on 2029-05-10), which is why nothing from it may be copied into an MIT project.</p>
-<h3>About</h3>
-<p>Keryx is an open-source project of <a href="https://www.afluxsystems.com">Aflux Systems LLC</a>, released under the <a href="LICENSE">MIT license</a>. Issues and pull requests are welcome at <a href="https://github.com/rafreid/keryx">github.com/rafreid/keryx</a>.</p>
+<h3 id="readme-about">About</h3>
+<p>Keryx is an open-source project of <a href="https://www.afluxsystems.com">Aflux Systems LLC</a>, released under the <a href="https://github.com/rafreid/keryx/blob/HEAD/LICENSE">MIT license</a>. Issues and pull requests are welcome at <a href="https://github.com/rafreid/keryx">github.com/rafreid/keryx</a>.</p>
 
   </section>
 </details>
@@ -585,37 +594,37 @@ docs/      the project website (GitHub Pages) and screenshots
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/outsourc-e/hermes-workspace">
-        <div class="stars">★ 6.9K</div>
-        <div class="name"><span class="org">outsourc-e /</span> hermes-workspace</div>
+      <a class="related-row" href="/projects/farion1231/cc-switch">
+        <div class="stars">★ 164.2K</div>
+        <div class="name"><span class="org">farion1231 /</span> cc-switch</div>
+      </a>
+      <a class="related-row" href="/projects/iOfficeAI/AionUi">
+        <div class="stars">★ 35.0K</div>
+        <div class="name"><span class="org">iOfficeAI /</span> AionUi</div>
+      </a>
+      <a class="related-row" href="/projects/nesquena/hermes-webui">
+        <div class="stars">★ 19.9K</div>
+        <div class="name"><span class="org">nesquena /</span> hermes-webui</div>
       </a>
       <a class="related-row" href="/projects/fathah/hermes-desktop">
         <div class="stars">★ 14.7K</div>
         <div class="name"><span class="org">fathah /</span> hermes-desktop</div>
       </a>
-      <a class="related-row" href="/projects/sanchomuzax/hermes-webui">
-        <div class="stars">★ 114</div>
-        <div class="name"><span class="org">sanchomuzax /</span> hermes-webui</div>
+      <a class="related-row" href="/projects/EKKOLearnAI/ekko-studio">
+        <div class="stars">★ 12.2K</div>
+        <div class="name"><span class="org">EKKOLearnAI /</span> ekko-studio</div>
       </a>
-      <a class="related-row" href="/projects/Euraika-Labs/pan-ui">
-        <div class="stars">★ 102</div>
-        <div class="name"><span class="org">Euraika-Labs /</span> pan-ui</div>
+      <a class="related-row" href="/projects/outsourc-e/hermes-workspace">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">outsourc-e /</span> hermes-workspace</div>
       </a>
-      <a class="related-row" href="/projects/abundantbeing/hermes-browser-extension">
-        <div class="stars">★ 2.0K</div>
-        <div class="name"><span class="org">abundantbeing /</span> hermes-browser-extension</div>
+      <a class="related-row" href="/projects/spacering-net/codeg">
+        <div class="stars">★ 5.1K</div>
+        <div class="name"><span class="org">spacering-net /</span> codeg</div>
       </a>
-      <a class="related-row" href="/projects/Eynzof/Hermes-CN-Desktop">
-        <div class="stars">★ 1.8K</div>
-        <div class="name"><span class="org">Eynzof /</span> Hermes-CN-Desktop</div>
-      </a>
-      <a class="related-row" href="/projects/Felix-Forever/hermes-agent-desktop">
-        <div class="stars">★ 69</div>
-        <div class="name"><span class="org">Felix-Forever /</span> hermes-agent-desktop</div>
-      </a>
-      <a class="related-row" href="/projects/jazzyalex/agent-sessions">
-        <div class="stars">★ 978</div>
-        <div class="name"><span class="org">jazzyalex /</span> agent-sessions</div>
+      <a class="related-row" href="/projects/uzairansaruzi/hermex">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">uzairansaruzi /</span> hermex</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/workspaces-and-guis">see all workspaces &amp; guis →</a></p>
@@ -626,7 +635,6 @@ docs/      the project website (GitHub Pages) and screenshots
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

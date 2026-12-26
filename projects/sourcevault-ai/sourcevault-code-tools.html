@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="sourcevault-ai/sourcevault-code-tools — Hermes Atlas">
-<meta name="twitter:description" content="sourcevault-code-tools is a Hermes Agent plugin for searching code, reading exact files, and answering repository questions with file-and-line citations. It…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=sourcevault-code-tools&amp;subtitle=Hermes+Agent+plugin+%E2%80%94+private+local+code+memory+for+your+repos+%28semantic+search%2C+file+reads%2C+grounded+Q%26A%29&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "sourcevault-code-tools" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "sourcevault-code-tools"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/sourcevault-ai/sourcevault-code-tools",
   "codeRepository": "https://github.com/sourcevault-ai/sourcevault-code-tools",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "sourcevault-ai",
     "url": "https://github.com/sourcevault-ai"
   },
@@ -155,20 +164,20 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <img src="https://raw.githubusercontent.com/sourcevault-ai/sourcevault-code-tools/main/logo.png" alt="SourceVault" width="84">
+    <img src="https://raw.githubusercontent.com/sourcevault-ai/sourcevault-code-tools/HEAD/logo.png" alt="SourceVault" width="84" loading="lazy" decoding="async">
 
-<h2>sourcevault-code-tools</h2>
+<h2 id="readme-sourcevault-code-tools">sourcevault-code-tools</h2>
 <p><img src="https://github.com/sourcevault-ai/sourcevault-code-tools/actions/workflows/test.yml/badge.svg" alt="tests" loading="lazy" decoding="async"></p>
 <p>A <a href="https://github.com/nousresearch/hermes-agent">Hermes Agent</a> plugin that
 gives Hermes <strong>persistent, private memory of your codebases</strong> — semantic code
 search, exact file reads, and grounded repo Q&amp;A with file-and-line citations.
 Everything runs on your machine over localhost; no source code leaves it.</p>
 <p>Works in Hermes CLI, Telegram, and Hermes Desktop.</p>
-<p><img src="https://raw.githubusercontent.com/sourcevault-ai/sourcevault-code-tools/main/demo.gif" alt="Hermes /code-ask answering a question about a private repo with file-and-line citations" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/sourcevault-ai/sourcevault-code-tools/HEAD/demo.gif" alt="Hermes /code-ask answering a question about a private repo with file-and-line citations" loading="lazy" decoding="async"></p>
 <pre><code class="language-text">/code_ask my-api "Where do we validate JWTs, and what happens on expiry?"
 → grounded answer citing the exact files and line ranges
 </code></pre>
-<h3>What it adds</h3>
+<h3 id="readme-what-it-adds">What it adds</h3>
 <p><strong>Slash commands</strong> (deterministic — work reliably with any local model):</p>
 <table>
 <thead>
@@ -225,7 +234,7 @@ then <code>/code-read my-repo …</code> fails and <code>/code-read My-Repo …<
 <code>code_search</code>, <code>code_read_file</code>, and <code>code_history</code>, plus <code>sourcevault_search</code> /
 <code>sourcevault_read</code> / <code>sourcevault_history</code> aliases for Hermes Tool Search
 discoverability.</p>
-<h3>Requires a SourceVault backend</h3>
+<h3 id="readme-requires-a-sourcevault-backend">Requires a SourceVault backend</h3>
 <p>This plugin is the Hermes-side client. Indexing, embeddings (Ollama +
 nomic-embed-text), the vector store (sqlite-vec by default, ChromaDB
 optional), and the signed API are provided by <strong>SourceVault</strong>, a local-first private code-memory server — the
@@ -235,7 +244,7 @@ symbol-graph context, git-history answers ("why was this changed?"), and
 benchmark-verified grounding (see <a href="https://sourcevault.ai/benchmark/">sourcevault.ai/benchmark</a>).</p>
 <p>Get SourceVault (one-command private install; free on one repository
 after a 7-day trial of the full Gateway bundle): <strong><a href="https://sourcevault.ai">https://sourcevault.ai</a></strong></p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Clone (or download) this plugin, then copy the plugin folder into
 <code>~/.hermes/plugins/</code> — note the source path is the plugin directory, wherever
 you cloned it, not <code>.</code>:</p>
@@ -275,7 +284,7 @@ SOURCEVAULT_AGENT_TOKEN=&lt;sva_... token printed at mint time&gt;
 </code></pre>
 <p>Restart Hermes (<code>systemctl --user restart hermes-gateway</code> on Linux, or
 relaunch the Desktop app on macOS) and run <code>/code-status</code>.</p>
-<h3>Try it</h3>
+<h3 id="readme-try-it">Try it</h3>
 <p>Replace <code>hello-world</code> below with one of your indexed repo names — copied
 exactly as <code>/code-repos</code> prints it (case-sensitive).</p>
 <pre><code class="language-text"># 1. Health and inventory
@@ -309,7 +318,7 @@ search query or higher <code>n_results</code>.</li>
 <li>After <code>/code-sync</code>, reindex from the SourceVault side before searching
 again, or results will cite stale code.</li>
 </ul>
-<h3>Configuration reference</h3>
+<h3 id="readme-configuration-reference">Configuration reference</h3>
 <table>
 <thead>
 <tr>
@@ -359,7 +368,7 @@ again, or results will cite stale code.</li>
 <td>Log argument shapes (no secrets)</td>
 </tr>
 </tbody></table>
-<h3>Security notes</h3>
+<h3 id="readme-security-notes">Security notes</h3>
 <ul>
 <li>All requests are HMAC-signed and travel over localhost only.</li>
 <li>Signatures are timestamped and nonce-protected (SourceVault v1.28+ requires
@@ -371,8 +380,8 @@ chain instead of the shared secret.</li>
 <li>Repo paths are confined to <code>REPO_ROOT</code>; traversal attempts are rejected.</li>
 <li>No telemetry, no external network calls.</li>
 </ul>
-<h3>License</h3>
-<p>MIT — see <a href="LICENSE">LICENSE</a>. The SourceVault server is a separate,
+<h3 id="readme-license">License</h3>
+<p>MIT — see <a href="https://github.com/sourcevault-ai/sourcevault-code-tools/blob/HEAD/LICENSE">LICENSE</a>. The SourceVault server is a separate,
 commercially licensed product.</p>
 
   </section>
@@ -385,37 +394,37 @@ commercially licensed product.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -426,7 +435,6 @@ commercially licensed product.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

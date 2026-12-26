@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mudrii/hermes-agent-docs — Hermes Agent Guides &amp; Docs | Hermes Atlas</title>
-<meta name="description" content="Hermes Agent is an autonomous AI agent developed by Nous Research that features a built-in learning loop for skill creation and memory persistence. It supports…">
+<meta name="description" content="Hermes Agent is an autonomous AI agent developed by Nous Research that features a built-in learning loop for skill creation and memory persistence. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mudrii/hermes-agent-docs">
 <meta property="og:title" content="mudrii/hermes-agent-docs — Hermes Atlas">
-<meta property="og:description" content="Hermes Agent is an autonomous AI agent developed by Nous Research that features a built-in learning loop for skill creation and memory persistence. It supports…">
+<meta property="og:description" content="Hermes Agent is an autonomous AI agent developed by Nous Research that features a built-in learning loop for skill creation and memory persistence. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mudrii/hermes-agent-docs">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="mudrii/hermes-agent-docs — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Agent is an autonomous AI agent developed by Nous Research that features a built-in learning loop for skill creation and memory persistence. It supports…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-docs&amp;subtitle=Comprehensive+documentation+for+Hermes+Agent+by+NousResearch+%E2%80%94+the+self-improving+AI+agent+%28v0.2.0%29&amp;kind=project+%C2%B7+guides">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "guides &amp; docs", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-agent-docs" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "guides & docs",
+      "item": "https://hermesatlas.com/ecosystem/#guides-docs"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-agent-docs"
+    }
   ]
 }
 </script>
@@ -39,10 +50,8 @@
   "url": "https://hermesatlas.com/projects/mudrii/hermes-agent-docs",
   "codeRepository": "https://github.com/mudrii/hermes-agent-docs",
   "applicationCategory": "ReferenceApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "MDX",
   "author": {
-    "@type": "Organization",
     "name": "mudrii",
     "url": "https://github.com/mudrii"
   },
@@ -107,7 +116,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">guides &amp; docs</a><span class="sep">/</span>hermes-agent-docs
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#guides-docs">guides &amp; docs</a><span class="sep">/</span>hermes-agent-docs
 </div>
 
 <main id="main">
@@ -154,12 +163,12 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Agent</h2>
+    <h2 id="readme-hermes-agent">Hermes Agent</h2>
 <p><strong>The self-improving AI agent built by <a href="https://nousresearch.com">Nous Research</a>.</strong></p>
 <p>Hermes Agent is an autonomous AI agent with a built-in learning loop. It creates skills from experience, improves them during use, searches its own past conversations for context, and builds a deepening model of who you are across sessions. It runs on a $5 VPS, a GPU cluster, or serverless infrastructure -- not tied to your laptop.</p>
 <p>Current version: <strong>v0.14.0 (v2026.5.16)</strong> -- released May 16, 2026.</p>
 <hr>
-<h3>What Hermes Agent Is</h3>
+<h3 id="readme-what-hermes-agent-is">What Hermes Agent Is</h3>
 <p>Hermes Agent is not a coding copilot or a chatbot wrapper. It is a multi-platform, multi-provider autonomous agent that:</p>
 <ul>
 <li>Executes tool calls sequentially or concurrently via <code>ThreadPoolExecutor</code> (up to 8 parallel workers)</li>
@@ -173,10 +182,10 @@
 </ul>
 <p>The agent core is <code>AIAgent</code> in <code>run_agent.py</code>. All other subsystems -- gateway, CLI, ACP server, cron scheduler -- use this single agent core, so behavior is consistent across all platforms.</p>
 <hr>
-<h3>Key Features</h3>
-<h4>Unified Streaming (v0.3.0)</h4>
+<h3 id="readme-key-features">Key Features</h3>
+<h4 id="readme-unified-streaming-v030">Unified Streaming (v0.3.0)</h4>
 <p>Real-time token-by-token delivery in the CLI and all gateway platforms. Responses stream as they are generated instead of arriving as a single block. Supported on Telegram, Discord, Slack, and the interactive CLI. WhatsApp, Signal, Email, and Home Assistant fall back to non-streaming automatically (no message-edit API). Implemented in <code>_interruptible_streaming_api_call()</code> with graceful fallback to non-streaming on any error.</p>
-<h4>Closed Learning Loop</h4>
+<h4 id="readme-closed-learning-loop">Closed Learning Loop</h4>
 <ul>
 <li><strong>Persistent memory</strong> -- agent-curated facts written to <code>MEMORY.md</code> with periodic nudges to persist durable knowledge</li>
 <li><strong>Pluggable memory providers</strong> -- the built-in memory layer can now be extended with released memory-provider plugins such as Honcho and other provider backends (v0.7.0)</li>
@@ -186,15 +195,15 @@
 <li><strong>FTS5 session search</strong> -- full-text search across all past sessions with LLM summarization for cross-session recall</li>
 <li><strong>Honcho integration</strong> -- dialectic user modeling that builds a persistent model of who you are across sessions</li>
 </ul>
-<h4>Multi-Platform Messaging Gateway</h4>
+<h4 id="readme-multi-platform-messaging-gateway">Multi-Platform Messaging Gateway</h4>
 <p>Telegram, Discord, Slack, WhatsApp, Signal, DingTalk, SMS (Twilio), Mattermost, Matrix, Webhook, Email (IMAP/SMTP), Home Assistant, Feishu/Lark, WeCom, Weixin, BlueBubbles (iMessage), QQBot, Yuanbao, IRC, Microsoft Teams, Google Chat, LINE, and SimpleX Chat run from one gateway process. Unified session management, media attachments, voice transcription, cron delivery, and per-platform tool configuration are shared across adapters. v0.14.0 adds LINE and SimpleX Chat, plus Microsoft Graph webhook and Teams pipeline foundations.</p>
-<h4>Plugin Architecture (v0.3.0, expanded in v0.11.0-v0.14.0)</h4>
+<h4 id="readme-plugin-architecture-v030-expanded-in-v0110-v0140">Plugin Architecture (v0.3.0, expanded in v0.11.0-v0.14.0)</h4>
 <p>Drop Python files into <code>~/.hermes/plugins/</code> to extend Hermes with custom tools, commands, hooks, dashboard tabs, gateway platforms, provider backends, image-generation backends, and video-generation backends. No forking required. v0.14.0 adds plugin-side <code>ctx.llm</code> calls through the active provider/credentials and a <code>tool_override</code> flag for replacing built-in tools.</p>
-<h4>Ink-based TUI (v0.11.0)</h4>
+<h4 id="readme-ink-based-tui-v0110">Ink-based TUI (v0.11.0)</h4>
 <p>Run <code>hermes --tui</code> (or set <code>HERMES_TUI=1</code>) to launch the new React/Ink interactive CLI backed by a Python JSON-RPC <code>tui_gateway</code> process. Sticky composer, live token streaming with OSC-52 clipboard, status bar with per-turn stopwatch and git branch, <code>/clear</code> confirm, light-theme preset, and a subagent spawn observability overlay.</p>
-<h4>Pluggable Transport Layer (v0.11.0)</h4>
+<h4 id="readme-pluggable-transport-layer-v0110">Pluggable Transport Layer (v0.11.0)</h4>
 <p>Format conversion and HTTP transport are abstracted into <code>agent/transports/</code> behind a <code>ProviderTransport</code> ABC. Concrete transports -- <code>AnthropicTransport</code>, <code>ChatCompletionsTransport</code>, <code>ResponsesApiTransport</code>, <code>BedrockTransport</code> -- own message conversion, tool conversion, kwargs assembly, and response normalization. Streaming, retries, prompt cache, and credential refresh remain on <code>AIAgent</code>.</p>
-<h4>Provider Flexibility</h4>
+<h4 id="readme-provider-flexibility">Provider Flexibility</h4>
 <p>Use any model without code changes. Supported providers:</p>
 <ul>
 <li><strong>Nous Portal</strong> -- first-class provider; 400+ models via Nous inference (<code>https://inference-api.nousresearch.com/v1</code>)</li>
@@ -224,68 +233,68 @@
 <li><strong>Custom endpoints</strong> -- any OpenAI-compatible API</li>
 </ul>
 <p>Switch with <code>hermes model</code> -- no code changes, no lock-in.</p>
-<h4>Native Integrations (v0.12.0)</h4>
+<h4 id="readme-native-integrations-v0120">Native Integrations (v0.12.0)</h4>
 <ul>
 <li><strong>Spotify</strong> -- seven OAuth-backed tools for playback, devices, queue, search, playlists, albums, and library operations, plus a bundled skill and setup wizard</li>
 <li><strong>Google Meet</strong> -- bundled plugin for joining calls, transcribing, speaking, and follow-up workflows</li>
 <li><strong>Piper TTS</strong> -- native local TTS provider through the new <code>tts.providers.&lt;name&gt;</code> registry</li>
 <li><strong>ComfyUI and TouchDesigner-MCP</strong> -- promoted to bundled skills by default</li>
 </ul>
-<h4>v0.14.0 Foundation Release</h4>
+<h4 id="readme-v0140-foundation-release">v0.14.0 Foundation Release</h4>
 <ul>
 <li><strong>Native Windows early beta</strong> -- PowerShell installer, native subprocess paths, taskkill-based process management, portable Git Bash bootstrap, and Windows-specific terminal/tooling fixes.</li>
 <li><strong>Python package status</strong> -- the source release is versioned as <code>hermes-agent</code> 0.14.0, but PyPI currently serves 0.13.0 (verified May 18, 2026). Use the git installer for v0.14.0 until PyPI publishes 0.14.0.</li>
 <li><strong>Subscription proxy</strong> -- <code>hermes proxy</code> exposes OAuth-backed providers through an OpenAI-compatible local endpoint for tools such as Codex, Aider, Cline, and VS Code Continue.</li>
 <li><strong>New tools and diagnostics</strong> -- <code>x_search</code>, <code>computer_use</code>, write-time LSP diagnostics, pixel-preserving <code>vision_analyze</code>, pluggable <code>video_generate</code>, and a per-turn file-mutation verifier.</li>
 </ul>
-<h4>OpenAI-Compatible API Server (v0.4.0)</h4>
+<h4 id="readme-openai-compatible-api-server-v040">OpenAI-Compatible API Server (v0.4.0)</h4>
 <p>Expose Hermes as an <code>/v1/chat/completions</code> and <code>/v1/responses</code> endpoint with a <code>/api/jobs</code> REST API for cron job management. Hardened with input limits, field whitelists, SQLite-backed response persistence across restarts, CORS origin protection, and <code>Idempotency-Key</code> support (v0.5.0). In v0.7.0 the API server added real-time tool progress streaming plus optional session continuity for chat-completions clients via the <code>X-Hermes-Session-Id</code> header. The API server exposes its own <code>hermes-api-server</code> toolset.</p>
-<h4>Credential Pools (v0.7.0)</h4>
+<h4 id="readme-credential-pools-v070">Credential Pools (v0.7.0)</h4>
 <p>Register multiple credentials for the same provider and let Hermes rotate within that provider before falling back elsewhere. Released v0.7.0 adds <code>least_used</code> pool selection, 401 refresh-and-rotate behavior, and smarter recovery that preserves pool state through fallback routing and restores the primary runtime on later turns.</p>
-<h4>Camofox Browser Backend (v0.7.0)</h4>
+<h4 id="readme-camofox-browser-backend-v070">Camofox Browser Backend (v0.7.0)</h4>
 <p>Hermes can route browser tools through a local Camofox anti-detection backend by setting <code>CAMOFOX_URL</code>. This adds persistent local browser sessions, VNC URL discovery for visual debugging, and local-backend browsing without the normal remote-backend private-URL restrictions.</p>
-<h4>@ Context References (v0.4.0)</h4>
+<h4 id="readme--context-references-v040">@ Context References (v0.4.0)</h4>
 <p>Claude Code-style <code>@file</code> and <code>@url</code> context injection with tab completions in the CLI. Files and web pages are inserted directly into the conversation. Access is restricted to the workspace -- reading secrets outside the workspace is blocked.</p>
-<h4>MCP Server Management CLI (v0.4.0)</h4>
+<h4 id="readme-mcp-server-management-cli-v040">MCP Server Management CLI (v0.4.0)</h4>
 <p><code>hermes mcp</code> commands for installing, configuring, and authenticating MCP servers, with a full OAuth 2.1 PKCE flow for remote MCP servers. MCP servers are exposed as standalone toolsets and are configurable interactively in <code>hermes tools</code>.</p>
-<h4>Plugin Lifecycle Hooks (v0.5.0)</h4>
+<h4 id="readme-plugin-lifecycle-hooks-v050">Plugin Lifecycle Hooks (v0.5.0)</h4>
 <p><code>pre_llm_call</code>, <code>post_llm_call</code>, <code>on_session_start</code>, and <code>on_session_end</code> hooks now fire in the agent loop and CLI/gateway, completing the plugin hook system. Plugins can also register slash commands and extend the TUI.</p>
-<h4>Nix Flake (v0.5.0)</h4>
-<p>Full uv2nix build, NixOS module with persistent container mode, auto-generated config keys from Python source, and suffix PATHs for agent-friendliness. See <a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/installation.md">Installation</a> for Nix installation details. Contributed by @alt-glitch.</p>
-<h4>Profiles — Multi-Instance Hermes (v0.6.0)</h4>
-<p>Run multiple isolated Hermes instances from the same installation. Each profile gets its own config, memory, sessions, skills, and gateway service. Create with <code>hermes profile create</code>, target a single command with <code>hermes -p &lt;name&gt; ...</code>, or set the sticky default with <code>hermes profile use &lt;name&gt;</code>. Token locks prevent credential collisions between profiles. See <a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/configuration.md">Configuration</a> for details.</p>
-<h4>MCP Server Mode (v0.6.0)</h4>
+<h4 id="readme-nix-flake-v050">Nix Flake (v0.5.0)</h4>
+<p>Full uv2nix build, NixOS module with persistent container mode, auto-generated config keys from Python source, and suffix PATHs for agent-friendliness. See <a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/installation.md">Installation</a> for Nix installation details. Contributed by @alt-glitch.</p>
+<h4 id="readme-profiles--multi-instance-hermes-v060">Profiles — Multi-Instance Hermes (v0.6.0)</h4>
+<p>Run multiple isolated Hermes instances from the same installation. Each profile gets its own config, memory, sessions, skills, and gateway service. Create with <code>hermes profile create</code>, target a single command with <code>hermes -p &lt;name&gt; ...</code>, or set the sticky default with <code>hermes profile use &lt;name&gt;</code>. Token locks prevent credential collisions between profiles. See <a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/configuration.md">Configuration</a> for details.</p>
+<h4 id="readme-mcp-server-mode-v060">MCP Server Mode (v0.6.0)</h4>
 <p>Expose Hermes sessions to MCP-compatible clients (Claude Desktop, Cursor, VS Code, etc.) via <code>hermes mcp serve</code>. In the released v0.6.0 surface, Hermes serves MCP over stdio; Streamable HTTP is part of Hermes' MCP client support, not the <code>serve</code> command.</p>
-<h4>Docker Container (v0.6.0)</h4>
+<h4 id="readme-docker-container-v060">Docker Container (v0.6.0)</h4>
 <p>Official Dockerfile for running Hermes Agent in a container. Supports both CLI and gateway modes with volume-mounted config.</p>
-<h4>Fallback Provider Chain (v0.6.0)</h4>
+<h4 id="readme-fallback-provider-chain-v060">Fallback Provider Chain (v0.6.0)</h4>
 <p>Configure multiple inference providers with automatic failover via <code>fallback_providers</code> in config.yaml. When the primary provider returns errors or is unreachable, Hermes automatically tries the next provider in the chain.</p>
-<h4>Concurrent Tool Execution (v0.3.0)</h4>
+<h4 id="readme-concurrent-tool-execution-v030">Concurrent Tool Execution (v0.3.0)</h4>
 <p>Multiple independent tool calls run in parallel via <code>ThreadPoolExecutor</code> (max 8 workers), significantly reducing latency for multi-tool turns. Interactive tools (e.g. <code>clarify</code>) force sequential execution. Path-scoped tools (<code>read_file</code>, <code>write_file</code>, <code>patch</code>) run concurrently only when targeting independent paths. Message and result ordering is preserved when reinserting tool responses into conversation history.</p>
-<h4>Context Compression</h4>
+<h4 id="readme-context-compression">Context Compression</h4>
 <p><code>ContextCompressor</code> monitors token usage and compresses context when approaching the model's context limit (default threshold: 50% of the context window). The released v0.14.0 implementation exposes configurable first-turn protection and <code>compression.protect_last_n</code> (default: 20) for the recent-message floor. It summarizes the middle section via an auxiliary model call (<code>call_llm(task="compression")</code>) and sanitizes orphaned tool-call/result pairs. Session lineage is preserved via <code>parent_session_id</code> chains in the SQLite state store.</p>
-<h4>Six Terminal Backends</h4>
+<h4 id="readme-six-terminal-backends">Six Terminal Backends</h4>
 <p>Local, Docker, SSH, Daytona, Singularity, and Modal. Daytona and Modal offer serverless persistence -- the environment hibernates when idle and wakes on demand, costing nearly nothing between sessions.</p>
-<h4>Persistent Shell Mode (v0.3.0)</h4>
+<h4 id="readme-persistent-shell-mode-v030">Persistent Shell Mode (v0.3.0)</h4>
 <p>Local and SSH terminal backends maintain shell state across tool calls -- <code>cd</code>, environment variables, and aliases persist within a session.</p>
-<h4>Smart Approvals (v0.3.0)</h4>
+<h4 id="readme-smart-approvals-v030">Smart Approvals (v0.3.0)</h4>
 <p>Codex-inspired approval system that learns which commands are safe and remembers your preferences. <code>/stop</code> kills the current agent run immediately.</p>
-<h4>Voice Mode (v0.3.0)</h4>
+<h4 id="readme-voice-mode-v030">Voice Mode (v0.3.0)</h4>
 <p>Push-to-talk in the CLI, voice notes in Telegram and Discord, Discord voice channel support, and local Whisper transcription via <code>faster-whisper</code> when the <code>voice</code> extra is installed. Configurable STT backends use the <code>stt.enabled</code> config flag.</p>
-<h4>MCP Integration</h4>
+<h4 id="readme-mcp-integration">MCP Integration</h4>
 <p>Native MCP client with stdio and HTTP transports, selective tool loading with utility policies, sampling (server-initiated LLM requests), and auto-reload when <code>mcp_servers</code> config changes. Tools are prefixed as <code>mcp_&lt;server&gt;_&lt;tool_name&gt;</code>.</p>
-<h4>ACP Integration (v0.3.0)</h4>
+<h4 id="readme-acp-integration-v030">ACP Integration (v0.3.0)</h4>
 <p>VS Code, Zed, and JetBrains connect to Hermes as an agent backend over stdio/JSON-RPC. Full slash command support. The <code>hermes-acp</code> entry point runs the ACP server.</p>
-<h4>PII Redaction (v0.3.0)</h4>
+<h4 id="readme-pii-redaction-v030">PII Redaction (v0.3.0)</h4>
 <p>When <code>privacy.redact_pii</code> is enabled, personally identifiable information is automatically scrubbed before sending context to LLM providers.</p>
-<h4>Secret Redaction</h4>
+<h4 id="readme-secret-redaction">Secret Redaction</h4>
 <p><code>agent/redact.py</code> provides regex-based secret redaction for logs and tool output. It masks API keys (OpenAI, GitHub, Slack, Google, AWS, Stripe, SendGrid, HuggingFace, and others), env variable assignments containing secret names, JSON secret fields, Authorization headers, Telegram bot tokens, private key blocks, database connection string passwords, and E.164 phone numbers. Short tokens (&lt; 18 chars) are fully masked; longer tokens preserve the first 6 and last 4 characters. Controlled via <code>security.redact_secrets</code> in config.yaml or <code>HERMES_REDACT_SECRETS</code> env var. A <code>RedactingFormatter</code> log handler applies redaction to all log output.</p>
-<h4>Research-Ready</h4>
+<h4 id="readme-research-ready">Research-Ready</h4>
 <p>Batch trajectory generation and trajectory compression for training datasets (<code>batch_runner.py</code>, <code>agent/trajectory.py</code>, and <code>trajectory_compressor.py</code>). Hermes can export ShareGPT-format traces for SFT data generation, evaluation, and debugging; model-training frameworks live in optional skills rather than a bundled Atropos runtime.</p>
-<h4>Skills Ecosystem</h4>
+<h4 id="readme-skills-ecosystem">Skills Ecosystem</h4>
 <p>166 tracked skills (87 bundled + 79 optional) across 26+ categories in the current source tree. Compatible with the <a href="https://agentskills.io">agentskills.io</a> open standard. Skills support per-platform enable/disable, conditional activation based on tool availability, and prerequisite validation. The Skills Hub integrates with both ClawHub and skills.sh (v0.3.0).</p>
 <hr>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li><strong>Python</strong>: 3.11 or newer (<code>requires-python = "&gt;=3.11"</code> in <code>pyproject.toml</code>)</li>
 <li><strong>Operating Systems</strong>: Linux, macOS, WSL2, Android via Termux, and native Windows early beta. The browser dashboard's embedded <code>/chat</code> terminal pane remains WSL2-only because it depends on a POSIX PTY.</li>
@@ -418,16 +427,16 @@
 </tr>
 </tbody></table>
 <hr>
-<h3>Quick Install</h3>
+<h3 id="readme-quick-install">Quick Install</h3>
 <pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 </code></pre>
-<p>Works on Linux, macOS, WSL2, and Android via Termux. For native Windows early beta, run the PowerShell installer from the <a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/installation.md">installation guide</a>. The installers handle Python, Node.js, dependencies, and the <code>hermes</code> command.</p>
+<p>Works on Linux, macOS, WSL2, and Android via Termux. For native Windows early beta, run the PowerShell installer from the <a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/installation.md">installation guide</a>. The installers handle Python, Node.js, dependencies, and the <code>hermes</code> command.</p>
 <p>After installation:</p>
 <pre><code class="language-bash">source ~/.bashrc    # reload shell (or: source ~/.zshrc)
 hermes              # start chatting
 </code></pre>
 <hr>
-<h3>Getting Started</h3>
+<h3 id="readme-getting-started">Getting Started</h3>
 <pre><code class="language-bash">hermes              # Interactive CLI -- start a conversation
 hermes model        # Choose your LLM provider and model
 hermes tools        # Configure which tools are enabled (curses UI)
@@ -440,7 +449,7 @@ hermes doctor       # Diagnose configuration issues across all providers
 hermes update       # Update to the latest version (with auto-restart for gateway)
 </code></pre>
 <hr>
-<h3>CLI vs Messaging Quick Reference</h3>
+<h3 id="readme-cli-vs-messaging-quick-reference">CLI vs Messaging Quick Reference</h3>
 <p>Hermes has two entry points: start the terminal UI with <code>hermes</code>, or run the gateway and talk to it from Telegram, Discord, Slack, WhatsApp, Signal, or other platforms. Once you are in a conversation, many slash commands are shared across both interfaces.</p>
 <table>
 <thead>
@@ -537,8 +546,8 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </tbody></table>
 <hr>
-<h3>Documentation Index</h3>
-<h4>Core</h4>
+<h3 id="readme-documentation-index">Documentation Index</h3>
+<h4 id="readme-core">Core</h4>
 <table>
 <thead>
 <tr>
@@ -547,19 +556,19 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/architecture.md">developer-guide/architecture.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/architecture.md">developer-guide/architecture.md</a></td>
 <td>Component diagram, agent loop, context compression, session storage, internal design</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/changelog.md">changelog.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/changelog.md">changelog.md</a></td>
 <td>Released change history from v0.7.0 back through the earlier v0.x lines</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/cli.md">user-guide/cli.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/cli.md">user-guide/cli.md</a></td>
 <td>CLI streaming behavior, keybindings, sessions, and interface usage</td>
 </tr>
 </tbody></table>
-<h4>Setup &amp; Configuration</h4>
+<h4 id="readme-setup--configuration">Setup &amp; Configuration</h4>
 <table>
 <thead>
 <tr>
@@ -568,35 +577,35 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/installation.md">getting-started/installation.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/installation.md">getting-started/installation.md</a></td>
 <td>Install methods, prerequisites, setup wizard</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/configuration.md">user-guide/configuration.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/configuration.md">user-guide/configuration.md</a></td>
 <td>Complete config.yaml reference, env vars, precedence rules</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/cli-commands.md">reference/cli-commands.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/cli-commands.md">reference/cli-commands.md</a></td>
 <td>All CLI commands, slash commands, flags, environment variables</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/integrations/providers.md">integrations/providers.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/integrations/providers.md">integrations/providers.md</a></td>
 <td>LLM providers, credential resolution, routing, OAuth flows, and released provider setup guides</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/tool-gateway.md">user-guide/features/tool-gateway.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/tool-gateway.md">user-guide/features/tool-gateway.md</a></td>
 <td>Nous Tool Gateway, <code>use_gateway</code>, per-tool routing, and subscription-backed tool access (v0.10.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/guides/aws-bedrock.md">guides/aws-bedrock.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/guides/aws-bedrock.md">guides/aws-bedrock.md</a></td>
 <td>Native AWS Bedrock setup, IAM auth, regions, Guardrails, and troubleshooting (v0.10.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/profiles.md">user-guide/profiles.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/profiles.md">user-guide/profiles.md</a></td>
 <td>Multi-instance profiles, creation, switching, gateway per-profile (v0.6.0)</td>
 </tr>
 </tbody></table>
-<h4>Features</h4>
+<h4 id="readme-features">Features</h4>
 <table>
 <thead>
 <tr>
@@ -605,95 +614,95 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/plugins.md">user-guide/features/plugins.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/plugins.md">user-guide/features/plugins.md</a></td>
 <td>Plugin architecture, discovery, registration, custom tools (v0.3.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/extending-the-dashboard.md">user-guide/features/extending-the-dashboard.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/extending-the-dashboard.md">user-guide/features/extending-the-dashboard.md</a></td>
 <td>Extend the local web dashboard with custom tabs, bundles, widgets, and backend routes</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/hooks.md">user-guide/features/hooks.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/hooks.md">user-guide/features/hooks.md</a></td>
 <td>Gateway, plugin, and shell lifecycle hooks</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/provider-routing.md">user-guide/features/provider-routing.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/provider-routing.md">user-guide/features/provider-routing.md</a></td>
 <td>Provider detection, prefix matching, smart routing, runtime selection</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/browser.md">user-guide/features/browser.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/browser.md">user-guide/features/browser.md</a></td>
 <td>Browser automation, Browserbase, Browser Use, CDP connect</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/credential-pools.md">user-guide/features/credential-pools.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/credential-pools.md">user-guide/features/credential-pools.md</a></td>
 <td>Same-provider credential rotation, pool strategies, fallback interplay</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/fallback-providers.md">user-guide/features/fallback-providers.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/fallback-providers.md">user-guide/features/fallback-providers.md</a></td>
 <td>Provider failover chains, retry logic, health checks</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/context-references.md">user-guide/features/context-references.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/context-references.md">user-guide/features/context-references.md</a></td>
 <td><code>@file</code> and <code>@url</code> context injection, syntax, constraints</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/code-execution.md">user-guide/features/code-execution.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/code-execution.md">user-guide/features/code-execution.md</a></td>
 <td><code>execute_code</code>, sandbox model, and when to prefer it over direct tools</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/checkpoints-and-rollback.md">user-guide/checkpoints-and-rollback.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/checkpoints-and-rollback.md">user-guide/checkpoints-and-rollback.md</a></td>
 <td>Filesystem checkpoints, rollback, git worktree isolation</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/cron.md">user-guide/features/cron.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/cron.md">user-guide/features/cron.md</a></td>
 <td>Scheduled task system, schedule formats, job management</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/voice-mode.md">user-guide/features/voice-mode.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/voice-mode.md">user-guide/features/voice-mode.md</a></td>
 <td>Voice interaction, STT/TTS providers, Discord voice channels (v0.3.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/batch-processing.md">user-guide/features/batch-processing.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/batch-processing.md">user-guide/features/batch-processing.md</a></td>
 <td>Batch trajectory generation for SFT/RL training data</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/delegation.md">user-guide/features/delegation.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/delegation.md">user-guide/features/delegation.md</a></td>
 <td>Subagent spawning, task isolation, parallel workstreams</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/api-server.md">user-guide/features/api-server.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/api-server.md">user-guide/features/api-server.md</a></td>
 <td>OpenAI-compatible HTTP API, endpoints, compatible frontends</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/honcho.md">user-guide/features/honcho.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/honcho.md">user-guide/features/honcho.md</a></td>
 <td>Honcho-backed user modeling, session mapping, and identity controls</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/image-generation.md">user-guide/features/image-generation.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/image-generation.md">user-guide/features/image-generation.md</a></td>
 <td>Image generation providers, prompts, routing, and constraints</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/vision.md">user-guide/features/vision.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/vision.md">user-guide/features/vision.md</a></td>
 <td>Vision analysis, multimodal input, and messaging-platform support</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/tts.md">user-guide/features/tts.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/tts.md">user-guide/features/tts.md</a></td>
 <td>Text-to-speech backends and delivery modes</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/personality.md">user-guide/features/personality.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/personality.md">user-guide/features/personality.md</a></td>
 <td>Personality system, SOUL.md, and identity layering</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/trajectory-format.md">developer-guide/trajectory-format.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/trajectory-format.md">developer-guide/trajectory-format.md</a></td>
 <td>Trajectory serialization and training-data format</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/skins.md">user-guide/features/skins.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/skins.md">user-guide/features/skins.md</a></td>
 <td>CLI themes, custom skins, banner configuration</td>
 </tr>
 </tbody></table>
-<h4>Skills &amp; Tools</h4>
+<h4 id="readme-skills--tools">Skills &amp; Tools</h4>
 <table>
 <thead>
 <tr>
@@ -702,23 +711,23 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/skills.md">user-guide/features/skills.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/skills.md">user-guide/features/skills.md</a></td>
 <td>Skills system, SKILL.md format, bundled and optional skills catalogs</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/tools.md">user-guide/features/tools.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/tools.md">user-guide/features/tools.md</a></td>
 <td>Built-in tools reference with activation rules, parameters, and examples</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/toolsets-reference.md">reference/toolsets-reference.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/toolsets-reference.md">reference/toolsets-reference.md</a></td>
 <td>Toolset definitions, compositions, per-platform configuration</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/mcp.md">user-guide/features/mcp.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/mcp.md">user-guide/features/mcp.md</a></td>
 <td>MCP client integration, stdio/HTTP/SSE transports, sampling, tool filtering</td>
 </tr>
 </tbody></table>
-<h4>Security &amp; Memory</h4>
+<h4 id="readme-security--memory">Security &amp; Memory</h4>
 <table>
 <thead>
 <tr>
@@ -727,23 +736,23 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/security.md">user-guide/security.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/security.md">user-guide/security.md</a></td>
 <td>Five-layer security model, PII redaction, approvals, tirith scanning, OAuth</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/memory.md">user-guide/features/memory.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/memory.md">user-guide/features/memory.md</a></td>
 <td>Built-in memory files, external memory providers, and write/read behavior</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/acp.md">user-guide/features/acp.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/acp.md">user-guide/features/acp.md</a></td>
 <td>ACP server for IDE integration (VS Code, Zed, JetBrains)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/features/credential-pools.md">user-guide/features/credential-pools.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/features/credential-pools.md">user-guide/features/credential-pools.md</a></td>
 <td>Provider-local key pools and recovery behavior</td>
 </tr>
 </tbody></table>
-<h4>Gateway &amp; Messaging</h4>
+<h4 id="readme-gateway--messaging">Gateway &amp; Messaging</h4>
 <table>
 <thead>
 <tr>
@@ -752,75 +761,75 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/index.md">user-guide/messaging/index.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/index.md">user-guide/messaging/index.md</a></td>
 <td>Gateway architecture, setup flow, authorization, and supported platforms</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/telegram.md">user-guide/messaging/telegram.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/telegram.md">user-guide/messaging/telegram.md</a></td>
 <td>Telegram Bot API setup, forum topics, voice notes</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/discord.md">user-guide/messaging/discord.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/discord.md">user-guide/messaging/discord.md</a></td>
 <td>Discord bot setup, voice channels, threads</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/slack.md">user-guide/messaging/slack.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/slack.md">user-guide/messaging/slack.md</a></td>
 <td>Slack Bolt + Socket Mode setup</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/whatsapp.md">user-guide/messaging/whatsapp.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/whatsapp.md">user-guide/messaging/whatsapp.md</a></td>
 <td>WhatsApp Baileys bridge setup</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/signal.md">user-guide/messaging/signal.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/signal.md">user-guide/messaging/signal.md</a></td>
 <td>Signal via signal-cli-rest-api</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/email.md">user-guide/messaging/email.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/email.md">user-guide/messaging/email.md</a></td>
 <td>Email via IMAP/SMTP</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/matrix.md">user-guide/messaging/matrix.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/matrix.md">user-guide/messaging/matrix.md</a></td>
 <td>Matrix with E2E encryption</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/mattermost.md">user-guide/messaging/mattermost.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/mattermost.md">user-guide/messaging/mattermost.md</a></td>
 <td>Mattermost team chat</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/dingtalk.md">user-guide/messaging/dingtalk.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/dingtalk.md">user-guide/messaging/dingtalk.md</a></td>
 <td>DingTalk enterprise messaging</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/homeassistant.md">user-guide/messaging/homeassistant.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/homeassistant.md">user-guide/messaging/homeassistant.md</a></td>
 <td>Home Assistant smart home</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/feishu.md">user-guide/messaging/feishu.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/feishu.md">user-guide/messaging/feishu.md</a></td>
 <td>Feishu/Lark enterprise messaging (v0.6.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/wecom.md">user-guide/messaging/wecom.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/wecom.md">user-guide/messaging/wecom.md</a></td>
 <td>WeCom enterprise messaging (v0.6.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/qqbot.md">user-guide/messaging/qqbot.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/qqbot.md">user-guide/messaging/qqbot.md</a></td>
 <td>QQ Bot via the Official API v2 (v0.10.0)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/webhooks.md">user-guide/messaging/webhooks.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/webhooks.md">user-guide/messaging/webhooks.md</a></td>
 <td>Webhook adapter</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/open-webui.md">user-guide/messaging/open-webui.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/open-webui.md">user-guide/messaging/open-webui.md</a></td>
 <td>Open WebUI / API server frontend</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/user-guide/messaging/sms.md">user-guide/messaging/sms.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/user-guide/messaging/sms.md">user-guide/messaging/sms.md</a></td>
 <td>SMS via Twilio</td>
 </tr>
 </tbody></table>
-<h4>Getting Started &amp; Operations</h4>
+<h4 id="readme-getting-started--operations">Getting Started &amp; Operations</h4>
 <table>
 <thead>
 <tr>
@@ -829,19 +838,19 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/learning-path.md">getting-started/learning-path.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/learning-path.md">getting-started/learning-path.md</a></td>
 <td>Suggested onboarding sequence through install, config, skills, and messaging</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/nix-setup.md">getting-started/nix-setup.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/nix-setup.md">getting-started/nix-setup.md</a></td>
 <td>Nix and Home Manager installation path</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/getting-started/updating.md">getting-started/updating.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/getting-started/updating.md">getting-started/updating.md</a></td>
 <td>Safe upgrade flow, <code>hermes update</code>, and rollback guidance</td>
 </tr>
 </tbody></table>
-<h4>Developer Guide</h4>
+<h4 id="readme-developer-guide">Developer Guide</h4>
 <table>
 <thead>
 <tr>
@@ -850,67 +859,67 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/architecture.md">developer-guide/architecture.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/architecture.md">developer-guide/architecture.md</a></td>
 <td>Top-level internal map and subsystem boundaries</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/agent-loop.md">developer-guide/agent-loop.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/agent-loop.md">developer-guide/agent-loop.md</a></td>
 <td><code>AIAgent</code> turn lifecycle and orchestration internals</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/adding-tools.md">developer-guide/adding-tools.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/adding-tools.md">developer-guide/adding-tools.md</a></td>
 <td>How to create or extend built-in tools</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/adding-providers.md">developer-guide/adding-providers.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/adding-providers.md">developer-guide/adding-providers.md</a></td>
 <td>How to add inference providers and setup flows</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/creating-skills.md">developer-guide/creating-skills.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/creating-skills.md">developer-guide/creating-skills.md</a></td>
 <td>SKILL authoring guide, structure, and conventions</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/extending-the-cli.md">developer-guide/extending-the-cli.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/extending-the-cli.md">developer-guide/extending-the-cli.md</a></td>
 <td>CLI command wiring and extension points</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/context-compression-and-caching.md">developer-guide/context-compression-and-caching.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/context-compression-and-caching.md">developer-guide/context-compression-and-caching.md</a></td>
 <td>Compression algorithm, session lineage, tuning</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/session-storage.md">developer-guide/session-storage.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/session-storage.md">developer-guide/session-storage.md</a></td>
 <td>SQLite schema, FTS5 search, session lifecycle</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/provider-runtime.md">developer-guide/provider-runtime.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/provider-runtime.md">developer-guide/provider-runtime.md</a></td>
 <td>Runtime resolution and provider selection internals</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/prompt-assembly.md">developer-guide/prompt-assembly.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/prompt-assembly.md">developer-guide/prompt-assembly.md</a></td>
 <td>Prompt layering and system-prompt composition</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/tools-runtime.md">developer-guide/tools-runtime.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/tools-runtime.md">developer-guide/tools-runtime.md</a></td>
 <td>Tool registry, dispatch, and safety model</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/gateway-internals.md">developer-guide/gateway-internals.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/gateway-internals.md">developer-guide/gateway-internals.md</a></td>
 <td>Gateway orchestration and adapter lifecycle</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/cron-internals.md">developer-guide/cron-internals.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/cron-internals.md">developer-guide/cron-internals.md</a></td>
 <td>Scheduler internals and cron execution model</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/trajectory-format.md">developer-guide/trajectory-format.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/trajectory-format.md">developer-guide/trajectory-format.md</a></td>
 <td>Trajectory serialization and training-data format</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/memory-provider-plugin.md">developer-guide/memory-provider-plugin.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/memory-provider-plugin.md">developer-guide/memory-provider-plugin.md</a></td>
 <td>Released memory-provider plugin framework (v0.7.0)</td>
 </tr>
 </tbody></table>
-<h4>Reference</h4>
+<h4 id="readme-reference">Reference</h4>
 <table>
 <thead>
 <tr>
@@ -919,47 +928,47 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/cli-commands.md">reference/cli-commands.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/cli-commands.md">reference/cli-commands.md</a></td>
 <td>CLI command reference by command family</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/environment-variables.md">reference/environment-variables.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/environment-variables.md">reference/environment-variables.md</a></td>
 <td>Environment variables by subsystem</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/profile-commands.md">reference/profile-commands.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/profile-commands.md">reference/profile-commands.md</a></td>
 <td>Profile-specific command quick reference</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/slash-commands.md">reference/slash-commands.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/slash-commands.md">reference/slash-commands.md</a></td>
 <td>Complete slash command reference</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/tools-reference.md">reference/tools-reference.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/tools-reference.md">reference/tools-reference.md</a></td>
 <td>Released built-in tools reference</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/toolsets-reference.md">reference/toolsets-reference.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/toolsets-reference.md">reference/toolsets-reference.md</a></td>
 <td>Toolset membership and gating rules</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/skills-catalog.md">reference/skills-catalog.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/skills-catalog.md">reference/skills-catalog.md</a></td>
 <td>Bundled skills catalog</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/optional-skills-catalog.md">reference/optional-skills-catalog.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/optional-skills-catalog.md">reference/optional-skills-catalog.md</a></td>
 <td>Official optional skills catalog</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/mcp-config-reference.md">reference/mcp-config-reference.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/mcp-config-reference.md">reference/mcp-config-reference.md</a></td>
 <td>MCP config schema and transport options</td>
 </tr>
 <tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/reference/faq.md">reference/faq.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/reference/faq.md">reference/faq.md</a></td>
 <td>Common operational questions and troubleshooting</td>
 </tr>
 </tbody></table>
-<h4>Contributing</h4>
+<h4 id="readme-contributing">Contributing</h4>
 <table>
 <thead>
 <tr>
@@ -968,13 +977,13 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/main/developer-guide/contributing.md">developer-guide/contributing.md</a></td>
+<td><a href="https://github.com/mudrii/hermes-agent-docs/blob/HEAD/developer-guide/contributing.md">developer-guide/contributing.md</a></td>
 <td>Dev setup, contribution guide, PR process, priorities</td>
 </tr>
 </tbody></table>
 <p>Official documentation: <strong><a href="https://hermes-agent.nousresearch.com/docs/">hermes-agent.nousresearch.com/docs</a></strong></p>
 <hr>
-<h3>Community</h3>
+<h3 id="readme-community">Community</h3>
 <ul>
 <li>Discord: <a href="https://discord.gg/NousResearch">discord.gg/NousResearch</a></li>
 <li>Skills Hub: <a href="https://agentskills.io">agentskills.io</a></li>
@@ -982,7 +991,7 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 <li>Discussions: <a href="https://github.com/NousResearch/hermes-agent/discussions">github.com/NousResearch/hermes-agent/discussions</a></li>
 </ul>
 <hr>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT -- see <a href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE">LICENSE</a>.</p>
 <p>Built by <a href="https://nousresearch.com">Nous Research</a>.</p>
 
@@ -996,22 +1005,6 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/vectrocomputers/Hermes-Agent-Action-Plan">
-        <div class="stars">★ 26</div>
-        <div class="name"><span class="org">vectrocomputers /</span> Hermes-Agent-Action-Plan</div>
-      </a>
-      <a class="related-row" href="/projects/xiaonancs/hermes-agent-study">
-        <div class="stars">★ 46</div>
-        <div class="name"><span class="org">xiaonancs /</span> hermes-agent-study</div>
-      </a>
-      <a class="related-row" href="/projects/jefferyjob/awesome-hermes-agent-zh">
-        <div class="stars">★ 68</div>
-        <div class="name"><span class="org">jefferyjob /</span> awesome-hermes-agent-zh</div>
-      </a>
-      <a class="related-row" href="/projects/anneheartrecord/hermes-agent-anatomy">
-        <div class="stars">★ 118</div>
-        <div class="name"><span class="org">anneheartrecord /</span> hermes-agent-anatomy</div>
-      </a>
       <a class="related-row" href="/projects/0xNyk/awesome-hermes-agent">
         <div class="stars">★ 6.2K</div>
         <div class="name"><span class="org">0xNyk /</span> awesome-hermes-agent</div>
@@ -1020,13 +1013,29 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
         <div class="stars">★ 5.1K</div>
         <div class="name"><span class="org">alchaincyf /</span> hermes-agent-orange-book</div>
       </a>
+      <a class="related-row" href="/projects/ksimback/hermes-ecosystem">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">ksimback /</span> hermes-ecosystem</div>
+      </a>
+      <a class="related-row" href="/projects/jwangkun/hermes-agent-guide">
+        <div class="stars">★ 816</div>
+        <div class="name"><span class="org">jwangkun /</span> hermes-agent-guide</div>
+      </a>
       <a class="related-row" href="/projects/OnlyTerp/hermes-optimization-guide">
         <div class="stars">★ 770</div>
         <div class="name"><span class="org">OnlyTerp /</span> hermes-optimization-guide</div>
       </a>
-      <a class="related-row" href="/projects/metantonio/hermes-wsl-ubuntu">
-        <div class="stars">★ 45</div>
-        <div class="name"><span class="org">metantonio /</span> hermes-wsl-ubuntu</div>
+      <a class="related-row" href="/projects/longyunfeigu/learn-hermes-agent">
+        <div class="stars">★ 244</div>
+        <div class="name"><span class="org">longyunfeigu /</span> learn-hermes-agent</div>
+      </a>
+      <a class="related-row" href="/projects/anneheartrecord/hermes-agent-anatomy">
+        <div class="stars">★ 118</div>
+        <div class="name"><span class="org">anneheartrecord /</span> hermes-agent-anatomy</div>
+      </a>
+      <a class="related-row" href="/projects/bookunt3d/hermes-agent-fa">
+        <div class="stars">★ 86</div>
+        <div class="name"><span class="org">bookunt3d /</span> hermes-agent-fa</div>
       </a>
     </div>
     
@@ -1037,7 +1046,6 @@ hermes update       # Update to the latest version (with auto-restart for gatewa
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

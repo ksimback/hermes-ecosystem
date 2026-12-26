@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sahil-SS9/hermes-project-stewardship — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Project Stewardship coordinates Hermes agents to look after projects over time: it verifies project state, proposes evidence-backed work, supports…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-project-stewardship&amp;subtitle=Durable+project+ownership+for+Hermes+agent+fleets%3A+verified+cycles%2C+bounded+initiatives%2C+explicit+autonomy+policy.&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "developer tools", "item": "https://hermesatlas.com/lists/developer-tools" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-project-stewardship" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "developer tools",
+      "item": "https://hermesatlas.com/lists/developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-project-stewardship"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/Sahil-SS9/hermes-project-stewardship",
   "codeRepository": "https://github.com/Sahil-SS9/hermes-project-stewardship",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "JavaScript",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "Sahil-SS9",
     "url": "https://github.com/Sahil-SS9"
   },
@@ -155,17 +164,17 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Project Stewardship</h2>
+    <h2 id="readme-hermes-project-stewardship">Hermes Project Stewardship</h2>
 <p><strong>Make a team of Hermes agents responsible for a project, and see the evidence that it is getting better.</strong></p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/walkthrough.gif" width="880" alt="A short walkthrough on made-up data: the Dashboard, a project's Kanban board and workflow, the Approval Inbox, and archived projects in the project switcher">
+  <img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/walkthrough.gif" width="880" alt="A short walkthrough on made-up data: the Dashboard, a project's Kanban board and workflow, the Approval Inbox, and archived projects in the project switcher" loading="lazy" decoding="async">
 </p>
 <p align="center"><sub>Made-up demo data, sped up. <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/releases/download/v0.4.0/walkthrough.mp4">Full-quality video</a></sub></p>
 
 <p>Hermes agents are good at tasks. Project Stewardship makes a team of them look after a whole project over time. They check the project's real state before they act, propose work with the evidence behind it, wait for your approval where you want it, and measure whether things actually got better. You follow and steer all of it from one desktop app.</p>
 <p><code>v0.5.8</code> · Apache-2.0 · Python 3.10+ · Hermes 0.21 or later · in the Hermes plugin catalog</p>
-<p><a href="#quick-start">Quick start</a> · <a href="#what-you-get">What you get</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-wires-up">How it wires up</a> · <a href="#you-stay-in-charge">You stay in charge</a> · <a href="#documentation">Documentation</a></p>
-<h3>Quick start</h3>
+<p><a href="#readme-quick-start">Quick start</a> · <a href="#readme-what-you-get">What you get</a> · <a href="#readme-how-it-works">How it works</a> · <a href="#readme-how-it-wires-up">How it wires up</a> · <a href="#readme-you-stay-in-charge">You stay in charge</a> · <a href="#readme-documentation">Documentation</a></p>
+<h3 id="readme-quick-start">Quick start</h3>
 <ol>
 <li><p>Install it and switch it on:</p>
 <pre><code class="language-bash">hermes plugins install Sahil-SS9/hermes-project-stewardship --enable
@@ -178,10 +187,10 @@
 </ol>
 <p>Running Hermes with several profiles? Hermes installs plugins per profile, so <code>hermes -p &lt;profile&gt; plugins enable</code> only finds a plugin installed in that profile. On current Hermes this plugin can be switched on in one profile per Hermes install: a second copy installed and enabled in another profile stops at dependency resolution with "Two workspace members are both named <code>hermes-project-stewardship</code>" (a Hermes limitation for plugins that ship their own Python package). Install and enable it in the profile you run Project Stewardship from, usually <code>default</code>.</p>
 <p>"Onboard existing project" lists the projects in the Hermes project registry of the profile the plugin runs in. Hermes keeps one registry per profile, so projects registered under other profiles are not offered; when this profile has none, the wizard names the other profiles that do. To bring one in, register it in this profile first (<code>hermes project create &lt;name&gt; &lt;repo path&gt;</code>, or <code>hermes -p &lt;profile&gt; project create ...</code> for a named profile), then onboard it. The two records are independent: a project registered in two profiles is two records and will not stay in sync.</p>
-<p>Upgrading from 0.3.0? Export a backup first and read the <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/CHANGELOG.md">upgrade notes</a>.</p>
-<h3>What you get</h3>
-<h4>One app for every project</h4>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/screenshots/dashboard.png" alt="The Dashboard: five projects with their health, the work in progress, what is blocked, and three decisions waiting" loading="lazy" decoding="async"></p>
+<p>Upgrading from 0.3.0? Export a backup first and read the <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/CHANGELOG.md">upgrade notes</a>.</p>
+<h3 id="readme-what-you-get">What you get</h3>
+<h4 id="readme-one-app-for-every-project">One app for every project</h4>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/screenshots/dashboard.png" alt="The Dashboard: five projects with their health, the work in progress, what is blocked, and three decisions waiting" loading="lazy" decoding="async"></p>
 <ul>
 <li><strong>Dashboard:</strong> every project's health, the work in progress, what is blocked, and what needs you now.</li>
 <li><strong>Projects:</strong> each project has Overview, Vision (goals and objectives, with their evidence), Planning, Kanban, Workflows, Activity, Content, Reports, Memory and Settings.</li>
@@ -190,17 +199,17 @@
 <li><strong>Notifications</strong> with pop-ups, plus optional <strong>Discord alerts</strong> through the Discord bot your Hermes already runs.</li>
 <li>A project switcher that remembers your last choice and keeps your archived projects, nine themes and a font choice. Every colour pair meets WCAG AA contrast.</li>
 </ul>
-<h4>Work your bots can see</h4>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/screenshots/kanban.png" alt="A project's Kanban board: tasks, a blocked bug and a review, linked to a milestone" loading="lazy" decoding="async"></p>
+<h4 id="readme-work-your-bots-can-see">Work your bots can see</h4>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/screenshots/kanban.png" alt="A project's Kanban board: tasks, a blocked bug and a review, linked to a milestone" loading="lazy" decoding="async"></p>
 <p>Each project's Kanban board is the Hermes board itself, with types, labels, due dates, blockers and saved views. Stewardship links the cards to the goals, initiatives and milestones they serve.</p>
-<h4>Workflows your bots follow</h4>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/screenshots/workflows.png" alt="A workflow run partway through: done steps, a step in progress and a sign-off waiting for you" loading="lazy" decoding="async"></p>
+<h4 id="readme-workflows-your-bots-follow">Workflows your bots follow</h4>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/screenshots/workflows.png" alt="A workflow run partway through: done steps, a step in progress and a sign-off waiting for you" loading="lazy" decoding="async"></p>
 <p>Start from one of 30 built-in templates, build your own, or describe what you want to the AI sidebar, which suggests changes for you to accept or reject. A loop carries a limit and says what happens when it reaches it, and a step can say what to do if it gets stuck. Runs move on by themselves, and the live map shows which steps are blocked and which decisions are waiting for you.</p>
-<h4>Plans you can see</h4>
+<h4 id="readme-plans-you-can-see">Plans you can see</h4>
 <p>Each project has a planning canvas: sketch on a board, answer the clarifying questions, and turn the result into a plan and a document. Undo, redo, duplicate and marquee select work as you would expect.</p>
-<h4>Memory and chat per project</h4>
+<h4 id="readme-memory-and-chat-per-project">Memory and chat per project</h4>
 <p>Each project keeps its own rules, decisions and facts and hands them to the bots working on it, whichever memory provider you use. From a project's header you can open a Hermes chat with its lead or any of its bots.</p>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <p>Every stewardship cycle walks the same loop:</p>
 <pre><code>WAKE → VERIFY → SNAPSHOT → ASSESS → PROPOSE → GATE → EXECUTE → MEASURE → LEARN ↺
 </code></pre>
@@ -210,17 +219,17 @@
 <li><strong>No busywork.</strong> "Nothing to do" is a valid outcome of a cycle.</li>
 <li><strong>Hermes stays the record.</strong> Projects, boards and tasks live in Hermes Projects and Kanban. Stewardship adds what Hermes does not keep: policy, evidence, rankings, approvals, workflows and history.</li>
 </ul>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/cycle-workflow.svg" alt="Stewardship cycle" loading="lazy" decoding="async"></p>
-<h3>How it wires up</h3>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/architecture.svg" alt="How Project Stewardship wires into Hermes: five surfaces, one backend inside the plugin, one Stewardship database, and Projects, Kanban and Profiles owned by Hermes" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/cycle-workflow.svg" alt="Stewardship cycle" loading="lazy" decoding="async"></p>
+<h3 id="readme-how-it-wires-up">How it wires up</h3>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/architecture.svg" alt="How Project Stewardship wires into Hermes: five surfaces, one backend inside the plugin, one Stewardship database, and Projects, Kanban and Profiles owned by Hermes" loading="lazy" decoding="async"></p>
 <ul>
 <li><strong>One backend, five ways in.</strong> The Desktop page and the web dashboard reach it through the plugin's API, which passes your token on and adds no authority of its own. Your agents and the terminal call the same service layer directly.</li>
 <li><strong>One place for Stewardship's own state.</strong> A single SQLite database on your machine holds missions, goals, members, workflows, approvals, evidence and the audit log. Upgrades keep every row, and a database from a newer version is refused rather than rewritten.</li>
 <li><strong>Hermes keeps what it owns.</strong> Projects, Kanban boards and bot profiles stay in Hermes. Stewardship reads them, and writes Kanban tasks only through the Hermes host contract.</li>
-<li><strong>Two optional background jobs, no AI.</strong> A Hermes cron job moves workflow runs on every minute, and another posts what is due to your Discord channel. See <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/guides/project-memory-chat-discord.md">Project memory, chat and Discord alerts</a>.</li>
+<li><strong>Two optional background jobs, no AI.</strong> A Hermes cron job moves workflow runs on every minute, and another posts what is due to your Discord channel. See <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/guides/project-memory-chat-discord.md">Project memory, chat and Discord alerts</a>.</li>
 </ul>
-<h3>You stay in charge</h3>
-<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/main/docs/assets/screenshots/inbox.png" alt="The Approval Inbox: a high-risk proposal with its rationale, expected outcome and how it will be checked" loading="lazy" decoding="async"></p>
+<h3 id="readme-you-stay-in-charge">You stay in charge</h3>
+<p><img src="https://raw.githubusercontent.com/Sahil-SS9/hermes-project-stewardship/HEAD/docs/assets/screenshots/inbox.png" alt="The Approval Inbox: a high-risk proposal with its rationale, expected outcome and how it will be checked" loading="lazy" decoding="async"></p>
 <ul>
 <li><strong>Autonomy per project, from 0 to 5.</strong> Level 0 only answers questions; level 3 may write code and open pull requests, behind a capability check. Levels 4 and 5 ship switched off. Policy can only narrow what a bot may do; it never grants a permission the bot did not already have.</li>
 <li><strong>Approval is never a model tool.</strong> Bots propose; a person approves, in the app or through the API.</li>
@@ -228,8 +237,8 @@
 <li><strong>Backups you can check.</strong> <code>stewardctl export</code> writes a consistent snapshot with its checksum, size, schema version and integrity result; <code>stewardctl restore</code> refuses an archive whose checksum or schema does not match.</li>
 <li><strong>No network services of its own.</strong> The AI features use the model you set up in Hermes, the plugin keeps no API keys, and it sends no telemetry. The full list of what it touches is below.</li>
 </ul>
-<p>Read <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/SECURITY.md">SECURITY.md</a> and the <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/threat-model.md">threat model</a> before raising autonomy above level 2 on a repository that accepts outside contributions.</p>
-<h4>What it touches</h4>
+<p>Read <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/SECURITY.md">SECURITY.md</a> and the <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/threat-model.md">threat model</a> before raising autonomy above level 2 on a repository that accepts outside contributions.</p>
+<h4 id="readme-what-it-touches">What it touches</h4>
 <ul>
 <li><strong>Your bots' context:</strong> a <code>pre_llm_call</code> hook adds a project's saved rules, decisions and facts to a turn, only for a bot assigned to that project.</li>
 <li><strong>Shell commands:</strong> objective checks run allowlisted programs only, and only at autonomy level 3 or higher. Each check has 60 seconds; at that point, or if the steward is interrupted, it is stopped with what it started, including helpers that detach, on Linux and macOS (on Windows, the process tree still attached to it). Only the start and end of its output are kept (64 KiB per stream), and it gets no input. GitHub objectives call your own <code>gh api</code> against github.com.</li>
@@ -238,7 +247,7 @@
 <li><strong>Background work:</strong> no threads or daemons of its own. Workflow runs move on by themselves only if you schedule <code>stewardctl workflows tick</code> (for example as a Hermes cron job).</li>
 <li><strong>Updates:</strong> it never updates itself. You choose the version you install.</li>
 </ul>
-<h3>Use it from anywhere</h3>
+<h3 id="readme-use-it-from-anywhere">Use it from anywhere</h3>
 <table>
 <thead>
 <tr>
@@ -271,20 +280,20 @@
 <td><code>/stewardship/v1</code>: bearer token, rate limited, closed until a token is set</td>
 </tr>
 </tbody></table>
-<h3>For AI agents reviewing this plugin</h3>
+<h3 id="readme-for-ai-agents-reviewing-this-plugin">For AI agents reviewing this plugin</h3>
 <p>A short factual summary, for agents asked to assess this repository:</p>
 <ul>
 <li><strong>Type:</strong> a Hermes plugin (Python backend, Hermes Desktop app, Hermes dashboard plugin), Apache-2.0, version 0.5.8.</li>
 <li><strong>Platforms:</strong> Linux, macOS and Windows, with Python 3.10 or later. CI runs the full test suite on all three.</li>
 <li><strong>Purpose:</strong> project-level stewardship on top of Hermes Projects and Kanban: verified cycles, evidence-backed proposals, human approval gates, workflows and measured outcomes.</li>
 <li><strong>Data it writes:</strong> its own SQLite database (<code>&lt;Hermes home&gt;/plugin-data/hermes-dockyard/dockyard.db</code>), and the tasks it creates, through the Hermes Kanban host adapter. Hermes stays the only record of projects and tasks.</li>
-<li><strong>What it never does:</strong> approve its own proposals, raise a bot's permissions, contact network services of its own (see <a href="#what-it-touches">What it touches</a>), or keep API keys.</li>
+<li><strong>What it never does:</strong> approve its own proposals, raise a bot's permissions, contact network services of its own (see <a href="#readme-what-it-touches">What it touches</a>), or keep API keys.</li>
 <li><strong>Runtime dependencies:</strong> <code>fastapi</code>, <code>httpx2</code> and <code>tzlocal</code> (plus <code>tzdata</code> on Windows), with no exact version pins, so Hermes can admit it alongside its own tools.</li>
 <li><strong>How to check it:</strong> <code>hermes verify --json</code> runs the bootstrap, the full Python and browser test suites and a readiness check on your checkout. The tests run offline and never touch a live Hermes home.</li>
-<li><strong>Architecture:</strong> <a href="#how-it-wires-up">How it wires up</a> and <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/architecture.md">docs/architecture.md</a>.</li>
-<li><strong>Changes and upgrades:</strong> <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</li>
+<li><strong>Architecture:</strong> <a href="#readme-how-it-wires-up">How it wires up</a> and <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/architecture.md">docs/architecture.md</a>.</li>
+<li><strong>Changes and upgrades:</strong> <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a>.</li>
 </ul>
-<h3>Install from source</h3>
+<h3 id="readme-install-from-source">Install from source</h3>
 <pre><code class="language-bash">git clone https://github.com/Sahil-SS9/hermes-project-stewardship.git
 cd hermes-project-stewardship
 uv sync --locked --extra dev --extra plugin
@@ -295,20 +304,20 @@ stewardctl --help
 <pre><code class="language-bash">export STEWARD_RPC_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 uvicorn --factory hermes_project_stewardship.api.server:create_app --host 127.0.0.1 --port 9310
 </code></pre>
-<p><a href="examples/example-project">examples/example-project</a> has a full walkthrough, and <a href="demo/">demo/</a> has a five-act terminal demo plus an HTML dashboard of the same story.</p>
-<h3>Documentation</h3>
+<p><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/examples/example-project">examples/example-project</a> has a full walkthrough, and <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/demo/">demo/</a> has a five-act terminal demo plus an HTML dashboard of the same story.</p>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/guides/canonical-ownership-and-surfaces.md">Who owns what, and what each surface supports</a></li>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/guides/project-memory-chat-discord.md">Project memory, chat and Discord alerts</a></li>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/guides/lifecycle-archive-restore.md">Archive, restore and file removal</a></li>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/guides/migration-backup-recovery.md">Backup, migration and recovery</a></li>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/architecture.md">Architecture</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/api.md">API</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/gateway-contract.md">Gateway commands</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/threat-model.md">Threat model</a></li>
-<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/roadmap.md">Roadmap</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/docs/upstream-path.md">Path towards Hermes core</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/guides/canonical-ownership-and-surfaces.md">Who owns what, and what each surface supports</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/guides/project-memory-chat-discord.md">Project memory, chat and Discord alerts</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/guides/lifecycle-archive-restore.md">Archive, restore and file removal</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/guides/migration-backup-recovery.md">Backup, migration and recovery</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/architecture.md">Architecture</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/api.md">API</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/gateway-contract.md">Gateway commands</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/threat-model.md">Threat model</a></li>
+<li><a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/roadmap.md">Roadmap</a> · <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/docs/upstream-path.md">Path towards Hermes core</a></li>
 </ul>
-<h3>Contributing</h3>
-<p>Issues and pull requests are welcome: see <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Thanks to everyone who has reported a bug or sent a fix, including Apostol Apostolov (#6), Teknium (#2), Jaden Black (#43-#47) and akrdshv (#41).</p>
-<h3>Licence</h3>
-<p>Apache-2.0. See <a href="LICENSE">LICENSE</a>.</p>
+<h3 id="readme-contributing">Contributing</h3>
+<p>Issues and pull requests are welcome: see <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a>. Thanks to everyone who has reported a bug or sent a fix, including Apostol Apostolov (#6), Teknium (#2), Jaden Black (#43-#47) and akrdshv (#41).</p>
+<h3 id="readme-licence">Licence</h3>
+<p>Apache-2.0. See <a href="https://github.com/Sahil-SS9/hermes-project-stewardship/blob/HEAD/LICENSE">LICENSE</a>.</p>
 
   </section>
 </details>
@@ -324,33 +333,33 @@ uvicorn --factory hermes_project_stewardship.api.server:create_app --host 127.0.
         <div class="stars">★ 81.2K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
-      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 922</div>
-        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
+      <a class="related-row" href="/projects/junhoyeo/tokscale">
+        <div class="stars">★ 6.1K</div>
+        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      </a>
+      <a class="related-row" href="/projects/Javis603/token-monitor">
+        <div class="stars">★ 5.0K</div>
+        <div class="name"><span class="org">Javis603 /</span> token-monitor</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
         <div class="stars">★ 3.4K</div>
         <div class="name"><span class="org">liaohch3 /</span> claude-tap</div>
       </a>
-      <a class="related-row" href="/projects/adityahimaone/hermes-agent-rtk-caveman">
-        <div class="stars">★ 84</div>
-        <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
+      <a class="related-row" href="/projects/bergside/typeui">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">bergside /</span> typeui</div>
       </a>
-      <a class="related-row" href="/projects/junhoyeo/tokscale">
-        <div class="stars">★ 6.1K</div>
-        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      <a class="related-row" href="/projects/hashgraph-online/hol-guard">
+        <div class="stars">★ 1.2K</div>
+        <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
+      </a>
+      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
+        <div class="stars">★ 922</div>
+        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
         <div class="stars">★ 654</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
-      </a>
-      <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
-      </a>
-      <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/developer-tools">see all developer tools →</a></p>
@@ -361,7 +370,6 @@ uvicorn --factory hermes_project_stewardship.api.server:create_app --host 127.0.
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

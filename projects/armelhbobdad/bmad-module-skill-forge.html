@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent%E2%80%A6&amp;kind=project+%C2%B7+skills">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta name="twitter:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its exports link instructions to…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=bmad-module-skill-forge&amp;subtitle=A+standalone+BMAD+module+that+transforms+code+repositories%2C+documentation+websites%2C+and+developer+discourse+into+agentskills.io-compliant%2C+version-pinned%2C+provenance-backed+agent+s&amp;kind=project+%C2%B7+skills">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "skills &amp; skill registries", "item": "https://hermesatlas.com/lists/top-skills" },
-    { "@type": "ListItem", "position": 3, "name": "bmad-module-skill-forge" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "skills & skill registries",
+      "item": "https://hermesatlas.com/lists/top-skills"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "bmad-module-skill-forge"
+    }
   ]
 }
 </script>
@@ -39,14 +50,12 @@
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "author": {
-    "@type": "Organization",
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-26T13:12:04.000Z",
+  "dateModified": "2026-12-26T17:20:37.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -163,9 +172,9 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<img src="https://raw.githubusercontent.com/armelhbobdad/bmad-module-skill-forge/main/website/public/img/skf-logo-animated.svg" alt="Skill Forge Logo" width="120">
+<img src="https://raw.githubusercontent.com/armelhbobdad/bmad-module-skill-forge/HEAD/website/public/img/skf-logo-animated.svg" alt="Skill Forge Logo" width="120" loading="lazy" decoding="async">
 
-<h2>Skill Forge (SKF)</h2>
+<h2 id="readme-skill-forge-skf">Skill Forge (SKF)</h2>
 <p><strong>Turn code and docs into instructions AI agents can actually follow.</strong></p>
 <p><a href="https://github.com/armelhbobdad/bmad-module-skill-forge/actions/workflows/quality.yaml"><img src="https://github.com/armelhbobdad/bmad-module-skill-forge/actions/workflows/quality.yaml/badge.svg" alt="Quality &amp; Validation" loading="lazy" decoding="async"></a>
 <a href="https://www.npmjs.com/package/bmad-module-skill-forge"><img src="https://img.shields.io/npm/v/bmad-module-skill-forge" alt="npm" loading="lazy" decoding="async"></a>
@@ -182,11 +191,11 @@
 </div>
 
 <hr>
-<h3>The Problem</h3>
+<h3 id="readme-the-problem">The Problem</h3>
 <p>You ask an AI agent to use a library. It invents function names that don't exist. It guesses parameter types. You paste documentation into the context, and it still gets details wrong. You write instructions by hand, and they go stale the moment the code changes.</p>
 <p>This isn't an edge case. It's the default experience.</p>
 <p>For the full story behind SKF, read <a href="https://medium.com/@armelhbobdad/hallucination-has-a-line-number-32209b4688de"><em>Hallucination has a line number</em></a> on Medium.</p>
-<h3>Before vs After</h3>
+<h3 id="readme-before-vs-after">Before vs After</h3>
 <p><strong>Without SKF</strong>, your agent guesses:</p>
 <pre><code class="language-python">import cognee
 
@@ -204,8 +213,8 @@ results = await cognee.search(
     query_type=cognee.SearchType.GRAPH_COMPLETION
 )
 </code></pre>
-<p>The skill told the agent the real function name, the real parameters, and that the call is async, all traced to the exact source line. This example is from the real <a href="https://github.com/armelhbobdad/oh-my-skills/blob/main/skills/oms-cognee/1.6.14/oms-cognee/SKILL.md"><code>oms-cognee</code></a> skill in <a href="https://github.com/armelhbobdad/oh-my-skills"><strong>oh-my-skills</strong></a>, SKF's reference output. Its provenance map records <code>search</code> as an ast-grep match at that line, which is what <code>[AST:...]</code> means; an export SKF reads by eye instead is cited <code>[SRC:...]</code>. The <a href="#verifying-a-skill"><strong>Verifying a Skill</strong></a> section below shows how to walk the citation chain yourself.</p>
-<h3>Install</h3>
+<p>The skill told the agent the real function name, the real parameters, and that the call is async, all traced to the exact source line. This example is from the real <a href="https://github.com/armelhbobdad/oh-my-skills/blob/main/skills/oms-cognee/1.6.14/oms-cognee/SKILL.md"><code>oms-cognee</code></a> skill in <a href="https://github.com/armelhbobdad/oh-my-skills"><strong>oh-my-skills</strong></a>, SKF's reference output. Its provenance map records <code>search</code> as an ast-grep match at that line, which is what <code>[AST:...]</code> means; an export SKF reads by eye instead is cited <code>[SRC:...]</code>. The <a href="#readme-verifying-a-skill"><strong>Verifying a Skill</strong></a> section below shows how to walk the citation chain yourself.</p>
+<h3 id="readme-install">Install</h3>
 <p>Linux, Windows, and macOS supported (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#platform-support">platform details</a>). Requires <a href="https://nodejs.org/">Node.js</a> &gt;= 22, <a href="https://www.python.org/">Python</a> &gt;= 3.11, and <a href="https://docs.astral.sh/uv/">uv</a> (Python package runner). The skills CLI that installs it needs Node.js 22.20 or later.</p>
 <p>Skill Forge is a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module. From your project folder, install it with the skills CLI, pinned to a release tag (take the newest <code>v14.x.y</code> from the <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/releases">releases</a>), adding BMAD v7's <code>bmad</code> skill first when the project does not have it:</p>
 <pre><code class="language-bash">npx skills@~1.12.2 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1" --skill "*"
@@ -215,7 +224,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <p>Then ask your agent to run <code>bmad setup skf</code> (in Claude Code, <code>/bmad setup skf</code>): it asks where to save skills and workspace files. When setup completes, start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. <code>npx bmad-module-skill-forge@14 install</code> prints these steps for your project. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for the details.</p>
 <p>Coming from Skill Forge 13? Add Skill Forge again at the newest <code>v14.x.y</code> tag, in your own terminal as above, ask your agent to run <code>bmad setup</code>, then run <code>@Ferris SF</code>: <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/#upgrading-from-13-to-14">Upgrading from 13 to 14</a> says what can end differently.</p>
 <p>Coming from Skill Forge 12? <code>bmad migrate skf</code> moves its files into a backup and keeps your settings, from Skill Forge 10 and 11 too: see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/">Upgrading to SKF 13</a>. On a BMAD v6 project, stay on Skill Forge 12 (<code>npx bmad-module-skill-forge@12 install</code>), or upgrade it to BMAD v7 first (<code>npx bmad-method@7 install</code>, answering Yes to its BMAD v6 question and selecting the modules the project had, then <code>bmad setup</code>) and continue at step 2 of the upgrade guide. Added Skill Forge as a custom module of BMAD v6's installer? From the project folder, run <code>npx bmad-module-skill-forge@13 update</code>, the command BMAD v6 names when it stops on Skill Forge 13 or later: it prints the BMAD v6 command that pins the source to Skill Forge 12, with the project's modules and IDEs filled in. To write that command yourself, <code>npx bmad-method@6 install --custom-source https://github.com/armelhbobdad/bmad-module-skill-forge@v12.0.1 --modules &lt;modules&gt; --tools &lt;tools&gt; -y</code>, put every module the project has but <code>core</code> and Skill Forge in <code>--modules</code> (<code>core</code> alone when there is none) and every IDE in <code>--tools</code>: without <code>--modules</code>, BMAD v6 removes any other custom module, one added with <code>--custom-source</code>, and adds <code>bmm</code> to a project without it. Keep Skill Forge selected in every later BMAD v6 run in that project: pass its <code>@v12.0.1</code> source again, or put <code>skf</code> in <code>--modules</code>. A run that leaves it out, such as <code>-y</code> with another module's <code>--custom-source</code> and no <code>--modules</code>, deletes <code>_bmad/skf/</code>, pinned to Skill Forge 12 or not. <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/#who-upgrades">Upgrading to SKF 13</a> has the details. Installing Skill Forge 13 or later as a Claude Code plugin is not supported.</p>
-<h3>Quick Start</h3>
+<h3 id="readme-quick-start">Quick Start</h3>
 <ol>
 <li><strong>Set up your environment:</strong> <code>@Ferris SF</code> <em>(Setup Forge)</em> detects your tools and sets your capability tier</li>
 <li><strong>Zero-ceremony path:</strong> <code>@Ferris forge-auto &lt;repo-or-doc-url&gt;</code> <em>(Forge-Auto)</em> turns a repo or doc URL into a verified skill in one command. It scopes, briefs, compiles, tests and exports on its own. The test aims for a 90% score but still passes a skill that scores 80% or more, and records the shortfall in the test report.</li>
@@ -227,7 +236,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <p><strong>Tip:</strong> Start a fresh conversation before each workflow, or use pipeline mode to chain them automatically. SKF workflows load significant context; clearing between them prevents interference.</p>
 </blockquote>
 <p>See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/workflows/">workflows docs</a> for all available workflows, pipeline aliases, and headless mode.</p>
-<h3>Who Is This For?</h3>
+<h3 id="readme-who-is-this-for">Who Is This For?</h3>
 <ul>
 <li><strong>You use AI agents to write code</strong> and they keep guessing API calls wrong</li>
 <li><strong>You maintain a library</strong> and want to ship official, verified instruction files so AI agents use your API correctly</li>
@@ -235,7 +244,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <li><strong>You use a SaaS API or closed-source tool</strong> with no public code: SKF can generate skills from documentation alone</li>
 <li><strong>You need different skills for different use cases</strong> from the same target: compile multiple skills with different scopes from one repo or doc set (e.g., a core API skill and a migration guide skill)</li>
 </ul>
-<h3>How SKF Compares</h3>
+<h3 id="readme-how-skf-compares">How SKF Compares</h3>
 <p>A skeptical reader is probably already considering one of these alternatives:</p>
 <table>
 <thead>
@@ -291,7 +300,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 </tr>
 </tbody></table>
 <p>The others aren't bad. They solve different problems. <strong>SKF solves exactly one: where a documented export comes from. The citation names a file and a line at one commit, or a documentation page, so you can check it against the source yourself.</strong></p>
-<h3>How Skill Forge Fixes This</h3>
+<h3 id="readme-how-skill-forge-fixes-this">How Skill Forge Fixes This</h3>
 <p>SKF extracts real function signatures, types, and patterns from code, docs, and developer discourse. What it extracts cites where it came from: the exact file and line for code, or the source document for docs and discussions. On top of that foundation:</p>
 <ol>
 <li><strong>Version-pinned:</strong> skills are stored per-version, so updating to v2.0 doesn't replace your v1.x skill. Compatible with <a href="https://skills.sh">skills.sh</a> and <a href="https://www.npmjs.com/package/skills">npx skills</a></li>
@@ -301,7 +310,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <blockquote>
 <p><strong>Every skill ships two files: <code>SKILL.md</code> (the full instruction set, loaded on trigger) and <code>context-snippet.md</code> (an always-on index, usually 650 to 1,400 bytes or about 160 to 350 tokens, that the export step injects into <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code>). Why both?</strong> Per Vercel's agent evals, a docs index in passive context reached a <strong>100% pass rate</strong>, while skills reached <strong>79%</strong> only when the agent was told to use them, and 53% when it decided on its own (see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/#dual-output-strategy">Skill Model → Dual-Output Strategy</a>).</p>
 </blockquote>
-<h3>Verifying a Skill</h3>
+<h3 id="readme-verifying-a-skill">Verifying a Skill</h3>
 <p>You can check for yourself where an export in an SKF-compiled skill comes from, in three steps. Start in the skill's original folder, not in an installed copy: <code>npx skills add</code> does not copy <code>metadata.json</code>, the file that names the upstream commit. For a skill you compiled, that folder is <code>skills/&lt;name&gt;/&lt;version&gt;/&lt;name&gt;/</code> in your project (by default). For a skill you installed, it is in the repository, or the folder on your disk, that you installed it from. The skills CLI records which one: in your project's <code>skills-lock.json</code>, or for a global install in <code>~/.agents/.skill-lock.json</code> (by default). Quick Skill output is the exception: it keeps no provenance map, and its <code>source_commit</code> holds only the tag or ref it read (empty for the default branch), so this audit does not apply to it.</p>
 <ol>
 <li><strong>Open the skill's <code>metadata.json</code></strong> (next to the <code>SKILL.md</code> in that folder) and read <code>source_commit</code> and <code>source_repo</code>. A stack skill lists them per repository in its <code>provenance-map.json</code> instead.</li>
@@ -312,9 +321,9 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <p>For docs-only skills, the audit shape is the same, but <code>metadata.json</code> records no commit, the citations are <code>[EXT:{url}]</code> instead of a file and a line, and step 3 becomes "open the doc URL and confirm the signature matches."</p>
 <p>If it doesn't, that's a bug. For a skill from oh-my-skills, <a href="https://github.com/armelhbobdad/oh-my-skills/issues">open an issue there</a>; for one you compiled, <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/issues/new/choose">open one here</a>. Falsifiability isn't a feature; it's the whole deal.</p>
 <p><strong>Reference output: <a href="https://github.com/armelhbobdad/oh-my-skills">oh-my-skills</a>.</strong> It holds four Deep-tier skills compiled by SKF (cocoindex, cognee, Storybook, uitripled), each shipping its full audit trail in-repo. Its <a href="https://github.com/armelhbobdad/oh-my-skills#the-four-skills-pinned">results table</a> gives each skill's current score on a strict Skill Forge test of the version it ships, and links the report. A strict test can score under 100%, and <a href="https://github.com/armelhbobdad/oh-my-skills#the-scores-including-the-points-we-lost">the points we lost</a> says where and why, the earlier failing tests included. Serves as both the worked example for this section and a public record of what the pipeline gets right and where its test still falls short.</p>
-<h3>Help SKF Improve</h3>
+<h3 id="readme-help-skf-improve">Help SKF Improve</h3>
 <p>Every workflow ends with a health check. If it finds a problem in SKF's own instructions, it shows you the drafted issues and, only if you approve, files them on GitHub with your account: the bug reports with <strong>[Y]</strong>, every finding with <strong>[A]</strong>. Duplicates are detected, so reporting a known problem again is safe. Friction notes and gaps go to a local queue unless you choose to submit them too. Headless runs queue every finding unless you set <code>health_check_autosubmit = true</code> under <code>[modules.skf]</code> in <code>_bmad/custom/config.toml</code>, which files their bug reports, and an empty <code>health_check_repo</code> there turns the health check off. <strong>Please let workflows run to completion</strong>, or <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/issues/new/choose">open an issue</a> directly. <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/workflows/#terminal-step-health-check">Full details →</a></p>
-<h3>Learn More</h3>
+<h3 id="readme-learn-more">Learn More</h3>
 <p>The docs are organized into three buckets: <strong>Why</strong> (start here), <strong>Try</strong> (do stuff), and <strong>Reference</strong> (look things up):</p>
 <p><strong>Why</strong></p>
 <ul>
@@ -340,7 +349,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/bmad-synergy/">BMAD Synergy</a></strong>: How SKF pairs with BMAD v7: agents, build skills, Core Tools, TEA, Toolsmith, Creative, plugins and knowledge sources</li>
 <li><strong><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/troubleshooting/">Troubleshooting</a></strong>: Common errors (forge setup, skill briefs, tier confidence, run locks, campaigns) and how to resolve them</li>
 </ul>
-<h3>Acknowledgements</h3>
+<h3 id="readme-acknowledgements">Acknowledgements</h3>
 <p>SKF builds on these excellent open-source tools:</p>
 
 
@@ -401,16 +410,16 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 </tbody></table>
 
 
-<h3>Contributing</h3>
-<p>See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for guidelines.</p>
-<h3>Changelog</h3>
-<p>Past releases are documented in <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
-<h3>License</h3>
-<p>MIT License. See <a href="LICENSE">LICENSE</a> for details.</p>
+<h3 id="readme-contributing">Contributing</h3>
+<p>See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a> for guidelines.</p>
+<h3 id="readme-changelog">Changelog</h3>
+<p>Past releases are documented in <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<h3 id="readme-license">License</h3>
+<p>MIT License. See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/HEAD/LICENSE">LICENSE</a> for details.</p>
 <hr>
 <p><strong>Skill Forge (SKF)</strong>: a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module for agent skill compilation.</p>
 <p><a href="https://github.com/armelhbobdad/bmad-module-skill-forge/graphs/contributors"><img src="https://contrib.rocks/image?repo=armelhbobdad/bmad-module-skill-forge" alt="Contributors" loading="lazy" decoding="async"></a></p>
-<p>See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/main/CONTRIBUTORS.md">CONTRIBUTORS.md</a> for contributor information.</p>
+<p>See <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/blob/HEAD/CONTRIBUTORS.md">CONTRIBUTORS.md</a> for contributor information.</p>
 
   </section>
 </details>
@@ -422,9 +431,29 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/obra/superpowers">
+        <div class="stars">★ 344.1K</div>
+        <div class="name"><span class="org">obra /</span> superpowers</div>
+      </a>
+      <a class="related-row" href="/projects/nexu-io/open-design">
+        <div class="stars">★ 113.6K</div>
+        <div class="name"><span class="org">nexu-io /</span> open-design</div>
+      </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
         <div class="stars">★ 38.2K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
+      </a>
+      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
+        <div class="stars">★ 11.5K</div>
+        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
+      </a>
+      <a class="related-row" href="/projects/internet-court/internet-court-skill">
+        <div class="stars">★ 7.4K</div>
+        <div class="name"><span class="org">internet-court /</span> internet-court-skill</div>
+      </a>
+      <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
+        <div class="stars">★ 7.1K</div>
+        <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/conorbronsdon/avoid-ai-writing">
         <div class="stars">★ 7.1K</div>
@@ -433,26 +462,6 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
       <a class="related-row" href="/projects/wondelai/skills">
         <div class="stars">★ 4.1K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
-      </a>
-      <a class="related-row" href="/projects/DougTrajano/pydantic-ai-skills">
-        <div class="stars">★ 386</div>
-        <div class="name"><span class="org">DougTrajano /</span> pydantic-ai-skills</div>
-      </a>
-      <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
-        <div class="stars">★ 11.5K</div>
-        <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
-      </a>
-      <a class="related-row" href="/projects/smartcontractkit/chainlink-agent-skills">
-        <div class="stars">★ 132</div>
-        <div class="name"><span class="org">smartcontractkit /</span> chainlink-agent-skills</div>
-      </a>
-      <a class="related-row" href="/projects/tlehman/litprog-skill">
-        <div class="stars">★ 287</div>
-        <div class="name"><span class="org">tlehman /</span> litprog-skill</div>
-      </a>
-      <a class="related-row" href="/projects/esaradev/icarus-plugin">
-        <div class="stars">★ 162</div>
-        <div class="name"><span class="org">esaradev /</span> icarus-plugin</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/top-skills">see all skills &amp; skill registries →</a></p>
@@ -463,7 +472,6 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.2.0" --skill "*
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="rodmarkun/anihermes — Hermes Atlas">
-<meta name="twitter:description" content="AniHermes is a natural language media server that simplifies the process of downloading and tracking anime. It leverages the Hermes Agent for LLM-driven tool…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=anihermes&amp;subtitle=A+local+anime+server+%26+tracker+via+natural+language+for+Hermes+Agent+by+Nous+Research&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "domain applications", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "anihermes" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "domain applications",
+      "item": "https://hermesatlas.com/ecosystem/#domain-applications"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "anihermes"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/rodmarkun/anihermes",
   "codeRepository": "https://github.com/rodmarkun/anihermes",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "rodmarkun",
     "url": "https://github.com/rodmarkun"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">domain applications</a><span class="sep">/</span>anihermes
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#domain-applications">domain applications</a><span class="sep">/</span>anihermes
 </div>
 
 <main id="main">
@@ -155,12 +164,12 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>AniHermes</h2>
+    <h2 id="readme-anihermes">AniHermes</h2>
 <p><strong>Natural Language Anime Media Server</strong> powered by <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>.</p>
 <p>Talk to your anime server like it's a person — download episodes, track series, sync with Anilist, identify anime from screenshots, and manage your library. All through natural language, from Telegram, Discord, or CLI.</p>
 
 
-<h3>What It Does</h3>
+<h3 id="readme-what-it-does">What It Does</h3>
 <table>
 <thead>
 <tr>
@@ -201,7 +210,7 @@
 <td>Anilist-powered recommendations</td>
 </tr>
 </tbody></table>
-<h3>Why Hermes Agent?</h3>
+<h3 id="readme-why-hermes-agent">Why Hermes Agent?</h3>
 <p>This isn't a script with a chatbot wrapper. Each feature uses Hermes Agent capabilities that can't be replicated with simple automation:</p>
 <table>
 <thead>
@@ -239,7 +248,7 @@
 <td>Skills system — workflows improve over time</td>
 </tr>
 </tbody></table>
-<h3>Quick Start</h3>
+<h3 id="readme-quick-start">Quick Start</h3>
 <pre><code class="language-bash"># 1. Install Hermes Agent (if you haven't)
 # See: https://github.com/NousResearch/hermes-agent
 
@@ -252,19 +261,19 @@ cd anihermes
 hermes "What anime is airing this season?"
 hermes "Download the latest episode of Frieren"
 </code></pre>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a></li>
 <li>Python 3.8+ (stdlib only, no pip packages needed)</li>
 <li><a href="https://www.qbittorrent.org/">qbittorrent</a> with WebUI enabled</li>
 <li>Storage for anime (any directory)</li>
 </ul>
-<h4>Optional</h4>
+<h4 id="readme-optional">Optional</h4>
 <ul>
-<li>Telegram bot (for mobile access) — <a href="https://github.com/rodmarkun/anihermes/blob/main/docs/TELEGRAM.md">setup guide</a></li>
-<li>Anilist account (for watchlist sync) — <a href="https://github.com/rodmarkun/anihermes/blob/main/docs/ANILIST.md">setup guide</a></li>
+<li>Telegram bot (for mobile access) — <a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/TELEGRAM.md">setup guide</a></li>
+<li>Anilist account (for watchlist sync) — <a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/ANILIST.md">setup guide</a></li>
 </ul>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p><code>install.sh</code> creates <code>~/.hermes/anihermes/config.yaml</code>:</p>
 <pre><code class="language-yaml">storage:
   anime_path: ~/Anime
@@ -282,8 +291,8 @@ anilist:
   username: "your_username"
 </code></pre>
 <p>Secrets (qbittorrent password, Anilist OAuth token) are stored in <code>~/.hermes/.env</code>, never in config files.</p>
-<p>See <a href="https://github.com/rodmarkun/anihermes/blob/main/docs/SETUP.md">docs/SETUP.md</a> for full configuration reference.</p>
-<h3>Architecture</h3>
+<p>See <a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/SETUP.md">docs/SETUP.md</a> for full configuration reference.</p>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>User (Telegram/CLI/Discord)
     |
     v
@@ -301,7 +310,7 @@ Hermes Agent (NL understanding + tool orchestration)
     qbittorrent --&gt; Your anime library
     Anilist API --&gt; Watch progress tracking
 </code></pre>
-<h3>Scripts</h3>
+<h3 id="readme-scripts">Scripts</h3>
 <p>All scripts are standalone and can be used independently:</p>
 <pre><code class="language-bash"># Search SubsPlease
 python3 ~/.hermes/scripts/anihermes_subsplease.py search "Frieren"
@@ -321,18 +330,18 @@ python3 ~/.hermes/scripts/anihermes_library_manager.py info "Frieren"
 # Download torrent
 python3 ~/.hermes/scripts/anihermes_add_torrent.py --series "Frieren" --season "S2" --magnet "magnet:..."
 </code></pre>
-<h3>Documentation</h3>
+<h3 id="readme-documentation">Documentation</h3>
 <ul>
-<li><a href="https://github.com/rodmarkun/anihermes/blob/main/docs/SETUP.md">Setup Guide</a> — Detailed installation and configuration</li>
-<li><a href="https://github.com/rodmarkun/anihermes/blob/main/docs/TELEGRAM.md">Telegram Setup</a> — Telegram bot integration</li>
-<li><a href="https://github.com/rodmarkun/anihermes/blob/main/docs/ANILIST.md">Anilist Setup</a> — Anilist OAuth and watchlist sync</li>
+<li><a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/SETUP.md">Setup Guide</a> — Detailed installation and configuration</li>
+<li><a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/TELEGRAM.md">Telegram Setup</a> — Telegram bot integration</li>
+<li><a href="https://github.com/rodmarkun/anihermes/blob/HEAD/docs/ANILIST.md">Anilist Setup</a> — Anilist OAuth and watchlist sync</li>
 </ul>
-<h3>Disclaimer</h3>
+<h3 id="readme-disclaimer">Disclaimer</h3>
 <p>AniHermes is provided "as is", without warranty of any kind. This software is a media management and automation framework intended for use with legally obtained content. The developers do not host, distribute, or provide access to any copyrighted material.</p>
 <p>Users are solely responsible for ensuring that their use of this software complies with all applicable local, state, national, and international laws, including copyright and intellectual property laws. The developers assume no liability for any misuse of this software or for any content downloaded, managed, or distributed by users through this tool.</p>
 <p>By using this software, you agree that the developers shall not be held responsible or liable for any damages, legal actions, or claims arising from your use of the software or the content you obtain through it.</p>
 <p>This project references third-party services and APIs (SubsPlease, Nyaa.si, Anilist, MyAnimeList). These services are independently operated, and the developers of AniHermes have no affiliation with, endorsement from, or responsibility for those services or their content.</p>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT</p>
 
   </section>
@@ -349,6 +358,18 @@ python3 ~/.hermes/scripts/anihermes_add_torrent.py --series "Frieren" --season "
         <div class="stars">★ 321</div>
         <div class="name"><span class="org">ucsandman /</span> DashClaw</div>
       </a>
+      <a class="related-row" href="/projects/longsizhuo/openInvest">
+        <div class="stars">★ 151</div>
+        <div class="name"><span class="org">longsizhuo /</span> openInvest</div>
+      </a>
+      <a class="related-row" href="/projects/apelabs-dev/hermes-finance">
+        <div class="stars">★ 140</div>
+        <div class="name"><span class="org">apelabs-dev /</span> hermes-finance</div>
+      </a>
+      <a class="related-row" href="/projects/bigph00t/hermescraft">
+        <div class="stars">★ 83</div>
+        <div class="name"><span class="org">bigph00t /</span> hermescraft</div>
+      </a>
       <a class="related-row" href="/projects/Lethe044/hermes-incident-commander">
         <div class="stars">★ 77</div>
         <div class="name"><span class="org">Lethe044 /</span> hermes-incident-commander</div>
@@ -361,21 +382,9 @@ python3 ~/.hermes/scripts/anihermes_add_torrent.py --series "Frieren" --season "
         <div class="stars">★ 35</div>
         <div class="name"><span class="org">JackTheGit /</span> hermes-ai-infrastructure-monitoring-toolkit</div>
       </a>
-      <a class="related-row" href="/projects/bigph00t/hermescraft">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">bigph00t /</span> hermescraft</div>
-      </a>
       <a class="related-row" href="/projects/hxsteric/mercury">
         <div class="stars">★ 19</div>
         <div class="name"><span class="org">hxsteric /</span> mercury</div>
-      </a>
-      <a class="related-row" href="/projects/bryercowan/hermes-embodied">
-        <div class="stars">★ 15</div>
-        <div class="name"><span class="org">bryercowan /</span> hermes-embodied</div>
-      </a>
-      <a class="related-row" href="/projects/Sahil-SS9/MrHermagi-tutorbot">
-        <div class="stars">★ 8</div>
-        <div class="name"><span class="org">Sahil-SS9 /</span> MrHermagi-tutorbot</div>
       </a>
     </div>
     
@@ -386,7 +395,6 @@ python3 ~/.hermes/scripts/anihermes_add_torrent.py --series "Frieren" --season "
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

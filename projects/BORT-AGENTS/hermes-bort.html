@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BORT-AGENTS/hermes-bort — Hermes Atlas">
-<meta name="twitter:description" content="hermes-bort is a plugin for Hermes Agent that enables interaction with BORT (BAP-578) agent NFTs on the BSC mainnet. It allows Hermes processes to read…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-bort&amp;subtitle=Hermes+Agent+plugin+for+BORT+%28BAP-578%29+agent+NFTs+on+BNB+Smart+Chain%3A+multi-source+reads%2C+operator-signed+writes%2C+portable+IPFS-anchored+memory.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "integrations &amp; bridges", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-bort" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "integrations & bridges",
+      "item": "https://hermesatlas.com/ecosystem/#integrations-bridges"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-bort"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/BORT-AGENTS/hermes-bort",
   "codeRepository": "https://github.com/BORT-AGENTS/hermes-bort",
   "applicationCategory": "CommunicationApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "BORT-AGENTS",
     "url": "https://github.com/BORT-AGENTS"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">integrations &amp; bridges</a><span class="sep">/</span>hermes-bort
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#integrations-bridges">integrations &amp; bridges</a><span class="sep">/</span>hermes-bort
 </div>
 
 <main id="main">
@@ -155,10 +164,10 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>hermes-bort</h2>
+    <h2 id="readme-hermes-bort">hermes-bort</h2>
 <p><a href="https://pypi.org/project/hermes-bort/"><img src="https://img.shields.io/pypi/v/hermes-bort.svg" alt="PyPI" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/hermes-bort/"><img src="https://img.shields.io/pypi/pyversions/hermes-bort.svg" alt="Python" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/BORT-AGENTS/hermes-bort/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" loading="lazy" decoding="async"></a></p>
 <p>A plugin for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> that lets a Hermes process read, act for, and anchor memory on BORT (BAP-578) agent NFTs on BSC mainnet.</p>
 <p>A BORT agent is an ERC-721 with on-chain state, an IPFS-pinned identity, a logic
 contract that exposes a small action catalog, and a knowledge registry. This plugin
@@ -172,7 +181,7 @@ gated by a local policy file and the Hermes approval prompt.</li>
 <code>KnowledgeRegistryV2.addKnowledgeSourceDelegated</code> at session end, prefetch
 those sources at the next session's start.</li>
 </ul>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">pip install hermes-bort
 </code></pre>
 <p>Or install it straight from Hermes:</p>
@@ -183,13 +192,13 @@ those sources at the next session's start.</li>
   enabled:
     - hermes-bort
 </code></pre>
-<h4>From source</h4>
+<h4 id="readme-from-source">From source</h4>
 <pre><code class="language-bash">git clone https://github.com/BORT-AGENTS/hermes-bort
 cd hermes-bort
 pip install -e .[dev]
 </code></pre>
 <p>You can also drop the <code>hermes_bort/</code> package into <code>~/.hermes/plugins/</code> directly.</p>
-<h3>Read-only quickstart</h3>
+<h3 id="readme-read-only-quickstart">Read-only quickstart</h3>
 <p>No setup beyond install. Reads hit the public BORT runtime API + BSC public RPC.</p>
 <pre><code class="language-python">from hermes_bort.tools.read_agent import handle as read_agent
 import asyncio, json
@@ -198,41 +207,41 @@ raw = asyncio.run(read_agent({"token_id": 11100}))
 print(json.dumps(json.loads(raw), indent=2)[:800])
 </code></pre>
 <p>Inside Hermes the same call surfaces as a tool: <code>bort_read_agent(token_id=11100)</code>.</p>
-<h3>Configure for writes</h3>
+<h3 id="readme-configure-for-writes">Configure for writes</h3>
 <p>Writes need three things: an operator key, a vault grant from the agent owner, and
 permission from the local policy file.</p>
-<h4>1. Generate an operator key</h4>
+<h4 id="readme-1-generate-an-operator-key">1. Generate an operator key</h4>
 <pre><code class="language-bash">hermes bort init-operator
 </code></pre>
 <p>Prints a fresh address + private key. Set <code>BORT_OPERATOR_PRIVATE_KEY</code> in your env
 and fund the address with ~0.01 BNB for gas. The key is never written to disk by
 the plugin and never leaves your process.</p>
-<h4>2. Write the default policy</h4>
+<h4 id="readme-2-write-the-default-policy">2. Write the default policy</h4>
 <pre><code class="language-bash">hermes bort init-policy
 </code></pre>
 <p>Writes <code>~/.hermes/bort-policy.yaml</code>. Each action has a disposition (<code>auto</code> /
 <code>confirm</code> / <code>block</code>) and an optional <code>per_action_max_bnb</code> cap. Defaults are
 conservative: exits auto, trades and campaign lifecycle confirm, governance and
 large transfers block.</p>
-<h4>3. Have the agent owner grant the operator</h4>
+<h4 id="readme-3-have-the-agent-owner-grant-the-operator">3. Have the agent owner grant the operator</h4>
 <pre><code class="language-python">from hermes_bort.tools.grant_permission import handle as grant
 raw = await grant({"token_id": 11100, "operator": "0xYourOperatorAddress"})
 </code></pre>
 <p>Returns the two-step calldata (<code>createVault</code> then <code>grantPermission</code>) the owner
 clicks through in their own wallet. Operator scope: <code>WRITE</code>, time-bound, limited
 to the actions you whitelist in the grant description.</p>
-<h4>4. Run</h4>
+<h4 id="readme-4-run">4. Run</h4>
 <p>By default writes simulate only. Set <code>BORT_ALLOW_BROADCAST=1</code> to enable real
 broadcasting once you have confirmed simulation looks right.</p>
 <pre><code class="language-bash">export BORT_ALLOW_BROADCAST=1
 </code></pre>
-<h4>Doctor</h4>
+<h4 id="readme-doctor">Doctor</h4>
 <pre><code class="language-bash">hermes bort doctor
 </code></pre>
 <p>Walks the setup: RPC reachable, operator key valid and funded, policy file present
 and parseable, Pinata creds set if you plan to anchor memory, and the
 <code>hermes-agent-self-evolution</code> repo if you plan to use <code>evolve</code>.</p>
-<h4>Evolve</h4>
+<h4 id="readme-evolve">Evolve</h4>
 <p>Run the <a href="https://github.com/NousResearch/hermes-agent-self-evolution"><code>hermes-agent-self-evolution</code></a>
 optimizer for a skill and, if it improved, commit the result on-chain in one step:</p>
 <pre><code class="language-bash">hermes bort evolve github-code-review --token-id 11100
@@ -296,8 +305,8 @@ with no IPFS and no Pinata key at all.</p>
 <p>If <code>commit_evolution</code> succeeds but <code>commit_learning</code> fails, retry just the
 learning step: <code>hermes bort evolve &lt;skill&gt; --token-id N --commit-only --only learning</code>.
 Each run is a distinct on-chain event; the knowledge registry does not dedup.</p>
-<h3>Tools</h3>
-<h4>Read</h4>
+<h3 id="readme-tools">Tools</h3>
+<h4 id="readme-read">Read</h4>
 <table>
 <thead>
 <tr>
@@ -330,7 +339,7 @@ Each run is a distinct on-chain event; the knowledge registry does not dedup.</p
 <td>Dapp deep link + step list for owner-signed actions. <code>intent</code> is <code>list</code> / <code>manage</code> / <code>view</code> / <code>offers</code>.</td>
 </tr>
 </tbody></table>
-<h4>Write</h4>
+<h4 id="readme-write">Write</h4>
 <p>All writes preflight <code>globalPause</code>, contract pause, <code>VPMv2.canForward</code>, policy
 disposition, and (when <code>confirm</code>) the Hermes approval prompt. With
 <code>BORT_ALLOW_BROADCAST</code> unset they return <code>simulated_only</code>.</p>
@@ -362,8 +371,8 @@ disposition, and (when <code>confirm</code>) the Hermes approval prompt. With
 <td>Anchors a <code>hermes-agent-self-evolution</code> run (<code>output/&lt;skill&gt;/&lt;timestamp&gt;/evolved_skill.md</code> + <code>metrics.json</code>) as an <code>INSTRUCTION</code> knowledge source.</td>
 </tr>
 </tbody></table>
-<h3>Examples</h3>
-<h4>Read an agent</h4>
+<h3 id="readme-examples">Examples</h3>
+<h4 id="readme-read-an-agent">Read an agent</h4>
 <pre><code class="language-python">from hermes_bort.tools.read_agent import handle as read_agent
 import json, asyncio
 
@@ -371,7 +380,7 @@ state = json.loads(asyncio.run(read_agent({"token_id": 11100})))
 print(state["on_chain"]["state"]["owner"])
 print(state["logic"]["name"], state["logic"]["snapshot"])
 </code></pre>
-<h4>Browse the marketplace</h4>
+<h4 id="readme-browse-the-marketplace">Browse the marketplace</h4>
 <pre><code class="language-python">from hermes_bort.tools.marketplace_browse import handle as browse
 import json, asyncio
 
@@ -379,7 +388,7 @@ raw = asyncio.run(browse({"sort": "price_asc", "limit": 10}))
 for row in json.loads(raw)["listings"]:
     print(row["token_id"], row["price_per_token"], row["lister"])
 </code></pre>
-<h4>Drive an action through the operator</h4>
+<h4 id="readme-drive-an-action-through-the-operator">Drive an action through the operator</h4>
 <p>Requires the agent owner to have already run <code>bort_grant_permission_uri</code> and signed
 the two grant transactions.</p>
 <pre><code class="language-python">from hermes_bort.tools.invoke import handle as invoke
@@ -394,20 +403,20 @@ result = json.loads(raw)
 print(result["status"])           # 'broadcast' / 'simulated_only' / 'blocked'
 print(result.get("tx_hash"))
 </code></pre>
-<h4>Anchor session memory to IPFS</h4>
+<h4 id="readme-anchor-session-memory-to-ipfs">Anchor session memory to IPFS</h4>
 <p>After the agent owner has granted the operator a WRITE permission, this turns the
 local JSONL buffer into an on-chain <code>MEMORY</code> knowledge source the next session
 will prefetch.</p>
 <pre><code class="language-bash">hermes bort anchor-memory --token-id 11100
 </code></pre>
-<h4>Generate a marketplace deep link</h4>
+<h4 id="readme-generate-a-marketplace-deep-link">Generate a marketplace deep link</h4>
 <pre><code class="language-python">from hermes_bort.tools.list_agent_uri import handle as list_uri
 import json, asyncio
 
 raw = asyncio.run(list_uri({"token_id": 11100, "intent": "list"}))
 print(json.loads(raw)["url"])     # https://www.bortagent.xyz/#/my-listings
 </code></pre>
-<h3>Memory portability</h3>
+<h3 id="readme-memory-portability">Memory portability</h3>
 <p><code>BortMemoryProvider</code> keys session memory by the agent's <code>tokenId</code> (passed to
 Hermes as <code>agent_identity</code> at session start).</p>
 <ul>
@@ -421,7 +430,7 @@ prefetch.</li>
 </ul>
 <p>The agent's memory travels with the NFT: a buyer who imports the same tokenId in
 their own Hermes instance picks up the same history without anyone sharing files.</p>
-<h3>Threat model</h3>
+<h3 id="readme-threat-model">Threat model</h3>
 <p>A BORT agent NFT carries text that the owner controls: the IPFS-pinned identity
 (name, description, attribute values), <code>KnowledgeRegistry</code> source descriptions,
 and the IPFS content of those sources. All of it can reach the LLM through
@@ -447,7 +456,7 @@ only the strings that came from owner-controlled inputs.</li>
 explicit data-boundary marker." It is not a complete defense, and it is not
 meant to be: the operator-key boundary below is what binds what a tricked model
 can actually cause on-chain.</p>
-<h3>Security boundary</h3>
+<h3 id="readme-security-boundary">Security boundary</h3>
 <p>The plugin holds the operator key, not the NFT owner's key. The operator can
 only do what the owner has granted in <code>VaultPermissionManagerV2</code> and what
 <code>~/.hermes/bort-policy.yaml</code> allows. The Hermes approval prompt fires when an
@@ -457,7 +466,7 @@ write returns <code>simulated_only</code>.</p>
 transaction in VPM v2; it cannot mint, transfer, or list the NFT. The plugin
 never writes the key to disk: <code>hermes bort init-operator</code> prints it once to
 stdout for the user to set in their env.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Read from <code>plugin.yaml</code> or environment.</p>
 <table>
 <thead>
@@ -513,14 +522,14 @@ stdout for the user to set in their env.</p>
 <td>unset (needed for anchor tools)</td>
 </tr>
 </tbody></table>
-<h3>Test</h3>
+<h3 id="readme-test">Test</h3>
 <pre><code class="language-bash">BORT_TEST_TOKEN_ID=11100 pytest -q
 </code></pre>
 <p>99 tests. Most are integration-style: they hit BSC mainnet RPC and the BORT
 runtime API and verify the plugin works end-to-end against live infrastructure.
 Network tests are skipped or short-circuit when the relevant env var is unset
 (e.g. Pinata pin tools return a clear error without <code>PINATA_API_KEY</code>).</p>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>hermes_bort/
   plugin.yaml                 metadata + config keys
   __init__.py                 register(ctx) entry point
@@ -550,8 +559,8 @@ endpoints; this plugin uses those instead of re-implementing them. Direct
 on-chain calls are reserved for what the runtime does not expose: <code>tokenURI</code>,
 <code>KnowledgeRegistry.getActiveKnowledgeSources</code>, <code>CircuitBreaker.globalPause</code>, the
 VPM v2 forwarder, and KR v2 delegated writes.</p>
-<h3>License</h3>
-<p>MIT. See <a href="LICENSE">LICENSE</a>.</p>
+<h3 id="readme-license">License</h3>
+<p>MIT. See <a href="https://github.com/BORT-AGENTS/hermes-bort/blob/HEAD/LICENSE">LICENSE</a>.</p>
 
   </section>
 </details>
@@ -563,37 +572,37 @@ VPM v2 forwarder, and KR v2 delegated writes.</p>
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 409</div>
-        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
-      </a>
-      <a class="related-row" href="/projects/teknium1/hermes-miniverse">
-        <div class="stars">★ 59</div>
-        <div class="name"><span class="org">teknium1 /</span> hermes-miniverse</div>
-      </a>
-      <a class="related-row" href="/projects/Ridwannurudeen/hermes-council">
-        <div class="stars">★ 55</div>
-        <div class="name"><span class="org">Ridwannurudeen /</span> hermes-council</div>
-      </a>
-      <a class="related-row" href="/projects/gizdusum/hermes-blockchain-oracle">
-        <div class="stars">★ 6</div>
-        <div class="name"><span class="org">gizdusum /</span> hermes-blockchain-oracle</div>
-      </a>
-      <a class="related-row" href="/projects/kevinmarmstrong/hermes-claude-code-rc">
-        <div class="stars">★ 4</div>
-        <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
-      </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
         <div class="stars">★ 773</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/chainbase-labs/Agentkey">
+        <div class="stars">★ 695</div>
+        <div class="name"><span class="org">chainbase-labs /</span> Agentkey</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
         <div class="stars">★ 487</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
+      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
+        <div class="stars">★ 409</div>
+        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/fish-audio-hermes">
+        <div class="stars">★ 366</div>
+        <div class="name"><span class="org">100yenadmin /</span> fish-audio-hermes</div>
+      </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
         <div class="stars">★ 243</div>
         <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
+      </a>
+      <a class="related-row" href="/projects/sandbaseai/cli">
+        <div class="stars">★ 184</div>
+        <div class="name"><span class="org">sandbaseai /</span> cli</div>
+      </a>
+      <a class="related-row" href="/projects/xP3ta/hermes-console">
+        <div class="stars">★ 155</div>
+        <div class="name"><span class="org">xP3ta /</span> hermes-console</div>
       </a>
     </div>
     
@@ -604,7 +613,6 @@ VPM v2 forwarder, and KR v2 delegated writes.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

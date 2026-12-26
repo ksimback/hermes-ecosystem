@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sahil-SS9/MrHermagi-tutorbot — Hermes Atlas">
-<meta name="twitter:description" content="MrHermagi-tutorbot is a Discord AI tutor bot that delivers daily lessons to a forum channel at 07:00 UK, with each week getting one thread and lessons posted…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=MrHermagi-tutorbot&amp;subtitle=A+Discord+AI+tutor+bot+%E2%80%94+daily+lessons%2C+curriculum+YAML%2C+HTML+%2B+audio+delivery.+Built+on+Hermes+Agent.&amp;kind=project+%C2%B7+domain+applications">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "domain applications", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "mrhermagi-tutorbot" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "domain applications",
+      "item": "https://hermesatlas.com/ecosystem/#domain-applications"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "mrhermagi-tutorbot"
+    }
   ]
 }
 </script>
@@ -39,10 +50,8 @@
   "url": "https://hermesatlas.com/projects/Sahil-SS9/MrHermagi-tutorbot",
   "codeRepository": "https://github.com/Sahil-SS9/MrHermagi-tutorbot",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "HTML",
   "author": {
-    "@type": "Organization",
     "name": "Sahil-SS9",
     "url": "https://github.com/Sahil-SS9"
   },
@@ -107,7 +116,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">domain applications</a><span class="sep">/</span>mrhermagi-tutorbot
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#domain-applications">domain applications</a><span class="sep">/</span>mrhermagi-tutorbot
 </div>
 
 <main id="main">
@@ -154,11 +163,11 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>MrHermagi-tutorbot 🧘</h2>
+    <h2 id="readme-mrhermagi-tutorbot-">MrHermagi-tutorbot 🧘</h2>
 <p><strong>A Discord AI tutor bot — daily lessons, curriculum YAML, HTML + audio delivery.</strong></p>
 <p>MrHermagi turns your Discord server into a personal learning academy. Pick any subject, define a curriculum in YAML, and get daily lessons delivered to a forum with full HTML deep-dives and TTS audio summaries for commute listening.</p>
 <p>Named after Mr. Miyagi: the student thinks they're learning one thing, but they're learning something deeper underneath. Wax on, wax off.</p>
-<h3>What you get</h3>
+<h3 id="readme-what-you-get">What you get</h3>
 <ul>
 <li><strong>Daily lessons</strong> — delivered to a Discord forum at 07:00 UK. One thread per week, lessons as replies</li>
 <li><strong>Multi-format content</strong> — scannable Discord summary + full dark-mode HTML lesson + TTS audio for commute</li>
@@ -166,7 +175,7 @@
 <li><strong>Curriculum YAML</strong> — define any subject in a config file. Swap topics without touching infrastructure</li>
 <li><strong>Teacher persona</strong> — patient, analogy-driven, Socratic. Teaches from first principles, no assumed knowledge</li>
 </ul>
-<h3>Quick start</h3>
+<h3 id="readme-quick-start">Quick start</h3>
 <pre><code class="language-bash"># 1. Set up your Discord bot (see discord-bot-setup.md)
 # 2. Copy the profile
 cp -r mrhermagi-tutorbot/profiles/mrhermagi ~/.hermes/profiles/
@@ -206,7 +215,7 @@ attaches the lesson text as a caption on the HTML so it is one combined
 message plus the audio follow-up. Audio always posts as a separate message
 (Discord does not reliably caption audio).</p>
 </blockquote>
-<h3>Structure</h3>
+<h3 id="readme-structure">Structure</h3>
 <pre><code>mrhermagi-tutorbot/
 ├── README.md                    # This file
 ├── discord-bot-setup.md         # Step-by-step Discord bot creation guide
@@ -223,14 +232,14 @@ message plus the audio follow-up. Audio always posts as a separate message
     ├── cron-prompt.md           # Cron prompt template
     └── lesson-template.html     # Dark-mode HTML lesson template
 </code></pre>
-<h3>How to switch subjects</h3>
+<h3 id="readme-how-to-switch-subjects">How to switch subjects</h3>
 <ol>
 <li>Write a new <code>curriculum.yaml</code> for the new subject (use <code>template.yaml</code>)</li>
 <li>Move the old one to <code>curriculum-old.yaml</code> for reference</li>
 <li>MrHermagi reads the new YAML and delivers the first pending lesson</li>
 <li>That's it. No profile changes, no cron rewriting, no gateway restarts</li>
 </ol>
-<h4>Example: Switch from AI/ML to AI-Computing (Build Your Own PC)</h4>
+<h4 id="readme-example-switch-from-aiml-to-ai-computing-build-your-own-pc">Example: Switch from AI/ML to AI-Computing (Build Your Own PC)</h4>
 <pre><code class="language-yaml"># curriculum.yaml
 meta:
   title: "AI-Computing: Build Your Own PC"
@@ -247,7 +256,7 @@ weeks:
       ...
 </code></pre>
 <p>Swap the file. Tomorrow's lesson picks up from Day 1.</p>
-<h3>Example curriculum included</h3>
+<h3 id="readme-example-curriculum-included">Example curriculum included</h3>
 <p>The <code>curriculum/ai-ml-learning.yaml</code> covers a complete 4-week AI/ML foundations sprint:</p>
 <table>
 <thead>
@@ -278,7 +287,7 @@ weeks:
 <td>Agents, fine-tuning, production, Hermes architecture</td>
 </tr>
 </tbody></table>
-<h3>Prerequisites</h3>
+<h3 id="readme-prerequisites">Prerequisites</h3>
 <ul>
 <li>Hermes Agent running with Discord gateway</li>
 <li>Discord server with:<ul>
@@ -288,14 +297,14 @@ weeks:
 </li>
 <li>Bot has Send Messages, Create Threads, and Attach Files permissions</li>
 </ul>
-<h3>Built with</h3>
+<h3 id="readme-built-with">Built with</h3>
 <ul>
 <li><a href="https://hermes-agent.nousresearch.com">Hermes Agent</a> — multi-agent orchestration</li>
 <li>Discord.py — Discord gateway integration</li>
 <li>edge-tts — audio summary generation</li>
 <li>No external API costs beyond your existing Hermes provider</li>
 </ul>
-<h3>Choosing a model</h3>
+<h3 id="readme-choosing-a-model">Choosing a model</h3>
 <p>The default works on a free/low-cost model so anyone can run it. Lesson quality
 is mostly bounded by the model: a small free model gives serviceable lessons, a
 larger model gives noticeably deeper, better-structured ones. Set the model on
@@ -304,7 +313,7 @@ general/instruct model is a better fit than a coding-specialised one — for
 example a large general model such as <code>gpt-oss:120b</code> via an OpenAI-compatible
 provider produces markedly richer lessons than a 20-30B free model. Keep a
 smaller model as a fallback to stay resilient and cheap.</p>
-<h3>Memory &amp; long-term state</h3>
+<h3 id="readme-memory--long-term-state">Memory &amp; long-term state</h3>
 <p>MrHermagi keeps lesson progress in <code>curriculum/curriculum.yaml</code> and lesson files in your runbooks directory — that is the delivery record. Hermes' built-in memory is deliberately small (a few thousand characters, injected into every message), and it is reserved for durable learner facts only: preferences, goals, weak areas, standing instructions (e.g. "no TTS"). Lesson-delivery logs do not belong in memory — they duplicate the curriculum YAML and fill the store in about a week of daily lessons, after which every save triggers consolidation churn.</p>
 <p>If memory still fills up faster than you'd like:</p>
 <ul>
@@ -312,7 +321,7 @@ smaller model as a fallback to stay resilient and cheap.</p>
 <li><strong>Give it more room.</strong> Raise <code>memory.memory_char_limit</code> and/or <code>memory.user_char_limit</code> in the profile <code>config.yaml</code> (e.g. to <code>4000</code> each), then restart the gateway. Note: those characters ride in every message, so bigger memory costs tokens on every turn.</li>
 <li><strong>Go deeper.</strong> For a tutor that should remember months of learning, run <code>hermes memory setup</code> and attach an external memory provider (Mem0, Hindsight, etc.). It runs alongside the built-in store and recalls on demand, so deep history doesn't consume prompt space.</li>
 </ul>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>MIT. Use it, share it, fork it, sell it. If you improve it, send a PR back.</p>
 
   </section>
@@ -329,6 +338,18 @@ smaller model as a fallback to stay resilient and cheap.</p>
         <div class="stars">★ 321</div>
         <div class="name"><span class="org">ucsandman /</span> DashClaw</div>
       </a>
+      <a class="related-row" href="/projects/longsizhuo/openInvest">
+        <div class="stars">★ 151</div>
+        <div class="name"><span class="org">longsizhuo /</span> openInvest</div>
+      </a>
+      <a class="related-row" href="/projects/apelabs-dev/hermes-finance">
+        <div class="stars">★ 140</div>
+        <div class="name"><span class="org">apelabs-dev /</span> hermes-finance</div>
+      </a>
+      <a class="related-row" href="/projects/bigph00t/hermescraft">
+        <div class="stars">★ 83</div>
+        <div class="name"><span class="org">bigph00t /</span> hermescraft</div>
+      </a>
       <a class="related-row" href="/projects/Lethe044/hermes-incident-commander">
         <div class="stars">★ 77</div>
         <div class="name"><span class="org">Lethe044 /</span> hermes-incident-commander</div>
@@ -337,25 +358,13 @@ smaller model as a fallback to stay resilient and cheap.</p>
         <div class="stars">★ 58</div>
         <div class="name"><span class="org">Christabel337 /</span> job-scout-agent</div>
       </a>
-      <a class="related-row" href="/projects/rodmarkun/anihermes">
-        <div class="stars">★ 16</div>
-        <div class="name"><span class="org">rodmarkun /</span> anihermes</div>
-      </a>
       <a class="related-row" href="/projects/JackTheGit/hermes-ai-infrastructure-monitoring-toolkit">
         <div class="stars">★ 35</div>
         <div class="name"><span class="org">JackTheGit /</span> hermes-ai-infrastructure-monitoring-toolkit</div>
       </a>
-      <a class="related-row" href="/projects/bigph00t/hermescraft">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">bigph00t /</span> hermescraft</div>
-      </a>
       <a class="related-row" href="/projects/hxsteric/mercury">
         <div class="stars">★ 19</div>
         <div class="name"><span class="org">hxsteric /</span> mercury</div>
-      </a>
-      <a class="related-row" href="/projects/bryercowan/hermes-embodied">
-        <div class="stars">★ 15</div>
-        <div class="name"><span class="org">bryercowan /</span> hermes-embodied</div>
       </a>
     </div>
     
@@ -366,7 +375,6 @@ smaller model as a fallback to stay resilient and cheap.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

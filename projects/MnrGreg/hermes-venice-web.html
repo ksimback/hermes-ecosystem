@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MnrGreg/hermes-venice-web — Hermes Atlas">
-<meta name="twitter:description" content="This plugin registers Venice AI's /augment endpoints as native web_search and web_extract backends within Hermes. It allows agents to use Venice for web…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-venice-web&amp;subtitle=Hermes+plugin+that+uses+Venice.AI+web_search+and+web_scrape+tools&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-venice-web" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-venice-web"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "This plugin registers Venice AI's /augment endpoints as native web_search and web_extract backends within Hermes. It allows agents to use Venice for web searching and scraping through standard Hermes web tool infrastructure.",
   "url": "https://hermesatlas.com/projects/MnrGreg/hermes-venice-web",
   "codeRepository": "https://github.com/MnrGreg/hermes-venice-web",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "MnrGreg",
     "url": "https://github.com/MnrGreg"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermes-venice-web
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermes-venice-web
 </div>
 
 <main id="main">
@@ -155,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Venice Web Provider</h2>
+    <h2 id="readme-hermes-venice-web-provider">Hermes Venice Web Provider</h2>
 <p><strong>Native Hermes web backend powered by Venice AI's privacy-first <code>/augment</code> endpoints.</strong></p>
 <p>This plugin registers Venice as a standard <code>web_search</code> / <code>web_extract</code> backend — the same architecture used by Firecrawl, Brave, Tavily, and all other built-in providers. No toolset juggling required.</p>
 <table>
@@ -178,7 +187,7 @@
 </tr>
 </tbody></table>
 <hr>
-<h3>Why Venice</h3>
+<h3 id="readme-why-venice">Why Venice</h3>
 <ul>
 <li><strong>Zero Data Retention</strong> — Brave backend never stores or logs queries.</li>
 <li><strong>Anonymized Google</strong> fallback — Venice never links identity to requests.</li>
@@ -186,22 +195,22 @@
 <li><strong>Clean LLM-friendly output</strong> — structured search results and Markdown extraction.</li>
 </ul>
 <hr>
-<h3>Installation</h3>
-<h4>One-command (recommended)</h4>
+<h3 id="readme-installation">Installation</h3>
+<h4 id="readme-one-command-recommended">One-command (recommended)</h4>
 <pre><code class="language-bash">hermes plugins install mnrGreg/hermes-venice-web --enable
 </code></pre>
-<h4>Manual</h4>
+<h4 id="readme-manual">Manual</h4>
 <pre><code class="language-bash">mkdir -p ~/.hermes/plugins/web/venice
 cd ~/.hermes/plugins/web/venice
 # Copy plugin files into this folder
 hermes plugins reload
 </code></pre>
-<h4>API key</h4>
+<h4 id="readme-api-key">API key</h4>
 <p>Get your Venice API key at <a href="https://venice.ai">https://venice.ai</a>, then:</p>
 <pre><code class="language-bash">echo 'VENICE_API_KEY=vk-XXXXXXXXXXXXXXXX' &gt;&gt; ~/.hermes/.env
 </code></pre>
 <hr>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Select Venice via <code>hermes tools</code> or set it directly in <code>~/.hermes/config.yaml</code>:</p>
 <pre><code class="language-yaml">web:
   backend: venice
@@ -212,12 +221,12 @@ hermes plugins reload
   extract_backend: firecrawl   # Firecrawl for extract
 </code></pre>
 <p>Keep the default <code>web</code> toolset enabled — Venice powers the standard <code>web_search</code> and <code>web_extract</code> tools directly.</p>
-<h4>Search provider</h4>
+<h4 id="readme-search-provider">Search provider</h4>
 <p>Venice routes searches through Brave (default, zero data retention) or Google. Set via environment variable:</p>
 <pre><code class="language-bash">echo 'VENICE_SEARCH_PROVIDER=brave' &gt;&gt; ~/.hermes/.env   # or "google"
 </code></pre>
 <hr>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <pre><code>LLM tool call → web_search / web_extract
                     ↓
             web_search_registry
@@ -228,7 +237,7 @@ hermes plugins reload
 </code></pre>
 <p>Unlike the legacy tool-plugin approach (which registered separate <code>venice_web_search</code> / <code>venice_web_scrape</code> tools and required disabling the default <code>web</code> toolset), this backend provider integrates natively with Hermes's web tools infrastructure.</p>
 <hr>
-<h3>Venice web integration approaches</h3>
+<h3 id="readme-venice-web-integration-approaches">Venice web integration approaches</h3>
 <table>
 <thead>
 <tr>
@@ -254,7 +263,7 @@ hermes plugins reload
 </tr>
 </tbody></table>
 <hr>
-<h3>API References</h3>
+<h3 id="readme-api-references">API References</h3>
 <ul>
 <li>Search: <a href="https://docs.venice.ai/api-reference/endpoint/augment/search">https://docs.venice.ai/api-reference/endpoint/augment/search</a></li>
 <li>Scrape: <a href="https://docs.venice.ai/api-reference/endpoint/augment/scrape">https://docs.venice.ai/api-reference/endpoint/augment/scrape</a></li>
@@ -274,37 +283,37 @@ hermes plugins reload
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -315,7 +324,6 @@ hermes plugins reload
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

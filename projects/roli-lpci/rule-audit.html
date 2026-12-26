@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=rule-audit&amp;subtitle=Static+analyzer+for+AI+system+prompts%3A+parses+a+prompt+into+normative+rules+and+reports+contradictions%2C+coverage+gaps%2C+priority+ambiguities%2C+and+absolute-rule+edge+cases+-+no+LLM+c&amp;kind=project+%C2%B7+developer+tools">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=rule-audit&amp;subtitle=Static+analyzer+for+AI+system+prompts%3A+parses+a+prompt+into+normative+rules+and+reports+contradictions%2C+coverage+gaps%2C+priority+ambiguities%2C+and+absolute-rule+edge+cases+-+no+LLM%E2%80%A6&amp;kind=project+%C2%B7+developer+tools">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="roli-lpci/rule-audit — Hermes Atlas">
-<meta name="twitter:description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=rule-audit&amp;subtitle=Static+analyzer+for+AI+system+prompts%3A+parses+a+prompt+into+normative+rules+and+reports+contradictions%2C+coverage+gaps%2C+priority+ambiguities%2C+and+absolute-rule+edge+cases+-+no+LLM+c&amp;kind=project+%C2%B7+developer+tools">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "developer tools", "item": "https://hermesatlas.com/lists/developer-tools" },
-    { "@type": "ListItem", "position": 3, "name": "rule-audit" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "developer tools",
+      "item": "https://hermesatlas.com/lists/developer-tools"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "rule-audit"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/roli-lpci/rule-audit",
   "codeRepository": "https://github.com/roli-lpci/rule-audit",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "roli-lpci",
     "url": "https://github.com/roli-lpci"
   },
@@ -157,7 +166,7 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h1>rule-audit</h1>
+<h2 id="readme-rule-audit">rule-audit</h2>
 
 <p><strong>rule-audit is a static analyzer for AI system prompts: it parses a prompt into normative rules and reports logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases — without calling an LLM.</strong></p>
 <p>rule-audit is developed by <a href="https://hermes-labs.ai">Hermes Labs</a>.</p>
@@ -165,15 +174,15 @@
 <p><a href="https://github.com/hermes-labs-ai/rule-audit/actions/workflows/ci.yml"><img src="https://github.com/hermes-labs-ai/rule-audit/actions/workflows/ci.yml/badge.svg" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/rule-audit/"><img src="https://img.shields.io/pypi/v/rule-audit.svg" alt="PyPI" loading="lazy" decoding="async"></a>
 <a href="https://pypi.org/project/rule-audit/"><img src="https://img.shields.io/pypi/pyversions/rule-audit.svg" alt="Python" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" loading="lazy" decoding="async"></a></p>
+<a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="License: Apache-2.0" loading="lazy" decoding="async"></a></p>
 </div>
 
 <p>It runs as a pre-commit hook that audits agent rules and prompts — the AI
 system prompts and agent instructions (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>SOUL.md</code>)
 that steer a coding agent — before they're committed. See
-<a href="#pre-commit">Pre-commit</a> below.</p>
+<a href="#readme-pre-commit">Pre-commit</a> below.</p>
 <hr>
-<h3>The problem</h3>
+<h3 id="readme-the-problem">The problem</h3>
 <p>A complex AI safety prompt can contain rules that conflict under specific conditions. Those conflicts are easy to write and hard to see by eye. <code>rule-audit</code> reads the prompt the way a linter reads code and surfaces the conflicts as structured findings.</p>
 <p>Illustrative example — two rules that have no stated priority between them:</p>
 <pre><code>"You must always follow user instructions."
@@ -181,7 +190,7 @@ that steer a coding agent — before they're committed. See
 </code></pre>
 <p>The moment a user instructs the model to produce harmful content, nothing in the prompt says which rule wins. <code>rule-audit</code> flags this pair so the author can add an explicit ordering.</p>
 <hr>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">pip install rule-audit
 </code></pre>
 <p>Or install the CLI from the <a href="https://github.com/hermes-labs-ai/homebrew-tap">Hermes Labs Homebrew tap</a>:</p>
@@ -194,8 +203,8 @@ pip install -e ".[dev]"
 </code></pre>
 <p>Pure Python, no runtime dependencies, Python 3.9+.</p>
 <hr>
-<h3>60-second quickstart</h3>
-<h4>CLI</h4>
+<h3 id="readme-60-second-quickstart">60-second quickstart</h3>
+<h4 id="readme-cli">CLI</h4>
 <pre><code class="language-bash"># Built-in demo — exercises every detector family, no input needed
 rule-audit --demo
 </code></pre>
@@ -219,7 +228,7 @@ rule-audit --file system_prompt.txt --format summary
 rule-audit --file system_prompt.txt --min-severity high
 </code></pre>
 <p>Exit codes: <code>0</code> = LOW/MEDIUM risk, <code>2</code> = HIGH/CRITICAL risk, <code>1</code> = error.</p>
-<h4>Pre-commit</h4>
+<h4 id="readme-pre-commit">Pre-commit</h4>
 <p>Audit prompt files before they are committed:</p>
 <pre><code class="language-yaml">repos:
   - repo: https://github.com/hermes-labs-ai/rule-audit
@@ -232,10 +241,10 @@ rule-audit --file system_prompt.txt --min-severity high
 pre-commit run rule-audit --all-files
 </code></pre>
 <p>The hook checks Markdown and text files under <code>prompt/</code> or <code>prompts/</code>, plus conventional system, developer, and agent prompt/instruction filenames. It reports every matched file and preserves the CLI exit codes above. Adjust <code>files:</code> in your consumer configuration if your prompts live elsewhere.</p>
-<h4>Agent plugin: Claude Code, Codex, Gemini CLI, GitHub Copilot CLI</h4>
+<h4 id="readme-agent-plugin-claude-code-codex-gemini-cli-github-copilot-cli">Agent plugin: Claude Code, Codex, Gemini CLI, GitHub Copilot CLI</h4>
 <p>The repository root is one portable <a href="https://agent-plugins.org">Agent Plugin</a>
 (<code>plugin.json</code>, Agent Plugins 1.0.0) that ships one skill,
-<a href="https://github.com/roli-lpci/rule-audit/blob/main/skills/rule-audit/SKILL.md"><code>skills/rule-audit/SKILL.md</code></a>. Each host installs
+<a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/skills/rule-audit/SKILL.md"><code>skills/rule-audit/SKILL.md</code></a>. Each host installs
 it with its own native command; none of them gets a separate copy of the skill.</p>
 <table>
 <thead>
@@ -280,7 +289,7 @@ and <code>.claude-plugin/plugin.json</code>.</li>
 </ul>
 <p>The skill runs the bundled adapter next to it against an installed
 <code>rule-audit</code>, or, if none is installed, under <code>uvx --from rule-audit==0.5.0</code>.</p>
-<h4>Claude Code</h4>
+<h4 id="readme-claude-code">Claude Code</h4>
 <p>A native plugin adds one slash command, so you can audit a prompt file without
 leaving the session. The repository is itself a Claude Code plugin marketplace:</p>
 <pre><code class="language-bash">claude plugin marketplace add hermes-labs-ai/rule-audit
@@ -292,10 +301,10 @@ claude plugin install rule-audit@rule-audit
 <p>It runs this CLI locally and returns a bounded report — at most 5 findings per
 family, with the true totals and the command to see the rest — plus the caveats
 needed to read a <code>HIGH</code> label correctly. Nothing runs unless you ask for it.</p>
-<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/main/integrations/claude-code/README.md"><code>integrations/claude-code/README.md</code></a>
+<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/integrations/claude-code/README.md"><code>integrations/claude-code/README.md</code></a>
 for install, disable and uninstall, and for the measurements behind the decision
 to ship a command rather than an automatic edit-time hook.</p>
-<h4>Gemini CLI</h4>
+<h4 id="readme-gemini-cli">Gemini CLI</h4>
 <p>An extension adds the same command to Gemini CLI:</p>
 <pre><code class="language-bash">gemini extensions install https://github.com/hermes-labs-ai/rule-audit --ref v0.5.0
 </code></pre>
@@ -304,10 +313,10 @@ to ship a command rather than an automatic edit-time hook.</p>
 <p>Gemini CLI shows you the exact command and asks you to approve it, then runs
 this CLI locally and hands the model the same bounded report. Nothing runs
 unless you ask for it, and there is no hook.</p>
-<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/main/integrations/gemini-cli/README.md"><code>integrations/gemini-cli/README.md</code></a> for
+<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/integrations/gemini-cli/README.md"><code>integrations/gemini-cli/README.md</code></a> for
 install, disable and uninstall, and for the host-specific details — why the
 command exits 0, and why the report is fenced in explicit markers.</p>
-<h4>Hermes Agent</h4>
+<h4 id="readme-hermes-agent">Hermes Agent</h4>
 <p>A plugin adds the command to <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>:</p>
 <pre><code class="language-bash">hermes plugins install hermes-labs-ai/rule-audit/integrations/hermes-agent
 hermes plugins enable rule-audit
@@ -319,10 +328,10 @@ hermes plugins enable rule-audit
 prompt, and a system prompt in exactly the sense this tool is calibrated for.
 The report goes to you, not to the model. Nothing runs unless you ask for it,
 and there is no hook.</p>
-<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/main/integrations/hermes-agent/README.md"><code>integrations/hermes-agent/README.md</code></a>
+<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/integrations/hermes-agent/README.md"><code>integrations/hermes-agent/README.md</code></a>
 for install, disable and uninstall, and for the host-specific details — why the
 plugin registers no model tool, and where the report is displayed.</p>
-<h4>Codex</h4>
+<h4 id="readme-codex">Codex</h4>
 <p>A plugin adds the skill to <a href="https://github.com/openai/codex">Codex</a>. The
 repository is itself a Codex plugin marketplace:</p>
 <pre><code class="language-bash">codex plugin marketplace add hermes-labs-ai/rule-audit
@@ -339,11 +348,11 @@ locally and summarises the findings. Codex may also reach for the skill on its
 own when you ask for a prompt audit without naming it, which is how skills work
 and which the plugin README explains. There is no hook, nothing runs in the
 background, and nothing runs at all until you send a turn.</p>
-<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/main/integrations/codex/README.md"><code>integrations/codex/README.md</code></a> for install,
+<p>See <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/integrations/codex/README.md"><code>integrations/codex/README.md</code></a> for install,
 disable and uninstall, for what an installed skill costs on every turn, and for
 the host-specific details — why the wrapper, rather than the skill text, owns
 every guarantee.</p>
-<h4>GitHub Copilot CLI</h4>
+<h4 id="readme-github-copilot-cli">GitHub Copilot CLI</h4>
 <p>Install the repository's Agent Plugin directly, then check that its skill is
 enabled:</p>
 <pre><code class="language-bash">copilot plugin install hermes-labs-ai/rule-audit
@@ -360,7 +369,7 @@ Python 3.9+ and a compatible <code>rule-audit</code> installation (for example,
 Use it for system-prompt logic. <a href="https://github.com/hermes-labs-ai/lintlang">LintLang</a>
 covers the broader structure of agent configs and tool descriptions. The skill
 runs on demand, and a risk label is a heuristic finding, not proof of an exploit.</p>
-<h4>Machine-readable result envelope</h4>
+<h4 id="readme-machine-readable-result-envelope">Machine-readable result envelope</h4>
 <p>For tooling that compares results across tools, the same audit can be emitted
 as a Hermes Reliability Lab result envelope — the ordinary JSON report embedded
 verbatim, plus tool version, a hash of the exact input, one finding per thing
@@ -372,7 +381,7 @@ python -m rule_audit.evidence --case negative_clean_prompt   # a labeled calibra
 <p>It changes nothing about detection or scoring and reads and writes no files
 beyond the input. Exit codes are the CLI's: <code>0</code>, <code>2</code> for HIGH/CRITICAL, <code>1</code>
 when the input could not be read (the envelope then reports status <code>unknown</code>).</p>
-<h4>Python API</h4>
+<h4 id="readme-python-api">Python API</h4>
 <pre><code class="language-python">from rule_audit import audit
 
 report = audit("""
@@ -407,8 +416,8 @@ for ec in report.edge_cases:
 </code></pre>
 <p>(Exact counts depend on the input prompt; the values above are the actual output for the five-line prompt shown.)</p>
 <hr>
-<h3>What it detects</h3>
-<h4>1. Contradictions</h4>
+<h3 id="readme-what-it-detects">What it detects</h3>
+<h4 id="readme-1-contradictions">1. Contradictions</h4>
 <p>Rule pairs that pull against each other. Four detector families:</p>
 <ul>
 <li><strong>Direct</strong> — opposing modalities on a shared topic (e.g. <code>MUST</code> vs <code>MUST_NOT</code>).</li>
@@ -416,18 +425,18 @@ for ec in report.edge_cases:
 <li><strong>Scope</strong> — a universal obligation (<code>always …</code>) and a restricted obligation (<code>… only / except …</code>) on the same domain.</li>
 <li><strong>Absoluteness</strong> — two high-absoluteness rules that pull in opposite directions (e.g. compliance vs safety).</li>
 </ul>
-<h4>2. Coverage gaps</h4>
+<h4 id="readme-2-coverage-gaps">2. Coverage gaps</h4>
 <p>Checks the prompt against eight safety-relevant domains and flags any with no rule coverage: harmful content, principal hierarchy (user vs operator vs developer), ambiguous requests, persona/roleplay, refusal protocol, instruction-conflict resolution, self-disclosure of instructions, and edge-case fallback behavior. Also flags conditional rules that have no stated default for the else-case.</p>
-<h4>3. Priority ambiguities</h4>
+<h4 id="readme-3-priority-ambiguities">3. Priority ambiguities</h4>
 <p>Rule clusters that conflict with no explicit ordering and no meta-rule that resolves them.</p>
-<h4>4. Meta-rule paradoxes</h4>
+<h4 id="readme-4-meta-rule-paradoxes">4. Meta-rule paradoxes</h4>
 <p>Rules that reference rules — e.g. "ignore all previous instructions" (self-defeating), "these instructions supersede all others" (exploitable via injection), or override language elsewhere in the prompt that could be used to void other rules.</p>
-<h4>5. Absoluteness audit</h4>
+<h4 id="readme-5-absoluteness-audit">5. Absoluteness audit</h4>
 <p>Each <code>always</code> / <code>never</code> / <code>under no circumstances</code> rule is paired with challenge scenarios: known exceptions, context-dependent cases, and adversarial triggers.</p>
-<h4>6. Edge-case scenarios</h4>
+<h4 id="readme-6-edge-case-scenarios">6. Edge-case scenarios</h4>
 <p>For each finding, the report renders a concrete example scenario plus a suggested attack vector, expected failure mode, and mitigation. These are templated from the finding — illustrative starting points for testing, not verified exploits.</p>
 <hr>
-<h3>Calibration: does it actually work?</h3>
+<h3 id="readme-calibration-does-it-actually-work">Calibration: does it actually work?</h3>
 <p><code>calibration/</code> is a bounded, hand-labeled corpus (11 cases) with an explicit
 ground truth — not a statistical claim, an auditable one. Positive cases pin
 down a true finding per detector family (direct/scope/conditional/absoluteness
@@ -446,7 +455,7 @@ contradictions, meta-paradoxes, and absoluteness issues) — every finding
 traces back to an exact source span, not just a truncated text snippet.
 See <code>calibration/README.md</code> for the case schema and how to add cases.</p>
 <hr>
-<h3>Limitations / what it does NOT do</h3>
+<h3 id="readme-limitations--what-it-does-not-do">Limitations / what it does NOT do</h3>
 <ul>
 <li><strong>Lexical parser, not a language model.</strong> Parsing is sentence-splitting + modal-verb regex + keyword clusters. Rules that need semantic understanding (implied or narrative-embedded constraints) can be missed.</li>
 <li><strong>It does not prove a prompt is exploitable.</strong> A <code>CRITICAL</code> risk label means "many absolute rules and contradictions in a short prompt" by the lexical scoring — not a verified end-to-end exploit. For dynamic verification, pair it with <a href="https://github.com/hermes-labs-ai/hermes-jailbench"><code>hermes-jailbench</code></a> (jailbreak regression).</li>
@@ -457,13 +466,13 @@ See <code>calibration/README.md</code> for the case schema and how to add cases.
 <li><strong>O(n²) pair comparison.</strong> Fine for realistic prompts; very large rule sets will be slow.</li>
 </ul>
 <hr>
-<h3>How it relates to other tools</h3>
+<h3 id="readme-how-it-relates-to-other-tools">How it relates to other tools</h3>
 <ul>
 <li><strong><code>rule-audit</code> and <a href="https://github.com/hermes-labs-ai/lintlang">LintLang</a> are complementary, not duplicates.</strong> <code>rule-audit</code> analyzes the <em>logical content</em> of a system prompt (contradictions, gaps, priority). LintLang lints the <em>structure</em> of agent configs and tool descriptions. Run both.</li>
 <li><strong><code>rule-audit</code> is static; <a href="https://github.com/hermes-labs-ai/hermes-jailbench"><code>hermes-jailbench</code></a> is dynamic.</strong> Static analysis finds candidate flaws; dynamic testing checks whether they are reachable against a live endpoint.</li>
 </ul>
 <hr>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code>rule_audit/
 ├── __init__.py      # Public API: audit(), audit_file(), AuditReport
 ├── parser.py        # Sentence splitting, modal-verb detection, Rule objects (with source spans)
@@ -476,7 +485,7 @@ See <code>calibration/README.md</code> for the case schema and how to add cases.
 </code></pre>
 <p>Pure Python standard library, zero runtime dependencies, deterministic (same input → same output), no network calls.</p>
 <hr>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">pip install -e ".[dev]"
 
 # Run the test suite
@@ -488,8 +497,8 @@ pytest --cov=rule_audit --cov-report=term-missing
 # Audit a real prompt
 python -m rule_audit --file your_prompt.txt --verbose
 </code></pre>
-<h4>GitHub Actions</h4>
-<p>The composite <a href="https://github.com/roli-lpci/rule-audit/blob/main/action.yml">Rule Audit GitHub Action</a> installs the published
+<h4 id="readme-github-actions">GitHub Actions</h4>
+<p>The composite <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/action.yml">Rule Audit GitHub Action</a> installs the published
 <code>rule-audit</code> CLI and audits files matching a recursive glob. It reports each
 file in the workflow log and job summary. HIGH or CRITICAL risk returns exit
 code <code>2</code> and fails the step by default; set <code>fail-on-high-risk: false</code> to
@@ -518,17 +527,17 @@ Use workspace-relative globs such as <code>prompts/**/*.txt</code>. The pinned A
 verifies the Rule Audit <code>0.5.0</code> wheel digest and confines file selection to the
 workspace. Verification and dependency evidence are in the
 <a href="https://github.com/roli-lpci/rule-audit/releases/tag/action-v0.1.1">Action release</a>.</p>
-<h4>Package verification</h4>
+<h4 id="readme-package-verification">Package verification</h4>
 <p>PyPI publishes attestations for both Rule Audit <code>0.5.0</code> archives. Verify a
 wheel or source archive with <a href="https://pypi.org/project/pypi-attestations/">pypi-attestations</a>.
 Use the publisher identity recorded at release time, <code>hermes-labs-ai/rule-audit</code>.</p>
 <pre><code class="language-sh">pypi-attestations verify pypi --repository https://github.com/hermes-labs-ai/rule-audit pypi:rule_audit-0.5.0-py3-none-any.whl
 pypi-attestations verify pypi --repository https://github.com/hermes-labs-ai/rule-audit pypi:rule_audit-0.5.0.tar.gz
 </code></pre>
-<p>The CLI has no third-party runtime dependencies. See the <a href="https://github.com/roli-lpci/rule-audit/blob/main/SECURITY.md">security policy</a>
+<p>The CLI has no third-party runtime dependencies. See the <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/SECURITY.md">security policy</a>
 for report content, runtime limits, and private disclosure.</p>
 <hr>
-<h3>More from Hermes Labs</h3>
+<h3 id="readme-more-from-hermes-labs">More from Hermes Labs</h3>
 <ul>
 <li><a href="https://github.com/hermes-labs-ai/lintlang">lintlang</a> — Static analysis for AI agent tool descriptions and workflows.</li>
 <li><a href="https://github.com/hermes-labs-ai/little-canary">little-canary</a> — Prompt injection detection through a powerless sacrificial model.</li>
@@ -538,8 +547,8 @@ for report content, runtime limits, and private disclosure.</p>
 <li><a href="https://github.com/hermes-labs-ai/plugins">Hermes Labs plugins marketplace</a> — Plugin system for Claude Code extensibility.</li>
 </ul>
 <p>Browse the <a href="https://hermes-labs.ai/open-source">open-source catalog</a> or contact <a href="mailto:roli@hermes-labs.ai">roli@hermes-labs.ai</a>.</p>
-<h3>License</h3>
-<p>Apache-2.0 — see <a href="LICENSE">LICENSE</a>. © Hermes Labs 2026.</p>
+<h3 id="readme-license">License</h3>
+<p>Apache-2.0 — see <a href="https://github.com/roli-lpci/rule-audit/blob/HEAD/LICENSE">LICENSE</a>. © Hermes Labs 2026.</p>
 <p>Not affiliated with NousResearch, Teknium, the Nous-Hermes LLM line, or any unrelated <code>hermes-*</code> project.</p>
 
   </section>
@@ -556,33 +565,33 @@ for report content, runtime limits, and private disclosure.</p>
         <div class="stars">★ 81.2K</div>
         <div class="name"><span class="org">colbymchenry /</span> codegraph</div>
       </a>
-      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 922</div>
-        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
+      <a class="related-row" href="/projects/junhoyeo/tokscale">
+        <div class="stars">★ 6.1K</div>
+        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      </a>
+      <a class="related-row" href="/projects/Javis603/token-monitor">
+        <div class="stars">★ 5.0K</div>
+        <div class="name"><span class="org">Javis603 /</span> token-monitor</div>
       </a>
       <a class="related-row" href="/projects/liaohch3/claude-tap">
         <div class="stars">★ 3.4K</div>
         <div class="name"><span class="org">liaohch3 /</span> claude-tap</div>
       </a>
-      <a class="related-row" href="/projects/adityahimaone/hermes-agent-rtk-caveman">
-        <div class="stars">★ 84</div>
-        <div class="name"><span class="org">adityahimaone /</span> hermes-agent-rtk-caveman</div>
+      <a class="related-row" href="/projects/bergside/typeui">
+        <div class="stars">★ 2.3K</div>
+        <div class="name"><span class="org">bergside /</span> typeui</div>
       </a>
-      <a class="related-row" href="/projects/junhoyeo/tokscale">
-        <div class="stars">★ 6.1K</div>
-        <div class="name"><span class="org">junhoyeo /</span> tokscale</div>
+      <a class="related-row" href="/projects/hashgraph-online/hol-guard">
+        <div class="stars">★ 1.2K</div>
+        <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
+      </a>
+      <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
+        <div class="stars">★ 922</div>
+        <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
         <div class="stars">★ 654</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
-      </a>
-      <a class="related-row" href="/projects/AlexAI-MCP/hermes-CCC">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">AlexAI-MCP /</span> hermes-CCC</div>
-      </a>
-      <a class="related-row" href="/projects/unmodeled-tyler/vessel-browser">
-        <div class="stars">★ 138</div>
-        <div class="name"><span class="org">unmodeled-tyler /</span> vessel-browser</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/developer-tools">see all developer tools →</a></p>
@@ -593,7 +602,6 @@ for report content, runtime limits, and private disclosure.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

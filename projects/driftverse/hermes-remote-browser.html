@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="driftverse/hermes-remote-browser — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Remote Browser lets a Hermes Agent running on a server connect to Chrome on another computer through a browser extension and relay. You choose which…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-remote-browser&amp;subtitle=Let+a+Hermes+Agent+on+a+server+use+the+Chrome+on+your+own+computer%2C+across+networks%2C+through+a+browser+extension+and+a+small+relay.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "integrations &amp; bridges", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-remote-browser" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "integrations & bridges",
+      "item": "https://hermesatlas.com/ecosystem/#integrations-bridges"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-remote-browser"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/driftverse/hermes-remote-browser",
   "codeRepository": "https://github.com/driftverse/hermes-remote-browser",
   "applicationCategory": "CommunicationApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "JavaScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "driftverse",
     "url": "https://github.com/driftverse"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">integrations &amp; bridges</a><span class="sep">/</span>hermes-remote-browser
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#integrations-bridges">integrations &amp; bridges</a><span class="sep">/</span>hermes-remote-browser
 </div>
 
 <main id="main">
@@ -155,19 +164,19 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Remote Browser</h2>
+    <h2 id="readme-hermes-remote-browser">Hermes Remote Browser</h2>
 <p><strong>Your agent lives on a server. Your logged-in browser doesn't.</strong></p>
 <p>Let a <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> on a home server or VPS use
 Chrome on your own computer, across networks, with the sessions you're already logged into.
 Your computer needs only a browser extension: no companion app, VPN client or inbound ports.</p>
-<h3>See it in action</h3>
-<p><a href="docs/demo.mp4"><img src="https://raw.githubusercontent.com/driftverse/hermes-remote-browser/main/docs/demo.gif" alt="26-second demo: Hermes controls a logged-in GitHub session in Chrome on a separate laptop" loading="lazy" decoding="async"></a></p>
-<p><a href="docs/demo.mp4?raw=1">Download the MP4</a>: a server-hosted Hermes agent uses Chrome on a separate laptop
+<h3 id="readme-see-it-in-action">See it in action</h3>
+<p><a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/demo.mp4"><img src="https://raw.githubusercontent.com/driftverse/hermes-remote-browser/HEAD/docs/demo.gif" alt="26-second demo: Hermes controls a logged-in GitHub session in Chrome on a separate laptop" loading="lazy" decoding="async"></a></p>
+<p><a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/demo.mp4?raw=1">Download the MP4</a>: a server-hosted Hermes agent uses Chrome on a separate laptop
 to find an existing GitHub issue, avoid creating a duplicate, and reopen it when asked.
 Playback is accelerated, pauses are cut, and audio is removed. Browser toolbar and desktop
 status details are covered. The recording uses the original <strong>Penny Bridge</strong> branding;
 this repo packages the bridge as <strong>Hermes Remote Browser</strong>.</p>
-<p><img src="https://raw.githubusercontent.com/driftverse/hermes-remote-browser/main/docs/preview.png" alt="Hermes Remote Browser: your agent runs on a server, it uses the Chrome on your laptop" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/driftverse/hermes-remote-browser/HEAD/docs/preview.png" alt="Hermes Remote Browser: your agent runs on a server, it uses the Chrome on your laptop" loading="lazy" decoding="async"></p>
 <ul>
 <li>Share tabs by moving them into the purple <strong>Hermes</strong> group. Other tabs stay out of reach.</li>
 <li>Switch access on yourself. It automatically switches off after your chosen interval and at browser start.</li>
@@ -175,15 +184,15 @@ this repo packages the bridge as <strong>Hermes Remote Browser</strong>.</p>
 </ul>
 <p>The server needs a public HTTPS hostname with websocket support. The extension currently installs
 through Chrome's <strong>Load unpacked</strong> flow. Page text and screenshots enter your Hermes conversation
-and may reach your model provider; read the <a href="#security-model">security model</a> before sharing sensitive tabs.</p>
-<p><a href="#quick-start">Quick start</a> · <a href="https://github.com/driftverse/hermes-remote-browser/blob/main/docs/cloudflare-setup.md">Cloudflare setup</a> ·
-<a href="https://github.com/driftverse/hermes-remote-browser/blob/main/docs/troubleshooting.md">Troubleshooting</a> · <a href="https://github.com/driftverse/hermes-remote-browser/blob/main/docs/first-run-test.md">First-run test</a></p>
-<h3>Try it and tell us what breaks</h3>
+and may reach your model provider; read the <a href="#readme-security-model">security model</a> before sharing sensitive tabs.</p>
+<p><a href="#readme-quick-start">Quick start</a> · <a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/cloudflare-setup.md">Cloudflare setup</a> ·
+<a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/troubleshooting.md">Troubleshooting</a> · <a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/first-run-test.md">First-run test</a></p>
+<h3 id="readme-try-it-and-tell-us-what-breaks">Try it and tell us what breaks</h3>
 <p>We're looking for the first five community testers running Hermes on a server and Chrome on a
-separate computer. Follow the <a href="https://github.com/driftverse/hermes-remote-browser/blob/main/docs/first-run-test.md">first-run checklist</a>, then
+separate computer. Follow the <a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/docs/first-run-test.md">first-run checklist</a>, then
 <a href="https://github.com/driftverse/hermes-remote-browser/issues/new?template=first-run.yml">report your result</a>.
 A failed setup report is useful too. Please leave out tokens, private page contents and pairing codes.</p>
-<h3>Quick start</h3>
+<h3 id="readme-quick-start">Quick start</h3>
 <p><strong>1. Install the plugin.</strong> Tell your Hermes agent:</p>
 <blockquote>
 <p>Install the Hermes plugin <a href="https://github.com/driftverse/hermes-remote-browser">https://github.com/driftverse/hermes-remote-browser</a> and set it up.</p>
@@ -205,7 +214,7 @@ unzipped <code>hermes-remote-browser-extension</code> folder. (The same files ar
 browser</strong>. Tell your agent "approve the browser code ABC-123" (Hermes asks you to confirm). Click
 <strong>Switch on</strong>.</p>
 <p>Done. Ask your agent to do something in your browser.</p>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <pre><code> Your computer                                 Your server
 ┌──────────────────────────┐                 ┌────────────────────────────────────────┐
 │ Chrome                   │   wss (out)     │ reverse proxy / tunnel (HTTPS)         │
@@ -235,7 +244,7 @@ using Hermes's own Python (it needs <code>aiohttp</code>, which Hermes already h
 per machine, and it keeps running across Hermes restarts. Paired browsers are kept in
 <code>~/.local/share/hermes-remote-browser</code>, so reinstalling the plugin doesn't unpair them.</li>
 </ul>
-<h3>What the agent can do</h3>
+<h3 id="readme-what-the-agent-can-do">What the agent can do</h3>
 <p>One tool, <code>remote_browser</code>, with these actions:</p>
 <table>
 <thead>
@@ -303,13 +312,13 @@ per machine, and it keeps running across Hermes restarts. Paired browsers are ke
 </tbody></table>
 <p>The bundled skill <code>remote-browser:remote-browser</code> tells the agent how to set things up and use
 the tool safely.</p>
-<h3>Requirements</h3>
+<h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>Hermes Agent with plugin support (tested on v0.22.5 on Linux; macOS should work)</li>
 <li>A public HTTPS hostname that forwards websockets to the relay's port</li>
 <li>Chrome (or another Chromium browser) <strong>116 or newer</strong> on your computer</li>
 </ul>
-<h3>Managing it</h3>
+<h3 id="readme-managing-it">Managing it</h3>
 <p>Optional command-line helper (works over the relay's control socket):</p>
 <pre><code class="language-bash">install -m 755 ~/.hermes/plugins/remote-browser/bin/remote-browser ~/.local/bin/
 remote-browser status          # connection, pending codes, paired browsers
@@ -319,7 +328,7 @@ remote-browser logs            # relay log
 </code></pre>
 <p>Update the plugin with <code>hermes plugins update remote-browser</code>. To pick up a new <code>relay.py</code>, stop
 the running relay (<code>pkill -f remote-browser/relay.py</code>); the next tool call starts the new one.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>Set these in the environment Hermes runs with (e.g. its service file):</p>
 <table>
 <thead>
@@ -345,7 +354,7 @@ the running relay (<code>pkill -f remote-browser/relay.py</code>); the next tool
 <td>Paired browsers, control socket, log</td>
 </tr>
 </tbody></table>
-<h3>Security model</h3>
+<h3 id="readme-security-model">Security model</h3>
 <p>Read this before using it with accounts that matter.</p>
 <p><strong>What runs on your server:</strong> one long-running background process, <code>relay.py</code>, started by the
 plugin. It listens on <code>127.0.0.1:9178</code> (only reachable through the HTTPS address you set up) and
@@ -374,14 +383,14 @@ The extension can't complete it. Pairing is the access control.</li>
 <code>mouse</code> action uses browser-level input through Chrome's debugger API. It does not move the
 operating-system cursor; a click-through page overlay shows where the agent is acting.</li>
 </ul>
-<h3>Limitations</h3>
+<h3 id="readme-limitations">Limitations</h3>
 <ul>
 <li>One connected browser at a time (a new connection replaces the old one).</li>
 <li>Some sites ignore scripted clicks/typing, and rich editors may not accept <code>type</code>.</li>
 <li><code>screenshot</code> brings the agent's tab to the front of its window.</li>
 <li>Pages Chrome protects (<code>chrome://</code>, the Web Store) can't be scripted.</li>
 </ul>
-<h3>Foreground when useful (1.1.1)</h3>
+<h3 id="readme-foreground-when-useful-111">Foreground when useful (1.1.1)</h3>
 <p>Tab focus is a per-action choice, not a site-name heuristic. Use <code>foreground: true</code> when opening
 chats, demonstrating something, or showing the user a result. Leave it false/omitted for quiet
 background research. Existing active tabs are not forcibly hidden by a background open.</p>
@@ -393,7 +402,7 @@ background research. Existing active tabs are not forcibly hidden by a backgroun
 and requests window focus. It preserves normal/maximized state otherwise. <code>focus</code> only accepts
 shared tabs and never navigates. OS focus-stealing restrictions may still apply. Reload the
 extension and refresh the Hermes process/tool schema to use these options.</p>
-<h3>Visible pointer and panel scrolling (1.1)</h3>
+<h3 id="readme-visible-pointer-and-panel-scrolling-11">Visible pointer and panel scrolling (1.1)</h3>
 <p>The purple <strong>Hermes</strong> pointer marks mouse movement, dragging, clicks and scrolling. Clicks
 show a ring; scrolls show a direction arrow. It cannot intercept clicks or focus, stays out of
 snapshot text, and disappears after 2.2 seconds of inactivity. It is a visual indicator, not
@@ -413,7 +422,7 @@ means input was dispatched, so verify the resulting snapshot. No-ref scroll rema
 <code>chrome://extensions</code>. Chrome may require approving the added debugger permission. Old Hermes
 processes may retain the old tool schema; start a fresh process/chat. No relay change is required.
 The source in <code>extension/</code> has this update; release downloads may lag until a new release is published.</p>
-<h4>Tests</h4>
+<h4 id="readme-tests">Tests</h4>
 <pre><code class="language-bash">node --test tests/input.test.cjs
 # Optional real isolated Chrome fixture; requires Chrome and Python websockets:
 python -m pip install websockets
@@ -422,7 +431,7 @@ python tests/browser_test.py
 <p>Set <code>CHROME_BIN</code> if Chrome isn't on PATH. The fixture creates a disposable profile and never uses
 your personal Chrome. Command-level debugger mocks plus real Chrome protocol tests do not alone
 prove every site's behaviour; test the installed extension after reloading.</p>
-<h3>Related projects</h3>
+<h3 id="readme-related-projects">Related projects</h3>
 <p>Other ways to connect Hermes to a browser, which may suit you better if Hermes runs on the same
 computer as your browser:</p>
 <ul>
@@ -432,8 +441,8 @@ computer as your browser:</p>
 </ul>
 <p>Hermes's built-in browser tools can also attach to Chrome over the DevTools port
 (<code>--remote-debugging-port</code>).</p>
-<h3>License</h3>
-<p>MIT, see <a href="LICENSE">LICENSE</a>. Not affiliated with Nous Research or Google.</p>
+<h3 id="readme-license">License</h3>
+<p>MIT, see <a href="https://github.com/driftverse/hermes-remote-browser/blob/HEAD/LICENSE">LICENSE</a>. Not affiliated with Nous Research or Google.</p>
 
   </section>
 </details>
@@ -445,37 +454,37 @@ computer as your browser:</p>
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 409</div>
-        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
-      </a>
-      <a class="related-row" href="/projects/teknium1/hermes-miniverse">
-        <div class="stars">★ 59</div>
-        <div class="name"><span class="org">teknium1 /</span> hermes-miniverse</div>
-      </a>
-      <a class="related-row" href="/projects/Ridwannurudeen/hermes-council">
-        <div class="stars">★ 55</div>
-        <div class="name"><span class="org">Ridwannurudeen /</span> hermes-council</div>
-      </a>
-      <a class="related-row" href="/projects/gizdusum/hermes-blockchain-oracle">
-        <div class="stars">★ 6</div>
-        <div class="name"><span class="org">gizdusum /</span> hermes-blockchain-oracle</div>
-      </a>
-      <a class="related-row" href="/projects/kevinmarmstrong/hermes-claude-code-rc">
-        <div class="stars">★ 4</div>
-        <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
-      </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
         <div class="stars">★ 773</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/chainbase-labs/Agentkey">
+        <div class="stars">★ 695</div>
+        <div class="name"><span class="org">chainbase-labs /</span> Agentkey</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
         <div class="stars">★ 487</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
+      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
+        <div class="stars">★ 409</div>
+        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/fish-audio-hermes">
+        <div class="stars">★ 366</div>
+        <div class="name"><span class="org">100yenadmin /</span> fish-audio-hermes</div>
+      </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
         <div class="stars">★ 243</div>
         <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
+      </a>
+      <a class="related-row" href="/projects/sandbaseai/cli">
+        <div class="stars">★ 184</div>
+        <div class="name"><span class="org">sandbaseai /</span> cli</div>
+      </a>
+      <a class="related-row" href="/projects/xP3ta/hermes-console">
+        <div class="stars">★ 155</div>
+        <div class="name"><span class="org">xP3ta /</span> hermes-console</div>
       </a>
     </div>
     
@@ -486,7 +495,6 @@ computer as your browser:</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

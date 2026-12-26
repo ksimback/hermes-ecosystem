@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="hermes-labs-ai/hermeneutic — Hermes Atlas">
-<meta name="twitter:description" content="Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermeneutic&amp;subtitle=Turn+corrections+from+AI+agent+logs+into+guidance+for+similar+tasks.+Local+memory+with+semantic+retrieval%2C+prompt-context+hooks%2C+and+response+checks.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermeneutic" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermeneutic"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Hermeneutic is a preview tool for turning an agent’s original instruction and correction into a reviewable lesson candidate. After a human reviewer signs and confirms it, a fresh agent can retrieve the lesson for a later instruction, assess whether it applies, and adjust its action.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/hermeneutic",
   "codeRepository": "https://github.com/hermes-labs-ai/hermeneutic",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>hermeneutic
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>hermeneutic
 </div>
 
 <main id="main">
@@ -157,13 +166,13 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>Hermeneutic</h2>
-<img src="https://raw.githubusercontent.com/hermes-labs-ai/hermeneutic/v0.1.18a1/assets/hermeneutic-banner.jpg" alt="Hermeneutic — understanding in between" width="900">
+<h2 id="readme-hermeneutic">Hermeneutic</h2>
+<img src="https://raw.githubusercontent.com/hermes-labs-ai/hermeneutic/v0.1.18a1/assets/hermeneutic-banner.jpg" alt="Hermeneutic — understanding in between" width="900" loading="lazy" decoding="async">
 
 <p><strong>Carry the meaning of a correction into the next task.</strong></p>
 <p>Preview: attributed, scoped correction memory for coding agents.</p>
 <p>by <a href="https://hermes-labs.ai">Hermes Labs</a></p>
-<p><a href="https://pypi.org/project/hermeneutic/">PyPI</a> · <a href="#try-correction-memory">Try correction memory</a> · <a href="#use-it-in-a-fresh-agent-session">Host workflow</a> · <a href="#try-the-gate">Try the draft gate in your browser</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/integrations/README.md">Integrations</a></p>
+<p><a href="https://pypi.org/project/hermeneutic/">PyPI</a> · <a href="#readme-try-correction-memory">Try correction memory</a> · <a href="#readme-use-it-in-a-fresh-agent-session">Host workflow</a> · <a href="#readme-try-the-gate">Try the draft gate in your browser</a> · <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/integrations/README.md">Integrations</a></p>
 </div>
 
 <p>You ask an agent to wash the dishes. It washes only the dishes in the sink. You
@@ -189,17 +198,17 @@ lesson context, even with an explicit interpretation. See <a href="https://githu
 </thead>
 <tbody><tr>
 <td>Carry a correction into another session</td>
-<td><a href="#try-correction-memory">Preview 0.1.18a1</a> · inspect and confirm a fictional lesson</td>
-<td><a href="#use-it-in-a-fresh-agent-session">Check its scope in a fresh session</a></td>
+<td><a href="#readme-try-correction-memory">Preview 0.1.18a1</a> · inspect and confirm a fictional lesson</td>
+<td><a href="#readme-use-it-in-a-fresh-agent-session">Check its scope in a fresh session</a></td>
 </tr>
 <tr>
 <td>Review a draft for unsupported certainty</td>
-<td><a href="#try-the-gate">Stable 0.1.17</a> · compare a risky claim with a neutral draft</td>
+<td><a href="#readme-try-the-gate">Stable 0.1.17</a> · compare a risky claim with a neutral draft</td>
 <td>Run the gate before sending each draft</td>
 </tr>
 </tbody></table>
 <p>Use a separate Python environment for each release. The gate checks wording. Only the preview workflow below derives and confirms lessons.</p>
-<h3>Try correction memory</h3>
+<h3 id="readme-try-correction-memory">Try correction memory</h3>
 <p>Install preview <strong>0.1.18a1</strong> with Python 3.10+. Approval also requires
 OpenSSH <code>ssh-keygen</code> with <code>-Y sign</code> and <code>-Y verify</code> support.</p>
 <pre><code class="language-sh">python3 -m venv .venv
@@ -263,7 +272,7 @@ These candidates also require signed approval. Sparse cues can return a <code>we
 that needs particular scrutiny. A matching cue is still only a candidate for
 applicability. For a standing instruction that needs no
 provenance, a maintained AGENTS.md rule can be simpler.</p>
-<h3>Use it in a fresh agent session</h3>
+<h3 id="readme-use-it-in-a-fresh-agent-session">Use it in a fresh agent session</h3>
 <p>The host owns the loop from a correction to changed behavior:</p>
 <ol>
 <li>Preserve the original episode with <code>mine</code> or another supported source.</li>
@@ -308,7 +317,7 @@ host prompts, not physical chores or real repository changes. The
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/evals/lesson-transfer/README.md">evaluation guide</a> separates public design,
 frozen validation, and additional counterfactual evidence; inspect those
 receipts before interpreting a transfer claim.</p>
-<h3>Use your own corrections</h3>
+<h3 id="readme-use-your-own-corrections">Use your own corrections</h3>
 <p>Mine logs you own and keep the resulting corpus and lesson memory private.
 For Codex:</p>
 <pre><code class="language-sh">umask 077
@@ -330,7 +339,7 @@ exposes missed paraphrases and irrelevant candidates in raw episode search.
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/v0.1.18a1/evals/correction-memory/fresh-session-0.1.15.json">0.1.15 fresh-session tool-use check</a>
 measure narrower behavior. Retrieval counts and successful tool calls do not
 establish downstream lesson application or general improvement across users.</p>
-<h3>Try the gate</h3>
+<h3 id="readme-try-the-gate">Try the gate</h3>
 <p><a href="https://molab.marimo.io/github/hermes-labs-ai/hermeneutic/blob/main/examples/draft_review.py/wasm">Edit a fictional release update in your browser</a>
 with stable Hermeneutic 0.1.15. Compare “Done. All tests passed.” with a
 narrower report, then try <strong>Blind spot</strong> to see an unsupported claim pass.
@@ -351,7 +360,7 @@ true. Review the finding, add evidence, or revise the draft.</p>
 to run the stable draft gate alongside LintLang and capture a single JSON receipt.
 A <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/examples/support-agent-release/README.md#run-it-on-pull-requests">reusable GitHub workflow</a>
 runs the same check on pull requests in your repository.</p>
-<h3>Structured draft reports</h3>
+<h3 id="readme-structured-draft-reports">Structured draft reports</h3>
 <p>The optional structured interface uses the same gate without parsing terminal
 prose:</p>
 <pre><code class="language-python">from hermeneutic import check_draft
@@ -367,7 +376,7 @@ default; <code>--include-text</code> or <code>to_dict(include_text=True)</code> 
 snippets. See the <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/gate-json.md">report contract</a>. The optional
 <a href="https://github.com/hermes-labs-ai/hermeneutic/blob/main/docs/THEORY.md">Python Router</a> composes caller-selected review and repair stages
 and is separate from lesson memory and the offline gate.</p>
-<h3>Experimental language mapping</h3>
+<h3 id="readme-experimental-language-mapping">Experimental language mapping</h3>
 <p>This package is a preview; draft-gate language mapping also remains experimental.
 Adapters for Korean (<code>ko</code>), Chinese (<code>zh</code>), Japanese (<code>ja</code>), Turkish (<code>tr</code>),
 German (<code>de</code>), French (<code>fr</code>), Spanish (<code>es</code>), and Portuguese (<code>pt</code>) map vocabulary
@@ -399,37 +408,37 @@ real-language coverage or justify enforcement.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -440,7 +449,6 @@ real-language coverage or justify enforcement.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

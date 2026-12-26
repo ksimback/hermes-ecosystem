@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="builderz-labs/mission-control — Hermes Atlas">
-<meta name="twitter:description" content="Mission Control is a self-hosted control plane for operating AI agents, with a local dashboard backed by SQLite. It supports task dispatch and review, agent…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=mission-control&amp;subtitle=Self-hosted+control+plane+for+AI+agents%3A+dispatch+tasks%2C+review+runs%2C+track+spend%2C+and+operate+OpenClaw%2C+Claude+Code%2C+Codex%2C+and+other+runtimes.&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "multi-agent &amp; orchestration", "item": "https://hermesatlas.com/lists/multi-agent-frameworks" },
-    { "@type": "ListItem", "position": 3, "name": "mission-control" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "multi-agent & orchestration",
+      "item": "https://hermesatlas.com/lists/multi-agent-frameworks"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "mission-control"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/builderz-labs/mission-control",
   "codeRepository": "https://github.com/builderz-labs/mission-control",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "TypeScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "builderz-labs",
     "url": "https://github.com/builderz-labs"
   },
@@ -53,7 +62,7 @@
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6611
+    "userInteractionCount": 6610
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -157,7 +166,7 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>Mission Control</h2>
+<h2 id="readme-mission-control">Mission Control</h2>
 <p>Self-hosted control plane for operating AI agents.</p>
 <p>Dispatch tasks, inspect runs, review failures, track spend, and coordinate agent runtimes
 from one local dashboard backed by SQLite.</p>
@@ -165,18 +174,17 @@ from one local dashboard backed by SQLite.</p>
 It works with OpenClaw, Claude Code, Codex, and other runtimes - it is not part of any one of them.</p>
 <p><a href="https://github.com/builderz-labs/mission-control/actions/workflows/quality-gate.yml"><img src="https://github.com/builderz-labs/mission-control/actions/workflows/quality-gate.yml/badge.svg" alt="Quality Gate" loading="lazy" decoding="async"></a>
 <a href="https://github.com/builderz-labs/mission-control/releases"><img src="https://img.shields.io/github/v/release/builderz-labs/mission-control" alt="Release" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/builderz-labs/mission-control/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://github.com/sponsors/builderz-labs"><img src="https://img.shields.io/github/sponsors/builderz-labs?label=Sponsor" alt="Sponsor" loading="lazy" decoding="async"></a></p>
-<img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-overview.png" alt="Mission Control overview dashboard with active sessions, live activity, fleet status per runtime, and the task pipeline" width="900">
+<img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-overview.png" alt="Mission Control overview dashboard with active sessions, live activity, fleet status per runtime, and the task pipeline" width="900" loading="lazy" decoding="async">
 
 </div>
 
 <blockquote>
-<p>[!WARNING]
-Mission Control is alpha software. APIs, schemas, and configuration may change between
-releases. Read the <a href="#security-boundary">security guidance</a> before exposing it to a network.</p>
+<p><strong>Warning:</strong> Mission Control is alpha software. APIs, schemas, and configuration may change between
+releases. Read the <a href="#readme-security-boundary">security guidance</a> before exposing it to a network.</p>
 </blockquote>
-<h3>Start locally</h3>
+<h3 id="readme-start-locally">Start locally</h3>
 <p>Node.js 22 or newer (24 LTS recommended; <code>.nvmrc</code> pins 24, matching the Docker image) and pnpm are required for a source install.</p>
 <pre><code class="language-bash">git clone https://github.com/builderz-labs/mission-control.git
 cd mission-control
@@ -190,7 +198,7 @@ pnpm install
 pnpm dev
 </code></pre>
 <p>Windows users can run <code>./install.ps1 -Mode local</code> in PowerShell.</p>
-<h4>Start with Docker</h4>
+<h4 id="readme-start-with-docker">Start with Docker</h4>
 <pre><code class="language-bash">docker compose up
 </code></pre>
 <p>Compose publishes the dashboard on <code>127.0.0.1:3000</code> only. Set <code>MC_BIND=0.0.0.0</code>
@@ -202,9 +210,9 @@ docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/builderz-labs/mission-control:lat
 <p>Use the hardened Compose overlay for a network-accessible deployment:</p>
 <pre><code class="language-bash">docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d
 </code></pre>
-<p>The <a href="https://github.com/builderz-labs/mission-control/blob/main/docs/deployment.md">deployment guide</a> covers persistent data, TLS termination,
+<p>The <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/deployment.md">deployment guide</a> covers persistent data, TLS termination,
 gateway connectivity, and standalone builds.</p>
-<h3>Get it installed for you</h3>
+<h3 id="readme-get-it-installed-for-you">Get it installed for you</h3>
 <p>Self-hosting Mission Control stays free and open source. Builderz offers a fixed-scope
 $750 install sprint if you would rather have us set Mission Control up. The sprint
 covers a Docker or standalone install on one machine you own, local or a server,
@@ -213,7 +221,7 @@ runtime or gateway, and a short written handover. This is an install, not a
 security audit or a penetration test. Scope is agreed in writing before you pay.</p>
 <p>Details: <a href="https://builderz.dev/mission-control">builderz.dev/mission-control</a> or
 <a href="mailto:hello@builderz.dev">hello@builderz.dev</a>.</p>
-<h3>What Mission Control governs</h3>
+<h3 id="readme-what-mission-control-governs">What Mission Control governs</h3>
 <p>The control plane sits above agent runtimes. It does not replace their reasoning or tool
 loops. It gives operators one place to see and govern the work around those loops.</p>
 <table>
@@ -253,13 +261,13 @@ Shared workspaces can use deployment-level runtime integrations. Strict workspac
 those integrations until the underlying resources carry workspace ownership. A gateway is
 optional for task, project, agent, scheduler, webhook, alert, and cost work; live session
 messaging needs a connected runtime gateway.</p>
-<h3>Operator field notes</h3>
+<h3 id="readme-operator-field-notes">Operator field notes</h3>
 <p>Dashboards compress a sequence into current state. When a run needs review, record the
 identity, task, tool call, approval, result, and verification evidence before changing it.
 Keep unresolved items distinct from accepted risk.</p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/operator-field-notes.webp" alt="Mission Control operator field notes" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/operator-field-notes.webp" alt="Mission Control operator field notes" loading="lazy" decoding="async"></p>
 <p>Logs show what ran. A completion receipt or inspected artifact shows what finished.</p>
-<h3>Pick the right fit</h3>
+<h3 id="readme-pick-the-right-fit">Pick the right fit</h3>
 <p>Use Mission Control when multiple agents or runtimes make it hard to answer who owns a
 task, what executed, which result passed review, or where spend and failures accumulated.</p>
 <p>It is probably the wrong tool when:</p>
@@ -271,9 +279,9 @@ task, what executed, which result passed review, or where spend and failures acc
 </ul>
 <p>Adapters and observation surfaces cover OpenClaw, Claude Code, Codex,
 CrewAI, LangGraph, AutoGen, and Claude SDK workflows. Adapter depth varies by runtime; see
-<a href="https://github.com/builderz-labs/mission-control/blob/main/docs/agent-setup.md">agent setup</a> and <a href="https://github.com/builderz-labs/mission-control/blob/main/docs/cli-integration.md">CLI integration</a> before
+<a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/agent-setup.md">agent setup</a> and <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/cli-integration.md">CLI integration</a> before
 assuming feature parity.</p>
-<h3>Connect an agent</h3>
+<h3 id="readme-connect-an-agent">Connect an agent</h3>
 <p>The shortest gateway-free loop uses the REST API. Export the URL and API key shown in
 Settings:</p>
 <pre><code class="language-bash">export MC_URL=http://localhost:3000
@@ -294,41 +302,41 @@ curl -s -X POST "$MC_URL/api/tasks" \
 <pre><code class="language-bash">curl -s "$MC_URL/api/tasks/queue?agent=scout" \
   -H "Authorization: Bearer $MC_API_KEY"
 </code></pre>
-<p>Continue with the <a href="https://github.com/builderz-labs/mission-control/blob/main/docs/quickstart.md">first-agent quickstart</a> for heartbeats, task results,
+<p>Continue with the <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/quickstart.md">first-agent quickstart</a> for heartbeats, task results,
 queue behavior, CLI equivalents, and MCP setup.</p>
-<h4>CLI</h4>
+<h4 id="readme-cli">CLI</h4>
 <pre><code class="language-bash">pnpm mc agents list --json
 pnpm mc tasks queue --agent scout --json
 pnpm mc events watch --types agent,task
 </code></pre>
-<h4>MCP server</h4>
+<h4 id="readme-mcp-server">MCP server</h4>
 <pre><code class="language-bash">claude mcp add mission-control -- \
   env MC_URL=http://127.0.0.1:3000 MC_API_KEY=replace-with-your-api-key \
   node /absolute/path/to/mission-control/scripts/mc-mcp-server.cjs
 </code></pre>
-<p>Use the <a href="https://github.com/builderz-labs/mission-control/blob/main/docs/cli-agent-control.md">CLI and MCP reference</a> for the current command and tool
-surface. The REST contract lives in <a href="https://github.com/builderz-labs/mission-control/blob/main/openapi.json"><code>openapi.json</code></a>. A running instance serves
+<p>Use the <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/cli-agent-control.md">CLI and MCP reference</a> for the current command and tool
+surface. The REST contract lives in <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/openapi.json"><code>openapi.json</code></a>. A running instance serves
 the interactive reference at <code>/docs</code> and the OpenAPI JSON at <code>/api/docs</code>.</p>
-<h3>Product surfaces</h3>
-<h4>Tasks and quality review</h4>
+<h3 id="readme-product-surfaces">Product surfaces</h3>
+<h4 id="readme-tasks-and-quality-review">Tasks and quality review</h4>
 <p>The task board tracks work through inbox, assignment, execution, review, quality review,
 and completion. Aegis review requires an approval record before a task reaches done.</p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-tasks.png" alt="Mission Control task board with assigned, in-progress, and review columns of agent tasks" loading="lazy" decoding="async"></p>
-<h4>Agents and runtimes</h4>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-tasks.png" alt="Mission Control task board with assigned, in-progress, and review columns of agent tasks" loading="lazy" decoding="async"></p>
+<h4 id="readme-agents-and-runtimes">Agents and runtimes</h4>
 <p>Agent views combine registration state, heartbeats, sessions, configuration, local runtime
 discovery, and workspace files.</p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-agents.png" alt="Mission Control agents panel showing a five-agent squad with roles, heartbeats, and workspace conventions" loading="lazy" decoding="async"></p>
-<h4>Memory and skills</h4>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-agents.png" alt="Mission Control agents panel showing a five-agent squad with roles, heartbeats, and workspace conventions" loading="lazy" decoding="async"></p>
+<h4 id="readme-memory-and-skills">Memory and skills</h4>
 <p>The memory browser and relationship graph inspect filesystem-backed memory and linked
 session knowledge. The Skills Hub discovers local skill roots and scans registry content
 before installation.</p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-memory.png" alt="Mission Control memory browser rendering a markdown agent note with wiki-style links between memory files" loading="lazy" decoding="async"></p>
-<h4>Schedules and activity</h4>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-memory.png" alt="Mission Control memory browser rendering a markdown agent note with wiki-style links between memory files" loading="lazy" decoding="async"></p>
+<h4 id="readme-schedules-and-activity">Schedules and activity</h4>
 <p>Recurring task templates create dated work on a cron schedule. The activity stream combines
 agent, task, and system events for operator review.</p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-cron.png" alt="Mission Control cron management calendar with scheduled jobs across the week" loading="lazy" decoding="async"></p>
-<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/mission-control-activity.png" alt="Mission Control activity stream with per-agent status and heartbeat events" loading="lazy" decoding="async"></p>
-<h3>Documentation</h3>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-cron.png" alt="Mission Control cron management calendar with scheduled jobs across the week" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/mission-control-activity.png" alt="Mission Control activity stream with per-agent status and heartbeat events" loading="lazy" decoding="async"></p>
+<h3 id="readme-documentation">Documentation</h3>
 <table>
 <thead>
 <tr>
@@ -337,47 +345,47 @@ agent, task, and system events for operator review.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/quickstart.md">Quickstart</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/quickstart.md">Quickstart</a></td>
 <td>Register an agent and run the first task loop</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/agent-setup.md">Agent setup</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/agent-setup.md">Agent setup</a></td>
 <td>Sources, identities, SOUL files, and heartbeats</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/orchestration.md">Orchestration</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/orchestration.md">Orchestration</a></td>
 <td>Dispatch, handoffs, workflows, and review gates</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/cli-agent-control.md">CLI and MCP</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/cli-agent-control.md">CLI and MCP</a></td>
 <td>Headless commands and agent tools</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/cli-integration.md">CLI integration</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/cli-integration.md">CLI integration</a></td>
 <td>Claude Code, Codex, and gateway-free connections</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/deployment.md">Deployment</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/deployment.md">Deployment</a></td>
 <td>Local, Docker, standalone, reverse proxy, and VPS setup</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/SECURITY-HARDENING.md">Security hardening</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/SECURITY-HARDENING.md">Security hardening</a></td>
 <td>Network, container, CSP, and secret controls</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/SUPPORT.md">Support</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/SUPPORT.md">Support</a></td>
 <td>Questions, bugs, feature proposals, and security-report routing</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/docs/openclaw-config-compatibility.md">OpenClaw compatibility</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/openclaw-config-compatibility.md">OpenClaw compatibility</a></td>
 <td>Config and state-directory behavior</td>
 </tr>
 <tr>
-<td><a href="https://github.com/builderz-labs/mission-control/blob/main/RELEASE.md">Release process</a></td>
+<td><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/RELEASE.md">Release process</a></td>
 <td>Versioning, tags, images, and release checks</td>
 </tr>
 </tbody></table>
-<h3>Architecture</h3>
+<h3 id="readme-architecture">Architecture</h3>
 <pre><code class="language-text">Web UI ─┐
 CLI ────┼── auth ─ dispatch ─ events ─ policy ─ receipts
 MCP ────┤                                      │
@@ -421,20 +429,20 @@ REST ───┘                         SQLite + agent runtimes
 </tbody></table>
 <p>Runtime data defaults to <code>.data/</code>. Set <code>MISSION_CONTROL_DATA_DIR</code> to an absolute persistent
 path for standalone deployments. The complete environment contract is in
-<a href=".env.example"><code>.env.example</code></a>.</p>
-<h3>Security boundary</h3>
+<a href="https://github.com/builderz-labs/mission-control/blob/HEAD/.env.example"><code>.env.example</code></a>.</p>
+<h3 id="readme-security-boundary">Security boundary</h3>
 <ul>
 <li>Keep Mission Control on a trusted network unless a TLS reverse proxy and
 <code>MC_ALLOWED_HOSTS</code> are configured.</li>
 <li>Replace or securely store generated credentials before broader access.</li>
 <li>Use the hardened Compose overlay for production-like container deployments.</li>
 <li>Treat agent messages, skill packages, webhooks, and MCP content as untrusted input.</li>
-<li>Report vulnerabilities through <a href="https://github.com/builderz-labs/mission-control/blob/main/SECURITY.md">SECURITY.md</a>, not a public issue.</li>
+<li>Report vulnerabilities through <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/SECURITY.md">SECURITY.md</a>, not a public issue.</li>
 </ul>
 <p>Access controls and security inspection surfaces are included, but alpha status
-still applies. Read <a href="https://github.com/builderz-labs/mission-control/blob/main/docs/SECURITY-HARDENING.md">SECURITY-HARDENING.md</a> before relying on a
+still applies. Read <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/docs/SECURITY-HARDENING.md">SECURITY-HARDENING.md</a> before relying on a
 network-accessible deployment.</p>
-<h3>Develop</h3>
+<h3 id="readme-develop">Develop</h3>
 <pre><code class="language-bash">pnpm install --frozen-lockfile
 pnpm lint
 pnpm typecheck
@@ -472,30 +480,30 @@ pnpm api:parity
 <td>Quote <code>AUTH_PASS</code> or use <code>AUTH_PASS_B64</code></td>
 </tr>
 </tbody></table>
-<p>See <a href="https://github.com/builderz-labs/mission-control/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for contribution scope, coding standards, and review
-expectations. Community conduct is defined in <a href="https://github.com/builderz-labs/mission-control/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>.</p>
-<h3>Project status and support</h3>
-<p>Release notes live in <a href="https://github.com/builderz-labs/mission-control/blob/main/CHANGELOG.md">CHANGELOG.md</a>. Open issues are the current roadmap;
+<p>See <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a> for contribution scope, coding standards, and review
+expectations. Community conduct is defined in <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>.</p>
+<h3 id="readme-project-status-and-support">Project status and support</h3>
+<p>Release notes live in <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a>. Open issues are the current roadmap;
 the project does not promise dates for unassigned work.</p>
 <ul>
 <li>Bugs and feature proposals: <a href="https://github.com/builderz-labs/mission-control/issues">GitHub Issues</a></li>
-<li>Vulnerabilities: <a href="https://github.com/builderz-labs/mission-control/blob/main/SECURITY.md">private reporting instructions</a></li>
+<li>Vulnerabilities: <a href="https://github.com/builderz-labs/mission-control/blob/HEAD/SECURITY.md">private reporting instructions</a></li>
 <li>Builderz Labs: <a href="https://builderz.dev">builderz.dev</a></li>
 <li>Paid integration: Builderz can connect Mission Control to your own ticketing, CRM, or internal tools as a scoped project. See <a href="https://builderz.dev/ai-agent-development">AI agent development</a>.</li>
 <li>Maintained by <a href="https://nyk.dev">Nyk</a>. Sponsor <a href="https://github.com/sponsors/0xNyk">Nyk</a> or <a href="https://github.com/sponsors/builderz-labs">Builderz Labs</a>. Follow <a href="https://x.com/nykdotdev">@nykdotdev</a>.</li>
 </ul>
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/star-history-dark.svg">
-    <img src="https://raw.githubusercontent.com/builderz-labs/mission-control/main/docs/star-history-light.svg" alt="Mission Control star history" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/star-history-dark.svg">
+    <img src="https://raw.githubusercontent.com/builderz-labs/mission-control/HEAD/docs/star-history-light.svg" alt="Mission Control star history" width="600" loading="lazy" decoding="async">
   </picture>
 </p>
 
-<h3>Built by Builderz</h3>
+<h3 id="readme-built-by-builderz">Built by Builderz</h3>
 <p><a href="https://builderz.dev">Builderz</a> is a Solana and AI engineering studio. This repository is public software from the <a href="https://github.com/builderz-labs">Builderz Labs</a> organization.</p>
 <p>Maintained by <a href="https://nyk.dev">Nyk</a>. <a href="https://github.com/sponsors/0xNyk">Sponsor ongoing open-source maintenance</a> or follow <a href="https://x.com/nykdotdev">@nykdotdev</a>.</p>
-<h3>License</h3>
-<p><a href="LICENSE">MIT</a> © 2026 <a href="https://github.com/builderz-labs">Builderz Labs</a></p>
+<h3 id="readme-license">License</h3>
+<p><a href="https://github.com/builderz-labs/mission-control/blob/HEAD/LICENSE">MIT</a> © 2026 <a href="https://github.com/builderz-labs">Builderz Labs</a></p>
 
   </section>
 </details>
@@ -507,37 +515,37 @@ the project does not promise dates for unassigned work.</p>
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/swarmclawai/swarmclaw">
-        <div class="stars">★ 732</div>
-        <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
+      <a class="related-row" href="/projects/rlaope/oh-my-hermes">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">rlaope /</span> oh-my-hermes</div>
       </a>
-      <a class="related-row" href="/projects/howdymary/hermes-agent-metaharness">
-        <div class="stars">★ 120</div>
-        <div class="name"><span class="org">howdymary /</span> hermes-agent-metaharness</div>
+      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
       </a>
-      <a class="related-row" href="/projects/runtimenoteslabs/gladiator">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">runtimenoteslabs /</span> gladiator</div>
+      <a class="related-row" href="/projects/Orkas-AI/Orkas">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">Orkas-AI /</span> Orkas</div>
       </a>
-      <a class="related-row" href="/projects/1ilkhamov/opencode-hermes-multiagent">
-        <div class="stars">★ 203</div>
-        <div class="name"><span class="org">1ilkhamov /</span> opencode-hermes-multiagent</div>
-      </a>
-      <a class="related-row" href="/projects/linke-ai/hermes-agent-team">
-        <div class="stars">★ 191</div>
-        <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
-      </a>
-      <a class="related-row" href="/projects/agent37-platform/minions">
-        <div class="stars">★ 634</div>
-        <div class="name"><span class="org">agent37-platform /</span> minions</div>
+      <a class="related-row" href="/projects/tutti-os/tutti">
+        <div class="stars">★ 4.0K</div>
+        <div class="name"><span class="org">tutti-os /</span> tutti</div>
       </a>
       <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">
         <div class="stars">★ 747</div>
         <div class="name"><span class="org">shannhk /</span> hermes-agent-control-room</div>
       </a>
-      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
-        <div class="stars">★ 5.5K</div>
-        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
+      <a class="related-row" href="/projects/swarmclawai/swarmclaw">
+        <div class="stars">★ 732</div>
+        <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
+      </a>
+      <a class="related-row" href="/projects/agent37-platform/minions">
+        <div class="stars">★ 634</div>
+        <div class="name"><span class="org">agent37-platform /</span> minions</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/hermes-teammates">
+        <div class="stars">★ 217</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-teammates</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/multi-agent-frameworks">see all multi-agent &amp; orchestration →</a></p>
@@ -548,7 +556,6 @@ the project does not promise dates for unassigned work.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

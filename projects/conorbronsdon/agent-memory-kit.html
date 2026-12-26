@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=agent-memory-kit&amp;subtitle=The+curation+pass+for+agent+memory%3A+a+thin%2C+file-based+loop+that+finds+rot+and+contradictions+and+proposes+evidence-cited+diffs+you+review.+Markdown+in%2C+JSON+out%2C+no+database.+The+&amp;kind=project+%C2%B7+memory">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=agent-memory-kit&amp;subtitle=The+curation+pass+for+agent+memory%3A+a+thin%2C+file-based+loop+that+finds+rot+and+contradictions+and+proposes+evidence-cited+diffs+you+review.+Markdown+in%2C+JSON+out%2C+no+database.%E2%80%A6&amp;kind=project+%C2%B7+memory">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta name="twitter:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=agent-memory-kit&amp;subtitle=The+curation+pass+for+agent+memory%3A+a+thin%2C+file-based+loop+that+finds+rot+and+contradictions+and+proposes+evidence-cited+diffs+you+review.+Markdown+in%2C+JSON+out%2C+no+database.+The+&amp;kind=project+%C2%B7+memory">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "memory &amp; context", "item": "https://hermesatlas.com/lists/best-memory-providers" },
-    { "@type": "ListItem", "position": 3, "name": "agent-memory-kit" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "memory & context",
+      "item": "https://hermesatlas.com/lists/best-memory-providers"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "agent-memory-kit"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Shell",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
@@ -157,17 +166,17 @@
   <section class="readme" data-nosnippet>
     <div align="center">
 
-<h2>agent-memory-kit</h2>
+<h2 id="readme-agent-memory-kit">agent-memory-kit</h2>
 <blockquote>
 <p><strong>Maintenance mode.</strong> This project is stable and receives security fixes. New features aren't planned, but issues and pull requests are still welcome.</p>
 </blockquote>
-<p><a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
+<p><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-memory-kit"><img src="https://img.shields.io/badge/Podcast-Chain_of_Thought-purple?style=flat-square" alt="Podcast" loading="lazy" decoding="async"></a>
 <a href="https://x.com/ConorBronsdon"><img src="https://img.shields.io/badge/X-@ConorBronsdon-black?style=flat-square&amp;logo=x" alt="X" loading="lazy" decoding="async"></a></p>
 </div>
 
 <hr>
-<p><img src="https://raw.githubusercontent.com/conorbronsdon/agent-memory-kit/main/docs/demo.gif" alt="A /dream lint pass in Claude Code: structural checks over the memory store, then evidence-cited proposals — synthetic fixture data from examples/lint-pass" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/conorbronsdon/agent-memory-kit/HEAD/docs/demo.gif" alt="A /dream lint pass in Claude Code: structural checks over the memory store, then evidence-cited proposals — synthetic fixture data from examples/lint-pass" loading="lazy" decoding="async"></p>
 <p>I gave my coding agent a memory. Two weeks later it was lying to me. Not corrupted, not lost: confidently wrong. A vendor approval it still called "pending" a week after it cleared. Two workflow rules that contradicted each other, both loaded into every session.</p>
 <p>Everyone is building agent memory. Almost nobody is building the part that keeps it true. A memory store with no curator does not fade gracefully. It rots, and a confidently-stated stale fact is worse than no memory at all.</p>
 <p>This is the curation loop, on its own — the memory-hygiene leg of trust infrastructure for agents. Plain markdown and JSON. No vector store, no database, no SaaS. Five slash commands you can drop into Claude Code (or any agent that runs a prompt as a procedure) in two minutes.</p>
@@ -198,8 +207,8 @@
 <p><code>/end</code> and <code>/start</code> run every session. <code>/dream</code> runs weekly-ish. <code>/update</code> is a lightweight mid-session checkpoint.</p>
 <p>Two curators ship today: <code>rot</code> (does each memory still match the world?) and <code>lint</code> (is the store itself well-formed: index in sync, no duplicates, no contradictions, no dead references?). Run them as <code>/dream rot</code> and <code>/dream lint</code>.</p>
 <p>Capture has a demo moment. Curation does not. It just quietly stops your agent from being confidently wrong next week. That is the whole bet.</p>
-<p><strong><a href="examples/">See it work</a></strong> below, or jump to the <strong><a href="#quickstart">2-minute quickstart</a></strong>.</p>
-<h3>See it work</h3>
+<p><strong><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/examples/">See it work</a></strong> below, or jump to the <strong><a href="#readme-quickstart">2-minute quickstart</a></strong>.</p>
+<h3 id="readme-see-it-work">See it work</h3>
 <p><code>examples/</code> ships a synthetic before/after so you can see the payoff before you run anything.</p>
 <p>The setup: a populated <code>memory/</code> with a project note that says the vendor migration is still "pending approval," plus a <code>state/blockers.md</code> that records it closed on 2026-05-12. The note rotted. Capture put it there; nothing checked it since.</p>
 <p>Without curation, the agent answers from the rotted note:</p>
@@ -207,27 +216,27 @@
 <p><strong>You:</strong> where does the vendor migration stand?
 <strong>Agent:</strong> It is still pending approval. <em>(memory said so; it actually cleared on the 12th)</em></p>
 </blockquote>
-<p>The <code>/dream</code> pass catches it. From the worked artifact in <a href="examples/dream-pass/"><code>examples/dream-pass/</code></a>:</p>
+<p>The <code>/dream</code> pass catches it. From the worked artifact in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/examples/dream-pass/"><code>examples/dream-pass/</code></a>:</p>
 <blockquote>
 <p><code>project_vendor_migration.md</code>: memory says "pending approval," but <code>state/blockers.md</code> shows "Closed 2026-05-12" and <code>state/decisions.md</code> logs the cutover decision the same day. Proposed: rewrite the status to approved, cutover in progress. Evidence cited. You accept. Next session the agent answers correctly.</p>
 </blockquote>
-<p>Walk the whole thing in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/examples/README.md"><code>examples/README.md</code></a>.</p>
-<h3>How this relates to claude-context-os</h3>
+<p>Walk the whole thing in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/examples/README.md"><code>examples/README.md</code></a>.</p>
+<h3 id="readme-how-this-relates-to-claude-context-os">How this relates to claude-context-os</h3>
 <p>This kit is the memory curation loop from <a href="https://github.com/conorbronsdon/claude-context-os">claude-context-os</a>, pulled out to its thinnest adoptable form. One idea: capture, recall, curate, and curate is the part nobody ships. Five commands, markdown in, evidence-cited JSON diffs out. Steal it into whatever setup you already run. claude-context-os is the full context operating system this loop lives inside as one module: identity files, projects, skills, hooks, MCP, the works. If you want the standalone curation pass, you are in the right place. If you want the whole system, go there.</p>
-<h3>How this differs</h3>
+<h3 id="readme-how-this-differs">How this differs</h3>
 <ul>
 <li><strong>vs <code>CLAUDE.md</code> alone:</strong> <code>CLAUDE.md</code> is static instructions you maintain by hand. This adds a loop that writes memory at session close and audits it for rot on a schedule.</li>
 <li><strong>vs Claude Code's built-in memory:</strong> built-in memory solves capture and recall. This adds the curation pass that keeps it true, plus git on the memory dir so any pass is one <code>git revert</code> away.</li>
-<li><strong>vs memorizz-style libraries:</strong> memorizz is a database-backed typed memory layer for retention and retrieval. This is the forgetting pass that sits on top of any store: model-driven, human-reviewed. More in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>.</li>
+<li><strong>vs memorizz-style libraries:</strong> memorizz is a database-backed typed memory layer for retention and retrieval. This is the forgetting pass that sits on top of any store: model-driven, human-reviewed. More in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>.</li>
 </ul>
-<h3>Why file-based</h3>
+<h3 id="readme-why-file-based">Why file-based</h3>
 <ul>
 <li><strong>Portable.</strong> It's markdown. It survives the framework, the vendor, and this machine.</li>
 <li><strong>Diffable.</strong> The memory directory is its own git repo. "What changed in this curator pass" is one <code>git diff</code>. A bad apply is one <code>git revert</code>.</li>
 <li><strong>Inspectable.</strong> You can read your agent's entire memory in a text editor. No opaque embeddings.</li>
 </ul>
 <p>Trade-off: no automatic relevance-decay daemon. So the forgetting has to be a deliberate pass, which is exactly what <code>/dream</code> is.</p>
-<h3>Install (Claude Code)</h3>
+<h3 id="readme-install-claude-code">Install (Claude Code)</h3>
 <p>You need <code>git</code> with a commit identity set, because <code>init.sh</code> makes a seed commit in the memory repo. On a fresh machine, set one first:</p>
 <pre><code class="language-bash">git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
@@ -278,21 +287,21 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 <ol>
 <li>Copy <code>commands/*.md</code> into your project's <code>.claude/commands/</code> (or <code>~/.claude/commands/</code> for global).</li>
 <li>Copy <code>prompts/*.md</code> (the curator prompts) into the project root's <code>prompts/</code> (where <code>/dream</code> reads them).</li>
-<li>Scaffold your context from <code>context-starter/</code> (see <a href="#quickstart">Quickstart</a>).</li>
+<li>Scaffold your context from <code>context-starter/</code> (see <a href="#readme-quickstart">Quickstart</a>).</li>
 <li>Copy <code>docs/memory-format.md</code>, <code>docs/curation.md</code> and <code>check-memory.sh</code> into <code>.agent-memory-kit/</code> in the context root.</li>
-<li>Point the kit at a memory directory (see <a href="#memory-directory-resolution">Memory directory resolution</a>).</li>
+<li>Point the kit at a memory directory (see <a href="#readme-memory-directory-resolution">Memory directory resolution</a>).</li>
 </ol>
 <p>Portable beyond Claude Code: the commands are plain markdown instruction files. Any agent runner that can execute a prompt-as-procedure can run them.</p>
-<h3>Check a proposed edit before review</h3>
+<h3 id="readme-check-a-proposed-edit-before-review">Check a proposed edit before review</h3>
 <p>With Python 3.9+ you can check the fictional lint pass from the kit root.</p>
 <pre><code class="language-bash">python3 check-proposals.py examples/lint-pass/proposals.json --memory-dir examples/lint-pass/memory
 </code></pre>
 <p>This checks 15 proposals against their original files, including a deletion,
 a resumed archive and flags that make no edits. Omit <code>--memory-dir</code> to check
-structure alone. The <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/curation.md#checking-a-pass">review guide</a> covers
+structure alone. The <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/curation.md#checking-a-pass">review guide</a> covers
 limitations. The helper runs offline, prints no excerpts and writes nothing.
 Installation and manual review still work without Python.</p>
-<h3>Quickstart</h3>
+<h3 id="readme-quickstart">Quickstart</h3>
 <pre><code>your-context-repo/
 ├── CONTEXT.md              # who you are + routing rules (your agent reads this first)
 ├── state/
@@ -309,7 +318,7 @@ Installation and manual review still work without Python.</p>
 <pre><code class="language-bash">cd memory &amp;&amp; git init &amp;&amp; git add -A &amp;&amp; git commit -m "seed memory"
 </code></pre>
 <p>The tree above shows <code>ARCHIVE.md</code> and <code>archive/</code>, but <code>context-starter/</code> does not include them. <code>/dream-apply</code> creates <code>archive/</code> and appends the first row to <code>ARCHIVE.md</code> the first time it retires a memory, so neither is needed up front.</p>
-<h3>Check the memory index</h3>
+<h3 id="readme-check-the-memory-index">Check the memory index</h3>
 <p>From the installed context root, run <code>sh .agent-memory-kit/check-memory.sh</code>.
 Optionally pass a memory directory as the first argument to override discovery.
 The checker prints counts and the first affected line without printing private
@@ -319,7 +328,7 @@ and 2 for a missing index or invalid invocation.</p>
 200 lines or 25,000 on-disk bytes, whichever binds first. This conservative
 estimate counts both bytes of a CRLF newline. Other runners may read the
 whole file explicitly.</p>
-<h3>Memory directory resolution</h3>
+<h3 id="readme-memory-directory-resolution">Memory directory resolution</h3>
 <p>The session and dream commands resolve the memory dir in this order:</p>
 <ol>
 <li><code>$AGENT_MEMORY_DIR</code> if set</li>
@@ -327,28 +336,28 @@ whole file explicitly.</p>
 <li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with every character other than an ASCII letter or digit (including <code>:</code> <code>\</code> <code>/</code>, spaces and periods) replaced by <code>-</code>. A character outside the Basic Multilingual Plane, such as most emoji, becomes <code>--</code>.</li>
 </ol>
 <p>Keep the memory repo <strong>local-only</strong> if it holds anything private. No remote. The dream commands are told never to push, and <code>init.sh</code> installs a <code>pre-push</code> hook that blocks pushes from the memory repo (bypassable with <code>--no-verify</code>).</p>
-<h3>Docs</h3>
+<h3 id="readme-docs">Docs</h3>
 <ul>
-<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/philosophy.md"><code>docs/philosophy.md</code></a>: capture vs. curate vs. recall, and why curation is the missing one.</li>
-<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/memory-format.md"><code>docs/memory-format.md</code></a>: the file format, frontmatter, the four memory types, links, the index/detail split, the budget cap.</li>
-<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/curation.md"><code>docs/curation.md</code></a>: the curator architecture, inputs, evidence-gated proposals, human-reviewed apply, git-on-memory.</li>
-<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/lessons-from-anthropic-dreaming.md">Lessons from Anthropic's dreaming research</a> reviews cadence, evidence, capture tags and who can correct a note.</li>
-<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/main/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>: what this kit adopts from Richmond Alake's <code>memorizz</code>, and where it diverges.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/philosophy.md"><code>docs/philosophy.md</code></a>: capture vs. curate vs. recall, and why curation is the missing one.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/memory-format.md"><code>docs/memory-format.md</code></a>: the file format, frontmatter, the four memory types, links, the index/detail split, the budget cap.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/curation.md"><code>docs/curation.md</code></a>: the curator architecture, inputs, evidence-gated proposals, human-reviewed apply, git-on-memory.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/lessons-from-anthropic-dreaming.md">Lessons from Anthropic's dreaming research</a> reviews cadence, evidence, capture tags and who can correct a note.</li>
+<li><a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>: what this kit adopts from Richmond Alake's <code>memorizz</code>, and where it diverges.</li>
 </ul>
-<h3>Lineage</h3>
+<h3 id="readme-lineage">Lineage</h3>
 <p>The capture/recall framing owes to the public conversation on agent memory (memory-as-first-class-primitive; "don't delete, forget" / decay scoring). The curator-pass idea echoes NousResearch's Hermes "curator" passes and Anthropic's "dreaming" preview. This kit's contribution is the smallest substrate that runs the curator pass today: markdown in, evidence-cited JSON diffs out, human in the loop, git underneath.</p>
-<h3>About</h3>
+<h3 id="readme-about">About</h3>
 <p>Built by <a href="https://conorbronsdon.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-memory-kit">Conor Bronsdon</a>. I host the <a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-memory-kit">Chain of Thought</a> podcast on AI infrastructure and developer tools; this kit came out of running agent memory in production across my own repos and watching it rot. More tools like this: <a href="https://github.com/conorbronsdon/ai-tools-for-creators">ai-tools-for-creators</a> and <a href="https://github.com/conorbronsdon/claude-code-skills">claude-code-skills</a>. Find me on <a href="https://x.com/ConorBronsdon">X</a>.</p>
 <hr>
-<h3>Disclaimer</h3>
+<h3 id="readme-disclaimer">Disclaimer</h3>
 <p><em>This is an independent personal project, not affiliated with, sponsored by, or endorsed by any company. All views expressed are my own.</em></p>
-<h3>More from me</h3>
+<h3 id="readme-more-from-me">More from me</h3>
 <ul>
 <li><a href="https://github.com/conorbronsdon/avoid-ai-writing?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-memory-kit">avoid-ai-writing</a>: a skill that audits and rewrites text to remove AI writing patterns.</li>
 <li><a href="https://conorbronsdon.com/builds/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=agent-memory-kit">What I'm building</a>: agent skills, MCP servers and creator tools.</li>
 </ul>
-<h3>License</h3>
-<p>MIT (see <a href="LICENSE"><code>LICENSE</code></a>).</p>
+<h3 id="readme-license">License</h3>
+<p>MIT (see <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/LICENSE"><code>LICENSE</code></a>).</p>
 
   </section>
 </details>
@@ -360,37 +369,37 @@ whole file explicitly.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/vectorize-io/hindsight">
+        <div class="stars">★ 76.6K</div>
+        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
         <div class="stars">★ 71.0K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
-      <a class="related-row" href="/projects/vectorize-io/hindsight">
-        <div class="stars">★ 76.5K</div>
-        <div class="name"><span class="org">vectorize-io /</span> hindsight</div>
+      <a class="related-row" href="/projects/volcengine/OpenViking">
+        <div class="stars">★ 44.1K</div>
+        <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
-      <a class="related-row" href="/projects/greyhaven-ai/autocontext">
-        <div class="stars">★ 1.4K</div>
-        <div class="name"><span class="org">greyhaven-ai /</span> autocontext</div>
+      <a class="related-row" href="/projects/garrytan/gbrain">
+        <div class="stars">★ 34.8K</div>
+        <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
-      <a class="related-row" href="/projects/elkimek/honcho-self-hosted">
-        <div class="stars">★ 391</div>
-        <div class="name"><span class="org">elkimek /</span> honcho-self-hosted</div>
+      <a class="related-row" href="/projects/topoteretes/cognee">
+        <div class="stars">★ 34.2K</div>
+        <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
-      <a class="related-row" href="/projects/yoloshii/ClawMem">
-        <div class="stars">★ 215</div>
-        <div class="name"><span class="org">yoloshii /</span> ClawMem</div>
+      <a class="related-row" href="/projects/supermemoryai/supermemory">
+        <div class="stars">★ 32.3K</div>
+        <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
-      <a class="related-row" href="/projects/Signet-AI/signetai">
-        <div class="stars">★ 322</div>
-        <div class="name"><span class="org">Signet-AI /</span> signetai</div>
+      <a class="related-row" href="/projects/plastic-labs/honcho">
+        <div class="stars">★ 8.6K</div>
+        <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
-      <a class="related-row" href="/projects/plur-ai/plur">
-        <div class="stars">★ 330</div>
-        <div class="name"><span class="org">plur-ai /</span> plur</div>
-      </a>
-      <a class="related-row" href="/projects/amanning3390/flowstate-qmd">
-        <div class="stars">★ 53</div>
-        <div class="name"><span class="org">amanning3390 /</span> flowstate-qmd</div>
+      <a class="related-row" href="/projects/campfirein/byterover-cli">
+        <div class="stars">★ 4.9K</div>
+        <div class="name"><span class="org">campfirein /</span> byterover-cli</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/best-memory-providers">see all memory &amp; context →</a></p>
@@ -401,7 +410,6 @@ whole file explicitly.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

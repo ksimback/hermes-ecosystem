@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="pomponchik/incontext — Hermes Atlas">
-<meta name="twitter:description" content="incontext is a Hermes Agent plugin that dynamically budgets output space against the active context boundary. It inserts an output cap when remaining space…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=incontext&amp;subtitle=Exact+dynamic+output+budgeting+for+Hermes+Agent&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "incontext" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "incontext"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "incontext is a Hermes Agent plugin that dynamically budgets output space against the active context boundary. It inserts an output cap when remaining space meets a configured reserve or caller-supplied limit, otherwise leaving the request unchanged to avoid truncated responses.",
   "url": "https://hermesatlas.com/projects/pomponchik/incontext",
   "codeRepository": "https://github.com/pomponchik/incontext",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "pomponchik",
     "url": "https://github.com/pomponchik"
   },
@@ -101,7 +110,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>incontext
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>incontext
 </div>
 
 <main id="main">
@@ -171,7 +180,7 @@ plugin that dynamically budgets output space against Hermes' active context
 boundary. It inserts a cap only when the remaining space meets the configured
 output reserve or a smaller caller-supplied cap; otherwise it leaves the request
 unchanged.</p>
-<h3>Algorithm</h3>
+<h3 id="readme-algorithm">Algorithm</h3>
 <p>On normal main turns with automatic compression enabled, the policy runs in two
 stages: preflight requests compression when needed, then middleware caps the
 output after the final request is built. With compression disabled, only the
@@ -257,7 +266,7 @@ middleware, the original request is left unchanged.</p>
 smallest fallback-counted prompt.</p>
 <p>This addresses the same output-budget arithmetic discussed in
 <a href="https://github.com/NousResearch/hermes-agent/issues/38652">NousResearch/hermes-agent#38652</a>.</p>
-<h3>Installation</h3>
+<h3 id="readme-installation">Installation</h3>
 <p>Install the published package from <a href="https://pypi.org/project/incontext/">PyPI</a>
 and <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins/">enable it</a>
 using the same plugin name, <code>incontext</code>:</p>
@@ -272,7 +281,7 @@ hermes plugins enable incontext
 then restart any long-running Hermes gateway. Hermes discovers the plugin
 through the official <code>hermes_agent.plugins</code> entry-point group; no source file
 has to be copied into <code>$HERMES_HOME/plugins</code>.</p>
-<h3>Configuration</h3>
+<h3 id="readme-configuration">Configuration</h3>
 <p>The bundled <a href="https://docs.vllm.ai/">vLLM</a> backend is selected by default. Hermes
 must provide <code>model.default</code> and a positive <code>model.context_length</code>. For the
 bundled backend, <code>INCONTEXT_TOKENIZER_URL</code> is required and must point to a
@@ -338,7 +347,7 @@ engine.</p>
 <code>HERMES_DYNAMIC_BUDGET_FALLBACK_MARGIN_TOKENS</code> names remain supported for
 migration, but <code>INCONTEXT_*</code> names take precedence and should be used in new
 deployments.</p>
-<h3>Replacing the budgeting backend</h3>
+<h3 id="readme-replacing-the-budgeting-backend">Replacing the budgeting backend</h3>
 <p>The budgeting core depends only on the abstract <code>incontext.Backend</code> contract,
 not on vLLM itself. A backend provides provider-aware prompt counting, cache
 invalidation, a non-sensitive name for logs (<code>source</code>), and optional
@@ -391,7 +400,7 @@ and restart Hermes:</p>
 </code></pre>
 <p>Startup fails if the selected backend is missing or registered more than once.
 Each backend owns its specific settings.</p>
-<h3>Safety properties</h3>
+<h3 id="readme-safety-properties">Safety properties</h3>
 <ul>
 <li>For ordinary chat requests, the bundled backend has vLLM's <code>/tokenize</code>
 endpoint apply its real chat template to messages, tools, and
@@ -427,37 +436,37 @@ API-key check does not cover this route.</p>
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -468,7 +477,6 @@ API-key check does not cover this route.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

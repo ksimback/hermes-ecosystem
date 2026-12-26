@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="100yenadmin/ai-emotion-chip — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Emotion Chip is a Hermes Agent plugin that lets the agent add bracketed delivery cues to speech, such as whispers, pauses, and sighs. It renders those…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=ai-emotion-chip&amp;subtitle=Your+Hermes+agent+decides+how+to+say+it%3A+the+sighs%2C+whispers+and+pauses+it+writes%2C+voiced+by+ElevenLabs+or+Fish+Audio.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "ai-emotion-chip" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ai-emotion-chip"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Hermes Emotion Chip is a Hermes Agent plugin that lets the agent add bracketed delivery cues to speech, such as whispers, pauses, and sighs. It renders those cues for ElevenLabs v4 or Fish Audio, and includes commands to check voice setup and inspect how cues are rendered.",
   "url": "https://hermesatlas.com/projects/100yenadmin/ai-emotion-chip",
   "codeRepository": "https://github.com/100yenadmin/ai-emotion-chip",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>ai-emotion-chip
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>ai-emotion-chip
 </div>
 
 <main id="main">
@@ -155,25 +164,25 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Emotion Chip</h2>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/ai-emotion-chip/main/docs/media/banner.png" alt="Hermes Emotion Chip" loading="lazy" decoding="async"></p>
+    <h2 id="readme-hermes-emotion-chip">Hermes Emotion Chip</h2>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/ai-emotion-chip/HEAD/docs/media/banner.png" alt="Hermes Emotion Chip" loading="lazy" decoding="async"></p>
 <p><strong>Your Hermes agent decides how to say it: the sighs, whispers and pauses it writes, voiced by ElevenLabs or Fish Audio.</strong></p>
 <p><a href="https://x.com/ElectricSheepIO/status/2120173492553261309">Watch the demo on X</a></p>
 <p><a href="https://github.com/user-attachments/assets/43eacd65-ce66-4abe-9eff-d7f32146a16d">https://github.com/user-attachments/assets/43eacd65-ce66-4abe-9eff-d7f32146a16d</a></p>
 <p><a href="https://github.com/100yenadmin/ai-emotion-chip/releases"><img src="https://img.shields.io/github/v/release/100yenadmin/ai-emotion-chip" alt="Latest release" loading="lazy" decoding="async"></a>
-<a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC0%20data-blue" alt="License: Apache-2.0, data CC0" loading="lazy" decoding="async"></a>
+<a href="#readme-license"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC0%20data-blue" alt="License: Apache-2.0, data CC0" loading="lazy" decoding="async"></a>
 <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Hermes-%E2%89%A5%200.22.2-6f42c1" alt="Hermes 0.22.2 or newer" loading="lazy" decoding="async"></a>
 <a href="https://github.com/100yenadmin/ai-emotion-chip/actions/workflows/ci.yml"><img src="https://github.com/100yenadmin/ai-emotion-chip/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a></p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install 100yenadmin/ai-emotion-chip/plugin --enable
 </code></pre>
 <p>It needs Hermes 0.22.2 or newer and a voice: the <a href="https://github.com/100yenadmin/fish-audio-hermes">Fish Audio plugin</a>
-signed in (the default), or an ElevenLabs API key. Next, <a href="#set-up-a-voice">set up a voice</a>.</p>
+signed in (the default), or an ElevenLabs API key. Next, <a href="#readme-set-up-a-voice">set up a voice</a>.</p>
 <p>From the Hermes plugin catalog, <code>hermes plugins install emotion-chip --enable</code> works once your Hermes's catalog lists
 the plugin. On Hermes 0.23.0 it fails with "not in the Hermes plugin catalog", because Hermes reads the catalog copy it
 shipped with, which predates this plugin
 (<a href="https://github.com/NousResearch/hermes-agent/issues/151856">hermes-agent#151856</a>). Use the line above.</p>
-<h3>Try it</h3>
+<h3 id="readme-try-it">Try it</h3>
 <ol>
 <li><p>Install it (above).</p>
 </li>
@@ -186,14 +195,14 @@ With a voice set up, ask your agent to tell you, quietly, that the tests passed 
 writes its own score and you hear it whisper. <code>/chip why</code> shows the cues it wrote and what the engine got.</p>
 </li>
 </ol>
-<h4>Hear one line both ways</h4>
+<h4 id="readme-hear-one-line-both-ways">Hear one line both ways</h4>
 <p>The same words, the same ElevenLabs v4 voice and settings:
-<a href="docs/media/one-line-plain.mp3?raw=1">plain</a>, and
-<a href="docs/media/one-line-with-score.mp3?raw=1">with the agent's score</a>:</p>
+<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/docs/media/one-line-plain.mp3?raw=1">plain</a>, and
+<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/docs/media/one-line-with-score.mp3?raw=1">with the agent's score</a>:</p>
 <pre><code class="language-text">[whisper, excited] Ten thousand users! [pause] You should be proud of that. [whisper] I'll save the cheering for when the baby's awake.
 </code></pre>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/ai-emotion-chip/main/docs/media/screenshot-cli.png" alt="Hermes CLI: the agent whispers that the tests passed because a baby is asleep, /chip why shows the render, and the next turn is whispered excitement" loading="lazy" decoding="async"></p>
-<h3>How it works</h3>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/ai-emotion-chip/HEAD/docs/media/screenshot-cli.png" alt="Hermes CLI: the agent whispers that the tests passed because a baby is asleep, /chip why shows the render, and the next turn is whispered excitement" loading="lazy" decoding="async"></p>
+<h3 id="readme-how-it-works">How it works</h3>
 <p>Hermes Emotion Chip is a <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> plugin. The agent writes its
 own delivery cues, a small bracket score such as <code>[sigh]</code>, <code>[whisper: it passed.]</code>, <code>[pause]</code> or <code>[warm, amused]</code>,
 into the text it speaks. The plugin renders that score for <strong>ElevenLabs v4</strong> and <strong>Fish Audio</strong> (s2.1-pro and
@@ -202,7 +211,7 @@ never adds an emotion the agent did not write, and treats plain speech as a vali
 agent chose; it measures nothing about feelings.</p>
 <pre><code class="language-text">[sigh] An entire day lost to one character. [pause] Glad you found it.
 </code></pre>
-<h3>Set up a voice</h3>
+<h3 id="readme-set-up-a-voice">Set up a voice</h3>
 <p><strong>Fish Audio (the default).</strong> Install and sign in to the Fish Audio plugin, then make the chip the speech provider:</p>
 <pre><code class="language-bash">hermes plugins install fish-audio --enable &amp;&amp; hermes fish login &amp;&amp; hermes fish doctor
 hermes config set tts.provider emotion-chip
@@ -245,8 +254,8 @@ settings, and what to fix if not.</p>
 <td>A local log of cue words and parameters, never the spoken text.</td>
 </tr>
 </tbody></table>
-<p>Every setting, the <code>/chip</code> commands and the agent tools are in <strong><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/plugin/README.md">plugin/README.md</a></strong>.</p>
-<h3>Where the agent's delivery is heard</h3>
+<p>Every setting, the <code>/chip</code> commands and the agent tools are in <strong><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/README.md">plugin/README.md</a></strong>.</p>
+<h3 id="readme-where-the-agents-delivery-is-heard">Where the agent's delivery is heard</h3>
 <ul>
 <li>Every <code>text_to_speech</code> call the agent makes carries its cues to the voice.</li>
 <li>With voice replies on in a chat (<code>/voice on</code>), the agent says its answer itself, cues included, so the voice note
@@ -256,8 +265,8 @@ channel, where Hermes plays its own reply.</li>
 hides them in the chat (<a href="https://github.com/NousResearch/hermes-agent/issues/152238">proposed upstream</a>).</li>
 <li>GPT-Live voice chat speaks through OpenAI's live voice model, not a speech provider, so the chip does not reach it.</li>
 </ul>
-<p>Details: <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/plugin/README.md#coverage">plugin/README.md, Coverage</a>.</p>
-<h3>Privacy and cost</h3>
+<p>Details: <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/README.md#coverage">plugin/README.md, Coverage</a>.</p>
+<h3 id="readme-privacy-and-cost">Privacy and cost</h3>
 <ul>
 <li>With ElevenLabs, the chip sends your key, the rendered text, the model and voice ids, voice settings, an optional
 seed and, on v4 models, up to three earlier request ids from the session to <code>api.elevenlabs.io</code>: paid requests on
@@ -266,24 +275,24 @@ disclosure, billed to your Fish account.</li>
 <li>On disk, under the profile's <code>plugin-data/</code>: a delivery log of cue words, dialect and parameters (never the spoken
 text, at most about 10 MB) and per-session state. No telemetry, no background processes.</li>
 </ul>
-<p>The full disclosure is in <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/plugin/README.md#disclosure">plugin/README.md</a>.</p>
-<h3>Troubleshooting</h3>
+<p>The full disclosure is in <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/README.md#disclosure">plugin/README.md</a>.</p>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
 <ul>
 <li><strong><code>/chip status</code> says <code>ready: no</code>.</strong> It names the fix: the speech provider, the key, the voice or the Fish plugin.</li>
 <li><strong>No sound on the Fish backend.</strong> Run <code>hermes fish doctor</code>.</li>
 <li><strong><code>voice_replies: off until Hermes restarts</code>.</strong> The chip read your earlier settings when Hermes started; run
 <code>hermes gateway restart</code>.</li>
-<li><strong>The catalog name is not found.</strong> Use the repository line in <a href="#install">Install</a>.</li>
+<li><strong>The catalog name is not found.</strong> Use the repository line in <a href="#readme-install">Install</a>.</li>
 </ul>
-<h3>Report a bug</h3>
+<h3 id="readme-report-a-bug">Report a bug</h3>
 <p>Ask your agent to report it: the plugin ships an <code>emotion-chip-report-problem</code> skill that gathers <code>/chip status</code>,
 <code>/chip why</code> and an offline render, searches existing issues, and files only after you approve the exact text. Or open
 an issue yourself with the <a href="https://github.com/100yenadmin/ai-emotion-chip/issues/new?template=bug_report.yml">bug form</a>.
 Report security problems privately through a
 <a href="https://github.com/100yenadmin/ai-emotion-chip/security/advisories/new">security advisory</a>, not a public issue
-(<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/SECURITY.md">SECURITY.md</a>). Problems in Hermes itself belong
+(<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/SECURITY.md">SECURITY.md</a>). Problems in Hermes itself belong
 <a href="https://github.com/NousResearch/hermes-agent/issues">upstream</a>.</p>
-<h3>What is in this repository</h3>
+<h3 id="readme-what-is-in-this-repository">What is in this repository</h3>
 <table>
 <thead>
 <tr>
@@ -292,52 +301,52 @@ Report security problems privately through a
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="plugin/"><code>plugin/</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/"><code>plugin/</code></a></td>
 <td>The installable plugin; a catalog install takes only this folder.</td>
 </tr>
 <tr>
-<td><a href="plugin/emotion_chip/data/"><code>plugin/emotion_chip/data/</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/emotion_chip/data/"><code>plugin/emotion_chip/data/</code></a></td>
 <td>CC0 research data: 171 emotion concepts with attribution, rendering groups, sounds, dialect tables.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/EVAL-PREREG.md"><code>EVAL-PREREG.md</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/EVAL-PREREG.md"><code>EVAL-PREREG.md</code></a></td>
 <td>Every evaluation bar, sample size and stop rule: frozen by git tag, with dated amendments made before each run's data and any deviation recorded.</td>
 </tr>
 <tr>
-<td><a href="evidence/"><code>evidence/</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/evidence/"><code>evidence/</code></a></td>
 <td>Published results, regenerable from the raw files.</td>
 </tr>
 <tr>
-<td><a href="bench/"><code>bench/</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/bench/"><code>bench/</code></a></td>
 <td>The harnesses that produced them: text benches through real Hermes sessions and the blind listening test.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/VISION.md"><code>VISION.md</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/VISION.md"><code>VISION.md</code></a></td>
 <td>Why the project exists and where it is going. Its Now / Next / Later section is the project's roadmap.</td>
 </tr>
 <tr>
-<td><a href="tests/"><code>tests/</code></a></td>
+<td><a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/tests/"><code>tests/</code></a></td>
 <td>Unit tests and render goldens.</td>
 </tr>
 </tbody></table>
-<h3>Evaluation so far</h3>
+<h3 id="readme-evaluation-so-far">Evaluation so far</h3>
 <ul>
 <li>The first complete pre-registered text run (scope A3, run 3) passed its mechanical gate. It used Claude Opus 5.5 and
 gpt-6.1-sol, 684 replies each, judged cross-model:
-<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/evidence/a3-run-3/README.md">evidence/a3-run-3</a>.</li>
+<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/evidence/a3-run-3/README.md">evidence/a3-run-3</a>.</li>
 <li>The blind listening test (E7) is built. Its first ElevenLabs session is void: a disk cleanup on the run machine
-deleted the session's only key before scoring (amendment A12 in <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/EVAL-PREREG.md">EVAL-PREREG.md</a>). The replacement
+deleted the session's only key before scoring (amendment A12 in <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/EVAL-PREREG.md">EVAL-PREREG.md</a>). The replacement
 session is tagged but not yet generated. An informal three-pair field test on ElevenLabs v4 (#62) heard no consistent
 difference between hand-written cues and the chip's render. See
-<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/VISION.md">VISION.md</a>.</li>
+<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/VISION.md">VISION.md</a>.</li>
 </ul>
 <p>We state the research the cues follow at the strength it supports. A cue records the delivery the agent chose, not a
-measured internal state; see <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/plugin/README.md#grounding">plugin/README.md</a>.</p>
-<h3>Links</h3>
+measured internal state; see <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/plugin/README.md#grounding">plugin/README.md</a>.</p>
+<h3 id="readme-links">Links</h3>
 <p><a href="https://github.com/100yenadmin/ai-emotion-chip/releases">Releases</a> ·
-<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/CONTRIBUTING.md">CONTRIBUTING</a> · <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/main/SECURITY.md">SECURITY</a> · <a href="LICENSE">LICENSE</a></p>
-<h3>License</h3>
-<p>Code: Apache-2.0 (<a href="LICENSE">LICENSE</a>). Data in <code>plugin/emotion_chip/data/</code>: CC0-1.0 (<a href="LICENSE-DATA">LICENSE-DATA</a>).</p>
+<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING</a> · <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/SECURITY.md">SECURITY</a> · <a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/LICENSE">LICENSE</a></p>
+<h3 id="readme-license">License</h3>
+<p>Code: Apache-2.0 (<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/LICENSE">LICENSE</a>). Data in <code>plugin/emotion_chip/data/</code>: CC0-1.0 (<a href="https://github.com/100yenadmin/ai-emotion-chip/blob/HEAD/LICENSE-DATA">LICENSE-DATA</a>).</p>
 
   </section>
 </details>
@@ -349,37 +358,37 @@ measured internal state; see <a href="https://github.com/100yenadmin/ai-emotion-
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -390,7 +399,6 @@ measured internal state; see <a href="https://github.com/100yenadmin/ai-emotion-
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

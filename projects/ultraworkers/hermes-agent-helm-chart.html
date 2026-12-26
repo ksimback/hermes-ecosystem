@@ -11,21 +11,32 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ultraworkers/hermes-agent-helm-chart">
 <meta property="og:site_name" content="Hermes Atlas">
-<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-agent-helm-chart&amp;subtitle=The+community-driven+unofficial+chart+packages+Hermes+Agent+for+Kubernetes+with+cloud-native+defaults%2C+explicit+state-safety+guardrails%2C+and+flexible+composition+points+for+platfor&amp;kind=project+%C2%B7+deployment">
+<meta property="og:image" content="https://hermesatlas.com/api/og?title=hermes-agent-helm-chart&amp;subtitle=The+community-driven+unofficial+chart+packages+Hermes+Agent+for+Kubernetes+with+cloud-native+defaults%2C+explicit+state-safety+guardrails%2C+and+flexible+composition+points+for%E2%80%A6&amp;kind=project+%C2%B7+deployment">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ultraworkers/hermes-agent-helm-chart — Hermes Atlas">
-<meta name="twitter:description" content="This unofficial community Helm chart facilitates the deployment of Nous Research's Hermes Agent on Kubernetes clusters. It provides a structured configuration…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-agent-helm-chart&amp;subtitle=The+community-driven+unofficial+chart+packages+Hermes+Agent+for+Kubernetes+with+cloud-native+defaults%2C+explicit+state-safety+guardrails%2C+and+flexible+composition+points+for+platfor&amp;kind=project+%C2%B7+deployment">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "deployment &amp; infra", "item": "https://hermesatlas.com/lists/deployment-options" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-agent-helm-chart" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "deployment & infra",
+      "item": "https://hermesatlas.com/lists/deployment-options"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-agent-helm-chart"
+    }
   ]
 }
 </script>
@@ -35,14 +46,12 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ultraworkers/hermes-agent-helm-chart#software",
   "name": "hermes-agent-helm-chart",
-  "description": "This unofficial community Helm chart facilitates the deployment of Nous Research's Hermes Agent on Kubernetes clusters. It provides a structured configuration model that enforces state-safety guardrails, such as single-replica constraints and specific update strategies, to prevent data corruption in persistent environments. The chart supports both direct workload management and an operator-ready mode for platform teams using custom resource definitions. It is optimized for multi-tenant isolation",
+  "description": "This unofficial community Helm chart facilitates the deployment of Nous Research's Hermes Agent on Kubernetes clusters. It provides a structured configuration model that enforces state-safety guardrails, such as single-replica constraints and specific update strategies, to prevent data corruption in persistent environments. The chart supports both direct workload management and an operator-ready mode for platform teams using custom resource definitions. It is optimized for multi-tenant…",
   "url": "https://hermesatlas.com/projects/ultraworkers/hermes-agent-helm-chart",
   "codeRepository": "https://github.com/ultraworkers/hermes-agent-helm-chart",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Shell",
   "author": {
-    "@type": "Organization",
     "name": "ultraworkers",
     "url": "https://github.com/ultraworkers"
   },
@@ -154,22 +163,20 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Unofficial Hermes Agent Helm Chart</h2>
+    <h2 id="readme-unofficial-hermes-agent-helm-chart">Unofficial Hermes Agent Helm Chart</h2>
 <blockquote>
-<p>[!IMPORTANT]
-This is an <strong>unofficial community Helm chart</strong> for <a href="https://github.com/nousresearch/hermes-agent">Nous Research's Hermes Agent</a>. It is maintained independently from the upstream Hermes project.</p>
+<p><strong>Important:</strong> This is an <strong>unofficial community Helm chart</strong> for <a href="https://github.com/nousresearch/hermes-agent">Nous Research's Hermes Agent</a>. It is maintained independently from the upstream Hermes project.</p>
 </blockquote>
 <p>This chart packages Hermes Agent for Kubernetes with cloud-native defaults, explicit state-safety guardrails, and flexible composition points for platform teams.</p>
-<h3>Deployment modes</h3>
+<h3 id="readme-deployment-modes">Deployment modes</h3>
 <ul>
 <li><strong>Direct deployment mode</strong> is the current default: Helm renders the Hermes <code>Deployment</code>, storage, secrets, service, ingress, Istio, and supporting resources directly.</li>
 <li><strong>Operator-ready mode</strong> is the API-first path for this pass: the chart can define Hermes tenant/operator CRDs and optional tenant custom resources for clusters that run a compatible controller.</li>
 </ul>
 <blockquote>
-<p>[!NOTE]
-This chart remains unofficial in both modes. Operator-ready support should be treated as an additive integration surface, not as proof that an operator/controller is bundled here. If your cluster does not already run a compatible controller, stay on direct deployment mode.</p>
+<p><strong>Note:</strong> This chart remains unofficial in both modes. Operator-ready support should be treated as an additive integration surface, not as proof that an operator/controller is bundled here. If your cluster does not already run a compatible controller, stay on direct deployment mode.</p>
 </blockquote>
-<h3>What this chart is optimized for</h3>
+<h3 id="readme-what-this-chart-is-optimized-for">What this chart is optimized for</h3>
 <ul>
 <li><strong>State-safe Hermes deployments</strong>: <code>replicaCount: 1</code> plus <code>strategy.type: Recreate</code> are enforced when persistence is enabled so <code>HERMES_HOME</code> is not shared unsafely.</li>
 <li><strong>Gateway-first runtime</strong>: the default command is <code>hermes gateway run</code>, with optional API server, webhook, and Telegram webhook listeners.</li>
@@ -178,7 +185,7 @@ This chart remains unofficial in both modes. Operator-ready support should be tr
 <li><strong>Tenant-scoped operation</strong>: the chart is best run as one Helm release per tenant in direct mode, or one tenant custom resource per tenant boundary in operator-ready mode.</li>
 <li><strong>Explicit unofficial positioning</strong>: README guidance keeps the community-maintained status obvious so platform teams can evaluate risk deliberately.</li>
 </ul>
-<h3>Quick start</h3>
+<h3 id="readme-quick-start">Quick start</h3>
 <pre><code class="language-bash">helm install hermes . \
   --namespace hermes \
   --create-namespace
@@ -192,15 +199,14 @@ config:
     model:
       default: anthropic/claude-opus-4.6
 </code></pre>
-<h3>Live kubectl snapshot</h3>
+<h3 id="readme-live-kubectl-snapshot">Live kubectl snapshot</h3>
 <p>This screenshot was captured from a local <code>kind</code> cluster (<code>kind-hermes-test</code>) after installing a demo release named <code>hermes-demo</code> into the <code>hermes-demo</code> namespace.</p>
 <blockquote>
-<p>[!TIP]
-For this live local capture I used <code>image.tag=latest</code>, because the chart's default <code>0.8.0</code> image tag was not available from Docker Hub in this environment.</p>
+<p><strong>Tip:</strong> For this live local capture I used <code>image.tag=latest</code>, because the chart's default <code>0.8.0</code> image tag was not available from Docker Hub in this environment.</p>
 </blockquote>
-<p><img src="https://raw.githubusercontent.com/ultraworkers/hermes-agent-helm-chart/main/docs/images/kubectl-kind-hermes-demo.png" alt="kubectl snapshot from a local Hermes Agent deployment on kind" loading="lazy" decoding="async"></p>
-<h3>Core chart behavior</h3>
-<h4>Hermes state safety</h4>
+<p><img src="https://raw.githubusercontent.com/ultraworkers/hermes-agent-helm-chart/HEAD/docs/images/kubectl-kind-hermes-demo.png" alt="kubectl snapshot from a local Hermes Agent deployment on kind" loading="lazy" decoding="async"></p>
+<h3 id="readme-core-chart-behavior">Core chart behavior</h3>
+<h4 id="readme-hermes-state-safety">Hermes state safety</h4>
 <p>Hermes stores mutable data under <code>HERMES_HOME</code>, so this chart treats persistent storage as a <strong>single-writer</strong> workload:</p>
 <ul>
 <li><code>persistence.enabled=true</code> defaults to a PVC mounted at <code>/opt/data</code></li>
@@ -209,7 +215,7 @@ For this live local capture I used <code>image.tag=latest</code>, because the ch
 <li><code>persistence.existingClaim</code> lets you bind to pre-provisioned storage without changing the single-replica rule</li>
 </ul>
 <p>If you need multiple Hermes instances, create <strong>multiple releases</strong> instead of scaling a single release horizontally.</p>
-<h4>Configuration model</h4>
+<h4 id="readme-configuration-model">Configuration model</h4>
 <p>The chart exposes four main configuration layers:</p>
 <ul>
 <li><code>config.values</code>: structured YAML merged into a rendered <code>config.yaml</code></li>
@@ -217,14 +223,14 @@ For this live local capture I used <code>image.tag=latest</code>, because the ch
 <li><code>env</code>, <code>extraEnv</code>, and <code>extraEnvFrom</code>: environment-level tuning and secrets/config injection</li>
 <li><code>command</code> / <code>args</code>: runtime entrypoint overrides when you need something other than the default gateway mode</li>
 </ul>
-<h4>Runtime and bootstrap</h4>
+<h4 id="readme-runtime-and-bootstrap">Runtime and bootstrap</h4>
 <ul>
 <li><code>bootstrap.enabled=true</code> seeds <code>config.yaml</code> and optional <code>SOUL.md</code> into <code>HERMES_HOME</code></li>
 <li><code>bootstrap.overwrite=true</code> makes Helm the source of truth for bootstrap files</li>
 <li><code>bootstrap.existingConfigMap</code> reuses externally managed bootstrap content instead of rendering a chart-owned ConfigMap</li>
 <li><code>npmPackages</code> installs extra Node packages into the persistent volume and exposes them through <code>PATH</code> / <code>NODE_PATH</code></li>
 </ul>
-<h3>Operator-ready mode</h3>
+<h3 id="readme-operator-ready-mode">Operator-ready mode</h3>
 <p>Operator-ready mode is for platform teams that want Helm to establish the <strong>custom resource API surface</strong> while a separate controller reconciles Hermes tenants. Keep these boundaries in mind:</p>
 <ul>
 <li>Helm/this chart can define the CRDs and optionally render tenant CR objects from values.</li>
@@ -232,7 +238,7 @@ For this live local capture I used <code>image.tag=latest</code>, because the ch
 <li>Direct deployment mode remains the safer default when Helm should continue owning the workload lifecycle end to end.</li>
 </ul>
 <p>This repository still does <strong>not</strong> bundle a controller binary. Operator-ready support here means CRDs + CR templates + documentation for use with a separate controller.</p>
-<h3>Custom resources and operator-ready flow</h3>
+<h3 id="readme-custom-resources-and-operator-ready-flow">Custom resources and operator-ready flow</h3>
 <p>The chart now ships a <code>HermesTenant</code> CRD (<code>hermestenants.hermes.ai</code>) and an optional operator-mode renderer.</p>
 <p>Use operator-ready mode when:</p>
 <ul>
@@ -262,7 +268,7 @@ For this live local capture I used <code>image.tag=latest</code>, because the ch
           port: 8642
 </code></pre>
 <p>The CRD is intentionally generic: it records tenant metadata, desired release identity, controller class, and arbitrary chart values for a controller to reconcile.</p>
-<h3>Multi-tenant isolation pattern</h3>
+<h3 id="readme-multi-tenant-isolation-pattern">Multi-tenant isolation pattern</h3>
 <p>This chart does not model multi-tenancy inside a single Hermes pod. Instead, the safe pattern is <strong>one release per tenant</strong> in direct mode, or one tenant custom resource per tenant boundary in operator-ready mode.</p>
 <p>Recommended per-tenant isolation boundaries:</p>
 <ol>
@@ -317,7 +323,7 @@ networkPolicy:
         - protocol: TCP
           port: 53
 </code></pre>
-<h3>Secrets and External Secrets Operator patterns</h3>
+<h3 id="readme-secrets-and-external-secrets-operator-patterns">Secrets and External Secrets Operator patterns</h3>
 <p>The chart supports two secret-management modes:</p>
 <ol>
 <li><strong>Chart-managed Secret</strong> via <code>secrets.*</code></li>
@@ -348,8 +354,8 @@ networkPolicy:
         property: OPENROUTER_API_KEY
 </code></pre>
 <p>If your platform already manages the <code>ExternalSecret</code> object elsewhere, keep using <code>secrets.existingSecret</code> or <code>extraObjects</code> and let the chart consume the resulting Kubernetes Secret.</p>
-<h3>Service exposure, ingress, and Istio</h3>
-<h4>OpenAI-compatible API server</h4>
+<h3 id="readme-service-exposure-ingress-and-istio">Service exposure, ingress, and Istio</h3>
+<h4 id="readme-openai-compatible-api-server">OpenAI-compatible API server</h4>
 <p>Enable Hermes's OpenAI-compatible API server for Open WebUI, LobeChat, LibreChat, or other compatible clients:</p>
 <pre><code class="language-yaml">apiServer:
   enabled: true
@@ -363,7 +369,7 @@ service:
   enabled: true
 </code></pre>
 <p>If <code>service.ports</code> is empty, the chart automatically derives Service ports from enabled listeners (<code>apiServer</code>, <code>webhook</code>, and <code>telegramWebhook</code>). Keep explicit <code>service.ports</code> only when you need custom front-door mappings.</p>
-<h4>Ingress controller pattern</h4>
+<h4 id="readme-ingress-controller-pattern">Ingress controller pattern</h4>
 <p>Use <code>ingress.enabled=true</code> when you want Kubernetes Ingress resources:</p>
 <pre><code class="language-yaml">service:
   enabled: true
@@ -389,7 +395,7 @@ ingress:
 <li>Ingress can target a derived default service port or <code>ingress.servicePortNumber</code></li>
 <li><code>service.annotations</code> can be used for controller- or cloud-specific integration on <code>LoadBalancer</code> services</li>
 </ul>
-<h4>Istio VirtualService pattern</h4>
+<h4 id="readme-istio-virtualservice-pattern">Istio VirtualService pattern</h4>
 <p>Use <code>virtualService.enabled=true</code> when the cluster is fronted by Istio:</p>
 <pre><code class="language-yaml">service:
   enabled: true
@@ -404,7 +410,7 @@ virtualService:
   servicePortNumber: 8642
 </code></pre>
 <p>Validation requires at least one gateway and one host, which keeps broken Istio configs from rendering silently.</p>
-<h3>Compose with other platform resources</h3>
+<h3 id="readme-compose-with-other-platform-resources">Compose with other platform resources</h3>
 <p>This chart is intentionally composable instead of prescriptive. Useful integration points include:</p>
 <ul>
 <li><code>secrets.existingSecret</code> for External Secrets, Vault sync, Sealed Secrets, or another chart</li>
@@ -425,7 +431,7 @@ secrets:
   existingSecret: hermes-shared-secrets
 </code></pre>
 <p>When <code>bootstrap.existingConfigMap</code> is set, the referenced ConfigMap must contain <code>config.yaml</code> and may optionally include <code>SOUL.md</code>.</p>
-<h3>Security and operational notes</h3>
+<h3 id="readme-security-and-operational-notes">Security and operational notes</h3>
 <ul>
 <li>Enable <code>networkPolicy.enabled</code> to add tenant-scoped ingress and egress controls</li>
 <li>Enable <code>rbac.create</code> only when Hermes needs Kubernetes API access</li>
@@ -434,7 +440,7 @@ secrets:
 <li>Enable <code>service.enabled</code> only when you actually need network exposure</li>
 <li><code>values.schema.json</code> validates persistence safety, ingress/service prerequisites, Telegram webhook requirements, and Istio host/gateway inputs before templates render</li>
 </ul>
-<h3>Verification</h3>
+<h3 id="readme-verification">Verification</h3>
 <p>Behavior is locked by Helm lint/template checks plus the regression script in <code>ci/verify.sh</code>:</p>
 <pre><code class="language-bash">helm lint .
 helm lint . -f ci/test-values.yaml
@@ -465,37 +471,37 @@ bash ci/verify.sh
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
-        <div class="stars">★ 320</div>
-        <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
+      <a class="related-row" href="/projects/numtide/llm-agents.nix">
+        <div class="stars">★ 2.4K</div>
+        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
       </a>
       <a class="related-row" href="/projects/marshallrichards/ClawPhone">
         <div class="stars">★ 552</div>
         <div class="name"><span class="org">marshallrichards /</span> ClawPhone</div>
       </a>
-      <a class="related-row" href="/projects/numtide/llm-agents.nix">
-        <div class="stars">★ 2.4K</div>
-        <div class="name"><span class="org">numtide /</span> llm-agents.nix</div>
+      <a class="related-row" href="/projects/praveen-ks-2001/hermes-agent-template">
+        <div class="stars">★ 331</div>
+        <div class="name"><span class="org">praveen-ks-2001 /</span> hermes-agent-template</div>
+      </a>
+      <a class="related-row" href="/projects/AbuZar-Ansarii/Hermes-Agent-On-Android">
+        <div class="stars">★ 320</div>
+        <div class="name"><span class="org">AbuZar-Ansarii /</span> Hermes-Agent-On-Android</div>
+      </a>
+      <a class="related-row" href="/projects/aai-labs/agent-barn">
+        <div class="stars">★ 122</div>
+        <div class="name"><span class="org">aai-labs /</span> agent-barn</div>
+      </a>
+      <a class="related-row" href="/projects/amirghm/hermes-agent-mobile">
+        <div class="stars">★ 105</div>
+        <div class="name"><span class="org">amirghm /</span> hermes-agent-mobile</div>
       </a>
       <a class="related-row" href="/projects/TheAiSingularity/hermesclaw">
         <div class="stars">★ 78</div>
         <div class="name"><span class="org">TheAiSingularity /</span> hermesclaw</div>
       </a>
-      <a class="related-row" href="/projects/0xrsydn/nix-hermes-agent">
-        <div class="stars">★ 49</div>
-        <div class="name"><span class="org">0xrsydn /</span> nix-hermes-agent</div>
-      </a>
-      <a class="related-row" href="/projects/xmbshwll/hermes-agent-docker">
-        <div class="stars">★ 47</div>
-        <div class="name"><span class="org">xmbshwll /</span> hermes-agent-docker</div>
-      </a>
-      <a class="related-row" href="/projects/JackTheGit/hermes-autonomous-server">
-        <div class="stars">★ 24</div>
-        <div class="name"><span class="org">JackTheGit /</span> hermes-autonomous-server</div>
-      </a>
-      <a class="related-row" href="/projects/jpalmae/hermeshq">
-        <div class="stars">★ 34</div>
-        <div class="name"><span class="org">jpalmae /</span> hermeshq</div>
+      <a class="related-row" href="/projects/solomon2773/nora">
+        <div class="stars">★ 65</div>
+        <div class="name"><span class="org">solomon2773 /</span> nora</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/deployment-options">see all deployment &amp; infra →</a></p>
@@ -506,7 +512,6 @@ bash ci/verify.sh
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

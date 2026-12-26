@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="100yenadmin/glasses-platform — Hermes Atlas">
-<meta name="twitter:description" content="Hermes Glasses is a Hermes Agent gateway plugin that connects smart glasses and other devices to an agent. Devices can send questions with photos or…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=glasses-platform&amp;subtitle=Your+own+Hermes+agent+on+smart+glasses+and+voice+devices%3A+it+sees+what+you+see%2C+answers+by+voice%2C+and+reminds+you.&amp;kind=project+%C2%B7+integrations">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "integrations &amp; bridges", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "glasses-platform" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "integrations & bridges",
+      "item": "https://hermesatlas.com/ecosystem/#integrations-bridges"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "glasses-platform"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/100yenadmin/glasses-platform",
   "codeRepository": "https://github.com/100yenadmin/glasses-platform",
   "applicationCategory": "CommunicationApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">integrations &amp; bridges</a><span class="sep">/</span>glasses-platform
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#integrations-bridges">integrations &amp; bridges</a><span class="sep">/</span>glasses-platform
 </div>
 
 <main id="main">
@@ -155,22 +164,22 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Hermes Glasses</h2>
-<p><img src="https://raw.githubusercontent.com/100yenadmin/glasses-platform/main/docs/media/banner.png" alt="Hermes Glasses: your own Hermes agent, on your glasses" loading="lazy" decoding="async"></p>
+    <h2 id="readme-hermes-glasses">Hermes Glasses</h2>
+<p><img src="https://raw.githubusercontent.com/100yenadmin/glasses-platform/HEAD/docs/media/banner.png" alt="Hermes Glasses: your own Hermes agent, on your glasses" loading="lazy" decoding="async"></p>
 <p>Your own Hermes agent on smart glasses and voice devices: it sees what you see, answers by voice, and reminds you.</p>
 <p><strong><a href="https://x.com/ElectricSheepIO/status/2119822401361916227">Watch the demo</a></strong></p>
 <p><a href="https://github.com/user-attachments/assets/3c9346f3-18dd-4f7f-a5b0-389c5846e977">https://github.com/user-attachments/assets/3c9346f3-18dd-4f7f-a5b0-389c5846e977</a></p>
 <p><a href="https://github.com/100yenadmin/glasses-platform/releases"><img src="https://img.shields.io/github/v/release/100yenadmin/glasses-platform" alt="Latest release" loading="lazy" decoding="async"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
+<a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT" loading="lazy" decoding="async"></a>
 <a href="https://hermes-agent.nousresearch.com"><img src="https://img.shields.io/badge/Hermes-%3E%3D%200.22.2-6f42c1" alt="Hermes >= 0.22.2" loading="lazy" decoding="async"></a>
 <a href="https://github.com/100yenadmin/glasses-platform/actions/workflows/ci.yml"><img src="https://github.com/100yenadmin/glasses-platform/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a></p>
 <blockquote>
 <p><strong>Status: v0.6.11 preview. Not yet tested on real glasses.</strong> The Hermes side is proven against the bundled
-simulators and a real Hermes gateway with real models (<a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/evidence/M0-live-proof.md">evidence</a>); CI tests it on
+simulators and a real Hermes gateway with real models (<a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/evidence/M0-live-proof.md">evidence</a>); CI tests it on
 Hermes v0.22.2, v0.23.0 and <code>main</code>. Each device path below was run against a real Hermes gateway with a simulated
 device; no real glasses, watch, voice box or pendant has been tested yet.</p>
 </blockquote>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <pre><code class="language-bash">hermes plugins install 100yenadmin/glasses-platform --enable --yes-deps
 </code></pre>
 <p><code>--yes-deps</code> installs the <code>aiohttp</code> and <code>qrcode</code> dependencies without asking, so the same line works in a terminal,
@@ -178,7 +187,7 @@ in a script or when an agent runs it. (In a terminal you can leave it off and an
 without <code>--yes-deps</code>, the plugin installs but stays disabled.) No API keys are needed. Needs Hermes Agent 0.22.2 or later
 with in-process plugin loading, which is the default; the opt-in <code>plugins.isolation: host</code> mode cannot load platform
 plugins.</p>
-<h3>Try it (no glasses needed, about two minutes)</h3>
+<h3 id="readme-try-it-no-glasses-needed-about-two-minutes">Try it (no glasses needed, about two minutes)</h3>
 <ol>
 <li><strong>Pair</strong> a device. This makes a random token, saves it in the profile's <code>.env</code>, and prints a connect URL and QR code:<pre><code class="language-bash">hermes glasses pair            # device "glasses" for user "owner"
 hermes gateway restart         # the gateway loads devices when it starts
@@ -197,7 +206,7 @@ schedules it with its cron tool). Pass <code>--photo my.jpg</code> to show it yo
 allowlist, chats as you, and can answer approval prompts and clarify questions. The listener is unencrypted and
 listens on all interfaces (port 8765) by default: set <code>GLASSES_HOST=127.0.0.1</code> to keep it local, and use Tailscale
 or a TLS reverse proxy away from your home network. Never post a connect URL or QR code; both carry the token.</p>
-<h3>What it is</h3>
+<h3 id="readme-what-it-is">What it is</h3>
 <p>A <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a> <strong>gateway platform plugin</strong> that adds smart glasses as a
 channel, the same way Hermes already talks to Telegram or Slack.</p>
 <ul>
@@ -206,7 +215,7 @@ channel, the same way Hermes already talks to Telegram or Slack.</p>
 </ul>
 <pre><code>glasses ─▶ companion app ─WebSocket─▶ Hermes gateway (glasses platform) ─▶ your agent
 </code></pre>
-<h3>What you can do with it</h3>
+<h3 id="readme-what-you-can-do-with-it">What you can do with it</h3>
 <ul>
 <li><strong>Ask about what you see.</strong> "What am I looking at?" takes a photo through the glasses before the question reaches
 the model. The agent can also decide to look by itself with its <code>glasses_capture_photo</code> tool.</li>
@@ -220,13 +229,13 @@ Hermes's own text-to-speech.</li>
 <li><strong>Approve with a button.</strong> Devices with buttons (a watch, a touchpad, a ring) get the approval as a card with
 Hermes's choices; the answer is bound to that one request.</li>
 <li><strong>Ask from your wrist.</strong> Devices that cannot keep a connection open (an Apple Watch through a Siri Shortcut,
-scripts) use plain HTTP: <code>POST /turn</code> and <code>GET /pending</code>. See <a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/devices/apple-watch.md">docs/devices/apple-watch.md</a>.</li>
+scripts) use plain HTTP: <code>POST /turn</code> and <code>GET /pending</code>. See <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/devices/apple-watch.md">docs/devices/apple-watch.md</a>.</li>
 <li><strong>One conversation on every device.</strong> Glasses and phone share one Hermes session per person: memory, schedules and
 tools are the same everywhere.</li>
 <li><strong>Set up in one command, try it without glasses.</strong> <code>hermes glasses pair</code> prints a connect URL and QR code;
 <code>hermes glasses try</code> talks to your agent from the terminal as a pair of glasses with a camera.</li>
 </ul>
-<h3>Devices</h3>
+<h3 id="readme-devices">Devices</h3>
 <table>
 <thead>
 <tr>
@@ -237,27 +246,27 @@ tools are the same everywhere.</li>
 </thead>
 <tbody><tr>
 <td>Even Realities G2 glasses</td>
-<td><a href="https://github.com/100yenadmin/glasses-platform/blob/main/clients/even-g2/README.md">Even Hub app</a>: tap to talk, answers on the lens, touchpad approvals, reminders</td>
+<td><a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/clients/even-g2/README.md">Even Hub app</a>: tap to talk, answers on the lens, touchpad approvals, reminders</td>
 <td>Even Hub simulator + real gateway</td>
 </tr>
 <tr>
 <td>ESP32 voice boxes (xiaozhi firmware, 138+ boards)</td>
-<td><a href="#esp32-voice-boxes-xiaozhi">OTA pairing and the xiaozhi voice protocol</a></td>
+<td><a href="#readme-esp32-voice-boxes-xiaozhi">OTA pairing and the xiaozhi voice protocol</a></td>
 <td>Simulated device + real gateway</td>
 </tr>
 <tr>
 <td>Omi pendant</td>
-<td><a href="#omi-pendant">Real-time transcript webhook</a>: "Hey Hermes, …"</td>
+<td><a href="#readme-omi-pendant">Real-time transcript webhook</a>: "Hey Hermes, …"</td>
 <td>Webhook calls + real gateway</td>
 </tr>
 <tr>
 <td>Pebble watches</td>
-<td><a href="#pebble-bobby">The open-source Bobby app</a> with a two-line URL override</td>
+<td><a href="#readme-pebble-bobby">The open-source Bobby app</a> with a two-line URL override</td>
 <td>Bobby-protocol client + real gateway</td>
 </tr>
 <tr>
 <td>Apple Watch, Siri Shortcuts, scripts</td>
-<td><a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/devices/apple-watch.md">HTTP route</a>: <code>POST /turn</code>, <code>GET /pending</code></td>
+<td><a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/devices/apple-watch.md">HTTP route</a>: <code>POST /turn</code>, <code>GET /pending</code></td>
 <td>Real gateway</td>
 </tr>
 <tr>
@@ -267,13 +276,13 @@ tools are the same everywhere.</li>
 </tr>
 <tr>
 <td>Your own client</td>
-<td><a href="https://github.com/100yenadmin/glasses-platform/blob/main/clients/js/hermes-glasses.js">JavaScript client</a>, <a href="https://github.com/100yenadmin/glasses-platform/blob/main/clients/python/README.md">Python client</a>, <a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/PROTOCOL.md">protocol</a> and <a href="https://github.com/100yenadmin/glasses-platform/blob/main/conformance/README.md">conformance kit</a></td>
+<td><a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/clients/js/hermes-glasses.js">JavaScript client</a>, <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/clients/python/README.md">Python client</a>, <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/PROTOCOL.md">protocol</a> and <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/conformance/README.md">conformance kit</a></td>
 <td>Conformance kit</td>
 </tr>
 </tbody></table>
 <p>Planned: Android and Wear OS (M9) and Mentra glasses (M11). On the watch list: the Meta AI Connectors endpoint, gated
 on Meta early access.</p>
-<h3>Pair more devices</h3>
+<h3 id="readme-pair-more-devices">Pair more devices</h3>
 <p>Pair each device with one command. It creates a random token, saves it in the profile's <code>.env</code>, and prints the
 connect URL and a QR code to open in the glasses app:</p>
 <pre><code class="language-bash">hermes glasses pair me rayban      # user "me", device "rayban"
@@ -284,7 +293,7 @@ hermes gateway restart             # the gateway loads devices when it starts
 </code></pre>
 <p>The URL points at this machine on your local network. Pass <code>--host</code> for another address (for example a Tailscale
 name) and <code>--wss</code> behind a TLS proxy.</p>
-<h3>ESP32 voice boxes (xiaozhi)</h3>
+<h3 id="readme-esp32-voice-boxes-xiaozhi">ESP32 voice boxes (xiaozhi)</h3>
 <p>Run <code>hermes glasses pair me voicebox --xiaozhi</code> (add <code>--host</code> / <code>--port</code> if needed), then restart the gateway.
 Paste the printed OTA address into the device's Wi-Fi setup page, under advanced settings → "OTA address".
 Push to talk and hear the answer; server speech needs <code>ffmpeg</code> installed on the gateway.
@@ -312,9 +321,9 @@ streaming:
 <p>Photo turns need a model that can see: either a main model that accepts images, or an <code>auxiliary.vision</code> model in
 <code>config.yaml</code>.</p>
 <p>The plugin refuses to start without at least one token. It listens on all interfaces, port 8765, path <code>/voice</code>, by default.
-Other settings are in <a href="#settings-and-tools">Settings and tools</a>.</p>
+Other settings are in <a href="#readme-settings-and-tools">Settings and tools</a>.</p>
 <p>To use it away from home Wi-Fi, put it behind Tailscale or a TLS reverse proxy. The plugin does not terminate TLS.</p>
-<h3>Omi pendant</h3>
+<h3 id="readme-omi-pendant">Omi pendant</h3>
 <ol>
 <li>Pair with <code>hermes glasses pair me omi</code>, keep the token from the pairing URL, then run <code>hermes gateway restart</code>.</li>
 <li>In Omi → Settings → Developer Mode → Developer Settings → Real-Time Transcript Webhook, paste <code>https://&lt;public-host&gt;/omi/&lt;device-token&gt;/transcript</code>.</li>
@@ -332,7 +341,7 @@ When a call has no <code>is_user: true</code> segment, every speaker counts for 
 Overlapping webhook calls can show the same push twice. Session buffers (in memory only) are dropped by a timer once
 idle for ten minutes, and retain at most 256 segment keys and 32 sessions per device identity. This path is tested with fakes;
 no Omi account has been tested.</p>
-<h3>Pebble (Bobby)</h3>
+<h3 id="readme-pebble-bobby">Pebble (Bobby)</h3>
 <p>Build the open-source <a href="https://github.com/pebble-dev/bobby-assistant">Bobby assistant</a> (Apache-2.0) with the Pebble
 SDK installed. Pair a device with <code>hermes glasses pair &lt;user&gt; pebble</code>, then create
 <code>app/src/pkjs/urls_override.js</code> in your Bobby checkout with exactly these two exports (use your plugin device token):</p>
@@ -352,7 +361,7 @@ as text; ask “yes” or “no” next. After <code>bobby_wait</code> seconds (
 a still-working message; the late answer is queued for your next question.</p>
 <p>Bobby's own widgets and actions (including watch timers and reminders) are unsupported. Hermes reminders appear
 as plain text with the next answer. This endpoint has aiohttp client tests; a real-watch session is still needed.</p>
-<h3>More ways to try it</h3>
+<h3 id="readme-more-ways-to-try-it">More ways to try it</h3>
 <p><strong>A demo gateway:</strong> <code>demo/run_demo_gateway.sh &lt;empty-dir&gt;</code> starts an isolated Hermes gateway with this plugin, a
 generated device token and only the vision, glasses, cronjob and memory toolsets (it uses the z.ai GLM coding plan;
 see the script's header).</p>
@@ -363,7 +372,7 @@ and point it at <code>ws://&lt;your-mac&gt;.local:8765/voice?token=&lt;token&gt;
 <p><strong>Scheduled messages:</strong> send them to your glasses with <code>--deliver glasses:&lt;user&gt;</code>, for example
 <code>hermes cron create "every day at 9am" "Brief me on today" --deliver glasses:me</code>. They arrive as pushes, or wait in a
 short offline queue until a device reconnects.</p>
-<h3>Settings and tools</h3>
+<h3 id="readme-settings-and-tools">Settings and tools</h3>
 <p>Set these in the profile's <code>.env</code> (or under <code>platforms.glasses.extra</code> in <code>config.yaml</code>), then restart the gateway.
 <code>hermes glasses pair</code> sets the device tokens for you.</p>
 <table>
@@ -420,7 +429,7 @@ short offline queue until a device reconnects.</p>
 <td>Voice uses Hermes's <code>stt</code> and <code>tts</code> settings; photos need a model that can see or an <code>auxiliary.vision</code> model</td>
 </tr>
 </tbody></table>
-<p>The full list, including photo timeout, frame size and outbox limits, is in <a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/DESIGN.md#6-configuration">docs/DESIGN.md</a>.</p>
+<p>The full list, including photo timeout, frame size and outbox limits, is in <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/DESIGN.md#6-configuration">docs/DESIGN.md</a>.</p>
 <p>The agent gets three tools (toolset <code>glasses</code>) while it talks to a glasses user:</p>
 <table>
 <thead>
@@ -442,7 +451,7 @@ short offline queue until a device reconnects.</p>
 <td>Buzzes the glasses: <code>tap</code>, <code>double</code> or <code>long</code></td>
 </tr>
 </tbody></table>
-<h3>What it does on your machine</h3>
+<h3 id="readme-what-it-does-on-your-machine">What it does on your machine</h3>
 <ul>
 <li><strong>Opens a network listener.</strong> A WebSocket server on all interfaces, port 8765, path <code>/voice</code>, plus the HTTP
 routes <code>/turn</code>, <code>/pending</code>, <code>/approval</code>, <code>/omi/{token}/transcript</code>, <code>/xiaozhi/ota/{token}</code>, <code>/bobby/{token}/quota</code>
@@ -475,20 +484,20 @@ when a spoken answer comes in several parts.</li>
 memory and in <code>~/.hermes/glasses/outbox.json</code> (readable only by you), so they survive a gateway restart, even a crash.
 A message leaves the file once it has been sent to a device; an expired one leaves it at the next change to the queue. <code>GLASSES_OUTBOX_PERSIST=off</code> keeps the queue in memory only.</li>
 </ul>
-<h3>Why a plugin rather than a bridge script</h3>
+<h3 id="readme-why-a-plugin-rather-than-a-bridge-script">Why a plugin rather than a bridge script</h3>
 <ul>
 <li><strong>Existing bridges</strong> start a new Hermes CLI process for every utterance. They cannot reach the glasses after the
 turn ends, and they lose streaming and approvals.</li>
 <li><strong>A gateway platform</strong> keeps one live session per person across all their devices. Cron and heartbeat results
 arrive as pushes, and replies stream to a heads-up display.</li>
 </ul>
-<h3>Build a companion client</h3>
-<p>The dependency-free <a href="https://github.com/100yenadmin/glasses-platform/blob/main/clients/js/README.md">JavaScript client</a> speaks protocol v1 over
+<h3 id="readme-build-a-companion-client">Build a companion client</h3>
+<p>The dependency-free <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/clients/js/README.md">JavaScript client</a> speaks protocol v1 over
 WebSocket or HTTP, with injectable transports for phone runtimes. The
-<a href="https://github.com/100yenadmin/glasses-platform/blob/main/conformance/README.md">conformance kit</a> checks a server or runs a scripted local
+<a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/conformance/README.md">conformance kit</a> checks a server or runs a scripted local
 server for client authors. Planned server features still depend on the installed
 server's advertised capabilities.</p>
-<h3>Troubleshooting</h3>
+<h3 id="readme-troubleshooting">Troubleshooting</h3>
 <ul>
 <li><strong>The plugin is installed but disabled.</strong> Its dependencies were skipped.
 Reinstall with its dependencies: <code>hermes plugins install 100yenadmin/glasses-platform --force --enable --yes-deps</code>.</li>
@@ -501,19 +510,19 @@ a TLS proxy forwards WebSocket upgrades. A connection closed with code 4401 mean
 <code>hermes glasses pair</code>, then restart the gateway.</li>
 <li><strong>No spoken answers or recordings are not understood.</strong> Speech uses Hermes's own <code>stt</code> and <code>tts</code> settings; check
 them with any other voice channel. ESP32 voice boxes and Ogg or WAV devices also need <code>ffmpeg</code> on the gateway.</li>
-<li><strong>Photo questions get no description.</strong> Configure a model that can see (see <a href="#try-it-no-glasses-needed-about-two-minutes">Try it</a>).</li>
+<li><strong>Photo questions get no description.</strong> Configure a model that can see (see <a href="#readme-try-it-no-glasses-needed-about-two-minutes">Try it</a>).</li>
 </ul>
-<h3>Report a bug</h3>
+<h3 id="readme-report-a-bug">Report a bug</h3>
 <p><a href="https://github.com/100yenadmin/glasses-platform/issues/new">Open an issue</a> with your Hermes version
 (<code>hermes --version</code>), the plugin version, the device and what happened. <strong>Never paste a connect URL, QR code,
 <code>.env</code> line or log line that contains a device token</strong>; replace the token with <code>&lt;token&gt;</code>. Revoke and re-pair any
 device whose token was shared (<code>hermes glasses revoke &lt;user&gt; &lt;device&gt;</code>).</p>
 <p>For a security problem, <a href="https://github.com/100yenadmin/glasses-platform/security/advisories/new">report it privately</a>
 instead of opening a public issue.</p>
-<h3>Links</h3>
+<h3 id="readme-links">Links</h3>
 <p><a href="https://github.com/100yenadmin/glasses-platform/releases">Releases</a> ·
-<a href="https://github.com/100yenadmin/glasses-platform/blob/main/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/main/ROADMAP.md">Roadmap</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/DESIGN.md">Design</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/main/docs/PROTOCOL.md">Device protocol</a> ·
-<a href="https://github.com/100yenadmin/glasses-platform/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="LICENSE">License (MIT)</a></p>
+<a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/ROADMAP.md">Roadmap</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/DESIGN.md">Design</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/docs/PROTOCOL.md">Device protocol</a> ·
+<a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/100yenadmin/glasses-platform/blob/HEAD/LICENSE">License (MIT)</a></p>
 
   </section>
 </details>
@@ -525,37 +534,37 @@ instead of opening a public issue.</p>
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 409</div>
-        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
-      </a>
-      <a class="related-row" href="/projects/teknium1/hermes-miniverse">
-        <div class="stars">★ 59</div>
-        <div class="name"><span class="org">teknium1 /</span> hermes-miniverse</div>
-      </a>
-      <a class="related-row" href="/projects/Ridwannurudeen/hermes-council">
-        <div class="stars">★ 55</div>
-        <div class="name"><span class="org">Ridwannurudeen /</span> hermes-council</div>
-      </a>
-      <a class="related-row" href="/projects/gizdusum/hermes-blockchain-oracle">
-        <div class="stars">★ 6</div>
-        <div class="name"><span class="org">gizdusum /</span> hermes-blockchain-oracle</div>
-      </a>
-      <a class="related-row" href="/projects/kevinmarmstrong/hermes-claude-code-rc">
-        <div class="stars">★ 4</div>
-        <div class="name"><span class="org">kevinmarmstrong /</span> hermes-claude-code-rc</div>
-      </a>
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
         <div class="stars">★ 773</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
+      </a>
+      <a class="related-row" href="/projects/chainbase-labs/Agentkey">
+        <div class="stars">★ 695</div>
+        <div class="name"><span class="org">chainbase-labs /</span> Agentkey</div>
       </a>
       <a class="related-row" href="/projects/Codename-11/hermes-relay">
         <div class="stars">★ 487</div>
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
+      <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
+        <div class="stars">★ 409</div>
+        <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/fish-audio-hermes">
+        <div class="stars">★ 366</div>
+        <div class="name"><span class="org">100yenadmin /</span> fish-audio-hermes</div>
+      </a>
       <a class="related-row" href="/projects/Azheyc/agent-browser-mcp">
         <div class="stars">★ 243</div>
         <div class="name"><span class="org">Azheyc /</span> agent-browser-mcp</div>
+      </a>
+      <a class="related-row" href="/projects/sandbaseai/cli">
+        <div class="stars">★ 184</div>
+        <div class="name"><span class="org">sandbaseai /</span> cli</div>
+      </a>
+      <a class="related-row" href="/projects/xP3ta/hermes-console">
+        <div class="stars">★ 155</div>
+        <div class="name"><span class="org">xP3ta /</span> hermes-console</div>
       </a>
     </div>
     
@@ -566,7 +575,6 @@ instead of opening a public issue.</p>
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

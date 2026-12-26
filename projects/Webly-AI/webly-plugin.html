@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Webly-AI/webly-plugin — Hermes Atlas">
-<meta name="twitter:description" content="Webly is a website-hosting skill and plugin that lets agents publish a site without an account. The site is live and editable for 24 hours and can be claimed…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=webly-plugin&amp;subtitle=Webly+skill+and+Claude+Code+plugin%3A+let+AI+agents+publish+a+folder+or+HTML+file+to+a+live+URL+in+seconds%2C+then+claim%2C+edit+and+publish+it+over+MCP.&amp;kind=project+%C2%B7+plugins">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "plugins &amp; extensions", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "webly-plugin" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "plugins & extensions",
+      "item": "https://hermesatlas.com/ecosystem/#plugins-extensions"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "webly-plugin"
+    }
   ]
 }
 </script>
@@ -38,12 +49,10 @@
   "description": "Webly is a website-hosting skill and plugin that lets agents publish a site without an account. The site is live and editable for 24 hours and can be claimed for 7 days; unclaimed sites are then deleted. After sign-in, agents can manage sites over Webly’s MCP server, including drafts, publishing, rollback, a blog and CMS, forms, custom domains, and analytics.",
   "url": "https://hermesatlas.com/projects/Webly-AI/webly-plugin",
   "codeRepository": "https://github.com/Webly-AI/webly-plugin",
-  "applicationCategory": "BrowserApplication",
-  "operatingSystem": "Cross-platform",
+  "applicationCategory": "DeveloperApplication",
   "programmingLanguage": "JavaScript",
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "author": {
-    "@type": "Organization",
     "name": "Webly-AI",
     "url": "https://github.com/Webly-AI"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">plugins &amp; extensions</a><span class="sep">/</span>webly-plugin
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#plugins-extensions">plugins &amp; extensions</a><span class="sep">/</span>webly-plugin
 </div>
 
 <main id="main">
@@ -157,15 +166,15 @@
   <section class="readme" data-nosnippet>
     <p align="center"><a href="https://webly.ai"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Webly-AI/webly-plugin/main/assets/webly-mark-dark.gif">
-  <img src="https://raw.githubusercontent.com/Webly-AI/webly-plugin/main/assets/webly-mark-light.gif" width="600" alt="The Webly mark building itself from pixels">
+  <img src="https://raw.githubusercontent.com/Webly-AI/webly-plugin/main/assets/webly-mark-light.gif" width="600" alt="The Webly mark building itself from pixels" loading="lazy" decoding="async">
 </picture></a></p>
 
-<h2>Webly skill and plugin</h2>
+<h2 id="readme-webly-skill-and-plugin">Webly skill and plugin</h2>
 <p><a href="https://webly.ai">Webly</a> is website hosting for agents. This repo ships the
 <code>webly</code> skill: your agent publishes a site in seconds with no account, and when
 you want to keep it, you sign in once and the site becomes yours, editable over
 Webly's MCP server.</p>
-<h3>Install</h3>
+<h3 id="readme-install">Install</h3>
 <p>Paste this into Claude Code, Codex, Cursor or any agent that can run commands:</p>
 <pre><code>Set up Webly, website hosting for agents.
 If I have npm: npx skills add Webly-AI/webly-plugin --skill webly -g
@@ -204,7 +213,7 @@ Then read https://api.webly.ai/docs and ask me what I'd like to publish.
 <p>The skill goes into <code>~/.claude/skills/webly</code> and <code>~/.agents/skills/webly</code>, so it's
 there in every folder and every new session. The Claude Code plugin also adds the
 Webly MCP server and a session-start hook; the Cursor plugin adds the skill and the MCP server. The helper needs Node 18+.</p>
-<h3>How it works</h3>
+<h3 id="readme-how-it-works">How it works</h3>
 <ol>
 <li><strong>Publish without an account.</strong> "Put this folder online." The agent runs the
 bundled helper and gives you a <code>*.webly.site</code> link. The site is live and
@@ -250,13 +259,13 @@ file except when the claim page opens in your browser.</p>
 <a href="https://app.webly.ai/dashboard/keys">app.webly.ai/dashboard/keys</a> and add it as a
 header on the MCP server; see <a href="https://webly.ai/agent.md">webly.ai/agent.md</a>,
 Phase 3b.</p>
-<h3>Updating</h3>
+<h3 id="readme-updating">Updating</h3>
 <p>The skill checks for a newer release and tells your agent. To update by hand:</p>
 <pre><code class="language-bash">npx skills update webly -g               # npx skills installs
 curl -fsSL https://webly.ai/install.sh | bash   # install.sh installs
 claude plugin update webly@webly         # the Claude Code plugin
 </code></pre>
-<h3>Contents</h3>
+<h3 id="readme-contents">Contents</h3>
 <pre><code>.claude-plugin/marketplace.json   marketplace manifest
 .cursor-plugin/plugin.json        Cursor plugin manifest (skills/webly + Webly MCP server)
 assets/logo.svg                   marketplace logo
@@ -275,12 +284,12 @@ plugins/webly/
 (<code>skills/webly</code>, <code>scripts/webly.mjs</code>) by <code>scripts/sync-plugin.sh</code>. Edit them there,
 not here. The full API and MCP reference is at
 <a href="https://api.webly.ai/docs">api.webly.ai/docs</a>.</p>
-<h3>Development</h3>
+<h3 id="readme-development">Development</h3>
 <pre><code class="language-bash">claude plugin validate .
 claude plugin validate plugins/webly
 /plugin marketplace add ./path/to/webly-plugin   # test locally
 </code></pre>
-<h3>License</h3>
+<h3 id="readme-license">License</h3>
 <p>Apache-2.0</p>
 
   </section>
@@ -293,37 +302,37 @@ claude plugin validate plugins/webly
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/100yenadmin/hermes-plan-mode">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-plan-mode</div>
+      </a>
+      <a class="related-row" href="/projects/indranilbanerjee/digital-marketing-pro">
+        <div class="stars">★ 1.1K</div>
+        <div class="name"><span class="org">indranilbanerjee /</span> digital-marketing-pro</div>
+      </a>
+      <a class="related-row" href="/projects/NousResearch/hermes-official-plugins">
+        <div class="stars">★ 1.0K</div>
+        <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
+      </a>
+      <a class="related-row" href="/projects/42-evey/hermes-plugins">
+        <div class="stars">★ 571</div>
+        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
         <div class="stars">★ 455</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
-      <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 570</div>
-        <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
+      <a class="related-row" href="/projects/electricsheephq/heartbeat2">
+        <div class="stars">★ 428</div>
+        <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
-      <a class="related-row" href="/projects/FahrenheitResearch/hermes-weather-plugin">
-        <div class="stars">★ 51</div>
-        <div class="name"><span class="org">FahrenheitResearch /</span> hermes-weather-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/42-evey/evey-bridge-plugin">
-        <div class="stars">★ 18</div>
-        <div class="name"><span class="org">42-evey /</span> evey-bridge-plugin</div>
-      </a>
-      <a class="related-row" href="/projects/nativ3ai/hermes-payguard">
-        <div class="stars">★ 14</div>
-        <div class="name"><span class="org">nativ3ai /</span> hermes-payguard</div>
+      <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
+        <div class="stars">★ 403</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">
         <div class="stars">★ 313</div>
         <div class="name"><span class="org">stainlu /</span> hermes-labyrinth</div>
-      </a>
-      <a class="related-row" href="/projects/briancaffey/hermes-otel">
-        <div class="stars">★ 96</div>
-        <div class="name"><span class="org">briancaffey /</span> hermes-otel</div>
-      </a>
-      <a class="related-row" href="/projects/Xquik-dev/hermes-tweet">
-        <div class="stars">★ 43</div>
-        <div class="name"><span class="org">Xquik-dev /</span> hermes-tweet</div>
       </a>
     </div>
     
@@ -334,7 +343,6 @@ claude plugin validate plugins/webly
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

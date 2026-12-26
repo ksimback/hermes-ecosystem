@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="agent37-platform/minions — Hermes Atlas">
-<meta name="twitter:description" content="Minions is a centralized management interface for Hermes Agent that replaces fragmented terminal sessions with a unified dashboard. It utilizes a Kanban-style…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=minions&amp;subtitle=Mission+Control+for+your+Hermes+agents&amp;kind=project+%C2%B7+multi-agent">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "multi-agent &amp; orchestration", "item": "https://hermesatlas.com/lists/multi-agent-frameworks" },
-    { "@type": "ListItem", "position": 3, "name": "minions" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "multi-agent & orchestration",
+      "item": "https://hermesatlas.com/lists/multi-agent-frameworks"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "minions"
+    }
   ]
 }
 </script>
@@ -35,15 +46,13 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/agent37-platform/minions#software",
   "name": "minions",
-  "description": "Minions is a centralized management interface for Hermes Agent that replaces fragmented terminal sessions with a unified dashboard. It utilizes a Kanban-style board to track persistent agent sessions, allowing users to monitor reasoning, tool calls, and task progress in real time. The system enforces a human-in-the-loop workflow where agents propose completions that require manual verification before being marked as done. Users can also manage scheduled recurring jobs and browse agent-created fi",
+  "description": "Minions is a centralized management interface for Hermes Agent that replaces fragmented terminal sessions with a unified dashboard. It utilizes a Kanban-style board to track persistent agent sessions, allowing users to monitor reasoning, tool calls, and task progress in real time. The system enforces a human-in-the-loop workflow where agents propose completions that require manual verification before being marked as done. Users can also manage scheduled recurring jobs and browse agent-created…",
   "url": "https://hermesatlas.com/projects/agent37-platform/minions",
   "codeRepository": "https://github.com/agent37-platform/minions",
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "TypeScript",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "agent37-platform",
     "url": "https://github.com/agent37-platform"
   },
@@ -155,15 +164,15 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>Minions</h2>
+    <h2 id="readme-minions">Minions</h2>
 <p><strong>Mission Control for Hermes Agent</strong></p>
 <p>Hermes Agent is powerful, but running real work on it means juggling terminal sessions, losing track of which job finished, and manually checking on long-running tasks. The more you delegate, the harder it gets to manage.</p>
 <p>Minions gives you one screen to create, supervise, and review autonomous Hermes Agent work.</p>
 <p>Hosted access option on <a href="https://www.agent37.com">Agent37</a>.</p>
-<h3>Screenshots</h3>
-<p><img src="https://raw.githubusercontent.com/agent37-platform/minions/main/screenshots/tasks-board.jpg" alt="Kanban board of tasks" loading="lazy" decoding="async"></p>
-<p><img src="https://raw.githubusercontent.com/agent37-platform/minions/main/screenshots/new-task.jpg" alt="New task creation screen" loading="lazy" decoding="async"></p>
-<h3>Quick Start</h3>
+<h3 id="readme-screenshots">Screenshots</h3>
+<p><img src="https://raw.githubusercontent.com/agent37-platform/minions/HEAD/screenshots/tasks-board.jpg" alt="Kanban board of tasks" loading="lazy" decoding="async"></p>
+<p><img src="https://raw.githubusercontent.com/agent37-platform/minions/HEAD/screenshots/new-task.jpg" alt="New task creation screen" loading="lazy" decoding="async"></p>
+<h3 id="readme-quick-start">Quick Start</h3>
 <p><strong>Prerequisites:</strong> Node.js 18+ and <a href="https://hermes-agent.nousresearch.com">Hermes Agent</a></p>
 <pre><code class="language-bash">npx minionsai
 </code></pre>
@@ -174,7 +183,7 @@
 npm view minionsai version
 </code></pre>
 <p>The Settings page also shows the version of the running Minions server.</p>
-<h3>Features</h3>
+<h3 id="readme-features">Features</h3>
 <ul>
 <li><strong>Kanban board</strong>: see every task at a glance: in progress, in review, done</li>
 <li><strong>Autonomous execution</strong>: describe what you want in chat, walk away; the agent decides how to get it done</li>
@@ -186,26 +195,26 @@ npm view minionsai version
 <li><strong>File browser</strong>: see files agents have created in the workspace directory</li>
 <li><strong>Local-first option</strong>: self-host with SQLite, no account, and no cloud dependency. Your local data stays on your machine</li>
 </ul>
-<h3>How It Works</h3>
+<h3 id="readme-how-it-works">How It Works</h3>
 <p>Each task is a persistent Hermes root session. You talk to it, it works, and the board reflects where everything stands. Chat transcripts live in Hermes's session database; Minions stores task metadata, status, and per-task settings in a local SQLite database.</p>
-<h3>Who It's For</h3>
+<h3 id="readme-who-its-for">Who It's For</h3>
 <ul>
 <li><strong>Hermes power users</strong> juggling multiple sessions across projects</li>
 <li><strong>Indie founders</strong> delegating research, ops, writing, and coding to their agent</li>
 <li><strong>Anyone running long-lived Hermes work</strong> who needs to know what finished, what's stuck, and what needs attention</li>
 </ul>
-<h3>Roadmap</h3>
+<h3 id="readme-roadmap">Roadmap</h3>
 <ul>
 <li><strong>Scheduled task supervision</strong>: automatically monitor, recover, and report on scheduled agent jobs</li>
 <li><strong>Notifications</strong>: get alerted via Telegram, WhatsApp, or webhook when a task needs review</li>
 <li><strong>Skills library</strong>: pluggable skill templates for common workflows (lead gen, web research, content pipelines, data collection, competitive monitoring, outbound sequences)</li>
 <li><strong>OpenClaw adapter</strong>: run Minions against OpenClaw-hosted agents</li>
 </ul>
-<h3>FAQ</h3>
+<h3 id="readme-faq">FAQ</h3>
 <p><strong>Can I use this with other agents?</strong>
 Not yet. The adapter interface exists, but launch is Hermes-only. OpenClaw is next.</p>
-<h3>Contributing</h3>
-<p>Contributions are welcome. Please open an issue first with the feature or change you have in mind and why it should be added. Once the approach is approved, create a PR. See <a href="https://github.com/agent37-platform/minions/blob/main/CLAUDE.md">CLAUDE.md</a> for architecture and development details.</p>
+<h3 id="readme-contributing">Contributing</h3>
+<p>Contributions are welcome. Please open an issue first with the feature or change you have in mind and why it should be added. Once the approach is approved, create a PR. See <a href="https://github.com/agent37-platform/minions/blob/HEAD/CLAUDE.md">CLAUDE.md</a> for architecture and development details.</p>
 
   </section>
 </details>
@@ -217,37 +226,37 @@ Not yet. The adapter interface exists, but launch is Hermes-only. OpenClaw is ne
   </div>
   <div>
     <div class="related-list">
+      <a class="related-row" href="/projects/rlaope/oh-my-hermes">
+        <div class="stars">★ 6.9K</div>
+        <div class="name"><span class="org">rlaope /</span> oh-my-hermes</div>
+      </a>
       <a class="related-row" href="/projects/builderz-labs/mission-control">
         <div class="stars">★ 6.6K</div>
         <div class="name"><span class="org">builderz-labs /</span> mission-control</div>
       </a>
-      <a class="related-row" href="/projects/swarmclawai/swarmclaw">
-        <div class="stars">★ 732</div>
-        <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
+      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
       </a>
-      <a class="related-row" href="/projects/howdymary/hermes-agent-metaharness">
-        <div class="stars">★ 120</div>
-        <div class="name"><span class="org">howdymary /</span> hermes-agent-metaharness</div>
+      <a class="related-row" href="/projects/Orkas-AI/Orkas">
+        <div class="stars">★ 5.5K</div>
+        <div class="name"><span class="org">Orkas-AI /</span> Orkas</div>
       </a>
-      <a class="related-row" href="/projects/runtimenoteslabs/gladiator">
-        <div class="stars">★ 83</div>
-        <div class="name"><span class="org">runtimenoteslabs /</span> gladiator</div>
-      </a>
-      <a class="related-row" href="/projects/1ilkhamov/opencode-hermes-multiagent">
-        <div class="stars">★ 203</div>
-        <div class="name"><span class="org">1ilkhamov /</span> opencode-hermes-multiagent</div>
-      </a>
-      <a class="related-row" href="/projects/linke-ai/hermes-agent-team">
-        <div class="stars">★ 191</div>
-        <div class="name"><span class="org">linke-ai /</span> hermes-agent-team</div>
+      <a class="related-row" href="/projects/tutti-os/tutti">
+        <div class="stars">★ 4.0K</div>
+        <div class="name"><span class="org">tutti-os /</span> tutti</div>
       </a>
       <a class="related-row" href="/projects/shannhk/hermes-agent-control-room">
         <div class="stars">★ 747</div>
         <div class="name"><span class="org">shannhk /</span> hermes-agent-control-room</div>
       </a>
-      <a class="related-row" href="/projects/agent-of-empires/agent-of-empires">
-        <div class="stars">★ 5.5K</div>
-        <div class="name"><span class="org">agent-of-empires /</span> agent-of-empires</div>
+      <a class="related-row" href="/projects/swarmclawai/swarmclaw">
+        <div class="stars">★ 732</div>
+        <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
+      </a>
+      <a class="related-row" href="/projects/100yenadmin/hermes-teammates">
+        <div class="stars">★ 217</div>
+        <div class="name"><span class="org">100yenadmin /</span> hermes-teammates</div>
       </a>
     </div>
     <p class="list-link"><a href="/lists/multi-agent-frameworks">see all multi-agent &amp; orchestration →</a></p>
@@ -258,7 +267,6 @@ Not yet. The adapter interface exists, but launch is Hermes-only. OpenClaw is ne
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>

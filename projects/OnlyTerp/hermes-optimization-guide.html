@@ -15,17 +15,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OnlyTerp/hermes-optimization-guide — Hermes Atlas">
-<meta name="twitter:description" content="The Hermes Optimization Guide provides practical guidance for configuring, using, and troubleshooting Hermes Agent, with measured examples of token costs and…">
-<meta name="twitter:image" content="https://hermesatlas.com/api/og?title=hermes-optimization-guide&amp;subtitle=Hermes+Agent+setup%2C+migration%2C+LightRAG%2C+Telegram%2C+and+skill+creation+guide&amp;kind=project+%C2%B7+guides">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "home", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 2, "name": "guides &amp; docs", "item": "https://hermesatlas.com/" },
-    { "@type": "ListItem", "position": 3, "name": "hermes-optimization-guide" }
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "home",
+      "item": "https://hermesatlas.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "guides & docs",
+      "item": "https://hermesatlas.com/ecosystem/#guides-docs"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "hermes-optimization-guide"
+    }
   ]
 }
 </script>
@@ -39,11 +50,9 @@
   "url": "https://hermesatlas.com/projects/OnlyTerp/hermes-optimization-guide",
   "codeRepository": "https://github.com/OnlyTerp/hermes-optimization-guide",
   "applicationCategory": "ReferenceApplication",
-  "operatingSystem": "Cross-platform",
   "programmingLanguage": "Python",
   "license": "https://spdx.org/licenses/MIT.html",
   "author": {
-    "@type": "Organization",
     "name": "OnlyTerp",
     "url": "https://github.com/OnlyTerp"
   },
@@ -108,7 +117,7 @@
 </header>
 
 <div class="breadcrumb" aria-label="Breadcrumb">
-  <a href="/">home</a><span class="sep">/</span><a href="/">guides &amp; docs</a><span class="sep">/</span>hermes-optimization-guide
+  <a href="/">home</a><span class="sep">/</span><a href="/ecosystem/#guides-docs">guides &amp; docs</a><span class="sep">/</span>hermes-optimization-guide
 </div>
 
 <main id="main">
@@ -155,27 +164,27 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <h2>The Hermes Optimization Guide</h2>
+    <h2 id="readme-the-hermes-optimization-guide">The Hermes Optimization Guide</h2>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/OnlyTerp/hermes-optimization-guide/main/assets/hero-banner.jpg" alt="Hermes Optimization Guide" width="820">
+  <img src="https://raw.githubusercontent.com/OnlyTerp/hermes-optimization-guide/HEAD/assets/hero-banner.jpg" alt="Hermes Optimization Guide" width="820" loading="lazy" decoding="async">
 </p>
 
 <p align="center">
-  <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.9.21"><img alt="Verified against Hermes v0.21.4" src="https://img.shields.io/badge/verified%20against-Hermes%20v0.21.4-7B3FE4"></a>
-  <a href="./.github/workflows/drift-guard.yml"><img alt="Drift guard" src="https://github.com/OnlyTerp/hermes-optimization-guide/actions/workflows/drift-guard.yml/badge.svg"></a>
-  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.9.21"><img alt="Verified against Hermes v0.21.4" src="https://img.shields.io/badge/verified%20against-Hermes%20v0.21.4-7B3FE4" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/.github/workflows/drift-guard.yml"><img alt="Drift guard" src="https://github.com/OnlyTerp/hermes-optimization-guide/actions/workflows/drift-guard.yml/badge.svg" loading="lazy" decoding="async"></a>
+  <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue" loading="lazy" decoding="async"></a>
 </p>
 
 <p><strong>Run <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> well: cheaper, faster, safer, and actually getting better over time.</strong></p>
 <p>Hermes does a lot out of the box. The <a href="https://hermes-agent.nousresearch.com/docs/">official docs</a> tell you everything it <em>can</em> do. This guide tells you what to <em>do</em>: which settings matter, what they cost, what breaks, and the fixes that have been confirmed to work. Where it says something costs 2,311 tokens, that number was measured on a real install.</p>
 <blockquote>
-<p><strong>Verified against Hermes Agent v0.21.4</strong> (tag <code>v2026.9.21</code>, released 2026-09-21). Every command, flag, slash command, config key, and official-docs link in this repo is checked against that release by CI. Hermes ships fast; when it moves, the <a href="#how-this-guide-stays-accurate">drift guard</a> opens an issue.</p>
+<p><strong>Verified against Hermes Agent v0.21.4</strong> (tag <code>v2026.9.21</code>, released 2026-09-21). Every command, flag, slash command, config key, and official-docs link in this repo is checked against that release by CI. Hermes ships fast; when it moves, the <a href="#readme-how-this-guide-stays-accurate">drift guard</a> opens an issue.</p>
 </blockquote>
 <blockquote>
-<p><strong>Coming from the 30-part v1 guide?</strong> It has been rebuilt from scratch. The <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/CHANGELOG.md#where-the-v1-parts-went">CHANGELOG</a> maps every old part to its new chapter, and the old files remain in git history.</p>
+<p><strong>Coming from the 30-part v1 guide?</strong> It has been rebuilt from scratch. The <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/CHANGELOG.md#where-the-v1-parts-went">CHANGELOG</a> maps every old part to its new chapter, and the old files remain in git history.</p>
 </blockquote>
 <hr>
-<h3>Start here</h3>
+<h3 id="readme-start-here">Start here</h3>
 <table>
 <thead>
 <tr>
@@ -185,36 +194,36 @@
 </thead>
 <tbody><tr>
 <td><strong>New to Hermes</strong></td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/01-how-hermes-works.md">01 How it works</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/02-install.md">02 Install</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/03-models.md">03 Models</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md">05 Cost &amp; speed</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/01-how-hermes-works.md">01 How it works</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/02-install.md">02 Install</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/03-models.md">03 Models</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md">05 Cost &amp; speed</a></td>
 </tr>
 <tr>
 <td><strong>Using it every day</strong></td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md">05 Cost &amp; speed</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/06-personality-and-context.md">06 Personality</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/07-memory.md">07 Memory</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/08-skills.md">08 Skills</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md">05 Cost &amp; speed</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/06-personality-and-context.md">06 Personality</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/07-memory.md">07 Memory</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/08-skills.md">08 Skills</a></td>
 </tr>
 <tr>
 <td><strong>Running it 24/7 or for other people</strong></td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/13-security.md">13 Security</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/14-production.md">14 Running 24/7</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/10-messaging.md">10 Messaging</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/15-troubleshooting.md">15 Troubleshooting</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/13-security.md">13 Security</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/14-production.md">14 Running 24/7</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/10-messaging.md">10 Messaging</a> → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/15-troubleshooting.md">15 Troubleshooting</a></td>
 </tr>
 <tr>
 <td><strong>Something is broken right now</strong></td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/15-troubleshooting.md">15 Troubleshooting</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/15-troubleshooting.md">15 Troubleshooting</a></td>
 </tr>
 </tbody></table>
-<h3>The ten changes that matter most</h3>
+<h3 id="readme-the-ten-changes-that-matter-most">The ten changes that matter most</h3>
 <p>Each one is a few minutes' work. Together they cover most of the gap between a default install and a well-run one.</p>
 <ol>
-<li><strong>Measure what every call costs.</strong> <code>hermes prompt-size</code> shows the fixed prefix sent with <em>every</em> model call: about 13,000 tokens on a default install, three quarters of it tool schemas. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md#measure-before-you-cut">05</a></li>
-<li><strong>Move side tasks off your main model.</strong> Compression, titles, approvals, and the background memory review all run on your <em>main</em> model by default (<code>auxiliary.*: auto</code>). Point them at a cheap one, but leave vision alone if your main model can see images. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md#lever-3-put-side-tasks-on-a-cheap-model">05</a></li>
-<li><strong>Drop toolsets you don't use, per platform.</strong> Disabling <code>browser</code> and <code>tts</code> alone saves about 2,300 tokens on every call. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md#lever-1-send-fewer-tool-schemas">05</a></li>
-<li><strong>Protect the prompt cache.</strong> Switching models mid-session re-reads the whole conversation at full price. Use <code>/btw</code>, <code>/bg</code>, or a subagent for side work instead. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md#lever-2-keep-the-prompt-cache-warm">05</a></li>
-<li><strong>Keep always-on instructions short.</strong> A 32 KB <code>AGENTS.md</code> measured <strong>+8,600 tokens per call</strong>. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/06-personality-and-context.md">06</a></li>
-<li><strong>Lock down who can talk to your bot.</strong> Use allowlists or DM pairing, and never allow everyone on an agent with a shell. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/10-messaging.md#access-control">10</a>, <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/13-security.md#layer-1-who-can-talk-to-it">13</a></li>
-<li><strong>Run the gateway as a service.</strong> Cron only fires while the gateway runs, and a user service dies at logout unless lingering is on. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/14-production.md#what-the-native-service-gives-you">14</a></li>
-<li><strong>Put subagents and cron jobs on cheaper models.</strong> <code>delegation.model</code> and <code>cron.model</code>. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md#lever-6-cheaper-models-for-work-that-doesnt-need-the-best">05</a></li>
-<li><strong>Give local models 64K context, set on the server.</strong> Hermes refuses anything smaller, and Ollama's default is far below that. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/04-local-models.md#the-64k-rule">04</a></li>
-<li><strong>Update deliberately.</strong> <code>hermes update --check</code> and <code>--plan</code> first. Anything older than v0.21.2 should update for <code>state.db</code> safety. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/02-install.md#updating-without-breaking-things">02</a></li>
+<li><strong>Measure what every call costs.</strong> <code>hermes prompt-size</code> shows the fixed prefix sent with <em>every</em> model call: about 13,000 tokens on a default install, three quarters of it tool schemas. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md#measure-before-you-cut">05</a></li>
+<li><strong>Move side tasks off your main model.</strong> Compression, titles, approvals, and the background memory review all run on your <em>main</em> model by default (<code>auxiliary.*: auto</code>). Point them at a cheap one, but leave vision alone if your main model can see images. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md#lever-3-put-side-tasks-on-a-cheap-model">05</a></li>
+<li><strong>Drop toolsets you don't use, per platform.</strong> Disabling <code>browser</code> and <code>tts</code> alone saves about 2,300 tokens on every call. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md#lever-1-send-fewer-tool-schemas">05</a></li>
+<li><strong>Protect the prompt cache.</strong> Switching models mid-session re-reads the whole conversation at full price. Use <code>/btw</code>, <code>/bg</code>, or a subagent for side work instead. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md#lever-2-keep-the-prompt-cache-warm">05</a></li>
+<li><strong>Keep always-on instructions short.</strong> A 32 KB <code>AGENTS.md</code> measured <strong>+8,600 tokens per call</strong>. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/06-personality-and-context.md">06</a></li>
+<li><strong>Lock down who can talk to your bot.</strong> Use allowlists or DM pairing, and never allow everyone on an agent with a shell. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/10-messaging.md#access-control">10</a>, <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/13-security.md#layer-1-who-can-talk-to-it">13</a></li>
+<li><strong>Run the gateway as a service.</strong> Cron only fires while the gateway runs, and a user service dies at logout unless lingering is on. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/14-production.md#what-the-native-service-gives-you">14</a></li>
+<li><strong>Put subagents and cron jobs on cheaper models.</strong> <code>delegation.model</code> and <code>cron.model</code>. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md#lever-6-cheaper-models-for-work-that-doesnt-need-the-best">05</a></li>
+<li><strong>Give local models 64K context, set on the server.</strong> Hermes refuses anything smaller, and Ollama's default is far below that. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/04-local-models.md#the-64k-rule">04</a></li>
+<li><strong>Update deliberately.</strong> <code>hermes update --check</code> and <code>--plan</code> first. Anything older than v0.21.2 should update for <code>state.db</code> safety. → <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/02-install.md#updating-without-breaking-things">02</a></li>
 </ol>
-<h3>The guide</h3>
+<h3 id="readme-the-guide">The guide</h3>
 <p><strong>Foundations</strong></p>
 <table>
 <thead>
@@ -226,22 +235,22 @@
 </thead>
 <tbody><tr>
 <td>01</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/01-how-hermes-works.md">How Hermes Works</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/01-how-hermes-works.md">How Hermes Works</a></td>
 <td>The mental model: surfaces, where state lives, what's in every request, the learning loop</td>
 </tr>
 <tr>
 <td>02</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/02-install.md">Install &amp; First Run</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/02-install.md">Install &amp; First Run</a></td>
 <td>A supported install, a first chat that works, and updates that don't break things</td>
 </tr>
 <tr>
 <td>03</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/03-models.md">Models &amp; Providers</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/03-models.md">Models &amp; Providers</a></td>
 <td>Choosing and routing models, reasoning effort, fallbacks, credential pools, MoA</td>
 </tr>
 <tr>
 <td>04</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/04-local-models.md">Local Models</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/04-local-models.md">Local Models</a></td>
 <td>Ollama, LM Studio, llama.cpp, vLLM, the managed local runtime, and the 64K rule</td>
 </tr>
 </tbody></table>
@@ -256,22 +265,22 @@
 </thead>
 <tbody><tr>
 <td>05</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/05-token-budget.md">Cost &amp; Speed: The Token Budget</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/05-token-budget.md">Cost &amp; Speed: The Token Budget</a></td>
 <td>Every lever on what a call costs, measured, plus guardrails against runaway spend</td>
 </tr>
 <tr>
 <td>06</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/06-personality-and-context.md">Personality &amp; Context Files</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/06-personality-and-context.md">Personality &amp; Context Files</a></td>
 <td><code>SOUL.md</code>, <code>AGENTS.md</code>, personalities, per-channel prompts, and what each costs</td>
 </tr>
 <tr>
 <td>07</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/07-memory.md">Memory</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/07-memory.md">Memory</a></td>
 <td>Built-in memory, session search, external providers, and memory hygiene</td>
 </tr>
 <tr>
 <td>08</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/08-skills.md">Skills</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/08-skills.md">Skills</a></td>
 <td>Finding, writing, and curating skills: the part of Hermes that improves with use</td>
 </tr>
 </tbody></table>
@@ -286,22 +295,22 @@
 </thead>
 <tbody><tr>
 <td>09</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/09-tools-mcp-plugins.md">Tools, MCP &amp; Plugins</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/09-tools-mcp-plugins.md">Tools, MCP &amp; Plugins</a></td>
 <td>Toolsets, terminal backends, browser and web, MCP done right, the plugin catalog</td>
 </tr>
 <tr>
 <td>10</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/10-messaging.md">Messaging: Chat From Anywhere</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/10-messaging.md">Messaging: Chat From Anywhere</a></td>
 <td>The gateway, Telegram end to end, Discord, Slack, WhatsApp, Signal, and more</td>
 </tr>
 <tr>
 <td>11</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/11-automation.md">Automation</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/11-automation.md">Automation</a></td>
 <td>Cron, webhooks, <code>/goal</code>, loops, hooks, and scripting Hermes</td>
 </tr>
 <tr>
 <td>12</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/12-multi-agent.md">Delegation &amp; Multi-Agent</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/12-multi-agent.md">Delegation &amp; Multi-Agent</a></td>
 <td>Subagents, coding agents, Kanban, profiles, Bot Mode, and agent-to-agent</td>
 </tr>
 </tbody></table>
@@ -316,17 +325,17 @@
 </thead>
 <tbody><tr>
 <td>13</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/13-security.md">Security</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/13-security.md">Security</a></td>
 <td>A threat model for an agent with a shell, the controls that matter, and a hardened config</td>
 </tr>
 <tr>
 <td>14</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/14-production.md">Running 24/7</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/14-production.md">Running 24/7</a></td>
 <td>Services, Docker, remote backends, backups, <code>state.db</code> care, monitoring</td>
 </tr>
 <tr>
 <td>15</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/15-troubleshooting.md">Troubleshooting</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/15-troubleshooting.md">Troubleshooting</a></td>
 <td>A diagnostic ladder and confirmed fixes, each with its source</td>
 </tr>
 </tbody></table>
@@ -341,16 +350,16 @@
 </thead>
 <tbody><tr>
 <td>16</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/16-recipes.md">Recipes</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/16-recipes.md">Recipes</a></td>
 <td>Seven complete builds: briefings, zero-token watchdogs, PR reviews, a team bot, safe coding, research</td>
 </tr>
 <tr>
 <td>—</td>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/cheatsheet.md">Cheat Sheet</a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/cheatsheet.md">Cheat Sheet</a></td>
 <td>The commands and settings you'll actually use, on one page</td>
 </tr>
 </tbody></table>
-<h3>Also in this repo</h3>
+<h3 id="readme-also-in-this-repo">Also in this repo</h3>
 <table>
 <thead>
 <tr>
@@ -359,24 +368,24 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="./templates/config"><code>templates/config/</code></a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/templates/config"><code>templates/config/</code></a></td>
 <td>Drop-in <code>config.yaml</code> fragments, each validated against v0.21.4: <strong>lean</strong> (cost), <strong>local</strong> (own hardware), <strong>messaging-bot</strong> (a shared chat bot), <strong>hardened</strong> (security)</td>
 </tr>
 <tr>
-<td><a href="./skills"><code>skills/</code></a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/skills"><code>skills/</code></a></td>
 <td>Example skills you can install into <code>~/.hermes/skills/</code>, written to the current <code>SKILL.md</code> spec</td>
 </tr>
 <tr>
-<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/scripts/drift_guard.py"><code>scripts/drift_guard.py</code></a></td>
+<td><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/scripts/drift_guard.py"><code>scripts/drift_guard.py</code></a></td>
 <td>The checker that keeps this guide honest (see below)</td>
 </tr>
 </tbody></table>
-<h3>How this guide stays accurate</h3>
+<h3 id="readme-how-this-guide-stays-accurate">How this guide stays accurate</h3>
 <p>Hermes ships several releases a month, and guides rot. This one is pinned to a single upstream release and checked against it mechanically:</p>
 <ul>
-<li><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/scripts/drift_guard.py"><code>scripts/drift_guard.py</code></a> installs the pinned Hermes release, captures its real command tree, slash commands, config schema, and docs pages, and fails CI if the guide mentions anything that doesn't exist, from a <code>hermes</code> subcommand or flag to a config key, a toolset name, or a docs link and its <code>#anchor</code>.</li>
+<li><a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/scripts/drift_guard.py"><code>scripts/drift_guard.py</code></a> installs the pinned Hermes release, captures its real command tree, slash commands, config schema, and docs pages, and fails CI if the guide mentions anything that doesn't exist, from a <code>hermes</code> subcommand or flag to a config key, a toolset name, or a docs link and its <code>#anchor</code>.</li>
 <li>Numbers such as token counts and prompt sizes were measured on a real v0.21.4 install. The chapters say how, so you can reproduce them on yours.</li>
-<li>Fixes in <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/15-troubleshooting.md">troubleshooting</a> come from the official docs, merged upstream fixes, or release notes, each linked. Known-unsolved problems are listed as unsolved.</li>
+<li>Fixes in <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/15-troubleshooting.md">troubleshooting</a> come from the official docs, merged upstream fixes, or release notes, each linked. Known-unsolved problems are listed as unsolved.</li>
 <li>A weekly job opens an issue when Hermes releases a version newer than the pin.</li>
 </ul>
 <p>Run the check yourself:</p>
@@ -385,11 +394,11 @@ python3 -m venv /tmp/venv &amp;&amp; /tmp/venv/bin/pip install -e /tmp/hermes-ag
 /tmp/venv/bin/python scripts/drift_guard.py extract --upstream /tmp/hermes-agent --out /tmp/surface.json
 /tmp/venv/bin/python scripts/drift_guard.py check --surface /tmp/surface.json
 </code></pre>
-<h3>Contributing</h3>
-<p>Corrections are the most valuable contribution: when Hermes changes and the guide is wrong, open an issue or a PR. See <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for the (short) rules: verify against the pinned release, measure instead of guessing, and cite fixes.</p>
-<h3>Credits</h3>
-<p>Written and maintained by <strong>Terp</strong> (<a href="https://x.com/OnlyTerp">Terp AI Labs</a>). Hermes Agent is built by <a href="https://nousresearch.com">Nous Research</a>. This is an independent community guide, not affiliated with or endorsed by Nous Research. The Molty prompt in <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/guide/06-personality-and-context.md#the-molty-prompt">chapter 06</a> is from <a href="https://docs.openclaw.ai/concepts/soul#the-molty-prompt">OpenClaw's docs</a>, credited there.</p>
-<p>Licensed under <a href="./LICENSE">MIT</a>. Earlier editions of this guide (the 30-part v1 series) remain in the git history; see the <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/main/CHANGELOG.md">CHANGELOG</a> for what moved where.</p>
+<h3 id="readme-contributing">Contributing</h3>
+<p>Corrections are the most valuable contribution: when Hermes changes and the guide is wrong, open an issue or a PR. See <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/CONTRIBUTING.md">CONTRIBUTING.md</a> for the (short) rules: verify against the pinned release, measure instead of guessing, and cite fixes.</p>
+<h3 id="readme-credits">Credits</h3>
+<p>Written and maintained by <strong>Terp</strong> (<a href="https://x.com/OnlyTerp">Terp AI Labs</a>). Hermes Agent is built by <a href="https://nousresearch.com">Nous Research</a>. This is an independent community guide, not affiliated with or endorsed by Nous Research. The Molty prompt in <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/guide/06-personality-and-context.md#the-molty-prompt">chapter 06</a> is from <a href="https://docs.openclaw.ai/concepts/soul#the-molty-prompt">OpenClaw's docs</a>, credited there.</p>
+<p>Licensed under <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/LICENSE">MIT</a>. Earlier editions of this guide (the 30-part v1 series) remain in the git history; see the <a href="https://github.com/OnlyTerp/hermes-optimization-guide/blob/HEAD/CHANGELOG.md">CHANGELOG</a> for what moved where.</p>
 
   </section>
 </details>
@@ -401,22 +410,6 @@ python3 -m venv /tmp/venv &amp;&amp; /tmp/venv/bin/pip install -e /tmp/hermes-ag
   </div>
   <div>
     <div class="related-list">
-      <a class="related-row" href="/projects/vectrocomputers/Hermes-Agent-Action-Plan">
-        <div class="stars">★ 26</div>
-        <div class="name"><span class="org">vectrocomputers /</span> Hermes-Agent-Action-Plan</div>
-      </a>
-      <a class="related-row" href="/projects/xiaonancs/hermes-agent-study">
-        <div class="stars">★ 46</div>
-        <div class="name"><span class="org">xiaonancs /</span> hermes-agent-study</div>
-      </a>
-      <a class="related-row" href="/projects/jefferyjob/awesome-hermes-agent-zh">
-        <div class="stars">★ 68</div>
-        <div class="name"><span class="org">jefferyjob /</span> awesome-hermes-agent-zh</div>
-      </a>
-      <a class="related-row" href="/projects/anneheartrecord/hermes-agent-anatomy">
-        <div class="stars">★ 118</div>
-        <div class="name"><span class="org">anneheartrecord /</span> hermes-agent-anatomy</div>
-      </a>
       <a class="related-row" href="/projects/0xNyk/awesome-hermes-agent">
         <div class="stars">★ 6.2K</div>
         <div class="name"><span class="org">0xNyk /</span> awesome-hermes-agent</div>
@@ -425,13 +418,29 @@ python3 -m venv /tmp/venv &amp;&amp; /tmp/venv/bin/pip install -e /tmp/hermes-ag
         <div class="stars">★ 5.1K</div>
         <div class="name"><span class="org">alchaincyf /</span> hermes-agent-orange-book</div>
       </a>
-      <a class="related-row" href="/projects/metantonio/hermes-wsl-ubuntu">
-        <div class="stars">★ 45</div>
-        <div class="name"><span class="org">metantonio /</span> hermes-wsl-ubuntu</div>
+      <a class="related-row" href="/projects/ksimback/hermes-ecosystem">
+        <div class="stars">★ 1.4K</div>
+        <div class="name"><span class="org">ksimback /</span> hermes-ecosystem</div>
+      </a>
+      <a class="related-row" href="/projects/jwangkun/hermes-agent-guide">
+        <div class="stars">★ 816</div>
+        <div class="name"><span class="org">jwangkun /</span> hermes-agent-guide</div>
+      </a>
+      <a class="related-row" href="/projects/longyunfeigu/learn-hermes-agent">
+        <div class="stars">★ 244</div>
+        <div class="name"><span class="org">longyunfeigu /</span> learn-hermes-agent</div>
+      </a>
+      <a class="related-row" href="/projects/anneheartrecord/hermes-agent-anatomy">
+        <div class="stars">★ 118</div>
+        <div class="name"><span class="org">anneheartrecord /</span> hermes-agent-anatomy</div>
       </a>
       <a class="related-row" href="/projects/mudrii/hermes-agent-docs">
         <div class="stars">★ 86</div>
         <div class="name"><span class="org">mudrii /</span> hermes-agent-docs</div>
+      </a>
+      <a class="related-row" href="/projects/bookunt3d/hermes-agent-fa">
+        <div class="stars">★ 86</div>
+        <div class="name"><span class="org">bookunt3d /</span> hermes-agent-fa</div>
       </a>
     </div>
     
@@ -442,7 +451,6 @@ python3 -m venv /tmp/venv &amp;&amp; /tmp/venv/bin/pip install -e /tmp/hermes-ag
 
 <footer class="page-footer">
   <div class="fn-left">hermes atlas · curated by <a href="https://github.com/ksimback">ksimback</a> · <a href="/about">about</a> · <a href="https://github.com/ksimback/hermes-ecosystem/issues/new?template=suggest-repo.yml">suggest a repo</a> · <a href="/privacy">privacy</a></div>
-  <div>v2 · 2026.04</div>
 </footer>
 
 <script src="/assets/js/theme-toggle.js" defer></script>
