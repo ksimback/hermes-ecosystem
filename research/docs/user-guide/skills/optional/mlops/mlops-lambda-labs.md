@@ -1,12 +1,10 @@
-# Lambda LabsCopy Anchor Link
+# Lambda Labs
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-lambda-labs
 
-Copy MarkdownOpen in AI
-
 On-demand GPU cloud instances for ML training.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `Infrastructure`, `GPU Cloud`, `Training`, `Inference`, `Lambda Labs`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Lambda Labs GPU Cloud](#lambda-labs-gpu-cloud)Copy Anchor Link
+# Lambda Labs GPU Cloud
 
 Guide to running ML workloads on Lambda Labs GPU cloud with on-demand instances and 1-Click Clusters.
 
-## [When to use Lambda Labs](#when-to-use-lambda-labs)Copy Anchor Link
+## When to use Lambda Labs
 
 **Use Lambda Labs when:**
 
@@ -77,16 +75,16 @@ Guide to running ML workloads on Lambda Labs GPU cloud with on-demand instances 
 -   **RunPod**: For cheaper spot instances and serverless endpoints
 -   **Vast.ai**: For GPU marketplace with lowest prices
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
-### [Account setup](#account-setup)Copy Anchor Link
+### Account setup
 
 1.  Create account at [https://lambda.ai](https://lambda.ai)
 2.  Add payment method
 3.  Generate API key from dashboard
 4.  Add SSH key (required before launching instances)
 
-### [Launch via console](#launch-via-console)Copy Anchor Link
+### Launch via console
 
 1.  Go to [https://cloud.lambda.ai/instances](https://cloud.lambda.ai/instances)
 2.  Click "Launch instance"
@@ -95,9 +93,7 @@ Guide to running ML workloads on Lambda Labs GPU cloud with on-demand instances 
 5.  Optionally attach filesystem
 6.  Launch and wait 3-15 minutes
 
-### [Connect via SSH](#connect-via-ssh)Copy Anchor Link
-
-Copy Text
+### Connect via SSH
 
 ```
 # Get instance IP from console
@@ -107,9 +103,9 @@ ssh ubuntu@<INSTANCE-IP>
 ssh -i ~/.ssh/lambda_key ubuntu@<INSTANCE-IP>
 ```
 
-## [GPU instances](#gpu-instances)Copy Anchor Link
+## GPU instances
 
-### [Available GPUs](#available-gpus)Copy Anchor Link
+### Available GPUs
 
 GPU
 
@@ -191,9 +187,7 @@ $0.55
 
 Budget training
 
-### [Instance configurations](#instance-configurations)Copy Anchor Link
-
-Copy Text
+### Instance configurations
 
 ```
 8x GPU: Best for distributed training (DDP, FSDP)
@@ -202,16 +196,14 @@ Copy Text
 1x GPU: Fine-tuning, inference, development
 ```
 
-### [Launch times](#launch-times)Copy Anchor Link
+### Launch times
 
 -   Single-GPU: 3-5 minutes
 -   Multi-GPU: 10-15 minutes
 
-## [Lambda Stack](#lambda-stack)Copy Anchor Link
+## Lambda Stack
 
 All instances come with Lambda Stack pre-installed:
-
-Copy Text
 
 ```
 # Included software
@@ -226,9 +218,7 @@ Copy Text
 - JupyterLab
 ```
 
-### [Verify installation](#verify-installation)Copy Anchor Link
-
-Copy Text
+### Verify installation
 
 ```
 # Check GPU
@@ -241,19 +231,15 @@ python -c "import torch; print(torch.cuda.is_available())"
 nvcc --version
 ```
 
-## [Python API](#python-api)Copy Anchor Link
+## Python API
 
-### [Installation](#installation)Copy Anchor Link
-
-Copy Text
+### Installation
 
 ```
 pip install lambda-cloud-client
 ```
 
-### [Authentication](#authentication)Copy Anchor Link
-
-Copy Text
+### Authentication
 
 ```
 import os
@@ -266,9 +252,7 @@ configuration = lambda_cloud_client.Configuration(
 )
 ```
 
-### [List available instances](#list-available-instances)Copy Anchor Link
-
-Copy Text
+### List available instances
 
 ```
 with lambda_cloud_client.ApiClient(configuration) as api_client:
@@ -280,9 +264,7 @@ with lambda_cloud_client.ApiClient(configuration) as api_client:
         print(f"{name}: {info.instance_type.description}")
 ```
 
-### [Launch instance](#launch-instance)Copy Anchor Link
-
-Copy Text
+### Launch instance
 
 ```
 from lambda_cloud_client.models import LaunchInstanceRequest
@@ -300,9 +282,7 @@ instance_id = response.data.instance_ids[0]
 print(f"Launched: {instance_id}")
 ```
 
-### [List running instances](#list-running-instances)Copy Anchor Link
-
-Copy Text
+### List running instances
 
 ```
 instances = api.list_instances()
@@ -310,9 +290,7 @@ for instance in instances.data:
     print(f"{instance.name}: {instance.ip} ({instance.status})")
 ```
 
-### [Terminate instance](#terminate-instance)Copy Anchor Link
-
-Copy Text
+### Terminate instance
 
 ```
 from lambda_cloud_client.models import TerminateInstanceRequest
@@ -323,9 +301,7 @@ request = TerminateInstanceRequest(
 api.terminate_instance(request)
 ```
 
-### [SSH key management](#ssh-key-management)Copy Anchor Link
-
-Copy Text
+### SSH key management
 
 ```
 from lambda_cloud_client.models import AddSshKeyRequest
@@ -344,20 +320,16 @@ keys = api.list_ssh_keys()
 api.delete_ssh_key(key_id)
 ```
 
-## [CLI with curl](#cli-with-curl)Copy Anchor Link
+## CLI with curl
 
-### [List instance types](#list-instance-types)Copy Anchor Link
-
-Copy Text
+### List instance types
 
 ```
 curl -u $LAMBDA_API_KEY: \
   https://cloud.lambdalabs.com/api/v1/instance-types | jq
 ```
 
-### [Launch instance](#launch-instance-1)Copy Anchor Link
-
-Copy Text
+### Launch instance
 
 ```
 curl -u $LAMBDA_API_KEY: \
@@ -370,9 +342,7 @@ curl -u $LAMBDA_API_KEY: \
   }' | jq
 ```
 
-### [Terminate instance](#terminate-instance-1)Copy Anchor Link
-
-Copy Text
+### Terminate instance
 
 ```
 curl -u $LAMBDA_API_KEY: \
@@ -381,13 +351,11 @@ curl -u $LAMBDA_API_KEY: \
   -d '{"instance_ids": ["<INSTANCE-ID>"]}' | jq
 ```
 
-## [Persistent storage](#persistent-storage)Copy Anchor Link
+## Persistent storage
 
-### [Filesystems](#filesystems)Copy Anchor Link
+### Filesystems
 
 Filesystems persist data across instance restarts:
-
-Copy Text
 
 ```
 # Mount location
@@ -397,23 +365,21 @@ Copy Text
 python train.py --checkpoint-dir /lambda/nfs/my-storage/checkpoints
 ```
 
-### [Create filesystem](#create-filesystem)Copy Anchor Link
+### Create filesystem
 
 1.  Go to Storage in Lambda console
 2.  Click "Create filesystem"
 3.  Select region (must match instance region)
 4.  Name and create
 
-### [Attach to instance](#attach-to-instance)Copy Anchor Link
+### Attach to instance
 
 Filesystems must be attached at instance launch time:
 
 -   Via console: Select filesystem when launching
 -   Via API: Include `file_system_names` in launch request
 
-### [Best practices](#best-practices)Copy Anchor Link
-
-Copy Text
+### Best practices
 
 ```
 # Store on filesystem (persists)
@@ -428,11 +394,9 @@ Copy Text
   └── working/  # Temporary files
 ```
 
-## [SSH configuration](#ssh-configuration)Copy Anchor Link
+## SSH configuration
 
-### [Add SSH key](#add-ssh-key)Copy Anchor Link
-
-Copy Text
+### Add SSH key
 
 ```
 # Generate key locally
@@ -442,27 +406,21 @@ ssh-keygen -t ed25519 -f ~/.ssh/lambda_key
 # Or via API
 ```
 
-### [Multiple keys](#multiple-keys)Copy Anchor Link
-
-Copy Text
+### Multiple keys
 
 ```
 # On instance, add more keys
 echo 'ssh-rsa AAAA...' >> ~/.ssh/authorized_keys
 ```
 
-### [Import from GitHub](#import-from-github)Copy Anchor Link
-
-Copy Text
+### Import from GitHub
 
 ```
 # On instance
 ssh-import-id gh:username
 ```
 
-### [SSH tunneling](#ssh-tunneling)Copy Anchor Link
-
-Copy Text
+### SSH tunneling
 
 ```
 # Forward Jupyter
@@ -475,17 +433,15 @@ ssh -L 6006:localhost:6006 ubuntu@<IP>
 ssh -L 8888:localhost:8888 -L 6006:localhost:6006 ubuntu@<IP>
 ```
 
-## [JupyterLab](#jupyterlab)Copy Anchor Link
+## JupyterLab
 
-### [Launch from console](#launch-from-console)Copy Anchor Link
+### Launch from console
 
 1.  Go to Instances page
 2.  Click "Launch" in Cloud IDE column
 3.  JupyterLab opens in browser
 
-### [Manual access](#manual-access)Copy Anchor Link
-
-Copy Text
+### Manual access
 
 ```
 # On instance
@@ -496,11 +452,9 @@ ssh -L 8888:localhost:8888 ubuntu@<IP>
 # Open http://localhost:8888
 ```
 
-## [Training workflows](#training-workflows)Copy Anchor Link
+## Training workflows
 
-### [Single-GPU training](#single-gpu-training)Copy Anchor Link
-
-Copy Text
+### Single-GPU training
 
 ```
 # SSH to instance
@@ -517,9 +471,7 @@ pip install -r requirements.txt
 python train.py --epochs 100 --checkpoint-dir /lambda/nfs/storage/checkpoints
 ```
 
-### [Multi-GPU training (single node)](#multi-gpu-training-single-node)Copy Anchor Link
-
-Copy Text
+### Multi-GPU training (single node)
 
 ```
 # train_ddp.py
@@ -541,16 +493,12 @@ if __name__ == "__main__":
     main()
 ```
 
-Copy Text
-
 ```
 # Launch with torchrun (8 GPUs)
 torchrun --nproc_per_node=8 train_ddp.py
 ```
 
-### [Checkpoint to filesystem](#checkpoint-to-filesystem)Copy Anchor Link
-
-Copy Text
+### Checkpoint to filesystem
 
 ```
 import os
@@ -567,9 +515,9 @@ torch.save({
 }, f"{checkpoint_dir}/checkpoint_{epoch}.pt")
 ```
 
-## [1-Click Clusters](#1-click-clusters)Copy Anchor Link
+## 1-Click Clusters
 
-### [Overview](#overview)Copy Anchor Link
+### Overview
 
 High-performance Slurm clusters with:
 
@@ -578,7 +526,7 @@ High-performance Slurm clusters with:
 -   GPUDirect RDMA at 3200 Gb/s
 -   Pre-installed distributed ML stack
 
-### [Included software](#included-software)Copy Anchor Link
+### Included software
 
 -   Ubuntu 22.04 LTS + Lambda Stack
 -   NCCL, Open MPI
@@ -586,14 +534,12 @@ High-performance Slurm clusters with:
 -   TensorFlow
 -   OFED drivers
 
-### [Storage](#storage)Copy Anchor Link
+### Storage
 
 -   24 TB NVMe per compute node (ephemeral)
 -   Lambda filesystems for persistent data
 
-### [Multi-node training](#multi-node-training)Copy Anchor Link
-
-Copy Text
+### Multi-node training
 
 ```
 # On Slurm cluster
@@ -603,33 +549,29 @@ srun --nodes=4 --ntasks-per-node=8 --gpus-per-node=8 \
   train.py
 ```
 
-## [Networking](#networking)Copy Anchor Link
+## Networking
 
-### [Bandwidth](#bandwidth)Copy Anchor Link
+### Bandwidth
 
 -   Inter-instance (same region): up to 200 Gbps
 -   Internet outbound: 20 Gbps max
 
-### [Firewall](#firewall)Copy Anchor Link
+### Firewall
 
 -   Default: Only port 22 (SSH) open
 -   Configure additional ports in Lambda console
 -   ICMP traffic allowed by default
 
-### [Private IPs](#private-ips)Copy Anchor Link
-
-Copy Text
+### Private IPs
 
 ```
 # Find private IP
 ip addr show | grep 'inet '
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: Fine-tuning LLM](#workflow-1-fine-tuning-llm)Copy Anchor Link
-
-Copy Text
+### Workflow 1: Fine-tuning LLM
 
 ```
 # 1. Launch 8x H100 instance with filesystem
@@ -652,9 +594,7 @@ accelerate launch --num_processes 8 train.py \
   --checkpoint_dir /lambda/nfs/storage/checkpoints
 ```
 
-### [Workflow 2: Batch inference](#workflow-2-batch-inference)Copy Anchor Link
-
-Copy Text
+### Workflow 2: Batch inference
 
 ```
 # 1. Launch A10 instance (cost-effective for inference)
@@ -666,9 +606,9 @@ python inference.py \
   --output /lambda/nfs/storage/data/outputs.jsonl
 ```
 
-## [Cost optimization](#cost-optimization)Copy Anchor Link
+## Cost optimization
 
-### [Choose right GPU](#choose-right-gpu)Copy Anchor Link
+### Choose right GPU
 
 Task
 
@@ -694,19 +634,19 @@ Maximum performance
 
 B200
 
-### [Reduce costs](#reduce-costs)Copy Anchor Link
+### Reduce costs
 
 1.  **Use filesystems**: Avoid re-downloading data
 2.  **Checkpoint frequently**: Resume interrupted training
 3.  **Right-size**: Don't over-provision GPUs
 4.  **Terminate idle**: No auto-stop, manually terminate
 
-### [Monitor usage](#monitor-usage)Copy Anchor Link
+### Monitor usage
 
 -   Dashboard shows real-time GPU utilization
 -   API for programmatic monitoring
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 Issue
 
@@ -732,17 +672,15 @@ GPU not detected
 
 Reboot instance, check drivers
 
-## [References](#references)Copy Anchor Link
+## References
 
 -   **[Advanced Usage](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/lambda-labs/references/advanced-usage.md)** - Multi-node training, API automation
 -   **[Troubleshooting](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/lambda-labs/references/troubleshooting.md)** - Common issues and solutions
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   **Documentation**: [https://docs.lambda.ai](https://docs.lambda.ai)
 -   **Console**: [https://cloud.lambda.ai](https://cloud.lambda.ai)
 -   **Pricing**: [https://lambda.ai/instances](https://lambda.ai/instances)
 -   **Support**: [https://support.lambdalabs.com](https://support.lambdalabs.com)
 -   **Blog**: [https://lambda.ai/blog](https://lambda.ai/blog)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-lambda-labs.md)

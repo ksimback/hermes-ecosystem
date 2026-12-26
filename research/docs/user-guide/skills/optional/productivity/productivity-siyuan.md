@@ -1,12 +1,10 @@
-# SiyuanCopy Anchor Link
+# Siyuan
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-siyuan
 
-Copy MarkdownOpen in AI
-
 Query and edit a SiYuan knowledge base via its API.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,23 +38,21 @@ Related skills
 
 [`obsidian`](/docs/user-guide/skills/bundled/note-taking/note-taking-obsidian)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [SiYuan Note API](#siyuan-note-api)Copy Anchor Link
+# SiYuan Note API
 
 Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to search, read, create, update, and delete blocks and documents in a self-hosted knowledge base. No extra tools needed -- just curl and an API token.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 1.  Install and run SiYuan (desktop or Docker)
 2.  Get your API token: **Settings > About > API token**
 3.  Store it in `${HERMES_HOME:-~/.hermes}/.env`:
-    
-    Copy Text
     
     ```
     SIYUAN_TOKEN=your_token_here
@@ -65,11 +61,9 @@ Use the [SiYuan](https://github.com/siyuan-note/siyuan) kernel API via curl to s
     
     `SIYUAN_URL` defaults to `http://127.0.0.1:6806` if not set.
 
-## [API Basics](#api-basics)Copy Anchor Link
+## API Basics
 
 All SiYuan API calls are **POST with JSON body**. Every request follows this pattern:
-
-Copy Text
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/..." \
@@ -80,8 +74,6 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/..." \
 
 Responses are JSON with this structure:
 
-Copy Text
-
 ```
 {"code": 0, "msg": "", "data": { ... }}
 ```
@@ -90,7 +82,7 @@ Copy Text
 
 **ID format:** SiYuan IDs look like `20210808180117-6v0mkxr` (14-digit timestamp + 7 alphanumeric chars).
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Operation
 
@@ -164,11 +156,9 @@ Export as Markdown
 
 `/api/export/exportMdContent`
 
-## [Common Operations](#common-operations)Copy Anchor Link
+## Common Operations
 
-### [Search (Full-Text)](#search-full-text)Copy Anchor Link
-
-Copy Text
+### Search (Full-Text)
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/search/fullTextSearchBlock" \
@@ -177,11 +167,9 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/search/fullTextSearchB
   -d '{"query": "meeting notes", "page": 0}' | jq '.data.blocks[:5]'
 ```
 
-### [Search (SQL)](#search-sql)Copy Anchor Link
+### Search (SQL)
 
 Query the blocks database directly. Only SELECT statements are safe.
-
-Copy Text
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/query/sql" \
@@ -192,11 +180,9 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/query/sql" \
 
 Useful columns: `id`, `parent_id`, `root_id`, `box` (notebook ID), `path`, `content`, `type`, `subtype`, `created`, `updated`.
 
-### [Read Block Content](#read-block-content)Copy Anchor Link
+### Read Block Content
 
 Returns block content in Kramdown (Markdown-like) format.
-
-Copy Text
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/getBlockKramdown" \
@@ -205,9 +191,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/getBlockKramdown
   -d '{"id": "20210808180117-6v0mkxr"}' | jq '.data.kramdown'
 ```
 
-### [Read Child Blocks](#read-child-blocks)Copy Anchor Link
-
-Copy Text
+### Read Child Blocks
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/getChildBlocks" \
@@ -216,9 +200,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/getChildBlocks" 
   -d '{"id": "20210808180117-6v0mkxr"}' | jq '.data'
 ```
 
-### [Get Human-Readable Path](#get-human-readable-path)Copy Anchor Link
-
-Copy Text
+### Get Human-Readable Path
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/getHPathByID" \
@@ -227,9 +209,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/getHPathByID"
   -d '{"id": "20210808180117-6v0mkxr"}' | jq '.data'
 ```
 
-### [Get Block Attributes](#get-block-attributes)Copy Anchor Link
-
-Copy Text
+### Get Block Attributes
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/attr/getBlockAttrs" \
@@ -238,9 +218,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/attr/getBlockAttrs" \
   -d '{"id": "20210808180117-6v0mkxr"}' | jq '.data'
 ```
 
-### [List Notebooks](#list-notebooks)Copy Anchor Link
-
-Copy Text
+### List Notebooks
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/notebook/lsNotebooks" \
@@ -249,9 +227,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/notebook/lsNotebooks" 
   -d '{}' | jq '.data.notebooks[] | {id, name, closed}'
 ```
 
-### [List Documents in a Notebook](#list-documents-in-a-notebook)Copy Anchor Link
-
-Copy Text
+### List Documents in a Notebook
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/listDocsByPath" \
@@ -260,9 +236,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/listDocsByPat
   -d '{"notebook": "NOTEBOOK_ID", "path": "/"}' | jq '.data.files[] | {id, name}'
 ```
 
-### [Create a Document](#create-a-document)Copy Anchor Link
-
-Copy Text
+### Create a Document
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/createDocWithMd" \
@@ -275,9 +249,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/createDocWith
   }' | jq '.data'
 ```
 
-### [Create a Notebook](#create-a-notebook)Copy Anchor Link
-
-Copy Text
+### Create a Notebook
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/notebook/createNotebook" \
@@ -286,9 +258,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/notebook/createNoteboo
   -d '{"name": "My New Notebook"}' | jq '.data.notebook.id'
 ```
 
-### [Append Block to Document](#append-block-to-document)Copy Anchor Link
-
-Copy Text
+### Append Block to Document
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/appendBlock" \
@@ -303,9 +273,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/appendBlock" \
 
 Also available: `/api/block/prependBlock` (same params, inserts at the beginning) and `/api/block/insertBlock` (uses `previousID` instead of `parentID` to insert after a specific block).
 
-### [Update Block Content](#update-block-content)Copy Anchor Link
-
-Copy Text
+### Update Block Content
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/updateBlock" \
@@ -318,9 +286,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/updateBlock" \
   }' | jq '.data'
 ```
 
-### [Rename a Document](#rename-a-document)Copy Anchor Link
-
-Copy Text
+### Rename a Document
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/renameDocByID" \
@@ -329,11 +295,9 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/filetree/renameDocByID
   -d '{"id": "DOCUMENT_ID", "title": "New Title"}'
 ```
 
-### [Set Block Attributes](#set-block-attributes)Copy Anchor Link
+### Set Block Attributes
 
 Custom attributes must be prefixed with `custom-`:
-
-Copy Text
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/attr/setBlockAttrs" \
@@ -348,9 +312,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/attr/setBlockAttrs" \
   }'
 ```
 
-### [Delete a Block](#delete-a-block)Copy Anchor Link
-
-Copy Text
+### Delete a Block
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/deleteBlock" \
@@ -361,9 +323,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/block/deleteBlock" \
 
 To delete a whole document: use `/api/filetree/removeDocByID` with `{"id": "DOC_ID"}`. To delete a notebook: use `/api/notebook/removeNotebook` with `{"notebook": "NOTEBOOK_ID"}`.
 
-### [Export Document as Markdown](#export-document-as-markdown)Copy Anchor Link
-
-Copy Text
+### Export Document as Markdown
 
 ```
 curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/export/exportMdContent" \
@@ -372,7 +332,7 @@ curl -s -X POST "${SIYUAN_URL:-http://127.0.0.1:6806}/api/export/exportMdContent
   -d '{"id": "DOCUMENT_ID"}' | jq -r '.data.content'
 ```
 
-## [Block Types](#block-types)Copy Anchor Link
+## Block Types
 
 Common `type` values in SQL queries:
 
@@ -424,7 +384,7 @@ Super block
 
 HTML block
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **All endpoints are POST** -- even read-only operations. Do not use GET.
 -   **SQL safety**: only use SELECT queries. INSERT/UPDATE/DELETE/DROP are dangerous and should never be sent.
@@ -433,11 +393,9 @@ HTML block
 -   **Large documents**: block content and export results can be very large. Use `LIMIT` in SQL and pipe through `jq` to extract only what you need.
 -   **Notebook IDs**: when working with a specific notebook, get its ID first via `lsNotebooks`.
 
-## [Alternative: MCP Server](#alternative-mcp-server)Copy Anchor Link
+## Alternative: MCP Server
 
 If you prefer a native integration instead of curl, install the SiYuan MCP server:
-
-Copy Text
 
 ```
 # In ~/.hermes/config.yaml under mcp_servers:
@@ -449,5 +407,3 @@ mcp_servers:
       SIYUAN_TOKEN: "your_token"
       SIYUAN_URL: "http://127.0.0.1:6806"
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-siyuan.md)

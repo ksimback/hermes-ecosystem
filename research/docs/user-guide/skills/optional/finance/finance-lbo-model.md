@@ -1,12 +1,10 @@
-# Lbo ModelCopy Anchor Link
+# Lbo Model
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-lbo-model
 
-Copy MarkdownOpen in AI
-
 Build leveraged buyout workbooks with IRR/MOIC in Excel.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`excel-author`](/docs/user-guide/skills/optional/finance/finance-excel-author), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`dcf-model`](/docs/user-guide/skills/optional/finance/finance-dcf-model), [`3-statement-model`](/docs/user-guide/skills/optional/finance/finance-3-statement-model)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-## [Environment](#environment)Copy Anchor Link
+## Environment
 
 This skill assumes **headless openpyxl** — you are producing an .xlsx file on disk. Follow the `excel-author` skill's conventions for cell coloring, formulas, named ranges, and sensitivity tables. Recalculate before delivery: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`.
 
 * * *
 
-## [TEMPLATE REQUIREMENT](#template-requirement)Copy Anchor Link
+## TEMPLATE REQUIREMENT
 
 **This skill uses templates for LBO models. Always check for an attached template file first.**
 
@@ -66,11 +64,11 @@ Before starting any LBO model:
 
 * * *
 
-## [CRITICAL INSTRUCTIONS — READ FIRST](#critical-instructions--read-first)Copy Anchor Link
+## CRITICAL INSTRUCTIONS — READ FIRST
 
 Use Python/openpyxl. Write formula strings (`ws["D20"] = "=B5*B6"`), then run the `excel-author` skill's `recalc.py` helper before delivery.
 
-### [Core Principles](#core-principles)Copy Anchor Link
+### Core Principles
 
 -   **Every calculation must be an Excel formula** - NEVER compute values in Python and hardcode results into cells. When using openpyxl, write `cell.value = "=B5*B6"` (formula string), NOT `cell.value = 1250` (computed result). The model must be dynamic and update when inputs change.
 -   **Use the template structure** - Follow the organization in `examples/LBO_Model.xlsx` or the user's provided template. Do not invent your own layout.
@@ -78,14 +76,14 @@ Use Python/openpyxl. Write formula strings (`ws["D20"] = "=B5*B6"`), then run th
 -   **Maintain sign convention consistency** - Follow whatever sign convention the template uses (some use negative for outflows, some use positive). Be consistent throughout.
 -   **Work section by section, verify with user at each step** - Complete one section fully, show the user what was built, run the section's verification checks, and get confirmation BEFORE moving to the next section. Do NOT build the entire model end-to-end and then present it — later sections depend on earlier ones, so catching a mistake in Sources & Uses after the returns are already built means rework everywhere.
 
-### [Formula Color Conventions](#formula-color-conventions)Copy Anchor Link
+### Formula Color Conventions
 
 -   **Blue (0000FF)**: Hardcoded inputs - typed numbers that don't reference other cells
 -   **Black (000000)**: Formulas with calculations - any formula using operators or functions (`=B4*B5`, `=SUM()`, `=-MAX(0,B4)`)
 -   **Purple (800080)**: Links to cells on the **same tab** - direct references with no calculation (`=B9`, `=B45`)
 -   **Green (008000)**: Links to cells on **different tabs** - cross-sheet references (`=Assumptions!B5`, `='Operating Model'!C10`)
 
-### [Fill Color Palette — Professional Blues & Greys (Default unless user/template specifies otherwise)](#fill-color-palette--professional-blues--greys-default-unless-usertemplate-specifies-otherwise)Copy Anchor Link
+### Fill Color Palette — Professional Blues & Greys (Default unless user/template specifies otherwise)
 
 -   **Keep it minimal** — only use blues and greys for cell fills. Do NOT introduce greens, yellows, reds, or multiple accents. A professional LBO model uses restraint.
 -   **Default fill palette:**
@@ -97,7 +95,7 @@ Use Python/openpyxl. Write formula strings (`ws["D20"] = "=B5*B6"`), then run th
 -   **That's the whole palette.** 3 blues + 1 grey + white. If the template uses its own colors, follow the template instead.
 -   Note: The blue/black/purple/green **font** colors above are for distinguishing inputs vs formulas vs links. Those are separate from the **fill** palette here — both work together.
 
-### [Number Formatting Standards](#number-formatting-standards)Copy Anchor Link
+### Number Formatting Standards
 
 -   **Currency**: `$#,##0;($#,##0);"-"` or `$#,##0.0` depending on template
 -   **Percentages**: `0.0%` (one decimal)
@@ -107,7 +105,7 @@ Use Python/openpyxl. Write formula strings (`ws["D20"] = "=B5*B6"`), then run th
 
 * * *
 
-### [Clarify Requirements First](#clarify-requirements-first)Copy Anchor Link
+### Clarify Requirements First
 
 Before filling any formulas:
 
@@ -118,7 +116,7 @@ Before filling any formulas:
 
 * * *
 
-## [TEMPLATE ANALYSIS PHASE - DO THIS FIRST](#template-analysis-phase---do-this-first)Copy Anchor Link
+## TEMPLATE ANALYSIS PHASE - DO THIS FIRST
 
 Before filling any formulas, examine the template thoroughly:
 
@@ -137,24 +135,24 @@ Before filling any formulas, examine the template thoroughly:
 
 * * *
 
-## [FILLING FORMULAS - GENERAL APPROACH](#filling-formulas---general-approach)Copy Anchor Link
+## FILLING FORMULAS - GENERAL APPROACH
 
 For each cell that needs a formula, follow this hierarchy:
 
-### [Step 1: Check the Template](#step-1-check-the-template)Copy Anchor Link
+### Step 1: Check the Template
 
 -   Does the cell already have a formula? If yes, verify it's correct and move on.
 -   Is there a comment or note indicating the expected calculation?
 -   Does the row/column label make the calculation obvious?
 -   Do neighboring cells show a pattern you should follow?
 
-### [Step 2: Check the User's Instructions](#step-2-check-the-users-instructions)Copy Anchor Link
+### Step 2: Check the User's Instructions
 
 -   Did the user specify a particular calculation method?
 -   Are there stated assumptions that affect this formula?
 -   Any special requirements mentioned?
 
-### [Step 3: Apply Standard Practice](#step-3-apply-standard-practice)Copy Anchor Link
+### Step 3: Apply Standard Practice
 
 -   If neither template nor user specifies, use standard LBO modeling conventions
 -   Document any assumptions you make
@@ -162,41 +160,41 @@ For each cell that needs a formula, follow this hierarchy:
 
 * * *
 
-## [COMMON PROBLEM AREAS](#common-problem-areas)Copy Anchor Link
+## COMMON PROBLEM AREAS
 
 The following calculation patterns frequently cause issues across LBO models. Pay special attention when you encounter these:
 
-### [Balancing Sections](#balancing-sections)Copy Anchor Link
+### Balancing Sections
 
 -   When two sections must equal (e.g., Sources = Uses), one item is typically the "plug" (balancing figure)
 -   Identify which item is the plug and calculate it as the difference
 
-### [Tax Calculations](#tax-calculations)Copy Anchor Link
+### Tax Calculations
 
 -   Tax formulas should only reference the relevant income line and tax rate
 -   Should NOT reference unrelated sections (e.g., debt schedules)
 -   Consider whether losses create tax shields or are simply ignored
 
-### [Interest and Circular References](#interest-and-circular-references)Copy Anchor Link
+### Interest and Circular References
 
 -   Interest calculations can create circularity if they reference balances affected by cash flows
 -   Use **Beginning Balance** (not average or ending) to break circular references
 -   Pattern: Interest → Cash Flow → Paydown → Ending Balance (if interest uses ending balance, this circles back)
 
-### [Debt Paydown / Cash Sweeps](#debt-paydown--cash-sweeps)Copy Anchor Link
+### Debt Paydown / Cash Sweeps
 
 -   When multiple debt tranches exist, there's usually a priority order
 -   Cash sweep should respect the priority waterfall
 -   Balances cannot go negative - use MAX or MIN functions appropriately
 
-### [Returns Calculations (IRR/MOIC)](#returns-calculations-irrmoic)Copy Anchor Link
+### Returns Calculations (IRR/MOIC)
 
 -   Cash flows must have correct signs: Investment = negative, Proceeds = positive
 -   If using XIRR, need corresponding dates
 -   If using IRR, cash flows should be in consecutive periods
 -   MOIC = Total Proceeds / Total Investment
 
-### [Sensitivity Tables](#sensitivity-tables)Copy Anchor Link
+### Sensitivity Tables
 
 -   **Use ODD dimensions** (5×5 or 7×7) — never 4×4 or 6×6. Odd dimensions guarantee a true center cell.
 -   **Center cell = base case.** Build the row and column axis values symmetrically around the model's actual assumptions (e.g., if base entry multiple = 10.0x, axis = `[8.0x, 9.0x, 10.0x, 11.0x, 12.0x]`). The center cell's IRR/MOIC MUST then equal the model's actual IRR/MOIC output — this is the proof the table is wired correctly.
@@ -207,11 +205,9 @@ The following calculation patterns frequently cause issues across LBO models. Pa
 
 * * *
 
-## [VERIFICATION CHECKLIST - RUN AFTER COMPLETION](#verification-checklist---run-after-completion)Copy Anchor Link
+## VERIFICATION CHECKLIST - RUN AFTER COMPLETION
 
-### [Run Formula Validation](#run-formula-validation)Copy Anchor Link
-
-Copy Text
+### Run Formula Validation
 
 ```
 python /path/to/excel-author/scripts/recalc.py model.xlsx
@@ -219,13 +215,13 @@ python /path/to/excel-author/scripts/recalc.py model.xlsx
 
 Must return success with zero errors.
 
-### [Section Balancing](#section-balancing)Copy Anchor Link
+### Section Balancing
 
 -    Any sections that must balance (Sources/Uses, Assets/Liabilities) balance exactly
 -    Plug items are calculated correctly as the balancing figure
 -    Amounts that should match across sections are consistent
 
-### [Income/Operating Projections](#incomeoperating-projections)Copy Anchor Link
+### Income/Operating Projections
 
 -    Revenue/top-line builds correctly from drivers or growth rates
 -    All cost and expense items calculated appropriately
@@ -233,14 +229,14 @@ Must return success with zero errors.
 -    Margins and ratios are reasonable
 -    Links to assumptions are correct
 
-### [Balance Sheet (if applicable)](#balance-sheet-if-applicable)Copy Anchor Link
+### Balance Sheet (if applicable)
 
 -    Assets = Liabilities + Equity (must balance)
 -    All items link to appropriate schedules or roll-forwards
 -    Beginning balances = prior period ending balances
 -    Check row included and shows zero
 
-### [Cash Flow (if applicable)](#cash-flow-if-applicable)Copy Anchor Link
+### Cash Flow (if applicable)
 
 -    Starts with correct income figure
 -    Non-cash items added/subtracted appropriately
@@ -248,14 +244,14 @@ Must return success with zero errors.
 -    Ending Cash = Beginning Cash + Net Cash Flow
 -    Cash balances are consistent across statements
 
-### [Supporting Schedules](#supporting-schedules)Copy Anchor Link
+### Supporting Schedules
 
 -    Roll-forward schedules balance (Beginning + Changes = Ending)
 -    Schedules link correctly to main statements
 -    Calculated items use appropriate drivers
 -    All periods are calculated consistently
 
-### [Debt/Financing Schedules (if applicable)](#debtfinancing-schedules-if-applicable)Copy Anchor Link
+### Debt/Financing Schedules (if applicable)
 
 -    Beginning balances tie to sources or prior period
 -    Interest calculated on appropriate balance (typically beginning)
@@ -263,7 +259,7 @@ Must return success with zero errors.
 -    Ending balances cannot be negative
 -    Totals sum tranches correctly
 
-### [Returns/Output Analysis](#returnsoutput-analysis)Copy Anchor Link
+### Returns/Output Analysis
 
 -    Exit/terminal values calculated correctly
 -    All relevant adjustments included
@@ -271,7 +267,7 @@ Must return success with zero errors.
 -    IRR/MOIC formulas reference complete ranges
 -    Results are reasonable for the scenario
 
-### [Sensitivity Tables (if applicable)](#sensitivity-tables-if-applicable)Copy Anchor Link
+### Sensitivity Tables (if applicable)
 
 -    Grid dimensions are ODD (5×5 or 7×7) — there is a true center cell
 -    Row and column axis values are symmetric around the base case (`[base-2Δ, base-Δ, base, base+Δ, base+2Δ]`)
@@ -282,7 +278,7 @@ Must return success with zero errors.
 -    Each data cell shows a DIFFERENT value
 -    Values move in expected directions (higher exit multiple → higher IRR, etc.)
 
-### [Formatting](#formatting)Copy Anchor Link
+### Formatting
 
 -    Hardcoded inputs are blue (0000FF)
 -    Calculated formulas are black (000000)
@@ -292,7 +288,7 @@ Must return success with zero errors.
 -    Appropriate number formats applied throughout
 -    No cells show error values (#REF!, #DIV/0!, #VALUE!, #NAME?)
 
-### [Logical Sanity Checks](#logical-sanity-checks)Copy Anchor Link
+### Logical Sanity Checks
 
 -    Numbers are reasonable order of magnitude
 -    Trends make sense (growth, decline, stabilization as expected)
@@ -301,7 +297,7 @@ Must return success with zero errors.
 
 * * *
 
-## [COMMON ERRORS TO AVOID](#common-errors-to-avoid)Copy Anchor Link
+## COMMON ERRORS TO AVOID
 
 Error
 
@@ -365,7 +361,7 @@ Follow template's convention consistently throughout
 
 * * *
 
-## [WORKING WITH THE USER — SECTION-BY-SECTION CHECKPOINTS](#working-with-the-user--section-by-section-checkpoints)Copy Anchor Link
+## WORKING WITH THE USER — SECTION-BY-SECTION CHECKPOINTS
 
 -   **If the template structure is unclear**, ask before proceeding
 -   **If the user's requirements conflict with the template**, confirm their preference
@@ -383,7 +379,7 @@ Follow template's convention consistently throughout
 
 **This skill produces investment banking-quality LBO models by filling templates with correct formulas, proper formatting, and validated calculations. The skill adapts to any template structure while ensuring financial accuracy and professional presentation standards.**
 
-## [Data sources — MCP first, web fallback](#data-sources--mcp-first-web-fallback)Copy Anchor Link
+## Data sources — MCP first, web fallback
 
 Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Those are commercial financial-data MCPs from the original Cowork plugin context. In Hermes:
 
@@ -395,8 +391,6 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
     -   User-provided data (explicitly ask when the context doesn't have it)
 -   **Never fabricate**. If a multiple, precedent, or filing number can't be sourced, flag the cell as `[UNSOURCED]` and surface it to the user.
 
-## [Attribution](#attribution)Copy Anchor Link
+## Attribution
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-lbo-model.md)

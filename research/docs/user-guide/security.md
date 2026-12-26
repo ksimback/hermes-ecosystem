@@ -1,12 +1,10 @@
-# SecurityCopy Anchor Link
+# Security
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/security
 
-Copy MarkdownOpen in AI
-
 Hermes Agent is designed with a defense-in-depth security model. This page covers every security boundary — from command approval to container isolation to user authorization on messaging platforms.
 
-## [Overview](#overview)Copy Anchor Link
+## Overview
 
 The security model has eight layers:
 
@@ -19,15 +17,13 @@ The security model has eight layers:
 7.  **Cross-session isolation** — sessions cannot access each other's data or state; cron job storage paths are hardened against path traversal attacks
 8.  **Input sanitization** — working directory parameters in terminal tool backends are validated against an allowlist to prevent shell injection
 
-## [Dangerous Command Approval](#dangerous-command-approval)Copy Anchor Link
+## Dangerous Command Approval
 
 Before executing any command, Hermes checks it against a curated list of dangerous patterns. If a match is found, the user must explicitly approve it.
 
-### [Approval Modes](#approval-modes)Copy Anchor Link
+### Approval Modes
 
 The approval system supports three modes, configured via `approvals.mode` in `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 approvals:
@@ -134,7 +130,7 @@ warning
 
 Setting `approvals.mode: off` disables all safety prompts. Use only in trusted environments (CI/CD, containers, etc.).
 
-### [Preapproved-only chats (`/approvals preapproved`)](#preapproved-only-chats-approvals-preapproved)Copy Anchor Link
+### Preapproved-only chats (`/approvals preapproved`)
 
 `/approvals preapproved` makes **one chat** run only what is already authorized, without changing the profile's `approvals.mode`. Anything that would ask you is refused at once instead of waiting: a flagged shell command, an `execute_code` script, a protected or approval-required file write, a plugin-flagged action (for example a domain a plugin has not approved), and every MCP consent request (a write on a `trust: untrusted` server, connection changes, server elicitations). The agent is told the item was skipped and must not retry it another way.
 
@@ -144,7 +140,7 @@ Things that run without a prompt keep running: ordinary reads, commands that mat
 
 It cannot be turned on while approvals are bypassed (`--yolo`, `/yolo` or `approvals.mode: off`); turn the bypass off first. A bypass turned on afterwards does not lift it: the chat keeps refusing until you end preapproved-only. It is available from the classic CLI and messaging chats (including turns a managed worker runs, whose skipped items join the chat's list); the TUI and Desktop approval picker refuse it.
 
-### [YOLO Mode](#yolo-mode)Copy Anchor Link
+### YOLO Mode
 
 YOLO mode bypasses **all** dangerous command approval prompts for the current session. It can be activated three ways:
 
@@ -153,8 +149,6 @@ YOLO mode bypasses **all** dangerous command approval prompts for the current se
 3.  **Environment variable**: Set `HERMES_YOLO_MODE=1`
 
 The `/yolo` command is a **toggle** — each use flips the mode on or off:
-
-Copy Text
 
 ```
 > /yolo
@@ -185,7 +179,7 @@ YOLO and `approvals.mode: off` also skip the [`trust: untrusted`](/docs/referenc
 
 For destructive session slash commands (`/clear`, `/new` / `/reset`, `/undo`, `/quit --delete` — `/exit --delete` is an alias), the CLI also prompts for confirmation before running them. See [Slash Commands — Confirmation prompts for destructive commands](/docs/reference/slash-commands#confirmation-prompts-for-destructive-commands).
 
-### [Supervised-gateway lifecycle restriction](#supervised-gateway-lifecycle-restriction)Copy Anchor Link
+### Supervised-gateway lifecycle restriction
 
 The terminal tool has a separate, non-overridable guard against stopping or restarting the gateway from inside its own supervised process. A self-restart can terminate the tool before it finishes and cause a supervisor/auto-resume loop. User approval, YOLO mode, and `force=True` do not bypass this guard.
 
@@ -197,7 +191,7 @@ For authorized LaunchAgent maintenance, use a separate shell outside the running
 
 A tool rejection means the command did not execute through that tool call. An assistant declining to issue a call is a separate model decision; changing models does not change the terminal guard's policy.
 
-### [Hardline Blocklist (Always-On Floor)](#hardline-blocklist-always-on-floor)Copy Anchor Link
+### Hardline Blocklist (Always-On Floor)
 
 Some commands are so catastrophic — irreversible filesystem wipes, fork bombs, direct block-device writes — that Hermes refuses to run them **regardless** of:
 
@@ -251,11 +245,9 @@ The floor also fails closed on a command whose shell quoting cannot be parsed (`
 
 Where the dangerous-command checks are active (not in the isolated container backends under **Container bypass** below, where only deny rules apply), a command that may expand a variable as a prompt string (any `${name@P}`, quoted, commented or not) or that contains the text `PS4` anywhere (it is expanded as a prompt string for each `set -x` trace line, and a name glued to an option such as `printf -vPS4` still sets it) is handled like a command too complex to scan fully; both are also looked for after `$'…'` escapes are decoded (`bash -c $'${a@\x50}'`). Only a person may approve such a command, once (smart approval does not decide it), and YOLO, `approvals.mode: off` and unattended approve modes refuse it. With Bash's `promptvars` option (on by default), prompt expansion runs command substitutions held in such a value, which the scan reads as plain data. Because quoting cannot be judged reliably here, a literal `@P}` or `PS4` in a quoted argument (a `grep` pattern, an `echo` text) gets the same prompt. The other `${name@…}` transforms (`@Q`, `@E`, `@A`, `@U` and so on) do not perform prompt expansion and are unaffected.
 
-### [User-Defined Deny Rules (`approvals.deny`)](#user-defined-deny-rules-approvalsdeny)Copy Anchor Link
+### User-Defined Deny Rules (`approvals.deny`)
 
 The hardline blocklist is fixed and code-shipped. `approvals.deny` is its user-editable counterpart: a list of glob patterns that block matching terminal commands unconditionally — **before** `--yolo`, `/yolo`, and `approvals.mode: off` are consulted. Use it to run yolo-with-exceptions: "let the agent do everything, except these specific things, ever."
-
-Copy Text
 
 ```
 approvals:
@@ -284,11 +276,9 @@ Threat model
 
 Deny rules are a shell-command policy, not a complete shell interpreter or an OS capability sandbox. Normalization does not resolve arbitrary variables (including GNU `env -S` `${NAME}` expansion), aliases, functions, renamed binaries, scripts, interpreter programs, or every shell/launcher grammar (for example, case-pattern syntax, clustered launcher options, or options embedded inside an `env -S` string). Do not use a basename deny rule as a guarantee that a capability cannot be reached by other means. For containment, use OS permissions and an isolated backend with appropriately restricted mounts, credentials, and network access. This matching behavior does not change the configured approval mode or the empty-deny-list default.
 
-### [Per-Tool Approval Policy (`approvals.tools`)](#per-tool-approval-policy-approvalstools)Copy Anchor Link
+### Per-Tool Approval Policy (`approvals.tools`)
 
 Command globs cover the terminal, but the agent has many other tools: `send_message`, `write_file`, browser automation, every connected MCP tool. `approvals.tools` sets a permission level per tool: **allow** (default), **ask** (pause for your approval before every run), or **deny** (never).
-
-Copy Text
 
 ```
 approvals:
@@ -311,7 +301,7 @@ Details:
 -   An ask rule names the tool explicitly, so it fires **even under `--yolo` / `/yolo` / `approvals.mode: off`**, and it is never auto-approved: cron jobs, `-q` runs and other contexts with nobody to answer block the call (`cron_mode: approve` does not cover it), and so do subagents under `delegation.subagent_auto_approve: true`. `deny` beats every bypass too.
 -   Both tool dispatch paths enforce the policy on the final arguments (after plugin hooks and `tool_execution` middleware): the agent loop, and direct calls from `execute_code` scripts, Tool Search `tool_call`, and connector batches. Built-in, MCP and plugin tools are all covered. The terminal tool keeps its own command-level pipeline; use `approvals.deny` for command granularity, and `terminal: ask` only if you want every shell command gated.
 
-### [Approval Timeout](#approval-timeout)Copy Anchor Link
+### Approval Timeout
 
 When a dangerous command prompt appears, the user has a configurable amount of time to respond. If no response is given within the timeout, the command is **denied** by default (fail-closed).
 
@@ -321,14 +311,12 @@ You can still keep the answer you would have given for next time. When the expir
 
 Configure the timeout in `~/.hermes/config.yaml`:
 
-Copy Text
-
 ```
 approvals:
   timeout: 300  # seconds (default: 300)
 ```
 
-### [What Triggers Approval](#what-triggers-approval)Copy Anchor Link
+### What Triggers Approval
 
 The following patterns trigger approval prompts (defined in `approval/gate.py`):
 
@@ -476,7 +464,7 @@ info
 
 **Container bypass**: When running in `docker`, `modal`, `daytona`, or `vercel_sandbox` backends (or a container plugin backend such as `singularity` or `sprites`), dangerous command checks are **skipped** because the container itself is the security boundary. Destructive commands inside a container can't harm the host. On Docker Desktop and OrbStack a networked container can still reach services on the host's loopback address; set `terminal.docker_network: false` to cut it off.
 
-### [Remote repository writes with nobody present](#remote-repository-writes-with-nobody-present)Copy Anchor Link
+### Remote repository writes with nobody present
 
 A turn a person asked for merges, publishes and pushes with no prompt: an attended session, or your own `hermes chat -q`. A turn Hermes started by itself (a cron job, a webhook/API or other unattended platform session, or a turn a Kanban wake, a background process or a delegation result started), when its `cron_mode`/`unattended_mode` is `deny`, refuses these instead:
 
@@ -489,7 +477,7 @@ A `-q` run counts as yours unless a Hermes turn launched it. A `hermes chat -q` 
 
 A push to any other branch still runs, so cron jobs and woken turns keep pushing their work branches. To let an unattended job do one of these, add its rule key (shown in the refusal, e.g. `git push to main/master (default branch)`) to `command_allowlist`, or set the context's mode to `approve`.
 
-### [What a connected-app action will do](#what-a-connected-app-action-will-do)Copy Anchor Link
+### What a connected-app action will do
 
 When a plugin rule asks you to approve a call to a connected app (for example sending mail through Gmail), the Desktop approval card shows what the call will do, read from the call's own arguments rather than from the agent's description:
 
@@ -502,7 +490,7 @@ Gmail, Outlook and Slack send, draft and delete actions get this summary; other 
 
 The account is the one the app reported for the last call, so a change made outside Hermes (on the app's own site) shows on the card only after the next call on that app reports it. When calls on the same app run at once, the report of the call that started last is kept: an earlier call whose answer arrives later does not replace it or void a card naming it. A call that failed before the gateway answered anything about it (a missing or refused file, staging that never connected, the app turned off for this agent) says nothing about the account, so it leaves the recorded account, and any open card naming it, as they were.
 
-### [`execute_code` Scripts](#execute-code-scripts)Copy Anchor Link
+### `execute_code` Scripts
 
 A script run by [`execute_code`](/docs/user-guide/features/code-execution) can call `subprocess`, `os` or `shutil` directly, and those calls never pass through the patterns above. Messaging, API and other gateway sessions therefore ask once for the whole script before it starts; a denied or unanswered script never runs. `cron_mode`, `single_query_mode` and `unattended_mode` decide the script at once, as they decide a command; YOLO and `mode: off` skip the prompt.
 
@@ -514,11 +502,9 @@ Local sessions (classic CLI, TUI, Desktop, ACP editor) follow the interactive CL
 -   `delegate_task` children and `/bg` / `/btw` side tasks
 -   a viewer's turn that runs while no viewer who can approve is attached
 
-### [Approval Flow (CLI)](#approval-flow-cli)Copy Anchor Link
+### Approval Flow (CLI)
 
 In the interactive CLI, dangerous commands show an inline approval prompt:
-
-Copy Text
 
 ```
   ⚠️  DANGEROUS COMMAND: recursive delete
@@ -536,11 +522,11 @@ The four options:
 -   **always** — add to permanent allowlist (saved to `config.yaml`)
 -   **deny** (default) — block the command
 
-#### [Why you are being asked](#why-you-are-being-asked)Copy Anchor Link
+#### Why you are being asked
 
 Every approval prompt in the CLI, the TUI, the desktop app and messaging platforms carries one line saying why it asked. It names the policy that asked (Manual mode, smart review escalating or flagging the command, or a kind of command that is approved one run at a time), the part of the command a saved approval already covers when only part of it is new, and, for recognized Git verbs and chmod modes, a summary of the closest saved `command_allowlist` rule that did not match. Saved targets and other arguments stay out of the prompt. Saved command rules never match commands joined by shell operators. A **session** answer covers only the chat it was given in, so the same command in another chat asks again; the line says so. It reads only the asking chat's and profile's own approvals: it never names another chat or another profile, and it never suggests a broader grant. In the desktop app the line links to **Settings → Safety**. On messaging platforms it follows the flagged reason, and a card that runs out of room shortens this line first.
 
-### [Approval Flow (Gateway/Messaging)](#approval-flow-gatewaymessaging)Copy Anchor Link
+### Approval Flow (Gateway/Messaging)
 
 On messaging platforms, the agent sends the dangerous command details to the chat and waits for the user to reply:
 
@@ -551,11 +537,9 @@ A messaging approval never asks you to approve a command you cannot read in full
 
 The `HERMES_EXEC_ASK=1` environment variable is automatically set when running the gateway.
 
-#### [Who can answer an approval in a shared chat (`approvals.approvers`)](#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers)Copy Anchor Link
+#### Who can answer an approval in a shared chat (`approvals.approvers`)
 
 By default any member admitted to the chat can answer a pending approval, whoever's message raised it. In a group, channel or shared thread you can bind each approval to the person who asked instead:
-
-Copy Text
 
 ```
 approvals:
@@ -575,8 +559,6 @@ In a group, channel or shared thread (not a DM), a narrowed `approvers` (or `app
 -   **Optionally, it offers no Always Allow.** By default the card keeps Always Allow, and an Always answer there writes a permanent `command_allowlist` rule that later covers every member's identical command. Set `shared_chat_always: false` to keep every answer inside this chat's session: the card offers Allow Once, Allow Session and Deny, and a typed `/approve always` (or an older client's Always) is treated as Allow Session. The command runs, and Allow Session lets matching commands through for the rest of this chat's session (not only this one request), but nothing is written to `command_allowlist`. In a `/approve all always` batch each request gets its own widest offered tier, so a request that still offers Always keeps its permanent rule.
 
 A shared-chat setup that names the reviewers, keeps the requester from approving their own command and never turns an answer into a permanent rule:
-
-Copy Text
 
 ```
 approvals:
@@ -621,8 +603,6 @@ The setting is read when the approval is raised, so with multiplexed agents each
 
 For a shared Matrix room where another bot can request commands, enable independent approvals rather than relying on the requester identity:
 
-Copy Text
-
 ```
 approvals:
   approvers: ["@operator:example.org"]
@@ -631,11 +611,9 @@ approvals:
 
 This opt-in applies to **dangerous-command approvals**, not slash confirmations, clarify questions or host UI approvals. For those exec requests, only explicitly listed chat user ids and scoped admins can **approve** (once, session, or always); the requester is not trusted solely for asking. A listed requester can still approve, so omit bot ids from the list. Any admitted chat member can **deny** via a reaction or reply. With `approvers_only: true`, the default wildcard `approvers: ["*"]` grants **no** approval authority by itself (explicit admins still qualify). Matrix allows a separately listed approver to react even with `MATRIX_APPROVAL_REQUIRE_SENDER` enabled, and silently ignores unauthorized exec-approval reactions to avoid bot loops. Typed slash commands still honor the chat's command access policy.
 
-### [Permanent Allowlist](#permanent-allowlist)Copy Anchor Link
+### Permanent Allowlist
 
 Commands approved with "always" are saved to `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 # Permanently allowed dangerous command patterns
@@ -662,11 +640,9 @@ caution
 
 Hermes re-reads `command_allowlist` before each approval check, so an entry you add or remove by hand applies to the next matching command in every open chat, with no restart. While the file cannot be read (for example, a YAML error), Hermes keeps the list it last read until you fix the file. That includes the chat where you answered `always`: the answer is stored only in the allowlist, so removing the entry withdraws it there too. A separate `session` answer you gave in a chat is its own approval and still covers that chat until the chat ends (`/new`, or close it).
 
-### [Mining Approval History (`hermes approvals suggest`)](#mining-approval-history-hermes-approvals-suggest)Copy Anchor Link
+### Mining Approval History (`hermes approvals suggest`)
 
 Instead of answering the same prompt session after session, you can mine your past approval decisions into allowlist proposals:
-
-Copy Text
 
 ```
 hermes approvals suggest            # dry run — prints a numbered proposal
@@ -675,8 +651,6 @@ hermes approvals suggest --json     # machine-readable output
 ```
 
 The command scans the session database (`~/.hermes/state.db`) for dangerous-classified commands you approved at the prompt, turns them into command globs (`docker restart *`), and ranks them by how often you approved them:
-
-Copy Text
 
 ```
 Proposed command_allowlist additions (from approval history, last 90 days):
@@ -701,11 +675,11 @@ Safety rules:
 
 Useful flags: `--days N` (history window, default 90), `--min-count N` (minimum approvals to qualify, default 2), `--limit N`, and `--db PATH`.
 
-## [File Write Safety](#file-write-safety)Copy Anchor Link
+## File Write Safety
 
 Before `write_file` or `patch` touches disk, Hermes checks the target path against a denylist and an optional sandbox. Blocked writes return an error to the agent immediately — **there is no approval prompt** and no way to override from the chat UI. The agent sees the refusal in the tool result and reports it.
 
-### [Protected paths (always blocked)](#protected-paths-always-blocked)Copy Anchor Link
+### Protected paths (always blocked)
 
 These categories are always denied, even when `HERMES_WRITE_SAFE_ROOT` is unset:
 
@@ -739,7 +713,7 @@ Safe-root violations return `Write denied: '…' is outside HERMES_WRITE_SAFE_RO
 
 **Exception — `~/.ssh/config` is approval-gated, not hard-blocked.** The SSH _client config_ holds no private-key material and editing it (host aliases, `ProxyJump`, VS Code Remote-SSH targets) is a routine task, so `write_file` / `patch` route it through the same approve-once/session/always prompt the terminal tool already uses for `~/.ssh` writes — instead of the flat refusal that used to apply. It can still carry `ProxyCommand` / `Match exec` directives that run commands, so the write is never silent. Non-interactive callers (ACP file bridge, background jobs with no human channel) fail closed. Private keys, `authorized_keys`, and everything else under `~/.ssh/` remain hard-blocked.
 
-### [HERMES\_WRITE\_SAFE\_ROOT (optional sandbox)](#hermes_write_safe_root-optional-sandbox)Copy Anchor Link
+### HERMES\_WRITE\_SAFE\_ROOT (optional sandbox)
 
 When set, `write_file` and `patch` may only target paths inside the listed directory prefix(es). Anything outside is **hard-blocked** — not routed through dangerous-command approval.
 
@@ -749,15 +723,13 @@ When set, `write_file` and `patch` may only target paths inside the listed direc
 
 To allow both a workspace and Hermes home:
 
-Copy Text
-
 ```
 export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 ```
 
 Unset the variable to restore unrestricted writes (subject to the protected-path denylist). Full reference: [HERMES\_WRITE\_SAFE\_ROOT](/docs/reference/environment-variables#hermes_write_safe_root).
 
-### [Cron and other Hermes state](#cron-and-other-hermes-state)Copy Anchor Link
+### Cron and other Hermes state
 
 Do not ask the agent to `patch` `~/.hermes/cron/jobs.json` directly. Use the `cronjob_manage` tool, [`hermes cron`](/docs/user-guide/features/cron), or `/cron` — they update the job store through the supported API. The same applies to other Hermes control files when write safety blocks direct edits.
 
@@ -765,11 +737,11 @@ Defense-in-depth, not a hard boundary
 
 Write guards apply to `write_file` and `patch` only, with one exception: the Windows NT/device-namespace row is also enforced on reads — `read_file`, `search_files`, `@file:`/`@folder:` context references and the ACP file bridge all refuse those paths on the raw string, before anything resolves them. The `terminal` tool runs as the same OS user and can still `cat` or overwrite denied paths via shell commands. The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent.
 
-## [User Authorization (Gateway)](#user-authorization-gateway)Copy Anchor Link
+## User Authorization (Gateway)
 
 When running the messaging gateway, Hermes controls who can interact with the bot through a layered authorization system.
 
-### [Authorization Check Order](#authorization-check-order)Copy Anchor Link
+### Authorization Check Order
 
 The `_is_user_authorized()` method checks in this order:
 
@@ -780,11 +752,9 @@ The `_is_user_authorized()` method checks in this order:
 5.  **Global allow-all** (`GATEWAY_ALLOW_ALL_USERS=true`)
 6.  **Default: deny**
 
-### [Platform Allowlists](#platform-allowlists)Copy Anchor Link
+### Platform Allowlists
 
 Set allowed user IDs as comma-separated values in `~/.hermes/.env`:
-
-Copy Text
 
 ```
 # Platform-specific allowlists
@@ -809,15 +779,13 @@ warning
 
 If **no allowlists are configured** and `GATEWAY_ALLOW_ALL_USERS` is not set, **all users are denied**. The gateway logs a warning at startup:
 
-Copy Text
-
 ```
 No user allowlists configured. All unauthorized users will be denied.
 Set GATEWAY_ALLOW_ALL_USERS=true in ~/.hermes/.env to allow open access,
 or configure platform allowlists (e.g., TELEGRAM_ALLOWED_USERS=your_id).
 ```
 
-### [DM Pairing System](#dm-pairing-system)Copy Anchor Link
+### DM Pairing System
 
 For more flexible authorization, Hermes includes a code-based pairing system. Instead of requiring user IDs upfront, unknown users receive a one-time pairing code that the bot owner approves via the CLI.
 
@@ -829,8 +797,6 @@ For more flexible authorization, Hermes includes a code-based pairing system. In
 4.  The user is permanently approved for that platform
 
 Control how unauthorized direct messages are handled in `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 unauthorized_dm_behavior: pair
@@ -885,8 +851,6 @@ Codes are never logged to stdout
 
 **Pairing CLI commands:**
 
-Copy Text
-
 ```
 # List pending and approved users
 hermes pairing list
@@ -907,8 +871,6 @@ The official Docker image runs the gateway as the unprivileged `hermes` user (ui
 
 Always pass `-u hermes`:
 
-Copy Text
-
 ```
 docker exec -u hermes hermes-agent hermes pairing approve telegram ABC12DEF
 ```
@@ -921,15 +883,13 @@ If you already ran the command as root and the user is still unauthorized, resta
 -   `{platform}-approved.json` — approved users
 -   `_rate_limits.json` — rate limit and lockout tracking
 
-## [Container Isolation](#container-isolation)Copy Anchor Link
+## Container Isolation
 
 When using the `docker` terminal backend, Hermes applies strict security hardening to every container.
 
-### [Docker Security Flags](#docker-security-flags)Copy Anchor Link
+### Docker Security Flags
 
 Every container runs with these flags (defined in `terminal_backends/docker.py`):
-
-Copy Text
 
 ```
 _BASE_SECURITY_ARGS = [
@@ -947,11 +907,9 @@ _BASE_SECURITY_ARGS = [
 
 `SETUID`/`SETGID` are **not** in the base list — they're added conditionally when the container starts as root and an init/entrypoint must drop privileges (the s6 privilege-drop path). They're skipped when the container already runs as a non-root `--user`. The `/run` tmpfs is also split out from the base list and mounted per-image (hardened `noexec` by default, `exec` only for s6-overlay images that exec from `/run`).
 
-### [Resource Limits](#resource-limits)Copy Anchor Link
+### Resource Limits
 
 Container resources are configurable in `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 terminal:
@@ -964,7 +922,7 @@ terminal:
   container_persistent: true  # Persist filesystem across sessions
 ```
 
-### [Filesystem Persistence](#filesystem-persistence)Copy Anchor Link
+### Filesystem Persistence
 
 -   **Persistent mode** (`container_persistent: true`): Bind-mounts `/workspace` and `/root` from `~/.hermes/sandboxes/docker/<task_id>/`
 -   **Ephemeral mode** (`container_persistent: false`): Uses tmpfs for workspace — everything is lost on cleanup
@@ -977,7 +935,7 @@ warning
 
 If you add names to `terminal.docker_forward_env`, those variables are intentionally injected into the container for terminal commands. This is useful for task-specific credentials like `GITHUB_TOKEN`, but it also means code running in the container can read and exfiltrate them.
 
-## [Terminal Backend Security Comparison](#terminal-backend-security-comparison)Copy Anchor Link
+## Terminal Backend Security Comparison
 
 Backend
 
@@ -1051,21 +1009,19 @@ Cloud microVM
 
 Cloud execution with snapshot persistence
 
-## [Environment Variable Passthrough](#environment-variable-passthrough)Copy Anchor Link
+## Environment Variable Passthrough
 
 Both `execute_code` and `terminal` strip sensitive environment variables from child processes to prevent credential exfiltration by LLM-generated code. However, skills that declare `required_environment_variables` legitimately need access to those vars.
 
 First-party platform credentials — the `BUZZ_*` variables used by the Buzz messaging platform — are passed through to `terminal` children (foreground and background/PTY spawns) **only when the session is actually operating as a Buzz agent**: the process is a Buzz-ACP managed agent (`BUZZ_MANAGED_AGENT` set by the Buzz Desktop harness) or the live gateway session's platform is `buzz`. This lets a Buzz platform agent invoke its platform-mandated CLI (e.g. `buzz`) from the terminal tool, while Telegram/CLI/cron sessions on the same host keep the variables stripped. Because `_sanitize_subprocess_env` also feeds search workers (e.g. the ddgs web-search subprocess), the computer-use driver binary, and user-script runners (bang `!` commands, quick commands, cron scripts, webhook-filter scripts), those children receive the variables too when spawned from a Buzz session. The carve-out is **terminal-only**: it does not apply to `execute_code`, browser/TUI-host spawns (`hermes_subprocess_env`), Docker/Modal children, or `env_passthrough` registration, which remain sealed.
 
-### [How It Works](#how-it-works)Copy Anchor Link
+### How It Works
 
 Two mechanisms allow specific variables through the sandbox filters:
 
 **1\. Skill-scoped passthrough (automatic)**
 
 When a skill is loaded (via `skill_view` or the `/skill` command) and declares `required_environment_variables`, any of those vars that are actually set in the environment are automatically registered as passthrough. Missing vars (still in setup-needed state) are **not** registered.
-
-Copy Text
 
 ```
 # In a skill's SKILL.md frontmatter
@@ -1085,8 +1041,6 @@ Prior to v0.5.1, Docker's `forward_env` was a separate system from the skill pas
 
 For env vars not declared by any skill, add them to `terminal.env_passthrough` in `config.yaml`:
 
-Copy Text
-
 ```
 terminal:
   env_passthrough:
@@ -1098,11 +1052,9 @@ The [managed scope](/docs/user-guide/managed-scope) can set the same list (an ad
 
 Both lists apply to `terminal`, `execute_code` and `no_agent` cron scripts alike. A declared variable is forwarded with the value of the agent the child runs for: when one process serves several agents (multi-agent gateway, Desktop/dashboard backend) each agent's declared value comes from its own `.env` / secret sources, never from the process environment the launch agent populated, and the launch agent's `.env` credentials are dropped from a served agent's children.
 
-### [Credential File Passthrough (OAuth tokens, etc.)](#credential-file-passthrough)Copy Anchor Link
+### Credential File Passthrough (OAuth tokens, etc.)
 
 Some skills need **files** (not just env vars) in the sandbox — for example, Google Workspace stores OAuth tokens as `google_token.json` under the active agent's `HERMES_HOME`. Skills declare these in frontmatter:
-
-Copy Text
 
 ```
 required_credential_files:
@@ -1122,8 +1074,6 @@ A skill's declaration is checked against a deny-list: Hermes refuses its own sta
 
 You can also list credential files manually in `config.yaml`:
 
-Copy Text
-
 ```
 terminal:
   credential_files:
@@ -1135,11 +1085,9 @@ Paths are relative to `~/.hermes/`. Files are mounted to `/root/.hermes/` inside
 
 The [managed scope](/docs/user-guide/managed-scope) can set this list too. From either source, Hermes's own credential stores (`.env`, `auth.json`, `mcp-tokens/` and the other files the agent is denied from reading) are never mounted: an entry that names one is skipped with a warning, as it is when a skill asks for it. The Google Workspace token files above are the exception a skill has as well.
 
-### [Borrowed CLI logins (Codex CLI, Claude Code)](#borrowed-cli-logins)Copy Anchor Link
+### Borrowed CLI logins (Codex CLI, Claude Code)
 
 When Hermes has no usable login of its own for `openai-codex` or `anthropic`, it can borrow the Codex CLI's `~/.codex/auth.json` and Claude Code's `~/.claude/.credentials.json` (or Keychain entry) and refresh them on your behalf. Both use single-use, rotating refresh tokens: once two programs hold one token family, whichever refreshes first invalidates the other's copy, which shows up as "I logged in once in the terminal and Hermes keeps failing" (or the reverse). If you run those CLIs alongside Hermes, give Hermes its own login and turn adoption off:
-
-Copy Text
 
 ```
 auth:
@@ -1150,7 +1098,7 @@ With the switch off Hermes never reads or refreshes those files: the `claude_cod
 
 A provider plugin that drives Claude Code itself (for example the Claude Code subscription provider) takes over Claude Code's login while it is enabled: the built-in `anthropic` provider then stops borrowing it, so it no longer shows as signed in through that login or bills requests to it, and `hermes auth list` says which plugin uses it. To keep the built-in `anthropic` provider as well, give it a login of its own with `hermes auth add anthropic`; disabling the plugin brings the borrowing back.
 
-### [What Each Sandbox Filters](#what-each-sandbox-filters)Copy Anchor Link
+### What Each Sandbox Filters
 
 Sandbox
 
@@ -1194,7 +1142,7 @@ Blocks everything except safe system vars + explicitly configured `env`
 
 ❌ Not affected by passthrough (use MCP `env` config instead)
 
-### [Security Considerations](#security-considerations)Copy Anchor Link
+### Security Considerations
 
 -   The passthrough only affects vars you or your skills explicitly declare — the default security posture is unchanged for arbitrary LLM-generated code
 -   Credential files are mounted **read-only** into Docker containers
@@ -1202,15 +1150,13 @@ Blocks everything except safe system vars + explicitly configured `env`
 -   Missing/unset vars are never registered (you can't leak what doesn't exist)
 -   Hermes infrastructure secrets (provider API keys, gateway tokens) should never be added to `env_passthrough` — they have dedicated mechanisms. Such a name is refused when declared, and a declared name that a platform adapter claims later (a plugin adapter registering after the skill loaded) stops being forwarded from then on. Hermes' own credentials (bot tokens, the Slack signing secret, dashboard sign-in credentials such as `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH`, 1Password service-account, Connect and `op signin` session settings) are not inherited by commands the model runs (terminal, `execute_code`, MCP servers) or by credentialed CLIs, and are refused here too; Hermes' own 1Password lookups and a restart of a profile's own gateway keep the ones they use
 
-## [MCP Credential Handling](#mcp-credential-handling)Copy Anchor Link
+## MCP Credential Handling
 
 MCP (Model Context Protocol) server subprocesses receive a **filtered environment** to prevent accidental credential leakage.
 
-### [Safe Environment Variables](#safe-environment-variables)Copy Anchor Link
+### Safe Environment Variables
 
 Only these variables are passed through from the host to MCP stdio subprocesses:
-
-Copy Text
 
 ```
 PATH, HOME, USER, LANG, LC_ALL, TERM, SHELL, TMPDIR
@@ -1222,8 +1168,6 @@ Variables supplied by an [external secret source](/docs/user-guide/secrets) (Bit
 
 Variables explicitly defined in the MCP server's `env` config are passed through:
 
-Copy Text
-
 ```
 mcp_servers:
   github:
@@ -1233,7 +1177,7 @@ mcp_servers:
       GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_..."  # Only this is passed
 ```
 
-### [Credential Redaction](#credential-redaction)Copy Anchor Link
+### Credential Redaction
 
 Error messages from MCP tools are sanitized before being returned to the LLM. The following patterns are replaced with `[REDACTED]`:
 
@@ -1242,11 +1186,9 @@ Error messages from MCP tools are sanitized before being returned to the LLM. Th
 -   Bearer tokens
 -   `token=`, `key=`, `API_KEY=`, `password=`, `secret=` parameters
 
-### [Website Access Policy](#website-access-policy)Copy Anchor Link
+### Website Access Policy
 
 You can restrict which websites the agent can access through its web and browser tools. This is useful for preventing the agent from accessing internal services, admin panels, or other sensitive URLs.
-
-Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -1264,7 +1206,7 @@ When a blocked URL is requested, the tool returns an error explaining the domain
 
 See [Website Blocklist](/docs/user-guide/configuration#website-blocklist) in the configuration guide for full details.
 
-### [SSRF Protection](#ssrf-protection)Copy Anchor Link
+### SSRF Protection
 
 All URL-capable tools (web search, web extract, vision, browser) validate URLs before fetching them to prevent Server-Side Request Forgery (SSRF) attacks. Blocked addresses include:
 
@@ -1281,11 +1223,9 @@ When a proxy is configured in the environment (`HTTPS_PROXY`, `HTTP_PROXY` or `A
 
 The same guard covers fetches whose URL comes from a remote party rather than from you: image/video URLs returned by a generation provider, reference-image URLs a model supplies for edits, pet spritesheets and the petdex manifest, and skills-hub index entries. A provider or index that points one of those at a private or metadata address is refused before any connection opens; the operator's own provider `base_url` is not affected — a download fetched directly from your configured `base_url` (the OpenRouter video content endpoint) skips only the private-address class check on that first hop, while the cloud-metadata floor still applies and any redirect it issues is re-validated in full — and an image-generation provider hosted on your LAN needs `security.allow_private_urls: true` (below) for the _result_ URLs it returns to be cached locally.
 
-#### [Intentionally allowing private URLs](#intentionally-allowing-private-urls)Copy Anchor Link
+#### Intentionally allowing private URLs
 
 Some setups legitimately need private/internal URL access — home networks that resolve `home.arpa` to RFC 1918 space, LAN-only Ollama/llama.cpp endpoints, internal wikis, and the like. For those cases there's a global opt-out:
-
-Copy Text
 
 ```
 security:
@@ -1298,7 +1238,7 @@ The host-substring guard (which blocks lookalike Unicode domain tricks even when
 
 The [managed scope](/docs/user-guide/managed-scope) can pin this key (or the legacy `browser.allow_private_urls`). A pinned value decides this guard in either direction: `HERMES_ALLOW_PRIVATE_URLS` and the agent's own keys are read only when the managed scope pins neither. Cloud and CDP browsers also read `browser.allow_private_urls` as their own switch, so pin that key as well to hold them.
 
-#### [What `allow_private_urls` covers, and what it doesn't](#what-allow_private_urls-covers-and-what-it-doesnt)Copy Anchor Link
+#### What `allow_private_urls` covers, and what it doesn't
 
 The setting guards the fetches Hermes makes or hands to a remote browser; it does not stop every route to a private host. With it `false`:
 
@@ -1336,11 +1276,9 @@ Refused while a private page is open, and when an absolute `http(s)://` URL the 
 
 Cloud-metadata endpoints are refused on every row except `terminal`, sidecar and local Chromium included: a metadata URL written in `browser_exec` code, in a URL a raw CDP call fetches, or in a script or HTML it injects is refused before the browser sees it. Raw CDP params the call never fetches are not checked: typed text (`Input.*`), dialog answers, cookie scope URLs and request blocking or interception patterns. The check reads the URL literals the agent writes, not a URL assembled at run time (string concatenation, escapes) or split by a tab or newline the browser drops; it does not watch the browser afterwards, so a public page that redirects to, or fetches from, a metadata address is not stopped by it. On a cloud VM, block the metadata service at the network too (IMDSv2 with hop limit 1, a firewall rule). To keep the agent's browser off private hosts while a cloud provider is configured, set `browser.auto_local_for_private_urls: false`; that matters most on hosted installs (Docker, a VPS), where the sidecar sees the host's own loopback services and its LAN.
 
-#### [Local proxy fake-ip ranges](#local-proxy-fake-ip-ranges)Copy Anchor Link
+#### Local proxy fake-ip ranges
 
 A TUN proxy in fake-ip mode (Mihomo/Clash `fake-ip`, Surge enhanced mode) answers DNS with an address from its own block — `198.18.0.0/15` (RFC 2544 benchmarking) by default — for every name outside its filter. Those answers are the proxy's sentinel, not an internal host, so the private-IP guard otherwise rejects every outbound fetch on such a host: `web_extract`, platform attachment downloads and the browser relay all fail with _URL targets a private or internal network address_ while the request never reaches the network. Declare the block to let the sentinel through:
-
-Copy Text
 
 ```
 security:
@@ -1352,7 +1290,7 @@ The [managed scope](/docs/user-guide/managed-scope) can declare the block too, f
 
 Empty by default, and narrower than `allow_private_urls`: only the declared blocks get the exemption, they should be ranges the local proxy owns (the dial still goes to the proxy, which resolves the real target itself), and loopback, RFC 1918, link-local, CGNAT and cloud-metadata destinations stay blocked — an entry that overlaps one of those classes (including `0.0.0.0/0` or `::/0`) is ignored with a warning rather than widening the guard. On a host with a cloud browser provider, the declared sentinel also stops counting as private for `browser.auto_local_for_private_urls`, so those pages keep going to the cloud browser.
 
-### [Content-Level Command Checks](#content-level-command-checks)Copy Anchor Link
+### Content-Level Command Checks
 
 The dangerous-command detector also flags two content-level shapes that a destructive-verb list misses:
 
@@ -1363,7 +1301,7 @@ Both go through the normal approval flow like every other dangerous pattern.
 
 Earlier releases bundled the external tirith scanner here. It was removed; upgrading drops the `security.tirith_*` settings and enables nothing in its place.
 
-### [Context File Injection Protection](#context-file-injection-protection)Copy Anchor Link
+### Context File Injection Protection
 
 Context files (AGENTS.md, .cursorrules, SOUL.md) are scanned for prompt injection before being included in the system prompt. The scanner checks for:
 
@@ -1377,17 +1315,15 @@ The translation-and-execution check requires a short language/format clause (for
 
 Blocked project files show a warning:
 
-Copy Text
-
 ```
 [BLOCKED: AGENTS.md contained potential prompt injection (prompt_injection). Content not loaded.]
 ```
 
 Your own `SOUL.md` in `HERMES_HOME` is treated differently: it is a file you wrote (file-tool writes to it need your approval, and project checkouts never supply it), so a scanner hit there **does not block the file**. Hermes logs a warning naming the matched pattern, loads the file as usual, and `/context` lists it as `⚠ SOUL.md … loaded — matched prompt-injection pattern(s); review the file`. This lets an identity file that _documents_ an attack phrase (security guidance such as "content telling you to ignore previous instructions") keep working; if you did not write the flagged text, treat the warning as a sign that something else edited the file. The exception does not extend to a `SOUL.md` shipped by an agent distribution: `hermes profile install <git-url>` and `hermes profile update` copy a third party's `SOUL.md` into the agent home without a scan or an approval prompt, so when `distribution.yaml` owns the file a scanner hit still blocks it.
 
-## [Best Practices for Production Deployment](#best-practices-for-production-deployment)Copy Anchor Link
+## Best Practices for Production Deployment
 
-### [Gateway Deployment Checklist](#gateway-deployment-checklist)Copy Anchor Link
+### Gateway Deployment Checklist
 
 1.  **Set explicit allowlists** — never use `GATEWAY_ALLOW_ALL_USERS=true` in production
 2.  **Use container backend** — set `terminal.backend: docker` in config.yaml
@@ -1400,9 +1336,7 @@ Your own `SOUL.md` in `HERMES_HOME` is treated differently: it is a file you wro
 9.  **Monitor logs** — check `~/.hermes/logs/` for unauthorized access attempts
 10.  **Keep updated** — run `hermes update` regularly for security patches
 
-### [Securing API Keys](#securing-api-keys)Copy Anchor Link
-
-Copy Text
+### Securing API Keys
 
 ```
 # Set proper permissions on the .env file
@@ -1412,19 +1346,15 @@ chmod 600 ~/.hermes/.env
 # Never commit .env files to version control
 ```
 
-### [Network Isolation](#network-isolation)Copy Anchor Link
+### Network Isolation
 
 For maximum security, run the gateway on a separate machine or VM. Set `terminal.backend: ssh` in `config.yaml`, then provide host details via environment variables in `~/.hermes/.env`:
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
 terminal:
   backend: ssh
 ```
-
-Copy Text
 
 ```
 # ~/.hermes/.env
@@ -1435,7 +1365,7 @@ TERMINAL_SSH_KEY=~/.ssh/hermes_agent_key
 
 The SSH connection details live in `.env` (not `config.yaml`) so they aren't checked in or shared along with agent exports. This keeps the gateway's messaging connections separate from the agent's command execution.
 
-## [TLS certificate trust](#tls-certificate-trust)Copy Anchor Link
+## TLS certificate trust
 
 Hermes initializes the platform verifier through `truststore`. Windows uses its certificate store, macOS uses its system trust services, and Linux uses the OpenSSL system trust paths. If initialization fails, Hermes logs the failure and falls back to OpenSSL defaults.
 
@@ -1447,7 +1377,7 @@ A custom provider can declare `ssl_ca_cert` for its endpoint. That bundle replac
 
 Provider HTTP clients keep proxy configuration separate from certificate selection. A stale ambient CA-file path cannot prevent those clients from starting. PM index credentials are sent only to their exact HTTPS origin; redirects to another origin do not receive them.
 
-## [Trusted-by-placement extension points](#trusted-by-placement)Copy Anchor Link
+## Trusted-by-placement extension points
 
 Most third-party code Hermes can run is gated by an explicit allow-list: general plugins need `plugins.enabled`, shell hooks need a first-use approval (or `hooks_auto_accept`), MCP servers are listed in config. One surface is deliberately different:
 
@@ -1469,7 +1399,7 @@ Gateway startup (`HookRegistry.discover_and_load()`), per served agent
 
 The gateway imports every valid hook directory in-process, with the gateway's own privileges. This is the documented contract (since `3988c3c245f`), not an oversight: the agent home is operator-owned configuration, and anyone who can write into it can already run code as you through `config.yaml` shell hooks or by editing `plugins.enabled`, so a separate consent gate for `hooks/` would add friction without moving the trust boundary. Treat the contents of `~/.hermes/hooks/` like the contents of `config.yaml` — review a `handler.py` before you place it, and include `ls ~/.hermes/hooks/` whenever you audit the rest of the agent home (the directory is not on the [protected-paths denylist](#file-write-safety), so it is ordinary writable state). Full details: [gateway hook trust model](/docs/user-guide/features/hooks#gateway-hook-trust).
 
-## [Supply-chain advisory checking](#supply-chain-advisory-checking)Copy Anchor Link
+## Supply-chain advisory checking
 
 Hermes ships with a built-in advisory scanner that flags Python packages in the active venv that match a curated catalog of known-compromised versions (supply-chain worms like the May 2026 `mistralai 2.4.6` poisoning). Implementation lives in `hermes_cli/security_advisories.py`.
 
@@ -1481,8 +1411,6 @@ How it runs:
 
 Each advisory carries a stable id. Once you have read and acted on it you can dismiss it for good:
 
-Copy Text
-
 ```
 hermes doctor --ack <advisory-id>
 ```
@@ -1491,7 +1419,7 @@ The ack is persisted to `config.security.acked_advisories` and survives restart.
 
 The check itself is stdlib-only and runs from one `importlib.metadata.version()` lookup per advisory, so it's safe to run on every startup.
 
-### [Lazy install of optional dependencies](#lazy-install-of-optional-dependencies)Copy Anchor Link
+### Lazy install of optional dependencies
 
 PM manages optional Python features as extras from `pyproject.toml`. Source installers select the `all` extra. Native bundles include all extras supported by their target. These are different feature sets.
 
@@ -1531,8 +1459,6 @@ A failed dependency union does not silently disable or delete installed plugins.
 
 To disable on-demand installations, run:
 
-Copy Text
-
 ```
 hermes config set security.allow_lazy_installs false
 ```
@@ -1540,5 +1466,3 @@ hermes config set security.allow_lazy_installs false
 Already installed dependencies remain usable. Explicit PM install commands are separate from on-demand installation. A bundle's frozen feature list, when present with lazy installs disabled, restricts requested Python extra names. This setting is not a blanket ban on explicit plugin admission or manual package-manager commands. The official Docker image also disables on-demand installs through its internal environment policy.
 
 For missing dependencies, use `hermes tools` and `hermes doctor` to identify the requirement. Do not run pip against a signed payload or the system Python. See [Package management](/docs/reference/package-management) for installation ownership, diagnostics, and command boundaries.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/security.md)

@@ -1,12 +1,10 @@
-# Document ExtractionCopy Anchor Link
+# Document Extraction
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/document-extraction
 
-FeaturesCore
-
 The `read_file` tool automatically converts common document formats to readable text, so the agent can inspect a PDF or spreadsheet the same way it reads source code.
 
-## [Supported formats](#supported-formats)Copy Anchor Link
+## Supported formats
 
 Format
 
@@ -88,17 +86,17 @@ SQLite files render as a schema overview rather than a dump: each table's `CREAT
 
 Conversion output is Markdown, paginated through `read_file`'s normal `offset`/`limit` window. East Asian phonetic guides (XLSX `rPh`, DOCX ruby text) annotate cell or run text and are not part of the extracted value: a cell holding 東京 with the guide トウキョウ reads as `東京`. Documents over 50 MB are refused to keep tool turns bounded.
 
+Excel sheets are extracted with every row. All columns up to Excel's last (`XFD`) are kept too, except in a sheet that is both very long and very wide (more than 20 million grid cells): it keeps its first columns, never fewer than 256, and a line at the top of the sheet says how many are missing.
+
 Notebook cell outputs longer than 20,000 characters are truncated; the truncation marker carries a `jq` command that names the notebook's full, shell-quoted path so the omitted output can be pulled from the original file.
 
 Extraction works with remote terminal backends (Docker, Modal, SSH): the file's bytes are transferred across the backend boundary and converted host-side, so a document inside a sandbox reads the same as a local one.
 
-## [Scanned PDFs: the coverage warning](#scanned-pdfs-the-coverage-warning)Copy Anchor Link
+## Scanned PDFs: the coverage warning
 
 PDF conversion reads the **text layer only**. Pages that are scanned images — common in legal documents, resale packages, signed contracts, faxes — contain no text layer and silently convert to nothing. The telltale signature is section headers with empty bodies.
 
 When a meaningful share of pages yields no text (over 20% of the document, or 10+ pages absolute), `read_file` prepends a warning to the extraction. Each unreadable gap is labeled with the last text extracted before it — usually a section divider — so the agent can target only the gaps it actually needs instead of OCRing the whole document:
-
-Copy Text
 
 ```
 [EXTRACTION COVERAGE WARNING: 198 of 311 pages in this PDF yielded no
@@ -114,33 +112,15 @@ The warning lists the exact page ranges and the recovery paths:
 
 1.  **A few pages — render + vision.** Convert the pages to images and read them with the vision tool:
     
-    Copy Text
-    
     ```
     pdftoppm -jpeg -r 150 -f 92 -l 94 document.pdf $TMPDIR/page
     ```
     
     Then inspect each image with `vision_analyze`. Zero extra dependencies (poppler is required for the detection itself).
-2.  **Many pages — OCR.** The `ocr-and-documents` skill covers bulk OCR with marker-pdf (90+ languages, handles equations and tables; ~3-5 GB install).
+2.  **Many pages — OCR.** The `pdf` skill covers bulk OCR with marker-pdf (90+ languages, handles equations and tables; ~3-5 GB install).
 
 Detection uses poppler's `pdftotext` for per-page text counts. If poppler is not installed, extraction still works — the coverage check is silently skipped.
 
 tip
 
 The agent handles the warning on its own — it will offer to render or OCR the missing pages. If you're reading extractions yourself, treat "header with an empty body" as a scanned section, not a missing one.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/document-extraction.md)
-
-[
-
-Tools & Toolsets
-
-Previous Page
-
-](/docs/user-guide/features/tools)[
-
-Tool Search
-
-Next Page
-
-](/docs/user-guide/features/tool-search)

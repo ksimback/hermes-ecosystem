@@ -1,12 +1,10 @@
-# Toolsets ReferenceCopy Anchor Link
+# Toolsets Reference
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/toolsets-reference
 
-Copy MarkdownOpen in AI
-
 Toolsets are named bundles of tools that control what the agent can do. They're the primary mechanism for configuring tool availability per platform, per session, or per task.
 
-## [How Toolsets Work](#how-toolsets-work)Copy Anchor Link
+## How Toolsets Work
 
 Every tool belongs to exactly one toolset. When you enable a toolset, all tools in that bundle become available to the agent. Toolsets come in three kinds:
 
@@ -14,11 +12,9 @@ Every tool belongs to exactly one toolset. When you enable a toolset, all tools 
 -   **Composite** — Combines multiple core toolsets for a common scenario (e.g., `debugging` bundles file, terminal, and web tools)
 -   **Platform** — A complete tool configuration for a specific deployment context (e.g., `hermes-cli` is the default for interactive CLI sessions)
 
-## [Configuring Toolsets](#configuring-toolsets)Copy Anchor Link
+## Configuring Toolsets
 
-### [Per-session (CLI)](#per-session-cli)Copy Anchor Link
-
-Copy Text
+### Per-session (CLI)
 
 ```
 hermes chat --toolsets web,file,terminal
@@ -26,9 +22,7 @@ hermes chat --toolsets debugging        # composite — expands to file + termin
 hermes chat --toolsets all              # everything
 ```
 
-### [Per-platform (config.yaml)](#per-platform-configyaml)Copy Anchor Link
-
-Copy Text
+### Per-platform (config.yaml)
 
 ```
 toolsets:
@@ -36,9 +30,7 @@ toolsets:
   # - hermes-telegram   # override for Telegram gateway
 ```
 
-### [Interactive management](#interactive-management)Copy Anchor Link
-
-Copy Text
+### Interactive management
 
 ```
 hermes tools                            # curses UI to enable/disable per platform
@@ -46,15 +38,13 @@ hermes tools                            # curses UI to enable/disable per platfo
 
 Or in-session:
 
-Copy Text
-
 ```
 /tools list
 /tools disable browser
 /tools enable discord
 ```
 
-## [Core Toolsets](#core-toolsets)Copy Anchor Link
+## Core Toolsets
 
 Toolset
 
@@ -248,7 +238,7 @@ Web search and page content extraction.
 
 Read-only public X discovery via xAI's built-in `x_search` Responses tool. Use the `xurl` skill for authenticated X API reads and account actions. Off by default; opt in via `hermes tools`. Schema only registered when xAI credentials (SuperGrok OAuth or `XAI_API_KEY`) are configured.
 
-## [Platform Toolsets](#platform-toolsets)Copy Anchor Link
+## Platform Toolsets
 
 Platform toolsets define the complete tool configuration for a deployment target. Most messaging platforms use the same set as `hermes-cli`:
 
@@ -322,13 +312,11 @@ Internal gateway orchestrator toolset — union of every `hermes-<platform>` too
 
 Platforms provided by plugins get an implicit `hermes-<platform>` bundle that is not part of `hermes-gateway`. For example, `hermes-homeassistant`, `hermes-yuanbao`, `hermes-dingtalk`, `hermes-feishu`, `hermes-wecom` / `hermes-wecom-callback`, `hermes-weixin` and `hermes-qqbot` still resolve once the `homeassistant` / `yuanbao` / `dingtalk` / `feishu` / `wecom` / `weixin` / `qqbot` catalog plugin is installed (`weixin` is installed by default), but they are no longer built-in toolsets.
 
-## [Dynamic Toolsets](#dynamic-toolsets)Copy Anchor Link
+## Dynamic Toolsets
 
-### [MCP server toolsets](#mcp-server-toolsets)Copy Anchor Link
+### MCP server toolsets
 
 Each configured MCP server generates a `mcp-<server>` toolset at runtime. For example, if you configure a `github` MCP server, a `mcp-github` toolset is created containing all tools that server exposes.
-
-Copy Text
 
 ```
 # config.yaml
@@ -342,21 +330,19 @@ This creates a `mcp-github` toolset you can reference in `--toolsets` or platfor
 
 In `platform_toolsets.<platform>`, a list that names no MCP server gets every enabled server, a list that names servers gets only those, and `no_mcp` drops them all. An explicitly empty list (`email: []`) gets no MCP servers.
 
-### [Plugin toolsets](#plugin-toolsets)Copy Anchor Link
+### Plugin toolsets
 
 Plugins can register their own toolsets via `ctx.register_tool()` during plugin initialization. These appear alongside built-in toolsets and can be enabled/disabled the same way.
 
 The Hermes Mobile plugin, installed by default, adds the `mobile_device` toolset: 16 tools that reach a paired phone once the user grants access on it. See [`mobile_device` toolset](/docs/reference/tools-reference#mobile_device-toolset-hermes-mobile-plugin).
 
-### [Internal toolsets](#internal-toolsets)Copy Anchor Link
+### Internal toolsets
 
 Two toolsets are used by Hermes itself and are not meant to be enabled by hand: `onboarding` (`setup_beat`, present only in the desktop app's first-run onboarding chat) and `bot_room` (no tools; it marks the text-only turns of a Group Chat).
 
-### [Custom toolsets](#custom-toolsets)Copy Anchor Link
+### Custom toolsets
 
 There is no `config.yaml` key for defining a named toolset bundle. To give a project its own set of tools, list the toolsets you want directly, per session with `--toolsets` or per platform under `platform_toolsets`:
-
-Copy Text
 
 ```
 platform_toolsets:
@@ -365,7 +351,7 @@ platform_toolsets:
 
 Plugins can create new toolsets in code by registering tools under a toolset name with `ctx.register_tool()` (see [Plugin toolsets](#plugin-toolsets)).
 
-### [Wildcards](#wildcards)Copy Anchor Link
+### Wildcards
 
 -   `all` or `*` — expands to every registered toolset (built-in + dynamic + plugin)
 
@@ -374,10 +360,8 @@ A handful of tools have an additional availability check on top of toolset membe
 -   **Capability-gated** tools (browser, `computer_use`, `code_execution`, cronjob) appear only when their backend/credential prerequisite is configured.
 -   **Workflow-gated** tools — the `kanban` toolset — are deliberately opt-in. `all`/`*` does **not** enable kanban; you must list `kanban` explicitly (or be a dispatcher-spawned worker with `HERMES_KANBAN_TASK` set). Kanban tools mutate shared board state, so they stay off by default even under `all`.
 
-## [Relationship to `hermes tools`](#relationship-to-hermes-tools)Copy Anchor Link
+## Relationship to `hermes tools`
 
 The `hermes tools` command provides a curses-based UI for toggling individual tools on or off per platform. This operates at the tool level (finer than toolsets) and persists to `config.yaml`. Disabled tools are filtered out even if their toolset is enabled.
 
 See also: [Tools Reference](/docs/reference/tools-reference) for the complete list of individual tools and their parameters.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/toolsets-reference.md)

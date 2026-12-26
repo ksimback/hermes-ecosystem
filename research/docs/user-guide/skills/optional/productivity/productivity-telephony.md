@@ -1,12 +1,10 @@
-# TelephonyCopy Anchor Link
+# Telephony
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/productivity/productivity-telephony
 
-Copy MarkdownOpen in AI
-
 Provision Twilio numbers, SMS/MMS, and AI outbound calls.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`maps`](/docs/user-guide/skills/bundled/productivity/productivity-maps), [`google-workspace`](/docs/user-guide/skills/optional/productivity/productivity-google-workspace), [`agentmail`](/docs/user-guide/skills/optional/email/email-agentmail)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Telephony — Numbers, Calls, and Texts without Core Tool Changes](#telephony--numbers-calls-and-texts-without-core-tool-changes)Copy Anchor Link
+# Telephony — Numbers, Calls, and Texts without Core Tool Changes
 
 This optional skill gives Hermes practical phone capabilities while keeping telephony out of the core tool list.
 
@@ -61,7 +59,7 @@ It ships with a helper script, `scripts/telephony.py`, that can:
 -   import the owned Twilio number into Vapi
 -   place outbound AI calls through Bland.ai or Vapi
 
-## [What this solves](#what-this-solves)Copy Anchor Link
+## What this solves
 
 This skill is meant to cover the practical phone tasks users actually want:
 
@@ -74,7 +72,7 @@ This skill is meant to cover the practical phone tasks users actually want:
 
 It does **not** turn Hermes into a real-time inbound phone gateway. Inbound SMS is handled by polling the Twilio REST API. That is enough for many workflows, including notifications and some one-time-code retrieval, without adding core webhook infrastructure.
 
-## [Safety rules — mandatory](#safety-rules--mandatory)Copy Anchor Link
+## Safety rules — mandatory
 
 1.  Always confirm before placing a call or sending a text.
 2.  Never dial emergency numbers.
@@ -85,11 +83,11 @@ It does **not** turn Hermes into a real-time inbound phone gateway. Inbound SMS 
 5.  It is fine to persist the **agent-owned Twilio number** because that is part of the user's configuration.
 6.  VoIP numbers are **not guaranteed** to work for all third-party 2FA flows. Use with caution and set user expectations clearly.
 
-## [Decision tree — which service to use?](#decision-tree--which-service-to-use)Copy Anchor Link
+## Decision tree — which service to use?
 
 Use this logic instead of hardcoded provider routing:
 
-### [1) "I want Hermes to own a real phone number"](#1-i-want-hermes-to-own-a-real-phone-number)Copy Anchor Link
+### 1) "I want Hermes to own a real phone number"
 
 Use **Twilio**.
 
@@ -107,7 +105,7 @@ Use cases:
 -   maintain a reusable phone identity for the agent
 -   experiment with phone-based auth flows later
 
-### [2) "I only need the easiest outbound AI phone call right now"](#2-i-only-need-the-easiest-outbound-ai-phone-call-right-now)Copy Anchor Link
+### 2) "I only need the easiest outbound AI phone call right now"
 
 Use **Bland.ai**.
 
@@ -122,7 +120,7 @@ Tradeoff:
 -   less flexible
 -   voice quality is decent, but not the best
 
-### [3) "I want the best conversational AI voice quality"](#3-i-want-the-best-conversational-ai-voice-quality)Copy Anchor Link
+### 3) "I want the best conversational AI voice quality"
 
 Use **Twilio + Vapi**.
 
@@ -138,7 +136,7 @@ Recommended flow:
 3.  Save the returned `VAPI_PHONE_NUMBER_ID`
 4.  Use `ai-call --provider vapi`
 
-### [4) "I want to call with a custom prerecorded voice message"](#4-i-want-to-call-with-a-custom-prerecorded-voice-message)Copy Anchor Link
+### 4) "I want to call with a custom prerecorded voice message"
 
 Use **Twilio direct call** with a public audio URL.
 
@@ -147,11 +145,11 @@ Why:
 -   easiest way to play a custom MP3
 -   pairs well with Hermes `text_to_speech` plus a public file host or tunnel
 
-## [Files and persistent state](#files-and-persistent-state)Copy Anchor Link
+## Files and persistent state
 
 The skill persists telephony state in two places:
 
-### [`${HERMES_HOME:-~/.hermes}/.env`](#hermes_home-hermesenv)Copy Anchor Link
+### `${HERMES_HOME:-~/.hermes}/.env`
 
 Used for long-lived provider credentials and owned-number IDs, for example:
 
@@ -164,7 +162,7 @@ Used for long-lived provider credentials and owned-number IDs, for example:
 -   `VAPI_PHONE_NUMBER_ID`
 -   `PHONE_PROVIDER` (AI call provider: bland or vapi)
 
-### [`~/.hermes/telephony_state.json`](#hermestelephony_statejson)Copy Anchor Link
+### `~/.hermes/telephony_state.json`
 
 Used for skill-only state that should survive across sessions, for example:
 
@@ -177,11 +175,9 @@ This means:
 -   the next time the skill is loaded, `diagnose` can tell you what number is already configured
 -   `twilio-inbox --since-last --mark-seen` can continue from the previous checkpoint
 
-## [Locate the helper script](#locate-the-helper-script)Copy Anchor Link
+## Locate the helper script
 
 After installing this skill, locate the script like this:
-
-Copy Text
 
 ```
 SCRIPT="$(find ~/.hermes/skills -path '*/telephony/scripts/telephony.py' -print -quit)"
@@ -189,20 +185,18 @@ SCRIPT="$(find ~/.hermes/skills -path '*/telephony/scripts/telephony.py' -print 
 
 If `SCRIPT` is empty, the skill is not installed yet.
 
-## [Install](#install)Copy Anchor Link
+## Install
 
 This is an official optional skill, so install it from the Skills Hub:
-
-Copy Text
 
 ```
 hermes skills search telephony
 hermes skills install official/productivity/telephony
 ```
 
-## [Provider setup](#provider-setup)Copy Anchor Link
+## Provider setup
 
-### [Twilio — owned number, SMS/MMS, direct calls, inbound SMS polling](#twilio--owned-number-smsmms-direct-calls-inbound-sms-polling)Copy Anchor Link
+### Twilio — owned number, SMS/MMS, direct calls, inbound SMS polling
 
 Sign up at:
 
@@ -210,15 +204,11 @@ Sign up at:
 
 Then save credentials into Hermes:
 
-Copy Text
-
 ```
 python "$SCRIPT" save-twilio ACXXXXXXXXXXXXXXXXXXXXXXXXXXXX your_auth_token_here
 ```
 
 Search for available numbers:
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-search --country US --area-code 702 --limit 5
@@ -226,15 +216,11 @@ python "$SCRIPT" twilio-search --country US --area-code 702 --limit 5
 
 Buy and remember a number:
 
-Copy Text
-
 ```
 python "$SCRIPT" twilio-buy "+17025551234" --save-env
 ```
 
 List owned numbers:
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-owned
@@ -242,15 +228,13 @@ python "$SCRIPT" twilio-owned
 
 Set one of them as the default later:
 
-Copy Text
-
 ```
 python "$SCRIPT" twilio-set-default "+17025551234" --save-env
 # or
 python "$SCRIPT" twilio-set-default PNXXXXXXXXXXXXXXXXXXXXXXXXXXXX --save-env
 ```
 
-### [Bland.ai — easiest outbound AI calling](#blandai--easiest-outbound-ai-calling)Copy Anchor Link
+### Bland.ai — easiest outbound AI calling
 
 Sign up at:
 
@@ -258,13 +242,11 @@ Sign up at:
 
 Save config:
 
-Copy Text
-
 ```
 python "$SCRIPT" save-bland your_bland_api_key --voice mason
 ```
 
-### [Vapi — better conversational voice quality](#vapi--better-conversational-voice-quality)Copy Anchor Link
+### Vapi — better conversational voice quality
 
 Sign up at:
 
@@ -272,15 +254,11 @@ Sign up at:
 
 Save the API key first:
 
-Copy Text
-
 ```
 python "$SCRIPT" save-vapi your_vapi_api_key
 ```
 
 Import your owned Twilio number into Vapi and persist the returned phone number ID:
-
-Copy Text
 
 ```
 python "$SCRIPT" vapi-import-twilio --save-env
@@ -288,17 +266,13 @@ python "$SCRIPT" vapi-import-twilio --save-env
 
 If you already know the Vapi phone number ID, save it directly:
 
-Copy Text
-
 ```
 python "$SCRIPT" save-vapi your_vapi_api_key --phone-number-id vapi_phone_number_id_here
 ```
 
-## [Diagnose current state](#diagnose-current-state)Copy Anchor Link
+## Diagnose current state
 
 At any time, inspect what the skill already knows:
-
-Copy Text
 
 ```
 python "$SCRIPT" diagnose
@@ -306,13 +280,11 @@ python "$SCRIPT" diagnose
 
 Use this first when resuming work in a later session.
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [A. Buy an agent number and keep using it later](#a-buy-an-agent-number-and-keep-using-it-later)Copy Anchor Link
+### A. Buy an agent number and keep using it later
 
 1.  Save Twilio credentials:
-
-Copy Text
 
 ```
 python "$SCRIPT" save-twilio AC... auth_token_here
@@ -320,15 +292,11 @@ python "$SCRIPT" save-twilio AC... auth_token_here
 
 2.  Search for a number:
 
-Copy Text
-
 ```
 python "$SCRIPT" twilio-search --country US --area-code 702 --limit 10
 ```
 
 3.  Buy it and save it into `${HERMES_HOME:-~/.hermes}/.env` + state:
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-buy "+17025551234" --save-env
@@ -336,17 +304,13 @@ python "$SCRIPT" twilio-buy "+17025551234" --save-env
 
 4.  Next session, run:
 
-Copy Text
-
 ```
 python "$SCRIPT" diagnose
 ```
 
 This shows the remembered default number and inbox checkpoint state.
 
-### [B. Send a text from the agent number](#b-send-a-text-from-the-agent-number)Copy Anchor Link
-
-Copy Text
+### B. Send a text from the agent number
 
 ```
 python "$SCRIPT" twilio-send-sms "+15551230000" "Your deployment completed successfully."
@@ -354,17 +318,13 @@ python "$SCRIPT" twilio-send-sms "+15551230000" "Your deployment completed succe
 
 With media:
 
-Copy Text
-
 ```
 python "$SCRIPT" twilio-send-sms "+15551230000" "Here is the chart." --media-url "https://example.com/chart.png"
 ```
 
-### [C. Check inbound texts later with no webhook server](#c-check-inbound-texts-later-with-no-webhook-server)Copy Anchor Link
+### C. Check inbound texts later with no webhook server
 
 Poll the inbox for the default Twilio number:
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-inbox --limit 20
@@ -372,23 +332,19 @@ python "$SCRIPT" twilio-inbox --limit 20
 
 Only show messages that arrived after the last checkpoint, and advance the checkpoint when you're done reading:
 
-Copy Text
-
 ```
 python "$SCRIPT" twilio-inbox --since-last --mark-seen
 ```
 
 This is the main answer to “how do I access messages the number receives next time the skill is loaded?”
 
-### [D. Make a direct Twilio call with built-in TTS](#d-make-a-direct-twilio-call-with-built-in-tts)Copy Anchor Link
-
-Copy Text
+### D. Make a direct Twilio call with built-in TTS
 
 ```
 python "$SCRIPT" twilio-call "+15551230000" --message "Hello! This is Hermes calling with your status update." --voice Polly.Joanna
 ```
 
-### [E. Call with a prerecorded / custom voice message](#e-call-with-a-prerecorded--custom-voice-message)Copy Anchor Link
+### E. Call with a prerecorded / custom voice message
 
 This is the main path for reusing Hermes's existing `text_to_speech` support.
 
@@ -399,8 +355,6 @@ Use this when:
 -   you do **not** need a live conversational phone call
 
 Generate or host audio separately, then:
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-call "+155****0000" --audio-url "https://example.com/briefing.mp3"
@@ -430,11 +384,9 @@ Important note:
 -   Bland/Vapi are better for **live conversational AI calls** because they handle the real-time telephony audio stack themselves
 -   Hermes STT/TTS alone is not being used here as a full duplex phone conversation engine; that would require a much heavier streaming/webhook integration than this skill is trying to introduce
 
-### [F. Navigate a phone tree / IVR with Twilio direct calling](#f-navigate-a-phone-tree--ivr-with-twilio-direct-calling)Copy Anchor Link
+### F. Navigate a phone tree / IVR with Twilio direct calling
 
 If you need to press digits after the call connects, use `--send-digits`. Twilio interprets `w` as a short wait.
-
-Copy Text
 
 ```
 python "$SCRIPT" twilio-call "+18005551234" --message "Connecting to billing now." --send-digits "ww1w2w3"
@@ -442,9 +394,7 @@ python "$SCRIPT" twilio-call "+18005551234" --message "Connecting to billing now
 
 This is useful for reaching a specific menu branch before handing off to a human or delivering a short status message.
 
-### [G. Outbound AI phone call with Bland.ai](#g-outbound-ai-phone-call-with-blandai)Copy Anchor Link
-
-Copy Text
+### G. Outbound AI phone call with Bland.ai
 
 ```
 python "$SCRIPT" ai-call "+15551230000" "Call the dental office, ask for a cleaning appointment on Tuesday afternoon, and if they do not have Tuesday availability, ask for Wednesday or Thursday instead." --provider bland --voice mason --max-duration 3
@@ -452,25 +402,19 @@ python "$SCRIPT" ai-call "+15551230000" "Call the dental office, ask for a clean
 
 Check status:
 
-Copy Text
-
 ```
 python "$SCRIPT" ai-status <call_id> --provider bland
 ```
 
 Ask Bland analysis questions after completion:
 
-Copy Text
-
 ```
 python "$SCRIPT" ai-status <call_id> --provider bland --analyze "Was the appointment confirmed?,What date and time?,Any special instructions?"
 ```
 
-### [H. Outbound AI phone call with Vapi on your owned number](#h-outbound-ai-phone-call-with-vapi-on-your-owned-number)Copy Anchor Link
+### H. Outbound AI phone call with Vapi on your owned number
 
 1.  Import your Twilio number into Vapi:
-
-Copy Text
 
 ```
 python "$SCRIPT" vapi-import-twilio --save-env
@@ -478,21 +422,17 @@ python "$SCRIPT" vapi-import-twilio --save-env
 
 2.  Place the call:
 
-Copy Text
-
 ```
 python "$SCRIPT" ai-call "+15551230000" "You are calling to make a dinner reservation for two at 7:30 PM. If that is unavailable, ask for the nearest time between 6:30 and 8:30 PM." --provider vapi --max-duration 4
 ```
 
 3.  Check result:
 
-Copy Text
-
 ```
 python "$SCRIPT" ai-status <call_id> --provider vapi
 ```
 
-## [Suggested agent procedure](#suggested-agent-procedure)Copy Anchor Link
+## Suggested agent procedure
 
 When the user asks for a call or text:
 
@@ -504,7 +444,7 @@ When the user asks for a call or text:
 6.  Poll for results if needed.
 7.  Summarize the outcome without persisting third-party numbers to Hermes memory.
 
-## [What this skill still does not do](#what-this-skill-still-does-not-do)Copy Anchor Link
+## What this skill still does not do
 
 -   real-time inbound call answering
 -   webhook-based live SMS push into the agent loop
@@ -512,7 +452,7 @@ When the user asks for a call or text:
 
 Those would require more infrastructure than a pure optional skill.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Twilio trial accounts and regional rules can restrict who you can call/text.
 -   Some services reject VoIP numbers for 2FA.
@@ -521,7 +461,7 @@ Those would require more infrastructure than a pure optional skill.
 -   Bland is easiest, but not always the best-sounding.
 -   Do not store arbitrary third-party phone numbers in Hermes memory.
 
-## [Verification checklist](#verification-checklist)Copy Anchor Link
+## Verification checklist
 
 After setup, you should be able to do all of the following with just this skill:
 
@@ -533,12 +473,10 @@ After setup, you should be able to do all of the following with just this skill:
 6.  place a direct Twilio call
 7.  place an AI call via Bland or Vapi
 
-## [References](#references)Copy Anchor Link
+## References
 
 -   Twilio phone numbers: [https://www.twilio.com/docs/phone-numbers/api](https://www.twilio.com/docs/phone-numbers/api)
 -   Twilio messaging: [https://www.twilio.com/docs/messaging/api/message-resource](https://www.twilio.com/docs/messaging/api/message-resource)
 -   Twilio voice: [https://www.twilio.com/docs/voice/api/call-resource](https://www.twilio.com/docs/voice/api/call-resource)
 -   Vapi docs: [https://docs.vapi.ai/](https://docs.vapi.ai/)
 -   Bland.ai: [https://app.bland.ai/](https://app.bland.ai/)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/productivity/productivity-telephony.md)

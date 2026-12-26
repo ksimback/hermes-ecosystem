@@ -1,8 +1,6 @@
-# Session StorageCopy Anchor Link
+# Session Storage
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage
-
-Copy MarkdownOpen in AI
 
 Hermes Agent uses a SQLite database (`~/.hermes/state.db`) to persist session metadata, full message history, and model configuration across CLI and gateway sessions. This replaces the earlier per-session JSONL file approach.
 
@@ -10,7 +8,7 @@ The agent's gateway is the **only writer of canonical sessions**: `hermes chat`,
 
 Source files: the storage contracts in `persistence/`, the entry point `persistence_assembly.py` (`open_persistence`, `open_persistence_reader`), and the SQLite backend in `persistence/sqlite/` (schema, FTS, search, compression, portability, gateway, ...)
 
-## [Hermes home and agent isolation](#hermes-home-and-profile-isolation)Copy Anchor Link
+## Hermes home and agent isolation
 
 `get_hermes_home()` is the authoritative filesystem resolver for state and configuration. It uses a context-local override first, then the `HERMES_HOME` environment variable, and finally the platform default (`~/.hermes` on macOS and Linux; `%LOCALAPPDATA%/hermes` on Windows). Consequently, the default database is always `get_hermes_home() / "state.db"`, not a path that callers should hard-code as `~/.hermes/state.db`.
 
@@ -20,23 +18,23 @@ The CLI bootstrap calls `_apply_profile_override()` before importing the rest of
 
 Use `display_hermes_home()` only for user-facing text. It formats the resolved home relative to the user's home directory when possible (for example, `~/.hermes/profiles/coder`); it does not provide a separate resolution rule.
 
-### [Test isolation guard](#test-isolation-guard)Copy Anchor Link
+### Test isolation guard
 
 Tests must use a temporary `HERMES_HOME` or an explicit temporary database path. The live-system guard raises before a test-context process opens a production `state.db` under the real default Hermes root or a real named agent, preventing fixture data or SQLite side effects from reaching a live installation.
 
 `HERMES_STATE_DB_GUARD_BYPASS=1` is a test-only escape hatch for a spawned child process that genuinely must access the live database. The equivalent in-process escape hatch is `@pytest.mark.live_system_guard_bypass`. Do not set either bypass in normal Hermes commands, development shells, or application configuration: it disables the guard (a hard `RuntimeError`) that protects live session history, and a shell that exports it hands the bypass to every later pytest run.
 
-### [Desktop agent isolation and compaction generations](#desktop-profile-isolation-and-compaction-generations)Copy Anchor Link
+### Desktop agent isolation and compaction generations
 
 Each named agent stores its transcript in its own `$HERMES_HOME/state.db`, including when one process (the multiplex gateway, or a `hermes serve`) serves several agents. In-session agent rebuilds (Bot Chat capability refresh and `tools.configure`) must retain that session's database handle and bind its agent home during construction. Releasing the outgoing agent must not close the handle inherited by its replacement. `tools.configure` resolves configuration from the live session's `profile_home`, even when the client supplies only `session_id`. Rebuilds prepare model configuration before allocating a replacement, then install the agent and transfer ownership together; preparation failure leaves the existing agent responsible for teardown. Explicit agents that cannot be resolved or whose directory has disappeared fail before accessing launch configuration or history. A stale `tools.configure` session ID likewise returns `session not found` without changing configuration; omitting the session ID still supports the global settings operation.
 
 In-place compaction archives old rows with `active=0` and inserts the retained context as `active=1` rows. A protected message can therefore legitimately appear in both generations with identical content and timestamp. Do not delete these archive rows as duplicates. Diagnose duplicate _live_ writes using `active=1`, and check the database's agent as well as the session ID when investigating history that appears to revert.
 
-## [Codex app-server input ownership](#codex-app-server-input-ownership)Copy Anchor Link
+## Codex app-server input ownership
 
 The agent persists an accepted user input before starting its Codex turn. Codex then projects that input as a leading `userMessage` notification. At the runtime splice boundary, Hermes excludes only that leading item when it exactly matches the text serialized into `turn/start`, including rich-input coercion. Later or nonmatching user events remain intact, as do separately accepted identical turns. This also applies to synthetic/keyless input; it does not depend on a platform message ID. Existing historical duplicates are not rewritten. The gateway skips its transcript write when the agent reports that it owns persistence.
 
-## [Gateway exception-path input ownership](#gateway-exception-path-input-ownership)Copy Anchor Link
+## Gateway exception-path input ownership
 
 A gateway exception can occur before agent construction or after its input reaches SQLite. The gateway gives the accepted input an owner marker in the existing `display_metadata` sidecar and passes it through the agent's normal persistence path. Provider messages never contain this metadata. Platform markers namespace the inbound message ID by platform, agent, scope, chat, and thread; the original `platform_message_id` remains unchanged for quote/reply resolution. Keyless turns receive a fresh marker, even for identical text and timestamps.
 
@@ -44,9 +42,7 @@ The exception writer probes only for that marker, following the published rerout
 
 Normal agent-owned persistence is unchanged. This is failure-writer arbitration, not universal exactly-once delivery, content deduplication, or a schema migration. Historical rows are not rewritten; unmarked historical inputs cannot establish ownership for a redelivered event.
 
-## [Architecture Overview](#architecture-overview)Copy Anchor Link
-
-Copy Text
+## Architecture Overview
 
 ```
 ~/.hermes/state.db (SQLite, WAL mode)
@@ -83,13 +79,11 @@ Key design decisions:
 -   **Source tagging** (`cli`, `telegram`, `discord`, etc.) for platform filtering
 -   Batch runner and RL trajectories are NOT stored here (separate systems)
 
-## [SQLite Schema](#sqlite-schema)Copy Anchor Link
+## SQLite Schema
 
-### [Sessions Table](#sessions-table)Copy Anchor Link
+### Sessions Table
 
 Abridged — see `SCHEMA_SQL` in `persistence/sqlite/_schema_ddl.py` (applied by `persistence/sqlite/_schema.py`) for the full current column list (which also includes gateway routing metadata such as `session_key`, `chat_id`, `chat_type`, `thread_id`, `display_name`, `origin_json`, `expiry_finalized`, workspace fields `cwd` / `git_branch` / `git_repo_root`, handoff and compression-failure fields, `profile_name`, `transport_profile` (the multiplex bot that received the lane, nullable), `rewind_count`, `archived`, `auto_archived` (set only by the idle sweep; a resume or compression continuation clears a sweep-only archive, never a deliberate one), and `pinned`):
-
-Copy Text
 
 ```
 CREATE TABLE IF NOT EXISTS sessions (
@@ -136,11 +130,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_sessions_title_unique
 
 `user_id` is the principal on the other end of the session: messaging adapters store the platform sender id, and `desktop` / dashboard sessions opened through an authenticated `hermes serve` (OAuth or the basic username/password provider) store the login as `<provider>:<user id>` (for example `basic:alice`). Sessions with nobody behind them — anonymous loopback use, `subagent`, `cron`, `kanban` — keep it empty. The value is set when the row is created and never inferred later.
 
-### [Messages Table](#messages-table)Copy Anchor Link
+### Messages Table
 
 Abridged — the full schema also includes `effect_disposition`, `platform_message_id`, `observed`, `active`, `compacted`, `api_content`, `display_kind`, `display_metadata`, `message_uid`, `absorbed_message_uids`, `tool_call_uids`, and `tool_call_uid`:
-
-Copy Text
 
 ```
 CREATE TABLE IF NOT EXISTS messages (
@@ -180,13 +172,11 @@ Notes:
 -   `absorbed_message_uids` is the merge witness: a JSON list of the `message_uid`s the host folded into this row (alternation repair's user and assistant merges, the compressor's in-flight restatement and anchor folds, micro-compaction's adjacent-user merge; the composite keeps the first constituent's uid). Written when the survivor is flushed, rewritten with it, restored as the live `_absorbed_message_uids`, `NULL` on rows that absorbed nothing.
 -   `tool_call_uids` (assistant rows) is a JSON `{tool_call_id: uid}` map giving each entry of `tool_calls` a per-occurrence id, because provider tool-call ids repeat (calls repeating an id inside one response share its uid; after two assistant turns are folded, an id both name maps to a list of uids, one per occurrence in call order); `tool_call_uid` (tool rows) is the matching value for the result. The `tool_calls` JSON itself is never modified. Minted at the assistant row's first insert, paired onto the result at flush or, when the column is `NULL`, derived on restore from the preceding assistant row; restored as the live `_tool_call_uids` / `_tool_call_uid`.
 
-### [Other tables](#other-tables)Copy Anchor Link
+### Other tables
 
 The listings above cover the tables most consumers query. `SCHEMA_SQL` also declares `schema_version`, `system_prompts`, `session_model_usage`, `runtime_epoch`, `session_admissions`, `worker_executions`, `worker_receipts`, `state_meta`, `sessions_change_journal`, `gateway_routing`, `gateway_hygiene_state`, `conversation_generations`, `gateway_heartbeats`, `compression_locks`, `session_turn_leases`, `async_delegations` and `resumable_subagents`, plus the `messages_fts` and `messages_fts_trigram` virtual tables described below.
 
-### [FTS5 Full-Text Search](#fts5-full-text-search)Copy Anchor Link
-
-Copy Text
+### FTS5 Full-Text Search
 
 ```
 CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(
@@ -200,7 +190,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(
 
 The FTS5 table is kept in sync via three triggers that fire on INSERT, UPDATE, and DELETE of the `messages` table. The current triggers are gated on the `fts_rebuild_high_water` / `fts_rebuild_progress` markers in `state_meta` (so a background FTS rebuild can proceed without double-indexing) and cover all three indexed columns — see `SCHEMA_SQL` in `persistence/sqlite/_schema_ddl.py` for the exact SQL.
 
-## [Dashboard browsing and owner maintenance](#dashboard-browsing-and-owner-maintenance)Copy Anchor Link
+## Dashboard browsing and owner maintenance
 
 Session browsing opens `state.db` read-only. GET listing, search, details, messages, statistics and export never create an absent database, quarantine a zero-byte file, reconcile a stale schema, or trigger auto-archive. Uninitialized or incompatible stores return HTTP 503 with owner-start/recovery guidance; agent aggregation reports schema failures in its per-agent `errors` list.
 
@@ -208,7 +198,7 @@ The agent's gateway initializes and reconciles its store at startup. The standal
 
 SQLite WAL readers still participate in shared-memory coordination: `mode=ro` may create empty WAL/SHM sidecars or update SHM read marks. The read-only contract forbids canonical schema/data writes, repair and checkpointing; it does not make live SQLite coordination files immutable.
 
-## [Making storage changes](#making-storage-changes)Copy Anchor Link
+## Making storage changes
 
 Code outside `persistence/` and `persistence_assembly.py` reaches `state.db` only through the storage interface. Three rules keep it that way:
 
@@ -224,7 +214,7 @@ Files that keep such access until they move onto the storage interface are liste
 
 When the guard flags code that does not touch `state.db`, name the other database where the connection opens: a literal path such as `kanban.db`, or a path helper named for that database, such as `kanban_db_path()`. `gateway.hosted_rooms.default_db_path()` does not count: it returns `shared-state.db`, which the storage layer owns. When the code does read `state.db` and the interface has no verb for it, add the verb. An allowlist line is the exception, and adding one needs a review from a persistence owner.
 
-## [Schema Version and Migrations](#schema-version-and-migrations)Copy Anchor Link
+## Schema Version and Migrations
 
 Current schema version: **35**
 
@@ -336,7 +326,7 @@ The data-migration chain stamps `schema_version` once, at its end, and not at al
 
 Declarative column adds use `ALTER TABLE ADD COLUMN` wrapped in try/except to handle the column-already-exists case (idempotent).
 
-## [Write Contention Handling](#write-contention-handling)Copy Anchor Link
+## Write Contention Handling
 
 Several processes still open one `state.db`: the gateway (the canonical session writer), read-only browsers (dashboard, `hermes sessions list`), maintenance commands, and writers of non-session tables. The SQLite backend's store holder (`StoreHolder` in `persistence/sqlite/_holder.py`) handles write contention with:
 
@@ -346,8 +336,6 @@ Several processes still open one `state.db`: the gateway (the canonical session 
 -   **Periodic WAL checkpoints** every 50 successful writes (PASSIVE mode)
 
 This avoids the "convoy effect" where SQLite's deterministic internal backoff causes all competing writers to retry at the same intervals.
-
-Copy Text
 
 ```
 _WRITE_PATIENCE_S, _TRANSCRIPT_WRITE_PATIENCE_S, _ACTIVITY_WRITE_PATIENCE_S = 20.0, 60.0, 0.5
@@ -360,13 +348,11 @@ When a writer exhausts its budget the turn ends with `session_persistence_failed
 
 Lock contention is recognised by SQLite result code (`SQLITE_BUSY` / `SQLITE_LOCKED`, `storage_errors.is_sqlite_lock_error`), not by message text. In rollback-journal (`delete`) mode a lock lost inside FTS5's table constructor arrives as `SQLITE_BUSY` with the text `vtable constructor failed: messages_fts`; it is treated like `database is locked`. Opening a writable store waits up to `_WRITE_PATIENCE_S`; a read-only open waits its `_READ_BUSY_TIMEOUT_S` (5 s) read budget once. If the lock outlasts that, the dashboard answers 503 (busy), not 500.
 
-## [Common Operations](#common-operations)Copy Anchor Link
+## Common Operations
 
 Application code reaches the store through one entry point, `persistence_assembly`. `open_persistence(scope)` returns a handle bound to one agent's store. The handle carries one repository per capability (`sessions`, `messages`, `lineage`, `search`, `maintenance`, `state_meta`, ...), and no operation takes an agent argument. The contracts and their typed records live in `persistence/`; the SQLite backend in `persistence/sqlite/` implements them. Code on an asyncio event loop uses the awaitable view `store.aio` (`await store.aio.messages.read_transcript(...)`), which runs each call off the loop.
 
-### [Initialize](#initialize)Copy Anchor Link
-
-Copy Text
+### Initialize
 
 ```
 from pathlib import Path
@@ -384,9 +370,7 @@ with open_persistence_reader("coder") as reader:
 
 Handles on one agent share one backend per process. Opening a handle touches no file: the store opens on the handle's first use, or at once with `open_persistence(scope, eager=True)`, so an unopenable store raises its typed error there.
 
-### [Create and Manage Sessions](#create-and-manage-sessions)Copy Anchor Link
-
-Copy Text
+### Create and Manage Sessions
 
 ```
 from persistence.conversation.sessions import NewSession
@@ -407,9 +391,7 @@ store.sessions.end("sess_abc123", "user_exit")
 store.sessions.reopen("sess_abc123")
 ```
 
-### [Store Messages](#store-messages)Copy Anchor Link
-
-Copy Text
+### Store Messages
 
 ```
 from persistence.conversation.messages import NewMessage
@@ -424,9 +406,7 @@ msg_id = store.messages.append("sess_abc123", NewMessage(
 ))
 ```
 
-### [Retrieve Messages](#retrieve-messages)Copy Anchor Link
-
-Copy Text
+### Retrieve Messages
 
 ```
 # Stored rows with all metadata (TranscriptRow records; as_wire_row() gives the dict)
@@ -439,9 +419,7 @@ conversation = [m.as_openai_message() for m in store.messages.read_conversation(
 
 `TranscriptRead` and `ConversationRequest` (same module) choose the view (active, display or all rows), the page, and whether to read the compression lineage root to tip.
 
-### [Session Titles](#session-titles)Copy Anchor Link
-
-Copy Text
+### Session Titles
 
 ```
 # Set a title (must be unique among non-NULL titles; TitleConflict otherwise)
@@ -455,19 +433,17 @@ next_title = store.sessions.next_title_in_lineage("Fix Docker Build")
 # Returns: "Fix Docker Build #2"
 ```
 
-## [Full-Text Search](#full-text-search)Copy Anchor Link
+## Full-Text Search
 
 The `search` repository's `search_messages()` supports FTS5 query syntax with automatic sanitization of user input.
 
-### [Basic Search](#basic-search)Copy Anchor Link
-
-Copy Text
+### Basic Search
 
 ```
 hits = store.search.search_messages("docker deployment")
 ```
 
-### [FTS5 Query Syntax](#fts5-query-syntax)Copy Anchor Link
+### FTS5 Query Syntax
 
 Syntax
 
@@ -505,9 +481,7 @@ Prefix
 
 Prefix match
 
-### [Filtered Search](#filtered-search)Copy Anchor Link
-
-Copy Text
+### Filtered Search
 
 ```
 # Search only CLI sessions
@@ -520,7 +494,7 @@ hits = store.search.search_messages("bug", exclude_sources=["telegram", "discord
 hits = store.search.search_messages("help", role_filter=["user"])
 ```
 
-### [Search Results Format](#search-results-format)Copy Anchor Link
+### Search Results Format
 
 Each hit is a `SearchHit` record (`persistence/conversation/search.py`) with:
 
@@ -535,13 +509,11 @@ The SQLite backend's `_sanitize_fts5_query()` (`persistence/sqlite/conversation/
 -   Wraps hyphenated terms in quotes (`chat-send` → `"chat-send"`)
 -   Removes dangling boolean operators (`hello AND` → `hello`)
 
-## [Session Lineage](#session-lineage)Copy Anchor Link
+## Session Lineage
 
 Sessions can form chains via `parent_session_id`. This happens when context compression triggers a session split in the gateway.
 
-### [Query: Find Session Lineage](#query-find-session-lineage)Copy Anchor Link
-
-Copy Text
+### Query: Find Session Lineage
 
 ```
 -- Find all ancestors of a session
@@ -563,9 +535,7 @@ WITH RECURSIVE descendants AS (
 SELECT id, title, started_at FROM descendants;
 ```
 
-### [Query: Recent Sessions with Preview](#query-recent-sessions-with-preview)Copy Anchor Link
-
-Copy Text
+### Query: Recent Sessions with Preview
 
 ```
 SELECT s.*,
@@ -585,9 +555,7 @@ ORDER BY s.started_at DESC
 LIMIT 20;
 ```
 
-### [Query: Token Usage Statistics](#query-token-usage-statistics)Copy Anchor Link
-
-Copy Text
+### Query: Token Usage Statistics
 
 ```
 -- Total tokens by model
@@ -609,9 +577,7 @@ ORDER BY total_tokens DESC
 LIMIT 10;
 ```
 
-## [Export and Cleanup](#export-and-cleanup)Copy Anchor Link
-
-Copy Text
+## Export and Cleanup
 
 ```
 from hermes_constants import get_hermes_dir
@@ -637,10 +603,8 @@ store.messages.replace_transcript("sess_abc123", [], ReplaceMode.DESTRUCTIVE)
 store.sessions.delete("sess_abc123", media_root=media_root)
 ```
 
-## [Database Location](#database-location)Copy Anchor Link
+## Database Location
 
 Default path: `get_hermes_home() / "state.db"` — `~/.hermes/state.db` for the default agent, `~/.hermes/profiles/<name>/state.db` for a named agent, or wherever `HERMES_HOME` points (see [Hermes home and agent isolation](#hermes-home-and-profile-isolation)).
 
 The database file, WAL file (`state.db-wal`), and shared-memory file (`state.db-shm`) are all created in the same directory.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/session-storage.md)

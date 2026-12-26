@@ -1,8 +1,6 @@
-# Run Local LLMs on MacCopy Anchor Link
+# Run Local LLMs on Mac
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/local-llm-on-mac
-
-Copy MarkdownOpen in AI
 
 Desktop users: there's a one-click path
 
@@ -44,7 +42,7 @@ This guide targets Macs with Apple Silicon (M1 and later). Intel Macs will work 
 
 * * *
 
-## [Choosing a model](#choosing-a-model)Copy Anchor Link
+## Choosing a model
 
 For getting started, we recommend **Qwen3.5-9B** — it's a strong reasoning model that fits comfortably in 8GB+ of unified memory with quantization.
 
@@ -78,13 +76,11 @@ For larger models (27B, 35B), you'll need 32 GB+ of unified memory. The 9B is th
 
 * * *
 
-## [Option A: llama.cpp](#option-a-llamacpp)Copy Anchor Link
+## Option A: llama.cpp
 
 llama.cpp is the most portable local LLM runtime. On macOS it uses Metal for GPU acceleration out of the box.
 
-### [Install](#install)Copy Anchor Link
-
-Copy Text
+### Install
 
 ```
 brew install llama.cpp
@@ -92,19 +88,15 @@ brew install llama.cpp
 
 This gives you the `llama-server` command globally.
 
-### [Download the model](#download-the-model)Copy Anchor Link
+### Download the model
 
 You need a GGUF-format model. The easiest source is Hugging Face via the `huggingface-cli`:
-
-Copy Text
 
 ```
 brew install huggingface-cli
 ```
 
 Then download:
-
-Copy Text
 
 ```
 huggingface-cli download unsloth/Qwen3.5-9B-GGUF Qwen3.5-9B-Q4_K_M.gguf --local-dir ~/models
@@ -114,9 +106,7 @@ Gated models
 
 Some models on Hugging Face require authentication. Run `huggingface-cli login` first if you get a 401 or 404 error.
 
-### [Start the server](#start-the-server)Copy Anchor Link
-
-Copy Text
+### Start the server
 
 ```
 llama-server -m ~/models/Qwen3.5-9B-Q4_K_M.gguf \
@@ -165,14 +155,12 @@ Listen on all interfaces. Use `127.0.0.1` if you don't need network access.
 
 The server is ready when you see:
 
-Copy Text
-
 ```
 main: server is listening on http://0.0.0.0:8080
 srv  update_slots: all slots are idle
 ```
 
-### [Memory optimization for constrained systems](#memory-optimization-for-constrained-systems)Copy Anchor Link
+### Memory optimization for constrained systems
 
 The `--cache-type-k q4_0 --cache-type-v q4_0` flags are the most important optimization for systems with limited memory. Here's the impact at 128K context:
 
@@ -196,9 +184,7 @@ On an 8 GB Mac, use `q4_0` KV cache and choose a smaller model that can still fi
 
 If you're still running out of memory, reduce context only while staying at or above Hermes' 64K minimum; otherwise switch to a smaller model or smaller quantization (Q3\_K\_M instead of Q4\_K\_M).
 
-### [Test it](#test-it)Copy Anchor Link
-
-Copy Text
+### Test it
 
 ```
 curl -s http://localhost:8080/v1/chat/completions \
@@ -210,11 +196,9 @@ curl -s http://localhost:8080/v1/chat/completions \
   }' | jq .choices[0].message.content
 ```
 
-### [Get the model name](#get-the-model-name)Copy Anchor Link
+### Get the model name
 
 If you forget the model name, query the models endpoint:
-
-Copy Text
 
 ```
 curl -s http://localhost:8080/v1/models | jq '.data[].id'
@@ -222,25 +206,23 @@ curl -s http://localhost:8080/v1/models | jq '.data[].id'
 
 * * *
 
-## [Option B: MLX via omlx](#option-b-mlx-via-omlx)Copy Anchor Link
+## Option B: MLX via omlx
 
 [omlx](https://omlx.ai) is a macOS-native app that manages and serves MLX models. MLX is Apple's own machine learning framework, optimized specifically for Apple Silicon's unified memory architecture.
 
-### [Install](#install-1)Copy Anchor Link
+### Install
 
 Download and install from [omlx.ai](https://omlx.ai). It provides a GUI for model management and a built-in server.
 
-### [Download the model](#download-the-model-1)Copy Anchor Link
+### Download the model
 
 Use the omlx app to browse and download models. Search for `Qwen3.5-9B-mlx-lm-mxfp4` and download it. Models are stored locally (typically in `~/.omlx/models/`).
 
-### [Start the server](#start-the-server-1)Copy Anchor Link
+### Start the server
 
 omlx serves models on `http://127.0.0.1:8000` by default. Start serving from the app UI, or use the CLI if available.
 
-### [Test it](#test-it-1)Copy Anchor Link
-
-Copy Text
+### Test it
 
 ```
 curl -s http://127.0.0.1:8000/v1/chat/completions \
@@ -252,11 +234,9 @@ curl -s http://127.0.0.1:8000/v1/chat/completions \
   }' | jq .choices[0].message.content
 ```
 
-### [List available models](#list-available-models)Copy Anchor Link
+### List available models
 
 omlx can serve multiple models simultaneously:
-
-Copy Text
 
 ```
 curl -s http://127.0.0.1:8000/v1/models | jq '.data[].id'
@@ -264,11 +244,11 @@ curl -s http://127.0.0.1:8000/v1/models | jq '.data[].id'
 
 * * *
 
-## [Benchmarks: llama.cpp vs MLX](#benchmarks-llamacpp-vs-mlx)Copy Anchor Link
+## Benchmarks: llama.cpp vs MLX
 
 Both backends tested on the same machine (Apple M5 Max, 128 GB unified memory) running the same model (Qwen3.5-9B) at comparable quantization levels (Q4\_K\_M for GGUF, mxfp4 for MLX). Five diverse prompts, three runs each, backends tested sequentially to avoid resource contention.
 
-### [Results](#results)Copy Anchor Link
+### Results
 
 Metric
 
@@ -318,7 +298,7 @@ MLX (37% faster)
 
 MLX (25% faster)
 
-### [What this means](#what-this-means)Copy Anchor Link
+### What this means
 
 -   **llama.cpp** excels at prompt processing — its flash attention + quantized KV cache pipeline gets you the first token in ~66ms. If you're building interactive applications where perceived responsiveness matters (chatbots, autocomplete), this is a meaningful advantage.
     
@@ -327,7 +307,7 @@ MLX (25% faster)
 -   Both backends are **extremely consistent** — variance across runs was negligible. You can rely on these numbers.
     
 
-### [Which one should you pick?](#which-one-should-you-pick)Copy Anchor Link
+### Which one should you pick?
 
 Use case
 
@@ -355,11 +335,9 @@ llama.cpp
 
 * * *
 
-## [Connect to Hermes](#connect-to-hermes)Copy Anchor Link
+## Connect to Hermes
 
 Once your local server is running:
-
-Copy Text
 
 ```
 hermes model
@@ -369,13 +347,11 @@ Select **Custom endpoint** and follow the prompts. It will ask for the base URL 
 
 * * *
 
-## [Timeouts](#timeouts)Copy Anchor Link
+## Timeouts
 
 Hermes automatically detects local endpoints (localhost, LAN IPs) and relaxes its streaming timeouts. No configuration needed for most setups.
 
 If you still hit timeout errors (e.g. very large contexts on slow hardware), you can override the streaming read timeout:
-
-Copy Text
 
 ```
 # In your .env — raise from the 120s default to 30 minutes
@@ -419,5 +395,3 @@ The stream read timeout is the one most likely to cause issues — it's the sock
 A silent first turn is usually prefill, not a hang
 
 Hermes sends its system prompt and tool schemas on every call, so on slower hardware the first turn can involve minutes of silence while the model processes that prompt before generating anything. That's prefill at work, not a stalled session. See [Slow first response (prefill)](/docs/guides/local-ollama-setup#slow-first-response-prefill) in the Ollama guide for mitigations like keeping the model loaded and trimming the fixed prompt with `hermes prompt-size`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-llm-on-mac.md)

@@ -1,8 +1,6 @@
-# Plugin-served skill catalogsCopy Anchor Link
+# Plugin-served skill catalogs
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/skill-catalog-provider
-
-Copy MarkdownOpen in AI
 
 Outside the current Python SDK
 
@@ -14,7 +12,7 @@ Experimental
 
 Declare `skills.catalog` in `plugin.yaml` and obtain its ordinary operator grant. Subclass `hermes_cli.skill_catalog.SkillCatalogProvider` with literal `name`, `label` and `implementation_revision` strings, then call `ctx.register_skill_catalog(provider)`. Registration publishes only after a successful plugin load and disappears on unload.
 
-## [Synchronous methods](#synchronous-methods)Copy Anchor Link
+## Synchronous methods
 
 Each method receives one plain JSON request and returns `{"ok": true, "data": ...}` or `{"ok": false, "error": {"code": ..., "message": ...}}`. Unsupported methods return code `unsupported`.
 
@@ -72,7 +70,7 @@ Calls run synchronously in Starlette's request threads, outside the event loop a
 
 The per-call budgets are 10 seconds for `availability` and `installed`, 15 for `search`, 20 for `inspect` and `check`, and 60 for `review` and `confirm`. In-process providers must honor the deadline cooperatively. Host isolation bounds response waits, not arbitrary blocking transport writes or plugin execution. No hard cancellation is promised.
 
-## [Reviews and outcomes](#reviews-and-outcomes)Copy Anchor Link
+## Reviews and outcomes
 
 A review includes `review_id,action,identifier,version,installation_revision,target_relative_path,summary,files,preview_complete,scan,acknowledgements_required,policy_revision,content_digest,setup_guidance,confirmable,review_token,expires_at_ms`. Files describe path, size and add/replace/remove/unchanged. Scanner findings carry stable IDs, severity, category, file/line, description and acknowledgement requirement. A confirmable plan is complete, scan policy is allow/acknowledge, and the required IDs match exactly.
 
@@ -80,7 +78,7 @@ The provider owns durable receipts, exact version/content/policy/owner binding, 
 
 Outcomes retain `operation_id,identifier,action,state,outcome,managed_state,message,installation_revision`. State is pending/completed/failed/unknown. Pending and unknown have null outcome. There is no operation polling, settlement endpoint, separate scan/reviewed method or mutation facade.
 
-## [HTTP composition](#http-composition)Copy Anchor Link
+## HTTP composition
 
 -   `/api/skills/hub/official` optionally adds `provider_sources`; `/sources` adds descriptors and installed identity mapping.
 -   `/hub/search` accepts a provider `source` and opaque cursor. Only providers that report `ready` receive the query. All-source search skips non-ready providers and merges bounded first pages with public results, without a core pagination cache.
@@ -90,11 +88,9 @@ Outcomes retain `operation_id,identifier,action,state,outcome,managed_state,mess
 
 Provider identifiers never enter the public bundle installer. With no catalog configured, stock routes keep their normal responses. Catalog metadata does not change model prompts or tool definitions.
 
-## [Skill-local provenance](#skill-local-provenance)Copy Anchor Link
+## Skill-local provenance
 
 Publish `.hermes-catalog.json` inside each installed skill directory, beside its `SKILL.md`, in the same atomic rename as its files. Only that file is a marker: the same name below a skill root (a reference, a plugin tree kept under `templates/` with its own sidecar, even beside a nested `SKILL.md`) or at the skills root is an ordinary path. Install provider skills at a skill root, never inside another skill's folder.
-
-Copy Text
 
 ```
 {"schema_version":1,"plugin_id":"my-plugin","source":"plugin.<digest>.team","identifier":"plugin.<digest>.team:item"}
@@ -105,5 +101,3 @@ Use the existing public `tools.skill_usage.skill_file_lock` on `<profile>/skills
 Create refuses a marked skill name clash regardless of edit policy. The provider may set marker `local_edits: "allow"|"refuse"` (absent means allow). Local edit/delete/archive/relocate and hub writes honor that policy while the owning plugin is installed with `skills.catalog` declared in its manifest, even when disabled or unavailable. Removing the plugin, or a marker naming a plugin that declares no catalog, makes readable markers ordinary local skills. An unreadable marker refuses only that skill with a repair message. Hub and URL installs drop any marker the bundle ships, so only a provider can mark a skill. An unrelated local write never depends on provider availability. Existing native installations may be marked locally and idempotently by their provider on load. Failed adoption leaves that one installation under ordinary stock guards.
 
 The provider owns its file-integrity and recovery checks. Exclude its marker from package content hashes and uploads. This API has no core projection, ownership lease, background recovery, migration journal or automatic release command. CLI delegation, ratings, payments, ranking and automatic installation are outside scope.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/skill-catalog-provider.md)

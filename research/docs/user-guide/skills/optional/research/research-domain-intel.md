@@ -1,12 +1,10 @@
-# Domain IntelCopy Anchor Link
+# Domain Intel
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-domain-intel
 
-Copy MarkdownOpen in AI
-
 Passive recon of subdomains, SSL certs, WHOIS, and DNS.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,21 +34,19 @@ Tags
 
 `Domains`, `OSINT`, `DNS`, `Research`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Domain Intelligence — Passive OSINT](#domain-intelligence--passive-osint)Copy Anchor Link
+# Domain Intelligence — Passive OSINT
 
 Passive domain reconnaissance using only Python stdlib. **Zero dependencies. Zero API keys. Works on Linux, macOS, and Windows.**
 
-## [Helper script](#helper-script)Copy Anchor Link
+## Helper script
 
 This skill includes `scripts/domain_intel.py` — a complete CLI tool for all domain intelligence operations.
-
-Copy Text
 
 ```
 # Subdomain discovery via Certificate Transparency logs
@@ -75,7 +71,7 @@ python SKILL_DIR/scripts/domain_intel.py bulk example.com github.com --checks ss
 
 `SKILL_DIR` is the directory containing this SKILL.md file. All output is structured JSON.
 
-## [Available commands](#available-commands)Copy Anchor Link
+## Available commands
 
 Command
 
@@ -119,7 +115,7 @@ Run multiple checks on multiple domains
 
 All of the above
 
-## [When to use this vs built-in tools](#when-to-use-this-vs-built-in-tools)Copy Anchor Link
+## When to use this vs built-in tools
 
 -   **Use this skill** for infrastructure questions: subdomains, SSL certs, WHOIS, DNS records, availability
 -   **Use `web_search`** for general research about what a domain/company does
@@ -180,7 +176,7 @@ WHOIS data not in web search
 
 Passive availability via DNS+WHOIS+SSL
 
-## [Platform compatibility](#platform-compatibility)Copy Anchor Link
+## Platform compatibility
 
 Pure Python stdlib (`socket`, `ssl`, `urllib`, `json`, `concurrent.futures`). Works identically on Linux, macOS, and Windows with no dependencies.
 
@@ -189,7 +185,7 @@ Pure Python stdlib (`socket`, `ssl`, `urllib`, `json`, `concurrent.futures`). Wo
 -   **DNS queries** use Google DoH (HTTPS) for MX/NS/TXT — firewall-friendly
 -   **SSL checks** connect to the target on port 443 — the only "active" operation
 
-## [Data sources](#data-sources)Copy Anchor Link
+## Data sources
 
 All queries are **passive** — no port scanning, no vulnerability testing:
 
@@ -199,7 +195,7 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 -   **System DNS** — A/AAAA record resolution
 -   **SSL check** is the only "active" operation (TCP connection to target:443)
 
-## [Notes](#notes)Copy Anchor Link
+## Notes
 
 -   WHOIS queries use TCP port 43 — may be blocked on restrictive networks
 -   Some WHOIS servers redact registrant info (GDPR) — mention this to the user
@@ -209,5 +205,3 @@ All queries are **passive** — no port scanning, no vulnerability testing:
 * * *
 
 _Contributed by [@FurkanL0](https://github.com/FurkanL0)_
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-domain-intel.md)

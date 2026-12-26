@@ -1,12 +1,10 @@
-# ExcalidrawCopy Anchor Link
+# Excalidraw
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-excalidraw
 
-Copy MarkdownOpen in AI
-
 Hand-drawn Excalidraw JSON diagrams (arch, flow, seq).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,32 +34,30 @@ Tags
 
 `Excalidraw`, `Diagrams`, `Flowcharts`, `Architecture`, `Visualization`, `JSON`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Excalidraw Diagram Skill](#excalidraw-diagram-skill)Copy Anchor Link
+# Excalidraw Diagram Skill
 
 Create diagrams by writing standard Excalidraw element JSON and saving as `.excalidraw` files. These files can be drag-and-dropped onto [excalidraw.com](https://excalidraw.com) for viewing and editing. No accounts, no API keys, no rendering libraries -- just JSON.
 
-## [When to use](#when-to-use)Copy Anchor Link
+## When to use
 
 Generate `.excalidraw` files for architecture diagrams, flowcharts, sequence diagrams, concept maps, and more. Files can be opened at excalidraw.com or uploaded for shareable links.
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
 1.  **Load this skill** (you already did)
 2.  **Write the elements JSON** -- an array of Excalidraw element objects
 3.  **Save the file** using `write_file` to create a `.excalidraw` file
 4.  **Optionally upload** for a shareable link using `scripts/upload.py` via `terminal`
 
-### [Saving a Diagram](#saving-a-diagram)Copy Anchor Link
+### Saving a Diagram
 
 Wrap your elements array in the standard `.excalidraw` envelope and save with `write_file`:
-
-Copy Text
 
 ```
 {
@@ -77,11 +73,9 @@ Copy Text
 
 Save to any path, e.g. `~/diagrams/my_diagram.excalidraw`.
 
-### [Uploading for a Shareable Link](#uploading-for-a-shareable-link)Copy Anchor Link
+### Uploading for a Shareable Link
 
 Run the upload script (located in this skill's `scripts/` directory) via terminal:
-
-Copy Text
 
 ```
 python skills/creative/excalidraw/scripts/upload.py ~/diagrams/my_diagram.excalidraw
@@ -91,13 +85,13 @@ This uploads to excalidraw.com (no account needed) and prints a shareable URL. R
 
 * * *
 
-## [Element Format Reference](#element-format-reference)Copy Anchor Link
+## Element Format Reference
 
-### [Required Fields (all elements)](#required-fields-all-elements)Copy Anchor Link
+### Required Fields (all elements)
 
 `type`, `id` (unique string), `x`, `y`, `width`, `height`
 
-### [Defaults (skip these -- they're applied automatically)](#defaults-skip-these----theyre-applied-automatically)Copy Anchor Link
+### Defaults (skip these -- they're applied automatically)
 
 -   `strokeColor`: `"#1e1e1e"`
 -   `backgroundColor`: `"transparent"`
@@ -108,11 +102,9 @@ This uploads to excalidraw.com (no account needed) and prints a shareable URL. R
 
 Canvas background is white.
 
-### [Element Types](#element-types)Copy Anchor Link
+### Element Types
 
 **Rectangle**:
-
-Copy Text
 
 ```
 { "type": "rectangle", "id": "r1", "x": 100, "y": 100, "width": 200, "height": 100 }
@@ -123,15 +115,11 @@ Copy Text
 
 **Ellipse**:
 
-Copy Text
-
 ```
 { "type": "ellipse", "id": "e1", "x": 100, "y": 100, "width": 150, "height": 150 }
 ```
 
 **Diamond**:
-
-Copy Text
 
 ```
 { "type": "diamond", "id": "d1", "x": 100, "y": 100, "width": 150, "height": 150 }
@@ -142,8 +130,6 @@ Copy Text
 > **WARNING:** Do NOT use `"label": { "text": "..." }` on shapes. This is NOT a valid Excalidraw property and will be silently ignored, producing blank shapes. You MUST use the container binding approach below.
 
 The shape needs `boundElements` listing the text, and the text needs `containerId` pointing back:
-
-Copy Text
 
 ```
 { "type": "rectangle", "id": "r1", "x": 100, "y": 100, "width": 200, "height": 80,
@@ -163,8 +149,6 @@ Copy Text
 
 **Labeled arrow** -- same container binding approach:
 
-Copy Text
-
 ```
 { "type": "arrow", "id": "a1", "x": 300, "y": 150, "width": 200, "height": 0,
   "points": [[0,0],[200,0]], "endArrowhead": "arrow",
@@ -177,8 +161,6 @@ Copy Text
 
 **Standalone text** (titles and annotations only -- no container):
 
-Copy Text
-
 ```
 { "type": "text", "id": "t1", "x": 150, "y": 138, "text": "Hello", "fontSize": 20,
   "fontFamily": 1, "strokeColor": "#1e1e1e", "originalText": "Hello", "autoResize": true }
@@ -189,8 +171,6 @@ Copy Text
 
 **Arrow**:
 
-Copy Text
-
 ```
 { "type": "arrow", "id": "a1", "x": 300, "y": 150, "width": 200, "height": 0,
   "points": [[0,0],[200,0]], "endArrowhead": "arrow" }
@@ -200,9 +180,7 @@ Copy Text
 -   `endArrowhead`: `null` | `"arrow"` | `"bar"` | `"dot"` | `"triangle"`
 -   `strokeStyle`: `"solid"` (default) | `"dashed"` | `"dotted"`
 
-### [Arrow Bindings (connect arrows to shapes)](#arrow-bindings-connect-arrows-to-shapes)Copy Anchor Link
-
-Copy Text
+### Arrow Bindings (connect arrows to shapes)
 
 ```
 {
@@ -215,7 +193,7 @@ Copy Text
 
 `fixedPoint` coordinates: `top=[0.5,0]`, `bottom=[0.5,1]`, `left=[0,0.5]`, `right=[1,0.5]`
 
-### [Drawing Order (z-order)](#drawing-order-z-order)Copy Anchor Link
+### Drawing Order (z-order)
 
 -   Array order = z-order (first = back, last = front)
 -   Emit progressively: background zones → shape → its bound text → its arrows → next shape
@@ -223,7 +201,7 @@ Copy Text
 -   GOOD: bg\_zone → shape1 → text\_for\_shape1 → arrow1 → arrow\_label\_text → shape2 → text\_for\_shape2 → ...
 -   Always place the bound text element immediately after its container shape
 
-### [Sizing Guidelines](#sizing-guidelines)Copy Anchor Link
+### Sizing Guidelines
 
 **Font sizes:**
 
@@ -238,7 +216,7 @@ Copy Text
 -   Leave 20-30px gaps between elements minimum
 -   Prefer fewer, larger elements over many tiny ones
 
-### [Color Palette](#color-palette)Copy Anchor Link
+### Color Palette
 
 See `references/colors.md` for full color tables. Quick reference:
 
@@ -290,12 +268,10 @@ Light Teal
 
 `#c3fae8`
 
-### [Tips](#tips)Copy Anchor Link
+### Tips
 
 -   Use the color palette consistently across the diagram
 -   **Text contrast is CRITICAL** -- never use light gray on white backgrounds. Minimum text color on white: `#757575`
 -   Do NOT use emoji in text -- they don't render in Excalidraw's font
 -   For dark mode diagrams, see `references/dark-mode.md`
 -   For larger examples, see `references/examples.md`
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-excalidraw.md)

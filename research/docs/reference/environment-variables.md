@@ -1,12 +1,10 @@
-# Environment Variables ReferenceCopy Anchor Link
+# Environment Variables Reference
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/environment-variables
 
-Copy MarkdownOpen in AI
-
 Hermes reads environment variables from the process environment and, for user-managed secrets, from `~/.hermes/.env`. Keep API keys, bot tokens, OAuth secrets, and other credentials in `.env`; prefer `config.yaml` for non-secret behaviour settings when a config key exists. Some variables below are process-only overrides or internal bridge variables and should not be committed to `.env` just because they are documented here. Values written by the platform YAML bridge (and the Telegram/Signal mention fallbacks) are refreshed when that config changes, including across a daemon replacement. After a successful full YAML load, a removed key also retracts its unchanged bridge-owned value; failed loads do not trigger this cleanup. For a setting the platform YAML bridge copies into the environment (mention gating, reactions, allowlists and the other bridged platform keys), an explicit key in `config.yaml` replaces a value inherited from the process environment (a launcher, a service manager, a parent shell); a value set in your `.env`, the managed `.env` or an external secret source still takes precedence over `config.yaml`. A setting an adapter reads from its environment directly, outside the bridge (for example `WHATSAPP_REPLY_PREFIX`), still prefers the environment value. The bridge tracks what it wrote in `HERMES_BRIDGED_<NAME>` variables holding a SHA-256 digest of the value, never the value itself, and they are removed from every agent subprocess; a process export whose value happens to equal the bridge's own earlier write is treated as the bridge's and follows `config.yaml`.
 
-## [LLM Providers](#llm-providers)Copy Anchor Link
+## LLM Providers
 
 Variable
 
@@ -476,7 +474,7 @@ Pin the kanban workspaces root directly (highest precedence for workspaces; beat
 
 Runtime override for `kanban.dispatch_in_gateway`. Set to `0`, `false`, `no`, or `off` to keep the gateway from starting the embedded Kanban dispatcher; any other non-empty value enables it. Useful when a separate dispatcher process owns the board.
 
-## [Provider Auth (OAuth)](#provider-auth-oauth)Copy Anchor Link
+## Provider Auth (OAuth)
 
 For native Anthropic auth, Hermes prefers Claude Code's own credential files when they exist because those credentials can refresh automatically. **OAuth against Anthropic requires a Claude Max plan with purchased extra usage credits** — Hermes routes as Claude Code, which only draws from the Max plan's extra/overage credits, not the base Max allowance, and does not work on Claude Pro. Without Max + extra credits, use an API key instead. Environment variables such as `ANTHROPIC_TOKEN` remain useful as manual overrides, but they are no longer the preferred path for Claude Max login.
 
@@ -512,7 +510,7 @@ Path to a JSON file of ephemeral prefill messages injected at API-call time
 
 IANA timezone override (for example `America/New_York`). On Linux/macOS it is also exported as `TZ` to `execute_code` children; on Windows those children keep the OS zone instead, because the Windows C runtime only understands POSIX-form `TZ` strings and mis-parses an IANA name into a wrong offset
 
-## [Tool APIs](#tool-apis)Copy Anchor Link
+## Tool APIs
 
 Variable
 
@@ -718,7 +716,7 @@ Vercel team ID (required with `VERCEL_TOKEN`)
 
 Vercel short-lived OIDC token (development-only alternative)
 
-### [Skill API Keys](#skill-api-keys)Copy Anchor Link
+### Skill API Keys
 
 Secrets consumed by specific bundled / optional skills. Each is only needed if you use the corresponding skill.
 
@@ -746,7 +744,7 @@ Linear personal API key.
 
 Tenor API key for GIF search.
 
-### [Langfuse Observability](#langfuse-observability)Copy Anchor Link
+### Langfuse Observability
 
 Environment variables for the official [`langfuse`](https://github.com/NousResearch/hermes-official-plugins/tree/main/langfuse) catalog plugin (formerly bundled as `observability/langfuse`). Set these in `~/.hermes/.env`. The plugin must be installed (`hermes plugins install langfuse`) before any of these take effect.
 
@@ -798,7 +796,7 @@ Content capture mode: `metadata` (no content), `sanitized` (default: secret reda
 
 Standard Langfuse SDK names. Accepted as fallbacks when the `HERMES_LANGFUSE_*` equivalents are unset.
 
-### [Nous Tool Gateway](#nous-tool-gateway)Copy Anchor Link
+### Nous Tool Gateway
 
 These variables configure the [Tool Gateway](/docs/user-guide/features/tool-gateway) for paid Nous subscribers or self-hosted gateway deployments. Most users don't need to set these — the gateway is configured automatically via `hermes model` or `hermes tools`.
 
@@ -822,7 +820,7 @@ Auth token for the Tool Gateway (normally auto-populated from Nous auth)
 
 Override URL for the Firecrawl gateway endpoint specifically
 
-## [Terminal Backend](#terminal-backend)Copy Anchor Link
+## Terminal Backend
 
 Variable
 
@@ -894,7 +892,7 @@ Enable sudo without interactive prompt. Sent to the backend that runs the comman
 
 For cloud sandbox backends, persistence is filesystem-oriented. `TERMINAL_LIFETIME_SECONDS` controls when Hermes cleans up an idle terminal session, and later resumes may recreate the sandbox rather than keep the same live processes running.
 
-## [SSH Backend](#ssh-backend)Copy Anchor Link
+## SSH Backend
 
 Variable
 
@@ -916,7 +914,7 @@ SSH port (default: 22)
 
 Path to private key
 
-## [Container Resources (Docker, Modal, Daytona, container plugin backends)](#container-resources-docker-modal-daytona-container-plugin-backends)Copy Anchor Link
+## Container Resources (Docker, Modal, Daytona, container plugin backends)
 
 Variable
 
@@ -942,7 +940,7 @@ Persist container filesystem across sessions (default: `true`)
 
 Host directory for workspaces and overlays (default: `~/.hermes/sandboxes/`)
 
-## [Persistent Shell](#persistent-shell)Copy Anchor Link
+## Persistent Shell
 
 Exported env vars carry from one command to the next while on; the working directory always carries. See [Persistent Shell](/docs/user-guide/configuration#persistent-shell).
 
@@ -962,7 +960,7 @@ SSH backend override; wins over `TERMINAL_PERSISTENT_SHELL` (default: follows it
 
 Local backend: carry exported env vars between commands (default: `true`)
 
-## [Egress proxy (sandbox-injected)](#egress-proxy-sandbox-injected)Copy Anchor Link
+## Egress proxy (sandbox-injected)
 
 These env vars are NOT set on the host — they're injected into Docker sandboxes by the [Egress proxy](/docs/user-guide/egress/iron-proxy) integration when `proxy.enabled: true`. Docker is the only wired backend in this release.
 
@@ -1004,7 +1002,7 @@ Set on the iron-proxy daemon process itself (NOT inside the sandbox). Used by `_
 
 These are set automatically by the Docker terminal backend when `proxy.enabled: true` AND the daemon is running. You don't set them yourself; the relevant operator-facing knobs are in `~/.hermes/config.yaml` under the `proxy:` section — see [Egress proxy → Configuration](/docs/user-guide/egress/iron-proxy#configuration).
 
-## [Messaging](#messaging)Copy Anchor Link
+## Messaging
 
 Variable
 
@@ -2022,7 +2020,7 @@ Comma-separated user IDs allowed across all platforms
 
 Allow all users without allowlists (`true`/`false`, default: `false`). Also configurable via `gateway.allow_all_users` in `config.yaml`; the env var wins when both are set.
 
-### [Webapp & Hermes Desktop](#web-dashboard--hermes-desktop)Copy Anchor Link
+### Webapp & Hermes Desktop
 
 Auth for the gateway [Webapp](/docs/user-guide/features/webapp-auth) and for connecting [Hermes Desktop to a remote backend](/docs/user-guide/desktop#connecting-to-a-remote-backend). For interactive CLI setup, use `hermes webapp register` (**Nous Portal OAuth**, recommended). The `HERMES_DASHBOARD_*` environment variables below remain supported for container, hosted, and declarative provisioning (Portal, Fly, Docker, Nix); env vars win over `config.yaml` when set non-empty.
 
@@ -2116,7 +2114,7 @@ Overrides the Chrome DevTools Protocol port the renderer exposes on `127.0.0.1` 
 
 (Desktop side) The in-app update check (`Help → Check for Updates…` and the passive update banner) reaches `api.github.com` through the proxy these standard variables name, with `NO_PROXY` exemptions honoured — the same convention `curl`, `npm` and `git` follow. Unset, the check connects directly.
 
-### [Microsoft Graph (Teams Meetings)](#microsoft-graph-teams-meetings)Copy Anchor Link
+### Microsoft Graph (Teams Meetings)
 
 App-only credentials for the Microsoft Graph REST client, read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (formerly bundled as `teams_pipeline`). The plugin must be installed (`hermes plugins install teams-pipeline --enable`) before any of these take effect. See [Register a Microsoft Graph application](/docs/guides/microsoft-graph-app-registration) for the Azure portal walkthrough and the exact API permissions required.
 
@@ -2144,7 +2142,7 @@ OAuth2 scope for the client-credentials token request (default: `https://graph.m
 
 Microsoft identity platform authority (default: `https://login.microsoftonline.com`). Override only for national/sovereign clouds (e.g. `https://login.microsoftonline.us` for GCC High).
 
-### [Microsoft Graph Webhook Listener](#microsoft-graph-webhook-listener)Copy Anchor Link
+### Microsoft Graph Webhook Listener
 
 Inbound change-notification listener for Graph events (Teams meetings, calendar, chat, etc.). See [Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook) for setup and security hardening.
 
@@ -2172,7 +2170,7 @@ Comma-separated allowlist of Graph resource paths/patterns (e.g. `communications
 
 Comma-separated CIDR ranges allowed to POST to the listener (e.g. `52.96.0.0/14,52.104.0.0/14`). Empty = allow all (default). Restrict to Microsoft Graph's published egress ranges in production.
 
-### [Teams Meeting Summary Delivery](#teams-meeting-summary-delivery)Copy Anchor Link
+### Teams Meeting Summary Delivery
 
 Read by the official [`teams-pipeline`](https://github.com/NousResearch/hermes-official-plugins/tree/main/teams-pipeline) catalog plugin (install with `hermes plugins install teams-pipeline --enable`); inert without it. Settings are also configurable under `platforms.teams.extra` in `config.yaml` — env vars take priority when both are set. See [Microsoft Teams → Meeting Summary Delivery](/docs/user-guide/messaging/teams#meeting-summary-delivery-teams-meeting-pipeline).
 
@@ -2204,7 +2202,7 @@ Target channel ID (paired with `TEAMS_TEAM_ID`).
 
 Target 1:1 or group chat ID (alternative to team+channel for `graph` mode).
 
-### [LINE Messaging API](#line-messaging-api)Copy Anchor Link
+### LINE Messaging API
 
 Used by the bundled LINE platform plugin (`plugins/platforms/line/`). See [Messaging Gateway → LINE](/docs/user-guide/messaging/line) for full setup.
 
@@ -2276,7 +2274,7 @@ Reply when a `/stop`\-orphaned postback button is tapped (default: `Run was inte
 
 Reply when a postback button whose cached answer is gone (expired / lost with process state) is tapped (default: `That request has expired — send your message again.`).
 
-### [ntfy (push notifications)](#ntfy-push-notifications)Copy Anchor Link
+### ntfy (push notifications)
 
 [ntfy](https://ntfy.sh/) is a lightweight HTTP-based push notification service. Subscribe to a topic from the [ntfy mobile app](https://ntfy.sh/docs/subscribe/phone/), publish to that topic to talk to the agent.
 
@@ -2322,7 +2320,7 @@ Human label for the home channel (defaults to the topic name).
 
 See [the ntfy messaging guide](/docs/user-guide/messaging/ntfy) — particularly the **identity model** section — before deploying with untrusted topics.
 
-### [IRC](#irc)Copy Anchor Link
+### IRC
 
 Connect Hermes to an IRC server. No external dependencies. See [the IRC messaging guide](/docs/user-guide/messaging/irc).
 
@@ -2370,7 +2368,7 @@ Allow anyone in the channel to talk to the bot (dev only).
 
 Channel for cron / notification delivery (defaults to `IRC_CHANNEL`).
 
-### [SimpleX](#simplex)Copy Anchor Link
+### SimpleX
 
 Connect Hermes to a [SimpleX Chat](https://simplex.chat/) network via a local `simplex-chat` daemon. See [the SimpleX messaging guide](/docs/user-guide/messaging/simplex).
 
@@ -2406,7 +2404,7 @@ Default contact/group ID for cron / notification delivery.
 
 Human label for the home channel (defaults to the ID).
 
-### [Photon](#photon)Copy Anchor Link
+### Photon
 
 Connect Hermes to [Photon](https://photon.codes/) / Spectrum (iMessage and other Spectrum platforms) via the Node sidecar. See [the Photon messaging guide](/docs/user-guide/messaging/photon).
 
@@ -2478,7 +2476,7 @@ Photon Dashboard API host (default `https://app.photon.codes`).
 
 Photon Spectrum API host (default `https://spectrum.photon.codes`).
 
-### [Buzz (Nostr communities)](#buzz-nostr-communities)Copy Anchor Link
+### Buzz (Nostr communities)
 
 Variable
 
@@ -2528,7 +2526,7 @@ Optional NIP-OA owner-attestation auth tag JSON for NIP-42 WebSocket auth
 
 Path to the buzz CLI binary (default: `buzz` on PATH, then `~/bin/buzz`)
 
-### [Microsoft Teams (adapter)](#microsoft-teams-adapter)Copy Anchor Link
+### Microsoft Teams (adapter)
 
 The Microsoft Teams platform adapter (Bot Framework / Azure AD), distinct from the [Microsoft Graph (Teams Meetings)](#microsoft-graph-teams-meetings) integration above. See [the Teams messaging guide](/docs/user-guide/messaging/teams).
 
@@ -2572,7 +2570,7 @@ Default chat/channel ID for cron / notification delivery.
 
 Display name for the Teams home channel.
 
-### [Raft](#raft)Copy Anchor Link
+### Raft
 
 Variable
 
@@ -2582,7 +2580,7 @@ Description
 
 Raft agent profile slug — auto-enables the adapter when set.
 
-### [Advanced Messaging Tuning](#advanced-messaging-tuning)Copy Anchor Link
+### Advanced Messaging Tuning
 
 Advanced per-platform knobs for throttling the outbound message batcher. Most users never need to touch these; defaults are set to respect each platform's rate limits without feeling sluggish.
 
@@ -2746,7 +2744,7 @@ Timeout for each media attachment send during cron delivery via a live gateway a
 
 Override `cron.max_parallel_jobs` for the scheduler pool. Use `1` for serial execution. With neither override, Python chooses the pool size.
 
-## [NeMo Relay](#nemo-relay)Copy Anchor Link
+## NeMo Relay
 
 Variable
 
@@ -2756,7 +2754,7 @@ Description
 
 Optional explicit path to a standard NeMo Relay `plugins.toml` loaded process-wide by Hermes core. When unset, Relay uses its normal user configuration followed by the higher-precedence machine-wide system configuration. When set, this file replaces the user configuration while the system configuration still applies above it. The removed `HERMES_NEMO_RELAY_ATOF_*` and `HERMES_NEMO_RELAY_ATIF_*` variables are ignored; `hermes update` / `hermes migrate relay` converts them into `<hermes home>/relay-plugins.toml` and sets this variable. See the [NeMo Relay guide](/docs/integrations/nemo-relay) for setup and the [migration note](/docs/user-guide/features/built-in-plugins#nemo-relay-native-integration-migration-note) for older settings.
 
-## [Agent Behavior](#agent-behavior)Copy Anchor Link
+## Agent Behavior
 
 Variable
 
@@ -2962,7 +2960,7 @@ Append additional guidance text to the system prompt for custom deployments.
 
 Override the ASCII banner logo at CLI startup.
 
-### [HERMES\_WRITE\_SAFE\_ROOT](#hermes_write_safe_root)Copy Anchor Link
+### HERMES\_WRITE\_SAFE\_ROOT
 
 When this variable is set, `write_file` and `patch` may only target paths inside the listed directory prefix(es). Any path outside those roots is **rejected immediately** — the write does not go through the dangerous-command approval system and there is no prompt to override it.
 
@@ -2972,15 +2970,13 @@ The official Docker image sets `HERMES_WRITE_SAFE_ROOT=/opt/data` alongside `HER
 
 To allow both a workspace and Hermes state, list both prefixes (order does not matter):
 
-Copy Text
-
 ```
 export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 ```
 
 Unset the variable or remove it from `.env` to restore normal writes (still subject to the credential-path denylist — see [File write safety](/docs/user-guide/security#file-write-safety)).
 
-### [Internal bridge variables](#internal-bridge-variables)Copy Anchor Link
+### Internal bridge variables
 
 Hermes sets these itself to carry state across a boundary where no `config.yaml` exists yet or where two processes need to agree. They are documented so you can recognise them in a process environment or a log; do not set them yourself, and never put them in `.env`.
 
@@ -3004,7 +3000,7 @@ Exported by the desktop update shim (`scripts/desktop-update/posix.sh`) with the
 
 Set to `1` by an update child after it opens the native macOS status panel for an old shim that has no window of its own. Children inherit it, so the panel is opened at most once per update chain.
 
-## [Interface](#interface)Copy Anchor Link
+## Interface
 
 Variable
 
@@ -3030,7 +3026,7 @@ Force the TUI color theme: `light`, `dark`, or a raw 6-character background hex 
 
 Force the model for `hermes -z` / `hermes chat` without mutating `config.yaml`. Pairs with the `--provider` flag. Useful for scripted callers (sweeper, CI, batch runners) that need to override the default model per run.
 
-## [Session Settings](#session-settings)Copy Anchor Link
+## Session Settings
 
 Variable
 
@@ -3050,11 +3046,9 @@ Description
 
 Terminal session snapshots do not persist injected session/agent attribution variables. Hermes supplies the current values for each command; an export inside a previous terminal command does not redefine the next session identity.
 
-## [Context Compression (config.yaml only)](#context-compression-configyaml-only)Copy Anchor Link
+## Context Compression (config.yaml only)
 
 Context compression is configured exclusively through `config.yaml` — there are no environment variables for it. Threshold settings live in the `compression:` block, while the summarization model/provider lives under `auxiliary.compression:`.
-
-Copy Text
 
 ```
 compression:
@@ -3068,7 +3062,7 @@ Legacy migration
 
 Older configs with `compression.summary_model`, `compression.summary_provider`, and `compression.summary_base_url` are automatically migrated to `auxiliary.compression.*` on first load.
 
-## [Auxiliary Task Overrides](#auxiliary-task-overrides)Copy Anchor Link
+## Auxiliary Task Overrides
 
 Variable
 
@@ -3096,11 +3090,9 @@ note
 
 For task-specific direct endpoints, Hermes uses the task's configured API key; without one, the main model's key on the main endpoint's exact origin, then `OPENAI_API_KEY` only for OpenAI hosts (`*.openai.com`, `*.openai.azure.com`) or the exact `OPENAI_BASE_URL` it is paired with. It does not reuse `OPENROUTER_API_KEY` for those custom endpoints.
 
-## [Fallback Providers (config.yaml only)](#fallback-providers-configyaml-only)Copy Anchor Link
+## Fallback Providers (config.yaml only)
 
 The primary model fallback chain is configured exclusively through `config.yaml` — there are no environment variables for it. Add a top-level `fallback_providers` list with `provider` and `model` keys to enable automatic failover when your main model encounters errors. Auxiliary tasks whose provider is `auto` also consult this chain before Hermes' built-in auxiliary discovery chain.
-
-Copy Text
 
 ```
 fallback_providers:
@@ -3112,7 +3104,7 @@ The older top-level `fallback_model` single-provider shape is still read for bac
 
 See [Fallback Providers](/docs/user-guide/features/fallback-providers) for full details.
 
-## [Provider Routing (config.yaml only)](#provider-routing-configyaml-only)Copy Anchor Link
+## Provider Routing (config.yaml only)
 
 These go in `~/.hermes/config.yaml` under the `provider_routing` section:
 
@@ -3148,7 +3140,7 @@ tip
 
 Use `hermes config set` to set environment variables — every `UPPER_SNAKE` name on this page (and any other environment-shaped name) is saved to `.env`, the same file the setup flows write and the one the runtime reads; it is never written into `config.yaml`. Names on the env writer's denylist (`HERMES_HOME`, `HERMES_YOLO_MODE`, `PATH`, …) are refused. Dotted `config.yaml` settings go to `config.yaml`.
 
-## [Platform and service overrides](#platform-and-service-overrides)Copy Anchor Link
+## Platform and service overrides
 
 These entries depend on the installed plugin or service. For ordinary setup, use its setup flow. Keep credentials in the agent's secret store or `.env`, not in a prompt. Do not point credentialed requests at an untrusted endpoint.
 
@@ -3263,5 +3255,3 @@ Deployment-only credential for gated free-tier registration. Not needed for ordi
 `HERMES_MOBILE_PUSH_INSTALL_KEY`, `HERMES_MOBILE_PUSH_RELAY_URL`
 
 Mobile connector pairing credential and push relay address. Normally supplied by the app; do not share the key.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/environment-variables.md)

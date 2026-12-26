@@ -1,12 +1,10 @@
-# HyperliquidCopy Anchor Link
+# Hyperliquid
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/blockchain/blockchain-hyperliquid
 
-Copy MarkdownOpen in AI
-
 Hyperliquid market data, account history, trade review.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,13 +34,13 @@ Tags
 
 `Hyperliquid`, `Blockchain`, `Crypto`, `Trading`, `Perpetuals`, `Spot`, `DeFi`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Hyperliquid Skill](#hyperliquid-skill)Copy Anchor Link
+# Hyperliquid Skill
 
 Query Hyperliquid market and account data through the public `/info` endpoint. Read-only — no API key, no signing, no order placement.
 
@@ -50,7 +48,7 @@ Query Hyperliquid market and account data through the public `/info` endpoint. R
 
 * * *
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User asks for Hyperliquid perp or spot market data, candles, funding, or L2 book
 -   User wants to inspect a wallet's perp positions, spot balances, fills, or orders
@@ -60,7 +58,7 @@ Query Hyperliquid market and account data through the public `/info` endpoint. R
 
 * * *
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 Stdlib only — no external packages, no API key.
 
@@ -75,11 +73,9 @@ Helper script: `~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_clie
 
 * * *
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 Invoke through the `terminal` tool:
-
-Copy Text
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py <command> [args]
@@ -89,9 +85,7 @@ Add `--json` to any command for machine-readable output.
 
 * * *
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
-
-Copy Text
+## Quick Reference
 
 ```
 hyperliquid_client.py dexs
@@ -112,11 +106,9 @@ For `state`, `spot-balances`, `fills`, `orders`, and `review`, the address is op
 
 * * *
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
-### [1\. Discover DEXs and Markets](#1-discover-dexs-and-markets)Copy Anchor Link
-
-Copy Text
+### 1\. Discover DEXs and Markets
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py dexs
@@ -132,9 +124,7 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 -   Spot pairs may show as `PURR/USDC` or aliases like `@107`.
 -   HIP-3 markets prefix the coin with the dex, e.g. `mydex:BTC`.
 
-### [2\. Pull Historical Market Data](#2-pull-historical-market-data)Copy Anchor Link
-
-Copy Text
+### 2\. Pull Historical Market Data
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -146,9 +136,7 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 
 Time-range endpoints paginate. For larger windows, repeat with a later `startTime` or use `export` (below).
 
-### [3\. Inspect Live Order Book](#3-inspect-live-order-book)Copy Anchor Link
-
-Copy Text
+### 3\. Inspect Live Order Book
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -157,9 +145,7 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 
 Use when asked about book depth, near-term liquidity, or potential market impact of a large order.
 
-### [4\. Review an Account](#4-review-an-account)Copy Anchor Link
-
-Copy Text
+### 4\. Review an Account
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -171,9 +157,7 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 
 `state` returns perp positions; `spot-balances` returns spot inventory. Use these for "how are my positions?", "what am I holding?", "how much is withdrawable?".
 
-### [5\. Review Fills and Orders](#5-review-fills-and-orders)Copy Anchor Link
-
-Copy Text
+### 5\. Review Fills and Orders
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -183,9 +167,7 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
   orders --limit 25
 ```
 
-### [6\. Generate a Trade Review](#6-generate-a-trade-review)Copy Anchor Link
-
-Copy Text
+### 6\. Generate a Trade Review
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -199,9 +181,7 @@ Reports realized PnL, fees, win/loss counts, coin breakdowns, market trend and a
 
 For deeper post-trade analysis: start with `review` to find problem coins or windows → pull `fills` and `orders` for that period → pull `candles` and `funding` for each traded coin → judge decision quality separately from outcome quality.
 
-### [7\. Export a Reusable Dataset](#7-export-a-reusable-dataset)Copy Anchor Link
-
-Copy Text
+### 7\. Export a Reusable Dataset
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -215,7 +195,7 @@ Output JSON contains: schema version, source metadata, exact time window, normal
 
 * * *
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Public info endpoints are rate-limited. Large historical queries may return capped windows; iterate with later `startTime` values.
 -   `fills --hours ...` uses `userFillsByTime`, which only exposes a recent rolling window — not full archive history.
@@ -227,9 +207,7 @@ Output JSON contains: schema version, source metadata, exact time window, normal
 
 * * *
 
-## [Verification](#verification)Copy Anchor Link
-
-Copy Text
+## Verification
 
 ```
 python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
@@ -237,5 +215,3 @@ python ~/.hermes/skills/blockchain/hyperliquid/scripts/hyperliquid_client.py \
 ```
 
 Should print the top Hyperliquid perp markets by 24h notional volume.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/blockchain/blockchain-hyperliquid.md)

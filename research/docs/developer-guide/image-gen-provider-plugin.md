@@ -1,8 +1,6 @@
-# Building an Image Generation Provider PluginCopy Anchor Link
+# Building an Image Generation Provider Plugin
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/image-gen-provider-plugin
-
-Copy MarkdownOpen in AI
 
 Legacy native API
 
@@ -14,7 +12,7 @@ tip
 
 Image-gen is one of several **backend plugins** Hermes supports. The others (with more specialized ABCs) are [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin), [Context Engine Plugins](/docs/developer-guide/context-engine-plugin), and [Model Provider Plugins](/docs/developer-guide/model-provider-plugin). General tool/hook/CLI plugins live in [Build a Hermes Plugin](/docs/developer-guide/plugins).
 
-## [How discovery works](#how-discovery-works)Copy Anchor Link
+## How discovery works
 
 Hermes scans for image-gen backends in three places:
 
@@ -26,9 +24,7 @@ Each plugin's `register(ctx)` function calls `ctx.register_image_gen_provider(..
 
 The `image_generate` tool wrapper asks the registry for the active provider and dispatches there. If no provider is registered, the tool surfaces a helpful error pointing at `hermes tools`.
 
-## [Directory structure](#directory-structure)Copy Anchor Link
-
-Copy Text
+## Directory structure
 
 ```
 plugins/image_gen/my-backend/
@@ -38,11 +34,9 @@ plugins/image_gen/my-backend/
 
 A bundled plugin is complete at this point. User plugins at `~/.hermes/plugins/image_gen/<name>/` need to be added to `plugins.enabled` in `config.yaml` (or run `hermes plugins enable <name>`).
 
-## [The ImageGenProvider ABC](#the-imagegenprovider-abc)Copy Anchor Link
+## The ImageGenProvider ABC
 
 Subclass `agent.image_gen_provider.ImageGenProvider`. The only required members are the `name` property and the `generate()` method — everything else has sane defaults:
-
-Copy Text
 
 ```
 # plugins/image_gen/my-backend/__init__.py
@@ -218,9 +212,7 @@ def register(ctx) -> None:
     ctx.register_image_gen_provider(MyBackendImageGenProvider())
 ```
 
-## [plugin.yaml](#pluginyaml)Copy Anchor Link
-
-Copy Text
+## plugin.yaml
 
 ```
 name: my-backend
@@ -234,7 +226,7 @@ requires_env:
 
 `kind: backend` is what routes the plugin to the image-gen registration path. `requires_env` is prompted during `hermes plugins install`.
 
-## [ABC reference](#abc-reference)Copy Anchor Link
+## ABC reference
 
 Full contract in `agent/image_gen_provider.py`. The methods you'll typically override:
 
@@ -302,13 +294,11 @@ Picker metadata + env-var prompts
 
 The call
 
-## [Response format](#response-format)Copy Anchor Link
+## Response format
 
 `generate()` must return a dict built via `success_response()` or `error_response()`. Both live in `agent/image_gen_provider.py`.
 
 **Success:**
-
-Copy Text
 
 ```
 success_response(
@@ -323,8 +313,6 @@ success_response(
 
 **Error:**
 
-Copy Text
-
 ```
 error_response(
     error="human-readable message",
@@ -338,17 +326,15 @@ error_response(
 
 The tool wrapper JSON-serializes the dict and hands it to the LLM. Errors are surfaced as the tool result; the LLM decides how to explain them to the user.
 
-## [Handling base64 vs URL output](#handling-base64-vs-url-output)Copy Anchor Link
+## Handling base64 vs URL output
 
 Some backends return image URLs (fal, Replicate); others return base64 payloads (OpenAI gpt-image-2). For the base64 case, use `save_b64_image()` — it writes to `$HERMES_HOME/cache/images/<prefix>_<timestamp>_<uuid>.<ext>` and returns the absolute `Path`. Pass that path (as `str`) as `image=` in `success_response()`. Gateway delivery (Telegram photo bubble, Discord attachment) recognizes both URLs and absolute paths.
 
-## [User overrides](#user-overrides)Copy Anchor Link
+## User overrides
 
 Drop a user plugin at `~/.hermes/plugins/image_gen/<name>/` with the same `name` property as a bundled one and enable it via `hermes plugins enable <name>` — the registry is last-writer-wins, so your version replaces the built-in. Useful for pointing an `openai` plugin at a private proxy, or swapping in a custom model catalog.
 
-## [Testing](#testing)Copy Anchor Link
-
-Copy Text
+## Testing
 
 ```
 export HERMES_HOME=$HOME/.hermes/cache/scratch/hermes-imggen-test
@@ -367,15 +353,13 @@ hermes -z "Generate an image of a corgi in a spacesuit"
 
 Or interactively: `hermes tools` → "Image Generation" → select `my-backend` → enter API key if prompted.
 
-## [Reference implementations](#reference-implementations)Copy Anchor Link
+## Reference implementations
 
 -   **`plugins/image_gen/openai/__init__.py`** — gpt-image-2 at low/medium/high tiers as three virtual model IDs sharing one API model with different `quality` params. Good example of tiered models under a single backend + config.yaml precedence chain.
 -   **`plugins/image_gen/xai/__init__.py`** — Grok Imagine via xAI. Different shape (URL output, simpler catalog).
 -   **`plugins/image_gen/openai-codex/__init__.py`** — same catalog as `openai`, but authenticated with the ChatGPT/Codex OAuth token and posted with plain `httpx` to the Codex backend's native `images/generations` / `images/edits` endpoints. Good example of a provider that fetches remote source images client-side and inlines them as data URLs, and that reports backend-returned metadata separately from the request.
 
-## [Distribute via pip](#distribute-via-pip)Copy Anchor Link
-
-Copy Text
+## Distribute via pip
 
 ```
 # pyproject.toml
@@ -385,10 +369,8 @@ my-backend-imggen = "my_backend_imggen_package"
 
 `my_backend_imggen_package` must expose a top-level `register` function. See [Distribute via pip](/docs/developer-guide/plugins#distribute-via-pip) in the general plugin guide for the full setup.
 
-## [Related pages](#related-pages)Copy Anchor Link
+## Related pages
 
 -   [Image Generation](/docs/user-guide/features/image-generation) — user-facing feature documentation
 -   [Plugins overview](/docs/user-guide/features/plugins) — all plugin types at a glance
 -   [Build a Hermes Plugin](/docs/developer-guide/plugins) — general tools/hooks/slash commands guide
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/image-gen-provider-plugin.md)

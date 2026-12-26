@@ -1,12 +1,10 @@
-# Hermes S6 Container SupervisionCopy Anchor Link
+# Hermes S6 Container Supervision
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision
 
-Copy MarkdownOpen in AI
-
 Modify or debug s6 services in the Hermes Docker image.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,15 +38,15 @@ Related skills
 
 [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Hermes s6-overlay Container Supervision](#hermes-s6-overlay-container-supervision)Copy Anchor Link
+# Hermes s6-overlay Container Supervision
 
-## [When to use this skill](#when-to-use-this-skill)Copy Anchor Link
+## When to use this skill
 
 Load this skill when you're working on:
 
@@ -60,9 +58,7 @@ Load this skill when you're working on:
 
 If you're just running the Hermes Agent and want to use Docker, see `apps/docs/content/en/user-guide/docker.md` instead.
 
-## [Architecture at a glance](#architecture-at-a-glance)Copy Anchor Link
-
-Copy Text
+## Architecture at a glance
 
 ```
 /init                                  ← PID 1 (s6-overlay v3.2.3.0)
@@ -97,7 +93,7 @@ Copy Text
         — exec'd by /init with stdin/stdout/stderr inherited (TTY for --tui)
 ```
 
-## [Key files](#key-files)Copy Anchor Link
+## Key files
 
 Path
 
@@ -147,7 +143,7 @@ Back-compat shim that `exec`s the stage2 hook. External scripts that hard-coded 
 
 Intercepts `hermes gateway start/stop/restart` and routes to s6 when running in a container.
 
-## [Why Architecture B (CMD as main program, not s6-supervised)](#why-architecture-b-cmd-as-main-program-not-s6-supervised)Copy Anchor Link
+## Why Architecture B (CMD as main program, not s6-supervised)
 
 The original plan (v1–v3) called for main hermes to run as a supervised s6-rc service. Two real s6-overlay v3 mechanics blocked that:
 
@@ -158,20 +154,16 @@ So we use the s6-overlay-native CMD pattern via the dispatcher: `ENTRYPOINT ["/o
 
 Trade-off: main hermes is unsupervised under s6. That exactly matches its behavior under tini (the pre-s6 image). Dashboard supervision is the only **new** guarantee — and per-profile gateways under `/run/hermes-service/` get full supervision.
 
-## [Quick recipes](#quick-recipes)Copy Anchor Link
+## Quick recipes
 
-### [Verify s6 is PID 1 in a running container](#verify-s6-is-pid-1-in-a-running-container)Copy Anchor Link
-
-Copy Text
+### Verify s6 is PID 1 in a running container
 
 ```
 docker exec <c> sh -c 'cat /proc/1/comm; readlink /proc/1/exe'
 # Expect: s6-svscan or init / /package/admin/s6/.../s6-svscan
 ```
 
-### [Inspect a profile gateway service](#inspect-a-profile-gateway-service)Copy Anchor Link
-
-Copy Text
+### Inspect a profile gateway service
 
 ```
 # /command/ isn't on docker-exec PATH — use absolute path
@@ -181,9 +173,7 @@ docker exec <c> /command/s6-svstat /run/hermes-service/gateway-<name>
 # "down … normally up, ready …"     → user stopped it
 ```
 
-### [Bring a service up/down manually](#bring-a-service-updown-manually)Copy Anchor Link
-
-Copy Text
+### Bring a service up/down manually
 
 ```
 docker exec <c> /command/s6-svc -u /run/hermes-service/gateway-<name>   # up
@@ -191,9 +181,7 @@ docker exec <c> /command/s6-svc -d /run/hermes-service/gateway-<name>   # down
 docker exec <c> /command/s6-svc -t /run/hermes-service/gateway-<name>   # SIGTERM (restart)
 ```
 
-### [Watch the cont-init reconciler log](#watch-the-cont-init-reconciler-log)Copy Anchor Link
-
-Copy Text
+### Watch the cont-init reconciler log
 
 ```
 docker exec <c> tail -n 50 /opt/data/logs/container-boot.log
@@ -201,7 +189,7 @@ docker exec <c> tail -n 50 /opt/data/logs/container-boot.log
 # 2026-05-21T06:18:05+0000 profile=writer prior_state=stopped action=registered
 ```
 
-### [Add a new static service](#add-a-new-static-service)Copy Anchor Link
+### Add a new static service
 
 1.  Create `docker/s6-rc.d/<name>/type` with `longrun\n` and `docker/s6-rc.d/<name>/run` (use `#!/command/with-contenv sh` + `# shellcheck shell=sh`).
 2.  Drop to hermes via `s6-setuidgid hermes` at the top of run (unless you specifically need root).
@@ -209,13 +197,11 @@ docker exec <c> tail -n 50 /opt/data/logs/container-boot.log
 4.  Create empty `docker/s6-rc.d/user/contents.d/<name>` so it joins the user bundle.
 5.  The `COPY docker/s6-rc.d/` in the Dockerfile picks it up automatically — no other changes.
 
-### [Change the per-profile gateway run command](#change-the-per-profile-gateway-run-command)Copy Anchor Link
+### Change the per-profile gateway run command
 
 Edit `S6ServiceManager._render_run_script` in `hermes_cli/service_manager.py`. The function is also called by `hermes_cli/container_boot.py::_register_service` during boot reconciliation, so it's the single source of truth. Update the corresponding assertion in `tests/hermes_cli/test_service_manager.py::test_s6_register_creates_service_dir_and_triggers_scan`.
 
-### [Run the docker test harness](#run-the-docker-test-harness)Copy Anchor Link
-
-Copy Text
+### Run the docker test harness
 
 ```
 docker build -t hermes-agent-harness:latest .
@@ -225,43 +211,41 @@ HERMES_TEST_IMAGE=hermes-agent-harness:latest scripts/run_tests.sh tests/docker/
 
 The harness lives in `tests/docker/` and skips when Docker isn't available. The per-test timeout is bumped to 180s (see `tests/docker/conftest.py`).
 
-## [Common pitfalls](#common-pitfalls)Copy Anchor Link
+## Common pitfalls
 
-### ["command not found" via `docker exec`](#command-not-found-via-docker-exec)Copy Anchor Link
+### "command not found" via `docker exec`
 
 `/command/` (where s6-overlay puts its binaries) is on PATH only for processes spawned by the supervision tree — services, cont-init.d, main-wrapper.sh. `docker exec <c> s6-svstat …` will fail with "command not found"; always use the absolute path `/command/s6-svstat`. The `hermes` binary works because the Dockerfile adds `/opt/hermes/.venv/bin` to the runtime `ENV PATH`.
 
-### [Profile directory ownership](#profile-directory-ownership)Copy Anchor Link
+### Profile directory ownership
 
 The cont-init reconciler runs as hermes (`s6-setuidgid hermes` in `02-reconcile-profiles`). If a profile dir ends up root-owned (e.g. because `docker exec <c> hermes profile create …` ran as root by default), the reconciler can't read SOUL.md and fails with `PermissionError`. Mitigation: `stage2-hook.sh` chowns `$HERMES_HOME/profiles` to hermes on **every** boot, idempotently. Don't remove that block.
 
-### [Files written by `docker exec` are root-owned](#files-written-by-docker-exec-are-root-owned)Copy Anchor Link
+### Files written by `docker exec` are root-owned
 
 `docker exec` defaults to root. Either pass `--user hermes` or rely on the stage2 chown sweep next reboot. Don't write files under `$HERMES_HOME/profiles/<name>/` as root manually — the next reconcile pass will sweep them but in-flight operations may hit perm errors.
 
-### [Root code must not work inside `/run/hermes-service`](#root-code-must-not-work-inside-runhermes-service)Copy Anchor Link
+### Root code must not work inside `/run/hermes-service`
 
 The gateway scandir is hermes-owned, so hermes can rename anything in it and leave a symlink behind. Root writes, chmods and chowns there follow that symlink. Root registration therefore builds each slot in `/run/.hermes-service.staging` (root, 0700, same tmpfs) and publishes it with one `rename`; `S6ServiceManager` runs `s6-svc`, `s6-svwait` and `s6-svscanctl` through `s6-setuidgid hermes` when called as root. Keep new root-side code on those paths.
 
-### [Service slot exists but s6-svstat says "s6-supervise not running"](#service-slot-exists-but-s6-svstat-says-s6-supervise-not-running)Copy Anchor Link
+### Service slot exists but s6-svstat says "s6-supervise not running"
 
 The service directory is on tmpfs and was wiped on container restart. Either the cont-init reconciler hasn't run yet (give it a moment after `docker restart`) or it failed. Check `docker logs <c> | grep '02-reconcile'`.
 
-### [Gateway starts then immediately exits (`down (exitcode 1)` in svstat)](#gateway-starts-then-immediately-exits-down-exitcode-1-in-svstat)Copy Anchor Link
+### Gateway starts then immediately exits (`down (exitcode 1)` in svstat)
 
 Most likely the profile has no model or auth configured. The service slot is correct — the gateway itself is unconfigured. Run `hermes -p <profile> setup` first. The s6 supervisor will keep restarting it; that's the desired behavior (when you fix the config, the next attempt succeeds and stays up).
 
-### [Reconciler skipped a profile](#reconciler-skipped-a-profile)Copy Anchor Link
+### Reconciler skipped a profile
 
 The reconciler keys on the **presence of `SOUL.md`** as the "real profile" marker. `hermes profile create` always seeds it. If a profile dir is missing SOUL.md (stray directory, partial restore, backup-in-progress), the reconciler skips it intentionally. Add a `SOUL.md` (even empty) to opt back in.
 
-### ["Help, the container exits 143!"](#help-the-container-exits-143)Copy Anchor Link
+### "Help, the container exits 143!"
 
 Check whether something is invoking `s6-svscanctl -t` or `/run/s6/basedir/bin/halt` — both cause /init to begin stage 3 shutdown but return 143 (SIGTERM) rather than the desired exit code. This was the Phase 2 architecture pivot from A to B. For container shutdown with a real exit code, you must let the CMD (main-wrapper.sh) exit normally; do **not** try to control exit from a finish script.
 
-## [Related skills](#related-skills)Copy Anchor Link
+## Related skills
 
 -   `hermes-agent-dev`: General hermes-agent codebase navigation
 -   `hermes-tool-quirks`: Specific Hermes-tool workarounds (sed/grep/etc.) — load when debugging the s6 stack's interaction with hermes built-in tools.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-hermes-s6-container-supervision.md)

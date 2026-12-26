@@ -1,12 +1,10 @@
-# ScraplingCopy Anchor Link
+# Scrapling
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-scrapling
 
-Copy MarkdownOpen in AI
-
 Scrape sites with stealth browsing and Cloudflare bypass.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`domain-intel`](/docs/user-guide/skills/optional/research/research-domain-intel)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Scrapling](#scrapling-1)Copy Anchor Link
+# Scrapling
 
 [Scrapling](https://github.com/D4Vinci/Scrapling) is a web scraping framework with anti-bot bypass, stealth browser automation, and a spider framework. It provides three fetching strategies (HTTP, dynamic JS, stealth/Cloudflare) and a full CLI.
 
 **This skill is for educational and research purposes only.** Users must comply with local/international data scraping laws and respect website Terms of Service.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   Scraping static HTML pages (faster than browser tools)
 -   Scraping JS-rendered pages that need a real browser
@@ -60,9 +58,7 @@ The following is the complete skill definition that Hermes loads when this skill
 -   Crawling multiple pages with a spider
 -   When the built-in `web_extract` tool does not return the data you need
 
-## [Installation](#installation)Copy Anchor Link
-
-Copy Text
+## Installation
 
 ```
 pip install "scrapling[all]"
@@ -71,22 +67,18 @@ scrapling install
 
 Minimal install (HTTP only, no browser):
 
-Copy Text
-
 ```
 pip install scrapling
 ```
 
 With browser automation only:
 
-Copy Text
-
 ```
 pip install "scrapling[fetchers]"
 scrapling install
 ```
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Approach
 
@@ -118,11 +110,9 @@ Spider
 
 Multi-page crawling with link following
 
-## [CLI Usage](#cli-usage)Copy Anchor Link
+## CLI Usage
 
-### [Extract Static Page](#extract-static-page)Copy Anchor Link
-
-Copy Text
+### Extract Static Page
 
 ```
 scrapling extract get 'https://example.com' output.md
@@ -130,17 +120,13 @@ scrapling extract get 'https://example.com' output.md
 
 With CSS selector and browser impersonation:
 
-Copy Text
-
 ```
 scrapling extract get 'https://example.com' output.md \
   --css-selector '.content' \
   --impersonate 'chrome'
 ```
 
-### [Extract JS-Rendered Page](#extract-js-rendered-page)Copy Anchor Link
-
-Copy Text
+### Extract JS-Rendered Page
 
 ```
 scrapling extract fetch 'https://example.com' output.md \
@@ -149,9 +135,7 @@ scrapling extract fetch 'https://example.com' output.md \
   --network-idle
 ```
 
-### [Extract Cloudflare-Protected Page](#extract-cloudflare-protected-page)Copy Anchor Link
-
-Copy Text
+### Extract Cloudflare-Protected Page
 
 ```
 scrapling extract stealthy-fetch 'https://protected-site.com' output.html \
@@ -160,16 +144,14 @@ scrapling extract stealthy-fetch 'https://protected-site.com' output.html \
   --hide-canvas
 ```
 
-### [POST Request](#post-request)Copy Anchor Link
-
-Copy Text
+### POST Request
 
 ```
 scrapling extract post 'https://example.com/api' output.json \
   --json '{"query": "search term"}'
 ```
 
-### [Output Formats](#output-formats)Copy Anchor Link
+### Output Formats
 
 The output format is determined by the file extension:
 
@@ -178,11 +160,9 @@ The output format is determined by the file extension:
 -   `.txt` -- plain text
 -   `.json` / `.jsonl` -- JSON
 
-## [Python: HTTP Scraping](#python-http-scraping)Copy Anchor Link
+## Python: HTTP Scraping
 
-### [Single Request](#single-request)Copy Anchor Link
-
-Copy Text
+### Single Request
 
 ```
 from scrapling.fetchers import Fetcher
@@ -193,9 +173,7 @@ for q in quotes:
     print(q)
 ```
 
-### [Session (Persistent Cookies)](#session-persistent-cookies)Copy Anchor Link
-
-Copy Text
+### Session (Persistent Cookies)
 
 ```
 from scrapling.fetchers import FetcherSession
@@ -208,9 +186,7 @@ with FetcherSession(impersonate='chrome') as session:
         print(sub.css('h1::text').get())
 ```
 
-### [POST / PUT / DELETE](#post--put--delete)Copy Anchor Link
-
-Copy Text
+### POST / PUT / DELETE
 
 ```
 page = Fetcher.post('https://api.example.com/data', json={"key": "value"})
@@ -218,19 +194,15 @@ page = Fetcher.put('https://api.example.com/item/1', data={"name": "updated"})
 page = Fetcher.delete('https://api.example.com/item/1')
 ```
 
-### [With Proxy](#with-proxy)Copy Anchor Link
-
-Copy Text
+### With Proxy
 
 ```
 page = Fetcher.get('https://example.com', proxy='http://user:pass@proxy:8080')
 ```
 
-## [Python: Dynamic Pages (JS-Rendered)](#python-dynamic-pages-js-rendered)Copy Anchor Link
+## Python: Dynamic Pages (JS-Rendered)
 
 For pages that require JavaScript execution (SPAs, lazy-loaded content):
-
-Copy Text
 
 ```
 from scrapling.fetchers import DynamicFetcher
@@ -239,9 +211,7 @@ page = DynamicFetcher.fetch('https://example.com', headless=True)
 data = page.css('.js-loaded-content::text').getall()
 ```
 
-### [Wait for Specific Element](#wait-for-specific-element)Copy Anchor Link
-
-Copy Text
+### Wait for Specific Element
 
 ```
 page = DynamicFetcher.fetch(
@@ -251,11 +221,9 @@ page = DynamicFetcher.fetch(
 )
 ```
 
-### [Disable Resources for Speed](#disable-resources-for-speed)Copy Anchor Link
+### Disable Resources for Speed
 
 Blocks fonts, images, media, stylesheets (~25% faster):
-
-Copy Text
 
 ```
 from scrapling.fetchers import DynamicSession
@@ -265,9 +233,7 @@ with DynamicSession(headless=True, disable_resources=True, network_idle=True) as
     items = page.css('.item::text').getall()
 ```
 
-### [Custom Page Automation](#custom-page-automation)Copy Anchor Link
-
-Copy Text
+### Custom Page Automation
 
 ```
 from playwright.sync_api import Page
@@ -283,11 +249,9 @@ page = DynamicFetcher.fetch('https://example.com', page_action=scroll_and_click)
 results = page.css('.extra-results .item::text').getall()
 ```
 
-## [Python: Stealth Mode (Anti-Bot Bypass)](#python-stealth-mode-anti-bot-bypass)Copy Anchor Link
+## Python: Stealth Mode (Anti-Bot Bypass)
 
 For Cloudflare-protected or heavily fingerprinted sites:
-
-Copy Text
 
 ```
 from scrapling.fetchers import StealthyFetcher
@@ -302,9 +266,7 @@ page = StealthyFetcher.fetch(
 content = page.css('.protected-content::text').getall()
 ```
 
-### [Stealth Session](#stealth-session)Copy Anchor Link
-
-Copy Text
+### Stealth Session
 
 ```
 from scrapling.fetchers import StealthySession
@@ -314,13 +276,11 @@ with StealthySession(headless=True, solve_cloudflare=True) as session:
     page2 = session.fetch('https://protected-site.com/page2')
 ```
 
-## [Element Selection](#element-selection)Copy Anchor Link
+## Element Selection
 
 All fetchers return a `Selector` object with these methods:
 
-### [CSS Selectors](#css-selectors)Copy Anchor Link
-
-Copy Text
+### CSS Selectors
 
 ```
 page.css('h1::text').get()              # First h1 text
@@ -328,18 +288,14 @@ page.css('a::attr(href)').getall()      # All link hrefs
 page.css('.quote .text::text').getall() # Nested selection
 ```
 
-### [XPath](#xpath)Copy Anchor Link
-
-Copy Text
+### XPath
 
 ```
 page.xpath('//div[@class="content"]/text()').getall()
 page.xpath('//a/@href').getall()
 ```
 
-### [Find Methods](#find-methods)Copy Anchor Link
-
-Copy Text
+### Find Methods
 
 ```
 page.find_all('div', class_='quote')       # By tag + attribute
@@ -347,20 +303,16 @@ page.find_by_text('Read more', tag='a')    # By text content
 page.find_by_regex(r'\$\d+\.\d{2}')       # By regex pattern
 ```
 
-### [Similar Elements](#similar-elements)Copy Anchor Link
+### Similar Elements
 
 Find elements with similar structure (useful for product listings, etc.):
-
-Copy Text
 
 ```
 first_product = page.css('.product')[0]
 all_similar = first_product.find_similar()
 ```
 
-### [Navigation](#navigation)Copy Anchor Link
-
-Copy Text
+### Navigation
 
 ```
 el = page.css('.target')[0]
@@ -370,11 +322,9 @@ el.next_sibling          # Next sibling
 el.prev_sibling          # Previous sibling
 ```
 
-## [Python: Spider Framework](#python-spider-framework)Copy Anchor Link
+## Python: Spider Framework
 
 For multi-page crawling with link following:
-
-Copy Text
 
 ```
 from scrapling.spiders import Spider, Request, Response
@@ -402,11 +352,9 @@ print(f"Scraped {len(result.items)} quotes")
 result.items.to_json("quotes.json")
 ```
 
-### [Multi-Session Spider](#multi-session-spider)Copy Anchor Link
+### Multi-Session Spider
 
 Route requests to different fetcher types:
-
-Copy Text
 
 ```
 from scrapling.fetchers import FetcherSession, AsyncStealthySession
@@ -427,16 +375,14 @@ class SmartSpider(Spider):
                 yield Request(link, sid="fast", callback=self.parse)
 ```
 
-### [Pause/Resume Crawling](#pauseresume-crawling)Copy Anchor Link
-
-Copy Text
+### Pause/Resume Crawling
 
 ```
 spider = QuotesSpider(crawldir="./crawl_checkpoint")
 spider.start()  # Ctrl+C to pause, re-run to resume from checkpoint
 ```
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **Browser install required**: run `scrapling install` after pip install -- without it, `DynamicFetcher` and `StealthyFetcher` will fail
 -   **Timeouts**: DynamicFetcher/StealthyFetcher timeout is in **milliseconds** (default 30000), Fetcher timeout is in **seconds**
@@ -444,5 +390,3 @@ spider.start()  # Ctrl+C to pause, re-run to resume from checkpoint
 -   **Resource usage**: StealthyFetcher runs a real browser -- limit concurrent usage
 -   **Legal**: always check robots.txt and website ToS before scraping. This library is for educational and research purposes
 -   **Python version**: requires Python 3.10+
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-scrapling.md)

@@ -1,12 +1,10 @@
-# BlackboxCopy Anchor Link
+# Blackbox
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox
 
-Copy MarkdownOpen in AI
-
 Delegate coding tasks to the Blackbox AI multi-model CLI.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`codex`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Blackbox CLI](#blackbox-cli)Copy Anchor Link
+# Blackbox CLI
 
 Delegate coding tasks to [Blackbox AI](https://www.blackbox.ai/) via the Hermes terminal. Blackbox is a multi-model coding agent CLI that dispatches tasks to multiple LLMs (Claude, Codex, Gemini, Blackbox Pro) and uses a judge to select the best implementation.
 
 The CLI (npm `@blackbox_ai/blackbox-cli`, binary `blackbox`) is a TypeScript coding agent (forked from Gemini CLI) and supports interactive sessions, non-interactive one-shots, checkpointing, MCP, and vision model switching.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   Node.js 20+ installed
 -   Blackbox CLI installed: `npm install -g @blackbox_ai/blackbox-cli` (binary: `blackbox`)
@@ -60,9 +58,7 @@ The CLI (npm `@blackbox_ai/blackbox-cli`, binary `blackbox`) is a TypeScript cod
 -   Configured: run `blackbox configure` and enter your API key
 -   Use `pty=true` in terminal calls — Blackbox CLI is an interactive terminal app
 
-## [One-Shot Tasks](#one-shot-tasks)Copy Anchor Link
-
-Copy Text
+## One-Shot Tasks
 
 ```
 terminal(command="blackbox --prompt 'Add JWT authentication with refresh tokens to the Express API'", workdir="/path/to/project", pty=true)
@@ -70,17 +66,13 @@ terminal(command="blackbox --prompt 'Add JWT authentication with refresh tokens 
 
 For quick scratch work:
 
-Copy Text
-
 ```
 terminal(command="cd $(mktemp -d) && git init && blackbox --prompt 'Build a REST API for todos with SQLite'", pty=true)
 ```
 
-## [Background Mode (Long Tasks)](#background-mode-long-tasks)Copy Anchor Link
+## Background Mode (Long Tasks)
 
 For tasks that take minutes, use background mode so you can monitor progress:
-
-Copy Text
 
 ```
 # Start in background with PTY
@@ -98,11 +90,9 @@ process(action="submit", session_id="<id>", data="yes")
 process(action="kill", session_id="<id>")
 ```
 
-## [Checkpoints & Resume](#checkpoints--resume)Copy Anchor Link
+## Checkpoints & Resume
 
 Blackbox CLI has built-in checkpoint support for pausing and resuming tasks:
-
-Copy Text
 
 ```
 # After a task completes, Blackbox shows a checkpoint tag
@@ -110,7 +100,7 @@ Copy Text
 terminal(command="blackbox --resume-checkpoint 'task-abc123-2026-03-06' --prompt 'Now add rate limiting to the endpoints'", workdir="~/project", pty=true)
 ```
 
-## [Session Commands](#session-commands)Copy Anchor Link
+## Session Commands
 
 During an interactive session, use these commands:
 
@@ -134,21 +124,17 @@ View current token usage
 
 Cancel current operation
 
-## [PR Reviews](#pr-reviews)Copy Anchor Link
+## PR Reviews
 
 Clone to a temp directory to avoid modifying the working tree:
-
-Copy Text
 
 ```
 terminal(command="REVIEW=$(mktemp -d) && git clone https://github.com/user/repo.git $REVIEW && cd $REVIEW && gh pr checkout 42 && blackbox --prompt 'Review this PR against main. Check for bugs, security issues, and code quality.'", pty=true)
 ```
 
-## [Parallel Work](#parallel-work)Copy Anchor Link
+## Parallel Work
 
 Spawn multiple Blackbox instances for independent tasks:
-
-Copy Text
 
 ```
 terminal(command="blackbox --prompt 'Fix the login bug'", workdir="~/.hermes/cache/scratch/issue-1", background=true, pty=true)
@@ -158,11 +144,11 @@ terminal(command="blackbox --prompt 'Add unit tests for auth'", workdir="~/.herm
 process(action="list")
 ```
 
-## [Multi-Model Mode](#multi-model-mode)Copy Anchor Link
+## Multi-Model Mode
 
 Blackbox's unique feature is running the same task through multiple models and judging the results. Configure which models to use via `blackbox configure` — select multiple providers to enable the Chairman/judge workflow where the CLI evaluates outputs from different models and picks the best one.
 
-## [Key Flags](#key-flags)Copy Anchor Link
+## Key Flags
 
 Flag
 
@@ -208,7 +194,7 @@ Manage CLI extensions
 
 Configure voice input / the `b` shortcut
 
-## [Vision Support](#vision-support)Copy Anchor Link
+## Vision Support
 
 Blackbox automatically detects images in input and can switch to multimodal analysis. VLM modes:
 
@@ -216,11 +202,9 @@ Blackbox automatically detects images in input and can switch to multimodal anal
 -   `"session"` — Switch for entire session
 -   `"persist"` — Stay on current model (no switch)
 
-## [Token Limits](#token-limits)Copy Anchor Link
+## Token Limits
 
 Control token usage via `.blackboxcli/settings.json`:
-
-Copy Text
 
 ```
 {
@@ -228,7 +212,7 @@ Copy Text
 }
 ```
 
-## [Rules](#rules)Copy Anchor Link
+## Rules
 
 1.  **Always use `pty=true`** — Blackbox CLI is an interactive terminal app and will hang without a PTY
 2.  **Use `workdir`** — keep the agent focused on the right directory
@@ -237,5 +221,3 @@ Copy Text
 5.  **Report results** — after completion, check what changed and summarize for the user
 6.  **Credits cost money** — Blackbox uses a credit-based system; multi-model mode consumes credits faster
 7.  **Check prerequisites** — verify `blackbox` CLI is installed before attempting delegation
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-blackbox.md)

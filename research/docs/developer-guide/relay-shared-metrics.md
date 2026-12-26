@@ -1,8 +1,6 @@
-# NeMo Relay Shared MetricsCopy Anchor Link
+# NeMo Relay Shared Metrics
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/relay-shared-metrics
-
-Copy MarkdownOpen in AI
 
 Hermes includes NeMo Relay as a normal runtime dependency on platforms for which Relay publishes a native wheel. The shared-metrics integration is built into Hermes and does not require a Hermes observability plugin. Hermes remains importable without Relay on other native targets. Those targets use an explicit reduced-capability no-op host: Hermes execution remains available, while Relay scopes, middleware, plugins, and subscribers are unavailable. The `hermes-agent[nemo-relay]` extra remains as a no-op compatibility alias for existing installation commands.
 
@@ -10,7 +8,7 @@ Hermes includes NeMo Relay as a normal runtime dependency on platforms for which
 
 On supported platforms, Hermes requires NeMo Relay 1.0 for managed provider and tool calls.
 
-## [Runtime Dependency and Data Boundary](#runtime-dependency-and-data-boundary)Copy Anchor Link
+## Runtime Dependency and Data Boundary
 
 Hermes installs the platform-specific `nemo-relay` native wheel from the bounded `>=1.0,<2` dependency range. The published package is built from the [NVIDIA NeMo Relay repository](https://github.com/NVIDIA/NeMo-Relay). Unsupported platforms use the explicit no-op runtime described above rather than downloading a different implementation.
 
@@ -23,8 +21,6 @@ Automatic OTLP trace, log, and metric exporters require HTTPS for remote destina
 When Relay managed execution is active, the provider request and response pass through that native module in the Hermes process so configured interceptors can operate on the real call. This is separate from the shared-metrics data contract. Shared-metrics mode installs no rich-observability network exporter, and its subscriber accepts only the versioned, allowlisted projection described below. The opt-in package sender described in Appendix A is the only outbound path, it transmits nothing unless the user enables both `enabled` and `send`, and it sends whole packages rather than live spans. Enabling a separately configured rich-observability or dynamic plugin can create a different data path and requires its own policy review.
 
 Collection remains off unless Hermes policy enables it:
-
-Copy Text
 
 ```
 telemetry:
@@ -58,11 +54,9 @@ System
 
 Run `hermes doctor` to see which files apply. Its **NeMo Relay Plugins** section lists each file Relay resolves, whether any plugin is enabled, and any problem Relay reports, without loading plugin code.
 
-## [Session-Span Segmentation for Continuous Sessions](#session-span-segmentation-for-continuous-sessions)Copy Anchor Link
+## Session-Span Segmentation for Continuous Sessions
 
 Relay exports a span when its scope closes. A continuous gateway session can remain open for days, so its session span remains open even though each turn span is exported normally. Optional segmentation rotates only the session scope at a turn boundary:
-
-Copy Text
 
 ```
 gateway:
@@ -92,13 +86,13 @@ Rotate after every N completed turns; `0` disables the cap.
 
 Both defaults preserve one session scope for the full session. Rotated spans retain the same `session_id` and add `hermes.session.segment` plus `hermes.session.segment_reason` (`compaction` or `max_turns`).
 
-## [Working-Directory Scope Data](#working-directory-scope-data)Copy Anchor Link
+## Working-Directory Scope Data
 
 When Hermes knows a session or task's logical working directory, its `hermes.session` and `hermes.turn` start scopes include it as `data.cwd` in ATOF. A turn running in a task worktree can therefore differ from its owning session. Unknown directories are omitted, and scope-end data remains reserved for the outcome.
 
 The working directory is Relay scope input, so it is visible to every enabled Relay subscriber, not only ATOF. Paths can reveal usernames, repository names, or mount layouts. Relay does not filter events by working directory; if a path must not leave the host, use a trusted local collector or do not enable a remote exporter for that process.
 
-## [Compaction Marks](#compaction-marks)Copy Anchor Link
+## Compaction Marks
 
 When the Relay runtime is live, Hermes emits one Relay mark with `data_schema: {"name": "hermes.compaction", "version": "1"}` for each of these sources:
 
@@ -129,7 +123,7 @@ None
 
 A commit whose session split failed after it had already stored the compacted history is still `committed` (the model sees the compacted history next), with `failure_class: session_split_failed` and `split_status: failed_not_indexed`.
 
-The mark is parented to the live `hermes.turn` of the same session, or to the `hermes.session` scope when compaction runs outside a turn (gateway hygiene). With `compression.in_place: false`, a rotating commit moves the agent to a child session that has no Relay scope until a later Relay-managed LLM call or the next turn opens one. While it has none, a compaction in the child (a second preflight pass, or the micro-compaction pass that runs before the turn ends) is parented to the live `hermes.turn` the agent started in, and `data.session_id` still names the child. No mark is emitted from a turn Relay does not instrument (a second concurrent turn on the same session) or from a persistence-detached fork such as background review: their compaction rewrites only their own transcript.
+The mark is parented to the live `hermes.turn` of the same session, or to the `hermes.session` scope when compaction runs outside a turn (gateway hygiene). Compaction always commits in place, so the agent keeps its session id and its Relay scope across the boundary. No mark is emitted from a turn Relay does not instrument (a second concurrent turn on the same session) or from a persistence-detached fork such as background review: their compaction rewrites only their own transcript.
 
 `data` is flat so OpenTelemetry flattens every field into `nemo_relay.mark.data.<key>`. Every v1 key is present on every mark; a value that does not apply is `null`. Categorical fields come from these closed sets, except the two summarizer identifiers:
 
@@ -167,7 +161,7 @@ v1 values
 
 `split_status`
 
-`not_applicable`, `in_place_committed`, `rotated_committed`, `failed_not_indexed`, `aborted`, or `null`
+`not_applicable`, `in_place_committed`, `rotated_committed` (retired: no longer emitted), `failed_not_indexed`, `aborted`, or `null`
 
 `token_count_method`
 
@@ -181,7 +175,7 @@ v1 values
 
 Free-form, not a closed set: the provider and model identifiers Hermes resolved for the summary call, or `null` when the attempt recorded none. A micro-compaction mark carries only `summarizer_model`, the configured summary model
 
-A value outside a closed set reads `other`. `failure_class` uses the `hermes.compression.count` classes plus the attempt-only classes (guard exits such as `blocked:cooldown`, Codex route exits such as `codex_auto_native`, the lease exits `session_ownership_lost`, `session_ownership_unreadable` and `cooldown_state_unreadable`, `empty_transcript` (a context engine returned no messages), `summary_model_benched`, and the micro-compaction outcomes), `none` when there is no class, and `other` for anything else. An automatic caller that passes no trigger label reads `trigger: unknown` with `trigger_class: auto`; a record with no trigger at all reads `unknown` for both. `in_place` and `session_rotated` are set only when `split_status` is `in_place_committed` or `rotated_committed`; `cache_break` is `null` for `scope: provider`.
+A value outside a closed set reads `other`. `failure_class` uses the `hermes.compression.count` classes plus the attempt-only classes (guard exits such as `blocked:cooldown`, Codex route exits such as `codex_auto_native`, the lease exits `session_ownership_lost`, `session_ownership_unreadable` and `cooldown_state_unreadable`, `empty_transcript` (a context engine returned no messages), `summary_model_benched`, and the micro-compaction outcomes), `none` when there is no class, and `other` for anything else. An automatic caller that passes no trigger label reads `trigger: unknown` with `trigger_class: auto`; a record with no trigger at all reads `unknown` for both. `in_place` and `session_rotated` are set only when `split_status` is `in_place_committed` (`session_rotated` is then always `false`); `cache_break` is `null` for `scope: provider`.
 
 Numeric fields carry the effect (`tokens_before`, `tokens_after`, `tokens_reclaimed`, `messages_before`, `messages_after`, `items_dropped`) and timings (`duration_ms`, `summary_generation_ms`, `aux_call_duration_ms`, `queue_wait_ms`, `commit_ms`). Token counts are rough message-only estimates (`token_count_method: estimate_rough`). The payload never contains message text, summary text, the focus topic (only `has_focus_topic`), error text or file paths. `attempt_id` and `session_id` are for correlation; do not use them as metric labels.
 
@@ -192,11 +186,9 @@ Known gaps in v1:
 -   With `gateway.telemetry.session_segments.on_compaction: true`, a rotating commit outside any turn closes the old Relay session before the mark is emitted, so the mark is dropped. No current caller does this: manual `/compress` defers that notification until after the mark, and gateway hygiene compacts in place.
 -   Reserved for later versions and never emitted in v1: `kind` `request_truncation` / `window_reduction`, `scope: request`, `trigger: recovery`, `outcome: noop`, and `token_count_method: provider_usage`.
 
-## [Process-Wide Plugin Policy and Agent Isolation](#process-wide-plugin-policy-and-profile-isolation)Copy Anchor Link
+## Process-Wide Plugin Policy and Agent Isolation
 
 Relay plugin configuration is a process-level deployment choice, not a Hermes agent setting. The first hosted agent triggers lazy initialization, and every additional agent hosted by that Hermes process shares the resulting static middleware, dynamic plugins, subscribers, exporters, and guardrail policy. After initialization succeeds, Hermes logs the files it loaded:
-
-Copy Text
 
 ```
 The Relay plugin host is active process-wide and applies to all profiles hosted by this Hermes process. Configuration files: /home/user/.config/nemo-relay/plugins.toml; /etc/nemo-relay/plugins.toml
@@ -210,11 +202,9 @@ Run agents in separate Hermes processes when they require different trust levels
 
 Hermes core owns one Relay host and one isolated Relay session scope per Hermes session. Core lifecycle producers use `agent.relay_runtime` to obtain the shared session handle or run Relay scope, LLM, tool, and mark APIs in that session context. New product marks do not require Hermes plugin registration. Shared-metrics marks must still contain only fields approved by the versioned allowlist; the hard dependency does not change the collection or privacy policy.
 
-## [Current Slices](#current-slices)Copy Anchor Link
+## Current Slices
 
 The current vertical slices record pseudonymous agent activity, logical model calls, top-level task runs, tool and approval outcomes, and skill lifecycle and reuse:
-
-Copy Text
 
 ```
 Hermes turn, API, tool, and approval hooks
@@ -291,7 +281,7 @@ The snapshot also carries six version-lag, channel and hardware fields, all read
 -   `hosting` (`self_hosted`, `nous_cloud`): who hosts the install. It reads `nous_cloud` only when the `HERMES_HOSTING` environment variable says so (Hermes Cloud sets it on the agents it runs); anything else, or nothing, reads `self_hosted`, and the variable's raw value is never recorded. It carries no account, agent or machine identifier.
 -   `experiment_routine_offer` (`on`, `off`, `none`): which half of a feature test this install is in, see [Feature tests](#feature-tests). Snapshots counted before this field existed carry no value for it.
 
-### [Feature tests](#feature-tests)Copy Anchor Link
+### Feature tests
 
 Some new features are first given to a random half of new installs, so the two halves can be compared. The only test so far is `routine_offer`: offering to repeat a finished task on a schedule.
 
@@ -301,7 +291,7 @@ Some new features are first given to a random half of new installs, so the two h
 -   **What is sent:** `on`, `off` or `none` on the daily snapshot. No new identifier, and no time of the draw. Like any row of a package, it can be read together with that package's `install_id` (Appendix A.2).
 -   `hermes.routine_offer.count` (event `shown`/`accepted`/`declined`, surface) counts the offers themselves. The task, the job and its schedule are never included.
 
-### [Decision-data metrics](#decision-data-metrics)Copy Anchor Link
+### Decision-data metrics
 
 These answer product questions the activity counters cannot: what makes people stay, where new users drop off, which surfaces and models carry real usage, and which extensions are worth investing in. Every dimension is a closed enum, a bucket, a provider/model identifier (as on model routes) or a public name Nous itself ships.
 
@@ -463,7 +453,7 @@ Task runs a process left open because it died without closing them (SIGKILL, OOM
 
 Replies the relay connector carries report the platform the conversation lives on (the inbound's platform, else the platform the connector fronts when it fronts exactly one), never `relay`; `relay` remains only when neither is known. A turn whose inbound the connector did not stamp is still a gateway message (`execution_surface=gateway`, task/session `platform=relay`). `hermes.platform.health` for the relay connector stays `relay`: its one socket fronts several platforms, so a connect or drop belongs to none of them alone.
 
-#### [Desktop app: what gets used, what gets in the way, what gets turned off](#desktop-app-what-gets-used-what-gets-in-the-way-what-gets-turned-off)Copy Anchor Link
+#### Desktop app: what gets used, what gets in the way, what gets turned off
 
 Recorded by the Desktop app into the focused agent's store, only while that agent's collection switch is on. With it off the app keeps no local record (switching it off deletes what was kept) and sends nothing. The app keeps one local record per machine connection and agent, shared by that agent's windows; after an agent switch nothing is kept or sent until the new agent's switch has been read, and the switch is re-read whenever a window regains focus (so an opt-out from the CLI or another window takes effect there). After turning **Redesigned interface** off in Settings, users can optionally choose a fixed reason; there is no required rating or free-text feedback. Every value is a closed id defined in the app's code (including the appearance and layout choices below), a published config key, or a bucket. Message text, toast text, session/agent names, paths and other setting values never leave.
 
@@ -547,7 +537,7 @@ Rename waits for telemetry coordination before changing local tab/session owners
 
 When coordination fails, withdrawal may only remove its already-captured immutable permit, never resolve or replace the current owner's token. A fresh authorization uses a different permit. If the browser also denies that removal, durable deletion cannot be guaranteed; the affected renderer remains disabled. With neither Web Locks nor usable IndexedDB, optional collection stays paused.
 
-##### [Redesigned interface rollout](#redesigned-interface-rollout)Copy Anchor Link
+##### Redesigned interface rollout
 
 The redesigned interface is on by default; **Settings → Appearance → Advanced → Redesigned interface** turns it off (**Appearance → Window layout → Redesigned interface** in classic). Its metric ids keep the `simplified_sidebar` name. These metrics use the existing consenting agent `install_id`, not an account or person identifier. A person using several agents can count several times; the sidebar preference itself is shared across agents in the renderer. Restrict reports to releases where both the client and gateway support these ids: older backends normalize unknown ids to `other` or discard unknown signals.
 
@@ -558,7 +548,7 @@ The redesigned interface is on by default; **Settings → Appearance → Advance
 
 Use distinct agent presence, not action count buckets, for percentages. Actions arrive with the next finished-day report and can be delayed until the app runs again; use event period rather than upload date and allow for lag. Consent withdrawal stops observation and must not count as sidebar rejection. No agent names, machine addresses, session content, or new identity fields are added.
 
-##### [Chats sidebar messaging source & filter adoption (HADESK-611)](#chats-sidebar-messaging-source--filter-adoption-hadesk-611)Copy Anchor Link
+##### Chats sidebar messaging source & filter adoption (HADESK-611)
 
 Measures adoption of the Chats sidebar messaging platform icons, tooltips, and **Source → Hide messaging chats** filter across consenting Desktop and Webapp installs.
 
@@ -570,8 +560,6 @@ Measures adoption of the Chats sidebar messaging platform icons, tooltips, and *
 -   **Report rules:** restrict to releases supporting these ids; group by event period UTC week (not upload date) and allow for finished-day action report lag. Consent withdrawal stops observation and is never counted as toggling the filter off.
 
 Weekly report query over exported `hermes.shared_metrics.v4` rows (table `shared_metrics_rows` with columns `install_id`, `period_start`, `name`, `dimensions`, `hermes_version`):
-
-Copy Text
 
 ```
 WITH weekly_feature AS (
@@ -635,7 +623,7 @@ GROUP BY e.utc_week
 ORDER BY e.utc_week DESC;
 ```
 
-##### [IA redesign interaction counters](#ia-redesign-interaction-counters)Copy Anchor Link
+##### IA redesign interaction counters
 
 With **Redesigned interface** enabled, `hermes.desktop.action_use` also accepts closed `ia.*` action codes. These reuse the same per-agent collection gate, finished-day aggregation, count buckets, retention and opt-in package sender. There is no new endpoint, account identifier, or analytics SDK. Collection requires `enabled`; outbound packages still require `send` as well. Switching the redesigned interface on does not grant either permission. Unknown codes collapse to `other` on both sides. No messages, search strings, chat titles, session IDs, agent names, machine addresses, plugin names or free-text reasons are added. Async pin outcomes are discarded after consent, scope or interface changes.
 
@@ -759,7 +747,7 @@ Deferred: reconnect success/duration (the current handler can resolve without an
 
 Sessions are summarized when they close (finalize, reset or process exit); delegated child sessions are not counted separately. Milestones latch in the local database, so each fires once per install however many processes reach it.
 
-#### [Per-model quality, friction and context pressure](#per-model-quality-friction-and-context-pressure)Copy Anchor Link
+#### Per-model quality, friction and context pressure
 
 Provider and model follow the model-route rules: a provider Hermes ships (built in, an in-tree `plugins/model-providers/` profile or a public models.dev id) and its model id; custom endpoints, provider plugins installed under `$HERMES_HOME/plugins/model-providers/` or from pip (names and aliases included), the local-server aliases of `custom` (`ollama`, `local`, `vllm`, `llamacpp`, `llama-cpp`, `llama.cpp`) and loopback servers read `custom`. A shipped provider whose endpoint is a loopback server (`lmstudio`, under any of its aliases) keeps its name, but its model reads `custom`. A model whose provider is unknown, or whose id is a URL, a file path or a network address (`host:port`, an IP address, `localhost`) or an AWS ARN (it carries the account id), reads `custom`. On Azure providers the model id is a deployment name its owner chose, so it passes only when it is a public model id (Hermes' model catalogs or the local models.dev cache, e.g. `gpt-4o`); `acme-legal-prod` reads `custom`. The local subscriber re-runs these rules on the provider/model fields of every mark and drops a row they would rewrite.
 
@@ -787,7 +775,7 @@ provider, model, peak fill bucket, window bucket (`lt_32k` … `gte_1m`), limit 
 
 How close sessions get to each model's context window, and how often they overflow it. One row per closed conversation: the session ids a compression rotation hands it to report once, with the fullest segment; `limit_hit` means a primary call was rejected as too large (context overflow or HTTP 413), the rejections Hermes answers with a forced compression.
 
-#### [Tool Search and connectors](#tool-search-and-connectors)Copy Anchor Link
+#### Tool Search and connectors
 
 Added inside package schema v4. No connector slug, tool name or query text appears in any dimension.
 
@@ -815,7 +803,7 @@ searches-before bucket (`tool_search` calls since the previous connector execute
 
 Do models search and describe before they execute a connector tool, and does skipping it fail more. One row per executed connector entry.
 
-#### [Prepared compaction](#prepared-compaction)Copy Anchor Link
+#### Prepared compaction
 
 Added inside package schema v4. Answers whether installs that turn on `compression.prepare_ahead` (see `compression_prepare_ahead` on the snapshot) get a usable summary, or pay for passes nothing uses, wait on them, or see a spliced compaction fail. No transcript text, window index, summary or miss text appears in any dimension: the free-text splice-miss reason is reduced to a closed code.
 
@@ -831,7 +819,7 @@ event (`pass_started`, `pass_completed`, `pass_failed`, `pass_cancelled`, `used`
 
 Do prepared passes pay off, and if not, why. Pass side (from the background thread): `pass_started`, `pass_completed` (summary published), `pass_failed` (the summariser returned nothing; its class is the one an inline attempt would log, a terminal summary failure first), `pass_cancelled` (the pass saw its cancel event; reason `superseded`, `session_boundary`, `agent_released`, `wait_timeout` or `host_cancelled`, set by whoever cancelled it), `skipped_busy` (the process-wide cap of two concurrent passes refused a pass; counted once per refused window, not per tool batch) and `internal_error` (failure class `exception`). Compaction side: `used` (the summary was spliced into the compacted transcript, counted at the splice itself; reason `aux_fallback_main` when the pass fell back from the summary model to the main model), `discarded` (a completed or running summary the compaction did not use, with the splice-miss code and any wait; /new or /reset dropping one reads `user_reset`, the chat closing with only a running pass reads `chat_closed`, releasing the agent (cache eviction, rewind, close, a one-shot or managed-worker turn ending) reads `agent_released`, and a summary the compaction took but then aborted or no-opped before splicing reads `compaction_aborted`; a summary no smaller than the messages it would replace reads `would_grow`, and that compaction summarises its fresh window inline), `saved` (the chat closed with a completed summary, saved on the session row for its next agent: reason `chat_closed` at session end or rebind, `agent_released` when the agent was released; it later counts `used` or `discarded` with origin `restored`, so `saved` is not waste), `compaction_failed` (a compaction that spliced a prepared summary but did not commit, with its attempt class) and `auto_disabled` (the first compaction needing memory-provider context turned passes off for the agent). One pass can count on both sides, so never add sides together: `discarded` + `pass_cancelled` for a running pass that did not fit or was dropped at a boundary (a boundary that wakes a waiting compaction counts `discarded` once, from the boundary).
 
-#### [Agent-harness accuracy](#agent-harness-accuracy)Copy Anchor Link
+#### Agent-harness accuracy
 
 These tune the agent loop itself. Hermes' own background review and curator loops never count; delegated subagents do (their tool calls, loops and replies are model behaviour too). Command text, file paths, tool arguments and reply text never leave — only the closed values below.
 
@@ -871,7 +859,7 @@ provider, model, issue (`none`, `empty`, `reasoning_only`, `refusal`, `truncated
 
 Which models return unusable replies. One row per primary model response (usable ones as `none`, the rate denominator). `refusal` and `truncated_length` come only from the structured finish reason (`content_filter`, `length`); `empty` is a valid response with no visible text, tool call or reasoning.
 
-#### [Efficiency: turn cost, waste, tool overhead and prompt-cache breaks](#efficiency-turn-cost-waste-tool-overhead-and-prompt-cache-breaks)Copy Anchor Link
+#### Efficiency: turn cost, waste, tool overhead and prompt-cache breaks
 
 Provider and model follow the model-route rules above. A "user turn" is one user message through its final reply; Hermes-owned work (background memory/skill review, the curator, delegated subagents' own turns) is not a user turn. `cache_break` and `tool_output_truncation` describe model and tool behaviour, so delegated subagents count there; background review and the curator never do.
 
@@ -917,7 +905,7 @@ provider, model, cause (`compression`, `model_switch`, `toolset_change`, `system
 
 How often Hermes throws away a warm prompt cache, and why. `compression` is expected; `model_switch`, `toolset_change` (the tool array changed mid-conversation) and `system_prompt_rebuild` (a continuing conversation rebuilt its system prompt instead of replaying the stored bytes) are Hermes-known causes; `provider_reported_miss` is a primary call reading zero cached tokens right after a warm read on the same model with no Hermes-known cause, `cache_expired` the same after at least five idle minutes. A known cause is not counted again as a miss. `prefix_diverged_at` says whether Hermes caused a cold read (`provider_reported_miss`, `cache_expired`; `not_measured` on causes Hermes announced): the kind of the first piece of the prompt (tool array, system prompt, a message by role) that differed from the previous answered request, `truncated` when the request got shorter, `none` when Hermes resent the whole previous prompt (the provider dropped it), `unknown` with no previous request to compare. Hermes compares 16-byte digests of each piece; no prompt text, role sequence or position is sent.
 
-#### [Engagement and implicit model satisfaction](#engagement-and-implicit-model-satisfaction)Copy Anchor Link
+#### Engagement and implicit model satisfaction
 
 Metric
 
@@ -949,7 +937,7 @@ Active time is accumulated locally per UTC day: the sum of the gaps between cons
 
 `gateway_peak_busy_chats_bucket` is the most distinct chats (session keys) of the agent that had a turn running at the same moment during that UTC day, as the gateway process serving the agent saw them. The gateway keeps the running set and the day's maximum in memory per owning agent (the agent whose scope claimed the turn, or the session's own agent for a chat auto-resumed at startup; not the launch agent) and folds the maximum into the agent's day state at each interaction; a day that closes after midnight still reads its own maximum; no chat id or session key is stored or sent. An agent no gateway served reads `0`; rows recorded before the field existed omit it.
 
-#### [Onboarding and feature signals](#onboarding-and-feature-signals)Copy Anchor Link
+#### Onboarding and feature signals
 
 Metric
 
@@ -987,7 +975,7 @@ setting (a shipped `DEFAULT_CONFIG` key path), origin (`custom`, `former_default
 
 Which settings to keep, hide or remove: with the daily install snapshot, one row per shipped setting the agent's own `config.yaml` holds at a non-default value, wherever it was changed (CLI, `hermes config set`, a hand edit, Desktop, setup). Only the key path leaves, never the value; the contract refuses any `setting` that is not a shipped path. Two things do imply a value: for an on/off setting the path does (it is the non-default one), and `origin=former_default` says the value is one an older Hermes shipped or seeded there (for a path with a single former value, that value). Both are named in the consent copy. A user-named entry under a shipped empty section (a custom provider, a personality) reports as that section's path (`providers`, `personalities`); keys Hermes does not ship (MCP servers included) are skipped. Not reported: a value equal to the default as the runtime reads it (`"yes"`/`1` for `true`, `""` for `null`), a `${VAR}` template, bookkeeping Hermes writes itself (`onboarding`, `monitoring.install_id`) and the `telemetry` section. `origin` is `former_default` when the value is one Hermes itself once wrote there (`hermes_cli/data/former_config_defaults.json`, from `scripts/gen_former_config_defaults.py`: the defaults `save_config` dumped into the file before it stopped materialising them, and the values `cli-config.yaml.example` seeds), since such a row may be an untouched old file; anything else is `custom`. Its installs per day divided by `hermes.install.snapshot` installs is the share of active agents that changed the setting. At most once per (setting, origin) per day, at most 200 rows.
 
-#### [Install and update failure reasons](#install-and-update-failure-reasons)Copy Anchor Link
+#### Install and update failure reasons
 
 Since package schema v4 (extended in place; additive only, so every shape already sent stays valid), two existing metrics say why they failed. Rows recorded before the change keep their old field set and still package.
 
@@ -1009,7 +997,7 @@ failure class
 
 Why `hermes update` fails, next to where (`failed_stage`). `none` unless the outcome is `failed`, `refused` or `partial`. Derived from the final update receipt only: `build_failed`, `deps_failed`, `exception`, `fleet_stale`, `fleet_unverified`, `git_failed`, `interrupted`, `lock_held`, `managed_install`, `os_error`, `disk_full`, `permission_denied`, `restart_failed`, `subprocess_failed`, else `other`; Desktop packaged self-updates report `unknown` (their RPC carries a stage, never a reason). An exception that ended the run is read by its type name alone, never its message (a `PermissionError` reads `permission_denied`, an `OSError` whose errno is ENOSPC reads `disk_full`); a failed Windows gateway resume after the update reads `restart_failed`. Every exit that stops a run before its apply stage mark records one closed token at the exit itself, and the run reads it (a few of these, `syntax_rollback`, `stash_restore_rejected`, `unexpected_branch`, `head_moved`, fire after git moved the tree and put it back or left it for the next launch to restore): `fetch_failed`, `git_timeout` (a network git call hit the updater's time limit), `channel_unresolved` (also an invalid channel name in config.yaml), `gateway_pause_failed` (Windows: the gateways could not be paused safely before the venv moves), `git_in_progress` (a merge/rebase/... was already running), `git_index_locked`, `merge_conflict` (local commits on a custom branch), `checkout_move_failed`, `branch_missing`, `parked_branch_blocked`, `detached_head`, `unexpected_branch`, `head_moved` (a ref moved mid-update), `target_unresolved`, `target_syntax_error` (refused before the move), `syntax_rollback` (moved, failed the syntax check, rolled back), `commit_point_refused` (the commit point could not be armed; nothing moved), `downgrade_refused` (the target predates the gateway runtime an agent's `state.db` already holds history for; nothing moved), `venv_foreign_owner`, `local_changes_blocked` (local changes git could not stash, or a dirty tree the ZIP fallback will not overwrite), `stash_restore_rejected`, `not_git_checkout`, `old_version_handoff` (an older updater's hand-off could not finish), `branch_unsupported`, `download_failed`, `zip_failed`, `disk_full`, `lock_held`, `managed_install`. `aborted_before_apply` is now only the fallback for such an exit with no recorded token. The startup-syntax preflight reads the target's critical files from git's object store; when that read times out (a blobless install lazily fetches each blob) the preflight skips them like absent files and the post-move syntax check decides, so the run no longer fails as `subprocess_failed`. The update-lock refusal, the Git-operation refusal and the managed-install refusal fire before the run's receipt opens; they still write no receipt (the receipt store belongs to the update holding the lock) and record one row with that token, with `kind` `desktop` when the update marker names this run's Desktop hand-off (as its delegate or its hand-off partner), never merely because another update holds the marker. A git error that ended the checkout move reads `git_index_locked` only when git reports the index lock already exists; git refused permission to write it (or any file) reads `permission_denied`. A token is read only while the run has no apply mark, so a reason can never outlive the exit that recorded it. A run that committed and then was interrupted, or whose stashed local changes could not be re-applied, reads outcome `partial` (`interrupted` / `local_changes_parked`, `failed_stage` `apply` for the latter), never `failed`; owed follow-ups alone keep the run a `success` (contract C3). A run the pre-update interpreter finishes is parked with the token, the exit code, the stop reason's leading exception type (or one of Hermes' two fixed phrases) and the restart/user-action flags (never argv, paths or messages), so it classifies exactly as the same run finished in-process. A failed run whose every stage mark passed now reads `failed_stage` `verify` (the post-restart verification wrote `partial`) or `restart` (a skipped restart left the fleet owing one) instead of `other`; a `partial` run with a failed build or restart mark keeps that stage, and its verify stage row is failed only when the fleet has a stale or down row.
 
-#### [Fresh installs](#fresh-installs)Copy Anchor Link
+#### Fresh installs
 
 Metric
 
@@ -1024,8 +1012,6 @@ installer (`install_sh`, `install_ps1`, `other`), outcome (`success`, `failed`),
 How often a fresh `install.sh` / `install.ps1` run succeeds, and at which stage and for which closed reason it fails. The installer runs before the consent question and never sends anything: a full run (not a single `--stage` / `-Stage` call, so the Desktop bootstrap installer's per-stage calls are not counted) leaves one small local file under `$HERMES_HOME/telemetry/shared_metrics/pending_installs/` holding only these tokens, a random id and the start/finish times (never the error text, paths, URLs or host names). A later Hermes start in that agent counts it once, and only when collection is on at that moment; a start with collection off, or any opt-out answer, deletes the files unreported. With sending on, the row is recorded only on a UTC day whose package the send consent gate can pass, that is when a send consent window opened at or before 00:00 UTC that day: an opt-in given during the install itself (the setup stage) opens the window mid-day, so the receipt waits for the first start on a later day instead of landing in the opt-in day's package, which is never sent. With collection on and sending off the row is recorded at the first start and stays on this machine. A receipt that no start counted within 7 days is deleted unreported, so an old install is never counted under a later Hermes version; an unreadable receipt is deleted too. A Ctrl-C, SIGTERM or closed terminal (SIGHUP) that stops the install reads `interrupted`, even when the stage's child caught it and exited with its own error; a Ctrl-C a stage handles and recovers from (setup's provider picker) does not stop the install. So a failed install is counted only once a later install or Hermes start in the same agent succeeds with collection on; a failed install that is never followed by one is never counted.
 
 Local state is written under:
-
-Copy Text
 
 ```
 $HERMES_HOME/telemetry/shared_metrics/metrics.sqlite3
@@ -1042,18 +1028,16 @@ Remote delivery is opt-in and off by default. Reusing the persistent local ident
 
 The install identity is scoped to one `HERMES_HOME`. To reset it, stop Hermes processes and remove `$HERMES_HOME/telemetry/shared_metrics`. This deliberately removes the old identity, aggregate database, and queued local packages together; the next consented session creates a new identity. Disabling shared metrics stops new collection but does not silently delete previously collected local state.
 
-### [Install origin and Desktop pre-apply stage](#install-origin-and-prepare-stage)Copy Anchor Link
+### Install origin and Desktop pre-apply stage
 
 Added inside package schema v4, additive only.
 
 -   `hermes.extension.install.count` gains `origin`: who asked for the install. `user` (a CLI command, a slash command, a dashboard / Desktop / TUI click, the MCP add forms), `agent` (the agent's `manage_catalog` / `manage_connections` tools), `default` (the default-plugins pass that installs `default: true` catalog plugins into every home), `migration` (the left-core and memory-provider migrations), `dependency`, `repair`, else `unknown`. The outermost caller names it, so an agent tool driving the user-facing install path stays `agent`. Reliability is still measured over every origin; deliberate adoption is the `user` + `agent` rows. MCP servers that the connectors tool installs (plain and OAuth) and servers an OAuth sign-in adds from the dashboard or Desktop are now counted once at their terminal outcome (`success` at the config commit, `failed` with the probe's class); a sign-in for a server already configured is not an install, and a cancel before the commit is neither. Server names still read `custom`. Legacy shape: rows without `origin` (and the older rows without `failure_class` / `registry`) still validate and drain.
 -   `hermes.update.run` `failed_stage` gains `prepare` for Desktop packaged self-updates: the run died in the checks the updater runs on the download BEFORE the installer starts. Earlier Desktop builds reported that step as `verify`, so `verify` rows from older clients are ambiguous between pre- and post-apply and are not relabelled. A Desktop failure still reads `failure_class` `unknown`; `hermes update` keeps `interrupted` as its own failure class.
 
-## [Smoke Test](#smoke-test)Copy Anchor Link
+## Smoke Test
 
 Run a real Hermes CLI turn against the deterministic local model server:
-
-Copy Text
 
 ```
 ./.venv/bin/python scripts/smoke_nemo_relay_shared_metrics.py
@@ -1063,7 +1047,7 @@ The script uses the installed `nemo-relay` dependency by default. Pass `--relay-
 
 The smoke has the local model request a real `read_file` tool call before its final response, then drives create, load, reuse, patch, edit, stale, archive, restore, and install skill transitions through the installed Relay binding. It verifies model, provider, task, tool, and skill counters in SQLite, validates all exported delta packages against the closed schema, verifies the pseudonymous client-active counter, and checks that prompt, response, tool-call ID, tool-result, and skill-name canaries are absent from the packages.
 
-## [Appendix A: Remote Exporter Decisions (Phase 2)](#appendix-a-remote-exporter-decisions-phase-2)Copy Anchor Link
+## Appendix A: Remote Exporter Decisions (Phase 2)
 
 Status: **implemented.** This appendix answers the product and privacy questions that "Current Slices" defers to a future remote exporter. It records what was decided and why, so the reasoning survives the implementation.
 
@@ -1071,11 +1055,9 @@ Sending is off by default and requires both `telemetry.shared_metrics.enabled` a
 
 The exporter sends the package files already written under `$HERMES_HOME/telemetry/shared_metrics/outbox/` to the Hermes telemetry ingest service. That service validates only the envelope (`schema_version` plus a UUID `package_id`) and stores the body verbatim in S3.
 
-### [A.1 Consent](#a1-consent)Copy Anchor Link
+### A.1 Consent
 
 Transmission is a **separate opt-in** from collection, under a new config key:
-
-Copy Text
 
 ```
 telemetry:
@@ -1124,7 +1106,7 @@ The gate is on the **period**, not on the package's creation time. One period is
 
 Local history can be up to 30 days old, and that data was collected under a promise that nothing is uploaded. Honouring consent forward-only costs at most 30 days of backlog we never had permission to send.
 
-### [A.2 Identity scope — the stable install\_id is transmitted as-is](#a2-identity-scope--the-stable-install_id-is-transmitted-as-is)Copy Anchor Link
+### A.2 Identity scope — the stable install\_id is transmitted as-is
 
 **Decision record.** The original design of this exporter (and revisions 1–8 of this appendix) transmitted a keyed pseudonym instead of the identifier: `HMAC-SHA256(key = locally-held rotating salt, message = install_id)`, with the salt rotating every 30 days. On **2026-08-27**, before the feature shipped (zero consented users, zero production transmissions), the product owner decided the analytical need is a **stable cross-window identity** — retention curves, longitudinal install behaviour — which rotation by design destroys. The pseudonymization layer was removed in full rather than weakened in place.
 
@@ -1142,7 +1124,7 @@ Consequences stated plainly rather than papered over:
 
 **Byte-identical resends still hold.** The transmitted id is recorded on the row (`sent_install_id`) when the package is first prepared, and the wire body is always rebuilt from that recorded value, so a retry rebuilds identical bytes. The contract requires this: resending a `package_id` with different content is undefined behaviour. (With a stable id the recorded copy is no longer load-bearing against rotation — it remains as the audit column and as cheap insurance against any future change to identity semantics.)
 
-### [A.3 Rotation — removed (decision record)](#a3-rotation--removed-decision-record)Copy Anchor Link
+### A.3 Rotation — removed (decision record)
 
 Salt rotation was deleted together with the derivation (product decision, 2026-08-27). This section is retained as a record of what the earlier design did and why the removal was accepted:
 
@@ -1152,7 +1134,7 @@ Salt rotation was deleted together with the derivation (product decision, 2026-0
 
 There is no salt in the store, no rotation schedule, and no derived identifier anywhere in the pipeline.
 
-### [A.4 Reset behavior](#a4-reset-behavior)Copy Anchor Link
+### A.4 Reset behavior
 
 Removing `$HERMES_HOME/telemetry/shared_metrics` still resets local identity, aggregates, and package files, exactly as documented above. Two honest qualifications now apply:
 
@@ -1165,12 +1147,12 @@ Turning sending off also **closes the consent window** — at the last moment co
 
 One deliberate upgrade-path consequence: packages exported under the pre-interval consent model (before `send_consent_windows` existed) predate the first recorded window and are therefore never transmitted after an upgrade. This is the fail-closed direction — re-importing the old moving day-stamp to release them would re-import the semantics five review rounds showed to be unsound — and it costs at most the undelivered backlog, never collected data.
 
-### [A.5 Retention](#a5-retention)Copy Anchor Link
+### A.5 Retention
 
 -   **Local:** unchanged — 30 days for successfully exported history, and pending deltas are kept until exported. Send state does **not** extend local retention: a package that could never be sent is still pruned at 30 days. Unbounded local growth against a permanently unreachable endpoint is a worse failure than losing metrics from an install that has been broken for a month.
 -   **Remote:** raw packages are retained in S3 without expiry in production and for 30 days in staging.
 
-### [A.6 Deletion](#a6-deletion)Copy Anchor Link
+### A.6 Deletion
 
 There is no remote deletion path in the v1 contract, and this appendix does not invent one. What a user can do:
 
@@ -1196,7 +1178,7 @@ Not self-service — requires an operator acting on the S3 bucket
 
 If a deletion-on-request obligation is ever taken on, the lookup path is now direct: the user's `install_id` (readable from their local store) is the key their data is stored under. Building the service-side delete API remains a new product decision, not an implementation detail.
 
-### [A.7 What the outbox directory is](#a7-what-the-outbox-directory-is)Copy Anchor Link
+### A.7 What the outbox directory is
 
 Recorded because it was misread once during Phase 2 planning, in a way that would have deleted user data.
 
@@ -1204,11 +1186,11 @@ The directory is **local history, not a send-queue**. `package_outbox` is the SQ
 
 The ingest contract says senders should delete a package from their outbox on `202`. **The exporter does not do this.** Deleting on acknowledgement would repurpose the user's 30-day local history as a transmission queue and destroy state they were promised. Send state lives in new columns on the `package_outbox` table instead; the files are untouched by transmission.
 
-### [A.8 Scope note](#a8-scope-note)Copy Anchor Link
+### A.8 Scope note
 
 The `install_id` field inside the package body is transmitted as the generator wrote it (rewritten from the row's frozen `sent_install_id`, which records the same value). No other payload field changes, nothing is added, and the service treats the whole body as opaque. Payload schema evolution therefore stays a sender-side concern, as before.
 
-### [A.9 Delivery health and the retry budget](#delivery-health)Copy Anchor Link
+### A.9 Delivery health and the retry budget
 
 -   **Transient failures never strand a package.** Transport errors, 5xx, 429 and 403/404 give their send claim back; `send_attempts` now counts only claims that never settled (the sender crashed or its lease lapsed mid-send). After 25 such claims the row becomes `send_state = 'expired'` with a warning, instead of staying `pending` and invisible until retention deletes it. Before this, about 6 hours of active use while offline (25 passes at the 15-minute floor) silently stranded every queued package.
 -   **Backoff grows, so an outage stays cheap.** A new additive `transient_failures` column doubles the per-package wait after each consecutive transient failure (15 minutes, 30 minutes, then hourly), and a package that already failed gets one request per pass instead of three, so a long outage costs at most one request an hour per queued package and a package goes out within an hour of the network coming back. A 429's `Retry-After` still applies to the first failure. Send consent is re-read before every POST, including in-pass retries.
@@ -1216,7 +1198,7 @@ The `install_id` field inside the package body is transmitted as the generator w
 -   **Health rows are not activity.** A period whose only unsent rows are `hermes.telemetry.delivery` opens no package; those rows ride the next package of the same day and resource, or are pruned with local history. Without this, each send would create the next day's package and an idle install would keep reporting itself active.
 -   **Legacy shapes.** Earlier clients send no `hermes.telemetry.delivery` rows and hold transient-failed packages as `pending` with `send_attempts` up to 25. Earlier readers of the same database ignore the new column and select only `send_state` NULL or `pending`, so they never resend an `expired` row.
 
-### [A.10 Desktop onboarding delivery (legacy shapes)](#a9-desktop-onboarding-delivery)Copy Anchor Link
+### A.10 Desktop onboarding delivery (legacy shapes)
 
 Decision record for `hermes.desktop.onboarding`. The row shape is unchanged (`step` x `event`, closed sets); one step value was added.
 
@@ -1250,16 +1232,14 @@ First message
 
 An older latch file still settles its step without a second row, and is deleted with the store claims when collection is turned off. Rows sent by older clients may lack steps lost to a failed emit and may count late opt-ins as `first_message`; they are not re-labelled. Nothing new is persisted before the consent answer, and the unacknowledged list is purged with the rest of the scope's local record on withdrawal.
 
-### [A.11 Desktop layout preferences](#a11-desktop-layout-preferences)Copy Anchor Link
+### A.11 Desktop layout preferences
 
 `hermes.desktop.layout` reports the last layout of an active day, not a history of changes. Counting only changes would miss people who keep the defaults. An open but untouched window contributes nothing. The existing `shared_metrics.desktop_connections` report carries the finished UTC day’s snapshot, so switching agents or machines does not add another count. It shares that report's consent checks, withdrawal handling and retry rules. Older clients may report connections without a layout; absence does not mean defaults.
 
 Only the four fields listed for `hermes.desktop.layout` and their fixed sets of values are allowed on this counter. It adds no raw settings, interaction timestamps, identifiers or other setting values. For each layout share, divide by layout reports for the same day and shell, not by all connection reports or all active agents. Two apps reporting through the same agent on the same day can count only once, so these are reporting app-days, not distinct people.
 
-### [A.12 Feature test groups](#a12-feature-test-groups)Copy Anchor Link
+### A.12 Feature test groups
 
 The group is one of three words on a row that was already sent, so it adds no package, request or identifier. It does change one thing: sharing can now affect which features a new install gets in its first weeks. The consent copy says so on the terminal and in Desktop. Installs that agreed under the earlier copy are normally over a day old when they receive this version, so they are never drawn and report `none`. The exception is an install that agreed and updated within its first day.
 
 The names of tests are a closed list in `shared_metrics_experiments.py`, matched by the package schema, so a new test cannot send anything without a schema change and its privacy review.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/relay-shared-metrics.md)

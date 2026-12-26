@@ -1,12 +1,10 @@
-# Social Media Content CalendarCopy Anchor Link
+# Social Media Content Calendar
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-social-media-content-calendar
 
-Copy MarkdownOpen in AI
-
 Plan multi-platform social campaigns: briefs to posting.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Related skills
 
 [`xurl`](/docs/user-guide/skills/bundled/social-media/social-media-xurl), [`humanizer`](/docs/user-guide/skills/bundled/creative/creative-humanizer)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Social Media Content Calendar](#social-media-content-calendar-1)Copy Anchor Link
+# Social Media Content Calendar
 
 Plan a concrete calendar across selected social platforms. This skill owns campaign structure, post briefs, channel adaptation, approvals, and publishing verification; platform skills such as `xurl` own API commands. For platforms without a connector, the verified handoff ends at approved drafts for the user's scheduler — say so rather than claiming publication.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   "Build next month's social calendar."
 -   "Turn this launch into posts for X, LinkedIn, Instagram, and TikTok."
@@ -59,37 +57,37 @@ Plan a concrete calendar across selected social platforms. This skill owns campa
 
 Don't use for: single one-off posts (use the platform skill directly).
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
-### [1\. Define campaign constraints](#1-define-campaign-constraints)Copy Anchor Link
+### 1\. Define campaign constraints
 
 Record objective, audience, offer/message, platforms, date range, cadence, voice, mandatory/prohibited claims, links, tracking convention, localization, and approval/publishing authority. Done when each proposed post has a clear business purpose.
 
-### [2\. Inventory source material](#2-inventory-source-material)Copy Anchor Link
+### 2\. Inventory source material
 
 Collect verified product facts, launches, articles, media, testimonials with permission, brand assets, and key dates using `read_file` and `web_extract`. Mark claim owners and expiration. Done when unsupported claims and missing assets are visible.
 
-### [3\. Build themes and calendar slots](#3-build-themes-and-calendar-slots)Copy Anchor Link
+### 3\. Build themes and calendar slots
 
 Create a balanced mix such as education, proof, product, community, event, behind-the-scenes, and conversation. Account for platform cadence and campaign milestones. Done when dates, platforms, themes, and objectives form a coherent calendar rather than duplicate cross-posts.
 
-### [4\. Write platform-specific briefs](#4-write-platform-specific-briefs)Copy Anchor Link
+### 4\. Write platform-specific briefs
 
 For each post specify hook, core message, format, copy length, CTA, link, asset dimensions/content, accessibility text, tags/mentions, and success metric. Adapt rather than copy-paste between platforms. Done when a creator can produce the asset without hidden context.
 
-### [5\. Draft copy and assets](#5-draft-copy-and-assets)Copy Anchor Link
+### 5\. Draft copy and assets
 
 Load `humanizer` for voice; generate visuals with the `image_generate` tool where assets are needed. Preserve factual claims and shared campaign identity while respecting platform norms. Done when every calendar slot has draft copy and asset status.
 
-### [6\. Run editorial and risk review](#6-run-editorial-and-risk-review)Copy Anchor Link
+### 6\. Run editorial and risk review
 
 Check factual accuracy, tone, repetition, rights/permissions, accessibility, disclosures, link destination, date relevance, and crisis sensitivity. Mark `draft`, `needs review`, or `approved`; do not publish from draft. Done when every post has a disposition and owner.
 
-### [7\. Schedule or hand off](#7-schedule-or-hand-off)Copy Anchor Link
+### 7\. Schedule or hand off
 
 Present the approval batch. Publish/schedule only approved posts using available platform skills (`xurl` for X); for platforms without a connector, deliver the approved package (copy, assets, timing) for the user's scheduling tool and mark those slots handed-off, not published. Read back scheduled time, account, content preview, and provider post/job ID for anything actually published. Done when the calendar reflects verified publishing or handoff status per slot.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Identical copy on every platform.
 -   Filling cadence with low-value repetitive posts.
@@ -97,11 +95,9 @@ Present the approval batch. Publish/schedule only approved posts using available
 -   Confusing generated asset completion with scheduled publication.
 -   Claiming "scheduled" for platforms where the handoff ended at drafts.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 -    Every post traces to a campaign objective and a verified claim inventory.
 -    No post was published from `draft` or `needs review` state.
 -    Published slots have provider-confirmed IDs; handed-off slots are marked as such.
 -    Rights, permissions, and disclosures checked before any publish.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-social-media-content-calendar.md)

@@ -1,8 +1,6 @@
-# Pipe Script Output to Messaging PlatformsCopy Anchor Link
+# Pipe Script Output to Messaging Platforms
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/pipe-script-output
-
-Copy MarkdownOpen in AI
 
 `hermes send` is a small, scriptable CLI that pushes a message to any messaging platform Hermes is already configured for. Think of it as a cross-platform `curl` for notifications — you don't need a running gateway, you don't need an LLM, and you don't need to re-paste bot tokens into each of your scripts.
 
@@ -18,9 +16,7 @@ The command reuses the same credentials and platform adapters that `hermes gatew
 
 * * *
 
-## [Quick Start](#quick-start)Copy Anchor Link
-
-Copy Text
+## Quick Start
 
 ```
 # Plain text to the home channel for a platform
@@ -49,13 +45,11 @@ hermes send --list telegram
 
 For a native WhatsApp group mention, pass `--mention` once per person and include the matching `@number` in the text. Plain text alone does not notify them. This flag is WhatsApp-only.
 
-Copy Text
-
 ```
 hermes send --to whatsapp:GROUP@g.us --mention 15551234567 "@15551234567 hello"
 ```
 
-## [Argument Reference](#argument-reference)Copy Anchor Link
+## Argument Reference
 
 Flag
 
@@ -93,7 +87,7 @@ Emit the raw JSON result of the send.
 
 Show the built-in help text.
 
-### [Target Formats](#target-formats)Copy Anchor Link
+### Target Formats
 
 Format
 
@@ -133,7 +127,7 @@ Phone-addressed platforms: Signal, SMS, WhatsApp
 
 Any platform Hermes ships adapters for works as a target: `telegram`, `discord`, `slack`, `signal`, `sms`, `whatsapp`, `matrix`, `mattermost`, `feishu`, `dingtalk`, `wecom`, `weixin`, `email`, and others.
 
-### [Exit Codes](#exit-codes)Copy Anchor Link
+### Exit Codes
 
 Code
 
@@ -155,7 +149,7 @@ Exit codes follow the standard Unix convention so your scripts can branch on the
 
 * * *
 
-## [Message Body Resolution](#message-body-resolution)Copy Anchor Link
+## Message Body Resolution
 
 `hermes send` resolves the message body in this order:
 
@@ -167,13 +161,11 @@ When stdin is a TTY (no pipe), Hermes does **not** wait for input — you'll get
 
 * * *
 
-## [Real-World Examples](#real-world-examples)Copy Anchor Link
+## Real-World Examples
 
-### [Monitoring: Memory / Disk Alerts](#monitoring-memory--disk-alerts)Copy Anchor Link
+### Monitoring: Memory / Disk Alerts
 
 Replace ad-hoc `curl https://api.telegram.org/...` calls in your watchdogs with a single portable line:
-
-Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -190,9 +182,7 @@ Don't alert the gateway about itself
 
 For watchdogs that might fire when the gateway itself is struggling (OOM alerts, disk-full alerts), keep using a minimal `curl` call instead of `hermes send`. If the Python interpreter can't load because the box is thrashing, you still want that alert to go out.
 
-### [CI / CD: Build and Test Results](#ci--cd-build-and-test-results)Copy Anchor Link
-
-Copy Text
+### CI / CD: Build and Test Results
 
 ```
 # In .github/workflows/deploy.yml or any CI script
@@ -205,9 +195,7 @@ else
 fi
 ```
 
-### [Cron: Daily Report](#cron-daily-report)Copy Anchor Link
-
-Copy Text
+### Cron: Daily Report
 
 ```
 # Crontab entry
@@ -216,9 +204,7 @@ Copy Text
       --to telegram --subject "Daily metrics $(date +%Y-%m-%d)"
 ```
 
-### [Long-Running Tasks: Ping When Done](#long-running-tasks-ping-when-done)Copy Anchor Link
-
-Copy Text
+### Long-Running Tasks: Ping When Done
 
 ```
 ./train.py --epochs 200 && \
@@ -226,9 +212,7 @@ Copy Text
   hermes send --to telegram "training failed (exit $?)"
 ```
 
-### [Scripting with `--json` and `--quiet`](#scripting-with---json-and---quiet)Copy Anchor Link
-
-Copy Text
+### Scripting with `--json` and `--quiet`
 
 ```
 # Hard-fail a script if delivery fails; don't clutter logs on success
@@ -244,7 +228,7 @@ msg_id=$(hermes send --to discord:#ops --json "build started" \
 
 * * *
 
-## [Does `hermes send` Need the Gateway Running?](#does-hermes-send-need-the-gateway-running)Copy Anchor Link
+## Does `hermes send` Need the Gateway Running?
 
 **Usually no.** For any bot-token platform — Telegram, Discord, Slack, Signal, SMS, WhatsApp Cloud API, and most others — `hermes send` calls the platform's REST endpoint directly using credentials from `~/.hermes/.env` and `~/.hermes/config.yaml` (or the equivalent files under your resolved Hermes home — `%LOCALAPPDATA%\hermes` on Windows, or the agent directory when `HERMES_HOME` / `-p` is set). It's a standalone subprocess that exits as soon as the message is delivered.
 
@@ -254,11 +238,9 @@ A live gateway is only required for **plugin platforms** that rely on a persiste
 
 * * *
 
-## [Listing and Discovering Targets](#listing-and-discovering-targets)Copy Anchor Link
+## Listing and Discovering Targets
 
 Before sending to a specific channel, you can inspect what's available:
-
-Copy Text
 
 ```
 # Every target across every configured platform
@@ -277,7 +259,7 @@ Human-friendly names (`discord:#ops`, `slack:#engineering`) are resolved against
 
 * * *
 
-## [Comparison with Other Approaches](#comparison-with-other-approaches)Copy Anchor Link
+## Comparison with Other Approaches
 
 Approach
 
@@ -323,10 +305,8 @@ Scheduled agent tasks
 
 * * *
 
-## [Related](#related)Copy Anchor Link
+## Related
 
 -   [Automate Anything with Cron](/docs/guides/automate-with-cron) — scheduled jobs whose output auto-delivers to any platform.
 -   [Gateway Internals](/docs/developer-guide/gateway-internals) — the delivery router that `hermes send` shares with cron delivery.
 -   [Messaging Platform Setup](/docs/user-guide/messaging) — one-time configuration for each platform.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/pipe-script-output.md)

@@ -1,12 +1,10 @@
-# Baoyu ComicCopy Anchor Link
+# Baoyu Comic
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-baoyu-comic
 
-Copy MarkdownOpen in AI
-
 Knowledge comics (知识漫画): educational, biography, tutorial.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,23 +34,23 @@ Tags
 
 `comic`, `knowledge-comic`, `creative`, `image-generation`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Knowledge Comic Creator](#knowledge-comic-creator)Copy Anchor Link
+# Knowledge Comic Creator
 
 Adapted from [baoyu-comic](https://github.com/JimLiu/baoyu-skills) for Hermes Agent's tool ecosystem.
 
 Create original knowledge comics with flexible art style × tone combinations.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Trigger this skill when the user asks to create a knowledge/educational comic, biography comic, tutorial comic, or uses terms like "知识漫画", "教育漫画", or "Logicomix-style". The user provides content (text, file path, URL, or topic) and optionally specifies art style, tone, layout, aspect ratio, or language.
 
-## [Reference Images](#reference-images)Copy Anchor Link
+## Reference Images
 
 Hermes' `image_generate` tool is **prompt-only** — it accepts a text prompt and an aspect ratio, and returns an image URL. It does **NOT** accept reference images. When the user supplies a reference image, use it to **extract traits in text** that get embedded in every page prompt:
 
@@ -82,8 +80,6 @@ Extract scene composition or subject notes and append to the relevant page(s)
 
 **Record in each page's prompt frontmatter** when refs exist:
 
-Copy Text
-
 ```
 references:
   - ref_id: 01
@@ -94,9 +90,9 @@ references:
 
 Character consistency is driven by **text descriptions** in `characters/characters.md` (written in Step 3) that get embedded inline in every page prompt (Step 5). The optional PNG character sheet generated in Step 7.1 is a human-facing review artifact, not an input to `image_generate`.
 
-## [Options](#options)Copy Anchor Link
+## Options
 
-### [Visual Dimensions](#visual-dimensions)Copy Anchor Link
+### Visual Dimensions
 
 Option
 
@@ -140,7 +136,7 @@ File paths
 
 Reference images used for style / palette trait extraction (not passed to the image model). See [Reference Images](#reference-images) above.
 
-### [Partial Workflow Options](#partial-workflow-options)Copy Anchor Link
+### Partial Workflow Options
 
 Option
 
@@ -164,7 +160,7 @@ Regenerate specific page(s) only (e.g., `3` or `2,5,8`)
 
 Details: [references/partial-workflows.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md)
 
-### [Art, Tone & Preset Catalogue](#art-tone--preset-catalogue)Copy Anchor Link
+### Art, Tone & Preset Catalogue
 
 -   **Art styles** (6): `ligne-claire`, `manga`, `realistic`, `ink-brush`, `chalk`, `minimalist`. Full definitions at `references/art-styles/<style>.md`.
     
@@ -213,7 +209,7 @@ Details: [references/partial-workflows.md](https://github.com/NousResearch/herme
 -   **Compatibility matrix** and **content-signal → preset** table live in [references/auto-selection.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md). Read it before recommending combinations in Step 2.
     
 
-## [File Structure](#file-structure)Copy Anchor Link
+## File Structure
 
 Output directory: `comic/{topic-slug}/`
 
@@ -258,7 +254,7 @@ Generated images (downloaded from `image_generate`)
 
 User-supplied reference images (optional, for provenance)
 
-## [Language Handling](#language-handling)Copy Anchor Link
+## Language Handling
 
 **Detection Priority**:
 
@@ -275,11 +271,9 @@ User-supplied reference images (optional, for provenance)
 
 Technical terms remain in English.
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
-### [Progress Checklist](#progress-checklist)Copy Anchor Link
-
-Copy Text
+### Progress Checklist
 
 ```
 Comic Progress:
@@ -297,15 +291,13 @@ Comic Progress:
 - [ ] Step 8: Completion report
 ```
 
-### [Flow](#flow)Copy Anchor Link
-
-Copy Text
+### Flow
 
 ```
 Input → Analyze → [Check Existing?] → [Confirm: Style + Reviews] → Storyboard → [Review?] → Prompts → [Review?] → Images → Complete
 ```
 
-### [Step Summary](#step-summary)Copy Anchor Link
+### Step Summary
 
 Step
 
@@ -373,7 +365,7 @@ Completion report
 
 Summary
 
-### [User Questions](#user-questions)Copy Anchor Link
+### User Questions
 
 Use the `clarify` tool to confirm options. Put independent questions in one `questions` array (up to 5); ask separately any question whose options depend on an earlier answer. See [references/workflow.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md) for the full Step 2 question set.
 
@@ -383,7 +375,7 @@ Use the `clarify` tool to confirm options. Put independent questions in one `que
 -   **Surface the default to the user visibly** in your next message so they have a chance to correct it: e.g. `"Style: defaulted to ohmsha preset (clarify timed out). Say the word to switch."` — an unreported default is indistinguishable from never having asked.
 -   Do NOT collapse Step 2 into a single "use all defaults" pass after one timeout. If the user is genuinely absent, they will be equally absent for all five questions — but they can correct visible defaults when they return, and cannot correct invisible ones.
 
-### [Step 7: Image Generation](#step-7-image-generation)Copy Anchor Link
+### Step 7: Image Generation
 
 Use Hermes' built-in `image_generate` tool for all image rendering. Its schema accepts only `prompt` and `aspect_ratio` (`landscape` | `portrait` | `square`); it **returns a URL**, not a local file. Every generated page or character sheet must therefore be downloaded to the output directory.
 
@@ -423,7 +415,7 @@ Storyboard ratio
 
 Full step-by-step workflow (analysis, storyboard, review gates, regeneration variants): [references/workflow.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/workflow.md).
 
-## [References](#references)Copy Anchor Link
+## References
 
 **Core Templates**:
 
@@ -445,7 +437,7 @@ Full step-by-step workflow (analysis, storyboard, review gates, regeneration var
 -   [auto-selection.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/auto-selection.md) - Content signal analysis
 -   [partial-workflows.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/creative/baoyu-comic/references/partial-workflows.md) - Partial workflow options
 
-## [Page Modification](#page-modification)Copy Anchor Link
+## Page Modification
 
 Action
 
@@ -465,7 +457,7 @@ Remove files → renumber subsequent → update storyboard
 
 **IMPORTANT**: When updating pages, ALWAYS update the prompt file (`prompts/NN-{cover|page}-[slug].md`) FIRST before regenerating. This ensures changes are documented and reproducible.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Image generation: 10-30 seconds per page; auto-retry once on failure
 -   **Always download** the URL returned by `image_generate` to a local PNG — downstream tooling (and the user's review) expects files in the output directory, not ephemeral URLs
@@ -475,5 +467,3 @@ Remove files → renumber subsequent → update storyboard
 -   **Steps 4/6 conditional** - only if user requested in Step 2
 -   **Step 7.1 character sheet** - recommended for multi-page comics, optional for simple presets. The PNG is a review/regeneration aid; page prompts (written in Step 5) use the text descriptions in `characters/characters.md`, not the PNG. `image_generate` does not accept images as visual input
 -   **Strip secrets** — scan source content for API keys, tokens, or credentials before writing any output file
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-baoyu-comic.md)

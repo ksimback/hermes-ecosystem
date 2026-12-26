@@ -1,12 +1,10 @@
-# SessionsCopy Anchor Link
+# Sessions
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/sessions
 
-Copy MarkdownOpen in AI
-
 Hermes Agent automatically saves every conversation as a session. Sessions enable conversation resume, cross-session search, and full conversation history management.
 
-## [How Sessions Work](#how-sessions-work)Copy Anchor Link
+## How Sessions Work
 
 Every conversation — whether from the CLI, Telegram, Discord, Slack, WhatsApp, Signal, Matrix, Teams, or any other messaging platform — is stored as a session with full message history. Sessions are tracked in:
 
@@ -23,7 +21,7 @@ The SQLite database stores:
 -   Timestamps (started\_at, ended\_at)
 -   Parent session ID (for compression-triggered session splitting)
 
-### [Authenticated gateway session access and attribution](#authenticated-gateway-session-access-and-attribution)Copy Anchor Link
+### Authenticated gateway session access and attribution
 
 The gateway owns execution; a client does not own the running agent. Verified operators of the same agent can attach to canonical local CLI, TUI, or Desktop sessions created through another operator authentication method. For example, a native local operator and an authenticated dashboard operator can access the same conversation without creating another runtime. Closing a client connection detaches that client; accepted work remains with the gateway.
 
@@ -35,7 +33,7 @@ Older remote sessions whose receipts contain only a bare subject cannot establis
 
 Cross-device attachment also requires a supported, authenticated route to the same gateway. Shared operator access does not itself expose a remote listener or add OpenAI-compatible API continuation of local sessions. A gateway crash is different from a client disconnect: interrupted work becomes `unknown` rather than being automatically replayed, and may need resolution before queued followers proceed.
 
-### [What Counts Toward Context](#what-counts-toward-context)Copy Anchor Link
+### What Counts Toward Context
 
 Hermes stores session history so it can resume conversations, but it does not keep re-sending every byte it has ever handled. On each turn, the model sees the selected system prompt, the current conversation window, and any content Hermes explicitly injects for that turn.
 
@@ -54,7 +52,7 @@ tip
 
 Use `/compress` when a session gets long, `/new` for a fresh thread, and `hermes sessions prune` only when you want to delete old ended sessions from storage. If `state.db` has simply grown large, start with the non-destructive option first: `hermes sessions optimize` merges FTS5 index segments and VACUUMs the database without touching any session data. With the gateway running, `prune` asks the gateway to delete the sessions it selected. `optimize`, and `prune` with no gateway running, refuse while another Hermes process (Desktop, dashboard, cron) holds `state.db`. Stop it first, or pass `--force`; see [Session storage recovery](/docs/user-guide/session-storage-recovery). Compression reduces the active context; it is not a privacy delete. Pass a name to `/new` (e.g. `/new payments-refactor`) to set the new session's initial title up front — useful for finding it later with `/resume <name>` or in the bare `/resume` list.
 
-### [Session Sources](#session-sources)Copy Anchor Link
+### Session Sources
 
 Each session is tagged with its source platform:
 
@@ -164,13 +162,11 @@ Third-party integrations (`--source tool`), hidden from session pickers
 
 A session compressed mid-conversation continues under the same source: the compression child of a `--source tool` or `oneshot` run is tagged the same way, so it inherits the same picker visibility.
 
-## [CLI Session Resume](#cli-session-resume)Copy Anchor Link
+## CLI Session Resume
 
 Resume previous conversations from the CLI using `--continue` or `--resume`:
 
-### [Continue Last Session](#continue-last-session)Copy Anchor Link
-
-Copy Text
+### Continue Last Session
 
 ```
 # Resume the most recent CLI session
@@ -184,15 +180,13 @@ hermes chat -c
 
 This looks up the most recent `cli` session from the SQLite database and loads its full conversation history.
 
-#### [Per-Terminal Continue](#per-terminal-continue)Copy Anchor Link
+#### Per-Terminal Continue
 
 A bare `-c` is terminal-aware: each CLI session drops a small breadcrumb file under `~/.hermes/terminal-sessions/` keyed by the terminal it runs in (tty device, tmux pane, kitty window, wezterm pane, Zellij pane, Windows Terminal session, ...). When you run `hermes -c` again in the _same_ terminal, Hermes resumes that terminal's own session — so two panes side by side each continue their own conversation instead of both grabbing the globally most-recent one. If there's no breadcrumb for the terminal (first use, deleted session, or a stale breadcrumb older than 30 days), `-c` falls back to the most-recent-session behavior. `-c "name"` and `--resume` are unaffected. Disable with `session.terminal_continue: false` in `config.yaml`.
 
-### [Resume by Name](#resume-by-name)Copy Anchor Link
+### Resume by Name
 
 If you've given a session a title (see [Session Naming](#session-naming) below), you can resume it by name:
-
-Copy Text
 
 ```
 # Resume a named session
@@ -203,9 +197,7 @@ hermes -c "my project"
 hermes -c "my project"   # → resumes "my project #3"
 ```
 
-### [Resume Specific Session](#resume-specific-session)Copy Anchor Link
-
-Copy Text
+### Resume Specific Session
 
 ```
 # Resume a specific session by ID
@@ -228,11 +220,9 @@ note
 
 `latest` is a reserved keyword for `--resume`. A session literally titled "latest" is still reachable by its ID or via `-c latest` (title match).
 
-### [Resume in a Specific Directory](#resume-in-a-specific-directory)Copy Anchor Link
+### Resume in a Specific Directory
 
 Pass `--in <dir>` to change into a directory before starting or resuming. Combined with `--resume latest` (or `-c`), the most recent session for that directory's workspace is picked — no need to `cd` first or remember session IDs:
-
-Copy Text
 
 ```
 # Resume the latest session that belongs to ./my-project
@@ -244,11 +234,9 @@ hermes --tui --resume latest --in ./my-project
 
 `--in` also pins the session to that directory: the resumed session's recorded working directory is not restored (as if `--no-restore-cwd` were passed).
 
-### [Resume Restores the Working Directory](#resume-restores-the-working-directory)Copy Anchor Link
+### Resume Restores the Working Directory
 
 Resuming a CLI session also `cd`s back into the session's recorded working directory (its git repo root or project dir), so the conversation picks up in the workspace it belonged to. If you'd rather stay where you are, pass `--no-restore-cwd`:
-
-Copy Text
 
 ```
 hermes --resume 20250305_091523_a1b2c3 --no-restore-cwd
@@ -258,18 +246,16 @@ A `↪ restored workspace dir: …` line confirms the switch. Restore failures n
 
 Resuming an idle session picks up the agent's current config: toolsets, MCP servers, `terminal` settings, `max_turns`, checkpoints and the default reasoning effort. The session keeps its model, its launch flags and any `/reasoning` or workspace change you made. Side-task models (the `auxiliary:` section: compression, vision, title generation and the other helper calls) always come from the agent's current `config.yaml`, with their keys and the `providers:` entries they name, so an edit reaches existing sessions from their next side-task call. A session started with `--ignore-user-config` or `--safe-mode` never reads them. Any difference starts a new prompt-cache prefix, so the first turn after the resume costs more. A change to the `terminal` settings, even an unrelated one like `terminal.timeout`, also resets an earlier `cd` to the session's directory.
 
-### [Filtering Sessions by Workspace](#filtering-sessions-by-workspace)Copy Anchor Link
+### Filtering Sessions by Workspace
 
 `hermes sessions list` accepts `--workspace <needle>` to show only sessions whose workspace key (git repo root, else cwd) matches — by path substring or exact directory basename:
-
-Copy Text
 
 ```
 hermes sessions list --workspace my-project
 hermes sessions list --workspace ~/code/hermes-agent
 ```
 
-### [Conversation Recap on Resume](#conversation-recap-on-resume)Copy Anchor Link
+### Conversation Recap on Resume
 
 When you resume a session, Hermes displays a compact recap of the previous conversation in a styled panel before the input prompt:
 
@@ -288,8 +274,6 @@ The recap:
 
 To disable the recap and keep the minimal one-liner behavior, set in `~/.hermes/config.yaml`:
 
-Copy Text
-
 ```
 display:
   resume_display: minimal   # default: full
@@ -299,15 +283,13 @@ tip
 
 Session IDs follow the format `YYYYMMDD_HHMMSS_<hex>` — CLI/TUI sessions use a 6-char hex suffix (e.g. `20250305_091523_a1b2c3`), gateway sessions use an 8-char suffix (e.g. `20250305_091523_a1b2c3d4`). You can resume by ID (full or unique prefix) or by title — both work with `-c` and `-r`.
 
-## [One Session on Several Surfaces](#one-session-on-several-surfaces)Copy Anchor Link
+## One Session on Several Surfaces
 
 The gateway owns a session, so the same conversation can be open in a classic `hermes` terminal, the TUI and Desktop at once, and a turn sent from any of them joins one history. A classic terminal shows the turns another surface sends while it is open: under a dim `── continued on Desktop ──` line (the surface the sender's app announced; `── continued elsewhere ──` when it named none) it prints that turn's prompt, its tool calls and its reply, whether the terminal sits at its prompt or is waiting for its own message to run after that turn. Turns the gateway runs for an automation (a background-process result, for example) keep their own notice line instead. A turn that was already running when the terminal attached is not shown as it finishes; resuming the session again shows it in the recap.
 
-## [Cross-Platform Handoff](#cross-platform-handoff)Copy Anchor Link
+## Cross-Platform Handoff
 
 Use `/handoff <platform>` from a CLI session to transfer the live conversation to a messaging platform's home channel. The agent picks up exactly where the CLI left off — same session id, full role-aware transcript, tool calls and all.
-
-Copy Text
 
 ```
 # Inside a CLI session
@@ -331,8 +313,6 @@ What happens:
     
 5.  When the gateway acknowledges success, the CLI prints a `/resume` hint and exits cleanly:
     
-    Copy Text
-    
     ```
     ↻ Handoff complete. The session is now active on telegram.
       Resume it on this CLI later with: /resume my-session-title
@@ -353,21 +333,19 @@ What happens:
 
 **Limitation worth knowing:** for non-thread-capable platforms with multi-user group home channels, the synthetic turn keys as a DM-style session. This works for self-DM home channels (the typical setup) but isn't ideal for genuinely shared group chats. Threading covers Telegram / Discord / Slack / Matrix — by far the common case — so most setups never hit this.
 
-## [Session Naming](#session-naming)Copy Anchor Link
+## Session Naming
 
 Give sessions human-readable titles so you can find and resume them easily.
 
-### [Auto-Generated Titles](#auto-generated-titles)Copy Anchor Link
+### Auto-Generated Titles
 
 Hermes automatically generates a short descriptive title (3–7 words) for each session after the first exchange. This runs in a background thread using a fast auxiliary model, so it adds no latency. You'll see auto-generated titles when browsing sessions with `hermes sessions list` or `hermes sessions browse`.
 
 Auto-titling only fires once per session and is skipped if you've already set a title manually.
 
-### [Setting a Title Manually](#setting-a-title-manually)Copy Anchor Link
+### Setting a Title Manually
 
 Use the `/title` slash command inside any chat session (CLI or gateway):
-
-Copy Text
 
 ```
 /title my research project
@@ -377,24 +355,20 @@ The title is applied immediately. If the session hasn't been created in the data
 
 You can also rename existing sessions from the command line:
 
-Copy Text
-
 ```
 hermes sessions rename 20250305_091523_a1b2c3d4 "refactoring auth module"
 ```
 
-### [Title Rules](#title-rules)Copy Anchor Link
+### Title Rules
 
 -   **Unique** — no two sessions can share the same title
 -   **Max 100 characters** — keeps listing output clean
 -   **Sanitized** — control characters, zero-width chars, and RTL overrides are stripped automatically
 -   **Normal Unicode is fine** — emoji, CJK, accented characters all work
 
-### [Auto-Lineage on Compression](#auto-lineage-on-compression)Copy Anchor Link
+### Auto-Lineage on Compression
 
 When a session's context is compressed (manually via `/compress` or automatically), Hermes creates a new continuation session. If the original had a title, the new session automatically gets a numbered title:
-
-Copy Text
 
 ```
 "my project" → "my project #2" → "my project #3"
@@ -402,20 +376,18 @@ Copy Text
 
 When you resume by name (`hermes -c "my project"`), it automatically picks the most recent session in the lineage.
 
-### [/title in Messaging Platforms](#title-in-messaging-platforms)Copy Anchor Link
+### /title in Messaging Platforms
 
 The `/title` command works in all gateway platforms (Telegram, Discord, Slack, WhatsApp):
 
 -   `/title My Research` — set the session title
 -   `/title` — show the current title
 
-## [Session Management Commands](#session-management-commands)Copy Anchor Link
+## Session Management Commands
 
 Hermes provides a full set of session management commands via `hermes sessions`:
 
-### [List Sessions](#list-sessions)Copy Anchor Link
-
-Copy Text
+### List Sessions
 
 ```
 # Pick a recent conversation with the arrow keys and resume it (prints the list when not on a terminal)
@@ -440,8 +412,6 @@ When more sessions exist than `--limit` allows, the listing ends with a `… mor
 
 When sessions have titles, the output shows titles, previews, and relative timestamps:
 
-Copy Text
-
 ```
 Title                  Preview                                  Last Active   ID
 ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -452,8 +422,6 @@ my project #3          Can you check the test failures?          yesterday     2
 
 When no sessions have titles, a simpler format is used:
 
-Copy Text
-
 ```
 Preview                                            Last Active   Src    ID
 ──────────────────────────────────────────────────────────────────────────────────────
@@ -461,7 +429,7 @@ Help me refactor the auth module please             2h ago        cli    2025030
 What's the weather in Las Vegas?                    3d ago        tele   20250303_101500_f
 ```
 
-### [Export Sessions](#export-sessions)Copy Anchor Link
+### Export Sessions
 
 `hermes sessions export` is one surface for every export format, selected with `--format`:
 
@@ -499,9 +467,7 @@ Plus `--only user-prompts` for a prompts-only view (jsonl or md).
 
 All formats share the same selection knobs: `--session-id` for one session, or the full `prune`/`archive` filter set for bulk — `--older-than` / `--newer-than` / `--before` / `--after` (durations like `5h`/`2d`/`1w`, bare days, or ISO timestamps), `--source`, `--title`, `--model`, `--provider`, `--cwd`, `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`, `--user`, `--chat-id`, `--chat-type`, `--branch`, `--end-reason`. `--dry-run` previews the match set without writing. `--redact` scrubs secrets (API keys, tokens, credentials) from exported content on any format — recommended for anything you plan to share. Note: bulk filters match _ended_ sessions; unfiltered `export` dumps everything, including active ones.
 
-#### [JSONL (default)](#jsonl-default)Copy Anchor Link
-
-Copy Text
+#### JSONL (default)
 
 ```
 # Export all sessions to a JSONL file
@@ -527,11 +493,9 @@ Filtered exports include matching pinned and archived sessions. Pinning protects
 
 Each record also carries a `timings` block derived from the message timestamps, so a reader of an export attached to a bug report can tell a single long model gap from many small tool round-trips without reconstructing it by hand. It holds only ids, roles, counts and durations — `wall_clock_ms`, `largest_gap_ms`, `role_counts`, `tool_calls_emitted` and per-message `intervals` — never prompt text, tool arguments or results, so it survives `--redact` unchanged. Hermes does not persist a model/tool stopwatch, so `complete` is always `false`; when a session has no timestamped messages, `available` is `false` and `unavailable_reason` says why. The block is rebuilt on every export and ignored (and not counted toward size limits) on import.
 
-#### [HTML](#html)Copy Anchor Link
+#### HTML
 
 `--format html` writes a single self-contained HTML file — no remote dependencies — with styled message bubbles, collapsible tool output, and (for multi-session exports) a sidebar to switch between sessions:
-
-Copy Text
 
 ```
 # One session as a standalone HTML page
@@ -541,11 +505,9 @@ hermes sessions export --format html --session-id 20250305_091523_a1b2c3d4 trans
 hermes sessions export --format html --newer-than 1w --source telegram --redact archive.html
 ```
 
-#### [Prompts Only](#prompts-only)Copy Anchor Link
+#### Prompts Only
 
 `--only user-prompts` exports just the prompts you wrote — no assistant replies, tool output, or system context. Useful for building prompt libraries or reviewing what you asked:
-
-Copy Text
 
 ```
 # One JSONL record per prompt (session id, index, timestamp, text)
@@ -557,11 +519,9 @@ hermes sessions export - --session-id 20250305_091523_a1b2c3d4 --only user-promp
 
 Works with `--format jsonl` (default) or `md`, honors the same filters for bulk export, and combines with `--redact`.
 
-#### [Traces (HF Agent Trace Viewer)](#traces-hf-agent-trace-viewer)Copy Anchor Link
+#### Traces (HF Agent Trace Viewer)
 
 `--format trace` emits Claude Code JSONL — the transcript shape the Hugging Face Hub auto-detects for its [Agent Trace Viewer](https://huggingface.co/docs/hub/agent-traces). Write it locally, or add `--upload` to push it to your own private `hermes-traces` dataset (reads `HF_TOKEN`):
-
-Copy Text
 
 ```
 # Trace of the most recent session, to stdout
@@ -576,11 +536,9 @@ hermes sessions export --format trace --session-id 20250305_091523_a1b2c3d4 --up
 
 Trace exports are secret-redacted by default (they're meant to leave the machine); `--no-redact` opts out after manual review. `--upload` is private unless `--public`. Bulk trace export with filters writes one `<id>.trace.jsonl` per session.
 
-#### [Markdown / QMD](#markdown--qmd)Copy Anchor Link
+#### Markdown / QMD
 
 Pass `--format md` or `--format qmd` when you want a readable, file-based archive before hiding or deleting old sessions. Markdown/QMD exports write one file per session into a directory (default: `~/.hermes/session-exports`).
-
-Copy Text
 
 ```
 # Export one session to Markdown
@@ -604,9 +562,7 @@ hermes sessions export --format md --session-id 20250305_091523_a1b2c3d4 --delet
 
 Markdown/QMD export writes one `.md` or `.qmd` file per exported session plus a `manifest.jsonl` with the file path, message count, lineage ids, and SHA-256. Bulk export requires at least one filter; a bare bulk export is refused. `--delete-after-verified` is intentionally limited to `--session-id` and requires `--yes`. Because deleting a parent session also removes its delegate/subagent sessions, this mode exports and verifies each delegate in a separate file before deleting anything. Markdown/QMD files hold the full history shown by the session, including turns archived by in-place compaction. Deletion compares that exact display transcript and the delegate set again inside the same database transaction that performs the delete; any intervening append, rewrite, rewind, compaction, or delegate change refuses deletion. The same display-history rule applies to `--format html`, `--only user-prompts` (with either Markdown or JSONL output), and `/save md|html`. Full-session JSON/JSONL exports (`hermes sessions export` without `--only`) and `/save json` (CLI, messaging, TUI, Desktop) are backups of every stored row, archived rows included (see [Export Sessions](#export-sessions)). `--redact` scrubs secrets (API keys, tokens, credentials) from message content and tool output before writing — recommended for any export you plan to share.
 
-### [Delete a Session](#delete-a-session)Copy Anchor Link
-
-Copy Text
+### Delete a Session
 
 ```
 # Delete a specific session (with confirmation)
@@ -620,9 +576,7 @@ Deleting a session that is still open in a running chat does not stop that chat:
 
 Deleting a session while a turn is actively executing or compressing is refused (exits with code 1) to prevent transcript loss under the live agent. Wait for the active turn or compression to complete before deleting.
 
-### [Rename a Session](#rename-a-session)Copy Anchor Link
-
-Copy Text
+### Rename a Session
 
 ```
 # Set or change a session's title
@@ -634,11 +588,9 @@ hermes sessions rename 20250305_091523_a1b2c3d4 debugging auth flow
 
 If the title is already in use by another session, an error is shown.
 
-### [Discard a Turn Lost in a Gateway Crash](#discard-a-turn-lost-in-a-gateway-crash)Copy Anchor Link
+### Discard a Turn Lost in a Gateway Crash
 
 If the gateway stops in the middle of a turn, that turn's outcome is unknown and it is never replayed. It blocks the session until you acknowledge it. Interactive `hermes chat --resume <id>` lists it and accepts `/discard <admission_id>`. A scripted `hermes chat --resume <id> -q` refuses with exit code 3 and submits nothing. To clear it from a script:
-
-Copy Text
 
 ```
 # Acknowledge every unknown (lost) turn on the session, then continue it
@@ -651,13 +603,11 @@ hermes sessions discard "debugging auth flow" --admission a9b59ad3ee914d75967def
 
 Without `--yes` the command asks for confirmation, and it refuses (exit code 2) when stdin is not a terminal. The lost input stays in the transcript. Some of its actions may already have run, so check their effects before you resend it. Inputs queued behind it run once it is discarded.
 
-### [Pin a Session](#pin-a-session)Copy Anchor Link
+### Pin a Session
 
 Pinning sets a durable "keep" flag: pinned sessions are exempt from the `sessions.auto_archive` stale sweep and always appear in listings. It is the same flag the Desktop sidebar's Pinned section uses — pin from either surface and both see it.
 
 Restoring a session export (the dashboard import, or an agent adopting a stranded session) keeps the pinned, archived and hidden flags, whether an archive came from the `sessions.auto_archive` sweep, and the chat's project filing. A restored pinned session stays exempt from retention cleanup, an adopted agent chat stays hidden, and a restored sweep archive still comes back when you resume it. A chat you detached from its folder's project stays detached; a chat filed into a project stays there when this agent has that project and it is not archived, and is otherwise filed by its folder again. Exports that predate these flags restore as ordinary, unpinned, visible sessions.
-
-Copy Text
 
 ```
 # Pin one or more sessions (unique ID prefixes work)
@@ -674,9 +624,7 @@ hermes sessions pinned
 hermes sessions pinned --json > pinned-sessions.json
 ```
 
-### [Prune Old Sessions](#prune-old-sessions)Copy Anchor Link
-
-Copy Text
+### Prune Old Sessions
 
 ```
 # Delete ended sessions inactive for 90 days (default)
@@ -726,8 +674,6 @@ Pinned sessions are protected: `prune` skips them unless you pass `--include-pin
 
 `--never-active` selects something different: gateway routing rows that were opened and never used (no messages, tokens, tool calls, or title) and are older than the age bound (`--older-than`, default 30 days). Ordinary prune only ever selects ended sessions, so it never reaches these rows.
 
-Copy Text
-
 ```
 hermes sessions prune --never-active --dry-run
 ```
@@ -738,11 +684,9 @@ info
 
 Pruning only deletes **ended** sessions (sessions that have been explicitly ended or auto-reset). Active sessions are never pruned. A conversation that compression split into several sessions is pruned as a unit: its older segments stay while any later segment does.
 
-### [Bulk-Archive Sessions](#bulk-archive-sessions)Copy Anchor Link
+### Bulk-Archive Sessions
 
 If you want sessions out of your listings without deleting anything, `hermes sessions archive` takes the same filters as `prune` but soft-hides matching sessions instead (sets the same archived flag as archiving a single session from the Desktop/Dashboard UI — messages and search stay intact):
-
-Copy Text
 
 ```
 # Archive everything from the last 5 hours (e.g. 75 CI smoke-test sessions)
@@ -754,8 +698,6 @@ hermes sessions archive --title "dry run" --yes
 ```
 
 Archive matches ended sessions by default. Desktop and other gateway-owned local sessions are never "ended", so the command tells you how many matching sessions it skipped as still open; add `--include-open` to archive them too (`prune` never deletes open sessions):
-
-Copy Text
 
 ```
 hermes sessions archive --title "Review Hermes" --include-open --yes
@@ -769,17 +711,13 @@ The idle sweep is off by default. Turn it on with `sessions.auto_archive: true`;
 
 Subagent runs started by `delegate_task` are left out of session lists by default. Set `sessions.show_subagents: true` to list them in the Desktop sidebar and dashboard, nested under the session that started them.
 
-### [Session Statistics](#session-statistics)Copy Anchor Link
-
-Copy Text
+### Session Statistics
 
 ```
 hermes sessions stats
 ```
 
 Output:
-
-Copy Text
 
 ```
 Total sessions: 142
@@ -792,13 +730,11 @@ Database size: 12.4 MB
 
 For deeper analytics — token usage, cost estimates, tool breakdown, and activity patterns — use [`hermes insights`](/docs/reference/cli-commands#hermes-insights).
 
-### [Refresh Prompts After an Agent Update](#refresh-prompts-after-a-profile-update)Copy Anchor Link
+### Refresh Prompts After an Agent Update
 
 A continuing session sends the same system prompt on every turn, the bytes it built on its first turn. Keeping those bytes fixed is what lets the provider reuse its prompt cache across a long conversation. The side effect: changes to `SOUL.md`, installed or edited skills, or project context files (`AGENTS.md` and friends) do not reach a session that is already running. A gateway restart does not change that, because the gateway restores each session's stored prompt. Until now the only way in was `/new`, which also drops the conversation.
 
 After updating an agent's prompt sources, ask its sessions to adopt them:
-
-Copy Text
 
 ```
 # Every session in the active profile (add -p <profile> for another one)
@@ -815,13 +751,11 @@ The command records a refresh request in the agent's `state.db` and prints how m
 -   **What gets rebuilt:** the whole system prompt goes through the normal builder, so memory and `USER.md` blocks also pick up their latest saved state on that turn. Tool definitions do not change. A session started after the request already has the new prompt and does not rebuild again.
 -   **Without the command** nothing changes: sessions keep replaying their stored prompt as before.
 
-### [Repair Stranded Gateway Sessions](#repair-stranded-gateway-sessions)Copy Anchor Link
+### Repair Stranded Gateway Sessions
 
 If a gateway conversation ever "jumps back in time" after a restart — resuming a days-old topic as though recent messages never happened — the live conversation may be stranded in a session row that lost its routing identity (the damage class fixed in the v0.21 session-continuity work; current versions prevent it by construction and self-heal at runtime).
 
 `hermes sessions repair-routing` finds message-bearing session rows with no routing identity and re-attaches each one to the conversation it continues — but only when the evidence is unambiguous:
-
-Copy Text
 
 ```
 # Report only — shows each orphan, the proposed adoption, and the evidence
@@ -844,13 +778,11 @@ Anything ambiguous (two candidate predecessors, two orphans claiming the same pr
 
 Repair is deliberately **not automatic**: if the chat has since built up a second history, choosing which thread it continues is your call. The stranded conversation stays readable via `/resume` and session search either way — routing is the only thing the repair changes. Back up first (`cp ~/.hermes/state.db ~/.hermes/state.db.bak`).
 
-### [Repair Degraded Stored Prompts](#repair-degraded-stored-prompts)Copy Anchor Link
+### Repair Degraded Stored Prompts
 
 Older builds affected by #122822 could let gateway hygiene or gateway `/compress` persist a detached maintenance agent's reduced-toolset system prompt over the live session. After the root fix in PR #122825 is installed, use `hermes sessions repair-prompts` to find rows that were already degraded.
 
 The scan is conservative: it only proposes a repair when the stored prompt is missing the `skill_manage` guidance line **and** the persisted `tools[]` pin contains `skill_manage` (which always emits that guidance). Rows with no readable pin, or with a `memory`\-only pin (which is also a legitimate `toolsets: [memory]` setup), are reported as **unverifiable** and are not changed by this scan; clear them explicitly by `SESSION_ID` if needed. A memory-only row also becomes repairable on its own: once the session is resumed, its `tools[]` pin re-pins the full tool surface, after which a scan sees `skill_manage` without that guidance line and clears it.
-
-Copy Text
 
 ```
 # Report verified candidates and unverifiable rows; writes nothing
@@ -876,11 +808,9 @@ Run the repair only after the #122822 root fix is present; otherwise a later mai
 
 A running gateway keeps each cached session's old prompt in memory, so restart the gateway after `--apply` (`hermes gateway restart`) for repaired rows to take effect.
 
-### [Repair State Crossed Between Agents](#repair-state-crossed-between-profiles)Copy Anchor Link
+### Repair State Crossed Between Agents
 
 Every agent owns one `state.db`, and every gateway session key names the agent that owns the conversation (`agent:main:…` for the default agent, `agent:<name>:…` for a named one). Older releases could leave the two disagreeing — a named agent's rows written into the default store, a child session inheriting from another agent's row, a routing row copied into the wrong store, a Telegram topic or `/voice` setting saved without the owning agent. Current versions put new state in the right place; `hermes sessions repair-profiles` settles what is already crossed.
-
-Copy Text
 
 ```
 # Report only — every store is scanned, nothing is written
@@ -931,11 +861,9 @@ Two cases are reported but never repaired without being told what they are: rows
 
 `--apply` refuses while a gateway owns any of the stores (it holds the routing index in memory and would write it back), and is safe to re-run: a second run finds nothing.
 
-### [Convert the Store Between WAL and DELETE Journal Mode](#convert-the-store-between-wal-and-delete-journal-mode)Copy Anchor Link
+### Convert the Store Between WAL and DELETE Journal Mode
 
 `database.journal_mode: delete` only applies to databases Hermes creates. An existing `state.db` that is already in WAL mode is **never** live-downgraded at open — other gateway, dashboard or cron processes may hold uncheckpointed WAL commits, and a downgrade underneath them destroys those commits — so Hermes keeps WAL and logs one `ERROR` per process telling you the configured `delete` did not apply. The self-service conversion is:
-
-Copy Text
 
 ```
 # stop every process using the profile's store first (gateway, dashboard, CLIs, cron)
@@ -946,11 +874,9 @@ hermes sessions set-journal-mode delete --db ~/.hermes/kanban.db   # another Her
 
 The command refuses — naming each PID and command — while any process still holds the file or its `-wal`/`-shm` sidecars, switches the mode without waiting out openers (a holder that appears mid-way makes SQLite refuse instead of racing it), and verifies the file header reports the new mode. It reminds you to set `database.journal_mode` to the same value when the config disagrees, because the next open re-applies the configured mode. The holder scan is local (open-file tables on Linux/macOS, the Restart Manager on Windows), so it cannot see a process in another container or VM sharing the volume. If the scan itself fails the command refuses because it cannot prove the store is quiet; `--force` waives only that case after you have stopped every Hermes process yourself — a process the scan does find is always refused. Enabling WAL is also refused when the store sits on a cross-VM filesystem (virtiofs/9p), where WAL shared memory corrupts silently.
 
-## [Importing Sessions from Claude Code and Codex CLI](#importing-sessions-from-claude-code-and-codex-cli)Copy Anchor Link
+## Importing Sessions from Claude Code and Codex CLI
 
 Started a conversation in another agent CLI? You can pull it into Hermes and continue it here. Hermes reads Claude Code's session logs (`~/.claude/projects/`, or `$CLAUDE_CONFIG_DIR/projects/` when Claude Code's config dir is relocated) and Codex CLI's rollouts (`~/.codex/sessions/`, or `$CODEX_HOME/sessions/`) — the foreign files are only read, never modified.
-
-Copy Text
 
 ```
 # Interactive picker across both tools, newest first
@@ -971,17 +897,15 @@ hermes --resume @codex
 
 What carries over: the ordered user/assistant conversation, with tool activity condensed to short `[ran tool: …]` notes inside assistant turns. System prompts, injected context, reasoning traces, and raw tool output are left behind — the import is a clean transcript, not a byte-for-byte replay.
 
-## [Session Search Tool](#session-search-tool)Copy Anchor Link
+## Session Search Tool
 
 The agent has a built-in `session_search` tool that performs full-text search across all past conversations using SQLite's FTS5 engine — and lets the agent scroll through any session it finds. It makes no LLM calls and returns views of actual messages from the DB rather than generating summaries.
 
-### [Four calling shapes](#four-calling-shapes)Copy Anchor Link
+### Four calling shapes
 
 The tool infers what you want from which arguments you set. There's no `mode` parameter.
 
 **1\. Discovery — pass `query`:**
-
-Copy Text
 
 ```
 session_search(query="auth refactor", limit=3)
@@ -1002,8 +926,6 @@ The top result reconstructs goal → match → resolution immediately. If anothe
 
 **2\. Scroll — pass `session_id` + `around_message_id`:**
 
-Copy Text
-
 ```
 session_search(session_id="20260510_174648_805cc2", around_message_id=590803, window=10)
 ```
@@ -1019,8 +941,6 @@ Typical wall time: 1–2ms per scroll call.
 
 **3\. Read — pass `session_id` without an anchor:**
 
-Copy Text
-
 ```
 session_search(session_id="20260510_174648_805cc2")
 ```
@@ -1029,15 +949,13 @@ Returns the whole session, or a bounded head/tail view for large sessions. This 
 
 **4\. Browse — no args:**
 
-Copy Text
-
 ```
 session_search()
 ```
 
 Returns recent sessions chronologically (titles, previews, timestamps). Useful when the user asks "what was I working on" without naming a topic.
 
-### [FTS5 query syntax](#fts5-query-syntax)Copy Anchor Link
+### FTS5 query syntax
 
 The keyword mode supports standard FTS5 query syntax:
 
@@ -1046,19 +964,19 @@ The keyword mode supports standard FTS5 query syntax:
 -   Boolean: `docker OR kubernetes`, `python NOT java`
 -   Prefix: `deploy*`
 
-### [Optional parameters](#optional-parameters)Copy Anchor Link
+### Optional parameters
 
 -   `sort` — `newest` or `oldest`, on top of FTS5 ranking. Omit for relevance-only ordering (the default; suitable for exploratory recall). Use `newest` for "where did we leave X" questions, `oldest` for "how did X start" questions.
 -   `detail` — `adaptive` (default) fully hydrates only the top discovery result; `full` hydrates every discovery result.
 -   `role_filter` — comma-separated roles to include. Discovery defaults to `user,assistant` (tool output is usually noise). Pass `user,assistant,tool` to include tool output (debugging tool behaviour) or `tool` to search tool output only.
 
-### [Who can search what](#who-can-search-what)Copy Anchor Link
+### Who can search what
 
 `session_search` reads the whole session store of the agent it runs in: every chat, from every platform and every user in that agent's allowlist. On a shared or family bot, anyone allowed to talk to it can ask the agent to find and read anyone else's conversations with it. Hermes does not separate users inside one agent (see `SECURITY.md` §2.6), and agents on one host are not isolated from each other either: the default agent reads every agent's sessions (below), and an agent with terminal or code-execution tools can read any agent's files. Give each person who needs private history their own instance, under a separate OS user or container (`SECURITY.md` §2.2).
 
 `profile=` (and an `@session:<profile>/<id>` link) reads another agent's store. When one process serves several agents (a multiplexed gateway, a dashboard or `hermes serve` backend on a host with more than one agent), only the **default** agent may do that, except in your own Desktop, TUI, CLI and editor (ACP) sessions; a call from any other agent that names a different agent is refused with an error. A process running a single agent on its own keeps cross-agent reads.
 
-### [When It's Used](#when-its-used)Copy Anchor Link
+### When It's Used
 
 The agent is prompted to use session search automatically:
 
@@ -1066,9 +984,9 @@ The agent is prompted to use session search automatically:
 
 Typical triggers: "we did this before", "remember when", "last time", "as I mentioned", or any reference to a project/person/concept that isn't in the current window.
 
-## [Per-Platform Session Tracking](#per-platform-session-tracking)Copy Anchor Link
+## Per-Platform Session Tracking
 
-### [Gateway Sessions](#gateway-sessions)Copy Anchor Link
+### Gateway Sessions
 
 On messaging platforms, sessions are keyed by a deterministic session key built from the message source:
 
@@ -1116,7 +1034,7 @@ Per-user inside the channel when the platform exposes a user ID
 
 When Hermes cannot get a participant identifier for a shared chat, it falls back to one shared session for that room.
 
-### [Shared vs Isolated Group Sessions](#shared-vs-isolated-group-sessions)Copy Anchor Link
+### Shared vs Isolated Group Sessions
 
 By default, Hermes uses `group_sessions_per_user: true` in `config.yaml`. That means:
 
@@ -1128,19 +1046,15 @@ By default, Hermes uses `group_sessions_per_user: true` in `config.yaml`. That m
 
 If you want one shared "room brain" instead, set:
 
-Copy Text
-
 ```
 group_sessions_per_user: false
 ```
 
 That reverts groups/channels to a single shared session per room, which preserves shared conversational context but also shares token costs, interrupt state, and context growth.
 
-### [Keeping group members' recall apart](#keeping-group-members-recall-apart)Copy Anchor Link
+### Keeping group members' recall apart
 
 By default (`recall_scope: shared`), the `session_search` tool searches every session the agent has, so in a group chat the agent can find and quote one member's conversation while answering another. To limit recall in group chats to the person asking, set:
-
-Copy Text
 
 ```
 group_sessions:
@@ -1153,13 +1067,13 @@ With `recall_scope: sender`, when someone talks to the agent in a group, channel
 
 The sender is the person whose message the agent is answering now, not whoever started the session, so it also holds in a session several people share. It is designed for per-user group sessions (`group_sessions_per_user: true`, the default). Threads and topics are a separate setting, `thread_sessions_per_user`, which defaults to `false`: every participant then shares one thread session, and the sessions that thread stores are attributed to the member who started it, so the others cannot recall them. Set `thread_sessions_per_user: true` to give each thread member their own recallable session. It changes nothing in direct messages or in the CLI, TUI and Desktop. Built-in memory (`MEMORY.md`, `USER.md`) is still one store per agent, shared by everyone who talks to it, and anyone with operator access to the agent can still open every member's conversation. To keep people fully apart, give each of them their own [profile](/docs/user-guide/profiles).
 
-### [Session continuity](#session-continuity)Copy Anchor Link
+### Session continuity
 
 Gateway conversations do not reset after inactivity or at a daily boundary. Use `/new` or `/reset` for an explicit new conversation; context compression remains automatic. Core ignores legacy `session_reset` settings, reset-policy overrides and reset-timer environment variables. If your config still sets `session_reset.mode` to `idle`, `daily` or `both`, gateway startup and `hermes doctor` warn about it. To keep time-based resets, install the catalog plugin that reads the same block unchanged: `hermes plugins install hermes-session-reset-policy`. Cached agents may be released to reclaim resources without replacing the durable conversation. Restart-recovery freshness limits automatic continuation, not the history loaded when you send a message.
 
 **`/new` moves only the view that ran it.** One session can be open in several places at once — a Desktop window, the TUI, a `hermes chat --resume` terminal, an ACP editor, a Telegram topic — all attached to the same live conversation on the gateway. Running `/new` (or `/reset`) in one of them creates a fresh session and rebinds _that_ window or chat route to it. The other viewers stay on the original session, its history is untouched, and a turn already running there keeps running. Ending or clearing the shared conversation is a separate, explicit action (Stop, then `/new`; or a delete, which is refused while a turn is live).
 
-### [Session hygiene: why you should still run `/new`](#session-hygiene-why-you-should-still-run-new)Copy Anchor Link
+### Session hygiene: why you should still run `/new`
 
 Because gateway conversations never expire on their own, it is easy to run one session for weeks. That works, but it quietly defeats the learning loop and inflates costs:
 
@@ -1170,7 +1084,7 @@ Practical rule: end a session when you finish a task or topic. Run `/new` (optio
 
 See [Memory](/docs/user-guide/features/memory) for what gets carried across boundaries.
 
-### [Continuity After Crashes and Restarts](#continuity-after-crashes-and-restarts)Copy Anchor Link
+### Continuity After Crashes and Restarts
 
 A gateway chat is designed to be **one continuous session** — compacted repeatedly as it grows — until you explicitly run `/new` (or `/reset`). This holds across gateway crashes, restarts, and updates:
 
@@ -1178,7 +1092,7 @@ A gateway chat is designed to be **one continuous session** — compacted repeat
 -   After a restart, the gateway re-resolves each chat to the session with the most recent **actual activity** — an older, stale row can never win over the conversation you were actually having.
 -   Recovery **respects `/new` boundaries**: if the most recent event for a chat is an intentional reset, recovery starts fresh rather than reaching behind the reset to resurrect an older session. Elapsed time alone never prevents recovery of a durable conversation.
 
-## [Storage Locations](#storage-locations)Copy Anchor Link
+## Storage Locations
 
 What
 
@@ -1226,7 +1140,7 @@ Legacy JSONL transcripts
 
 Sessions created before state.db became canonical may have leftover `*.jsonl` files in `~/.hermes/sessions/`. They are no longer written or read by Hermes. Safe to delete after verifying the corresponding session exists in state.db.
 
-### [Database Schema](#database-schema)Copy Anchor Link
+### Database Schema
 
 Key tables in `state.db`:
 
@@ -1234,9 +1148,9 @@ Key tables in `state.db`:
 -   **messages** — full message history (role, content, tool\_calls, tool\_name, token\_count)
 -   **messages\_fts** — FTS5 virtual table for full-text search across message content
 
-## [Session Expiry and Cleanup](#session-expiry-and-cleanup)Copy Anchor Link
+## Session Expiry and Cleanup
 
-### [Automatic Cleanup](#automatic-cleanup)Copy Anchor Link
+### Automatic Cleanup
 
 -   Gateway conversations persist across inactivity; use `/new` or `/reset` for an explicit boundary
 -   Before reset, the agent saves memories and skills from the expiring session
@@ -1247,8 +1161,6 @@ Key tables in `state.db`:
 -   Pruning runs at most once per `sessions.min_interval_hours` (default 24); the last-run timestamp is tracked inside `state.db` itself so it's shared across every Hermes process in the same `HERMES_HOME`
 
 Without pruning, `state.db` grows without bound — multi-GB files within weeks were reported on gateway + cron installs. To bound it, turn it on in `~/.hermes/config.yaml` (or answer `/autoprune on`):
-
-Copy Text
 
 ```
 sessions:
@@ -1267,11 +1179,9 @@ Only **ended** sessions are ever deleted. Active sessions are never auto-pruned,
 
 **Local sessions nobody closed.** A CLI, TUI or Desktop session whose last viewer disappeared without closing it (a killed terminal, a dropped connection, or a gateway stop or restart while it was open) is ended by the gateway `sessions.orphan_end_grace_s` seconds later (default `300`; `0` never ends it), `end_reason: ws_orphan_reap` (or `startup_orphan_reap` after a restart, no sooner than 6 hours after its last activity, since an idle classic CLI only reconnects when you next use it). While `orphan_end_grace_s` is unset, the legacy `dashboard.ws_orphan_reap_grace_s: 0` turns this off, and `dashboard.startup_orphan_sweep: false` turns off the after-restart end. A turn still running keeps running, and the session ends once it settles; one paused on an interrupted turn stays open until you Discard it. A viewer that reconnects within the grace keeps the session open. Ending is non-destructive: the session stays resumable, and its next message reopens it on the same id.
 
-### [Oversized-Transcript Guards](#oversized-transcript-guards)Copy Anchor Link
+### Oversized-Transcript Guards
 
 Two limits stop a runaway transcript from being loaded into memory all at once (both default to `20000` messages; `0` disables the guard):
-
-Copy Text
 
 ```
 sessions:
@@ -1288,9 +1198,7 @@ sessions:
 
 When a resume is refused the client receives error code `4130` with the count and the scope it was measured against (`across its lineage` or `in its tip segment`). A TUI/Desktop `/save` refused by `max_export_messages` returns error code `4131`. `hermes sessions export` still works for such sessions; its JSON/JSONL backup needs each session to stay under `max_export_messages`.
 
-### [Manual Cleanup](#manual-cleanup)Copy Anchor Link
-
-Copy Text
+### Manual Cleanup
 
 ```
 # Prune sessions older than 90 days
@@ -1307,5 +1215,3 @@ hermes sessions prune --older-than 30 --yes
 tip
 
 Auto-prune is **off by default**, and Hermes asks you once when the disk holding `state.db` runs low (see [Automatic Cleanup](#automatic-cleanup) above). When on, ended sessions inactive for `sessions.retention_days` (default 90) are removed at startup and active sessions are never touched. Session history powers `session_search` recall across past conversations, so the choice is yours: `/autoprune on|off`, or `sessions.auto_prune` in `config.yaml`. With auto-prune off, `hermes sessions prune` remains available for one-off cleanup (observed failure mode without any pruning: a 384 MB `state.db` with ~1000 sessions slowing down FTS5 inserts and `/resume` listing).
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/sessions.mdx)

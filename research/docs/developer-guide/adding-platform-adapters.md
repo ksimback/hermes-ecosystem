@@ -1,8 +1,6 @@
-# Adding a Platform AdapterCopy Anchor Link
+# Adding a Platform Adapter
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-platform-adapters
-
-Copy MarkdownOpen in AI
 
 Legacy native API
 
@@ -17,9 +15,7 @@ There are two ways to add a platform:
 -   **Plugin** (recommended for community/third-party): Drop a plugin directory into `~/.hermes/plugins/` — zero core code changes needed. See [Plugin Path](#plugin-path-recommended) below.
 -   **Built-in**: Modify 20+ files across code, config, and docs. Use the [Built-in Checklist](#step-by-step-checklist-built-in-path) below.
 
-## [Architecture Overview](#architecture-overview)Copy Anchor Link
-
-Copy Text
+## Architecture Overview
 
 ```
 User ↔ Messaging Platform ↔ Platform Adapter ↔ Gateway Runner ↔ AIAgent
@@ -37,11 +33,9 @@ Inbound messages are received by the adapter and forwarded via `self.handle_mess
 
 The gateway always calls `connect(is_reconnect=...)` with the keyword, so every adapter must accept it: `False` on a cold first boot, `True` when the reconnect watcher re-establishes a dropped adapter. An adapter that buffers a server-side update queue should keep that queue on reconnect so messages sent during the outage are still delivered; other adapters can ignore the flag.
 
-## [Plugin Path (Recommended)](#plugin-path-recommended)Copy Anchor Link
+## Plugin Path (Recommended)
 
 The plugin system lets you add a platform adapter without modifying any core Hermes code. Your plugin is a directory with two files:
-
-Copy Text
 
 ```
 ~/.hermes/plugins/my-platform/
@@ -49,11 +43,9 @@ Copy Text
   adapter.py       # Adapter class + register() entry point
 ```
 
-### [Transport protocol](#transport-protocol)Copy Anchor Link
+### Transport protocol
 
 An adapter can implement `PlatformAdapter` without inheriting `BasePlatformAdapter`. Import the types from `gateway.platform_registry`. Keep the existing registration and wrap the transport constructor with `AdapterFactory`:
-
-Copy Text
 
 ```
 from gateway.platform_registry import AdapterFactory
@@ -76,11 +68,9 @@ def register(ctx):
 
 Leave `cards` off for the built-in text prompts. With cards enabled, render exactly the supplied approval actions, even when only Deny remains. Keep the request ID and session key together. Clarification cards include the prompt ID and whether multiple choices are allowed. Rendering a card does not authorize a response. Apply the same sender checks and answer handling as a native adapter. Open questions still use the text path.
 
-### [plugin.yaml](#pluginyaml)Copy Anchor Link
+### plugin.yaml
 
 Plugin metadata. The `requires_env` and `optional_env` blocks auto-populate `hermes config` UI entries (see [Surfacing Env Vars](#surfacing-env-vars-in-hermes-config) below).
-
-Copy Text
 
 ```
 name: my-platform
@@ -101,11 +91,9 @@ optional_env:
     password: false
 ```
 
-#### [Outbound client tools: `provides_tools`](#outbound-client-tools-provides_tools)Copy Anchor Link
+#### Outbound client tools: `provides_tools`
 
 `kind: platform` plugins are **deferred**: the adapter module (and its SDK imports) only load when a gateway, cron, or `send_message` path first asks the platform registry for the platform. If your plugin also ships outbound _client tools_ the agent should be able to call from any session (the bundled `a2a` plugin's `a2a_call` / `a2a_discover` etc.), put them in a dedicated `tools.py` with a `register_tools(ctx)` function and declare them in the manifest:
-
-Copy Text
 
 ```
 provides_tools:
@@ -117,9 +105,7 @@ With `provides_tools` declared, Hermes imports only `tools.py` during plugin dis
 
 Users enable the toolset per platform like any other, e.g. `hermes tools enable my_platform --platform cli`, or by listing the toolset key under `platform_toolsets` in `config.yaml`. Plugin platform names are also valid `--platform` targets, so an inbound session on your platform can be granted its own outbound tools.
 
-### [adapter.py](#adapterpy)Copy Anchor Link
-
-Copy Text
+### adapter.py
 
 ```
 from gateway.platforms._shared import extra_or_secret, get_scoped_secret, seed_extra_from_env
@@ -217,11 +203,9 @@ def register(ctx):
     )
 ```
 
-### [Configuration](#configuration)Copy Anchor Link
+### Configuration
 
 Users configure the platform in `config.yaml`:
-
-Copy Text
 
 ```
 gateway:
@@ -235,7 +219,7 @@ gateway:
 
 Or via environment variables (which the adapter reads in `__init__`).
 
-### [What the Plugin System Handles Automatically](#what-the-plugin-system-handles-automatically)Copy Anchor Link
+### What the Plugin System Handles Automatically
 
 When you call `ctx.register_platform()`, the following integration points are handled for you — no core code changes needed:
 
@@ -335,7 +319,7 @@ Agent clone credential strip
 
 `shared_env_prefixes` keeps tool-shared keys when the adapter is not in use
 
-### [Service adapters: `trusted_inbound`, `display_tier`, `shared_env_prefixes`, `credential_exclusive`](#service-adapters-trusted_inbound-display_tier-shared_env_prefixes-credential_exclusive)Copy Anchor Link
+### Service adapters: `trusted_inbound`, `display_tier`, `shared_env_prefixes`, `credential_exclusive`
 
 These optional `ctx.register_platform(...)` / `PlatformEntry` fields exist for adapters that bridge a service rather than a chat network. The [Home Assistant plugin](https://github.com/NousResearch/hermes-official-plugins/tree/main/homeassistant) is the reference consumer.
 
@@ -369,8 +353,6 @@ Env prefixes the platform shares with a non-channel capability, such as the same
 
 `False` when the credential is not a single-owner bot identity, so every agent may hold the same value (a push-relay install key, where each agent's adapter delivers on its own). A multiplexed gateway then never parks a second agent's adapter over it, and `hermes profile list`, `hermes profile create --clone-channels`, `hermes gateway migrate --multiplex`, `hermes doctor` and `hermes gateway status` report no shared credential for the platform. Leave it `True` for any chat bot token.
 
-Copy Text
-
 ```
 import dataclasses
 
@@ -396,7 +378,7 @@ def register(ctx):
 
 Feature-detect these fields with `dataclasses.fields(PlatformEntry)` as above so the plugin stays loadable on older Hermes cores that predate them.
 
-## [Authorization fields for chat platforms](#authorization-fields-for-chat-platforms)Copy Anchor Link
+## Authorization fields for chat platforms
 
 Two more optional `PlatformEntry` fields carry gateway authorization behaviour that core used to hard-code for its bundled platforms. Declare them and a plugin platform behaves the same way:
 
@@ -418,8 +400,6 @@ Env var holding comma-separated group/forum **chat** IDs. Any message from a lis
 
 When the platform's `allowed_users_env` (or `group_allowed_chats_env`) is set, unknown DM senders are ignored rather than sent a pairing code: the owner already restricted access. Most bundled chat platforms set it.
 
-Copy Text
-
 ```
 kwargs = dict(name="my_chat", label="My Chat", adapter_factory=MyChatAdapter, check_fn=check_requirements,
               allowed_users_env="MY_CHAT_ALLOWED_USERS", allow_all_env="MY_CHAT_ALLOW_ALL_USERS")
@@ -431,7 +411,7 @@ for key, value in (("group_allowed_chats_env", "MY_CHAT_GROUP_ALLOWED_CHATS"),
 ctx.register_platform(**kwargs)
 ```
 
-## [Public helpers for platform plugins](#public-helpers-for-platform-plugins)Copy Anchor Link
+## Public helpers for platform plugins
 
 A platform adapter needs more of core than a tool plugin does. These names are public: `hermes plugins validate` raises no private-import warning for them, and they keep their names and signatures across releases. Anything else under `gateway.*`, `tools.*` or `hermes_cli.*` is internal, and the validator lists each import of it.
 
@@ -483,8 +463,6 @@ Recognize a silence marker (`[SILENT]`, `NO_REPLY`) in reply text and strip a cl
 
 `from gateway.response_filters import is_intentional_silence_response, strip_trailing_silence_marker, is_autonomous_silence_response`: `is_intentional_silence_response(text)` is `True` only when the whole reply is a marker; `strip_trailing_silence_marker(text)` returns the reply without a closing own-line marker (anything else, a bare marker included, comes back unchanged); for an autonomous run with no user waiting (cron, webhook) use `is_autonomous_silence_response(text)`, which is also `True` when the bracketed sentinel opens the reply (`[SILENT] nothing new`) or a marker sits on its own first or last line
 
-Copy Text
-
 ```
 from gateway.platforms.helpers import platform_http_client
 
@@ -496,11 +474,9 @@ async def connect(self, *, is_reconnect: bool = False) -> bool:
 
 `get_pending()` returns `None` once the clarify was answered, timed out or cleared, so compare the result by identity with the entry your card was rendered for before acting on a click.
 
-### [Resolve a slash-command confirm from a native card](#resolve-a-slash-command-confirm-from-a-native-card)Copy Anchor Link
+### Resolve a slash-command confirm from a native card
 
 `send_slash_confirm(chat_id, title, message, session_key, confirm_id, metadata=None)` renders Approve Once / Always Approve / Cancel for a slash command with an expensive side effect (`/reload mcp`). A click answers it with `approval.slash_confirm.resolve(session_key, confirm_id, choice)`, `choice` being `"once"`, `"always"` or `"cancel"`. It runs the command's handler at most once and returns the text to show, or `None` when the confirm was already answered, superseded by a newer one, or older than five minutes. Check the clicker with `slash_confirm_refusal` first. Releases up to 0.23.5 ship the module only as `tools.slash_confirm`; both spellings are public, and the old one keeps importing on newer releases.
-
-Copy Text
 
 ```
 from approval.slash_confirm import resolve
@@ -517,11 +493,9 @@ async def on_confirm_click(self, chat_id, session_key, confirm_id, choice, click
     return None
 ```
 
-### [Read a conversation's model settings](#read-a-conversations-model-settings)Copy Anchor Link
+### Read a conversation's model settings
 
 `BasePlatformAdapter.get_session_model_settings(source)` is a synchronous, read-only accessor for native settings sheets. The named consumer is the **Inline platform plugin**: its agent settings sheet currently reads the runner's private session-model override map and combines it with configured defaults. Together with `list_session_model_picker_providers` below, it supports migrating both the settings-sheet model/provider/session-key display and picker catalog off that private map read. The raw endpoint stays in core for catalog matching; the sanitized display URL is not an operational input. This does not migrate model switching: Inline still calls the private `GatewayRunner._handle_model_command` to apply settings-sheet model selections. No plugin source or installed copy is changed by these additive seams.
-
-Copy Text
 
 ```
 # In a BasePlatformAdapter subclass, using the SessionSource built for this conversation:
@@ -538,7 +512,7 @@ For each setting, a nonempty in-memory session override (or, if absent, the pers
 
 This is a **settings display snapshot**, not a credential or live-inference introspection API. It does not allocate a session or agent, load a persisted override into memory, resolve provider credentials, contact a provider, or change any settings. A persisted `/model` choice not yet loaded after a restart is read from the session store; a transient runtime fallback is not reported. Only the four named fields are returned: keys, tokens, credential pools and headers are never copied. Endpoint userinfo, query and fragment are omitted (unparseable URLs become `""`); the endpoint path is retained, so do not put credentials in endpoint paths. Do not use this display URL to construct provider requests. This is an in-process platform adapter API, not a hosted-plugin RPC. It adds no setters or reasoning API, and leaves the legacy override view and all existing model-switch behavior unchanged.
 
-### [List a conversation's model picker providers](#list-a-conversations-model-picker-providers)Copy Anchor Link
+### List a conversation's model picker providers
 
 `BasePlatformAdapter.list_session_model_picker_providers(source, *, max_models=100, include_moa=True)` is the synchronous catalog counterpart. It shares the display accessor's source canonicalization, owning-agent config scope, session > channel > config precedence, and persisted-pick fallback. It returns `None` without a runner or for a rejected route; an attached adapter with no session can still list configured providers. It does not create a session or agent, rehydrate an override, or change conversation settings.
 
@@ -584,8 +558,6 @@ Current-provider marker
 
 No endpoint fields, API keys, tokens, credential pools, headers, or unlisted future metadata are returned. Editing rows or model lists cannot change catalog/config/session objects, and later catalog changes cannot change an earlier result. This is presentation data, not runtime credentials or a setter. Catalog errors propagate for the adapter to handle.
 
-Copy Text
-
 ```
 import asyncio
 
@@ -600,11 +572,9 @@ if callable(list_providers):
 
 The seams enable an Inline migration; they do not deploy it. Updating a catalog entry does not upgrade an already-installed plugin. Inline must adopt the methods and users must separately update their installed plugin; its private model-switch command remains outside this read-only contract.
 
-## [Standalone send-path extensions](#standalone-send-path-extensions)Copy Anchor Link
+## Standalone send-path extensions
 
 A standalone platform can participate in host-driven outbound delivery through direct `hermes send --to ...` and cron `deliver=platform:...` by declaring send behavior on the same `PlatformEntry` created by `ctx.register_platform()`. `send_message` is intentionally not an agent-callable model tool; plugins must not register an equivalent model surface that lets the agent initiate outbound messages on its own.
-
-Copy Text
 
 ```
 async def _send_request(args, chat_id, platform_name, pconfig):
@@ -649,13 +619,11 @@ def register(ctx):
 
 Target resolution is shared across all three outbound surfaces. Parser output is normalized first and channel-directory IDs are trusted. A plugin parser must explicitly accept native target syntax; unresolved strings are never passed through opaquely. Unknown platforms and validator failures return a diagnostic instead of silently attempting delivery. Plugin force-reload/agent transitions unregister owned entries, so parsers and handlers cannot leak into the next agent.
 
-## [Env-Driven Auto-Configuration](#env-driven-auto-configuration)Copy Anchor Link
+## Env-Driven Auto-Configuration
 
 Most users set up a platform by dropping env vars into `~/.hermes/.env` rather than editing `config.yaml`. The `env_enablement_fn` hook lets your plugin pick those env vars up **before** the adapter is constructed, so `hermes gateway status`, `get_connected_platforms()`, and cron delivery see the correct state without instantiating the platform SDK.
 
 Read env through `gateway.platforms._shared.get_scoped_secret` — never `os.getenv`. Under `gateway.multiplex_profiles` the process env holds the DEFAULT agent's values; a secondary agent's `.env` exists only in its secret scope, and a raw read would enable your platform for the wrong agent with the wrong credentials. `seed_extra_from_env` builds the seed dict from a `(ENV_VAR, extra_key, conv)` table through that reader.
-
-Copy Text
 
 ```
 from gateway.platforms._shared import get_scoped_secret, seed_extra_from_env
@@ -694,11 +662,9 @@ def register(ctx):
     )
 ```
 
-## [YAML→env Config Bridge](#yamlenv-config-bridge)Copy Anchor Link
+## YAML→env Config Bridge
 
 Some users prefer setting `config.yaml` keys (`my_platform.require_mention`, `my_platform.allowed_channels`, etc.) over env vars. The `apply_yaml_config_fn` hook lets your plugin own this translation instead of forcing core `gateway/config.py` to know your platform's YAML schema.
-
-Copy Text
 
 ```
 from gateway.platforms._shared import apply_yaml_bridge
@@ -738,11 +704,9 @@ The hook is invoked during `load_gateway_config()` after the generic shared-key 
 
 Exceptions raised by the hook are swallowed and logged at debug level — a misbehaving plugin never aborts gateway config load.
 
-## [Cron Delivery](#cron-delivery)Copy Anchor Link
+## Cron Delivery
 
 To let `deliver=my_platform` cron jobs route to a configured home channel, set `cron_deliver_env_var` to the env var name that holds the default chat/room/channel ID:
-
-Copy Text
 
 ```
 ctx.register_platform(
@@ -754,11 +718,9 @@ ctx.register_platform(
 
 The scheduler reads this env var when resolving the home target for `deliver=my_platform` jobs, and also treats the platform as a valid cron target in `_KNOWN_DELIVERY_PLATFORMS`\-style checks. If your `env_enablement_fn` seeds a `home_channel` dict (see above), that takes precedence — `cron_deliver_env_var` is the fallback for cron jobs that run before env seeding.
 
-### [Out-of-process cron delivery](#out-of-process-cron-delivery)Copy Anchor Link
+### Out-of-process cron delivery
 
 `cron_deliver_env_var` makes your platform a recognized `deliver=` target. To make the actual send succeed when the cron job runs in a separate process from the gateway (i.e., `hermes cron run` separate from `hermes gateway`), register a `standalone_sender_fn`:
-
-Copy Text
 
 ```
 async def _standalone_send(
@@ -787,11 +749,9 @@ Why this hook is necessary: the live adapter is only reachable through `_gateway
 
 The function receives the same `pconfig` and `chat_id` that the live adapter would, plus optional `thread_id`, `media_files`, and `force_document` keyword arguments. Optional keywords added later are forwarded only to a sender that declares them (by name or through `**kwargs`), so a sender written to the signature above keeps working: `notify=True` (cron's `cron.delivery.notify`: this delivery should ring even under a quiet notification mode) is one; Telegram's sender takes it. Returning `{"success": True, "message_id": ...}` is treated as a successful delivery; returning `{"error": "..."}` surfaces the message in cron's `delivery_errors`. Exceptions raised inside the function are caught by the dispatcher and reported as `Plugin standalone send failed: <reason>`. Reference implementations live in `plugins/platforms/{irc,teams,google_chat}/adapter.py`.
 
-## [Surfacing Env Vars in `hermes config`](#surfacing-env-vars-in-hermes-config)Copy Anchor Link
+## Surfacing Env Vars in `hermes config`
 
 `hermes_cli/config.py` scans `plugins/platforms/*/plugin.yaml` at import time and auto-populates `OPTIONAL_ENV_VARS` from `requires_env` and (optional) `optional_env` blocks. Use the rich-dict form to contribute proper descriptions, prompts, password flags, and URLs — the CLI setup UI picks them up for free.
-
-Copy Text
 
 ```
 # plugins/platforms/my_platform/plugin.yaml
@@ -827,7 +787,7 @@ optional_env:
 
 Bare-string entries (`- MY_PLATFORM_TOKEN`) still work — they get a generic description auto-derived from the plugin's `label`. If a hardcoded entry for the same var already exists in `OPTIONAL_ENV_VARS`, it wins (back-compat); the plugin.yaml form acts as the fallback.
 
-## [Platform-Specific Slow-LLM UX](#platform-specific-slow-llm-ux)Copy Anchor Link
+## Platform-Specific Slow-LLM UX
 
 Some platforms have constraints that change how a slow LLM response should be presented:
 
@@ -837,11 +797,9 @@ Some platforms have constraints that change how a slow LLM response should be pr
 
 These are real constraints the base `BasePlatformAdapter` can't anticipate. The plugin surface intentionally leaves the room for an adapter to layer platform-specific UX on top of the base typing loop without expanding the kwarg list.
 
-### [Pattern: subclass `_keep_typing` to layer mid-flight UX](#pattern-subclass-_keep_typing-to-layer-mid-flight-ux)Copy Anchor Link
+### Pattern: subclass `_keep_typing` to layer mid-flight UX
 
 `BasePlatformAdapter._keep_typing` is the typing-indicator heartbeat — it runs as a background task while the LLM is generating, and is cancelled when the response is delivered. To layer a platform-specific behavior at a threshold (e.g. send a "still thinking" bubble at 45s), override `_keep_typing` in your adapter, schedule your own task alongside `super()._keep_typing()`, and tear it down in `finally`:
-
-Copy Text
 
 ```
 class LineAdapter(BasePlatformAdapter):
@@ -879,15 +837,13 @@ Key points:
 -   **Tear down the side task in `finally`.** When the LLM finishes (or `/stop` cancels the run), the gateway cancels the typing task. Your side task must observe that cancellation too, otherwise it lingers and may fire after the response was already delivered.
 -   **Pair with `interrupt_session_activity`** to resolve any orphan UX state when the user issues `/stop`. For LINE, this means transitioning the postback cache entry from `PENDING` to `ERROR` so the persistent "Get answer" button delivers a "Run was interrupted" message instead of looping.
 
-### [Pattern: subclass `send` to route through a cache instead of sending immediately](#pattern-subclass-send-to-route-through-a-cache-instead-of-sending-immediately)Copy Anchor Link
+### Pattern: subclass `send` to route through a cache instead of sending immediately
 
 If your slow-response UX caches the response for later retrieval (LINE's postback flow), your `send` override needs to recognize three modes:
 
 1.  **Pending postback active for this chat** → cache the response under the request\_id, don't send anything visible.
 2.  **System busy-ack** (`⚡ Interrupting`, `⏳ Queued`, `⏩ Steered`) → bypass the cache and send visibly so the user sees the gateway's response to their input.
 3.  **Normal response** → send via reply-token-or-push as usual.
-
-Copy Text
 
 ```
 async def send(self, chat_id: str, content: str, **kw) -> SendResult:
@@ -902,7 +858,7 @@ async def send(self, chat_id: str, content: str, **kw) -> SendResult:
 
 `_SYSTEM_BYPASS_PREFIXES` are the gateway's own busy-acknowledgment prefixes (`⚡`, `⏳`, `⏩`, `💾`). Always let those through visibly, regardless of cached UX state.
 
-### [When this pattern is appropriate](#when-this-pattern-is-appropriate)Copy Anchor Link
+### When this pattern is appropriate
 
 Use the typing-loop override approach when:
 
@@ -916,27 +872,25 @@ Use the simpler `slow_response_threshold = 0` always-Push path when:
 
 LINE supports both: the threshold defaults to 45s for free postback fetch, and `LINE_SLOW_RESPONSE_THRESHOLD=0` reverts to "always Push fallback."
 
-### [Reference Implementation](#reference-implementation)Copy Anchor Link
+### Reference Implementation
 
 See `plugins/platforms/line/adapter.py` for the full LINE postback implementation — a `RequestCache` state machine (`PENDING → READY → DELIVERED`, plus `ERROR` for `/stop`), a `_keep_typing` override that fires the Template Buttons bubble at threshold, a `send` override that routes through the cache, and an `interrupt_session_activity` override that resolves orphan PENDING entries.
 
-### [Reference Implementations (Plugin Path)](#reference-implementations-plugin-path)Copy Anchor Link
+### Reference Implementations (Plugin Path)
 
 See `plugins/platforms/irc/` in the repo for a complete working example — a full async IRC adapter with zero external dependencies. `plugins/platforms/teams/` covers Bot Framework / Adaptive Cards, `plugins/platforms/google_chat/` covers OAuth-based REST APIs, and `plugins/platforms/line/` covers webhook-driven Messaging APIs with platform-specific slow-LLM UX.
 
 * * *
 
-## [Step-by-Step Checklist (Built-in Path)](#step-by-step-checklist-built-in-path)Copy Anchor Link
+## Step-by-Step Checklist (Built-in Path)
 
 note
 
 This checklist is for adding a platform directly to the Hermes core codebase — typically done by core contributors for officially supported platforms. Community/third-party platforms should use the [Plugin Path](#plugin-path-recommended) above.
 
-### [1\. Platform Enum](#1-platform-enum)Copy Anchor Link
+### 1\. Platform Enum
 
 Add your platform to the `Platform` enum in `gateway/config.py`:
-
-Copy Text
 
 ```
 class Platform(Enum):
@@ -944,11 +898,9 @@ class Platform(Enum):
     NEWPLAT = "newplat"
 ```
 
-### [2\. Adapter File](#2-adapter-file)Copy Anchor Link
+### 2\. Adapter File
 
 Create `plugins/platforms/newplat/adapter.py`:
-
-Copy Text
 
 ```
 from gateway.config import Platform, PlatformConfig
@@ -986,8 +938,6 @@ class NewPlatAdapter(BasePlatformAdapter):
 
 For inbound messages, build a `MessageEvent` and call `self.handle_message(event)`:
 
-Copy Text
-
 ```
 source = self.build_source(
     chat_id=chat_id,
@@ -1005,7 +955,7 @@ event = MessageEvent(
 await self.handle_message(event)
 ```
 
-### [3\. Gateway Config (`gateway/config.py`)](#3-gateway-config-gatewayconfigpy)Copy Anchor Link
+### 3\. Gateway Config (`gateway/config.py`)
 
 Three touchpoints:
 
@@ -1013,7 +963,7 @@ Three touchpoints:
 2.  **`load_gateway_config()`** — Add token env map entry: `Platform.NEWPLAT: "NEWPLAT_TOKEN"`
 3.  **`_apply_env_overrides()`** — Map all `NEWPLAT_*` env vars to config
 
-### [4\. Gateway Runner (`gateway/run.py` + `gateway/run_*.py` siblings)](#4-gateway-runner-gatewayrunpy--gatewayrun_py-siblings)Copy Anchor Link
+### 4\. Gateway Runner (`gateway/run.py` + `gateway/run_*.py` siblings)
 
 Six touchpoints:
 
@@ -1024,12 +974,12 @@ Six touchpoints:
 5.  **Startup `_BUILTIN_ALLOW_ALL_VARS`** (`gateway/run_startup.py`) — derived from the same `_ALLOWLIST_ENV_PLATFORMS` tuple; nothing extra to add
 6.  **`_UPDATE_ALLOWED_PLATFORMS` frozenset** — Add `Platform.NEWPLAT`
 
-### [5\. Cross-Platform Delivery](#5-cross-platform-delivery)Copy Anchor Link
+### 5\. Cross-Platform Delivery
 
 1.  **`gateway/platforms/webhook.py`** — Add `"newplat"` to the delivery type tuple
 2.  **`cron/scheduler_delivery.py`** — Add to `_KNOWN_DELIVERY_PLATFORMS` frozenset and `_deliver_result()` platform map
 
-### [6\. CLI Integration](#6-cli-integration)Copy Anchor Link
+### 6\. CLI Integration
 
 1.  **`hermes_cli/config.py`** — Add all `NEWPLAT_*` vars to `_EXTRA_ENV_KEYS`
 2.  **`hermes_cli/gateway.py`** — Add entry to `_PLATFORMS` list with key, label, emoji, token\_var, setup\_instructions, and vars
@@ -1038,21 +988,19 @@ Six touchpoints:
 5.  **`hermes_cli/status.py`** — Add platform detection entry: `"NewPlat": ("NEWPLAT_TOKEN", "NEWPLAT_HOME_CHANNEL")`
 6.  **`hermes_cli/dump.py`** — Add `"newplat": "NEWPLAT_TOKEN"` to platform detection dict
 
-### [7\. Tools](#7-tools)Copy Anchor Link
+### 7\. Tools
 
 1.  **`gateway/outbound/send.py`** — Add `"newplat": Platform.NEWPLAT` to platform map
 2.  **`tools/cronjob_tools.py`** — Add `newplat` to the delivery target description string
 
-### [8\. Toolsets](#8-toolsets)Copy Anchor Link
+### 8\. Toolsets
 
 1.  **`tools/toolsets.py`** — Add `"hermes-newplat"` toolset definition with `_HERMES_CORE_TOOLS`
 2.  **`tools/toolsets.py`** — Add `"hermes-newplat"` to the `"hermes-gateway"` includes list
 
-### [9\. Optional: Platform Hints](#9-optional-platform-hints)Copy Anchor Link
+### 9\. Optional: Platform Hints
 
 **`platform_hint=`** on `ctx.register_platform` — If your platform has specific rendering limitations (no markdown, message length limits, etc.), declare a hint on its registry entry (keep the text in a light sibling such as `adapter_hint.py`). It is injected into the system prompt; `agent/prompt_builder.py::PLATFORM_HINTS` holds only core surfaces:
-
-Copy Text
 
 ```
 PLATFORM_HINT = (
@@ -1063,7 +1011,7 @@ PLATFORM_HINT = (
 
 Not all platforms need hints — only add one if the agent's behavior should differ.
 
-### [10\. Tests](#10-tests)Copy Anchor Link
+### 10\. Tests
 
 Create `tests/gateway/test_newplat.py` covering:
 
@@ -1072,7 +1020,7 @@ Create `tests/gateway/test_newplat.py` covering:
 -   Send method (mock the external API)
 -   Platform-specific features (encryption, routing, etc.)
 
-### [11\. Documentation](#11-documentation)Copy Anchor Link
+### 11\. Documentation
 
 File
 
@@ -1110,11 +1058,9 @@ Adapter count + listing
 
 Adapter file listing
 
-## [Parity Audit](#parity-audit)Copy Anchor Link
+## Parity Audit
 
 Before marking a new platform PR as complete, run a parity audit against an established platform:
-
-Copy Text
 
 ```
 # Find every .py file mentioning the reference platform
@@ -1128,13 +1074,11 @@ search_files "newplat" output_mode="files_only" file_glob="*.py"
 
 Repeat for `.md` and `.ts` files. Investigate each gap — is it a platform enumeration (needs updating) or a platform-specific reference (skip)?
 
-## [Common Patterns](#common-patterns)Copy Anchor Link
+## Common Patterns
 
-### [Long-Poll Adapters](#long-poll-adapters)Copy Anchor Link
+### Long-Poll Adapters
 
 If your adapter uses long-polling (like Telegram or Weixin), use a polling loop task:
-
-Copy Text
 
 ```
 async def connect(self, *, is_reconnect: bool = False) -> bool:
@@ -1149,11 +1093,9 @@ async def _poll_loop(self):
             await self.handle_message(self._build_event(msg))
 ```
 
-### [Callback/Webhook Adapters](#callbackwebhook-adapters)Copy Anchor Link
+### Callback/Webhook Adapters
 
 If the platform pushes messages to your endpoint (like WeCom Callback), run an HTTP server:
-
-Copy Text
 
 ```
 async def connect(self, *, is_reconnect: bool = False) -> bool:
@@ -1171,11 +1113,9 @@ async def _handle_callback(self, request):
 
 For platforms with tight response deadlines (e.g., WeCom's 5-second limit), always acknowledge immediately and deliver the agent's reply proactively via API later. Agent sessions run 3–30 minutes — inline replies within a callback response window are not feasible.
 
-### [Inbound Deduplication](#inbound-deduplication)Copy Anchor Link
+### Inbound Deduplication
 
 Platforms redeliver: websocket resumes replay recent events, webhooks retry, and an unacknowledged poll batch comes back. Drop repeats with the shared helper, keyed on the platform's message ID:
-
-Copy Text
 
 ```
 from gateway.platforms.helpers import MessageDeduplicator
@@ -1188,11 +1128,9 @@ if self._dedup.is_duplicate(msg_id):  # in the inbound handler
 
 When the gateway's reconnect watcher replaces a failed adapter with a new instance, it copies every `MessageDeduplicator` attribute's live IDs from the old instance to the new one, so a replay right after the reconnect is still dropped. A cache kept in another structure (a plain dict or set) starts empty on the new instance.
 
-### [Token Locks](#token-locks)Copy Anchor Link
+### Token Locks
 
 If the adapter holds a persistent connection with a unique credential, take a scoped lock so two profiles cannot use the same credential at once. `BasePlatformAdapter` provides the helpers: `_acquire_platform_lock(scope, identity, resource_desc)` returns `False` when another gateway already holds the credential, and records a retryable fatal error naming the conflict, so `connect()` only has to return. `_release_platform_lock()` releases whatever lock the adapter took.
-
-Copy Text
 
 ```
 async def connect(self, *, is_reconnect: bool = False) -> bool:
@@ -1206,7 +1144,7 @@ async def disconnect(self) -> None:
     # ... close the connection
 ```
 
-## [Reference Implementations](#reference-implementations)Copy Anchor Link
+## Reference Implementations
 
 Adapter
 
@@ -1247,5 +1185,3 @@ Long-poll + IRC protocol
 High
 
 Full-featured plugin adapter with scoped token lock
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-platform-adapters.md)

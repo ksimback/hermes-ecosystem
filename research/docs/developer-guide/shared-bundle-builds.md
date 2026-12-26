@@ -1,12 +1,10 @@
-# Shared bundle buildsCopy Anchor Link
+# Shared bundle builds
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/shared-bundle-builds
 
-Copy MarkdownOpen in AI
-
 Hermes separates dependency preparation, product builds, and distribution packaging. The compiler and agent-assembly interfaces live in [`scripts/build/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/scripts/build/README.md). These are current interfaces, not proof that every distribution passed native acceptance.
 
-## [Providers, products, and distributions](#providers-products-and-distributions)Copy Anchor Link
+## Providers, products, and distributions
 
 Layer
 
@@ -72,15 +70,13 @@ Code, interpreter, dependencies, independent PM runtime, resources, and selected
 
 The desktop UI compiler does not depend on the dashboard. A bundled desktop selects an agent with TUI and dashboard products. A light desktop does not select an agent payload.
 
-## [Build and packaging entrypoints](#build-and-packaging-entrypoints)Copy Anchor Link
+## Build and packaging entrypoints
 
 Source updates and source UI launches use the same dependency provider and product builders. `hermes_cli/source_build.py` selects the workspace union, prepares it once, then invokes the shared recipes. An update builds TUI and web, plus the local desktop app when one was present before the update. Desktop packaging still belongs to the local desktop adapter.
 
 The current-checkout retry, pulled-checkout, and ZIP update paths all use `update_cmd_maint._prepare_updated_checkout`: one PM dependency sync, then a fresh process on the selected interpreter for the frontend builds. Build failure aborts completion; an existing stale product is not a successful update. There is no updater-specific pnpm store, fallback install, extra refresh, or memory-provider reinstall. PM owns the complete Python union.
 
 Build a desktop distribution from a clean checkout at its release tag. Start with a host Python that can run the entrypoint and Git; preparation acquires the pinned Python, Node and pnpm through PM. Native compilers/SDKs remain host inputs:
-
-Copy Text
 
 ```
 python -m scripts.bundles.desktop --tag=vX.Y.Z
@@ -90,11 +86,9 @@ Without `--prepared`, `desktop.py` requires exactly one of `--tag` or `--commit`
 
 The driver first prepares the complete dependency set: managed tools, the locked Node workspace union, icon environment, Electron-native bindings, packaging utilities, and (except for light) the application and independent PM environments. Only then does it compile products, assemble the payload, and package Electron. MSIX metadata, signing, notarization, and package formats remain adapter work.
 
-### [Split desktop preparation and consumption](#split-desktop-preparation-and-consumption)Copy Anchor Link
+### Split desktop preparation and consumption
 
 The one-command build and CI use the same preparation operation. To stop before product compilation and packaging:
-
-Copy Text
 
 ```
 python scripts/bundles/desktop.py --tag vX.Y.Z --variant bundled --prepare-only \
@@ -114,8 +108,6 @@ The strict boundary forbids dependency acquisition during consumption, not all n
 
 Stage a native agent with both frontend products, without Electron packaging:
 
-Copy Text
-
 ```
 python -m scripts.bundles.stage --out /work/agent-payload --ref HEAD
 ```
@@ -126,11 +118,9 @@ This command prepares and builds the TUI, dashboard and Webapp products if none 
 
 `hermes pm bundle --out /work/agent-payload --ref HEAD` stages native tools, the application environment, and the agent. That PM command does not build frontends. `pnpm --dir apps/desktop run payload` uses the stage driver that includes them. Neither command creates an Electron installer.
 
-### [Split PM Bundle preparation and assembly](#split-pm-bundle-preparation-and-assembly)Copy Anchor Link
+### Split PM Bundle preparation and assembly
 
 PM Bundle uses the same isolated tool bootstrap and native preparation slice, without installing desktop workspaces, icons, Electron bindings or packagers:
-
-Copy Text
 
 ```
 python -S -B scripts/bundles/native_build.py --source "$PWD" \
@@ -146,8 +136,6 @@ The `payload-test` producer on the existing cache action selects only `tools`, `
 
 For Termux, tools and the wheelhouse are prerequisites:
 
-Copy Text
-
 ```
 python scripts/termux/build.py --repo /work/source --payload /work/termux-payload \
   --out /work/packages --tag vX.Y.Z
@@ -157,7 +145,7 @@ The Termux driver accepts exactly one of `--tag` or `--commit`. It prepares the 
 
 The CLI contracts are in `scripts/bundles/desktop.py`, `scripts/bundles/stage.py`, `pm/cli.py`, and `scripts/termux/build.py`.
 
-## [Shared agent and launcher contract](#shared-agent-and-launcher-contract)Copy Anchor Link
+## Shared agent and launcher contract
 
 `AgentInputs` supplies explicit paths and a placement mode:
 
@@ -173,7 +161,7 @@ The desktop stamp carries the declared launch paths. Electron consumes that cont
 
 Windows launcher minting runs the payload interpreter. POSIX launchers use explicit interpreter, source, and dependency paths. Structural assembly does not replace target-native launch tests. A manifest alone does not prove that a relocated or signed artifact runs.
 
-## [Independent PM runtime](#independent-pm-runtime)Copy Anchor Link
+## Independent PM runtime
 
 PM dependencies come from `pm/pyproject.toml` and `pm/uv.lock`, not the application dependency graph. The application environment and `pm-runtime` are separate inputs to agent assembly.
 
@@ -183,7 +171,7 @@ Resident PM workers run the declared interpreter with `-I -S -B`. They add only 
 
 Ordinary native staging does not scan user plugin trees. It runs provisioning in a child with temporary home and PM roots plus an explicit persistent build cache. Windows ARM64 prerequisite preparation runs before HOME isolation and uses the same provider as source setup and CI. Live PM retains plugin admission, generation selection, and transaction state. Both paths use `pm.environment.PythonEnvironment` for explicit uv environment construction.
 
-## [Distribution boundaries and output paths](#distribution-boundaries-and-output-paths)Copy Anchor Link
+## Distribution boundaries and output paths
 
 Distribution
 
@@ -256,7 +244,7 @@ Termux retains bionic wheel compilation, offline installation, native library pa
 
 `stage_apt_repo.py` owns repository metadata and signatures. Stable and canary suites are `hermes-stable` and `hermes-canary`. Package files publish before signed metadata. [Stable release admission](/docs/developer-guide/stable-releases) coordinates acceptance and publication across distributions.
 
-## [Public artifact handoffs](#public-artifact-handoffs)Copy Anchor Link
+## Public artifact handoffs
 
 The desktop release workflow downloads and installs each supported bundled format on a fresh native runner, then runs the same composer/provider/reply check as install-e2e. Windows universal assembly stages bytes before the smoke; its canary feed is published separately only after both native smoke matrices pass. macOS feed publication and stable candidate acceptance are likewise gated. See [install and chat acceptance](https://github.com/NousResearch/hermes-agent/blob/main/tests/install/README.md#post-build-artifact-smoke) for covered formats, checkpoint evidence and the Store/Linux/no-upload limits.
 
@@ -264,7 +252,7 @@ The desktop release workflow downloads and installs each supported bundled forma
 
 Public reads require HTTPS, except for loopback fixture servers. They reject URL credentials, unsafe paths and redirects. An incomplete or corrupt download cannot replace an existing verified destination. Receipt files are saved only after all selected artifacts verify. Selection of one desktop format must still reject missing or ambiguous matches before installation.
 
-## [Cache ownership](#cache-ownership)Copy Anchor Link
+## Cache ownership
 
 PM binary download archives and the native uv wheel cache have different consumers. They are not interchangeable cleanup targets.
 
@@ -281,7 +269,7 @@ Desktop transport selects PM tool entries, Python download/wheel caches, pnpm's 
 
 Cache keys are lookup hints, not authorization. Native builders have separate release and commit execution jobs with literal `cache-mode: write` and `cache-mode: read`, respectively. GitHub enforces these permissions on scoped cache tokens, so commit builds cannot save caches even from their own scripts. Both branches share their matrix, environment, and steps through YAML anchors. The original `build-win32` and `build-darwin` IDs aggregate the branches: after successful validation and input archiving, exactly the selected branch must succeed and the other must be skipped. A failed, cancelled, or unexpectedly skipped selected build fails the aggregate; it cannot permit publication. Existing publication dependencies keep using those IDs. A skipped save or a different key prefix alone cannot prevent a script from poisoning a writer namespace. Default-branch canary dispatch retains default-branch cache scope; changing a checkout SHA does not change the workflow ref's cache scope. See GitHub's [cache access contract](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#controlling-cache-access-with-cache-mode).
 
-## [Pinned binary inputs](#pinned-binary-inputs)Copy Anchor Link
+## Pinned binary inputs
 
 `python -m scripts.ci.archive_inputs` preserves every HTTPS artifact in `pm/lock.json`, across all targets, plus the Termux runtime-library and license pins. `pm/artifact-mirror.json` owns the public mirror location. Object keys are `upstream/sha256/HASH`, independent of filenames and release tags.
 
@@ -293,7 +281,7 @@ Installed PM clients, bootstrap installers, and Nix pin consumers use the primar
 
 The archive must have no expiration lifecycle rule. Release pruning does not cover its prefix. This covers PM binary pins and Termux runtime inputs, not unpinned apt packages, OCI images, language-package registries, or native Electron/SDK archives independently downloaded by their build tools.
 
-## [Verification boundary](#verification-boundary)Copy Anchor Link
+## Verification boundary
 
 The checks below distinguish product tests from distribution acceptance. Signed installers and Android device execution require their native runners.
 
@@ -311,5 +299,3 @@ Focused helper tests cannot establish all of these requirements:
 -   Fresh network-disabled Termux package installation and Android device behavior.
 
 Use the existing acceptance checks in `tests/install/BUNDLED_UPDATES.md`, `tests/docker/`, Nix checks, and `scripts/termux/check_deb.sh` plus `validate_installed.py`. Container acceptance does not substitute for Android device acceptance. No build-pass claim follows from this document.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/shared-bundle-builds.md)

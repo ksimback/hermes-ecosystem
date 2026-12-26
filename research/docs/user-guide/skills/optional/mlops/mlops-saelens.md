@@ -1,12 +1,10 @@
-# SaelensCopy Anchor Link
+# Saelens
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-saelens
 
-Copy MarkdownOpen in AI
-
 Train sparse autoencoders to interpret model features.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,25 +38,25 @@ Tags
 
 `Sparse Autoencoders`, `SAE`, `Mechanistic Interpretability`, `Feature Discovery`, `Superposition`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [SAELens: Sparse Autoencoders for Mechanistic Interpretability](#saelens-sparse-autoencoders-for-mechanistic-interpretability)Copy Anchor Link
+# SAELens: Sparse Autoencoders for Mechanistic Interpretability
 
 SAELens is the primary library for training and analyzing Sparse Autoencoders (SAEs) - a technique for decomposing polysemantic neural network activations into sparse, interpretable features. Based on Anthropic's groundbreaking research on monosemanticity.
 
 **GitHub**: [jbloomAus/SAELens](https://github.com/jbloomAus/SAELens) (1,100+ stars)
 
-## [The Problem: Polysemanticity & Superposition](#the-problem-polysemanticity--superposition)Copy Anchor Link
+## The Problem: Polysemanticity & Superposition
 
 Individual neurons in neural networks are **polysemantic** - they activate in multiple, semantically distinct contexts. This happens because models use **superposition** to represent more features than they have neurons, making interpretability difficult.
 
 **SAEs solve this** by decomposing dense activations into sparse, monosemantic features - typically only a small number of features activate for any given input, and each feature corresponds to an interpretable concept.
 
-## [When to Use SAELens](#when-to-use-saelens)Copy Anchor Link
+## When to Use SAELens
 
 **Use SAELens when you need to:**
 
@@ -74,9 +72,7 @@ Individual neurons in neural networks are **polysemantic** - they activate in mu
 -   You want causal intervention experiments → Use **pyvene** or **TransformerLens**
 -   You need production steering → Consider direct activation engineering
 
-## [Installation](#installation)Copy Anchor Link
-
-Copy Text
+## Installation
 
 ```
 pip install sae-lens
@@ -84,13 +80,11 @@ pip install sae-lens
 
 Requirements: Python 3.10+, transformer-lens>=2.0.0
 
-## [Core Concepts](#core-concepts)Copy Anchor Link
+## Core Concepts
 
-### [What SAEs Learn](#what-saes-learn)Copy Anchor Link
+### What SAEs Learn
 
 SAEs are trained to reconstruct model activations through a sparse bottleneck:
-
-Copy Text
 
 ```
 Input Activation → Encoder → Sparse Features → Decoder → Reconstructed Activation
@@ -101,7 +95,7 @@ Input Activation → Encoder → Sparse Features → Decoder → Reconstructed A
 
 **Loss Function**: `MSE(original, reconstructed) + L1_coefficient × L1(features)`
 
-### [Key Validation (Anthropic Research)](#key-validation-anthropic-research)Copy Anchor Link
+### Key Validation (Anthropic Research)
 
 In "Towards Monosemanticity", human evaluators found **70% of SAE features genuinely interpretable**. Features discovered include:
 
@@ -109,11 +103,9 @@ In "Towards Monosemanticity", human evaluators found **70% of SAE features genui
 -   Hebrew text, nutrition statements, code syntax
 -   Sentiment, named entities, grammatical structures
 
-## [Workflow 1: Loading and Analyzing Pre-trained SAEs](#workflow-1-loading-and-analyzing-pre-trained-saes)Copy Anchor Link
+## Workflow 1: Loading and Analyzing Pre-trained SAEs
 
-### [Step-by-Step](#step-by-step)Copy Anchor Link
-
-Copy Text
+### Step-by-Step
 
 ```
 from transformer_lens import HookedTransformer
@@ -150,7 +142,7 @@ reconstructed = sae.decode(sae_features)
 reconstruction_error = (activations - reconstructed).norm()
 ```
 
-### [Available Pre-trained SAEs](#available-pre-trained-saes)Copy Anchor Link
+### Available Pre-trained SAEs
 
 Release
 
@@ -176,7 +168,7 @@ Search tag `saelens`
 
 Various
 
-### [Checklist](#checklist)Copy Anchor Link
+### Checklist
 
 -    Load model with TransformerLens
 -    Load matching SAE for target layer
@@ -184,11 +176,9 @@ Various
 -    Identify top-activating features per token
 -    Validate reconstruction quality
 
-## [Workflow 2: Training a Custom SAE](#workflow-2-training-a-custom-sae)Copy Anchor Link
+## Workflow 2: Training a Custom SAE
 
-### [Step-by-Step](#step-by-step-1)Copy Anchor Link
-
-Copy Text
+### Step-by-Step
 
 ```
 from sae_lens import (
@@ -248,7 +238,7 @@ print(f"CE Loss Recovered: {trainer.metrics['ce_loss_score']}")
 
 > **v6 migration note:** For other SAE types swap the `sae=` sub-config — `GatedTrainingSAEConfig`, `TopKTrainingSAEConfig` (set `k` directly), or `JumpReLUTrainingSAEConfig` (uses `l0_coefficient`). Legacy flat options (`architecture`, `expansion_factor`, `hook_layer`, `activation_fn`/`activation_fn_kwargs`, `use_ghost_grads`, ghost grads, b\_dec/decoder init options) were removed in v6.
 
-### [Key Hyperparameters](#key-hyperparameters)Copy Anchor Link
+### Key Hyperparameters
 
 Parameter
 
@@ -280,7 +270,7 @@ Standard optimizer LR
 
 Prevents early feature death
 
-### [Evaluation Metrics](#evaluation-metrics)Copy Anchor Link
+### Evaluation Metrics
 
 Metric
 
@@ -312,7 +302,7 @@ Features that never activate
 
 Reconstruction quality
 
-### [Checklist](#checklist-1)Copy Anchor Link
+### Checklist
 
 -    Choose target layer and hook point
 -    Set expansion factor (d\_sae = 4-16× d\_model)
@@ -322,11 +312,9 @@ Reconstruction quality
 -    Validate L0 and CE loss recovery
 -    Check dead feature ratio
 
-## [Workflow 3: Feature Analysis and Steering](#workflow-3-feature-analysis-and-steering)Copy Anchor Link
+## Workflow 3: Feature Analysis and Steering
 
-### [Analyzing Individual Features](#analyzing-individual-features)Copy Anchor Link
-
-Copy Text
+### Analyzing Individual Features
 
 ```
 from transformer_lens import HookedTransformer
@@ -357,9 +345,7 @@ for text in test_texts:
     print(f"{activation:.3f}: {text}")
 ```
 
-### [Feature Steering](#feature-steering)Copy Anchor Link
-
-Copy Text
+### Feature Steering
 
 ```
 def steer_with_feature(model, sae, prompt, feature_idx, strength=5.0):
@@ -383,9 +369,7 @@ def steer_with_feature(model, sae, prompt, feature_idx, strength=5.0):
     return model.to_string(output[0])
 ```
 
-### [Feature Attribution](#feature-attribution)Copy Anchor Link
-
-Copy Text
+### Feature Attribution
 
 ```
 # Which features most affect a specific output?
@@ -410,13 +394,11 @@ for idx, val in zip(top_features.indices, top_features.values):
     print(f"  Feature {idx.item()}: {val.item():.3f}")
 ```
 
-## [Common Issues & Solutions](#common-issues--solutions)Copy Anchor Link
+## Common Issues & Solutions
 
 > All examples below use the v6 nested config: SAE-specific options go in the `sae=` sub-config (`StandardTrainingSAEConfig` / `TopKTrainingSAEConfig` / etc.), training knobs stay on the top-level `LanguageModelSAERunnerConfig`.
 
-### [Issue: High dead feature ratio](#issue-high-dead-feature-ratio)Copy Anchor Link
-
-Copy Text
+### Issue: High dead feature ratio
 
 ```
 from sae_lens import LanguageModelSAERunnerConfig, StandardTrainingSAEConfig
@@ -434,9 +416,7 @@ cfg = LanguageModelSAERunnerConfig(
 )
 ```
 
-### [Issue: Poor reconstruction (low CE recovery)](#issue-poor-reconstruction-low-ce-recovery)Copy Anchor Link
-
-Copy Text
+### Issue: Poor reconstruction (low CE recovery)
 
 ```
 # Reduce sparsity penalty and/or add capacity (both on the SAE sub-config)
@@ -449,9 +429,7 @@ cfg = LanguageModelSAERunnerConfig(
 )
 ```
 
-### [Issue: Features not interpretable](#issue-features-not-interpretable)Copy Anchor Link
-
-Copy Text
+### Issue: Features not interpretable
 
 ```
 from sae_lens import LanguageModelSAERunnerConfig, StandardTrainingSAEConfig, TopKTrainingSAEConfig
@@ -466,9 +444,7 @@ cfg = LanguageModelSAERunnerConfig(
 )
 ```
 
-### [Issue: Memory errors during training](#issue-memory-errors-during-training)Copy Anchor Link
-
-Copy Text
+### Issue: Memory errors during training
 
 ```
 cfg = LanguageModelSAERunnerConfig(
@@ -479,11 +455,9 @@ cfg = LanguageModelSAERunnerConfig(
 )
 ```
 
-## [Integration with Neuronpedia](#integration-with-neuronpedia)Copy Anchor Link
+## Integration with Neuronpedia
 
 Browse pre-trained SAE features at [neuronpedia.org](https://neuronpedia.org):
-
-Copy Text
 
 ```
 # Features are indexed by SAE ID
@@ -491,7 +465,7 @@ Copy Text
 # → neuronpedia.org/gpt2-small/8-res-jb/1234
 ```
 
-## [Key Classes Reference](#key-classes-reference)Copy Anchor Link
+## Key Classes Reference
 
 Class
 
@@ -525,7 +499,7 @@ Activation collection and batching
 
 TransformerLens + SAE integration
 
-## [Reference Documentation](#reference-documentation)Copy Anchor Link
+## Reference Documentation
 
 For detailed API documentation, tutorials, and advanced usage, see the `references/` folder:
 
@@ -545,26 +519,26 @@ Complete API reference for SAE, TrainingSAE, configurations
 
 Step-by-step tutorials for training, analysis, steering
 
-## [External Resources](#external-resources)Copy Anchor Link
+## External Resources
 
-### [Tutorials](#tutorials)Copy Anchor Link
+### Tutorials
 
 -   [Basic Loading & Analysis](https://github.com/jbloomAus/SAELens/blob/main/tutorials/basic_loading_and_analysing.ipynb)
 -   [Training a Sparse Autoencoder](https://github.com/jbloomAus/SAELens/blob/main/tutorials/training_a_sparse_autoencoder.ipynb)
 -   [ARENA SAE Curriculum](https://www.lesswrong.com/posts/LnHowHgmrMbWtpkxx/intro-to-superposition-and-sparse-autoencoders-colab)
 
-### [Papers](#papers)Copy Anchor Link
+### Papers
 
 -   [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - Anthropic (2023)
 -   [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - Anthropic (2024)
 -   [Sparse Autoencoders Find Highly Interpretable Features](https://arxiv.org/abs/2309.08600) - Cunningham et al. (ICLR 2024)
 
-### [Official Documentation](#official-documentation)Copy Anchor Link
+### Official Documentation
 
 -   [SAELens Docs](https://jbloomaus.github.io/SAELens/)
 -   [Neuronpedia](https://neuronpedia.org) - Feature browser
 
-## [SAE Architectures](#sae-architectures)Copy Anchor Link
+## SAE Architectures
 
 Architecture
 
@@ -590,8 +564,6 @@ Exactly K active features
 
 Consistent sparsity
 
-Copy Text
-
 ```
 from sae_lens import LanguageModelSAERunnerConfig, TopKTrainingSAEConfig
 
@@ -600,5 +572,3 @@ cfg = LanguageModelSAERunnerConfig(
     sae=TopKTrainingSAEConfig(d_in=768, d_sae=768*8, k=50),
 )
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-saelens.md)

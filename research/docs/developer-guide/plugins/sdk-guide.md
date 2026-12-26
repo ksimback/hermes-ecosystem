@@ -1,18 +1,14 @@
-# Write a Python pluginCopy Anchor Link
+# Write a Python plugin
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/sdk-guide
-
-Copy MarkdownOpen in AI
 
 The Python SDK ships with Hermes Agent. Use the checkout or installation that will run your plugin. `hermes plugins manifest --help` tells you whether that version includes the author command. The [SDK reference](/docs/developer-guide/plugins/sdk) describes the API in this version of Hermes Agent. The [Desktop SDK](/docs/developer-guide/desktop-plugin-sdk) is a separate JavaScript API.
 
 Use `hermes_sdk.API_VERSION` (`"0.1.0-beta"`) to check the Python plugin API. It is independent of the Hermes release and your plugin's version.
 
-## [Put one tool in a package](#put-one-tool-in-a-package)Copy Anchor Link
+## Put one tool in a package
 
 Create a directory named `reply-note`. Save this as `plugin.yaml`:
-
-Copy Text
 
 ```
 name: reply-note
@@ -21,8 +17,6 @@ description: Attach a short note to the next reply in this chat.
 ```
 
 Save this as `__init__.py` next to it:
-
-Copy Text
 
 ```
 from hermes_sdk import Plugin, ToolCall
@@ -40,8 +34,6 @@ def attach_note(ctx: ToolCall, text: str) -> str:
 The model supplies `text`. Hermes supplies `ctx` and rejects a model argument named `ctx`. A tool that needs no session or services can omit `ctx` entirely. Strings pass through unchanged. Return a JSON-compatible object for structured output.
 
 Append this hook to the same file:
-
-Copy Text
 
 ```
 from hermes_sdk import HookContext, ModelOutput, model
@@ -64,11 +56,9 @@ If `attach_note` receives `draft` and the assistant replies `Ready`, the user se
 
 An output hook is not a delivery receipt. This example stores one note per session in memory and loses pending notes on reload.
 
-## [Prepare and check the package](#prepare-and-check-the-package)Copy Anchor Link
+## Prepare and check the package
 
 Run these commands from the parent directory. Only run them on code you trust. The subprocess imports the package, including its top-level code, but does not call `@plugin.setup`. A temporary profile is not a security sandbox.
-
-Copy Text
 
 ```
 hermes plugins manifest ./reply-note
@@ -82,7 +72,7 @@ The first command updates `provides_tools`, `provides_hooks` and `provides_middl
 
 Install the directory using the [plugin installation guide](/docs/developer-guide/plugins). Ask Hermes to call `attach_note` with `text` set to `draft`. Test with `plugins.isolation` set to `in_process` and `host` in separate disposable profiles. A passing validator does not prove your provider can connect or your hook can deliver a message.
 
-## [Add optional capabilities](#add-optional-capabilities)Copy Anchor Link
+## Add optional capabilities
 
 -   Use `@plugin.tool(available=check)` to leave a tool out of the model's list until a local check succeeds. `check()` takes no arguments. A predicate declared as `check(services)` receives the plugin's services, so it can read `services.secrets.get(name)` or settings. Keep the login command registered. Availability is not authorization.
 -   Return `ToolError("message", {"reason": "quota"})` for an expected failure. The model receives `{"error": "message", "reason": "quota"}`. Any other value except a string is sent as JSON.
@@ -109,7 +99,7 @@ For model calls, Hermes repairs string-encoded integers and arrays when the sche
 
 `services.settings.get(key)` reads `plugins.entries.<id>.settings`, then the entry's `config`, then the original `plugins.<id>` section. Explicit false and null values win. Writes go only to the first location. Use `services.profile_home` to reopen legacy files in the serving profile. New plugin files belong in `services.data_dir`.
 
-## [Work in the serving profile](#work-in-the-serving-profile)Copy Anchor Link
+## Work in the serving profile
 
 Keep the `Services` object passed to your plugin. `services.profile` identifies its profile. `services.profiles` lists names, not permissions to switch profiles. `services.process_role` describes the parent process even when your code runs in a plugin host.
 
@@ -177,7 +167,7 @@ For `services.state` and `services.settings`, pass `None` or another JSON value 
 
 Declare templates with `plugin.blueprint` and `BlueprintSlot` from `hermes_sdk.services`. Use `plugin.locale_dir` for translations inside the package. `@plugin.idle_task` runs when Hermes is idle. In setup, `ctx.spawn(coro)` ties background work to the activation. Hermes cancels pending work on unload. Put per-activation state in setup, not in module-level code.
 
-## [Choose the right point to change a call](#choose-the-right-point-to-change-a-call)Copy Anchor Link
+## Choose the right point to change a call
 
 Goal
 
@@ -243,7 +233,7 @@ Read `event.route_locality` to distinguish `loopback`, `private` and `remote` HT
 
 To adjust provider reasoning without replacing transport options, return `middleware.ReplaceRequest(event.request, reasoning=middleware.EffortEdit("high"))`. Hermes follows `event.effort_carrier`, or uses `reasoning_effort` if none exists. Use `carrier="output_config"` for adaptive reasoning, or `carrier="extra_body.reasoning"` with `enabled=True` to enable nested reasoning. `EffortEdit(None)` removes the effort key. The provider keeps unrelated fields. A model execution wrapper receives a bounded copy of response text, choices, tool calls, log probabilities and usage when available. Return the original `Forward` even when its view is unavailable.
 
-## [Providers and platforms](#providers-and-platforms)Copy Anchor Link
+## Providers and platforms
 
 For diagnostics, `ctx.services.has_provider("transcription", "reader")` asks the host whether the active profile has a plugin registered in that slot. The query works in a hosted CLI too. It does not check credentials or contact the service.
 
@@ -267,7 +257,7 @@ Use `hermes_sdk.context` for turn snapshots and compaction events, and `hermes_s
 
 `BrowserPageBackend` requires `in_process` and a bundled, verified or official plugin. Its `evaluate` method returns a `PageValue`.
 
-## [Outside the current SDK](#outside-the-current-sdk)Copy Anchor Link
+## Outside the current SDK
 
 -   **Global configuration:** plugins can read and write their own settings, not arbitrary keys in `config.yaml`. The host owns model selection and rollback.
 -   **Environment files:** plugins can read their declared secrets and show where the user can configure them. They cannot write arbitrary `.env` entries through the SDK.
@@ -275,15 +265,13 @@ Use `hermes_sdk.context` for turn snapshots and compaction events, and `hermes_s
 
 Keep integrations that require these operations on their existing native contract. The SDK import check does not accept internal Hermes modules as substitutes.
 
-### [Ship a model provider with another plugin](#ship-a-model-provider-with-another-plugin)Copy Anchor Link
+### Ship a model provider with another plugin
 
 List the direct child directory under `provides_model_providers: [route]` in the parent manifest. Give `route/plugin.yaml` its own `kind: model-provider` and declare the `ProviderProfile` in `route/__init__.py`. Hermes loads it in place. Disabling or removing the parent withdraws the profile from new lookups and removes its cached extraction. Do not copy the folder into another plugin directory. The companion's data directory, login folder and `plugins.entries.<id>.settings` belong to `<plugin folder>/route`, not to the `name` in `route/plugin.yaml`.
 
-## [Add a CLI subcommand](#add-a-cli-subcommand)Copy Anchor Link
+## Add a CLI subcommand
 
 A space in the command name starts a subcommand. `hermes notes watch --seconds 2` runs this handler. A group with no handler requires a subcommand. A group with its own handler can also declare options, which go before the subcommand.
-
-Copy Text
 
 ```
 from hermes_sdk import CliArgument, CliContext, Plugin
@@ -300,7 +288,7 @@ def watch(ctx: CliContext, args):
 
 Call `echo` and `wait` on the handler thread. The first Ctrl-C wakes `wait` for cleanup. A second exits with status 130. A hosted handler cannot read the terminal's stdin.
 
-## [Use a declared OAuth client](#use-a-declared-oauth-client)Copy Anchor Link
+## Use a declared OAuth client
 
 Declare `oauth:` in `plugin.yaml` and list its client ID setting under `optional_env`. Keep the login command available when signed out. Use `ctx.services.oauth.sign_in("reader")` from an interactive CLI and `ctx.services.oauth.status("reader").signed_in` to check readiness. `sign_out("reader")` clears this profile's grant.
 
@@ -308,11 +296,11 @@ Call `ctx.services.oauth.request("reader", "GET", "https://api.example.com/me")`
 
 The default store belongs to the plugin. For a migration from a profile's flat OAuth record, `store: provider` requires the client ID in the manifest to be the plugin's own name, not a built-in provider. A record without a fingerprint requires matching client ID, issuer and API origins. If they cannot be verified, ask the user to sign in again.
 
-## [Bind speech providers to a profile](#bind-speech-providers-to-a-profile)Copy Anchor Link
+## Bind speech providers to a profile
 
 Pass a provider class or factory to `plugin.speech(Voice)`. It receives the activation’s `Services` and returns a `TTSProvider` or `TranscriptionProvider`. Use `plugin.provider(instance)` for a provider that needs no services.
 
-## [Check host policy](#check-host-policy)Copy Anchor Link
+## Check host policy
 
 `ctx.services.policy` asks the host that owns this profile. `version()` returns the base release. `is_managed("tts.provider")` checks whether writing that key would affect an operator pin, even if the effective value equals the default.
 
@@ -322,11 +310,9 @@ For a local browser, call `check_navigation(url)` before navigation. On refusal,
 
 `cache_path(path)` translates a saved cache path for the active terminal backend. `ctx.services.redaction.redact_registered(text)` masks exact values registered for this profile. Use `ctx.services.redaction.redact(text)` for general output redaction.
 
-## [Test a plugin offline](#test-a-plugin-offline)Copy Anchor Link
+## Test a plugin offline
 
 Use `TestHost` and `FakeServices` to exercise tools, hooks and commands in memory without touching your home directory or the network (see the [testing reference](/docs/developer-guide/plugins/sdk/testing)).
-
-Copy Text
 
 ```
 from hermes_sdk import Plugin, ToolCall
@@ -344,11 +330,9 @@ with TestHost(plugin, services=FakeServices(settings={"prefix": "hello"})) as ho
 
 In async tests whose setup spawns background tasks, use `async with TestHost(...)` (or `await host.aclose()`) so task cleanup finishes before fake services are disposed.
 
-## [Migrate a native plugin](#migrate-a-native-plugin)Copy Anchor Link
+## Migrate a native plugin
 
 Move related callbacks together. A separate `register(ctx)` still takes precedence over the exported SDK object. Remove the legacy entry point when the SDK declarations cover the whole package.
-
-Copy Text
 
 ```
 -def register(ctx):
@@ -366,5 +350,3 @@ Copy Text
 With SDK subscribers, output edits feed the next transform (pass `hold_stream=True` to `@plugin.on(model.output, hold_stream=True)` when a `model.output` hook needs to rewrite the reply shown to the user). An all-native list keeps its existing reduction rules. Use `turn.end` for per-turn cleanup, including interrupted turns, and `session.close` to release a whole conversation. Test both orders when two plugins edit a reply, then check the next turn for repeated output.
 
 Keep your plugin ID and storage layout. Regenerate the manifest locally and compare real results before and after the change. New applicable Python [catalog submissions](/docs/developer-guide/plugins/catalog-submission) that do not use the public SDK get a loud CI warning during a one-week grace period, until a Hermes release ships `hermes_sdk`; after that they must use it. Existing installations still load. No removal is scheduled. The [deprecation policy](/docs/developer-guide/plugins#deprecation-policy) requires migration guidance and coverage through at least two subsequent minor releases. Allow at least one full calendar month after notice as well.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/sdk-guide.md)

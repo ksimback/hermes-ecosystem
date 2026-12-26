@@ -1,8 +1,6 @@
-# LINE SetupCopy Anchor Link
+# LINE Setup
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/line
-
-Copy MarkdownOpen in AI
 
 Run Hermes Agent as a [LINE](https://line.me/) bot via the official LINE Messaging API. The adapter lives as a bundled platform plugin under `plugins/platforms/line/` — no core edits, just enable it like any other platform.
 
@@ -10,7 +8,7 @@ LINE is the dominant messaging app in Japan, Taiwan, and Thailand. If your users
 
 > Run `hermes gateway setup` and pick **LINE** for a guided walk-through.
 
-## [How the bot responds](#how-the-bot-responds)Copy Anchor Link
+## How the bot responds
 
 Context
 
@@ -32,7 +30,7 @@ Inbound text, images, audio, video, files, stickers, and locations are all handl
 
 * * *
 
-## [Step 1: Create a LINE Messaging API channel](#step-1-create-a-line-messaging-api-channel)Copy Anchor Link
+## Step 1: Create a LINE Messaging API channel
 
 1.  Go to the [LINE Developers Console](https://developers.line.biz/console/).
 2.  Create a Provider, then under it a **Messaging API** channel.
@@ -42,11 +40,9 @@ Inbound text, images, audio, video, files, stickers, and locations are all handl
 
 * * *
 
-## [Step 2: Expose the webhook port](#step-2-expose-the-webhook-port)Copy Anchor Link
+## Step 2: Expose the webhook port
 
 LINE delivers webhooks over public HTTPS. The default port is `8646` — override with `LINE_PORT` if needed.
-
-Copy Text
 
 ```
 # Cloudflare Tunnel (recommended for production — fixed hostname)
@@ -65,11 +61,9 @@ Copy the `https://...` URL — you'll set it as the webhook URL below. **Leave t
 
 * * *
 
-## [Step 3: Configure Hermes](#step-3-configure-hermes)Copy Anchor Link
+## Step 3: Configure Hermes
 
 Add to `~/.hermes/.env`:
-
-Copy Text
 
 ```
 LINE_CHANNEL_ACCESS_TOKEN=YOUR_LONG_LIVED_TOKEN
@@ -87,8 +81,6 @@ LINE_PUBLIC_URL=https://my-tunnel.example.com
 
 Then in `~/.hermes/config.yaml`:
 
-Copy Text
-
 ```
 gateway:
   platforms:
@@ -100,7 +92,7 @@ That's enough — the bundled-plugin scan in `gateway/config.py` automatically p
 
 * * *
 
-## [Step 4: Set the webhook URL](#step-4-set-the-webhook-url)Copy Anchor Link
+## Step 4: Set the webhook URL
 
 Back in the LINE console:
 
@@ -111,17 +103,13 @@ Back in the LINE console:
 
 * * *
 
-## [Step 5: Run the gateway](#step-5-run-the-gateway)Copy Anchor Link
-
-Copy Text
+## Step 5: Run the gateway
 
 ```
 hermes gateway
 ```
 
 The agent log shows:
-
-Copy Text
 
 ```
 LINE: webhook listening on * (all interfaces, IPv4+IPv6):8646/line/webhook (public: https://my-tunnel.example.com)
@@ -131,7 +119,7 @@ Add the bot as a friend from the LINE app (scan the QR in the channel's **Messag
 
 * * *
 
-## [Slow LLM responses](#slow-llm-responses)Copy Anchor Link
+## Slow LLM responses
 
 LINE's reply token is single-use and expires roughly 60 seconds after the inbound event. Slow LLMs can't reply in time, which would normally force a paid Push API call.
 
@@ -147,15 +135,11 @@ State machine: `PENDING → READY → DELIVERED`, plus `ERROR` for cancelled run
 
 To disable the postback button and always Push-fallback instead:
 
-Copy Text
-
 ```
 LINE_SLOW_RESPONSE_THRESHOLD=0
 ```
 
 For the postback flow to fire reliably, suppress chatter that would consume the reply token before the threshold:
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -168,9 +152,7 @@ display:
 
 * * *
 
-## [Cron / notification delivery](#cron--notification-delivery)Copy Anchor Link
-
-Copy Text
+## Cron / notification delivery
 
 ```
 LINE_HOME_CHANNEL=Uxxxxxxxxxxxxxxxxxxxx     # default delivery target
@@ -180,7 +162,7 @@ Cron jobs with `deliver: line` route to `LINE_HOME_CHANNEL`. The adapter ships a
 
 * * *
 
-## [Environment variable reference](#environment-variable-reference)Copy Anchor Link
+## Environment variable reference
 
 Variable
 
@@ -320,7 +302,7 @@ Reply when a button whose cached answer is gone is tapped
 
 * * *
 
-## [Troubleshooting](#troubleshooting)Copy Anchor Link
+## Troubleshooting
 
 **"invalid signature" on webhook verify.** The `Channel secret` was copied wrong, or your tunnel rewrote the request body. Verify with `curl -i https://<tunnel>/line/webhook/health` first — that should return `{"status":"ok","platform":"line"}`.
 
@@ -334,11 +316,9 @@ Reply when a button whose cached answer is gone is tapped
 
 * * *
 
-## [Limitations](#limitations)Copy Anchor Link
+## Limitations
 
 -   **Bubble and length caps.** Each LINE text bubble is capped at 5000 characters. Longer responses are smart-chunked at ~4500 characters across up to 5 bubbles per Reply/Push call, splitting on natural boundaries where possible.
 -   **No native message editing.** LINE has no edit-message API — streaming responses always send fresh bubbles, never edit prior ones.
 -   **No Markdown rendering.** Bold (`**`), italics (`*`), code fences, and headings render as literal characters. The adapter strips them before sending; URLs are preserved (`[label](url)` becomes `label (url)`).
 -   **Loading indicator is DM-only.** LINE rejects the chat/loading API for groups and rooms, so the typing indicator only shows in 1:1 chats.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/line.md)

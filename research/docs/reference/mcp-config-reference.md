@@ -1,8 +1,6 @@
-# MCP Config ReferenceCopy Anchor Link
+# MCP Config Reference
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference
-
-Copy MarkdownOpen in AI
 
 This page is the compact reference companion to the main MCP docs.
 
@@ -11,9 +9,7 @@ For conceptual guidance, see:
 -   [MCP (Model Context Protocol)](/docs/user-guide/features/mcp)
 -   [Use MCP with Hermes](/docs/guides/use-mcp-with-hermes)
 
-## [Root config shape](#root-config-shape)Copy Anchor Link
-
-Copy Text
+## Root config shape
 
 ```
 mcp_servers:
@@ -42,7 +38,7 @@ mcp_servers:
       prompts: true
 ```
 
-## [Server keys](#server-keys)Copy Anchor Link
+## Server keys
 
 Key
 
@@ -284,11 +280,9 @@ both
 
 Label shown with costs and totals (default: `credits`)
 
-## [Environment variable references](#environment-variable-references)Copy Anchor Link
+## Environment variable references
 
 String values anywhere in a server entry (`env`, `headers`, `args`, `url`, …) may reference environment variables with `${VAR}` or the Cursor-style SecretRef form `${env:VAR}` — both resolve to the same variable, so MCP snippets copied from Cursor / Claude configs work unchanged:
-
-Copy Text
 
 ```
 mcp_servers:
@@ -301,7 +295,7 @@ mcp_servers:
 
 Values resolve from the active agent's secret scope (falling back to the process environment), so put the secret in `~/.hermes/.env`. An unset (or empty) variable keeps its literal placeholder, with two exceptions. A stdio server's `env` entry whose whole value is one reference to an unset variable (`GHIDRA_INSTALL_DIR: "${GHIDRA_INSTALL_DIR}"`) is treated as if the entry weren't there: the server doesn't get the placeholder, and the variable keeps whatever value the server would have without that line (usually unset; basics such as `PATH`, `HOME` or `TERM` keep the value Hermes passes every server). So a config or plugin can forward an optional variable safely. A variable that is set is always passed as is, even if its value happens to look like `${...}`; a value that only contains a reference (`"${OPT_DIR}/bin"`) is still passed with the placeholder. And in a remote server's `url` or `headers`: sending a literal `${VAR}` there is a guaranteed 401 that reads as a bad credential, so the connect fails closed instead, with the variable named in the server's status (`MCP server 'name': ${VAR} in url/headers is not set in this profile's .env or secret source`). Fix the agent's `.env` (or its secret source); the next connect attempt renders the reference afresh.
 
-### [Context variables](#context-variables)Copy Anchor Link
+### Context variables
 
 Beyond env vars, the Cursor-style context variables are interpolated too (names are case-sensitive):
 
@@ -325,8 +319,6 @@ The basename of `${workspaceFolder}`
 
 The OS path separator (`os.sep`)
 
-Copy Text
-
 ```
 mcp_servers:
   filesystem:
@@ -338,7 +330,7 @@ mcp_servers:
 
 Any other `${...}` reference falls through to the env-var lookup above.
 
-## [`tools` policy keys](#tools-policy-keys)Copy Anchor Link
+## `tools` policy keys
 
 Key
 
@@ -370,35 +362,29 @@ bool-like
 
 Enable/disable `list_prompts` + `get_prompt`
 
-## [Filtering semantics](#filtering-semantics)Copy Anchor Link
+## Filtering semantics
 
-### [`include`](#include)Copy Anchor Link
+### `include`
 
 If `include` is set, only those server-native MCP tools are registered.
-
-Copy Text
 
 ```
 tools:
   include: [create_issue, list_issues]
 ```
 
-### [`exclude`](#exclude)Copy Anchor Link
+### `exclude`
 
 If `exclude` is set and `include` is not, every server-native MCP tool except those names is registered.
-
-Copy Text
 
 ```
 tools:
   exclude: [delete_customer]
 ```
 
-### [Precedence](#precedence)Copy Anchor Link
+### Precedence
 
 If both are set, `include` wins.
-
-Copy Text
 
 ```
 tools:
@@ -411,7 +397,7 @@ Result:
 -   `create_issue` is still allowed
 -   `delete_issue` is ignored because `include` takes precedence
 
-## [Utility-tool policy](#utility-tool-policy)Copy Anchor Link
+## Utility-tool policy
 
 Hermes may register these utility wrappers per MCP server:
 
@@ -431,25 +417,21 @@ Events (only on servers with `events: true`):
 -   `subscribe_event`
 -   `unsubscribe_event`
 
-### [Disable resources](#disable-resources)Copy Anchor Link
-
-Copy Text
+### Disable resources
 
 ```
 tools:
   resources: false
 ```
 
-### [Disable prompts](#disable-prompts)Copy Anchor Link
-
-Copy Text
+### Disable prompts
 
 ```
 tools:
   prompts: false
 ```
 
-### [Capability-aware registration](#capability-aware-registration)Copy Anchor Link
+### Capability-aware registration
 
 Even when `resources: true` or `prompts: true`, Hermes only registers those utility tools if the MCP session actually exposes the corresponding capability.
 
@@ -461,9 +443,7 @@ So this is normal:
 
 The event utilities are the exception. The MCP SDK drops a server's `events` capability while parsing it, so Hermes cannot check for it and registers them whenever `events: true` is set.
 
-## [`enabled: false`](#enabled-false)Copy Anchor Link
-
-Copy Text
+## `enabled: false`
 
 ```
 mcp_servers:
@@ -479,15 +459,13 @@ Behavior:
 -   no tool registration
 -   config remains in place for later reuse
 
-## [Empty result behavior](#empty-result-behavior)Copy Anchor Link
+## Empty result behavior
 
 If filtering removes all server-native tools and no utility tools are registered, Hermes does not create an empty MCP runtime toolset for that server.
 
-## [Example configs](#example-configs)Copy Anchor Link
+## Example configs
 
-### [Safe GitHub allowlist](#safe-github-allowlist)Copy Anchor Link
-
-Copy Text
+### Safe GitHub allowlist
 
 ```
 mcp_servers:
@@ -502,9 +480,7 @@ mcp_servers:
       prompts: false
 ```
 
-### [Stripe blacklist](#stripe-blacklist)Copy Anchor Link
-
-Copy Text
+### Stripe blacklist
 
 ```
 mcp_servers:
@@ -516,9 +492,7 @@ mcp_servers:
       exclude: [delete_customer, refund_payment]
 ```
 
-### [Resource-only docs server](#resource-only-docs-server)Copy Anchor Link
-
-Copy Text
+### Resource-only docs server
 
 ```
 mcp_servers:
@@ -530,11 +504,9 @@ mcp_servers:
       prompts: false
 ```
 
-### [TLS client certificate (mTLS)](#tls-client-certificate-mtls)Copy Anchor Link
+### TLS client certificate (mTLS)
 
 For HTTP/SSE servers that require a client certificate, set `client_cert` (and optionally `client_key`):
-
-Copy Text
 
 ```
 mcp_servers:
@@ -567,21 +539,17 @@ Notes:
 -   `ssl_verify: false` disables server certificate verification entirely. Don't use this with real services.
 -   Works on both Streamable HTTP and SSE transports.
 
-## [Reloading config](#reloading-config)Copy Anchor Link
+## Reloading config
 
 After changing MCP config, reload servers with:
-
-Copy Text
 
 ```
 /reload mcp
 ```
 
-## [Tool naming](#tool-naming)Copy Anchor Link
+## Tool naming
 
 Server-native MCP tools become:
-
-Copy Text
 
 ```
 mcp__<server>__<tool>
@@ -602,13 +570,11 @@ Utility tools follow the same prefixing pattern:
 
 The double-underscore delimiter (`mcp__…__…`) matches the convention used by Claude Code, Codex, and OpenCode, and disambiguates the server/tool boundary even when either component contains underscores.
 
-### [Name sanitization](#name-sanitization)Copy Anchor Link
+### Name sanitization
 
 Any character that is not a letter, digit, or underscore (hyphens, dots, spaces, etc.) in both server names and tool names is replaced with an underscore before registration. This ensures tool names are valid identifiers for LLM function-calling APIs.
 
 For example, a server named `my-api` exposing a tool called `list-items.v2` becomes:
-
-Copy Text
 
 ```
 mcp__my_api__list_items_v2
@@ -616,11 +582,9 @@ mcp__my_api__list_items_v2
 
 Keep this in mind when writing `include` / `exclude` filters — use the **original** MCP tool name (with hyphens/dots), not the sanitized version.
 
-## [OAuth 2.1 authentication](#oauth-21-authentication)Copy Anchor Link
+## OAuth 2.1 authentication
 
 For HTTP servers that require OAuth, set `auth: oauth` on the server entry:
-
-Copy Text
 
 ```
 mcp_servers:
@@ -638,7 +602,7 @@ Behavior:
 -   Only applies to HTTP/StreamableHTTP transport (`url`\-based servers)
 -   Under a [multiplexed gateway](/docs/user-guide/multi-profile-gateways), an OAuth connection is never shared across agents: each agent authenticates with its own token and opens its own connection, even when the `mcp_servers` entries are identical
 
-### [Persisted OAuth state](#persisted-oauth-state)Copy Anchor Link
+### Persisted OAuth state
 
 OAuth JSON state is stored in the active profile's `$HERMES_HOME/mcp-tokens/` directory (`~/.hermes/mcp-tokens/` for the default profile): `<server>.json` stores tokens, `<server>.client.json` stores client registration, and `<server>.meta.json` stores discovered authorization-server metadata, including the token endpoint. A server configured with `oauth.client_id` also gets `<server>.client-binding.json`, which records the authorization server that client first signed in with so its secret is never presented to a different one. Here `<server>` is the sanitized server name used for filenames. Files are created as needed; internal lock, marker, or backup files may also be present.
 
@@ -646,11 +610,9 @@ Hermes restores cached metadata on startup. If it is missing and stored tokens e
 
 When pre-seeding another machine, stop Hermes processes using that server on the source first, then copy whichever of these JSON files exist (including `<server>.client-binding.json`) into the destination profile's `mcp-tokens/` directory. Keep the same server configuration, restrict file access to the Hermes service account, and use mode `0600` on Unix. Do not share refresh tokens between concurrently running machines.
 
-### [Device-code login (RFC 8628)](#device-code-login-rfc-8628)Copy Anchor Link
+### Device-code login (RFC 8628)
 
 For an authorization server advertising `device_authorization_endpoint`, explicitly choose device authorization from a terminal on the machine running Hermes:
-
-Copy Text
 
 ```
 hermes mcp login protected_api --flow device
@@ -664,7 +626,7 @@ Device login requests the device and refresh grants during dynamic registration,
 
 Initial device login is terminal-only: dashboard/browser callbacks and background reconnects do not start device authorization. Run the login command against the **same agent and host** as the gateway. An expired/rejected device grant without a usable refresh token requires another explicit login.
 
-### [Client identification: CIMD and DCR](#client-identification-cimd-and-dcr)Copy Anchor Link
+### Client identification: CIMD and DCR
 
 Hermes identifies itself to authorization servers with a **Client ID Metadata Document** (CIMD), the mechanism the MCP `2026-07-28` spec adopted in place of Dynamic Client Registration. The document is published at `https://hermesagent.com/oauth/client-metadata.json`, and that URL _is_ the `client_id` — the authorization server fetches it to learn Hermes' name, logo, and permitted redirect URIs. Nothing is registered per install, and nothing is user-specific.
 
@@ -672,7 +634,7 @@ Earlier releases used `https://nousresearch.github.io/hermes-agent/docs/oauth/cl
 
 The final choice belongs to the authorization server: the SDK sends the document URL as the `client_id` only when the server advertises `client_id_metadata_document_supported: true` in its metadata, and otherwise registers via DCR exactly as before. DCR is deprecated in the MCP spec but still what almost every deployed server uses today.
 
-#### [Callback ports](#callback-ports)Copy Anchor Link
+#### Callback ports
 
 The document declares a fixed set of loopback redirect URIs, and the spec requires the redirect URI in an authorization request to be an _exact string match_ against one of them — so a CIMD flow cannot use the random high port Hermes normally picks. Hermes therefore pins the callback to one of ports `27890`–`27894`.
 
@@ -684,15 +646,13 @@ That pin has to be chosen before the server's capabilities are known, because th
 
 Each pinned port is bound as soon as it is chosen and held until the browser redirect arrives, so two concurrent logins — a second agent, or another server in the same process — cannot land on the same listener.
 
-#### [When a server rejects the document](#when-a-server-rejects-the-document)Copy Anchor Link
+#### When a server rejects the document
 
 If a server fetches the document and refuses it at the _token_ endpoint (`invalid_client`), Hermes logs the rejection, records it under `~/.hermes/mcp-tokens/<server>.cimd-off`, and uses DCR for that server from then on.
 
 A server that cannot fetch or validate the document at all aborts at the _authorization_ endpoint instead, before any redirect happens. There is no signal Hermes can observe there, so the browser shows an invalid-client error and the login times out after five minutes. The timeout message names the document and points at `cimd: false`. Running `hermes mcp login <server>` clears the recorded rejection, so a corrected document gets another chance.
 
-#### [Optional per-server keys](#optional-per-server-keys)Copy Anchor Link
-
-Copy Text
+#### Optional per-server keys
 
 ```
 mcp_servers:
@@ -711,11 +671,9 @@ mcp_servers:
 
 OAuth discovery and dynamic-client-registration requests (the `/.well-known/...` metadata documents and the `registration_endpoint` POST) always carry `User-Agent: Hermes-Agent/<version>`. The MCP SDK builds those requests without any client default headers, and WAF-fronted authorization servers answer a header-less request with `403` — the metadata document then looks unreadable, registration falls back to a guessed `/register` on the MCP host, and the login fails with `Registration failed: 404`. When every metadata fetch does fail, the error now leads with those statuses (`Could not read authorization-server metadata (403 from https://…/.well-known/oauth-authorization-server; …)`) before the registration fallback's own error.
 
-## [Add to Hermes link](#add-to-hermes-link)Copy Anchor Link
+## Add to Hermes link
 
 MCP vendors and docs can offer a one-click **"Add to Hermes"** button that opens the Hermes desktop app with a pre-filled server config, mirroring Cursor's `cursor://anysphere.cursor-deeplink/mcp/install` scheme:
-
-Copy Text
 
 ```
 hermes://mcp/install?name=NAME&config=BASE64
@@ -726,8 +684,6 @@ hermes://mcp/install?name=NAME&config=BASE64
 
 Example (JavaScript):
 
-Copy Text
-
 ```
 const config = { url: 'https://mcp.example.com/mcp' }
 const link = `hermes://mcp/install?name=example&config=${btoa(JSON.stringify(config))
@@ -735,5 +691,3 @@ const link = `hermes://mcp/install?name=example&config=${btoa(JSON.stringify(con
 ```
 
 Opening the link never installs anything by itself: the desktop app shows a confirmation dialog with the server name and the full pretty-printed config (with an extra caution for `command`\-based servers, which run a local process), and the user must explicitly confirm. Existing server names are never overwritten — the user is asked to rename or cancel.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/mcp-config-reference.md)

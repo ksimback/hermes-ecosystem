@@ -1,12 +1,10 @@
-# Popular Web DesignsCopy Anchor Link
+# Popular Web Designs
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-popular-web-designs
 
-Copy MarkdownOpen in AI
-
 54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -32,22 +30,22 @@ Platforms
 
 linux, macos, windows
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Popular Web Designs](#popular-web-designs-1)Copy Anchor Link
+# Popular Web Designs
 
 54 real-world design systems ready for use when generating HTML/CSS. Each template captures a site's complete visual language: color palette, typography hierarchy, component styles, spacing system, shadows, responsive behavior, and practical agent prompts with exact CSS values.
 
-## [Related design skills](#related-design-skills)Copy Anchor Link
+## Related design skills
 
 -   **`claude-design`** — use for the design _process and taste_ (scoping a brief, producing variants, verifying a local HTML artifact, avoiding AI-design slop). Pair it with this skill when the user wants a thoughtfully-designed page styled after a known brand: `claude-design` drives the workflow, this skill supplies the visual vocabulary.
 -   **`design-md`** (optional: `hermes skills install official/creative/design-md`) — use when the deliverable is a formal DESIGN.md token spec file, not a rendered artifact.
 
-## [How to Use](#how-to-use)Copy Anchor Link
+## How to Use
 
 1.  Pick a design from the catalog below
 2.  Load it: `skill_view(name="popular-web-designs", file_path="templates/<site>.md")`
@@ -60,9 +58,7 @@ Each template includes a **Hermes Implementation Notes** block at the top with:
 -   CSS font-family stacks for primary and monospace
 -   Reminders to use `write_file` for HTML creation and `browser_exec` (`capture_screenshot()`) for verification
 
-## [HTML Generation Pattern](#html-generation-pattern)Copy Anchor Link
-
-Copy Text
+## HTML Generation Pattern
 
 ```
 <!DOCTYPE html>
@@ -100,7 +96,7 @@ Copy Text
 
 Write the file with `write_file`, serve with the `generative-widgets` workflow (cloudflared tunnel), and verify the result with `browser_exec`: open the page, `capture_screenshot()`, and inspect the image to confirm visual accuracy.
 
-## [Font Substitution Reference](#font-substitution-reference)Copy Anchor Link
+## Font Substitution Reference
 
 Most sites use proprietary fonts unavailable via CDN. Each template maps to a Google Fonts substitute that preserves the design's character. Common mappings:
 
@@ -202,9 +198,9 @@ Available on Google Fonts
 
 When a template's CDN font matches the original (Inter, IBM Plex, Rubik, Geist), no substitution loss occurs. When a substitute is used (DM Sans for Circular, Source Sans 3 for sohne-var), follow the template's weight, size, and letter-spacing values closely — those carry more visual identity than the specific font face.
 
-## [Design Catalog](#design-catalog)Copy Anchor Link
+## Design Catalog
 
-### [AI & Machine Learning](#ai--machine-learning)Copy Anchor Link
+### AI & Machine Learning
 
 Template
 
@@ -284,7 +280,7 @@ xAI
 
 Stark monochrome, futuristic minimalism, full monospace
 
-### [Developer Tools & Platforms](#developer-tools--platforms)Copy Anchor Link
+### Developer Tools & Platforms
 
 Template
 
@@ -376,7 +372,7 @@ Zapier
 
 Warm orange, friendly illustration-driven
 
-### [Infrastructure & Cloud](#infrastructure--cloud)Copy Anchor Link
+### Infrastructure & Cloud
 
 Template
 
@@ -420,7 +416,7 @@ Stripe
 
 Signature purple gradients, weight-300 elegance
 
-### [Design & Productivity](#design--productivity)Copy Anchor Link
+### Design & Productivity
 
 Template
 
@@ -488,7 +484,7 @@ Webflow
 
 Blue-accented, polished marketing site aesthetic
 
-### [Fintech & Crypto](#fintech--crypto)Copy Anchor Link
+### Fintech & Crypto
 
 Template
 
@@ -520,7 +516,7 @@ Wise
 
 Bright green accent, friendly and clear
 
-### [Enterprise & Consumer](#enterprise--consumer)Copy Anchor Link
+### Enterprise & Consumer
 
 Template
 
@@ -576,7 +572,7 @@ Uber
 
 Bold black and white, tight type, urban energy
 
-## [Choosing a Design](#choosing-a-design)Copy Anchor Link
+## Choosing a Design
 
 Match the design to the content:
 
@@ -589,5 +585,3 @@ Match the design to the content:
 -   **Premium / luxury:** Apple, BMW, Stripe, Superhuman, Revolut
 -   **Data-dense / dashboards:** Sentry, Kraken, Cohere, ClickHouse
 -   **Monospace / terminal aesthetic:** Ollama, OpenCode, x.ai, VoltAgent
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-popular-web-designs.md)

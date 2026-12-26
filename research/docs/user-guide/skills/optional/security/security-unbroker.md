@@ -1,12 +1,10 @@
-# UnbrokerCopy Anchor Link
+# Unbroker
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-unbroker
 
-Copy MarkdownOpen in AI
-
 Remove your info from data-broker sites, by name or phone.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`google-workspace`](/docs/user-guide/skills/optional/productivity/productivity-google-workspace), [`agentmail`](/docs/user-guide/skills/optional/email/email-agentmail), [`himalaya`](/docs/user-guide/skills/bundled/email/email-himalaya), [`scrapling`](/docs/user-guide/skills/optional/research/research-scrapling), [`osint-investigation`](/docs/user-guide/skills/optional/research/research-osint-investigation)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [unbroker](#unbroker-1)Copy Anchor Link
+# unbroker
 
 Find where a person's personal information (name, addresses, phone, email, relatives) is exposed on data brokers and people-search sites, then remove it - automatically where possible, with guided human steps only where a site demands a CAPTCHA, government ID, phone call, or fax. Manages multiple people independently. It does **not** defeat anti-bot systems, does **not** act on anyone without recorded consent, and does **not** remove public records (voter/property/court) or accounts the person controls.
 
 The Python CLI (`scripts/pdd.py`) owns the deterministic state - config, dossiers + consent, the broker database, tier planning, the ledger, drafts, reports, **email sending (SMTP), verification-link polling (IMAP), and the autonomous action queue (`next`)**. You (the agent) do the scanning and form-driving with native tools: `web_extract` and `browser_exec` for searching and web forms, and `cronjob` for recurring re-scans. Runs can be entered from a phone number alone (spam-call scrubbing), with the FTC Do Not Call registry one-shot (`dnc`) alongside the opt-outs.
 
-## [Autonomy contract](#autonomy-contract)Copy Anchor Link
+## Autonomy contract
 
 This skill is designed to run **hands-off**. After intake (+ recorded consent) there are exactly TWO legitimate human touchpoints: (1) the intake conversation itself, and (2) ONE consolidated human-task digest at the end of the run (`$PDD tasks`). Between those:
 
@@ -63,7 +61,7 @@ This skill is designed to run **hands-off**. After intake (+ recorded consent) t
 
 The hard limits that autonomy never overrides: no acting without recorded consent, no disclosure beyond `disclosure_fields`, no CAPTCHA/anti-bot bypass, and `confirmed_removed` only after a verifying re-scan.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   "Remove my (or my family member's) data from data brokers / people-search sites."
 -   "Opt me out", "delete me from Spokeo/Whitepages/etc.", "clean up after a doxxing."
@@ -71,7 +69,7 @@ The hard limits that autonomy never overrides: no acting without recorded consen
 -   Checking which brokers still expose someone and why.
 -   "My number keeps getting spam calls" - phone-led scrub: find where the number is listed, opt out, register it on the Do Not Call Registry, and re-check on a schedule.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   `python` (stdlib only; no extra packages needed for the core engine).
 -   **Optional upgrades** (the skill works zero-config without these; `setup --auto` turns on every one it detects, reading credentials from the shell env **and from `$HERMES_HOME/.env`** so keys Hermes already loads for its own tools are picked up without re-exporting - each one converts a class of human tasks into agent actions):
@@ -82,11 +80,9 @@ The hard limits that autonomy never overrides: no acting without recorded consen
     -   Google Sheets tracker: the `google-workspace` skill.
     -   The `scrapling` skill for stealth/Cloudflare-protected pages.
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 Run everything through the `terminal` tool. From this skill's directory:
-
-Copy Text
 
 ```
 PDD="python scripts/pdd.py"
@@ -94,7 +90,7 @@ PDD="python scripts/pdd.py"
 
 The engine stores data under `$PDD_DATA_DIR` (default `$HERMES_HOME/unbroker`), written `0600`. Run via `terminal`, **not** `execute_code` (that sandbox scrubs env and redacts output, which breaks reading the dossier).
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Command
 
@@ -192,7 +188,7 @@ Markdown status report
 
 Rows for the Google Sheets tracker
 
-## [Batch operation (two-phase: crawl-all, then delete)](#batch-operation-two-phase-crawl-all-then-delete)Copy Anchor Link
+## Batch operation (two-phase: crawl-all, then delete)
 
 For anything past a couple of brokers, run this as **map → reduce → act**, not broker-by-broker:
 
@@ -204,15 +200,13 @@ For anything past a couple of brokers, run this as **map → reduce → act**, n
 
 Subagent reports are self-reports: the parent re-verifies key claims (listing URLs, match basis) before recording `found` and before any deletion.
 
-## [Procedure (the autonomous loop)](#procedure-the-autonomous-loop)Copy Anchor Link
+## Procedure (the autonomous loop)
 
 1.  **Setup (once, no questions).** Run `$PDD setup --auto` - it detects capabilities and configures the most autonomous valid combination itself (programmatic email when `EMAIL_*` creds exist, Browserbase when its key exists, `age` encryption when the binary exists, `autonomy=full`). Then `$PDD doctor` and show the operator the readiness output **for information, not as a question** - proceed immediately. Mention what would unlock more automation (e.g. email creds) but do not wait.
     
 2.  **Intake + consent (the ONE human conversation).** `$PDD intake ...` with `--consent` (and `--consent-method`). Without consent the engine refuses to plan or act. Collect everything in one pass - names/aliases, current + prior cities, emails, phones - so you never have to come back with questions. For California subjects, also read `references/legal/drop.md`: `next` will surface a `drop_submit` one-shot that deletes from every registered broker (~545) at once, which is the single highest-leverage action. File it, then `drop <subject> --filed`. For non-CA subjects the registry is covered by targeted CCPA/GDPR emails (`registry --search`, then `send-email`); the people-search sites are worked directly in either case.
     
 3.  **Drain the queue.** Loop:
-    
-    Copy Text
     
     ```
     while true:
@@ -238,7 +232,7 @@ Subagent reports are self-reports: the parent re-verifies key claims (listing UR
 8.  **Schedule the next wake-up.** `next` returns `next_wake_at` (earliest due re-check). Create ONE `cronjob` that re-runs this skill's loop for the subject (a prompt like: _"run the unbroker loop for <subject\_id>: `$PDD next` and execute all actions"_). Processing windows, verification polls, and reappearance sweeps all flow through the same queue, so the case keeps advancing with zero human attention.
     
 
-## [Spam-call scrubber (phone-led run)](#spam-call-scrubber-phone-led-run)Copy Anchor Link
+## Spam-call scrubber (phone-led run)
 
 A number that keeps getting spam calls is almost always published on people-search sites - that is where lead buyers get it. The same engine, entered from the number:
 
@@ -246,7 +240,7 @@ A number that keeps getting spam calls is almost always published on people-sear
 2.  **The loop is unchanged.** `$PDD next <subject>` drives the same crawl / opt-out / re-check queue; the reverse-phone sites (14 of the live curated records declare `by: phone`; five curated brokers are defunct - dead domains, excluded from planning) are scanned with the phone vector, and the re-check schedule watches for the number re-listing (per the subject's `rescan_interval_days`).
 3.  **DNC one-shot.** For a US personal number, `next` also surfaces `dnc_register` once: the FTC National Do Not Call Registry (free, never expires, sales calls stop within 31 days; up to 3 numbers per pass, one confirmation email per number - open each link within 72 hours). `$PDD dnc <subject>` prints the steps; `$PDD dnc <subject> --filed` records it and `$PDD dnc <subject> --declined` opts the subject out without recording a filing that never happened. Surfaced only for phone-led runs (`--focus-phone`) and only for NANP numbers, always with `confirm_first` - intake consent covers broker removal, not a new registry disclosure. DNC stops lawful telemarketers, not scammers - broker removal is what cuts the lead lists, so do both.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **Never disclose more than the broker already shows.** Submit only `disclosure_fields`. The engine never volunteers SSN/ID numbers; you must not either.
 -   **No consent, no action.** The engine enforces this; do not work around it to "research" a third party.
@@ -261,9 +255,7 @@ A number that keeps getting spam calls is almost always published on people-sear
 -   **Broker pages change.** If a flow breaks, `$PDD record ... blocked` and flag the broker file in `references/brokers/` for re-verification instead of guessing.
 -   **Verify non-field-verified records before submitting.** `confidence: auto` records came from parsing BADBOOL (read `optout.notes`/`optout.links`, confirm the real opt-out URL). `confidence: documented` records (several people-search sites) carry the correct published opt-out URL but have **not** been field-verified (they 403 datacenter IPs), so confirm the live flow via the operator's residential browser on first use, then set `last_verified`. Field-verified curated records (no `confidence`, e.g. the cluster parents) have checked mechanics and take precedence.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 -   `scripts/run_tests.sh tests/skills/test_unbroker_skill.py` (hermetic; no network), or the dependency-free runner `python tests/skills/test_unbroker_skill.py`.
 -   Dry run: `$PDD setup --auto && $PDD doctor && SID=$($PDD intake --full-name "Test Person" --email t@example.com --consent | python -c 'import sys,json;print(json.load(sys.stdin)["subject_id"])') && $PDD next "$SID"` and confirm a readiness summary plus an ordered action queue.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-unbroker.md)

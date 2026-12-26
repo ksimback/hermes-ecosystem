@@ -1,12 +1,10 @@
-# SimpoCopy Anchor Link
+# Simpo
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-simpo
 
-Copy MarkdownOpen in AI
-
 Reference-free preference alignment, simpler than DPO.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,21 +38,19 @@ Tags
 
 `Post-Training`, `SimPO`, `Preference Optimization`, `Alignment`, `DPO Alternative`, `Reference-Free`, `LLM Alignment`, `Efficient Training`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [SimPO - Simple Preference Optimization](#simpo---simple-preference-optimization)Copy Anchor Link
+# SimPO - Simple Preference Optimization
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
 SimPO is a reference-free preference optimization method that outperforms DPO without needing a reference model.
 
 **Installation**:
-
-Copy Text
 
 ```
 # Create environment
@@ -74,8 +70,6 @@ python -m pip install flash-attn --no-build-isolation
 
 **Training** (Mistral 7B):
 
-Copy Text
-
 ```
 ACCELERATE_LOG_LEVEL=info accelerate launch \
   --config_file accelerate_configs/deepspeed_zero3.yaml \
@@ -83,13 +77,11 @@ ACCELERATE_LOG_LEVEL=info accelerate launch \
   training_configs/mistral-7b-base-simpo.yaml
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: Train from base model (Mistral 7B)](#workflow-1-train-from-base-model-mistral-7b)Copy Anchor Link
+### Workflow 1: Train from base model (Mistral 7B)
 
 **Config** (`mistral-7b-base-simpo.yaml`):
-
-Copy Text
 
 ```
 # Model
@@ -121,18 +113,14 @@ output_dir: ./outputs/mistral-7b-simpo
 
 **Launch training**:
 
-Copy Text
-
 ```
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
   scripts/run_simpo.py training_configs/mistral-7b-base-simpo.yaml
 ```
 
-### [Workflow 2: Fine-tune instruct model (Llama 3 8B)](#workflow-2-fine-tune-instruct-model-llama-3-8b)Copy Anchor Link
+### Workflow 2: Fine-tune instruct model (Llama 3 8B)
 
 **Config** (`llama3-8b-instruct-simpo.yaml`):
-
-Copy Text
 
 ```
 model_name_or_path: meta-llama/Meta-Llama-3-8B-Instruct
@@ -153,18 +141,14 @@ output_dir: ./outputs/llama3-8b-simpo
 
 **Launch**:
 
-Copy Text
-
 ```
 accelerate launch --config_file accelerate_configs/deepspeed_zero3.yaml \
   scripts/run_simpo.py training_configs/llama3-8b-instruct-simpo.yaml
 ```
 
-### [Workflow 3: Reasoning-intensive tasks (lower LR)](#workflow-3-reasoning-intensive-tasks-lower-lr)Copy Anchor Link
+### Workflow 3: Reasoning-intensive tasks (lower LR)
 
 **For math/code tasks**:
-
-Copy Text
 
 ```
 model_name_or_path: deepseek-ai/deepseek-math-7b-base
@@ -182,7 +166,7 @@ per_device_train_batch_size: 1
 gradient_accumulation_steps: 16
 ```
 
-## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
+## When to use vs alternatives
 
 **Use SimPO when**:
 
@@ -205,21 +189,17 @@ gradient_accumulation_steps: 16
 -   **TRL**: Need multiple methods in one framework
 -   **DPO**: Established baseline comparison
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 **Issue: Loss divergence**
 
 Reduce learning rate:
-
-Copy Text
 
 ```
 learning_rate: 3e-7  # Reduce from 5e-7
 ```
 
 Reduce beta:
-
-Copy Text
 
 ```
 beta: 1.0  # Reduce from 2.0
@@ -229,8 +209,6 @@ beta: 1.0  # Reduce from 2.0
 
 Add SFT regularization:
 
-Copy Text
-
 ```
 sft_weight: 0.1  # Add SFT loss component
 ```
@@ -238,8 +216,6 @@ sft_weight: 0.1  # Add SFT loss component
 **Issue: Poor preference separation**
 
 Increase beta and margin:
-
-Copy Text
 
 ```
 beta: 5.0            # Increase from 2.0
@@ -250,8 +226,6 @@ gamma_beta_ratio: 0.8  # Increase from 0.5
 
 Reduce batch size:
 
-Copy Text
-
 ```
 per_device_train_batch_size: 1
 gradient_accumulation_steps: 16  # Maintain effective batch
@@ -259,13 +233,11 @@ gradient_accumulation_steps: 16  # Maintain effective batch
 
 Enable gradient checkpointing:
 
-Copy Text
-
 ```
 gradient_checkpointing: true
 ```
 
-## [Advanced topics](#advanced-topics)Copy Anchor Link
+## Advanced topics
 
 **Loss functions**: See [references/loss-functions.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/simpo/references/loss-functions.md) for sigmoid vs hinge loss, mathematical formulations, and when to use each.
 
@@ -273,7 +245,7 @@ gradient_checkpointing: true
 
 **Dataset preparation**: See [references/datasets.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/simpo/references/datasets.md) for preference data formats, quality filtering, and custom dataset creation.
 
-## [Hardware requirements](#hardware-requirements)Copy Anchor Link
+## Hardware requirements
 
 -   **GPU**: NVIDIA A100/H100 recommended
 -   **VRAM**:
@@ -289,11 +261,9 @@ gradient_checkpointing: true
 -   Gradient checkpointing
 -   Flash Attention 2
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   Paper: [https://arxiv.org/abs/2405.14734](https://arxiv.org/abs/2405.14734) (NeurIPS 2024)
 -   GitHub: [https://github.com/princeton-nlp/SimPO](https://github.com/princeton-nlp/SimPO)
 -   Models: [https://huggingface.co/princeton-nlp](https://huggingface.co/princeton-nlp)
 -   Alignment Handbook: [https://github.com/huggingface/alignment-handbook](https://github.com/huggingface/alignment-handbook)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-simpo.md)

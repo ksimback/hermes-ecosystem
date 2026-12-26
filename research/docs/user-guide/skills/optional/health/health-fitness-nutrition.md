@@ -1,12 +1,10 @@
-# Fitness NutritionCopy Anchor Link
+# Fitness Nutrition
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/health/health-fitness-nutrition
 
-Copy MarkdownOpen in AI
-
 Workout planning, macros, and body metrics via wger/USDA.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,13 +34,13 @@ Tags
 
 `health`, `fitness`, `nutrition`, `gym`, `workout`, `diet`, `exercise`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Fitness & Nutrition](#fitness--nutrition)Copy Anchor Link
+# Fitness & Nutrition
 
 Expert fitness coach and sports nutritionist skill. Two data sources plus offline calculators — everything a gym-goer needs in one place.
 
@@ -57,7 +55,7 @@ Expert fitness coach and sports nutritionist skill. Two data sources plus offlin
 
 * * *
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Trigger this skill when the user asks about:
 
@@ -69,9 +67,9 @@ Trigger this skill when the user asks about:
 
 * * *
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
-### [Exercise Lookup (wger API)](#exercise-lookup-wger-api)Copy Anchor Link
+### Exercise Lookup (wger API)
 
 All wger public endpoints return JSON and require no auth. Always add `format=json` and `language=2` (English) to exercise queries.
 
@@ -237,8 +235,6 @@ Kettlebell
 
 **Step 3 — Fetch and present results:**
 
-Copy Text
-
 ```
 # Search exercises by name
 QUERY="$1"
@@ -252,8 +248,6 @@ for s in data.get('suggestions',[])[:10]:
     print(f\"  ID {d.get('id','?'):>4} | {d.get('name','N/A'):<35} | Category: {d.get('category','N/A')}\")
 "
 ```
-
-Copy Text
 
 ```
 # Get full details for a specific exercise
@@ -276,8 +270,6 @@ if imgs: print(f\"Image     : {imgs[0].get('image','')}\")
 "
 ```
 
-Copy Text
-
 ```
 # List exercises filtering by muscle, category, or equipment
 # Combine filters as needed: ?muscles=4&equipment=1&language=2&status=2
@@ -292,11 +284,9 @@ for ex in data.get('results',[]):
 "
 ```
 
-### [Nutrition Lookup (USDA FoodData Central)](#nutrition-lookup-usda-fooddata-central)Copy Anchor Link
+### Nutrition Lookup (USDA FoodData Central)
 
 Uses `USDA_API_KEY` env var if set, otherwise falls back to `DEMO_KEY`. DEMO\_KEY = 30 requests/hour. Free signup key = 1,000 requests/hour.
-
-Copy Text
 
 ```
 # Search foods by name
@@ -320,8 +310,6 @@ for f in foods:
 "
 ```
 
-Copy Text
-
 ```
 # Detailed nutrient profile by FDC ID
 FDC_ID="$1"
@@ -340,7 +328,7 @@ for x in sorted(d.get('foodNutrients',[]),key=lambda x:x.get('nutrient',{}).get(
 "
 ```
 
-### [Offline Calculators](#offline-calculators)Copy Anchor Link
+### Offline Calculators
 
 Use the helper scripts in `scripts/` for batch operations, or run inline for single calculations:
 
@@ -354,7 +342,7 @@ See `references/FORMULAS.md` for the science behind each formula.
 
 * * *
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   wger exercise endpoint returns **all languages by default** — always add `language=2` for English
 -   wger includes **unverified user submissions** — add `status=2` to only get approved exercises
@@ -367,13 +355,13 @@ See `references/FORMULAS.md` for the science behind each formula.
 
 * * *
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 After running exercise search: confirm results include exercise names, muscle groups, and equipment. After nutrition lookup: confirm per-100g macros are returned with kcal, protein, fat, carbs. After calculators: sanity-check outputs (e.g. TDEE should be 1500-3500 for most adults).
 
 * * *
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Task
 
@@ -434,5 +422,3 @@ BMI / TDEE / 1RM / macros
 offline
 
 `python scripts/body_calc.py`
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/health/health-fitness-nutrition.md)

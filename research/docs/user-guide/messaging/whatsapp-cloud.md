@@ -1,8 +1,6 @@
-# WhatsApp Business Cloud API SetupCopy Anchor Link
+# WhatsApp Business Cloud API Setup
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp-cloud
-
-Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
@@ -24,9 +22,7 @@ Which one should I use?
 
 * * *
 
-## [Quick start](#quick-start)Copy Anchor Link
-
-Copy Text
+## Quick start
 
 ```
 hermes whatsapp-cloud
@@ -38,7 +34,7 @@ The rest of this page is the manual reference.
 
 * * *
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 1.  **A Meta Business account**. Create one at [business.facebook.com](https://business.facebook.com/).
 2.  **A Meta app with WhatsApp enabled**. See "Creating the Meta app" below.
@@ -47,7 +43,7 @@ The rest of this page is the manual reference.
 
 * * *
 
-## [Creating the Meta app](#creating-the-meta-app)Copy Anchor Link
+## Creating the Meta app
 
 1.  Go to [developers.facebook.com/apps](https://developers.facebook.com/apps) → **Create App**.
 2.  Choose use case: **"Connect with customers through WhatsApp"** → **Next**.
@@ -107,7 +103,7 @@ When set, inbound webhooks must match this business account.
 
 * * *
 
-## [Permanent token (production)](#permanent-token-production)Copy Anchor Link
+## Permanent token (production)
 
 Temporary access tokens expire after **24 hours**, which means a token generated today stops working tomorrow. For production deployments use a **System User permanent token**:
 
@@ -128,17 +124,15 @@ System User tokens don't expire unless you explicitly revoke them.
 
 * * *
 
-## [Exposing Hermes to the internet](#exposing-hermes-to-the-internet)Copy Anchor Link
+## Exposing Hermes to the internet
 
 The Cloud API delivers inbound messages by HTTPS POST to your webhook URL — that means the Hermes gateway has to be reachable from Meta's servers. Three common ways:
 
-### [Cloudflare Tunnel (recommended)](#cloudflare-tunnel-recommended)Copy Anchor Link
+### Cloudflare Tunnel (recommended)
 
 Free, no port forwarding, works on Windows / macOS / Linux. Runs as a separate process alongside the gateway.
 
 **Install:**
-
-Copy Text
 
 ```
 # Windows
@@ -153,8 +147,6 @@ brew install cloudflared
 
 **Run a quick tunnel** (no Cloudflare account needed — gives you a `https://<random>.trycloudflare.com` URL):
 
-Copy Text
-
 ```
 cloudflared tunnel --url http://localhost:8090
 ```
@@ -165,9 +157,7 @@ Quick tunnels rotate
 
 The free quick-tunnel URL changes every time you restart `cloudflared`. For a stable URL, log in with `cloudflared tunnel login` and create a named tunnel. Free Cloudflare accounts get unlimited named tunnels — see [Cloudflare's docs](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) for the named-tunnel workflow.
 
-### [ngrok](#ngrok)Copy Anchor Link
-
-Copy Text
+### ngrok
 
 ```
 ngrok http 8090
@@ -175,20 +165,18 @@ ngrok http 8090
 
 Free tier shows a different URL on each restart. Paid tier gives you a stable subdomain.
 
-### [Your own domain + reverse proxy](#your-own-domain--reverse-proxy)Copy Anchor Link
+### Your own domain + reverse proxy
 
 If you already have a server with a TLS cert (Caddy, nginx, etc.), point a route at `localhost:8090`. This is the most stable option for production but requires existing infrastructure.
 
 * * *
 
-## [Configuring the webhook on Meta's side](#configuring-the-webhook-on-metas-side)Copy Anchor Link
+## Configuring the webhook on Meta's side
 
 Once your tunnel is running:
 
 1.  Note the public URL printed by your tunnel — say `https://abc123.trycloudflare.com`.
 2.  Generate a **Verify Token** — the wizard does this for you with `secrets.token_urlsafe(32)`; if you're configuring manually, run:
-    
-    Copy Text
     
     ```
     python -c "import secrets; print(secrets.token_urlsafe(32))"
@@ -205,8 +193,6 @@ Once your tunnel is running:
 
 **To verify the loop manually** (from a third terminal):
 
-Copy Text
-
 ```
 TUNNEL="https://abc123.trycloudflare.com"
 VERIFY="<your verify token>"
@@ -220,7 +206,7 @@ curl "$TUNNEL/health"
 
 * * *
 
-## [Recipient whitelist (Meta-side)](#recipient-whitelist-meta-side)Copy Anchor Link
+## Recipient whitelist (Meta-side)
 
 In development mode (before your app goes through App Review), Meta restricts which numbers your bot can message:
 
@@ -232,11 +218,9 @@ Up to 5 numbers in dev mode. Going to App Review removes this limit.
 
 * * *
 
-## [Allowlist (Hermes-side)](#allowlist-hermes-side)Copy Anchor Link
+## Allowlist (Hermes-side)
 
 In addition to Meta's recipient whitelist, Hermes has its own per-platform allowlist that controls **which incoming messages the agent processes**. Add to `~/.hermes/.env`:
-
-Copy Text
 
 ```
 # Comma-separated phone numbers, country code, no '+' / spaces / dashes
@@ -250,7 +234,7 @@ The wizard sets this in step 6. Without an allowlist, **every inbound message is
 
 * * *
 
-## [Polishing your bot's WhatsApp profile](#polishing-your-bots-whatsapp-profile)Copy Anchor Link
+## Polishing your bot's WhatsApp profile
 
 WhatsApp displays a **name and profile picture** for your bot in the chat header and contact list. These can't be set via the Cloud API — they live in Meta's Business Manager.
 
@@ -290,7 +274,7 @@ The `hermes whatsapp-cloud` wizard prints these links at the end of setup. None 
 
 * * *
 
-## [Configuration reference](#configuration-reference)Copy Anchor Link
+## Configuration reference
 
 All settings live in `~/.hermes/.env`. Required values are in **bold**.
 
@@ -382,9 +366,9 @@ You can have **both** the Baileys (`whatsapp`) and Cloud (`whatsapp_cloud`) adap
 
 * * *
 
-## [Features](#features)Copy Anchor Link
+## Features
 
-### [Inbound](#inbound)Copy Anchor Link
+### Inbound
 
 -   **Text messages** — passed straight to the agent.
 -   **Images** — auto-downloaded and attached to the agent's input. Models with native vision (Claude, GPT-4o, Gemini, etc.) read the image directly; non-vision models receive an auto-generated text description.
@@ -393,14 +377,14 @@ You can have **both** the Baileys (`whatsapp`) and Cloud (`whatsapp_cloud`) adap
 -   **Button taps** — when the user taps a button the bot sent earlier (clarify choice, command approval, slash-command confirm), the tap is routed directly to the right handler. Stale taps fall back to being treated as regular text input.
 -   **Reply context** — when the user replies to a previous message, the agent sees the original text as context. Quoting an image, voice note, video or document (yours or one the bot sent, e.g. a cron-delivered chart) also attaches that file to the turn, so "what is this?" under a quoted image works. Meta's webhook carries only the quoted message id, so this resolves from a local index of recent sends/receives (last 1000 messages per gateway); older quotes arrive without the attachment.
 
-### [Outbound](#outbound)Copy Anchor Link
+### Outbound
 
 -   **Text** — markdown is auto-converted to WhatsApp's flavored syntax (`**bold**` → `*bold*`, `~~strike~~` → `~strike~`, headers → bold, `[link](url)` → `link (url)`). Long messages split at 4096 chars per chunk.
 -   **Images** — agent-generated images and local image files both supported, delivered as native photo attachments.
 -   **Voice messages** — text-to-speech output is converted via ffmpeg into the native WhatsApp voice-note bubble (green waveform). Without ffmpeg installed, falls back to an MP3 audio attachment. See "Voice messages" below.
 -   **Video / documents** — both supported, sent as native attachments.
 
-### [Interactive UX](#interactive-ux)Copy Anchor Link
+### Interactive UX
 
 When the agent invokes any of these flows, Hermes uses WhatsApp's native interactive messages — tap-to-answer buttons instead of "reply with the number" prompts:
 
@@ -410,7 +394,7 @@ When the agent invokes any of these flows, Hermes uses WhatsApp's native interac
 
 All interactive prompts gracefully degrade to plain text if the buttons fail to render (e.g. on legacy WhatsApp clients).
 
-### [Read receipts and typing indicator](#read-receipts-and-typing-indicator)Copy Anchor Link
+### Read receipts and typing indicator
 
 Hermes acknowledges inbound messages immediately:
 
@@ -420,7 +404,7 @@ Hermes acknowledges inbound messages immediately:
 
 This makes it obvious when the bot has seen your message versus when it's still working on a response.
 
-### [Voice messages](#voice-messages)Copy Anchor Link
+### Voice messages
 
 WhatsApp distinguishes between a "voice note" (the green waveform bubble) and a generic audio file attachment. The difference is purely codec: voice notes need to be `audio/ogg` with `opus` encoding.
 
@@ -434,8 +418,6 @@ Hermes TTS produces MP3. Two paths:
 
 You can check whether the gateway found ffmpeg via the health endpoint:
 
-Copy Text
-
 ```
 curl http://localhost:8090/health
 # look for "ffmpeg_present": true
@@ -443,9 +425,9 @@ curl http://localhost:8090/health
 
 * * *
 
-## [Known limitations](#known-limitations)Copy Anchor Link
+## Known limitations
 
-### [24-hour conversation window](#24-hour-conversation-window)Copy Anchor Link
+### 24-hour conversation window
 
 Meta only allows **free-form messages** within a 24-hour window after the user's last inbound message. Outside that window, the only thing Meta's API accepts is a pre-approved **message template**.
 
@@ -460,19 +442,19 @@ Hermes warns the agent about this window in its system prompt, so the model know
 
 Message-template support (the workaround for outside-window sends) is not yet implemented in Hermes. If you need it, please [open an issue](https://github.com/NousResearch/hermes-agent/issues) — it's planned but waiting on a clear demand signal.
 
-### [Group chats](#group-chats)Copy Anchor Link
+### Group chats
 
 The Cloud API has limited group support (capability-tier gated by Meta). Hermes's `whatsapp_cloud` adapter currently handles **direct messages only** in v1. If you need group chats, use the Baileys bridge.
 
-### [Outbound rate limit](#outbound-rate-limit)Copy Anchor Link
+### Outbound rate limit
 
 Meta's default throughput is **80 messages/second per business phone number**, with upgrades available. Hermes doesn't currently enforce this client-side — extremely high-volume sends could hit Meta's limit.
 
 * * *
 
-## [Troubleshooting](#troubleshooting)Copy Anchor Link
+## Troubleshooting
 
-### [Setup verification fails ("URL couldn't be validated") in Meta dashboard](#setup-verification-fails-url-couldnt-be-validated-in-meta-dashboard)Copy Anchor Link
+### Setup verification fails ("URL couldn't be validated") in Meta dashboard
 
 Almost always one of:
 
@@ -481,13 +463,13 @@ Almost always one of:
 -   **Gateway not running** — check `hermes gateway` is up.
 -   **App Secret not set** — without it, Hermes refuses inbound POSTs with 503. Meta interprets that as "can't validate."
 
-### [`graph error 100`: Object with ID '...' does not exist](#graph-error-100-object-with-id--does-not-exist)Copy Anchor Link
+### `graph error 100`: Object with ID '...' does not exist
 
 You pasted your phone number (10-11 digits) into `WHATSAPP_CLOUD_PHONE_NUMBER_ID` instead of the Phone Number ID (Meta's 15-17 digit internal ID). Re-check the API Setup page — the Phone Number ID is shown _below_ the "From" dropdown.
 
 The wizard catches this with a validator now, but it's worth knowing if you're configuring manually.
 
-### [`graph error 190`: Authentication Error](#graph-error-190-authentication-error)Copy Anchor Link
+### `graph error 190`: Authentication Error
 
 Your access token is invalid. Subcodes:
 
@@ -495,28 +477,26 @@ Your access token is invalid. Subcodes:
 -   `subcode 467` — token invalidated (revoked or password changed).
 -   Other 190 — token didn't have the required permissions when generated. Make sure all three (`business_management`, `whatsapp_business_messaging`, `whatsapp_business_management`) were selected.
 
-### [`graph error 131047`: Re-engagement message](#graph-error-131047-re-engagement-message)Copy Anchor Link
+### `graph error 131047`: Re-engagement message
 
 The 24-hour conversation window expired (see "Known limitations"). Either:
 
 -   Ask the user to DM the bot first to reopen the window.
 -   Wait for template support to land in Hermes.
 
-### [Inbound message: `media metadata fetch failed (status=401)`](#inbound-message-media-metadata-fetch-failed-status401)Copy Anchor Link
+### Inbound message: `media metadata fetch failed (status=401)`
 
 Same 401 root causes as outbound (`graph error 190`) — the access token is invalid or expired. Fix the token.
 
-### [Bot replies appear as raw JSON / tool-call leakage](#bot-replies-appear-as-raw-json--tool-call-leakage)Copy Anchor Link
+### Bot replies appear as raw JSON / tool-call leakage
 
 Common cause: the toolset configured for `whatsapp_cloud` is missing the tools the agent wants to call. Check `hermes tools list` and verify the platform is using `hermes-whatsapp` (the default Cloud adapter toolset, same as Baileys).
 
 If the model emits tool-call-shaped text instead of a structured call, it usually means the toolset was effectively empty. See `hermes_cli/platforms.py` for the platform → default toolset mapping.
 
-### [STT (voice note transcription) returns empty / "could not transcribe"](#stt-voice-note-transcription-returns-empty--could-not-transcribe)Copy Anchor Link
+### STT (voice note transcription) returns empty / "could not transcribe"
 
 Without a Nous Portal sign-in the default is Local Whisper, which installs faster-whisper on the first transcription; if that install is blocked (`security.allow_lazy_installs: false`), install it with `python -c "import pm; pm.sync_venv(['stt-whisper'], explicit=True)"`. If you're a Nous subscriber, signing in makes the managed gateway the default; you can also pick it explicitly — select **Nous Subscription** for speech-to-text in `hermes tools`, or set it directly:
-
-Copy Text
 
 ```
 hermes config set stt.provider nous
@@ -527,7 +507,7 @@ This uses your Nous Portal access token instead of needing a separate OpenAI key
 
 * * *
 
-## [Security notes](#security-notes)Copy Anchor Link
+## Security notes
 
 -   **Treat the App Secret like a password** — anyone with it can forge webhook payloads that Hermes will accept as authentic.
 -   **The verify token is a shared secret** — leaks are lower-stakes (worst case someone could re-subscribe Meta's webhook to a different URL of theirs), but still avoid committing it.
@@ -537,7 +517,7 @@ This uses your Nous Portal access token instead of needing a separate OpenAI key
 
 * * *
 
-## [Comparison to the Baileys bridge](#comparison-to-the-baileys-bridge)Copy Anchor Link
+## Comparison to the Baileys bridge
 
 Baileys (`hermes whatsapp`)
 
@@ -637,10 +617,8 @@ Most users running Hermes for personal projects prefer Baileys. Most users runni
 
 * * *
 
-## [See also](#see-also)Copy Anchor Link
+## See also
 
 -   [Meta's official WhatsApp Business Cloud API docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/) — authoritative reference for the underlying platform, pricing, App Review, and Meta-side rate limits.
 -   [WhatsApp (Baileys bridge) Setup](/docs/user-guide/messaging/whatsapp) — the alternative integration for personal projects.
 -   [Messaging Platforms overview](/docs/user-guide/messaging) — all messaging integrations at a glance.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/messaging/whatsapp-cloud.md)

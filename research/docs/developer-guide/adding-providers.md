@@ -1,8 +1,6 @@
-# Adding ProvidersCopy Anchor Link
+# Adding Providers
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/adding-providers
-
-Copy MarkdownOpen in AI
 
 Hermes can already talk to any OpenAI-compatible endpoint through the custom provider path. Do not add a built-in provider unless you want first-class UX for that service:
 
@@ -14,7 +12,7 @@ Hermes can already talk to any OpenAI-compatible endpoint through the custom pro
 
 If the provider is just "another OpenAI-compatible base URL and API key", a named custom provider may be enough.
 
-## [The mental model](#the-mental-model)Copy Anchor Link
+## The mental model
 
 A built-in provider has to line up across a few layers:
 
@@ -37,13 +35,13 @@ The important abstraction is `api_mode`.
 -   Anthropic uses `anthropic_messages`.
 -   A new non-OpenAI protocol usually means adding a new adapter and a new `api_mode` branch.
 
-### [Tool-call wire format](#tool-call-wire-format)Copy Anchor Link
+### Tool-call wire format
 
 Hermes stores conversation history in the OpenAI chat-completions shape internally, so the `chat_completions` transport's `convert_messages` / `convert_tools` (`agent/transports/chat_completions.py`) are near-identity, and every other transport converts _from_ that shape into its native protocol. The canonical reference for the shape — `tools` definitions with JSON-schema `parameters`, assistant `tool_calls` entries with stringified `function.arguments`, and `role: "tool"` result messages keyed by `tool_call_id` — is the [OpenAI chat completions API reference](https://platform.openai.com/docs/api-reference/chat/create). When you write a native adapter, that page defines the input side of your conversion; your provider's docs define the output side.
 
-## [Choose the implementation path first](#choose-the-implementation-path-first)Copy Anchor Link
+## Choose the implementation path first
 
-### [Path A — OpenAI-compatible provider](#path-a--openai-compatible-provider)Copy Anchor Link
+### Path A — OpenAI-compatible provider
 
 Use this when the provider accepts standard chat-completions style requests.
 
@@ -58,7 +56,7 @@ Typical work:
 
 You usually do not need a new adapter or a new `api_mode`.
 
-### [Path B — Native provider](#path-b--native-provider)Copy Anchor Link
+### Path B — Native provider
 
 Use this when the provider does not behave like OpenAI chat completions.
 
@@ -73,9 +71,9 @@ This path includes everything from Path A plus:
 -   `run_agent.py` branches for request building, dispatch, usage extraction, interrupt handling, and response normalization
 -   adapter tests
 
-## [File checklist](#file-checklist)Copy Anchor Link
+## File checklist
 
-### [Required for every built-in provider](#required-for-every-built-in-provider)Copy Anchor Link
+### Required for every built-in provider
 
 1.  `hermes_cli/auth.py`
 2.  `hermes_cli/models.py`
@@ -90,13 +88,13 @@ tip
 
 `hermes_cli/setup.py` does **not** need changes. The setup wizard delegates provider/model selection to `select_provider_and_model()` in `main.py` — any provider added there is automatically available in `hermes setup`.
 
-### [Additional for native / non-OpenAI providers](#additional-for-native--non-openai-providers)Copy Anchor Link
+### Additional for native / non-OpenAI providers
 
 10.  `agent/<provider>_adapter.py`
 11.  `run_agent.py`
 12.  `pyproject.toml` if a provider SDK is required
 
-## [Fast path: Simple API-key providers](#fast-path-simple-api-key-providers)Copy Anchor Link
+## Fast path: Simple API-key providers
 
 If your provider is just an OpenAI-compatible endpoint that authenticates with a single API key, you do not need to touch `auth.py`, `runtime_provider.py`, `main.py`, or any of the other files in the full checklist below.
 
@@ -126,7 +124,7 @@ User plugins at `$HERMES_HOME/plugins/model-providers/<name>/` override bundled 
 
 See `plugins/model-providers/nvidia/` or `plugins/model-providers/gmi/` as a template, and the full [Model Provider Plugin guide](/docs/developer-guide/model-provider-plugin) for field reference, hook idioms, and end-to-end examples.
 
-## [Full path: OAuth and complex providers](#full-path-oauth-and-complex-providers)Copy Anchor Link
+## Full path: OAuth and complex providers
 
 Use the full checklist below when your provider needs any of the following:
 
@@ -136,7 +134,7 @@ Use the full checklist below when your provider needs any of the following:
 -   A curated static model catalog or live `/models` fetch
 -   Provider-specific `hermes model` menu entries with bespoke auth flows
 
-## [Step 1: Pick one canonical provider id](#step-1-pick-one-canonical-provider-id)Copy Anchor Link
+## Step 1: Pick one canonical provider id
 
 Choose a single provider id and use it everywhere.
 
@@ -158,7 +156,7 @@ That same id should appear in:
 
 If the id differs between those files, the provider will feel half-wired: auth may work while `/model`, setup, or runtime resolution silently misses it.
 
-## [Step 2: Add auth metadata in `hermes_cli/auth.py`](#step-2-add-auth-metadata-in-hermes_cliauthpy)Copy Anchor Link
+## Step 2: Add auth metadata in `hermes_cli/auth.py`
 
 For API-key providers, add a `ProviderConfig` entry to `PROVIDER_REGISTRY` with:
 
@@ -187,7 +185,7 @@ Questions to answer here:
 
 If the provider needs something more than "look up an API key", add a dedicated credential resolver instead of shoving logic into unrelated branches.
 
-## [Step 3: Add model catalog and aliases in `hermes_cli/models.py`](#step-3-add-model-catalog-and-aliases-in-hermes_climodelspy)Copy Anchor Link
+## Step 3: Add model catalog and aliases in `hermes_cli/models.py`
 
 Update the provider catalog so the provider works in menus and in `provider:model` syntax.
 
@@ -203,8 +201,6 @@ If the provider exposes a live model list, prefer that first and keep `_PROVIDER
 
 This file is also what makes inputs like these work:
 
-Copy Text
-
 ```
 anthropic:claude-sonnet-4-6
 kimi:model-name
@@ -212,13 +208,11 @@ kimi:model-name
 
 If aliases are missing here, the provider may authenticate correctly but still fail in `/model` parsing.
 
-## [Step 4: Resolve runtime data in `hermes_cli/runtime_provider.py`](#step-4-resolve-runtime-data-in-hermes_cliruntime_providerpy)Copy Anchor Link
+## Step 4: Resolve runtime data in `hermes_cli/runtime_provider.py`
 
 `resolve_runtime_provider()` is the shared path used by CLI, gateway, cron, ACP, and helper clients.
 
 Add a branch that returns a dict with at least:
-
-Copy Text
 
 ```
 {
@@ -235,7 +229,7 @@ If the provider is OpenAI-compatible, `api_mode` should usually stay `chat_compl
 
 Be careful with API-key precedence. Hermes already contains logic to avoid leaking an OpenRouter key to unrelated endpoints. A new provider should be equally explicit about which key goes to which base URL.
 
-## [Step 5: Wire the CLI in `hermes_cli/main.py`](#step-5-wire-the-cli-in-hermes_climainpy)Copy Anchor Link
+## Step 5: Wire the CLI in `hermes_cli/main.py`
 
 A provider is not discoverable until it shows up in the interactive `hermes model` flow.
 
@@ -252,11 +246,11 @@ tip
 
 `hermes_cli/setup.py` does not need changes — it calls `select_provider_and_model()` from `main.py`, so your new provider appears in both `hermes model` and `hermes setup` automatically.
 
-## [Step 6: Keep auxiliary calls working](#step-6-keep-auxiliary-calls-working)Copy Anchor Link
+## Step 6: Keep auxiliary calls working
 
 Two files matter here:
 
-### [`agent/auxiliary_client.py`](#agentauxiliary_clientpy)Copy Anchor Link
+### `agent/auxiliary_client.py`
 
 Set `default_aux_model` on the provider's `ProviderProfile` to a cheap / fast model if this is a direct API-key provider (see the [Model Provider Plugin guide](/docs/developer-guide/model-provider-plugin)). Don't add new providers to the legacy `_API_KEY_PROVIDER_AUX_MODELS_FALLBACK` table.
 
@@ -268,11 +262,11 @@ Auxiliary tasks include things like:
 
 If the provider has no sensible aux default, side tasks may fall back badly or use an expensive main model unexpectedly.
 
-### [`agent/model_metadata.py`](#agentmodel_metadatapy)Copy Anchor Link
+### `agent/model_metadata.py`
 
 Add context lengths for the provider's models so token budgeting, compression thresholds, and limits stay sane.
 
-## [Step 7: If the provider is native, add an adapter and `run_agent.py` support](#step-7-if-the-provider-is-native-add-an-adapter-and-run_agentpy-support)Copy Anchor Link
+## Step 7: If the provider is native, add an adapter and `run_agent.py` support
 
 If the provider is not plain chat completions, isolate the provider-specific logic in `agent/<provider>_adapter.py`.
 
@@ -280,7 +274,7 @@ Keep `run_agent.py` focused on orchestration. It should call adapter helpers, no
 
 A native provider usually needs work in these places:
 
-### [New adapter file](#new-adapter-file)Copy Anchor Link
+### New adapter file
 
 Typical responsibilities:
 
@@ -291,7 +285,7 @@ Typical responsibilities:
 -   normalize provider responses back into what `run_agent.py` expects
 -   extract usage and finish-reason data
 
-### [`run_agent.py`](#run_agentpy)Copy Anchor Link
+### `run_agent.py`
 
 Search for `api_mode` and audit every switch point. At minimum, verify:
 
@@ -308,7 +302,7 @@ Search for `api_mode` and audit every switch point. At minimum, verify:
 
 Also search `run_agent.py` for `self.client.`. Any code path that assumes the standard OpenAI client exists can break when a native provider uses a different client object or `self.client = None`.
 
-### [Prompt caching and provider-specific request fields](#prompt-caching-and-provider-specific-request-fields)Copy Anchor Link
+### Prompt caching and provider-specific request fields
 
 Prompt caching and provider-specific knobs are easy to regress.
 
@@ -320,7 +314,7 @@ Examples already in-tree:
 
 When you add a native provider, double-check that Hermes is only sending fields that provider actually understands.
 
-## [Step 8: Tests](#step-8-tests)Copy Anchor Link
+## Step 8: Tests
 
 At minimum, touch the tests that guard provider wiring.
 
@@ -345,8 +339,6 @@ For docs-only examples, the exact file set may differ. The point is to cover:
 
 Prepare the [independent test environment](/docs/developer-guide/contributing#manual-development-and-test-environment), then use the canonical runner, which isolates each file and scrubs credentials:
 
-Copy Text
-
 ```
 
 scripts/run_tests.sh tests/hermes_cli/test_runtime_provider_resolution.py tests/hermes_cli/test_cli_provider_resolution.py tests/hermes_cli/test_setup_model_provider.py tests/agent/test_provider_parity.py -q
@@ -354,17 +346,13 @@ scripts/run_tests.sh tests/hermes_cli/test_runtime_provider_resolution.py tests/
 
 For deeper changes, run the full suite before pushing:
 
-Copy Text
-
 ```
 scripts/run_tests.sh tests/ -q
 ```
 
-## [Step 9: Live verification](#step-9-live-verification)Copy Anchor Link
+## Step 9: Live verification
 
 After tests, run a real smoke test from the checkout using the [PM developer workflow](/docs/reference/package-management#developer-workflow) and its isolated development home. Leave any test venv before PM activation.
-
-Copy Text
 
 ```
 source ./activate
@@ -372,8 +360,6 @@ python hermes chat -q "Say hello" --provider your-provider --model your-model
 ```
 
 Also test the interactive flows if you changed menus:
-
-Copy Text
 
 ```
 source ./activate
@@ -383,7 +369,7 @@ python hermes setup
 
 For native providers, verify at least one tool call too, not just a plain text response.
 
-## [Step 10: Update user-facing docs](#step-10-update-user-facing-docs)Copy Anchor Link
+## Step 10: Update user-facing docs
 
 If the provider is meant to ship as a first-class option, update the user docs too:
 
@@ -393,7 +379,7 @@ If the provider is meant to ship as a first-class option, update the user docs t
 
 A developer can wire the provider perfectly and still leave users unable to discover the required env vars or setup flow.
 
-## [OpenAI-compatible provider checklist](#openai-compatible-provider-checklist)Copy Anchor Link
+## OpenAI-compatible provider checklist
 
 Use this if the provider is standard chat completions.
 
@@ -407,7 +393,7 @@ Use this if the provider is standard chat completions.
 -    runtime / CLI tests updated
 -    user docs updated
 
-## [Native provider checklist](#native-provider-checklist)Copy Anchor Link
+## Native provider checklist
 
 Use this when the provider needs a new protocol path.
 
@@ -420,37 +406,37 @@ Use this when the provider needs a new protocol path.
 -    adapter tests added
 -    live smoke test passes
 
-## [Common pitfalls](#common-pitfalls)Copy Anchor Link
+## Common pitfalls
 
-### [1\. Adding the provider to auth but not to model parsing](#1-adding-the-provider-to-auth-but-not-to-model-parsing)Copy Anchor Link
+### 1\. Adding the provider to auth but not to model parsing
 
 That makes credentials resolve correctly while `/model` and `provider:model` inputs fail.
 
-### [2\. Forgetting that `config["model"]` can be a string or a dict](#2-forgetting-that-configmodel-can-be-a-string-or-a-dict)Copy Anchor Link
+### 2\. Forgetting that `config["model"]` can be a string or a dict
 
 A lot of provider-selection code has to normalize both forms.
 
-### [3\. Assuming a built-in provider is required](#3-assuming-a-built-in-provider-is-required)Copy Anchor Link
+### 3\. Assuming a built-in provider is required
 
 If the service is just OpenAI-compatible, a custom provider may already solve the user problem with less maintenance.
 
-### [4\. Forgetting auxiliary paths](#4-forgetting-auxiliary-paths)Copy Anchor Link
+### 4\. Forgetting auxiliary paths
 
 The main chat path can work while summarization, memory flushes, or vision helpers fail because aux routing was never updated.
 
-### [5\. Native-provider branches hiding in `run_agent.py`](#5-native-provider-branches-hiding-in-run_agentpy)Copy Anchor Link
+### 5\. Native-provider branches hiding in `run_agent.py`
 
 Search for `api_mode` and `self.client.`. Do not assume the obvious request path is the only one.
 
-### [6\. Sending OpenRouter-only knobs to other providers](#6-sending-openrouter-only-knobs-to-other-providers)Copy Anchor Link
+### 6\. Sending OpenRouter-only knobs to other providers
 
 Fields like provider routing belong only on the providers that support them.
 
-### [7\. Updating `hermes model` but not `hermes setup`](#7-updating-hermes-model-but-not-hermes-setup)Copy Anchor Link
+### 7\. Updating `hermes model` but not `hermes setup`
 
 Both flows need to know about the provider.
 
-## [Good search targets while implementing](#good-search-targets-while-implementing)Copy Anchor Link
+## Good search targets while implementing
 
 If you are hunting for all the places a provider touches, search these symbols:
 
@@ -464,10 +450,8 @@ If you are hunting for all the places a provider touches, search these symbols:
 -   `default_aux_model`
 -   `self.client.`
 
-## [Related docs](#related-docs)Copy Anchor Link
+## Related docs
 
 -   [Provider Runtime Resolution](/docs/developer-guide/provider-runtime)
 -   [Architecture](/docs/developer-guide/architecture)
 -   [Contributing](/docs/developer-guide/contributing)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/adding-providers.md)

@@ -1,8 +1,6 @@
-# Multi-gateway deploymentCopy Anchor Link
+# Multi-gateway deployment
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/kanban-multi-gateway
-
-Copy MarkdownOpen in AI
 
 By default, **one gateway serves all agents on a machine**. If you have a writer and a reviewer, you do not need two services or separate dispatcher settings. The shared gateway dispatches work and delivers notifications for the agents it serves. See [multi-agent setup](/docs/user-guide/multi-profile-gateways).
 
@@ -10,17 +8,15 @@ The separate-process instructions below apply only if you already operate indepe
 
 Task subscriptions also cover review feedback. A `changes_requested` review event is delivered as an actionable review-BLOCK notification. Subscriptions using `notify+wake` additionally wake the exact originating chat/thread/session so the controller inspects the existing card and current run; `notify` remains passive-only and `wake` remains wake-only. Review feedback never creates, unblocks, requeues, or otherwise mutates a task.
 
-## [Single-dispatcher posture](#single-dispatcher-posture)Copy Anchor Link
+## Single-dispatcher posture
 
 Only one gateway owns the kanban dispatcher. The owning gateway keeps `kanban.dispatch_in_gateway: true` (the default); every other gateway sets it to `false`.
 
 **Why this matters:** dispatching is single-owner so multiple gateways do not race to spawn the same work. Notification delivery is agent-owned instead: each gateway polls only subscriptions for agents whose platform adapters it hosts. The atomic event claim prevents duplicate delivery across watcher processes.
 
-## [Configuration](#configuration)Copy Anchor Link
+## Configuration
 
 On the dispatch-owning gateway (typically the `default` agent), no change is needed. For each other independent gateway, add this to its own `config.yaml`:
-
-Copy Text
 
 ```
 kanban:
@@ -29,7 +25,7 @@ kanban:
 
 Or set the env var: `HERMES_KANBAN_DISPATCH_IN_GATEWAY=false`
 
-## [What each gateway does](#what-each-gateway-does)Copy Anchor Link
+## What each gateway does
 
 Gateway role
 
@@ -62,5 +58,3 @@ no
 that gateway's owned agents
 
 Non-dispatch gateways still deliver messages for their own platform adapters (Telegram, Discord, etc.). They do not dispatch tasks, and they skip boards that have no subscriptions owned by their agents.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/kanban-multi-gateway.md)

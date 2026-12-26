@@ -1,12 +1,10 @@
-# OpenhueCopy Anchor Link
+# Openhue
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/smart-home/smart-home-openhue
 
-Copy MarkdownOpen in AI
-
 Control Philips Hue lights, scenes, rooms via OpenHue CLI.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,19 +34,17 @@ Tags
 
 `Smart-Home`, `Hue`, `Lights`, `IoT`, `Automation`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [OpenHue CLI](#openhue-cli)Copy Anchor Link
+# OpenHue CLI
 
 Control Philips Hue lights and scenes via a Hue Bridge from the terminal.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
-
-Copy Text
+## Prerequisites
 
 ```
 # Linux (pre-built binary — releases ship tarballs, not bare binaries)
@@ -63,7 +59,7 @@ brew install openhue/cli/openhue-cli
 
 First run requires pressing the button on your Hue Bridge to pair. The bridge must be on the same local network.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   "Turn on/off the lights"
 -   "Dim the living room lights"
@@ -71,11 +67,9 @@ First run requires pressing the button on your Hue Bridge to pair. The bridge mu
 -   Controlling specific Hue rooms, zones, or individual bulbs
 -   Adjusting brightness, color, or color temperature
 
-## [Common Commands](#common-commands)Copy Anchor Link
+## Common Commands
 
-### [List Resources](#list-resources)Copy Anchor Link
-
-Copy Text
+### List Resources
 
 ```
 openhue get light       # List all lights
@@ -83,9 +77,7 @@ openhue get room        # List all rooms
 openhue get scene       # List all scenes
 ```
 
-### [Control Lights](#control-lights)Copy Anchor Link
-
-Copy Text
+### Control Lights
 
 ```
 # Turn on/off
@@ -103,9 +95,7 @@ openhue set light "Bedroom Lamp" --on --color red
 openhue set light "Bedroom Lamp" --on --rgb "#FF5500"
 ```
 
-### [Control Rooms](#control-rooms)Copy Anchor Link
-
-Copy Text
+### Control Rooms
 
 ```
 # Turn off entire room
@@ -115,18 +105,14 @@ openhue set room "Bedroom" --off
 openhue set room "Bedroom" --on --brightness 30
 ```
 
-### [Scenes](#scenes)Copy Anchor Link
-
-Copy Text
+### Scenes
 
 ```
 openhue set scene "Relax" --room "Bedroom"
 openhue set scene "Concentrate" --room "Office"
 ```
 
-## [Quick Presets](#quick-presets)Copy Anchor Link
-
-Copy Text
+## Quick Presets
 
 ```
 # Bedtime (dim warm)
@@ -144,12 +130,10 @@ openhue set room "Office" --off
 openhue set room "Living Room" --off
 ```
 
-## [Notes](#notes)Copy Anchor Link
+## Notes
 
 -   Bridge must be on the same local network as the machine running Hermes
 -   First run requires physically pressing the button on the Hue Bridge to authorize
 -   Colors only work on color-capable bulbs (not white-only models)
 -   Light and room names are case-sensitive — use `openhue get light` to check exact names
 -   Works great with cron jobs for scheduled lighting (e.g. dim at bedtime, bright at wake)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/smart-home/smart-home-openhue.md)

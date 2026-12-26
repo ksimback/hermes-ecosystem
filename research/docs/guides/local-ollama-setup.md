@@ -1,18 +1,16 @@
-# Run Hermes Locally with Ollama — Zero API CostCopy Anchor Link
+# Run Hermes Locally with Ollama — Zero API Cost
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup
-
-Copy MarkdownOpen in AI
 
 Desktop users: there's a one-click path
 
 On the Hermes desktop app, **Settings → Providers → Local Models** installs and manages a local llama.cpp server for you — model downloads, memory fitting, and context sizing included. See [Local Models](/docs/user-guide/local-models). This guide is for manual setup: Ollama specifically, CLI-first workflows, or servers you want to run yourself.
 
-## [The Problem](#the-problem)Copy Anchor Link
+## The Problem
 
 Cloud LLM APIs charge per token. A heavy coding session can cost $5–20. For personal projects, learning, or privacy-sensitive work, that adds up — and you're sending every conversation to a third party.
 
-## [What This Guide Solves](#what-this-guide-solves)Copy Anchor Link
+## What This Guide Solves
 
 You'll set up Hermes Agent running entirely on your own hardware, using [Ollama](https://ollama.com) as the model backend. No API keys, no subscriptions, no data leaving your machine. Once configured, Hermes works exactly like it does with OpenRouter or Anthropic — terminal commands, file editing, web browsing, delegation — but the model runs locally.
 
@@ -23,7 +21,7 @@ By the end, you'll have:
 -   A working local agent that can edit files, run commands, and browse the web
 -   Optional: a Telegram/Discord bot powered entirely by your own hardware
 
-## [What You Need](#what-you-need)Copy Anchor Link
+## What You Need
 
 Component
 
@@ -59,16 +57,12 @@ CPU-only works, but expect slower responses
 
 Ollama runs on CPU-only servers. A 9B model on a modern 8-core CPU gives ~10 tokens/sec. A 31B model on CPU is slower (~2–5 tokens/sec) — each response takes 30–120 seconds, but it works. A GPU dramatically improves this. For CPU-only setups, widen the API timeout via the env var (it's not a `config.yaml` key):
 
-Copy Text
-
 ```
 # ~/.hermes/.env
 HERMES_API_TIMEOUT=1800   # 30 minutes — generous for slow local models
 ```
 
-## [Step 1: Install Ollama](#step-1-install-ollama)Copy Anchor Link
-
-Copy Text
+## Step 1: Install Ollama
 
 ```
 curl -fsSL https://ollama.com/install.sh | sh
@@ -76,14 +70,12 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 Verify it's running:
 
-Copy Text
-
 ```
 ollama --version
 curl http://localhost:11434/api/tags   # Should return {"models":[]}
 ```
 
-## [Step 2: Pull a Model](#step-2-pull-a-model)Copy Anchor Link
+## Step 2: Pull a Model
 
 Choose based on your hardware:
 
@@ -143,8 +135,6 @@ Hermes is an **agentic** assistant — it edits files, runs commands, and browse
 
 Pull your chosen model:
 
-Copy Text
-
 ```
 ollama pull gemma4:31b
 ```
@@ -154,8 +144,6 @@ Multiple models
 You can pull several models and switch between them inside Hermes with `/model`. Ollama loads the active model into memory on demand and unloads idle ones automatically.
 
 Verify the model works:
-
-Copy Text
 
 ```
 curl http://localhost:11434/v1/chat/completions \
@@ -169,11 +157,9 @@ curl http://localhost:11434/v1/chat/completions \
 
 You should see a JSON response with the model's reply.
 
-## [Step 3: Configure Hermes](#step-3-configure-hermes)Copy Anchor Link
+## Step 3: Configure Hermes
 
 Run the Hermes setup wizard:
-
-Copy Text
 
 ```
 hermes setup
@@ -187,8 +173,6 @@ When prompted for a provider, select **Custom Endpoint** and enter:
 
 Alternatively, edit `~/.hermes/config.yaml` directly:
 
-Copy Text
-
 ```
 model:
   default: "gemma4:31b"
@@ -196,17 +180,13 @@ model:
   base_url: "http://localhost:11434/v1"
 ```
 
-## [Step 4: Start Using Hermes](#step-4-start-using-hermes)Copy Anchor Link
-
-Copy Text
+## Step 4: Start Using Hermes
 
 ```
 hermes
 ```
 
 That's it. You're now running a fully local agent. Try it out:
-
-Copy Text
 
 ```
 You: List all Python files in this directory and count the lines of code in each
@@ -218,7 +198,7 @@ You: Create a Python script that fetches the weather for Ho Chi Minh City
 
 Hermes will use the terminal tool, file operations, and your local model — no cloud calls.
 
-## [Step 5: Pick the Right Model for Your Task](#step-5-pick-the-right-model-for-your-task)Copy Anchor Link
+## Step 5: Pick the Right Model for Your Task
 
 Not every task needs the biggest model. Here's a practical guide:
 
@@ -252,19 +232,15 @@ For full agentic work (editing files, running commands, browsing), `gemma4:31b` 
 
 Switch models on the fly inside a session:
 
-Copy Text
-
 ```
 /model gemma2:9b
 ```
 
-## [Step 6: Optimize for Speed](#step-6-optimize-for-speed)Copy Anchor Link
+## Step 6: Optimize for Speed
 
-### [Increase Ollama's Context Window](#increase-ollamas-context-window)Copy Anchor Link
+### Increase Ollama's Context Window
 
 By default, Ollama uses a 2048-token context. Hermes requires at least 64,000 tokens for agentic work with tools:
-
-Copy Text
 
 ```
 # Create a Modelfile that extends context
@@ -278,11 +254,9 @@ ollama create gemma4-64k -f ~/.hermes/cache/scratch/Modelfile
 
 Then update your Hermes config to use `gemma4-64k` as the model name.
 
-### [Keep the Model Loaded](#keep-the-model-loaded)Copy Anchor Link
+### Keep the Model Loaded
 
 By default, Ollama unloads models after 5 minutes of inactivity. For a persistent gateway bot, keep it loaded:
-
-Copy Text
 
 ```
 # Set keep-alive to 24 hours
@@ -292,19 +266,15 @@ curl http://localhost:11434/api/generate \
 
 Or set it globally in Ollama's environment:
 
-Copy Text
-
 ```
 # /etc/systemd/system/ollama.service.d/override.conf
 [Service]
 Environment="OLLAMA_KEEP_ALIVE=24h"
 ```
 
-### [Use GPU Offloading (If Available)](#use-gpu-offloading-if-available)Copy Anchor Link
+### Use GPU Offloading (If Available)
 
 If you have an NVIDIA GPU, Ollama automatically offloads layers to it. Check with:
-
-Copy Text
 
 ```
 ollama ps   # Shows which model is loaded and how many GPU layers
@@ -312,16 +282,14 @@ ollama ps   # Shows which model is loaded and how many GPU layers
 
 For a 31B model on a 12 GB GPU, you'll get partial offload (~40 layers on GPU, rest on CPU), which still gives a significant speedup.
 
-## [Step 7: Run as a Gateway Bot (Optional)](#step-7-run-as-a-gateway-bot-optional)Copy Anchor Link
+## Step 7: Run as a Gateway Bot (Optional)
 
 Once Hermes works locally in the CLI, you can expose it as a Telegram or Discord bot — still running entirely on your hardware.
 
-### [Telegram](#telegram)Copy Anchor Link
+### Telegram
 
 1.  Create a bot via [@BotFather](https://t.me/BotFather) and get the token
 2.  Add to your `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 model:
@@ -337,20 +305,16 @@ platforms:
 
 3.  Start the gateway:
 
-Copy Text
-
 ```
 hermes gateway
 ```
 
 Now message your bot on Telegram — it responds using your local model.
 
-### [Discord](#discord)Copy Anchor Link
+### Discord
 
 1.  Create a Discord application at [discord.com/developers](https://discord.com/developers/applications)
 2.  Add to config:
-
-Copy Text
 
 ```
 platforms:
@@ -361,11 +325,9 @@ platforms:
 
 3.  Start: `hermes gateway`
 
-## [Step 8: Set Up Fallbacks (Optional)](#step-8-set-up-fallbacks-optional)Copy Anchor Link
+## Step 8: Set Up Fallbacks (Optional)
 
 Local models can struggle with complex tasks. Set up a cloud fallback that only activates when the local model fails:
-
-Copy Text
 
 ```
 model:
@@ -380,13 +342,11 @@ fallback_providers:
 
 This way, 90% of your usage is free (local), and only the hard tasks hit the paid API.
 
-## [Troubleshooting](#troubleshooting)Copy Anchor Link
+## Troubleshooting
 
-### ["provider 'ollama' has no endpoint configured"](#provider-ollama-has-no-endpoint-configured)Copy Anchor Link
+### "provider 'ollama' has no endpoint configured"
 
 `hermes chat --provider ollama` (or `vllm`) stops with this error when no endpoint is configured for that alias anywhere — no `providers.ollama.base_url`, no `model.base_url`. Hermes refuses to send the request rather than fall back to OpenRouter with a cloud key (`OPENROUTER_API_KEY` / `OPENAI_API_KEY`) that happens to be set. Add the endpoint:
-
-Copy Text
 
 ```
 providers:
@@ -394,11 +354,9 @@ providers:
     base_url: "http://localhost:11434/v1"
 ```
 
-### ["Connection refused" on startup](#connection-refused-on-startup)Copy Anchor Link
+### "Connection refused" on startup
 
 Ollama isn't running. Start it:
-
-Copy Text
 
 ```
 sudo systemctl start ollama
@@ -406,13 +364,13 @@ sudo systemctl start ollama
 ollama serve
 ```
 
-### [Slow responses](#slow-responses)Copy Anchor Link
+### Slow responses
 
 -   **Check model size vs RAM:** If your model needs more RAM than available, it swaps to disk. Use a smaller model or add RAM.
 -   **Check `ollama ps`:** If no GPU layers are offloaded, responses are CPU-bound. This is normal for CPU-only servers.
 -   **Reduce context:** Large conversations slow down inference. Use `/compress` regularly, or set a lower compression threshold in config.
 
-### [Slow first response (prefill)](#slow-first-response-prefill)Copy Anchor Link
+### Slow first response (prefill)
 
 Hermes sends a fixed payload on every API call — the system prompt plus the tool schemas for all enabled tools — before any of your conversation content. On CPU-only or low-VRAM setups, processing that prompt (the _prefill_ phase) dominates the first turn: the model can sit silent for minutes while it works through the prompt, then generate at its normal pace. This is expected behaviour, not a hang. The [Mac local-LLM guide](/docs/guides/local-llm-on-mac#timeouts) documents the same effect — during prefill on large contexts, local models may produce no output for minutes while processing the prompt — and Hermes automatically raises its stream read timeout from 120s to 1800s for local endpoints (`HERMES_STREAM_READ_TIMEOUT`).
 
@@ -423,7 +381,7 @@ What helps:
 -   **Measure and trim the fixed prompt** — run `hermes prompt-size` for a byte breakdown of the system prompt and tool schemas, then disable unused toolsets with `hermes tools` and uninstall skills you don't need with `hermes skills`.
 -   **Use GPU offloading** — even a partial offload gives a significant speedup (see [Step 6](#use-gpu-offloading-if-available)).
 
-### [Model doesn't follow tool calls](#model-doesnt-follow-tool-calls)Copy Anchor Link
+### Model doesn't follow tool calls
 
 Models without tool-call support produce plain text instead of structured function calls. Solutions:
 
@@ -433,11 +391,11 @@ Models without tool-call support produce plain text instead of structured functi
 
 If the model prints raw JSON like `{"name": "web_search", ...}` in its reply instead of actually running the tool, that's usually the _server_, not the model — tool calling isn't enabled or the tool-call format isn't parsed. See the per-server fix table in [Tool calls appear as text instead of executing](/docs/integrations/providers#tool-calls-appear-as-text-instead-of-executing) (llama.cpp needs `--jinja`, vLLM needs `--enable-auto-tool-choice --tool-call-parser hermes`, and so on).
 
-### [Context window errors](#context-window-errors)Copy Anchor Link
+### Context window errors
 
 The default Ollama context (2048 tokens) is too small for agentic work. See [Step 6](#step-6-optimize-for-speed) to increase it.
 
-## [Cost Comparison](#cost-comparison)Copy Anchor Link
+## Cost Comparison
 
 Here's what running locally saves compared to cloud APIs, based on a typical coding session (~100K tokens input, ~20K tokens output):
 
@@ -467,7 +425,7 @@ OpenRouter (GPT-4o)
 
 Your only cost is electricity — roughly $0.01–0.05 per session depending on hardware.
 
-## [What Works Well Locally](#what-works-well-locally)Copy Anchor Link
+## What Works Well Locally
 
 -   **File editing and code generation** — models 9B+ handle this well
 -   **Terminal commands** — Hermes wraps the command, runs it, reads output regardless of model
@@ -475,12 +433,10 @@ Your only cost is electricity — roughly $0.01–0.05 per session depending on 
 -   **Cron jobs and scheduled tasks** — work identically to cloud setups
 -   **Multi-platform gateway** — Telegram, Discord, Slack all work with local models
 
-## [What's Better with Cloud Models](#whats-better-with-cloud-models)Copy Anchor Link
+## What's Better with Cloud Models
 
 -   **Very complex multi-step reasoning** — 70B+ or cloud models like Claude Opus are noticeably better
 -   **Long context windows** — cloud models offer 100K–1M tokens; local runtimes often default below Hermes' 64K minimum unless you configure them
 -   **Speed on large responses** — cloud inference is faster than CPU-only local for long generations
 
 The sweet spot: use local for everyday tasks, set up a cloud fallback for the hard stuff.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/local-ollama-setup.md)

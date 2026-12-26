@@ -1,8 +1,6 @@
-# Public plugin APICopy Anchor Link
+# Public plugin API
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/public-api
-
-Copy MarkdownOpen in AI
 
 New Python plugins: import only `hermes_sdk`
 
@@ -1427,5 +1425,3 @@ plugins/index.md § Read the root Hermes home's config
 `check_paused`
 
 plugins/index.md § Hold new work while Hermes is paused
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/public-api.md)

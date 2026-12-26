@@ -1,8 +1,6 @@
-# Working with SkillsCopy Anchor Link
+# Working with Skills
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/work-with-skills
-
-Guides & Tutorials
 
 Skills are on-demand knowledge documents that teach Hermes how to handle specific tasks — from generating ASCII art to managing GitHub PRs. This guide walks you through using them day to day.
 
@@ -10,11 +8,9 @@ For the full technical reference, see [Skills System](/docs/user-guide/features/
 
 * * *
 
-## [Finding Skills](#finding-skills)Copy Anchor Link
+## Finding Skills
 
 Every Hermes installation ships with bundled skills. See what's available:
-
-Copy Text
 
 ```
 # In any chat session:
@@ -26,19 +22,17 @@ hermes skills list
 
 This shows a compact list with names and descriptions:
 
-Copy Text
+This example includes optional skills. Install `ascii-art` and `excalidraw` before trying those commands.
 
 ```
 ascii-art         Generate ASCII art using pyfiglet, cowsay, boxes...
 arxiv             Search and retrieve academic papers from arXiv...
-github-pr-workflow Full PR lifecycle — create branches, commit...
+github            GitHub via gh CLI: PRs, issues, reviews, repos, auth.
 plan              Plan mode — inspect context, write a markdown...
 excalidraw        Create hand-drawn style diagrams using Excalidraw...
 ```
 
-### [Searching for a Skill](#searching-for-a-skill)Copy Anchor Link
-
-Copy Text
+### Searching for a Skill
 
 ```
 # Search by keyword
@@ -46,11 +40,9 @@ Copy Text
 /skills search music
 ```
 
-### [The Skills Hub](#the-skills-hub)Copy Anchor Link
+### The Skills Hub
 
 Official optional skills (heavier or niche skills not active by default) are available via the Hub:
-
-Copy Text
 
 ```
 # Browse official optional skills
@@ -62,17 +54,15 @@ Copy Text
 
 * * *
 
-## [Using a Skill](#using-a-skill)Copy Anchor Link
+## Using a Skill
 
 Every installed skill is automatically a slash command. Just type its name:
-
-Copy Text
 
 ```
 # Load a skill and give it a task
 /ascii-art Make a banner that says "HELLO WORLD"
 /plan Design a REST API for a todo app
-/github-pr-workflow Create a PR for the auth refactor
+/github Create a PR for the auth refactor
 
 # Just the skill name (no task) loads it and lets you describe what you need
 /excalidraw
@@ -80,7 +70,7 @@ Copy Text
 
 You can also trigger skills through natural conversation — ask Hermes to use a specific skill, and it will load it via the `skill_view` tool.
 
-### [Progressive Disclosure](#progressive-disclosure)Copy Anchor Link
+### Progressive Disclosure
 
 Skills use a token-efficient loading pattern. The agent doesn't load everything at once:
 
@@ -92,11 +82,9 @@ This means skills don't cost tokens until they're actually used.
 
 * * *
 
-## [Installing from the Hub](#installing-from-the-hub)Copy Anchor Link
+## Installing from the Hub
 
 Official optional skills ship with Hermes but aren't active by default. Install them explicitly:
-
-Copy Text
 
 ```
 # Install an official optional skill
@@ -120,9 +108,7 @@ tip
 
 Installed skills take effect in new sessions. If you want it available in the current session, use `/reset` to start fresh, or add `--now` to invalidate the prompt cache immediately (costs more tokens on the next turn).
 
-### [Verifying Installation](#verifying-installation)Copy Anchor Link
-
-Copy Text
+### Verifying Installation
 
 ```
 # Check it's there
@@ -134,11 +120,9 @@ hermes skills list | grep arxiv
 
 * * *
 
-## [Plugin-Provided Skills](#plugin-provided-skills)Copy Anchor Link
+## Plugin-Provided Skills
 
 Plugins can bundle their own skills using namespaced names (`plugin:skill`). This prevents name collisions with built-in skills.
-
-Copy Text
 
 ```
 # Load a plugin skill by its qualified name
@@ -148,17 +132,15 @@ skill_view("superpowers:writing-plans")
 skill_view("writing-plans")
 ```
 
-Plugin skills are **not** listed in the system prompt and don't appear in `skills_list`. They're opt-in — load them explicitly when you know a plugin provides one. When loaded, the agent sees a banner listing sibling skills from the same plugin.
+While the plugin is enabled, its skills appear in `skills_list` and in the system prompt under their `plugin:skill` name, unless their `platforms`, `environments` or `requires_apps` fields don't match this machine and setup. Conditions under `metadata.hermes`, such as `requires_tools`, hide a skill from the system prompt only. When loaded, the agent sees a banner listing sibling skills from the same plugin.
 
 For how to ship skills in your own plugin, see [Build a Hermes Plugin → Bundle skills](/docs/developer-guide/plugins#bundle-skills).
 
 * * *
 
-## [Configuring Skill Settings](#configuring-skill-settings)Copy Anchor Link
+## Configuring Skill Settings
 
 Some skills declare configuration they need in their frontmatter:
-
-Copy Text
 
 ```
 metadata:
@@ -174,8 +156,6 @@ When a skill with config is first loaded, Hermes prompts you for the values. The
 
 Manage skill config from the CLI:
 
-Copy Text
-
 ```
 # Interactive config for a specific skill
 hermes skills config gif-search
@@ -186,23 +166,19 @@ hermes config get skills.config --json
 
 * * *
 
-## [Creating Your Own Skill](#creating-your-own-skill)Copy Anchor Link
+## Creating Your Own Skill
 
 Skills are just markdown files with YAML frontmatter. Creating one takes under five minutes.
 
-### [1\. Create the Directory](#1-create-the-directory)Copy Anchor Link
-
-Copy Text
+### 1\. Create the Directory
 
 ```
 mkdir -p ~/.hermes/skills/my-category/my-skill
 ```
 
-### [2\. Write SKILL.md](#2-write-skillmd)Copy Anchor Link
+### 2\. Write SKILL.md
 
 ~/.hermes/skills/my-category/my-skill/SKILL.md
-
-Copy Text
 
 ```
 ---
@@ -233,11 +209,9 @@ Use this skill when the user asks about [specific topic] or needs to [specific t
 Run `check-command` to confirm the result is correct.
 ```
 
-### [3\. Add Reference Files (Optional)](#3-add-reference-files-optional)Copy Anchor Link
+### 3\. Add Reference Files (Optional)
 
 Skills can include supporting files the agent loads on demand:
-
-Copy Text
 
 ```
 my-skill/
@@ -253,17 +227,13 @@ my-skill/
 
 Reference these in your SKILL.md:
 
-Copy Text
-
 ```
 For API details, load the reference: `skill_view("my-skill", "references/api-docs.md")`
 ```
 
-### [4\. Test It](#4-test-it)Copy Anchor Link
+### 4\. Test It
 
 Start a new session and try your skill:
-
-Copy Text
 
 ```
 hermes chat -q "/my-skill help me with the thing"
@@ -277,11 +247,9 @@ The agent can also create and update skills itself using `skill_manage`. After s
 
 * * *
 
-## [Per-Platform Skill Management](#per-platform-skill-management)Copy Anchor Link
+## Per-Platform Skill Management
 
 Control which skills are available on which platforms:
-
-Copy Text
 
 ```
 hermes skills
@@ -291,7 +259,7 @@ This opens an interactive TUI where you can enable or disable skills per platfor
 
 * * *
 
-## [Skills vs Memory](#skills-vs-memory)Copy Anchor Link
+## Skills vs Memory
 
 Both are persistent across sessions, but they serve different purposes:
 
@@ -339,7 +307,7 @@ The agent, based on conversations
 
 * * *
 
-## [Tips](#tips)Copy Anchor Link
+## Tips
 
 **Keep skills focused.** A skill that tries to cover "all of DevOps" will be too long and too vague. A skill that covers "deploy a Python app to Fly.io" is specific enough to be genuinely useful.
 
@@ -352,19 +320,3 @@ The agent, based on conversations
 * * *
 
 _For the complete skills reference — frontmatter fields, conditional activation, external directories, and more — see [Skills System](/docs/user-guide/features/skills)._
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/work-with-skills.md)
-
-[
-
-Troubleshooting: "My Agent Feels Dumber"
-
-Previous Page
-
-](/docs/guides/troubleshooting-agent-quality)[
-
-Delegation & Parallel Work
-
-Next Page
-
-](/docs/guides/delegation-patterns)

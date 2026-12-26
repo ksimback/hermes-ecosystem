@@ -1,12 +1,10 @@
-# Node Inspect DebuggerCopy Anchor Link
+# Node Inspect Debugger
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-node-inspect-debugger
 
-Copy MarkdownOpen in AI
-
 Debug Node.js via --inspect + Chrome DevTools Protocol CLI.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,15 +38,15 @@ Related skills
 
 [`systematic-debugging`](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging), [`python-debugpy`](/docs/user-guide/skills/optional/software-development/software-development-python-debugpy)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Node.js Inspect Debugger](#nodejs-inspect-debugger)Copy Anchor Link
+# Node.js Inspect Debugger
 
-## [Overview](#overview)Copy Anchor Link
+## Overview
 
 When `console.log` isn't enough, drive Node's built-in V8 inspector programmatically from the terminal. You get real breakpoints, step in/over/out, call-stack walking, local/closure scope dumps, and arbitrary expression evaluation in the paused frame.
 
@@ -59,7 +57,7 @@ Two tools, pick one:
 
 **Prefer `node inspect` first.** It's always available and the REPL is fast.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   A Node test fails and you need to see intermediate state
 -   ui-tui crashes or behaves wrong and you want to inspect React/Ink state pre-render
@@ -69,11 +67,9 @@ Two tools, pick one:
 
 **Don't use for:** things `console.log` solves in under a minute. Breakpoint-driven debugging is heavier; use it when the payoff is real.
 
-## [Quick Reference: `node inspect` REPL](#quick-reference-node-inspect-repl)Copy Anchor Link
+## Quick Reference: `node inspect` REPL
 
 Launch paused on first line:
-
-Copy Text
 
 ```
 node inspect path/to/script.js
@@ -165,11 +161,9 @@ quit debugger
 
 **In the `repl` sub-mode:** type any JS expression, including access to locals/closure variables. `Ctrl+C` exits back to `debug>`.
 
-## [Attaching to a Running Process](#attaching-to-a-running-process)Copy Anchor Link
+## Attaching to a Running Process
 
 When the process is already running (e.g. a long-lived dev server or the TUI gateway):
-
-Copy Text
 
 ```
 # 1. Send SIGUSR1 to enable the inspector on an existing process
@@ -184,8 +178,6 @@ node inspect ws://127.0.0.1:9229/<uuid>
 
 To start a process with the inspector from the beginning:
 
-Copy Text
-
 ```
 node --inspect script.js           # listen on 127.0.0.1:9229, keep running
 node --inspect-brk script.js       # listen AND pause on first line
@@ -194,19 +186,15 @@ node --inspect=0.0.0.0:9230 script.js   # custom host:port
 
 For TypeScript via tsx:
 
-Copy Text
-
 ```
 node --inspect-brk --import tsx script.ts
 # or older tsx
 node --inspect-brk -r tsx/cjs script.ts
 ```
 
-## [Programmatic CDP (scripting from terminal)](#programmatic-cdp-scripting-from-terminal)Copy Anchor Link
+## Programmatic CDP (scripting from terminal)
 
 When you want to automate — set many breakpoints, capture scope state, script a repro — use `chrome-remote-interface`:
-
-Copy Text
 
 ```
 npm i -g chrome-remote-interface        # or project-local
@@ -215,8 +203,6 @@ node --inspect-brk=9229 target.js &
 ```
 
 Driver script (save as `~/.hermes/cache/scratch/cdp-debug.js`):
-
-Copy Text
 
 ```
 const CDP = require('chrome-remote-interface');
@@ -268,30 +254,24 @@ const CDP = require('chrome-remote-interface');
 
 Run it:
 
-Copy Text
-
 ```
 node ~/.hermes/cache/scratch/cdp-debug.js
 ```
 
 Hermes-specific note: `chrome-remote-interface` is NOT in `ui-tui/package.json`. Install it to a throwaway location if you don't want to dirty the project:
 
-Copy Text
-
 ```
 mkdir -p ~/.hermes/cache/scratch/cdp-tools && cd ~/.hermes/cache/scratch/cdp-tools && npm i chrome-remote-interface
 NODE_PATH=~/.hermes/cache/scratch/cdp-tools/node_modules node ~/.hermes/cache/scratch/cdp-debug.js
 ```
 
-## [Debugging Hermes ui-tui](#debugging-hermes-ui-tui)Copy Anchor Link
+## Debugging Hermes ui-tui
 
 The TUI is built Ink + tsx. Two common scenarios:
 
-### [Debugging a single Ink component under dev](#debugging-a-single-ink-component-under-dev)Copy Anchor Link
+### Debugging a single Ink component under dev
 
 `ui-tui/package.json` has `pnpm run dev` (tsx --watch). Add `--inspect-brk` by running tsx directly:
-
-Copy Text
 
 ```
 cd <hermes-agent-repo>/ui-tui
@@ -303,8 +283,6 @@ node inspect -p <node pid>
 
 Then inside `debug>`:
 
-Copy Text
-
 ```
 sb('dist/app.js', 220)     # or wherever the suspect render is
 cont
@@ -312,11 +290,9 @@ cont
 
 When it pauses, `repl` → inspect `props`, state refs, `useInput` handler values, etc.
 
-### [Debugging a running `hermes --tui`](#debugging-a-running-hermes---tui)Copy Anchor Link
+### Debugging a running `hermes --tui`
 
 The TUI spawns Node from the Python CLI. Easiest path:
-
-Copy Text
 
 ```
 # 1. Launch TUI
@@ -335,13 +311,11 @@ node inspect ws://127.0.0.1:9229/<uuid>
 
 Interacting with the TUI (typing in its window) continues to advance execution; your debugger can pause it on a breakpoint at any `sb(...)`.
 
-### [Debugging `_SlashWorker` / PTY child processes](#debugging-_slashworker--pty-child-processes)Copy Anchor Link
+### Debugging `_SlashWorker` / PTY child processes
 
 Those are Python, not Node — use the `python-debugpy` skill for them. Only Node portions (Ink UI, tui\_gateway client, tsx-run tests under `ui-tui/`) use this skill.
 
-## [Running Vitest Tests Under the Debugger](#running-vitest-tests-under-the-debugger)Copy Anchor Link
-
-Copy Text
+## Running Vitest Tests Under the Debugger
 
 ```
 cd <hermes-agent-repo>/ui-tui
@@ -353,11 +327,9 @@ In another terminal: `node inspect -p <pid>`, then `sb('src/app/foo.tsx', 42)`, 
 
 Use `--no-file-parallelism` (vitest) or `--runInBand` (jest) so only one worker exists — debugging a pool is painful.
 
-## [Heap Snapshots & CPU Profiles (Non-interactive)](#heap-snapshots--cpu-profiles-non-interactive)Copy Anchor Link
+## Heap Snapshots & CPU Profiles (Non-interactive)
 
 From the CDP driver above, swap Debugger for `HeapProfiler` / `Profiler`:
-
-Copy Text
 
 ```
 // CPU profile for 5 seconds
@@ -369,8 +341,6 @@ require('fs').writeFileSync('~/.hermes/cache/scratch/cpu.cpuprofile', JSON.strin
 // Open ~/.hermes/cache/scratch/cpu.cpuprofile in Chrome DevTools → Performance tab
 ```
 
-Copy Text
-
 ```
 // Heap snapshot
 await client.HeapProfiler.enable();
@@ -380,15 +350,13 @@ await client.HeapProfiler.takeHeapSnapshot({ reportProgress: false });
 require('fs').writeFileSync('~/.hermes/cache/scratch/heap.heapsnapshot', chunks.join(''));
 ```
 
-## [Common Pitfalls](#common-pitfalls)Copy Anchor Link
+## Common Pitfalls
 
 1.  **Wrong line numbers in TS source.** Breakpoints hit the emitted JS, not the `.ts`. Either (a) break in the built `dist/*.js`, or (b) enable sourcemaps (`node --enable-source-maps`) and use `sb('src/app.tsx', N)` — but only with CDP clients that follow sourcemaps. `node inspect` CLI does not.
     
 2.  **`--inspect` vs `--inspect-brk`.** `--inspect` starts the inspector but doesn't pause; your script races past your first breakpoint if you attach too late. Use `--inspect-brk` when you need to set breakpoints before any code runs.
     
 3.  **Port collisions.** Default is `9229`. If multiple Node processes are inspecting, pass `--inspect=0` (random port) and read the actual URL from `/json/list`:
-    
-    Copy Text
     
     ```
     curl -s http://127.0.0.1:9229/json/list   # lists all inspectable targets on the host
@@ -403,7 +371,7 @@ require('fs').writeFileSync('~/.hermes/cache/scratch/heap.heapsnapshot', chunks.
 7.  **Security.** `--inspect=0.0.0.0:9229` exposes arbitrary code execution. Always bind to `127.0.0.1` (the default) unless you have an isolated network.
     
 
-## [Verification Checklist](#verification-checklist)Copy Anchor Link
+## Verification Checklist
 
 After setting up a debug session, verify:
 
@@ -412,11 +380,9 @@ After setting up a debug session, verify:
 -    Source listing at pause shows the right file (mismatch = sourcemap issue, see pitfall 1)
 -    `exec process.pid` in `repl` returns the PID you meant to attach to
 
-## [One-Shot Recipes](#one-shot-recipes)Copy Anchor Link
+## One-Shot Recipes
 
 **"Why is this variable undefined at line X?"**
-
-Copy Text
 
 ```
 node --inspect-brk script.js &
@@ -432,8 +398,6 @@ repl
 
 **"What's the call path into this function?"**
 
-Copy Text
-
 ```
 debug> sb('suspectFn')
 debug> cont
@@ -443,13 +407,9 @@ debug> bt
 
 **"This async chain hangs — where?"**
 
-Copy Text
-
 ```
 # Start with --inspect (no -brk), let it run to the hang, then:
 debug> pause
 debug> bt
 # Now you see the stuck frame
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-node-inspect-debugger.md)

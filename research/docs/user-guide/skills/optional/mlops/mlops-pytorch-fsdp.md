@@ -1,12 +1,10 @@
-# Pytorch FsdpCopy Anchor Link
+# Pytorch Fsdp
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-pytorch-fsdp
 
-Copy MarkdownOpen in AI
-
 Fully sharded data-parallel training for large models.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `Distributed Training`, `PyTorch`, `FSDP`, `Data Parallel`, `Sharding`, `Mixed Precision`, `CPU Offloading`, `FSDP2`, `Large-Scale Training`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Pytorch-Fsdp Skill](#pytorch-fsdp-skill)Copy Anchor Link
+# Pytorch-Fsdp Skill
 
 Assistance with pytorch-fsdp development, generated from official documentation.
 
-## [When to Use This Skill](#when-to-use-this-skill)Copy Anchor Link
+## When to Use This Skill
 
 This skill should be triggered when:
 
@@ -60,11 +58,11 @@ This skill should be triggered when:
 -   Debugging pytorch-fsdp code
 -   Learning pytorch-fsdp best practices
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 The full common-patterns catalog (~157k chars of runnable FSDP snippets) lives in `references/common-patterns.md` — load it with `read_file` when you need wrapping, sharding-strategy, checkpoint, or mixed-precision examples. Start there rather than reconstructing FSDP incantations from memory.
 
-## [Reference Files](#reference-files)Copy Anchor Link
+## Reference Files
 
 This skill includes comprehensive documentation in `references/`:
 
@@ -72,23 +70,23 @@ This skill includes comprehensive documentation in `references/`:
 
 Use `view` to read specific reference files when detailed information is needed.
 
-## [Working with This Skill](#working-with-this-skill)Copy Anchor Link
+## Working with This Skill
 
-### [For Beginners](#for-beginners)Copy Anchor Link
+### For Beginners
 
 Start with the getting\_started or tutorials reference files for foundational concepts.
 
-### [For Specific Features](#for-specific-features)Copy Anchor Link
+### For Specific Features
 
 Use the appropriate category reference file (api, guides, etc.) for detailed information.
 
-### [For Code Examples](#for-code-examples)Copy Anchor Link
+### For Code Examples
 
 The quick reference section above contains common patterns extracted from the official docs.
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
-### [references/](#references)Copy Anchor Link
+### references/
 
 Organized documentation extracted from official sources. These files contain:
 
@@ -97,26 +95,24 @@ Organized documentation extracted from official sources. These files contain:
 -   Links to original documentation
 -   Table of contents for quick navigation
 
-### [scripts/](#scripts)Copy Anchor Link
+### scripts/
 
 Add helper scripts here for common automation tasks.
 
-### [assets/](#assets)Copy Anchor Link
+### assets/
 
 Add templates, boilerplate, or example projects here.
 
-## [Notes](#notes)Copy Anchor Link
+## Notes
 
 -   This skill was automatically generated from official documentation
 -   Reference files preserve the structure and examples from source docs
 -   Code examples include language detection for better syntax highlighting
 -   Quick reference patterns are extracted from common usage examples in the docs
 
-## [Updating](#updating)Copy Anchor Link
+## Updating
 
 To refresh this skill with updated documentation:
 
 1.  Re-run the scraper with the same configuration
 2.  The skill will be rebuilt with the latest information
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-pytorch-fsdp.md)

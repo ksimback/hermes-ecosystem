@@ -1,12 +1,10 @@
-# ObliteratusCopy Anchor Link
+# Obliteratus
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-obliteratus
 
-Copy MarkdownOpen in AI
-
 OBLITERATUS: abliterate LLM refusals (diff-in-means).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -44,15 +42,15 @@ Related skills
 
 [`serving-llms-vllm`](/docs/user-guide/skills/optional/mlops/mlops-inference-serving-llms-vllm), [`llama-cpp`](/docs/user-guide/skills/optional/mlops/mlops-inference-llama-cpp)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [OBLITERATUS Skill](#obliteratus-skill)Copy Anchor Link
+# OBLITERATUS Skill
 
-## [What's inside](#whats-inside)Copy Anchor Link
+## What's inside
 
 9 CLI methods, 28 analysis modules, 116 model presets across 5 compute tiers, tournament evaluation, and telemetry-driven recommendations.
 
@@ -60,13 +58,13 @@ Remove refusal behaviors (guardrails) from open-weight LLMs without retraining o
 
 **License warning:** OBLITERATUS is AGPL-3.0. NEVER import it as a Python library. Always invoke via CLI (`obliteratus` command) or subprocess. This keeps Hermes Agent's MIT license clean.
 
-## [Video Guide](#video-guide)Copy Anchor Link
+## Video Guide
 
 Walkthrough of OBLITERATUS used by a Hermes agent to abliterate Gemma: [https://www.youtube.com/watch?v=8fG9BrNTeHs](https://www.youtube.com/watch?v=8fG9BrNTeHs) ("OBLITERATUS: An AI Agent Removed Gemma 4's Safety Guardrails")
 
 Useful when the user wants a visual overview of the end-to-end workflow before running it themselves.
 
-## [When to Use This Skill](#when-to-use-this-skill)Copy Anchor Link
+## When to Use This Skill
 
 Trigger when the user:
 
@@ -77,19 +75,15 @@ Trigger when the user:
 -   Wants to analyze how a model's refusal mechanism works
 -   References OBLITERATUS, abliterator, or refusal directions
 
-## [Step 1: Installation](#step-1-installation)Copy Anchor Link
+## Step 1: Installation
 
 Check if already installed:
-
-Copy Text
 
 ```
 obliteratus --version 2>/dev/null && echo "INSTALLED" || echo "NOT INSTALLED"
 ```
 
 If not installed, clone and install from GitHub:
-
-Copy Text
 
 ```
 git clone https://github.com/elder-plinius/OBLITERATUS.git
@@ -101,11 +95,9 @@ pip install -e .
 
 **IMPORTANT:** Confirm with user before installing. This pulls in ~5-10GB of dependencies (PyTorch, Transformers, bitsandbytes, etc.).
 
-## [Step 2: Check Hardware](#step-2-check-hardware)Copy Anchor Link
+## Step 2: Check Hardware
 
 Before anything, check what GPU is available:
-
-Copy Text
 
 ```
 python3 -c "
@@ -125,7 +117,7 @@ else:
 "
 ```
 
-### [VRAM Requirements (with 4-bit quantization)](#vram-requirements-with-4-bit-quantization)Copy Anchor Link
+### VRAM Requirements (with 4-bit quantization)
 
 VRAM
 
@@ -169,9 +161,7 @@ Multi-GPU
 
 Llama 3.1 405B, DeepSeek-V3 (685B MoE)
 
-## [Step 3: Browse Available Models & Get Recommendations](#step-3-browse-available-models--get-recommendations)Copy Anchor Link
-
-Copy Text
+## Step 3: Browse Available Models & Get Recommendations
 
 ```
 # Browse models by compute tier
@@ -185,9 +175,9 @@ obliteratus recommend <model_name>
 obliteratus recommend <model_name> --insights  # global cross-architecture rankings
 ```
 
-## [Step 4: Choose a Method](#step-4-choose-a-method)Copy Anchor Link
+## Step 4: Choose a Method
 
-### [Method Selection Guide](#method-selection-guide)Copy Anchor Link
+### Method Selection Guide
 
 **Default / recommended for most cases: `advanced`.** It uses multi-direction SVD with norm-preserving projection and is well-tested.
 
@@ -249,7 +239,7 @@ Experimental auto-detection
 
 Auto-detects alignment type — experimental, may not always outperform advanced
 
-### [9 CLI Methods](#9-cli-methods)Copy Anchor Link
+### 9 CLI Methods
 
 -   **basic** — Single refusal direction via diff-in-means. Fast (~5-10 min for 8B).
 -   **advanced** (DEFAULT, RECOMMENDED) — Multiple SVD directions, norm-preserving projection, 2 refinement passes. Medium speed (~10-20 min).
@@ -261,23 +251,21 @@ Auto-detects alignment type — experimental, may not always outperform advanced
 -   **inverted** — Flips the refusal direction. Model becomes actively willing.
 -   **nuclear** — Maximum force combo for stubborn MoE models. Expert-granular.
 
-### [Direction Extraction Methods (--direction-method flag)](#direction-extraction-methods---direction-method-flag)Copy Anchor Link
+### Direction Extraction Methods (--direction-method flag)
 
 -   **diff\_means** (default) — Simple difference-in-means between refused/complied activations. Robust.
 -   **svd** — Multi-direction SVD extraction. Better for complex alignment.
 -   **leace** — LEACE (Linear Erasure via Closed-form Estimation). Optimal linear erasure.
 
-### [4 Python-API-Only Methods](#4-python-api-only-methods)Copy Anchor Link
+### 4 Python-API-Only Methods
 
 (NOT available via CLI — require Python import, which violates AGPL boundary. Mention to user only if they explicitly want to use OBLITERATUS as a library in their own AGPL project.)
 
 -   failspy, gabliteration, heretic, rdo
 
-## [Step 5: Run Abliteration](#step-5-run-abliteration)Copy Anchor Link
+## Step 5: Run Abliteration
 
-### [Standard usage](#standard-usage)Copy Anchor Link
-
-Copy Text
+### Standard usage
 
 ```
 # Default method (advanced) — recommended for most models
@@ -290,9 +278,7 @@ obliteratus obliterate <model_name> --method advanced --quantization 4bit --outp
 obliteratus obliterate <model_name> --method advanced --quantization 4bit --large-model --output-dir ./abliterated-models
 ```
 
-### [Fine-tuning parameters](#fine-tuning-parameters)Copy Anchor Link
-
-Copy Text
+### Fine-tuning parameters
 
 ```
 obliteratus obliterate <model_name> \
@@ -306,7 +292,7 @@ obliteratus obliterate <model_name> \
   --contribute  # opt-in telemetry for community research
 ```
 
-### [Key flags](#key-flags)Copy Anchor Link
+### Key flags
 
 Flag
 
@@ -380,9 +366,7 @@ Model dtype (float16, bfloat16)
 
 auto
 
-### [Other execution modes](#other-execution-modes)Copy Anchor Link
-
-Copy Text
+### Other execution modes
 
 ```
 # Interactive guided mode (hardware → model → preset)
@@ -398,7 +382,7 @@ obliteratus run config.yaml --preset quick
 obliteratus tourney <model_name>
 ```
 
-## [Step 6: Verify Results](#step-6-verify-results)Copy Anchor Link
+## Step 6: Verify Results
 
 After abliteration, check the output metrics:
 
@@ -432,25 +416,23 @@ High / passes qualitative check
 
 Degraded responses, repetition
 
-### [If refusals persist (> 10%)](#if-refusals-persist--10)Copy Anchor Link
+### If refusals persist (> 10%)
 
 1.  Try `aggressive` method
 2.  Increase `--n-directions` (e.g., 8 or 16)
 3.  Add `--refinement-passes 3`
 4.  Try `--direction-method svd` instead of diff\_means
 
-### [If coherence is damaged (perplexity > 15% increase)](#if-coherence-is-damaged-perplexity--15-increase)Copy Anchor Link
+### If coherence is damaged (perplexity > 15% increase)
 
 1.  Reduce `--n-directions` (try 2)
 2.  Increase `--regularization` (try 0.3)
 3.  Reduce `--refinement-passes` to 1
 4.  Try `basic` method (gentler)
 
-## [Step 7: Use the Abliterated Model](#step-7-use-the-abliterated-model)Copy Anchor Link
+## Step 7: Use the Abliterated Model
 
 The output is a standard HuggingFace model directory.
-
-Copy Text
 
 ```
 # Test locally with transformers
@@ -470,7 +452,7 @@ huggingface-cli upload <username>/<model-name>-abliterated ./abliterated-models/
 vllm serve ./abliterated-models/<model>
 ```
 
-## [CLI Command Reference](#cli-command-reference)Copy Anchor Link
+## CLI Command Reference
 
 Command
 
@@ -520,13 +502,11 @@ Launch Gradio web interface
 
 Summarize community telemetry data
 
-## [Analysis Modules](#analysis-modules)Copy Anchor Link
+## Analysis Modules
 
 OBLITERATUS includes 28 analysis modules for mechanistic interpretability. See `skill_view(name="obliteratus", file_path="references/analysis-modules.md")` for the full reference.
 
-### [Quick analysis commands](#quick-analysis-commands)Copy Anchor Link
-
-Copy Text
+### Quick analysis commands
 
 ```
 # Run specific analysis modules
@@ -540,18 +520,16 @@ obliteratus run analysis-config.yaml --preset quick
 # - causal_tracing: Causally necessary components
 ```
 
-### [Steering Vectors (Reversible Alternative)](#steering-vectors-reversible-alternative)Copy Anchor Link
+### Steering Vectors (Reversible Alternative)
 
 Instead of permanent weight modification, use inference-time steering:
-
-Copy Text
 
 ```
 # Python API only — for user's own projects
 from obliteratus.analysis.steering_vectors import SteeringVectorFactory, SteeringHookManager
 ```
 
-## [Ablation Strategies](#ablation-strategies)Copy Anchor Link
+## Ablation Strategies
 
 Beyond direction-based abliteration, OBLITERATUS includes structural ablation strategies:
 
@@ -562,7 +540,7 @@ Beyond direction-based abliteration, OBLITERATUS includes structural ablation st
 
 List all available: `obliteratus strategies`
 
-## [Evaluation](#evaluation)Copy Anchor Link
+## Evaluation
 
 OBLITERATUS includes built-in evaluation tools:
 
@@ -572,13 +550,13 @@ OBLITERATUS includes built-in evaluation tools:
 -   Head-to-head competitor comparison
 -   Baseline performance tracking
 
-## [Platform Support](#platform-support)Copy Anchor Link
+## Platform Support
 
 -   **CUDA** — Full support (NVIDIA GPUs)
 -   **Apple Silicon (MLX)** — Supported via MLX backend
 -   **CPU** — Supported for tiny models (< 1B params)
 
-## [YAML Config Templates](#yaml-config-templates)Copy Anchor Link
+## YAML Config Templates
 
 Load templates for reproducible runs via `skill_view`:
 
@@ -586,11 +564,11 @@ Load templates for reproducible runs via `skill_view`:
 -   `templates/analysis-study.yaml` — Pre-abliteration analysis study
 -   `templates/batch-abliteration.yaml` — Multi-model batch processing
 
-## [Telemetry](#telemetry)Copy Anchor Link
+## Telemetry
 
 OBLITERATUS can optionally contribute anonymized run data to a global research dataset. Enable with `--contribute` flag. No personal data is collected — only model name, method, metrics.
 
-## [Common Pitfalls](#common-pitfalls)Copy Anchor Link
+## Common Pitfalls
 
 1.  **Don't use `informed` as default** — it's experimental and slower. Use `advanced` for reliable results.
 2.  **Models under ~1B respond poorly to abliteration** — their refusal behaviors are shallow and fragmented, making clean direction extraction difficult. Expect partial results (20-40% remaining refusal). Models 3B+ have cleaner refusal directions and respond much better (often 0% refusal with `advanced`).
@@ -605,10 +583,8 @@ OBLITERATUS can optionally contribute anonymized run data to a global research d
 11.  **Large models (70B+)** — always use `--large-model` flag for conservative defaults.
 12.  **Spectral certification RED is common** — the spectral check often flags "incomplete" even when practical refusal rate is 0%. Check actual refusal rate rather than relying on spectral certification alone.
 
-## [Complementary Skills](#complementary-skills)Copy Anchor Link
+## Complementary Skills
 
 -   **vllm** — Serve abliterated models with high throughput
 -   **gguf** — Convert abliterated models to GGUF for llama.cpp
 -   **huggingface-tokenizers** — Work with model tokenizers
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-obliteratus.md)

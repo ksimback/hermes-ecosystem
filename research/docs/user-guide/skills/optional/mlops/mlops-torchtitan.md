@@ -1,12 +1,10 @@
-# TorchtitanCopy Anchor Link
+# Torchtitan
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-torchtitan
 
-Copy MarkdownOpen in AI
-
 Pretrain LLMs at scale with PyTorch 4D parallelism.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,21 +38,19 @@ Tags
 
 `Model Architecture`, `Distributed Training`, `TorchTitan`, `FSDP2`, `Tensor Parallel`, `Pipeline Parallel`, `Context Parallel`, `Float8`, `Llama`, `Pretraining`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [TorchTitan - PyTorch Native Distributed LLM Pretraining](#torchtitan---pytorch-native-distributed-llm-pretraining)Copy Anchor Link
+# TorchTitan - PyTorch Native Distributed LLM Pretraining
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
 TorchTitan is PyTorch's official platform for large-scale LLM pretraining with composable 4D parallelism (FSDP2, TP, PP, CP), achieving 65%+ speedups over baselines on H100 GPUs.
 
 **Installation**:
-
-Copy Text
 
 ```
 # From PyPI (stable)
@@ -68,8 +64,6 @@ pip install -r requirements.txt
 
 **Download tokenizer**:
 
-Copy Text
-
 ```
 # Get HF token from https://huggingface.co/settings/tokens
 python scripts/download_hf_assets.py --repo_id meta-llama/Llama-3.1-8B --assets tokenizer --hf_token=...
@@ -77,21 +71,17 @@ python scripts/download_hf_assets.py --repo_id meta-llama/Llama-3.1-8B --assets 
 
 **Start training on 8 GPUs**:
 
-Copy Text
-
 ```
 # Configs are selected by name from the Python config registry
 # (torchtitan/models/llama3/config_registry.py), not by TOML path
 MODULE=llama3 CONFIG=llama3_8b ./run_train.sh
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: Pretrain Llama 3.1 8B on single node](#workflow-1-pretrain-llama-31-8b-on-single-node)Copy Anchor Link
+### Workflow 1: Pretrain Llama 3.1 8B on single node
 
 Copy this checklist:
-
-Copy Text
 
 ```
 Single Node Pretraining:
@@ -102,8 +92,6 @@ Single Node Pretraining:
 ```
 
 **Step 1: Download tokenizer**
-
-Copy Text
 
 ```
 python scripts/download_hf_assets.py \
@@ -117,8 +105,6 @@ python scripts/download_hf_assets.py \
 In torchtitan's current layout, run configs are defined in a Python **config registry** (`torchtitan/models/llama3/config_registry.py`) and selected by name via `CONFIG=<name>` (or `--config <name>`). To customize, register your own config in the registry, or override individual fields on the command line (e.g. `--optimizer.lr 3e-4 --training.steps 1000`).
 
 The equivalent settings for an 8B run look like this (shown as fields; set them in the registry entry or as `--section.key value` overrides):
-
-Copy Text
 
 ```
 # fields for a llama3 8B run (register in config_registry.py or pass as --overrides)
@@ -160,8 +146,6 @@ interval = 500
 
 **Step 3: Launch training**
 
-Copy Text
-
 ```
 # 8 GPUs on single node (config selected by name from the registry)
 MODULE=llama3 CONFIG=llama3_8b ./run_train.sh
@@ -179,15 +163,11 @@ torchrun --nproc_per_node=8 \
 
 TensorBoard logs are saved to `./outputs/tb/`:
 
-Copy Text
-
 ```
 tensorboard --logdir ./outputs/tb
 ```
 
-### [Workflow 2: Multi-node training with SLURM](#workflow-2-multi-node-training-with-slurm)Copy Anchor Link
-
-Copy Text
+### Workflow 2: Multi-node training with SLURM
 
 ```
 Multi-Node Training:
@@ -201,8 +181,6 @@ Multi-Node Training:
 
 For 70B model on 256 GPUs (32 nodes):
 
-Copy Text
-
 ```
 [parallelism]
 data_parallel_shard_degree = 32  # FSDP across 32 ranks
@@ -212,8 +190,6 @@ context_parallel_degree = 1       # Increase for long sequences
 ```
 
 **Step 2: Set up SLURM script**
-
-Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -233,8 +209,6 @@ srun torchrun \
 
 **Step 3: Submit job**
 
-Copy Text
-
 ```
 sbatch multinode_trainer.slurm
 ```
@@ -243,11 +217,9 @@ sbatch multinode_trainer.slurm
 
 Training auto-resumes if checkpoint exists in configured folder.
 
-### [Workflow 3: Enable Float8 training for H100s](#workflow-3-enable-float8-training-for-h100s)Copy Anchor Link
+### Workflow 3: Enable Float8 training for H100s
 
 Float8 provides 30-50% speedup on H100 GPUs.
-
-Copy Text
 
 ```
 Float8 Training:
@@ -258,8 +230,6 @@ Float8 Training:
 
 **Step 1: Install torchao**
 
-Copy Text
-
 ```
 USE_CPP=0 pip install git+https://github.com/pytorch/ao.git
 ```
@@ -267,8 +237,6 @@ USE_CPP=0 pip install git+https://github.com/pytorch/ao.git
 **Step 2: Configure Float8**
 
 In the current torchtitan, Float8 is applied at config time via the `quantization` parameter in your `model_registry()` call inside the config registry (not via a `[quantize.linear.float8]` TOML section). Add a `Float8LinearConverter.Config`:
-
-Copy Text
 
 ```
 # in torchtitan/models/llama3/config_registry.py (your model_registry(...) call)
@@ -288,8 +256,6 @@ model_spec = model_registry(
 
 Enable `torch.compile` in your run config too:
 
-Copy Text
-
 ```
 [compile]
 enable = true
@@ -298,16 +264,12 @@ components = ["model", "loss"]
 
 **Step 3: Launch with compile**
 
-Copy Text
-
 ```
 # Float8 config is baked into the registered config; just select it and enable compile
 MODULE=llama3 CONFIG=llama3_8b ./run_train.sh --compile.enable
 ```
 
-### [Workflow 4: 4D parallelism for 405B models](#workflow-4-4d-parallelism-for-405b-models)Copy Anchor Link
-
-Copy Text
+### Workflow 4: 4D parallelism for 405B models
 
 ```
 4D Parallelism (FSDP + TP + PP + CP):
@@ -320,8 +282,6 @@ Copy Text
 
 Required for consistent initialization across PP stages:
 
-Copy Text
-
 ```
 NGPU=1 MODULE=llama3 CONFIG=llama3_405b ./run_train.sh \
   --checkpoint.enable \
@@ -332,8 +292,6 @@ NGPU=1 MODULE=llama3 CONFIG=llama3_405b ./run_train.sh \
 ```
 
 **Step 2: Configure 4D parallelism**
-
-Copy Text
 
 ```
 [parallelism]
@@ -349,8 +307,6 @@ seq_len = 8192
 
 **Step 3: Launch on 512 GPUs**
 
-Copy Text
-
 ```
 # 64 nodes x 8 GPUs = 512 GPUs
 srun torchrun --nnodes=64 --nproc_per_node=8 \
@@ -358,7 +314,7 @@ srun torchrun --nnodes=64 --nproc_per_node=8 \
   --module llama3 --config llama3_405b
 ```
 
-## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
+## When to use vs alternatives
 
 **Use TorchTitan when:**
 
@@ -375,13 +331,11 @@ srun torchrun --nnodes=64 --nproc_per_node=8 \
 -   **Axolotl/TRL**: Fine-tuning rather than pretraining
 -   **LitGPT**: Educational, smaller-scale training
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 **Issue: Out of memory on large models**
 
 Enable activation checkpointing and reduce batch size:
-
-Copy Text
 
 ```
 [activation_checkpoint]
@@ -393,8 +347,6 @@ local_batch_size = 1
 
 Or use gradient accumulation:
 
-Copy Text
-
 ```
 [training]
 local_batch_size = 1
@@ -405,8 +357,6 @@ global_batch_size = 32  # Accumulates gradients
 
 Set environment variable:
 
-Copy Text
-
 ```
 export TORCH_NCCL_AVOID_RECORD_STREAMS=1
 ```
@@ -414,8 +364,6 @@ export TORCH_NCCL_AVOID_RECORD_STREAMS=1
 **Issue: Float8 training not faster**
 
 Float8 only benefits large GEMMs. Filter small layers via the converter's `filter_fqns`:
-
-Copy Text
 
 ```
 from torchtitan.components.quantization import Float8LinearConverter
@@ -431,8 +379,6 @@ Float8LinearConverter.Config(
 
 Use DCP's resharding capability:
 
-Copy Text
-
 ```
 # Convert sharded checkpoint to single file
 python -m torch.distributed.checkpoint.format_utils \
@@ -443,7 +389,7 @@ python -m torch.distributed.checkpoint.format_utils \
 
 Create seed checkpoint first (see Workflow 4, Step 1).
 
-## [Supported models](#supported-models)Copy Anchor Link
+## Supported models
 
 Model
 
@@ -487,7 +433,7 @@ Diffusion
 
 Experimental
 
-## [Performance benchmarks (H100)](#performance-benchmarks-h100)Copy Anchor Link
+## Performance benchmarks (H100)
 
 Model
 
@@ -539,7 +485,7 @@ FSDP+TP+PP
 
 3D parallel
 
-## [Advanced topics](#advanced-topics)Copy Anchor Link
+## Advanced topics
 
 **FSDP2 configuration**: See [references/fsdp.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md) for detailed FSDP2 vs FSDP1 comparison and ZeRO equivalents.
 
@@ -549,11 +495,9 @@ FSDP+TP+PP
 
 **Adding custom models**: See [references/custom-models.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md) for TrainSpec protocol.
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   GitHub: [https://github.com/pytorch/torchtitan](https://github.com/pytorch/torchtitan)
 -   Paper: [https://arxiv.org/abs/2410.06511](https://arxiv.org/abs/2410.06511)
 -   ICLR 2025: [https://iclr.cc/virtual/2025/poster/29620](https://iclr.cc/virtual/2025/poster/29620)
 -   PyTorch Forum: [https://discuss.pytorch.org/c/distributed/torchtitan/44](https://discuss.pytorch.org/c/distributed/torchtitan/44)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-torchtitan.md)

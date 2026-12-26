@@ -1,8 +1,6 @@
-# Hermes MobileCopy Anchor Link
+# Hermes Mobile
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/mobile
-
-Copy MarkdownOpen in AI
 
 The **Hermes Mobile** app connects directly to the same **Hermes gateway** (`hermes gateway`, Webapp listener on default port `9120`) that powers the **Hermes Desktop** app, the browser Webapp, CLI, TUI, and your messaging channels — sharing the same sessions, memory, skills, and routines.
 
@@ -10,19 +8,15 @@ Want a turnkey setup without self-hosting?
 
 If you don't want to self-host, configure a tunnel, or keep a computer awake as a background service, **[Hermes Cloud](https://portal.nousresearch.com/cloud)** in Nous Portal gives you a turnkey one-click managed Hermes instance you can connect to directly from the **Hermes Mobile** app, the **Hermes Desktop** app, and browsers.
 
-## [1\. Update Hermes on your host machine](#1-update-hermes-on-your-host-machine)Copy Anchor Link
+## 1\. Update Hermes on your host machine
 
 Update Hermes directly inside the **Hermes Desktop** app, or run `hermes update` from a terminal:
-
-Copy Text
 
 ```
 hermes update
 ```
 
 On default installs, updating to the latest Hermes automatically installs and enables the official **Hermes Mobile** connector plugin (`hermes-mobile-app-connector`), which handles device pairing and end-to-end encrypted push notification previews. Automatic installs are skipped if `security.allow_lazy_installs` is disabled, if you previously disabled or removed the plugin, or if the catalog download failed — you can check or install it manually before pairing notifications in Step 6:
-
-Copy Text
 
 ```
 hermes plugins list
@@ -32,7 +26,7 @@ hermes plugins enable hermes-mobile-app-connector
 hermes gateway restart --detach
 ```
 
-## [2\. Make sure the gateway runs in the background](#2-make-sure-the-gateway-runs-in-the-background)Copy Anchor Link
+## 2\. Make sure the gateway runs in the background
 
 Your phone connects to the **Hermes gateway** running on your host machine. Recent Hermes installs offer to set up the background gateway automatically, so check if it is already running first:
 
@@ -40,15 +34,11 @@ Your phone connects to the **Hermes gateway** running on your host machine. Rece
     
 -   **From the CLI:** Check whether the gateway service is already installed and active:
     
-    Copy Text
-    
     ```
     hermes gateway status
     ```
     
     Look for an enabled, active running service (on Linux systemd, `enabled` and `active (running)`). If no gateway service is installed yet, install and start it:
-    
-    Copy Text
     
     ```
     hermes gateway install
@@ -62,7 +52,7 @@ Your phone connects to the **Hermes gateway** running on your host machine. Rece
 -   **macOS (launchd):** Installs a LaunchAgent (`~/Library/LaunchAgents/ai.hermes.gateway.plist`) that starts automatically when you sign in.
 -   **Windows (Task Scheduler):** Installs a Scheduled Task triggered **at login, not at boot**. After a reboot, sign in to your Windows account so the gateway starts.
 
-## [3\. Set up a private HTTPS tunnel (Tailscale Serve or Cloudflare Tunnel)](#3-set-up-a-private-https-tunnel-tailscale-serve-or-cloudflare-tunnel)Copy Anchor Link
+## 3\. Set up a private HTTPS tunnel (Tailscale Serve or Cloudflare Tunnel)
 
 Keep `webapp.host` bound to loopback (`127.0.0.1`, port `9120`) and front the gateway Webapp with **Tailscale Serve** or **Cloudflare Tunnel** — the two recommended safe remote-access methods.
 
@@ -70,7 +60,7 @@ Never directly port-forward Hermes to the web without SSL/TLS
 
 **Never directly port-forward port `9120` on your router or firewall to the public internet without a reverse proxy or tunnel terminating SSL/TLS in front of it.** The gateway Webapp listens on plain HTTP (`127.0.0.1:9120`); exposing it directly leaks session tokens, sign-in traffic, and full agent control over the wire. Always use **Tailscale Serve** or **Cloudflare Tunnel** below (or a TLS-terminating reverse proxy such as Caddy, nginx, or Traefik) paired with **Nous Portal OAuth**.
 
-### [Option A: Tailscale Serve (recommended — private tailnet)](#option-a-tailscale-serve-recommended--private-tailnet)Copy Anchor Link
+### Option A: Tailscale Serve (recommended — private tailnet)
 
 Tailscale Serve terminates tailnet-only HTTPS at `https://<machine>.<tailnet>.ts.net` and forwards traffic to `http://127.0.0.1:9120` without exposing your gateway to the public internet.
 
@@ -79,8 +69,6 @@ Tailscale Serve terminates tailnet-only HTTPS at `https://<machine>.<tailnet>.ts
     -   **MagicDNS** is enabled by default on new tailnets.
     -   If **Serve** or **HTTPS Certificates** are not yet enabled on your tailnet, `tailscale serve` prints a one-click browser approval link — open it once to approve, then re-run the command.
 2.  Check existing Serve routes first so you don't overwrite an existing port-443 app, then start Tailscale Serve for port `9120`:
-    
-    Copy Text
     
     ```
     tailscale serve status
@@ -99,7 +87,7 @@ Certificate Transparency logs
 
 Enabling Tailscale HTTPS certificates publishes your `*.ts.net` hostname in public Certificate Transparency (CT) logs. Outsiders still cannot connect to a `tailscale serve` endpoint because it only accepts traffic from your tailnet.
 
-### [Option B: Cloudflare Tunnel (recommended — no VPN app on your phone)](#option-b-cloudflare-tunnel-recommended--no-vpn-app-on-your-phone)Copy Anchor Link
+### Option B: Cloudflare Tunnel (recommended — no VPN app on your phone)
 
 Cloudflare Tunnel reaches your host over an outbound connection from `cloudflared` (no open router ports and no VPN app required on your phone) and also gives you remote browser and Hermes Desktop access to the same `https://<your-hostname>` URL with no extra setup.
 
@@ -113,7 +101,7 @@ Cloudflare Tunnel reaches your host over an outbound connection from `cloudflare
     -   **Do not layer Cloudflare Access in front of this route:** Hermes Mobile and Hermes Desktop need direct access to the Webapp's Nous Portal OAuth gate without an extra Cloudflare Access login wall in front.
 5.  If `cloudflared` runs on **another machine or container** on your LAN rather than on the same host over `127.0.0.1`, bind the Webapp to a reachable interface and add the proxy's IP or dedicated subnet to `dashboard.trusted_proxies` in `~/.hermes/config.yaml` (see [Public URL and trusted proxies](/docs/user-guide/features/webapp-auth#public-url-and-trusted-proxies)).
 
-## [4\. Enable Nous Portal OAuth and Web access](#4-enable-nous-portal-oauth-and-web-access)Copy Anchor Link
+## 4\. Enable Nous Portal OAuth and Web access
 
 Authenticate with **Nous Portal OAuth** (strongly recommended over basic username/password auth) and register the `https://` URL from Step 3 either in **Hermes Desktop** or from the **CLI**:
 
@@ -123,8 +111,6 @@ Authenticate with **Nous Portal OAuth** (strongly recommended over basic usernam
     2.  Open **Settings → Machines → Web access**, select **My own URL**, paste your `https://<your-hostname>` address, and click **Start**.
     3.  Hermes registers the Nous OAuth client automatically and displays **Running** (_"Served through your URL."_).
 -   **From the CLI (headless or terminal-only hosts):**
-    
-    Copy Text
     
     ```
     hermes auth add nous
@@ -137,7 +123,7 @@ Authenticate with **Nous Portal OAuth** (strongly recommended over basic usernam
     Confirm `hermes webapp --status` reports `Serving at http://127.0.0.1:9120` (restarting the gateway guarantees the listener picked up your new `webapp.public_url` and OAuth registration).
     
 
-## [5\. Connect the Hermes Mobile app](#5-connect-the-hermes-mobile-app)Copy Anchor Link
+## 5\. Connect the Hermes Mobile app
 
 -   **Over Tailscale Serve:**
     1.  Open the **Tailscale** app on your phone and confirm it is **Connected** and shows your host peer.
@@ -149,7 +135,7 @@ Authenticate with **Nous Portal OAuth** (strongly recommended over basic usernam
     2.  Under **Direct**, enter your full address: `https://<your-hostname>` (**no port number**).
     3.  Tap **Connect**, sign in with your **Nous account**, and choose your agents.
 
-## [6\. Set up push notifications](#6-set-up-push-notifications)Copy Anchor Link
+## 6\. Set up push notifications
 
 Once connected, pair your phone with the `hermes-mobile-app-connector` plugin for push notifications:
 
@@ -164,7 +150,7 @@ Once connected, pair your phone with the `hermes-mobile-app-connector` plugin fo
 
 **End-to-end encrypted previews:** Notification previews are encrypted end to end with **AES-256-GCM** on your agent and decrypted on your phone — the push relay and OS push providers cannot read them. If encrypted previews are unavailable, Hermes sends a content-free alert rather than plaintext.
 
-## [Troubleshooting](#troubleshooting)Copy Anchor Link
+## Troubleshooting
 
 If your phone can't connect later, check these first:
 
@@ -176,9 +162,9 @@ If your phone can't connect later, check these first:
 
 For other sign-in providers (such as self-hosted OIDC or deployment session tokens) and reverse-proxy details, see [Webapp Authentication](/docs/user-guide/features/webapp-auth). Basic username/password auth is discouraged and should only be used as an offline/isolated LAN fallback.
 
-## [FAQ](#faq)Copy Anchor Link
+## FAQ
 
-### [Where do I download the official Hermes Mobile app?](#where-do-i-download-the-official-hermes-mobile-app)Copy Anchor Link
+### Where do I download the official Hermes Mobile app?
 
 Install the app published by **Nous Research**:
 
@@ -188,7 +174,7 @@ Install the app published by **Nous Research**:
 
 Only sign in or enter API keys in apps published by **Nous Research**. If you entered credentials in an unofficial app, revoke those keys at [portal.nousresearch.com](https://portal.nousresearch.com) and update any reused passwords.
 
-### [Which phones, OS versions, and regions are supported?](#which-phones-os-versions-and-regions-are-supported)Copy Anchor Link
+### Which phones, OS versions, and regions are supported?
 
 -   **iPhone:** iOS 26.0 and newer
 -   **Android:** Android 9 (API 28) and newer
@@ -196,34 +182,34 @@ Only sign in or enter API keys in apps published by **Nous Research**. If you en
 
 If your phone runs an older OS version, use the web app at [portal.nousresearch.com](https://portal.nousresearch.com).
 
-### [Do I need a subscription to use Hermes Mobile with a self-hosted Hermes Agent?](#do-i-need-a-subscription-to-use-hermes-mobile-with-a-self-hosted-hermes-agent)Copy Anchor Link
+### Do I need a subscription to use Hermes Mobile with a self-hosted Hermes Agent?
 
 No. You do not need a Nous Cloud subscription to connect Hermes Mobile to your own self-hosted gateway. Choose **Connect to a Self-Hosted Server** on the welcome screen and follow Steps 1–6 above. In-app subscriptions and credit packs are only for [Hermes Cloud](https://portal.nousresearch.com/cloud) instances and Portal credits.
 
-### [Are Device Access integrations (Calendar, Health, etc.) available?](#are-device-access-integrations-calendar-health-etc-available)Copy Anchor Link
+### Are Device Access integrations (Calendar, Health, etc.) available?
 
 Device Access integrations (Calendar, Health, and similar on-device access) are not currently enabled. Updates will be announced in our release notes.
 
-### [Do lock-screen push notifications show message content?](#do-lock-screen-push-notifications-show-message-content)Copy Anchor Link
+### Do lock-screen push notifications show message content?
 
 No. Previews are end-to-end encrypted on your agent and decrypted only on your phone (see [Set up push notifications](#6-set-up-push-notifications)):
 
 -   **Android:** Notification channels use private lock-screen visibility with a generic locked preview while your phone is locked.
 -   **iOS:** When your phone is locked or the decryption key is unavailable, notifications fall back to a generic alert with no message content or actions.
 
-### [How do I cancel or restore a mobile subscription?](#how-do-i-cancel-or-restore-a-mobile-subscription)Copy Anchor Link
+### How do I cancel or restore a mobile subscription?
 
 -   **Cancel:** Deleting the app does not cancel a store subscription. Cancel directly in the [Apple App Store](https://support.apple.com/en-us/118428) or [Google Play](https://support.google.com/googleplay/answer/7018481). Access normally continues through the end of the current paid period. Note that Hermes Cloud agent hosting is separate from your subscription: cancelling does not stop or delete an existing Cloud agent, and ongoing hosting draws from account credits once the paid period ends.
 -   **Restore on a new phone (iOS):** Sign in to your Nous account, open the in-app shop, and tap **Restore Purchases**.
 -   **Restore on a new phone (Android):** Sign in with the same Google account and Nous account to sync automatically.
 -   **Subscription tied to another store account:** Switch your phone's store sign-in back to the Apple ID or Google account used to purchase the plan.
 
-### [Why are my existing plan or credits missing, or why is the mobile shop hidden?](#why-are-my-existing-plan-or-credits-missing-or-why-is-the-mobile-shop-hidden)Copy Anchor Link
+### Why are my existing plan or credits missing, or why is the mobile shop hidden?
 
 -   **Missing plan or credits:** You may have signed into a second Nous account (for example via a different login provider or Apple's Hide My Email). Check the email shown in the bottom-left of [portal.nousresearch.com](https://portal.nousresearch.com), then log out in Hermes Mobile, tap **Switch account**, and sign in with that exact email.
 -   **Mobile shop hidden:** The in-app shop is intentionally hidden when your account already has an active web subscription or an open web invoice, to prevent duplicate billing. Manage web plans and billing at [portal.nousresearch.com](https://portal.nousresearch.com).
 
-### [What are the policies on refunds, account sharing, privacy, and age?](#what-are-the-policies-on-refunds-account-sharing-privacy-and-age)Copy Anchor Link
+### What are the policies on refunds, account sharing, privacy, and age?
 
 -   **Refunds:** Under our [Terms of Service](https://portal.nousresearch.com/terms), fees are non-refundable for unused or partial billing periods. For Apple App Store or Google Play purchases, submit refund requests directly through [Apple](https://reportaproblem.apple.com/) or [Google Play](https://support.google.com/googleplay/workflow/9813244). For suspected web billing errors, email `support@nousresearch.com`.
 -   **Sharing:** Under our [Terms of Service](https://portal.nousresearch.com/terms), personal accounts are for one person. Teams should assign each member their own seat on a team account.
@@ -231,10 +217,8 @@ No. Previews are end-to-end encrypted on your agent and decrypted only on your p
 -   **Minimum age:** Users must be at least 13 years old (or the higher local age of digital consent); ages 13 to 17 require parent or guardian permission, supervision, and payment details.
 -   **Delete account:** In Hermes Mobile, open **Settings → Nous Portal** (Account page), tap the `...` menu, and select **Delete Account** (takes effect 7 days after confirmation). Cancel any Apple App Store or Google Play subscription in the store first so billing stops.
 
-### [Need help?](#need-help)Copy Anchor Link
+### Need help?
 
 -   **Community support:** Join the [Nous Research Discord](https://discord.gg/NousResearch) for setup questions and general troubleshooting (do not share account or billing details in public channels).
 -   **Account or billing support:** Email `support@nousresearch.com` from the email on your Nous account (or include the email shown in the bottom-left of [portal.nousresearch.com](https://portal.nousresearch.com)).
 -   **Privacy requests:** Email `privacy@nousresearch.com`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/mobile.md)

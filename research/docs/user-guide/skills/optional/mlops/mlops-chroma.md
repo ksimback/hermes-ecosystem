@@ -1,12 +1,10 @@
-# ChromaCopy Anchor Link
+# Chroma
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-chroma
 
-Copy MarkdownOpen in AI
-
 Embedding database for RAG and semantic search.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `RAG`, `Chroma`, `Vector Database`, `Embeddings`, `Semantic Search`, `Open Source`, `Self-Hosted`, `Document Retrieval`, `Metadata Filtering`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Chroma - Open-Source Embedding Database](#chroma---open-source-embedding-database)Copy Anchor Link
+# Chroma - Open-Source Embedding Database
 
 The AI-native database for building LLM applications with memory.
 
-## [When to use Chroma](#when-to-use-chroma)Copy Anchor Link
+## When to use Chroma
 
 **Use Chroma when:**
 
@@ -75,11 +73,9 @@ The AI-native database for building LLM applications with memory.
 -   **Weaviate**: Production ML-native database
 -   **Qdrant**: High performance, Rust-based
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
-### [Installation](#installation)Copy Anchor Link
-
-Copy Text
+### Installation
 
 ```
 # Python
@@ -89,9 +85,7 @@ pip install chromadb
 npm install chromadb @chroma-core/default-embed
 ```
 
-### [Basic usage (Python)](#basic-usage-python)Copy Anchor Link
-
-Copy Text
+### Basic usage (Python)
 
 ```
 import chromadb
@@ -118,11 +112,9 @@ results = collection.query(
 print(results)
 ```
 
-## [Core operations](#core-operations)Copy Anchor Link
+## Core operations
 
-### [1\. Create collection](#1-create-collection)Copy Anchor Link
-
-Copy Text
+### 1\. Create collection
 
 ```
 # Simple collection
@@ -148,9 +140,7 @@ collection = client.get_collection("my_docs")
 client.delete_collection("my_docs")
 ```
 
-### [2\. Add documents](#2-add-documents)Copy Anchor Link
-
-Copy Text
+### 2\. Add documents
 
 ```
 # Add with auto-generated IDs
@@ -172,9 +162,7 @@ collection.add(
 )
 ```
 
-### [3\. Query (similarity search)](#3-query-similarity-search)Copy Anchor Link
-
-Copy Text
+### 3\. Query (similarity search)
 
 ```
 # Basic query
@@ -208,9 +196,7 @@ print(results["distances"])      # Similarity scores
 print(results["ids"])            # Document IDs
 ```
 
-### [4\. Get documents](#4-get-documents)Copy Anchor Link
-
-Copy Text
+### 4\. Get documents
 
 ```
 # Get by IDs
@@ -228,9 +214,7 @@ docs = collection.get(
 docs = collection.get()
 ```
 
-### [5\. Update documents](#5-update-documents)Copy Anchor Link
-
-Copy Text
+### 5\. Update documents
 
 ```
 # Update document content
@@ -241,9 +225,7 @@ collection.update(
 )
 ```
 
-### [6\. Delete documents](#6-delete-documents)Copy Anchor Link
-
-Copy Text
+### 6\. Delete documents
 
 ```
 # Delete by IDs
@@ -255,9 +237,7 @@ collection.delete(
 )
 ```
 
-## [Persistent storage](#persistent-storage)Copy Anchor Link
-
-Copy Text
+## Persistent storage
 
 ```
 # Persist to disk
@@ -272,11 +252,9 @@ client = chromadb.PersistentClient(path="./chroma_db")
 collection = client.get_collection("my_docs")
 ```
 
-## [Embedding functions](#embedding-functions)Copy Anchor Link
+## Embedding functions
 
-### [Default (Sentence Transformers)](#default-sentence-transformers)Copy Anchor Link
-
-Copy Text
+### Default (Sentence Transformers)
 
 ```
 # Uses sentence-transformers by default
@@ -284,9 +262,7 @@ collection = client.create_collection("my_docs")
 # Default model: all-MiniLM-L6-v2
 ```
 
-### [OpenAI](#openai)Copy Anchor Link
-
-Copy Text
+### OpenAI
 
 ```
 from chromadb.utils import embedding_functions
@@ -302,9 +278,7 @@ collection = client.create_collection(
 )
 ```
 
-### [HuggingFace](#huggingface)Copy Anchor Link
-
-Copy Text
+### HuggingFace
 
 ```
 huggingface_ef = embedding_functions.HuggingFaceEmbeddingFunction(
@@ -318,9 +292,7 @@ collection = client.create_collection(
 )
 ```
 
-### [Custom embedding function](#custom-embedding-function)Copy Anchor Link
-
-Copy Text
+### Custom embedding function
 
 ```
 from chromadb import Documents, EmbeddingFunction, Embeddings
@@ -337,9 +309,7 @@ collection = client.create_collection(
 )
 ```
 
-## [Metadata filtering](#metadata-filtering)Copy Anchor Link
-
-Copy Text
+## Metadata filtering
 
 ```
 # Exact match
@@ -372,9 +342,7 @@ results = collection.query(
 )
 ```
 
-## [LangChain integration](#langchain-integration)Copy Anchor Link
-
-Copy Text
+## LangChain integration
 
 ```
 from langchain_chroma import Chroma
@@ -399,9 +367,7 @@ results = vectorstore.similarity_search("machine learning", k=3)
 retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 ```
 
-## [LlamaIndex integration](#llamaindex-integration)Copy Anchor Link
-
-Copy Text
+## LlamaIndex integration
 
 ```
 from llama_index.vector_stores.chroma import ChromaVectorStore
@@ -427,9 +393,7 @@ query_engine = index.as_query_engine()
 response = query_engine.query("What is machine learning?")
 ```
 
-## [Server mode](#server-mode)Copy Anchor Link
-
-Copy Text
+## Server mode
 
 ```
 # Run Chroma server
@@ -449,7 +413,7 @@ client = chromadb.HttpClient(
 collection = client.get_or_create_collection("my_docs")
 ```
 
-## [Best practices](#best-practices)Copy Anchor Link
+## Best practices
 
 1.  **Use persistent client** - Don't lose data on restart
 2.  **Add metadata** - Enables filtering and tracking
@@ -462,7 +426,7 @@ collection = client.get_or_create_collection("my_docs")
 9.  **Test embedding functions** - Ensure quality
 10.  **Use server mode for production** - Better for multi-user
 
-## [Performance](#performance)Copy Anchor Link
+## Performance
 
 Operation
 
@@ -488,12 +452,10 @@ Metadata filter
 
 Fast with proper indexing
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   **GitHub**: [https://github.com/chroma-core/chroma](https://github.com/chroma-core/chroma) ⭐ 24,300+
 -   **Docs**: [https://docs.trychroma.com](https://docs.trychroma.com)
 -   **Discord**: [https://discord.gg/MMeYNTmh3x](https://discord.gg/MMeYNTmh3x)
 -   **Version**: 1.3.3+
 -   **License**: Apache 2.0
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-chroma.md)

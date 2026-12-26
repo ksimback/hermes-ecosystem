@@ -1,8 +1,6 @@
-# Language Server Protocol (LSP)Copy Anchor Link
+# Language Server Protocol (LSP)
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/lsp
-
-Copy MarkdownOpen in AI
 
 **Off by default.** Upgrading to config version 60 turns off language servers once, even if previously enabled, and changes automatic downloads to manual. It keeps installed binaries and server settings. To opt back in, run `hermes config set lsp.enabled true` and restart Hermes. Use `hermes config set lsp.install_strategy auto` separately if you want downloads.
 
@@ -12,13 +10,13 @@ When enabled, Hermes runs full language servers — ty, tsrs, gopls, rust-analyz
 
 This is the same architecture top-tier coding agents use. Hermes ships it self-contained: no editor host required, no plugins to install, no separate daemon to manage.
 
-## [When LSP runs](#when-lsp-runs)Copy Anchor Link
+## When LSP runs
 
 LSP is gated on **git workspace detection**. When the agent's working directory (or the file being edited) is inside a git repository, LSP runs against that workspace. When neither is in a git repo, LSP stays dormant — useful for messaging gateways where the cwd is the user's home directory and there's no project to diagnose.
 
 The check is layered: in-process syntax check first (microseconds), then LSP diagnostics second when syntax is clean. A flaky or missing language server can never break a write — every LSP failure path falls back silently to the syntax-only result. For `.ts`, `.go` and `.rs` files with no runnable language server, the per-file shell linter (`npx --no-install tsc`, `go vet`, `rustfmt --check`) runs instead. Two exceptions: a `.ts` file under a `tsconfig.json` is not shell-linted (single-file `tsc` cannot read the project config; use a language server or `tsc -p tsconfig.json`), and `tsc` / `rustfmt` are skipped when the terminal's current directory is untrusted (local backend).
 
-## [Installing servers](#installing-servers)Copy Anchor Link
+## Installing servers
 
 Hermes downloads nothing by default (`lsp.install_strategy: manual`). It uses a language server that is already present:
 
@@ -38,8 +36,6 @@ If the same file is edited again before its check finishes, the newer check runs
 
 The agent sees output like:
 
-Copy Text
-
 ```
 {
   "bytes_written": 42,
@@ -51,7 +47,7 @@ Copy Text
 
 The `lint` field carries the syntax-check result (microsecond in-process parse via `ast.parse`, `json.loads`, etc.); the `lsp_diagnostics` field carries the semantic diagnostics from the real language server. Two channels, independent signals — the agent sees a syntax-clean file with semantic problems as `lint: ok` plus a populated `lsp_diagnostics`.
 
-### [Workspace trust](#workspace-trust)Copy Anchor Link
+### Workspace trust
 
 Many language servers run code that the project itself ships: pyright executes the configured Python interpreter, typescript-language-server loads the project's `node_modules/typescript`, svelte-language-server loads `svelte.config.js`, rust-analyzer runs `cargo check` (build scripts, proc-macros) on every save, and servers such as jdtls, kotlin-language-server, elixir-ls, zls or haskell-language-server evaluate the project's build files (Gradle, `mix.exs`, `build.zig`, Cabal/Stack) when they start. That is fine for your own project, but not for a repository the agent has just cloned.
 
@@ -100,15 +96,13 @@ On a local backend, the post-write shell linters that would use the checkout's o
 
 Diagnostics that need the project's dependencies (for example unresolved-import warnings) may be less precise until you trust the workspace.
 
-Copy Text
-
 ```
 lsp:
   trusted_workspaces:
     - ~/code/my-app
 ```
 
-## [Supported languages](#supported-languages)Copy Anchor Link
+## Supported languages
 
 Language
 
@@ -297,7 +291,7 @@ For Python, missing-attribute reports on `self` inside a class whose name ends i
 
 For "manual" entries, install the server through whatever toolchain manager makes sense for that language (rustup, ghcup, opam, brew, …). Hermes auto-detects the binary on PATH or in `<HERMES_HOME>/lsp/bin/`.
 
-### [PowerShell](#powershell)Copy Anchor Link
+### PowerShell
 
 PowerShellEditorServices isn't a single binary — it's a PowerShell module bundle launched by a `pwsh` (PowerShell 7+) or `powershell` host. Setup:
 
@@ -310,11 +304,9 @@ PowerShellEditorServices isn't a single binary — it's a PowerShell module bund
 
 `hermes lsp status` reports `installed` once `pwsh` is found; if the bundle is missing you'll see a one-time warning in the logs with the download link.
 
-### [Laravel Blade](#laravel-blade)Copy Anchor Link
+### Laravel Blade
 
 `.blade.php` templates go to [laravel-lsp](https://github.com/laravel/lsp) (Blade, Eloquent, Facades) while plain `.php` files stay with intelephense. Install it once with Composer and make sure the binary is on PATH (or pin it with `lsp.servers.laravel-lsp.command`):
-
-Copy Text
 
 ```
 composer global require laravel/lsp
@@ -327,9 +319,7 @@ A few servers are installed alongside a peer dependency that npm won't auto-pull
 
 Vue is pinned to `@vue/language-server@2`, started with `vue.hybridMode: false` so it hosts its own TypeScript service. The 3.x line only works behind a client-hosted `tsserver` tunnel (the VS Code / Neovim setup) that Hermes's generic client does not run, so it never publishes diagnostics. If an earlier Hermes installed 3.x, the log shows a one-time `vue-language-server: ... 3.x` warning; delete `<HERMES_HOME>/lsp/node_modules/@vue` and `<HERMES_HOME>/lsp/bin/vue-language-server*`, then run `hermes lsp install vue-language-server` (the recipe co-installs the TypeScript SDK).
 
-## [CLI](#cli)Copy Anchor Link
-
-Copy Text
+## CLI
 
 ```
 hermes lsp status          # service state + per-server install status
@@ -342,11 +332,9 @@ hermes lsp which <id>      # print resolved binary path
 
 `hermes lsp status` is the best starting point — it shows which languages will get semantic diagnostics today and which need a binary installed.
 
-## [Configuration](#configuration)Copy Anchor Link
+## Configuration
 
 Run `hermes config set lsp.enabled true` to opt in. Restart any running Hermes process to load the change.
-
-Copy Text
 
 ```
 # config.yaml
@@ -441,18 +429,16 @@ lsp:
       disabled: true       # skip TS even when its extensions match
 ```
 
-### [Per-server keys](#per-server-keys)Copy Anchor Link
+### Per-server keys
 
 -   `disabled: true` — skip this server entirely even when its extensions match a file.
 -   `command: [bin, ...args]` — pin a custom binary path. Bypasses auto-install.
 -   `env: {KEY: value}` — extra env vars passed to the spawned process. Servers and the npm / `go install` auto-installers start from Hermes' scrubbed child environment (no gateway tokens or provider API keys), so a server that needs one of those gets it only through this key.
 -   `initialization_options: {...}` — merged into the LSP `initializationOptions` payload sent in the `initialize` handshake. Server-specific; consult the language server's docs.
 
-### [Custom servers](#custom-servers)Copy Anchor Link
+### Custom servers
 
 Any `lsp.servers` key that is **not** a built-in server id declares your own language server. It needs `command` and `extensions`; the other keys are optional. Custom servers are matched _before_ the built-ins, so they can also take over an extension Hermes already handles.
-
-Copy Text
 
 ```
 lsp:
@@ -469,13 +455,13 @@ lsp:
 
 Custom servers are never auto-installed: put the binary on PATH (or give an absolute path) and `hermes lsp status` lists it as `installed`. A malformed entry is logged and skipped without affecting the other servers.
 
-## [Installation locations](#installation-locations)Copy Anchor Link
+## Installation locations
 
 `hermes lsp install` (and `install_strategy: auto`) installs binaries into `<HERMES_HOME>/lsp/bin/`. NPM packages land in `<HERMES_HOME>/lsp/node_modules/` with bin symlinks one level up. Go binaries come from `go install` with `GOBIN` pointed at the staging dir.
 
 Nothing is ever installed to `/usr/local/`, `~/.local/`, or any other shared location — the staging dir is fully Hermes-owned and is removed when you reset the agent.
 
-## [Performance characteristics](#performance-characteristics)Copy Anchor Link
+## Performance characteristics
 
 LSP servers are **lazy-spawned** on first use. Editing a Python file in a project that's never seen `.py` traffic spawns ty; the spawn takes 1-3 seconds for most servers (rust-analyzer can take 10+ on a cold project). Subsequent edits in the same workspace re-use the running server.
 
@@ -491,13 +477,11 @@ Servers are also released when their workspace goes away, even if they are not i
 
 Servers that support multi-root workspaces (currently ty and pyright) run as a **single process** per Hermes process: the first Python project spawns it, and every further project root — for example sibling git worktrees edited by parallel subagents — is attached to that same server as an additional workspace folder instead of starting another copy.
 
-## [Disabling](#disabling)Copy Anchor Link
+## Disabling
 
 Set `lsp.enabled: false` in `config.yaml` to disable the entire subsystem. The post-write check falls back to the in-process syntax check (`ast.parse` for Python, `json.loads` for JSON, etc.) which ships unchanged from earlier versions.
 
 To disable a single language without disabling the whole layer:
-
-Copy Text
 
 ```
 lsp:
@@ -506,7 +490,7 @@ lsp:
       disabled: true
 ```
 
-## [Troubleshooting](#troubleshooting)Copy Anchor Link
+## Troubleshooting
 
 **`hermes lsp status` shows a server as "missing"**
 
@@ -515,8 +499,6 @@ The binary isn't on PATH and isn't in `<HERMES_HOME>/lsp/bin/`. Run `hermes lsp 
 **`Backend warnings` section in `hermes lsp status`**
 
 Some servers ship as thin wrappers around an external CLI for actual diagnostics — they spawn cleanly and accept requests but never emit errors when the sidecar binary is missing. The most common case is `bash-language-server`, which delegates diagnostics to `shellcheck`; without `shellcheck` on PATH Hermes does not start it at all, since it would only hold memory. When `hermes lsp status` shows a `Backend warnings` section, install the named tool through your OS package manager:
-
-Copy Text
 
 ```
 apt install shellcheck      # Debian / Ubuntu
@@ -537,5 +519,3 @@ A crashed server is added to the broken-set and won't be retried for the rest of
 **Editing a file outside any git repo**
 
 By design, LSP only runs inside a git repository. If the project isn't yet initialized, run `git init` to enable LSP diagnostics. Otherwise the in-process syntax-only fallback applies.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/lsp.md)

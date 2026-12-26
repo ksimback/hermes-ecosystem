@@ -1,12 +1,10 @@
-# Systematic DebuggingCopy Anchor Link
+# Systematic Debugging
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging
 
-Copy MarkdownOpen in AI
-
 4-phase root cause debugging: understand bugs before fixing.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,15 +38,15 @@ Related skills
 
 [`test-driven-development`](/docs/user-guide/skills/bundled/software-development/software-development-test-driven-development), [`subagent-driven-development`](/docs/user-guide/skills/optional/software-development/software-development-subagent-driven-development)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Systematic Debugging](#systematic-debugging-1)Copy Anchor Link
+# Systematic Debugging
 
-## [Overview](#overview)Copy Anchor Link
+## Overview
 
 Random fixes waste time and create new bugs. Quick patches mask underlying issues.
 
@@ -56,9 +54,7 @@ Random fixes waste time and create new bugs. Quick patches mask underlying issue
 
 **Violating the letter of this process is violating the spirit of debugging.**
 
-## [The Iron Law](#the-iron-law)Copy Anchor Link
-
-Copy Text
+## The Iron Law
 
 ```
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
@@ -66,13 +62,13 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 
 If you haven't completed Phase 1, you cannot propose fixes.
 
-## [The Feedback Loop Rule](#the-feedback-loop-rule)Copy Anchor Link
+## The Feedback Loop Rule
 
 The feedback loop is the debugging work. Before reading code to build a theory, create or identify a **tight** command that can go red on the user's exact symptom and green when the bug is fixed. A tight loop is fast, deterministic, agent-runnable, and specific enough to catch this bug — not merely "doesn't crash".
 
 When a clean repro is hard, spend disproportionate effort building the loop. Guessing without a red-capable loop is the failure mode this skill exists to prevent.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Use for ANY technical issue:
 
@@ -97,17 +93,17 @@ Use for ANY technical issue:
 -   You're in a hurry (rushing guarantees rework)
 -   Someone wants it fixed NOW (systematic is faster than thrashing)
 
-## [The Four Phases](#the-four-phases)Copy Anchor Link
+## The Four Phases
 
 You MUST complete each phase before proceeding to the next.
 
 * * *
 
-## [Phase 1: Root Cause Investigation](#phase-1-root-cause-investigation)Copy Anchor Link
+## Phase 1: Root Cause Investigation
 
 **BEFORE attempting ANY fix:**
 
-### [1\. Read Error Messages Carefully](#1-read-error-messages-carefully)Copy Anchor Link
+### 1\. Read Error Messages Carefully
 
 -   Don't skip past errors or warnings
 -   They often contain the exact solution
@@ -116,7 +112,7 @@ You MUST complete each phase before proceeding to the next.
 
 **Action:** Use `read_file` on the relevant source files. Use `search_files` to find the error string in the codebase.
 
-### [2\. Build a Tight Feedback Loop](#2-build-a-tight-feedback-loop)Copy Anchor Link
+### 2\. Build a Tight Feedback Loop
 
 -   Can you trigger the user's exact symptom with one command?
 -   Does the command fail for this bug and only pass once the bug is fixed?
@@ -147,8 +143,6 @@ For non-deterministic bugs, the immediate goal is a higher reproduction rate, no
 
 **Action:** Use the `terminal` tool to run the tight loop:
 
-Copy Text
-
 ```
 # Run a specific failing test
 pytest tests/test_module.py::test_name -v
@@ -160,15 +154,13 @@ python scripts/repro_bug.py
 for i in {1..100}; do pytest tests/test_flake.py::test_name -q || break; done
 ```
 
-### [3\. Check Recent Changes](#3-check-recent-changes)Copy Anchor Link
+### 3\. Check Recent Changes
 
 -   What changed that could cause this?
 -   Git diff, recent commits
 -   New dependencies, config changes
 
 **Action:**
-
-Copy Text
 
 ```
 # Recent commits
@@ -181,7 +173,7 @@ git diff
 git log -p --follow src/problematic_file.py | head -100
 ```
 
-### [4\. Gather Evidence in Multi-Component Systems](#4-gather-evidence-in-multi-component-systems)Copy Anchor Link
+### 4\. Gather Evidence in Multi-Component Systems
 
 **WHEN system has multiple components (API → service → database, CI → build → deploy):**
 
@@ -196,7 +188,7 @@ For EACH component boundary:
 
 Run once to gather evidence showing WHERE it breaks. THEN analyze evidence to identify the failing component. THEN investigate that specific component.
 
-### [5\. Trace Data Flow](#5-trace-data-flow)Copy Anchor Link
+### 5\. Trace Data Flow
 
 **WHEN error is deep in the call stack:**
 
@@ -207,8 +199,6 @@ Run once to gather evidence showing WHERE it breaks. THEN analyze evidence to id
 
 **Action:** Use `search_files` to trace references:
 
-Copy Text
-
 ```
 # Find where the function is called
 search_files("function_name(", path="src/", file_glob="*.py")
@@ -217,7 +207,7 @@ search_files("function_name(", path="src/", file_glob="*.py")
 search_files("variable_name\\s*=", path="src/", file_glob="*.py")
 ```
 
-### [Phase 1 Completion Checklist](#phase-1-completion-checklist)Copy Anchor Link
+### Phase 1 Completion Checklist
 
 -    Error messages fully read and understood
 -    A tight loop command exists and has been run at least once
@@ -232,42 +222,40 @@ search_files("variable_name\\s*=", path="src/", file_glob="*.py")
 
 * * *
 
-## [Phase 2: Pattern Analysis](#phase-2-pattern-analysis)Copy Anchor Link
+## Phase 2: Pattern Analysis
 
 **Find the pattern before fixing:**
 
-### [0\. Minimize the Reproduction](#0-minimize-the-reproduction)Copy Anchor Link
+### 0\. Minimize the Reproduction
 
 Once the loop is red, shrink the repro to the smallest scenario that still goes red. Cut inputs, callers, config, data, and steps **one at a time**, re-running the loop after each cut. Keep only what is load-bearing for the failure.
 
 Done when removing any remaining element makes the loop go green. A minimal repro narrows the hypothesis space and often becomes the cleanest regression test.
 
-### [1\. Find Working Examples](#1-find-working-examples)Copy Anchor Link
+### 1\. Find Working Examples
 
 -   Locate similar working code in the same codebase
 -   What works that's similar to what's broken?
 
 **Action:** Use `search_files` to find comparable patterns:
 
-Copy Text
-
 ```
 search_files("similar_pattern", path="src/", file_glob="*.py")
 ```
 
-### [2\. Compare Against References](#2-compare-against-references)Copy Anchor Link
+### 2\. Compare Against References
 
 -   If implementing a pattern, read the reference implementation COMPLETELY
 -   Don't skim — read every line
 -   Understand the pattern fully before applying
 
-### [3\. Identify Differences](#3-identify-differences)Copy Anchor Link
+### 3\. Identify Differences
 
 -   What's different between working and broken?
 -   List every difference, however small
 -   Don't assume "that can't matter"
 
-### [4\. Understand Dependencies](#4-understand-dependencies)Copy Anchor Link
+### 4\. Understand Dependencies
 
 -   What other components does this need?
 -   What settings, config, environment?
@@ -275,11 +263,11 @@ search_files("similar_pattern", path="src/", file_glob="*.py")
 
 * * *
 
-## [Phase 3: Hypothesis and Testing](#phase-3-hypothesis-and-testing)Copy Anchor Link
+## Phase 3: Hypothesis and Testing
 
 **Scientific method:**
 
-### [1\. Form Ranked Falsifiable Hypotheses](#1-form-ranked-falsifiable-hypotheses)Copy Anchor Link
+### 1\. Form Ranked Falsifiable Hypotheses
 
 -   Generate 3–5 plausible hypotheses before testing any single one.
 -   Rank them by likelihood and cheapness to falsify.
@@ -288,7 +276,7 @@ search_files("similar_pattern", path="src/", file_glob="*.py")
 
 If the user is present, show the ranked list before testing. They may have domain knowledge that instantly re-ranks it. If the user is AFK, proceed with your ranking.
 
-### [2\. Test Minimally](#2-test-minimally)Copy Anchor Link
+### 2\. Test Minimally
 
 -   Test the highest-ranked hypothesis with the smallest possible probe.
 -   Change one variable at a time.
@@ -296,13 +284,13 @@ If the user is present, show the ranked list before testing. They may have domai
 -   Prefer debugger/REPL inspection when available; one breakpoint beats ten logs.
 -   If you add logs, tag every temporary line with a unique prefix such as `[DEBUG-a4f2]` so cleanup is a single search.
 
-### [3\. Verify Before Continuing](#3-verify-before-continuing)Copy Anchor Link
+### 3\. Verify Before Continuing
 
 -   Did it work? → Phase 4
 -   Didn't work? → Form NEW hypothesis
 -   DON'T add more fixes on top
 
-### [4\. When You Don't Know](#4-when-you-dont-know)Copy Anchor Link
+### 4\. When You Don't Know
 
 -   Say "I don't understand X"
 -   Don't pretend to know
@@ -311,27 +299,25 @@ If the user is present, show the ranked list before testing. They may have domai
 
 * * *
 
-## [Phase 4: Implementation](#phase-4-implementation)Copy Anchor Link
+## Phase 4: Implementation
 
 **Fix the root cause, not the symptom:**
 
-### [1\. Create Failing Test Case](#1-create-failing-test-case)Copy Anchor Link
+### 1\. Create Failing Test Case
 
 -   Simplest possible reproduction
 -   Automated test if possible
 -   MUST have before fixing
 -   Use the `test-driven-development` skill
 
-### [2\. Implement Single Fix](#2-implement-single-fix)Copy Anchor Link
+### 2\. Implement Single Fix
 
 -   Address the root cause identified
 -   ONE change at a time
 -   No "while I'm here" improvements
 -   No bundled refactoring
 
-### [3\. Verify Fix](#3-verify-fix)Copy Anchor Link
-
-Copy Text
+### 3\. Verify Fix
 
 ```
 # Run the specific regression test
@@ -341,7 +327,7 @@ pytest tests/test_module.py::test_regression -v
 pytest tests/ -q
 ```
 
-### [4\. If Fix Doesn't Work — The Rule of Three](#4-if-fix-doesnt-work--the-rule-of-three)Copy Anchor Link
+### 4\. If Fix Doesn't Work — The Rule of Three
 
 -   **STOP.**
 -   Count: How many fixes have you tried?
@@ -349,7 +335,7 @@ pytest tests/ -q
 -   **If ≥ 3: STOP and question the architecture (step 5 below)**
 -   DON'T attempt Fix #4 without architectural discussion
 
-### [5\. If 3+ Fixes Failed: Question Architecture](#5-if-3-fixes-failed-question-architecture)Copy Anchor Link
+### 5\. If 3+ Fixes Failed: Question Architecture
 
 **Pattern indicating an architectural problem:**
 
@@ -369,7 +355,7 @@ This is NOT a failed hypothesis — this is a wrong architecture.
 
 * * *
 
-## [Red Flags — STOP and Follow Process](#red-flags--stop-and-follow-process)Copy Anchor Link
+## Red Flags — STOP and Follow Process
 
 If you catch yourself thinking:
 
@@ -389,7 +375,7 @@ If you catch yourself thinking:
 
 **If 3+ fixes failed:** Question the architecture (Phase 4 step 5).
 
-## [Common Rationalizations](#common-rationalizations)Copy Anchor Link
+## Common Rationalizations
 
 Excuse
 
@@ -427,7 +413,7 @@ Seeing symptoms ≠ understanding root cause.
 
 3+ failures = architectural problem. Question the pattern, don't fix again.
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Phase
 
@@ -459,9 +445,9 @@ Create regression test, fix root cause, verify
 
 Bug resolved, all tests pass
 
-## [Hermes Agent Integration](#hermes-agent-integration)Copy Anchor Link
+## Hermes Agent Integration
 
-### [Investigation Tools](#investigation-tools)Copy Anchor Link
+### Investigation Tools
 
 Use these Hermes tools during Phase 1:
 
@@ -470,11 +456,9 @@ Use these Hermes tools during Phase 1:
 -   **`terminal`** — Run tests, check git history, reproduce bugs
 -   **`web_search`/`web_extract`** — Research error messages, library docs
 
-### [With delegate\_task](#with-delegate_task)Copy Anchor Link
+### With delegate\_task
 
 For complex multi-component debugging, dispatch investigation subagents:
-
-Copy Text
 
 ```
 delegate_task(
@@ -494,7 +478,7 @@ delegate_task(
 )
 ```
 
-### [With test-driven-development](#with-test-driven-development)Copy Anchor Link
+### With test-driven-development
 
 When fixing bugs:
 
@@ -503,7 +487,7 @@ When fixing bugs:
 3.  Fix the root cause (GREEN)
 4.  The test proves the fix and prevents regression
 
-## [Real-World Impact](#real-world-impact)Copy Anchor Link
+## Real-World Impact
 
 From debugging sessions:
 
@@ -513,5 +497,3 @@ From debugging sessions:
 -   New bugs introduced: Near zero vs common
 
 **No shortcuts. No guessing. Systematic always wins.**
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/software-development/software-development-systematic-debugging.md)

@@ -1,12 +1,10 @@
-# SherlockCopy Anchor Link
+# Sherlock
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-sherlock
 
-Copy MarkdownOpen in AI
-
 Find accounts for a username across 400+ platforms.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,36 +34,34 @@ Tags
 
 `osint`, `security`, `username`, `social-media`, `reconnaissance`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Sherlock OSINT Username Search](#sherlock-osint-username-search)Copy Anchor Link
+# Sherlock OSINT Username Search
 
 Hunt down social media accounts by username across 400+ social networks using the [Sherlock Project](https://github.com/sherlock-project/sherlock).
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User asks to find accounts associated with a username
 -   User wants to check username availability across platforms
 -   User is conducting OSINT or reconnaissance research
 -   User asks "where is this username registered?" or similar
 
-## [Requirements](#requirements)Copy Anchor Link
+## Requirements
 
 -   Sherlock CLI installed: `pipx install sherlock-project` or `pip install sherlock-project`
 -   Alternatively: Docker available (`docker run -it --rm sherlock/sherlock`)
 -   Network access to query social platforms
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
-### [1\. Check if Sherlock is Installed](#1-check-if-sherlock-is-installed)Copy Anchor Link
+### 1\. Check if Sherlock is Installed
 
 **Before doing anything else**, verify sherlock is available:
-
-Copy Text
 
 ```
 sherlock --version
@@ -77,7 +73,7 @@ If the command fails:
 -   **Do NOT** try multiple installation methods — pick one and proceed
 -   If installation fails, inform the user and stop
 
-### [2\. Extract Username](#2-extract-username)Copy Anchor Link
+### 2\. Extract Username
 
 **Extract the username directly from the user's message if clearly stated.**
 
@@ -96,11 +92,9 @@ Examples where you should **NOT** use clarify:
 
 When extracting, take the **exact** username as stated — preserve case, numbers, underscores, etc.
 
-### [3\. Build Command](#3-build-command)Copy Anchor Link
+### 3\. Build Command
 
 **Default command** (use this unless user specifically requests otherwise):
-
-Copy Text
 
 ```
 sherlock --print-found --no-color "<username>" --timeout 90
@@ -113,13 +107,11 @@ sherlock --print-found --no-color "<username>" --timeout 90
 
 **Do NOT ask about options via clarify** — just run the default search. Users can request specific options if needed.
 
-### [4\. Execute Search](#4-execute-search)Copy Anchor Link
+### 4\. Execute Search
 
 Run via the `terminal` tool. The command typically takes 30-120 seconds depending on network conditions and site count.
 
 **Example terminal call:**
-
-Copy Text
 
 ```
 {
@@ -128,7 +120,7 @@ Copy Text
 }
 ```
 
-### [5\. Parse and Present Results](#5-parse-and-present-results)Copy Anchor Link
+### 5\. Parse and Present Results
 
 Sherlock outputs found accounts in a simple format. Parse the output and present:
 
@@ -138,8 +130,6 @@ Sherlock outputs found accounts in a simple format. Parse the output and present
 
 **Example output parsing:**
 
-Copy Text
-
 ```
 [+] Instagram: https://instagram.com/username
 [+] Twitter: https://twitter.com/username
@@ -148,9 +138,9 @@ Copy Text
 
 Present findings as clickable links when possible.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
-### [No Results Found](#no-results-found)Copy Anchor Link
+### No Results Found
 
 If Sherlock finds no accounts, this is often correct — the username may not be registered on checked platforms. Suggest:
 
@@ -158,57 +148,51 @@ If Sherlock finds no accounts, this is often correct — the username may not be
 -   Trying similar usernames with `?` wildcard: `sherlock "user?name"`
 -   The user may have privacy settings or deleted accounts
 
-### [Timeout Issues](#timeout-issues)Copy Anchor Link
+### Timeout Issues
 
 Some sites are slow or block automated requests. Use `--timeout 120` to increase wait time, or `--site` to limit scope.
 
-### [Tor Configuration](#tor-configuration)Copy Anchor Link
+### Tor Configuration
 
 `--tor` requires Tor daemon running. If user wants anonymity but Tor isn't available, suggest:
 
 -   Installing Tor service
 -   Using `--proxy` with an alternative proxy
 
-### [False Positives](#false-positives)Copy Anchor Link
+### False Positives
 
 Some sites always return "found" due to their response structure. Cross-reference unexpected results with manual checks.
 
-### [Rate Limiting](#rate-limiting)Copy Anchor Link
+### Rate Limiting
 
 Aggressive searches may trigger rate limits. For bulk username searches, add delays between calls or use `--local` with cached data.
 
-## [Installation](#installation)Copy Anchor Link
+## Installation
 
-### [pipx (recommended)](#pipx-recommended)Copy Anchor Link
-
-Copy Text
+### pipx (recommended)
 
 ```
 pipx install sherlock-project
 ```
 
-### [pip](#pip)Copy Anchor Link
-
-Copy Text
+### pip
 
 ```
 pip install sherlock-project
 ```
 
-### [Docker](#docker)Copy Anchor Link
-
-Copy Text
+### Docker
 
 ```
 docker pull sherlock/sherlock
 docker run -it --rm sherlock/sherlock <username>
 ```
 
-### [Linux packages](#linux-packages)Copy Anchor Link
+### Linux packages
 
 Available on Debian 13+, Ubuntu 22.10+, Homebrew, Kali, BlackArch.
 
-## [Ethical Use](#ethical-use)Copy Anchor Link
+## Ethical Use
 
 This tool is for legitimate OSINT and research purposes only. Remind users:
 
@@ -217,7 +201,7 @@ This tool is for legitimate OSINT and research purposes only. Remind users:
 -   Do not use for harassment, stalking, or illegal activities
 -   Consider privacy implications before sharing results
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 After running sherlock, verify:
 
@@ -225,7 +209,7 @@ After running sherlock, verify:
 2.  `<username>.txt` file created (default output) if using file output
 3.  If `--print-found` used, output should only contain `[+]` lines for matches
 
-## [Example Interaction](#example-interaction)Copy Anchor Link
+## Example Interaction
 
 **User:** "Can you check if the username 'johndoe123' exists on social media?"
 
@@ -254,5 +238,3 @@ After running sherlock, verify:
 2.  Username + NSFW flag both provided
 3.  Run: `sherlock --print-found --no-color --nsfw "alice" --timeout 90`
 4.  Present results
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-sherlock.md)

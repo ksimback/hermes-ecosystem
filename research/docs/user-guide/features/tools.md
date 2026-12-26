@@ -1,14 +1,12 @@
-# Tools & ToolsetsCopy Anchor Link
+# Tools & Toolsets
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/tools
-
-Copy MarkdownOpen in AI
 
 Python dependency commands on this page use a [PM-prepared source checkout](/docs/reference/package-management#developer-workflow). After a dependency change, reactivate the checkout and restart Hermes.
 
 Tools are functions that extend the agent's capabilities. They're organized into logical **toolsets** that can be enabled or disabled per platform.
 
-## [Available Tools](#available-tools)Copy Anchor Link
+## Available Tools
 
 Hermes ships with a broad built-in tool registry covering web search, browser automation, terminal execution, file editing, memory, delegation, scheduled tasks, and more. Plugins add more tools — for example Home Assistant device control comes from the `homeassistant` catalog plugin.
 
@@ -96,7 +94,7 @@ Nous Tool Gateway
 
 Paid [Nous Portal](https://portal.nousresearch.com) subscribers can use web search, image generation, TTS, and browser automation through the **[Tool Gateway](/docs/user-guide/features/tool-gateway)** — no separate API keys needed. Run `hermes model` to enable it, or configure individual tools with `hermes tools`.
 
-## [Phone access through Hermes Mobile](#phone-access-through-hermes-mobile)Copy Anchor Link
+## Phone access through Hermes Mobile
 
 The official **Hermes Mobile** plugin (`hermes-mobile-app-connector`) is installed by default on Hermes 0.23.6 and newer. It sends push notifications to the Hermes Agent mobile apps and adds the `mobile_device` toolset, 16 tools that reach a paired phone: `mobile_devices`, `mobile_request_result`, `mobile_calendar_events`, `mobile_calendar_create`, `mobile_reminders_list`, `mobile_reminder_create`, `mobile_reminder_complete`, `mobile_reminder_update`, `mobile_health_summary`, `mobile_health_log`, `mobile_location`, `mobile_contacts_search`, `mobile_alarms_list`, `mobile_alarm_create`, `mobile_timer_start` and `mobile_alarm_cancel`. The [tools reference](/docs/reference/tools-reference#mobile_device-toolset-hermes-mobile-plugin) lists what each one returns.
 
@@ -106,9 +104,7 @@ The official **Hermes Mobile** plugin (`hermes-mobile-app-connector`) is install
 -   **Privacy.** Device results such as calendar entries, health data, contacts and location enter the conversation and are sent to your model provider like any other tool result. Request arguments and results are deleted from the Hermes host after 24 hours. Notification previews are end-to-end encrypted, and Live Activity snapshots carry only counts, times and keyed ids, never names or text.
 -   **Turning it off.** Revoke grants or unpair in the app, or disable the plugin on the computer with `hermes plugins disable hermes-mobile-app-connector`.
 
-## [Using Toolsets](#using-toolsets)Copy Anchor Link
-
-Copy Text
+## Using Toolsets
 
 ```
 # Use specific toolsets
@@ -125,14 +121,14 @@ Common toolsets include `web`, `search`, `terminal`, `file`, `browser`, `vision`
 
 See [Toolsets Reference](/docs/reference/toolsets-reference) for the full set, including platform presets such as `hermes-cli`, `hermes-telegram`, and dynamic MCP toolsets like `mcp-<server>`.
 
-## [Tool result annotations](#tool-result-annotations)Copy Anchor Link
+## Tool result annotations
 
 A few tool behaviors are worth knowing when you read agent transcripts:
 
 -   **Signal deaths are explained.** When a terminal command is killed by a signal, the result carries a human-readable note instead of a bare numeric code — e.g. exit `-9`/`137` becomes "terminated by signal 9: SIGKILL — often the kernel OOM killer on memory exhaustion, or an explicit kill -9", and segfaults, aborts, SIGTERM, broken pipes, and CPU/file-size limits are labeled the same way. Negative codes (subprocess semantics) are stated definitively; the shell's `128+signum` convention is hedged with "usually" since an application can legitimately exit with those codes.
 -   **UTF-16 text files are transcoded, not refused.** `read_file` detects UTF-16 (BOM or byte-pattern heuristic, either endianness — common for Windows Notepad files and PowerShell `>` redirects) and transcodes it to UTF-8 for display instead of flagging the file as binary. The result includes a hint disclosing the conversion; edits via `patch`/`write_file` re-encode as UTF-8. Files over 10 MB and genuinely binary files still get the binary-file refusal.
 
-## [Terminal Backends](#terminal-backends)Copy Anchor Link
+## Terminal Backends
 
 The terminal tool can execute commands in different environments:
 
@@ -190,9 +186,7 @@ Vercel Sandbox cloud microVM
 
 Cloud execution with snapshot-backed filesystem persistence
 
-### [Configuration](#configuration)Copy Anchor Link
-
-Copy Text
+### Configuration
 
 ```
 # In ~/.hermes/config.yaml
@@ -202,7 +196,7 @@ terminal:
   timeout: 180      # Command timeout in seconds
 ```
 
-### [Shell startup files and non-interactive commands](#shell-startup-files-and-non-interactive-commands)Copy Anchor Link
+### Shell startup files and non-interactive commands
 
 Agent terminal calls run your shell **non-interactively** — there is no TTY and no human at the prompt. Heavy or interactive shell initialisation that you never notice in a normal terminal can break or badly slow every command the agent runs:
 
@@ -211,8 +205,6 @@ Agent terminal calls run your shell **non-interactively** — there is no TTY an
 -   **Unconditional output:** rc files that `echo` banners pollute every command's output the agent has to parse.
 
 The fix is the standard guard most distros already ship at the top of `.bashrc` — return early when the shell is non-interactive, and keep anything heavy or interactive below it:
-
-Copy Text
 
 ```
 # ~/.bashrc — keep this guard near the top
@@ -230,9 +222,7 @@ Zsh users: put login-only setup in `.zprofile` and interactive-only setup in `.z
 
 If agent terminal commands hang or time out immediately after working in your own terminal, your shell init is the first suspect.
 
-### [Docker Backend](#docker-backend)Copy Anchor Link
-
-Copy Text
+### Docker Backend
 
 ```
 terminal:
@@ -244,18 +234,14 @@ terminal:
 
 This means the Docker backend behaves like a persistent sandbox VM, not a fresh container per command. If you `pip install foo` once, it's there for the rest of the session. If you `cd /workspace/project`, subsequent `ls` calls see that directory. See [Configuration → Docker Backend](/docs/user-guide/configuration#docker-backend) for the full lifecycle details and the `container_persistent` flag that controls whether `/workspace` and `/root` survive across Hermes restarts.
 
-### [SSH Backend](#ssh-backend)Copy Anchor Link
+### SSH Backend
 
 Recommended for security — agent can't modify its own code:
-
-Copy Text
 
 ```
 terminal:
   backend: ssh
 ```
-
-Copy Text
 
 ```
 # Set credentials in ~/.hermes/.env
@@ -264,11 +250,9 @@ TERMINAL_SSH_USER=myuser
 TERMINAL_SSH_KEY=~/.ssh/id_rsa
 ```
 
-### [Singularity/Apptainer](#singularityapptainer)Copy Anchor Link
+### Singularity/Apptainer
 
 An official plugin ([`singularity`](https://github.com/NousResearch/hermes-official-plugins/tree/main/singularity)), formerly built in; `hermes update` installs it for agents that already use it.
-
-Copy Text
 
 ```
 hermes plugins install singularity
@@ -281,11 +265,9 @@ hermes config set terminal.backend singularity
 hermes config set terminal.singularity_image ~/python.sif
 ```
 
-### [Sprites](#sprites)Copy Anchor Link
+### Sprites
 
 A plugin ([`sprites`](https://github.com/NousResearch/hermes-plugin-sprites)) that runs commands in a stateful [Sprite](https://fly.io/sprites) on Fly.io. See [Sprites Backend](/docs/user-guide/configuration#sprites-backend).
-
-Copy Text
 
 ```
 hermes plugins install NousResearch/hermes-plugin-sprites --enable
@@ -293,9 +275,7 @@ hermes config set terminal.backend sprites
 # Add SPRITES_TOKEN to ~/.hermes/.env
 ```
 
-### [Modal (Serverless Cloud)](#modal-serverless-cloud)Copy Anchor Link
-
-Copy Text
+### Modal (Serverless Cloud)
 
 ```
 python -c "import pm; pm.sync_venv(['modal'], explicit=True)"
@@ -303,9 +283,7 @@ modal setup
 hermes config set terminal.backend modal
 ```
 
-### [Vercel Sandbox](#vercel-sandbox)Copy Anchor Link
-
-Copy Text
+### Vercel Sandbox
 
 ```
 python -c "import pm; pm.sync_venv(['vercel'], explicit=True)"
@@ -317,15 +295,11 @@ Authenticate with all three of `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, and `VERCEL_
 
 For one-off local development, Hermes also accepts short-lived Vercel OIDC tokens:
 
-Copy Text
-
 ```
 VERCEL_OIDC_TOKEN="$(vc project token <project-name>)" hermes chat
 ```
 
 From a linked Vercel project directory:
-
-Copy Text
 
 ```
 VERCEL_OIDC_TOKEN="$(vc project token)" hermes chat
@@ -339,11 +313,9 @@ Leave `container_disk` unset or at the shared default `51200`; custom disk sizin
 
 `container_cpu` sizes a Vercel sandbox (2048 MB of memory per vCPU), so `container_memory` applies only when `container_cpu` is `0`. When one Hermes process serves several profiles (a multi-profile gateway), each profile needs its own `VERCEL_TOKEN`, `VERCEL_PROJECT_ID` and `VERCEL_TEAM_ID`, and `VERCEL_OIDC_TOKEN` is not used. See [Vercel Sandbox Backend](/docs/user-guide/configuration#vercel-sandbox-backend).
 
-### [Container Resources](#container-resources)Copy Anchor Link
+### Container Resources
 
 Configure CPU, memory, disk, and persistence for all container backends:
-
-Copy Text
 
 ```
 terminal:
@@ -356,7 +328,7 @@ terminal:
 
 When `container_persistent: true`, installed packages, files, and config survive across sessions.
 
-### [Container Security](#container-security)Copy Anchor Link
+### Container Security
 
 All container backends run with security hardening:
 
@@ -369,11 +341,9 @@ All container backends run with security hardening:
 
 Docker can optionally receive an explicit env allowlist via `terminal.docker_forward_env`, but forwarded variables are visible to commands inside the container and should be treated as exposed to that session.
 
-## [Background Process Management](#background-process-management)Copy Anchor Link
+## Background Process Management
 
 Start background processes and manage them:
-
-Copy Text
 
 ```
 terminal(command="pytest -v tests/", background=true)
@@ -392,13 +362,11 @@ PTY mode (`pty=true`) enables interactive CLI tools like Codex and Claude Code.
 
 A foreground command whose only backgrounding is a trailing `&` (for example `python3 -m http.server 8765 &` or `cd app && npm start > app.log 2>&1 &`) runs as `background=true` with the `&` removed, and the result carries an `auto_backgrounded` note with the `session_id`. It goes through the same approval checks as any background command. Shapes that mix in other commands (`server & curl ...`, `a; b &`, multi-line scripts), `nohup`/`disown`/`setsid` wrappers, command substitutions (`$(...)`, backticks, `<(...)`) and commands whose approval category would change without the `&` are still refused with guidance, because Hermes cannot safely tell which part should keep running.
 
-### [Repeated waits on a quiet process](#repeated-waits-on-a-quiet-process)Copy Anchor Link
+### Repeated waits on a quiet process
 
 When the agent calls `process(action="wait")` or `process(action="poll")` twice in a row on a process that is still running and has printed nothing new, Hermes turns on `notify_on_complete` for that process and the result tells the agent to stop checking: the exit (code and final output) arrives later as its own message, so the agent can do other work or end its turn instead of spending a model call on every unchanged check. New output, the process exiting, or any other action on that process resets the count.
 
 This applies where a completion can reach the agent: the interactive CLI (including interactive `hermes chat -q`), the TUI and desktop app, messaging chats, and one-shot runs (non-interactive `hermes chat -q`, `hermes -z`). A one-shot run delivers the completion itself: when the model gives its final answer while a `notify_on_complete` process it started is still running, the turn waits for that process (bounded by `terminal.oneshot_completion_wait_seconds` and `--run-budget`), hands the model the exit code and output, and continues, so the result is never lost when the run exits. That allowance is one deadline for the turn, not a fresh wait each time the model ends its answer again, and a one-shot run sends no `heartbeat_seconds` updates. Cron jobs, Kanban workers, stateless API requests and delegated subagents keep the previous behaviour because they cannot receive a later completion, as does any agent with `display.background_process_notifications: off` (completions never start an agent turn there); there a second unchanged `poll` gets a note pointing at a blocking `wait` instead. Checking a process whose completion goes to someone else (another session's process, or a subagent's process that was not handed off) also stays plain polling. Admin-managed settings and `${VAR}` values count. To keep plain polling everywhere, set:
-
-Copy Text
 
 ```
 terminal:
@@ -409,7 +377,7 @@ Completed background commands retain their exit status and captured output in th
 
 Hermes keeps the newest **64 completed results**, for up to **7 days after completion**, under `logs/process-results/` in the agent's Hermes home. Each receipt contains at most the existing rolling **200,000-character output tail**, with terminal secret-redaction rules always applied, even when live-output redaction is disabled. Receipts expire on subsequent result reads or writes. Recovery does not rerun commands or replay completion notifications. This preserves work that finished while the parent was alive; it does not keep unfinished children alive after a timeout or crash.
 
-## [Sudo Support](#sudo-support)Copy Anchor Link
+## Sudo Support
 
 On an interactive parent session, supported sudo commands use the masked password prompt (cached for the session). This includes literal absolute or quoted executable paths and `env` prefixes with ordinary options and assignments, such as `env -u UNUSED /usr/bin/sudo id`. Passwordless sudo does not need a prompt. You can also configure `SUDO_PASSWORD` in your agent's `.env` file on the agent machine. It is sent to whichever terminal backend runs the command, so set it to the sudo password of that backend (the remote host for SSH, the container user for Docker), not to a password that belongs to a different machine. Programs running in a container, cloud sandbox or remote backend can read the password there, so use one that is only valid in that environment, or set up passwordless sudo in its image; Hermes logs a one-time warning the first time it sends a sudo password to a backend other than the local one.
 
@@ -424,5 +392,3 @@ Delegated subagents cannot open a password prompt: their concurrent work does no
 warning
 
 On messaging platforms, if sudo fails, the output includes a tip to add `SUDO_PASSWORD` to `~/.hermes/.env`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tools.md)

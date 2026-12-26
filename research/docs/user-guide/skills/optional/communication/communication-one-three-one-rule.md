@@ -1,12 +1,10 @@
-# One Three One RuleCopy Anchor Link
+# One Three One Rule
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/communication/communication-one-three-one-rule
 
-Copy MarkdownOpen in AI
-
 1-3-1 decision briefs: problem, three options, one pick.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,17 +34,17 @@ Tags
 
 `communication`, `decision-making`, `proposals`, `trade-offs`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [1-3-1 Communication Rule](#1-3-1-communication-rule)Copy Anchor Link
+# 1-3-1 Communication Rule
 
 Structured decision-making format for when a task has multiple viable approaches and the user needs a clear recommendation. Produces a concise problem framing, three options with trade-offs, and an actionable plan for the recommended path.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   The user explicitly asks for a "1-3-1" response.
 -   The user says "give me options" or "what are my choices" for a technical decision.
@@ -55,7 +53,7 @@ Structured decision-making format for when a task has multiple viable approaches
 
 Do NOT use for simple questions with one obvious answer, debugging sessions, or tasks where the user has already decided on an approach.
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
 1.  **Problem** (one sentence)
     
@@ -82,7 +80,7 @@ Do NOT use for simple questions with one obvious answer, debugging sessions, or 
     -   Include specific commands, tools, or actions where applicable.
     -   If the user picks a different option, revise this section to match.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 -   Response has exactly one Problem sentence.
 -   Response has exactly three Options (A, B, C) with pros and cons for each.
@@ -90,7 +88,7 @@ Do NOT use for simple questions with one obvious answer, debugging sessions, or 
 -   Definition of Done and Implementation Plan align with the recommended option.
 -   If the user selects a different option, Recommendation, DoD, and Implementation Plan update accordingly.
 
-## [Example](#example)Copy Anchor Link
+## Example
 
 User: "Give me a 1-3-1 for adding retry logic to our API client."
 
@@ -124,5 +122,3 @@ Agent:
 3.  Wrap existing API calls in `api_client.py` with the retry utility.
 4.  Add unit tests mocking HTTP responses for each retry scenario.
 5.  Verify under load with a simple stress test against a flaky endpoint mock.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/communication/communication-one-three-one-rule.md)

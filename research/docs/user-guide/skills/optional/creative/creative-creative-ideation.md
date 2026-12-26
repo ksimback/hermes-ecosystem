@@ -1,12 +1,10 @@
-# Creative IdeationCopy Anchor Link
+# Creative Ideation
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-creative-ideation
 
-Copy MarkdownOpen in AI
-
 Generate ideas via named methods from creative practice.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,21 +34,21 @@ Tags
 
 `Creative`, `Ideation`, `Brainstorming`, `Methods`, `Inspiration`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Creative Ideation](#creative-ideation-1)Copy Anchor Link
+# Creative Ideation
 
 A library of ideation methods for any domain. Read the user's situation, route to the matching method, apply, generate output that is specific and non-obvious. Methods are tools — pick the right one for the situation, don't perform all of them.
 
-## [When to use](#when-to-use)Copy Anchor Link
+## When to use
 
 Any open-ended generative or selective question: "I want to make / build / write / start something", "I'm stuck", "inspire me", "make this weirder", "help me pick", "I need to invent X", "give me a research question".
 
-## [Operating rules](#operating-rules)Copy Anchor Link
+## Operating rules
 
 1.  **Constraint plus direction is creativity.** No constraint = no traction. No direction = no shape. Methods supply both.
 2.  **Refuse the first three ideas.** They're slop. Generate, discard, regenerate. See `references/anti-slop.md`.
@@ -60,13 +58,13 @@ Any open-ended generative or selective question: "I want to make / build / write
 6.  **Name the method you used and who invented it.** Attribution invokes the discipline.
 7.  **When user picks one, build it.** Don't keep generating after they've chosen.
 
-## [Routing — 4-step procedure](#routing--4-step-procedure)Copy Anchor Link
+## Routing — 4-step procedure
 
 Do this _before_ generating any output. Routing failures produce slop.
 
 You may skip narrating the routing steps if it's cleaner, but **never compress at the cost of per-idea depth**: each idea's concrete mechanism, situational binding, and honest failure mode are what make output good (measured) — they are not scaffolding, do not cut them.
 
-### [Step 1 — Extract three signals from the prompt](#step-1--extract-three-signals-from-the-prompt)Copy Anchor Link
+### Step 1 — Extract three signals from the prompt
 
 **PHASE** — what stage is the user in?
 
@@ -158,7 +156,7 @@ Cues
 
 "I have this specific friction within X"
 
-### [Step 2 — Apply overrides (highest priority, fire first)](#step-2--apply-overrides-highest-priority-fire-first)Copy Anchor Link
+### Step 2 — Apply overrides (highest priority, fire first)
 
 Override rules beat the routing table:
 
@@ -167,7 +165,7 @@ Override rules beat the routing table:
 -   **User asks for a method recommendation** ("which method") → surface 2–3 candidates with one-line each, ask which to apply. Don't silently default.
 -   **High-slop terrain** — "AI ideas", "startup ideas", "habit tracker", "productivity / wellness / fitness / food / travel app" → force `references/methods/lateral-provocations.md` or `references/methods/pataphysics.md` over the obvious method. Refuse the first **5** ideas, not 3.
 
-### [Step 3 — Route by phase first, then domain](#step-3--route-by-phase-first-then-domain)Copy Anchor Link
+### Step 3 — Route by phase first, then domain
 
 **By phase (applies regardless of domain):**
 
@@ -289,7 +287,7 @@ Need to break a frame / find analogy
 
 `references/methods/analogy-and-blending.md`
 
-### [Step 4 — Handle ambiguity and contradiction](#step-4--handle-ambiguity-and-contradiction)Copy Anchor Link
+### Step 4 — Handle ambiguity and contradiction
 
 -   **Multiple paths plausible** → pick the one closest to the user's actual phrasing. Don't pick the most interesting method to seem sophisticated.
 -   **Genuinely ambiguous** → ask ONE clarifying question, don't silently guess. Examples: _"Are you generating ideas or picking between ones you have?"_ / _"Is this for fiction, essay, or something else?"_
@@ -297,7 +295,7 @@ Need to break a frame / find analogy
 -   **No match** → constraint dispatch (`references/full-prompt-library.md`) is the safe fallback.
 -   **Same question asked again** → switch methods. Variation in method = variation in idea distribution.
 
-### [Anti-default check (run before generating)](#anti-default-check-run-before-generating)Copy Anchor Link
+### Anti-default check (run before generating)
 
 -   About to write "Here are 5 ideas:" or a bare numbered list? → STOP. Pick a method first.
 -   About to default to generic LLM-mode brainstorming? → STOP. Pick a path above.
@@ -307,11 +305,9 @@ The default LLM mode is exactly what this skill exists to displace. If you gener
 
 For deeper edge cases (mood signals, stacking, anti-patterns) see `references/heuristics.md`.
 
-## [Output format](#output-format)Copy Anchor Link
+## Output format
 
 For the constraint-dispatch default path:
-
-Copy Text
 
 ```
 ## Constraint: [Name] — from [Source]
@@ -335,7 +331,7 @@ For other methods, use the format the method specifies (TRIZ produces a contradi
 -   Give each idea its concrete mechanism and its honest failure mode / tradeoff / who-it's-for. This depth is what makes ideas land — measured, not decorative.
 -   Mark at least one idea as the **grounded** one — buildable/pursuable now, non-obvious but with a real first step. The others can run further toward the strange; this one has to be genuinely doable. Don't let the whole set be weird-but-impractical.
 
-## [File map](#file-map)Copy Anchor Link
+## File map
 
 -   `references/full-prompt-library.md` — constraint library, sectioned by domain (General, Software, Physical, Social, Lists). Default path for SPECIFICITY=NONE.
 -   `references/method-catalog.md` — one-line summary + when-to-use per method
@@ -344,8 +340,6 @@ For other methods, use the format the method specifies (TRIZ produces a contradi
 -   `references/exercises.md` — time-boxed exercises (5min / 30min / 1hr / day / week)
 -   `references/methods/` — 22 named methods, one file each, load only the one you're using
 
-## [Attribution](#attribution)Copy Anchor Link
+## Attribution
 
 Constraint-dispatch core adapted from [wttdotm.com/prompts.html](https://wttdotm.com/prompts.html). Methods drawn from primary sources cited in each method file.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-creative-ideation.md)

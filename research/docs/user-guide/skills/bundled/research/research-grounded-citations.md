@@ -1,12 +1,10 @@
-# Grounded CitationsCopy Anchor Link
+# Grounded Citations
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-grounded-citations
 
-Copy MarkdownOpen in AI
-
 Ground answers and documents in cited, verifiable sources.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`arxiv`](/docs/user-guide/skills/bundled/research/research-arxiv), [`pdf`](/docs/user-guide/skills/bundled/productivity/productivity-pdf), [`reddit-reading`](/docs/user-guide/skills/optional/social-media/social-media-reddit-reading), [`rss-feeds`](/docs/user-guide/skills/optional/research/research-rss-feeds), [`youtube-content`](/docs/user-guide/skills/bundled/media/media-youtube-content)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Grounded Citations](#grounded-citations-1)Copy Anchor Link
+# Grounded Citations
 
 Every claim taken from an outside source gets an inline numbered citation and a `Sources:` list, Perplexity-style. A ledger script owns the `url → [n]` mapping so the numbers and URLs come from retrieval, never from memory — the model only ever emits small integers it was handed.
 
@@ -54,7 +52,7 @@ For high-stakes work the same ledger doubles as a fact-checking chain: verbatim 
 
 This skill covers answers in chat, written documents (markdown, PDF, docx, slides), and research reports. It does not cover academic BibTeX pipelines — for conference papers use the `arxiv` skill, which this skill feeds (see `references/citation-formats.md`).
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Use whenever an answer or artifact rests on information you fetched rather than knew:
 
@@ -65,15 +63,13 @@ Use whenever an answer or artifact rests on information you fetched rather than 
 
 Skip inline citations when the retrieval is incidental to another task — a quick syntax/version lookup mid-coding, casual conversation, creative writing. Mention a URL only if the user would plausibly want the link.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 None beyond the standard toolset. `scripts/sources.py` is stdlib-only Python 3; its helpers live beside it: `scripts/citation_ledger.py` (ledger storage and verification), `scripts/citation_reports.py` (report scope and publishing) and `scripts/citation_provenance.py` (read state, origins, claims, redaction). Retrieval comes from whatever is configured: `web_search`, `web_extract`, `browser_exec`, or `terminal` (curl, CLIs).
 
 Ledger location: `$HERMES_HOME/cache/citations/ledger.json` (profile-aware). Override per task with `--ledger <path>` or `HERMES_CITATION_LEDGER`. A report written to disk gets its own ledger with `--report <dir>` (stored privately in `<dir>/.citations/`), so concurrent reports never share or reset each other's ids.
 
-## [How to Run](#how-to-run)Copy Anchor Link
-
-Copy Text
+## How to Run
 
 ```
 S=~/.hermes/skills/research/grounded-citations/scripts/sources.py
@@ -88,7 +84,7 @@ python "$S" verify draft.md                        # catch bad citations
 
 `add` is idempotent and URL-normalized: the same page always returns the same id within a ledger, so ids stay stable across many search/extract rounds.
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Action
 
@@ -166,15 +162,13 @@ Write the one shareable document
 
 `sources.py --report DIR publish draft.md --out report.md [--limitations] [--receipt]`
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
 ① **Reset the ledger** at the start of a task that will produce a grounded answer or document. Skip the reset when continuing work whose ids are already in a draft — reusing the ledger keeps the numbering stable.
 
 ② **Register every source at retrieval time.** After each `web_search` / `web_extract` / `browser_exec` / fetch, pass the URLs to `sources.py add` (or pipe the raw JSON through `sources.py ingest`). Do this _before_ writing prose. Registering later, from memory, is the failure mode this skill exists to prevent.
 
 ③ **Write cite-while-drafting.** Place the bracketed id(s) immediately after each sentence the source supports:
-
-Copy Text
 
 ```
 Ice floats because it is less dense than liquid water.[1][2]
@@ -193,7 +187,7 @@ Ice floats because it is less dense than liquid water.[1][2]
 
 ⑥ **Chat answers** follow the same steps with the draft in your reply: register sources, cite inline, end with the rendered `Sources:` list. For a short answer you may render the block from `sources.py render --only <ids>` instead of writing to a file.
 
-## [Multi-Platform Sweeps](#multi-platform-sweeps)Copy Anchor Link
+## Multi-Platform Sweeps
 
 "What are people saying about X" / "research X across the web" is not one `web_search`. Fan out across source types, collect in parallel, then synthesise with every claim attributed to the platform it came from:
 
@@ -243,13 +237,11 @@ The `reddit-reading` and `rss-feeds` skills are optional. If absent, install wit
 
 Register every URL from every route in the ledger as it arrives (step ②). Keep opinion and measurement apart: a Reddit thread is evidence that users _report_ something, not that it is true; pair it with a primary source or label it as sentiment. Report per-platform coverage gaps ("Reddit search returned nothing newer than March") rather than silently narrowing to what worked.
 
-## [Fact-Checking Mode](#fact-checking-mode)Copy Anchor Link
+## Fact-Checking Mode
 
 For work where the reader must be able to check the chain — medical, legal, financial, safety, disputed claims, or when the user asks for fact-checking — upgrade from citations to evidence:
 
 ① **Attach a verbatim quote per source.** After extracting a page, save its text to a file and attach the sentence(s) that carry each claim:
-
-Copy Text
 
 ```
 python "$S" quote 1 --text "Ice is about 9% less dense than liquid water." --from page1.txt
@@ -258,8 +250,6 @@ python "$S" quote 1 --text "Ice is about 9% less dense than liquid water." --fro
 The quote is rejected unless it appears verbatim in the evidence text (insensitive to whitespace, case, and markdown markup — inline links like `_[ERAP1](https://…)_` in extracted text match the plain prose a reader sees), so a paraphrase or misremembered figure cannot masquerade as evidence. Copy-paste from the fetched text; never retype. Quote the sentence as the reader sees it — the matcher sees through the extractor's markup for you, so you don't have to reproduce link syntax or escaped asterisks in your quote.
 
 ② **Flag model-knowledge claims with `[unverified]`.** A load-bearing claim you could not source gets an explicit marker instead of a citation:
-
-Copy Text
 
 ```
 The refactor likely predates the 2.0 release.[unverified]
@@ -271,8 +261,6 @@ The refactor likely predates the 2.0 release.[unverified]
 
 ④ **Verify with the evidence gate and render the evidence block:**
 
-Copy Text
-
 ```
 python "$S" verify report.md --evidence --min-coverage 0.5
 python "$S" render --style evidence --replace-in report.md
@@ -280,7 +268,7 @@ python "$S" render --style evidence --replace-in report.md
 
 `--evidence` fails the draft if any cited source has no attached quote. The `evidence` render style prints each source's quotes beneath its URL, so the deliverable shows claim → source → exact supporting text with nothing taken on faith. Use `--replace-in <draft>` to rewrite an existing Sources block in place (idempotent — safe to re-run after attaching more quotes); `--cited-in` prints to stdout instead. Both emit the heading `## Sources` (`--style plain` emits `Sources:`).
 
-## [Reports: Read State, Source Limitations, Input Receipt](#reports-read-state-source-limitations-input-receipt)Copy Anchor Link
+## Reports: Read State, Source Limitations, Input Receipt
 
 For a report written to disk, work under `--report <dir>` and record provenance as you go; `references/report-provenance.md` has the full procedure.
 
@@ -291,7 +279,7 @@ For a report written to disk, work under `--report <dir>` and record provenance 
 
 **What `--min-coverage` counts.** Coverage is `sentences with declared provenance / prose sentences`. A prose sentence is a non-empty line fragment of 4+ words after the Sources block, headings (`#`), table rows (`|`), and fenced code are dropped; blockquote markers are stripped. Provenance is declared by either a `[n]` citation or an `[unverified]` marker, so a sentence carrying both counts once. Run `verify` without a threshold first and read the `info: stats:` line to see the counts before picking a number.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **Registering after writing.** The ledger must be populated from tool output, not reconstructed from the draft — that reintroduces exactly the hallucinated -URL risk the numbering removes.
 -   **Renumbering mid-task.** Never hand-edit ids in a draft. Ids are ledger identities; if a draft cites `[4]`, `[4]` must stay that source. Run `reset` only between tasks.
@@ -305,14 +293,10 @@ For a report written to disk, work under `--report <dir>` and record provenance 
 -   **Using `[unverified]` as an escape hatch.** It marks the rare claim that genuinely cannot be sourced; if most sentences carry it, the task needed more retrieval, not more markers.
 -   **Hand-editing the Sources block.** Use `render --replace-in <draft>`; slicing the file yourself risks a stale or duplicated block that `verify` then flags.
 
-## [Verification](#verification)Copy Anchor Link
-
-Copy Text
+## Verification
 
 ```
 python "$S" verify report.md --strict --min-coverage 0.5
 ```
 
 Green means: every `[n]` in the draft exists in the ledger, the Sources block lists exactly the cited ids with the ledger's URLs, and the cited share of source-bearing sentences meets the threshold. Read the warnings even when the exit code is 0 — uncited registered sources usually mean a claim lost its attribution during editing.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-grounded-citations.md)

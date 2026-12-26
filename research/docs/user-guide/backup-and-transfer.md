@@ -1,8 +1,6 @@
-# Backup & TransferCopy Anchor Link
+# Backup & Transfer
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer
-
-Copy MarkdownOpen in AI
 
 **Settings ▸ Backup & Transfer** in Hermes Desktop (and the Webapp) does two things:
 
@@ -11,11 +9,11 @@ Copy MarkdownOpen in AI
 
 On a Webapp that Hermes Cloud itself serves, the section is called **Backup** and has only the backup. That tab already is a cloud agent.
 
-## [Back up](#back-up)Copy Anchor Link
+## Back up
 
 **Back up** runs [`hermes backup`](/docs/reference/cli-commands#hermes-backup) on the agent Settings is showing, then asks where to save the zip. The zip holds the whole Hermes home: every agent, memory, persona, skills, conversations, scheduled jobs, settings, and your keys and logins (`.env`, `auth.json`). Keep it private. To restore it, run `hermes import <zip>`.
 
-## [Transfer to Hermes Cloud](#transfer-to-hermes-cloud)Copy Anchor Link
+## Transfer to Hermes Cloud
 
 **Why move to Hermes Cloud?** The section opens with the short answer:
 
@@ -50,11 +48,9 @@ The cloud machine's running gateway starts serving each new agent as soon as it 
 
 **New cloud agent** opens Nous Portal, where you create one. Hermes Desktop cannot create agents yet; `hermes cloud transfer --new` can (below).
 
-## [From the command line](#from-the-command-line)Copy Anchor Link
+## From the command line
 
 On a computer with no screen, such as a VPS, `hermes cloud` does the same over SSH. It uses this install's Nous Portal sign-in. If you signed in before this command existed, sign in once more with `hermes auth add nous` and keep **Open, create and start your Hermes Cloud machines** ticked on the Connect screen.
-
-Copy Text
 
 ```
 hermes cloud list                                   # your Hermes Cloud agents
@@ -67,13 +63,11 @@ hermes cloud undo --agent my-cloud --transfer <id>  # remove the agents that tra
 
 It lists each agent and the name it gets, and asks before copying. In a terminal, an agent whose name the cloud machine already uses is asked for a new name, with a free suggestion as the default. With `--yes` (or without a terminal) such a collision is refused until you name it with `--only NAME=NEWNAME`. When it finishes it prints where the agents went, which bots it switched off and jobs it paused, the sign-ins to redo on the cloud machine, and the exact `hermes cloud undo --transfer` line. If the cloud machine stops answering after the copy was sent, it prints `The transfer stopped: ... It may still have added agents.` and the same undo line all the same: the command chose the run's id before sending, so the undo finds that copy (and does nothing if it never arrived).
 
-### [Replacing the whole cloud agent](#replacing-the-whole-cloud-agent)Copy Anchor Link
+### Replacing the whole cloud agent
 
 `hermes cloud transfer --replace` is the older transfer: it replaces the whole cloud agent with this Hermes ([`hermes import --keep-host`](/docs/reference/cli-commands#--keep-host-replace-an-agent-but-keep-its-hosts-setup)), keeping the cloud agent's Nous sign-in, model and provider, Hermes Cloud tools and scheduler settings. The cloud agent backs itself up first and the command prints `hermes cloud undo --agent <agent> --archive <undo point>`. Desktop no longer offers it.
 
 To do it by hand instead:
-
-Copy Text
 
 ```
 hermes backup -o my-agent.zip                 # on this computer
@@ -81,5 +75,3 @@ hermes backup -o my-agent.zip                 # on this computer
 hermes import my-agent.zip --keep-host        # prints the undo point
 hermes import <undo point> --force --keep-host   # undo
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/backup-and-transfer.md)

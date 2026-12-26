@@ -1,12 +1,10 @@
-# Segment Anything ModelCopy Anchor Link
+# Segment Anything Model
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-models-segment-anything-model
 
-Copy MarkdownOpen in AI
-
 SAM: zero-shot image segmentation via points, boxes, masks.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `Multimodal`, `Image Segmentation`, `Computer Vision`, `SAM`, `Zero-Shot`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Segment Anything Model (SAM)](#segment-anything-model-sam)Copy Anchor Link
+# Segment Anything Model (SAM)
 
 Guide to using Meta AI's Segment Anything Model for zero-shot image segmentation.
 
-## [When to use SAM](#when-to-use-sam)Copy Anchor Link
+## When to use SAM
 
 **Use SAM when:**
 
@@ -77,11 +75,9 @@ Guide to using Meta AI's Segment Anything Model for zero-shot image segmentation
 -   **GroundingDINO + SAM**: For text-prompted segmentation
 -   **SAM 2**: For video segmentation tasks
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
-### [Installation](#installation)Copy Anchor Link
-
-Copy Text
+### Installation
 
 ```
 # From GitHub
@@ -94,9 +90,7 @@ pip install opencv-python pycocotools matplotlib
 pip install transformers
 ```
 
-### [Download checkpoints](#download-checkpoints)Copy Anchor Link
-
-Copy Text
+### Download checkpoints
 
 ```
 # ViT-H (largest, most accurate) - 2.4GB
@@ -109,9 +103,7 @@ wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_l_0b3195.pth
 wget https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
 ```
 
-### [Basic usage with SamPredictor](#basic-usage-with-sampredictor)Copy Anchor Link
-
-Copy Text
+### Basic usage with SamPredictor
 
 ```
 import numpy as np
@@ -143,9 +135,7 @@ masks, scores, logits = predictor.predict(
 best_mask = masks[np.argmax(scores)]
 ```
 
-### [HuggingFace Transformers](#huggingface-transformers)Copy Anchor Link
-
-Copy Text
+### HuggingFace Transformers
 
 ```
 import torch
@@ -176,11 +166,9 @@ masks = processor.image_processor.post_process_masks(
 )
 ```
 
-## [Core concepts](#core-concepts)Copy Anchor Link
+## Core concepts
 
-### [Model architecture](#model-architecture)Copy Anchor Link
-
-Copy Text
+### Model architecture
 
 ```
 SAM Architecture:
@@ -193,7 +181,7 @@ SAM Architecture:
    (computed once)       (per prompt)             predictions
 ```
 
-### [Model variants](#model-variants)Copy Anchor Link
+### Model variants
 
 Model
 
@@ -235,7 +223,7 @@ Fastest
 
 Good
 
-### [Prompt types](#prompt-types)Copy Anchor Link
+### Prompt types
 
 Prompt
 
@@ -267,11 +255,9 @@ Low-res mask input
 
 Iterative refinement
 
-## [Interactive segmentation](#interactive-segmentation)Copy Anchor Link
+## Interactive segmentation
 
-### [Point prompts](#point-prompts)Copy Anchor Link
-
-Copy Text
+### Point prompts
 
 ```
 # Single foreground point
@@ -295,9 +281,7 @@ masks, scores, logits = predictor.predict(
 )
 ```
 
-### [Box prompts](#box-prompts)Copy Anchor Link
-
-Copy Text
+### Box prompts
 
 ```
 # Bounding box [x1, y1, x2, y2]
@@ -309,9 +293,7 @@ masks, scores, logits = predictor.predict(
 )
 ```
 
-### [Combined prompts](#combined-prompts)Copy Anchor Link
-
-Copy Text
+### Combined prompts
 
 ```
 # Box + points for precise control
@@ -323,9 +305,7 @@ masks, scores, logits = predictor.predict(
 )
 ```
 
-### [Iterative refinement](#iterative-refinement)Copy Anchor Link
-
-Copy Text
+### Iterative refinement
 
 ```
 # Initial prediction
@@ -344,11 +324,9 @@ masks, scores, logits = predictor.predict(
 )
 ```
 
-## [Automatic mask generation](#automatic-mask-generation)Copy Anchor Link
+## Automatic mask generation
 
-### [Basic automatic segmentation](#basic-automatic-segmentation)Copy Anchor Link
-
-Copy Text
+### Basic automatic segmentation
 
 ```
 from segment_anything import SamAutomaticMaskGenerator
@@ -368,9 +346,7 @@ masks = mask_generator.generate(image)
 # - point_coords: generating point
 ```
 
-### [Customized generation](#customized-generation)Copy Anchor Link
-
-Copy Text
+### Customized generation
 
 ```
 mask_generator = SamAutomaticMaskGenerator(
@@ -386,9 +362,7 @@ mask_generator = SamAutomaticMaskGenerator(
 masks = mask_generator.generate(image)
 ```
 
-### [Filtering masks](#filtering-masks)Copy Anchor Link
-
-Copy Text
+### Filtering masks
 
 ```
 # Sort by area (largest first)
@@ -401,11 +375,9 @@ high_quality = [m for m in masks if m['predicted_iou'] > 0.9]
 stable_masks = [m for m in masks if m['stability_score'] > 0.95]
 ```
 
-## [Batched inference](#batched-inference)Copy Anchor Link
+## Batched inference
 
-### [Multiple images](#multiple-images)Copy Anchor Link
-
-Copy Text
+### Multiple images
 
 ```
 # Process multiple images efficiently
@@ -422,9 +394,7 @@ for image in images:
     all_masks.append(masks)
 ```
 
-### [Multiple prompts per image](#multiple-prompts-per-image)Copy Anchor Link
-
-Copy Text
+### Multiple prompts per image
 
 ```
 # Process multiple prompts efficiently (one image encoding)
@@ -447,11 +417,9 @@ for point in points:
     all_masks.append(masks[np.argmax(scores)])
 ```
 
-## [ONNX deployment](#onnx-deployment)Copy Anchor Link
+## ONNX deployment
 
-### [Export model](#export-model)Copy Anchor Link
-
-Copy Text
+### Export model
 
 ```
 python scripts/export_onnx_model.py \
@@ -461,9 +429,7 @@ python scripts/export_onnx_model.py \
     --return-single-mask
 ```
 
-### [Use ONNX model](#use-onnx-model)Copy Anchor Link
-
-Copy Text
+### Use ONNX model
 
 ```
 import onnxruntime
@@ -485,11 +451,9 @@ masks = ort_session.run(
 )
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: Annotation tool](#workflow-1-annotation-tool)Copy Anchor Link
-
-Copy Text
+### Workflow 1: Annotation tool
 
 ```
 import cv2
@@ -510,9 +474,7 @@ def on_click(event, x, y, flags, param):
         display_mask(masks[np.argmax(scores)])
 ```
 
-### [Workflow 2: Object extraction](#workflow-2-object-extraction)Copy Anchor Link
-
-Copy Text
+### Workflow 2: Object extraction
 
 ```
 def extract_object(image, point):
@@ -535,9 +497,7 @@ def extract_object(image, point):
     return rgba
 ```
 
-### [Workflow 3: Medical image segmentation](#workflow-3-medical-image-segmentation)Copy Anchor Link
-
-Copy Text
+### Workflow 3: Medical image segmentation
 
 ```
 # Process medical images (grayscale to RGB)
@@ -553,11 +513,9 @@ masks, scores, _ = predictor.predict(
 )
 ```
 
-## [Output format](#output-format)Copy Anchor Link
+## Output format
 
-### [Mask data structure](#mask-data-structure)Copy Anchor Link
-
-Copy Text
+### Mask data structure
 
 ```
 # SamAutomaticMaskGenerator output
@@ -572,9 +530,7 @@ Copy Text
 }
 ```
 
-### [COCO RLE format](#coco-rle-format)Copy Anchor Link
-
-Copy Text
+### COCO RLE format
 
 ```
 from pycocotools import mask as mask_utils
@@ -587,11 +543,9 @@ rle["counts"] = rle["counts"].decode("utf-8")
 decoded_mask = mask_utils.decode(rle)
 ```
 
-## [Performance optimization](#performance-optimization)Copy Anchor Link
+## Performance optimization
 
-### [GPU memory](#gpu-memory)Copy Anchor Link
-
-Copy Text
+### GPU memory
 
 ```
 # Use smaller model for limited VRAM
@@ -602,9 +556,7 @@ sam = sam_model_registry["vit_b"](https://github.com/NousResearch/hermes-agent/b
 torch.cuda.empty_cache()
 ```
 
-### [Speed optimization](#speed-optimization)Copy Anchor Link
-
-Copy Text
+### Speed optimization
 
 ```
 # Use half precision
@@ -620,7 +572,7 @@ mask_generator = SamAutomaticMaskGenerator(
 # Export with --return-single-mask for faster inference
 ```
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 Issue
 
@@ -646,17 +598,15 @@ Small objects missed
 
 Increase points\_per\_side
 
-## [References](#references)Copy Anchor Link
+## References
 
 -   **[Advanced Usage](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/models/segment-anything-model/references/advanced-usage.md)** - Batching, fine-tuning, integration
 -   **[Troubleshooting](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/models/segment-anything-model/references/troubleshooting.md)** - Common issues and solutions
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   **GitHub**: [https://github.com/facebookresearch/segment-anything](https://github.com/facebookresearch/segment-anything)
 -   **Paper**: [https://arxiv.org/abs/2304.02643](https://arxiv.org/abs/2304.02643)
 -   **Demo**: [https://segment-anything.com](https://segment-anything.com)
 -   **SAM 2 (Video)**: [https://github.com/facebookresearch/segment-anything-2](https://github.com/facebookresearch/segment-anything-2)
 -   **HuggingFace**: [https://huggingface.co/facebook/sam-vit-huge](https://huggingface.co/facebook/sam-vit-huge)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-models-segment-anything-model.md)

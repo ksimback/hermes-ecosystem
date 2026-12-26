@@ -1,8 +1,10 @@
-# Hermes MiddlewareCopy Anchor Link
+# Hermes Middleware
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/middleware
 
-Developer GuideExtending[Plugins](/docs/developer-guide/plugins)
+Legacy native API
+
+`ctx.register_middleware` is deprecated for new Python plugins. Use `@plugin.middleware(...)` with the [middleware targets](/docs/developer-guide/plugins/sdk/middleware); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
 
 Hermes middleware is the behavior-changing companion to observer hooks. Observer hooks report what happened. Middleware can change what happens by rewriting a request before execution or by wrapping the execution callback itself.
 
@@ -15,11 +17,9 @@ With middleware enabled, plugins can:
 -   Wrap the actual LLM execution callback while preserving Hermes retry, streaming, interrupt, and hook behavior.
 -   Wrap the actual tool execution callback while preserving Hermes guardrails, approval, post-tool hooks, and tool-result transformation.
 
-## [Contract](#contract)Copy Anchor Link
+## Contract
 
 Plugins register middleware from `register(ctx)`:
-
-Copy Text
 
 ```
 def register(ctx):
@@ -79,8 +79,6 @@ Wrap or replace the actual tool call.
 
 Request middleware can return optional trace fields:
 
-Copy Text
-
 ```
 return {
     "request": updated_request,
@@ -93,8 +91,6 @@ Hermes stores those trace entries in later observer hook payloads as `middleware
 
 Execution middleware receives a `next_call` callback. Call it to continue the chain:
 
-Copy Text
-
 ```
 def on_tool_execution(**kwargs):
     result = kwargs["next_call"](kwargs["args"])
@@ -105,9 +101,9 @@ As with hooks, a callback without `**kwargs` receives only the fields its signat
 
 If multiple plugins register the same execution middleware kind, Hermes runs them as a nested chain in registration order. Middleware failures are fail-open: Hermes logs a warning and continues with the next middleware or the base runtime path. A callback that fails the same way on every call (typically a signature naming a field the middleware does not send) is reported **once** at WARNING — the message lists the fields it does provide — and identical repeats go to DEBUG, so a mis-declared middleware cannot flood the log; a plugin reload resets the report.
 
-## [Execution Order](#execution-order)Copy Anchor Link
+## Execution Order
 
-### [LLM Calls](#llm-calls)Copy Anchor Link
+### LLM Calls
 
 For each provider request, Hermes applies middleware in this order:
 
@@ -119,7 +115,7 @@ For each provider request, Hermes applies middleware in this order:
 
 Request middleware sees the full provider kwargs, including `messages` or Responses API `input`, model settings, tool definitions, stream options, and provider-specific options. Execution middleware receives the same effective request plus `next_call`.
 
-### [Tool Calls](#tool-calls)Copy Anchor Link
+### Tool Calls
 
 For each tool call, Hermes applies middleware in this order:
 
@@ -132,19 +128,15 @@ For each tool call, Hermes applies middleware in this order:
 
 Tool request middleware runs before approval checks. Use it carefully: a rewritten path, command, or URL is the value downstream policy will evaluate.
 
-## [Enablement](#enablement)Copy Anchor Link
+## Enablement
 
 Middleware only runs for enabled plugins. For a bundled plugin:
-
-Copy Text
 
 ```
 hermes plugins enable <plugin-name>
 ```
 
 For isolated local testing, use one `HERMES_HOME` for plugin enablement and the agent run:
-
-Copy Text
 
 ```
 export HERMES_HOME=$HOME/.hermes/cache/scratch/hermes-middleware-test
@@ -155,8 +147,6 @@ hermes chat --query 'Reply exactly ok'
 
 For source checkouts, use the [PM developer workflow](/docs/reference/package-management#developer-workflow) and a separate development home so the runtime sees plugins and middleware from the working tree:
 
-Copy Text
-
 ```
 export HERMES_HOME="$HOME/hermes-middleware-test"
 export HERMES_RUNTIME_DIR="$HERMES_HOME/tools"
@@ -165,15 +155,13 @@ python hermes plugins enable <plugin-name>
 python hermes chat --query 'Reply exactly ok'
 ```
 
-## [Generic Plugin Examples](#generic-plugin-examples)Copy Anchor Link
+## Generic Plugin Examples
 
 The examples below are intentionally small. They show the middleware contract shape without depending on NeMo Relay.
 
-### [LLM Request Middleware](#llm-request-middleware)Copy Anchor Link
+### LLM Request Middleware
 
 This plugin tags provider requests and records a middleware trace entry:
-
-Copy Text
 
 ```
 def register(ctx):
@@ -194,11 +182,9 @@ def tag_llm_request(**kwargs):
 
 The effective request is passed to `pre_api_request`, provider execution, and `post_api_request`.
 
-### [Tool Request Middleware](#tool-request-middleware)Copy Anchor Link
+### Tool Request Middleware
 
 This plugin constrains `terminal` calls to a known working directory:
-
-Copy Text
 
 ```
 from pathlib import Path
@@ -222,11 +208,9 @@ def normalize_terminal_workdir(**kwargs):
 
 Because this runs before hooks and approvals, downstream telemetry and policy observe the rewritten `workdir`.
 
-### [LLM Execution Middleware](#llm-execution-middleware)Copy Anchor Link
+### LLM Execution Middleware
 
 This plugin wraps the provider call and preserves the raw provider response:
-
-Copy Text
 
 ```
 import time
@@ -246,11 +230,9 @@ def time_llm_execution(**kwargs):
 
 Return the same response shape Hermes expects from the provider adapter. Do not wrap the response in a plugin-specific envelope unless the rest of the runtime expects that envelope.
 
-### [Tool Execution Middleware](#tool-execution-middleware)Copy Anchor Link
+### Tool Execution Middleware
 
 This plugin wraps tool execution while preserving the tool result:
-
-Copy Text
 
 ```
 def register(ctx):
@@ -267,7 +249,7 @@ Execution middleware may call `next_call(modified_args)` to pass a changed paylo
 
 Plugin-specific examples should live with the plugin that owns the behavior. NeMo Relay execution middleware is installed through Relay's discovered user and system configuration, or through an explicit `plugins.toml` selected with `HERMES_NEMO_RELAY_PLUGINS_TOML`; see [Relay shared metrics](/docs/developer-guide/relay-shared-metrics).
 
-## [Safety Notes](#safety-notes)Copy Anchor Link
+## Safety Notes
 
 -   Middleware should be deterministic for the same input unless it is explicitly routing to a dynamic external system.
 -   Request middleware should return complete replacement payloads, not partial patches.
@@ -277,19 +259,3 @@ Plugin-specific examples should live with the plugin that owns the behavior. NeM
 -   If downstream provider or tool execution fails, middleware may let that error propagate or translate it deliberately. Hermes does not convert downstream failure into a successful `None` result.
 -   Tool request middleware runs before approvals. If it mutates file paths, commands, URLs, or arguments, the mutated values are what guardrails and approvals evaluate.
 -   Observer hooks remain the right place for read-only telemetry. Use middleware only when a plugin needs to alter or wrap behavior.
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/middleware.md)
-
-[
-
-Observer Hooks
-
-Previous Page
-
-](/docs/developer-guide/observer-hooks)[
-
-Subagent lifecycle API
-
-Next Page
-
-](/docs/developer-guide/subagent-lifecycle-api)

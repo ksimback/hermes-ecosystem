@@ -1,12 +1,10 @@
-# Pixel ArtCopy Anchor Link
+# Pixel Art
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-pixel-art
 
-Copy MarkdownOpen in AI
-
 Pixel art w/ era palettes (NES, Game Boy, PICO-8).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,13 +34,13 @@ Tags
 
 `creative`, `pixel-art`, `arcade`, `snes`, `nes`, `gameboy`, `retro`, `image`, `video`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Pixel Art](#pixel-art-1)Copy Anchor Link
+# Pixel Art
 
 Convert any image into retro pixel art, then optionally animate it into a short MP4 or GIF with era-appropriate effects (rain, fireflies, snow, embers).
 
@@ -53,24 +51,22 @@ Two scripts ship with this skill:
 
 Each is importable or runnable directly. Presets snap to hardware palettes when you want era-accurate colors (NES, Game Boy, PICO-8, etc.), or use adaptive N-color quantization for arcade/SNES-style looks.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User wants retro pixel art from a source image
 -   User asks for NES / Game Boy / PICO-8 / C64 / arcade / SNES styling
 -   User wants a short looping animation (rain scene, night sky, snow, etc.)
 -   Posters, album covers, social posts, sprites, characters, avatars
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
 Before generating, confirm the style with the user. Different presets produce very different outputs and regenerating is costly.
 
-### [Step 1 — Offer a style](#step-1--offer-a-style)Copy Anchor Link
+### Step 1 — Offer a style
 
 Call `clarify` with 4 representative presets. Pick the set based on what the user asked for — don't just dump all 14.
 
 Default menu when the user's intent is unclear:
-
-Copy Text
 
 ```
 clarify(
@@ -86,11 +82,9 @@ clarify(
 
 When the user already named an era (e.g. "80s arcade", "Gameboy"), skip `clarify` and use the matching preset directly.
 
-### [Step 2 — Offer animation (optional)](#step-2--offer-animation-optional)Copy Anchor Link
+### Step 2 — Offer animation (optional)
 
 If the user asked for a video/GIF, or the output might benefit from motion, ask which scene:
-
-Copy Text
 
 ```
 clarify(
@@ -106,11 +100,11 @@ clarify(
 
 Do NOT call `clarify` more than twice in a row. One for style, one for scene if animation is on the table. If the user explicitly asked for a specific style and scene in their message, skip `clarify` entirely.
 
-### [Step 3 — Generate](#step-3--generate)Copy Anchor Link
+### Step 3 — Generate
 
 Run `pixel_art()` first; if animation was requested, chain into `pixel_art_video()` on the result.
 
-## [Preset Catalog](#preset-catalog)Copy Anchor Link
+## Preset Catalog
 
 Preset
 
@@ -264,13 +258,11 @@ Kawaii / gentle
 
 Named palettes live in `scripts/palettes.py` (see `references/palettes.md` for the complete list — 28 named palettes total). Any preset can be overridden:
 
-Copy Text
-
 ```
 pixel_art("in.png", "out.png", preset="snes", palette="PICO_8", block=6)
 ```
 
-## [Scene Catalog (for video)](#scene-catalog-for-video)Copy Anchor Link
+## Scene Catalog (for video)
 
 Scene
 
@@ -324,11 +316,9 @@ Snowflakes + sparkles
 
 Heat shimmer + dust
 
-## [Invocation Patterns](#invocation-patterns)Copy Anchor Link
+## Invocation Patterns
 
-### [Python (import)](#python-import)Copy Anchor Link
-
-Copy Text
+### Python (import)
 
 ```
 import sys
@@ -353,9 +343,7 @@ pixel_art_video(
 )
 ```
 
-### [CLI](#cli)Copy Anchor Link
-
-Copy Text
+### CLI
 
 ```
 cd ~/.hermes/skills/creative/pixel-art/scripts
@@ -366,7 +354,7 @@ python pixel_art.py in.jpg out.png --preset snes --palette PICO_8 --block 6
 python pixel_art_video.py out.png out.mp4 --scene night --duration 6 --gif
 ```
 
-## [Pipeline Rationale](#pipeline-rationale)Copy Anchor Link
+## Pipeline Rationale
 
 **Pixel conversion:**
 
@@ -385,13 +373,13 @@ Quantizing AFTER downscale keeps dithering aligned with the final pixel grid. Qu
 -   Encodes via ffmpeg `libx264 -pix_fmt yuv420p -crf 18`
 -   Optional GIF via `palettegen` + `paletteuse`
 
-## [Dependencies](#dependencies)Copy Anchor Link
+## Dependencies
 
 -   Python 3.9+
 -   Pillow (`pip install Pillow`)
 -   ffmpeg on PATH (only needed for video — Hermes installs package this)
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Pallet keys are case-sensitive (`"NES"`, `"PICO_8"`, `"GAMEBOY_ORIGINAL"`).
 -   Very small sources (<100px wide) collapse under 8-10px blocks. Upscale the source first if it's tiny.
@@ -400,15 +388,13 @@ Quantizing AFTER downscale keeps dithering aligned with the final pixel grid. Qu
 -   `mono_green` / `mono_amber` force `color=0.0` (desaturate). If you override and keep chroma, the 2-color palette can produce stripes on smooth regions.
 -   `clarify` loop: call it at most twice per turn (style, then scene). Don't pepper the user with more picks.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 -   PNG is created at the output path
 -   Clear square pixel blocks visible at the preset's block size
 -   Color count matches preset (eyeball the image or run `Image.open(p).getcolors()`)
 -   Video is a valid MP4 (`ffprobe` can open it) with non-zero size
 
-## [Attribution](#attribution)Copy Anchor Link
+## Attribution
 
 Named hardware palettes and the procedural animation loops in `pixel_art_video.py` are ported from [pixel-art-studio](https://github.com/Synero/pixel-art-studio) (MIT). See `ATTRIBUTION.md` in this skill directory for details.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-pixel-art.md)

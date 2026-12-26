@@ -1,12 +1,10 @@
-# PdfCopy Anchor Link
+# Pdf
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/productivity/productivity-pdf
 
-Copy MarkdownOpen in AI
-
 PDF files: create, read, merge, fill, OCR, edit text.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,20 +38,20 @@ Related skills
 
 [`microsoft-office`](/docs/user-guide/skills/bundled/productivity/productivity-microsoft-office)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [PDF Skill](#pdf-skill)Copy Anchor Link
+# PDF Skill
 
 Create PDFs from structured specs, build and fill AcroForm forms (with layout linting and visual overlays), extract text/tables/metadata, merge/split/rotate/watermark/stamp pages, export page images, manage metadata and attachments, and encrypt/decrypt — using pypdf, reportlab, and pdfplumber. Two absorbed capabilities live in references/ (read the matching file before those tasks):
 
 -   **Scanned/image-only PDFs and OCR** (pymupdf fast path, marker-pdf quality path, scripts/extract\_pymupdf.py + scripts/extract\_marker.py): `references/ocr-extraction.md`
 -   **Editing text inside an existing PDF via natural-language prompts** (nano-pdf CLI): `references/nano-pdf-editing.md`
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   Generate a report, invoice, or multi-page document as PDF.
 -   Build a fillable AcroForm (text/checkbox/radio/dropdown) from a JSON spec, linting the layout first.
@@ -63,13 +61,11 @@ Create PDFs from structured specs, build and fill AcroForm forms (with layout li
 -   Fill or flatten AcroForm forms; encrypt or decrypt with passwords.
 -   NOT for scanned/image-only PDFs (use `references/ocr-extraction.md`) and NOT for pixel-perfect HTML-to-PDF rendering (use a headless browser).
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   Python 3.10+ with `pypdf`, `reportlab`, `pdfplumber`.
     
 -   Pick the interpreter with `terminal`. Use `python` when it already imports the libraries (the Hermes Docker image ships them). Otherwise, when `hermes` is on PATH, let Hermes build its shared, pinned documents environment under the Hermes home: it survives container restarts, never touches the Hermes install itself, and is safe to run from several agents at once. When it is not (the terminal runs in a Docker sandbox, which has no Hermes), the block builds a venv in the sandbox home with the same pinned versions. Use this exact block in every document skill so they all share one environment:
-    
-    Copy Text
     
     ```
     python -c "import pypdf, reportlab, pdfplumber" 2>/dev/null && PY=python || if command -v hermes >/dev/null 2>&1; then
@@ -104,11 +100,9 @@ Create PDFs from structured specs, build and fill AcroForm forms (with layout li
 -   Each helper script checks imports lazily and prints an install hint if a dependency is missing.
     
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 All helpers live in `scripts/` and are argparse CLIs — run them with the `terminal` tool; every one supports `--help`. They read/write JSON strictly as UTF-8, print JSON results to stdout, and exit non-zero on failure.
-
-Copy Text
 
 ```
 python scripts/pdf_create.py spec.json -o out.pdf         # build PDF from JSON spec
@@ -134,7 +128,7 @@ python scripts/pdf_meta.py doc.pdf --attach data.csv -o out.pdf
 python scripts/pdf_meta.py doc.pdf --list-attachments | --extract-attachments dir/
 ```
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Task
 
@@ -232,7 +226,7 @@ pypdf
 
 `pdf_split.py f.pdf --pages 1-N --compress`
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
 1.  **Inspect first.** Run `pdf_read.py file.pdf --meta`. Check `encrypted` (if true, decrypt first with `pdf_secure.py --decrypt`) and `likely_scanned_pages`. If pages are image-only, export them with `pdf_page_image.py --pages <scanned> --dpi 300 --out-dir imgs/` and hand the PNGs to the `references/ocr-extraction.md` skill — do not report empty text as "no content".
 2.  **Create.** Write a JSON spec with `write_file` (elements: `heading`, `paragraph`, `table`, `image`, `pagebreak`; optional `title`/`author` metadata; page numbers are added automatically), then run `pdf_create.py`. Verify visually with `vision_analyze` on a rendered page image if layout matters.
@@ -244,7 +238,7 @@ pypdf
 8.  **Secure.** Encrypt with distinct user/owner passwords and AES-256. To remove a password you know, `--decrypt` writes an unencrypted copy.
 9.  **Verify** (see below) before reporting success.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **Scanned PDFs**: empty `extract_text()` plus page images means there is no text layer. Route to `references/ocr-extraction.md`; do not fabricate text.
 -   **Flattening limits**: `pdf_fill_form.py --flatten` uses pypdf's flatten support, which converts widget appearances into page content. It is reliable for plain text fields and checkboxes but can drop or misrender exotic widgets (rich text, custom appearance streams, some radio groups). Verify the flattened output visually with `vision_analyze`; for bulletproof flattening use an external renderer (e.g. Ghostscript or `pdftoppm`+reassembly) as a fallback.
@@ -260,7 +254,7 @@ pypdf
 -   **PDF/A is out of scope**: pypdf/reportlab cannot produce or validate conformant PDF/A. If archival conformance is required, run Ghostscript via the `terminal` tool (e.g. `gs -dPDFA=2 -dPDFACompatibilityPolicy=1 -sColorConversionStrategy=UseDeviceIndependentColor -sDEVICE=pdfwrite -o out.pdf in.pdf` with a suitable ICC profile) and validate with veraPDF — both are external installs, and the result still needs validation, not assumption.
 -   Rotation must be a multiple of 90; encrypted inputs must be decrypted before any other operation.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 -   After create/merge/split: `pdf_read.py out.pdf --meta` — confirm `page_count`, and per-page `rotation` when you rotated.
 -   After extraction: check the JSON is non-empty and spot-check a known string or cell.
@@ -271,5 +265,3 @@ pypdf
 -   After metadata/attachment edits: `pdf_read.py --meta` / `pdf_meta.py --list-attachments`, and re-extract an attachment to byte-compare.
 -   After encrypt: `--meta` shows `"encrypted": true` and opening without a password fails; after decrypt, text extraction matches the original.
 -   For anything visual (watermarks, flattened forms), render and inspect with `vision_analyze`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/productivity/productivity-pdf.md)

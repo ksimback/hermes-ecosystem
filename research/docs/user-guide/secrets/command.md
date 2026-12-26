@@ -1,18 +1,14 @@
-# Command Helper Secret SourceCopy Anchor Link
+# Command Helper Secret Source
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/secrets/command
 
-Copy MarkdownOpen in AI
-
 Resolve credentials by running your own helper command at startup — any secret store with a CLI works: `keepassxc-cli`, `secret-tool` (GNOME Keyring), `pass`, `gpg`, Vaultwarden's CLI, or a script that cats a tmpfs env file. The helper prints `KEY=VALUE` lines on stdout; Hermes applies them through the same orchestrator as [Bitwarden](/docs/user-guide/secrets/bitwarden) and [1Password](/docs/user-guide/secrets/onepassword), so you can enable any combination of sources simultaneously.
 
-## [How it works](#how-it-works)Copy Anchor Link
+## How it works
 
 1.  You configure a helper command in `config.yaml` (never in `.env` — the command is configuration, `.env` holds values).
 2.  At startup, after `.env` loads, Hermes runs the helper ONCE via `/bin/sh -c` and reads its stdout with the same tokenizer as `.env`: `export` prefixes, `KEY = value`, quoted and multi-line values, and `#` comments read as they do there. `${VAR}` references are not expanded. An unquoted value is cut at `#` (an inline comment), so quote a value that contains one. Quoted values decode backslash escapes (`\\`, and in double quotes also `\n`, `\"` and the like).
 3.  The parsed keys flow through the standard precedence ladder: `.env`/shell win unless `override_existing: true`; mapped sources beat this bulk source on contested vars; first claim wins.
-
-Copy Text
 
 ```
 secrets:
@@ -24,7 +20,7 @@ secrets:
     # command: "secret-tool lookup service hermes-env"
 ```
 
-## [Config](#config)Copy Anchor Link
+## Config
 
 Key
 
@@ -56,7 +52,7 @@ Hard timeout for one helper run. Deliberately tight — the helper must be fast 
 
 Helper values overwrite `.env`/shell values. Off by default (unlike Bitwarden/1Password) since a local helper is not a central rotation authority.
 
-## [Security model](#security-model)Copy Anchor Link
+## Security model
 
 -   The helper command string is YOUR configuration — same trust level as the `.env` file you control.
 -   Output is hard-capped at 1 MiB; a runaway helper can't wedge startup (process group killed on timeout).
@@ -64,7 +60,7 @@ Helper values overwrite `.env`/shell values. Off by default (unlike Bitwarden/1P
 -   Whitespace-only values are treated as "no value" — a placeholder entry never flows into an Authorization header.
 -   POSIX-only (needs `/bin/sh`). On Windows the source reports itself unconfigured and startup continues.
 
-## [Failure modes](#failure-modes)Copy Anchor Link
+## Failure modes
 
 Startup is never blocked. Errors print one line plus a `→` remediation hint:
 
@@ -92,8 +88,6 @@ Helper printed a bare value or garbage
 
 Make the helper emit dotenv-shaped lines
 
-## [When to use this vs a plugin](#when-to-use-this-vs-a-plugin)Copy Anchor Link
+## When to use this vs a plugin
 
 The command source is the escape hatch for vaults without a bundled integration. If you find yourself wrapping a complex CLI dance in a long script, consider a proper [secret-source plugin](/docs/developer-guide/secret-source-plugin) instead — plugins get caching, provenance labels, and typed config.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/secrets/command.md)

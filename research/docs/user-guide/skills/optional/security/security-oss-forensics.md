@@ -1,12 +1,10 @@
-# Oss ForensicsCopy Anchor Link
+# Oss Forensics
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/security/security-oss-forensics
 
-Copy MarkdownOpen in AI
-
 GitHub supply-chain forensics: recovery, IOCs, reporting.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,19 +34,19 @@ Tags
 
 `Security`, `Forensics`, `GitHub`, `Supply-Chain`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [OSS Security Forensics Skill](#oss-security-forensics-skill)Copy Anchor Link
+# OSS Security Forensics Skill
 
 A 7-phase multi-agent investigation framework for researching open-source supply chain attacks. Adapted from RAPTOR's forensics system. Covers GitHub Archive, Wayback Machine, GitHub API, local git analysis, IOC extraction, evidence-backed hypothesis formation and validation, and final forensic report generation.
 
 * * *
 
-## [⚠️ Anti-Hallucination Guardrails](#️-anti-hallucination-guardrails)Copy Anchor Link
+## ⚠️ Anti-Hallucination Guardrails
 
 Read these before every investigation step. Violating them invalidates the report.
 
@@ -63,7 +61,7 @@ Read these before every investigation step. Violating them invalidates the repor
 
 * * *
 
-## [Example Scenarios](#example-scenarios)Copy Anchor Link
+## Example Scenarios
 
 -   **Scenario A: Dependency Confusion**: A malicious package `internal-lib-v2` is uploaded to NPM with a higher version than the internal one. The investigator must track when this package was first seen and if any PushEvents in the target repo updated `package.json` to this version.
 -   **Scenario B: Maintainer Takeover**: A long-term contributor's account is used to push a backdoored `.github/workflows/build.yml`. The investigator looks for PushEvents from this user after a long period of inactivity or from a new IP/location (if detectable via BigQuery).
@@ -73,11 +71,9 @@ Read these before every investigation step. Violating them invalidates the repor
 
 > **Path convention**: Throughout this skill, `SKILL_DIR` refers to the root of this skill's installation directory (the folder containing this `SKILL.md`). When the skill is loaded, resolve `SKILL_DIR` to the actual path — e.g. `~/.hermes/skills/security/oss-forensics/` or the `optional-skills/` equivalent. All script and template references are relative to it.
 
-## [Phase 0: Initialization](#phase-0-initialization)Copy Anchor Link
+## Phase 0: Initialization
 
 1.  Create investigation working directory:
-    
-    Copy Text
     
     ```
     mkdir investigation_$(echo "REPO_NAME" | tr '/' '_')
@@ -86,15 +82,11 @@ Read these before every investigation step. Violating them invalidates the repor
     
 2.  Initialize the evidence store:
     
-    Copy Text
-    
     ```
     python SKILL_DIR/scripts/evidence-store.py --store evidence.json list
     ```
     
 3.  Copy the forensic report template:
-    
-    Copy Text
     
     ```
     cp SKILL_DIR/templates/forensic-report.md ./investigation-report.md
@@ -105,7 +97,7 @@ Read these before every investigation step. Violating them invalidates the repor
 
 * * *
 
-## [Phase 1: Prompt Parsing and IOC Extraction](#phase-1-prompt-parsing-and-ioc-extraction)Copy Anchor Link
+## Phase 1: Prompt Parsing and IOC Extraction
 
 **Goal**: Extract all structured investigative targets from the user's request.
 
@@ -130,7 +122,7 @@ Read these before every investigation step. Violating them invalidates the repor
 
 * * *
 
-## [Phase 2: Parallel Evidence Collection](#phase-2-parallel-evidence-collection)Copy Anchor Link
+## Phase 2: Parallel Evidence Collection
 
 Spawn up to 5 specialist investigator sub-agents using `delegate_task` (batch mode, max 3 concurrent). Each investigator has a **single data source** and must not mix sources.
 
@@ -138,13 +130,11 @@ Spawn up to 5 specialist investigator sub-agents using `delegate_task` (batch mo
 
 * * *
 
-### [Investigator 1: Local Git Investigator](#investigator-1-local-git-investigator)Copy Anchor Link
+### Investigator 1: Local Git Investigator
 
 **ROLE BOUNDARY**: You query the LOCAL GIT REPOSITORY ONLY. Do not call any external APIs.
 
 **Actions**:
-
-Copy Text
 
 ```
 # Clone repository
@@ -180,13 +170,11 @@ git log --show-signature --format="%H %ai %aN" > ../signature_check.txt 2>&1
 
 * * *
 
-### [Investigator 2: GitHub API Investigator](#investigator-2-github-api-investigator)Copy Anchor Link
+### Investigator 2: GitHub API Investigator
 
 **ROLE BOUNDARY**: You query the GITHUB REST API ONLY. Do not run git commands locally.
 
 **Actions**:
-
-Copy Text
 
 ```
 # Commits (paginated)
@@ -224,15 +212,13 @@ curl -s "https://api.github.com/repos/OWNER/REPO/commits/SHA" | jq .sha
 
 * * *
 
-### [Investigator 3: Wayback Machine Investigator](#investigator-3-wayback-machine-investigator)Copy Anchor Link
+### Investigator 3: Wayback Machine Investigator
 
 **ROLE BOUNDARY**: You query the WAYBACK MACHINE CDX API ONLY. Do not use the GitHub API.
 
 **Goal**: Recover deleted GitHub pages (READMEs, issues, PRs, releases, wiki pages).
 
 **Actions**:
-
-Copy Text
 
 ```
 # Search for archived snapshots of the repo main page
@@ -265,7 +251,7 @@ curl -s "https://web.archive.org/cdx/search/cdx?url=github.com/OWNER/REPO/wiki/*
 
 * * *
 
-### [Investigator 4: GH Archive / BigQuery Investigator](#investigator-4-gh-archive--bigquery-investigator)Copy Anchor Link
+### Investigator 4: GH Archive / BigQuery Investigator
 
 **ROLE BOUNDARY**: You query GITHUB ARCHIVE via BIGQUERY ONLY. This is a tamper-proof record of all public GitHub events.
 
@@ -277,8 +263,6 @@ curl -s "https://web.archive.org/cdx/search/cdx?url=github.com/OWNER/REPO/wiki/*
 2.  Use `_TABLE_SUFFIX` to filter by date range and minimize scanned data.
 3.  Only SELECT the columns you need.
 4.  Add a LIMIT unless aggregating.
-
-Copy Text
 
 ```
 # Template: safe BigQuery query for PushEvents to OWNER/REPO
@@ -318,7 +302,7 @@ LIMIT 200
 
 * * *
 
-### [Investigator 5: IOC Enrichment Investigator](#investigator-5-ioc-enrichment-investigator)Copy Anchor Link
+### Investigator 5: IOC Enrichment Investigator
 
 **ROLE BOUNDARY**: You enrich EXISTING IOCs from Phase 1 using passive public sources ONLY. Do not execute any code from the target repository.
 
@@ -332,7 +316,7 @@ LIMIT 200
 
 * * *
 
-## [Phase 3: Evidence Consolidation](#phase-3-evidence-consolidation)Copy Anchor Link
+## Phase 3: Evidence Consolidation
 
 After all investigators complete:
 
@@ -347,7 +331,7 @@ After all investigators complete:
 
 * * *
 
-## [Phase 4: Hypothesis Formation](#phase-4-hypothesis-formation)Copy Anchor Link
+## Phase 4: Hypothesis Formation
 
 A hypothesis must:
 
@@ -368,7 +352,7 @@ For each hypothesis, spawn a `delegate_task` sub-agent to attempt to find discon
 
 * * *
 
-## [Phase 5: Hypothesis Validation](#phase-5-hypothesis-validation)Copy Anchor Link
+## Phase 5: Hypothesis Validation
 
 The validator sub-agent MUST mechanically check:
 
@@ -388,7 +372,7 @@ Rejected hypotheses feed back into Phase 4 for refinement (max 3 iterations).
 
 * * *
 
-## [Phase 6: Final Report Generation](#phase-6-final-report-generation)Copy Anchor Link
+## Phase 6: Final Report Generation
 
 Populate `investigation-report.md` using the template in [forensic-report.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md).
 
@@ -410,7 +394,7 @@ Populate `investigation-report.md` using the template in [forensic-report.md](ht
 
 * * *
 
-## [Phase 7: Completion](#phase-7-completion)Copy Anchor Link
+## Phase 7: Completion
 
 1.  Run final evidence count: `python SKILL_DIR/scripts/evidence-store.py --store evidence.json list`
 2.  Archive the full investigation directory after confirming it contains no plaintext secrets (guardrail 8).
@@ -422,7 +406,7 @@ Populate `investigation-report.md` using the template in [forensic-report.md](ht
 
 * * *
 
-## [Ethical Use Guidelines](#ethical-use-guidelines)Copy Anchor Link
+## Ethical Use Guidelines
 
 This skill is designed for **defensive security investigation** — protecting open-source software from supply chain attacks. It must not be used for:
 
@@ -442,7 +426,7 @@ If the investigation reveals a genuine compromise, follow the coordinated vulner
 
 * * *
 
-## [API Rate Limiting](#api-rate-limiting)Copy Anchor Link
+## API Rate Limiting
 
 GitHub REST API enforces rate limits that will interrupt large investigations if not managed.
 
@@ -461,7 +445,7 @@ If rate-limited mid-investigation, record the partial results in the evidence st
 
 * * *
 
-## [Reference Materials](#reference-materials)Copy Anchor Link
+## Reference Materials
 
 -   [github-archive-guide.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/references/github-archive-guide.md) — BigQuery queries, CDX API, 12 event types
 -   [evidence-types.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/references/evidence-types.md) — IOC taxonomy, evidence source types, observation types
@@ -469,5 +453,3 @@ If rate-limited mid-investigation, record the partial results in the evidence st
 -   [investigation-templates.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/references/investigation-templates.md) — Pre-built hypothesis templates per attack type
 -   [evidence-store.py](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/scripts/evidence-store.py) — CLI tool for managing the evidence JSON store
 -   [forensic-report.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/security/oss-forensics/templates/forensic-report.md) — Structured report template
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/security/security-oss-forensics.md)

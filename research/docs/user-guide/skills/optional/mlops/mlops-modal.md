@@ -1,12 +1,10 @@
-# ModalCopy Anchor Link
+# Modal
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-modal
 
-Copy MarkdownOpen in AI
-
 Serverless GPU cloud for ML jobs and model APIs.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `Infrastructure`, `Serverless`, `GPU`, `Cloud`, `Deployment`, `Modal`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Modal Serverless GPU](#modal-serverless-gpu)Copy Anchor Link
+# Modal Serverless GPU
 
 Guide to running ML workloads on Modal's serverless GPU cloud platform.
 
-## [When to use Modal](#when-to-use-modal)Copy Anchor Link
+## When to use Modal
 
 **Use Modal when:**
 
@@ -77,20 +75,16 @@ Guide to running ML workloads on Modal's serverless GPU cloud platform.
 -   **SkyPilot**: For multi-cloud orchestration and cost optimization
 -   **Kubernetes**: For complex multi-service architectures
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
-### [Installation](#installation)Copy Anchor Link
-
-Copy Text
+### Installation
 
 ```
 pip install modal
 modal setup  # Opens browser for authentication
 ```
 
-### [Hello World with GPU](#hello-world-with-gpu)Copy Anchor Link
-
-Copy Text
+### Hello World with GPU
 
 ```
 import modal
@@ -109,9 +103,7 @@ def main():
 
 Run: `modal run hello_gpu.py`
 
-### [Basic inference endpoint](#basic-inference-endpoint)Copy Anchor Link
-
-Copy Text
+### Basic inference endpoint
 
 ```
 import modal
@@ -135,9 +127,9 @@ def main():
     print(TextGenerator().generate.remote("Hello, world"))
 ```
 
-## [Core concepts](#core-concepts)Copy Anchor Link
+## Core concepts
 
-### [Key components](#key-components)Copy Anchor Link
+### Key components
 
 Component
 
@@ -167,7 +159,7 @@ Persistent storage for models/data
 
 Secure credential storage
 
-### [Execution modes](#execution-modes)Copy Anchor Link
+### Execution modes
 
 Command
 
@@ -185,9 +177,9 @@ Development with live reload
 
 Persistent cloud deployment
 
-## [GPU configuration](#gpu-configuration)Copy Anchor Link
+## GPU configuration
 
-### [Available GPUs](#available-gpus)Copy Anchor Link
+### Available GPUs
 
 GPU
 
@@ -249,9 +241,7 @@ Latest
 
 Blackwell architecture
 
-### [GPU specification patterns](#gpu-specification-patterns)Copy Anchor Link
-
-Copy Text
+### GPU specification patterns
 
 ```
 # Single GPU
@@ -270,9 +260,7 @@ Copy Text
 @app.function(gpu="any")
 ```
 
-## [Container images](#container-images)Copy Anchor Link
-
-Copy Text
+## Container images
 
 ```
 # Basic image with pip
@@ -290,9 +278,7 @@ image = modal.Image.from_registry(
 image = modal.Image.debian_slim().apt_install("git", "ffmpeg").pip_install("whisper")
 ```
 
-## [Persistent storage](#persistent-storage)Copy Anchor Link
-
-Copy Text
+## Persistent storage
 
 ```
 volume = modal.Volume.from_name("model-cache", create_if_missing=True)
@@ -308,11 +294,9 @@ def load_model():
     return load_from_path(model_path)
 ```
 
-## [Web endpoints](#web-endpoints)Copy Anchor Link
+## Web endpoints
 
-### [FastAPI endpoint decorator](#fastapi-endpoint-decorator)Copy Anchor Link
-
-Copy Text
+### FastAPI endpoint decorator
 
 ```
 @app.function()
@@ -321,9 +305,7 @@ def predict(text: str) -> dict:
     return {"result": model.predict(text)}
 ```
 
-### [Full ASGI app](#full-asgi-app)Copy Anchor Link
-
-Copy Text
+### Full ASGI app
 
 ```
 from fastapi import FastAPI
@@ -339,7 +321,7 @@ def fastapi_app():
     return web_app
 ```
 
-### [Web endpoint types](#web-endpoint-types)Copy Anchor Link
+### Web endpoint types
 
 Decorator
 
@@ -361,9 +343,7 @@ Django/Flask apps
 
 Arbitrary HTTP servers
 
-## [Dynamic batching](#dynamic-batching)Copy Anchor Link
-
-Copy Text
+## Dynamic batching
 
 ```
 @app.function()
@@ -373,16 +353,12 @@ async def batch_predict(inputs: list[str]) -> list[dict]:
     return model.batch_predict(inputs)
 ```
 
-## [Secrets management](#secrets-management)Copy Anchor Link
-
-Copy Text
+## Secrets management
 
 ```
 # Create secret
 modal secret create huggingface HF_TOKEN=hf_xxx
 ```
-
-Copy Text
 
 ```
 @app.function(secrets=[modal.Secret.from_name("huggingface")])
@@ -391,9 +367,7 @@ def download_model():
     token = os.environ["HF_TOKEN"]
 ```
 
-## [Scheduling](#scheduling)Copy Anchor Link
-
-Copy Text
+## Scheduling
 
 ```
 @app.function(schedule=modal.Cron("0 0 * * *"))  # Daily midnight
@@ -405,11 +379,9 @@ def hourly_job():
     pass
 ```
 
-## [Performance optimization](#performance-optimization)Copy Anchor Link
+## Performance optimization
 
-### [Cold start mitigation](#cold-start-mitigation)Copy Anchor Link
-
-Copy Text
+### Cold start mitigation
 
 ```
 # Modal 1.0 autoscaler params: scaledown_window (was container_idle_timeout).
@@ -420,9 +392,7 @@ def inference():
     pass
 ```
 
-### [Model loading best practices](#model-loading-best-practices)Copy Anchor Link
-
-Copy Text
+### Model loading best practices
 
 ```
 @app.cls(gpu="A100")
@@ -436,9 +406,7 @@ class Model:
         return self.model(x)
 ```
 
-## [Parallel processing](#parallel-processing)Copy Anchor Link
-
-Copy Text
+## Parallel processing
 
 ```
 @app.function()
@@ -453,9 +421,7 @@ def run_parallel():
     return results
 ```
 
-## [Common configuration](#common-configuration)Copy Anchor Link
-
-Copy Text
+## Common configuration
 
 ```
 @app.function(
@@ -479,9 +445,7 @@ def my_function():
 > -   `keep_warm` → `min_containers`
 > -   `allow_concurrent_inputs=N` → the `@modal.concurrent(max_inputs=N)` decorator
 
-## [Debugging](#debugging)Copy Anchor Link
-
-Copy Text
+## Debugging
 
 ```
 # Test locally
@@ -492,7 +456,7 @@ if __name__ == "__main__":
 # modal app logs my-app
 ```
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 Issue
 
@@ -514,16 +478,14 @@ Timeout errors
 
 Increase `timeout`, add checkpointing
 
-## [References](#references)Copy Anchor Link
+## References
 
 -   **[Advanced Usage](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/modal/references/advanced-usage.md)** - Multi-GPU, distributed training, cost optimization
 -   **[Troubleshooting](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/modal/references/troubleshooting.md)** - Common issues and solutions
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   **Documentation**: [https://modal.com/docs](https://modal.com/docs)
 -   **Examples**: [https://github.com/modal-labs/modal-examples](https://github.com/modal-labs/modal-examples)
 -   **Pricing**: [https://modal.com/pricing](https://modal.com/pricing)
 -   **Discord**: [https://discord.gg/modal](https://discord.gg/modal)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-modal.md)

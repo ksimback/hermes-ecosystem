@@ -1,8 +1,6 @@
-# Subscription ProxyCopy Anchor Link
+# Subscription Proxy
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/subscription-proxy
-
-Copy MarkdownOpen in AI
 
 The subscription proxy is a local HTTP server that lets external apps — OpenViking, Karakeep, Open WebUI, anything that speaks OpenAI-compatible chat completions — use your Hermes-managed provider subscription as their LLM endpoint. The proxy attaches the right credentials (refreshing them automatically) so the app never needs a static API key.
 
@@ -38,11 +36,9 @@ No — passthrough only
 
 Use the API server when you want the **agent** as a backend. Use the proxy when you just want **the model** through your subscription.
 
-## [Quick Start](#quick-start)Copy Anchor Link
+## Quick Start
 
-### [1\. Log into your provider (one-time)](#1-log-into-your-provider-one-time)Copy Anchor Link
-
-Copy Text
+### 1\. Log into your provider (one-time)
 
 ```
 hermes portal
@@ -50,15 +46,11 @@ hermes portal
 
 This opens your browser for the Nous Portal OAuth flow. Hermes stores the refresh token in `~/.hermes/auth.json` — the same place all Hermes provider logins live.
 
-### [2\. Start the proxy](#2-start-the-proxy)Copy Anchor Link
-
-Copy Text
+### 2\. Start the proxy
 
 ```
 hermes proxy start
 ```
-
-Copy Text
 
 ```
 Hermes proxy for Nous Portal
@@ -72,11 +64,9 @@ A later start in the same profile prints `(reused from ~/.hermes/proxy_token; de
 
 Leave this running in the foreground. Use `tmux`, `nohup`, or a systemd unit if you want it to survive logout. When stderr is not a terminal (a systemd unit, or output redirected to a file), the banner names the token file instead of printing the key; read the key from that file.
 
-### [3\. Point your app at it](#3-point-your-app-at-it)Copy Anchor Link
+### 3\. Point your app at it
 
 Any OpenAI-compatible app config takes the same triple:
-
-Copy Text
 
 ```
 Base URL:   http://127.0.0.1:8645/v1
@@ -86,9 +76,7 @@ Model:      Hermes-4-70B    # or Hermes-4.3-36B, Hermes-4-405B
 
 Every other local OS account can reach a loopback port, so the proxy answers only callers that send its token as a Bearer token in the `Authorization` header. The first start mints a token and, once the port is bound, writes it owner-only (0600 on POSIX; on Windows the file inherits its directory's permissions) to `proxy_token` in the active profile's home (`~/.hermes/proxy_token` for the default profile). Later starts in that profile, including a second proxy on another port or provider, reuse it, so the token persists across restarts until you delete the file. A file that is a link, readable by other accounts, or not a usable token is replaced with a fresh one. To choose the value yourself, set `HERMES_PROXY_TOKEN` in that profile's `.env` (no leading or trailing whitespace, no control or non-ASCII characters); it wins over the file. The token never leaves the proxy: it attaches your real Portal credential to the upstream request instead. Refreshes happen automatically when the bearer approaches expiry.
 
-## [Available providers](#available-providers)Copy Anchor Link
-
-Copy Text
+## Available providers
 
 ```
 hermes proxy providers
@@ -96,15 +84,11 @@ hermes proxy providers
 
 Currently shipped: `nous` (Nous Portal) and `xai` (xAI / Grok). More OAuth providers can be added by implementing the `UpstreamAdapter` interface in `hermes_cli/proxy/adapters/`.
 
-## [Check status](#check-status)Copy Anchor Link
-
-Copy Text
+## Check status
 
 ```
 hermes proxy status
 ```
-
-Copy Text
 
 ```
 Hermes proxy upstream adapters
@@ -114,7 +98,7 @@ Hermes proxy upstream adapters
 
 If you see `not logged in`, run `hermes portal`. If you see `credentials need attention`, your refresh token was revoked (rare — happens if you signed out from the Portal web UI) — just re-run `hermes portal`.
 
-## [Allowed paths](#allowed-paths)Copy Anchor Link
+## Allowed paths
 
 The proxy only forwards paths the upstream actually serves. For Nous Portal:
 
@@ -140,13 +124,11 @@ Model list
 
 Other paths (`/v1/images/generations`, `/v1/audio/speech`, etc.) return 404 with a clear error pointing at the allowed paths. This keeps stray clients from leaking weird requests to the upstream.
 
-## [Configuring OpenViking to use Portal](#configuring-openviking-to-use-portal)Copy Anchor Link
+## Configuring OpenViking to use Portal
 
 [OpenViking](https://github.com/volcengine/OpenViking) is a context database that needs an LLM provider for its VLM (vision/language model used to extract memories) and embedding model. With the proxy, you can point its `vlm.api_base` at your local proxy:
 
 Edit `~/.openviking/ov.conf`:
-
-Copy Text
 
 ```
 {
@@ -163,8 +145,6 @@ Set `api_key` to the token `hermes proxy start` prints (also in `~/.hermes/proxy
 
 Then start your proxy in a terminal alongside `openviking-server`:
 
-Copy Text
-
 ```
 # Terminal 1
 hermes proxy start
@@ -175,11 +155,9 @@ openviking-server
 
 OpenViking's VLM calls now flow through your Portal subscription. The embedding model side still needs its own provider — Portal does serve `/v1/embeddings` but the model selection depends on what your tier supports; check `portal.nousresearch.com/models`.
 
-## [Configuring Karakeep (or any bookmark/summarizer app)](#configuring-karakeep-or-any-bookmarksummarizer-app)Copy Anchor Link
+## Configuring Karakeep (or any bookmark/summarizer app)
 
 [Karakeep](https://karakeep.app/) takes an OpenAI-compatible API for bookmark summarization. In its config:
-
-Copy Text
 
 ```
 # Karakeep .env
@@ -190,11 +168,9 @@ INFERENCE_TEXT_MODEL=Hermes-4-70B
 
 Same pattern works for Open WebUI, LobeChat, NextChat, or any other OpenAI-compatible client.
 
-## [Exposing on LAN](#exposing-on-lan)Copy Anchor Link
+## Exposing on LAN
 
 By default the proxy binds `127.0.0.1` (localhost only). It refuses requests whose `Host` header is not its own address (`localhost`, `127.0.0.1`, `[::1]` or the bound IP) and any browser request from another site (an `Origin` other than its own, or a `Sec-Fetch-Site` of `cross-site`/`same-site`), so a web page open in your browser cannot use it. Clients such as SDKs and `curl` send neither header and are unaffected. To let other machines on your network use it:
-
-Copy Text
 
 ```
 hermes proxy start --host 0.0.0.0 --port 8645
@@ -202,11 +178,11 @@ hermes proxy start --host 0.0.0.0 --port 8645
 
 ⚠ **Be aware:** anyone on your network who has the proxy token can now use your Portal subscription, and the token travels in plain HTTP. A wildcard bind skips the `Host` check (any name may reach it), so it refuses every request a web page makes (any `Origin`, or a `Sec-Fetch-Site` other than `none`): browsers cannot use a wildcard-bound proxy. Use a firewall, VPN, or reverse proxy with proper auth if you expose this beyond your trusted network.
 
-## [Rate limits](#rate-limits)Copy Anchor Link
+## Rate limits
 
 Your Portal tier's RPM/TPM limits apply across the whole proxy. The proxy doesn't fan out or pool — it's a single bearer with your full subscription quota. Monitor usage at [portal.nousresearch.com](https://portal.nousresearch.com).
 
-## [Architecture](#architecture)Copy Anchor Link
+## Architecture
 
 The proxy is intentionally minimal. Per request:
 
@@ -217,8 +193,6 @@ The proxy is intentionally minimal. Per request:
 
 No transformation. No logging of request bodies. No agent loop. The proxy is a credential-attaching pass-through.
 
-## [Future: more OAuth providers](#future-more-oauth-providers)Copy Anchor Link
+## Future: more OAuth providers
 
 The adapter system is pluggable. Adding a new provider (e.g. HuggingFace, Anthropic via OAuth) requires implementing `UpstreamAdapter` in `hermes_cli/proxy/adapters/<provider>.py` and registering it in `adapters/__init__.py`. Providers that aren't OpenAI-compatible at the protocol level (Anthropic Messages API, for example) would need a transformation layer, which is out of scope for the current shape.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/subscription-proxy.md)

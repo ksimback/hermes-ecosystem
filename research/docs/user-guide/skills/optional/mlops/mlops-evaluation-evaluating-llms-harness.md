@@ -1,12 +1,10 @@
-# Evaluating Llms HarnessCopy Anchor Link
+# Evaluating Llms Harness
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness
 
-Copy MarkdownOpen in AI
-
 lm-eval-harness: benchmark LLMs (MMLU, GSM8K, etc.).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,33 +38,29 @@ Tags
 
 `Evaluation`, `LM Evaluation Harness`, `Benchmarking`, `MMLU`, `HumanEval`, `GSM8K`, `EleutherAI`, `Model Quality`, `Academic Benchmarks`, `Industry Standard`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [lm-evaluation-harness - LLM Benchmarking](#lm-evaluation-harness---llm-benchmarking)Copy Anchor Link
+# lm-evaluation-harness - LLM Benchmarking
 
-## [What's inside](#whats-inside)Copy Anchor Link
+## What's inside
 
 Evaluates LLMs across 60+ academic benchmarks (MMLU, HumanEval, GSM8K, TruthfulQA, HellaSwag). Use when benchmarking model quality, comparing models, reporting academic results, or tracking training progress. Industry standard used by EleutherAI, HuggingFace, and major labs. Supports HuggingFace, vLLM, APIs.
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
 lm-evaluation-harness evaluates LLMs across 60+ academic benchmarks using standardized prompts and metrics.
 
 **Installation**:
-
-Copy Text
 
 ```
 pip install lm-eval
 ```
 
 **Evaluate any HuggingFace model**:
-
-Copy Text
 
 ```
 lm_eval --model hf \
@@ -78,21 +72,17 @@ lm_eval --model hf \
 
 **View available tasks**:
 
-Copy Text
-
 ```
 lm-eval ls tasks
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: Standard benchmark evaluation](#workflow-1-standard-benchmark-evaluation)Copy Anchor Link
+### Workflow 1: Standard benchmark evaluation
 
 Evaluate model on core benchmarks (MMLU, GSM8K, HumanEval).
 
 Copy this checklist:
-
-Copy Text
 
 ```
 Benchmark Evaluation:
@@ -119,8 +109,6 @@ Benchmark Evaluation:
 
 **Standard suite** (recommended for model releases):
 
-Copy Text
-
 ```
 --tasks mmlu,gsm8k,hellaswag,truthfulqa,arc_challenge
 ```
@@ -128,8 +116,6 @@ Copy Text
 **Step 2: Configure model**
 
 **HuggingFace model**:
-
-Copy Text
 
 ```
 lm_eval --model hf \
@@ -141,8 +127,6 @@ lm_eval --model hf \
 
 **Quantized model (4-bit/8-bit)**:
 
-Copy Text
-
 ```
 lm_eval --model hf \
   --model_args pretrained=meta-llama/Llama-2-7b-hf,load_in_4bit=True \
@@ -152,8 +136,6 @@ lm_eval --model hf \
 
 **Custom checkpoint**:
 
-Copy Text
-
 ```
 lm_eval --model hf \
   --model_args pretrained=/path/to/my-model,tokenizer=/path/to/tokenizer \
@@ -162,8 +144,6 @@ lm_eval --model hf \
 ```
 
 **Step 3: Run evaluation**
-
-Copy Text
 
 ```
 # Full MMLU evaluation (57 subjects), standard 5-shot evaluation
@@ -187,8 +167,6 @@ lm_eval --model hf \
 **Step 4: Analyze results**
 
 Results saved to `results/llama2-7b-eval.json`:
-
-Copy Text
 
 ```
 {
@@ -214,11 +192,9 @@ Copy Text
 }
 ```
 
-### [Workflow 2: Track training progress](#workflow-2-track-training-progress)Copy Anchor Link
+### Workflow 2: Track training progress
 
 Evaluate checkpoints during training.
-
-Copy Text
 
 ```
 Training Progress Tracking:
@@ -231,8 +207,6 @@ Training Progress Tracking:
 **Step 1: Set up periodic evaluation**
 
 Evaluate every N training steps:
-
-Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -267,8 +241,6 @@ Avoid for frequent eval (too slow):
 
 Integrate with training script:
 
-Copy Text
-
 ```
 # In training loop
 if step % eval_interval == 0:
@@ -279,8 +251,6 @@ if step % eval_interval == 0:
 ```
 
 Or use PyTorch Lightning callbacks:
-
-Copy Text
 
 ```
 from pytorch_lightning import Callback
@@ -298,8 +268,6 @@ class EvalHarnessCallback(Callback):
 ```
 
 **Step 4: Plot learning curves**
-
-Copy Text
 
 ```
 import json
@@ -324,11 +292,9 @@ plt.title("Training Progress")
 plt.savefig("training_curve.png")
 ```
 
-### [Workflow 3: Compare multiple models](#workflow-3-compare-multiple-models)Copy Anchor Link
+### Workflow 3: Compare multiple models
 
 Benchmark suite for model comparison.
-
-Copy Text
 
 ```
 Model Comparison:
@@ -339,8 +305,6 @@ Model Comparison:
 
 **Step 1: Define model list**
 
-Copy Text
-
 ```
 # models.txt
 meta-llama/Llama-2-7b-hf
@@ -350,8 +314,6 @@ microsoft/phi-2
 ```
 
 **Step 2: Run evaluations**
-
-Copy Text
 
 ```
 #!/usr/bin/env bash
@@ -376,8 +338,6 @@ done < models.txt
 ```
 
 **Step 3: Generate comparison table**
-
-Copy Text
 
 ```
 import json
@@ -412,8 +372,6 @@ print(df.to_markdown(index=False))
 
 Output:
 
-Copy Text
-
 ```
 | Model                  | MMLU  | GSM8K | HELLASWAG | TRUTHFULQA |
 |------------------------|-------|-------|-----------|------------|
@@ -423,11 +381,9 @@ Copy Text
 | microsoft/phi-2        | 0.560 | 0.613 | 0.682     | 0.447      |
 ```
 
-### [Workflow 4: Evaluate with vLLM (faster inference)](#workflow-4-evaluate-with-vllm-faster-inference)Copy Anchor Link
+### Workflow 4: Evaluate with vLLM (faster inference)
 
 Use vLLM backend for 5-10x faster evaluation.
-
-Copy Text
 
 ```
 vLLM Evaluation:
@@ -438,15 +394,11 @@ vLLM Evaluation:
 
 **Step 1: Install vLLM**
 
-Copy Text
-
 ```
 pip install vllm
 ```
 
 **Step 2: Configure vLLM backend**
-
-Copy Text
 
 ```
 lm_eval --model vllm \
@@ -458,8 +410,6 @@ lm_eval --model vllm \
 **Step 3: Run evaluation**
 
 vLLM is 5-10× faster than standard HuggingFace:
-
-Copy Text
 
 ```
 # Standard HF: ~2 hours for MMLU on 7B model
@@ -475,7 +425,7 @@ lm_eval --model vllm \
   --batch_size auto
 ```
 
-## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
+## When to use vs alternatives
 
 **Use lm-evaluation-harness when:**
 
@@ -492,13 +442,11 @@ lm_eval --model vllm \
 -   **MT-Bench**: Conversational multi-turn evaluation
 -   **Custom scripts**: Domain-specific evaluation
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 **Issue: Evaluation too slow**
 
 Use vLLM backend:
-
-Copy Text
 
 ```
 lm_eval --model vllm \
@@ -507,15 +455,11 @@ lm_eval --model vllm \
 
 Or reduce fewshot examples:
 
-Copy Text
-
 ```
 --num_fewshot 0  # Instead of 5
 ```
 
 Or evaluate subset of MMLU:
-
-Copy Text
 
 ```
 --tasks mmlu_stem  # Only STEM subjects
@@ -525,23 +469,17 @@ Copy Text
 
 Reduce batch size:
 
-Copy Text
-
 ```
 --batch_size 1  # Or --batch_size auto
 ```
 
 Use quantization:
 
-Copy Text
-
 ```
 --model_args pretrained=model-name,load_in_8bit=True
 ```
 
 Enable CPU offloading:
-
-Copy Text
 
 ```
 --model_args pretrained=model-name,device_map=auto,offload_folder=offload
@@ -551,23 +489,17 @@ Copy Text
 
 Check fewshot count:
 
-Copy Text
-
 ```
 --num_fewshot 5  # Most papers use 5-shot
 ```
 
 Check exact task name:
 
-Copy Text
-
 ```
 --tasks mmlu  # Not mmlu_direct or mmlu_fewshot
 ```
 
 Verify model and tokenizer match:
-
-Copy Text
 
 ```
 --model_args pretrained=model-name,tokenizer=same-model-name
@@ -576,8 +508,6 @@ Copy Text
 **Issue: HumanEval not executing code**
 
 Code-executing tasks (HumanEval, MBPP, etc.) are gated behind an explicit confirmation flag — you must pass `--confirm_run_unsafe_code` to run them:
-
-Copy Text
 
 ```
 lm_eval --model hf \
@@ -588,7 +518,7 @@ lm_eval --model hf \
 
 Without this flag lm-eval refuses to run the task rather than silently skipping code execution.
 
-## [Advanced topics](#advanced-topics)Copy Anchor Link
+## Advanced topics
 
 **Benchmark descriptions**: See [references/benchmark-guide.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/benchmark-guide.md) for detailed description of all 60+ tasks, what they measure, and interpretation.
 
@@ -598,7 +528,7 @@ Without this flag lm-eval refuses to run the task rather than silently skipping 
 
 **Multi-GPU strategies**: See [references/distributed-eval.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/evaluation/evaluating-llms-harness/references/distributed-eval.md) for data parallel and tensor parallel evaluation.
 
-## [Hardware requirements](#hardware-requirements)Copy Anchor Link
+## Hardware requirements
 
 -   **GPU**: NVIDIA (CUDA 11.8+), works on CPU (very slow)
 -   **VRAM**:
@@ -611,11 +541,9 @@ Without this flag lm-eval refuses to run the task rather than silently skipping 
     -   MMLU (full): 2 hours
     -   HumanEval: 20 minutes
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   GitHub: [https://github.com/EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
 -   Docs: [https://github.com/EleutherAI/lm-evaluation-harness/tree/main/docs](https://github.com/EleutherAI/lm-evaluation-harness/tree/main/docs)
 -   Task library: 60+ tasks including MMLU, GSM8K, HumanEval, TruthfulQA, HellaSwag, ARC, WinoGrande, etc.
 -   Leaderboard: [https://huggingface.co/spaces/HuggingFaceH4/open\_llm\_leaderboard](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard) (uses this harness)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-evaluation-evaluating-llms-harness.md)

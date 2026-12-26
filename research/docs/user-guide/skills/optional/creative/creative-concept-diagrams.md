@@ -1,12 +1,10 @@
-# Concept DiagramsCopy Anchor Link
+# Concept Diagrams
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-concept-diagrams
 
-Copy MarkdownOpen in AI
-
 Generate flat, minimal educational SVG visuals as HTML.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Related skills
 
 [`architecture-diagram`](/docs/user-guide/skills/bundled/creative/creative-architecture-diagram), [`excalidraw`](/docs/user-guide/skills/optional/creative/creative-excalidraw)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Concept Diagrams](#concept-diagrams-1)Copy Anchor Link
+# Concept Diagrams
 
 Generate production-quality SVG diagrams with a unified flat, minimal design system. Output is a single self-contained HTML file that renders identically in any modern browser, with automatic light/dark mode.
 
-## [Scope](#scope)Copy Anchor Link
+## Scope
 
 **Best suited for:**
 
@@ -71,7 +69,7 @@ Generate production-quality SVG diagrams with a unified flat, minimal design sys
 
 If a more specialized skill is available for the subject, prefer that. If none fits, this skill can serve as a general-purpose SVG diagram fallback — the output will carry the clean educational aesthetic described below, which is a reasonable default for almost any subject.
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
 1.  Decide on the diagram type (see Diagram Types below).
 2.  Lay out components using the Design System rules.
@@ -83,8 +81,6 @@ Optional: if the user wants a browsable gallery of multiple diagrams, see "Local
 
 Load the HTML template:
 
-Copy Text
-
 ```
 skill_view(name="concept-diagrams", file_path="templates/template.html")
 ```
@@ -93,16 +89,16 @@ The template embeds the full CSS design system (`c-*` color classes, text classe
 
 * * *
 
-## [Design System](#design-system)Copy Anchor Link
+## Design System
 
-### [Philosophy](#philosophy)Copy Anchor Link
+### Philosophy
 
 -   **Flat**: no gradients, drop shadows, blur, glow, or neon effects.
 -   **Minimal**: show the essential. No decorative icons inside boxes.
 -   **Consistent**: same colors, spacing, typography, and stroke widths across every diagram.
 -   **Dark-mode ready**: all colors auto-adapt via CSS classes — no per-mode SVG.
 
-### [Color Palette](#color-palette)Copy Anchor Link
+### Color Palette
 
 9 color ramps, each with 7 stops. Put the class name on a `<g>` or shape element; the template CSS handles both modes.
 
@@ -266,7 +262,7 @@ Class
 
 #501313
 
-#### [Color Assignment Rules](#color-assignment-rules)Copy Anchor Link
+#### Color Assignment Rules
 
 Color encodes **meaning**, not sequence. Never cycle through colors like a rainbow.
 
@@ -281,7 +277,7 @@ Light/dark stop mapping (handled by the template CSS — just use the class):
 -   Light mode: 50 fill + 600 stroke + 800 title / 600 subtitle
 -   Dark mode: 800 fill + 200 stroke + 100 title / 200 subtitle
 
-### [Typography](#typography)Copy Anchor Link
+### Typography
 
 Only two font sizes. No exceptions.
 
@@ -328,7 +324,7 @@ General text
 -   12px weight 400: ~6.5px per character
 -   Always verify: `box_width >= (char_count × px_per_char) + 48` (24px padding each side)
 
-### [Spacing & Layout](#spacing--layout)Copy Anchor Link
+### Spacing & Layout
 
 -   **ViewBox**: `viewBox="0 0 680 H"` where H = content height + 40px buffer.
 -   **Safe area**: x=40 to x=640, y=40 to y=(H-40).
@@ -340,17 +336,15 @@ General text
 -   **Container padding**: 20px minimum inside every container.
 -   **Max nesting**: 2-3 levels deep. Deeper gets unreadable at 680px width.
 
-### [Stroke & Shape](#stroke--shape)Copy Anchor Link
+### Stroke & Shape
 
 -   **Stroke width**: 0.5px on all node borders. Not 1px, not 2px.
 -   **Rect rounding**: `rx="8"` for nodes, `rx="12"` for inner containers, `rx="16"` to `rx="20"` for outer containers.
 -   **Connector paths**: MUST have `fill="none"`. SVG defaults to `fill: black` otherwise.
 
-### [Arrow Marker](#arrow-marker)Copy Anchor Link
+### Arrow Marker
 
 Include this `<defs>` block at the start of **every** SVG:
-
-Copy Text
 
 ```
 <defs>
@@ -364,7 +358,7 @@ Copy Text
 
 Use `marker-end="url(#arrow)"` on lines. The arrowhead inherits the line color via `context-stroke`.
 
-### [CSS Classes (Provided by the Template)](#css-classes-provided-by-the-template)Copy Anchor Link
+### CSS Classes (Provided by the Template)
 
 The template page provides:
 
@@ -376,11 +370,9 @@ You do **not** need to redefine these — just apply them in your SVG. The templ
 
 * * *
 
-## [SVG Boilerplate](#svg-boilerplate)Copy Anchor Link
+## SVG Boilerplate
 
 Every SVG inside the template page starts with this exact structure:
-
-Copy Text
 
 ```
 <svg width="100%" viewBox="0 0 680 {HEIGHT}" xmlns="http://www.w3.org/2000/svg">
@@ -399,11 +391,9 @@ Copy Text
 
 Replace `{HEIGHT}` with the actual computed height (last element bottom + 40px).
 
-### [Node Patterns](#node-patterns)Copy Anchor Link
+### Node Patterns
 
 **Single-line node (44px):**
-
-Copy Text
 
 ```
 <g class="node c-blue">
@@ -413,8 +403,6 @@ Copy Text
 ```
 
 **Two-line node (56px):**
-
-Copy Text
 
 ```
 <g class="node c-teal">
@@ -426,15 +414,11 @@ Copy Text
 
 **Connector (no label):**
 
-Copy Text
-
 ```
 <line x1="200" y1="76" x2="200" y2="120" class="arr" marker-end="url(#arrow)"/>
 ```
 
 **Container (dashed or solid):**
-
-Copy Text
 
 ```
 <g class="c-purple">
@@ -446,7 +430,7 @@ Copy Text
 
 * * *
 
-## [Diagram Types](#diagram-types)Copy Anchor Link
+## Diagram Types
 
 Choose the layout that fits the subject:
 
@@ -463,7 +447,7 @@ For physical, infrastructure, and dashboard diagrams, load the matching referenc
 
 * * *
 
-## [Validation Checklist](#validation-checklist)Copy Anchor Link
+## Validation Checklist
 
 Before finalizing any SVG, verify ALL of the following:
 
@@ -482,13 +466,11 @@ Before finalizing any SVG, verify ALL of the following:
 
 * * *
 
-## [Output & Preview](#output--preview)Copy Anchor Link
+## Output & Preview
 
-### [Default: standalone HTML file](#default-standalone-html-file)Copy Anchor Link
+### Default: standalone HTML file
 
 Write a single `.html` file the user can open directly. No server, no dependencies, works offline. Pattern:
-
-Copy Text
 
 ```
 # 1. Load the template
@@ -509,8 +491,6 @@ write_file("./sn2-mechanism.html", html)
 
 Tell the user how to open it:
 
-Copy Text
-
 ```
 # macOS
 open ./sn2-mechanism.html
@@ -518,7 +498,7 @@ open ./sn2-mechanism.html
 xdg-open ./sn2-mechanism.html
 ```
 
-### [Optional: local preview server (multi-diagram gallery)](#optional-local-preview-server-multi-diagram-gallery)Copy Anchor Link
+### Optional: local preview server (multi-diagram gallery)
 
 Only use this when the user explicitly wants a browsable gallery of multiple diagrams.
 
@@ -529,8 +509,6 @@ Only use this when the user explicitly wants a browsable gallery of multiple dia
 -   The server is optional and opt-in — prefer the standalone HTML file first.
 
 Recommended pattern (lets the OS pick a free ephemeral port):
-
-Copy Text
 
 ```
 # Put each diagram in its own folder under .diagrams/
@@ -550,7 +528,7 @@ If the user insists on a fixed port, use `127.0.0.1:<port>` — still never `0.0
 
 * * *
 
-## [Examples Reference](#examples-reference)Copy Anchor Link
+## Examples Reference
 
 The `examples/` directory ships 15 complete, tested diagrams. Browse them for working patterns before writing a new diagram of a similar type:
 
@@ -652,15 +630,13 @@ Grouped bars, dual axis
 
 Load any example with:
 
-Copy Text
-
 ```
 skill_view(name="concept-diagrams", file_path="examples/<filename>")
 ```
 
 * * *
 
-## [Quick Reference: What to Use When](#quick-reference-what-to-use-when)Copy Anchor Link
+## Quick Reference: What to Use When
 
 User says
 
@@ -757,5 +733,3 @@ walls, doors, proposed changes in dotted red
 Chemistry
 
 atoms, bonds, curved arrows, transition state, energy profile
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-concept-diagrams.md)

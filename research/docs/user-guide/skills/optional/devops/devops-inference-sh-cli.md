@@ -1,12 +1,10 @@
-# Inference Sh CliCopy Anchor Link
+# Inference Sh Cli
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/devops/devops-inference-sh-cli
 
-Copy MarkdownOpen in AI
-
 Run 150+ AI apps (image, video, LLM) via inference.sh CLI.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,19 +34,19 @@ Tags
 
 `AI`, `image-generation`, `video`, `LLM`, `search`, `inference`, `FLUX`, `Veo`, `Claude`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [inference.sh CLI](#inferencesh-cli)Copy Anchor Link
+# inference.sh CLI
 
 Run 150+ AI apps in the cloud with a simple CLI. No GPU required.
 
 All commands use the **terminal tool** to run `infsh` commands.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User asks to generate images (FLUX, Reve, Seedream, Grok, Gemini image)
 -   User asks to generate video (Veo, Wan, Seedance, OmniHuman)
@@ -57,19 +55,15 @@ All commands use the **terminal tool** to run `infsh` commands.
 -   User asks for AI-powered search (Tavily, Exa)
 -   User needs avatar/lipsync generation
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 The `infsh` CLI must be installed and authenticated. Check with:
-
-Copy Text
 
 ```
 infsh me
 ```
 
 If not installed:
-
-Copy Text
 
 ```
 curl -fsSL https://cli.inference.sh | sh
@@ -78,13 +72,11 @@ infsh login
 
 See `references/authentication.md` for full setup details.
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
-### [1\. Always Search First](#1-always-search-first)Copy Anchor Link
+### 1\. Always Search First
 
 Never guess app names — always search to find the correct app ID:
-
-Copy Text
 
 ```
 infsh app list --search flux
@@ -92,25 +84,21 @@ infsh app list --search video
 infsh app list --search image
 ```
 
-### [2\. Run an App](#2-run-an-app)Copy Anchor Link
+### 2\. Run an App
 
 Use the exact app ID from the search results. Always use `--json` for machine-readable output:
-
-Copy Text
 
 ```
 infsh app run <app-id> --input '{"prompt": "your prompt here"}' --json
 ```
 
-### [3\. Parse the Output](#3-parse-the-output)Copy Anchor Link
+### 3\. Parse the Output
 
 The JSON output contains URLs to generated media. Present these to the user with `MEDIA:<url>` for inline display.
 
-## [Common Commands](#common-commands)Copy Anchor Link
+## Common Commands
 
-### [Image Generation](#image-generation)Copy Anchor Link
-
-Copy Text
+### Image Generation
 
 ```
 # Search for image apps
@@ -129,9 +117,7 @@ infsh app run bytedance/seedream-5-lite --input '{"prompt": "nature scene"}' --j
 infsh app run xai/grok-imagine-image --input '{"prompt": "abstract art"}' --json
 ```
 
-### [Video Generation](#video-generation)Copy Anchor Link
-
-Copy Text
+### Video Generation
 
 ```
 # Search for video apps
@@ -147,11 +133,9 @@ infsh app run bytedance/seedance-1-5-pro --input '{"prompt": "dancing figure", "
 infsh app run falai/wan-2-5 --input '{"prompt": "person walking through city"}' --json
 ```
 
-### [Local File Uploads](#local-file-uploads)Copy Anchor Link
+### Local File Uploads
 
 The CLI automatically uploads local files when you provide a path:
-
-Copy Text
 
 ```
 # Upscale a local image
@@ -164,9 +148,7 @@ infsh app run falai/wan-2-5-i2v --input '{"image": "/path/to/image.png", "prompt
 infsh app run bytedance/omnihuman-1-5 --input '{"audio": "/path/to/audio.mp3", "image": "/path/to/face.jpg"}' --json
 ```
 
-### [Search & Research](#search--research)Copy Anchor Link
-
-Copy Text
+### Search & Research
 
 ```
 infsh app list --search search
@@ -174,9 +156,7 @@ infsh app run tavily/tavily-search --input '{"query": "latest AI news"}' --json
 infsh app run exa/exa-search --input '{"query": "machine learning papers"}' --json
 ```
 
-### [Other Categories](#other-categories)Copy Anchor Link
-
-Copy Text
+### Other Categories
 
 ```
 # 3D generation
@@ -189,7 +169,7 @@ infsh app list --search tts
 infsh app list --search twitter
 ```
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 1.  **Never guess app IDs** — always run `infsh app list --search <term>` first. App IDs change and new apps are added frequently.
 2.  **Always use `--json`** — raw output is hard to parse. The `--json` flag gives structured output with URLs.
@@ -197,11 +177,9 @@ infsh app list --search twitter
 4.  **Long-running apps** — video generation can take 30-120 seconds. The terminal tool timeout should be sufficient, but warn the user it may take a moment.
 5.  **Input format** — the `--input` flag takes a JSON string. Make sure to properly escape quotes.
 
-## [Reference Docs](#reference-docs)Copy Anchor Link
+## Reference Docs
 
 -   `references/authentication.md` — Setup, login, API keys
 -   `references/app-discovery.md` — Searching and browsing the app catalog
 -   `references/running-apps.md` — Running apps, input formats, output handling
 -   `references/cli-reference.md` — Complete CLI command reference
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/devops/devops-inference-sh-cli.md)

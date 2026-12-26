@@ -1,8 +1,6 @@
-# Tools RuntimeCopy Anchor Link
+# Tools Runtime
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/tools-runtime
-
-Copy MarkdownOpen in AI
 
 Hermes tools are self-registering functions grouped into toolsets and executed through a central registry/dispatch system.
 
@@ -15,17 +13,15 @@ Primary files:
 -   `tools/terminal_tool.py`
 -   `terminal_backends/*`
 
-## [Tool registration model](#tool-registration-model)Copy Anchor Link
+## Tool registration model
 
 Each tool module calls `registry.register(...)` at import time.
 
 `tools/schemas.py` is responsible for importing/discovering tool modules and building the schema list used by the model; `tools/calls.py` runs one tool call.
 
-### [How `registry.register()` works](#how-registryregister-works)Copy Anchor Link
+### How `registry.register()` works
 
 Every tool file in `tools/` calls `registry.register()` at module level to declare itself. The function signature is:
-
-Copy Text
 
 ```
 registry.register(
@@ -45,11 +41,9 @@ Each call creates a `ToolEntry` stored in the singleton `ToolRegistry._tools` di
 
 `schema["description"]` is the authoritative model-facing description. The separate `description=` argument populates `ToolEntry.description`; when it is omitted, the registry metadata falls back to the schema description. `get_definitions()` builds the OpenAI function definition from `entry.schema` and does not copy `entry.description` into a schema that lacks `description`. Therefore, `description=` alone does not describe the tool to the model, and when both values differ the model sees the schema value. Prefer defining the description once in the schema unless a registry consumer intentionally needs different metadata.
 
-### [Discovery: `discover_builtin_tools()`](#discovery-discover_builtin_tools)Copy Anchor Link
+### Discovery: `discover_builtin_tools()`
 
 When `tools/schemas.py` is imported, it calls `discover_builtin_tools()` from `tools/registry.py`. This function imports every module named in `_TOOL_MODULES`, the list of built-in tool modules, in order:
-
-Copy Text
 
 ```
 # tools/registry.py (simplified)
@@ -69,7 +63,7 @@ After core tool discovery, MCP tools and plugin tools are also discovered:
 1.  **MCP tools** — `tools.mcp.manager.discover_mcp_tools()` reads MCP server config and registers tools from external servers.
 2.  **Plugin tools** — `hermes_cli.plugins.discover_plugins()` loads user/project/pip plugins that may register additional tools.
 
-## [Tool availability checking (`check_fn`)](#tool-availability-checking-check_fn)Copy Anchor Link
+## Tool availability checking (`check_fn`)
 
 Each tool can optionally provide a `check_fn` — a callable that returns `True` when the tool is available and `False` otherwise. Typical checks include:
 
@@ -78,8 +72,6 @@ Each tool can optionally provide a `check_fn` — a callable that returns `True`
 -   **Dependency installed** — e.g., verifying `browser-harness` is importable for `browser_exec`
 
 When `registry.get_definitions()` builds the schema list for the model, it runs each tool's `check_fn()`:
-
-Copy Text
 
 ```
 # Simplified from registry.py
@@ -98,7 +90,7 @@ Key behaviors:
 -   Exceptions in `check_fn()` are treated as "unavailable" (fail-safe).
 -   The `is_toolset_available()` method checks whether a toolset's `check_fn` passes, used for UI display and toolset resolution.
 
-## [Toolset resolution](#toolset-resolution)Copy Anchor Link
+## Toolset resolution
 
 Toolsets are named bundles of tools. Hermes resolves them through:
 
@@ -107,7 +99,7 @@ Toolsets are named bundles of tools. Hermes resolves them through:
 -   dynamic MCP toolsets
 -   curated special-purpose sets like `hermes-acp`
 
-### [How `get_tool_definitions()` filters tools](#how-get_tool_definitions-filters-tools)Copy Anchor Link
+### How `get_tool_definitions()` filters tools
 
 The main entry point is `tools.schemas.get_tool_definitions(enabled_toolsets, disabled_toolsets, quiet_mode)`:
 
@@ -122,19 +114,17 @@ The main entry point is `tools.schemas.get_tool_definitions(enabled_toolsets, di
 5.  **Dynamic schema patching** — after filtering, schemas such as `execute_code`, `browser_cdp` and `delegate_task` are dynamically adjusted to only reference tools that actually passed filtering (prevents model hallucination of unavailable tools).
     
 
-### [Legacy toolset names](#legacy-toolset-names)Copy Anchor Link
+### Legacy toolset names
 
 Old toolset names with `_tools` suffixes (e.g., `web_tools`, `terminal_tools`) are mapped to their modern tool names via `_LEGACY_TOOLSET_MAP` for backward compatibility.
 
-## [Dispatch](#dispatch)Copy Anchor Link
+## Dispatch
 
 At runtime, tools are dispatched through the central registry, with agent-loop exceptions for some agent-level tools such as memory/todo/session-search handling.
 
-### [Dispatch flow: model tool\_call → handler execution](#dispatch-flow-model-tool_call--handler-execution)Copy Anchor Link
+### Dispatch flow: model tool\_call → handler execution
 
 When the model returns a `tool_call`, the flow is:
-
-Copy Text
 
 ```
 Model response with tool_call
@@ -159,7 +149,7 @@ Return result string (or JSON error)
 [Plugin post-hook] → invoke_hook("post_tool_call", ...)
 ```
 
-### [Error wrapping](#error-wrapping)Copy Anchor Link
+### Error wrapping
 
 All tool execution is wrapped in error handling at two levels:
 
@@ -170,7 +160,7 @@ All tool execution is wrapped in error handling at two levels:
 
 This ensures the model always receives a well-formed JSON string, never an unhandled exception.
 
-### [Agent-loop tools](#agent-loop-tools)Copy Anchor Link
+### Agent-loop tools
 
 Four tools are intercepted before registry dispatch because they need agent-level state (TodoStore, MemoryStore, etc.):
 
@@ -181,7 +171,7 @@ Four tools are intercepted before registry dispatch because they need agent-leve
 
 These tools' schemas are still registered in the registry (for `get_tool_definitions`), but their handlers return a stub error if dispatch somehow reaches them directly.
 
-### [Async bridging](#async-bridging)Copy Anchor Link
+### Async bridging
 
 When a tool handler is async, `run_async()` bridges it to the sync dispatch path:
 
@@ -189,7 +179,7 @@ When a tool handler is async, `run_async()` bridges it to the sync dispatch path
 -   **Gateway path (running loop)** — spins up a disposable thread with `asyncio.run()`
 -   **Worker threads (parallel tools)** — uses per-thread persistent loops stored in thread-local storage
 
-## [The DANGEROUS\_PATTERNS approval flow](#the-dangerous_patterns-approval-flow)Copy Anchor Link
+## The DANGEROUS\_PATTERNS approval flow
 
 The terminal tool integrates a dangerous-command approval system defined in `approval/gate.py`:
 
@@ -214,7 +204,7 @@ The terminal tool integrates a dangerous-command approval system defined in `app
 5.  **Permanent allowlist** — the "allow permanently" option writes the pattern to `config.yaml`'s `command_allowlist`, persisting across sessions.
     
 
-## [Terminal/runtime environments](#terminalruntime-environments)Copy Anchor Link
+## Terminal/runtime environments
 
 The terminal system supports multiple backends:
 
@@ -235,7 +225,7 @@ It also supports:
 
 `terminal_backends/process_registry_checkpoint.py` owns running-process checkpoints and PID-safe adoption. Completed output is separate: `terminal_backends/process_registry_results.py` writes one atomic, redacted receipt per process under the agent's `logs/process-results/`. Producers cannot overwrite another parent's results by rewriting the shared PID checkpoint. The registry persists the receipt before releasing its completion event; one-shot linger waits on that event. The existing process query methods load retained snapshots without adopting PIDs or enqueuing notifications. Reads require the commissioning durable session or its compression continuation; knowing a handle alone does not authorize a retained result read. The registry captures that owner before starting any output reader, including on CLI and non-notifying processes, and preserves the producer's agent context in reader threads. Receipt redaction is forced independently of live-output opt-out; retention is bounded by age and count.
 
-## [Concurrency](#concurrency)Copy Anchor Link
+## Concurrency
 
 Tool calls may execute sequentially or concurrently depending on the tool mix and interaction requirements.
 
@@ -243,11 +233,9 @@ Tool calls may execute sequentially or concurrently depending on the tool mix an
 
 Malformed arguments are judged per call id (`agent/turn_tool_validation.py::validate_tool_calls`), never by tool name, since two calls may share a name. When a fully received answer (not a length cutoff) has broken JSON only in calls whose well-formed siblings are all no-effect reads, the batch runs as emitted: the reads run once and each broken call gets its own "not executed" result. If any sibling may have a side effect, the whole answer is retried, so nothing runs from it; after the retries run out, only the broken call ids get the invalid-JSON error and the rest are skipped. On the streaming route, `agent/chat_completion_helpers.py::_StreamingCall._assemble_tool_calls` treats a call as cut off only when the stream ended without a finish reason or its arguments do not end in `}` or `]`; a call that arrived whole with a syntax error reaches this same per-id check instead of the output-length path.
 
-## [Related docs](#related-docs)Copy Anchor Link
+## Related docs
 
 -   [Toolsets Reference](/docs/reference/toolsets-reference)
 -   [Built-in Tools Reference](/docs/reference/tools-reference)
 -   [Agent Loop Internals](/docs/developer-guide/agent-loop)
 -   [ACP Internals](/docs/developer-guide/acp-internals)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/tools-runtime.md)

@@ -1,12 +1,10 @@
-# Unreal McpCopy Anchor Link
+# Unreal Mcp
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-unreal-mcp
 
-Copy MarkdownOpen in AI
-
 Automate Unreal Engine editor scenes, actors, and renders.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,36 +34,34 @@ Tags
 
 `unreal`, `unreal-engine`, `ue5`, `3d`, `mcp`, `scenes`, `cinematics`, `lighting`, `gamedev`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Unreal Engine MCP Skill](#unreal-engine-mcp-skill)Copy Anchor Link
+# Unreal Engine MCP Skill
 
 Companion skill for an `unreal-engine` MCP server in Hermes. The MCP server (Epic's official, experimental "Unreal MCP" plugin, internal id `ModelContextProtocol`) runs INSIDE the Unreal Editor process and exposes editor functionality as typed tools. This skill teaches how to drive it well: discovering the live tool surface, sequencing calls safely, translating plain-English asks into scenes that actually look good, and verifying work visually. The user should never need to touch the editor beyond launching it.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Use when the user wants anything done in Unreal Engine: build or dress a level, spawn/move/delete actors, set up lighting and atmosphere, create or tune material instances, frame a camera shot, capture screenshots or renders, import assets, inspect the scene or UI, run automation tests, or script the editor. Works for single actions ("make the sun golden hour") and for complete multi-step projects ("build me a moody forest clearing with a campfire and render a shot of it").
 
 Don't use for: DCC-style mesh modeling/sculpting (model in Blender and import the result), or for editing Unreal C++ project source (that's normal code work — use the terminal; this skill is about the live editor).
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 Two halves, in this order: the editor side must be up before Hermes connects.
 
-### [One-time, editor side](#one-time-editor-side)Copy Anchor Link
+### One-time, editor side
 
 1.  Unreal Editor **5.8+** with a project open. (macOS: full Xcode must be installed and its license accepted — the editor exits on first launch without it; see pitfalls.)
 2.  **Edit > Plugins** — enable **Unreal MCP** (its Toolset Registry dependency auto-enables). Restart the editor when prompted.
 3.  The typed toolsets ship separately from the server: also enable the **AllToolsets** plugin in the same Plugins browser. Unreal MCP ships NO tools itself — AllToolsets provides the shipped toolsets (SceneTools, ActorTools, MaterialInstanceTools, ObjectTools, …); skip it and the server connects but the agent has nothing to call.
 4.  **Edit > Editor Preferences > General > Model Context Protocol** — enable **Auto Start Server**. Default bind is `http://127.0.0.1:8000/mcp` (port/path configurable in the same panel; server name is `unreal-mcp`). To start manually instead, run `ModelContextProtocol.StartServer` in the editor console (backtick key).
 
-### [One-time, Hermes side](#one-time-hermes-side)Copy Anchor Link
-
-Copy Text
+### One-time, Hermes side
 
 ```
 hermes mcp add unreal-engine --url http://127.0.0.1:8000/mcp
@@ -75,13 +71,13 @@ Answer "no" when it asks whether the server needs authentication: the editor-emb
 
 Do NOT use `ModelContextProtocol.GenerateClientConfig` for Hermes — that writes `.mcp.json`\-style files for Claude Code/Cursor/etc. Hermes connects from `config.yaml` via that `mcp_servers.unreal-engine` entry.
 
-### [Every session](#every-session)Copy Anchor Link
+### Every session
 
 1.  Launch Unreal Editor, wait for the project to finish loading; confirm the server started (Output Log shows the bind address, or run `ModelContextProtocol.StartServer` manually).
 2.  Start the Hermes session. Tools register as `mcp_unreal_engine_*`. If they're missing: editor wasn't up first — start it, then open a new Hermes session.
 3.  Sanity check: call `mcp_unreal_engine_list_toolsets` and confirm toolsets come back.
 
-## [The Tool Surface: Discovery, Not a Fixed List](#the-tool-surface-discovery-not-a-fixed-list)Copy Anchor Link
+## The Tool Surface: Discovery, Not a Fixed List
 
 By default the plugin runs in **tool-search mode**: `tools/list` returns only three meta-tools, and every real tool is reached through them. Through Hermes they appear as:
 
@@ -113,7 +109,7 @@ The alternative eager mode (`Enable Tool Search` off in Editor Preferences) adve
 
 See `references/tool-surface.md` for the shipped toolset catalog, authoring custom toolsets, and the full plugin configuration/console-command reference.
 
-## [Operating Loop](#operating-loop)Copy Anchor Link
+## Operating Loop
 
 Every Unreal task follows the same loop:
 
@@ -132,7 +128,7 @@ Rules of the world while you work:
 -   Actor **labels** (what you see in the Outliner, settable, non-unique) are not actor **names** (internal, unique). Prefer resolving actors by label/class queries, then hold on to whatever handle the tool returns.
 -   Prefer physically-plausible lighting values (lux/candela/Kelvin) over arbitrary brightness numbers — but FIRST read the existing sun's intensity to learn the scene's calibration convention; template worlds are often calibrated around `intensity: 10`, and physical values blow them out (`references/scene-craft.md` has the numbers, `references/pitfalls.md` #12b has the calibration rule).
 
-## [From Plain English to a Scene](#from-plain-english-to-a-scene)Copy Anchor Link
+## From Plain English to a Scene
 
 The user gives intent, not specs. Translate before you build:
 
@@ -144,7 +140,7 @@ The user gives intent, not specs. Translate before you build:
 
 `references/recipes.md` has complete worked builds (exterior daylight scene, moody interior, golden-hour cinematic + render, asset import & placement) with the exact call sequences and values.
 
-## [Reference Files](#reference-files)Copy Anchor Link
+## Reference Files
 
 Load on demand; keep SKILL.md-level rules in mind throughout.
 
@@ -172,7 +168,7 @@ End-to-end worked builds with exact call sequences
 
 Setup, runtime, and workflow pitfalls with fixes — read before your first session and whenever something misbehaves
 
-## [Pitfalls (top of mind — full list in references/pitfalls.md)](#pitfalls-top-of-mind--full-list-in-referencespitfallsmd)Copy Anchor Link
+## Pitfalls (top of mind — full list in references/pitfalls.md)
 
 -   **Start order matters.** Editor + server up first, then the Hermes session. Missing `mcp_unreal_engine_*` tools = wrong order.
 -   **One call at a time.** Serial game thread; no batching, no overlap.
@@ -184,7 +180,7 @@ Setup, runtime, and workflow pitfalls with fixes — read before your first sess
 -   **Don't expose the server beyond localhost.** Loopback-only, no auth, by design. Never suggest binding it wider.
 -   **Licensing note.** The server logs on start: data transmitted via the plugin to a connected LLM service is Licensed Technology under the UE EULA (§6(e)) — the user is responsible for ensuring their LLM provider doesn't train on it. Surface this if the user asks about data handling.
 
-## [Verification Checklist](#verification-checklist)Copy Anchor Link
+## Verification Checklist
 
 -    `list_toolsets` returns toolsets at session start (connection healthy)
 -    Scene state queried before first edit (never assumed empty)
@@ -192,5 +188,3 @@ Setup, runtime, and workflow pitfalls with fixes — read before your first sess
 -    Level/dirty packages saved after each milestone and at the end
 -    Deliverables exist on disk (screenshot/render paths confirmed) and are reported to the user with absolute paths
 -    Editor left in a clean state: no pending modal, no unsaved surprise, user told exactly what was created/changed and where
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-unreal-mcp.md)

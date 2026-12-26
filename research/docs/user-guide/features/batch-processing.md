@@ -1,18 +1,14 @@
-# Batch ProcessingCopy Anchor Link
+# Batch Processing
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/batch-processing
 
-Copy MarkdownOpen in AI
-
 Batch processing lets you run the Hermes agent across hundreds or thousands of prompts in parallel, generating structured trajectory data. This is primarily used for **training data generation** — producing ShareGPT-format trajectories with tool usage statistics that can be used for fine-tuning or evaluation.
 
-## [Overview](#overview)Copy Anchor Link
+## Overview
 
 The batch runner (`batch_runner.py`) processes a JSONL dataset of prompts, running each through a full agent session with tool access. Each prompt gets its own isolated environment. The output is structured trajectory data with full conversation history, tool call statistics, and reasoning coverage metrics.
 
-## [Quick Start](#quick-start)Copy Anchor Link
-
-Copy Text
+## Quick Start
 
 ```
 # Basic batch run
@@ -38,11 +34,9 @@ Predictable cost at scale
 
 Batch runs spin up many concurrent agent sessions, each making model calls and tool calls. A [Nous Portal](/docs/user-guide/features/tool-gateway) subscription bundles model access plus web search, image gen, TTS, and cloud browsers under one bill — useful when you want stable cost-per-trajectory without juggling rate limits across five vendor accounts. Set up with `hermes setup --portal`, then point `--model` at a Nous model.
 
-## [Dataset Format](#dataset-format)Copy Anchor Link
+## Dataset Format
 
 The input dataset is a JSONL file (one JSON object per line). Each entry must have a `prompt` field:
-
-Copy Text
 
 ```
 {"prompt": "Write a Python function that finds the longest palindromic substring"}
@@ -55,7 +49,7 @@ Entries can optionally include:
 -   `image` or `docker_image`: A container image to use for this prompt's sandbox (works with Docker, Modal, Daytona and plugin backends such as Singularity)
 -   `cwd`: Working directory override for the task's terminal session
 
-## [Configuration Options](#configuration-options)Copy Anchor Link
+## Configuration Options
 
 Parameter
 
@@ -135,7 +129,7 @@ all
 
 Only process first N samples from dataset
 
-### [Provider Routing (OpenRouter)](#provider-routing-openrouter)Copy Anchor Link
+### Provider Routing (OpenRouter)
 
 Parameter
 
@@ -157,7 +151,7 @@ Comma-separated preferred provider order
 
 Sort by `"price"`, `"throughput"`, or `"latency"`
 
-### [Reasoning Control](#reasoning-control)Copy Anchor Link
+### Reasoning Control
 
 Parameter
 
@@ -171,7 +165,7 @@ Reasoning effort: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `u
 
 Completely disable reasoning/thinking tokens
 
-### [Advanced Options](#advanced-options)Copy Anchor Link
+### Advanced Options
 
 Parameter
 
@@ -189,17 +183,15 @@ Characters to show in log previews (default: 100)
 
 Path to JSON file with prefill messages for few-shot priming
 
-## [Toolset Distributions](#toolset-distributions)Copy Anchor Link
+## Toolset Distributions
 
 Each prompt gets a randomly sampled set of toolsets from a **distribution**. This ensures training data covers diverse tool combinations. Use `--list_distributions` to see all available distributions.
 
 In the current implementation, distributions assign a probability to **each individual toolset**. The sampler flips each toolset independently, then guarantees that at least one toolset is enabled. This is different from a hand-authored table of prebuilt combinations.
 
-## [Output Format](#output-format)Copy Anchor Link
+## Output Format
 
 All output goes to `data/<run_name>/`:
-
-Copy Text
 
 ```
 data/my_run/
@@ -211,11 +203,9 @@ data/my_run/
 └── statistics.json       # Aggregate tool usage stats
 ```
 
-### [Trajectory Format](#trajectory-format)Copy Anchor Link
+### Trajectory Format
 
 Each line in `trajectories.jsonl` is a JSON object:
-
-Copy Text
 
 ```
 {
@@ -249,7 +239,7 @@ Copy Text
 
 The `conversations` field uses a ShareGPT-like format with `from` and `value` fields. Tool stats are normalized to include all possible tools with zero defaults, ensuring consistent schema across entries for HuggingFace datasets compatibility.
 
-## [Checkpointing](#checkpointing)Copy Anchor Link
+## Checkpointing
 
 The batch runner has robust checkpointing for fault tolerance:
 
@@ -258,7 +248,7 @@ The batch runner has robust checkpointing for fault tolerance:
 -   **Failed prompts:** Only successfully completed prompts are marked as done — failed prompts will be retried on resume
 -   **Batch merging:** On completion, all batch files (including from previous runs) are merged into a single `trajectories.jsonl`
 
-### [How Resume Works](#how-resume-works)Copy Anchor Link
+### How Resume Works
 
 1.  Scan all `batch_*.jsonl` files for completed prompts (by content matching)
 2.  Filter the dataset to exclude already-completed prompts
@@ -266,7 +256,7 @@ The batch runner has robust checkpointing for fault tolerance:
 4.  Process only the remaining prompts
 5.  Merge all batch files (old + new) into final output
 
-## [Quality Filtering](#quality-filtering)Copy Anchor Link
+## Quality Filtering
 
 The batch runner applies automatic quality filtering:
 
@@ -274,7 +264,7 @@ The batch runner applies automatic quality filtering:
 -   **Corrupted entry filter:** Entries with hallucinated tool names (not in the valid tool list) are filtered out during the final merge
 -   **Reasoning statistics:** Tracks percentage of turns with/without reasoning across the entire run
 
-## [Statistics](#statistics)Copy Anchor Link
+## Statistics
 
 After completion, the runner prints comprehensive statistics:
 
@@ -285,13 +275,11 @@ After completion, the runner prints comprehensive statistics:
 
 Statistics are also saved to `statistics.json` for programmatic analysis.
 
-## [Use Cases](#use-cases)Copy Anchor Link
+## Use Cases
 
-### [Training Data Generation](#training-data-generation)Copy Anchor Link
+### Training Data Generation
 
 Generate diverse tool-use trajectories for fine-tuning:
-
-Copy Text
 
 ```
 python batch_runner.py \
@@ -304,11 +292,9 @@ python batch_runner.py \
     --max_turns=15
 ```
 
-### [Model Evaluation](#model-evaluation)Copy Anchor Link
+### Model Evaluation
 
 Evaluate how well a model uses tools across standardized prompts:
-
-Copy Text
 
 ```
 python batch_runner.py \
@@ -320,11 +306,9 @@ python batch_runner.py \
     --max_turns=10
 ```
 
-### [Per-Prompt Container Images](#per-prompt-container-images)Copy Anchor Link
+### Per-Prompt Container Images
 
 For benchmarks requiring specific environments, each prompt can specify its own container image:
-
-Copy Text
 
 ```
 {"prompt": "Install numpy and compute eigenvalues of a 3x3 matrix", "image": "python:3.11-slim"}
@@ -333,5 +317,3 @@ Copy Text
 ```
 
 The batch runner verifies Docker images are accessible before running each prompt.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/batch-processing.md)

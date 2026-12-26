@@ -1,12 +1,10 @@
-# SlimeCopy Anchor Link
+# Slime
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-slime
 
-Copy MarkdownOpen in AI
-
 RL post-training for LLMs with Megatron and SGLang.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Tags
 
 `Reinforcement Learning`, `Megatron-LM`, `SGLang`, `GRPO`, `Post-Training`, `GLM`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [slime: LLM Post-Training Framework for RL Scaling](#slime-llm-post-training-framework-for-rl-scaling)Copy Anchor Link
+# slime: LLM Post-Training Framework for RL Scaling
 
 slime is an LLM post-training framework from Tsinghua's THUDM team, powering GLM-4.5, GLM-4.6, and GLM-4.7. It connects Megatron-LM for training with SGLang for high-throughput rollout generation.
 
-## [When to Use slime](#when-to-use-slime)Copy Anchor Link
+## When to Use slime
 
 **Choose slime when you need:**
 
@@ -65,16 +63,14 @@ slime is an LLM post-training framework from Tsinghua's THUDM team, powering GLM
 -   You want flexible backend swapping → use **verl**
 -   You need PyTorch-native abstractions → use **torchforge**
 
-## [Key Features](#key-features)Copy Anchor Link
+## Key Features
 
 -   **Training**: Megatron-LM with full parallelism support (TP, PP, DP, SP)
 -   **Rollout**: SGLang-based high-throughput generation with router
 -   **Data Buffer**: Flexible prompt management and sample storage
 -   **Models**: GLM-4.x, Qwen3, DeepSeek V3/R1, Llama 3
 
-## [Architecture Overview](#architecture-overview)Copy Anchor Link
-
-Copy Text
+## Architecture Overview
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -92,9 +88,7 @@ Copy Text
 └─────────────────────────┘ └─────────────────────────────┘
 ```
 
-## [Installation](#installation)Copy Anchor Link
-
-Copy Text
+## Installation
 
 ```
 # Recommended: Docker
@@ -106,9 +100,7 @@ docker run --rm --gpus all --ipc=host --shm-size=16g \
 cd /root/slime && pip install -e . --no-deps
 ```
 
-### [From Source](#from-source)Copy Anchor Link
-
-Copy Text
+### From Source
 
 ```
 git clone https://github.com/THUDM/slime.git
@@ -117,9 +109,7 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## [Quick Start: GRPO Training](#quick-start-grpo-training)Copy Anchor Link
-
-Copy Text
+## Quick Start: GRPO Training
 
 ```
 # Source model configuration
@@ -142,19 +132,17 @@ python train.py \
 
 * * *
 
-## [Workflow 1: Standard GRPO Training](#workflow-1-standard-grpo-training)Copy Anchor Link
+## Workflow 1: Standard GRPO Training
 
 Use this workflow for training reasoning models with group-relative advantages.
 
-### [Prerequisites Checklist](#prerequisites-checklist)Copy Anchor Link
+### Prerequisites Checklist
 
 -    Docker environment or Megatron-LM + SGLang installed
 -    Model checkpoint (HuggingFace or Megatron format)
 -    Training data in JSONL format
 
-### [Step 1: Prepare Data](#step-1-prepare-data)Copy Anchor Link
-
-Copy Text
+### Step 1: Prepare Data
 
 ```
 # data.jsonl format
@@ -163,8 +151,6 @@ Copy Text
 ```
 
 Or with chat format:
-
-Copy Text
 
 ```
 {
@@ -176,11 +162,9 @@ Copy Text
 }
 ```
 
-### [Step 2: Configure Model](#step-2-configure-model)Copy Anchor Link
+### Step 2: Configure Model
 
 Choose a pre-configured model script:
-
-Copy Text
 
 ```
 # List available models
@@ -191,9 +175,7 @@ ls scripts/models/
 source scripts/models/qwen3-4B.sh
 ```
 
-### [Step 3: Launch Training](#step-3-launch-training)Copy Anchor Link
-
-Copy Text
+### Step 3: Launch Training
 
 ```
 python train.py \
@@ -216,7 +198,7 @@ python train.py \
     ${MODEL_ARGS[@]}
 ```
 
-### [Step 4: Monitor Training](#step-4-monitor-training)Copy Anchor Link
+### Step 4: Monitor Training
 
 -    Check TensorBoard: `tensorboard --logdir outputs/`
 -    Verify reward curves are increasing
@@ -224,19 +206,17 @@ python train.py \
 
 * * *
 
-## [Workflow 2: Asynchronous Training](#workflow-2-asynchronous-training)Copy Anchor Link
+## Workflow 2: Asynchronous Training
 
 Use async mode for higher throughput by overlapping rollout and training.
 
-### [When to Use Async](#when-to-use-async)Copy Anchor Link
+### When to Use Async
 
 -   Large models with long generation times
 -   High GPU idle time in synchronous mode
 -   Sufficient memory for buffering
 
-### [Launch Async Training](#launch-async-training)Copy Anchor Link
-
-Copy Text
+### Launch Async Training
 
 ```
 python train_async.py \
@@ -249,9 +229,7 @@ python train_async.py \
     ${MODEL_ARGS[@]}
 ```
 
-### [Async-Specific Parameters](#async-specific-parameters)Copy Anchor Link
-
-Copy Text
+### Async-Specific Parameters
 
 ```
 --async-buffer-size 4        # Number of rollouts to buffer
@@ -260,18 +238,16 @@ Copy Text
 
 * * *
 
-## [Workflow 3: Multi-Turn Agentic Training](#workflow-3-multi-turn-agentic-training)Copy Anchor Link
+## Workflow 3: Multi-Turn Agentic Training
 
 Use this workflow for training agents with tool use or multi-step reasoning.
 
-### [Prerequisites](#prerequisites)Copy Anchor Link
+### Prerequisites
 
 -    Custom generate function for multi-turn logic
 -    Tool/environment interface
 
-### [Step 1: Define Custom Generate Function](#step-1-define-custom-generate-function)Copy Anchor Link
-
-Copy Text
+### Step 1: Define Custom Generate Function
 
 ```
 # custom_generate.py
@@ -299,9 +275,7 @@ async def custom_generate(args, samples, evaluation=False):
     return samples
 ```
 
-### [Step 2: Launch with Custom Function](#step-2-launch-with-custom-function)Copy Anchor Link
-
-Copy Text
+### Step 2: Launch with Custom Function
 
 ```
 python train.py \
@@ -315,15 +289,13 @@ See `examples/search-r1/` for a complete multi-turn search example.
 
 * * *
 
-## [Configuration Reference](#configuration-reference)Copy Anchor Link
+## Configuration Reference
 
-### [Three Argument Categories](#three-argument-categories)Copy Anchor Link
+### Three Argument Categories
 
 slime uses three types of arguments:
 
 **1\. Megatron Arguments** (passed directly):
-
-Copy Text
 
 ```
 --tensor-model-parallel-size 2
@@ -334,8 +306,6 @@ Copy Text
 
 **2\. SGLang Arguments** (prefixed with `--sglang-`):
 
-Copy Text
-
 ```
 --sglang-mem-fraction-static 0.8
 --sglang-context-length 8192
@@ -343,8 +313,6 @@ Copy Text
 ```
 
 **3\. slime Arguments**:
-
-Copy Text
 
 ```
 # Resource allocation
@@ -370,9 +338,7 @@ Copy Text
 --kl-loss-coef 0.001
 ```
 
-### [Key Constraints](#key-constraints)Copy Anchor Link
-
-Copy Text
+### Key Constraints
 
 ```
 rollout_batch_size × n_samples_per_prompt = global_batch_size × num_steps_per_rollout
@@ -382,13 +348,11 @@ Example: 32 × 8 = 256 × 1
 
 * * *
 
-## [Data Buffer System](#data-buffer-system)Copy Anchor Link
+## Data Buffer System
 
 slime's data buffer enables flexible data management:
 
-### [Basic Data Source](#basic-data-source)Copy Anchor Link
-
-Copy Text
+### Basic Data Source
 
 ```
 class RolloutDataSource:
@@ -401,9 +365,7 @@ class RolloutDataSource:
         pass
 ```
 
-### [Buffered Data Source (Off-Policy)](#buffered-data-source-off-policy)Copy Anchor Link
-
-Copy Text
+### Buffered Data Source (Off-Policy)
 
 ```
 class RolloutDataSourceWithBuffer(RolloutDataSource):
@@ -421,15 +383,13 @@ class RolloutDataSourceWithBuffer(RolloutDataSource):
 
 * * *
 
-## [Common Issues and Solutions](#common-issues-and-solutions)Copy Anchor Link
+## Common Issues and Solutions
 
-### [Issue: SGLang Engine Crash](#issue-sglang-engine-crash)Copy Anchor Link
+### Issue: SGLang Engine Crash
 
 **Symptoms**: Inference engine dies mid-training
 
 **Solutions**:
-
-Copy Text
 
 ```
 # Enable fault tolerance
@@ -442,13 +402,11 @@ Copy Text
 --rollout-batch-size 16
 ```
 
-### [Issue: Weight Sync Timeout](#issue-weight-sync-timeout)Copy Anchor Link
+### Issue: Weight Sync Timeout
 
 **Symptoms**: Training hangs after rollout
 
 **Solutions**:
-
-Copy Text
 
 ```
 # Increase sync interval
@@ -458,13 +416,11 @@ Copy Text
 --colocate
 ```
 
-### [Issue: OOM During Training](#issue-oom-during-training)Copy Anchor Link
+### Issue: OOM During Training
 
 **Symptoms**: CUDA OOM in backward pass
 
 **Solutions**:
-
-Copy Text
 
 ```
 # Enable gradient checkpointing
@@ -477,13 +433,11 @@ Copy Text
 --sequence-parallel
 ```
 
-### [Issue: Slow Data Loading](#issue-slow-data-loading)Copy Anchor Link
+### Issue: Slow Data Loading
 
 **Symptoms**: GPU idle during data fetch
 
 **Solutions**:
-
-Copy Text
 
 ```
 # Increase data workers
@@ -495,7 +449,7 @@ Copy Text
 
 * * *
 
-## [Supported Models](#supported-models)Copy Anchor Link
+## Supported Models
 
 Model Family
 
@@ -525,13 +479,11 @@ Each model has pre-configured scripts in `scripts/models/`.
 
 * * *
 
-## [Advanced Topics](#advanced-topics)Copy Anchor Link
+## Advanced Topics
 
-### [Co-location Mode](#co-location-mode)Copy Anchor Link
+### Co-location Mode
 
 Share GPUs between training and inference to reduce memory:
-
-Copy Text
 
 ```
 python train.py \
@@ -541,9 +493,7 @@ python train.py \
     ${MODEL_ARGS[@]}
 ```
 
-### [Custom Reward Model](#custom-reward-model)Copy Anchor Link
-
-Copy Text
+### Custom Reward Model
 
 ```
 # custom_rm.py
@@ -557,15 +507,11 @@ class CustomRewardModel:
         return scores.tolist()
 ```
 
-Copy Text
-
 ```
 --custom-rm-path custom_rm.py
 ```
 
-### [Evaluation Multi-Task](#evaluation-multi-task)Copy Anchor Link
-
-Copy Text
+### Evaluation Multi-Task
 
 ```
 --eval-prompt-data aime /path/to/aime.jsonl \
@@ -575,11 +521,9 @@ Copy Text
 
 * * *
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   **Documentation**: [https://thudm.github.io/slime/](https://thudm.github.io/slime/)
 -   **GitHub**: [https://github.com/THUDM/slime](https://github.com/THUDM/slime)
 -   **Blog**: [https://lmsys.org/blog/2025-07-09-slime/](https://lmsys.org/blog/2025-07-09-slime/)
 -   **Examples**: See `examples/` directory for 14+ worked examples
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-slime.md)

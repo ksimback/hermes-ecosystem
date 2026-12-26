@@ -1,12 +1,10 @@
-# Parallel CliCopy Anchor Link
+# Parallel Cli
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-parallel-cli
 
-Copy MarkdownOpen in AI
-
 Agent-native web search, deep research, and enrichment.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`mcporter`](/docs/user-guide/skills/optional/mcp/mcp-mcporter)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Parallel CLI](#parallel-cli-1)Copy Anchor Link
+# Parallel CLI
 
 Use `parallel-cli` when the user explicitly wants Parallel, or when a terminal-native workflow would benefit from Parallel's vendor-specific stack for web search, extraction, deep research, enrichment, entity discovery, or monitoring.
 
@@ -66,7 +64,7 @@ Important expectations:
 -   Context chaining with `--previous-interaction-id`
 -   Search, extract, research, enrichment, entity discovery, and monitoring in one CLI
 
-## [When to use it](#when-to-use-it)Copy Anchor Link
+## When to use it
 
 Prefer this skill when:
 
@@ -77,37 +75,29 @@ Prefer this skill when:
 
 Prefer Hermes native `web_search` / `web_extract` for quick one-off lookups when Parallel is not specifically requested.
 
-## [Installation](#installation)Copy Anchor Link
+## Installation
 
 Try the least invasive install path available for the environment.
 
-### [Homebrew](#homebrew)Copy Anchor Link
-
-Copy Text
+### Homebrew
 
 ```
 brew install parallel-web/tap/parallel-cli
 ```
 
-### [npm](#npm)Copy Anchor Link
-
-Copy Text
+### npm
 
 ```
 npm install -g parallel-web-cli
 ```
 
-### [Python package](#python-package)Copy Anchor Link
-
-Copy Text
+### Python package
 
 ```
 pip install "parallel-web-tools[cli]"
 ```
 
-### [Standalone installer](#standalone-installer)Copy Anchor Link
-
-Copy Text
+### Standalone installer
 
 ```
 curl -fsSL https://parallel.ai/install.sh | bash
@@ -115,18 +105,14 @@ curl -fsSL https://parallel.ai/install.sh | bash
 
 If you want an isolated Python install, `pipx` can also work:
 
-Copy Text
-
 ```
 pipx install "parallel-web-tools[cli]"
 pipx ensurepath
 ```
 
-## [Authentication](#authentication)Copy Anchor Link
+## Authentication
 
 Interactive login:
-
-Copy Text
 
 ```
 parallel-cli login
@@ -134,15 +120,11 @@ parallel-cli login
 
 Headless / SSH / CI:
 
-Copy Text
-
 ```
 parallel-cli login --device
 ```
 
 API key environment variable:
-
-Copy Text
 
 ```
 export PARALLEL_API_KEY="***"
@@ -150,15 +132,13 @@ export PARALLEL_API_KEY="***"
 
 Verify current auth status:
 
-Copy Text
-
 ```
 parallel-cli auth
 ```
 
 If auth requires browser interaction, run with `pty=true`.
 
-## [Core rule set](#core-rule-set)Copy Anchor Link
+## Core rule set
 
 1.  Always prefer `--json` when you need machine-readable output.
 2.  Prefer explicit arguments and non-interactive flows.
@@ -168,9 +148,7 @@ If auth requires browser interaction, run with `pty=true`.
 6.  Use background processes only for genuinely long-running workflows; otherwise run in foreground.
 7.  Prefer Hermes native tools unless the user wants Parallel specifically or needs Parallel-only workflows.
 
-## [Quick reference](#quick-reference)Copy Anchor Link
-
-Copy Text
+## Quick reference
 
 ```
 parallel-cli
@@ -185,7 +163,7 @@ parallel-cli
 └── monitor create|list|get|update|delete|events|event-group|simulate
 ```
 
-## [Common flags and patterns](#common-flags-and-patterns)Copy Anchor Link
+## Common flags and patterns
 
 Commonly useful flags:
 
@@ -200,18 +178,14 @@ Commonly useful flags:
 
 Read from stdin when convenient:
 
-Copy Text
-
 ```
 echo "What is the latest funding for Anthropic?" | parallel-cli search - --json
 echo "Research question" | parallel-cli research run - --json
 ```
 
-## [Search](#search)Copy Anchor Link
+## Search
 
 Use for current web lookups with structured results.
-
-Copy Text
 
 ```
 parallel-cli search "What is Anthropic's latest AI model?" --json
@@ -230,8 +204,6 @@ Useful constraints:
 
 If you expect follow-up questions, save output:
 
-Copy Text
-
 ```
 parallel-cli search "latest React 19 changes" --json -o ~/.hermes/cache/scratch/react-19-search.json
 ```
@@ -243,11 +215,9 @@ When summarizing results:
 -   cite only returned sources
 -   avoid inventing URLs or source titles
 
-## [Extraction](#extraction)Copy Anchor Link
+## Extraction
 
 Use to pull clean content or markdown from a URL.
-
-Copy Text
 
 ```
 parallel-cli extract https://example.com --json
@@ -258,7 +228,7 @@ parallel-cli fetch https://example.com --json
 
 Use `--objective` when the page is broad and you only need one slice of information.
 
-## [Deep research](#deep-research)Copy Anchor Link
+## Deep research
 
 Use for deeper multi-step research tasks that may take time.
 
@@ -268,9 +238,7 @@ Common processor tiers:
 -   `core` / `pro` for more thorough synthesis
 -   `ultra` for the heaviest research jobs
 
-### [Synchronous](#synchronous)Copy Anchor Link
-
-Copy Text
+### Synchronous
 
 ```
 parallel-cli research run \
@@ -279,9 +247,7 @@ parallel-cli research run \
   --json
 ```
 
-### [Async launch + poll](#async-launch--poll)Copy Anchor Link
-
-Copy Text
+### Async launch + poll
 
 ```
 parallel-cli research run \
@@ -295,9 +261,7 @@ parallel-cli research poll trun_xxx --json
 parallel-cli research processors --json
 ```
 
-### [Context chaining / follow-up](#context-chaining--follow-up)Copy Anchor Link
-
-Copy Text
+### Context chaining / follow-up
 
 ```
 parallel-cli research run "What are the top AI coding agents?" --json
@@ -315,29 +279,23 @@ Recommended Hermes workflow:
 4.  later call `status` or `poll`
 5.  summarize the final report with citations from the returned sources
 
-## [Enrichment](#enrichment)Copy Anchor Link
+## Enrichment
 
 Use when the user has CSV/JSON/tabular inputs and wants additional columns inferred from web research.
 
-### [Suggest columns](#suggest-columns)Copy Anchor Link
-
-Copy Text
+### Suggest columns
 
 ```
 parallel-cli enrich suggest "Find the CEO and annual revenue" --json
 ```
 
-### [Plan a config](#plan-a-config)Copy Anchor Link
-
-Copy Text
+### Plan a config
 
 ```
 parallel-cli enrich plan -o config.yaml
 ```
 
-### [Inline data](#inline-data)Copy Anchor Link
-
-Copy Text
+### Inline data
 
 ```
 parallel-cli enrich run \
@@ -346,9 +304,7 @@ parallel-cli enrich run \
   --json
 ```
 
-### [Non-interactive file run](#non-interactive-file-run)Copy Anchor Link
-
-Copy Text
+### Non-interactive file run
 
 ```
 parallel-cli enrich run \
@@ -359,17 +315,13 @@ parallel-cli enrich run \
   --intent "Find the CEO and annual revenue"
 ```
 
-### [YAML config run](#yaml-config-run)Copy Anchor Link
-
-Copy Text
+### YAML config run
 
 ```
 parallel-cli enrich run config.yaml
 ```
 
-### [Status / polling](#status--polling)Copy Anchor Link
-
-Copy Text
+### Status / polling
 
 ```
 parallel-cli enrich status <task_group_id> --json
@@ -378,11 +330,9 @@ parallel-cli enrich poll <task_group_id> --json
 
 Use explicit JSON arrays for column definitions when operating non-interactively. Validate the output file before reporting success.
 
-## [FindAll](#findall)Copy Anchor Link
+## FindAll
 
 Use for web-scale entity discovery when the user wants a discovered dataset rather than a short answer.
-
-Copy Text
 
 ```
 parallel-cli findall run "Find AI coding agent startups with enterprise offerings" --json
@@ -395,11 +345,9 @@ parallel-cli findall schema <run_id> --json
 
 This is a better fit than ordinary search when the user wants a discovered set of entities that can be reviewed, filtered, or enriched later.
 
-## [Monitor](#monitor)Copy Anchor Link
+## Monitor
 
 Use for ongoing change detection over time.
-
-Copy Text
 
 ```
 parallel-cli monitor list --json
@@ -410,36 +358,34 @@ parallel-cli monitor delete <monitor_id> --json
 
 Creation is usually the sensitive part because cadence and delivery matter:
 
-Copy Text
-
 ```
 parallel-cli monitor create --help
 ```
 
 Use this when the user wants recurring tracking of a page or source rather than a one-time fetch.
 
-## [Recommended Hermes usage patterns](#recommended-hermes-usage-patterns)Copy Anchor Link
+## Recommended Hermes usage patterns
 
-### [Fast answer with citations](#fast-answer-with-citations)Copy Anchor Link
+### Fast answer with citations
 
 1.  Run `parallel-cli search ... --json`
 2.  Parse titles, URLs, dates, excerpts
 3.  Summarize with inline citations from the returned URLs only
 
-### [URL investigation](#url-investigation)Copy Anchor Link
+### URL investigation
 
 1.  Run `parallel-cli extract URL --json`
 2.  If needed, rerun with `--objective` or `--full-content`
 3.  Quote or summarize the extracted markdown
 
-### [Long research workflow](#long-research-workflow)Copy Anchor Link
+### Long research workflow
 
 1.  Run `parallel-cli research run ... --no-wait --json`
 2.  Store the returned ID
 3.  Continue other work or periodically poll
 4.  Summarize the final report with citations
 
-### [Structured enrichment workflow](#structured-enrichment-workflow)Copy Anchor Link
+### Structured enrichment workflow
 
 1.  Inspect the input file and columns
 2.  Use `enrich suggest` or provide explicit enriched columns
@@ -447,15 +393,13 @@ Use this when the user wants recurring tracking of a page or source rather than 
 4.  Poll for completion if needed
 5.  Validate the output file before reporting success
 
-### [Wide study (same questions across a fixed cohort)](#wide-study-same-questions-across-a-fixed-cohort)Copy Anchor Link
+### Wide study (same questions across a fixed cohort)
 
 Use this when the user names a list of entities (companies, products, papers) and wants the same facts for each, whether the work runs through `parallel-cli enrich`/`research`, `delegate_task` children, or native `web_search` passes. Never total worker outputs directly: aliases double-count, failed lookups vanish, and thin rows pass as answers.
 
 1.  Write the cohort first with `write_file`: one record per entity with a stable `id`, display `name` and known `aliases`; the `required_fields`; an ordered `maturity_levels` rubric if the study rates maturity; and the `evidence_floor` (minimum distinct source URLs per row). Shape: `scripts/cohort_table.py` docstring.
 2.  Fan out. For every worker result, failures included, append one JSONL record to a results file: `{"entity", "status": "ok"|"failed", "fields", "maturity", "sources", "error"}`. `sources` is a list of the http(s) URLs the worker actually returned; the script refuses anything else rather than counting it.
 3.  Reconcile before writing any total:
-    
-    Copy Text
     
     ```
     python3 SKILL_DIR/scripts/cohort_table.py --cohort cohort.json --results results.jsonl --retry-out retry.json
@@ -465,7 +409,7 @@ Use this when the user names a list of entities (companies, products, papers) an
 4.  If rows are unresolved, offer the user the targeted retry the script prints: it covers only the unresolved entities (`retry.json` carries each one's reason). After the retry, rerun step 3 with every results file (`--results first.jsonl --results retry-results.jsonl --retry-out retry.json`) so totals cover the whole cohort; a rubric-valid maturity from the retry replaces an off-rubric one, and `retry.json` is rewritten each run, so it is empty once every row is complete.
 5.  Report the script's headline totals and table as-is, and name every row still unresolved. Never round an unresolved row up to an answer.
 
-## [Error handling and exit codes](#error-handling-and-exit-codes)Copy Anchor Link
+## Error handling and exit codes
 
 The CLI documents these exit codes:
 
@@ -481,11 +425,9 @@ If you hit auth errors:
 2.  confirm `PARALLEL_API_KEY` or run `parallel-cli login` / `parallel-cli login --device`
 3.  verify `parallel-cli` is on `PATH`
 
-## [Maintenance](#maintenance)Copy Anchor Link
+## Maintenance
 
 Check current auth / install state:
-
-Copy Text
 
 ```
 parallel-cli auth
@@ -494,15 +436,13 @@ parallel-cli --help
 
 Update commands:
 
-Copy Text
-
 ```
 parallel-cli update
 pip install --upgrade parallel-web-tools
 parallel-cli config auto-update-check off
 ```
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   Do not omit `--json` unless the user explicitly wants human-formatted output.
 -   Do not cite sources not present in the CLI output.
@@ -512,5 +452,3 @@ parallel-cli config auto-update-check off
 -   Do not silently choose Parallel when Hermes native tools are already sufficient.
 -   In a wide study, do not count worker outputs as entities: reconcile with `scripts/cohort_table.py` first, or aliases double-count and failed lookups drop out of the denominator.
 -   Remember this is a vendor workflow that usually requires account auth and paid usage beyond the free tier.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-parallel-cli.md)

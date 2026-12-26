@@ -1,12 +1,10 @@
-# FindmyCopy Anchor Link
+# Findmy
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/apple/apple-findmy
 
-Copy MarkdownOpen in AI
-
 Track Apple devices/AirTags via FindMy.app on macOS.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,35 +34,33 @@ Tags
 
 `FindMy`, `AirTag`, `location`, `tracking`, `macOS`, `Apple`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Find My (Apple)](#find-my-apple)Copy Anchor Link
+# Find My (Apple)
 
 Track Apple devices and AirTags via the FindMy.app on macOS. Since Apple doesn't provide a CLI for FindMy, this skill uses AppleScript to open the app and screen capture to read device locations.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   **macOS** with Find My app and iCloud signed in
 -   Devices/AirTags already registered in Find My
 -   Screen Recording permission for terminal (System Settings → Privacy → Screen Recording)
 -   **Optional but recommended**: Install `peekaboo` for better UI automation: `brew install steipete/tap/peekaboo`
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User asks "where is my \[device/cat/keys/bag\]?"
 -   Tracking AirTag locations
 -   Checking device locations (iPhone, iPad, Mac, AirPods)
 -   Monitoring pet or item movement over time (AirTag patrol routes)
 
-## [Method 1: AppleScript + Screenshot (Basic)](#method-1-applescript--screenshot-basic)Copy Anchor Link
+## Method 1: AppleScript + Screenshot (Basic)
 
-### [Open FindMy and Navigate](#open-findmy-and-navigate)Copy Anchor Link
-
-Copy Text
+### Open FindMy and Navigate
 
 ```
 # Open Find My app
@@ -79,15 +75,11 @@ screencapture -w -o ~/.hermes/cache/scratch/findmy.png
 
 Then use `vision_analyze` to read the screenshot:
 
-Copy Text
-
 ```
 vision_analyze(image_url="~/.hermes/cache/scratch/findmy.png", question="What devices/items are shown and what are their locations?")
 ```
 
-### [Switch Between Tabs](#switch-between-tabs)Copy Anchor Link
-
-Copy Text
+### Switch Between Tabs
 
 ```
 # Switch to Devices tab
@@ -107,11 +99,9 @@ tell application "System Events"
 end tell'
 ```
 
-## [Method 2: Peekaboo UI Automation (Recommended)](#method-2-peekaboo-ui-automation-recommended)Copy Anchor Link
+## Method 2: Peekaboo UI Automation (Recommended)
 
 If `peekaboo` is installed, use it for more reliable UI interaction:
-
-Copy Text
 
 ```
 # Open Find My
@@ -130,17 +120,13 @@ peekaboo image --app "FindMy" --path ~/.hermes/cache/scratch/findmy-detail.png
 
 Then analyze with vision:
 
-Copy Text
-
 ```
 vision_analyze(image_url="~/.hermes/cache/scratch/findmy-detail.png", question="What is the location shown for this device/item? Include address and coordinates if visible.")
 ```
 
-## [Workflow: Track AirTag Location Over Time](#workflow-track-airtag-location-over-time)Copy Anchor Link
+## Workflow: Track AirTag Location Over Time
 
 For monitoring an AirTag (e.g., tracking a cat's patrol route):
-
-Copy Text
 
 ```
 # 1. Open FindMy to Items tab
@@ -158,7 +144,7 @@ done
 
 Analyze each screenshot with vision to extract coordinates, then compile a route.
 
-## [Limitations](#limitations)Copy Anchor Link
+## Limitations
 
 -   FindMy has **no CLI or API** — must use UI automation
 -   AirTags only update location while the FindMy page is actively displayed
@@ -166,11 +152,9 @@ Analyze each screenshot with vision to extract coordinates, then compile a route
 -   Screen Recording permission required for screenshots
 -   AppleScript UI automation may break across macOS versions
 
-## [Rules](#rules)Copy Anchor Link
+## Rules
 
 1.  Keep FindMy app in the foreground when tracking AirTags (updates stop when minimized)
 2.  Use `vision_analyze` to read screenshot content — don't try to parse pixels
 3.  For ongoing tracking, use a cronjob to periodically capture and log locations
 4.  Respect privacy — only track devices/items the user owns
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/apple/apple-findmy.md)

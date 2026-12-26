@@ -1,14 +1,12 @@
-# Running Hermes on a Personal or Work MachineCopy Anchor Link
+# Running Hermes on a Personal or Work Machine
 
 **Source:** https://hermes-agent.nousresearch.com/docs/guides/secure-hermes-on-a-work-machine
-
-Guides & Tutorials
 
 You're about to run an agent on the machine you live on — a personal laptop or an employer-managed workstation. What's the safe posture?
 
 Short answer: the defaults already do most of the work. Hermes ships secure-by-default, with a defense-in-depth model covering command approval, file-write safety, and credential handling. This page walks through what's on out of the box, which knobs to tighten for a shared or work machine, and how to undo mistakes when they happen. Every control here is covered in depth in the [Security](/docs/user-guide/security) guide.
 
-## [What the Defaults Already Protect](#what-the-defaults-already-protect)Copy Anchor Link
+## What the Defaults Already Protect
 
 Fresh install, no configuration — these protections are active:
 
@@ -28,15 +26,13 @@ info
 
 There's more below the surface — SSRF protection on all URL-capable tools, filtered environments for MCP subprocesses, prompt-injection scanning of context files. The [Security](/docs/user-guide/security) page documents every layer.
 
-## [Tightening for a Shared or Work Machine](#tightening-for-a-shared-or-work-machine)Copy Anchor Link
+## Tightening for a Shared or Work Machine
 
 On a machine with employer data, production credentials, or other people's files, layer these on top of the defaults.
 
-### [Switch approvals to manual](#switch-approvals-to-manual)Copy Anchor Link
+### Switch approvals to manual
 
 `smart` mode auto-approves low-risk commands. If you want to see every flagged command yourself:
-
-Copy Text
 
 ```
 approvals:
@@ -45,11 +41,9 @@ approvals:
 
 Manual mode always prompts you before executing a flagged command.
 
-### [Add your own deny rules](#add-your-own-deny-rules)Copy Anchor Link
+### Add your own deny rules
 
 `approvals.deny` is a list of glob patterns that block matching terminal commands unconditionally — even under `--yolo`, `/yolo`, or `mode: off`. It's the user-editable counterpart to the built-in hardline blocklist. Use it to declare things that must never run on this machine:
-
-Copy Text
 
 ```
 approvals:
@@ -61,11 +55,9 @@ approvals:
 
 Patterns are case-insensitive [fnmatch](https://docs.python.org/3/library/fnmatch.html) globs matched against the whole command text, and matching runs over the same normalized/deobfuscated variants the dangerous-pattern detector uses, so simple quoting tricks don't slip past a rule. Always quote patterns — a bare leading `*` is a YAML parse error. Changes take effect immediately, no restart needed. Details: [User-Defined Deny Rules](/docs/user-guide/security#user-defined-deny-rules-approvalsdeny).
 
-### [Sandbox file writes](#sandbox-file-writes)Copy Anchor Link
+### Sandbox file writes
 
 `HERMES_WRITE_SAFE_ROOT` restricts `write_file` and `patch` to the directory prefix(es) you list — anything outside is hard-blocked. Multiple roots are separated by `:` on Unix:
-
-Copy Text
 
 ```
 export HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
@@ -77,7 +69,7 @@ caution
 
 Don't add this to `~/.hermes/.env` casually. If you set it to a project directory only, the agent cannot write to `~/.hermes/cron/jobs.json`, agent skills, or other Hermes state outside that prefix. Include your Hermes home as a second root, as above.
 
-### [Move command execution off the host](#move-command-execution-off-the-host)Copy Anchor Link
+### Move command execution off the host
 
 The strongest isolation is not running commands on your machine at all. The terminal tool supports multiple [backends](/docs/user-guide/features/tools#terminal-backends):
 
@@ -97,8 +89,6 @@ Container — the container itself is the security boundary
 
 Remote machine — keeps execution on a separate server
 
-Copy Text
-
 ```
 terminal:
   backend: docker
@@ -110,11 +100,9 @@ Every Docker container runs with hardened settings — all Linux capabilities dr
 
 For `ssh`, set `terminal.backend: ssh` in `config.yaml` and provide host details via `TERMINAL_SSH_HOST`, `TERMINAL_SSH_USER`, and `TERMINAL_SSH_KEY` in `~/.hermes/.env`. See [Network Isolation](/docs/user-guide/security#network-isolation).
 
-### [If messaging is on: allowlists and pairing](#if-messaging-is-on-allowlists-and-pairing)Copy Anchor Link
+### If messaging is on: allowlists and pairing
 
 Running the [gateway](/docs/user-guide/security#user-authorization-gateway) on this machine? The default is already deny: if no allowlists are configured and `GATEWAY_ALLOW_ALL_USERS` is not set, **all users are denied**. Keep it explicit:
-
-Copy Text
 
 ```
 # ~/.hermes/.env
@@ -124,21 +112,17 @@ GATEWAY_ALLOWED_USERS=123456789
 
 Or use DM pairing instead of hardcoding IDs: unknown users receive a one-time pairing code, and you approve them from the CLI with `hermes pairing approve <platform> <code>`. Never set `GATEWAY_ALLOW_ALL_USERS=true` on a machine you care about.
 
-## [The Undo Layer: Checkpoints and `/rollback`](#the-undo-layer-checkpoints-and-rollback)Copy Anchor Link
+## The Undo Layer: Checkpoints and `/rollback`
 
 Approval gates prevent damage; [checkpoints](/docs/user-guide/checkpoints-and-rollback) reverse it. When enabled, Hermes automatically snapshots your project before destructive operations — `write_file`, `patch`, and destructive terminal commands like `rm`, `mv`, `sed -i`, and `git reset` — into a shadow git store under `~/.hermes/checkpoints/store/`. Your real project `.git` is never touched.
 
 Checkpoints are opt-in. Enable per-session:
-
-Copy Text
 
 ```
 hermes chat --checkpoints
 ```
 
 Or globally:
-
-Copy Text
 
 ```
 checkpoints:
@@ -171,7 +155,7 @@ tip
 
 Preview with `/rollback diff <N>` before restoring, and combine checkpoints with git worktrees for maximum safety — each Hermes session in its own worktree, with checkpoints as an extra layer.
 
-## [What This Threat Model Is — and Isn't](#what-this-threat-model-is--and-isnt)Copy Anchor Link
+## What This Threat Model Is — and Isn't
 
 Be clear-eyed about what these controls defend against. As the [Security](/docs/user-guide/security#user-defined-deny-rules-approvalsdeny) guide puts it:
 
@@ -179,11 +163,9 @@ Be clear-eyed about what these controls defend against. As the [Security](/docs/
 
 The same applies to the file-write guards: they apply to `write_file` and `patch` only, while the `terminal` tool runs as the same OS user. The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent. If your requirement is containment rather than guardrails, the answer is an isolated terminal backend — that's the boundary designed for it.
 
-## [A Cautious Starting Config](#a-cautious-starting-config)Copy Anchor Link
+## A Cautious Starting Config
 
 Everything above, assembled. Adjust to taste in `~/.hermes/config.yaml`:
-
-Copy Text
 
 ```
 approvals:
@@ -207,31 +189,13 @@ terminal:
 
 And in `~/.hermes/.env`, if you want the write sandbox:
 
-Copy Text
-
 ```
 HERMES_WRITE_SAFE_ROOT=/path/to/project:/home/you/.hermes
 ```
 
-## [See Also](#see-also)Copy Anchor Link
+## See Also
 
 -   **[Security](/docs/user-guide/security)** — the full defense-in-depth reference: every approval pattern, container hardening flags, gateway authorization, MCP credential filtering
 -   **[Checkpoints & Rollback](/docs/user-guide/checkpoints-and-rollback)** — configuration, store maintenance, and restore workflows
 -   **[Tools & Toolsets](/docs/user-guide/features/tools)** — all terminal backends and their configuration
 -   **[Configuration](/docs/user-guide/configuration)** — the complete `config.yaml` reference
-
-[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/guides/secure-hermes-on-a-work-machine.md)
-
-[
-
-Tips & Best Practices
-
-Previous Page
-
-](/docs/guides/tips)[
-
-Run Local LLMs on Mac
-
-Next Page
-
-](/docs/guides/local-llm-on-mac)

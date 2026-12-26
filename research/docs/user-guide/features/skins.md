@@ -1,8 +1,6 @@
-# Skins & ThemesCopy Anchor Link
+# Skins & Themes
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/skins
-
-Copy MarkdownOpen in AI
 
 Skins control the **visual presentation** of the Hermes CLI: banner colors, spinner faces and verbs, response-box labels, branding text, and the tool activity prefix.
 
@@ -11,9 +9,7 @@ Conversational style and visual style are separate concepts:
 -   **Personality** changes the agent's tone and wording.
 -   **Skin** changes the CLI's appearance.
 
-## [Change skins](#change-skins)Copy Anchor Link
-
-Copy Text
+## Change skins
 
 ```
 /skin                # show the current skin and list available skins
@@ -23,14 +19,12 @@ Copy Text
 
 Or set the default skin in `~/.hermes/config.yaml`:
 
-Copy Text
-
 ```
 display:
   skin: default
 ```
 
-## [Built-in skins](#built-in-skins)Copy Anchor Link
+## Built-in skins
 
 Skin
 
@@ -112,7 +106,7 @@ Volcanic theme — burnt orange and ember
 
 Warm burnt orange to ember gradient. Fire-themed spinners ("banking into the draft", "measuring burn"). Dragon-silhouette ASCII art banner.
 
-### [On the Desktop app](#on-the-desktop-app)Copy Anchor Link
+### On the Desktop app
 
 The Desktop app lists your CLI skins next to its own themes in **Settings → Appearance**, with a few differences:
 
@@ -120,9 +114,9 @@ The Desktop app lists your CLI skins next to its own themes in **Settings → Ap
 -   The classic gold look is a separate Desktop theme named `classic` (**Classic Hermes**). Pick it in Appearance, or run `/skin classic`, `/skin gold` or `/skin hermes` in a Desktop chat. It follows the light/dark toggle: gold on navy in dark mode, the CLI's light-terminal goldenrod palette in light mode.
 -   `classic` is a reserved Desktop theme name, like the other Desktop built-ins (`mono`, `slate`, …). A user skin file with one of those names keeps the Desktop palette there; its `customCSS` still applies.
 
-## [Complete list of configurable keys](#complete-list-of-configurable-keys)Copy Anchor Link
+## Complete list of configurable keys
 
-### [Colors (`colors:`)](#colors-colors)Copy Anchor Link
+### Colors (`colors:`)
 
 Controls all color values throughout the CLI. Values are hex color strings.
 
@@ -264,7 +258,7 @@ Background color for the active completion meta column
 
 `#333355`
 
-### [Spinner (`spinner:`)](#spinner-spinner)Copy Anchor Link
+### Spinner (`spinner:`)
 
 Controls the animated spinner shown while waiting for API responses.
 
@@ -310,7 +304,7 @@ Decorative brackets around the spinner
 
 When spinner values are empty (like in `default` and `mono`), hardcoded defaults from `display.py` are used.
 
-### [Branding (`branding:`)](#branding-branding)Copy Anchor Link
+### Branding (`branding:`)
 
 Text strings used throughout the CLI interface.
 
@@ -356,7 +350,7 @@ Header text for the `/help` command output
 
 `(^_^)? Available Commands`
 
-### [Other top-level keys](#other-top-level-keys)Copy Anchor Link
+### Other top-level keys
 
 Key
 
@@ -406,13 +400,11 @@ Raw CSS injected into the desktop app and web dashboard while the skin is active
 
 `""`
 
-## [Custom skins](#custom-skins)Copy Anchor Link
+## Custom skins
 
 Create YAML files under `~/.hermes/skins/`. User skins inherit missing values from the built-in `default` skin, so you only need to specify the keys you want to change.
 
-### [Full custom skin YAML template](#full-custom-skin-yaml-template)Copy Anchor Link
-
-Copy Text
+### Full custom skin YAML template
 
 ```
 # ~/.hermes/skins/mytheme.yaml
@@ -487,11 +479,9 @@ tool_emojis:
 #   [#FFD700]  Custom art here  [/]
 ```
 
-### [Minimal custom skin example](#minimal-custom-skin-example)Copy Anchor Link
+### Minimal custom skin example
 
 Since everything inherits from `default`, a minimal skin only needs to change what's different:
-
-Copy Text
 
 ```
 name: cyberpunk
@@ -514,11 +504,9 @@ branding:
 tool_prefix: "▏"
 ```
 
-### [Raw `customCSS`](#raw-customcss)Copy Anchor Link
+### Raw `customCSS`
 
 For selector-level styling that colors can't express — font sizes, spacing, pseudo-elements, animations — drop raw CSS into `customCSS`. The desktop app and web dashboard inject it as a `<style>` tag while the skin is active and remove it when you switch to a skin without it.
-
-Copy Text
 
 ```
 name: myskin
@@ -534,7 +522,7 @@ customCSS: |
 
 The field is capped at 32 KiB and applies to GUI surfaces only — the CLI and TUI ignore it. Because it lives in your skin YAML under `~/.hermes/skins/`, it survives app updates (no more hacking `app.asar`).
 
-## [Hermes Mod — Visual Skin Editor](#hermes-mod--visual-skin-editor)Copy Anchor Link
+## Hermes Mod — Visual Skin Editor
 
 [Hermes Mod](https://github.com/cocktailpeanut/hermes-mod) is a community-built web UI for creating and managing skins visually. Instead of writing YAML by hand, you get a point-and-click editor with live preview.
 
@@ -550,7 +538,7 @@ The field is capped at 32 KiB and applies to GUI surfaces only — the CLI and T
 -   Activates a skin by updating `~/.hermes/config.yaml`
 -   Shows the generated YAML and a live preview
 
-### [Install](#install)Copy Anchor Link
+### Install
 
 **Option 1 — Pinokio (1-click):**
 
@@ -558,15 +546,11 @@ Find it on [pinokio.computer](https://pinokio.computer) and install with one cli
 
 **Option 2 — npx (quickest from terminal):**
 
-Copy Text
-
 ```
 npx -y hermes-mod
 ```
 
 **Option 3 — Manual:**
-
-Copy Text
 
 ```
 git clone https://github.com/cocktailpeanut/hermes-mod.git
@@ -575,7 +559,7 @@ npm install
 npm start
 ```
 
-### [Usage](#usage)Copy Anchor Link
+### Usage
 
 1.  Start the app (via Pinokio or terminal).
 2.  Open **Skin Studio**.
@@ -587,7 +571,7 @@ npm start
 
 Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [agents](/docs/user-guide/profiles) too.
 
-## [Operational notes](#operational-notes)Copy Anchor Link
+## Operational notes
 
 -   Built-in skins load from `hermes_cli/skin_engine.py`.
 -   Unknown skins automatically fall back to `default`.
@@ -595,5 +579,3 @@ Hermes Mod respects the `HERMES_HOME` environment variable, so it works with [ag
 -   User skins in `~/.hermes/skins/` take precedence over built-in skins with the same name.
 -   Skin changes via `/skin` are session-only. To make a skin your permanent default, set it in `config.yaml`.
 -   The `banner_logo` and `banner_hero` fields support Rich console markup (e.g., `[bold #FF0000]text[/]`) for colored ASCII art.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/skins.md)

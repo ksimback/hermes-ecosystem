@@ -1,8 +1,6 @@
-# Managed ScopeCopy Anchor Link
+# Managed Scope
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/managed-scope
-
-Copy MarkdownOpen in AI
 
 **Managed scope** lets an administrator push a baseline of configuration and secrets that a standard (non-root) user **cannot override**. It is intended for fleet/org deployments where IT needs to pin, for example, the model provider, a shared API base URL, or `security.redact_secrets: true` across every user on a machine.
 
@@ -12,11 +10,9 @@ Different from a package-manager–locked install
 
 A package-manager–managed install (declarative-distro / formula) blocks _all_ config mutation and tells you to use your package manager. Managed scope is a separate mechanism: it injects _specific immutable values_ on a per-key basis rather than locking the whole config. The two are independent and can coexist.
 
-## [Where it lives](#where-it-lives)Copy Anchor Link
+## Where it lives
 
 Managed scope is read from a system-level directory, default `/etc/hermes` on Linux and macOS (native Windows has no default; see below):
-
-Copy Text
 
 ```
 /etc/hermes/
@@ -28,11 +24,9 @@ The directory and files are owned by `root` (directory mode `0755`, files `0644`
 
 Either file is optional. A missing managed directory or missing file simply means "no managed scope," and configuration resolves exactly as it does without the feature.
 
-### [Relocating the directory](#relocating-the-directory)Copy Anchor Link
+### Relocating the directory
 
 The location can be relocated with the `HERMES_MANAGED_DIR` environment variable (for containers or non-`/etc` deployments). This is a deployment/bootstrap path knob — like `HERMES_HOME` — set by the same administrator who owns the managed files. Hermes ignores the variable (in any letter case) in every `.env`, secret source and top-level `config.yaml` key, and logs a warning when it skips one: set it in the launch environment (service unit `Environment=`, container image), not in `~/.hermes/.env`. On NixOS, `services.hermes-agent.environment` is written to `$HERMES_HOME/.env`, so it can't carry this variable: use `systemd.services.hermes-agent.environment` (and `systemd.services.hermes-backend.environment` when the backend runs), `environment.variables` for interactive shells, or, in container mode, an `--env` entry in `services.hermes-agent.container.extraOptions` with the directory mounted through `container.extraVolumes`. The Home Manager module writes `services.hermes-agent.environment` to the same `.env`: set the variable on the user units instead, with `systemd.user.services.hermes-agent.Service.Environment` (and `hermes-backend`) on Linux, or `launchd.agents.hermes-agent.config.EnvironmentVariables` (and `hermes-backend`) on macOS.
-
-Copy Text
 
 ```
 # Point managed scope at a custom directory (set by IT / the deployment, not the user)
@@ -45,7 +39,7 @@ warning
 
 A user who can set `HERMES_MANAGED_DIR` can repoint managed scope at a directory they control, defeating it. In a real deployment this variable should be fixed by the administrator (e.g. baked into the service unit / container image), not left user-settable. `hermes doctor` reports the _resolved_ managed directory so a redirect is visible.
 
-## [Precedence](#precedence)Copy Anchor Link
+## Precedence
 
 For the keys a managed layer specifies, the order is (highest wins):
 
@@ -75,8 +69,6 @@ pre-existing shell environment
 
 Merging is **leaf-level**: pinning `model.default` does not freeze the rest of `model.*`. A managed `config.yaml` of:
 
-Copy Text
-
 ```
 model:
   default: org/standard-model
@@ -90,9 +82,7 @@ For the keys it pins, managed scope deliberately wins over the shell environment
 
 When the managed `config.yaml` pins a non-empty `terminal.backend`, an agent `.env` or `.op.env` that exists but cannot be read (a sandbox launcher withholds them and passes the keys as environment) loads as absent with a warning; without that pin the read error still stops Hermes.
 
-## [Seeing what's managed](#seeing-whats-managed)Copy Anchor Link
-
-Copy Text
+## Seeing what's managed
 
 ```
 hermes config        # shows a header naming the managed source + the pinned keys
@@ -100,8 +90,6 @@ hermes doctor        # reports the resolved managed dir + pinned key counts
 ```
 
 If you try to change a managed value, Hermes refuses and names the source:
-
-Copy Text
 
 ```
 $ hermes config set model.default my/model
@@ -111,9 +99,7 @@ Cannot set 'model.default': it is managed by your administrator
 
 The same applies to managed secrets — `hermes config set` / setup will not write a user value for an env key pinned by the managed `.env`.
 
-## [Setting up a managed scope (administrators)](#setting-up-a-managed-scope-administrators)Copy Anchor Link
-
-Copy Text
+## Setting up a managed scope (administrators)
 
 ```
 sudo mkdir -p /etc/hermes
@@ -137,7 +123,7 @@ sudo chmod 0644 /etc/hermes/config.yaml /etc/hermes/.env
 
 Changes take effect on the next Hermes start (a malformed managed file is logged loudly and ignored — it never blocks startup, but the admin should check `hermes doctor` to confirm the policy is being applied).
 
-## [Security model and limitations (v1)](#security-model-and-limitations-v1)Copy Anchor Link
+## Security model and limitations (v1)
 
 -   **Enforcement is filesystem permissions only.** If a user has write access to the managed directory (or runs Hermes as `root`), managed scope is advisory.
 -   **The managed `.env` is world-readable** (`0644`), so any local user can read secrets pushed through it. Use it for shared, non-sensitive values (an org API base URL, feature defaults) rather than high-sensitivity secrets.
@@ -151,5 +137,3 @@ The following are intentionally **out of scope for v1** and may come later:
 -   Signed / integrity-checked managed files.
 -   Remote / device-management (MDM) delivery.
 -   Tighter (group-scoped) permissions for managed secrets.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/managed-scope.md)

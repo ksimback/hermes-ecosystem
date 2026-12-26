@@ -1,12 +1,10 @@
-# 3 Statement ModelCopy Anchor Link
+# 3 Statement Model
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/finance/finance-3-statement-model
 
-Copy MarkdownOpen in AI
-
 Build integrated IS/BS/CF financial workbooks in Excel.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,21 +38,21 @@ Related skills
 
 [`excel-author`](/docs/user-guide/skills/optional/finance/finance-excel-author), [`pptx-author`](/docs/user-guide/skills/optional/finance/finance-pptx-author), [`dcf-model`](/docs/user-guide/skills/optional/finance/finance-dcf-model), [`lbo-model`](/docs/user-guide/skills/optional/finance/finance-lbo-model)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-## [Environment](#environment)Copy Anchor Link
+## Environment
 
 This skill assumes **headless openpyxl** — you are producing an .xlsx file on disk. Follow the `excel-author` skill's conventions for cell coloring, formulas, named ranges, and sensitivity tables. Recalculate before delivery: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`.
 
-# [3-Statement Financial Model Template Completion](#3-statement-financial-model-template-completion)Copy Anchor Link
+# 3-Statement Financial Model Template Completion
 
 Complete and populate integrated financial model templates with proper linkages between Income Statement, Balance Sheet, and Cash Flow Statement.
 
-## [⚠️ CRITICAL PRINCIPLES — Read Before Populating Any Template](#️-critical-principles--read-before-populating-any-template)Copy Anchor Link
+## ⚠️ CRITICAL PRINCIPLES — Read Before Populating Any Template
 
 **Formulas over hardcodes (non-negotiable):**
 
@@ -73,7 +71,7 @@ Complete and populate integrated financial model templates with proper linkages 
 5.  **After building CF** → show the user the cash tie-out (CF ending cash = BS cash), confirm before finalizing
 6.  **Do NOT populate the entire model end-to-end and present it complete** — break at each statement, show the work, catch errors early
 
-## [Formatting — Professional Blue/Grey Palette (Default unless template/user specifies otherwise)](#formatting--professional-bluegrey-palette-default-unless-templateuser-specifies-otherwise)Copy Anchor Link
+## Formatting — Professional Blue/Grey Palette (Default unless template/user specifies otherwise)
 
 **Keep colors minimal.** Use only blues and greys for cell fills. Do NOT introduce greens, yellows, oranges, or multiple accent colors — a clean model uses restraint.
 
@@ -123,9 +121,9 @@ Black bold
 
 Font color signals _what_ a cell is (input/formula/link). Fill color signals _where_ you are (header/data/check).
 
-## [Model Structure](#model-structure)Copy Anchor Link
+## Model Structure
 
-### [Identifying Template Tab Organization](#identifying-template-tab-organization)Copy Anchor Link
+### Identifying Template Tab Organization
 
 Templates vary in their tab naming conventions and organization. Before populating, review all tabs to understand the template's structure. Below are common tab names and their typical contents:
 
@@ -176,7 +174,7 @@ Error-checking dashboard
 -   Understand tab dependencies (e.g., which schedules feed into the main statements)
 -   Locate input cells vs. formula cells on each tab
 
-### [Understanding Template Structure](#understanding-template-structure)Copy Anchor Link
+### Understanding Template Structure
 
 Before populating a template, familiarize yourself with its existing layout to ensure data is entered in the correct locations and formulas remain intact.
 
@@ -202,19 +200,19 @@ Before populating a template, familiarize yourself with its existing layout to e
 -   Common named ranges include: Revenue growth rates, cost percentages, key outputs (Net Income, EBITDA, Total Debt, Cash), scenario selector cell
 -   Ensure inputs are entered in cells that feed into these named ranges
 
-### [Projection Period](#projection-period)Copy Anchor Link
+### Projection Period
 
 -   Templates typically project 5 years forward from last historical year
 -   Verify historical (A) vs. projected (E) columns are clearly separated
 -   Confirm columns use fiscal year notation (e.g., FY2024A, FY2025E)
 
-## [Margin Analysis](#margin-analysis)Copy Anchor Link
+## Margin Analysis
 
 **Note: The following margin analysis should only be performed if prompted by the user or if the template explicitly requires it. If no prompt is given, skip this section.**
 
 Calculate and display profitability margins on the Income Statement (IS) tab to track operational efficiency and enable peer comparison.
 
-### [Core Margins to Include](#core-margins-to-include)Copy Anchor Link
+### Core Margins to Include
 
 Margin
 
@@ -246,7 +244,7 @@ Net Income / Revenue
 
 Bottom-line profitability
 
-### [Income Statement Layout with Margins](#income-statement-layout-with-margins)Copy Anchor Link
+### Income Statement Layout with Margins
 
 Display margin percentages directly below each profit line item:
 
@@ -255,13 +253,13 @@ Display margin percentages directly below each profit line item:
 -   EBITDA Margin % below EBITDA
 -   Net Income Margin % below Net Income
 
-## [Credit Metrics](#credit-metrics)Copy Anchor Link
+## Credit Metrics
 
 **Note: The following Credit analysis should only be performed if prompted by the user or if the template explicitly requires it. If no prompt is given, skip this section.**
 
 Calculate and display credit/leverage metrics on the Balance Sheet (BS) tab to assess financial health, debt capacity, and covenant compliance.
 
-### [Core Credit Metrics to Include](#core-credit-metrics-to-include)Copy Anchor Link
+### Core Credit Metrics to Include
 
 Metric
 
@@ -311,7 +309,7 @@ Quick Ratio
 
 Immediate liquidity
 
-### [Credit Metric Hierarchy Checks](#credit-metric-hierarchy-checks)Copy Anchor Link
+### Credit Metric Hierarchy Checks
 
 Validate that Upside shows strongest credit profile:
 
@@ -319,11 +317,11 @@ Validate that Upside shows strongest credit profile:
 -   Coverage: Upside > Base > Downside (higher is better)
 -   Liquidity: Upside > Base > Downside (higher is better)
 
-### [Covenant Compliance Tracking](#covenant-compliance-tracking)Copy Anchor Link
+### Covenant Compliance Tracking
 
 If debt covenants are known, add explicit compliance checks comparing actual metrics to covenant thresholds.
 
-## [Scenario Analysis (Base / Upside / Downside)](#scenario-analysis-base--upside--downside)Copy Anchor Link
+## Scenario Analysis (Base / Upside / Downside)
 
 Use a scenario toggle (dropdown) in the Assumptions tab with CHOOSE or INDEX/MATCH formulas.
 
@@ -347,15 +345,15 @@ Below-trend growth, margin compression
 
 **Scenario Audit Checks**: Toggle switches all statements, BS balances in all scenarios, Cash ties out, Hierarchy holds (Upside > Base > Downside for NI, EBITDA, FCF, margins).
 
-## [SEC Filings Data Extraction](#sec-filings-data-extraction)Copy Anchor Link
+## SEC Filings Data Extraction
 
 If the template specifically requires pulling data from SEC filings (10-K, 10-Q), see [references/sec-filings.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/finance/3-statement-model/references/sec-filings.md) for detailed extraction guidance. This reference is only needed when populating templates with public company data from regulatory filings.
 
-## [Completing Model Templates](#completing-model-templates)Copy Anchor Link
+## Completing Model Templates
 
 This section provides general guidance for completing any 3-statement financial model template while preserving existing formulas and ensuring data integrity.
 
-### [Step 1: Analyze the Template Structure](#step-1-analyze-the-template-structure)Copy Anchor Link
+### Step 1: Analyze the Template Structure
 
 Before entering any data, thoroughly review the template to understand its architecture:
 
@@ -372,7 +370,7 @@ Before entering any data, thoroughly review the template to understand its archi
 -   Note any supporting schedules and their linkages to main statements
 -   Document the template's specific line items and structure before populating
 
-### [Step 2: Filling in Data Without Breaking Formulas](#step-2-filling-in-data-without-breaking-formulas)Copy Anchor Link
+### Step 2: Filling in Data Without Breaking Formulas
 
 **Golden Rules for Data Entry**
 
@@ -414,7 +412,7 @@ If the template uses iterative calculations, ensure Enable Iterative Calculation
 -   When formulas produce unexpected results, trace precedents to identify missing or incorrect inputs
 -   Never delete rows/columns without checking for formula dependencies across all tabs
 
-### [Step 3: Validating Formulas](#step-3-validating-formulas)Copy Anchor Link
+### Step 3: Validating Formulas
 
 **Formula Integrity Checks**
 
@@ -462,7 +460,7 @@ Ensure the same formula logic applies across all projection periods
 -   Verify schedule totals tie to corresponding line items on main statements
 -   Check that period labels align across all tabs
 
-### [Step 4: Quality Checks by Sheet](#step-4-quality-checks-by-sheet)Copy Anchor Link
+### Step 4: Quality Checks by Sheet
 
 Perform these validation checks on each sheet after populating the template:
 
@@ -501,7 +499,7 @@ Perform these validation checks on each sheet after populating the template:
 -   Schedule totals tie to main statement line items
 -   Assumptions used in calculations match Assumptions tab
 
-### [Step 5: Cross-Statement Integrity Checks](#step-5-cross-statement-integrity-checks)Copy Anchor Link
+### Step 5: Cross-Statement Integrity Checks
 
 After validating individual sheets, confirm the three statements are properly integrated:
 
@@ -535,7 +533,7 @@ Prior RE + NI - Dividends - BS Ending RE
 
 \= 0 (adjust for SBC/other items as needed)
 
-### [Step 6: Final Review](#step-6-final-review)Copy Anchor Link
+### Step 6: Final Review
 
 Before considering the model complete:
 
@@ -545,11 +543,11 @@ Before considering the model complete:
 -   Verify units are consistent across all tabs
 -   Save a clean version before making any additional modifications
 
-## [Model Validation and Audit](#model-validation-and-audit)Copy Anchor Link
+## Model Validation and Audit
 
 This section consolidates all validation checks and audit procedures for completed templates.
 
-### [Core Linkages (Must Always Hold)](#core-linkages-must-always-hold)Copy Anchor Link
+### Core Linkages (Must Always Hold)
 
 See [references/formulas.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/finance/3-statement-model/references/formulas.md) for all formula details.
 
@@ -601,7 +599,7 @@ Equity Raised (Year 0) - Beginning Equity Capital (Year 1)
 
 \= 0
 
-### [Sign Convention Reference](#sign-convention-reference)Copy Anchor Link
+### Sign Convention Reference
 
 Statement
 
@@ -651,13 +649,13 @@ Dividends
 
 Negative
 
-### [Circular Reference Handling](#circular-reference-handling)Copy Anchor Link
+### Circular Reference Handling
 
 Interest expense creates circularity: Interest → Net Income → Cash → Debt Balance → Interest
 
 Enable iterative calculation in Excel: File → Options → Formulas → Enable iterative calculation. Set maximum iterations to 100, maximum change to 0.001. Add a circuit breaker toggle in Assumptions tab.
 
-### [Check Categories](#check-categories)Copy Anchor Link
+### Check Categories
 
 **Section 1: Currency Consistency**
 
@@ -729,14 +727,14 @@ Enable iterative calculation in Excel: File → Options → Formulas → Enable 
 -   Flag metrics as Green/Yellow/Red based on covenant thresholds
 -   Summary of any red flags
 
-### [Master Check Formula](#master-check-formula)Copy Anchor Link
+### Master Check Formula
 
 Aggregate all section statuses into a single master check:
 
 -   If all sections pass → "✓ ALL CHECKS PASS"
 -   If any section fails → "✗ ERRORS DETECTED - REVIEW BELOW"
 
-### [Quick Debug Workflow](#quick-debug-workflow)Copy Anchor Link
+### Quick Debug Workflow
 
 When Master Status shows errors:
 
@@ -746,7 +744,7 @@ When Master Status shows errors:
 4.  Fix the underlying issue
 5.  Return to Checks tab to verify resolution
 
-## [Data sources — MCP first, web fallback](#data-sources--mcp-first-web-fallback)Copy Anchor Link
+## Data sources — MCP first, web fallback
 
 Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Those are commercial financial-data MCPs from the original Cowork plugin context. In Hermes:
 
@@ -758,8 +756,6 @@ Many passages below say "use the S&P Kensho MCP / Daloopa MCP / FactSet MCP". Th
     -   User-provided data (explicitly ask when the context doesn't have it)
 -   **Never fabricate**. If a multiple, precedent, or filing number can't be sourced, flag the cell as `[UNSOURCED]` and surface it to the user.
 
-## [Attribution](#attribution)Copy Anchor Link
+## Attribution
 
 This skill is adapted from Anthropic's Claude for Financial Services plugin suite (Apache-2.0). The Office-JS / Cowork live-Excel paths have been removed; this version targets headless openpyxl via the `excel-author` skill's conventions. Original: [https://github.com/anthropics/financial-services](https://github.com/anthropics/financial-services)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/finance/finance-3-statement-model.md)

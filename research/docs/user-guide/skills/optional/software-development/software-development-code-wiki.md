@@ -1,12 +1,10 @@
-# Code WikiCopy Anchor Link
+# Code Wiki
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-code-wiki
 
-Copy MarkdownOpen in AI
-
 Generate wiki docs + Mermaid diagrams for any codebase.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`codebase-inspection`](/docs/user-guide/skills/bundled/software-development/software-development-codebase-inspection), [`github`](/docs/user-guide/skills/bundled/software-development/software-development-github)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Code Wiki Skill](#code-wiki-skill)Copy Anchor Link
+# Code Wiki Skill
 
 Generate a full wiki for any codebase — overview, architecture, per-module deep-dives, Mermaid class and sequence diagrams. Inspired by Google CodeWiki, but works on local repos, private repos, and any language. Uses only existing Hermes tools (`terminal`, `read_file`, `search_files`, `write_file`); no Docker, no external services, no extra dependencies.
 
 This skill produces **reference documentation** (what/how). It does not produce strategic narrative (why — that's a different skill).
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User says "document this codebase", "generate a wiki", "make architecture diagrams"
 -   Onboarding to an unfamiliar repo and wants a structured reference
@@ -66,17 +64,17 @@ Do NOT use this for:
 -   Strategic "why does this exist" narrative — different skill, different purpose
 -   Codebases the user is actively developing in this session — just answer questions as they come
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   No env vars required.
 -   `git` on PATH for repo SHA tracking and remote clones.
 -   Optional: `pygount` for language-breakdown stats (see the `codebase-inspection` skill).
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 Invoke through the `terminal` tool from the target repo's root, then use `read_file` / `search_files` / `write_file` to produce the wiki. Default output location is `~/.hermes/wikis/<repo-name>/`. Only write into the repo (`docs/wiki/`) when the user explicitly requests it.
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Step
 
@@ -130,13 +128,11 @@ Write `.codewiki-state.json`
 
 Report paths to user
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
-### [1\. Resolve the target](#1-resolve-the-target)Copy Anchor Link
+### 1\. Resolve the target
 
 For a GitHub URL:
-
-Copy Text
 
 ```
 WIKI_TMP=$(mktemp -d)
@@ -148,8 +144,6 @@ REPO_NAME=$(basename <url> .git)
 
 For a local path (or cwd if none given):
 
-Copy Text
-
 ```
 cd <path>
 REPO_SHA=$(git rev-parse HEAD 2>/dev/null || echo "uncommitted")
@@ -158,18 +152,14 @@ REPO_NAME=$(basename "$PWD")
 
 Then set the output dir:
 
-Copy Text
-
 ```
 OUTPUT_DIR="$HOME/.hermes/wikis/$REPO_NAME"
 mkdir -p "$OUTPUT_DIR/modules" "$OUTPUT_DIR/diagrams"
 ```
 
-### [2\. Scan repo structure](#2-scan-repo-structure)Copy Anchor Link
+### 2\. Scan repo structure
 
 Map the tree with `search_files` (`target="files"`, `pattern="*.<ext>"` per main language, `path="."`; skip hits under `node_modules`, `venv`, `dist`, `build`, `target`), `read_file` the manifests, and use the `terminal` tool for the rest:
-
-Copy Text
 
 ```
 # Language breakdown (skip if pygount unavailable)
@@ -180,7 +170,7 @@ pygount --format=summary \
 
 Then `read_file` the relevant manifests (`package.json`, `pyproject.toml`, `setup.py`, `Cargo.toml`, `go.mod`, `pom.xml`, `build.gradle`) and the project README. Use `search_files target='files'` to find them rather than guessing names.
 
-### [3\. Pick modules to document](#3-pick-modules-to-document)Copy Anchor Link
+### 3\. Pick modules to document
 
 Cap initial pass at **8–10 modules**. Heuristics by language:
 
@@ -198,11 +188,9 @@ For very large repos, prioritize by:
 
 State the module list to the user before generating per-module docs on big repos — gives them a chance to redirect.
 
-### [4\. Write `README.md`](#4-write-readmemd)Copy Anchor Link
+### 4\. Write `README.md`
 
 `read_file` the actual project README plus the top 2–3 entry-point files. Then `write_file`:
-
-Copy Text
 
 ```
 # <Project Name>
@@ -239,9 +227,7 @@ See [getting-started.md](https://github.com/NousResearch/hermes-agent/blob/main/
 
 For link targets in local mode use relative paths. For cloned repos use `https://github.com/<owner>/<repo>/blob/<sha>/<path>` so links survive future commits.
 
-### [5\. Write `architecture.md`](#5-write-architecturemd)Copy Anchor Link
-
-Copy Text
+### 5\. Write `architecture.md`
 
 ```
 # Architecture
@@ -283,11 +269,9 @@ flowchart TD
 
 Cap at ~20 nodes per diagram. Split into sub-diagrams if larger.
 
-### [6\. Write per-module docs in `modules/`](#6-write-per-module-docs-in-modules)Copy Anchor Link
+### 6\. Write per-module docs in `modules/`
 
 For each selected module, inspect its layout with `ls`, identify 3–5 most important files (by size, by being named `core.py` / `main.py` / `__init__.py`, by being imported a lot), then `read_file` those files (use `offset` / `limit` to read only what you need; prefer `search_files` for specific symbols).
-
-Copy Text
 
 ```
 # Module: `<module>`
@@ -322,11 +306,9 @@ signatures, not full implementations.>
 - <Anything non-obvious>
 ```
 
-### [7\. Write `diagrams/class-diagram.md`](#7-write-diagramsclass-diagrammd)Copy Anchor Link
+### 7\. Write `diagrams/class-diagram.md`
 
 Pick the 5–10 most important classes/types. `read_file` them, then write:
-
-Copy Text
 
 ```
 # Class Diagram
@@ -357,11 +339,9 @@ classDiagram
 
 For languages without classes (Go, C, Rust): use the diagram for struct relationships, or skip class-diagram.md and explain it in prose in architecture.md. Don't force-fit.
 
-### [8\. Write `diagrams/sequences.md`](#8-write-diagramssequencesmd)Copy Anchor Link
+### 8\. Write `diagrams/sequences.md`
 
 Pick 2–4 of the most important workflows. Trace each call path through the code (read entry point, follow function calls), then:
-
-Copy Text
 
 ```
 # Sequence Diagrams
@@ -392,9 +372,7 @@ sequenceDiagram
 
 Don't invent participants. Every box must correspond to a real component the reader can find in the code.
 
-### [9\. Write `getting-started.md`](#9-write-getting-startedmd)Copy Anchor Link
-
-Copy Text
+### 9\. Write `getting-started.md`
 
 ```
 # Getting Started
@@ -431,7 +409,7 @@ Copy Text
 - Module reference: [README.md#module-map](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/software-development/code-wiki/README.md#module-map)
 ```
 
-### [10\. Write `api.md` (skip if not applicable)](#10-write-apimd-skip-if-not-applicable)Copy Anchor Link
+### 10\. Write `api.md` (skip if not applicable)
 
 Only write this if the project is a library or API server. If it is:
 
@@ -439,11 +417,9 @@ Only write this if the project is a library or API server. If it is:
 -   Document each public entry with signature, parameters, return type, one-line description
 -   Group by category
 
-### [11\. Write the state file](#11-write-the-state-file)Copy Anchor Link
+### 11\. Write the state file
 
 `write_file` `$OUTPUT_DIR/.codewiki-state.json` with the values filled in:
-
-Copy Text
 
 ```
 {
@@ -456,11 +432,9 @@ Copy Text
 }
 ```
 
-### [12\. Report to user](#12-report-to-user)Copy Anchor Link
+### 12\. Report to user
 
 State exactly what was generated and where:
-
-Copy Text
 
 ```
 Generated wiki at ~/.hermes/wikis/<repo-name>/:
@@ -475,7 +449,7 @@ Generated wiki at ~/.hermes/wikis/<repo-name>/:
 
 If you cloned to a temp dir, remind the user it can be removed (`rm -rf "$WIKI_TMP"`) after they've reviewed the wiki.
 
-## [Scope Control](#scope-control)Copy Anchor Link
+## Scope Control
 
 Generating a full wiki for a 500K-LOC monorepo is wildly token-expensive. Default to bounded scope:
 
@@ -486,7 +460,7 @@ Generating a full wiki for a 500K-LOC monorepo is wildly token-expensive. Defaul
 
 If the user says "do the whole thing exhaustively", believe them — but ballpark the cost first: "this repo has ~340 source files, comprehensive coverage will be expensive — confirm?"
 
-## [Re-Run / Update](#re-run--update)Copy Anchor Link
+## Re-Run / Update
 
 If `.codewiki-state.json` already exists at the target path:
 
@@ -496,7 +470,7 @@ If `.codewiki-state.json` already exists at the target path:
 
 Full incremental-regeneration is a future enhancement — for now, regenerating the whole thing is acceptable.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **Fabricating components.** Every diagram node and claimed function call must be in the source. `read_file` before writing. The single biggest failure mode for auto-generated docs is plausible-sounding fabrication.
 -   **Generic AI prose.** "This module is responsible for..." is content-free. Say what the module actually does in domain-specific terms.
@@ -509,13 +483,11 @@ Full incremental-regeneration is a future enhancement — for now, regenerating 
 -   **classDiagram generics** render as `~T~` (e.g. `List~Tool~`), not `<T>`.
 -   **GitHub Mermaid theme is fixed** — don't include `%%{init: ...}%%` blocks; they're stripped on render.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 After writing, verify:
 
 1.  **Mermaid blocks balance** — opens equal closes per file:
-    
-    Copy Text
     
     ```
     for f in "$OUTPUT_DIR"/diagrams/*.md "$OUTPUT_DIR"/architecture.md; do
@@ -527,8 +499,6 @@ After writing, verify:
     
 2.  **All expected files exist** —
     
-    Copy Text
-    
     ```
     ls "$OUTPUT_DIR"/{README.md,architecture.md,getting-started.md,.codewiki-state.json} \
        "$OUTPUT_DIR"/modules/ "$OUTPUT_DIR"/diagrams/
@@ -536,5 +506,3 @@ After writing, verify:
     
 3.  **Module count matches what you intended** — `ls "$OUTPUT_DIR/modules" | wc -l` should equal the number of modules you committed to in Step 3.
 4.  **No fabricated paths** — sanity-check 2–3 source links resolve to real files.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-code-wiki.md)

@@ -1,8 +1,6 @@
-# Building a Video Generation Provider PluginCopy Anchor Link
+# Building a Video Generation Provider Plugin
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/video-gen-provider-plugin
-
-Copy MarkdownOpen in AI
 
 Legacy native API
 
@@ -14,7 +12,7 @@ tip
 
 Video-gen mirrors [Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin) almost line-for-line — if you've built an image-gen backend, you already know the shape. The main differences: a `capabilities()` method advertising modalities/aspect-ratios/durations, and a routing convention (pass `image_url` to use image-to-video, omit it to use text-to-video — the provider picks the right endpoint internally).
 
-## [The unified surface](#the-unified-surface)Copy Anchor Link
+## The unified surface
 
 The `video_generate` tool selects an operation from the media you provide:
 
@@ -29,7 +27,7 @@ The `video_generate` tool selects an operation from the media you provide:
 -   **Talking avatar** — pass an image and a speech track on an avatar model.
     
 
-## [How discovery works](#how-discovery-works)Copy Anchor Link
+## How discovery works
 
 Hermes scans for video-gen backends in three places:
 
@@ -39,9 +37,7 @@ Hermes scans for video-gen backends in three places:
 
 Each plugin's `register(ctx)` function calls `ctx.register_video_gen_provider(...)`. The active provider is picked by `video_gen.provider` in `config.yaml`; `hermes tools` → Video Generation walks users through selection. Unlike `image_generate`, there is no in-tree legacy backend — every provider is a plugin.
 
-## [Directory structure](#directory-structure)Copy Anchor Link
-
-Copy Text
+## Directory structure
 
 ```
 plugins/video_gen/my-backend/
@@ -49,11 +45,9 @@ plugins/video_gen/my-backend/
 └── plugin.yaml      # Manifest with kind: backend
 ```
 
-## [The VideoGenProvider ABC](#the-videogenprovider-abc)Copy Anchor Link
+## The VideoGenProvider ABC
 
 Subclass `agent.video_gen_provider.VideoGenProvider`. Required: `name` property and `generate()` method.
-
-Copy Text
 
 ```
 # plugins/video_gen/my-backend/__init__.py
@@ -163,9 +157,7 @@ def register(ctx) -> None:
     ctx.register_video_gen_provider(MyVideoGenProvider())
 ```
 
-## [The plugin manifest](#the-plugin-manifest)Copy Anchor Link
-
-Copy Text
+## The plugin manifest
 
 ```
 # plugins/video_gen/my-backend/plugin.yaml
@@ -178,7 +170,7 @@ requires_env:
   - MY_API_KEY
 ```
 
-## [The `video_generate` schema](#the-video_generate-schema)Copy Anchor Link
+## The `video_generate` schema
 
 The tool exposes one schema across every backend. Optional parameters appear only when the configured model's `capabilities()` declares them.
 
@@ -254,7 +246,7 @@ By default the tool rounds or drops a control it cannot read. Return `"strict_du
 
 Advertise the end frame and camera moves with `"supports_end_image": True` and `"camera_motions": [...]`, and reference lists with `"max_reference_images"`, `"max_reference_videos"` and `"max_reference_audios"` (0 or absent = not taken) in `capabilities()`. Repeat them per model in `list_models()` entries when support differs by model, as callers like the media studio read those. `video_generate` refuses an input the configured model does not advertise, or a list longer than its limit, before calling `generate()`; a provider that still receives one it cannot honour returns an error instead of dropping it. Reference videos and audio reach `generate()` as given (HTTPS URL, `data:` URL or a local path, which the tool layer confines under a sandboxed terminal backend), so a provider advertising them resolves local files itself.
 
-### [Reference-to-video on FAL](#reference-to-video-on-fal)Copy Anchor Link
+### Reference-to-video on FAL
 
 Both direct FAL and Nous pass native reference fields to the selected endpoint. Managed access requires a price on the gateway; a published schema alone does not guarantee billing availability. Seedance 2.0 base references are direct-only because fal does not publish a price for that endpoint. Hermes never silently changes the selected tier.
 
@@ -344,9 +336,7 @@ One frame index per image, explicitly timed
 
 Use local files, data URLs or fetchable HTTPS URLs. Local files are staged together before upload; uploaded media can be accessible by link. Remote URLs pass through to the vendor. Media format, combined duration and size limits still apply. Do not combine ordinary references with a start frame, end frame or camera preset.
 
-#### [Swap a person or object in a clip (Seedance 2.5 and 2.6)](#swap-a-person-or-object-in-a-clip-seedance-25-and-26)Copy Anchor Link
-
-Copy Text
+#### Swap a person or object in a clip (Seedance 2.5 and 2.6)
 
 ```
 {
@@ -362,9 +352,7 @@ Copy Text
 
 For Seedance 2.5 `draft` omit resolution or specify 480p. Seedance 2.6 runs at 720p, 1080p or 4k and has no drafts. It refuses a setting it cannot run as given (480p, 45 seconds, a seed without references) rather than adjusting it. Its `aspect_ratio` also takes `auto`; a start image always sets the framing, and with ordinary reference clips an omitted ratio means `auto`: the model decides, which may not match the clip. Omit duration for editing and aspect ratio for both editing and extension. `codec`, `output_format` and `bitrate_mode` select the encoding. When available, the result includes `last_frame_url`, `draft_id` and `seed`.
 
-#### [Edit, restyle or swap in a clip (Muse Video 2)](#edit-restyle-or-swap-in-a-clip-muse-video-2)Copy Anchor Link
-
-Copy Text
+#### Edit, restyle or swap in a clip (Muse Video 2)
 
 ```
 {
@@ -386,9 +374,7 @@ Put the clip to edit first. `@Image1`, `@Video1` and `@Audio1` number each list 
 
 Hermes does not measure clip length, so fal reports clips that are too short or too long.
 
-#### [Reuse a character and direct the shots (Kling O3)](#reuse-a-character-and-direct-the-shots-kling-o3)Copy Anchor Link
-
-Copy Text
+#### Reuse a character and direct the shots (Kling O3)
 
 ```
 {
@@ -408,11 +394,11 @@ Direct FAL uploads original character views to fal storage when the batch exceed
 
 Indices start at zero in the input lists; prompt tags start at one. Unused O3 images become the style list, so `@Image1` above means `harbour.png`. Each character takes a front view plus 1–3 additional views or a video index (`{"video": 0}`); only one video element is allowed. Voice IDs are tied to the direct FAL account. Kling 3.0 Standard, Pro and 4K require `image_url` for elements and do not accept leftover style images. Turbo models take storyboards but not elements. Kling 4.5 Preview takes start and end frames, not elements or shot lists.
 
-#### [Time keyframes (FLUX 3)](#time-keyframes-flux-3)Copy Anchor Link
+#### Time keyframes (FLUX 3)
 
 For a five-second clip set `duration: 5`, `reference_image_urls: ["start.png", "middle.png", "end.png"]` and `model_options: {"frame_indices": [0, 60, 120]}`. Positions must be distinct and within `0` through `duration × 24`.
 
-## [Source video and driving audio](#source-video-and-driving-audio)Copy Anchor Link
+## Source video and driving audio
 
 For an existing clip, use `video_url` with `model_options: {"operation": "edit"}` or `{"operation": "extend"}`. A single available operation is implied. If both exist, choose explicitly; Grok Imagine 1.5 keeps its existing edit default.
 
@@ -454,8 +440,6 @@ Speech that drives a talking avatar, together with `image_url` (the face)
 
 They are opt-in per model. Declare a spec in `capabilities()` and the tool advertises the input for that model only:
 
-Copy Text
-
 ```
 "video_input": {"operation": "edit", "params": ["resolution"], "resolutions": ["auto", "480p", "720p"],
                 "note": "edit a clip: pass `video_url` ..."},
@@ -467,11 +451,9 @@ Copy Text
 
 Local video and audio paths reach `generate()` as paths; upload them through `tools.fal_media_inputs.prepare_media_input(value, kind=..., managed=..., task_id=...)`, or `prepare_media_batch([(value, kind), ...], ...)` when one job mixes kinds (every input is validated before the first upload) (guarded read, inside the agent's sandbox when there is one, then FAL storage or the Nous managed upload route).
 
-## [Model families and endpoint routing (the FAL pattern)](#model-families-and-endpoint-routing-the-fal-pattern)Copy Anchor Link
+## Model families and endpoint routing (the FAL pattern)
 
 When your backend has multiple endpoints per "model" — like FAL, where every family (Veo 3.1, Pixverse v6, Kling O3) has both a `/text-to-video` and an `/image-to-video` URL — represent each **family** as one catalog entry. Your `generate()` picks the right endpoint based on whether `image_url` was passed:
-
-Copy Text
 
 ```
 FAMILIES = {
@@ -490,7 +472,7 @@ def generate(self, prompt, *, image_url=None, model=None, **kwargs):
 
 The user picks `veo3.1` once in `hermes tools`. The agent never thinks about endpoints — it just passes (or doesn't pass) `image_url`.
 
-## [Selection precedence](#selection-precedence)Copy Anchor Link
+## Selection precedence
 
 The tool uses a nonblank `video_gen.model` from `config.yaml`, or asks the active provider for its `default_model()`. A `model` in the agent's tool call is ignored, so the LLM cannot switch backends or billing tiers on its own.
 
@@ -509,7 +491,7 @@ The FAL provider ranks the same sources the same way everywhere: an explicit `ge
 
 Trailing slashes are ignored. A misspelled path such as `bytedance/seedance-2.0/mni/text-to-video` is unknown: it is never matched by a family name inside it. An unknown nonblank selection returns `invalid_model`, naming the requested value and known families, without submitting a job. It never falls through to another family; only blank or absent selections use the next source or default.
 
-## [Response shape](#response-shape)Copy Anchor Link
+## Response shape
 
 `success_response()` and `error_response()` produce the dict shape every backend returns. Use them — don't hand-roll the dict.
 
@@ -517,12 +499,10 @@ Success keys: `success`, `video` (URL or absolute path), `model`, `prompt`, `mod
 
 Error keys: `success`, `video` (None), `error`, `error_type`, `model`, `prompt`, `aspect_ratio`, `provider`.
 
-## [Where to save artifacts](#where-to-save-artifacts)Copy Anchor Link
+## Where to save artifacts
 
 If your backend returns base64, use `save_b64_video()` to write under `$HERMES_HOME/cache/videos/`. For raw bytes from a follow-up HTTP fetch, use `save_bytes_video()`. Otherwise return the upstream URL directly — the gateway resolves remote URLs on delivery.
 
-## [Testing](#testing)Copy Anchor Link
+## Testing
 
 Drop a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py`. The xAI and FAL tests show the pattern — register, verify catalog, exercise routing both with and without `image_url`, assert clean error responses on missing auth.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/video-gen-provider-plugin.md)

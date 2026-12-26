@@ -1,12 +1,10 @@
-# BragCopy Anchor Link
+# Brag
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-brag
 
-Copy MarkdownOpen in AI
-
 Project launch video via Hyperframes, upstream-maintained.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`brag-slim`](/docs/user-guide/skills/optional/creative/creative-brag-slim), [`hyperframes`](/docs/user-guide/skills/optional/creative/creative-hyperframes)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Brag (upstream-maintained)](#brag-upstream-maintained)Copy Anchor Link
+# Brag (upstream-maintained)
 
 > **Catalog stub.** This entry is maintained upstream at [latent-spaces/brag](https://github.com/latent-spaces/brag): the project ships the skill directory (`skills/brag/`) with its step references, tone presets, bundled music and SFX library, and cue-analysis script. `hermes skills install official/creative/brag` pulls the current tree live from that repo (quarantined and scanned like any hub install) — this directory holds only the catalog metadata, so the vendored copy can never go stale.
 
@@ -54,7 +52,7 @@ The following is the complete skill definition that Hermes loads when this skill
 
 On Claude Opus 5.5 it hands off to its bundled copy of `brag-slim` unless the invocation asks for `--full` or `--voice`.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   Node.js 22+, FFmpeg on `PATH`, and the Hyperframes CLI (`npx hyperframes doctor` confirms the environment).
 -   The Hyperframes path (`--full`, `--voice`, or any model other than Opus 5.5) loads HeyGen's domain skills by name: `hyperframes-core`, `hyperframes-animation`, `hyperframes-creative`, `hyperframes-keyframes` and `hyperframes-cli`, installed with `hermes skills install heygen-com/hyperframes/skills/<name>`. The skills guard currently blocks four of the five on HTML comments and credential docs in their examples (`hyperframes-creative` scores dangerous, which `--force` cannot override), so that path is not fully installable yet. `brag-slim` has no such dependency. The optional `hyperframes` skill in this catalog is a single-file port and does not provide those names.
@@ -62,5 +60,3 @@ On Claude Opus 5.5 it hands off to its bundled copy of `brag-slim` unless the in
 -   Installs pull ~290 files (~16 MB, mostly the bundled music and SFX) through the GitHub contents API. Set `GITHUB_TOKEN` or sign in with the `gh` CLI first; the anonymous limit of 60 requests an hour is too low for this bundle.
 
 Full documentation: [https://github.com/latent-spaces/brag#readme](https://github.com/latent-spaces/brag#readme)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag.md)

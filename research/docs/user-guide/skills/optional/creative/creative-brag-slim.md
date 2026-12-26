@@ -1,12 +1,10 @@
-# Brag SlimCopy Anchor Link
+# Brag Slim
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/creative/creative-brag-slim
 
-Copy MarkdownOpen in AI
-
 Launch video from a project or URL, upstream-maintained.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`brag`](/docs/user-guide/skills/optional/creative/creative-brag), [`hyperframes`](/docs/user-guide/skills/optional/creative/creative-hyperframes)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Brag Slim (upstream-maintained)](#brag-slim-upstream-maintained)Copy Anchor Link
+# Brag Slim (upstream-maintained)
 
 > **Catalog stub.** This entry is maintained upstream at [latent-spaces/brag](https://github.com/latent-spaces/brag): the project ships `/brag-slim` as a single `SKILL.md` under `skills/brag-slim/`. `hermes skills install official/creative/brag-slim` pulls the current file live from that repo (quarantined and scanned like any hub install) — this directory holds only the catalog metadata, so the vendored copy can never go stale.
 
@@ -54,10 +52,8 @@ The following is the complete skill definition that Hermes loads when this skill
 
 `brag` adds the classic Hyperframes workflow, the bundled soundtrack and SFX, and `--voice` narration (see its prerequisites). It includes this skill and hands off to it on Opus 5.5.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   No fixed toolchain: the model builds with whatever is installed. In practice that means FFmpeg for the audio mix and encode, plus a headless browser (Node with Playwright or Puppeteer, or Chrome) to draw frames from HTML and to capture websites that render their page with JavaScript.
 
 Full documentation: [https://github.com/latent-spaces/brag#readme](https://github.com/latent-spaces/brag#readme)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/creative/creative-brag-slim.md)

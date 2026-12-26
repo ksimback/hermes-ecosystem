@@ -1,12 +1,10 @@
-# OpenhandsCopy Anchor Link
+# Openhands
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands
 
-Copy MarkdownOpen in AI
-
 Delegate coding to OpenHands CLI (model-agnostic, LiteLLM).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`codex`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`opencode`](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode), [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [OpenHands CLI](#openhands-cli)Copy Anchor Link
+# OpenHands CLI
 
 Delegate coding tasks to the [OpenHands CLI](https://github.com/All-Hands-AI/OpenHands) via the `terminal` tool. OpenHands is model-agnostic: any LiteLLM-supported provider (OpenAI, Anthropic, OpenRouter, DeepSeek, Ollama, vLLM, etc.).
 
 This skill is the headless-mode wrapper for batch / one-shot delegation. The interactive textual UI is not used from Hermes.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   User wants a coding task delegated to OpenHands specifically.
 -   User wants a coding agent that can run on a non-Anthropic / non-OpenAI provider (DeepSeek, Qwen, Ollama, vLLM, Nous, etc.) — sibling skills `claude-code` and `codex` are tied to one vendor.
@@ -60,11 +58,9 @@ This skill is the headless-mode wrapper for batch / one-shot delegation. The int
 
 For Claude-native, prefer `claude-code`. For OpenAI-native, prefer `codex`. For Hermes-native subagents, use `delegate_task`.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 1.  Install upstream (requires Python 3.12+ and `uv`):
-    
-    Copy Text
     
     ```
     terminal(command="uv tool install openhands --python 3.12")
@@ -73,8 +69,6 @@ For Claude-native, prefer `claude-code`. For OpenAI-native, prefer `codex`. For 
     Verify: `openhands --version` (currently `OpenHands CLI 1.16.0` / `SDK v1.21.0` at time of writing).
     
 2.  Pick a model and set env vars for `--override-with-envs`:
-    
-    Copy Text
     
     ```
     export LLM_MODEL=openrouter/openai/gpt-4o-mini       # or any LiteLLM slug
@@ -86,20 +80,16 @@ For Claude-native, prefer `claude-code`. For OpenAI-native, prefer `codex`. For 
     
 3.  Suppress the startup banner so JSON output isn't preceded by ASCII art:
     
-    Copy Text
-    
     ```
     export OPENHANDS_SUPPRESS_BANNER=1
     ```
     
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 Always invoke through the `terminal` tool. Always pass `--headless --json --override-with-envs --exit-without-confirmation` for automation.
 
-### [One-shot task](#one-shot-task)Copy Anchor Link
-
-Copy Text
+### One-shot task
 
 ```
 terminal(
@@ -109,9 +99,7 @@ terminal(
 )
 ```
 
-### [Background for long tasks](#background-for-long-tasks)Copy Anchor Link
-
-Copy Text
+### Background for long tasks
 
 ```
 terminal(command="<same as above>", workdir="/path/to/project", background=true, notify_on_complete=true)
@@ -119,11 +107,9 @@ process(action="poll", session_id="<id>")
 process(action="log", session_id="<id>")
 ```
 
-### [Resume a previous conversation](#resume-a-previous-conversation)Copy Anchor Link
+### Resume a previous conversation
 
 OpenHands prints `Conversation ID: <32-hex>` and a `Hint: openhands --resume <dashed-uuid>` line at the end of each run. Use the dashed form to resume:
-
-Copy Text
 
 ```
 terminal(
@@ -132,7 +118,7 @@ terminal(
 )
 ```
 
-## [Real Flag List](#real-flag-list)Copy Anchor Link
+## Real Flag List
 
 Verified against `openhands --help` (CLI 1.16.0). Anything not in this table is not a flag — pass it via env var or settings file.
 
@@ -186,7 +172,7 @@ Print version and exit.
 
 **There is no `--model`, `--max-iterations`, `--workspace`, `--sandbox`, `--sandbox-type` flag.** Model is `LLM_MODEL`. Workspace is the `workdir` you pass to the `terminal` tool. Sandbox / runtime is the `RUNTIME` and `SANDBOX_VOLUMES` env vars.
 
-## [JSON Event Schema](#json-event-schema)Copy Anchor Link
+## JSON Event Schema
 
 With `--json --headless`, OpenHands emits JSONL — one JSON object per line, plus a handful of non-JSON status lines (`Initializing agent...`, `Agent is working`, `Agent finished`, the final summary box, `Goodbye!`, `Conversation ID:`, `Hint:`). Filter for lines starting with `{`.
 
@@ -199,7 +185,7 @@ Top-level `kind` field discriminates events:
 
 The cli prints all stderr from LiteLLM/Authlib first — see Pitfalls. Parse only stdout, line by line, ignoring lines that don't start with `{`.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   **LiteLLM warnings on every invocation.** The CLI prints `bedrock-runtime` and `sagemaker-runtime` warnings to stderr because `botocore` isn't installed. Plus an Authlib deprecation. These are noise, not failures. Pipe stderr to `/dev/null` or filter it out before showing the user.
 -   **Banner spam.** Without `OPENHANDS_SUPPRESS_BANNER=1`, every run starts with a multi-line `+--+` ASCII box advertising the SDK. Always export it.
@@ -212,9 +198,7 @@ The cli prints all stderr from LiteLLM/Authlib first — see Pitfalls. Parse onl
 -   **`~/.openhands/conversations/<id>/` accumulates.** Each run persists a trajectory. Clean it up if running batches.
 -   **Heavy install (~200 packages).** Use `uv tool install` (isolated venv) to avoid dependency conflicts with the active project.
 
-## [Verification](#verification)Copy Anchor Link
-
-Copy Text
+## Verification
 
 ```
 terminal(
@@ -226,10 +210,8 @@ terminal(
 
 If the JSONL stream ends with a `FinishAction` whose `action.message` mentions `OPENHANDS_OK`, the install is working.
 
-## [Related](#related)Copy Anchor Link
+## Related
 
 -   [OpenHands GitHub](https://github.com/All-Hands-AI/OpenHands)
 -   [OpenHands CLI command reference](https://docs.openhands.dev/openhands/usage/cli/command-reference)
 -   Sibling skills: `claude-code` (Anthropic-only), `codex` (OpenAI-only), `opencode` (multi-provider via OpenCode), `hermes-agent` (Hermes subagents via `delegate_task`).
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-openhands.md)

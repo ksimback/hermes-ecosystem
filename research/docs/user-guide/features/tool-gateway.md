@@ -1,8 +1,6 @@
-# Nous Tool GatewayCopy Anchor Link
+# Nous Tool Gateway
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway
-
-Copy MarkdownOpen in AI
 
 **One subscription. Every tool built in.**
 
@@ -10,7 +8,7 @@ The Tool Gateway is included with every paid [Nous Portal](https://portal.nousre
 
 [Start or manage subscription →](https://portal.nousresearch.com/manage-subscription)
 
-## [What's included](#whats-included)Copy Anchor Link
+## What's included
 
 Tool
 
@@ -42,7 +40,7 @@ Headless cloud Chromium sessions via Browser Use, driven by `browser_exec` over 
 
 All four are pay-as-you-use billed against your Nous subscription. Use any combination — run the gateway for web and images while keeping your own ElevenLabs key for TTS, or route everything through Nous.
 
-## [Why it's here](#why-its-here)Copy Anchor Link
+## Why it's here
 
 Building an agent that can actually _do things_ means stitching together 5+ API subscriptions — each with their own signup, rate limits, billing, and quirks. The gateway collapses that into one account:
 
@@ -53,23 +51,17 @@ Building an agent that can actually _do things_ means stitching together 5+ API 
 
 Bring your own keys anytime — per-tool, whenever you want to. The gateway isn't a lock-in, it's a shortcut.
 
-## [Get started](#get-started)Copy Anchor Link
+## Get started
 
 There are three ways in — pick whichever fits where you are:
-
-Copy Text
 
 ```
 hermes setup --portal     # Fresh install: Nous OAuth + set Nous as provider + turn on the Tool Gateway in one go
 ```
 
-Copy Text
-
 ```
 hermes model              # Switch your inference provider to Nous Portal — Hermes then offers to turn on the gateway for all tools
 ```
-
-Copy Text
 
 ```
 hermes tools              # Enable the gateway per-tool — pick "Nous Subscription" for any tool you want
@@ -81,8 +73,6 @@ hermes tools              # Enable the gateway per-tool — pick "Nous Subscript
 
 Check what's active at any time:
 
-Copy Text
-
 ```
 hermes portal info        # Portal auth + Tool Gateway routing summary
 hermes portal tools       # Gateway catalog with current routing per tool
@@ -90,8 +80,6 @@ hermes status --full      # Full system status (Tool Gateway is one section)
 ```
 
 `hermes portal info` shows a section like:
-
-Copy Text
 
 ```
 ◆ Nous Tool Gateway
@@ -104,13 +92,13 @@ Copy Text
 
 Tools marked "active via Nous subscription" are going through the gateway. Anything else is using your own keys.
 
-## [Eligibility](#eligibility)Copy Anchor Link
+## Eligibility
 
 The Tool Gateway is a **paid-subscription** feature. [Upgrade your plan](https://portal.nousresearch.com/manage-subscription) to unlock the gateway.
 
 Some accounts are also entitled to a **free tool pool** — a small managed-tool allowance that covers gateway tool calls without a paid subscription. When a free pool is available, the gateway surfaces it and shows a setup prompt on first use, so you can opt in and start using managed tools right away.
 
-## [The enablement checklist](#the-enablement-checklist)Copy Anchor Link
+## The enablement checklist
 
 Picking a Nous model (`hermes model`) offers a per-tool checklist of gateway backends. Its behavior respects your existing setup:
 
@@ -119,7 +107,7 @@ Picking a Nous model (`hermes model`) offers a per-tool checklist of gateway bac
 -   Only genuinely unconfigured tools come pre-checked.
 -   Declines stick: if you submit the checklist with a tool unchecked, it won't be pre-checked on future Nous model swaps (stored in `tool_gateway_declined_tools` in `config.yaml`; checking it later clears the decline).
 
-## [Mix and match](#mix-and-match)Copy Anchor Link
+## Mix and match
 
 The gateway is per-tool. Turn it on for just what you want:
 
@@ -129,15 +117,13 @@ The gateway is per-tool. Turn it on for just what you want:
 
 Switch any tool at any time via:
 
-Copy Text
-
 ```
 hermes tools          # Interactive picker for each tool category
 ```
 
 Select the tool, pick **Nous Subscription** as the provider (or any direct provider you prefer). No config editing required. If you aren't logged into Nous Portal yet, picking **Nous Subscription** kicks off the Portal login inline — you don't need to authenticate through `hermes model` first.
 
-## [Using individual image models](#using-individual-image-models)Copy Anchor Link
+## Using individual image models
 
 The model is chosen once, in `hermes tools` → Image Generation, and stored in `config.yaml` as `image_gen.model`. Every `image_generate` call uses that stored model — the tool has no model parameter, so there is no per-call override. Leave it unset and a paid subscription gets Krea 3; the free tool pool gets FLUX 2 Klein 9B.
 
@@ -147,7 +133,7 @@ The **Nous Subscription** row has one model picker that lists every model once. 
 
 Model ids, speeds, and prices live on the [Image Generation](/docs/user-guide/features/image-generation#supported-models) page. The set evolves — `hermes tools` → Image Generation shows the current live list.
 
-## [Multiple connector accounts](#multiple-connector-accounts)Copy Anchor Link
+## Multiple connector accounts
 
 Connectors are hosted apps such as Gmail that the agent reaches through the Nous tool gateway (see [Tool Search → Connectors](/docs/user-guide/features/tool-search#connectors-remote-tools)). You can connect two or more accounts of one app, for example a Gmail `home` and a Gmail `work`.
 
@@ -171,7 +157,7 @@ Manage accounts in any of these places:
 -   The CLI: `hermes connectors` (see [CLI Commands](/docs/reference/cli-commands#hermes-connectors)).
 -   [Nous Portal](https://portal.nousresearch.com).
 
-## [Choose which agents use an app](#choose-which-agents-use-an-app)Copy Anchor Link
+## Choose which agents use an app
 
 Every agent (profile) signed in to your Nous account shares its connected apps. To keep an app away from some agents, turn it off for each of them; the account stays connected and other agents keep it. For example, only your work agent sees your work Gmail.
 
@@ -180,8 +166,6 @@ Every agent (profile) signed in to your Nous account shares its connected apps. 
 -   **CLI:** `hermes -p <agent> connectors disable gmail` (and `enable` to turn it back on). `hermes connectors list` marks such apps `off for this agent`.
     
 -   **Config:** the list lives in the agent's `config.yaml`:
-    
-    Copy Text
     
     ```
     tools:
@@ -192,7 +176,7 @@ Every agent (profile) signed in to your Nous account shares its connected apps. 
 
 An agent with an app turned off does not find its tools in search, and a call to one is refused before it reaches the gateway. This is a setting for your own agents, not a security boundary. An agent can undo it without running any code: it can edit its own `config.yaml` with the file tools, run `hermes connectors enable` from a terminal, or act through another agent (`hermes -p <other> chat`, or a cron job or board task in another profile). An agent that can run code can also call the gateway with your sign-in token directly, as it could any Portal route. Do not rely on it to keep, say, work mail away from an agent you do not trust.
 
-## [When a connector call fails](#when-a-connector-call-fails)Copy Anchor Link
+## When a connector call fails
 
 A failed connector call tells the agent whether the app may already have done it, so it does not send a second email or make the same edit twice:
 
@@ -224,15 +208,13 @@ Hermes itself retries a lost reply only once, under the same request key, which 
 
 * * *
 
-## [Configuration reference](#configuration-reference)Copy Anchor Link
+## Configuration reference
 
 Most users never need to touch this — `hermes model` and `hermes tools` cover every workflow interactively. This section is for writing config.yaml directly or scripting setups.
 
-### [One selection key per tool category](#one-selection-key-per-tool-category)Copy Anchor Link
+### One selection key per tool category
 
 Each tool category has a single provider-selection key, written by the `hermes tools` picker (or the desktop GUI). Picking the **Nous Subscription** row stores the value `nous`, which routes that category through the managed Tool Gateway. Picking a BYOK row stores the vendor name (`fal`, `openai`, `firecrawl`, `browser-use`, ...), which goes direct with your own credentials:
-
-Copy Text
 
 ```
 web:
@@ -253,17 +235,13 @@ browser:
 
 The runtime **always uses the stored selection** — credential presence never selects or reroutes a category. A `FAL_KEY` sitting in `.env` is ignored while `image_gen.provider: nous`; conversely, `image_gen.provider: fal` with no `FAL_KEY` set produces a clear error instead of silently falling back to the gateway:
 
-Copy Text
-
 ```
 image_gen is configured to use fal (set via hermes tools), but FAL_KEY is not set. Run 'hermes tools' to change it.
 ```
 
 Categories you have **never configured** (no selection key ever written) autodetect from available credentials, same as before. But once a selection exists, adding a key to `.env` does not change the route — only `hermes tools` (or editing the selection key) does.
 
-### [Switching back to your own keys](#switching-back-to-your-own-keys)Copy Anchor Link
-
-Copy Text
+### Switching back to your own keys
 
 ```
 hermes tools    # pick the tool → choose a direct provider (e.g. Firecrawl)
@@ -271,18 +249,14 @@ hermes tools    # pick the tool → choose a direct provider (e.g. Firecrawl)
 
 Or set the selection key directly:
 
-Copy Text
-
 ```
 web:
   backend: firecrawl   # Hermes now uses FIRECRAWL_API_KEY from .env
 ```
 
-### [Mixing your own key and the gateway (web only)](#mixing-your-own-key-and-the-gateway-web-only)Copy Anchor Link
+### Mixing your own key and the gateway (web only)
 
 Web search and web extract can each choose their own route. In the desktop app, open **Capabilities → Tools → Web Search & Scraping**: **Use for Search** / **Use for Extract** on the **Nous Subscription** row sends that capability through the gateway, and the same buttons on a direct row (e.g. **Firecrawl**) send it through your own key. The **Search:** / **Extract:** pills at the top show which route each one takes right now. In `config.yaml` the managed choice is the value `nous` on the per-capability key:
-
-Copy Text
 
 ```
 web:
@@ -292,15 +266,13 @@ web:
 
 Picking **Nous Subscription** for the whole tool (or running `hermes tools`) clears both per-capability keys, so search and extract both go back through the gateway.
 
-### [Legacy `use_gateway` flag (deprecated)](#legacy-use_gateway-flag-deprecated)Copy Anchor Link
+### Legacy `use_gateway` flag (deprecated)
 
 Older Hermes versions used a per-tool `use_gateway: true` boolean to route through the gateway. That flag is **legacy**: it is never written anymore, and the `hermes tools` picker removes it from a category's config when it rewrites the selection. Old configs that still contain `use_gateway: true` are interpreted at read time as the `nous` selection, so existing setups keep working. Don't set `use_gateway` in new configs — select the provider in `hermes tools` instead.
 
-### [Self-hosted gateway (advanced)](#self-hosted-gateway-advanced)Copy Anchor Link
+### Self-hosted gateway (advanced)
 
 Running your own Nous-compatible gateway? Override endpoints in `~/.hermes/.env`:
-
-Copy Text
 
 ```
 TOOL_GATEWAY_DOMAIN=your-domain.example.com
@@ -319,26 +291,24 @@ Every host is named `{label}-gateway.<domain>`, and `TOOL_GATEWAY_DOMAIN` / `TOO
 
 These knobs exist for custom infrastructure setups (enterprise deployments, dev environments). Regular subscribers never set them.
 
-## [FAQ](#faq)Copy Anchor Link
+## FAQ
 
-### [Does it work with Telegram / Discord / the other messaging gateways?](#does-it-work-with-telegram--discord--the-other-messaging-gateways)Copy Anchor Link
+### Does it work with Telegram / Discord / the other messaging gateways?
 
 Yes. Tool Gateway operates at the tool-execution layer, not the CLI. Every interface that can call a tool — CLI, Telegram, Discord, Slack, IRC, Teams, the API server, anything — benefits from it transparently.
 
-### [What happens if my subscription expires?](#what-happens-if-my-subscription-expires)Copy Anchor Link
+### What happens if my subscription expires?
 
 Tools routed through the gateway stop working until you renew or swap in direct API keys via `hermes tools`. Hermes shows a clear error pointing at the portal.
 
-### [Can I see usage or costs per tool?](#can-i-see-usage-or-costs-per-tool)Copy Anchor Link
+### Can I see usage or costs per tool?
 
 Yes — the [Nous Portal dashboard](https://portal.nousresearch.com) breaks usage down by tool so you can see what's driving your bill.
 
-### [Is Modal (serverless terminal) included?](#is-modal-serverless-terminal-included)Copy Anchor Link
+### Is Modal (serverless terminal) included?
 
 Modal is available as an **optional add-on** through the Nous subscription, not part of the default Tool Gateway bundle. Configure it via `hermes setup terminal` or directly in `config.yaml` when you want a remote sandbox for shell execution.
 
-### [Do I need to delete my existing API keys when I enable the gateway?](#do-i-need-to-delete-my-existing-api-keys-when-i-enable-the-gateway)Copy Anchor Link
+### Do I need to delete my existing API keys when I enable the gateway?
 
 No — keep them in `.env`. While a tool's selection is **Nous Subscription**, direct keys for that tool are simply ignored. Pick the direct provider again in `hermes tools` and your keys become the source again. The gateway isn't a lock-in.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/tool-gateway.mdx)

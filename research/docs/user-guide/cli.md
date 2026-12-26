@@ -1,8 +1,6 @@
-# CLI InterfaceCopy Anchor Link
+# CLI Interface
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/cli
-
-Copy MarkdownOpen in AI
 
 Hermes Agent's CLI is a full terminal user interface (TUI) — not a web UI. It features multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output. Built for people who live in the terminal.
 
@@ -14,9 +12,7 @@ tip
 
 Hermes also ships a modern TUI with modal overlays, mouse selection, and non-blocking input. Launch it with `hermes --tui` — see the [TUI](/docs/user-guide/tui) guide.
 
-## [Running the CLI](#running-the-cli)Copy Anchor Link
-
-Copy Text
+## Running the CLI
 
 ```
 # Start an interactive session (default)
@@ -59,11 +55,9 @@ hermes -w                         # Interactive mode in worktree
 hermes -w -z "Fix issue #123"     # Single query in worktree
 ```
 
-### [Worktree cleanup](#worktree-cleanup)Copy Anchor Link
+### Worktree cleanup
 
 `hermes -w` sessions create disposable worktrees under `<repo>/.worktrees/`. With `hermes --tui -w`, closing the terminal detaches from the gateway-owned session. A clean worktree is removed with its branch on quit unless something still needs it. It is retained when it has uncommitted changes or unpushed commits, when the gateway still has a turn queued or running there, when a session in it has an active `/loop` (or a saved heartbeat) or `/goal`, when an enabled cron job runs in it or is bound to such a session, or when another viewer (a Desktop window, say) still holds that session. Resuming a session uses its working directory: if quit removed the worktree, `hermes --tui --resume <id>`, `hermes --tui -c` and the classic `hermes --resume`/`-c` recreate it at the same path before attaching (on its branch if that still exists, else on a new branch of the same name from the repo's current `HEAD`). Only worktrees that `hermes --tui -w` itself created are recreated. The quit-time check reads the session store and then removes the tree; a viewer that attaches and submits in the moment between the two is not seen, so that turn can find its directory gone. A sweep runs automatically at `hermes -w` startup and every 6 hours from the cron ticker: idle clean+merged trees are removed, and idle trees with uncommitted changes or unpushed commits are **archived, then removed** (restorable with `hermes worktree restore <name>`; see [Stale worktree sweep](/docs/user-guide/git-worktrees#stale-worktree-sweep-and-restore)). Reclaim or inspect explicitly:
-
-Copy Text
 
 ```
 hermes worktree list              # audit: age, size, verdict, reason per tree + archives
@@ -94,11 +88,9 @@ The same sweep also runs from the cron scheduler (at most once every 6 hours per
 
 When `.worktrees/` grows past 10 trees or 5 GB, startup prints a one-line notice pointing at these commands.
 
-### [Plugin management](#plugin-management)Copy Anchor Link
+### Plugin management
 
 The `hermes plugins` commands manage native Hermes plugins and portable Agent Plugins v1 packages through the same opt-in workflow:
-
-Copy Text
 
 ```
 hermes plugins install owner/repository --no-enable
@@ -111,7 +103,7 @@ hermes plugins remove <plugin-name>
 
 Portable packages remain disabled until explicitly enabled. Hermes currently loads portable Agent Skills and stdio MCP entries. See the [plugin developer guide](/docs/developer-guide/plugins#portable-agent-plugins-v1-packages) for the exact supported subset and trust boundary.
 
-## [Interface Layout](#interface-layout)Copy Anchor Link
+## Interface Layout
 
 The classic CLI is a gateway client
 
@@ -125,11 +117,9 @@ A one-shot run (`hermes chat -q` without a terminal, `-Q`, `hermes -z`) that has
 
 The Hermes CLI banner, conversation stream, and fixed input prompt rendered as a stable docs figure instead of fragile text art.
 
-### [Layout styles](#layout-styles)Copy Anchor Link
+### Layout styles
 
 `display.cli_layout` picks how the classic CLI draws. The default, `modern`, prints everything in the scrollback as plain rows that start with one glyph and never depend on the terminal width, so resizing the window can't garble earlier output:
-
-Copy Text
 
 ```
 ❯ add a multiply function and run the tests
@@ -161,11 +151,9 @@ In both layouts the answer's prose wraps between words at the window width, so a
 
 The welcome banner shows your model, terminal backend, working directory, available tools, and installed skills at a glance.
 
-### [Status Bar](#status-bar)Copy Anchor Link
+### Status Bar
 
 In the `classic` layout a persistent status bar sits above the input area, updating in real time (the `modern` layout's status line under the composer reads the same data; an explicit `display.status_bar.fields` list chooses its left side too):
-
-Copy Text
 
 ```
  ☤ claude-sonnet-4-20250514 │ 12.4K/200K │ [██████░░░░] 6% │ $0.06 │ 15m
@@ -251,11 +239,11 @@ Use `/usage` for a detailed breakdown including per-category costs (input vs out
 
 On the `openai-codex` provider, `/usage` also shows any banked usage-limit resets on your ChatGPT account ("You have N resets banked - use /usage reset to activate"). `/usage reset` redeems one banked reset, fully restoring your 5-hour and weekly limits. Hermes refuses to redeem while your limits aren't exhausted (a banked reset restores the full allowance, so spending it early wastes it) — pass `/usage reset --force` to redeem anyway.
 
-### [Session Resume Display](#session-resume-display)Copy Anchor Link
+### Session Resume Display
 
 When resuming a previous session (`hermes -c` or `hermes --resume <id>`), a "Previous Conversation" panel appears between the banner and the input prompt, showing a compact recap of the conversation history. See [Sessions — Conversation Recap on Resume](/docs/user-guide/sessions#conversation-recap-on-resume) for details and configuration.
 
-## [Keybindings](#keybindings)Copy Anchor Link
+## Keybindings
 
 On macOS, `F6`/`F7` mean the physical function keys, not the media/system controls shown on the top row. Hold **Fn** (the **globe** key on newer keyboards) while pressing the function key, or enable **Use F1, F2, etc. keys as standard function keys** in **System Settings → Keyboard → Keyboard Shortcuts → Function Keys**. The reliable terminal fallbacks are **Ctrl+T** for `F6` and **Ctrl+R** for `F7`.
 
@@ -335,11 +323,9 @@ Accept auto-suggestion (ghost text) or autocomplete slash commands. While the ag
 
 **Multiline paste preview.** When you paste a multi-line block, the CLI echoes a compact single-line preview (`[pasted: 47 lines, 1,842 chars — press Enter to send]`) instead of dumping the whole payload into the scrollback. The full content is still what gets sent; this is just display polish.
 
-### [`!` Shell Mode](#-shell-mode)Copy Anchor Link
+### `!` Shell Mode
 
 Start a line with `!` to run it as a shell command instead of sending it to the agent:
-
-Copy Text
 
 ```
 > !git status
@@ -358,7 +344,7 @@ Shell mode is CLI-only. Gateway platforms (Discord, Telegram, Slack) and cron ru
 
 **Markdown stripping in final responses.** The CLI strips the most verbose markdown fences and `**bold**` / `*italic*` wrappers from _final_ agent replies so they render as readable terminal prose rather than raw source. Code blocks and lists are preserved. This does not affect gateway platforms or tool results — they keep their markdown for native rendering.
 
-## [Slash Commands](#slash-commands)Copy Anchor Link
+## Slash Commands
 
 Type `/` to see the autocomplete dropdown. Hermes supports a large set of CLI slash commands, dynamic skill commands, and user-defined quick commands.
 
@@ -432,11 +418,9 @@ tip
 
 Commands are case-insensitive — `/HELP` works the same as `/help`. Installed skills also become slash commands automatically.
 
-## [Quick Commands](#quick-commands)Copy Anchor Link
+## Quick Commands
 
 You can define custom commands that run shell commands instantly without invoking the LLM. These work in both the CLI and messaging platforms (Telegram, Discord, etc.).
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -454,11 +438,9 @@ quick_commands:
 
 Then type `/svc`, `/gpu`, or `/plat` in any chat. The CLI runs a built-in command before a quick command of the same name, so give quick commands names that do not match a built-in such as `/status` or `/restart`. See the [Configuration guide](/docs/user-guide/configuration#quick-commands) for more examples.
 
-## [Preloading Skills at Launch](#preloading-skills-at-launch)Copy Anchor Link
+## Preloading Skills at Launch
 
 If you already know which skills you want active for the session, pass them at launch time:
-
-Copy Text
 
 ```
 hermes -s codebase-inspection,github
@@ -467,11 +449,9 @@ hermes chat -s github -s codebase-inspection
 
 Hermes loads each named skill into the session prompt before the first turn. The same flag works in interactive mode and single-query mode.
 
-### [Persistent auto-load via config](#persistent-auto-load-via-config)Copy Anchor Link
+### Persistent auto-load via config
 
 To have the same skills active at the start of **every** new session — CLI, TUI, gateway, cron and API sessions alike — set `skills.auto_load` in `config.yaml`:
-
-Copy Text
 
 ```
 skills:
@@ -484,11 +464,9 @@ Each entry is a skill name. The list is resolved once when a session's system pr
 
 `--ignore-rules` (equivalently `HERMES_IGNORE_RULES=1`) skips auto-load together with AGENTS.md, SOUL.md, `.cursorrules` and memory injection; explicit `-s` skills still load. The setting is agent-scoped: each agent's `config.yaml` controls its own list.
 
-## [Skill Slash Commands](#skill-slash-commands)Copy Anchor Link
+## Skill Slash Commands
 
 Every installed skill in `~/.hermes/skills/` is automatically registered as a slash command. The skill name becomes the command:
-
-Copy Text
 
 ```
 /excalidraw sketch the request flow for our API
@@ -499,11 +477,9 @@ Copy Text
 /excalidraw
 ```
 
-## [Personalities](#personalities)Copy Anchor Link
+## Personalities
 
 Set a predefined personality to change the agent's tone:
-
-Copy Text
 
 ```
 /personality pirate
@@ -517,8 +493,6 @@ To go back to the default (no overlay), use `/personality none` — `default` an
 
 You can also define custom personalities in `~/.hermes/config.yaml`:
 
-Copy Text
-
 ```
 personalities:
   helpful: "You are a helpful, friendly AI assistant."
@@ -527,14 +501,12 @@ personalities:
   # Add your own!
 ```
 
-## [Multi-line Input](#multi-line-input)Copy Anchor Link
+## Multi-line Input
 
 There are two ways to enter multi-line messages:
 
 1.  **`Alt+Enter`, `Ctrl+J`, or `Shift+Enter`** — inserts a new line
 2.  **Backslash continuation** — end a line with `\` to continue:
-
-Copy Text
 
 ```
 ❯ Write a function that:\
@@ -543,8 +515,6 @@ Copy Text
 ```
 
 `Ctrl+J` and backslash continuation are enabled by default, matching Claude Code / Codex / OpenCode multiline shortcuts. On supported terminals such as iTerm2, Hermes also requests extended key reporting so `Shift+Enter` arrives as a distinct newline key. If your terminal sends LF for plain `Enter` and you need the legacy `Ctrl+J`\-as-submit fallback, opt out:
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -558,7 +528,7 @@ Pasting multi-line text is supported — use any of the newline keys above, or s
 
 In terminals using the Kitty keyboard protocol, `Alt+Enter` on the numeric keypad also inserts a newline, including next to a collapsed paste. Modified keypad navigation keys follow their non-keypad equivalents.
 
-### [Shift+Enter compatibility](#shiftenter-compatibility)Copy Anchor Link
+### Shift+Enter compatibility
 
 Most terminals send the same byte sequence for `Enter` and `Shift+Enter` by default, so applications cannot distinguish them. Hermes recognises `Shift+Enter` only when the terminal sends a distinct sequence via the [Kitty keyboard protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) or xterm's `modifyOtherKeys` mode.
 
@@ -584,7 +554,7 @@ Not supported — `Shift+Enter` is indistinguishable from `Enter`
 
 Where the terminal cannot distinguish them, `Alt+Enter` and `Ctrl+J` continue to work by default. **On Windows Terminal specifically, `Alt+Enter` is captured by the terminal (toggles fullscreen) and never reaches Hermes — use `Ctrl+Enter` (delivered as `Ctrl+J`) or `Ctrl+J` directly for a newline.**
 
-## [Redirecting the Agent Mid-Turn](#redirecting-the-agent-mid-turn)Copy Anchor Link
+## Redirecting the Agent Mid-Turn
 
 While the agent is working, you can send a correction without starting a new turn:
 
@@ -593,7 +563,7 @@ While the agent is working, you can send a correction without starting a new tur
 -   Completed tool work and reasoning already shown stay in context
 -   A running tool reaches its safe boundary before the correction is applied
 
-### [Busy Input Mode](#busy-input-mode)Copy Anchor Link
+### Busy Input Mode
 
 The `display.busy_input_mode` config key controls what happens when you press Enter while the agent is working:
 
@@ -613,8 +583,6 @@ Your message is queued as the next turn after the agent finishes. The queue live
 
 Your message is injected into the current run via `/steer`, arriving at the agent after the next tool call — no interrupt, no new turn
 
-Copy Text
-
 ```
 # ~/.hermes/config.yaml
 display:
@@ -631,8 +599,6 @@ When the CLI runs on the gateway's session (the default local setup), a prompt q
 
 You can also change it inside the CLI:
 
-Copy Text
-
 ```
 /busy queue
 /busy steer
@@ -644,11 +610,9 @@ First-touch hint
 
 The first time you press Enter while Hermes is working, Hermes prints a one-line reminder explaining the `/busy` knob. It only fires once per install; `onboarding.seen.busy_input_prompt` in `config.yaml` records that it was shown. Delete that key to see the tip again.
 
-### [Suspending to Background](#suspending-to-background)Copy Anchor Link
+### Suspending to Background
 
 On Unix systems, press **`Ctrl+Z`** to suspend Hermes to the background — just like any terminal process. The shell prints a confirmation:
-
-Copy Text
 
 ```
 Hermes Agent has been suspended. Run `fg` to bring Hermes Agent back.
@@ -656,13 +620,11 @@ Hermes Agent has been suspended. Run `fg` to bring Hermes Agent back.
 
 Type `fg` in your shell to resume the session exactly where you left off. This is not supported on Windows.
 
-## [Tool Progress Display](#tool-progress-display)Copy Anchor Link
+## Tool Progress Display
 
 The CLI shows animated feedback as the agent works:
 
 **Thinking animation** (during API calls):
-
-Copy Text
 
 ```
   ◜ (｡•́︿•̀｡) pondering... (1.2s)
@@ -672,8 +634,6 @@ Copy Text
 
 **Tool execution feed:**
 
-Copy Text
-
 ```
   ┊ 💻 terminal `ls -la` (0.3s)
   ┊ 🔍 web_search (1.2s)
@@ -682,11 +642,9 @@ Copy Text
 
 Cycle through display modes with `/verbose`: `off → new → all → verbose`. This command can also be enabled for messaging platforms — see [configuration](/docs/user-guide/configuration#display-settings).
 
-### [Tool Preview Length](#tool-preview-length)Copy Anchor Link
+### Tool Preview Length
 
 The `display.tool_preview_length` config key controls the maximum number of characters shown in tool call preview lines (e.g. file paths, terminal commands). The default is `0`, which means no limit — full paths and commands are shown.
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -696,11 +654,9 @@ display:
 
 This is useful on narrow terminals or when tool arguments contain very long file paths.
 
-### [Inline Images](#inline-images)Copy Anchor Link
+### Inline Images
 
 Images show up right in the transcript: the ones you attach (`/paste`, `/image`, drag-and-drop) under your message, and the local image a successful tool call produced or looked at (`vision_analyze`, `image_generate`, a browser or computer-use screenshot) under that tool's line. `read_file` cannot read images, so it shows none. The same setting drives the [TUI](/docs/user-guide/tui).
-
-Copy Text
 
 ```
 # ~/.hermes/config.yaml
@@ -718,13 +674,11 @@ Only local files are drawn; remote image URLs are not fetched. Sixel terminals g
 
 After a terminal resize the CLI redraws its transcript. kitty and half-block images come back in the redraw; iTerm2-protocol images (iTerm2, WezTerm, Konsole) leave blank rows in the redrawn screen and stay visible only in the scrollback above it.
 
-## [Session Management](#session-management)Copy Anchor Link
+## Session Management
 
-### [Resuming Sessions](#resuming-sessions)Copy Anchor Link
+### Resuming Sessions
 
 When you exit a CLI session, a resume command is printed:
-
-Copy Text
 
 ```
 Resume this session with:
@@ -736,8 +690,6 @@ Messages:       28 (5 user, 18 tool calls)
 ```
 
 Resume options:
-
-Copy Text
 
 ```
 hermes --continue                          # Resume the most recent CLI session
@@ -755,7 +707,7 @@ Resuming restores the full conversation history from SQLite. The agent sees all 
 
 Use `/title My Session Name` inside a chat to name the current session, or `hermes sessions rename <id> <title>` from the command line. Use `hermes sessions list` to browse past sessions.
 
-### [Session Storage](#session-storage)Copy Anchor Link
+### Session Storage
 
 CLI sessions are stored in Hermes's SQLite state database under `~/.hermes/state.db`. The database keeps:
 
@@ -766,11 +718,9 @@ CLI sessions are stored in Hermes's SQLite state database under `~/.hermes/state
 
 Some messaging adapters also keep per-platform transcript files alongside the database, but the CLI itself resumes from the SQLite session store.
 
-### [Context Compression](#context-compression)Copy Anchor Link
+### Context Compression
 
 Long conversations are automatically summarized when approaching context limits:
-
-Copy Text
 
 ```
 # In ~/.hermes/config.yaml
@@ -786,11 +736,9 @@ auxiliary:
 
 When compression triggers, middle turns are summarized while the first 3 and last 20 turns are always preserved.
 
-## [Background Sessions](#background-sessions)Copy Anchor Link
+## Background Sessions
 
 Run a prompt in a separate background session while continuing to use the CLI for other work:
-
-Copy Text
 
 ```
 /bg Analyze the logs in /var/log and summarize any errors from today
@@ -798,14 +746,12 @@ Copy Text
 
 Hermes immediately confirms the task and gives you back the prompt:
 
-Copy Text
-
 ```
 🔄 Background task #1 started: "Analyze the logs in /var/log and summarize..."
    Task ID: bg_143022_a1b2c3
 ```
 
-### [How It Works](#how-it-works)Copy Anchor Link
+### How It Works
 
 Each `/bg` prompt spawns a **completely separate agent session** in a daemon thread:
 
@@ -814,11 +760,9 @@ Each `/bg` prompt spawns a **completely separate agent session** in a daemon thr
 -   **Non-blocking** — your foreground session stays fully interactive. You can chat, run commands, or even start more background tasks.
 -   **Multiple tasks** — you can run several background tasks simultaneously. Each gets a numbered ID.
 
-### [Results](#results)Copy Anchor Link
+### Results
 
 When a background task finishes, the result appears as a panel in your terminal:
-
-Copy Text
 
 ```
 ╭─ ☤ Hermes (background #1) ──────────────────────────────────╮
@@ -831,7 +775,7 @@ Copy Text
 
 If the task fails, you'll see an error notification instead. If `display.bell_on_complete` is enabled in your config, the terminal bell rings when the task finishes.
 
-### [Use Cases](#use-cases)Copy Anchor Link
+### Use Cases
 
 -   **Long-running research** — "/bg research the latest developments in quantum error correction" while you work on code
 -   **File processing** — "/bg analyze all Python files in this repo and list any security issues" while you continue a conversation
@@ -841,7 +785,7 @@ info
 
 Background sessions do not appear in your main conversation history. They are standalone sessions with their own task ID (e.g., `bg_143022_a1b2c3`).
 
-## [Quiet Mode](#quiet-mode)Copy Anchor Link
+## Quiet Mode
 
 By default, the CLI runs in quiet mode which:
 
@@ -851,10 +795,6 @@ By default, the CLI runs in quiet mode which:
 
 For debug output:
 
-Copy Text
-
 ```
 hermes chat --verbose
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/cli.mdx)

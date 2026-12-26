@@ -1,12 +1,10 @@
-# Ast GrepCopy Anchor Link
+# Ast Grep
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/software-development/software-development-ast-grep
 
-Copy MarkdownOpen in AI
-
 AST-aware structural code search and rewrite via ast-grep.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`simplify-code`](/docs/user-guide/skills/bundled/software-development/software-development-simplify-code), [`systematic-debugging`](/docs/user-guide/skills/bundled/software-development/software-development-systematic-debugging)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [ast-grep](#ast-grep-1)Copy Anchor Link
+# ast-grep
 
 `ast-grep` (binary also named `sg`) is an **AST-aware search and rewrite tool** across 25 languages. It treats your pattern as code, parses it the same way it parses your project, and matches structurally. It is the right tool whenever your question depends on **code shape** rather than text bytes.
 
@@ -56,7 +54,7 @@ Upstream source: vendored from [code-yeongyu/ast-grep-skill](https://github.com/
 
 * * *
 
-## [When to use this skill](#when-to-use-this-skill)Copy Anchor Link
+## When to use this skill
 
 Use it whenever the question is about **code structure**, not bytes:
 
@@ -79,9 +77,9 @@ Hermes integration notes:
 
 * * *
 
-## [Three things the agent must internalize](#three-things-the-agent-must-internalize)Copy Anchor Link
+## Three things the agent must internalize
 
-### [1\. ast-grep is NOT regex](#1-ast-grep-is-not-regex)Copy Anchor Link
+### 1\. ast-grep is NOT regex
 
 The wildcards are `$VAR` (one AST node) and `$$$` (zero or more nodes). Regex syntax fails silently:
 
@@ -117,15 +115,13 @@ switch to rg
 
 The full anti-pattern table is in `references/pitfalls.md` §1. The helper's `validate` subcommand catches these mechanically — call it before debugging "no matches" by hand.
 
-### [2\. Patterns must be valid code](#2-patterns-must-be-valid-code)Copy Anchor Link
+### 2\. Patterns must be valid code
 
 The pattern itself must parse. `def $FN($$$):` fails because the trailing `:` makes it incomplete; use `def $FN($$$)`. `function $NAME` without params/body fails; use `function $NAME($$$) { $$$ }`. Full table per language in `references/pitfalls.md` §2.
 
-### [3\. `--update-all` and `--json` are mutually exclusive (silently)](#3---update-all-and---json-are-mutually-exclusive-silently)Copy Anchor Link
+### 3\. `--update-all` and `--json` are mutually exclusive (silently)
 
 This is the single biggest gotcha when scripting. `sg run -p P -r R --json --update-all` returns the JSON but **does not mutate files**. To both preview AND apply, run **two passes**:
-
-Copy Text
 
 ```
 sg run -p P -r R --json=compact .   # pass 1: see what would change
@@ -136,13 +132,11 @@ The helper does this automatically when you call `replace --apply`. Read `refere
 
 * * *
 
-## [The helper script — `scripts/ast_grep_helper.py`](#the-helper-script--scriptsast_grep_helperpy)Copy Anchor Link
+## The helper script — `scripts/ast_grep_helper.py`
 
 A single-file Python 3 stdlib wrapper. Same on every OS. The agent's default entry point.
 
-### [`search` — find all matches of a pattern](#search--find-all-matches-of-a-pattern)Copy Anchor Link
-
-Copy Text
+### `search` — find all matches of a pattern
 
 ```
 python scripts/ast_grep_helper.py search 'console.log($MSG)' --lang ts src/
@@ -157,9 +151,7 @@ Flags:
 -   `-C 3` (context lines)
 -   `--json-out` (raw JSON instead of human format)
 
-### [`replace` — rewrite by pattern, dry-run by default](#replace--rewrite-by-pattern-dry-run-by-default)Copy Anchor Link
-
-Copy Text
+### `replace` — rewrite by pattern, dry-run by default
 
 ```
 # Dry-run preview (default — no files mutated)
@@ -175,9 +167,7 @@ The helper:
 2.  Runs pass 1 with `--json=compact` to collect matches and show a preview.
 3.  If `--apply` is set, runs pass 2 with `--update-all` to mutate files.
 
-### [`scan` — run YAML rules](#scan--run-yaml-rules)Copy Anchor Link
-
-Copy Text
+### `scan` — run YAML rules
 
 ```
 # Discover sgconfig.yml from cwd and run all rules
@@ -193,11 +183,9 @@ python scripts/ast_grep_helper.py scan -U src/
 python scripts/ast_grep_helper.py scan --report-style short src/
 ```
 
-### [`validate` — offline pattern check (no `sg` call)](#validate--offline-pattern-check-no-sg-call)Copy Anchor Link
+### `validate` — offline pattern check (no `sg` call)
 
 Useful for CI lints, pre-commit hooks, and quick sanity checks:
-
-Copy Text
 
 ```
 python scripts/ast_grep_helper.py validate '\w+' --lang ts
@@ -207,9 +195,7 @@ python scripts/ast_grep_helper.py validate 'console.log($MSG)' --lang ts
 # → exit 0: pattern looks plausible for ast-grep.
 ```
 
-### [`langs` / `doctor` / `install`](#langs--doctor--install)Copy Anchor Link
-
-Copy Text
+### `langs` / `doctor` / `install`
 
 ```
 python scripts/ast_grep_helper.py langs       # list 25 supported languages and aliases
@@ -221,11 +207,9 @@ python scripts/ast_grep_helper.py install     # delegate to install.sh / install
 
 * * *
 
-## [Direct `sg` use (when the helper isn't enough)](#direct-sg-use-when-the-helper-isnt-enough)Copy Anchor Link
+## Direct `sg` use (when the helper isn't enough)
 
 The helper is opinionated. For full control, drop to `sg`. The skill ships a CLI cheat sheet in `references/cli.md`. The minimal idioms:
-
-Copy Text
 
 ```
 # Search
@@ -261,9 +245,7 @@ When using `sg` directly in a shell, **always single-quote patterns** so `$VAR` 
 
 * * *
 
-## [Decision tree — what to use, when](#decision-tree--what-to-use-when)Copy Anchor Link
-
-Copy Text
+## Decision tree — what to use, when
 
 ```
 USER asks for "find/rewrite/codemod"
@@ -285,7 +267,7 @@ If the user says "find all" or "every", default to ast-grep when the target is s
 
 * * *
 
-## [Always run dry-run first when rewriting](#always-run-dry-run-first-when-rewriting)Copy Anchor Link
+## Always run dry-run first when rewriting
 
 A bad pattern silently rewrites the wrong thing. The helper's `replace` defaults to dry-run for this reason. The flow is:
 
@@ -299,7 +281,7 @@ Never apply a rewrite that you have not first dry-run. After an `--apply` in a g
 
 * * *
 
-## [When `sg` returns 0 matches but you know the code is there](#when-sg-returns-0-matches-but-you-know-the-code-is-there)Copy Anchor Link
+## When `sg` returns 0 matches but you know the code is there
 
 In priority order:
 
@@ -313,7 +295,7 @@ Do not blindly retry with variations. Each failure has a reason; surface it.
 
 * * *
 
-## [When to use YAML rules vs inline `-p` patterns](#when-to-use-yaml-rules-vs-inline--p-patterns)Copy Anchor Link
+## When to use YAML rules vs inline `-p` patterns
 
 **Use inline `-p`** when:
 
@@ -332,7 +314,7 @@ The full YAML rule schema is in `references/yaml-rules.md`. Project setup (`sgco
 
 * * *
 
-## [Output discipline](#output-discipline)Copy Anchor Link
+## Output discipline
 
 -   `sg run --json=compact` produces an array of match objects: `{ file, range: {start, end}, text, replacement?, lines, language, ... }`.
 -   Without `--json`, `sg` produces human-readable colored output suitable for terminals.
@@ -343,7 +325,7 @@ When summarizing for the user, **always include the count of files affected**, n
 
 * * *
 
-## [Required reading (in order of priority)](#required-reading-in-order-of-priority)Copy Anchor Link
+## Required reading (in order of priority)
 
 1.  `references/patterns.md` — meta-variables, naming rules, strictness levels. Read when you're unsure why a pattern doesn't match.
 2.  `references/pitfalls.md` — the failure-mode field guide. Read when 0 matches surprises you.
@@ -355,7 +337,7 @@ When summarizing for the user, **always include the count of files affected**, n
 
 * * *
 
-## [Invariants (do not break)](#invariants-do-not-break)Copy Anchor Link
+## Invariants (do not break)
 
 -   **Validate before searching.** When emitting a pattern programmatically, call `helper validate` first. It catches the regex-misuse class of mistakes that account for ~70% of "0 matches" debug sessions.
 -   **Dry-run before applying.** Never run `sg run -r ... --update-all` without first inspecting the matches. The helper's `replace` enforces this by default.
@@ -364,5 +346,3 @@ When summarizing for the user, **always include the count of files affected**, n
 -   **Pattern is code, not regex.** When the pattern would need `|`, `.*`, `\w`, or `[a-z]`, switch to search\_files instead. Don't try to force ast-grep into a regex shape.
 -   **`--lang` is required for stdin.** When piping with `--stdin`, set `--lang` explicitly; `sg` cannot infer from extension.
 -   **Linux: prefer `ast-grep` over `sg`** because `sg` collides with `setgroups` from `util-linux`. The helper handles this; if you call `sg` directly, alias it: `alias sg=ast-grep`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/software-development/software-development-ast-grep.md)

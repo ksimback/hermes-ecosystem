@@ -1,8 +1,6 @@
-# Provider Runtime ResolutionCopy Anchor Link
+# Provider Runtime Resolution
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/provider-runtime
-
-Copy MarkdownOpen in AI
 
 Hermes has a shared provider runtime resolver used across:
 
@@ -25,13 +23,13 @@ Primary implementation:
 
 If you are trying to add a new first-class inference provider, read [Adding Providers](/docs/developer-guide/adding-providers) and the [Model Provider Plugin guide](/docs/developer-guide/model-provider-plugin) alongside this page.
 
-## [Chat-completions reasoning shapes](#chat-completions-reasoning-shapes)Copy Anchor Link
+## Chat-completions reasoning shapes
 
 OpenAI-compatible relays can return `reasoning` or `reasoning_content` as strings, text-part dictionaries, or lists of text parts and string fragments. Hermes flattens these fields before string operations in the main stream, Relay recording, synchronous and asynchronous auxiliary streams, and completed-response reasoning extraction. Fragments retain their explicit whitespace; normalization adds no intra-field separator. Main-stream and Relay recording retain the existing paragraph breaks between complete bold reasoning headings. Reasoning stays separate from the visible answer.
 
 `delta.reasoning_details` is a list of opaque provider records. Both the main stream and Relay recording append these records in arrival order without flattening, merging, or rewriting their contents. Providers can emit complete records on the final delta or across multiple deltas; omit the field on chunks without new records. The collected records pass through response normalization and assistant-message storage into session replay, including nested signed payloads.
 
-## [Resolution precedence](#resolution-precedence)Copy Anchor Link
+## Resolution precedence
 
 At a high level, provider resolution uses:
 
@@ -42,7 +40,7 @@ At a high level, provider resolution uses:
 
 That ordering matters because Hermes treats the saved model/provider choice as the source of truth for normal runs. This prevents a stale shell export from silently overriding the endpoint a user last selected in `hermes model`.
 
-## [Providers](#providers)Copy Anchor Link
+## Providers
 
 Current provider families include (see `plugins/model-providers/` for the complete bundled set):
 
@@ -75,7 +73,7 @@ Current provider families include (see `plugins/model-providers/` for the comple
 -   Custom (`provider: custom`) — first-class provider for any OpenAI-compatible endpoint
 -   Named custom providers (`providers:` dict in config.yaml; the legacy `custom_providers` list is still read for backward compatibility)
 
-## [Output of runtime resolution](#output-of-runtime-resolution)Copy Anchor Link
+## Output of runtime resolution
 
 The runtime resolver returns data such as:
 
@@ -86,7 +84,7 @@ The runtime resolver returns data such as:
 -   `source`
 -   provider-specific metadata like expiry/refresh info
 
-## [Why this matters](#why-this-matters)Copy Anchor Link
+## Why this matters
 
 This resolver is the main reason Hermes can share auth/runtime logic between:
 
@@ -96,11 +94,11 @@ This resolver is the main reason Hermes can share auth/runtime logic between:
 -   ACP editor sessions
 -   auxiliary model tasks
 
-## [AI Gateway](#ai-gateway)Copy Anchor Link
+## AI Gateway
 
 Set `AI_GATEWAY_API_KEY` in `~/.hermes/.env` and run with `--provider ai-gateway`. Hermes fetches available models from the gateway's `/models` endpoint, filtering to language models with tool-use support.
 
-## [OpenRouter, AI Gateway, and custom OpenAI-compatible base URLs](#openrouter-ai-gateway-and-custom-openai-compatible-base-urls)Copy Anchor Link
+## OpenRouter, AI Gateway, and custom OpenAI-compatible base URLs
 
 Hermes contains logic to avoid leaking the wrong API key to a custom endpoint when multiple provider keys exist (e.g. `OPENROUTER_API_KEY`, `AI_GATEWAY_API_KEY`, and `OPENAI_API_KEY`).
 
@@ -122,7 +120,7 @@ That distinction is especially important for:
 -   switching providers without re-running setup
 -   config-saved custom endpoints that should keep working even when `OPENAI_BASE_URL` is not exported in the current shell
 
-## [Native Anthropic path](#native-anthropic-path)Copy Anchor Link
+## Native Anthropic path
 
 Anthropic is not just "via OpenRouter" anymore.
 
@@ -139,7 +137,7 @@ Credential resolution for native Anthropic now prefers refreshable Claude Code c
 -   Hermes preflights Anthropic credential refresh before native Messages API calls
 -   Hermes still retries once on a 401 after rebuilding the Anthropic client, as a fallback path
 
-## [OpenAI Codex path](#openai-codex-path)Copy Anchor Link
+## OpenAI Codex path
 
 Codex uses a separate Responses API path:
 
@@ -147,7 +145,7 @@ Codex uses a separate Responses API path:
 -   dedicated credential resolution and auth store support
 -   a resumed session whose lingering Codex reasoning items (`encrypted_content`) are rejected — as a 400 `invalid_encrypted_content` or as a 401 `token_expired` — self-heals by stripping the cached items and replaying once, before any credential refresh or pool rotation. Reasoning minted after that strip keeps replaying; only a second rejection in the same session turns replay off
 
-## [Auxiliary model routing](#auxiliary-model-routing)Copy Anchor Link
+## Auxiliary model routing
 
 Auxiliary tasks such as:
 
@@ -164,11 +162,11 @@ When an auxiliary task is configured with provider `main`, Hermes resolves that 
 -   custom endpoints saved via `hermes model` / `config.yaml` also work
 -   auxiliary routing can tell the difference between a real saved custom endpoint and the OpenRouter fallback
 
-## [Fallback models](#fallback-models)Copy Anchor Link
+## Fallback models
 
 Hermes supports a configured fallback provider chain — a list of `(provider, model)` entries tried in order when the primary model encounters errors. The legacy single-pair `fallback_model` dict is still accepted for back-compat (and migrated on first write).
 
-### [How it works internally](#how-it-works-internally)Copy Anchor Link
+### How it works internally
 
 1.  **Storage**: `AIAgent.__init__` stores the `fallback_model` dict and sets `_fallback_activated = False`.
     
@@ -193,24 +191,22 @@ Hermes supports a configured fallback provider chain — a list of `(provider, m
     -   Gateway: `gateway/run_config_loaders.py._load_fallback_model()` reads `config.yaml` → passes to `AIAgent`
     -   Validation: both `provider` and `model` keys must be non-empty, or fallback is disabled
 
-### [What does NOT support fallback](#what-does-not-support-fallback)Copy Anchor Link
+### What does NOT support fallback
 
 -   **Subagent delegation** (`agent/subagents/spawn.py`): subagents inherit the parent's provider but not the fallback config
 -   **Auxiliary tasks**: use their own independent provider auto-detection chain (see Auxiliary model routing above)
 
 Unpinned cron jobs **do** support fallback: `run_job()` reads `fallback_providers` (or legacy `fallback_model`) from `config.yaml` and passes it to `AIAgent(fallback_model=...)`, matching the gateway's `_load_fallback_model()` pattern. A job with its own `provider` / `model` / `base_url` gets no chain, the same rule as a pinned delegation child. See [Cron Internals](/docs/developer-guide/cron-internals).
 
-### [Test coverage](#test-coverage)Copy Anchor Link
+### Test coverage
 
 Fallback behavior is exercised across several suites:
 
 -   `tests/agent/test_fallback_credential_isolation.py` — credential isolation between primary and fallback
 -   `tests/hermes_cli/test_fallback_cmd.py` — the `/fallback` CLI command
 
-## [Related docs](#related-docs)Copy Anchor Link
+## Related docs
 
 -   [Agent Loop Internals](/docs/developer-guide/agent-loop)
 -   [ACP Internals](/docs/developer-guide/acp-internals)
 -   [Context Compression & Prompt Caching](/docs/developer-guide/context-compression-and-caching)
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/provider-runtime.md)

@@ -2,8 +2,6 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/sdk/hook-types
 
-Copy MarkdownOpen in AI
-
 Beta
 
 Requires Hermes Agent v1.1.0 or later. The API can still change while it is in beta.
@@ -12,13 +10,11 @@ Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
 Every event except `ModelOutput` also has `present` and `empty_ids`. See [`Event`](/docs/developer-guide/plugins/sdk/hook-types#event).
 
-## [ModelOutput](#model-output)Copy Anchor Link
+## ModelOutput
 
 The assistant reply before Hermes stores it for the turn.
 
 `from hermes_sdk import ModelOutput` or `from hermes_sdk.hooks import ModelOutput`
-
-Copy Text
 
 ```
 ModelOutput(
@@ -30,25 +26,21 @@ ModelOutput(
 )
 ```
 
-## [AddContext](#add-context)Copy Anchor Link
+## AddContext
 
 Append `text` to this turn's user message. The system prompt stays unchanged.
 
 `from hermes_sdk.hooks import AddContext`
 
-Copy Text
-
 ```
 AddContext(text: str)
 ```
 
-## [Admitted](#admitted)Copy Anchor Link
+## Admitted
 
 An authorized message about to start an agent turn.
 
 `from hermes_sdk.hooks import Admitted`
-
-Copy Text
 
 ```
 Admitted(
@@ -63,25 +55,21 @@ Admitted(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [Allow](#allow)Copy Anchor Link
+## Allow
 
 Let the incoming message through to the normal authorization checks.
 
 `from hermes_sdk.hooks import Allow`
 
-Copy Text
-
 ```
 Allow()
 ```
 
-## [ApiFailed](#api-failed)Copy Anchor Link
+## ApiFailed
 
 A failed model attempt with its error and retry state.
 
 `from hermes_sdk.hooks import ApiFailed`
-
-Copy Text
 
 ```
 ApiFailed(
@@ -111,13 +99,11 @@ ApiFailed(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [ApiReceived](#api-received)Copy Anchor Link
+## ApiReceived
 
 A model response with timing, usage and cost.
 
 `from hermes_sdk.hooks import ApiReceived`
-
-Copy Text
 
 ```
 ApiReceived(
@@ -152,25 +138,21 @@ ApiReceived(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`UsageCost`](/docs/developer-guide/plugins/sdk/models#usage-cost), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
-## [ApiRequestId](#api-request-id)Copy Anchor Link
+## ApiRequestId
 
 Identifies one model request within a turn.
 
 `from hermes_sdk.hooks import ApiRequestId`
 
-Copy Text
-
 ```
 ApiRequestId = NewType('ApiRequestId', str)
 ```
 
-## [ApiSending](#api-sending)Copy Anchor Link
+## ApiSending
 
 A model request about to be sent. Prefer `request_preview`, which is sanitized, to the raw messages.
 
 `from hermes_sdk.hooks import ApiSending`
-
-Copy Text
 
 ```
 ApiSending(
@@ -203,13 +185,11 @@ ApiSending(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [Approval](#approval)Copy Anchor Link
+## Approval
 
 Fields shared by approval events.
 
 `from hermes_sdk.hooks import Approval`
-
-Copy Text
 
 ```
 Approval(
@@ -231,13 +211,11 @@ Approval(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id).
 
-## [ApprovalReported](#approval-reported)Copy Anchor Link
+## ApprovalReported
 
 How an approval ended. `choice` holds the decision or a failure such as `timeout`.
 
 `from hermes_sdk.hooks import ApprovalReported`
-
-Copy Text
 
 ```
 ApprovalReported(
@@ -262,13 +240,11 @@ ApprovalReported(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
-## [ApprovalRequested](#approval-requested)Copy Anchor Link
+## ApprovalRequested
 
 An approval Hermes is about to request.
 
 `from hermes_sdk.hooks import ApprovalRequested`
-
-Copy Text
 
 ```
 ApprovalRequested(
@@ -290,13 +266,11 @@ ApprovalRequested(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id).
 
-## [Arguments](#arguments)Copy Anchor Link
+## Arguments
 
 A JSON object, such as a tool's arguments.
 
 `from hermes_sdk.hooks import Arguments`
-
-Copy Text
 
 ```
 Arguments: TypeAlias = dict[str, Json]
@@ -304,13 +278,11 @@ Arguments: TypeAlias = dict[str, Json]
 
 See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
-## [Attempt](#attempt)Copy Anchor Link
+## Attempt
 
 A model attempt. Only local model routes expose a base URL, without query or fragment.
 
 `from hermes_sdk.hooks import Attempt`
-
-Copy Text
 
 ```
 Attempt(
@@ -331,13 +303,11 @@ Attempt(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id).
 
-## [Aux](#aux)Copy Anchor Link
+## Aux
 
 Fields shared by auxiliary model events. `aux_task` names the side task.
 
 `from hermes_sdk.hooks import Aux`
-
-Copy Text
 
 ```
 Aux(
@@ -363,13 +333,11 @@ Aux(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`PluginId`](/docs/developer-guide/plugins/sdk/hook-types#plugin-id).
 
-## [AuxFinished](#aux-finished)Copy Anchor Link
+## AuxFinished
 
 An auxiliary model attempt that returned or raised.
 
 `from hermes_sdk.hooks import AuxFinished`
-
-Copy Text
 
 ```
 AuxFinished(
@@ -406,13 +374,11 @@ AuxFinished(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`PluginId`](/docs/developer-guide/plugins/sdk/hook-types#plugin-id), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`UsageCost`](/docs/developer-guide/plugins/sdk/models#usage-cost).
 
-## [AuxSending](#aux-sending)Copy Anchor Link
+## AuxSending
 
 An auxiliary model request about to be sent.
 
 `from hermes_sdk.hooks import AuxSending`
-
-Copy Text
 
 ```
 AuxSending(
@@ -445,13 +411,11 @@ AuxSending(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`PluginId`](/docs/developer-guide/plugins/sdk/hook-types#plugin-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [BackgroundReview](#background-review)Copy Anchor Link
+## BackgroundReview
 
 An automatic review about to run, with its own model and the parent's.
 
 `from hermes_sdk.hooks import BackgroundReview`
-
-Copy Text
 
 ```
 BackgroundReview(
@@ -469,25 +433,21 @@ BackgroundReview(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [BlockTurn](#block-turn)Copy Anchor Link
+## BlockTurn
 
 End the turn before any model request and show `message` as the reply.
 
 `from hermes_sdk.hooks import BlockTurn`
 
-Copy Text
-
 ```
 BlockTurn(message: str)
 ```
 
-## [Call](#call)Copy Anchor Link
+## Call
 
 Fields shared by tool call events.
 
 `from hermes_sdk.hooks import Call`
-
-Copy Text
 
 ```
 Call(
@@ -505,13 +465,11 @@ Call(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [Child](#child)Copy Anchor Link
+## Child
 
 Fields shared by subagent events.
 
 `from hermes_sdk.hooks import Child`
-
-Copy Text
 
 ```
 Child(
@@ -525,13 +483,11 @@ Child(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [ChildFinished](#child-finished)Copy Anchor Link
+## ChildFinished
 
 A finished child agent's summary, status and tool calls.
 
 `from hermes_sdk.hooks import ChildFinished`
-
-Copy Text
 
 ```
 ChildFinished(
@@ -549,13 +505,11 @@ ChildFinished(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [ChildRequested](#child-requested)Copy Anchor Link
+## ChildRequested
 
 A child agent about to run its goal.
 
 `from hermes_sdk.hooks import ChildRequested`
-
-Copy Text
 
 ```
 ChildRequested(
@@ -572,13 +526,11 @@ ChildRequested(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`SubagentId`](/docs/developer-guide/plugins/sdk/hook-types#subagent-id).
 
-## [ClarifyQuestion](#clarify-question)Copy Anchor Link
+## ClarifyQuestion
 
 One question of a clarify prompt as the person sees it, secrets redacted.
 
 `from hermes_sdk.hooks import ClarifyQuestion`
-
-Copy Text
 
 ```
 class ClarifyQuestion(TypedDict):
@@ -588,13 +540,11 @@ class ClarifyQuestion(TypedDict):
     multi_select: bool
 ```
 
-## [Classification](#classification)Copy Anchor Link
+## Classification
 
 Claim a failed model call and override how Hermes recovers. `None` keeps the default for a field.
 
 `from hermes_sdk.hooks import Classification`
-
-Copy Text
 
 ```
 Classification(
@@ -610,13 +560,11 @@ Classification(
 
 See [`FailoverReason`](/docs/developer-guide/plugins/sdk/hook-types#failover-reason), [`InputJson`](/docs/developer-guide/plugins/sdk/hook-types#input-json).
 
-## [ClassifyFailure](#classify-failure)Copy Anchor Link
+## ClassifyFailure
 
 The parsed error of a failed model call. The message and body can contain unredacted provider data.
 
 `from hermes_sdk.hooks import ClassifyFailure`
-
-Copy Text
 
 ```
 ClassifyFailure(
@@ -636,25 +584,21 @@ ClassifyFailure(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [CloseReason](#close-reason)Copy Anchor Link
+## CloseReason
 
 Why a session closed: the host process is exiting, the user started a new session, the host reclaimed an idle session, or the session closed for any other reason (a viewer closed it, a transport dropped, a resume replaced it).
 
 `from hermes_sdk.hooks import CloseReason`
 
-Copy Text
-
 ```
 CloseReason: TypeAlias = Literal['shutdown', 'new_session', 'expired', 'closed']
 ```
 
-## [CommandSeen](#command-seen)Copy Anchor Link
+## CommandSeen
 
 A recognized slash command and its raw arguments.
 
 `from hermes_sdk.hooks import CommandSeen`
-
-Copy Text
 
 ```
 CommandSeen(
@@ -670,13 +614,11 @@ CommandSeen(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key).
 
-## [Compacted](#compacted)Copy Anchor Link
+## Compacted
 
 A committed compaction with its token counts, where known.
 
 `from hermes_sdk.hooks import Compacted`
-
-Copy Text
 
 ```
 Compacted(
@@ -693,49 +635,41 @@ Compacted(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [ContinueTurn](#continue-turn)Copy Anchor Link
+## ContinueTurn
 
 Keep the turn going with `message` as its next instruction.
 
 `from hermes_sdk.hooks import ContinueTurn`
 
-Copy Text
-
 ```
 ContinueTurn(message: str)
 ```
 
-## [ConversationId](#conversation-id)Copy Anchor Link
+## ConversationId
 
 The conversation's first session ID. It survives compaction and is shared with delegated children.
 
 `from hermes_sdk.hooks import ConversationId`
 
-Copy Text
-
 ```
 ConversationId = NewType('ConversationId', str)
 ```
 
-## [CuratorFinished](#curator-finished)Copy Anchor Link
+## CuratorFinished
 
 A finished curator pass.
 
 `from hermes_sdk.hooks import CuratorFinished`
 
-Copy Text
-
 ```
 CuratorFinished(*, dry_run: bool)
 ```
 
-## [DispatchTick](#dispatch-tick)Copy Anchor Link
+## DispatchTick
 
 One dispatcher pass. `outcome` is `ok`, `idle` or `skipped_locked`.
 
 `from hermes_sdk.hooks import DispatchTick`
-
-Copy Text
 
 ```
 DispatchTick(
@@ -750,7 +684,7 @@ DispatchTick(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [Event](#event)Copy Anchor Link
+## Event
 
 Base of hook events other than `ModelOutput`.
 
@@ -758,19 +692,15 @@ Base of hook events other than `ModelOutput`.
 
 `from hermes_sdk.hooks import Event`
 
-Copy Text
-
 ```
 Event(*, present: frozenset[str] = frozenset(), empty_ids: frozenset[str] = frozenset())
 ```
 
-## [FailoverReason](#failover-reason)Copy Anchor Link
+## FailoverReason
 
 Why a model call failed. Hermes uses it to choose retry, compression, rotation or fallback.
 
 `from hermes_sdk.hooks import FailoverReason`
-
-Copy Text
 
 ```
 class FailoverReason(StrEnum):
@@ -809,13 +739,11 @@ class FailoverReason(StrEnum):
     unknown = 'unknown'
 ```
 
-## [GatewayAction](#gateway-action)Copy Anchor Link
+## GatewayAction
 
 Answers accepted by `gateway.before_dispatch`.
 
 `from hermes_sdk.hooks import GatewayAction`
-
-Copy Text
 
 ```
 GatewayAction: TypeAlias = Skip | RewriteText | Allow
@@ -823,25 +751,21 @@ GatewayAction: TypeAlias = Skip | RewriteText | Allow
 
 See [`Skip`](/docs/developer-guide/plugins/sdk/hook-types#skip), [`RewriteText`](/docs/developer-guide/plugins/sdk/hook-types#rewrite-text), [`Allow`](/docs/developer-guide/plugins/sdk/hook-types#allow).
 
-## [Handled](#handled)Copy Anchor Link
+## Handled
 
 Consume the message without an agent turn. `reply` is sent when it is not empty.
 
 `from hermes_sdk.hooks import Handled`
 
-Copy Text
-
 ```
 Handled(reply: str | None = None)
 ```
 
-## [Hook](#hook)Copy Anchor Link
+## Hook
 
 A typed subscription target. The native hook name belongs in the published manifest.
 
 `from hermes_sdk.hooks import Hook`
-
-Copy Text
 
 ```
 Hook(
@@ -852,33 +776,27 @@ Hook(
 )
 ```
 
-### [Hook.snapshot](#hook-snapshot)Copy Anchor Link
+### Hook.snapshot
 
 Build the typed event from the host's native hook payload.
-
-Copy Text
 
 ```
 Hook.snapshot(payload: dict[str, object]) -> _E_co
 ```
 
-### [Hook.restore](#hook-restore)Copy Anchor Link
+### Hook.restore
 
 Rebuild a detached event after transport, preserving absence and empty IDs.
-
-Copy Text
 
 ```
 Hook.restore(data: dict[str, object]) -> _E_co
 ```
 
-## [HumanWaitEnded](#human-wait-ended)Copy Anchor Link
+## HumanWaitEnded
 
 A finished wait and its `outcome`. Never carries what the person typed.
 
 `from hermes_sdk.hooks import HumanWaitEnded`
-
-Copy Text
 
 ```
 HumanWaitEnded(
@@ -896,13 +814,11 @@ HumanWaitEnded(
 
 See [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`ClarifyQuestion`](/docs/developer-guide/plugins/sdk/hook-types#clarify-question).
 
-## [HumanWaitStarted](#human-wait-started)Copy Anchor Link
+## HumanWaitStarted
 
 A wait for a person that is about to begin.
 
 `from hermes_sdk.hooks import HumanWaitStarted`
-
-Copy Text
 
 ```
 HumanWaitStarted(
@@ -919,13 +835,11 @@ HumanWaitStarted(
 
 See [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`ClarifyQuestion`](/docs/developer-guide/plugins/sdk/hook-types#clarify-question).
 
-## [Inbound](#inbound)Copy Anchor Link
+## Inbound
 
 A message arriving at the gateway, before admission.
 
 `from hermes_sdk.hooks import Inbound`
-
-Copy Text
 
 ```
 Inbound(
@@ -942,25 +856,21 @@ Inbound(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [InputJson](#input-json)Copy Anchor Link
+## InputJson
 
 A JSON value a plugin may return. Also accepts tuples and read-only mappings.
 
 `from hermes_sdk.hooks import InputJson`
 
-Copy Text
-
 ```
 InputJson: TypeAlias = bool | int | float | str | None | list['InputJson'] | tuple['InputJson', ...] | Mapping[str, 'InputJson']
 ```
 
-## [InterimMessage](#interim-message)Copy Anchor Link
+## InterimMessage
 
 Assistant text shown before the final reply.
 
 `from hermes_sdk.hooks import InterimMessage`
-
-Copy Text
 
 ```
 InterimMessage(
@@ -978,13 +888,11 @@ InterimMessage(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [InterruptedCleanup](#interrupted-cleanup)Copy Anchor Link
+## InterruptedCleanup
 
 A `TurnEnded` from an interrupted exit that supplied no turn ID or exit reason.
 
 `from hermes_sdk.hooks import InterruptedCleanup`
-
-Copy Text
 
 ```
 InterruptedCleanup(
@@ -1009,25 +917,21 @@ InterruptedCleanup(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [InvalidResult](#invalid-result)Copy Anchor Link
+## InvalidResult
 
 Invalid SDK result; never include the supplied value in diagnostics.
 
 `from hermes_sdk.hooks import InvalidResult`
 
-Copy Text
-
 ```
 class InvalidResult(TypeError): ...
 ```
 
-## [Job](#job)Copy Anchor Link
+## Job
 
 Fields shared by Kanban task events.
 
 `from hermes_sdk.hooks import Job`
-
-Copy Text
 
 ```
 Job(
@@ -1042,25 +946,21 @@ Job(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [Json](#json)Copy Anchor Link
+## Json
 
 A JSON value in plain Python containers.
 
 `from hermes_sdk.hooks import Json`
 
-Copy Text
-
 ```
 Json: TypeAlias = bool | int | float | str | None | list['Json'] | dict[str, 'Json']
 ```
 
-## [LoopStopped](#loop-stopped)Copy Anchor Link
+## LoopStopped
 
 A running turn that was interrupted.
 
 `from hermes_sdk.hooks import LoopStopped`
-
-Copy Text
 
 ```
 LoopStopped(
@@ -1074,25 +974,21 @@ LoopStopped(
 
 See [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key).
 
-## [MemberId](#member-id)Copy Anchor Link
+## MemberId
 
 Identifies one member of a Group Chat room.
 
 `from hermes_sdk.hooks import MemberId`
 
-Copy Text
-
 ```
 MemberId = NewType('MemberId', str)
 ```
 
-## [ModifyArgs](#modify-args)Copy Anchor Link
+## ModifyArgs
 
 Merge `patch` into the tool's arguments.
 
 `from hermes_sdk.hooks import ModifyArgs`
-
-Copy Text
 
 ```
 ModifyArgs(patch: Mapping[str, InputJson])
@@ -1100,25 +996,21 @@ ModifyArgs(patch: Mapping[str, InputJson])
 
 See [`InputJson`](/docs/developer-guide/plugins/sdk/hook-types#input-json).
 
-## [Notice](#notice)Copy Anchor Link
+## Notice
 
 Show `text` to the user when the session closes. It never becomes a model turn.
 
 `from hermes_sdk.hooks import Notice`
 
-Copy Text
-
 ```
 Notice(text: str)
 ```
 
-## [OutputHook](#output-hook)Copy Anchor Link
+## OutputHook
 
 A nonempty reply replaces the text seen by the next subscriber.
 
 `from hermes_sdk.hooks import OutputHook`
-
-Copy Text
 
 ```
 OutputHook(
@@ -1129,33 +1021,27 @@ OutputHook(
 )
 ```
 
-### [OutputHook.snapshot](#output-hook-snapshot)Copy Anchor Link
+### OutputHook.snapshot
 
 Build the typed event from the host's native hook payload.
-
-Copy Text
 
 ```
 OutputHook.snapshot(payload: dict[str, object]) -> _E_co
 ```
 
-### [OutputHook.restore](#output-hook-restore)Copy Anchor Link
+### OutputHook.restore
 
 Rebuild a detached event after transport, preserving absence and empty IDs.
-
-Copy Text
 
 ```
 OutputHook.restore(data: dict[str, object]) -> _E_co
 ```
 
-## [PlatformEvent](#platform-event)Copy Anchor Link
+## PlatformEvent
 
 A platform event other than a message, in a normalized form.
 
 `from hermes_sdk.hooks import PlatformEvent`
-
-Copy Text
 
 ```
 PlatformEvent(
@@ -1168,25 +1054,21 @@ PlatformEvent(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [PluginId](#plugin-id)Copy Anchor Link
+## PluginId
 
 Identifies an installed plugin.
 
 `from hermes_sdk.hooks import PluginId`
 
-Copy Text
-
 ```
 PluginId = NewType('PluginId', str)
 ```
 
-## [Prompt](#prompt)Copy Anchor Link
+## Prompt
 
 Fields shared by session prompt events. `prompt_id` is the ID that answers the prompt.
 
 `from hermes_sdk.hooks import Prompt`
-
-Copy Text
 
 ```
 Prompt(
@@ -1200,13 +1082,11 @@ Prompt(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [PromptOpened](#prompt-opened)Copy Anchor Link
+## PromptOpened
 
 A prompt shown to a session's viewers, with secrets redacted.
 
 `from hermes_sdk.hooks import PromptOpened`
-
-Copy Text
 
 ```
 PromptOpened(
@@ -1221,13 +1101,11 @@ PromptOpened(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [PromptSettled](#prompt-settled)Copy Anchor Link
+## PromptSettled
 
 A prompt that is no longer open, and why.
 
 `from hermes_sdk.hooks import PromptSettled`
-
-Copy Text
 
 ```
 PromptSettled(
@@ -1242,73 +1120,61 @@ PromptSettled(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [ReplaceOutput](#replace-output)Copy Anchor Link
+## ReplaceOutput
 
 Replace the captured terminal output.
 
 `from hermes_sdk.hooks import ReplaceOutput`
 
-Copy Text
-
 ```
 ReplaceOutput(text: str)
 ```
 
-## [ReplaceResult](#replace-result)Copy Anchor Link
+## ReplaceResult
 
 Replace the tool result the model receives.
 
 `from hermes_sdk.hooks import ReplaceResult`
 
-Copy Text
-
 ```
 ReplaceResult(text: str)
 ```
 
-## [RequestApproval](#request-approval)Copy Anchor Link
+## RequestApproval
 
 Ask the user to approve the tool call. `rule_key` sets what an "always" answer covers.
 
 `from hermes_sdk.hooks import RequestApproval`
 
-Copy Text
-
 ```
 RequestApproval(message: str | None = None, rule_key: str | None = None)
 ```
 
-## [RequestId](#request-id)Copy Anchor Link
+## RequestId
 
 Pairs an approval or input request with its outcome.
 
 `from hermes_sdk.hooks import RequestId`
 
-Copy Text
-
 ```
 RequestId = NewType('RequestId', str)
 ```
 
-## [RewriteText](#rewrite-text)Copy Anchor Link
+## RewriteText
 
 Replace the incoming message's text and continue.
 
 `from hermes_sdk.hooks import RewriteText`
 
-Copy Text
-
 ```
 RewriteText(text: str)
 ```
 
-## [RoomActivity](#room-activity)Copy Anchor Link
+## RoomActivity
 
 One runtime event from a Group Chat member's turn.
 
 `from hermes_sdk.hooks import RoomActivity`
-
-Copy Text
 
 ```
 RoomActivity(
@@ -1327,37 +1193,31 @@ RoomActivity(
 
 See [`RoomId`](/docs/developer-guide/plugins/sdk/hook-types#room-id), [`ThreadId`](/docs/developer-guide/plugins/sdk/hook-types#thread-id), [`MemberId`](/docs/developer-guide/plugins/sdk/hook-types#member-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [RoomId](#room-id)Copy Anchor Link
+## RoomId
 
 Identifies a Group Chat room.
 
 `from hermes_sdk.hooks import RoomId`
 
-Copy Text
-
 ```
 RoomId = NewType('RoomId', str)
 ```
 
-## [SenderId](#sender-id)Copy Anchor Link
+## SenderId
 
 Identifies the user who sent the message, as the platform reports it.
 
 `from hermes_sdk.hooks import SenderId`
 
-Copy Text
-
 ```
 SenderId = NewType('SenderId', str)
 ```
 
-## [SessionClosing](#session-closing)Copy Anchor Link
+## SessionClosing
 
 The conversation being torn down and why.
 
 `from hermes_sdk.hooks import SessionClosing`
-
-Copy Text
 
 ```
 SessionClosing(
@@ -1370,37 +1230,31 @@ SessionClosing(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`CloseReason`](/docs/developer-guide/plugins/sdk/hook-types#close-reason).
 
-## [SessionId](#session-id)Copy Anchor Link
+## SessionId
 
 Identifies one stored session. Compaction can replace it.
 
 `from hermes_sdk.hooks import SessionId`
 
-Copy Text
-
 ```
 SessionId = NewType('SessionId', str)
 ```
 
-## [SessionKey](#session-key)Copy Anchor Link
+## SessionKey
 
 Identifies the chat or client a session is routed to.
 
 `from hermes_sdk.hooks import SessionKey`
 
-Copy Text
-
 ```
 SessionKey = NewType('SessionKey', str)
 ```
 
-## [SessionOpened](#session-opened)Copy Anchor Link
+## SessionOpened
 
 A session a client created or resumed.
 
 `from hermes_sdk.hooks import SessionOpened`
-
-Copy Text
 
 ```
 SessionOpened(
@@ -1413,13 +1267,11 @@ SessionOpened(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [SessionReset](#session-reset)Copy Anchor Link
+## SessionReset
 
 The old and new session IDs of a reset chat.
 
 `from hermes_sdk.hooks import SessionReset`
-
-Copy Text
 
 ```
 SessionReset(
@@ -1434,13 +1286,11 @@ SessionReset(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`CloseReason`](/docs/developer-guide/plugins/sdk/hook-types#close-reason).
 
-## [SessionStarted](#session-started)Copy Anchor Link
+## SessionStarted
 
 A new session's first turn.
 
 `from hermes_sdk.hooks import SessionStarted`
-
-Copy Text
 
 ```
 SessionStarted(
@@ -1453,13 +1303,11 @@ SessionStarted(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [SessionsDeleted](#sessions-deleted)Copy Anchor Link
+## SessionsDeleted
 
 The deleted or archived session and the IDs removed with it.
 
 `from hermes_sdk.hooks import SessionsDeleted`
-
-Copy Text
 
 ```
 SessionsDeleted(
@@ -1473,13 +1321,11 @@ SessionsDeleted(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [SkillChanged](#skill-changed)Copy Anchor Link
+## SkillChanged
 
 A recorded change in one skill's usage.
 
 `from hermes_sdk.hooks import SkillChanged`
-
-Copy Text
 
 ```
 SkillChanged(
@@ -1497,37 +1343,31 @@ SkillChanged(
 
 See [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [Skip](#skip)Copy Anchor Link
+## Skip
 
 Drop the incoming message without a reply or a turn.
 
 `from hermes_sdk.hooks import Skip`
 
-Copy Text
-
 ```
 Skip(reason: str | None = None)
 ```
 
-## [SkipSkills](#skip-skills)Copy Anchor Link
+## SkipSkills
 
 Skip automatic skill review without suppressing memory review.
 
 `from hermes_sdk.hooks import SkipSkills`
 
-Copy Text
-
 ```
 SkipSkills()
 ```
 
-## [StaleClaim](#stale-claim)Copy Anchor Link
+## StaleClaim
 
 A task reclaimed after its claim expired.
 
 `from hermes_sdk.hooks import StaleClaim`
-
-Copy Text
 
 ```
 StaleClaim(
@@ -1545,13 +1385,11 @@ StaleClaim(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [SteerDrained](#steer-drained)Copy Anchor Link
+## SteerDrained
 
 Steer text the running turn just took in as a user row, before its next model request (`before_request`) or right after a tool batch (`after_tools`).
 
 `from hermes_sdk.hooks import SteerDrained`
-
-Copy Text
 
 ```
 SteerDrained(
@@ -1566,13 +1404,11 @@ SteerDrained(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [Stream](#stream)Copy Anchor Link
+## Stream
 
 Fields shared by streaming events.
 
 `from hermes_sdk.hooks import Stream`
-
-Copy Text
 
 ```
 Stream(
@@ -1588,13 +1424,11 @@ Stream(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [StreamDelta](#stream-delta)Copy Anchor Link
+## StreamDelta
 
 One piece of streamed text or reasoning.
 
 `from hermes_sdk.hooks import StreamDelta`
-
-Copy Text
 
 ```
 StreamDelta(
@@ -1612,13 +1446,11 @@ StreamDelta(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [StreamEnded](#stream-ended)Copy Anchor Link
+## StreamEnded
 
 The full text of a streamed response, or the error that ended it.
 
 `from hermes_sdk.hooks import StreamEnded`
-
-Copy Text
 
 ```
 StreamEnded(
@@ -1637,13 +1469,11 @@ StreamEnded(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [StreamStarted](#stream-started)Copy Anchor Link
+## StreamStarted
 
 A streamed model response began.
 
 `from hermes_sdk.hooks import StreamStarted`
-
-Copy Text
 
 ```
 StreamStarted(
@@ -1659,25 +1489,21 @@ StreamStarted(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [SubagentId](#subagent-id)Copy Anchor Link
+## SubagentId
 
 Identifies one delegated child agent.
 
 `from hermes_sdk.hooks import SubagentId`
 
-Copy Text
-
 ```
 SubagentId = NewType('SubagentId', str)
 ```
 
-## [TaskBlocked](#task-blocked)Copy Anchor Link
+## TaskBlocked
 
 A blocked task and the reason.
 
 `from hermes_sdk.hooks import TaskBlocked`
-
-Copy Text
 
 ```
 TaskBlocked(
@@ -1693,13 +1519,11 @@ TaskBlocked(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [TaskClaimed](#task-claimed)Copy Anchor Link
+## TaskClaimed
 
 A task claimed by the dispatcher.
 
 `from hermes_sdk.hooks import TaskClaimed`
-
-Copy Text
 
 ```
 TaskClaimed(
@@ -1714,13 +1538,11 @@ TaskClaimed(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [TaskCompleted](#task-completed)Copy Anchor Link
+## TaskCompleted
 
 A completed task and its summary.
 
 `from hermes_sdk.hooks import TaskCompleted`
-
-Copy Text
 
 ```
 TaskCompleted(
@@ -1736,25 +1558,21 @@ TaskCompleted(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [TaskId](#task-id)Copy Anchor Link
+## TaskId
 
 Identifies a unit of work: a tool's task, a room task or a Kanban task.
 
 `from hermes_sdk.hooks import TaskId`
 
-Copy Text
-
 ```
 TaskId = NewType('TaskId', str)
 ```
 
-## [TaskUpdated](#task-updated)Copy Anchor Link
+## TaskUpdated
 
 A changed task. `changed_fields` lists names only.
 
 `from hermes_sdk.hooks import TaskUpdated`
-
-Copy Text
 
 ```
 TaskUpdated(
@@ -1770,13 +1588,11 @@ TaskUpdated(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [TerminalOutput](#terminal-output)Copy Anchor Link
+## TerminalOutput
 
 Captured command output. `returncode` is `None` while a background process still runs.
 
 `from hermes_sdk.hooks import TerminalOutput`
-
-Copy Text
 
 ```
 TerminalOutput(
@@ -1792,49 +1608,41 @@ TerminalOutput(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id).
 
-## [ThreadId](#thread-id)Copy Anchor Link
+## ThreadId
 
 Identifies a thread within a Group Chat room.
 
 `from hermes_sdk.hooks import ThreadId`
 
-Copy Text
-
 ```
 ThreadId = NewType('ThreadId', str)
 ```
 
-## [ToolBlock](#tool-block)Copy Anchor Link
+## ToolBlock
 
 Refuse the tool call. The model receives `message`.
 
 `from hermes_sdk.hooks import ToolBlock`
 
-Copy Text
-
 ```
 ToolBlock(message: str)
 ```
 
-## [ToolCallId](#tool-call-id)Copy Anchor Link
+## ToolCallId
 
 Identifies one tool call from the model.
 
 `from hermes_sdk.hooks import ToolCallId`
 
-Copy Text
-
 ```
 ToolCallId = NewType('ToolCallId', str)
 ```
 
-## [ToolDecision](#tool-decision)Copy Anchor Link
+## ToolDecision
 
 Answers accepted by `tool.before_call`.
 
 `from hermes_sdk.hooks import ToolDecision`
-
-Copy Text
 
 ```
 ToolDecision: TypeAlias = ToolBlock | RequestApproval
@@ -1842,13 +1650,11 @@ ToolDecision: TypeAlias = ToolBlock | RequestApproval
 
 See [`ToolBlock`](/docs/developer-guide/plugins/sdk/hook-types#tool-block), [`RequestApproval`](/docs/developer-guide/plugins/sdk/hook-types#request-approval).
 
-## [ToolFinished](#tool-finished)Copy Anchor Link
+## ToolFinished
 
 A completed, failed or blocked tool call with its result.
 
 `from hermes_sdk.hooks import ToolFinished`
-
-Copy Text
 
 ```
 ToolFinished(
@@ -1872,13 +1678,11 @@ ToolFinished(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
-## [ToolProposed](#tool-proposed)Copy Anchor Link
+## ToolProposed
 
 A tool call the model asked for, before it runs.
 
 `from hermes_sdk.hooks import ToolProposed`
-
-Copy Text
 
 ```
 ToolProposed(
@@ -1897,13 +1701,11 @@ ToolProposed(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [ToolResultReady](#tool-result-ready)Copy Anchor Link
+## ToolResultReady
 
 A tool result before it joins the conversation.
 
 `from hermes_sdk.hooks import ToolResultReady`
-
-Copy Text
 
 ```
 ToolResultReady(
@@ -1926,13 +1728,11 @@ ToolResultReady(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json).
 
-## [ToolStarted](#tool-started)Copy Anchor Link
+## ToolStarted
 
 A tool call that passed its checks and is about to run.
 
 `from hermes_sdk.hooks import ToolStarted`
-
-Copy Text
 
 ```
 ToolStarted(
@@ -1951,13 +1751,11 @@ ToolStarted(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [TracedCall](#traced-call)Copy Anchor Link
+## TracedCall
 
 A tool call with the middleware edits applied to it.
 
 `from hermes_sdk.hooks import TracedCall`
-
-Copy Text
 
 ```
 TracedCall(
@@ -1976,13 +1774,11 @@ TracedCall(
 
 See [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`ToolCallId`](/docs/developer-guide/plugins/sdk/hook-types#tool-call-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ApiRequestId`](/docs/developer-guide/plugins/sdk/hook-types#api-request-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [Transcribing](#transcribing)Copy Anchor Link
+## Transcribing
 
 A speech-to-text request about to run.
 
 `from hermes_sdk.hooks import Transcribing`
-
-Copy Text
 
 ```
 Transcribing(
@@ -1995,25 +1791,21 @@ Transcribing(
 )
 ```
 
-## [TranscriptionOverrides](#transcription-overrides)Copy Anchor Link
+## TranscriptionOverrides
 
 Change the model, language or prompt of one transcription. `None` keeps the current value.
 
 `from hermes_sdk.hooks import TranscriptionOverrides`
 
-Copy Text
-
 ```
 TranscriptionOverrides(model: str | None = None, language: str | None = None, prompt: str | None = None)
 ```
 
-## [Turn](#turn)Copy Anchor Link
+## Turn
 
 Fields shared by turn events.
 
 `from hermes_sdk.hooks import Turn`
-
-Copy Text
 
 ```
 Turn(
@@ -2028,13 +1820,11 @@ Turn(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id).
 
-## [TurnAction](#turn-action)Copy Anchor Link
+## TurnAction
 
 Answers accepted by `turn.before_start`.
 
 `from hermes_sdk.hooks import TurnAction`
-
-Copy Text
 
 ```
 TurnAction: TypeAlias = BlockTurn | AddContext
@@ -2042,13 +1832,11 @@ TurnAction: TypeAlias = BlockTurn | AddContext
 
 See [`BlockTurn`](/docs/developer-guide/plugins/sdk/hook-types#block-turn), [`AddContext`](/docs/developer-guide/plugins/sdk/hook-types#add-context).
 
-## [TurnEnded](#turn-ended)Copy Anchor Link
+## TurnEnded
 
 How a turn ended: completed, failed or interrupted.
 
 `from hermes_sdk.hooks import TurnEnded`
-
-Copy Text
 
 ```
 TurnEnded(
@@ -2073,25 +1861,21 @@ TurnEnded(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`ConversationId`](/docs/developer-guide/plugins/sdk/hook-types#conversation-id).
 
-## [TurnId](#turn-id)Copy Anchor Link
+## TurnId
 
 Identifies one turn within a session.
 
 `from hermes_sdk.hooks import TurnId`
 
-Copy Text
-
 ```
 TurnId = NewType('TurnId', str)
 ```
 
-## [TurnInput](#turn-input)Copy Anchor Link
+## TurnInput
 
 The user's message and history at the start of a turn.
 
 `from hermes_sdk.hooks import TurnInput`
-
-Copy Text
 
 ```
 TurnInput(
@@ -2111,13 +1895,11 @@ TurnInput(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`SenderId`](/docs/developer-guide/plugins/sdk/hook-types#sender-id).
 
-## [TurnReply](#turn-reply)Copy Anchor Link
+## TurnReply
 
 The user's message and the assistant's final reply.
 
 `from hermes_sdk.hooks import TurnReply`
-
-Copy Text
 
 ```
 TurnReply(
@@ -2136,13 +1918,11 @@ TurnReply(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id), [`TurnId`](/docs/developer-guide/plugins/sdk/hook-types#turn-id), [`Json`](/docs/developer-guide/plugins/sdk/hook-types#json), [`Arguments`](/docs/developer-guide/plugins/sdk/hook-types#arguments).
 
-## [VerifyStop](#verify-stop)Copy Anchor Link
+## VerifyStop
 
 A turn that edited files and is about to finish. `attempt` counts earlier continuations.
 
 `from hermes_sdk.hooks import VerifyStop`
-
-Copy Text
 
 ```
 VerifyStop(
@@ -2159,13 +1939,11 @@ VerifyStop(
 
 See [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id).
 
-## [Wait](#wait)Copy Anchor Link
+## Wait
 
 Fields shared by human input events. `kind` is `sudo`, `clarify` or `approval`; ignore kinds you do not handle.
 
 `from hermes_sdk.hooks import Wait`
-
-Copy Text
 
 ```
 Wait(
@@ -2182,13 +1960,11 @@ Wait(
 
 See [`RequestId`](/docs/developer-guide/plugins/sdk/hook-types#request-id), [`SessionId`](/docs/developer-guide/plugins/sdk/hook-types#session-id), [`SessionKey`](/docs/developer-guide/plugins/sdk/hook-types#session-key), [`ClarifyQuestion`](/docs/developer-guide/plugins/sdk/hook-types#clarify-question).
 
-## [WorkerExited](#worker-exited)Copy Anchor Link
+## WorkerExited
 
 A worker whose process is gone, and what happens to its task.
 
 `from hermes_sdk.hooks import WorkerExited`
-
-Copy Text
 
 ```
 WorkerExited(
@@ -2208,13 +1984,11 @@ WorkerExited(
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
 
-## [WorkerSpawned](#worker-spawned)Copy Anchor Link
+## WorkerSpawned
 
 A worker that started on a task.
 
 `from hermes_sdk.hooks import WorkerSpawned`
-
-Copy Text
 
 ```
 WorkerSpawned(
@@ -2229,5 +2003,3 @@ WorkerSpawned(
 ```
 
 See [`TaskId`](/docs/developer-guide/plugins/sdk/hook-types#task-id).
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/sdk/hook-types.md)

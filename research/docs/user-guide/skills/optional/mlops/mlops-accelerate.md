@@ -1,12 +1,10 @@
-# AccelerateCopy Anchor Link
+# Accelerate
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/mlops/mlops-accelerate
 
-Copy MarkdownOpen in AI
-
 Run PyTorch training across GPUs with minimal changes.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,29 +38,25 @@ Tags
 
 `Distributed Training`, `HuggingFace`, `Accelerate`, `DeepSpeed`, `FSDP`, `Mixed Precision`, `PyTorch`, `DDP`, `Unified API`, `Simple`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [HuggingFace Accelerate - Unified Distributed Training](#huggingface-accelerate---unified-distributed-training)Copy Anchor Link
+# HuggingFace Accelerate - Unified Distributed Training
 
-## [Quick start](#quick-start)Copy Anchor Link
+## Quick start
 
 Accelerate simplifies distributed training to 4 lines of code.
 
 **Installation**:
-
-Copy Text
 
 ```
 pip install accelerate
 ```
 
 **Convert PyTorch script** (4 lines):
-
-Copy Text
 
 ```
 import torch
@@ -86,19 +80,15 @@ import torch
 
 **Run** (single command):
 
-Copy Text
-
 ```
 accelerate launch train.py
 ```
 
-## [Common workflows](#common-workflows)Copy Anchor Link
+## Common workflows
 
-### [Workflow 1: From single GPU to multi-GPU](#workflow-1-from-single-gpu-to-multi-gpu)Copy Anchor Link
+### Workflow 1: From single GPU to multi-GPU
 
 **Original script**:
-
-Copy Text
 
 ```
 # train.py
@@ -118,8 +108,6 @@ for epoch in range(10):
 ```
 
 **With Accelerate** (4 lines added):
-
-Copy Text
 
 ```
 # train.py
@@ -145,8 +133,6 @@ for epoch in range(10):
 
 **Configure** (interactive):
 
-Copy Text
-
 ```
 accelerate config
 ```
@@ -159,8 +145,6 @@ accelerate config
 -   DeepSpeed? (no/yes)
 
 **Launch** (works on any setup):
-
-Copy Text
 
 ```
 # Single GPU
@@ -176,11 +160,9 @@ accelerate launch --multi_gpu --num_processes 16 \
   train.py
 ```
 
-### [Workflow 2: Mixed precision training](#workflow-2-mixed-precision-training)Copy Anchor Link
+### Workflow 2: Mixed precision training
 
 **Enable FP16/BF16**:
-
-Copy Text
 
 ```
 from accelerate import Accelerator
@@ -203,11 +185,9 @@ for batch in dataloader:
     accelerator.backward(loss)
 ```
 
-### [Workflow 3: DeepSpeed ZeRO integration](#workflow-3-deepspeed-zero-integration)Copy Anchor Link
+### Workflow 3: DeepSpeed ZeRO integration
 
 **Enable DeepSpeed ZeRO-2** (pass a `DeepSpeedPlugin`, not a raw dict):
-
-Copy Text
 
 ```
 from accelerate import Accelerator, DeepSpeedPlugin
@@ -229,8 +209,6 @@ model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader)
 
 **Or point at a full DeepSpeed JSON config via the plugin**:
 
-Copy Text
-
 ```
 from accelerate import Accelerator, DeepSpeedPlugin
 
@@ -240,8 +218,6 @@ accelerator = Accelerator(mixed_precision='bf16', deepspeed_plugin=deepspeed_plu
 ```
 
 **ds\_config.json** (a raw DeepSpeed config — passed via the plugin, NOT via `--config_file`):
-
-Copy Text
 
 ```
 {
@@ -258,8 +234,6 @@ Copy Text
 
 **Or via interactive config**:
 
-Copy Text
-
 ```
 accelerate config
 # Select: DeepSpeed → ZeRO-2
@@ -267,8 +241,6 @@ accelerate config
 ```
 
 **Launch** (`--config_file` expects an accelerate YAML, not a raw DeepSpeed JSON):
-
-Copy Text
 
 ```
 # Uses the default accelerate config written by `accelerate config`
@@ -278,11 +250,9 @@ accelerate launch train.py
 accelerate launch --config_file accelerate_deepspeed.yaml train.py
 ```
 
-### [Workflow 4: FSDP (Fully Sharded Data Parallel)](#workflow-4-fsdp-fully-sharded-data-parallel)Copy Anchor Link
+### Workflow 4: FSDP (Fully Sharded Data Parallel)
 
 **Enable FSDP**:
-
-Copy Text
 
 ```
 from accelerate import Accelerator, FullyShardedDataParallelPlugin
@@ -303,18 +273,14 @@ model, optimizer, dataloader = accelerator.prepare(model, optimizer, dataloader)
 
 **Or via config**:
 
-Copy Text
-
 ```
 accelerate config
 # Select: FSDP → Full Shard → No CPU Offload
 ```
 
-### [Workflow 5: Gradient accumulation](#workflow-5-gradient-accumulation)Copy Anchor Link
+### Workflow 5: Gradient accumulation
 
 **Accumulate gradients**:
-
-Copy Text
 
 ```
 from accelerate import Accelerator
@@ -333,7 +299,7 @@ for batch in dataloader:
 
 **Effective batch size**: `batch_size * num_gpus * gradient_accumulation_steps`
 
-## [When to use vs alternatives](#when-to-use-vs-alternatives)Copy Anchor Link
+## When to use vs alternatives
 
 **Use Accelerate when**:
 
@@ -358,13 +324,11 @@ for batch in dataloader:
 -   **DeepSpeed**: Direct API control, advanced features
 -   **Raw DDP**: Maximum control, minimal abstraction
 
-## [Common issues](#common-issues)Copy Anchor Link
+## Common issues
 
 **Issue: Wrong device placement**
 
 Don't manually move to device:
-
-Copy Text
 
 ```
 # WRONG
@@ -378,8 +342,6 @@ batch = batch.to('cuda')
 
 Use context manager:
 
-Copy Text
-
 ```
 # CORRECT
 with accelerator.accumulate(model):
@@ -391,8 +353,6 @@ with accelerator.accumulate(model):
 **Issue: Checkpointing in distributed**
 
 Use accelerator methods:
-
-Copy Text
 
 ```
 # Save only on main process
@@ -407,14 +367,12 @@ accelerator.load_state('checkpoint/')
 
 Ensure same random seed:
 
-Copy Text
-
 ```
 from accelerate.utils import set_seed
 set_seed(42)
 ```
 
-## [Advanced topics](#advanced-topics)Copy Anchor Link
+## Advanced topics
 
 **Megatron integration**: See [references/megatron-integration.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/accelerate/references/megatron-integration.md) for tensor parallelism, pipeline parallelism, and sequence parallelism setup.
 
@@ -422,7 +380,7 @@ set_seed(42)
 
 **Performance tuning**: See [references/performance.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/accelerate/references/performance.md) for profiling, memory optimization, and best practices.
 
-## [Hardware requirements](#hardware-requirements)Copy Anchor Link
+## Hardware requirements
 
 -   **CPU**: Works (slow)
 -   **Single GPU**: Works
@@ -438,7 +396,7 @@ set_seed(42)
 -   **FSDP**: PyTorch 1.12+ (built-in)
 -   **Megatron**: Custom setup
 
-## [Resources](#resources)Copy Anchor Link
+## Resources
 
 -   Docs: [https://huggingface.co/docs/accelerate](https://huggingface.co/docs/accelerate)
 -   GitHub: [https://github.com/huggingface/accelerate](https://github.com/huggingface/accelerate)
@@ -446,5 +404,3 @@ set_seed(42)
 -   Tutorial: "Accelerate your scripts"
 -   Examples: [https://github.com/huggingface/accelerate/tree/main/examples](https://github.com/huggingface/accelerate/tree/main/examples)
 -   Used by: HuggingFace Transformers, TRL, PEFT, all HF libraries
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/mlops/mlops-accelerate.md)

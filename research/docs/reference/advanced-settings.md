@@ -1,12 +1,8 @@
-# Advanced settingsCopy Anchor Link
+# Advanced settings
 
 **Source:** https://hermes-agent.nousresearch.com/docs/reference/advanced-settings
 
-Copy MarkdownOpen in AI
-
 Looking for the basics? Start with [configuration](/docs/user-guide/configuration). For a setting below, check your active agent first. For example:
-
-Copy Text
 
 ```
 hermes config get cron.output_retention
@@ -15,7 +11,7 @@ hermes config set cron.output_retention 100
 
 The second command changes the number of saved output files per job. Use `hermes config unset cron.output_retention` to return to the inherited value. These tables show the **built-in defaults**, before overrides. Empty strings and `null` often let a platform or provider choose a value. A default does not enable the parent feature or install a plugin.
 
-## [Turn limits and recovery](#turn-limits-and-recovery)Copy Anchor Link
+## Turn limits and recovery
 
 Setting
 
@@ -131,7 +127,7 @@ How to report search-index maintenance: `advise`, `require` or `off`.
 
 Include delegated runs in supported session lists. Turn it on to investigate a worker's history.
 
-## [Scheduled and delegated work](#scheduled-and-delegated-work)Copy Anchor Link
+## Scheduled and delegated work
 
 Setting
 
@@ -193,7 +189,7 @@ Rotate a worker log above this size in bytes (2 MiB by default).
 
 Seconds a delivery can wait for the receiving agent's current turn before reporting `target_busy`.
 
-## [Desktop, files and computer control](#desktop-files-and-computer-control)Copy Anchor Link
+## Desktop, files and computer control
 
 Setting
 
@@ -267,7 +263,7 @@ Limit the longest screenshot edge in pixels. Zero disables resizing.
 
 Allow the updater to refresh the computer-control driver on supported installs.
 
-## [Terminal and message display](#terminal-and-message-display)Copy Anchor Link
+## Terminal and message display
 
 Setting
 
@@ -425,7 +421,7 @@ Line threshold for collapsing a multi-line paste.
 
 Line threshold for the fallback paste detector.
 
-## [Messaging and gateway behavior](#messaging-and-gateway-behavior)Copy Anchor Link
+## Messaging and gateway behavior
 
 Setting
 
@@ -505,7 +501,7 @@ Heartbeat interval in seconds for an isolated dashboard compute process.
 
 Restart allowance for the isolated compute process.
 
-## [Models, connections and voice](#models-connections-and-voice)Copy Anchor Link
+## Models, connections and voice
 
 Setting
 
@@ -579,7 +575,7 @@ Local Sherpa keyword model directory. Empty allows the default model download.
 
 Override reasoning effort for X search. Null keeps the model default.
 
-## [Storage and diagnostics](#storage-and-diagnostics)Copy Anchor Link
+## Storage and diagnostics
 
 Setting
 
@@ -695,7 +691,7 @@ Service label. Under `resource_attributes`, use the literal key `service.name`.
 
 Destination for shared metrics **if enabled**. Setting an endpoint is not consent to share metrics.
 
-## [Instruction files and vaults](#instruction-files-and-vaults)Copy Anchor Link
+## Instruction files and vaults
 
 Setting
 
@@ -732,5 +728,3 @@ Absolute path to `bw`. Empty searches `PATH`.
 `""`
 
 Absolute path to `op`. Empty searches `PATH`.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/reference/advanced-settings.md)

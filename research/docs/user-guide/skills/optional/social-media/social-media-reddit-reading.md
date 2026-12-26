@@ -1,12 +1,10 @@
-# Reddit ReadingCopy Anchor Link
+# Reddit Reading
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/social-media/social-media-reddit-reading
 
-Copy MarkdownOpen in AI
-
 Read Reddit: subreddits, search, threads, users. No browser.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,29 +38,27 @@ Related skills
 
 [`rss-feeds`](/docs/user-guide/skills/optional/research/research-rss-feeds), [`grounded-citations`](/docs/user-guide/skills/bundled/research/research-grounded-citations), [`blocked-page-recovery`](/docs/user-guide/skills/bundled/web/web-blocked-page-recovery), [`xurl`](/docs/user-guide/skills/bundled/social-media/social-media-xurl)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Reddit Reading Skill](#reddit-reading-skill)Copy Anchor Link
+# Reddit Reading Skill
 
 Reads Reddit content — subreddit listings, site or subreddit search, full threads with comments, and user activity — from a server or headless machine where the normal routes are dead. It does not post, vote, or log in as a user. Idea credit: the per-platform backend routing in [Agent Reach](https://github.com/Panniantong/Agent-Reach).
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 -   "What is r/LocalLLaMA saying about X", "find Reddit threads on Y", "summarise this Reddit thread", "what has u/someone posted lately".
 -   Any `reddit.com` URL the user shares. `web_extract`, `browser_exec` and the `.json` endpoints all fail from server IPs (403 or a "Prove your humanity" wall); this skill is the working path.
 -   Not for posting, voting, messaging, or anything needing a user login.
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 **None.** No Reddit account, login, cookie, or API key is needed. The default backend is Reddit's public Atom feeds (`.rss` endpoints), the only unauthenticated route Reddit still serves to non-residential IPs. It is throttled to about one request per minute per IP and returns thinner data (no scores, top-level comments only), which is fine for a few calls.
 
 **Optional upgrade (app credentials, still no user login):** for sustained use or full data, register a free "script" type app at [https://www.reddit.com/prefs/apps](https://www.reddit.com/prefs/apps) and put its two values in `~/.hermes/.env`:
-
-Copy Text
 
 ```
 REDDIT_CLIENT_ID=...
@@ -99,11 +95,9 @@ no
 
 no
 
-## [How to Run](#how-to-run)Copy Anchor Link
+## How to Run
 
 Run every command through `terminal` with the skill-relative script path:
-
-Copy Text
 
 ```
 python3 scripts/reddit.py doctor                                  # which backend, current rate-limit window
@@ -114,7 +108,7 @@ python3 scripts/reddit.py user spez --limit 10
 python3 scripts/reddit.py --json search "topic"                  # machine-readable
 ```
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Every command works on both backends; the script chooses the backend, you never pass a flag.
 
@@ -174,7 +168,7 @@ Backend + rate limit
 
 ✔
 
-## [Procedure](#procedure)Copy Anchor Link
+## Procedure
 
 ① `doctor` once per task if you have not called it this session — it tells you which backend is live and how many seconds remain in the anonymous window.
 
@@ -186,7 +180,7 @@ Backend + rate limit
 
 ⑤ If the user needs sustained Reddit access (monitoring, more than ~10 calls), stop and ask them to register the app credentials (Prerequisites) rather than grinding through the throttle. Tell them plainly: it is a free app registration, not logging Hermes into their account. Never ask for a Reddit password or browser cookies.
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 -   `www.reddit.com/…/.json`, `api.reddit.com` and `old.reddit.com` return 403 or an empty "Welcome to Reddit" shell for datacentre IPs. Do not fall back to them; do not spoof a browser User-Agent (also 403).
 -   `r.jina.ai` and the `browser_exec` tool hit the same block ("blocked by network security" / humanity check). `blocked-page-recovery`'s Wayback route can still recover an **old** thread that was archived; it cannot fetch fresh ones.
@@ -195,8 +189,6 @@ Backend + rate limit
 -   Never paste `REDDIT_CLIENT_SECRET` into a chat or log; the script reads it from the environment only.
 -   Do not "fix" a 429 by retrying in a loop or adding a proxy; the throttle is per IP and the script already waits out the window once. More than one 429 in a row means the task needs the app credentials.
 
-## [Verification](#verification)Copy Anchor Link
+## Verification
 
 `python3 scripts/reddit.py doctor` prints `anonymous_feed: ok` and an `x-ratelimit-reset` value; `sub announcements --limit 1` returns one entry with a `reddit.com/r/announcements/comments/` URL. With credentials set, `doctor` prints `active_backend: oauth` and `thread …` output shows numeric scores.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/social-media/social-media-reddit-reading.md)

@@ -1,12 +1,10 @@
-# Hermes AgentCopy Anchor Link
+# Hermes Agent
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent
 
-Copy MarkdownOpen in AI
-
 Use, configure, theme, extend, and orchestrate Hermes Agent.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,13 +38,13 @@ Related skills
 
 [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`codex`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`opencode`](/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Hermes Agent](#hermes-agent-1)Copy Anchor Link
+# Hermes Agent
 
 Hermes Agent is an open-source AI agent framework by Nous Research that runs in your terminal, a native desktop app, messaging platforms, and IDEs. It's in the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, Google, DeepSeek, xAI, local models, and 20+ others) and runs on Linux, macOS, Windows, and WSL.
 
@@ -66,7 +64,7 @@ What makes Hermes different:
 
 **Answer setup questions in the user's terms.** The commands and paths below are for you. Lead with what you can do and the next step the user needs to take. Give technical details when asked or necessary. If the request is ambiguous, ask one short question and stop. Do not make the user choose between internal concepts. For example, if someone asks to bring their bots over, the entire first reply can be: “Let’s start with one. Paste its instructions here without secrets, or tell me what it does, and I’ll help recreate it.” Don't list bot types, explain storage, promise to transfer history or assume an importer.
 
-## [Scope & Verification](#scope--verification)Copy Anchor Link
+## Scope & Verification
 
 This skill is a concise operating guide, not the complete source of truth for every Hermes feature. If a Hermes feature, command, or setting is not mentioned here or in a reference, do not treat that absence as evidence that it does not exist. Check the live repository and official docs before giving a negative answer.
 
@@ -78,9 +76,7 @@ Good verification targets, cheapest first:
 
 Never answer "Hermes can't do that" from memory. Hermes ships far more than this skill body describes, and the index exists so a negative answer is always checkable.
 
-## [Quick Start](#quick-start)Copy Anchor Link
-
-Copy Text
+## Quick Start
 
 ```
 # Install (shell installer — bootstraps PM, Python, dependencies, and the launcher)
@@ -104,9 +100,7 @@ hermes dashboard               # web admin panel + embedded chat
 hermes proxy                   # OpenAI-compatible local proxy backed by your OAuth provider
 ```
 
-## [Key Paths](#key-paths)Copy Anchor Link
-
-Copy Text
+## Key Paths
 
 ```
 ~/.hermes/config.yaml       Main configuration (settings — never secrets)
@@ -125,7 +119,7 @@ $HERMES_HOME/skills/        Installed skills
 
 Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile is active, resolve the real home from `$HERMES_HOME` — never hardcode `~/.hermes`.
 
-## [Routing Table — load the reference for the task](#routing-table--load-the-reference-for-the-task)Copy Anchor Link
+## Routing Table — load the reference for the task
 
 User wants...
 
@@ -223,11 +217,11 @@ The reference list above is not the feature list — it is the set of topics tha
 
 Two theming rules that hold even without loading the reference: **you apply skins yourself** (`hermes config set display.skin <name>` — every surface repaints live within ~a second; don't tell the user to run `/skin`), and **to tweak one color, edit the ACTIVE skin** (`hermes skin set <key> <hex>`) — never fork `default`, which drops the palette and resets the background.
 
-## [Spawning Additional Hermes Instances](#spawning-additional-hermes-instances)Copy Anchor Link
+## Spawning Additional Hermes Instances
 
 Run additional Hermes processes as fully independent subprocesses — separate sessions, tools, and environments.
 
-### [When to Use This vs delegate\_task](#when-to-use-this-vs-delegate_task)Copy Anchor Link
+### When to Use This vs delegate\_task
 
 `delegate_task`
 
@@ -263,9 +257,7 @@ Quick parallel subtasks
 
 Long autonomous missions
 
-### [One-Shot Mode](#one-shot-mode)Copy Anchor Link
-
-Copy Text
+### One-Shot Mode
 
 ```
 terminal(command="hermes chat -q 'Research GRPO papers and write summary to ~/research/grpo.md'", timeout=300)
@@ -274,11 +266,9 @@ terminal(command="hermes chat -q 'Research GRPO papers and write summary to ~/re
 terminal(command="hermes chat -q 'Set up CI/CD for ~/myapp'", background=true)
 ```
 
-### [Interactive PTY Mode (via tmux)](#interactive-pty-mode-via-tmux)Copy Anchor Link
+### Interactive PTY Mode (via tmux)
 
 Hermes uses prompt\_toolkit, which requires a real terminal. Use tmux for interactive spawning. `tmux send-keys -t agent1 'text' Enter` in one call submits: Hermes treats a lone Enter that ends a fast burst of input as a submit once input has stayed quiet for a quarter second, while the Enters inside a multi-line paste stay newlines. The recipes below send `Enter` as its own call after a short pause, which submits at once and does not depend on that timing. Both recipes wait for the `❯` input prompt (the default skin's symbol; use your skin's prompt symbol if you changed it) instead of a fixed sleep: a first start can take far longer than a few seconds, and input sent before the prompt is lost.
-
-Copy Text
 
 ```
 # Start
@@ -299,8 +289,6 @@ terminal(command="tmux send-keys -t agent1 '/exit' && sleep 0.5 && tmux send-key
 
 **No tmux** (`command -v tmux` prints nothing, e.g. an older Hermes Docker image): run Hermes as a PTY background process and drive it with `process_manage`. Stdin only exists with `pty=true`. `submit` sends the text plus the Enter key a keyboard sends, and Hermes submits it the same way as a one-call tmux `send-keys`. The recipe below instead `write`s the text, pauses, and `write`s the Enter (`"\r"`) on its own, which does not depend on burst timing. Wait for the input prompt before the first write: during startup Hermes queries the terminal's colours and then flushes its input, so text written before the prompt appears is silently dropped.
 
-Copy Text
-
 ```
 terminal(command="hermes", background=true, pty=true)   # returns session_id
 process_manage(action="log", session_id="<id>", limit=20)   # repeat, with terminal(command="sleep 1") between, until the ❯ prompt line shows
@@ -313,9 +301,7 @@ terminal(command="sleep 0.5")
 process_manage(action="write", session_id="<id>", data="\r")
 ```
 
-### [Multi-Agent Coordination](#multi-agent-coordination)Copy Anchor Link
-
-Copy Text
+### Multi-Agent Coordination
 
 ```
 # Agent A: backend
@@ -331,9 +317,7 @@ terminal(command="tmux capture-pane -t backend -p | tail -30", timeout=5)
 terminal(command="tmux send-keys -t frontend 'Here is the API schema from the backend agent: ...' && sleep 0.5 && tmux send-keys -t frontend Enter", timeout=5)
 ```
 
-### [Session Resume](#session-resume)Copy Anchor Link
-
-Copy Text
+### Session Resume
 
 ```
 # Resume most recent session
@@ -343,7 +327,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --continue'", timeout=1
 terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_143052_a1b2c3'", timeout=10)
 ```
 
-### [Tips](#tips)Copy Anchor Link
+### Tips
 
 -   **Prefer `delegate_task` for quick subtasks** — less overhead than spawning a full process
 -   **Use `-w` (worktree mode)** when spawning agents that edit code — prevents git conflicts
@@ -354,7 +338,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 -   **"delegate\_task is capped at N" reports** — see `references/delegate-task-concurrency-diagnosis.md`. Three real cap paths in Hermes; if none fired, the model is self-limiting and rationalising it as "the runtime caps."
 -   **"Can $external\_app use my Nous Portal subscription / OAuth?"** — see `references/portal-auth-for-third-party-apps.md`. Walk the user through three layers (plugin-vs-app, what Portal actually exposes, local-broker-proxy option).
 
-## [Surfaces (quick orientation)](#surfaces-quick-orientation)Copy Anchor Link
+## Surfaces (quick orientation)
 
 -   **Desktop app** (`hermes desktop` / `hermes gui`) — native Electron app for macOS/Linux/Windows: streaming chat, session list, Cmd+K palette, drag-and-drop files, native notifications, and a machine-level registry (Settings → Machines → Saved connections). Adding a remote backend is **Add connection → Remote machine** there (or **Primary machine → Connection mode → Remote machine** to replace the app's own backend: Machine URL, auto-probed Sign in or token field, **Save and reconnect**). The Add-connection editor offers only **Session token** (default) or **Sign in** (the OAuth path; its label becomes **Sign in with `<provider>`** after the provider probe, or stays the generic **Sign in** for a password-only backend, which opens the gateway Webapp's `/login` page in an app window — the editor itself has no username/password fields), and SSH entries dial one composite `user@host:port` field. Non-interactive attach needs both `HERMES_DESKTOP_REMOTE_URL` and `HERMES_DESKTOP_REMOTE_TOKEN`; on a single-machine setup only, an agent can also be pointed at its own backend from the agent rail (**Connect to a remote machine…**, hidden once more than one machine is registered). Extend it with UI plugins — `references/desktop-plugins.md`.
 -   **Webapp** (`hermes webapp`) — the same redesigned Desktop workspace served in a browser by the gateway (including Bot Mode: **Agents** and **Group chats** in the sidebar, **Routines**, **Library**, **Hermes Market**, file tree, Git review, previews, and host terminal — not the standalone Web Dashboard). Native-only features (global shortcuts, HUD/always-on-top overlays, OS-window inspection, external-terminal launch, updater) stay in Electron; Agent Screen and microphone/clipboard features need HTTPS or `127.0.0.1` (`localhost`).
@@ -362,12 +346,10 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 -   **Ink TUI** (`hermes --tui` or `display.interface: tui`) — terminal UI with docked widget apps — `references/tui-widgets.md`.
 -   **OpenAI-compatible proxy** (`hermes proxy`) — a local OpenAI API backed by whichever OAuth provider you're signed into. Point Codex CLI, Aider, Cline, or any script at it, using the API key `hermes proxy start` prints (also in `$HERMES_HOME/proxy_token`).
 
-## [Hard Invariants (never violate, regardless of what you loaded)](#hard-invariants-never-violate-regardless-of-what-you-loaded)Copy Anchor Link
+## Hard Invariants (never violate, regardless of what you loaded)
 
 -   **Never break prompt caching** — don't change past context, toolsets, or the system prompt mid-conversation. The only exception is context compression.
 -   **Message role alternation** — never two assistant or two user messages in a row; only `tool` results can repeat.
 -   **Secrets in `.env`, settings in `config.yaml`** — never tell a user to put a non-credential setting in `.env`.
 -   **Profile-safe paths** — `get_hermes_home()` in code, `$HERMES_HOME` when resolving paths in a session.
 -   **Never hand-edit `config.yaml` for the user** — use `hermes config set KEY VAL`; a stray indent can corrupt the file and break the live gateway.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md)

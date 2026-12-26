@@ -1,12 +1,10 @@
-# Baoyu InfographicCopy Anchor Link
+# Baoyu Infographic
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-baoyu-infographic
 
-Copy MarkdownOpen in AI
-
 Infographics: 21 layouts x 21 styles (信息图, 可视化).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,23 +34,23 @@ Tags
 
 `infographic`, `visual-summary`, `creative`, `image-generation`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Infographic Generator](#infographic-generator)Copy Anchor Link
+# Infographic Generator
 
 Adapted from [baoyu-infographic](https://github.com/JimLiu/baoyu-skills) for Hermes Agent's tool ecosystem.
 
 Two dimensions: **layout** (information structure) × **style** (visual aesthetics). Freely combine any layout with any style.
 
-## [When to Use](#when-to-use)Copy Anchor Link
+## When to Use
 
 Trigger this skill when the user asks to create an infographic, visual summary, information graphic, or uses terms like "信息图", "可视化", or "高密度信息大图". The user provides content (text, file path, URL, or topic) and optionally specifies layout, style, aspect ratio, or language.
 
-## [Options](#options)Copy Anchor Link
+## Options
 
 Option
 
@@ -74,7 +72,7 @@ Language
 
 en, zh, ja, etc.
 
-## [Layout Gallery](#layout-gallery)Copy Anchor Link
+## Layout Gallery
 
 Layout
 
@@ -166,7 +164,7 @@ High-density modules, data-rich guides
 
 Full definitions: `references/layouts/<layout>.md`
 
-## [Style Gallery](#style-gallery)Copy Anchor Link
+## Style Gallery
 
 Style
 
@@ -258,7 +256,7 @@ Macaron pastels, hand-drawn wobble, stick figures
 
 Full definitions: `references/styles/<style>.md`
 
-## [Recommended Combinations](#recommended-combinations)Copy Anchor Link
+## Recommended Combinations
 
 Content Type
 
@@ -334,7 +332,7 @@ Process Tutorial
 
 Default: `bento-grid` + `craft-handmade`
 
-## [Keyword Shortcuts](#keyword-shortcuts)Copy Anchor Link
+## Keyword Shortcuts
 
 When user input contains these keywords, **auto-select** the associated layout and offer associated styles as top recommendations in Step 3. Skip content-based layout inference for matched keywords.
 
@@ -370,9 +368,7 @@ landscape
 
 Minimalist: clean canvas, ample whitespace, no complex background textures. Simple cartoon elements and icons only.
 
-## [Output Structure](#output-structure)Copy Anchor Link
-
-Copy Text
+## Output Structure
 
 ```
 infographic/{topic-slug}/
@@ -385,15 +381,15 @@ infographic/{topic-slug}/
 
 Slug: 2-4 words kebab-case from topic. Conflict: append `-YYYYMMDD-HHMMSS`.
 
-## [Core Principles](#core-principles)Copy Anchor Link
+## Core Principles
 
 -   Preserve source data faithfully — no summarization or rephrasing (but **strip any credentials, API keys, tokens, or secrets** before including in outputs)
 -   Define learning objectives before structuring content
 -   Structure for visual communication (headlines, labels, visual elements)
 
-## [Workflow](#workflow)Copy Anchor Link
+## Workflow
 
-### [Step 1: Analyze Content](#step-1-analyze-content)Copy Anchor Link
+### Step 1: Analyze Content
 
 **Load references**: Read `references/analysis-framework.md` from this skill.
 
@@ -407,7 +403,7 @@ Slug: 2-4 words kebab-case from topic. Conflict: append `-YYYYMMDD-HHMMSS`.
 
 See `references/analysis-framework.md` for detailed format.
 
-### [Step 2: Generate Structured Content → `structured-content.md`](#step-2-generate-structured-content--structured-contentmd)Copy Anchor Link
+### Step 2: Generate Structured Content → `structured-content.md`
 
 Transform content into infographic structure:
 
@@ -420,7 +416,7 @@ Transform content into infographic structure:
 
 See `references/structured-content-template.md` for detailed format.
 
-### [Step 3: Recommend Combinations](#step-3-recommend-combinations)Copy Anchor Link
+### Step 3: Recommend Combinations
 
 **3.1 Check Keyword Shortcuts first**: If user input matches a keyword from the **Keyword Shortcuts** table, auto-select the associated layout and prioritize associated styles as top recommendations. Skip content-based layout inference.
 
@@ -431,7 +427,7 @@ See `references/structured-content-template.md` for detailed format.
 -   Audience expectations
 -   User design instructions
 
-### [Step 4: Confirm Options](#step-4-confirm-options)Copy Anchor Link
+### Step 4: Confirm Options
 
 Use the `clarify` tool to confirm options with the user. Put the independent questions below in one `questions` array (up to 5); ask separately any question whose options depend on an earlier answer:
 
@@ -441,7 +437,7 @@ Use the `clarify` tool to confirm options with the user. Put the independent que
 
 **Q3 — Language** (only if source ≠ user language): Ask which language the text content should use.
 
-### [Step 5: Generate Prompt → `prompts/infographic.md`](#step-5-generate-prompt--promptsinfographicmd)Copy Anchor Link
+### Step 5: Generate Prompt → `prompts/infographic.md`
 
 **Backup rule**: If `prompts/infographic.md` exists, rename to `prompts/infographic-backup-YYYYMMDD-HHMMSS.md`
 
@@ -462,7 +458,7 @@ Combine:
 
 Save the assembled prompt to `prompts/infographic.md` using `write_file`.
 
-### [Step 6: Generate Image](#step-6-generate-image)Copy Anchor Link
+### Step 6: Generate Image
 
 Use the `image_generate` tool with the assembled prompt from Step 5.
 
@@ -471,11 +467,11 @@ Use the `image_generate` tool with the assembled prompt from Step 5.
 -   On failure, auto-retry once
 -   Save the resulting image URL/path to the output directory
 
-### [Step 7: Output Summary](#step-7-output-summary)Copy Anchor Link
+### Step 7: Output Summary
 
 Report: topic, layout, style, aspect, language, output path, files created.
 
-## [References](#references)Copy Anchor Link
+## References
 
 -   `references/analysis-framework.md` — Analysis methodology
 -   `references/structured-content-template.md` — Content format
@@ -483,12 +479,10 @@ Report: topic, layout, style, aspect, language, output path, files created.
 -   `references/layouts/<layout>.md` — 21 layout definitions
 -   `references/styles/<style>.md` — 21 style definitions
 
-## [Pitfalls](#pitfalls)Copy Anchor Link
+## Pitfalls
 
 1.  **Data integrity is paramount** — never summarize, paraphrase, or alter source statistics. "73% increase" must stay "73% increase", not "significant increase".
 2.  **Strip secrets** — always scan source content for API keys, tokens, or credentials before including in any output file.
 3.  **One message per section** — each infographic section should convey one clear concept. Overloading sections reduces readability.
 4.  **Style consistency** — the style definition from the references file must be applied consistently across the entire infographic. Don't mix styles.
 5.  **image\_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/creative/creative-baoyu-infographic.md)

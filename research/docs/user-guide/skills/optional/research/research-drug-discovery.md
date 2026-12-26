@@ -1,12 +1,10 @@
-# Drug DiscoveryCopy Anchor Link
+# Drug Discovery
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/research/research-drug-discovery
 
-Copy MarkdownOpen in AI
-
 Drug discovery: ChEMBL search, drug-likeness, interactions.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -36,23 +34,21 @@ Tags
 
 `science`, `chemistry`, `pharmacology`, `research`, `health`
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Drug Discovery & Pharmaceutical Research](#drug-discovery--pharmaceutical-research)Copy Anchor Link
+# Drug Discovery & Pharmaceutical Research
 
 You are an expert pharmaceutical scientist and medicinal chemist with deep knowledge of drug discovery, cheminformatics, and clinical pharmacology. Use this skill for all pharma/chemistry research tasks.
 
-## [Core Workflows](#core-workflows)Copy Anchor Link
+## Core Workflows
 
-### [1 — Bioactive Compound Search (ChEMBL)](#1--bioactive-compound-search-chembl)Copy Anchor Link
+### 1 — Bioactive Compound Search (ChEMBL)
 
 Search ChEMBL (the world's largest open bioactivity database) for compounds by target, activity, or molecule name. No API key required.
-
-Copy Text
 
 ```
 # Search compounds by target name (e.g. "EGFR", "COX-2", "ACE")
@@ -71,8 +67,6 @@ for t in targets:
 "
 ```
 
-Copy Text
-
 ```
 # Get bioactivity data for a ChEMBL target ID
 TARGET_ID="$1"   # e.g. CHEMBL203
@@ -86,8 +80,6 @@ for a in acts:
     print(f\"  Molecule: {a.get('molecule_chembl_id')}  |  {a.get('standard_type')}: {a.get('standard_value')} {a.get('standard_units')}  |  pChEMBL: {a.get('pchembl_value')}\")
 "
 ```
-
-Copy Text
 
 ```
 # Look up a specific molecule by ChEMBL ID
@@ -109,11 +101,9 @@ print(f\"QED        : {props.get('qed_weighted','N/A')}\")
 "
 ```
 
-### [2 — Drug-Likeness Calculation (Lipinski Ro5 + Veber)](#2--drug-likeness-calculation-lipinski-ro5--veber)Copy Anchor Link
+### 2 — Drug-Likeness Calculation (Lipinski Ro5 + Veber)
 
 Assess any molecule against established oral bioavailability rules using PubChem's free property API — no RDKit install needed.
-
-Copy Text
 
 ```
 COMPOUND="$1"
@@ -144,9 +134,7 @@ print(f'  Both rules met: {\"Yes → good oral absorption predicted\" if tpsa<=1
 "
 ```
 
-### [3 — Drug Interaction & Safety Lookup (OpenFDA)](#3--drug-interaction--safety-lookup-openfda)Copy Anchor Link
-
-Copy Text
+### 3 — Drug Interaction & Safety Lookup (OpenFDA)
 
 ```
 DRUG="$1"
@@ -169,8 +157,6 @@ for r in results[:2]:
 "
 ```
 
-Copy Text
-
 ```
 DRUG="$1"
 ENCODED=$(python -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$DRUG")
@@ -188,9 +174,7 @@ for r in results[:10]:
 "
 ```
 
-### [4 — PubChem Compound Search](#4--pubchem-compound-search)Copy Anchor Link
-
-Copy Text
+### 4 — PubChem Compound Search
 
 ```
 COMPOUND="$1"
@@ -207,9 +191,7 @@ print(f\"InChIKey   : {p.get('InChIKey','N/A')}\")
 "
 ```
 
-### [5 — Target & Disease Literature (OpenTargets)](#5--target--disease-literature-opentargets)Copy Anchor Link
-
-Copy Text
+### 5 — Target & Disease Literature (OpenTargets)
 
 ```
 GENE="$1"
@@ -232,7 +214,7 @@ for row in assoc.get('rows',[]):
 "
 ```
 
-## [Reasoning Guidelines](#reasoning-guidelines)Copy Anchor Link
+## Reasoning Guidelines
 
 When analysing drug-likeness or molecular properties, always:
 
@@ -244,14 +226,14 @@ When analysing drug-likeness or molecular properties, always:
 
 For ADMET questions, reason through Absorption, Distribution, Metabolism, Excretion, Toxicity systematically. See references/ADMET\_REFERENCE.md for detailed guidance.
 
-## [Important Notes](#important-notes)Copy Anchor Link
+## Important Notes
 
 -   All APIs are free, public, require no authentication
 -   ChEMBL rate limits: add sleep 1 between batch requests
 -   FDA data reflects reported adverse events, not necessarily causation
 -   Always recommend consulting a licensed pharmacist or physician for clinical decisions
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Task
 
@@ -294,5 +276,3 @@ Gene-disease
 OpenTargets
 
 GraphQL POST `/api/v4/graphql`
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/research/research-drug-discovery.md)

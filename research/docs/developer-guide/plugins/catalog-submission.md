@@ -1,14 +1,12 @@
-# Submitting to the Plugin CatalogCopy Anchor Link
+# Submitting to the Plugin Catalog
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/catalog-submission
-
-Copy MarkdownOpen in AI
 
 The [plugin catalog](/docs/user-guide/features/plugin-catalog) is a human-reviewed directory of Hermes plugins. Being listed is the trust signal: users install a catalog plugin by name, at the exact commit a maintainer read. This page holds the complete guidelines for getting a plugin in and keeping it there.
 
 The canonical copy of the admission rules is [`plugin-catalog/README.md`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md) in the repository. The [rules section](#admission-rules) below mirrors it word for word, and a test fails the build if the two drift apart.
 
-## [Before you submit](#before-you-submit)Copy Anchor Link
+## Before you submit
 
 -   **A public repository.** The `repo` URL is an `https://` URL anyone can clone (GitHub or GitLab).
     
@@ -24,8 +22,6 @@ The canonical copy of the admission rules is [`plugin-catalog/README.md`](https:
     
 -   **Validation passes locally.** Run the same check catalog CI runs, against a checkout at the commit you are about to pin:
     
-    Copy Text
-    
     ```
     hermes plugins validate /path/to/your-plugin --install-deps
     ```
@@ -33,7 +29,7 @@ The canonical copy of the admission rules is [`plugin-catalog/README.md`](https:
     It checks the manifest and `requires_hermes`, that the plugin loads, that the `capabilities` you declare match what it registers, `config_schema` and `requires_env`, Python dependencies against Hermes's core constraints, the install security scan, and the `desktop surface` and `no core override` rules. Fix every failure before opening the PR, and read the warnings, since a reviewer will.
     
 
-## [Opening the PR](#opening-the-pr)Copy Anchor Link
+## Opening the PR
 
 1.  Add **one** file, `plugin-catalog/<name>.yaml`, to [`NousResearch/hermes-agent`](https://github.com/NousResearch/hermes-agent). The fields are documented in the README's [entry schema](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md#entry-schema) and in [What's in an entry](/docs/user-guide/features/plugin-catalog#whats-in-an-entry). Pin `sha` to a full 40-character commit, and quote `version`.
 2.  In the PR description, say what the plugin does, which Hermes surfaces it uses, and everything rule 13 asks you to disclose. Add screenshots for anything with a UI.
@@ -42,7 +38,7 @@ The canonical copy of the admission rules is [`plugin-catalog/README.md`](https:
 
 Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marketplace/<name>` is built from the same file. The README at the pinned commit renders there by default, and `screenshots:` fills the gallery. There is no separate listing to maintain.
 
-## [Admission rules](#admission-rules)Copy Anchor Link
+## Admission rules
 
 1.  **Human-merged gate.** Entries are added _only_ via a PR to the `hermes-agent` repository, reviewed and merged by a maintainer. There is no self-serve registry, no automated ingestion.
     
@@ -87,7 +83,7 @@ Your plugin's [Marketplace](https://hermesagent.com/marketplace) page at `/marke
 21.  **The file is named after the entry.** An entry lives in `plugin-catalog/<name>.yaml`, where `<name>` is exactly its `name:` field, not the repository's name when the two differ. The structural check (`scripts/validate_plugin_catalog.py`) fails any other file name and prints the expected one. `removed.yaml` is not an entry and keeps its name, so `removed` is reserved and cannot name an entry.
      
 
-## [Updating your entry](#updating-your-entry)Copy Anchor Link
+## Updating your entry
 
 Pin updates (bumping `sha` to a newer commit) go through the same PR and review process. A reviewer reads the commit range you are adopting. Bump `version` in the same PR so the label users see matches the code, and re-pin any `image` / `screenshots` URLs that embed the old sha.
 
@@ -95,14 +91,12 @@ Installed plugins compare their recorded sha against the live pin: `hermes plugi
 
 If a maintainer swept your plugin into the catalog and you want the entry changed or removed, open a PR on its file. Owners keep control of their entries.
 
-## [Delisting and removal](#delisting-and-removal)Copy Anchor Link
+## Delisting and removal
 
 -   **Delisting** deletes an entry's file: for plugins that are unmaintained, superseded, squatting a name, or no longer meet a rule. Users who already installed the plugin keep it, and it is welcome back once the problem is fixed. When a new rule affects plugins that are already listed, their authors get an issue on their repository explaining the change and time to update before anything is removed.
 -   **Dead entries are delisted automatically.** If your repository is deleted, or the commit your entry pins disappears (a force-push that drops it), a weekly check opens a PR deleting the entry, since it can no longer be installed. Keep the pinned commit reachable; to come back, resubmit with a live repository and pin.
 -   **Removal** adds the plugin to [`removed.yaml`](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md#removedyaml--the-blocklist), which is reserved for security and policy incidents. Installers refuse anything on that list, and installed copies stop updating and cannot be enabled.
 
-## [Asking for a hook](#asking-for-a-hook)Copy Anchor Link
+## Asking for a hook
 
 If your plugin needs something the plugin surface doesn't offer, open an issue on [hermes-agent](https://github.com/NousResearch/hermes-agent/issues) describing what you need and why. We would much rather add a proper seam than list a patch, and a plugin that will use the hook is exactly the concrete consumer a new hook needs.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/catalog-submission.md)

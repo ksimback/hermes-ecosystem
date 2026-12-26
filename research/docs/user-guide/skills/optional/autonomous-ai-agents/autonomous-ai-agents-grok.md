@@ -1,12 +1,10 @@
-# GrokCopy Anchor Link
+# Grok
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok
 
-Copy MarkdownOpen in AI
-
 Delegate coding to xAI Grok Build CLI (features, PRs).
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,19 +38,19 @@ Related skills
 
 [`codex`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`claude-code`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [Grok Build CLI — Hermes Orchestration Guide](#grok-build-cli--hermes-orchestration-guide)Copy Anchor Link
+# Grok Build CLI — Hermes Orchestration Guide
 
 Delegate coding tasks to [Grok Build](https://docs.x.ai/build/overview) (xAI's autonomous coding agent CLI, the `grok` command) via the Hermes terminal. Grok can read files, write code, run shell commands, spawn subagents, and manage git workflows. It runs three ways: an interactive TUI, **headless** (`-p`), and as an **ACP agent** over JSON-RPC.
 
 This is the third sibling to `codex` and `claude-code`. The orchestration pattern is nearly identical — **prefer headless `-p` for one-shots**, use a PTY for interactive sessions.
 
-## [When to use](#when-to-use)Copy Anchor Link
+## When to use
 
 -   Building features
 -   Refactoring
@@ -60,7 +58,7 @@ This is the third sibling to `codex` and `claude-code`. The orchestration patter
 -   Batch issue fixing
 -   Any task where you'd otherwise reach for Codex / Claude Code but want Grok
 
-## [Prerequisites](#prerequisites)Copy Anchor Link
+## Prerequisites
 
 -   **Install (preferred):** `npm install -g @xai-official/grok`
     -   The official installer `curl -fsSL https://x.ai/cli/install.sh | bash` also works, but the `x.ai` host is Cloudflare-walled in some environments. The npm path avoids that dependency entirely.
@@ -73,13 +71,11 @@ This is the third sibling to `codex` and `claude-code`. The orchestration patter
 
 > **API-key fallback (not the default for this user):** Grok also supports setting the `XAI_API_KEY` environment variable for pay-as-you-go billing via `api.x.ai`. Only use this if `grok login` / SuperGrok auth is unavailable. The subscription path (`grok login`) is the intended setup here.
 
-## [Two Orchestration Modes](#two-orchestration-modes)Copy Anchor Link
+## Two Orchestration Modes
 
-### [Mode 1: Headless (`-p`) — Non-Interactive (PREFERRED)](#mode-1-headless--p--non-interactive-preferred)Copy Anchor Link
+### Mode 1: Headless (`-p`) — Non-Interactive (PREFERRED)
 
 Runs a one-shot task, prints the result, and exits. No PTY, no interactive dialogs to navigate. This is the cleanest integration path — the analog of `claude -p` and `codex exec`.
-
-Copy Text
 
 ```
 terminal(command="grok --no-auto-update -p 'Add a dark mode toggle to settings'", workdir="/path/to/project", timeout=180)
@@ -94,11 +90,9 @@ Always pass `--no-auto-update` in automation to skip background update checks.
 -   Structured output parsing with `--output-format json`
 -   Any task that doesn't need multi-turn conversation
 
-### [Mode 2: Interactive PTY — Multi-Turn TUI Sessions](#mode-2-interactive-pty--multi-turn-tui-sessions)Copy Anchor Link
+### Mode 2: Interactive PTY — Multi-Turn TUI Sessions
 
 The TUI is a fullscreen, mouse-interactive app. Drive it with `pty=true`. For robust monitoring/input use tmux (same pattern as the `claude-code` skill).
-
-Copy Text
 
 ```
 # Launch in a tmux session for capture-pane monitoring
@@ -117,9 +111,9 @@ terminal(command="tmux send-keys -t grok-work '/quit' Enter && sleep 1 && tmux k
 
 **Tip for headless-but-inline output:** if you want TUI-style output without the fullscreen alt-screen takeover (e.g. for cleaner logs), add `--no-alt-screen`. For pure automation, headless `-p` is still cleaner than the TUI.
 
-## [Headless Deep Dive](#headless-deep-dive)Copy Anchor Link
+## Headless Deep Dive
 
-### [Common Flags](#common-flags)Copy Anchor Link
+### Common Flags
 
 Flag
 
@@ -173,13 +167,11 @@ Run inline, no fullscreen TUI takeover
 
 Skip background update checks (use in all automation; hidden from `--help` but still works)
 
-### [Output Formats](#output-formats)Copy Anchor Link
+### Output Formats
 
 -   `plain` — human-readable text (default)
 -   `json` — one JSON object at the end of the run (parse the result cleanly)
 -   `streaming-json` — newline-delimited JSON events as they arrive
-
-Copy Text
 
 ```
 # Structured result for parsing
@@ -189,9 +181,7 @@ terminal(command="grok --no-auto-update -p 'List all TODO comments in src/' --ou
 terminal(command="grok --no-auto-update --always-approve -p 'Refactor the database layer and run the tests'", workdir="/project", timeout=300)
 ```
 
-### [Background Mode (Long Tasks)](#background-mode-long-tasks)Copy Anchor Link
-
-Copy Text
+### Background Mode (Long Tasks)
 
 ```
 # Start headless in background
@@ -208,11 +198,9 @@ process(action="kill", session_id="<id>")
 
 For an interactive (TUI) background session, use `pty=true` + tmux and monitor with `tmux capture-pane`, exactly like the `claude-code` / `codex` skills.
 
-### [Session Continuation](#session-continuation)Copy Anchor Link
+### Session Continuation
 
 Sessions are keyed by **UUID**, not by name. `--session-id` assigns a _new_ UUID to a fresh run (it does **not** resume); `--resume` takes an existing session's UUID (or omit the value to resume the most recent).
-
-Copy Text
 
 ```
 # Start a session with a self-assigned UUID (must be a valid, unused UUID)
@@ -226,7 +214,7 @@ terminal(command="grok --no-auto-update -r $SID -p 'Now add connection pooling' 
 terminal(command="grok --no-auto-update -c -p 'What did you change last time?'", workdir="/project", timeout=60)
 ```
 
-## [Read-Only Audit → Markdown Note Pattern](#read-only-audit--markdown-note-pattern)Copy Anchor Link
+## Read-Only Audit → Markdown Note Pattern
 
 To have Grok review local artifacts and return a clean markdown note (for Obsidian or a repo) without mutating anything:
 
@@ -234,43 +222,33 @@ To have Grok review local artifacts and return a clean markdown note (for Obsidi
 2.  Run Grok headless **without** `--always-approve` so it cannot auto-write, and demand `markdown only, no preamble`.
 3.  Save Grok's stdout straight into the destination note with `write_file()`.
 
-Copy Text
-
 ```
 grok --no-auto-update -p "Read ~/.hermes/cache/scratch/current.md and ~/.hermes/cache/scratch/inventory.md. Produce markdown only, no preamble. Output a clean note titled 'Cleanup Review'." --output-format plain
 ```
 
 **Pitfall (same as Claude Code):** for document rewrites, a loose "rewrite this" prompt may return a change summary instead of the full file. Instead: pipe the file in, and demand `Return ONLY the full revised markdown document. No intro, no explanation, no code fences. Start immediately with '# Title'.` Verify the first lines with `read_file()` before overwriting the destination.
 
-## [PR Review Patterns](#pr-review-patterns)Copy Anchor Link
+## PR Review Patterns
 
-### [Quick Review (Headless)](#quick-review-headless)Copy Anchor Link
-
-Copy Text
+### Quick Review (Headless)
 
 ```
 terminal(command="cd /path/to/repo && git diff main...feature-branch | grok --no-auto-update -p 'Review this diff for bugs, security issues, and style problems. Be thorough.'", timeout=120)
 ```
 
-### [Clone-to-temp Review (safe, no repo mutation)](#clone-to-temp-review-safe-no-repo-mutation)Copy Anchor Link
-
-Copy Text
+### Clone-to-temp Review (safe, no repo mutation)
 
 ```
 terminal(command="REVIEW=$(mktemp -d) && git clone https://github.com/user/repo.git $REVIEW && cd $REVIEW && gh pr checkout 42 && grok --no-auto-update -p 'Review the changes vs origin/main. Check bugs, security, race conditions, missing tests.'", pty=true, timeout=300)
 ```
 
-### [Post the review](#post-the-review)Copy Anchor Link
-
-Copy Text
+### Post the review
 
 ```
 terminal(command="gh pr comment 42 --body '<review text>'", workdir="/path/to/repo")
 ```
 
-## [Parallel Issue Fixing with Worktrees](#parallel-issue-fixing-with-worktrees)Copy Anchor Link
-
-Copy Text
+## Parallel Issue Fixing with Worktrees
 
 ```
 # Create worktrees
@@ -292,7 +270,7 @@ terminal(command="gh pr create --repo user/repo --head fix/issue-78 --title 'fix
 terminal(command="git worktree remove ~/.hermes/cache/scratch/issue-78", workdir="~/project")
 ```
 
-## [Useful Subcommands & TUI Commands](#useful-subcommands--tui-commands)Copy Anchor Link
+## Useful Subcommands & TUI Commands
 
 Command
 
@@ -324,9 +302,7 @@ Update the CLI (needs the `x.ai` host; skip in automation)
 
 TUI slash commands (interactive only): `/model <name>`, `/always-approve`, `/plan`, `/context`, `/compact`, `/resume`, `/sessions`, `/fork`, `/usage`, `/quit`. `Shift+Tab` cycles session modes (including Plan mode, which blocks write tools except the session plan file).
 
-## [Config (`~/.grok/config.toml`)](#config-grokconfigtoml)Copy Anchor Link
-
-Copy Text
+## Config (`~/.grok/config.toml`)
 
 ```
 [cli]
@@ -341,7 +317,7 @@ default = "grok-build-0.1"
 
 Put global preferences in `~/.grok/config.toml` (not project-scoped `.grok/config.toml`). `permission_mode` supersedes the legacy `approval_mode` / `yolo = true` keys.
 
-## [Pitfalls & Gotchas](#pitfalls--gotchas)Copy Anchor Link
+## Pitfalls & Gotchas
 
 1.  **Auth is subscription-gated.** `grok login` requires a SuperGrok or X Premium+ subscription. If login fails or there's no `~/.grok/auth.json`, confirm the subscription is active before falling back to `XAI_API_KEY`.
 2.  **Don't conflate Hermes' xAI auth with the `grok` CLI's auth.** Hermes' `x_search` runs on its own xAI OAuth; the standalone `grok` CLI has a separate token in `~/.grok/auth.json`. A working `x_search` does NOT mean `grok` is logged in.
@@ -353,7 +329,7 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped `.grok/confi
 8.  **No git repo needed**, but for PR/commit workflows you still want one — use `mktemp -d && git init` for scratch commit tasks.
 9.  **Clean up tmux sessions** with `tmux kill-session -t <name>` when done.
 
-## [Rules for Hermes Agents](#rules-for-hermes-agents)Copy Anchor Link
+## Rules for Hermes Agents
 
 1.  **Prefer headless `-p`** for single tasks — cleanest integration, structured output via `--output-format json`.
 2.  **Always set `workdir`** (or `--cwd`) so Grok targets the right project.
@@ -363,5 +339,3 @@ Put global preferences in `~/.grok/config.toml` (not project-scoped `.grok/confi
 6.  **Use tmux for multi-turn interactive work** and monitor with `tmux capture-pane -t <session> -p -S -50`.
 7.  **Verify auth before relying on it** — check `~/.grok/auth.json` or run a cheap `grok -p "Say ok."` smoke test; don't assume Hermes' xAI auth carries over.
 8.  **Report results to the user** — summarize what Grok changed and what's left.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-grok.md)

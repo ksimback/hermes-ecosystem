@@ -1,12 +1,10 @@
-# ArxivCopy Anchor Link
+# Arxiv
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-arxiv
 
-Copy MarkdownOpen in AI
-
 Search arXiv papers by keyword, author, category, or ID.
 
-## [Skill metadata](#skill-metadata)Copy Anchor Link
+## Skill metadata
 
 Source
 
@@ -40,17 +38,17 @@ Related skills
 
 [`pdf`](/docs/user-guide/skills/bundled/productivity/productivity-pdf)
 
-## [Reference: full SKILL.md](#reference-full-skillmd)Copy Anchor Link
+## Reference: full SKILL.md
 
 info
 
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 
-# [arXiv Research](#arxiv-research)Copy Anchor Link
+# arXiv Research
 
 Search and retrieve academic papers from arXiv via their free REST API. No API key, no dependencies — just curl.
 
-## [Quick Reference](#quick-reference)Copy Anchor Link
+## Quick Reference
 
 Action
 
@@ -72,21 +70,17 @@ Read full paper (PDF)
 
 `web_extract(urls=["https://arxiv.org/pdf/2402.03300"])`
 
-## [Searching Papers](#searching-papers)Copy Anchor Link
+## Searching Papers
 
 The API returns Atom XML. Parse with `grep`/`sed` or pipe through `python` for clean output.
 
-### [Basic search](#basic-search)Copy Anchor Link
-
-Copy Text
+### Basic search
 
 ```
 curl -s "https://export.arxiv.org/api/query?search_query=all:GRPO+reinforcement+learning&max_results=5"
 ```
 
-### [Clean output (parse XML to readable format)](#clean-output-parse-xml-to-readable-format)Copy Anchor Link
-
-Copy Text
+### Clean output (parse XML to readable format)
 
 ```
 curl -s "https://export.arxiv.org/api/query?search_query=all:GRPO+reinforcement+learning&max_results=5&sortBy=submittedDate&sortOrder=descending" | python -c "
@@ -109,7 +103,7 @@ for i, entry in enumerate(root.findall('a:entry', ns)):
 "
 ```
 
-## [Search Query Syntax](#search-query-syntax)Copy Anchor Link
+## Search Query Syntax
 
 Prefix
 
@@ -153,9 +147,7 @@ Comment
 
 `co:accepted+NeurIPS`
 
-### [Boolean operators](#boolean-operators)Copy Anchor Link
-
-Copy Text
+### Boolean operators
 
 ```
 # AND (default when using +)
@@ -174,7 +166,7 @@ search_query=ti:"chain+of+thought"
 search_query=au:hinton+AND+cat:cs.LG
 ```
 
-## [Sort and Pagination](#sort-and-pagination)Copy Anchor Link
+## Sort and Pagination
 
 Parameter
 
@@ -196,16 +188,12 @@ Result offset (0-based)
 
 Number of results (default 10, max 30000)
 
-Copy Text
-
 ```
 # Latest 10 papers in cs.AI
 curl -s "https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10"
 ```
 
-## [Fetching Specific Papers](#fetching-specific-papers)Copy Anchor Link
-
-Copy Text
+## Fetching Specific Papers
 
 ```
 # By arXiv ID
@@ -215,13 +203,11 @@ curl -s "https://export.arxiv.org/api/query?id_list=2402.03300"
 curl -s "https://export.arxiv.org/api/query?id_list=2402.03300,2401.12345,2403.00001"
 ```
 
-## [BibTeX Generation](#bibtex-generation)Copy Anchor Link
+## BibTeX Generation
 
 After fetching metadata for a paper, generate a BibTeX entry:
 
 {% raw %}
-
-Copy Text
 
 ```
 curl -s "https://export.arxiv.org/api/query?id_list=1706.03762" | python -c "
@@ -251,11 +237,9 @@ print('}')
 
 {% endraw %}
 
-## [Reading Paper Content](#reading-paper-content)Copy Anchor Link
+## Reading Paper Content
 
 After finding a paper, read it:
-
-Copy Text
 
 ```
 # Abstract page (fast, metadata + abstract)
@@ -267,7 +251,7 @@ web_extract(urls=["https://arxiv.org/pdf/2402.03300"])
 
 For local PDF processing, see the `ocr-and-documents` skill.
 
-## [Common Categories](#common-categories)Copy Anchor Link
+## Common Categories
 
 Category
 
@@ -307,15 +291,13 @@ Computational Physics
 
 Full list: [https://arxiv.org/category\_taxonomy](https://arxiv.org/category_taxonomy)
 
-## [Metadata lookup](#metadata-lookup)Copy Anchor Link
+## Metadata lookup
 
 For exact titles, first authors, submission dates and versioned IDs, use `python scripts/search_arxiv.py --id 1706.03762,1512.03385 --metadata` rather than guessing from memory. This returns one JSON object per paper in API order. Match by ID, not position. A missing requested ID yields a nonzero exit even if other rows printed. Omit `--metadata` for abstracts, categories, links and full author lists.
 
-## [Helper Script](#helper-script)Copy Anchor Link
+## Helper Script
 
 The `scripts/search_arxiv.py` script handles XML parsing and provides clean output:
-
-Copy Text
 
 ```
 python scripts/search_arxiv.py "GRPO reinforcement learning"
@@ -330,13 +312,11 @@ No dependencies — uses only Python stdlib.
 
 * * *
 
-## [Semantic Scholar (Citations, Related Papers, Author Profiles)](#semantic-scholar-citations-related-papers-author-profiles)Copy Anchor Link
+## Semantic Scholar (Citations, Related Papers, Author Profiles)
 
 arXiv doesn't provide citation data or recommendations. Use the **Semantic Scholar API** for that — free, no key needed for basic use (1 req/sec), returns JSON.
 
-### [Get paper details + citations](#get-paper-details--citations)Copy Anchor Link
-
-Copy Text
+### Get paper details + citations
 
 ```
 # By arXiv ID
@@ -346,33 +326,25 @@ curl -s "https://api.semanticscholar.org/graph/v1/paper/arXiv:2402.03300?fields=
 curl -s "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1234/example?fields=title,citationCount"
 ```
 
-### [Get citations OF a paper (who cited it)](#get-citations-of-a-paper-who-cited-it)Copy Anchor Link
-
-Copy Text
+### Get citations OF a paper (who cited it)
 
 ```
 curl -s "https://api.semanticscholar.org/graph/v1/paper/arXiv:2402.03300/citations?fields=title,authors,year,citationCount&limit=10" | python -m json.tool
 ```
 
-### [Get references FROM a paper (what it cites)](#get-references-from-a-paper-what-it-cites)Copy Anchor Link
-
-Copy Text
+### Get references FROM a paper (what it cites)
 
 ```
 curl -s "https://api.semanticscholar.org/graph/v1/paper/arXiv:2402.03300/references?fields=title,authors,year,citationCount&limit=10" | python -m json.tool
 ```
 
-### [Search papers (alternative to arXiv search, returns JSON)](#search-papers-alternative-to-arxiv-search-returns-json)Copy Anchor Link
-
-Copy Text
+### Search papers (alternative to arXiv search, returns JSON)
 
 ```
 curl -s "https://api.semanticscholar.org/graph/v1/paper/search?query=GRPO+reinforcement+learning&limit=5&fields=title,authors,year,citationCount,externalIds" | python -m json.tool
 ```
 
-### [Get paper recommendations](#get-paper-recommendations)Copy Anchor Link
-
-Copy Text
+### Get paper recommendations
 
 ```
 curl -s -X POST "https://api.semanticscholar.org/recommendations/v1/papers/" \
@@ -380,21 +352,19 @@ curl -s -X POST "https://api.semanticscholar.org/recommendations/v1/papers/" \
   -d '{"positivePaperIds": ["arXiv:2402.03300"], "negativePaperIds": []}' | python -m json.tool
 ```
 
-### [Author profile](#author-profile)Copy Anchor Link
-
-Copy Text
+### Author profile
 
 ```
 curl -s "https://api.semanticscholar.org/graph/v1/author/search?query=Yann+LeCun&fields=name,hIndex,citationCount,paperCount" | python -m json.tool
 ```
 
-### [Useful Semantic Scholar fields](#useful-semantic-scholar-fields)Copy Anchor Link
+### Useful Semantic Scholar fields
 
 `title`, `authors`, `year`, `abstract`, `citationCount`, `referenceCount`, `influentialCitationCount`, `isOpenAccess`, `openAccessPdf`, `fieldsOfStudy`, `publicationVenue`, `externalIds` (contains arXiv ID, DOI, etc.)
 
 * * *
 
-## [Complete Research Workflow](#complete-research-workflow)Copy Anchor Link
+## Complete Research Workflow
 
 1.  **Discover**: `python scripts/search_arxiv.py "your topic" --sort date --max 10`
 2.  **Assess impact**: `curl -s "https://api.semanticscholar.org/graph/v1/paper/arXiv:ID?fields=citationCount,influentialCitationCount"`
@@ -404,7 +374,7 @@ curl -s "https://api.semanticscholar.org/graph/v1/author/search?query=Yann+LeCun
 6.  **Get recommendations**: POST to Semantic Scholar recommendations endpoint
 7.  **Track authors**: `curl -s "https://api.semanticscholar.org/graph/v1/author/search?query=NAME"`
 
-## [Rate Limits](#rate-limits)Copy Anchor Link
+## Rate Limits
 
 API
 
@@ -424,7 +394,7 @@ Semantic Scholar
 
 None (100/sec with API key)
 
-## [Notes](#notes)Copy Anchor Link
+## Notes
 
 -   arXiv returns Atom XML — use the helper script or parsing snippet for clean output
 -   Semantic Scholar returns JSON — pipe through `python -m json.tool` for readability
@@ -433,19 +403,17 @@ None (100/sec with API key)
 -   HTML (when available): `https://arxiv.org/html/{id}`
 -   For local PDF processing, see the `ocr-and-documents` skill
 
-## [ID Versioning](#id-versioning)Copy Anchor Link
+## ID Versioning
 
 -   `arxiv.org/abs/1706.03762` always resolves to the **latest** version
 -   `arxiv.org/abs/1706.03762v1` points to a **specific** immutable version
 -   When generating citations, preserve the version suffix you actually read to prevent citation drift (a later version may substantially change content)
 -   The API `<id>` field returns the versioned URL (e.g., `http://arxiv.org/abs/1706.03762v7`)
 
-## [Withdrawn Papers](#withdrawn-papers)Copy Anchor Link
+## Withdrawn Papers
 
 Papers can be withdrawn after submission. When this happens:
 
 -   The `<summary>` field contains a withdrawal notice (look for "withdrawn" or "retracted")
 -   Metadata fields may be incomplete
 -   Always check the summary before treating a result as a valid paper
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/skills/bundled/research/research-arxiv.md)

@@ -2,67 +2,55 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins/sdk/platform
 
-Copy MarkdownOpen in AI
-
 Beta
 
 Requires Hermes Agent v1.1.0 or later. The API can still change while it is in beta.
 
 Part of the [Python plugin SDK reference](/docs/developer-guide/plugins/sdk).
 
-## [ApprovalCard](#approval-card)Copy Anchor Link
+## ApprovalCard
 
 Approval buttons to render. Each action is `(label, choice, style)`.
 
 `from hermes_sdk.platform import ApprovalCard`
 
-Copy Text
-
 ```
 ApprovalCard(session_key: str, request_id: str | None, actions: tuple[tuple[str, str, str], ...])
 ```
 
-## [Attachment](#attachment)Copy Anchor Link
+## Attachment
 
 A received file saved on this machine.
 
 `from hermes_sdk.platform import Attachment`
 
-Copy Text
-
 ```
 Attachment(path: str, mime_type: str, text_inlined: bool | None = None)
 ```
 
-## [Authorized](#authorized)Copy Anchor Link
+## Authorized
 
 Asks whether the gateway's allowlists and pairings admit a sender of this platform.
 
 `from hermes_sdk.platform import Authorized`
 
-Copy Text
-
 ```
 class Authorized(Protocol): ...
 ```
 
-### [Authorized.**call**](#authorized-call)Copy Anchor Link
+### Authorized.**call**
 
 `False` also when Hermes cannot tell or the connection has closed.
-
-Copy Text
 
 ```
 Authorized.__call__(user_id: str, chat_type: str = 'dm', chat_id: str | None = None) -> bool
 ```
 
-## [ButtonHandler](#button-handler)Copy Anchor Link
+## ButtonHandler
 
 Handles an authorized button tap. Returned text answers the tap.
 
 `from hermes_sdk.platform import ButtonHandler`
-
-Copy Text
 
 ```
 ButtonHandler = Callable[[Services, 'ButtonPress'], str | None | Awaitable[str | None]]
@@ -70,13 +58,11 @@ ButtonHandler = Callable[[Services, 'ButtonPress'], str | None | Awaitable[str |
 
 See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`ButtonPress`](/docs/developer-guide/plugins/sdk/platform#button-press).
 
-## [ButtonPress](#button-press)Copy Anchor Link
+## ButtonPress
 
 A tap the gateway authorized on a button whose data starts with the declared prefix.
 
 `from hermes_sdk.platform import ButtonPress`
-
-Copy Text
 
 ```
 ButtonPress(
@@ -89,13 +75,11 @@ ButtonPress(
 )
 ```
 
-## [CardAdapter](#card-adapter)Copy Anchor Link
+## CardAdapter
 
 A `PluginAdapter` for transports that render approval and clarify buttons.
 
 `from hermes_sdk.platform import CardAdapter`
-
-Copy Text
 
 ```
 class CardAdapter(PluginAdapter):
@@ -104,121 +88,97 @@ class CardAdapter(PluginAdapter):
 
 See [`PluginAdapter`](/docs/developer-guide/plugins/sdk/platform#plugin-adapter).
 
-### [CardAdapter.connect](#card-adapter-connect)Copy Anchor Link
+### CardAdapter.connect
 
 Connect the transport and mark the platform connected.
-
-Copy Text
 
 ```
 CardAdapter.connect(*, is_reconnect: bool = False) -> bool
 ```
 
-### [CardAdapter.disconnect](#card-adapter-disconnect)Copy Anchor Link
+### CardAdapter.disconnect
 
 Disconnect the transport and stop accepting its messages.
-
-Copy Text
 
 ```
 CardAdapter.disconnect() -> None
 ```
 
-### [CardAdapter.send](#card-adapter-send)Copy Anchor Link
+### CardAdapter.send
 
 Send text through the transport.
-
-Copy Text
 
 ```
 CardAdapter.send(chat_id: str, content: str, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [CardAdapter.send\_image](#card-adapter-send-image)Copy Anchor Link
+### CardAdapter.send\_image
 
 Send an image by URL.
-
-Copy Text
 
 ```
 CardAdapter.send_image(chat_id: str, image_url: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [CardAdapter.send\_animation](#card-adapter-send-animation)Copy Anchor Link
+### CardAdapter.send\_animation
 
 Send an animation by URL.
-
-Copy Text
 
 ```
 CardAdapter.send_animation(chat_id: str, animation_url: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [CardAdapter.send\_voice](#card-adapter-send-voice)Copy Anchor Link
+### CardAdapter.send\_voice
 
 Send a local audio file as a voice message.
-
-Copy Text
 
 ```
 CardAdapter.send_voice(chat_id: str, audio_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, is_voice: bool | None = None, **kwargs: object) -> SendResult
 ```
 
-### [CardAdapter.play\_tts](#card-adapter-play-tts)Copy Anchor Link
+### CardAdapter.play\_tts
 
 Send a spoken reply, which is always a voice note.
-
-Copy Text
 
 ```
 CardAdapter.play_tts(chat_id: str, audio_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [CardAdapter.send\_video](#card-adapter-send-video)Copy Anchor Link
+### CardAdapter.send\_video
 
 Send a local video.
-
-Copy Text
 
 ```
 CardAdapter.send_video(chat_id: str, video_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [CardAdapter.send\_document](#card-adapter-send-document)Copy Anchor Link
+### CardAdapter.send\_document
 
 Send a local file.
-
-Copy Text
 
 ```
 CardAdapter.send_document(chat_id: str, file_path: str, caption: str | None = None, file_name: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [CardAdapter.send\_image\_file](#card-adapter-send-image-file)Copy Anchor Link
+### CardAdapter.send\_image\_file
 
 Send a local image.
-
-Copy Text
 
 ```
 CardAdapter.send_image_file(chat_id: str, image_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [CardAdapter.get\_chat\_info](#card-adapter-get-chat-info)Copy Anchor Link
+### CardAdapter.get\_chat\_info
 
 Look up a chat through the transport.
-
-Copy Text
 
 ```
 CardAdapter.get_chat_info(chat_id: str) -> dict[str, str]
 ```
 
-### [CardAdapter.receive](#card-adapter-receive)Copy Anchor Link
+### CardAdapter.receive
 
 Route one inbound message into the gateway.
-
-Copy Text
 
 ```
 CardAdapter.receive(message: Inbound) -> None
@@ -226,35 +186,29 @@ CardAdapter.receive(message: Inbound) -> None
 
 See [`Inbound`](/docs/developer-guide/plugins/sdk/platform#inbound).
 
-### [CardAdapter.send\_clarify](#card-adapter-send-clarify)Copy Anchor Link
+### CardAdapter.send\_clarify
 
 Send a clarify question as a card, or as text when it has no choices.
-
-Copy Text
 
 ```
 CardAdapter.send_clarify(chat_id: str, question: str, choices: list[str] | None, clarify_id: str, session_key: str, metadata: dict[str, object] | None = None) -> SendResult
 ```
 
-## [ChatInfo](#chat-info)Copy Anchor Link
+## ChatInfo
 
 A chat's display name and kind.
 
 `from hermes_sdk.platform import ChatInfo`
 
-Copy Text
-
 ```
 ChatInfo(name: str, kind: Literal['dm', 'group', 'channel', 'forum'])
 ```
 
-## [ClarifyCard](#clarify-card)Copy Anchor Link
+## ClarifyCard
 
 A clarify question's choices to render as buttons.
 
 `from hermes_sdk.platform import ClarifyCard`
-
-Copy Text
 
 ```
 ClarifyCard(
@@ -265,13 +219,11 @@ ClarifyCard(
 )
 ```
 
-## [DeleteTransport](#delete-transport)Copy Anchor Link
+## DeleteTransport
 
 Removes messages it sent, with or without `EditTransport`. Hermes finds this method on the transport.
 
 `from hermes_sdk.platform import DeleteTransport`
-
-Copy Text
 
 ```
 class DeleteTransport(PlatformAdapter, Protocol): ...
@@ -279,11 +231,9 @@ class DeleteTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [DeleteTransport.connect](#delete-transport-connect)Copy Anchor Link
+### DeleteTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 DeleteTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -291,21 +241,17 @@ DeleteTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [DeleteTransport.disconnect](#delete-transport-disconnect)Copy Anchor Link
+### DeleteTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 DeleteTransport.disconnect() -> None
 ```
 
-### [DeleteTransport.send](#delete-transport-send)Copy Anchor Link
+### DeleteTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 DeleteTransport.send(message: Outbound) -> Receipt
@@ -313,11 +259,9 @@ DeleteTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [DeleteTransport.get\_chat\_info](#delete-transport-get-chat-info)Copy Anchor Link
+### DeleteTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 DeleteTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -325,23 +269,19 @@ DeleteTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [DeleteTransport.delete](#delete-transport-delete)Copy Anchor Link
+### DeleteTransport.delete
 
 Remove a message. Return whether it is gone.
-
-Copy Text
 
 ```
 DeleteTransport.delete(chat_id: str, message_id: str) -> bool
 ```
 
-## [Dispatch](#dispatch)Copy Anchor Link
+## Dispatch
 
 Passes one inbound message to the gateway. Raises `RuntimeError` after its connection closes.
 
 `from hermes_sdk.platform import Dispatch`
-
-Copy Text
 
 ```
 Dispatch = Callable[[Inbound], Awaitable[None]]
@@ -349,13 +289,11 @@ Dispatch = Callable[[Inbound], Awaitable[None]]
 
 See [`Inbound`](/docs/developer-guide/plugins/sdk/platform#inbound).
 
-## [EditTransport](#edit-transport)Copy Anchor Link
+## EditTransport
 
 Changes messages it sent. Hermes finds this method on the transport.
 
 `from hermes_sdk.platform import EditTransport`
-
-Copy Text
 
 ```
 class EditTransport(PlatformAdapter, Protocol): ...
@@ -363,11 +301,9 @@ class EditTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [EditTransport.connect](#edit-transport-connect)Copy Anchor Link
+### EditTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 EditTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -375,21 +311,17 @@ EditTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_r
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [EditTransport.disconnect](#edit-transport-disconnect)Copy Anchor Link
+### EditTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 EditTransport.disconnect() -> None
 ```
 
-### [EditTransport.send](#edit-transport-send)Copy Anchor Link
+### EditTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 EditTransport.send(message: Outbound) -> Receipt
@@ -397,11 +329,9 @@ EditTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [EditTransport.get\_chat\_info](#edit-transport-get-chat-info)Copy Anchor Link
+### EditTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 EditTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -409,11 +339,9 @@ EditTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [EditTransport.edit](#edit-transport-edit)Copy Anchor Link
+### EditTransport.edit
 
 Replace a message's text. `final` marks the last edit of a streamed reply.
-
-Copy Text
 
 ```
 EditTransport.edit(chat_id: str, message_id: str, text: str, *, final: bool) -> Receipt
@@ -421,37 +349,31 @@ EditTransport.edit(chat_id: str, message_id: str, text: str, *, final: bool) -> 
 
 See [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-## [HomeChat](#home-chat)Copy Anchor Link
+## HomeChat
 
 The chat where Hermes sends proactive messages for a platform.
 
 `from hermes_sdk.platform import HomeChat`
 
-Copy Text
-
 ```
 HomeChat(chat_id: str, name: str = 'Home', thread_id: str | None = None)
 ```
 
-## [HttpMethod](#http-method)Copy Anchor Link
+## HttpMethod
 
 HTTP methods a plugin route can serve.
 
 `from hermes_sdk.platform import HttpMethod`
 
-Copy Text
-
 ```
 HttpMethod = Literal['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
 ```
 
-## [Inbound](#inbound)Copy Anchor Link
+## Inbound
 
 A message the transport received.
 
 `from hermes_sdk.platform import Inbound`
-
-Copy Text
 
 ```
 Inbound(
@@ -480,35 +402,29 @@ Inbound(
 
 See [`Attachment`](/docs/developer-guide/plugins/sdk/platform#attachment).
 
-## [IntakeAllowed](#intake-allowed)Copy Anchor Link
+## IntakeAllowed
 
 Asks whether `access_policy` lets a message in, before the transport downloads its files.
 
 `from hermes_sdk.platform import IntakeAllowed`
 
-Copy Text
-
 ```
 class IntakeAllowed(Protocol): ...
 ```
 
-### [IntakeAllowed.**call**](#intake-allowed-call)Copy Anchor Link
+### IntakeAllowed.**call**
 
 `chat_id` is what the message would carry as `acl_chat_id`, else its `chat_id`. `True` without an `access_policy`, and `False` once the connection has closed.
-
-Copy Text
 
 ```
 IntakeAllowed.__call__(user_id: str, chat_type: str = 'dm', chat_id: str | None = None) -> bool
 ```
 
-## [Media](#media)Copy Anchor Link
+## Media
 
 A file or URL to send. `source` is a path unless `kind` ends in `_url`.
 
 `from hermes_sdk.platform import Media`
-
-Copy Text
 
 ```
 Media(
@@ -519,13 +435,11 @@ Media(
 )
 ```
 
-## [Outbound](#outbound)Copy Anchor Link
+## Outbound
 
 A message for the transport to send.
 
 `from hermes_sdk.platform import Outbound`
-
-Copy Text
 
 ```
 Outbound(
@@ -545,7 +459,7 @@ Outbound(
 
 See [`Media`](/docs/developer-guide/plugins/sdk/platform#media), [`ApprovalCard`](/docs/developer-guide/plugins/sdk/platform#approval-card), [`ClarifyCard`](/docs/developer-guide/plugins/sdk/platform#clarify-card).
 
-## [Platform](#platform)Copy Anchor Link
+## Platform
 
 Declare a gateway transport for one profile.
 
@@ -568,8 +482,6 @@ Declare a gateway transport for one profile.
 `config_connected` decides from the settings alone whether the gateway counts the platform as connected, even with a saved token. `binds_port` says whether these settings open a port, when only some do. Hermes fills only `extra` in the `PlatformSettings` it passes to `binds_port`.
 
 `from hermes_sdk.platform import Platform`
-
-Copy Text
 
 ```
 @dataclass(frozen=True, slots=True, kw_only=True, config=ConfigDict(strict=True, extra='forbid'))
@@ -612,23 +524,19 @@ class Platform:
 
 See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`PlatformSettings`](/docs/developer-guide/plugins/sdk/platform#platform-settings), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter), [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt), [`SendPolicy`](/docs/developer-guide/plugins/sdk/platform#send-policy), [`PlatformDashboard`](/docs/developer-guide/plugins/sdk/platform#platform-dashboard), [`CliContext`](/docs/developer-guide/plugins/sdk/commands#cli-context), [`PlatformTraits`](/docs/developer-guide/plugins/sdk/platform#platform-traits).
 
-## [PlatformAdapter](#platform-adapter)Copy Anchor Link
+## PlatformAdapter
 
 The transport a messaging platform plugin implements.
 
 `from hermes_sdk.platform import PlatformAdapter`
 
-Copy Text
-
 ```
 class PlatformAdapter(Protocol): ...
 ```
 
-### [PlatformAdapter.connect](#platform-adapter-connect)Copy Anchor Link
+### PlatformAdapter.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 PlatformAdapter.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -636,21 +544,17 @@ PlatformAdapter.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [PlatformAdapter.disconnect](#platform-adapter-disconnect)Copy Anchor Link
+### PlatformAdapter.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 PlatformAdapter.disconnect() -> None
 ```
 
-### [PlatformAdapter.send](#platform-adapter-send)Copy Anchor Link
+### PlatformAdapter.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 PlatformAdapter.send(message: Outbound) -> Receipt
@@ -658,11 +562,9 @@ PlatformAdapter.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [PlatformAdapter.get\_chat\_info](#platform-adapter-get-chat-info)Copy Anchor Link
+### PlatformAdapter.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 PlatformAdapter.get_chat_info(chat_id: str) -> ChatInfo
@@ -670,13 +572,11 @@ PlatformAdapter.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-## [PlatformDashboard](#platform-dashboard)Copy Anchor Link
+## PlatformDashboard
 
 The platform's card on the dashboard's Channels page.
 
 `from hermes_sdk.platform import PlatformDashboard`
-
-Copy Text
 
 ```
 PlatformDashboard(
@@ -688,13 +588,11 @@ PlatformDashboard(
 )
 ```
 
-## [PlatformSettings](#platform-settings)Copy Anchor Link
+## PlatformSettings
 
 One platform's own `platforms.<name>` section with its environment values applied. Read-only.
 
 `from hermes_sdk.platform import PlatformSettings`
-
-Copy Text
 
 ```
 PlatformSettings(
@@ -711,13 +609,11 @@ PlatformSettings(
 
 See [`HomeChat`](/docs/developer-guide/plugins/sdk/platform#home-chat).
 
-## [PlatformTraits](#platform-traits)Copy Anchor Link
+## PlatformTraits
 
 Facts about the platform that change how Hermes formats and paces messages.
 
 `from hermes_sdk.platform import PlatformTraits`
-
-Copy Text
 
 ```
 PlatformTraits(
@@ -739,13 +635,11 @@ PlatformTraits(
 )
 ```
 
-## [PluginAdapter](#plugin-adapter)Copy Anchor Link
+## PluginAdapter
 
 The gateway's side of a plugin transport. Hermes builds it; plugins implement `PlatformAdapter`.
 
 `from hermes_sdk.platform import PluginAdapter`
-
-Copy Text
 
 ```
 PluginAdapter(config: PlatformConfig, platform: Platform, transport: PlatformAdapter, policy_env: PolicyEnv = PolicyEnv())
@@ -753,39 +647,31 @@ PluginAdapter(config: PlatformConfig, platform: Platform, transport: PlatformAda
 
 See [`Platform`](/docs/developer-guide/plugins/sdk/platform#platform), [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [PluginAdapter.opus\_voice](#plugin-adapter-opus-voice)Copy Anchor Link
-
-Copy Text
+### PluginAdapter.opus\_voice
 
 ```
 PluginAdapter.opus_voice = False
 ```
 
-### [PluginAdapter.connect](#plugin-adapter-connect)Copy Anchor Link
+### PluginAdapter.connect
 
 Connect the transport and mark the platform connected.
-
-Copy Text
 
 ```
 PluginAdapter.connect(*, is_reconnect: bool = False) -> bool
 ```
 
-### [PluginAdapter.disconnect](#plugin-adapter-disconnect)Copy Anchor Link
+### PluginAdapter.disconnect
 
 Disconnect the transport and stop accepting its messages.
-
-Copy Text
 
 ```
 PluginAdapter.disconnect() -> None
 ```
 
-### [PluginAdapter.receive](#plugin-adapter-receive)Copy Anchor Link
+### PluginAdapter.receive
 
 Route one inbound message into the gateway.
-
-Copy Text
 
 ```
 PluginAdapter.receive(message: Inbound) -> None
@@ -793,103 +679,83 @@ PluginAdapter.receive(message: Inbound) -> None
 
 See [`Inbound`](/docs/developer-guide/plugins/sdk/platform#inbound).
 
-### [PluginAdapter.get\_chat\_info](#plugin-adapter-get-chat-info)Copy Anchor Link
+### PluginAdapter.get\_chat\_info
 
 Look up a chat through the transport.
-
-Copy Text
 
 ```
 PluginAdapter.get_chat_info(chat_id: str) -> dict[str, str]
 ```
 
-### [PluginAdapter.send](#plugin-adapter-send)Copy Anchor Link
+### PluginAdapter.send
 
 Send text through the transport.
-
-Copy Text
 
 ```
 PluginAdapter.send(chat_id: str, content: str, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [PluginAdapter.send\_image](#plugin-adapter-send-image)Copy Anchor Link
+### PluginAdapter.send\_image
 
 Send an image by URL.
-
-Copy Text
 
 ```
 PluginAdapter.send_image(chat_id: str, image_url: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [PluginAdapter.send\_animation](#plugin-adapter-send-animation)Copy Anchor Link
+### PluginAdapter.send\_animation
 
 Send an animation by URL.
-
-Copy Text
 
 ```
 PluginAdapter.send_animation(chat_id: str, animation_url: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None) -> SendResult
 ```
 
-### [PluginAdapter.send\_document](#plugin-adapter-send-document)Copy Anchor Link
+### PluginAdapter.send\_document
 
 Send a local file.
-
-Copy Text
 
 ```
 PluginAdapter.send_document(chat_id: str, file_path: str, caption: str | None = None, file_name: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [PluginAdapter.send\_image\_file](#plugin-adapter-send-image-file)Copy Anchor Link
+### PluginAdapter.send\_image\_file
 
 Send a local image.
-
-Copy Text
 
 ```
 PluginAdapter.send_image_file(chat_id: str, image_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [PluginAdapter.send\_video](#plugin-adapter-send-video)Copy Anchor Link
+### PluginAdapter.send\_video
 
 Send a local video.
-
-Copy Text
 
 ```
 PluginAdapter.send_video(chat_id: str, video_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-### [PluginAdapter.send\_voice](#plugin-adapter-send-voice)Copy Anchor Link
+### PluginAdapter.send\_voice
 
 Send a local audio file as a voice message.
-
-Copy Text
 
 ```
 PluginAdapter.send_voice(chat_id: str, audio_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, is_voice: bool | None = None, **kwargs: object) -> SendResult
 ```
 
-### [PluginAdapter.play\_tts](#plugin-adapter-play-tts)Copy Anchor Link
+### PluginAdapter.play\_tts
 
 Send a spoken reply, which is always a voice note.
-
-Copy Text
 
 ```
 PluginAdapter.play_tts(chat_id: str, audio_path: str, caption: str | None = None, reply_to: str | None = None, metadata: Mapping[str, object] | None = None, **kwargs: object) -> SendResult
 ```
 
-## [ProcessingTransport](#processing-transport)Copy Anchor Link
+## ProcessingTransport
 
 Marks the message Hermes is working on, for example with a reaction.
 
 `from hermes_sdk.platform import ProcessingTransport`
-
-Copy Text
 
 ```
 class ProcessingTransport(PlatformAdapter, Protocol): ...
@@ -897,11 +763,9 @@ class ProcessingTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [ProcessingTransport.connect](#processing-transport-connect)Copy Anchor Link
+### ProcessingTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 ProcessingTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -909,21 +773,17 @@ ProcessingTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [ProcessingTransport.disconnect](#processing-transport-disconnect)Copy Anchor Link
+### ProcessingTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 ProcessingTransport.disconnect() -> None
 ```
 
-### [ProcessingTransport.send](#processing-transport-send)Copy Anchor Link
+### ProcessingTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 ProcessingTransport.send(message: Outbound) -> Receipt
@@ -931,11 +791,9 @@ ProcessingTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [ProcessingTransport.get\_chat\_info](#processing-transport-get-chat-info)Copy Anchor Link
+### ProcessingTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 ProcessingTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -943,33 +801,27 @@ ProcessingTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [ProcessingTransport.processing\_started](#processing-transport-processing-started)Copy Anchor Link
+### ProcessingTransport.processing\_started
 
 A turn began for this message.
-
-Copy Text
 
 ```
 ProcessingTransport.processing_started(chat_id: str, message_id: str | None) -> None
 ```
 
-### [ProcessingTransport.processing\_finished](#processing-transport-processing-finished)Copy Anchor Link
+### ProcessingTransport.processing\_finished
 
 The turn ended.
-
-Copy Text
 
 ```
 ProcessingTransport.processing_finished(chat_id: str, message_id: str | None, outcome: Literal['success', 'failure', 'cancelled']) -> None
 ```
 
-## [Receipt](#receipt)Copy Anchor Link
+## Receipt
 
 Success means the entire message was delivered, including attachments or buttons.
 
 `from hermes_sdk.platform import Receipt`
-
-Copy Text
 
 ```
 Receipt(
@@ -988,57 +840,47 @@ Receipt(
 )
 ```
 
-## [ReportFailure](#report-failure)Copy Anchor Link
+## ReportFailure
 
 Tells the gateway that the listener stopped.
 
 `from hermes_sdk.platform import ReportFailure`
 
-Copy Text
-
 ```
 class ReportFailure(Protocol): ...
 ```
 
-### [ReportFailure.**call**](#report-failure-call)Copy Anchor Link
+### ReportFailure.**call**
 
 Report why the listener stopped. `retryable` lets the gateway reconnect.
-
-Copy Text
 
 ```
 ReportFailure.__call__(reason: str, *, retryable: bool) -> None
 ```
 
-## [ReportStatus](#report-status)Copy Anchor Link
+## ReportStatus
 
 Shows the connection's state in `hermes gateway status` without ending the connection.
 
 `from hermes_sdk.platform import ReportStatus`
 
-Copy Text
-
 ```
 class ReportStatus(Protocol): ...
 ```
 
-### [ReportStatus.**call**](#report-status-call)Copy Anchor Link
+### ReportStatus.**call**
 
 Report `retrying` while the transport reconnects by itself, then `connected`.
-
-Copy Text
 
 ```
 ReportStatus.__call__(status: Literal['connected', 'retrying'], reason: str | None = None) -> None
 ```
 
-## [ResumeTransport](#resume-transport)Copy Anchor Link
+## ResumeTransport
 
 Finishes a message that was only partly sent. Hermes finds this method on the transport.
 
 `from hermes_sdk.platform import ResumeTransport`
-
-Copy Text
 
 ```
 class ResumeTransport(PlatformAdapter, Protocol): ...
@@ -1046,11 +888,9 @@ class ResumeTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [ResumeTransport.connect](#resume-transport-connect)Copy Anchor Link
+### ResumeTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 ResumeTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -1058,21 +898,17 @@ ResumeTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [ResumeTransport.disconnect](#resume-transport-disconnect)Copy Anchor Link
+### ResumeTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 ResumeTransport.disconnect() -> None
 ```
 
-### [ResumeTransport.send](#resume-transport-send)Copy Anchor Link
+### ResumeTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 ResumeTransport.send(message: Outbound) -> Receipt
@@ -1080,11 +916,9 @@ ResumeTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [ResumeTransport.get\_chat\_info](#resume-transport-get-chat-info)Copy Anchor Link
+### ResumeTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 ResumeTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -1092,11 +926,9 @@ ResumeTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [ResumeTransport.resume](#resume-transport-resume)Copy Anchor Link
+### ResumeTransport.resume
 
 Send what the failed `Receipt` with this `resume_token` left out.
-
-Copy Text
 
 ```
 ResumeTransport.resume(chat_id: str, token: str, *, reply_to: str | None) -> Receipt | None
@@ -1104,13 +936,11 @@ ResumeTransport.resume(chat_id: str, token: str, *, reply_to: str | None) -> Rec
 
 See [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-## [RouteHandler](#route-handler)Copy Anchor Link
+## RouteHandler
 
 Handles an authorized API route request, synchronously or not.
 
 `from hermes_sdk.platform import RouteHandler`
-
-Copy Text
 
 ```
 RouteHandler = Callable[[Services, 'RouteRequest'], 'RouteResponse | Awaitable[RouteResponse]']
@@ -1118,13 +948,11 @@ RouteHandler = Callable[[Services, 'RouteRequest'], 'RouteResponse | Awaitable[R
 
 See [`Services`](/docs/developer-guide/plugins/sdk/services#services), [`RouteRequest`](/docs/developer-guide/plugins/sdk/platform#route-request), [`RouteResponse`](/docs/developer-guide/plugins/sdk/platform#route-response).
 
-## [RouteRequest](#route-request)Copy Anchor Link
+## RouteRequest
 
 An API server request that already passed the server's key check.
 
 `from hermes_sdk.platform import RouteRequest`
-
-Copy Text
 
 ```
 RouteRequest(
@@ -1137,27 +965,23 @@ RouteRequest(
 )
 ```
 
-## [RouteResponse](#route-response)Copy Anchor Link
+## RouteResponse
 
 A plugin route's reply.
 
 `from hermes_sdk.platform import RouteResponse`
 
-Copy Text
-
 ```
 RouteResponse(status: int = 200, body: str | bytes = '', content_type: str = 'text/plain')
 ```
 
-## [SendPolicy](#send-policy)Copy Anchor Link
+## SendPolicy
 
 When Hermes sends through `Platform.standalone_send` although the gateway is running.
 
 Without a policy it does so only when no gateway in the process has the platform connected.
 
 `from hermes_sdk.platform import SendPolicy`
-
-Copy Text
 
 ```
 SendPolicy(
@@ -1171,13 +995,11 @@ SendPolicy(
 )
 ```
 
-## [TypingTransport](#typing-transport)Copy Anchor Link
+## TypingTransport
 
 Shows that Hermes is working. Hermes finds this method on the transport.
 
 `from hermes_sdk.platform import TypingTransport`
-
-Copy Text
 
 ```
 class TypingTransport(PlatformAdapter, Protocol): ...
@@ -1185,11 +1007,9 @@ class TypingTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [TypingTransport.connect](#typing-transport-connect)Copy Anchor Link
+### TypingTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 TypingTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -1197,21 +1017,17 @@ TypingTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [TypingTransport.disconnect](#typing-transport-disconnect)Copy Anchor Link
+### TypingTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 TypingTransport.disconnect() -> None
 ```
 
-### [TypingTransport.send](#typing-transport-send)Copy Anchor Link
+### TypingTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 TypingTransport.send(message: Outbound) -> Receipt
@@ -1219,11 +1035,9 @@ TypingTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [TypingTransport.get\_chat\_info](#typing-transport-get-chat-info)Copy Anchor Link
+### TypingTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 TypingTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -1231,23 +1045,19 @@ TypingTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [TypingTransport.typing](#typing-transport-typing)Copy Anchor Link
+### TypingTransport.typing
 
 Show or clear the indicator. Hermes repeats `active=True` every few seconds.
-
-Copy Text
 
 ```
 TypingTransport.typing(chat_id: str, active: bool, *, thread_id: str | None) -> None
 ```
 
-## [VoiceTransport](#voice-transport)Copy Anchor Link
+## VoiceTransport
 
 Plays a reply while it is generated. Chunks are signed 16-bit little-endian PCM.
 
 `from hermes_sdk.platform import VoiceTransport`
-
-Copy Text
 
 ```
 class VoiceTransport(PlatformAdapter, Protocol): ...
@@ -1255,11 +1065,9 @@ class VoiceTransport(PlatformAdapter, Protocol): ...
 
 See [`PlatformAdapter`](/docs/developer-guide/plugins/sdk/platform#platform-adapter).
 
-### [VoiceTransport.connect](#voice-transport-connect)Copy Anchor Link
+### VoiceTransport.connect
 
 Open the connection and start listening. Return whether it succeeded.
-
-Copy Text
 
 ```
 VoiceTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_reconnect: bool) -> bool
@@ -1267,21 +1075,17 @@ VoiceTransport.connect(dispatch: Dispatch, *, report_failure: ReportFailure, is_
 
 See [`Dispatch`](/docs/developer-guide/plugins/sdk/platform#dispatch), [`ReportFailure`](/docs/developer-guide/plugins/sdk/platform#report-failure).
 
-### [VoiceTransport.disconnect](#voice-transport-disconnect)Copy Anchor Link
+### VoiceTransport.disconnect
 
 Stop listening and close the connection.
-
-Copy Text
 
 ```
 VoiceTransport.disconnect() -> None
 ```
 
-### [VoiceTransport.send](#voice-transport-send)Copy Anchor Link
+### VoiceTransport.send
 
 Deliver one message and return its receipt.
-
-Copy Text
 
 ```
 VoiceTransport.send(message: Outbound) -> Receipt
@@ -1289,11 +1093,9 @@ VoiceTransport.send(message: Outbound) -> Receipt
 
 See [`Outbound`](/docs/developer-guide/plugins/sdk/platform#outbound), [`Receipt`](/docs/developer-guide/plugins/sdk/platform#receipt).
 
-### [VoiceTransport.get\_chat\_info](#voice-transport-get-chat-info)Copy Anchor Link
+### VoiceTransport.get\_chat\_info
 
 Look up a chat's name and kind.
-
-Copy Text
 
 ```
 VoiceTransport.get_chat_info(chat_id: str) -> ChatInfo
@@ -1301,37 +1103,31 @@ VoiceTransport.get_chat_info(chat_id: str) -> ChatInfo
 
 See [`ChatInfo`](/docs/developer-guide/plugins/sdk/platform#chat-info).
 
-### [VoiceTransport.begin\_voice](#voice-transport-begin-voice)Copy Anchor Link
+### VoiceTransport.begin\_voice
 
 Open a voice stream and return its ID, or `None` to receive an audio file instead.
-
-Copy Text
 
 ```
 VoiceTransport.begin_voice(chat_id: str, sample_rate: int, channels: int) -> str | None
 ```
 
-### [VoiceTransport.write\_voice](#voice-transport-write-voice)Copy Anchor Link
+### VoiceTransport.write\_voice
 
 Play one chunk of PCM audio.
-
-Copy Text
 
 ```
 VoiceTransport.write_voice(stream_id: str, chunk: bytes) -> None
 ```
 
-### [VoiceTransport.end\_voice](#voice-transport-end-voice)Copy Anchor Link
+### VoiceTransport.end\_voice
 
 Close the stream. `error` is set when synthesis failed.
-
-Copy Text
 
 ```
 VoiceTransport.end_voice(stream_id: str, *, interrupted: bool, error: str | None) -> None
 ```
 
-## [button\_data](#button_data)Copy Anchor Link
+## button\_data
 
 The callback data of a Telegram inline button that `plugin.button(prefix)` receives.
 
@@ -1339,13 +1135,11 @@ Raises `ValueError` when the data exceeds Telegram's 64-byte limit.
 
 `from hermes_sdk.platform import button_data`
 
-Copy Text
-
 ```
 button_data(prefix: str, payload: str) -> str
 ```
 
-## [is\_silent](#is_silent)Copy Anchor Link
+## is\_silent
 
 Whether a reply says only that the agent has nothing to send, such as `NO_REPLY`.
 
@@ -1353,22 +1147,16 @@ Whether a reply says only that the agent has nothing to send, such as `NO_REPLY`
 
 `from hermes_sdk.platform import is_silent`
 
-Copy Text
-
 ```
 is_silent(text: str, *, autonomous: bool = False) -> bool
 ```
 
-## [strip\_silence\_marker](#strip_silence_marker)Copy Anchor Link
+## strip\_silence\_marker
 
 Drop a silence marker on the last line of a real reply. A bare marker stays as it is.
 
 `from hermes_sdk.platform import strip_silence_marker`
 
-Copy Text
-
 ```
 strip_silence_marker(text: str) -> str
 ```
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/developer-guide/plugins/sdk/platform.md)

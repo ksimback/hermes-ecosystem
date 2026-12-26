@@ -1,8 +1,6 @@
-# Memory in Plain EnglishCopy Anchor Link
+# Memory in Plain English
 
 **Source:** https://hermes-agent.nousresearch.com/docs/getting-started/memory-explained
-
-Copy MarkdownOpen in AI
 
 Start with built-in memory. A preference you use every day belongs in your profile. For the details of a conversation from last week, search your past chats.
 
@@ -10,7 +8,7 @@ Start with built-in memory. A preference you use every day belongs in your profi
 2.  **Your own notes.** A folder of notes you keep outside the two memory files. Hermes can read it with its file tools when you point it there.
 3.  **An external memory provider.** A plugin that runs beside built-in memory and adds recall across sessions. Only one can run at a time.
 
-## [The two files](#the-two-files)Copy Anchor Link
+## The two files
 
 File
 
@@ -40,14 +38,14 @@ Your profile: name, preferences, how you like answers written
 
 The limits are defaults, not fixed values. Change one with `hermes config set memory.memory_char_limit <number>` (or `memory.user_char_limit`). If you lower a limit below what the file already holds, new additions are blocked until the file is back under the limit.
 
-## [Where the files live, by profile](#where-the-files-live-by-profile)Copy Anchor Link
+## Where the files live, by profile
 
 -   **Default profile:** `~/.hermes/memories/`.
 -   **A named profile:** its own memories folder under the Hermes home, `~/.hermes/profiles/<name>/memories/` on a standard install.
 
 When checking a save, open the file for the profile that handled the conversation.
 
-## [What goes in](#what-goes-in)Copy Anchor Link
+## What goes in
 
 Save facts that will still matter next month:
 
@@ -58,7 +56,7 @@ Save facts that will still matter next month:
 
 Skip one-off items, anything you can look up again, raw logs, and temporary paths. A meeting next Tuesday is a one-off. A notes folder path is not.
 
-## [The character limit](#the-character-limit)Copy Anchor Link
+## The character limit
 
 A save that would go over the limit is refused. The tool returns an error that says how many characters over the limit the save would be, and the file does not change.
 
@@ -66,7 +64,7 @@ Hermes does not drop entries to make room. The error asks the agent to remove or
 
 Pack related facts into one entry. Three short entries about one project use more of the limit than one clear entry that says the same thing.
 
-## [When Hermes sees a saved entry](#when-hermes-sees-a-saved-entry)Copy Anchor Link
+## When Hermes sees a saved entry
 
 At the start of a session, Hermes takes a snapshot of the enabled memory files for the system prompt. A completed save changes the file. The prompt keeps the earlier snapshot until it is rebuilt.
 
@@ -78,11 +76,9 @@ Hermes reads the enabled files again when the prompt is rebuilt:
 
 Inside a running session, the reply to a successful save confirms the write. It reports how full the file is and how many entries it holds. It does not list the entries. To see what was saved, open the file.
 
-## [Approving writes](#approving-writes)Copy Anchor Link
+## Approving writes
 
 By default, `memory.write_approval` is `false`, and a save from the agent is written at once. To review saves first, set it to `true`:
-
-Copy Text
 
 ```
 hermes config set memory.write_approval true
@@ -95,8 +91,6 @@ With approval on, you may see either of these:
 
 In chat, use these commands to review writes or change the setting:
 
-Copy Text
-
 ```
 /memory pending            list staged writes
 /memory approve <id>       apply one staged write
@@ -106,11 +100,9 @@ Copy Text
 
 Read the entry before approving it. Replace `<id>` with the ID shown next to that entry. This setting applies to the `memory` tool.
 
-## [Checking what is saved](#checking-what-is-saved)Copy Anchor Link
+## Checking what is saved
 
 Open the file for the active profile. For example, on a standard default profile in a Unix shell:
-
-Copy Text
 
 ```
 cat ~/.hermes/memories/MEMORY.md
@@ -127,15 +119,13 @@ A missing entry does not, by itself, prove that the model skipped the memory too
 
 Only when all five are clear should you ask again, and name the tool: "Use the memory tool to save this entry now."
 
-## [Finding an earlier conversation](#finding-an-earlier-conversation)Copy Anchor Link
+## Finding an earlier conversation
 
 Use `session_search` to look through saved conversations in the local database. For a question like “What did we decide about X last week?”, look for the original conversation rather than adding a new memory entry.
 
-## [External memory providers](#external-memory-providers)Copy Anchor Link
+## External memory providers
 
 Add an external provider when the two files and search are not enough, for example when you want automatic recall across many sessions without writing notes yourself.
-
-Copy Text
 
 ```
 hermes memory setup      # choose and configure a provider
@@ -145,10 +135,8 @@ hermes memory off        # turn off the external provider (built-in memory is un
 
 An external provider runs beside built-in memory and does not replace it. Only one external provider runs at a time. The catalog and setup steps are on the [Memory Providers](/docs/user-guide/features/memory-providers) page.
 
-## [Where to read more](#where-to-read-more)Copy Anchor Link
+## Where to read more
 
 -   [Persistent Memory](/docs/user-guide/features/memory) covers the tool actions and the configuration keys in full.
 -   [Which File Does What?](/docs/user-guide/which-file-does-what) maps memory, personality and context files in one table.
 -   [Your First Week](/docs/getting-started/first-week) walks you through saving a preference and trying it in a new chat.
-
-[Edit on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/getting-started/memory-explained.md)
