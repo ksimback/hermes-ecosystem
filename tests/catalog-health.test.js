@@ -241,6 +241,8 @@ test("archived and disabled repos are found and listed in the issue", () => {
   };
   const inactive = findInactiveRepos(REPOS, data);
   assert.deepEqual(inactive, [REPOS[1], REPOS[2]]);
+  const kept = { ...REPOS[1], description: "A tool. Repository archived upstream." };
+  assert.deepEqual(findInactiveRepos([REPOS[0], kept, REPOS[2]], data), [REPOS[2]]);
   const body = renderIssueBody({ inactive });
   assert.match(body, /Archived or disabled entries \(2\)/);
   assert.match(body, /`oldowner\/two`/);

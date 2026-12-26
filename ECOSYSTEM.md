@@ -114,7 +114,7 @@ Extensions to Hermes's built-in memory system — external providers, context en
 
 | Repository | Description | Maturity |
 |:-----------|:------------|:---------|
-| [vectorize-io/hindsight](https://github.com/vectorize-io/hindsight) | Long-term memory provider with retain/recall/reflect workflows | Production |
+| [hindsightai/hindsight](https://github.com/hindsightai/hindsight) | Long-term memory provider with retain/recall/reflect workflows | Production |
 | [elkimek/honcho-self-hosted](https://github.com/elkimek/honcho-self-hosted) | Self-hosted Honcho memory backend for cross-session persistence | Beta |
 | [yoloshii/ClawMem](https://github.com/yoloshii/ClawMem) | On-device memory and context engine for agents | Beta |
 | [plur-ai/plur](https://github.com/plur-ai/plur) | Shared memory layer with open engram YAML format for multi-agent systems | Beta |
