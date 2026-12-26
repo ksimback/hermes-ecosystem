@@ -32,5 +32,5 @@ test("working files are kept out of search; pages and data are not", () => {
 });
 
 test("project pages may play videos hosted on GitHub", () => {
-  assert.match(header("/projects/vectorize-io/hindsight", "Content-Security-Policy"), /media-src 'self' https:;/);
+  assert.match(header("/projects/hindsightai/hindsight", "Content-Security-Policy"), /media-src 'self' https:;/);
 });

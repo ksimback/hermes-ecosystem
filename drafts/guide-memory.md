@@ -22,7 +22,7 @@ Without memory, an agent is just a stateless function and no different than a bl
 
 A coding session that doesn't remember the conventions you established last Tuesday will reinvent them this Tuesday. A personal assistant agent that doesn't remember your preferences has to ask you the same repeated questions. Without memory, an agent really isn't an agent at all.
 
-Memory is what turns an chatbot into something that compounds. Which is why every serious agent harness - OpenClaw, Claude Code, Codex, and our beloved [Hermes Agent](/projects/NousResearch/hermes-agent) - has memory primitives built in, and why a real product category has emerged around dedicated memory infrastructure or agents ([Mem0](/projects/mem0ai/mem0) raised $24M, [Letta](https://www.letta.com/) $10M, plus [Zep](https://www.getzep.com/), Cipher, [Supermemory](/projects/supermemoryai/supermemory), [Hindsight](/projects/vectorize-io/hindsight), etc.).
+Memory is what turns an chatbot into something that compounds. Which is why every serious agent harness - OpenClaw, Claude Code, Codex, and our beloved [Hermes Agent](/projects/NousResearch/hermes-agent) - has memory primitives built in, and why a real product category has emerged around dedicated memory infrastructure or agents ([Mem0](/projects/mem0ai/mem0) raised $24M, [Letta](https://www.letta.com/) $10M, plus [Zep](https://www.getzep.com/), Cipher, [Supermemory](/projects/supermemoryai/supermemory), [Hindsight](/projects/hindsightai/hindsight), etc.).
 
 The Hermes Agent take is interesting because Nous Research treats memory as first-class plug-in infrastructure, not a feature. There's a base layer that always runs, a pluggable provider system that lets you choose from 8 architectures (or write your own), and a healthy community plug-in layer on top.
 
@@ -120,7 +120,7 @@ The "just give me memory and stop asking questions" pick. You sign up for Mem0 c
 
 It's also the exclusive memory provider for AWS's Strands Agents SDK, which gives it the widest ecosystem reach in the lineup. In April 2026 Mem0 shipped a "v3" algorithm claiming to leapfrog Hindsight on benchmarks (94.8 on LongMemEval, 91.6 on LoCoMo).
 
-## [Hindsight](/projects/vectorize-io/hindsight) (Vectorize.io) - the benchmark king
+## [Hindsight](/projects/hindsightai/hindsight) (Vectorize.io) - the benchmark king
 
 The first memory system of any kind to publicly cross 90 on LongMemEval (91.4, December 2025). Hindsight thinks about memory as four separate networks - things about the world, things that happened, opinions, and raw observations - and pulls only a handful of high-value facts from each conversation (2 to 5, not one per sentence).
 
