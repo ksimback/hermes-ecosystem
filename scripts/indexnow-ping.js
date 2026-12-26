@@ -2,9 +2,10 @@
 /**
  * indexnow-ping.js
  *
- * Pings IndexNow (https://www.indexnow.org) with the URLs that changed in
- * sitemap.xml since the previous commit. Bing, Yandex, and their downstream
- * consumers (including ChatGPT search via Bing) pick these up.
+ * Pings IndexNow (https://www.indexnow.org) with the URLs added to sitemap.xml
+ * since the previous commit. Bing, Yandex, and their downstream consumers
+ * (including ChatGPT search via Bing) pick these up. Existing URLs are left out:
+ * a daily build restamps star counts on hundreds of them.
  *
  * Invoked from .github/workflows/build-pages.yml AFTER the commit+push so
  * the URLs we ping are actually live.
@@ -77,7 +78,7 @@ async function main() {
   const newUrls = [...currentUrls].filter((u) => !previousUrls.has(u));
 
   if (newUrls.length === 0) {
-    console.log("IndexNow: no sitemap URL changes since last commit — nothing to ping.");
+    console.log("IndexNow: no new sitemap URLs since last commit — nothing to ping.");
     return;
   }
 

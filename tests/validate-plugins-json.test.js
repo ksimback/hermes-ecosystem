@@ -87,6 +87,10 @@ test("updatedAt and catalogCheckedAt must be ISO dates not in the future", () =>
   bad.updatedAt = "Nov 16";
   expectError(bad, /^updatedAt must be a YYYY-MM-DD/);
 
+  const impossible = makePluginsData();
+  impossible.updatedAt = "2026-02-31";
+  expectError(impossible, /^updatedAt must be a YYYY-MM-DD/);
+
   const future = makePluginsData();
   future.catalogCheckedAt = "2999-01-01";
   expectError(future, /^catalogCheckedAt "2999-01-01" is in the future/);
@@ -158,6 +162,14 @@ test(`every group needs at least ${MIN_GROUP_PLUGINS} plugins`, () => {
   expectError(data, /useCases\[voice\] has only 1 plugin\(s\) referencing it — needs at least 2/);
 });
 
+test("listing a group twice does not count as two plugins", () => {
+  const data = makePluginsData();
+  data.plugins[2].useCases = ["voice", "voice"];
+  data.plugins[3].useCases = ["tracing"];
+  expectError(data, /plugins\[talk\] useCases lists "voice" more than once/);
+  expectError(data, /useCases\[voice\] has only 1 plugin/);
+});
+
 test("at most one topPick per group", () => {
   const data = makePluginsData();
   data.plugins[1].topPick = true;
@@ -185,6 +197,13 @@ test("install must be exactly the catalog install for the plugin's name", () => 
   const wrongName = makePluginsData();
   wrongName.plugins[1].install = "hermes plugins install langfuse";
   expectError(wrongName, /plugins\[otel\] install must be exactly "hermes plugins install otel"/);
+});
+
+test("an owner/repo name cannot smuggle in a branch-tip install", () => {
+  const data = makePluginsData();
+  data.plugins[1].name = "acme/hermes-otel";
+  data.plugins[1].install = "hermes plugins install acme/hermes-otel";
+  expectError(data, /name must be an official catalog name/);
 });
 
 test("repo must be a GitHub owner/name", () => {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseCatalogYaml, repoKey, diffPick, formatReport, STALE_DAYS } from "../scripts/audit-plugins.js";
+import { auditPlugins, parseCatalogYaml, repoKey, diffPick, formatReport, STALE_DAYS } from "../scripts/audit-plugins.js";
 
 const YAML = `name: hermes_otel
 repo: https://github.com/briancaffey/hermes-otel
@@ -85,4 +85,24 @@ test("formatReport lists only picks needing attention and reports an unchecked c
   assert.match(md, /`b` \[unchecked\]/);
   assert.doesNotMatch(md, /`a`/);
   assert.match(md, /count: unchecked \(500 boom\)/);
+});
+
+test("auditPlugins reports a deleted repo as drift and keeps the catalog findings", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.startsWith("https://raw.githubusercontent.com/")) return new Response(YAML);
+    if (url.endsWith("/repos/briancaffey/hermes-otel")) return new Response("", { status: 404 });
+    return new Response("", { status: 500 });
+  });
+  const { results } = await auditPlugins({
+    plugins: [{ ...pick, tier: "official" }, { ...pick, name: "other", repo: "a/b" }],
+  }, { now });
+  assert.deepEqual(results[0], {
+    name: "hermes_otel",
+    status: "drift",
+    findings: [
+      'tier is now "community" (hub says "official")',
+      "repo not found on GitHub (deleted or private)",
+    ],
+  });
+  assert.equal(results[1].status, "unchecked");
 });

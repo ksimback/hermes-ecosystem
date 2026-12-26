@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isNonEmptyString, isPlainObject } from "../lib/validation.js";
 
 export const CANONICAL_CATEGORIES = [
   "Core & Official",
@@ -29,14 +30,6 @@ const REQUIRED_FIELDS = [
   "category",
 ];
 
-function labelFor(index) {
-  return `[${index}]`;
-}
-
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
 // Same charset the repo-suggestion workflow enforces on intake
 // (validate-repo-suggestion.yml). Re-checked here so hand-edited catalog
 // PRs can't land names that break downstream string interpolation
@@ -53,9 +46,9 @@ export function validateRepos(repos) {
   const seen = new Set();
 
   repos.forEach((entry, index) => {
-    const label = labelFor(index);
+    const label = `[${index}]`;
 
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    if (!isPlainObject(entry)) {
       errors.push(`${label} entry must be an object`);
       return;
     }
@@ -66,20 +59,17 @@ export function validateRepos(repos) {
       }
     }
 
-    if ("owner" in entry && !isNonEmptyString(entry.owner)) {
-      errors.push(`${label} owner must be a non-empty string`);
-    } else if ("owner" in entry && !GITHUB_NAME_RE.test(entry.owner)) {
-      errors.push(
-        `${label} owner contains characters outside [A-Za-z0-9_.-]: ${entry.owner}`,
-      );
-    }
-
-    if ("repo" in entry && !isNonEmptyString(entry.repo)) {
-      errors.push(`${label} repo must be a non-empty string`);
-    } else if ("repo" in entry && !GITHUB_NAME_RE.test(entry.repo)) {
-      errors.push(
-        `${label} repo contains characters outside [A-Za-z0-9_.-]: ${entry.repo}`,
-      );
+    for (const field of ["owner", "repo"]) {
+      if (!(field in entry)) continue;
+      const value = entry[field];
+      if (!isNonEmptyString(value)) {
+        errors.push(`${label} ${field} must be a non-empty string`);
+      } else if (!GITHUB_NAME_RE.test(value)) {
+        errors.push(`${label} ${field} contains characters outside [A-Za-z0-9_.-]: ${value}`);
+      } else if (value === "." || value === "..") {
+        // Project pages are written to projects/<owner>/<repo>.html.
+        errors.push(`${label} ${field} must not be a relative path segment: ${value}`);
+      }
     }
 
     if ("name" in entry && !isNonEmptyString(entry.name)) {
@@ -88,6 +78,9 @@ export function validateRepos(repos) {
 
     if ("description" in entry && !isNonEmptyString(entry.description)) {
       errors.push(`${label} description must be a non-empty string`);
+    }
+    if (entry.description === "No description") {
+      errors.push(`${label} needs a real description`);
     }
 
     let duplicateOwnerRepo = false;

@@ -2,40 +2,14 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GitHubClient, listAll, waitForMergeability } from "../lib/github-client.js";
 import {
+  extractRepos,
   findSubmissionCandidate,
   mergeSubmissionCandidate,
   repoKey,
+  submittedRepos,
 } from "../lib/repo-submission.js";
-
-export class GitHubClient {
-  constructor({ token, fetchImpl = fetch }) {
-    this.token = token;
-    this.fetchImpl = fetchImpl;
-  }
-
-  async request(method, apiPath, body) {
-    const response = await this.fetchImpl(`https://api.github.com${apiPath}`, {
-      method,
-      headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${this.token}`,
-        "Content-Type": "application/json",
-        "User-Agent": "hermes-atlas-repo-recovery",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-    const text = await response.text();
-    const data = text ? JSON.parse(text) : null;
-    if (!response.ok) {
-      const error = new Error(`${method} ${apiPath} failed (${response.status}): ${data?.message || text}`);
-      error.status = response.status;
-      throw error;
-    }
-    return data;
-  }
-}
 
 function decodeJsonFile(file) {
   return JSON.parse(Buffer.from(file.content, "base64").toString("utf-8"));
@@ -46,16 +20,6 @@ async function getReposFile(client, repository, ref) {
     "GET",
     `/repos/${repository}/contents/data/repos.json?ref=${encodeURIComponent(ref)}`,
   );
-}
-
-async function waitForMergeability(client, repository, pullNumber) {
-  let pull = null;
-  for (let attempt = 1; attempt <= 12; attempt++) {
-    pull = await client.request("GET", `/repos/${repository}/pulls/${pullNumber}`);
-    if (pull.mergeable !== null) return pull;
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
-  throw new Error(`PR #${pullNumber} mergeability did not settle (state=${pull?.mergeable_state})`);
 }
 
 async function comment(client, repository, issueNumber, body) {
@@ -101,44 +65,26 @@ async function refreshSubmissionBranch({
   );
 }
 
-function repoKeyFromText(text) {
-  return repoKeysFromText(text)[0] || "";
-}
-
-function repoKeysFromText(text) {
-  return [...new Set(
-    [...String(text || "").matchAll(
-      /https:\/\/github\.com\/([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)/g,
-    )].map((match) => match[1].replace(/\/$/, "").toLowerCase()),
-  )];
-}
-
-export function isUnprocessedSuggestion(issue) {
-  if (!issue || issue.pull_request || issue.state === "closed") return false;
-  const labels = (issue.labels || []).map((label) =>
-    typeof label === "string" ? label : label.name,
-  );
-  if (labels.includes("repo-suggestion")) return false;
-  const repoKeys = repoKeysFromText(issue.body);
-  const titleMatches = /^\s*(?:\[(?:repo|submission|suggest a repo)\]|suggest(?:ion)?\b|add\b)/i
-    .test(String(issue.title || ""));
-  return repoKeys.length > 1 || (titleMatches && repoKeys.length === 1);
-}
-
 function expectedRepoKey(pull) {
-  const key = repoKeyFromText(pull.body);
-  if (!key) {
+  const [repo] = extractRepos(pull.body);
+  if (!repo) {
     throw new Error("Could not identify the submitted repository from the PR body");
   }
-  return key;
+  return repo.key;
 }
 
-async function closeSuggestion(client, repository, issue, body, stateReason) {
+async function closeIssue(client, repository, issue, body, stateReason) {
   await comment(client, repository, issue.number, body);
   await client.request("PATCH", `/repos/${repository}/issues/${issue.number}`, {
     state: "closed",
     state_reason: stateReason,
   });
+}
+
+async function closePull(client, repository, pull, body, tracker) {
+  await comment(client, repository, pull.number, body);
+  await client.request("PATCH", `/repos/${repository}/pulls/${pull.number}`, { state: "closed" });
+  await closeTracker(client, repository, tracker);
 }
 
 // Only a 404 means gone; any other error is thrown so nothing merges or closes
@@ -153,44 +99,46 @@ async function repoExists(client, key) {
   }
 }
 
-async function reconcileSuggestionIssues(client, repository, suggestionIssues) {
-  if (suggestionIssues.length === 0) return;
+// Closes single-repo suggestions that are already cataloged or whose repo is
+// gone. Returns the closed issue numbers; errors go to `failures` so one
+// unreadable repo cannot hold up the rest.
+async function reconcileSuggestionIssues(client, repository, suggestionIssues, failures) {
+  const closed = new Set();
+  if (suggestionIssues.length === 0) return closed;
   const mainFile = await getReposFile(client, repository, "main");
   const catalogKeys = new Set(decodeJsonFile(mainFile).map(repoKey));
 
   for (const issue of suggestionIssues) {
-    const key = repoKeyFromText(issue.body);
-    if (!key) continue;
-    if (catalogKeys.has(key)) {
-      await closeSuggestion(
-        client,
-        repository,
-        issue,
-        `Auto-closed: ${key} is present in the current Atlas catalog.`,
-        "completed",
-      );
-      continue;
-    }
-
-    if (!(await repoExists(client, key))) {
-      await closeSuggestion(
-        client,
-        repository,
-        issue,
-        `Auto-closed: https://github.com/${key} no longer exists (GitHub returned 404).`,
-        "not_planned",
-      );
+    const repos = submittedRepos(issue);
+    if (repos.length !== 1) continue;
+    const [{ key, url }] = repos;
+    try {
+      if (catalogKeys.has(key)) {
+        await closeIssue(client, repository, issue, `Auto-closed: ${key} is present in the current Atlas catalog.`, "completed");
+        closed.add(issue.number);
+      } else if (!(await repoExists(client, key))) {
+        await closeIssue(client, repository, issue, `Auto-closed: ${url} no longer exists (GitHub returned 404).`, "not_planned");
+        closed.add(issue.number);
+      }
+    } catch (error) {
+      failures.push(`issue #${issue.number}: ${error.message}`);
     }
   }
+  return closed;
+}
+
+// A submission the validator never answered: its run was cancelled (GitHub
+// keeps one pending run per concurrency group), its event was missed, or the
+// run failed on a GitHub error.
+async function isStranded(client, repository, issue) {
+  if (submittedRepos(issue).length === 0) return false;
+  const comments = await listAll(client, `/repos/${repository}/issues/${issue.number}/comments`);
+  return !comments.some((item) => item.user?.login === "github-actions[bot]");
 }
 
 async function closeTracker(client, repository, tracker) {
   if (!tracker) return;
-  await comment(client, repository, tracker.number, "Recovered automatically; the validator PR is no longer blocked.");
-  await client.request("PATCH", `/repos/${repository}/issues/${tracker.number}`, {
-    state: "closed",
-    state_reason: "completed",
-  });
+  await closeIssue(client, repository, tracker, "Recovered automatically; the validator PR is no longer blocked.", "completed");
 }
 
 async function ensureTracker(client, repository, trackers, pull, reason) {
@@ -210,17 +158,17 @@ async function ensureTracker(client, repository, trackers, pull, reason) {
 }
 
 export async function recoverRepoSubmissions({ client, repository, mergeClient = client }) {
-  const [allPulls, issueList, suggestionIssues, allOpenIssues] = await Promise.all([
-    client.request("GET", `/repos/${repository}/pulls?state=open&per_page=100`),
-    client.request("GET", `/repos/${repository}/issues?state=open&labels=workflow-issue&per_page=100`),
-    client.request("GET", `/repos/${repository}/issues?state=open&labels=repo-suggestion&per_page=100`),
-    client.request("GET", `/repos/${repository}/issues?state=open&per_page=100`),
+  const [allPulls, issuesAndPulls] = await Promise.all([
+    listAll(client, `/repos/${repository}/pulls?state=open`),
+    listAll(client, `/repos/${repository}/issues?state=open`),
   ]);
+  const issues = issuesAndPulls.filter((issue) => !issue.pull_request);
+  const labelled = (name) => issues.filter((issue) => issue.labels.some((label) => label.name === name));
   const pulls = allPulls
     .filter((pull) => pull.head?.ref?.startsWith("add-repo-"))
     .filter((pull) => pull.head?.repo?.full_name === repository)
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
-  const trackers = new Map(issueList.map((issue) => [issue.title, issue]));
+  const trackers = new Map(labelled("workflow-issue").map((issue) => [issue.title, issue]));
   const failures = [];
   let mergedCount = 0;
 
@@ -243,35 +191,24 @@ export async function recoverRepoSubmissions({ client, repository, mergeClient =
       ]);
       const mainRepos = decodeJsonFile(mainFile);
       const branchRepos = decodeJsonFile(branchFile);
-      // Old validator branches can contain a legitimate entry that was later
-      // removed from main. That makes a raw branch-vs-main diff contain more
-      // than one addition. Select the repository named by the bot-authored PR
-      // body, then rebuild the branch from current main so historical baggage
-      // cannot be reintroduced.
-      const candidate = findSubmissionCandidate(
-        mainRepos,
-        branchRepos,
-        expectedRepoKey(pull),
-      );
+      const candidate = findSubmissionCandidate(mainRepos, branchRepos, expectedRepoKey(pull));
+      const tracker = trackers.get(trackerTitle(pull.number));
 
       if (!candidate) {
-        await comment(client, repository, pull.number, "Auto-closing: this repo is already present on main.");
-        await client.request("PATCH", `/repos/${repository}/pulls/${pull.number}`, { state: "closed" });
-        await closeTracker(client, repository, trackers.get(trackerTitle(pull.number)));
+        await closePull(client, repository, pull, "Auto-closing: this repo is already present on main.", tracker);
         continue;
       }
 
       // A submission can wait days for its merge. A repo deleted meanwhile would
       // break every stars refresh (#1533).
       if (!(await repoExists(client, repoKey(candidate)))) {
-        await comment(
+        await closePull(
           client,
           repository,
-          pull.number,
+          pull,
           `Auto-closing: https://github.com/${repoKey(candidate)} no longer exists (GitHub returned 404).`,
+          tracker,
         );
-        await client.request("PATCH", `/repos/${repository}/pulls/${pull.number}`, { state: "closed" });
-        await closeTracker(client, repository, trackers.get(trackerTitle(pull.number)));
         continue;
       }
 
@@ -304,12 +241,21 @@ export async function recoverRepoSubmissions({ client, repository, mergeClient =
       if (!merge.merged) throw new Error(merge.message || "GitHub declined the merge");
 
       mergedCount++;
-      await closeTracker(client, repository, trackers.get(trackerTitle(pull.number)));
+      await closeTracker(client, repository, tracker);
       console.log(`Recovered and merged PR #${pull.number}: ${repoKey(candidate)}`);
     } catch (error) {
       failures.push(`#${pull.number}: ${error.message}`);
       await ensureTracker(client, repository, trackers, pull, error.message);
     }
+  }
+
+  // The merge commits skip CI, so nothing else rebuilds the site.
+  if (mergedCount > 0) {
+    await client.request(
+      "POST",
+      `/repos/${repository}/actions/workflows/build-pages.yml/dispatches`,
+      { ref: "main" },
+    );
   }
 
   // Close tracker issues for PRs that are no longer open (for example #507).
@@ -321,43 +267,30 @@ export async function recoverRepoSubmissions({ client, repository, mergeClient =
     }
   }
 
-  await reconcileSuggestionIssues(client, repository, suggestionIssues);
+  const closed = await reconcileSuggestionIssues(client, repository, labelled("repo-suggestion"), failures);
 
-  // Issue events can be missed, and older issue templates used titles such as
-  // "Suggest ..." or "Add ..." without applying repo-suggestion. Dispatch one
-  // oldest stranded submission per scheduled recovery. The shared workflow
-  // concurrency queue runs the child validation after this recovery finishes,
-  // while the next daily run provides bounded retry behavior.
-  const stranded = allOpenIssues
-    .filter(isUnprocessedSuggestion)
-    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at))[0];
-  if (stranded) {
+  // One dispatch carries every stranded issue: the workflow validates them one
+  // after another, while separate dispatches would cancel each other.
+  const stranded = [];
+  for (const issue of issues) {
+    if (!closed.has(issue.number) && await isStranded(client, repository, issue)) stranded.push(issue.number);
+  }
+  stranded.sort((a, b) => a - b);
+  if (stranded.length > 0) {
     await client.request(
       "POST",
       `/repos/${repository}/actions/workflows/validate-repo-suggestion.yml/dispatches`,
-      { ref: "main", inputs: { issue_number: String(stranded.number) } },
+      { ref: "main", inputs: { issue_number: stranded.join(",") } },
     );
-    if (repoKeysFromText(stranded.body).length === 1) {
-      await client.request("POST", `/repos/${repository}/issues/${stranded.number}/labels`, {
-        labels: ["repo-suggestion"],
-      });
-    }
-    console.log(`Dispatched validation recovery for stranded issue #${stranded.number}`);
+    console.log(`Dispatched validation of stranded issues: ${stranded.join(", ")}`);
   }
 
-  if (mergedCount > 0) {
-    await client.request(
-      "POST",
-      `/repos/${repository}/actions/workflows/build-pages.yml/dispatches`,
-      { ref: "main" },
-    );
-  }
   if (failures.length > 0) {
     throw new Error(`Repo-submission recovery incomplete:\n${failures.join("\n")}`);
   }
 
   console.log(`Repo-submission recovery complete: ${mergedCount} merged`);
-  return { mergedCount, dispatchedIssue: stranded?.number || null };
+  return { mergedCount, dispatchedIssues: stranded };
 }
 
 async function main() {
@@ -367,8 +300,7 @@ async function main() {
   if (!repository) throw new Error("GITHUB_REPOSITORY is required");
   // main is protected by a ruleset (PR + unit tests). The merge uses the
   // Hermes Atlas Bot app (MERGE_TOKEN), which is on the bypass list; the PR
-  // itself stays on GITHUB_TOKEN with [skip ci] on its commit so no pull_request run is held. [skip ci]
-  // keeps the merge commit from triggering push workflows, as before.
+  // itself stays on GITHUB_TOKEN.
   const client = new GitHubClient({ token });
   const mergeToken = process.env.MERGE_TOKEN;
   await recoverRepoSubmissions({ client, repository, mergeClient: mergeToken ? new GitHubClient({ token: mergeToken }) : client });

@@ -50,20 +50,7 @@ test("guide pages carry the current Hermes release, not a stale one", () => {
   assert.ok(currentRelease, "guide states a current release");
   assert.equal(currentRelease[1], version, "stated current release matches latest-release.json");
 
-  for (const rel of [
-    "guide/index.html",
-    "guide/install/index.html",
-    "guide/memory/index.html",
-    "guide/vs-claude-code/index.html",
-    "guide/modes/index.html",
-    "guide/desktop/index.html",
-    "guide/install/windows/index.html",
-    "guide/install/macos/index.html",
-    "guide/install/linux/index.html",
-    "guide/install/raspberry-pi/index.html",
-    "guide/install/vps/index.html",
-    "guide/plugins/index.html",
-  ]) {
+  for (const rel of walkHtml("guide")) {
     assert.ok(
       read(rel).includes(`hermes·${version}`),
       `${rel} masthead shows hermes·${version}`

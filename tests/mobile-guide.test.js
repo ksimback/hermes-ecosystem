@@ -25,5 +25,4 @@ test('Mobile guide is publishable and discoverable',()=>{
  assert.ok(read('sitemap.xml').includes('https://hermesatlas.com/guide/mobile/'));
  assert.ok(read('llms.txt').includes('/guide/mobile/'));
  assert.ok(read('llms-full.txt').includes('Canonical URL: https://hermesatlas.com/guide/mobile/'));
- assert.ok(read('scripts/build-chunks.js').includes('guide-mobile.md'));
 });

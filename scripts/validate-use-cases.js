@@ -18,6 +18,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { SLUG_RE, isNonEmptyString, isPlainObject } from "../lib/validation.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -26,13 +27,6 @@ export const MIN_USE_CASES = 5;
 export const MIN_STACK_CATEGORIES = 3;
 export const MIN_STACK_ENTRIES = 3;
 export const MIN_EVIDENCE = 3;
-export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-const REQUIRED_FIELDS = ["slug", "title", "intent", "aliases", "stack", "rationale", "evidence"];
-
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
 
 function normalizeAlias(value) {
   return String(value || "").trim().toLowerCase();
@@ -62,13 +56,9 @@ export function validateUseCases(useCases, { repos, stories }) {
   useCases.forEach((uc, index) => {
     const label = isNonEmptyString(uc?.slug) ? `[${uc.slug}]` : `[${index}]`;
 
-    if (!uc || typeof uc !== "object" || Array.isArray(uc)) {
+    if (!isPlainObject(uc)) {
       errors.push(`${label} entry must be an object`);
       return;
-    }
-
-    for (const field of REQUIRED_FIELDS) {
-      if (!(field in uc)) errors.push(`${label} missing required field: ${field}`);
     }
 
     // ── slug ──
@@ -83,7 +73,7 @@ export function validateUseCases(useCases, { repos, stories }) {
     }
 
     for (const field of ["title", "intent", "rationale"]) {
-      if (field in uc && !isNonEmptyString(uc[field])) {
+      if (!isNonEmptyString(uc[field])) {
         errors.push(`${label} ${field} must be a non-empty string`);
       }
     }
@@ -230,7 +220,7 @@ function main() {
   );
 }
 
-// Windows-safe entry check — see scripts/validate-repos-json.js:176
+// Windows-safe entry check — see scripts/validate-repos-json.js
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }

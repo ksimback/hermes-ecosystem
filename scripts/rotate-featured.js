@@ -2,7 +2,8 @@
 /**
  * Rotate the homepage "Featured this week" pick.
  *
- * Usage: node scripts/rotate-featured.js <owner>/<repo>
+ * Usage: node scripts/rotate-featured.js <owner>/<repo>   (manual pick)
+ *        node scripts/rotate-featured.js --auto            (weekly workflow)
  *
  * Effects:
  *   - Validates the slug exists in data/repos.json
@@ -10,36 +11,18 @@
  *   - Rewrites the <!-- BEGIN featured-week --> / <!-- END featured-week -->
  *     block in index.html with HTML rendered from repos.json + summaries.json
  *
- * Re-running with the same slug is a no-op for featured.json (deduped by
- * weekStart) but always re-renders index.html, which is useful when the
- * blurb or stats have changed upstream.
+ * A manual pick replaces this week's entry and always re-renders index.html,
+ * which is useful when the blurb or stats have changed upstream. --auto does
+ * nothing when this week already has a pick.
  */
 
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { escapeHtml, formatDate, formatStars } from "../lib/format.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function formatStars(n) {
-  if (!n || n < 1000) return String(n || 0);
-  return (n / 1000).toFixed(1) + "K";
-}
-
-function formatDate(iso) {
-  const d = new Date(iso + "T00:00:00Z");
-  const months = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
-  return `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
-}
 
 // Snap a date to the most recent Monday so weekly rotations stay aligned.
 function mondayOf(date) {
@@ -57,7 +40,7 @@ function truncate(s, max = 240) {
   return cut.slice(0, lastSpace > max - 40 ? lastSpace : max).trimEnd() + "…";
 }
 
-function renderFeaturedSection(pick, repo, summary, weekStart) {
+function renderFeaturedSection(repo, summary, weekStart) {
   const blurb = truncate(summary?.summary || repo.description || "", 260);
   const stars = formatStars(repo.stars);
   const category = (repo.category || "").toLowerCase();
@@ -186,20 +169,20 @@ function main() {
   // Drop any existing entry for this same week (re-running same week shouldn't
   // create duplicates) and prepend the new pick.
   featured = featured.filter((e) => e.weekStart !== weekStart);
-  featured.unshift({ slug, weekStart, addedAt: new Date().toISOString() });
+  featured.unshift({ slug, weekStart });
   fs.writeFileSync(featuredPath, JSON.stringify(featured, null, 2) + "\n", "utf-8");
   console.log(`✓ data/featured.json updated (${featured.length} entries; current: ${slug} for week of ${weekStart})`);
 
   const indexPath = path.join(ROOT, "index.html");
   const indexHtml = fs.readFileSync(indexPath, "utf-8");
-  const block = renderFeaturedSection({ slug, weekStart }, repo, summary, weekStart);
+  const block = renderFeaturedSection(repo, summary, weekStart);
   const re = /<!-- BEGIN featured-week[\s\S]*?<!-- END featured-week -->/;
   if (!re.test(indexHtml)) {
     console.error("✗ Could not find <!-- BEGIN featured-week --> / <!-- END featured-week --> markers in index.html");
     console.error("  Add a placeholder containing those exact comment markers and try again.");
     process.exit(1);
   }
-  const updated = indexHtml.replace(re, block);
+  const updated = indexHtml.replace(re, () => block);
   fs.writeFileSync(indexPath, updated, "utf-8");
   console.log(`✓ index.html featured-week section replaced (${slug})`);
   console.log("\nNext: review the diff, commit, and push.");

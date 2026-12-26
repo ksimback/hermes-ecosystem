@@ -11,7 +11,7 @@ concurrency:
 
 on:
   schedule:
-    - cron: '30 6 * * *'  # Daily at 06:30 UTC (30 min after release-monitor)
+    - cron: '30 6 * * *'  # Daily at 06:30 UTC (13 min after a release-monitor run)
   push:
     branches: [main]
     paths:
@@ -20,7 +20,14 @@ on:
       - 'data/skills.json'
       - 'data/plugins.json'
       - 'data/latest-release.json'
+      - 'data/categories.json'
+      - 'data/handbook-mentions.json'
+      - 'data/reports.json'
+      - 'data/use-cases.json'
+      - 'data/user-stories.json'
       - 'scripts/build-pages.js'
+      - 'lib/format.js'
+      - 'lib/readme-html.js'
   workflow_dispatch: {}
 
 jobs:
@@ -32,21 +39,10 @@ jobs:
       issues: write
 
     steps:
-      # main is protected by a ruleset (PR + unit tests). Bot writes to main
-      # use the Hermes Atlas Bot app, which is on the bypass list; [skip ci]
-      # on its commits keeps today's behaviour (bot pushes trigger no other
-      # workflows; follow-ups are dispatched explicitly).
-      - name: Mint Atlas bot token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
-          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
-
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
           # Full history so computeAddedDates() in build-pages.js can walk the
           # git log of data/repos.json for per-repo first-seen dates. A shallow
           # clone (default depth 1) collapses every RSS <pubDate> to the latest
@@ -59,7 +55,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Generate summaries
         env:
@@ -71,6 +67,30 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build-pages.js
+
+      # The generator saves each finished summary. When it or the page build
+      # fails, keep the ones already paid for so the next run resumes there.
+      - name: Mint token for partial summaries
+        id: summaries-token
+        if: failure()
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
+          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit partial summaries
+        if: failure() && steps.summaries-token.outcome == 'success'
+        env:
+          PUSH_TOKEN: ${{ steps.summaries-token.outputs.token }}
+        run: |
+          git add data/summaries.json data/list-summaries.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "Hermes Atlas Bot"
+          git config user.email "bot@hermesatlas.com"
+          git commit -m "Save partial summaries from a failed build [skip ci]"
+          git reset --hard
+          bash scripts/push-main.sh
 
       - name: Check for changes
         id: diff
@@ -102,12 +122,24 @@ jobs:
             echo "lists=$LISTS" >> $GITHUB_OUTPUT
           fi
 
+      # Minted this late for the reason given in scripts/push-main.sh.
+      - name: Mint Atlas bot token
+        id: app-token
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
+          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Commit updated pages
         if: steps.diff.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
+          git remote set-url origin "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name "Hermes Atlas Bot"
           git config user.email "bot@hermesatlas.com"
           git commit -m "Rebuild project pages (${{ steps.diff.outputs.pages }} projects, ${{ steps.diff.outputs.lists }} lists) [skip ci]"
@@ -119,7 +151,7 @@ jobs:
           # this ephemeral runner's generated commit, reset to the latest main,
           # and deterministically regenerate from that complete input state.
           for attempt in 1 2 3; do
-            if git push; then
+            if git push origin HEAD:main; then
               echo "Pushed on attempt $attempt"
               exit 0
             fi
@@ -141,13 +173,16 @@ jobs:
           echo "Push failed after 3 attempts"
           exit 1
 
-      - name: Ping IndexNow with changed URLs
+      - name: Ping IndexNow with new URLs
         if: steps.diff.outputs.changed == 'true'
+        # The pages are already pushed: a search-engine error must not skip the
+        # smoke dispatch below or report the build as failed.
+        continue-on-error: true
         run: node scripts/indexnow-ping.js
 
-      # GITHUB_TOKEN-authored pushes do not emit another workflow's `push`
-      # event. Dispatch smoke explicitly with the exact generated commit so it
-      # can wait for that Vercel deployment before checking production.
+      # The commit carries [skip ci], so dispatch smoke explicitly, with the
+      # exact generated commit so it can wait for that Vercel deployment before
+      # checking production.
       - name: Dispatch post-deploy smoke
         if: steps.diff.outputs.changed == 'true'
         env:
@@ -156,16 +191,6 @@ jobs:
           gh workflow run post-deploy-smoke.yml \
             --ref main \
             -f target_sha="$(git rev-parse HEAD)"
-
-      - name: Close prior failure alert after recovery
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue list --state open --label workflow-issue --search '"[Workflow] build-pages failed" in:title' --json number --jq '.[].number' |
-            while read issue; do
-              gh issue close "$issue" --comment "Recovered in workflow run ${GITHUB_RUN_ID}."
-            done
 
       # Escalate silent failures. This workflow runs daily and gates what is live
       # on hermesatlas.com; without this a failed run was only a red X in the

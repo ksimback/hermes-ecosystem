@@ -45,6 +45,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate the repo catalog
+        run: node scripts/validate-repos-json.js
+
       - name: Regenerate pages from this checkout
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

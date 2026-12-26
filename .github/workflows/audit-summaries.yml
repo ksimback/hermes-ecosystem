@@ -24,21 +24,10 @@ jobs:
       issues: write   # required for the dead-repo tracking issue
 
     steps:
-      # main is protected by a ruleset (PR + unit tests). Bot writes to main
-      # use the Hermes Atlas Bot app, which is on the bypass list; [skip ci]
-      # on its commits keeps today's behaviour (bot pushes trigger no other
-      # workflows; follow-ups are dispatched explicitly).
-      - name: Mint Atlas bot token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
-          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
-
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -54,20 +43,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NOUS_API_KEY: ${{ secrets.NOUS_API_KEY }}
-        run: |
-          node scripts/audit-summaries.js
-          # Capture whether anything was flagged so the next step can decide
-          # whether to trigger immediate regeneration. The audit clears
-          # readmeHash on flagged entries, so a non-empty diff in
-          # data/summaries.json means something was flagged.
-          if git diff --quiet data/summaries.json; then
-            echo "flagged=false" >> $GITHUB_OUTPUT
-          else
-            echo "flagged=true" >> $GITHUB_OUTPUT
-          fi
+        run: node scripts/audit-summaries.js
 
-      - name: Commit if flagged
-        if: github.event.schedule != '0 8 * * *'
+      # A failed audit still saves the verdicts it recorded.
+      # Minted this late for the reason given in scripts/push-main.sh.
+      - name: Mint Atlas bot token
+        id: app-token
+        if: ${{ !cancelled() && github.event.schedule != '0 8 * * *' }}
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
+          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit audit results
+        if: ${{ !cancelled() && github.event.schedule != '0 8 * * *' }}
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git add data/summaries.json
           if git diff --cached --quiet; then
@@ -76,27 +68,11 @@ jobs:
           fi
           git config user.name "Hermes Atlas Bot"
           git config user.email "bot@hermesatlas.com"
-          git commit -m "Audit: flag stale/hallucinated summaries for regeneration [skip ci]"
-
-          # main can move during the audit (PR merge, another bot workflow
-          # committing) — vanilla `git push` then fails with
-          # `! [rejected] main -> main (fetch first)`. Retry up to 3 times,
-          # rebasing onto the new remote tip between attempts.
-          for attempt in 1 2 3; do
-            if git push; then
-              echo "Pushed on attempt $attempt"
-              break
-            fi
-            echo "Push rejected (attempt $attempt) — pulling --rebase and retrying"
-            git pull --rebase origin main || { echo "Rebase failed — aborting"; exit 1; }
-            if [ "$attempt" = "3" ]; then
-              echo "Push failed after 3 attempts"
-              exit 1
-            fi
-          done
+          git commit -m "Record summary audit results [skip ci]"
+          bash scripts/push-main.sh
 
       - name: Trigger build-pages to regenerate flagged summaries
-        if: steps.audit.outputs.flagged == 'true'
+        if: ${{ !cancelled() && steps.audit.outputs.flagged == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -129,6 +105,11 @@ jobs:
             --json number \
             --jq '.[0].number // empty')
 
+          # A finished sweep always writes the file; empty means healthy.
+          if [ ! -e dead-repos.md ]; then
+            echo "::error::The catalog sweep produced no report; leaving the tracking issue as it is"
+            exit 1
+          fi
           if [ ! -s dead-repos.md ]; then
             echo "Catalog healthy: no dead, renamed, or drifted entries"
             if [ -n "$existing" ]; then

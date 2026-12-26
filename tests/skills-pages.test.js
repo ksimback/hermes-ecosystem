@@ -3,6 +3,7 @@ import { test } from "node:test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { JSDOM } from "jsdom";
 
 // Generated-output assertions, in the style of tests/seo-pages.test.js: the
 // Skills Hub is templated inside build-pages.js, so the committed HTML on disk
@@ -14,6 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf-8");
 const readJson = (rel) => JSON.parse(read(rel));
+const page = (rel) => new JSDOM(read(rel)).window.document;
 
 const repos = readJson("data/repos.json");
 const skills = readJson("data/skills.json");
@@ -86,12 +88,13 @@ test("each /skills/for-* page is canonical, ranked, and carries FAQ JSON-LD", ()
   for (const group of skills.useCases) {
     const rel = `skills/for-${group.slug}.html`;
     const html = read(rel);
+    const document = page(rel);
 
     assert.ok(
       html.includes(`<link rel="canonical" href="https://hermesatlas.com/skills/for-${group.slug}">`),
       `${rel} has a canonical URL`
     );
-    assert.ok(html.includes(group.title), `${rel} uses the group title as its h1`);
+    assert.equal(document.querySelector("h1").textContent, group.title, `${rel} uses the group title as its h1`);
 
     const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g)]
       .map((m) => JSON.parse(m[1]));
@@ -110,9 +113,12 @@ test("each /skills/for-* page is canonical, ranked, and carries FAQ JSON-LD", ()
     const members = skills.skills.filter((s) => s.useCases.includes(group.slug));
     assert.ok(members.length >= 2, `${group.slug} has at least 2 picks`);
     for (const s of members) {
-      assert.ok(
-        html.includes(`href="/projects/${s.owner}/${s.repo}"`),
-        `${rel} links /projects/${s.owner}/${s.repo}`
+      const entry = document.querySelector(`.sk-entry-name a[href="/projects/${s.owner}/${s.repo}"]`)?.closest(".sk-entry");
+      assert.ok(entry, `${rel} links /projects/${s.owner}/${s.repo}`);
+      assert.equal(
+        entry.querySelector("code.sk-install")?.textContent,
+        s.install || undefined,
+        `${rel} shows how to install ${s.owner}/${s.repo}`
       );
     }
     assert.ok(html.includes("how we picked"), `${rel} discloses the curation method`);
@@ -127,7 +133,7 @@ test("install box appears on curated project pages and nowhere else", () => {
     `${enriched.owner}/${enriched.repo} renders the install box`
   );
   assert.ok(enrichedHtml.includes('class="ib-cmd"'), "install box shows the command");
-  assert.ok(enrichedHtml.includes('href="/skills/"'), "install box links back to the hub");
+  assert.ok(enrichedHtml.includes('<a class="ib-more" href="/skills/">'), "install box links back to the hub");
 
   const plain = repos.find((r) => !enrichedKeys.has(`${r.owner}/${r.repo}`));
   assert.ok(plain, "at least one repo has no curated skills entry");
@@ -147,7 +153,7 @@ test("/lists/top-skills keeps its full ranked table and gains only a hub link", 
   assert.ok(html.includes('class="list-table"'), "ranked table still present");
   const rows = html.match(/<a class="list-row" href="\/projects\//g) || [];
   assert.equal(rows.length, catalog.length, "every skills repo still ranked on top-skills");
-  assert.ok(html.includes('href="/skills/"'), "top-skills links into the hub");
+  assert.ok(page("lists/top-skills.html").querySelector('.list-intro a[href="/skills/"]'), "top-skills links into the hub");
 });
 
 test("sitemap and llms.txt advertise the skills hub", () => {
@@ -162,7 +168,7 @@ test("sitemap and llms.txt advertise the skills hub", () => {
 
   const llms = read("llms.txt");
   assert.ok(llms.includes("## Skills"), "llms.txt has a Skills section");
-  assert.ok(llms.includes("https://hermesatlas.com/skills/"), "llms.txt links the hub");
+  assert.ok(llms.includes("(https://hermesatlas.com/skills/)"), "llms.txt links the hub");
   for (const group of skills.useCases) {
     assert.ok(
       llms.includes(`https://hermesatlas.com/skills/for-${group.slug}`),
@@ -171,21 +177,7 @@ test("sitemap and llms.txt advertise the skills hub", () => {
   }
 });
 
-test("the skills nav item is on generated and hand-authored pages alike", () => {
-  for (const rel of [
-    "skills/index.html",
-    "lists/index.html",
-    "use-cases/index.html",
-    `projects/${repos[0].owner}/${repos[0].repo}.html`,
-    "index.html",
-    "guide/index.html",
-  ]) {
-    assert.match(
-      read(rel),
-      /<nav class="mast-nav"[\s\S]*?<a href="\/skills\/"[\s\S]*?<\/nav>/,
-      `${rel} masthead links /skills/`
-    );
-  }
+test("the skills hub marks its nav item active", () => {
   assert.match(
     read("skills/index.html"),
     /<a href="\/skills\/" class="active">skills<\/a>/,

@@ -9,7 +9,8 @@ import {
   releaseTagFromPrTitle,
   renderReleaseMarkdown,
 } from "../lib/release-sync.js";
-import { GitHubApiError, GitHubClient, listOpenPulls, syncReleases } from "../scripts/sync-releases.js";
+import { GitHubApiError, GitHubClient } from "../lib/github-client.js";
+import { listOpenPulls, syncReleases } from "../scripts/sync-releases.js";
 
 const release = (tag, publishedAt, version) => ({
   tag_name: tag,
@@ -51,6 +52,22 @@ test("GitHubClient retries transient read failures including non-JSON 503 bodies
   assert.deepEqual(delays, [25]);
 });
 
+test("GitHubClient reports a 404 with its status and does not retry it", async () => {
+  let calls = 0;
+  const client = new GitHubClient({
+    token: "test-token",
+    fetchImpl: async () => {
+      calls++;
+      return { ok: false, status: 404, text: async () => JSON.stringify({ message: "Not Found" }) };
+    },
+  });
+  await assert.rejects(
+    client.request("GET", "/repos/example/deleted"),
+    (error) => error.status === 404 && /Not Found/.test(error.message),
+  );
+  assert.equal(calls, 1);
+});
+
 test("GitHubClient does not blindly retry mutating requests", async () => {
   let calls = 0;
   const client = new GitHubClient({
@@ -81,7 +98,7 @@ test("release sync falls back to GraphQL when REST pull listing is unavailable",
     async request(method, apiPath, body, options) {
       calls.push({ method, apiPath, body, options });
       if (method === "GET") {
-        throw new GitHubApiError("REST unavailable", 503, "<html>Unicorn</html>");
+        throw new GitHubApiError("REST unavailable", 503);
       }
       return {
         data: {
@@ -105,6 +122,16 @@ test("release sync falls back to GraphQL when REST pull listing is unavailable",
   }]);
   assert.equal(calls[1].apiPath, "/graphql");
   assert.equal(calls[1].options.retryableRead, true);
+});
+
+test("a GraphQL error is not read as an empty pull request list", async () => {
+  const client = {
+    async request(method) {
+      if (method === "GET") throw new GitHubApiError("REST unavailable", 503);
+      return { data: null, errors: [{ message: "Something went wrong" }] };
+    },
+  };
+  await assert.rejects(listOpenPulls(client, "ksimback/hermes-ecosystem"), /Something went wrong/);
 });
 
 test("extractTrackedReleaseTags reads exact release metadata and source URLs", () => {
@@ -200,7 +227,7 @@ test("syncReleases defers PR cleanup when the current release corpus is healthy"
       calls.push({ method, apiPath });
       if (apiPath.includes("/releases?")) return [upstream];
       if (apiPath.endsWith("/pulls?state=open&per_page=100") || apiPath === "/graphql") {
-        throw new GitHubApiError("GitHub unavailable", 503, "<html>Unicorn</html>");
+        throw new GitHubApiError("GitHub unavailable", 503);
       }
       throw new Error(`Unexpected request: ${method} ${apiPath}`);
     },
@@ -235,11 +262,27 @@ test("planReleaseBatch does not backfill intentional gaps before the watermark",
   assert.deepEqual(plan.missing.map((item) => item.tag_name), ["v2026.7.7"]);
 });
 
-test("renderReleaseMarkdown fails rather than silently skipping empty notes", () => {
-  assert.throws(
-    () => renderReleaseMarkdown({ tag_name: "v2026.7.7", published_at: "2026-07-08T01:15:00Z", body: "short" }),
-    /no usable release notes/,
-  );
+test("a release with unusable notes is set aside without blocking the others", () => {
+  const plan = planReleaseBatch({
+    upstreamReleases: [
+      { ...release("v1.1.2", "2026-12-02T00:00:00Z", "v1.1.2"), body: "Hotfix." },
+      release("v1.1.3", "2026-12-03T00:00:00Z", "v1.1.3"),
+    ],
+    researchFiles: [],
+  });
+  assert.deepEqual(plan.missing.map((item) => item.tag_name), ["v1.1.3"]);
+  assert.deepEqual(plan.withoutNotes.map((item) => item.tag_name), ["v1.1.2"]);
+});
+
+test("only ingested release files count as tracked or move the watermark", () => {
+  const plan = planReleaseBatch({
+    upstreamReleases: [release("v0.99.0", "2026-12-20T00:00:00Z", "v0.99.0")],
+    researchFiles: [
+      { path: "research/docs/changelog/index.md", content: "https://github.com/NousResearch/hermes-agent/releases/tag/v0.99.0" },
+      { path: "research/95-article.md", content: "**Published:** 2026-12-25" },
+    ],
+  });
+  assert.deepEqual(plan.documents.map((item) => item.path), ["research/96-release-0-99-0.md"]);
 });
 
 test("release PR helpers create stable retry keys", () => {
@@ -346,6 +389,21 @@ test("latestStableRelease and PR-title parsing understand plain-version tags", (
   assert.equal(latestStableRelease([release("v2026.9.24", "2026-09-24T10:09:38Z", "v0.21.5"), newest]), newest);
   assert.equal(releaseTagFromPrTitle("New release: Hermes Agent v0.23.1"), "v0.23.1");
   assert.equal(releaseBranchName("v0.23.1"), "release-notes-batch-0-23-1");
+});
+
+test("syncReleases fails loudly when a release has no usable notes", async () => {
+  const client = {
+    async request(method, apiPath) {
+      if (apiPath.includes("/releases?")) return [{ ...plainRelease("v0.21.6", "2026-10-08T11:51:57Z"), body: "short" }];
+      if (apiPath.endsWith("/pulls?state=open&per_page=100")) return [];
+      if (apiPath.endsWith("/dispatches")) return null;
+      throw new Error(`Unexpected request: ${method} ${apiPath}`);
+    },
+  };
+  await assert.rejects(
+    syncReleases({ client, repository: "ksimback/hermes-ecosystem", researchFiles: [lastCalendarFile] }),
+    /No usable release notes for v0\.21\.6/,
+  );
 });
 
 test("syncReleases fails loudly when upstream publishes a tag format it cannot ingest", async () => {

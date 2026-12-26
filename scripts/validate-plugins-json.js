@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Gate for data/plugins.json — the curated Plugins Hub (/plugins/): a short
 // list of official-catalog Hermes plugins worth running, grouped by job.
 // Mirrors scripts/validate-skills-json.js.
@@ -17,37 +16,16 @@
 //  4. testedAgainst stays null until the Atlas actually install-tests the
 //     picks — the hub's freshness line reads it, so it must never be faked.
 
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { checkGroupMembership, checkGroups, checkIsoDate, isNonEmptyString, isPlainObject } from "../lib/validation.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
-
-export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const VALID_TIERS = ["official", "verified", "community"];
 export const MIN_GROUP_PLUGINS = 2;
 export const REPO_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\/[A-Za-z0-9._-]+$/;
-const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// Catalog names only: an "owner/repo" name would make `install` a branch-tip install.
+const CATALOG_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]*$/;
 
 export function expectedInstall(name) {
   return `hermes plugins install ${name}`;
-}
-
-function isNonEmptyString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-function isPlainObject(value) {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
-
-function checkIsoDate(errors, field, value, today) {
-  if (!isNonEmptyString(value) || !ISO_DATE_RE.test(value) || Number.isNaN(Date.parse(value))) {
-    errors.push(`${field} must be a YYYY-MM-DD date string`);
-  } else if (value > today) {
-    errors.push(`${field} "${value}" is in the future`);
-  }
 }
 
 /**
@@ -62,9 +40,8 @@ export function validatePlugins(pluginsData) {
   }
 
   // ── top-level fields ──
-  const today = new Date().toISOString().slice(0, 10);
-  checkIsoDate(errors, "updatedAt", pluginsData.updatedAt, today);
-  checkIsoDate(errors, "catalogCheckedAt", pluginsData.catalogCheckedAt, today);
+  checkIsoDate(errors, "updatedAt", pluginsData.updatedAt);
+  checkIsoDate(errors, "catalogCheckedAt", pluginsData.catalogCheckedAt);
 
   if (!Number.isInteger(pluginsData.catalogEntries) || pluginsData.catalogEntries <= 0) {
     errors.push("catalogEntries must be a positive integer (the official catalog's entry count)");
@@ -97,41 +74,11 @@ export function validatePlugins(pluginsData) {
     return errors;
   }
 
-  // ── use-case groups ──
-  const groupSlugs = new Set();
-  const groupCounts = new Map();
-  const groupTopPicks = new Map();
-
-  useCases.forEach((group, index) => {
-    const label = isNonEmptyString(group?.slug) ? `useCases[${group.slug}]` : `useCases[${index}]`;
-
-    if (!isPlainObject(group)) {
-      errors.push(`${label} entry must be an object`);
-      return;
-    }
-
-    if (!isNonEmptyString(group.slug)) {
-      errors.push(`${label} slug must be a non-empty string`);
-    } else {
-      if (!SLUG_RE.test(group.slug)) {
-        errors.push(`${label} slug must be lowercase kebab-case`);
-      }
-      if (groupSlugs.has(group.slug)) {
-        errors.push(`${label} duplicate slug`);
-      } else {
-        groupSlugs.add(group.slug);
-      }
-    }
-
-    for (const field of ["title", "intent", "description"]) {
-      if (!isNonEmptyString(group[field])) {
-        errors.push(`${label} ${field} must be a non-empty string`);
-      }
-    }
-  });
+  const groupSlugs = checkGroups(errors, useCases);
 
   // ── plugins ──
   const seenNames = new Set();
+  const members = [];
 
   plugins.forEach((plugin, index) => {
     const label = isNonEmptyString(plugin?.name) ? `plugins[${plugin.name}]` : `plugins[${index}]`;
@@ -140,9 +87,10 @@ export function validatePlugins(pluginsData) {
       errors.push(`${label} entry must be an object`);
       return;
     }
+    members.push({ label, name: plugin.name, entry: plugin });
 
-    if (!isNonEmptyString(plugin.name)) {
-      errors.push(`${label} name must be a non-empty string (the official catalog name)`);
+    if (!isNonEmptyString(plugin.name) || !CATALOG_NAME_RE.test(plugin.name)) {
+      errors.push(`${label} name must be an official catalog name (letters, digits, ".", "_", "-")`);
     } else if (seenNames.has(plugin.name)) {
       errors.push(`${label} duplicate plugin name "${plugin.name}"`);
     } else {
@@ -176,72 +124,9 @@ export function validatePlugins(pluginsData) {
     if ("caveat" in plugin && !isNonEmptyString(plugin.caveat)) {
       errors.push(`${label} caveat, when present, must be a non-empty string`);
     }
-
-    if ("topPick" in plugin && typeof plugin.topPick !== "boolean") {
-      errors.push(`${label} topPick, when present, must be a boolean`);
-    }
-
-    if (!Array.isArray(plugin.useCases) || plugin.useCases.length === 0) {
-      errors.push(`${label} useCases must be a non-empty array of group slugs`);
-    } else {
-      for (const slug of plugin.useCases) {
-        if (!isNonEmptyString(slug) || !groupSlugs.has(slug)) {
-          errors.push(`${label} useCases references undefined group slug "${slug}"`);
-          continue;
-        }
-        groupCounts.set(slug, (groupCounts.get(slug) || 0) + 1);
-        if (plugin.topPick === true) {
-          const existing = groupTopPicks.get(slug);
-          if (existing) {
-            errors.push(
-              `${label} sets topPick alongside ${existing} — only one topPick allowed per group [${slug}]`
-            );
-          } else {
-            groupTopPicks.set(slug, plugin.name);
-          }
-        }
-      }
-    }
   });
 
-  for (const slug of groupSlugs) {
-    const count = groupCounts.get(slug) || 0;
-    if (count < MIN_GROUP_PLUGINS) {
-      errors.push(`useCases[${slug}] has only ${count} plugin(s) referencing it — needs at least ${MIN_GROUP_PLUGINS}`);
-    }
-  }
+  checkGroupMembership(errors, members, groupSlugs, { noun: "plugin", minimum: MIN_GROUP_PLUGINS });
 
   return errors;
-}
-
-function readJson(filePath, description) {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch (error) {
-    console.error(`${description} could not be read: ${error.message}`);
-    process.exit(1);
-  }
-}
-
-function main() {
-  const pluginsPath = path.join(ROOT, "data", "plugins.json");
-
-  const pluginsData = readJson(pluginsPath, "data/plugins.json");
-
-  const errors = validatePlugins(pluginsData);
-  if (errors.length > 0) {
-    console.error("data/plugins.json validation failed:");
-    for (const error of errors) console.error(`- ${error}`);
-    process.exit(1);
-  }
-
-  console.log(
-    `data/plugins.json validation passed ` +
-    `(${pluginsData.useCases.length} use-case groups, ${pluginsData.plugins.length} plugins)`
-  );
-}
-
-// Windows-safe entry check — see scripts/validate-repos-json.js:176
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main();
 }

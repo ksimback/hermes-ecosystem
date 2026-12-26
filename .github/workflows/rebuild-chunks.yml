@@ -13,7 +13,6 @@ on:
     branches: [main]
     paths:
       - 'research/**'
-      - 'repos/*.md'
       - 'ECOSYSTEM.md'
       - 'data/repos.json'
       # Use-case bundles are synthesized into retrievable pages by
@@ -21,18 +20,10 @@ on:
       # re-embed them or the KB serves the previous stack.
       - 'data/use-cases.json'
       - 'data/user-stories.json'
-      - 'drafts/handbook-hub.md'
-      - 'drafts/handbook-vs-claude-code.md'
-      - 'drafts/guide-memory.md'
-      - 'drafts/guide-modes.md'
-      - 'drafts/guide-desktop.md'
-      - 'drafts/guide-install-windows.md'
-      - 'drafts/guide-install-macos.md'
-      - 'drafts/guide-install-linux.md'
-      - 'drafts/guide-install-raspberry-pi.md'
-      - 'drafts/guide-install-vps.md'
+      - 'drafts/**'
       - 'scripts/build-chunks.js'
       - 'lib/chunk-text.js'
+      - 'lib/rag-scoring.js'
   workflow_dispatch:
 
 jobs:
@@ -44,21 +35,10 @@ jobs:
       issues: write
 
     steps:
-      # main is protected by a ruleset (PR + unit tests). Bot writes to main
-      # use the Hermes Atlas Bot app, which is on the bypass list; [skip ci]
-      # on its commits keeps today's behaviour (bot pushes trigger no other
-      # workflows; follow-ups are dispatched explicitly).
-      - name: Mint Atlas bot token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
-          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
-
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -66,7 +46,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Rebuild chunks
         env:
@@ -85,43 +65,34 @@ jobs:
             echo "count=$CHUNKS" >> $GITHUB_OUTPUT
           fi
 
+      # Minted this late for the reason given in scripts/push-main.sh.
+      - name: Mint Atlas bot token
+        id: app-token
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.ATLAS_BOT_APP_ID }}
+          private-key: ${{ secrets.ATLAS_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Commit updated knowledge data
         if: steps.diff.outputs.changed == 'true'
+        env:
+          PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config user.name "Hermes Atlas Bot"
           git config user.email "bot@hermesatlas.com"
           git add data/chunks-meta.json data/embeddings.bin data/latest-release.json
           git commit -m "Rebuild knowledge base chunks (${{ steps.diff.outputs.count }} chunks) [skip ci]"
 
-          # main can move during a multi-minute build (PR merge, another
-          # bot workflow committing) — vanilla `git push` then fails with
-          # `! [rejected] main -> main (fetch first)`. Retry up to 3 times,
-          # rebasing onto the new remote tip between attempts.
-          #
-          # `-X theirs` on rebase auto-resolves conflicts in our favour
-          # (during rebase, "theirs" = the commit being replayed = ours).
-          # Chunk-store conflicts are guaranteed when two runs both modify
-          # it because provider embeddings aren't byte-deterministic, and
-          # the two outputs are semantically equivalent (built from the same
-          # source), so keeping ours is safe — for the binary embeddings.bin
-          # "theirs" takes our whole file, which is exactly right. If the
-          # conflict is in a file we did NOT modify, `-X theirs` still keeps
-          # origin/main's version (only our local-commit-touched paths get
-          # auto-resolved).
-          for attempt in 1 2 3; do
-            if git push; then
-              echo "Pushed on attempt $attempt"
-              exit 0
-            fi
-            echo "Push rejected (attempt $attempt) — pulling --rebase and retrying"
-            git pull --rebase -X theirs origin main || { echo "Rebase failed — aborting"; exit 1; }
-          done
-          echo "Push failed after 3 attempts"
-          exit 1
+          # During a rebase "theirs" is the commit being replayed, i.e. ours.
+          # Provider embeddings are not byte-deterministic, so two runs always
+          # conflict; both outputs come from the same source, and our whole
+          # file is safe to keep.
+          bash scripts/push-main.sh -X theirs
 
-      # Commits made with GITHUB_TOKEN do not trigger another workflow from a
-      # push event. Dispatch the page build explicitly so latest-release.json
-      # reaches the static homepage instead of stopping at the RAG artifact.
+      # The commit carries [skip ci], so dispatch the page build explicitly to
+      # get latest-release.json onto the static homepage.
       - name: Dispatch page rebuild
         if: steps.diff.outputs.changed == 'true'
         uses: actions/github-script@v8
@@ -134,16 +105,6 @@ jobs:
               ref: 'main'
             });
             console.log('Dispatched build-pages.yml after knowledge data update');
-
-      - name: Close prior failure alert after recovery
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue list --state open --label workflow-issue --search '"[Workflow] rebuild-chunks failed" in:title' --json number --jq '.[].number' |
-            while read issue; do
-              gh issue close "$issue" --comment "Recovered in workflow run ${GITHUB_RUN_ID}."
-            done
 
       # Escalate silent failures — this workflow rebuilds the RAG knowledge base
       # that Ask the Atlas answers from; a failed run was previously only a red X.

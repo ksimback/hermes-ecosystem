@@ -1,11 +1,7 @@
 name: Merge policy
 
-# Merges PRs by risk tier (lib/merge-tiers.js):
-#   auto   - data/, research/, drafts/ from a trusted author: merge when green.
-#   review - other changes from a trusted author: merge when green AND the
-#            Claude review (claude-review.yml) passed on the head commit.
-#   human  - workflows, vercel.json, lib/llm.js, dependencies, the policy
-#            itself, catalog deletions, forks: label needs-kevin, never merge.
+# Labels each open PR with its risk tier and merges the ones that are ready. The
+# tiers are defined in lib/merge-tiers.js.
 # Add the `hold` label to any PR to keep it from merging.
 #
 # Always runs main's copy of the policy (schedule / workflow_run / dispatch run
@@ -14,7 +10,7 @@ name: Merge policy
 
 on:
   workflow_run:
-    workflows: ["Unit tests", "Claude review"]
+    workflows: ["Unit tests", "Claude review", "PR Preview Smoke Test"]
     types: [completed]
   schedule:
     - cron: '7,37 * * * *'

@@ -14,7 +14,7 @@
  * days-since-build with a WARNING line when the index is older than 7 days.
  *
  * Dependency-free: node built-ins + `git` only. Never parses or prints chunks —
- * the meta file is ~9 MB on a single line, so only its leading scalar fields
+ * the meta file is tens of MB on a single line, so only its leading scalar fields
  * ({model, dimensions, count, ...}, emitted before "chunks" by writeChunkStore)
  * are read from the file head.
  *
@@ -55,19 +55,21 @@ function readScalarHeader(file, bytes = 16384) {
   }
 }
 
-// Committer date (ISO 8601) of the last commit that touched the meta file.
-// Returns null if git is unavailable or the file has no commit yet (e.g. a
-// freshly rebuilt but not-yet-committed working tree).
-function lastCommitISO(relPath) {
+function git(...args) {
+  return execFileSync("git", args, { cwd: ROOT, encoding: "utf-8" }).trim();
+}
+
+// Committer date (ISO 8601) of the last commit that touched the meta file, or
+// the reason git cannot tell. In a shallow clone git log reports the oldest
+// fetched commit for files that last changed before it, so an old index would
+// look fresh.
+function lastBuild(relPath) {
   try {
-    const out = execFileSync(
-      "git",
-      ["log", "-1", "--format=%cI", "--", relPath],
-      { cwd: ROOT, encoding: "utf-8" }
-    ).trim();
-    return out || null;
+    if (git("status", "--porcelain", "--", relPath)) return { unknown: "rebuilt locally, not committed" };
+    if (git("rev-parse", "--is-shallow-repository") === "true") return { unknown: "shallow clone" };
+    return { iso: git("log", "-1", "--format=%cI", "--", relPath) };
   } catch {
-    return null;
+    return { unknown: "git is not available here" };
   }
 }
 
@@ -78,22 +80,22 @@ function main() {
   }
 
   const { model, dimensions, count } = readScalarHeader(META_ABS);
-  const committedISO = lastCommitISO(META_REL);
+  const { iso, unknown } = lastBuild(META_REL);
 
   console.log("Ask-the-Atlas chunk store — data/chunks-meta.json");
   console.log(`  Embedding model:  ${model ?? "(unknown)"}`);
   console.log(`  Dimensions:       ${dimensions ?? "(unknown)"}`);
   console.log(`  Chunk count:      ${count ?? "(unknown)"}`);
 
-  if (!committedISO) {
-    console.log("  Last build (git): (uncommitted — no commit touches this file yet)");
+  if (unknown) {
+    console.log(`  Last build (git): (unknown — ${unknown})`);
     console.log("WARNING: cannot determine build date from git; treat freshness as unknown.");
     return;
   }
 
-  const built = new Date(committedISO);
+  const built = new Date(iso);
   const days = Math.floor((Date.now() - built.getTime()) / 86_400_000);
-  console.log(`  Last build (git): ${committedISO}`);
+  console.log(`  Last build (git): ${iso}`);
   console.log(`  Days since build: ${days}`);
 
   if (days > STALE_DAYS) {

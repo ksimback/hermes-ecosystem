@@ -18,4 +18,6 @@ test('curator security reviews are not published in catalog or rendered surfaces
  assert.ok(!feature.textContent.includes('Security note:'));
  assert.ok(!read('llms-full.txt').includes('Security note: Atlas reviewed'));
  assert.ok(!read('llms-full.txt').includes('Security note: Basic static screen:'));
+ // Copied whole into llms-full.txt and the chatbot corpus.
+ assert.doesNotMatch(read('ECOSYSTEM.md'),/security-review\.md|\bWARN\b/);
 });

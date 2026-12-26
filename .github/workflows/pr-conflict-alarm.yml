@@ -32,25 +32,37 @@ jobs:
             const { owner, repo } = context.repo;
             const MARKER = 'pr-conflict-alarm';
             const query = `
-              query($owner: String!, $repo: String!) {
+              query($owner: String!, $repo: String!, $cursor: String) {
                 repository(owner: $owner, name: $repo) {
-                  pullRequests(states: OPEN, first: 100) {
+                  pullRequests(states: OPEN, first: 100, after: $cursor) {
+                    pageInfo { hasNextPage endCursor }
                     nodes {
                       number
                       mergeable
                       headRefOid
-                      comments(last: 50) { nodes { body } }
+                      comments(last: 100) { nodes { body } }
                     }
                   }
                 }
               }`;
 
+            async function openPulls() {
+              const pulls = [];
+              let cursor = null;
+              do {
+                const { repository } = await github.graphql(query, { owner, repo, cursor });
+                pulls.push(...repository.pullRequests.nodes);
+                const { hasNextPage, endCursor } = repository.pullRequests.pageInfo;
+                cursor = hasNextPage ? endCursor : null;
+              } while (cursor);
+              return pulls;
+            }
+
             // GitHub computes mergeability lazily: the first read after main
             // moves returns UNKNOWN and kicks off the computation.
             let prs = [];
             for (let attempt = 1; attempt <= 4; attempt++) {
-              const data = await github.graphql(query, { owner, repo });
-              prs = data.repository.pullRequests.nodes;
+              prs = await openPulls();
               if (!prs.some(pr => pr.mergeable === 'UNKNOWN')) break;
               await new Promise(r => setTimeout(r, 10000));
             }

@@ -14,14 +14,16 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: 'Specific repo-suggestion issue to validate (leave blank to run recovery)'
+        description: 'Issue numbers to validate, comma-separated (leave blank to run recovery)'
         required: false
         type: string
 
 # Serialize validation runs. Without this, two concurrent submissions create
 # PRs that both branch from the same main SHA; merging the first leaves the
 # second in conflict (no auto-rebase). PRs #193/#196 hit this on 2026-05-15
-# and required manual close + re-label to recover.
+# and required manual close + re-label to recover. GitHub keeps only one
+# pending run per group and cancels the others; the daily recovery run picks up
+# submissions lost that way.
 concurrency:
   group: validate-repo-suggestion
   cancel-in-progress: false
@@ -35,84 +37,69 @@ jobs:
       issues: write
       contents: write
       pull-requests: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        issue: ${{ fromJSON(format('[{0}]', github.event.issue.number || inputs.issue_number)) }}
+    env:
+      SOURCE_ISSUE_NUMBER: ${{ matrix.issue }}
 
     steps:
-      - name: Load source issue
-        uses: actions/github-script@v8
-        env:
-          REQUESTED_ISSUE_NUMBER: ${{ inputs.issue_number }}
+      # main, not the event's commit: a queued run must see entries that merged
+      # while it waited.
+      - name: Checkout
+        uses: actions/checkout@v5
         with:
-          script: |
-            let issue = context.payload.issue;
-            const requested = (process.env.REQUESTED_ISSUE_NUMBER || '').trim();
-
-            if (!issue && requested) {
-              const issueNumber = Number(requested);
-              if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
-                core.setFailed(`Invalid issue_number input: ${requested}`);
-                return;
-              }
-              const response = await github.rest.issues.get({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issueNumber
-              });
-              issue = response.data;
-            }
-
-            if (!issue || issue.pull_request) {
-              core.setFailed('A repository issue is required');
-              return;
-            }
-
-            core.exportVariable('SOURCE_ISSUE_NUMBER', String(issue.number));
-            core.exportVariable('SOURCE_ISSUE_TITLE', issue.title || '');
-            core.exportVariable('SOURCE_ISSUE_BODY', issue.body || '');
-            core.exportVariable(
-              'SOURCE_ISSUE_LABELS',
-              JSON.stringify((issue.labels || []).map(label => typeof label === 'string' ? label : label.name))
-            );
-            console.log(`Loaded issue #${issue.number}: ${issue.title}`);
+          ref: main
 
       - name: Decide whether this issue is a repo submission
         id: gate
         uses: actions/github-script@v8
         with:
           script: |
-            const title = process.env.SOURCE_ISSUE_TITLE || '';
-            const body = process.env.SOURCE_ISSUE_BODY || '';
-            const labels = JSON.parse(process.env.SOURCE_ISSUE_LABELS || '[]');
-            const titleMatches = /^\s*(?:\[(?:repo|submission|suggest a repo)\]|suggest(?:ion)?\b|add\b)/i.test(title);
-            const repoUrls = [...new Set(
-              [...body.matchAll(/https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+/g)]
-                .map(match => match[0].replace(/\/$/, ''))
-            )];
-            const hasGitHubRepo = repoUrls.length > 0;
-            const multiRepo = repoUrls.length > 1;
-            const labelMatches = labels.includes('repo-suggestion');
-            const shouldRun = !multiRepo && (labelMatches || (titleMatches && hasGitHubRepo));
+            const { submittedRepos } = await import(`file://${process.env.GITHUB_WORKSPACE}/lib/repo-submission.js`);
+            const { data: issue } = await github.rest.issues.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(process.env.SOURCE_ISSUE_NUMBER)
+            });
+            if (issue.pull_request) {
+              core.setFailed('A repository issue is required');
+              return;
+            }
+            // The issue form fires both `opened` and `labeled`; the first run may
+            // already have merged the repo and closed the issue.
+            if (issue.state === 'closed') {
+              console.log(`Issue #${issue.number} is closed; nothing to validate.`);
+              return;
+            }
 
-            core.setOutput('should_run', shouldRun ? 'true' : 'false');
-            core.setOutput('has_label', labelMatches ? 'true' : 'false');
-            core.setOutput('multi_repo', multiRepo ? 'true' : 'false');
-            console.log(`title=${title}, titleMatches=${titleMatches}, repoCount=${repoUrls.length}, labelMatches=${labelMatches}, multiRepo=${multiRepo}, shouldRun=${shouldRun}`);
+            const hasLabel = issue.labels.some(label => label.name === 'repo-suggestion');
+            const repos = submittedRepos(issue);
+            console.log(`#${issue.number} "${issue.title}": hasLabel=${hasLabel}, repos=${repos.map(repo => repo.key).join(', ') || 'none'}`);
+            if (repos.length === 0) {
+              if (hasLabel) core.setFailed('No valid GitHub URL found in the issue body');
+              return;
+            }
+
+            core.setOutput('has_label', hasLabel ? 'true' : 'false');
+            core.setOutput('multi_repo', repos.length > 1 ? 'true' : 'false');
+            core.setOutput('should_run', repos.length === 1 ? 'true' : 'false');
+            core.setOutput('repos', JSON.stringify(repos));
+            core.setOutput('owner', repos[0].owner);
+            core.setOutput('repo', repos[0].repo);
+            core.setOutput('category', issue.body.match(/### Suggested Category\s*\n\s*(.+)/)?.[1].trim() || 'Not sure');
 
       - name: Split multi-repo suggestion into atomic issues
         if: steps.gate.outputs.multi_repo == 'true'
         uses: actions/github-script@v8
+        env:
+          SUBMITTED_REPOS: ${{ steps.gate.outputs.repos }}
         with:
           script: |
-            const body = process.env.SOURCE_ISSUE_BODY || '';
+            const { submittedRepos } = await import(`file://${process.env.GITHUB_WORKSPACE}/lib/repo-submission.js`);
             const sourceNumber = Number(process.env.SOURCE_ISSUE_NUMBER);
-            const repoUrls = [...new Set(
-              [...body.matchAll(/https:\/\/github\.com\/([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)/g)]
-                .map(match => ({
-                  url: match[0].replace(/\/$/, ''),
-                  key: match[1].replace(/\/$/, '').toLowerCase()
-                }))
-                .map(repo => JSON.stringify(repo))
-            )].map(repo => JSON.parse(repo));
-
             const { data: file } = await github.rest.repos.getContent({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -130,7 +117,7 @@ jobs:
             const created = [];
             const skipped = [];
 
-            for (const candidate of repoUrls) {
+            for (const candidate of JSON.parse(process.env.SUBMITTED_REPOS)) {
               if (catalogKeys.has(candidate.key)) {
                 skipped.push(`${candidate.key} (already cataloged)`);
                 continue;
@@ -138,7 +125,7 @@ jobs:
               const duplicate = existing.find(issue =>
                 !issue.pull_request &&
                 issue.number !== sourceNumber &&
-                String(issue.body || '').toLowerCase().includes(candidate.url.toLowerCase())
+                submittedRepos(issue).some(repo => repo.key === candidate.key)
               );
               if (duplicate) {
                 skipped.push(`${candidate.key} (tracked in #${duplicate.number})`);
@@ -151,12 +138,23 @@ jobs:
                 title: `[Repo] ${owner}/${repo} (split from #${sourceNumber})`,
                 body: `Repository: ${candidate.url}\n\nAutomatically split from multi-repository suggestion #${sourceNumber} so each repository receives an independent validation result.`
               });
-              created.push(`#${child.number} (${candidate.key})`);
+              created.push({ number: child.number, key: candidate.key });
+            }
+
+            // Issues opened with GITHUB_TOKEN start no workflow of their own.
+            if (created.length > 0) {
+              await github.rest.actions.createWorkflowDispatch({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                workflow_id: 'validate-repo-suggestion.yml',
+                ref: 'main',
+                inputs: { issue_number: created.map(child => child.number).join(',') }
+              });
             }
 
             const summary = [
               'Split this multi-repository suggestion into atomic validation issues.',
-              created.length ? `Created: ${created.join(', ')}` : 'Created: none',
+              created.length ? `Created: ${created.map(child => `#${child.number} (${child.key})`).join(', ')}` : 'Created: none',
               skipped.length ? `Skipped: ${skipped.join(', ')}` : 'Skipped: none'
             ].join('\n\n');
             await github.rest.issues.createComment({
@@ -187,41 +185,11 @@ jobs:
             });
             console.log(`Labeled #${process.env.SOURCE_ISSUE_NUMBER} as repo-suggestion`);
 
-      - name: Checkout
-        if: steps.gate.outputs.should_run == 'true'
-        uses: actions/checkout@v5
-
       - name: Setup Node
         if: steps.gate.outputs.should_run == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: '22'
-
-      - name: Extract repo URL from issue body
-        if: steps.gate.outputs.should_run == 'true'
-        id: extract
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const body = process.env.SOURCE_ISSUE_BODY || '';
-
-            const urlMatch = body.match(/https:\/\/github\.com\/([a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+)/);
-            if (!urlMatch) {
-              core.setFailed('No valid GitHub URL found in the issue body');
-              return;
-            }
-
-            const repoPath = urlMatch[1].replace(/\/$/, '');
-            const [owner, repo] = repoPath.split('/');
-
-            const catMatch = body.match(/### Suggested Category\s*\n\s*(.+)/);
-            const category = catMatch ? catMatch[1].trim() : 'Not sure';
-
-            core.setOutput('owner', owner);
-            core.setOutput('repo', repo);
-            core.setOutput('category', category);
-
-            console.log(`Extracted: ${owner}/${repo}, category: ${category}`);
 
       - name: Fetch repo metadata from GitHub API
         if: steps.gate.outputs.should_run == 'true'
@@ -231,8 +199,8 @@ jobs:
           # Pass via env (not `${{ }}` interpolated into the script body) so an
           # issue-derived value can never be injected as code. Matches the
           # pattern used by the validate/create-PR steps below.
-          REPO_OWNER: ${{ steps.extract.outputs.owner }}
-          REPO_NAME: ${{ steps.extract.outputs.repo }}
+          REPO_OWNER: ${{ steps.gate.outputs.owner }}
+          REPO_NAME: ${{ steps.gate.outputs.repo }}
         with:
           script: |
             const owner = process.env.REPO_OWNER;
@@ -248,7 +216,11 @@ jobs:
               core.setOutput('canonical_owner', data.owner.login);
               core.setOutput('canonical_repo', data.name);
               core.setOutput('stars', data.stargazers_count);
-              core.setOutput('description', data.description || 'No description');
+              const description = (data.description || '').trim();
+              core.setOutput('description', description);
+              // Submitter-controlled text: a code span keeps mentions, issue
+              // references and closing keywords from taking effect.
+              core.setOutput('description_md', description ? `\`${description.replace(/[\s`|]+/g, ' ')}\`` : 'None');
               core.setOutput('language', data.language || 'Unknown');
               core.setOutput('license', data.license?.spdx_id || 'None');
               core.setOutput('created_at', data.created_at);
@@ -314,6 +286,16 @@ jobs:
               core.setOutput('inferred_category', category);
               console.log(`${owner}/${repo}: ${data.stargazers_count} stars, ${data.language}, category: ${category}`);
             } catch (e) {
+              if (e.status !== 404) {
+                core.setFailed(`Could not read ${owner}/${repo}: ${e.message}`);
+                return;
+              }
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: Number(process.env.SOURCE_ISSUE_NUMBER),
+                body: `GitHub returned 404 for https://github.com/${owner}/${repo}. If the link is wrong or the repo is private, fix that and edit this issue to run the check again.`
+              });
               core.setFailed(`Repo not found: ${owner}/${repo}`);
             }
 
@@ -329,6 +311,7 @@ jobs:
           REPO_UPDATED: ${{ steps.metadata.outputs.updated_at }}
           REPO_IS_FORK: ${{ steps.metadata.outputs.is_fork }}
           REPO_DESC: ${{ steps.metadata.outputs.description }}
+          REPO_DESC_MD: ${{ steps.metadata.outputs.description_md }}
           REPO_LANGUAGE: ${{ steps.metadata.outputs.language }}
           REPO_LICENSE: ${{ steps.metadata.outputs.license }}
           REPO_HTML_URL: ${{ steps.metadata.outputs.html_url }}
@@ -346,24 +329,18 @@ jobs:
             const readmeSnippet = (process.env.REPO_README || '').toLowerCase();
             const hermesLaunch = new Date('2025-07-22');
 
-            const issues = [];
             const warnings = [];
 
             const fs = require('fs');
             const repos = JSON.parse(fs.readFileSync('data/repos.json', 'utf-8'));
-            const alreadyExists = repos.some(r => r.owner === owner && r.repo === repo);
-            if (alreadyExists) {
-              issues.push(`Already in the ecosystem map`);
-            }
+            const key = `${owner}/${repo}`.toLowerCase();
+            const alreadyExists = repos.some(r => `${r.owner}/${r.repo}`.toLowerCase() === key);
 
             if (isFork) {
               warnings.push(`This is a fork — we only include forks with meaningful changes`);
             }
             if (stars === 0) {
               warnings.push(`0 stars — we generally require at least 1 star`);
-            }
-            if (description === 'No description') {
-              warnings.push(`No description set on the repo`);
             }
             if (createdAt < hermesLaunch) {
               warnings.push(`Created before Hermes Agent launch (${createdAt.toISOString().slice(0,10)})`);
@@ -375,21 +352,21 @@ jobs:
             // a product pitch but whose topics/README make the relationship
             // obvious.
             const haystack = [
-              (description || '').toLowerCase(),
+              description.toLowerCase(),
               topics,
               readmeSnippet,
             ].join(' ');
-            const mentionsHermes = haystack.includes('hermes') || haystack.includes('nous');
+            const mentionsHermes = /hermes|\bnous/.test(haystack);
             if (!mentionsHermes) {
               warnings.push(`Description, topics, and README don't mention "hermes" or "nous" — may not be related`);
             }
 
-            const passed = issues.length === 0;
+            // The catalog shows the GitHub description, so a listing needs one.
+            const passed = !alreadyExists && description !== '';
             const hasWarnings = warnings.length > 0;
-            const alreadyInAtlas = issues.some(i => i.includes('Already in the ecosystem map'));
 
             core.setOutput('passed', passed ? 'true' : 'false');
-            core.setOutput('already_in_atlas', alreadyInAtlas ? 'true' : 'false');
+            core.setOutput('already_in_atlas', alreadyExists ? 'true' : 'false');
             core.setOutput('has_warnings', hasWarnings ? 'true' : 'false');
 
             let report = `## Automated Validation Report\n\n`;
@@ -401,20 +378,19 @@ jobs:
             report += `| **Created** | ${process.env.REPO_CREATED} |\n`;
             report += `| **Last push** | ${process.env.REPO_UPDATED} |\n`;
             report += `| **Fork** | ${isFork} |\n`;
-            report += `| **Description** | ${description} |\n\n`;
+            report += `| **Description** | ${process.env.REPO_DESC_MD} |\n\n`;
 
-            if (issues.length > 0) {
-              report += `### Blocking Issues\n${issues.map(i => `- ${i}`).join('\n')}\n\n`;
-            }
             if (warnings.length > 0) {
               report += `### Warnings\n${warnings.map(w => `- ${w}`).join('\n')}\n\n`;
             }
-            if (passed && !hasWarnings) {
-              report += `### Result: PASS\nAll checks passed. A PR will be created to add this repo.\n`;
-            } else if (passed && hasWarnings) {
+            if (alreadyExists) {
+              report += `### Result: already listed\nThis repo is already in the ecosystem map, so this issue will be closed.\n`;
+            } else if (!passed) {
+              report += `### Result: BLOCKED\nThe repo has no description on GitHub, and its Atlas listing needs one. Add a description to the repo, then edit this issue to run the check again.\n`;
+            } else if (hasWarnings) {
               report += `### Result: PASS with warnings\nNo blocking issues, but a maintainer has to review the warnings above before this repo is listed. A draft PR will be created for that review.\n`;
             } else {
-              report += `### Result: BLOCKED\nThis repo cannot be auto-added due to the issues above. A maintainer will review manually.\n`;
+              report += `### Result: PASS\nAll checks passed. A PR will be created to add this repo.\n`;
             }
 
             core.setOutput('report', report);
@@ -426,12 +402,11 @@ jobs:
           REPORT: ${{ steps.validate.outputs.report }}
         with:
           script: |
-            const report = process.env.REPORT.replace(/\\n/g, '\n');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: Number(process.env.SOURCE_ISSUE_NUMBER),
-              body: report
+              body: process.env.REPORT
             });
 
       - name: Close issue if already in atlas
@@ -471,8 +446,9 @@ jobs:
           REPO_NAME: ${{ steps.metadata.outputs.canonical_repo }}
           REPO_STARS: ${{ steps.metadata.outputs.stars }}
           REPO_DESC: ${{ steps.metadata.outputs.description }}
+          REPO_DESC_MD: ${{ steps.metadata.outputs.description_md }}
           REPO_HTML_URL: ${{ steps.metadata.outputs.html_url }}
-          REPO_CATEGORY: ${{ steps.extract.outputs.category }}
+          REPO_CATEGORY: ${{ steps.gate.outputs.category }}
           INFERRED_CATEGORY: ${{ steps.metadata.outputs.inferred_category }}
           HAS_WARNINGS: ${{ steps.validate.outputs.has_warnings }}
           MERGE_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -539,11 +515,18 @@ jobs:
               return;
             }
 
+            let listingDescription = description;
+            if (description.length > 200) {
+              const cut = description.slice(0, 199);
+              const lastSpace = cut.lastIndexOf(' ');
+              listingDescription = `${cut.slice(0, lastSpace > 120 ? lastSpace : 199)}…`;
+            }
+
             const newRepo = {
               owner,
               repo,
               name: repo,
-              description: description.slice(0, 200),
+              description: listingDescription,
               stars,
               url: htmlUrl,
               official: owner === 'NousResearch',
@@ -560,7 +543,9 @@ jobs:
               return;
             }
 
-            const branch = `add-repo-${owner}-${repo}`.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+            // a-b/c and a/b-c would share a branch name without the hash.
+            const hash = require('crypto').createHash('sha256').update(dupKey).digest('hex').slice(0, 8);
+            const branch = `add-repo-${dupKey.replace(/[^a-z0-9-]/g, '-')}-${hash}`;
 
             const { data: ref } = await github.rest.git.getRef({
               owner: context.repo.owner,
@@ -622,7 +607,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `Add ${owner}/${repo} (${stars} stars) to ${category}`,
-              body: `Adds [${owner}/${repo}](${htmlUrl}) to the ecosystem map.\n\n**Stars:** ${stars}\n**Category:** ${category}\n**Description:** ${description}\n\nCloses #${process.env.SOURCE_ISSUE_NUMBER}\n\n> Note: This PR only updates repos.json. The HTML map will need a manual update to include the new chip, or will be picked up in the next full refresh.`,
+              body: `Adds [${owner}/${repo}](${htmlUrl}) to the ecosystem map.\n\n**Stars:** ${stars}\n**Category:** ${category}\n**Description:** ${process.env.REPO_DESC_MD}\n\nCloses #${process.env.SOURCE_ISSUE_NUMBER}`,
               head: branch,
               base: 'main',
               draft: needsReview
@@ -776,8 +761,7 @@ jobs:
             }
 
             if (mergedByWorkflow) {
-              // A merge made with GITHUB_TOKEN does not fire a push-triggered
-              // workflow. Start the deterministic site refresh explicitly.
+              // The merge commit carries [skip ci], so start the site rebuild here.
               await github.rest.actions.createWorkflowDispatch({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -797,10 +781,8 @@ jobs:
               body: `PR created: #${pr.number}\n\nOnce merged, this repo will appear in the ecosystem map.${mergeNote}`
             });
 
-            // GitHub does not reliably apply `Closes #...` from PR bodies when
-            // a GITHUB_TOKEN-authored PR is squash-merged by the same token.
-            // Close the source issue explicitly after the merge succeeds so
-            // the public backlog reflects the actual catalog state promptly.
+            // Close the source issue here rather than relying on GitHub to act on
+            // the `Closes #...` line of a bot-merged PR.
             if (mergedByWorkflow) {
               await github.rest.issues.update({
                 owner: context.repo.owner,

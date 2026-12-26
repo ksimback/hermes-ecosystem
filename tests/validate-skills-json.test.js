@@ -155,6 +155,32 @@ test("rejects a future updatedAt", () => {
   assert.ok(errors.some((e) => /is in the future/.test(e)));
 });
 
+test("rejects an updatedAt that is not a calendar date", () => {
+  for (const updatedAt of ["2026-02-31", "2025-99-99", "Aug 20", undefined]) {
+    const errors = validateSkills({ ...makeSkillsData(), updatedAt }, repos, existingUseCases);
+    assert.deepEqual(errors, ["updatedAt must be a YYYY-MM-DD date string"]);
+  }
+});
+
+test("rejects a non-boolean topPick", () => {
+  const data = makeSkillsData();
+  data.skills[0].topPick = "true";
+  assert.deepEqual(validateSkills(data, repos, existingUseCases), [
+    "skills[acme/coder-skill] topPick, when present, must be a boolean",
+  ]);
+});
+
+test("listing a group twice does not count as two skills", () => {
+  const data = makeSkillsData();
+  data.skills[0].useCases = ["coding", "coding"];
+  data.skills[1].useCases = ["writing"];
+  const errors = validateSkills(data, repos, existingUseCases);
+  assert.deepEqual(errors, [
+    'skills[acme/coder-skill] useCases lists "coding" more than once',
+    "useCases[coding] has only 1 skill(s) referencing it — needs at least 2",
+  ]);
+});
+
 test("rejects a skill of type 'skill' missing install", () => {
   const data = makeSkillsData();
   delete data.skills[0].install;

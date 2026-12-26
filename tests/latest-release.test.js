@@ -49,6 +49,8 @@ test("findLatestReleaseFromMarkdownFiles chooses newest Published date", () => {
 
 test("detectLatestReleaseQuery catches newest/latest what's-new questions", () => {
   assert.equal(detectLatestReleaseQuery("what's new in the latest hermes release?"), true);
+  assert.equal(detectLatestReleaseQuery("what's new in Hermes?"), true);
+  assert.equal(detectLatestReleaseQuery("what\u2019s new in Hermes?"), true, "phones type a curly apostrophe");
   assert.equal(detectLatestReleaseQuery("what changed in the newest release"), true);
   assert.equal(detectLatestReleaseQuery("how do I install Hermes?"), false);
 });

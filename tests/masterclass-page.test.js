@@ -1,14 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { JSDOM } from "jsdom";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf-8");
+import { loadPage, read } from "./pages.js";
+
 const masterclass = read("masterclass/index.html");
-const document = new JSDOM(masterclass).window.document;
+const document = loadPage("masterclass/index.html");
 
 const VIDEO_IDS = [
   "R3YOGfTBcQg",
@@ -56,21 +52,24 @@ test("Tonbi attribution and source links are prominent", () => {
   assert.ok(masterclass.includes("https://x.com/tonbistudio"));
 });
 
-test("shared navigation exposes Masterclass and uses compact theme icons", () => {
+test("shared navigation links every hub and uses compact theme icons", () => {
   const repos = JSON.parse(read("data/repos.json"));
   const samples = [
     "index.html",
     "guide/index.html",
     "lists/index.html",
     "reports/index.html",
+    "skills/index.html",
+    "use-cases/index.html",
     `projects/${repos[0].owner}/${repos[0].repo}.html`,
     "masterclass/index.html",
   ];
 
   for (const rel of samples) {
-    const html = read(rel);
-    assert.ok(html.includes('href="/masterclass/"'), `${rel} links Masterclass`);
-    const doc = new JSDOM(html).window.document;
+    const doc = loadPage(rel);
+    for (const href of ["/masterclass/", "/skills/", "/plugins/", "/ecosystem/"]) {
+      assert.ok(doc.querySelector(`.mast-nav a[href="${href}"]`), `${rel} nav links ${href}`);
+    }
     const toggle = doc.querySelector("#theme-toggle");
     assert.ok(toggle, `${rel} has a theme toggle`);
     assert.equal(toggle.querySelectorAll("svg").length, 2, `${rel} uses two theme icons`);
@@ -82,6 +81,6 @@ test("CSP explicitly allows only the privacy-enhanced YouTube frame origin", () 
   const vercel = JSON.parse(read("vercel.json"));
   const staticHeaders = vercel.headers.find((entry) => entry.source === "/((?!api/).*)");
   const csp = staticHeaders?.headers.find((header) => header.key === "Content-Security-Policy")?.value;
-  assert.ok(csp?.includes("frame-src https://www.youtube-nocookie.com"));
-  assert.ok(!csp?.includes("frame-src https://www.youtube.com"));
+  const frameSrc = csp.split(";").map((directive) => directive.trim()).filter((directive) => directive.startsWith("frame-src"));
+  assert.deepEqual(frameSrc, ["frame-src https://www.youtube-nocookie.com"]);
 });

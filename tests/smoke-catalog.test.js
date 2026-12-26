@@ -26,11 +26,21 @@ test("expectedCatalogCounts leaves out additions whose page is not built yet", (
 test("expectedCatalogCounts keeps counting removals the deployment still renders", () => {
   const { total, byCat } = expectedCatalogCounts({
     repos,
-    removals: [{ path: "/projects/d/gone", category: "Skills" }, { path: "/projects/e/unlinked", category: null }],
+    removals: ["/projects/d/gone", "/projects/e/unlinked"],
+    renderedCategories: new Map([["/projects/d/gone", "Skills"]]),
   });
   assert.equal(total, 5);
   // A removal whose section could not be found still counts toward the total.
   assert.equal(byCat.get("Skills"), 3);
+});
+
+test("expectedCatalogCounts counts a recategorised entry where the deployment still renders it", () => {
+  const { total, byCat } = expectedCatalogCounts({
+    repos,
+    renderedCategories: new Map([["/projects/b/two", "Memory"]]),
+  });
+  assert.equal(total, 3);
+  assert.deepEqual([...byCat], [["Skills", 1], ["Memory", 2]]);
 });
 
 test("findPendingRemovals reports pages with no catalog entry, case-insensitively", () => {

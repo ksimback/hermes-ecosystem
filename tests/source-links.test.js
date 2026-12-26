@@ -21,6 +21,17 @@ test("preserves nested docs paths", () => {
   assert.equal(r.label, "Credential Pools");
 });
 
+test("section landing pages are cited by section, not as \"Index\"", () => {
+  assert.deepEqual(resolveSourceUrl("research/docs/user-guide/messaging/index.md"), {
+    url: "https://hermes-agent.nousresearch.com/docs/user-guide/messaging",
+    label: "Messaging",
+    kind: "Hermes docs",
+  });
+  const home = resolveSourceUrl("research/docs/index.md");
+  assert.equal(home.url, "https://hermes-agent.nousresearch.com/docs");
+  assert.equal(home.label, "Hermes Agent docs");
+});
+
 test("maps Atlas guide and use-case sources to their published pages", () => {
   assert.equal(resolveSourceUrl("guide/").url, "https://hermesatlas.com/guide/");
   assert.equal(

@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GitHubApiError, GitHubClient, waitForMergeability } from "../lib/github-client.js";
 import {
   latestStableRelease,
   planReleaseBatch,
@@ -13,104 +14,13 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-export class GitHubApiError extends Error {
-  constructor(message, status, responseBody) {
-    super(message);
-    this.name = "GitHubApiError";
-    this.status = status;
-    this.responseBody = responseBody;
-  }
-}
-
-export class GitHubClient {
-  constructor({
-    token,
-    fetchImpl = fetch,
-    sleepImpl = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-    maxReadAttempts = 4,
-    retryDelayMs = 1000,
-  }) {
-    this.token = token;
-    this.fetchImpl = fetchImpl;
-    this.sleepImpl = sleepImpl;
-    this.maxReadAttempts = maxReadAttempts;
-    this.retryDelayMs = retryDelayMs;
-  }
-
-  async request(method, apiPath, body, { retryableRead = false } = {}) {
-    const normalizedMethod = method.toUpperCase();
-    const attempts = normalizedMethod === "GET" || retryableRead ? this.maxReadAttempts : 1;
-
-    for (let attempt = 1; attempt <= attempts; attempt++) {
-      let response;
-      try {
-        response = await this.fetchImpl(`https://api.github.com${apiPath}`, {
-          method: normalizedMethod,
-          headers: {
-            Accept: "application/vnd.github+json",
-            Authorization: `Bearer ${this.token}`,
-            "Content-Type": "application/json",
-            "User-Agent": "hermes-atlas-release-sync",
-            "X-GitHub-Api-Version": "2022-11-28",
-          },
-          body: body === undefined ? undefined : JSON.stringify(body),
-        });
-      } catch (error) {
-        if (attempt >= attempts) throw error;
-        const delay = this.retryDelayMs * attempt;
-        console.warn(`GitHub read failed — retrying in ${delay}ms (attempt ${attempt + 1}/${attempts})`);
-        await this.sleepImpl(delay);
-        continue;
-      }
-
-      const text = await response.text();
-      let data = null;
-      if (text) {
-        try {
-          data = JSON.parse(text);
-        } catch {
-          data = text;
-        }
-      }
-      if (response.ok) return data;
-
-      const message = data && typeof data === "object" ? data.message : text;
-      const error = new GitHubApiError(
-        `${normalizedMethod} ${apiPath} failed (${response.status}): ${message}`,
-        response.status,
-        data,
-      );
-      const retryable = response.status === 429 || response.status >= 500;
-      if (!retryable || attempt >= attempts) throw error;
-
-      const retryAfterSeconds = Number(response.headers?.get?.("retry-after"));
-      const delay = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
-        ? retryAfterSeconds * 1000
-        : this.retryDelayMs * attempt;
-      console.warn(
-        `GitHub returned ${response.status} — retrying read in ${delay}ms ` +
-        `(attempt ${attempt + 1}/${attempts})`,
-      );
-      await this.sleepImpl(delay);
-    }
-  }
-}
-
-function walkMarkdown(dir) {
-  const files = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const absolute = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...walkMarkdown(absolute));
-    else if (entry.isFile() && entry.name.endsWith(".md")) files.push(absolute);
-  }
-  return files;
-}
-
 function readResearchFiles(root = ROOT) {
-  return walkMarkdown(path.join(root, "research")).map((absolute) => ({
-    path: path.relative(root, absolute).split(path.sep).join("/"),
-    content: fs.readFileSync(absolute, "utf-8"),
-  }));
+  return fs.readdirSync(path.join(root, "research"), { recursive: true })
+    .filter((file) => file.endsWith(".md"))
+    .map((file) => ({
+      path: `research/${file.split(path.sep).join("/")}`,
+      content: fs.readFileSync(path.join(root, "research", file), "utf-8"),
+    }));
 }
 
 function readLatestRelease(root = ROOT) {
@@ -166,7 +76,11 @@ export async function listOpenPulls(client, repository) {
     },
     { retryableRead: true },
   );
-  return (result?.data?.repository?.pullRequests?.nodes || []).map((pull) => ({
+  // GraphQL reports failures as HTTP 200 with an errors array.
+  if (!result?.data?.repository) {
+    throw new GitHubApiError(`GraphQL pull listing failed: ${JSON.stringify(result?.errors)}`, 502);
+  }
+  return result.data.repository.pullRequests.nodes.map((pull) => ({
     number: pull.number,
     title: pull.title,
     state: pull.state?.toLowerCase(),
@@ -187,7 +101,6 @@ async function closeTrackedReleasePrs(client, repository, trackedTags, { exclude
     await client.request("PATCH", `/repos/${repository}/pulls/${pr.number}`, { state: "closed" });
     console.log(`Closed superseded release PR #${pr.number} (${tag})`);
   }
-  return pulls;
 }
 
 async function createOrMoveBranch(client, repository, branch, sha) {
@@ -205,22 +118,6 @@ async function createOrMoveBranch(client, repository, branch, sha) {
   }
 }
 
-async function waitForMergeability(client, repository, pullNumber) {
-  let pull = null;
-  for (let attempt = 1; attempt <= 12; attempt++) {
-    pull = await client.request("GET", `/repos/${repository}/pulls/${pullNumber}`);
-    if (pull.mergeable !== null) return pull;
-    await new Promise((resolve) => setTimeout(resolve, 5000));
-  }
-  throw new Error(`PR #${pullNumber} mergeability did not settle (last state: ${pull?.mergeable_state})`);
-}
-
-function setOutput(name, value) {
-  const outputFile = process.env.GITHUB_OUTPUT;
-  if (outputFile) fs.appendFileSync(outputFile, `${name}=${value}\n`);
-  console.log(`${name}=${value}`);
-}
-
 export async function syncReleases({
   client,
   repository,
@@ -233,19 +130,27 @@ export async function syncReleases({
   const upstreamLatest = latestStableRelease(upstreamReleases);
   const result = await ingestPlannedReleases({ client, mergeClient, repository, plan, upstreamLatest, latestReleaseData });
 
-  // Ingest what is recognizable first, then fail the run so the workflow
-  // escalates instead of reporting a healthy "no missing releases".
+  // Ingest what is usable first, then fail the run so the workflow alert opens
+  // instead of the run reporting a healthy "no missing releases".
+  const problems = [];
   if (plan.unrecognized.length > 0) {
-    throw new Error(
+    problems.push(
       `Upstream published ${plan.unrecognized.length} stable release(s) with an unrecognized tag format: ` +
       `${plan.unrecognized.map((release) => release.tag_name || "(no tag)").join(", ")}. ` +
       "They were NOT ingested — update the release tag pattern in lib/release-sync.js.",
     );
   }
+  if (plan.withoutNotes.length > 0) {
+    problems.push(
+      `No usable release notes for ${plan.withoutNotes.map((release) => release.tag_name).join(", ")}; NOT ingested. ` +
+      "Later runs skip a release once a newer one is ingested, so add its notes by hand if they matter.",
+    );
+  }
+  if (problems.length > 0) throw new Error(problems.join("\n"));
   return result;
 }
 
-async function ingestPlannedReleases({ client, mergeClient = client, repository, plan, upstreamLatest, latestReleaseData }) {
+async function ingestPlannedReleases({ client, mergeClient, repository, plan, upstreamLatest, latestReleaseData }) {
   if (plan.documents.length === 0) {
     try {
       await closeTrackedReleasePrs(client, repository, plan.trackedTags);
@@ -266,10 +171,6 @@ async function ingestPlannedReleases({ client, mergeClient = client, repository,
       );
       await dispatchRebuild(client, repository);
     }
-    setOutput("new_release", "false");
-    setOutput("merged", "false");
-    setOutput("rebuild_dispatched", artifactStale ? "true" : "false");
-    setOutput("latest_tag", upstreamLatest?.tag_name || "");
     return { merged: false, documents: [], rebuildDispatched: Boolean(artifactStale) };
   }
 
@@ -327,7 +228,7 @@ async function ingestPlannedReleases({ client, mergeClient = client, repository,
       "",
       "This automation merges authoritative upstream release notes, then explicitly dispatches the RAG rebuild.",
     ].join("\n"),
-    head: existingPull?.head.ref || branch,
+    head: branch,
     base: "main",
   });
 
@@ -352,11 +253,7 @@ async function ingestPlannedReleases({ client, mergeClient = client, repository,
 
   await dispatchRebuild(client, repository);
 
-  setOutput("new_release", "true");
-  setOutput("merged", "true");
-  setOutput("rebuild_dispatched", "true");
-  setOutput("latest_tag", latestTag);
-  setOutput("pull_number", pull.number);
+  console.log(`Merged PR #${pull.number} (${tags.join(", ")}) and dispatched the knowledge-base rebuild`);
   return { merged: true, documents: plan.documents, pullNumber: pull.number };
 }
 
@@ -368,8 +265,7 @@ async function main() {
 
   // main is protected by a ruleset (PR + unit tests). The merge uses the
   // Hermes Atlas Bot app (MERGE_TOKEN), which is on the bypass list; the PR
-  // itself stays on GITHUB_TOKEN with [skip ci] on its commit so no pull_request run is held. [skip ci]
-  // keeps the merge commit from triggering push workflows, as before.
+  // itself stays on GITHUB_TOKEN.
   const client = new GitHubClient({ token });
   const mergeToken = process.env.MERGE_TOKEN;
   await syncReleases({ client, repository, mergeClient: mergeToken ? new GitHubClient({ token: mergeToken }) : client });

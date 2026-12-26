@@ -71,6 +71,16 @@ test("rejects owner/repo names outside the GitHub-safe charset", () => {
   ]);
 });
 
+test("rejects . and .. as owner or repo", () => {
+  for (const [field, value] of [["owner", ".."], ["owner", "."], ["repo", ".."], ["repo", "."]]) {
+    const entry = { ...validRepo, [field]: value };
+    entry.url = `https://github.com/${entry.owner}/${entry.repo}`;
+    assert.deepEqual(validateRepos([entry]), [
+      `[0] ${field} must not be a relative path segment: ${value}`,
+    ]);
+  }
+});
+
 test("rejects invalid category, URL, official, and stars values", () => {
   const badRepo = {
     ...validRepo,

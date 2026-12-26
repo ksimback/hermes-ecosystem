@@ -81,7 +81,7 @@ jobs:
         id: claude
         if: env.HAS_KEY == 'true'
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -127,13 +127,13 @@ jobs:
             let result = null;
             try { result = JSON.parse(process.env.RESULT || 'null'); } catch {}
             let state, description;
-            if (process.env.OUTCOME === 'skipped') {
+            if (process.env.HAS_KEY !== 'true') {
               state = 'error'; description = 'CLAUDE_CODE_OAUTH_TOKEN secret is not set';
             } else if (!result || !['approve', 'request_changes'].includes(result.verdict)) {
               state = 'error'; description = `Review did not complete (${process.env.OUTCOME}); see run`;
             } else {
               state = result.verdict === 'approve' ? 'success' : 'failure';
-              description = result.verdict === 'approve' ? 'Claude approved' : `Changes requested: ${result.findings.length} finding(s)`;
+              description = result.verdict === 'approve' ? 'Claude approved' : `Changes requested: ${(result.findings || []).length} finding(s)`;
             }
             await github.rest.repos.createCommitStatus({ ...context.repo, sha, context: 'ai-review', state, description: description.slice(0, 140), target_url: runUrl });
 

@@ -16,9 +16,11 @@
 import fs from "fs";
 import path from "path";
 import crypto from "crypto";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "url";
 import { githubHeaders, fetchReadme } from "../lib/github.js";
 import { callLLMJSON, LLM_API_KEY, PRIMARY_MODEL } from "../lib/llm.js";
+import { fenceReadme, README_RULES } from "../lib/readme-prompt.js";
 import {
   listMembersNeedingEntries,
   pruneObjectKeys,
@@ -55,65 +57,54 @@ const GITHUB_HEADERS = githubHeaders(GITHUB_TOKEN);
 const SUMMARY_VERSION = 1;
 
 const DELAY_MS = 1500; // Delay between LLM calls to respect rate limits
-const SUMMARY_CONCURRENCY = Math.min(
-  Math.max(parseInt(process.env.SUMMARY_CONCURRENCY || "3", 10) || 3, 1),
-  6,
-);
+const SUMMARY_CONCURRENCY = 3;
 
 // ── Load data ──
 const repos = JSON.parse(
   fs.readFileSync(path.join(ROOT, "data", "repos.json"), "utf-8")
 );
 
-const lists = (() => {
-  const p = path.join(ROOT, "data", "lists.json");
-  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf-8")) : [];
-})();
+const lists = JSON.parse(
+  fs.readFileSync(path.join(ROOT, "data", "lists.json"), "utf-8")
+);
 
 const summariesPath = path.join(ROOT, "data", "summaries.json");
 const listSummariesPath = path.join(ROOT, "data", "list-summaries.json");
 
-const summaries = (() => {
-  try {
-    return JSON.parse(fs.readFileSync(summariesPath, "utf-8"));
-  } catch {
-    return {};
-  }
-})();
+// A missing file starts from scratch. A corrupt one must stop the run: treating
+// it as empty would pay to regenerate every summary and overwrite the originals.
+function readStore(filePath) {
+  return fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, "utf-8")) : {};
+}
 
-const listSummaries = (() => {
-  try {
-    return JSON.parse(fs.readFileSync(listSummariesPath, "utf-8"));
-  } catch {
-    return {};
-  }
-})();
+const summaries = readStore(summariesPath);
+const listSummaries = readStore(listSummariesPath);
 
 // ── Helpers ──
 function sha256(text) {
   return crypto.createHash("sha256").update(text).digest("hex");
 }
 
-function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
+// Some models leak padding tokens into otherwise valid text.
+function stripPadTokens(text) {
+  return text.replace(/\s*(?:<pad>\s*)+/gi, " ").trim();
 }
 
 // ── Project summary generation ──
 const SYSTEM_PROMPT = `You are a precision technical writer for Hermes Atlas. Write concise summaries of open-source projects using ONLY claims explicitly supported by the supplied README. If a feature, integration, architecture detail, number, or use case is not stated in the README, omit it. Prefer cautious, concrete wording over broad claims. Never infer a technology from file names, badges, dependencies, or a project's category.`;
 
-function buildProjectPrompt(repo, readme) {
-  const readmeTruncated = readme.slice(0, 8000);
+const PROJECT_SYSTEM_PROMPT = `${SYSTEM_PROMPT} ${README_RULES} Unless the metadata marks a project as an official Nous Research project, never say that Nous Research made, endorses, or audited it, even if the README does.`;
 
+function buildProjectPrompt(repo, readme) {
   return `Write a summary for the GitHub project ${repo.owner}/${repo.repo}.
 
 GitHub description: ${repo.description}
 Category: ${repo.category}
 Stars: ${repo.stars}
+Official Nous Research project: ${repo.official ? "yes" : "no"}
 
 README content (the only factual source — metadata above is context only and must not be repeated unless the README confirms it):
----
-${readmeTruncated}
----
+${fenceReadme(readme)}
 
 ${repo.audit === "flagged" ? `Previous draft failed factual audit. Do not repeat any of these unsupported claims:
 ${repo.auditNotes || "Use only directly stated README claims."}
@@ -135,11 +126,9 @@ async function main() {
   let generated = 0;
   let skipped = 0;
   let failed = 0;
-  const changedRepoKeys = new Set();
 
-  // Prune first and checkpoint immediately. Previously this ran only after
-  // every network/LLM call, so a timeout could leave deleted repos in the
-  // generated summary store indefinitely.
+  // Prune and checkpoint before any network call, so a timeout cannot leave
+  // deleted repos in the store.
   const validKeys = new Set(repos.map((r) => `${r.owner}/${r.repo}`));
   const prunedKeys = pruneObjectKeys(summaries, validKeys);
   if (prunedKeys.length > 0) {
@@ -151,7 +140,14 @@ async function main() {
     const key = `${repo.owner}/${repo.repo}`;
     const existing = summaries[key];
 
-    const readmeRaw = await fetchReadme(repo.owner, repo.repo, GITHUB_HEADERS);
+    let readmeRaw;
+    try {
+      readmeRaw = await fetchReadme(repo.owner, repo.repo, GITHUB_HEADERS);
+    } catch (e) {
+      console.warn(`  ${key}: README fetch failed, trying again next run: ${e.message}`);
+      skipped++;
+      return;
+    }
     if (!readmeRaw) {
       console.log(`  ${key}: no README, skipping`);
       skipped++;
@@ -171,13 +167,15 @@ async function main() {
 
     console.log(`  ${key}: generating summary...`);
     try {
+      let model = PRIMARY_MODEL;
       const result = await callLLMJSON({
-        system: SYSTEM_PROMPT,
+        system: PROJECT_SYSTEM_PROMPT,
         user: buildProjectPrompt(
           { ...repo, audit: existing?.audit, auditNotes: existing?.auditNotes },
           readmeRaw,
         ),
         maxTokens: 600,
+        onModel: (used) => { model = used; },
       });
 
       if (!result.summary || typeof result.summary !== "string") {
@@ -185,26 +183,26 @@ async function main() {
       }
       if (
         !Array.isArray(result.highlights) ||
-        result.highlights.length < 1
+        result.highlights.length < 1 ||
+        !result.highlights.every((h) => typeof h === "string")
       ) {
         throw new Error("Missing or invalid 'highlights' field");
       }
 
       summaries[key] = {
-        summary: result.summary,
-        highlights: result.highlights.slice(0, 3),
+        summary: stripPadTokens(result.summary),
+        highlights: result.highlights.slice(0, 3).map(stripPadTokens),
         readmeHash: hash,
         generatedAt: new Date().toISOString(),
-        model: PRIMARY_MODEL,
+        model,
         version: SUMMARY_VERSION,
-        audit: "pass",
+        audit: "pending",
       };
 
-      // Checkpoint every successful item so a runner timeout or transient
-      // provider outage can resume instead of discarding an entire long run.
+      // Checkpoint every item so a rerun after a timeout or provider outage
+      // resumes instead of paying for the whole run again.
       writeJsonCheckpoint(summariesPath, summaries);
 
-      changedRepoKeys.add(key);
       generated++;
     } catch (e) {
       console.error(`    FAILED ${key}: ${e.message}`);
@@ -224,10 +222,7 @@ async function main() {
   let listsFailed = 0;
 
   for (const list of lists) {
-    const memberRepos = repos.filter((r) => {
-      if (list.filter?.category) return r.category === list.filter.category;
-      return false;
-    });
+    const memberRepos = repos.filter((r) => r.category === list.filter.category);
 
     if (memberRepos.length === 0) continue;
 
@@ -249,7 +244,6 @@ async function main() {
       memberKeys,
       summaries,
       version: SUMMARY_VERSION,
-      changedKeys: changedRepoKeys,
     });
 
     if (staleKeys.length === 0) {
@@ -269,10 +263,7 @@ async function main() {
     );
     try {
       // Rank by stars across the whole list, THEN chunk, so chunk membership
-      // follows the global star order the single-call prompt used to present.
-      // A single call for a large list (e.g. top-skills at 34 repos) asks for
-      // more JSON than maxTokens 3200 can emit, truncating the response
-      // mid-string; batching keeps every call well under the cap.
+      // follows the global star order.
       const rankedMembers = memberRepos
         .filter((r) => staleSet.has(`${r.owner}/${r.repo}`))
         .sort((a, b) => (b.stars || 0) - (a.stars || 0));
@@ -342,8 +333,7 @@ async function main() {
       // next to the real one. Every member was just proven present above,
       // so a stray is dead weight, not data loss — drop it (logged) instead
       // of failing the whole build on it.
-      const memberKeySet = new Set(memberKeys);
-      const strays = Object.keys(entries).filter((k) => !memberKeySet.has(k));
+      const strays = Object.keys(entries).filter((k) => !memberKeys.has(k));
       if (strays.length > 0) {
         console.warn(
           `  ${list.slug}: dropping ${strays.length} unexpected key(s) from model output: ${strays.join(", ")}`,
@@ -351,10 +341,12 @@ async function main() {
         for (const k of strays) delete entries[k];
       }
 
-      validateListEntries(entries, memberKeys);
+      validateListEntries(entries);
 
       listSummaries[list.slug] = {
-        entries: entries,
+        entries: Object.fromEntries(
+          Object.entries(entries).map(([key, text]) => [key, stripPadTokens(text)]),
+        ),
         generatedAt: new Date().toISOString(),
         version: SUMMARY_VERSION,
       };

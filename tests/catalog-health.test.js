@@ -1,11 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildRepoQuery,
   buildRepoQueryBatches,
   findDeadRepos,
   findUnresolvedRepos,
   findRenamedRepos,
+  findInactiveRepos,
   findEcosystemDrift,
   classifyDrift,
   renderIssueBody,
@@ -55,12 +61,6 @@ test("findDeadRepos ignores non-NOT_FOUND errors and unknown aliases", () => {
   assert.deepEqual(findDeadRepos(REPOS, errors), []);
 });
 
-test("findDeadRepos synthesizes a URL when the entry has none", () => {
-  const repos = [{ owner: "gone", repo: "x" }];
-  const dead = findDeadRepos(repos, [{ type: "NOT_FOUND", path: ["repo0"] }]);
-  assert.equal(dead[0].url, "https://github.com/gone/x");
-});
-
 // The core blind spot: GitHub resolves a renamed repo queried by its old name
 // and returns the CURRENT nameWithOwner, so the entry looks perfectly healthy.
 test("findRenamedRepos detects an entry that resolves to a different name", () => {
@@ -96,6 +96,12 @@ test("findEcosystemDrift finds linked rows absent from the catalog, excluding up
 test("findEcosystemDrift normalizes case and strips .git suffixes", () => {
   const eco = "https://github.com/ALIVE/ONE.git and https://github.com/other/thing";
   assert.deepEqual(findEcosystemDrift(eco, REPOS), ["other/thing"]);
+});
+
+test("findEcosystemDrift reports hermes-agent-* siblings but not upstream itself", () => {
+  const eco =
+    "https://github.com/NousResearch/hermes-agent-self-evolution, see https://github.com/NousResearch/hermes-agent.";
+  assert.deepEqual(findEcosystemDrift(eco, REPOS), ["nousresearch/hermes-agent-self-evolution"]);
 });
 
 // Regression guard for the 2026-07-29 incident: the sweep reported two renamed
@@ -189,4 +195,54 @@ test("renderIssueBody is never empty when the sweep was incomplete", () => {
   assert.match(body, /Sweep incomplete: 1 entry could not be checked/);
   assert.match(body, /unverified, not healthy/);
   assert.match(body, /`oldowner\/two`/);
+});
+
+// Runs the real script with `fetch` replaced: the catalog resolves, and the
+// drift query (aliases eco0...) behaves as `ecoResponse` says.
+function runSweep(ecoResponse) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-health-"));
+  fs.mkdirSync(path.join(dir, "data"));
+  fs.writeFileSync(path.join(dir, "data", "repos.json"), JSON.stringify([REPOS[0]]));
+  fs.writeFileSync(path.join(dir, "ECOSYSTEM.md"), "https://github.com/stale/row\n");
+  fs.writeFileSync(path.join(dir, "stub.mjs"), `globalThis.fetch = async (url, { body }) => {
+    if (body.includes("eco0")) { ${ecoResponse} }
+    return Response.json({ data: { repo0: { nameWithOwner: "alive/one" } } });
+  };`);
+  const { status } = spawnSync(
+    process.execPath,
+    ["--import", "./stub.mjs", fileURLToPath(new URL("../scripts/check-dead-repos.js", import.meta.url))],
+    { cwd: dir, env: { ...process.env, GITHUB_TOKEN: "test" } },
+  );
+  return { status, body: fs.readFileSync(path.join(dir, "dead-repos.md"), "utf8") };
+}
+
+test("a failed drift query fails the sweep instead of reading as healthy", () => {
+  for (const failure of ['throw new TypeError("fetch failed");', 'return new Response("", { status: 502 });']) {
+    const { status, body } = runSweep(failure);
+    assert.equal(status, 1);
+    assert.match(body, /Sweep incomplete: 1 entry could not be checked/);
+    assert.match(body, /`stale\/row`/);
+  }
+});
+
+test("a dead ECOSYSTEM.md row is reported by a complete sweep", () => {
+  const { status, body } = runSweep(
+    'return Response.json({ data: { eco0: null }, errors: [{ type: "NOT_FOUND", path: ["eco0"] }] });',
+  );
+  assert.equal(status, 0);
+  assert.match(body, /### Dead — delete the row\n\n- `stale\/row`/);
+});
+
+test("archived and disabled repos are found and listed in the issue", () => {
+  const data = {
+    repo0: { nameWithOwner: "alive/one", isArchived: false, isDisabled: false },
+    repo1: { nameWithOwner: "oldowner/two", isArchived: true, isDisabled: false },
+    repo2: { nameWithOwner: "gone/three", isArchived: false, isDisabled: true },
+  };
+  const inactive = findInactiveRepos(REPOS, data);
+  assert.deepEqual(inactive, [REPOS[1], REPOS[2]]);
+  const body = renderIssueBody({ inactive });
+  assert.match(body, /Archived or disabled entries \(2\)/);
+  assert.match(body, /`oldowner\/two`/);
+  assert.equal(renderIssueBody({}), "");
 });

@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  CATEGORY_SIGNALS,
   matchUseCases,
   inferCategory,
   buildUseCaseBlock,
@@ -19,11 +20,7 @@ const useCases = readJson("data/use-cases.json");
 const repos = readJson("data/repos.json");
 const repoIndex = new Map(repos.map((r) => [`${r.owner}/${r.repo}`, r]));
 
-test("Vercel explicitly bundles the curated use-case data for chat", () => {
-  const vercel = readJson("vercel.json");
-  const includeFiles = vercel.functions?.["api/*.js"]?.includeFiles;
-  assert.equal(includeFiles, "data/use-cases.json");
-
+test("chat imports the curated use-case data, so Vercel bundles it", () => {
   const chatSource = fs.readFileSync(path.join(ROOT, "api/chat.js"), "utf8");
   assert.match(chatSource, /import bundledUseCasesData from "\.\.\/data\/use-cases\.json"/);
   assert.match(chatSource, /matchUseCases\(message, bundledUseCasesData\)/);
@@ -69,6 +66,10 @@ test("an off-topic query matches nothing rather than guessing", () => {
   assert.deepEqual(matchUseCases("what is hermes agent", useCases), []);
 });
 
+test("repeating a generic word does not add up to a match", () => {
+  assert.deepEqual(matchUseCases("minecraft server mod: which server", useCases), []);
+});
+
 test("a single term carries a match only when it is a curated alias", () => {
   const bundles = [
     {
@@ -93,10 +94,10 @@ test("a single term carries a match only when it is a curated alias", () => {
 });
 
 test("matches are capped and ordered by score", () => {
-  const matches = matchUseCases("I want a self-hosted local memory stack for my team", useCases, {
-    limit: 2,
-  });
-  assert.ok(matches.length <= 2);
+  const query = "I want a self-hosted local memory stack for my team";
+  const matches = matchUseCases(query, useCases, { limit: Infinity });
+  assert.ok(matches.length > 1);
+  assert.deepEqual(matchUseCases(query, useCases, { limit: 1 }), matches.slice(0, 1));
   for (let i = 1; i < matches.length; i++) {
     assert.ok(matches[i - 1].score >= matches[i].score, "scores must be descending");
   }
@@ -119,9 +120,8 @@ test("ambiguous or absent signals fall back to null (full catalog)", () => {
 
 test("inferred categories are real catalog categories", () => {
   const known = new Set(repos.map((r) => r.category));
-  for (const q of ["memory", "telegram", "kubernetes", "skills", "plugins", "guides"]) {
-    const inferred = inferCategory(q);
-    if (inferred) assert.ok(known.has(inferred), `${inferred} must exist in repos.json`);
+  for (const category of Object.keys(CATEGORY_SIGNALS)) {
+    assert.ok(known.has(category), `${category} must exist in repos.json`);
   }
 });
 
@@ -144,7 +144,7 @@ test("no matches produces an empty block, not a header", () => {
 test("a bundle block is dramatically cheaper than the full catalog dump", () => {
   const matches = matchUseCases("I want to build a telegram bot on my phone", useCases);
   const block = buildUseCaseBlock(matches, repoIndex);
-  // The full catalog dump is ~31.8k chars; a matched bundle must stay far under
-  // it or the whole point of this path is lost.
+  // A matched bundle must stay far under the full catalog dump (tens of
+  // thousands of characters) or the whole point of this path is lost.
   assert.ok(block.length < 4000, `bundle block was ${block.length} chars`);
 });

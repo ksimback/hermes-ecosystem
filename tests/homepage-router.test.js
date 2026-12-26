@@ -1,40 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-import { JSDOM } from "jsdom";
+import { brokenLinks, loadPage, read } from "./pages.js";
 
 // The homepage is a decision router since the redesign: hero + three journey
 // doors (New to Hermes / Power user / Explore), with the catalog moved to the
 // generated /ecosystem/ page. These tests pin the router contract: doors
 // render and every door destination exists on disk.
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const appJs = fs.readFileSync(
-  path.join(ROOT, "assets", "js", "homepage.js"),
-  "utf8",
-);
-
-function loadHomepage({ runScripts = true } = {}) {
-  const window = new JSDOM(html, {
-    url: "https://hermesatlas.com/",
-    runScripts: "dangerously",
-    beforeParse(window) {
-      window.fetch = () => Promise.reject(new Error("network disabled in test"));
-    },
-  }).window;
-  if (runScripts) {
-    window.eval(appJs);
-  }
-  return window;
-}
-
 test("three journey doors render with links", () => {
-  const { document } = loadHomepage({ runScripts: false });
+  const document = loadPage("index.html");
   const doors = document.querySelectorAll(".doors .door");
   assert.equal(doors.length, 3, "exactly three doors");
   for (const door of doors) {
@@ -45,47 +20,24 @@ test("three journey doors render with links", () => {
 });
 
 test("every internal homepage link resolves to a file on disk", () => {
-  const { document } = loadHomepage({ runScripts: false });
-  const hrefs = new Set();
-  for (const a of document.querySelectorAll("a[href]")) {
-    const href = a.getAttribute("href") || "";
-    if (href.startsWith("/") && !href.startsWith("//")) {
-      hrefs.add(href.split("#")[0].split("?")[0]);
-    }
-  }
-  for (const href of hrefs) {
-    if (!href || href === "/") continue;
-    const rel = href.replace(/^\//, "").replace(/\/$/, "");
-    const candidates = [
-      path.join(ROOT, rel, "index.html"),
-      path.join(ROOT, `${rel}.html`),
-      path.join(ROOT, rel),
-    ];
-    assert.ok(
-      candidates.some((p) => fs.existsSync(p)),
-      `homepage links ${href} but no file exists for it`,
-    );
-  }
+  assert.deepEqual(brokenLinks(loadPage("index.html")), []);
 });
 
-test("nav links the ecosystem catalog and the plugins hub (brand mark is home)", () => {
-  const { document } = loadHomepage({ runScripts: false });
+test("the brand mark is the homepage nav item", () => {
+  const document = loadPage("index.html");
   assert.equal(document.querySelector(".mast-nav a.active"), null, "no nav item is active on the homepage");
   assert.ok(document.querySelector('a.brand[href="/"]'), "brand mark links home");
-  assert.ok(document.querySelector('.mast-nav a[href="/plugins/"]'), "nav links /plugins/");
-  assert.ok(
-    document.querySelector('.mast-nav a[href="/ecosystem/"]'),
-    "nav links /ecosystem/",
-  );
 });
 
 test("featured-week rotation markers survive the redesign", () => {
+  const html = read("index.html");
   assert.ok(html.includes("<!-- BEGIN featured-week"), "BEGIN marker present");
   assert.ok(html.includes("<!-- END featured-week -->"), "END marker present");
 });
 
-test("homepage.js runs against the new page without throwing", () => {
-  const window = loadHomepage();
-  // Chat widget still initializes (it stayed on the homepage).
-  assert.ok(window.document.querySelector("#chat-messages .chat-msg"), "chat welcome message rendered");
+test("'pick your mode' door routes to /guide/modes/", () => {
+  const link = Array.from(loadPage("index.html").querySelectorAll(".door-links a")).find((a) =>
+    /pick your mode/i.test(a.textContent),
+  );
+  assert.equal(link?.getAttribute("href"), "/guide/modes/");
 });

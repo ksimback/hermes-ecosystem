@@ -55,18 +55,23 @@ async function listFiles(number) {
 }
 
 async function reposAt(ref) {
-  const text = await gh("GET", `/contents/data/repos.json?ref=${ref}`, null, { raw: true, allow: [404] });
-  return text == null ? null : JSON.parse(text);
+  return gh("GET", `/contents/data/repos.json?ref=${ref}`, null, { raw: true, allow: [404] });
 }
 
 async function classify(pr) {
   const files = await listFiles(pr.number);
   let deletions = [];
+  let unreadableCatalog = false;
   if (files.some((f) => f.filename === "data/repos.json")) {
     // Compare against the merge base, not current main: entries added to main
     // after the branch was cut are not deletions.
     const { merge_base_commit } = await gh("GET", `/compare/${pr.base.sha}...${pr.head.sha}`);
-    deletions = catalogDeletions(await reposAt(merge_base_commit.sha), await reposAt(pr.head.sha));
+    const [base, head] = [await reposAt(merge_base_commit.sha), await reposAt(pr.head.sha)];
+    try {
+      deletions = catalogDeletions(JSON.parse(base), JSON.parse(head));
+    } catch {
+      unreadableCatalog = true;
+    }
   }
   return classifyPr({
     files,
@@ -74,6 +79,7 @@ async function classify(pr) {
     isFork: pr.head.repo?.full_name !== repo,
     trustedAuthors,
     deletions,
+    unreadableCatalog,
   });
 }
 
@@ -105,7 +111,13 @@ const open = await gh("GET", `/pulls?state=open&base=main&per_page=100`);
 for (const listed of open) {
   if (isSelfMergingBot(listed)) continue;
   try {
-    const pr = await gh("GET", `/pulls/${listed.number}`);
+    let pr = await gh("GET", `/pulls/${listed.number}`);
+    // GitHub computes mergeability on request: the first read after main moves
+    // returns null.
+    for (let attempt = 1; pr.mergeable == null && attempt <= 5; attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      pr = await gh("GET", `/pulls/${listed.number}`);
+    }
     const { tier, reasons } = await classify(pr);
     const has = new Set(pr.labels.map((l) => l.name));
 
@@ -116,11 +128,12 @@ for (const listed of open) {
 
     if (tier === TIERS.human && !has.has(LABELS.needsKevin)) {
       await write(async () => {
-        await gh("POST", `/issues/${pr.number}/labels`, { labels: [LABELS.needsKevin] });
         await gh("POST", `/issues/${pr.number}/assignees`, { assignees: [escalateTo] });
         await gh("POST", `/issues/${pr.number}/comments`, {
           body: `**Merge policy: needs @${escalateTo}.** This PR is never merged automatically because it touches:\n\n${reasons.map((r) => `- ${r}`).join("\n")}\n\nMerge it by hand when it's ready.`,
         });
+        // Last, because the label marks the hand-off as done.
+        await gh("POST", `/issues/${pr.number}/labels`, { labels: [LABELS.needsKevin] });
       });
     } else if (tier !== TIERS.human && has.has(LABELS.needsKevin)) {
       await write(() => gh("DELETE", `/issues/${pr.number}/labels/${LABELS.needsKevin}`, null, { allow: [404] }));
@@ -134,9 +147,9 @@ for (const listed of open) {
     let outcome = `${verdict.state}: ${verdict.reason}`;
 
     if (verdict.ready) {
-      if (!mergeToken) throw new Error("MERGE_TOKEN is required to merge");
       if (dryRun) outcome = "ready (dry run, not merged)";
       else {
+        if (!mergeToken) throw new Error("MERGE_TOKEN is required to merge");
         // `sha` makes GitHub refuse the merge if a commit landed after we checked.
         await gh("PUT", `/pulls/${pr.number}/merge`, { sha: pr.head.sha, merge_method: "squash", ...mergeCommit(pr, tier) }, { auth: mergeToken });
         outcome = "merged";

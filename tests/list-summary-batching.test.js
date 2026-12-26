@@ -38,7 +38,6 @@ test("chunkList handles exact multiples, remainder, empty, and small inputs", ()
   assert.deepEqual(chunkList([], 12), []);
 });
 
-
 test("mergeEntryMaps merges disjoint chunk objects into one map", () => {
   const merged = mergeEntryMaps([
     { "a/one": "desc one", "a/two": "desc two" },
