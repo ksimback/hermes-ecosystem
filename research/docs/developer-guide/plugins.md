@@ -456,9 +456,17 @@ Module now
 
 `agent.compaction.compaction_display`
 
+`agent.context_pin`
+
+`agent.compaction.context_accounting`
+
 `agent.conversation_compression_manual`
 
 `agent.compaction.conversation_compression_manual`
+
+`agent.image_token_cost`
+
+`agent.compaction.context_accounting`
 
 `tools.ansi_strip`
 

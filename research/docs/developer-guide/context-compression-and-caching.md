@@ -4,7 +4,7 @@
 
 Hermes Agent uses a dual compression system and Anthropic prompt caching to manage context window usage efficiently across long conversations.
 
-Source files: `agent/context_engine.py` (ABC), `agent/context_compressor.py` (default engine), `agent/prompt_caching.py`, `gateway/run_turn_hygiene.py` (session hygiene), `agent/compaction/compression_facade.py` (search for `_compress_context`)
+Source files: `agent/context_engine.py` (ABC), `agent/context_compressor.py` (default engine), `agent/prompt_caching.py`, `gateway/run_turn_hygiene.py` (session hygiene), `agent/compaction/turn/facade.py` (search for `_compress_context`)
 
 ## Bedrock context window cache
 
@@ -82,7 +82,7 @@ Located in `agent/context_compressor.py`. This is the **primary compression syst
 
 #### Token accounting: provider anchors and explicit heuristic fallbacks
 
-Every compaction gate (turn-start preflight, idle, pre-API pressure, post-tool) asks the **usage anchor** first (`agent/compaction/usage_anchor.py`): the provider's last prompt and completion token counts plus a rough estimate of ONLY the messages appended since that response. The anchor identifies the priced transcript by a content fingerprint, so it survives the gateway re-reading history from the DB every turn, and it is persisted on the session row so a fresh process (`--resume`, desktop per-turn `serve`) restores it while the durable transcript still matches. Compaction, session reset and codex-native compaction clear it.
+Every compaction gate (turn-start preflight, idle, pre-API pressure, post-tool) asks the **usage anchor** first (`agent/compaction/context_accounting.py`): the provider's last prompt and completion token counts plus a rough estimate of ONLY the messages appended since that response. The anchor identifies the priced transcript by a content fingerprint, so it survives the gateway re-reading history from the DB every turn, and it is persisted on the session row so a fresh process (`--resume`, desktop per-turn `serve`) restores it while the durable transcript still matches. Compaction, session reset and codex-native compaction clear it.
 
 For the built-in engine's **turn-start and pre-API threshold gates**, without an anchor (first request, rewind/edit-resend), a whole-context rough estimate over threshold **waits one request** for provider evidence (`should_defer_preflight_to_real_usage`). This includes estimates at or above the entire context window: estimate magnitude does not prove that a request will fail. After a model switch, old usage is cleared and the new provider adjudicates the first request too; a genuinely oversized request can incur one rejected request before reactive recovery.
 
@@ -101,7 +101,7 @@ Provider count endpoints remain deferred. Eliminating these remaining estimates 
 
 Opaque provider blobs are never priced by their bytes (a native compaction checkpoint alone can be 5 million characters). Replayed **reasoning** is priced at the reasoning-token count the provider reported for the turn that produced it: each assistant row carries that count (`display_metadata.reasoning_tokens`), and every local estimate (preflight trigger, tail-budget walk, gateway hygiene) charges it. Providers bill the replay as input at that count: in a live A/B with the same request sent with and without the reasoning, gpt-5.6-sol reported 2,765 and billed +2,767, grok-4.7 reported 73 and billed +76, and claude-opus-5.5 reported 3,959 and billed +3,959 while its readable summary was about 1,016. Compaction checkpoints still contribute 0; only real usage prices them. Rows saved before the count existed fall back to a per-provider estimate from the ciphertext length.
 
-Images are priced at the per-image cost **learned from the provider's usage** (`agent/compaction/image_token_cost.py`), not a vendor formula: on a response whose delta since the previous anchor introduced N images, the residual between the real `prompt_tokens` and the text-only projection is N × the provider's price. The value is kept per `model@host` in `~/.hermes/cache/image_token_costs.json` and bound per turn so the trigger estimator, the tail-budget walk and gateway hygiene all use the same figure. Before the first vision turn a flat 1,500 default applies.
+Images are priced at the per-image cost **learned from the provider's usage** (`agent/compaction/context_accounting.py`), not a vendor formula: on a response whose delta since the previous anchor introduced N images, the residual between the real `prompt_tokens` and the text-only projection is N × the provider's price. The value is kept per `model@host` in `~/.hermes/cache/image_token_costs.json` and bound per turn so the trigger estimator, the tail-budget walk and gateway hygiene all use the same figure. Before the first vision turn a flat 1,500 default applies.
 
 #### Failure cooldown and provider-proven overflow
 
@@ -147,6 +147,7 @@ compression:
   codex_responses_native: auto  # Official Codex subscriptions by default; false disables native compaction
   codex_responses_compact_threshold: null  # Server trigger, used only when native compaction is active
   prepare_ahead: true        # Prepare the next summary in the background (default: true)
+  post_tool_compaction: cost-aware  # Or latency-first for large tool results
 
 # Summarization model/provider configured under auxiliary:
 auxiliary:
@@ -495,9 +496,16 @@ A compaction can clear the threshold by only a sliver, when the system prompt, t
 
 ### In-turn convergence pause
 
-A turn can need more tool output visible at once than fits under the threshold, such as six 8K-token files in a 64K window. Each summary then drops some of them, the model reads them again, and the refill triggers the next summary, so the turn never answers. Every summary clears plenty of room, so the rapid-refill pause does not see it. `agent/compaction/turn_compaction_guard.py` judges progress by tool output instead: it fingerprints each normalized line of tool output seen this turn (a bounded set), and an elective (pre-API or post-tool) compaction after a cycle whose output was almost all already-seen content is a strike. Re-reads with identical or slightly different arguments return the same lines. A cycle with genuinely new output resets the count, so long turns making progress are never paused. Two strikes in a row pause elective compaction for the rest of the turn with one warning, so the working set can fill the remaining window. The pause only skips a summary while the request plus its output cap still fits the model window; past that (or with an unknown window) the elective summary runs as before, so a provider that clips instead of rejecting never answers from a truncated prompt. Provider-proven overflow recovery and manual `/compress` still run, and each user turn starts with a fresh guard on its loop state. A working set larger than the whole window is not solved by the pause.
+A turn can need more tool output visible at once than fits under the threshold, such as six 8K-token files in a 64K window. Each summary then drops some of them, the model reads them again, and the refill triggers the next summary, so the turn never answers. Every summary clears plenty of room, so the rapid-refill pause does not see it. `agent/compaction/turn/compaction_guard.py` judges progress by tool output instead: it fingerprints each normalized line of tool output seen this turn (a bounded set), and an elective (pre-API or post-tool) compaction after a cycle whose output was almost all already-seen content is a strike. Re-reads with identical or slightly different arguments return the same lines. A cycle with genuinely new output resets the count, so long turns making progress are never paused. Two strikes in a row pause elective compaction for the rest of the turn with one warning, so the working set can fill the remaining window. The pause only skips a summary while the request plus its output cap still fits the model window; past that (or with an unknown window) the elective summary runs as before, so a provider that clips instead of rejecting never answers from a truncated prompt. Provider-proven overflow recovery and manual `/compress` still run, and each user turn starts with a fresh guard on its loop state. A working set larger than the whole window is not solved by the pause.
 
 ### Prepared compaction
+
+When a tool result jumps from below the preparation band across the trigger and local offload cannot make the request fit below the trigger, Hermes can start the summary immediately and continue with the original context while it runs. `compression.post_tool_compaction` controls **new passes on these jumps**, not summaries already running:
+
+-   `cost-aware` (default): require a warm cache window and a reported cache read covering at least 75% of the estimated next input. This limits likely extra prefill, not the bill.
+-   `latency-first`: allow the same overlap even on a cold or unknown cache. This can send substantially more input tokens before the summary is ready.
+
+Neither mode changes the trigger or bypasses the model window. The request must fit with output reserved, and Hermes checks the assembled request again before sending. Set `compression.prepare_ahead: false` to keep summaries inline. Restart the agent after changing settings.
 
 With `compression.prepare_ahead` on (the default; read at agent construction, so it takes effect on the next session or gateway agent rebuild), `agent/compaction/prepared_compaction.py` writes the next summary before the trigger fires. When the last provider-reported prompt count is within 12% of the trigger (`threshold_tokens`) below it, the turn loop starts one background pass, before a tool batch runs or at turn end. Turn-end passes are skipped for cron runs, delegated children and one-shot sessions (`hermes chat -q`, `-z`), whose agents end with the turn. The pass plans the same window `compress()` plans (`_plan_compaction_window`) and calls the same `_generate_summary` on a copy of the compressor and of the window's messages, so the live transcript, the system prompt and the prompt cache are untouched until compaction. There is one pass per compaction: while a summary is held, no further pass starts, however much the prompt grows.
 
