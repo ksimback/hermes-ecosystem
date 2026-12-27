@@ -48,7 +48,7 @@ test("maps Atlas guide and use-case sources to their published pages", () => {
 // somewhere invented and not rendered as dead text.
 test("returns null for Atlas-internal research with no public page", () => {
   assert.equal(resolveSourceUrl("research/00-landing-page.md"), null);
-  assert.equal(resolveSourceUrl("research/31-orange-book-complete-guide.md"), null);
+  assert.equal(resolveSourceUrl("research/24-deepwiki-architecture.md"), null);
   assert.equal(resolveSourceUrl("repos/all-star-counts.md"), null);
   assert.equal(resolveSourceUrl("ECOSYSTEM.md"), null);
 });
