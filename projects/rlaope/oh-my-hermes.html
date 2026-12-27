@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>rlaope/oh-my-hermes — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planned DAG workflows, model routing, and reviewed long-term memory. It…">
+<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planned DAG workflows, model routing, and reviewed long-term memory. It…">
+<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/rlaope/oh-my-hermes#software",
   "name": "oh-my-hermes",
-  "description": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planned DAG workflows, model routing, and reviewed long-term memory. It also provides a terminal UI, optional language-server tools, specialist skills, and local-model setup.",
+  "description": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It includes a terminal interface and desktop apps for managing agents, bots, threads, and sessions, plus configurable model chains and optional language-server tools.",
   "url": "https://hermesatlas.com/projects/rlaope/oh-my-hermes",
   "codeRepository": "https://github.com/rlaope/oh-my-hermes",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "rlaope",
     "url": "https://github.com/rlaope"
   },
-  "dateModified": "2026-12-27T05:15:16.000Z",
+  "dateModified": "2026-12-27T11:36:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6869
+    "userInteractionCount": 6881
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">346·repos</span>
+    <span id="meta-count">347·repos</span>
     <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, task-planned DAG workflows, model routing, and reviewed long-term memory. It also provides a terminal UI, optional language-server tools, specialist skills, and local-model setup.</p>
+    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It includes a terminal interface and desktop apps for managing agents, bots, threads, and sessions, plus configurable model chains and optional language-server tools.</p>
     <ul class="summary-highlights">
-      <li>Routes work lanes to configurable model chains.</li>
-      <li>Runs independent tasks in parallel and verifies workflow results.</li>
-      <li>Reviews memory candidates before adding them to future-session recall.</li>
+      <li>Runs independent agent tasks in parallel and plans work as DAGs.</li>
+      <li>Ranks recalled memories for the task within a token budget.</li>
+      <li>Provides terminal and desktop interfaces for Hermes workflows.</li>
     </ul>
   </div>
 </section>
@@ -192,6 +192,26 @@ It never patches or replaces Hermes, and it never reports planned work as done.<
 <p><a href="https://omher.app/faq/">Frequently asked questions</a></p>
 </div>
 
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#readme-install"><code>omh</code></a></td>
+<td>Run agents and follow DAGs in your terminal.</td>
+</tr>
+<tr>
+<td><a href="#readme-omher-desktop"><code>omher</code></a></td>
+<td>Manage Hermes bots, threads and Multi-Bot Rooms in one desktop app.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rlaope/oh-my-hermes/blob/HEAD/apps/omh-desktop/DESKTOP.md"><code>omh-desktop</code></a></td>
+<td>Resume local Hermes sessions by project or status in a standalone desktop app.</td>
+</tr>
+</tbody></table>
 <h3 id="readme-install">Install</h3>
 <pre><code class="language-sh">curl -fsSL https://omher.app/install | sh
 omh setup
@@ -682,7 +702,7 @@ Built in the open with <a href="https://github.com/rlaope/oh-my-hermes/graphs/co
         <div class="name"><span class="org">shannhk /</span> hermes-agent-control-room</div>
       </a>
       <a class="related-row" href="/projects/swarmclawai/swarmclaw">
-        <div class="stars">★ 732</div>
+        <div class="stars">★ 731</div>
         <div class="name"><span class="org">swarmclawai /</span> swarmclaw</div>
       </a>
       <a class="related-row" href="/projects/agent37-platform/minions">

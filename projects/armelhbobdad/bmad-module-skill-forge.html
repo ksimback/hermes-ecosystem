@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its exports link documented…">
+<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its exports link documented…">
+<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its exports link documented instructions to source locations at a pinned commit when available, or to documentation URLs.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported instructions link to upstream source locations at a pinned commit when available, or to documentation URLs otherwise.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -55,7 +55,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-27T03:02:01.000Z",
+  "dateModified": "2026-12-27T10:44:18.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -89,7 +89,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">346·repos</span>
+    <span id="meta-count">347·repos</span>
     <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -156,11 +156,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its exports link documented instructions to source locations at a pinned commit when available, or to documentation URLs.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported instructions link to upstream source locations at a pinned commit when available, or to documentation URLs otherwise.</p>
     <ul class="summary-highlights">
-      <li>Provides a Ferris agent and a setup workflow.</li>
-      <li>Supports Linux, Windows, and macOS.</li>
-      <li>Requires Node.js 22 or later, Python 3.11 or later, and uv.</li>
+      <li>Creates instruction files for AI agents from code and documentation.</li>
+      <li>Links exported instructions to their upstream sources.</li>
     </ul>
   </div>
 </section>
@@ -218,7 +217,7 @@ results = await cognee.search(
 <p>Linux, Windows, and macOS supported (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#platform-support">platform details</a>). Requires <a href="https://nodejs.org/">Node.js</a> &gt;= 22, <a href="https://www.python.org/">Python</a> &gt;= 3.11, and <a href="https://docs.astral.sh/uv/">uv</a> (Python package runner). The skills CLI that installs it needs Node.js 22.20 or later.</p>
 <p>Skill Forge is a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module. From your project folder, install it with the skills CLI, pinned to a release tag (take the newest <code>v14.x.y</code> from the <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/releases">releases</a>), adding BMAD v7's <code>bmad</code> skill first when the project does not have it:</p>
 <pre><code class="language-bash">npx skills@~1.12.2 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1" --skill "*"
-npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.3.0" --skill "*"
+npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*"
 </code></pre>
 <p>Run both commands yourself, in your own terminal. Each asks where and how to install. When it could fetch findings from third-party scanners, it then shows a "Security Risk Assessments" table, with a link to the skills.sh page of each skill they flagged, and asks "Security findings flagged above. Proceed with installation anyway?", with No as the default. Read the table and those pages before you answer; with no table, read the skills' pages on skills.sh yourself, <a href="https://skills.sh/armelhbobdad/bmad-module-skill-forge">Skill Forge's</a> and <a href="https://skills.sh/bmad-code-org/BMAD-METHOD">BMAD's core tools'</a>. Use a terminal that no coding agent opened, or the skills CLI asks nothing. An agent's install stops when the skills CLI could fetch a critical rating: run the command in your own terminal then, to see the review (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#what-the-skills-cli-asks">what the skills CLI asks</a>).</p>
 <p>Then ask your agent to run <code>bmad setup skf</code> (in Claude Code, <code>/bmad setup skf</code>): it asks where to save skills and workspace files. When setup completes, start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. <code>npx bmad-module-skill-forge@14 install</code> prints these steps for your project. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for the details.</p>
@@ -432,7 +431,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.3.0" --skill "*
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 344.2K</div>
+        <div class="stars">★ 344.3K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
@@ -448,7 +447,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.3.0" --skill "*
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 7.4K</div>
+        <div class="stars">★ 7.6K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">

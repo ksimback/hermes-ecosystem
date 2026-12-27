@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect…">
+<meta name="description" content="SandBase CLI is a command-line tool and local MCP server for connecting supported AI clients to SandBase models and data APIs. It can search a catalog of…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect…">
+<meta property="og:description" content="SandBase CLI is a command-line tool and local MCP server for connecting supported AI clients to SandBase models and data APIs. It can search a catalog of…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect prices, run APIs, and track run status from the terminal.",
+  "description": "SandBase CLI is a command-line tool and local MCP server for connecting supported AI clients to SandBase models and data APIs. It can search a catalog of models and APIs, inspect prices, and track runs from a terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2026-12-27T00:43:28.000Z",
+  "dateModified": "2026-12-27T11:24:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
 <header class="masthead">
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
-    <span id="meta-count">346·repos</span>
+    <span id="meta-count">347·repos</span>
     <span id="meta-version">hermes·v1.1.1</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
@@ -150,10 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect prices, run APIs, and track run status from the terminal.</p>
+    <p class="summary-text">SandBase CLI is a command-line tool and local MCP server for connecting supported AI clients to SandBase models and data APIs. It can search a catalog of models and APIs, inspect prices, and track runs from a terminal.</p>
     <ul class="summary-highlights">
-      <li>Supports setup for 26 AI client targets.</li>
-      <li>Provides catalog, price inspection, and run-status commands.</li>
+      <li>Supports setup for 26 AI clients.</li>
+      <li>Offers read-only catalog and price inspection commands.</li>
       <li>Requires Node.js 20 or newer.</li>
     </ul>
   </div>
@@ -190,6 +190,7 @@
 <h3 id="readme-start-here">Start here</h3>
 <p>Requires <strong>Node.js 20 or newer</strong>. Use CLI / MCP to connect your AI tools, or discover and call APIs directly from your terminal.</p>
 <ul>
+<li><strong>Client setup and troubleshooting</strong> <a href="https://sandbaseai.github.io/cli/guides/codex/">Codex</a> · <a href="https://sandbaseai.github.io/cli/guides/claude-code/">Claude Code</a> · <a href="https://sandbaseai.github.io/cli/guides/cursor/">Cursor</a> · <a href="https://sandbaseai.github.io/cli/guides/minimax-code/">MiniMax Code</a></li>
 <li><strong>Website, API or agent setup</strong>: <a href="https://www.sandbase.ai/docs/getting-started/quickstart">Quick Start</a>.</li>
 <li><strong>Python, TypeScript, Go and HTTP examples</strong>: <a href="https://github.com/sandbaseai/sandbase">SandBase SDK and catalog repository</a>.</li>
 <li><strong>Reusable workflows and browser utilities</strong>: <a href="https://www.sandbase.ai/skills">Skills</a> · <a href="https://www.sandbase.ai/tools">Tools</a>.</li>
@@ -203,12 +204,12 @@ with specialized model gateways.</p>
 <pre><code>set up https://www.sandbase.ai/SKILL.md
 </code></pre>
 <p>It reads the SandBase Skill, runs <code>connect</code> itself, and asks you to approve one browser sign-in. Prefer to drive it yourself:</p>
-<pre><code class="language-sh">npm install -g https://github.com/sandbaseai/cli/releases/download/v0.3.17/sandbaseai-cli-0.3.17.tgz
+<pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
 sandbase --version
 sandbase catalog --json
 sandbase connect
 </code></pre>
-<p><strong>Want to connect just one client?</strong> Replace the final command above with the following example for <a href="https://sandbaseai.github.io/cli/?client=minimax-code#install">MiniMax Code</a>. If no browser opens, use the printed link on a trusted device. <a href="https://github.com/sandbaseai/cli/releases/tag/v0.3.17">GitHub v0.3.17</a> includes the latest setup fixes. npm may serve an earlier version.</p>
+<p><strong>Want to connect just one client?</strong> Replace the final command above with the following example for <a href="https://sandbaseai.github.io/cli/?client=minimax-code#install">MiniMax Code</a>. If no browser opens, use the printed link on a trusted device. <a href="https://github.com/sandbaseai/cli/releases/tag/v0.3.18">GitHub v0.3.18</a> adds a read-only setup menu. Run <code>sandbase</code> in a terminal to choose your client.</p>
 <pre><code class="language-sh">sandbase connect --client minimax-code
 </code></pre>
 <p><a href="https://sandbaseai.github.io/cli/#install">Choose your client and copy its setup commands</a>. Homebrew can lag behind GitHub releases. Check <code>brew info sandbaseai/tap/sandbaseai-cli</code> before installing if you need MiniMax Code (v0.3.15+).</p>
@@ -221,8 +222,8 @@ sandbase connect
 <p>Approve the browser authorization once; each supported client can then discover,
 inspect, and run available SandBase models and APIs through the local MCP bridge.
 Start a new session afterwards so the <code>sandbase_*</code> tools load.</p>
-<p>To verify v0.3.17 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.</p>
-<pre><code class="language-sh">V=0.3.17
+<p>To verify v0.3.19 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.</p>
+<pre><code class="language-sh">V=0.3.19
 curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
 openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
 </code></pre>
@@ -495,7 +496,7 @@ Skill, and local credential while retaining the shared bridge for other clients:
 <hr>
 <h3 id="readme-install-upgrade-and-troubleshoot">Install, upgrade and troubleshoot</h3>
 <p>A one-off <code>npx ... connect</code> does not install the <code>sandbase</code> command. Before running more commands, install it once. Each <code>npx -y @sandbaseai/cli@latest …</code> call first checks the npm registry, which adds seconds per command (more on slow networks or registry mirrors):</p>
-<pre><code class="language-sh">npm install -g https://github.com/sandbaseai/cli/releases/download/v0.3.17/sandbaseai-cli-0.3.17.tgz
+<pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
 sandbase connect
 sandbase discover -q "Twitter posts" -t api
 sandbase inspect sandbase_twitter_web_search_timeline
@@ -634,6 +635,9 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
 <li><a href="https://github.com/0xNyk/awesome-agent-cortex">Awesome Agent Cortex</a></li>
 <li><a href="https://github.com/michielhdoteth/awesome-ai-agent-tools">Awesome AI Agent Tools</a></li>
 </ul>
+<h3 id="readme-community-and-roadmap">Community and roadmap</h3>
+<p>Thanks to <a href="https://github.com/sandbaseai/cli/pull/85">ofri-peretz</a> for fixing sign-in on hosts without a browser launcher and <a href="https://github.com/sandbaseai/cli/pull/86">SaladDay</a> for adding MiniMax Code.</p>
+<p>Our next priorities are clearer first-run diagnostics and consistent releases across npm, MCP Registry and Homebrew. <a href="https://github.com/sandbaseai/cli">Follow the project</a> or <a href="https://github.com/sandbaseai/cli/issues/new">report a client compatibility issue</a>.</p>
 <h3 id="readme-license">License</h3>
 <p>Apache-2.0</p>
 
@@ -648,7 +652,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/AaronWong1999/hermesclaw">
-        <div class="stars">★ 773</div>
+        <div class="stars">★ 774</div>
         <div class="name"><span class="org">AaronWong1999 /</span> hermesclaw</div>
       </a>
       <a class="related-row" href="/projects/chainbase-labs/Agentkey">
@@ -660,7 +664,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 409</div>
+        <div class="stars">★ 408</div>
         <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
       </a>
       <a class="related-row" href="/projects/fishaudio/fish-audio-hermes">

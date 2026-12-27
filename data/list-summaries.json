@@ -40,13 +40,11 @@
       "plastic-labs/honcho": "Honcho is a memory library for building stateful agents, tracking peers and how their representations change over time. Python and TypeScript SDKs and managed, local, and self-hosted options make it a foundation for different deployment setups.",
       "conorbronsdon/agent-memory-kit": "Agent Memory Kit is a file-based curation loop that checks agent memory for rot and contradictions, then proposes evidence-cited diffs for review. It uses Markdown files and JSON diffs, and includes rot and lint curators plus commands for Claude Code.",
       "membaseai/membase": "Membase offers hosted memory and local storage, with scoped recall and explicit saves for Hermes; capturing user turns is opt-in. Python and TypeScript clients, a CLI, and an MCP server provide several ways to access memory, while chat exports can be imported and searched.",
-      "vshulcz/deja-vu": "Deja-vu searches session history already stored on disk across Claude Code, Codex, Cursor, Copilot CLI, OpenClaw, and 17 more, without requiring API keys. It belongs in this list for finding past work across agents and transferring goals and open work between them; it can also sync encrypted session data over SSH.",
       "ClaudioDrews/memory-os": "Memory OS is a seven-layer memory system for Hermes Agent that indexes conversation history in Qdrant and combines it with structured facts, fabric recall, and an auto-curated wiki. It stands out here for pairing persistent conversation retrieval with trust-scored facts, while running locally and supporting multiple LLM providers.",
       "volcengine/OpenViking": "OpenViking is an open-source context database and an official Hermes Agent memory provider, using viking:// URIs to access agent context organized as browsable files and directories. Its tiered L0 abstracts, L1 overviews, and L2 full content support staged loading, while session conversations and extracted memories remain inspectable as Markdown.",
       "conorbronsdon/agent-context-os": "Agent Context OS stores project context and workflows in plain Markdown for Claude Code, Codex, and compatible coding agents. Its adapters connect multiple agents, while reviewed proposals and receipts provide a controlled process for lifecycle requests.",
       "topoteretes/cognee-integrations": "Cognee Integrations connects multiple coding agents and agent frameworks with Cognee. The project also includes workflow tools and chat bot integrations; some integrations use a local server or a remote Cognee server.",
       "MemTensor/memmy-agent": "Memmy-Agent provides a local memory service that can be shared across agents including Claude Code, Codex, OpenClaw, and Hermes. Its desktop, CLI, and interactive TUI interfaces make it a fit for teams looking for one locally controlled memory hub across different agent workflows.",
-      "Signet-AI/signetai": "SignetAI is a local-first layer for agent identity, memory, and secrets, with portable state across Hermes Agent and other listed agent tools. It can import transcripts and files, connect to sources such as GitHub and Notion, and update knowledge while flagging contradictions and preserving source evidence.",
       "hermes-labs-ai/hermes-blind": "Hermes Blind recovers the original goal from the first user turn of a long Claude Code or Codex session, so it can be restated before work continues. It offers goals, first-sentence, and full extraction modes, and can be called from Hermes Agent through a pre-LLM hook.",
       "stepanov1975/hermes-local-knowledge": "hermes-local-knowledge is a reusable Hermes Agent plugin that indexes configured local sources and Hermes runtime artifacts. Its five tools in the `local_knowledge` toolset use search results to guide artifact selection, making it a fit for finding relevant local capabilities and runtime materials rather than retrieving chunked RAG content.",
       "electricsheephq/lcm-x": "lcm-x stores raw messages in SQLite and organizes context with a DAG-based engine. It belongs on this list for preserving conversation history while supporting bounded, source-aware recall; it also includes a Claude Code plugin.",
@@ -57,9 +55,11 @@
       "itpartypattaya/hermes-plugin-holographic": "hermes-plugin-holographic is a local memory provider that stores fact history and supports forgetting. It can keep separate stores by profile, person, chat, or topic, with optional online meaning-based search disabled by default.",
       "itpartypattaya/hermes-dreaming": "hermes-dreaming is a Hermes skill and plugin for scheduled, deterministic memory consolidation and human-guided fact cleanup. It corroborates facts mentioned on distinct days, screens candidate memories for secrets and prompt injection, and reports possible duplicates, conflicts, and memory loss.",
       "tuancookiez-hub/HyAtlas-Memory": "HyAtlas-Memory is a Go-based layered memory server with local embeddings, a Hermes provider, and a dashboard. Its eight layers range from raw entries to entities and knowledge, and retired memories can be restored.",
-      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes Agent, using Markdown notes with frontmatter and wikilinks to represent graph edges. Local retrieval works without API keys, and it can be self-hosted or used as a hosted service under the MIT license."
+      "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes Agent, using Markdown notes with frontmatter and wikilinks to represent graph edges. Local retrieval works without API keys, and it can be self-hosted or used as a hosted service under the MIT license.",
+      "vshulcz/deja-vu": "Deja-vu searches session transcripts already stored on disk for 55 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw. It indexes locally without LLM calls or API keys, and supports handoffs and encrypted SSH sync.",
+      "Signet-AI/signetai": "Signet is a local-first identity, memory, and secrets layer that makes state portable across Hermes Agent and other listed agents and MCP clients. It imports files, transcripts, and connected sources; its Dreaming feature links claims to evidence and flags contradictions, while a dashboard provides memory browsing and Ask Signet."
     },
-    "generatedAt": "2026-12-26T22:11:53.594Z",
+    "generatedAt": "2026-12-27T11:49:05.922Z",
     "version": 1
   },
   "top-skills": {
@@ -119,9 +119,9 @@
       "internet-court/internet-court-skill": "Internet Court combines protocol skills and Internet Court connectors for agent-to-agent commerce, with natural-language mandates, delegated permissions, payments, escrow, and dispute resolution. It also supports selecting a dispute judge in advance and lists 116 vendored skills from 37 owners, making it a broad option for workflows that need commerce and dispute-handling tools.",
       "nexu-io/open-design": "Open Design is a local-first system for creating and refining prototypes in a shared project, with CLI support for coding agents including Hermes Agent. Its skills, design templates, design systems, and plugins make it a design-focused option for agent workflows; it is licensed under Apache 2.0.",
       "wondelai/skills": "This cross-platform skills library supports Claude Code and agentskills.io-compatible agents, with 52 frameworks and 15 metaskills. Guided journeys cover business, websites, apps, and code, and the skills can be installed through several agent plugin marketplaces and skills.sh.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discussions into skills that follow the agentskills.io format. It includes a Ferris agent and setup workflow, making it a choice for building skills from existing project material; it supports Linux, Windows, and macOS and requires Node.js 22 or later, Python 3.11 or later, and uv."
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discussions into instruction files for AI agents that follow the agentskills.io format. It also links exported instructions to their upstream sources, making it a fit for building skills from existing project knowledge while retaining source references."
     },
-    "generatedAt": "2026-12-27T06:03:24.727Z",
+    "generatedAt": "2026-12-27T11:49:09.277Z",
     "version": 1
   },
   "deployment-options": {
@@ -161,11 +161,11 @@
       "tutti-os/tutti": "Tutti is a collaborative workspace where people and agents build together across projects. Agents can draw on conversations, files, app outputs, and tasks, coordinate work in parallel or sequentially, and use built-in apps for image generation, UI/UX design, documents, and presentations.",
       "regents-ai/keyfleet": "Keyfleet describes its agent fleets as owned by their key holders, with support for private rooms and shared ActiveGraph task graphs. It also includes SIWA-signed Git repositories and runnable Marimo notebooks, and offers personal and onchain fleet modes.",
       "Orkas-AI/Orkas": "Orkas is an open-source multi-agent AI desktop client where a commander LLM dispatches sub-agents in parallel or in series. It includes 16 built-in agents and an agent marketplace, supports scheduled automations from hourly to monthly, and keeps data on your computer unless you choose to sync or share it.",
-      "rlaope/oh-my-hermes": "oh-my-hermes adds a coding harness, long-term memory system, optimized subagents, and automatic model-routing packages to Hermes Agent. It routes work lanes through configurable model chains, runs independent tasks in parallel, and verifies workflow results; memory candidates are reviewed before they are added to future-session recall.",
       "swarmclawai/swarmclaw": "SwarmClaw is for building autonomous AI agent swarms, with orchestration, delegation, schedules, and durable agent memory. It supports MCP tools, runtime skills, and multiple model providers, with desktop, global package, repository, and Docker setup options.",
-      "100yenadmin/hermes-teammates": "Hermes Teammates gives a Hermes agent a fixed team of named teammates, each configured with roles and available toolsets. Teammates can follow up with context from earlier runs, while completed work can wait in a Kanban Review lane for approval."
+      "100yenadmin/hermes-teammates": "Hermes Teammates gives a Hermes agent a fixed team of named teammates, each configured with roles and available toolsets. Teammates can follow up with context from earlier runs, while completed work can wait in a Kanban Review lane for approval.",
+      "rlaope/oh-my-hermes": "oh-my-hermes is a coding harness for Hermes Agent that runs independent tasks in parallel and plans work as DAGs. It also ranks recalled memories within a token budget and provides terminal and desktop interfaces for Hermes workflows."
     },
-    "generatedAt": "2026-12-26T19:37:31.132Z",
+    "generatedAt": "2026-12-27T11:49:11.681Z",
     "version": 1
   },
   "developer-tools": {
@@ -224,14 +224,15 @@
       "spacering-net/codeg": "Codeg is a collaborative coding workspace that brings sessions from Hermes, Claude Code, Codex, OpenCode, and other agents into a desktop or self-hosted app. It supports built-in and ACP agents, lets users search and resume session histories, and can schedule tasks in isolated worktrees.",
       "sobadgirl/DayDayOS": "DayDayOS is a web and Electron workspace that organizes Hermes Agent around BOTs, individual chats, and native multi-BOT group chats. Users can manage skills, memories, scheduled tasks, and connections, as well as edit project files and view local notes in multiple formats.",
       "EKKOLearnAI/ekko-studio": "Ekko Studio is a web dashboard for Hermes Agent with multi-platform chat, including group chat, alongside session management, file previews, and usage details. It also supports executable visual workflows and can be self-hosted on Windows, macOS, or Linux.",
-      "farion1231/cc-switch": "CC-Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent, with support for Windows, macOS, and Linux. It belongs in this list as a multi-agent configuration workspace that also manages MCP, Skills, and Prompts.",
       "nesquena/hermes-webui": "Hermes WebUI provides a browser-based chat interface for using Hermes Agent from the web or a phone. Session and workspace panels sit alongside composer controls for models, profiles, and workspaces, and the project includes setup instructions for remote access.",
       "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first Chinese desktop app for Hermes Agent, with support for Windows and macOS and a Chinese community version of the agent core. Its multi-agent chats and in-app task board make it a desktop workspace for organizing agent work.",
       "Diabloluo/hermes-hud": "Hermes HUD is a local, read-only dashboard for observing Hermes Agent, with tabs for activity, costs, skills, and incidents. It reads core data without modifying it and can optionally send alerts to Telegram or Feishu.",
       "uzairansaruzi/hermex": "Hermex is a native SwiftUI iPhone app for driving a self-hosted Hermes agent, pairing with a hermes-webui server. It streams replies, thinking, and tool calls, and lets users browse workspace files, manage Git changes, and create scheduled tasks with run-history reviews.",
-      "joeynyc/hermes-hud": "Hermes HUD is an interactive TUI for monitoring Hermes, organized into nine tabs with four color themes. Snapshot diffs track changes over time, making it a terminal-based option for observing Hermes on macOS and Linux; it requires Python 3.11 or later."
+      "joeynyc/hermes-hud": "Hermes HUD is an interactive TUI for monitoring Hermes, organized into nine tabs with four color themes. Snapshot diffs track changes over time, making it a terminal-based option for observing Hermes on macOS and Linux; it requires Python 3.11 or later.",
+      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers for supported tools and manage MCP, Skills, and Prompts in one place, with versions for Windows, macOS, and Linux.",
+      "freehul/tackmark": "TackMark is a click-to-annotate plugin for Hermes Desktop: users preview local pages in an iframe, click elements, and add notes for AI to use in code fixes. It sends annotations to the session as structured Markdown and remembers the last previewed page."
     },
-    "generatedAt": "2026-12-27T06:03:28.899Z",
+    "generatedAt": "2026-12-27T11:49:16.066Z",
     "version": 1
   }
 }
