@@ -107,7 +107,7 @@ Found a Hermes Agent project that should be in the map? [Suggest it](https://git
 
 ## License
 
-Site code: MIT. Atlas-written research content: CC BY 4.0. Third-party articles, release notes and documentation mirrored under `research/` keep their original licences. Repo descriptions and metadata are sourced from the upstream projects' own documentation.
+Site code: [MIT](./LICENSE). Catalog data (`data/repos.json`) and Atlas-written project summaries (`data/summaries.json`, `data/list-summaries.json`): [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Atlas-written research content: CC BY 4.0. Third-party articles, release notes and documentation mirrored under `research/` keep their original licences. Repo descriptions and metadata are sourced from the upstream projects' own documentation; CC0 covers only Atlas's rights in them.
 
 ---
 

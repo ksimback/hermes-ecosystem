@@ -1062,7 +1062,6 @@ ${rows.trimEnd()}
       { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://hermesatlas.com/data/repos.json" },
       { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://hermesatlas.com/data/summaries.json" },
       { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://hermesatlas.com/data/list-summaries.json" },
-      { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: "https://hermesatlas.com/llms-full.txt" },
       { "@type": "DataDownload", encodingFormat: "application/xml", contentUrl: "https://hermesatlas.com/sitemap.xml" },
     ],
   };
@@ -1949,6 +1948,7 @@ function bakeHomepageStats() {
   const html = fs.readFileSync(indexPath, "utf-8")
     .replace(/(<span[^>]*id="hero-version">)[^<]*(<\/span>)/, `$1${version}$2`)
     .replace(/(<span[^>]*id="hero-version-tag">)[^<]*(<\/span>)/, `$1${versionSub}$2`)
+    .replace(/(<span id="meta-count">)[^<]*(<\/span>)/, `$1${repos.length}·repos$2`)
     .replace(/(<span class="n" id="stat-total-repos">)[^<]*(<\/span>)/, `$1${repos.length}$2`)
     .replace(/(<span id="hero-sub-count">)[^<]*(<\/span>)/, `$1${roundedCount}$2`)
     .replace(/\b\d{2,3}\+ open-source tools/g, `${roundedCount}+ open-source tools`)

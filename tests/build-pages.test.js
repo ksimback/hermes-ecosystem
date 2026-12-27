@@ -179,6 +179,12 @@ test("llms-full.txt carries every report", () => {
   }
 });
 
+test("both homepage repo counts follow the catalog size", () => {
+  const document = online.page("index.html");
+  assert.equal(document.querySelector("#meta-count").textContent, `${repos.length}·repos`);
+  assert.equal(document.querySelector("#stat-total-repos").textContent, String(repos.length));
+});
+
 test("the use-cases index counts each cited story once", () => {
   const cited = new Set(online.json("use-cases.json").flatMap((uc) => uc.evidence));
   assert.match(online.read("use-cases/index.html"), new RegExp(` ${cited.size} cited stories`));
