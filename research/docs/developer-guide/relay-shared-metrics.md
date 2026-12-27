@@ -97,7 +97,6 @@ The working directory is Relay scope input, so it is visible to every enabled Re
 When the Relay runtime is live, Hermes emits one Relay mark with `data_schema: {"name": "hermes.compaction", "version": "1"}` for each of these sources:
 
 -   each `compress_context` attempt that returns, including blocked, Codex-routed and aborted ones;
--   each micro-compaction pass;
 -   each committed proactive tool-result prune;
 -   each Codex app-server thread compaction that Codex ran on its own and Hermes observed.
 
@@ -133,7 +132,7 @@ v1 values
 
 `kind`
 
-`summarize`, `micro_summarize`, `prune_tool_results`, `provider_native`
+`summarize`, `prune_tool_results`, `provider_native`
 
 `scope`
 
@@ -173,9 +172,9 @@ v1 values
 
 `summarizer_provider`, `summarizer_model`
 
-Free-form, not a closed set: the provider and model identifiers Hermes resolved for the summary call, or `null` when the attempt recorded none. A micro-compaction mark carries only `summarizer_model`, the configured summary model
+Free-form, not a closed set: the provider and model identifiers Hermes resolved for the summary call, or `null` when the attempt recorded none.
 
-A value outside a closed set reads `other`. `failure_class` uses the `hermes.compression.count` classes plus the attempt-only classes (guard exits such as `blocked:cooldown`, Codex route exits such as `codex_auto_native`, the lease exits `session_ownership_lost`, `session_ownership_unreadable` and `cooldown_state_unreadable`, `empty_transcript` (a context engine returned no messages), `summary_model_benched`, and the micro-compaction outcomes), `none` when there is no class, and `other` for anything else. An automatic caller that passes no trigger label reads `trigger: unknown` with `trigger_class: auto`; a record with no trigger at all reads `unknown` for both. `in_place` and `session_rotated` are set only when `split_status` is `in_place_committed` (`session_rotated` is then always `false`); `cache_break` is `null` for `scope: provider`.
+A value outside a closed set reads `other`. `failure_class` uses the `hermes.compression.count` classes plus the attempt-only classes (guard exits such as `blocked:cooldown`, Codex route exits such as `codex_auto_native`, the lease exits `session_ownership_lost`, `session_ownership_unreadable` and `cooldown_state_unreadable`, `empty_transcript` (a context engine returned no messages), and `summary_model_benched`), `none` when there is no class, and `other` for anything else. An automatic caller that passes no trigger label reads `trigger: unknown` with `trigger_class: auto`; a record with no trigger at all reads `unknown` for both. `in_place` and `session_rotated` are set only when `split_status` is `in_place_committed` (`session_rotated` is then always `false`); `cache_break` is `null` for `scope: provider`.
 
 Numeric fields carry the effect (`tokens_before`, `tokens_after`, `tokens_reclaimed`, `messages_before`, `messages_after`, `items_dropped`) and timings (`duration_ms`, `summary_generation_ms`, `aux_call_duration_ms`, `queue_wait_ms`, `commit_ms`). Token counts are rough message-only estimates (`token_count_method: estimate_rough`). The payload never contains message text, summary text, the focus topic (only `has_focus_topic`), error text or file paths. `attempt_id` and `session_id` are for correlation; do not use them as metric labels.
 
