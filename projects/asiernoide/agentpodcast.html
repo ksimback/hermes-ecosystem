@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>asiernoide/agentpodcast — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Agent Podcast is an Agent Skill and Python engine that collects user-selected RSS/Atom feeds and GitHub releases, selects stories, and creates a dossier for…">
+<meta name="description" content="Agent Podcast is an Agent Skill and Python engine that collects RSS/Atom feeds and GitHub releases, selects stories, and prepares a dossier for an agent to…">
 <link rel="canonical" href="https://hermesatlas.com/projects/asiernoide/agentpodcast">
 <meta property="og:title" content="asiernoide/agentpodcast — Hermes Atlas">
-<meta property="og:description" content="Agent Podcast is an Agent Skill and Python engine that collects user-selected RSS/Atom feeds and GitHub releases, selects stories, and creates a dossier for…">
+<meta property="og:description" content="Agent Podcast is an Agent Skill and Python engine that collects RSS/Atom feeds and GitHub releases, selects stories, and prepares a dossier for an agent to…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/asiernoide/agentpodcast">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/asiernoide/agentpodcast#software",
   "name": "agentpodcast",
-  "description": "Agent Podcast is an Agent Skill and Python engine that collects user-selected RSS/Atom feeds and GitHub releases, selects stories, and creates a dossier for an agent to write a podcast script. The engine validates the script and can render it as an MP3; the README names Edge TTS as the default voice engine, which requires no key.",
+  "description": "Agent Podcast is an Agent Skill and Python engine that collects RSS/Atom feeds and GitHub releases, selects stories, and prepares a dossier for an agent to turn into a podcast script. It validates the script and can render an MP3 using per-host text-to-speech voices; the project says the engine itself does not call a model.",
   "url": "https://hermesatlas.com/projects/asiernoide/agentpodcast",
   "codeRepository": "https://github.com/asiernoide/agentpodcast",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "asiernoide",
     "url": "https://github.com/asiernoide"
   },
-  "dateModified": "2026-12-26T14:48:16.000Z",
+  "dateModified": "2026-12-27T18:53:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-26</span>
+    <span><span class="meta-label">updated</span>2026-12-27</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Agent Podcast is an Agent Skill and Python engine that collects user-selected RSS/Atom feeds and GitHub releases, selects stories, and creates a dossier for an agent to write a podcast script. The engine validates the script and can render it as an MP3; the README names Edge TTS as the default voice engine, which requires no key.</p>
+    <p class="summary-text">Agent Podcast is an Agent Skill and Python engine that collects RSS/Atom feeds and GitHub releases, selects stories, and prepares a dossier for an agent to turn into a podcast script. It validates the script and can render an MP3 using per-host text-to-speech voices; the project says the engine itself does not call a model.</p>
     <ul class="summary-highlights">
-      <li>Selects and scores stories using fixed rules, without model calls per item.</li>
-      <li>Validates script structure, speakers, sources, length, and figures.</li>
-      <li>Produces MP3 files and source lists.</li>
+      <li>Scores, deduplicates, and selects stories using fixed rules.</li>
+      <li>Checks script structure, sources, speakers, length, and figures.</li>
+      <li>Supports Edge TTS, OpenAI, ElevenLabs, Gemini, or a local command.</li>
     </ul>
   </div>
 </section>
@@ -170,7 +170,6 @@
 <p><a href="https://github.com/asiernoide/agentpodcast/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/asiernoide/agentpodcast/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/asiernoide/agentpodcast/releases/latest"><img src="https://img.shields.io/github/v/release/asiernoide/agentpodcast" alt="Release" loading="lazy" decoding="async"></a>
 <a href="https://github.com/asiernoide/agentpodcast/blob/HEAD/.github/workflows/ci.yml"><img src="https://img.shields.io/badge/python-3.10%20%7C%203.13-3776AB?logo=python&amp;logoColor=white" alt="Python" loading="lazy" decoding="async"></a>
-<a href="https://github.com/asiernoide/agentpodcast/blob/HEAD/.github/workflows/ci.yml"><img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey" alt="Platforms" loading="lazy" decoding="async"></a>
 <a href="https://github.com/asiernoide/agentpodcast/blob/HEAD/skills/agent-podcast/SKILL.md"><img src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-8A2BE2" alt="Agent Skill" loading="lazy" decoding="async"></a>
 <a href="https://github.com/asiernoide/agentpodcast/blob/HEAD/LICENSE"><img src="https://img.shields.io/github/license/asiernoide/agentpodcast" alt="License" loading="lazy" decoding="async"></a></p>
 <p><strong>Feeds in, episode out.</strong> A local-first newsroom for your AI agent. A small deterministic engine collects the feeds you choose, selects the stories, writes a dossier and validates the script. Your agent writes the episode and delivers it; a text-to-speech engine reads it. No server, no account, and the default voice engine (Edge TTS) needs no key.</p>
@@ -395,7 +394,7 @@ uv run scripts/agentpodcast.py render data/&lt;edition&gt;/script.md
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 344.4K</div>
+        <div class="stars">★ 344.5K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
@@ -403,7 +402,7 @@ uv run scripts/agentpodcast.py render data/&lt;edition&gt;/script.md
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
-        <div class="stars">★ 38.2K</div>
+        <div class="stars">★ 38.3K</div>
         <div class="name"><span class="org">mukul975 /</span> Anthropic-Cybersecurity-Skills</div>
       </a>
       <a class="related-row" href="/projects/Agents365-ai/drawio-skill">
@@ -411,7 +410,7 @@ uv run scripts/agentpodcast.py render data/&lt;edition&gt;/script.md
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 7.6K</div>
+        <div class="stars">★ 8.0K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">
@@ -423,7 +422,7 @@ uv run scripts/agentpodcast.py render data/&lt;edition&gt;/script.md
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 4.2K</div>
+        <div class="stars">★ 4.3K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
     </div>

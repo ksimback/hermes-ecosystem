@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mnemosyne-oss/mnemosyne — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Mnemosyne is a SQLite-backed memory layer for AI agents, with no external services required and one pure-Python dependency. The README describes integrations…">
+<meta name="description" content="Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta property="og:description" content="Mnemosyne is a SQLite-backed memory layer for AI agents, with no external services required and one pure-Python dependency. The README describes integrations…">
+<meta property="og:description" content="Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne#software",
   "name": "mnemosyne",
-  "description": "Mnemosyne is a SQLite-backed memory layer for AI agents, with no external services required and one pure-Python dependency. The README describes integrations through MCP, direct Python SDK access, and platform-specific methods, as well as a Hermes plugin.",
+  "description": "Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations listed for several agent platforms.",
   "url": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne",
   "codeRepository": "https://github.com/mnemosyne-oss/mnemosyne",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "mnemosyne-oss",
     "url": "https://github.com/mnemosyne-oss"
   },
-  "dateModified": "2026-12-27T13:41:57.000Z",
+  "dateModified": "2026-12-27T22:29:51.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3870
+    "userInteractionCount": 3872
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mnemosyne is a SQLite-backed memory layer for AI agents, with no external services required and one pure-Python dependency. The README describes integrations through MCP, direct Python SDK access, and platform-specific methods, as well as a Hermes plugin.</p>
+    <p class="summary-text">Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations listed for several agent platforms.</p>
     <ul class="summary-highlights">
-      <li>Stores memory in a SQLite database.</li>
-      <li>Supports MCP and direct Python SDK access.</li>
-      <li>Provides integrations for several agent platforms.</li>
+      <li>Stores and recalls information through a Python SDK.</li>
+      <li>Provides an MCP server with stdio, SSE, and HTTP transports.</li>
+      <li>Includes CLI commands for memory operations, export, import, and sync.</li>
     </ul>
   </div>
 </section>
@@ -458,6 +458,10 @@ BankManager().create_bank("work")
 work_mem = Mnemosyne(bank="work")
 work_mem.remember("Sprint review on Friday")
 </code></pre>
+<p>English MEMORIA instruction extraction skips obligations negated by phrases
+such as <code>won’t need to</code> or <code>no longer need to</code>. A separate requirement that
+follows in the same sentence can still be stored. The original memory text is
+preserved.</p>
 <h4 id="readme-advanced-beam-direct-access">Advanced: BEAM Direct Access</h4>
 <p>Direct reads with <code>beam.get(memory_id)</code>, <code>Mnemosyne.get()</code>, and MCP
 <code>mnemosyne_get</code> include the stored <code>channel_id</code> and <code>trust_tier</code> for working
@@ -503,7 +507,7 @@ results = beam.recall("editor preferences", top_k=5)
 </code></pre>
 <p><strong>BEAM</strong> (Bilevel Episodic-Associative Memory):</p>
 <ul>
-<li><strong>Working memory</strong> -- Hot context, auto-injected before LLM calls, TTL-based eviction</li>
+<li><strong>Working memory</strong> -- Hot context, auto-injected before LLM calls, size-capped</li>
 <li><strong>Episodic memory</strong> -- Long-term storage with sqlite-vec + FTS5 hybrid search</li>
 <li><strong>TripleStore</strong> -- Temporal knowledge graph with version chains</li>
 </ul>
@@ -942,7 +946,7 @@ mnemosyne sync-status --remote https://my-vps:8765
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/volcengine/OpenViking">
-        <div class="stars">★ 44.1K</div>
+        <div class="stars">★ 44.2K</div>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">

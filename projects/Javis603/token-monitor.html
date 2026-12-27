@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Javis603/token-monitor#software",
   "name": "Token Monitor",
-  "description": "Token Monitor is a desktop app for viewing live token usage and AI tool limits across supported coding tools, including Claude Code, Codex, Cursor, and Hermes Agent. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project, with views including a main window, menu bar or system tray, floating bubble, and macOS widgets.",
+  "description": "Token Monitor is a desktop app for viewing live token usage and AI tool limits across supported coding tools, including Claude Code, Codex, Cursor, and Hermes Agent. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project, with views including a main window, menu bar or system tray, and macOS widgets.",
   "url": "https://hermesatlas.com/projects/Javis603/token-monitor",
   "codeRepository": "https://github.com/Javis603/token-monitor",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "Javis603",
     "url": "https://github.com/Javis603"
   },
-  "dateModified": "2026-12-27T13:44:31.000Z",
+  "dateModified": "2026-12-27T20:53:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 5026
+    "userInteractionCount": 5031
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Token Monitor is a desktop app for viewing live token usage and AI tool limits across supported coding tools, including Claude Code, Codex, Cursor, and Hermes Agent. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project, with views including a main window, menu bar or system tray, floating bubble, and macOS widgets.</p>
+    <p class="summary-text">Token Monitor is a desktop app for viewing live token usage and AI tool limits across supported coding tools, including Claude Code, Codex, Cursor, and Hermes Agent. It offers multi-device sync, historical usage trends, and breakdowns by tool, device, model, session, or project, with views including a main window, menu bar or system tray, and macOS widgets.</p>
     <ul class="summary-highlights">
-      <li>Tracks token usage and limits across 59+ AI coding tools.</li>
-      <li>Shows historical trends and usage breakdowns.</li>
-      <li>Offers multiple desktop views and multi-device sync.</li>
+      <li>Tracks usage and limits across 59+ AI coding tools.</li>
+      <li>Provides multi-device sync and historical usage trends.</li>
+      <li>Shows breakdowns by tool, device, model, session, or project.</li>
     </ul>
   </div>
 </section>
@@ -351,11 +351,13 @@
 <li><strong>Network proxy</strong> — route AI Tool Limits, account requests, and desktop Hub sync through a proxy set in Settings → General</li>
 <li><strong>Codex reset forecast</strong> — an optional third-party forecast below Codex limits, showing the expected reset time, the reset type (Regular or Banked), and when the window last reset</li>
 <li><strong>Preserve deleted session usage</strong> — many tools prune old sessions (Claude Code drops transcripts after 30 days by default), losing that history. When enabled, Token Monitor archives observed daily tool/model usage locally so the heatmap and trends survive even after the source files are gone (see <a href="#readme-session-data-retention">Session data retention</a> below)</li>
-<li><strong>Usage Trends &amp; Dashboard</strong> — a dedicated three-tab dashboard (<strong>Overview</strong>, <strong>Trends</strong>, and <strong>Subscriptions</strong>) with Live Neural Flow, interactive 3D Activity Skyline, 2D heatmap, streaks, and stacked per-tool/per-model history (bar and K-line views) across all your devices</li>
+<li><strong>Usage Trends &amp; Dashboard</strong> — Live Neural Flow, interactive 3D Activity Skyline, 2D heatmap, streaks, and stacked per-tool/per-model history (bar and K-line views) across all your devices</li>
 <li><strong>Usage ranges</strong> — switch between Day, <strong>Yesterday</strong>, This week, Last 7 days, Last 30 days, Month, and Total</li>
 <li><strong>Optional Status view</strong> — official provider status pages, with manual or interval re-checks</li>
 <li><strong>Data export</strong> — export usage as tool-agnostic CSV + JSON, manually or auto-written to a folder, for spreadsheets, Obsidian, Grafana, or scripts; see <a href="https://github.com/Javis603/token-monitor/blob/HEAD/docs/export.md">docs/export.md</a></li>
 <li><strong>Subscriptions</strong> — track recurring plans, top-ups, and custom services across the widget <strong>Subscriptions</strong> view, Home module, and <strong>Dashboard → Subscriptions</strong> tab — with renewal timelines, billing calendar, and API value &amp; payback multiples</li>
+<li><strong>Yearly Recap</strong> — an animated look back at your usage, top tools, and models, with a shareable PNG card</li>
+<li><strong><a href="https://javis-ai.com/token-monitor/leaderboard/">Community leaderboard</a></strong> — compare token usage and costs across community members and see each person’s usage trends, top tools, and models</li>
 </ul>
 <h4 id="readme-multi-device--deployment">Multi-device &amp; deployment</h4>
 <ul>
@@ -1089,8 +1091,6 @@ Mode B — Sync (opt-in, multi-device)
     device B widget ──▶  hub  ──▶  widget on any device
     device C agent  ──▶
 </code></pre>
-<p>The widget chooses local vs sync mode based on Settings → Multi-device Sync. The hub itself can run as a separate <code>tm hub</code> process, a Cloudflare Worker, or directly inside one of the widgets (Host mode). In Hub Client and Host modes, the hub pushes aggregated stats to every connected widget over Server-Sent Events, so updates on one device usually appear on the others within a few seconds. iCloud Drive mode syncs files directly; propagation is eventually consistent and may take longer.</p>
-<h3 id="readme-session-data-retention">Session data retention</h3>
 <hr>
 <p><em>README truncated. <a href="https://github.com/Javis603/token-monitor#readme">Continue reading on GitHub</a></em></p>
 

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>junhoyeo/tokscale — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
+<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. Its README lists…">
 <link rel="canonical" href="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists…">
+<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. Its README lists…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/junhoyeo/tokscale#software",
   "name": "tokscale",
-  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for tools including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini CLI.",
+  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. Its README lists support for clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini CLI.",
   "url": "https://hermesatlas.com/projects/junhoyeo/tokscale",
   "codeRepository": "https://github.com/junhoyeo/tokscale",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "junhoyeo",
     "url": "https://github.com/junhoyeo"
   },
-  "dateModified": "2026-12-27T06:58:53.000Z",
+  "dateModified": "2026-12-27T20:09:59.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6104
+    "userInteractionCount": 6107
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,10 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption and costs across multiple AI coding agents. The README lists support for tools including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini CLI.</p>
+    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token usage and costs across multiple AI coding agents. Its README lists support for clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini CLI.</p>
     <ul class="summary-highlights">
-      <li>Tracks token usage across multiple AI coding agents.</li>
-      <li>Includes a visualization dashboard.</li>
+      <li>Tracks token consumption across multiple AI coding agents.</li>
+      <li>Includes a terminal interface and visualization dashboard.</li>
+      <li>README lists integrations including Claude Code, Codex, and Gemini CLI.</li>
     </ul>
   </div>
 </section>
@@ -315,7 +316,7 @@
 <tr>
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/HEAD/.github/assets/client-gemini.png" alt="Gemini" loading="lazy" decoding="async"></td>
 <td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td>
-<td><code>$GEMINI_CLI_HOME/tmp/*/chats/*.json</code> (fallback: <code>~/.gemini/tmp/*/chats/*.json</code>)</td>
+<td><code>~/.gemini/tmp/*/chats/*.{json,jsonl}</code> or <code>$GEMINI_CLI_HOME/.gemini/tmp/*/chats/*.{json,jsonl}</code></td>
 </tr>
 <tr>
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/HEAD/.github/assets/client-cursor.jpg" alt="Cursor" loading="lazy" decoding="async"></td>
@@ -540,7 +541,7 @@
 <tr>
 <td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/HEAD/.github/assets/client-synthetic.png" alt="Synthetic" loading="lazy" decoding="async"></td>
 <td><a href="https://synthetic.new/">Synthetic</a></td>
-<td>Re-attributed from other sources via <code>hf:</code> model prefix or <code>synthetic</code> provider (+ <a href="https://github.com/synthetic-lab/octofriend">Octofriend</a>: <code>~/.local/share/octofriend/sqlite.db</code>)</td>
+<td>Gateway traffic keeps the original client. <a href="https://github.com/synthetic-lab/octofriend">Octofriend</a> has a separate SQLite database.</td>
 </tr>
 <tr>
 <td><img width="48px" src="https://github.com/deepseek-ai.png" alt="DeepSeek Harness" loading="lazy" decoding="async"></td>
@@ -634,7 +635,7 @@
 <li><a href="#readme-quick-start">Quick Start</a></li>
 <li><a href="#readme-prerequisites">Prerequisites</a></li>
 <li><a href="#readme-development-setup">Development Setup</a></li>
-<li><a href="#readme-building-the-native-module">Building the Native Module</a></li>
+<li><a href="#readme-building-the-release-cli">Building the Release CLI</a></li>
 </ul>
 </li>
 <li><a href="#readme-usage">Usage</a><ul>
@@ -643,7 +644,11 @@
 <li><a href="#readme-filtering-by-platform">Filtering by Platform</a></li>
 <li><a href="#readme-date-filtering">Date Filtering</a></li>
 <li><a href="#readme-pricing-lookup">Pricing Lookup</a></li>
-<li><a href="#readme-social">Social</a></li>
+<li><a href="#readme-social">Social</a><ul>
+<li><a href="#readme-submitting-usage-with-missing-prices">Submitting usage with missing prices</a></li>
+</ul>
+</li>
+<li><a href="#readme-import-historical-usage">Import historical usage</a></li>
 <li><a href="#readme-autosubmit">Autosubmit</a></li>
 <li><a href="#readme-cursor-ide-commands">Cursor IDE Commands</a></li>
 <li><a href="#readme-antigravity-commands">Antigravity Commands</a></li>
@@ -736,30 +741,17 @@ npx tokscale@latest --light
 <h4 id="readme-prerequisites">Prerequisites</h4>
 <ul>
 <li><a href="https://nodejs.org/">Node.js</a> or <a href="https://bun.sh/">Bun</a></li>
-<li>(Optional) Rust toolchain for building native module from source</li>
+<li>Rust toolchain for building the CLI from source</li>
 </ul>
 <h4 id="readme-development-setup">Development Setup</h4>
-<p>For local development or building from source:</p>
-<pre><code class="language-bash"># Clone the repository
-git clone https://github.com/junhoyeo/tokscale.git
+<p>With Rust installed, clone the repository and build the CLI:</p>
+<pre><code class="language-bash">git clone https://github.com/junhoyeo/tokscale.git
 cd tokscale
-
-# Install Bun (if not already installed)
-curl -fsSL https://bun.sh/install | bash
-
-# Install dependencies
-bun install
-
-# Run the CLI in development mode
-bun run cli
+cargo build --locked -p tokscale-cli
 </code></pre>
-<blockquote>
-<p><strong>Note</strong>: <code>bun run cli</code> is for local development. When installed via <code>bunx tokscale</code>, the command runs directly. The Usage section below shows the installed binary commands.</p>
-</blockquote>
-<h4 id="readme-building-the-native-module">Building the Native Module</h4>
-<p>The native Rust module is <strong>required</strong> for CLI operation. It provides ~10x faster processing through parallel file scanning and SIMD JSON parsing:</p>
-<pre><code class="language-bash"># Build the native core (run from repository root)
-bun run build:core
+<h4 id="readme-building-the-release-cli">Building the Release CLI</h4>
+<p>From the repository root, build the optimized CLI binary at <code>target/release/tokscale</code>:</p>
+<pre><code class="language-bash">cargo build --release -p tokscale-cli
 </code></pre>
 <blockquote>
 <p><strong>Note</strong>: Native binaries are pre-built and included when you install via <code>bunx tokscale@latest</code>. Building from source is only needed for local development.</p>
@@ -1150,6 +1142,15 @@ tokscale pricing list-overrides
 <p>Custom pricing now supports <code>provider_overrides</code> alongside the existing global <code>models</code> object. Use <code>tokscale pricing MODEL --billing-provider vertex --source custom --json --no-spinner</code>; the old <code>--provider</code> flag still means pricing source. Channels are exact whole log labels (trim + ASCII case-insensitive), not inferred model vendors or verified billing accounts. Unknown channels only use global/upstream estimates.</p>
 <p>Run <code>tokscale pricing validate-overrides --strict --json --no-spinner</code> to check configuration offline and <code>tokscale pricing explain --json --no-spinner</code> for local per-message scope, coverage, multiplier and estimate status. Rules are base rates; authoritative costs including zero are preserved. Restart after editing: historical estimates use current rates, while missing/stale prices do not remain in totals. Older binaries ignore scoped rules on downgrade. <a href="https://github.com/junhoyeo/tokscale/blob/HEAD/docs/provider-pricing.md">Full contract, precedence, cache behavior and example</a>.</p>
 <h4 id="readme-social">Social</h4>
+<pre><code class="language-bash"># Login to Tokscale (opens browser for GitHub auth)
+tokscale login
+
+# Save an existing Tokscale API token without browser auth
+tokscale login --token tt_xxx
+
+# Check who you're logged in as
+tokscale whoami
+</code></pre>
 <hr>
 <p><em>README truncated. <a href="https://github.com/junhoyeo/tokscale#readme">Continue reading on GitHub</a></em></p>
 
