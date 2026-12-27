@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>flatkey-ai/hermes-flatkey — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models…">
+<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model…">
 <link rel="canonical" href="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:title" content="flatkey-ai/hermes-flatkey — Hermes Atlas">
-<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models…">
+<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey#software",
   "name": "hermes-flatkey",
-  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available to an API key and supports selecting models in Hermes; requests use the key’s prepaid balance.",
+  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model picker that reads available chat models from the endpoint and supports setting a default model.",
   "url": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey",
   "codeRepository": "https://github.com/flatkey-ai/hermes-flatkey",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "flatkey-ai",
     "url": "https://github.com/flatkey-ai"
   },
-  "dateModified": "2026-12-25T04:56:40.000Z",
+  "dateModified": "2026-12-27T04:53:06.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -126,12 +126,12 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-25</span>
+    <span><span class="meta-label">updated</span>2026-12-27</span>
   </div>
 
   <div class="actions">
     <a href="https://github.com/flatkey-ai/hermes-flatkey" target="_blank" rel="noopener" class="btn-primary">view on github →</a>
-    
+    <a href="https://flatkey.ai/hermes-agent?utm_source=github&amp;utm_medium=link&amp;utm_campaign=own_hermes" target="_blank" rel="noopener" class="btn-secondary">homepage</a>
   </div>
 </section>
 
@@ -143,11 +143,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, using the OpenAI-compatible endpoint at https://router.flatkey.ai/v1. It lists chat models available to an API key and supports selecting models in Hermes; requests use the key’s prepaid balance.</p>
+    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model picker that reads available chat models from the endpoint and supports setting a default model.</p>
     <ul class="summary-highlights">
-      <li>Install with `hermes plugins install flatkey-ai/hermes-flatkey`.</li>
-      <li>Model options are read from `/v1/models`.</li>
-      <li>The endpoint can be changed with `FLATKEY_BASE_URL`.</li>
+      <li>Configure the provider with a Flatkey API key.</li>
+      <li>Supports changing models in a chat.</li>
+      <li>Provides model context and reasoning-level information.</li>
     </ul>
   </div>
 </section>
@@ -169,8 +169,8 @@ Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compa
 </code></pre>
 <h3 id="readme-set-up">Set up</h3>
 <ol>
-<li><p>Create a key: sign in at
-<a href="https://console.flatkey.ai/keys?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">console.flatkey.ai</a>,
+<li><p>Create a key: sign up or sign in at
+<a href="https://console.flatkey.ai/sign-up?redirect=/keys&amp;utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">console.flatkey.ai</a>,
 open <strong>API Keys</strong> and choose <strong>Create API Key</strong>. Keys start with <code>sk-</code>.</p>
 </li>
 <li><p>Save it and start Hermes:</p>

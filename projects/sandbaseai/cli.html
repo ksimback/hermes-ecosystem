@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and local MCP bridge for connecting supported AI clients to SandBase models and APIs. It supports searching a catalog,…">
+<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and local MCP bridge for connecting supported AI clients to SandBase models and APIs. It supports searching a catalog,…">
+<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and local MCP bridge for connecting supported AI clients to SandBase models and APIs. It supports searching a catalog, inspecting prices, running models and APIs, and tracking runs from the terminal.",
+  "description": "SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect prices, run APIs, and track run status from the terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2026-12-26T17:03:51.000Z",
+  "dateModified": "2026-12-27T00:43:28.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-26</span>
+    <span><span class="meta-label">updated</span>2026-12-27</span>
   </div>
 
   <div class="actions">
@@ -150,10 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and local MCP bridge for connecting supported AI clients to SandBase models and APIs. It supports searching a catalog, inspecting prices, running models and APIs, and tracking runs from the terminal.</p>
+    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting supported AI clients to SandBase models and data APIs. It can search the catalog, inspect prices, run APIs, and track run status from the terminal.</p>
     <ul class="summary-highlights">
-      <li>Supports setup for 26 AI clients.</li>
-      <li>Catalog discovery and price inspection are free.</li>
+      <li>Supports setup for 26 AI client targets.</li>
+      <li>Provides catalog, price inspection, and run-status commands.</li>
       <li>Requires Node.js 20 or newer.</li>
     </ul>
   </div>
@@ -512,15 +512,33 @@ sandbase catalog --json               # List all supported clients
 </code></pre>
 <h4 id="readme-agent-commands-shell-transport-same-capabilities-as-the-mcp-tools">Agent Commands (shell transport, same capabilities as the MCP tools)</h4>
 <p>Agents without MCP, or with a broken MCP session, use the same catalog from a shell. Credentials come from <code>connect</code> automatically (or <code>SANDBASE_API_KEY</code> / <code>sandbase keys add -k &lt;key&gt;</code>).</p>
-<pre><code class="language-sh">sandbase discover -q "twitter posts"                       # search; -t api|llm|multimodal|embedding|service
-sandbase inspect sandbase_twitter_web_search_timeline       # fields, price, ready-to-run command
-sandbase run sandbase_twitter_web_search_timeline -i '{"keyword":"AI agents"}'
-sandbase run &lt;video_tool&gt; -i '{"prompt":"..."}' -w -o result.json   # wait with backoff, save output to disk
-sandbase runs get -r &lt;run_id&gt; -w -o result.json            # resume a long run instead of re-running it
-sandbase upload ./photo.png                                # local image/audio/video -&gt; public URL for tools that take a URL
-sandbase runs list
-sandbase balance
+<h5 id="readme-search-and-inspect-without-starting-a-run">Search and inspect without starting a run</h5>
+<p>If you see <code>AUTH_REQUIRED</code>, <a href="https://sandbaseai.github.io/cli/#install">choose your client</a> and sign in, or set <code>SANDBASE_API_KEY</code> privately. Without credentials, use the <a href="https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md">offline Python catalog</a>.</p>
+<pre><code class="language-sh">sandbase discover -q "web search exa" -t api -l 3
+sandbase inspect exa/search
 </code></pre>
+<p>Use <code>-t</code> to filter by <code>api</code>, <code>llm</code>, <code>multimodal</code>, <code>embedding</code> or <code>service</code>.</p>
+<h5 id="readme-how-many-free-data-api-calls-are-left-today">How many free data API calls are left today?</h5>
+<p>Run <code>sandbase balance --json</code> and check <code>free_api_quota.remaining</code>. Eligible data APIs share this allowance across your organization. Free chat models have separate limits. In Bash or Zsh, use this filter to show just the remaining calls, daily limit and reset time.</p>
+<pre><code class="language-sh">sandbase balance --json | node -e '
+const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"))
+const q = data.free_api_quota
+if (q == null) {
+  console.error(data.error?.code || "Quota unavailable")
+  process.exit(1)
+}
+console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.resets_at })
+'
+</code></pre>
+<h5 id="readme-start-a-run-only-after-checking-the-price">Start a run only after checking the price</h5>
+<p>This separate example searches social posts. Check <code>sandbase inspect sandbase_twitter_web_search_timeline</code> first. The following command may consume quota or credits.</p>
+<pre><code class="language-sh">sandbase run sandbase_twitter_web_search_timeline -i '{"keyword":"AI agents"}'
+</code></pre>
+<h5 id="readme-recover-after-an-interruption">Recover after an interruption</h5>
+<p>If a request may have reached the server, check <code>sandbase runs list</code> before submitting again. Replace <code>RUN_ID</code> with the original ID. For Agent Service runs, also supply <code>--service SERVICE_ID</code>.</p>
+<pre><code class="language-sh">sandbase runs get -r RUN_ID -w -o result.json
+</code></pre>
+<p>For new asynchronous jobs, append <code>-w -o result.json</code> to wait and save the result. To upload an image, audio or video, use <code>sandbase upload ./photo.png</code> only if you intend to make the file available through a public URL.</p>
 <p><code>-j</code> prints JSON; errors are <code>{"error":{"code","message","hint"}}</code> with the next step in <code>hint</code>. Exit codes: <code>0</code> success or still running, <code>1</code> failure (including a failed run), <code>2</code> usage.</p>
 <p>Sync tools (LLMs, most data APIs) return their result directly; async tools (image, video, audio jobs) return a run id — wait with <code>-w</code>, or fetch later with <code>sandbase runs get -r &lt;run_id&gt;</code>. If <code>api.sandbase.ai</code> is unreachable, the bridge keeps the SandBase tools visible with an actionable error instead of dropping the server.</p>
 <h4 id="readme-mcp-tools-available-to-your-agent-after-connecting">MCP Tools (available to your agent after connecting)</h4>
