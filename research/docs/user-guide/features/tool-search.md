@@ -45,6 +45,8 @@ Each query in a `tool_search` call is searched independently against the same ca
 
 When the model invokes `tool_call`, Hermes **unwraps the bridge** and dispatches the underlying tool exactly as if the model had called it directly. Pre-tool-call hooks, guardrails, approval prompts, and post-tool-call hooks all run against the real tool name — not against `tool_call`. The activity feed in the CLI and gateway also unwraps so you see the underlying tool, not the bridge. A deferred tool the model calls by its real name is rewritten into a `tool_call` first, so it runs through the same checks instead of failing as an unknown tool.
 
+A message typed or spoken in the Desktop [HUD](/docs/user-guide/desktop#hud-mode) is the one exception: if `computer_use` is enabled and deferred, that turn sends its full schema directly, so the model can act on the app under the HUD without a lookup. The next message from the app window goes back to the deferred form. Moving between the HUD and the app window changes the tools array, so the first request after a switch rebuilds the prompt cache; messages that stay on one side keep it.
+
 ## When does it activate?
 
 Tool Search uses **tiered disclosure**: the presence of _any_ deferred tool (MCP/plugin or explicitly named built-in) activates the bridge; what scales with catalog size is how much of the catalog stays visible, not whether schemas defer.
