@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mnemosyne-oss/mnemosyne — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations…">
+<meta name="description" content="Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta property="og:description" content="Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations…">
+<meta property="og:description" content="Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne#software",
   "name": "mnemosyne",
-  "description": "Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations listed for several agent platforms.",
+  "description": "Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a command-line interface, or integrations including MCP, with setup guides for several agent platforms.",
   "url": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne",
   "codeRepository": "https://github.com/mnemosyne-oss/mnemosyne",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "mnemosyne-oss",
     "url": "https://github.com/mnemosyne-oss"
   },
-  "dateModified": "2026-12-27T22:29:51.000Z",
+  "dateModified": "2026-12-28T16:48:51.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-27</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mnemosyne is a memory layer for AI agents, using SQLite without requiring external services. It can be used through an MCP server, Python SDK, or integrations listed for several agent platforms.</p>
+    <p class="summary-text">Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a command-line interface, or integrations including MCP, with setup guides for several agent platforms.</p>
     <ul class="summary-highlights">
-      <li>Stores and recalls information through a Python SDK.</li>
-      <li>Provides an MCP server with stdio, SSE, and HTTP transports.</li>
-      <li>Includes CLI commands for memory operations, export, import, and sync.</li>
+      <li>Stores and recalls information through a Python SDK and CLI.</li>
+      <li>Offers an MCP server with stdio, SSE, and Streamable HTTP transports.</li>
+      <li>README reports BEAM benchmark results for version 3.0.0.</li>
     </ul>
   </div>
 </section>
@@ -406,6 +406,9 @@ mnemosyne sync --db-path /path/to/mnemosyne.db --remote https://my-vps:8765
 embedding separately from <code>vec_working</code> index coverage. <code>--repair-vec-working</code>
 copies existing embeddings into the index; it does not create embeddings for
 vectorless rows.</p>
+<p>English MEMORIA extraction skips preference matches immediately qualified by
+<code>if</code>, <code>unless</code>, <code>whether</code>, or <code>don't think</code> (including <code>do not think</code>).
+This affects new derived preferences only; the original text is preserved.</p>
 <p>Human-readable <code>recall</code> output reads the current full content of selected
 working-memory, episodic-memory and MEMORIA hits. Ranking and scores stay the
 same; public <code>recall()</code> results, JSON output and cached payloads retain their
@@ -938,7 +941,7 @@ mnemosyne sync-status --remote https://my-vps:8765
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 76.8K</div>
+        <div class="stars">★ 76.9K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -954,7 +957,7 @@ mnemosyne sync-status --remote https://my-vps:8765
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
-        <div class="stars">★ 34.2K</div>
+        <div class="stars">★ 34.3K</div>
         <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
       <a class="related-row" href="/projects/supermemoryai/supermemory">

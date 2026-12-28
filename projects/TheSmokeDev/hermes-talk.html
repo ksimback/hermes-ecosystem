@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TheSmokeDev/hermes-talk — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Hermes Talk is a plugin that adds interruptible, two-way voice conversations to Hermes Agent. It can run in the terminal, Discord voice channels, the Hermes…">
+<meta name="description" content="Hermes Talk is a plugin that adds interruptible, real-time voice conversations to Hermes Agent in the terminal, Discord voice channels, the Hermes dashboard,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/TheSmokeDev/hermes-talk">
 <meta property="og:title" content="TheSmokeDev/hermes-talk — Hermes Atlas">
-<meta property="og:description" content="Hermes Talk is a plugin that adds interruptible, two-way voice conversations to Hermes Agent. It can run in the terminal, Discord voice channels, the Hermes…">
+<meta property="og:description" content="Hermes Talk is a plugin that adds interruptible, real-time voice conversations to Hermes Agent in the terminal, Discord voice channels, the Hermes dashboard,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/TheSmokeDev/hermes-talk">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/TheSmokeDev/hermes-talk#software",
   "name": "hermes-talk",
-  "description": "Hermes Talk is a plugin that adds interruptible, two-way voice conversations to Hermes Agent. It can run in the terminal, Discord voice channels, the Hermes dashboard, and Hermes Desktop, while using the agent’s tools and handing longer jobs to background agents.",
+  "description": "Hermes Talk is a plugin that adds interruptible, real-time voice conversations to Hermes Agent in the terminal, Discord voice channels, the Hermes dashboard, and Hermes Desktop. During a conversation, it can use the agent’s tools and delegate longer jobs to background agents.",
   "url": "https://hermesatlas.com/projects/TheSmokeDev/hermes-talk",
   "codeRepository": "https://github.com/TheSmokeDev/hermes-talk",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "TheSmokeDev",
     "url": "https://github.com/TheSmokeDev"
   },
-  "dateModified": "2026-12-14T05:20:17.000Z",
+  "dateModified": "2026-12-28T15:20:00.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-14</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Talk is a plugin that adds interruptible, two-way voice conversations to Hermes Agent. It can run in the terminal, Discord voice channels, the Hermes dashboard, and Hermes Desktop, while using the agent’s tools and handing longer jobs to background agents.</p>
+    <p class="summary-text">Hermes Talk is a plugin that adds interruptible, real-time voice conversations to Hermes Agent in the terminal, Discord voice channels, the Hermes dashboard, and Hermes Desktop. During a conversation, it can use the agent’s tools and delegate longer jobs to background agents.</p>
     <ul class="summary-highlights">
-      <li>Supports OpenAI Realtime, Grok Voice, Gemini Live, and a local lane.</li>
-      <li>Offers voice access through terminal, Discord, dashboard, and Desktop.</li>
-      <li>Can delegate longer jobs to background agents.</li>
+      <li>Supports terminal, Discord, dashboard, and Desktop voice sessions.</li>
+      <li>Can call Hermes tools and delegate background jobs.</li>
     </ul>
   </div>
 </section>
@@ -195,6 +194,15 @@ mode, which is a different (and good) design.</p>
 panel, switching coding chats by voice, Phone mode, Discord, Echo and the community
 behind it. Narration and sample conversations are for demonstration; the features are real.</p>
 <p>The original <a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/dashboard.gif">dashboard demo</a> is a real Realtime session recorded at v0.3.0.</p>
+<h3 id="readme-new-in-0260">New in 0.26.0</h3>
+<p>Try <strong>Experimental · GPT-Live in Desktop</strong> in Hermes Talk’s plugin settings.
+With a compatible host, open a saved chat and use your Hermes Codex sign-in.
+The switch starts off and leaves other voice surfaces alone.
+<a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/DESKTOP.md#hosts-without-task-context">Desktop setup</a></p>
+<p>If you use <code>talk_openai</code> for text to speech, upgrade before <strong>January 6, 2027</strong>.
+The optional speech provider now uses <code>gpt-realtime-2.1-mini</code> over the Realtime
+API. It still needs a paid Platform key. Existing model selections migrate
+automatically. <a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/OPERATING.md#openai-speech-hook-in-0260">Voice and format changes</a></p>
 <h3 id="readme-new-in-0250">New in 0.25.0</h3>
 <p>In an unbound OpenAI Realtime call in Hermes Desktop, say <strong>“slash”</strong> to browse
 the active session's workflows. Say <strong>“run the slash meeting action items command”</strong>
@@ -247,8 +255,8 @@ sessions by voice (<a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD
 <p>Every version and what it shipped: <a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/CHANGELOG.md">CHANGELOG.md</a>.</p>
 <h3 id="readme-install">Install</h3>
 <p>Use the pinned plugin install or upgrade command in the
-<a href="https://github.com/TheSmokeDev/hermes-talk/releases/tag/v0.25.0">0.25.0 release notes</a>.
-For Python microphone and speaker support, run <code>pip install "hermes-talk[audio]==0.25.0"</code>.</p>
+<a href="https://github.com/TheSmokeDev/hermes-talk/releases/tag/v0.26.0">0.26.0 release notes</a>.
+For Python microphone and speaker support, run <code>pip install "hermes-talk[audio]==0.26.0"</code>.</p>
 <p>You need Python 3.11 or newer and a Hermes host at v0.23.0 or newer. GPT-Live,
 shared task attachment and Codex workers need extra host capabilities, listed
 in <a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/OPERATING.md#prerequisites">Prerequisites</a>.</p>
@@ -301,8 +309,8 @@ Desktop, send one message first so the conversation exists. See
 <tr>
 <td>GPT-Live (<code>TALK_VOICE_MODE=live</code>)</td>
 <td><code>TALK_LIVE_AUTH=subscription</code> (the default, on the Codex subscription) or explicitly chosen <code>api</code> billing; no automatic paid fallback</td>
-<td><code>gpt-live-1-codex</code> (subscription) / <code>gpt-live-1</code> (API)</td>
-<td>terminal, Discord, dashboard, Desktop, on an explicit task</td>
+<td><code>gpt-live-1.2-codex</code> (subscription) / <code>gpt-live-1.2</code> (API)</td>
+<td>terminal, Discord, dashboard and Desktop on an explicit task, plus <a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/DESKTOP.md#hosts-without-task-context">Desktop subscription calls in a saved chat</a></td>
 </tr>
 <tr>
 <td>xAI Grok Voice (<code>TALK_PROVIDER=grok</code>)</td>
@@ -368,8 +376,8 @@ value refuses to start. Grok supports all 28 documented built-in voices through
 <td>open a conversation, <strong>Talk</strong>, <strong>Start talking</strong>; works on stock Desktop, with a floating window on the Talk-enabled build (<a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/DESKTOP.md">host lanes</a>)</td>
 </tr>
 <tr>
-<td>Amazon Echo (experimental)</td>
-<td><code>hermes talk echo HOST</code> with <a href="https://github.com/Gamer92000/echo-dot-assist">echo-dot-assist</a>'s hassmic in Wyoming mode; each wake word starts a session. Not yet confirmed on physical Echo hardware (<a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/OPERATING.md#amazon-echo--hassmic-over-wyoming">setup</a>)</td>
+<td>Amazon Echo</td>
+<td><code>hermes talk echo HOST</code> with <a href="https://github.com/Gamer92000/echo-dot-assist">echo-dot-assist</a>'s hassmic in Wyoming mode; each wake word starts a session. Confirmed on physical Echo hardware (<a href="https://github.com/TheSmokeDev/hermes-talk/blob/HEAD/docs/OPERATING.md#amazon-echo--hassmic-over-wyoming">setup</a>)</td>
 </tr>
 </tbody></table>
 <h3 id="readme-optional-native-phone-mode">Optional native Phone mode</h3>
@@ -483,12 +491,14 @@ voice transport.</p>
 what, from the CHANGELOG credit lines and merged pull requests.</p>
 <h4 id="readme-code-and-features">Code and features</h4>
 <ul>
+<li><a href="https://github.com/Petri-Hub">@Petri-Hub</a> traced unexpected post-call reviews and made Talk respect the host’s review setting (<a href="https://github.com/TheSmokeDev/hermes-talk/pull/294">#294</a>).</li>
+<li><a href="https://github.com/gocoelho">@gocoelho</a> fixed local playback speed and pitch with a 24 kHz audio declaration and verified the result on real hardware (<a href="https://github.com/TheSmokeDev/hermes-talk/pull/281">#281</a>).</li>
 <li><a href="https://github.com/Philibergus">@Philibergus</a>: the call journal, the spoken-language settings, one sign-in for the dashboard Talk tab, and the fix that brought back its token field (0.24.0).</li>
 <li><a href="https://github.com/tancou">@tancou</a>: profile context for background work, Discord playback completion, honest run outcomes (0.24.0), the CI race fix (0.23.1), and OpenAI-style list envelopes in REST discovery (0.23.0).</li>
 <li><a href="https://github.com/Akm0d">@Akm0d</a>: per-profile settings, keys and Discord bot on multiplexed gateways (0.24.0).</li>
 <li>Kiven (<a href="https://github.com/abaichuan1017">@abaichuan1017</a>): a bounded, shared capability-catalog probe, so a stuck registry no longer pins the caller (0.24.0).</li>
 <li><a href="https://github.com/computator1200">@computator1200</a>: the experimental Twilio phone server (0.24.0).</li>
-<li><a href="https://github.com/patrickhaahr">@patrickhaahr</a>: the Amazon Echo surface (0.24.0).</li>
+<li><a href="https://github.com/patrickhaahr">@patrickhaahr</a>: the Amazon Echo surface (0.24.0), physical Echo 2 testing and the room microphone feedback behind the far-field default (<a href="https://github.com/TheSmokeDev/hermes-talk/pull/226">#226</a>).</li>
 <li><a href="https://github.com/zoidypuh">@zoidypuh</a>: Grok's expanded built-in voice list and the xAI speech-tag reference (0.22.0).</li>
 <li><a href="https://github.com/gabrieljudah">@gabrieljudah</a>: the presence bus that lets another surface mirror or drive a call (0.22.0, <a href="https://github.com/TheSmokeDev/hermes-talk/pull/171">#171</a>).</li>
 <li><a href="https://github.com/HearthCore">@HearthCore</a>: worked out why Desktop Talk could never connect on a stock Hermes host, and made it connect (<a href="https://github.com/TheSmokeDev/hermes-talk/pull/170">#170</a>, 0.21.1).</li>
@@ -502,7 +512,9 @@ what, from the CHANGELOG credit lines and merged pull requests.</p>
 <li><a href="https://github.com/webdevtodayjason">@webdevtodayjason</a>: field-tested feedback on the upstream <code>RealtimeVoiceProvider</code> contract (<a href="https://github.com/NousResearch/hermes-agent/pull/81404">hermes-agent#81404</a>).</li>
 </ul>
 <h4 id="readme-bug-reports">Bug reports</h4>
-<p><a href="https://github.com/gocoelho">@gocoelho</a> (#227, #228, #229),
+<p><a href="https://github.com/gocoelho">@gocoelho</a> (#227, #228, #229, #280, #282, #283),
+<a href="https://github.com/Petri-Hub">@Petri-Hub</a> (#293),
+<a href="https://github.com/samarthputhraya">@samarthputhraya</a> (#290),
 <a href="https://github.com/marcablanca">@marcablanca</a> (#236),
 <a href="https://github.com/rmccaincns">@rmccaincns</a> (#239),
 <a href="https://github.com/JoshCollis">@JoshCollis</a> (#202),
@@ -555,7 +567,7 @@ lane that worked or broke for you counts too. Ideas and questions go to
         <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 571</div>
+        <div class="stars">★ 572</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
@@ -563,11 +575,11 @@ lane that worked or broke for you counts too. Ideas and questions go to
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/electricsheephq/heartbeat2">
-        <div class="stars">★ 428</div>
+        <div class="stars">★ 427</div>
         <div class="name"><span class="org">electricsheephq /</span> heartbeat2</div>
       </a>
       <a class="related-row" href="/projects/100yenadmin/hermes-personal-assistant">
-        <div class="stars">★ 402</div>
+        <div class="stars">★ 406</div>
         <div class="name"><span class="org">100yenadmin /</span> hermes-personal-assistant</div>
       </a>
       <a class="related-row" href="/projects/stainlu/hermes-labyrinth">

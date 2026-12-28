@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>rlaope/oh-my-hermes — Hermes Agent Multi-Agent &amp; Orchestration | Hermes Atlas</title>
-<meta name="description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It…">
+<meta name="description" content="oh-my-hermes is an operating layer and plugin for Hermes Agent that coordinates agents working in parallel, routes work to configurable model chains, and…">
 <link rel="canonical" href="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:title" content="rlaope/oh-my-hermes — Hermes Atlas">
-<meta property="og:description" content="oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It…">
+<meta property="og:description" content="oh-my-hermes is an operating layer and plugin for Hermes Agent that coordinates agents working in parallel, routes work to configurable model chains, and…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/rlaope/oh-my-hermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/rlaope/oh-my-hermes#software",
   "name": "oh-my-hermes",
-  "description": "oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It includes a terminal interface and desktop apps for managing agents, bots, threads, and sessions, plus configurable model chains and optional language-server tools.",
+  "description": "oh-my-hermes is an operating layer and plugin for Hermes Agent that coordinates agents working in parallel, routes work to configurable model chains, and verifies results. It also provides long-term memory review, a terminal interface, and desktop apps for interacting with sessions, tasks, and Hermes bots.",
   "url": "https://hermesatlas.com/projects/rlaope/oh-my-hermes",
   "codeRepository": "https://github.com/rlaope/oh-my-hermes",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "rlaope",
     "url": "https://github.com/rlaope"
   },
-  "dateModified": "2026-12-28T06:54:10.000Z",
+  "dateModified": "2026-12-28T16:24:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6922
+    "userInteractionCount": 6925
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">oh-my-hermes is an operating layer for Hermes Agent that adds parallel agents, DAG-based task execution, persistent work, and task-ranked long-term memory. It includes a terminal interface and desktop apps for managing agents, bots, threads, and sessions, plus configurable model chains and optional language-server tools.</p>
+    <p class="summary-text">oh-my-hermes is an operating layer and plugin for Hermes Agent that coordinates agents working in parallel, routes work to configurable model chains, and verifies results. It also provides long-term memory review, a terminal interface, and desktop apps for interacting with sessions, tasks, and Hermes bots.</p>
     <ul class="summary-highlights">
-      <li>Runs independent agent tasks in parallel and plans work as DAGs.</li>
-      <li>Ranks recalled memories for the task within a token budget.</li>
-      <li>Provides terminal and desktop interfaces for Hermes workflows.</li>
+      <li>Runs independent agent tasks in parallel and verifies results.</li>
+      <li>Routes work by category using editable model chains.</li>
+      <li>Includes terminal and desktop interfaces.</li>
     </ul>
   </div>
 </section>
@@ -192,26 +192,14 @@ It never patches or replaces Hermes, and it never reports planned work as done.<
 <p><a href="https://omher.app/faq/">Frequently asked questions</a></p>
 </div>
 
-<table>
-<thead>
-<tr>
-<th>Interface</th>
-<th>What you can do</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="#readme-install"><code>omh</code></a></td>
-<td>Run agents and follow DAGs in your terminal.</td>
-</tr>
-<tr>
-<td><a href="#readme-omher-desktop"><code>omher</code></a></td>
-<td>Manage Hermes bots, threads and Multi-Bot Rooms in one desktop app.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/rlaope/oh-my-hermes/blob/HEAD/apps/omh-desktop/DESKTOP.md"><code>omh-desktop</code></a></td>
-<td>Resume local Hermes sessions by project or status in a standalone desktop app.</td>
-</tr>
-</tbody></table>
+<p align="center">
+  <a href="#readme-omh-native"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omh-native.svg" width="31%" alt="omh — A Hermes Agent plugin that coordinates multiple agents and verifies their work." loading="lazy" decoding="async"></a> 
+  <a href="#readme-oh-my-hermes-desktop"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omh-desktop.svg" width="31%" alt="OMH Desktop — Chat with Hermes, choose a model, and follow each task as it runs." loading="lazy" decoding="async"></a> 
+  <a href="#readme-omher-desktop"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omher-desktop.svg" width="31%" alt="omher — Manage your Hermes bots, message threads, and shared rooms in one app." loading="lazy" decoding="async"></a>
+</p>
+
+<br>
+
 <h3 id="readme-install">Install</h3>
 <pre><code class="language-sh">curl -fsSL https://omher.app/install | sh
 omh setup
@@ -262,22 +250,26 @@ A run counts as verified only when a test, review or CI gate actually passed.</p
 </ul>
 <br>
 
-<div align="center">
-
-<h4 id="readme-omher-desktop">omher desktop</h4>
-<p><a href="https://omher.app/#omher"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omher-hero.webp" alt="The omher desktop app in dark mode: sidebar with Tasks, Needs you, bots Kami (with live threads and per-bot Thread mode), Friren, Juno and Pip, and TERMINALS for web-app running Claude Code and Codex; Kami's main chat with Slack, Discord and GitHub links over the frosted composer; and the right Plans panel showing the live six-node Docs dark mode DAG graph and Node details" width="1000" loading="lazy" decoding="async"></a></p>
-<p>Your Hermes bots in one window — live DAG plans, per-bot Thread mode, inline thread answer previews, canonical <code>/new</code> · <code>/undo</code> session controls, plus built-in terminal panes when you want them.</p>
-<p><a href="https://omher.app/#omher">Try live preview →</a> · <a href="https://omher.app/#omher">macOS (Apple silicon)</a> · <a href="https://omher.app/#omher">macOS (Intel)</a> · <a href="https://omher.app/#omher">Linux</a> · <a href="https://omher.app/#omher">Windows</a> · <a href="https://github.com/rlaope/oh-my-hermes/releases?q=omher&amp;expanded=true">All releases →</a></p>
-</div>
-
+<h3 id="readme-oh-my-hermes-desktop">Oh-My-Hermes Desktop</h3>
+<p>OMH Desktop brings your OMH sessions, models, and live tasks into one chat window.<br>
+Choose a model for the conversation, then open the DAG to see what each agent is working on.</p>
+<p><a href="https://omher.app/#desktop"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/site/assets/omh-desktop-chat.webp" alt="OMH Desktop showing an eight-node DAG with each agent’s task, model and reasoning level" width="100%" loading="lazy" decoding="async"></a></p>
+<p><a href="https://omher.app/#desktop">Download for macOS, Windows or Linux →</a> · <a href="https://github.com/rlaope/oh-my-hermes/blob/HEAD/apps/omh-desktop/DESKTOP.md">Desktop guide</a></p>
 <br>
 
-<h3 id="readme-graph-engineering">Graph Engineering</h3>
-<p><strong>Build a feature in steps and check the result.</strong></p>
+<h3 id="readme-omher-desktop">omher desktop</h3>
+<p>omher brings your Hermes bots together in one app.<br>
+Reply in a bot’s thread, check its running tasks, or invite several bots into a shared room.</p>
+<p><a href="https://omher.app/#omher"><img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omher-hero.webp" alt="omher showing a bot conversation alongside its live plan" width="100%" loading="lazy" decoding="async"></a></p>
+<p><a href="https://omher.app/#omher">Try the live preview →</a> · <a href="https://omher.app/desktop/download/">Download omher</a> · <a href="https://github.com/rlaope/oh-my-hermes/releases?q=omher&amp;expanded=true">All releases</a></p>
+<br>
+
+<h3 id="readme-omh-native">OMH Native</h3>
+<p>OMH is a Hermes Agent plugin that coordinates multiple agents and checks their work.<br>
+Open <code>omh</code> and use <code>/dag</code> to give them a shared goal.</p>
 <pre><code class="language-text">/dag build the API, connect the UI and test both
 </code></pre>
-<p>Your goal becomes a graph of small nodes that run in parallel, each on its own model.<br>
-A separate node verifies the goal before you get the report.</p>
+<p>Independent steps run in parallel. A separate step checks the result before Hermes reports back.</p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/rlaope/oh-my-hermes/HEAD/assets/omh-dag-ulw-tui.gif" alt="The OMH TUI running /dag-ulw: the prompt is typed, the box graph of seven lanes is defined, the lanes run layer by layer on Claude Opus 5.5, GPT-6.1 Sol, DeepSeek V4.1 Flash, GLM 5.3 and Kimi K3.1 Pro, and every lane ends accepted" width="1000" loading="lazy" decoding="async">
 </p>

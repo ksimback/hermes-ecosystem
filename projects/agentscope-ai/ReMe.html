@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>agentscope-ai/ReMe — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ReMe is an agent memory management kit that stores memories as Markdown files and provides Shell and Python tools to inspect and update them through…">
+<meta name="description" content="ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/agentscope-ai/ReMe">
 <meta property="og:title" content="agentscope-ai/ReMe — Hermes Atlas">
-<meta property="og:description" content="ReMe is an agent memory management kit that stores memories as Markdown files and provides Shell and Python tools to inspect and update them through…">
+<meta property="og:description" content="ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/agentscope-ai/ReMe">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/agentscope-ai/ReMe#software",
   "name": "ReMe",
-  "description": "ReMe is an agent memory management kit that stores memories as Markdown files and provides Shell and Python tools to inspect and update them through `remefs://` paths. It can bring together sessions from multiple agent harnesses and connect external context sources through plugins, with storage options including local files, SQLite, SSH/SFTP, and custom backends.",
+  "description": "ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It brings together sessions from multiple agent harnesses and can connect other context sources, including meeting notes, calendars, news, and GitHub activity.",
   "url": "https://hermesatlas.com/projects/agentscope-ai/ReMe",
   "codeRepository": "https://github.com/agentscope-ai/ReMe",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "agentscope-ai",
     "url": "https://github.com/agentscope-ai"
   },
-  "dateModified": "2026-12-28T04:25:06.000Z",
+  "dateModified": "2026-12-28T11:53:51.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3965
+    "userInteractionCount": 3968
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ReMe is an agent memory management kit that stores memories as Markdown files and provides Shell and Python tools to inspect and update them through `remefs://` paths. It can bring together sessions from multiple agent harnesses and connect external context sources through plugins, with storage options including local files, SQLite, SSH/SFTP, and custom backends.</p>
+    <p class="summary-text">ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It brings together sessions from multiple agent harnesses and can connect other context sources, including meeting notes, calendars, news, and GitHub activity.</p>
     <ul class="summary-highlights">
-      <li>Stores memories as Markdown files with rebuildable indexes.</li>
-      <li>Supports Shell and Python operations on `remefs://` paths.</li>
-      <li>Connects agent sessions and external context sources through plugins.</li>
+      <li>Stores memories as Markdown with rebuildable indexes.</li>
+      <li>Provides Shell and Python access through remefs:// paths.</li>
+      <li>Supports cross-agent sessions and external context sources.</li>
     </ul>
   </div>
 </section>
@@ -186,7 +186,7 @@
 </p>
 
 <p align="center">
-  <strong>ReMe: Memory Management Kit for Agents - Remember Me, Refine Me.</strong>
+  <strong>Memory Management Kit for Agents - Remember Me, Refine Me.</strong>
 </p>
 
 <h3 id="readme--what-is-reme">💡 What is ReMe?</h3>
@@ -285,18 +285,13 @@ test -f "$dir/tue.md" || printf '%s\n' "$check" "$retry" &gt; "$dir/tue.md"
 SH
 </code></pre>
 <p><strong>2. Tuesday evening · Leave a handoff</strong></p>
-<p>The two notes contain three lines. In <a href="https://reme.agentscope.io/en/guide/python"><code>reme python</code></a>, use <code>reme.sort("-u", ...)</code> to remove the duplicate and <code>reme.tee</code> to save the two tasks in the session summary, <code>SUMMARY.md</code>.</p>
+<p>In <a href="https://reme.agentscope.io/en/guide/python"><code>reme python</code></a>, <code>reme.sort("-u", ...)</code> returns the same two lines as Shell’s <code>sort -u</code>. Pass them directly to <code>reme.tee</code> to save the handoff.</p>
 <pre><code class="language-bash">reme python &lt;&lt;'PY'
 root = "remefs://session/demo/mail-42"
-tasks = reme.sort("-u", f"{root}/mon.md", f"{root}/tue.md")
-if tasks.exit_code or tasks.truncated:
-    raise RuntimeError("Incomplete notes")
-
 summary = f"{root}/SUMMARY.md"
-if reme.test("-e", summary).exit_code == 1:
-    saved = reme.tee(summary, stdin=tasks)
-    if saved.exit_code or summary not in saved.changed_paths:
-        raise RuntimeError(saved.stderr)
+if "SUMMARY.md" not in reme.ls(root).splitlines():
+    tasks = reme.sort("-u", f"{root}/mon.md", f"{root}/tue.md")
+    reme.tee(summary, stdin=tasks)
 PY
 </code></pre>
 <p>The first two steps run silently. Rerunning them skips existing notes and summaries.</p>
@@ -601,7 +596,7 @@ PY
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 76.8K</div>
+        <div class="stars">★ 76.9K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -617,7 +612,7 @@ PY
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
-        <div class="stars">★ 34.2K</div>
+        <div class="stars">★ 34.3K</div>
         <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
       <a class="related-row" href="/projects/supermemoryai/supermemory">
