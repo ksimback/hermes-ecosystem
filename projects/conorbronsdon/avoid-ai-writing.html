@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/avoid-ai-writing — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
+<meta name="description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI writing. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:title" content="conorbronsdon/avoid-ai-writing — Hermes Atlas">
-<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite,…">
+<meta property="og:description" content="avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI writing. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing#software",
   "name": "avoid-ai-writing",
-  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite, detect, edit-in-place, and structure-audit modes, with optional voice profiles; a separate detector can also score text.",
+  "description": "avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI writing. It offers rewrite, detect, in-place edit, and structure-audit modes, plus optional voice profiles.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/avoid-ai-writing",
   "codeRepository": "https://github.com/conorbronsdon/avoid-ai-writing",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-28T17:04:31.000Z",
+  "dateModified": "2026-12-28T18:19:33.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 7085
+    "userInteractionCount": 7088
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -157,11 +157,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for AI-writing patterns. It offers rewrite, detect, edit-in-place, and structure-audit modes, with optional voice profiles; a separate detector can also score text.</p>
+    <p class="summary-text">avoid-ai-writing is a portable writing skill for compatible AI agents that audits and rewrites English content for patterns associated with AI writing. It offers rewrite, detect, in-place edit, and structure-audit modes, plus optional voice profiles.</p>
     <ul class="summary-highlights">
-      <li>Detects writing patterns without rewriting.</li>
-      <li>Edit mode makes targeted changes to prose files.</li>
-      <li>Structure mode reports findings without a score or rewrite.</li>
+      <li>Detects patterns without rewriting.</li>
+      <li>Can edit prose files in place.</li>
+      <li>Includes a browser-based draft checker.</li>
     </ul>
   </div>
 </section>
@@ -247,6 +247,7 @@
 <li><a href="#readme-check-protected-content-after-a-rewrite">Check protected content after a rewrite</a></li>
 </ul>
 </li>
+<li><a href="#readme-companion-tools">Companion tools</a></li>
 <li><a href="#readme-pre-publish-pipeline">Pre-publish pipeline</a></li>
 <li><a href="#readme-house-style-is-a-different-job">House style is a different job</a></li>
 <li><a href="#readme-more-from-me">More from me</a></li>
@@ -859,6 +860,28 @@ console.log(score, label, issues.length);
 documentation with this repo's detector and publishes the result, including two
 defects the scan found in our own work. <code>npm run self-scan</code> reproduces it, and
 CI fails when a document drifts past its budget.</p>
+<h3 id="readme-companion-tools">Companion tools</h3>
+<p>This skill checks whether a draft reads like a model wrote it. These free skills cover the steps around it, and each works on its own.</p>
+<table>
+<thead>
+<tr>
+<th>When you want to</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plan what to write next</td>
+<td><a href="https://github.com/conorbronsdon/managing-editor">managing-editor</a> helps you choose the next newsletter issue and build a calendar that fits your hours.</td>
+</tr>
+<tr>
+<td>Sound like yourself</td>
+<td><a href="https://github.com/conorbronsdon/write-like-me">write-like-me</a> builds a voice profile from your own writing. Pass it to this skill with <a href="https://github.com/conorbronsdon/avoid-ai-writing/blob/HEAD/SKILL.md#personal-voice-in-rewrite-and-edit"><code>--voice-profile</code></a>.</td>
+</tr>
+<tr>
+<td>Check the claims</td>
+<td><a href="https://github.com/conorbronsdon/fact-check">fact-check</a> tries to refute each claim against a primary source. <a href="#readme-pre-publish-pipeline">Run it before this skill</a>.</td>
+</tr>
+</tbody></table>
 <h3 id="readme-pre-publish-pipeline">Pre-publish pipeline</h3>
 <p>This skill answers one question: does the draft sound like a model? Run <a href="https://github.com/conorbronsdon/fact-check?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">fact-check</a> first to answer the other one: are the claims true? It pulls out the specific claims it can check (numbers, dates, names, quotes, firsts), tries to refute each against a primary source, and returns a verdict per claim. It flags and never edits, and a claim it couldn't settle is marked unverified, not passed.</p>
 <p>Run it before this skill, so the rewrite starts from claims you've already fixed. A rewrite can still change or add a claim, so check any claim that changed before you publish: the first pass covered the earlier draft, not the final text.</p>
@@ -879,8 +902,6 @@ guardrails first.</p>
 <li><a href="https://conorbronsdon.com/builds/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">What I'm building</a> — public projects across agent skills, MCP servers, creator tools, and Mojo.</li>
 <li><a href="https://chainofthought.show/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=repo-readme&amp;utm_content=avoid-ai-writing">Chain of Thought</a> — conversations with the people shipping AI systems.</li>
 <li><a href="https://github.com/conorbronsdon/repo-audit">repo-audit</a> — checks whether repository claims are enforced, advisory, or guidance.</li>
-<li><a href="https://github.com/conorbronsdon/write-like-me">write-like-me</a> — builds a voice profile from your own writing, then drafts and checks text against it.</li>
-<li><a href="https://github.com/conorbronsdon/fact-check">fact-check</a> — extracts every checkable claim in a draft and tries to refute each against primary sources.</li>
 <li><a href="https://github.com/conorbronsdon/grokkable-output">grokkable-output</a> — makes agent replies readable in one pass: verdict first, claims that trace to evidence.</li>
 <li><a href="https://github.com/conorbronsdon/context-drift">context-drift</a> — finds copied facts, vendored skills, and agent instruction files that have gone stale.</li>
 <li><a href="https://github.com/conorbronsdon/agent-skill-builder">agent-skill-builder</a> — builds agent skills with spec-current frontmatter and a validator that fails on drift.</li>
