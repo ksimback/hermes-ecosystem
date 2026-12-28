@@ -465,7 +465,7 @@ HF Agent Trace Viewer, `--upload`
 
 Plus `--only user-prompts` for a prompts-only view (jsonl or md).
 
-All formats share the same selection knobs: `--session-id` for one session, or the full `prune`/`archive` filter set for bulk — `--older-than` / `--newer-than` / `--before` / `--after` (durations like `5h`/`2d`/`1w`, bare days, or ISO timestamps), `--source`, `--title`, `--model`, `--provider`, `--cwd`, `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`, `--user`, `--chat-id`, `--chat-type`, `--branch`, `--end-reason`. `--dry-run` previews the match set without writing. `--redact` scrubs secrets (API keys, tokens, credentials) from exported content on any format — recommended for anything you plan to share. Note: bulk filters match _ended_ sessions; unfiltered `export` dumps everything, including active ones.
+All formats share the same selection knobs: `--session-id` for one session, or the full `prune`/`archive` filter set for bulk — `--older-than` / `--newer-than` / `--before` / `--after` (durations like `5h`/`2d`/`1w`, bare days, or ISO timestamps), `--source`, `--title`, `--model`, `--provider`, `--cwd`, `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-tool-calls`, `--user`, `--chat-id`, `--chat-type`, `--branch`, `--end-reason`. `--dry-run` previews the match set without writing. `--redact` scrubs secrets (API keys, tokens, credentials) from exported content on any format — recommended for anything you plan to share. Note: bulk filters match _ended_ sessions; unfiltered `export` dumps everything, including active ones.
 
 #### JSONL (default)
 
@@ -657,7 +657,7 @@ hermes sessions prune --provider openrouter --older-than 60   # by billing provi
 hermes sessions prune --branch feature/old-experiment         # by git branch
 hermes sessions prune --user 12345678 --chat-type group       # by messaging origin
 hermes sessions prune --max-tokens 500 --older-than 7         # by token usage
-hermes sessions prune --max-cost 0.01 --max-tool-calls 0      # cheap, tool-less runs
+hermes sessions prune --max-tokens 500 --max-tool-calls 0     # tiny, tool-less runs
 
 # Preview what would be deleted, without deleting anything
 hermes sessions prune --newer-than 5h --dry-run
@@ -668,7 +668,9 @@ hermes sessions prune --older-than 30 --yes
 
 Time values (`--older-than`, `--newer-than`, `--before`, `--after`) accept a duration (`5h`, `30m`, `2d`, `1w`), a bare number of days, or an ISO timestamp (`2026-07-05`, `2026-07-05 14:30`). `--older-than`/`--before` set the upper bound; `--newer-than`/`--after` set the lower bound. The `--older-than`/`--newer-than` pair uses last activity — the freshest of live activity, latest message, or session start — while `--before`/`--after` explicitly use session start time. Combine either pair for a window.
 
-Attribute filters: `--source` (platform, exact), `--title` / `--model` / `--branch` (case-insensitive substring), `--provider` (billing provider, exact), `--end-reason`, `--user`, `--chat-id`, `--chat-type` (exact), `--cwd` (path prefix), plus numeric bounds `--min/--max-messages`, `--min/--max-tokens` (input+output), `--min/--max-cost` (USD, actual falling back to estimated), and `--min/--max-tool-calls`. Using any filter disables the implicit 90-day default, so `hermes sessions prune --source cron` or `--model gpt-4o` matches all ages — add a time flag to narrow it. Only a completely bare `hermes sessions prune` keeps the 90-day cutoff. Every non-`--yes` run shows the match count plus the oldest and newest matching session before asking for confirmation.
+Attribute filters: `--source` (platform, exact), `--title` / `--model` / `--branch` (case-insensitive substring), `--provider` (billing provider, exact), `--end-reason`, `--user`, `--chat-id`, `--chat-type` (exact), `--cwd` (path prefix), plus numeric bounds `--min/--max-messages`, `--min/--max-tokens` (input+output), and `--min/--max-tool-calls`. Using any filter disables the implicit 90-day default, so `hermes sessions prune --source cron` or `--model gpt-4o` matches all ages — add a time flag to narrow it. Only a completely bare `hermes sessions prune` keeps the 90-day cutoff. Every non-`--yes` run shows the match count plus the oldest and newest matching session before asking for confirmation.
+
+`--min-cost` and `--max-cost` were removed, because Hermes cannot know what a session cost. A script that still passes one stops with an error and changes no sessions; `POST /api/sessions/prune` refuses `min_cost` and `max_cost` the same way.
 
 Pinned sessions are protected: `prune` skips them unless you pass `--include-pinned`, an explicit override that deletes matching pinned sessions too. `--include-archived` likewise opts archived sessions in.
 
@@ -728,7 +730,7 @@ Total messages: 3847
 Database size: 12.4 MB
 ```
 
-For deeper analytics — token usage, cost estimates, tool breakdown, and activity patterns — use [`hermes insights`](/docs/reference/cli-commands#hermes-insights).
+For deeper analytics — token usage, tool breakdown, and activity patterns — use [`hermes insights`](/docs/reference/cli-commands#hermes-insights).
 
 ### Refresh Prompts After an Agent Update
 

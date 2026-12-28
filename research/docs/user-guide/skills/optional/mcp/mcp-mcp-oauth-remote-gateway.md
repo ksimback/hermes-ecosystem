@@ -331,5 +331,5 @@ On reload, Hermes sees `auth: oauth`, calls `HermesTokenStorage.get_tokens()`, f
 
 ## Related
 
--   `native-mcp` — general guide to configuring MCP in Hermes. Authoritative config reference lives there.
+-   `skill_view("hermes-agent", file_path="references/native-mcp.md")` — general guide to configuring MCP in Hermes. Authoritative config reference lives there.
 -   `mcporter` — the external CLI bridge, for ad-hoc MCP calls outside of Hermes' config.

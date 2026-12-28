@@ -56,7 +56,7 @@ Base URL for custom endpoint (VLLM, SGLang, etc.)
 
 `HERMES_CODEX_BASE_URL`
 
-Route the `openai-codex` (ChatGPT subscription) provider through a proxy instead of the default Codex backend. Applies everywhere the credential is used: pool resolution, auxiliary/raw clients, and 401/429 credential rotation. `model.base_url` under `model.provider: openai-codex` is the secondary override when this is unset; a `model.base_url` that is another provider's endpoint (for example the installer's `https://openrouter.ai/api/v1` kept after switching to Codex) is ignored with a warning and the default Codex backend is used.
+Route the `openai-codex` (ChatGPT subscription) provider through a proxy instead of the default Codex backend. Applies everywhere the credential is used: pool resolution, auxiliary/raw clients, and 401/429 credential rotation. `model.base_url` under `model.provider: openai-codex` is the secondary override when this is unset; a `model.base_url` that is another provider's endpoint (for example the installer's `https://openrouter.ai/api/v1` kept after switching to Codex) is ignored with a warning and the default Codex backend is used. The same applies to an `openai-codex` fallback entry, saved route, `delegation.base_url` or `--base-url` that names such an endpoint without a key of its own.
 
 `LM_API_KEY`
 

@@ -163,11 +163,11 @@ Toggle verbose tool-call details (global or per-section)
 
 `/usage`
 
-Rich token / cost / context panel
+Rich token / context panel
 
 `/agents` (alias `/tasks`)
 
-Observability overlay — live subagent tree with kill/pause controls, per-branch cost / token / file rollups, turn-by-turn history
+Observability overlay — live subagent tree with kill/pause controls, per-branch token / file rollups, turn-by-turn history
 
 `/connectors`
 
@@ -346,7 +346,7 @@ See [Sessions](/docs/user-guide/sessions) for lifecycle, search, compression, an
 
 ## How the TUI talks to its gateway
 
-By default the TUI attaches to the agent's shared gateway, the same process that serves `hermes chat`, the Desktop app and your messaging platforms. When no gateway is running, the TUI starts one; a gateway started this way stops itself after it has been idle for a while. The TUI connects to it over a local WebSocket (`/api/ws`) that speaks the `hermes-gateway-v1` protocol, with a single-use ticket from the attach step. There is nothing to configure. Other local programs attach the same way with [`hermes gateway attach --json`](/docs/reference/cli-commands#local-runtime-discovery-and-startup).
+By default the TUI attaches to the agent's shared gateway, the same process that serves `hermes chat`, the Desktop app and your messaging platforms. When no gateway is running, the TUI starts one; a gateway started this way stops itself after it has been idle for a while. It also [keeps the environment of the shell that started it](/docs/user-guide/configuration#gateway-starting-shell). The TUI connects to it over a local WebSocket (`/api/ws`) that speaks the `hermes-gateway-v1` protocol, with a single-use ticket from the attach step. There is nothing to configure. Other local programs attach the same way with [`hermes gateway attach --json`](/docs/reference/cli-commands#local-runtime-discovery-and-startup).
 
 You may see a `HERMES_TUI_GATEWAY_URL` env var referenced in the codebase or logs. This is an **internal wiring detail of the web dashboard**, not a user-facing remote-attach knob. When you open the dashboard's "Chat" tab (`hermes dashboard` → `/chat`), the dashboard's web server spawns an embedded TUI child process and injects `HERMES_TUI_GATEWAY_URL` so that child attaches to the dashboard's own in-process `tui_gateway` over a loopback WebSocket (`/api/ws`). That endpoint lives in the dashboard server (`hermes_cli/web_server.py`) and is bound to that process's lifetime and auth.
 

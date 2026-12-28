@@ -1879,11 +1879,11 @@ Phase 5 (Drafting): parallel section writing with 2-stage review (spec complianc
 
 `skill_view("subagent-driven-development")`
 
-**plan**
+**`/plan`**
 
 Phase 0 (Setup): creating structured plans before execution. Writes to `.hermes/plans/`
 
-`skill_view("plan")`
+`/plan <task>` slash command
 
 **qmd**
 
@@ -1891,17 +1891,17 @@ Phase 1 (Literature): searching local knowledge bases (notes, transcripts, docs)
 
 Install: `skill_manage("install", "qmd")`
 
-**diagramming**
+**excalidraw**
 
 Phase 4-5: creating Excalidraw-based figures and architecture diagrams
 
-`skill_view("diagramming")`
+`skill_view("excalidraw")` (optional skill: `hermes skills install official/creative/excalidraw`)
 
-**data-science**
+**jupyter-notebook**
 
 Phase 4 (Analysis): Jupyter live kernel for interactive analysis and visualization
 
-`skill_view("data-science")`
+`skill_view("jupyter-notebook")` (optional skill: `hermes skills install official/data-science/jupyter-notebook`)
 
 **This skill supersedes `ml-paper-writing`** — it contains all of ml-paper-writing's content plus the full experiment/analysis pipeline and autoreason methodology.
 

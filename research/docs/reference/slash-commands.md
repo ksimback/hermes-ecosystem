@@ -13,7 +13,7 @@ Installed skills are also exposed as dynamic slash commands on both surfaces. (`
 
 Every messaging platform that supports a per-user allowlist (Telegram, Discord, Slack, Matrix, Mattermost, Signal, …) also supports a two-tier slash command split: **admins** get every registered command, **regular users** only get the names you list in `user_allowed_commands` (plus the always-allowed floor `/help` and `/whoami`). Configure `allow_admin_from` and `user_allowed_commands` (and the per-group equivalents `group_allow_admin_from` / `group_user_allowed_commands`) inside the platform's `extra:` block in `~/.hermes/config.yaml`.
 
-A few forms that folded into another command keep their own `user_allowed_commands` key, so allowing the parent command does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` (the egress block of `/status`) and `help-pages` (`/help <page>`). A list that still names the old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`. `reload-mcp` and `reload-skills` still admit `/reload mcp` and `/reload skills` (one each); `reload` admits both.
+A few forms that folded into another command keep their own `user_allowed_commands` key, so allowing the parent command does not allow them: `goal-add` (`/goal add`, `/goal remove`, `/goal subgoals`), `model-runtime` (`/model --runtime`), `status-egress` (the egress block of `/status`) and `help-pages` (`/help <page>`). A list that still names the old command (`subgoal`, `codex-runtime`, `egress`, `commands`) grants its new key, and `topup` grants `billing`. `reload-mcp` and `reload-skills` still admit `/reload mcp` and `/reload skills` (one each); `reload` admits both. `/memory approval on|off` and `/skills approval on|off` change the profile's configuration, so allowing `memory` or `skills` allows reviewing staged writes but not that switch; list `memory approval` or `skills approval` to allow it.
 
 See the per-platform docs for examples — the structure is identical across platforms:
 
@@ -360,7 +360,7 @@ Show your slash command access level (admin / user).
 
 `/usage [reset [--force]]`
 
-Show token usage, cost breakdown, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits / plan usage pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked ChatGPT usage-limit reset; Hermes refuses while your limits aren't exhausted unless you add `--force`.
+Show token usage, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits / plan usage pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked ChatGPT usage-limit reset; Hermes refuses while your limits aren't exhausted unless you add `--force`.
 
 `/billing [topup|upgrade]`
 
@@ -580,7 +580,7 @@ Bare `/resume` lists this chat's named sessions ranked by most recent activity, 
 
 `/usage [reset [--force]]`
 
-Show token usage, estimated cost breakdown (input/output), context window state, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked usage-limit reset (`--force` redeems even while limits remain).
+Show token usage, context window state, session duration, and — when available from the active provider — an **Account limits** section with remaining quota / credits pulled live from the provider's API. On `openai-codex`, `/usage reset` redeems a banked usage-limit reset (`--force` redeems even while limits remain).
 
 `/billing [topup|upgrade]`
 

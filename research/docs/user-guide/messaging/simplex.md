@@ -167,7 +167,7 @@ The adapter supports native SimpleX attachments in both directions:
 -   **Inbound** — incoming images, voice notes, and files are accepted via the daemon's XFTP flow (`rcvFileDescrReady` → `/freceive` → wait for `rcvFileComplete`) and surfaced as `MessageEvent.media_urls` with the appropriate `MessageType` (`PHOTO`, `VOICE`, `TEXT` + document).
 -   **Outbound** — `send_image_file`, `send_voice`, `send_document`, and `send_video` all use the structured `/_send` form with `filePath`, so the receiving SimpleX client renders images inline and plays voice notes inline rather than offering them as downloads.
 
-Agent replies can also embed `MEDIA:/path/to/file` tags in plain text — the adapter strips the tag from the body and sends the file as either a voice note (audio extensions) or a document.
+Agent replies can also embed `MEDIA:/path/to/file` tags in plain text — the adapter strips the tag from the body and sends the file as either a voice note (audio extensions) or a document. Tags go through the same `MEDIA:` delivery check as every other platform: a credential store (`.env`, `auth.json`, token directories) or a path refused by strict mode is never uploaded, and a tag inside a code block stays text. If the delivery check skips a file, its tag stays in the message. The same happens to every tag in a message whose check takes longer than 10 seconds, for example because of a slow remote sandbox.
 
 ## Using SimpleX with cron jobs
 

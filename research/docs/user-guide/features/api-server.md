@@ -582,7 +582,7 @@ Description
 
 `/api/sessions`
 
-List sessions (paginated — `limit`, `offset`, `source`, `include_children`)
+List sessions (paginated — `limit`, `offset`, `source`, `include_children`). Each row carries the shared read state: `unread` and the `last_read_at` watermark (`null` = never tracked, read; `0` = marked unread), the watermark the Dashboard and Desktop read
 
 `POST`
 
@@ -600,7 +600,7 @@ Read session metadata
 
 `/api/sessions/{id}`
 
-Update title or `end_reason`
+Update title, `end_reason`, `pinned`, `archived`, `hidden`, or `unread` (`false` stamps `last_read_at` now, `true` marks it unread)
 
 `DELETE`
 

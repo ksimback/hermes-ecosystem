@@ -222,7 +222,7 @@ Unthreaded room messages stay in one stable room session. Real Matrix threads st
 
 Unthreaded room messages synthesize a thread/session from the triggering event ID.
 
-Hermes now includes the current Matrix room name, room ID, topic, message ID, and a Matrix room-boundary note in the agent prompt. `/status` also shows the current Matrix room/session scope, and `/resume` will not silently resume a named session from another Matrix room unless you explicitly use `/resume --cross-room <session name>`.
+Hermes now includes the current Matrix room name, room ID, topic, message ID, and a Matrix room-boundary note in the agent prompt. `/status` also shows the current Matrix room/session scope, and `/resume` will not silently resume a named session from another Matrix room unless you explicitly use `/resume --cross-room <session name>`. `--cross-room` reaches only your own Matrix sessions and, where the current room or one of its threads shares one session between its members, those sessions. To bring a session of yours from another room you must still be a member of that room. If you resume your session in a shared room or thread that someone else opened, it can count as theirs afterwards. Resuming another user's session, or one from a room you have left, needs a configured slash-command admin (`group_allow_admin_from` in a room, `allow_admin_from` in a DM).
 
 `MATRIX_SESSION_SCOPE=room` controls the room/thread lane. The existing `group_sessions_per_user` setting still controls whether users inside that room share the lane. With `group_sessions_per_user: true` (default), Alice and Bob get separate Project B sessions. With `group_sessions_per_user: false`, the room has one shared Project B transcript.
 

@@ -269,7 +269,7 @@ Once per rolling 24 hours, the first activation also emits a `hermes.install.sna
 
 The snapshot also carries six version-lag, channel and hardware fields, all read offline (no network call, no subprocess):
 
--   `release_channel` (`stable`, `main`, `dev`, `unknown`): a packaged build's baked channel (canary builds of main read `main`), a source install's channel record, else the checkout's branch (`main` for main/master, `dev` for any other branch). The git remote URL and branch names are never read into the event.
+-   `release_channel` (`stable`, `canary`, `main`, `dev`, `unknown`): a packaged build's baked channel, a source install's channel record (clients older than this value report canary as `main`), else the checkout's branch (`main` for main/master, `dev` for any other branch). The git remote URL and branch names are never read into the event.
 -   `version_age_bucket` (`lt_7d` … `gte_90d`, `unknown`): age of the _installed_ version, from its own commit date in the install stamp or checkout.
 -   `behind_bucket` (`0`, `1`, `2`, `3_to_5`, `6_to_10`, `gte_11`, `unknown`): commits or releases behind, only from the update check's cached result for this exact revision and under 7 days old; otherwise `unknown`.
 -   `ram_bucket` (`lt_8g` … `gte_128g`, `unknown`): installed memory rounded to its nominal size (the OS total scaled by 1.1 for firmware reservations).

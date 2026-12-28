@@ -174,6 +174,8 @@ session with /new.
 
 A parameter no installed backend declares is refused the same way, with "Resend it without ..." first.
 
+`model` and `provider` are reserved, so no backend can declare them. A call naming one that differs from what a task's resolved route runs on is refused as a whole, before any subagent starts; restating the resolved value is accepted.
+
 ## Prompt caching
 
 The `delegate_task` definition, including your parameters and description, is built once when a session's tool list is assembled. `task_parameters` and `description` must be deterministic for a given `config`: same config, same bytes. Never derive them from the clock, the network or anything that changes during a conversation.

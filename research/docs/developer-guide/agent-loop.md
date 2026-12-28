@@ -366,7 +366,7 @@ System prompt assembly from memory, skills, context files, personality
 
 ContextEngine ABC — pluggable context management
 
-`agent/context_compressor.py`
+`agent/compaction/context_compressor.py`
 
 Default engine — lossy summarization algorithm
 

@@ -29,13 +29,7 @@ Seconds a submitted prompt waits for the agent to finish starting, including too
 
 `true`
 
-Limit repeated charges when the provider returns an empty answer with evidence that a retry is unlikely to help.
-
-`agent.empty_response_guard.cost_threshold_usd`
-
-`0.25`
-
-At this estimated input cost per empty attempt, reduce its retry allowance from three to one. Unknown prices do not trigger this rule.
+Limit repeated charges when the provider returns an empty answer: stop when a retry is unlikely to help, and retry once instead of three times when the request sent 50,000 input tokens or more.
 
 `agent.environment_hint`
 
@@ -59,7 +53,7 @@ Seconds to wait for restored turns before opening inbound traffic. Zero waits in
 
 `20`
 
-Seconds to allow for warm-up before startup proceeds. Zero skips warm-up.
+Longest time, in seconds, that a message sent during startup waits for warm-up. Clients can connect before warm-up ends. Zero skips warm-up.
 
 `agent.gateway_timeout_warning`
 

@@ -328,7 +328,7 @@ Browse, export, prune, rename, and delete sessions.
 
 `hermes insights`
 
-Show token/cost/activity analytics.
+Show token/activity analytics.
 
 `hermes claw`
 
@@ -579,6 +579,8 @@ HERMES_INFERENCE_MODEL=anthropic/claude-sonnet-4.6 hermes -z "…"
 ```
 
 Same agent, same tools, same skills — just strips every interactive / cosmetic layer. If you need tool output in the transcript too, use `hermes chat --oneshot -q` instead; `-z` is explicitly for "I only want the final answer".
+
+Nobody can answer an approval prompt during the run, so `-z` approves flagged commands without asking. A `-z` that a Hermes turn started (for example from its terminal tool) follows `approvals.single_query_mode` instead, which blocks them by default; see [Security](/docs/user-guide/security#remote-repository-writes-with-nobody-present).
 
 Exit codes: `0` the turn completed; `2` it failed or stopped partway (`partial`, iteration budget, `completed: false`) — even when an explanation was printed; `130` it was interrupted; `1` a completed turn produced no text at all; `2` also for usage errors (bad flags) before the run starts. These codes intentionally differ from `chat -q`/`-Q` above (which exit `1` for failed/partial/budget and `0` for a completed turn with no text): `-z` reserves `1` for "answered nothing". Judge the run by the exit code (or the `--usage-file` flags), not by whether stdout is non-empty.
 
@@ -1541,7 +1543,7 @@ Park time-delay/follow-up work in `scheduled` so it is not shown as a human bloc
 
 `unblock <id>`
 
-Restore a blocked task to its source phase (`review` or `ready`), or `todo` while dependencies remain open.
+Restore a blocked task to its source phase (`review` or `ready`), or `todo` while dependencies remain open. Named on its own, it also releases a triage card [held after repeated blocks](/docs/user-guide/features/kanban#bulk-cli-verbs).
 
 `archive <id>`
 
@@ -3431,7 +3433,7 @@ Delete one session.
 
 `prune`
 
-Delete sessions matching filters: time bounds `--older-than`/`--newer-than`/`--before`/`--after` (durations like `5h`/`2d`, bare days, or ISO timestamps); attributes `--source`, `--title`, `--model`, `--provider`, `--branch`, `--end-reason`, `--user`, `--chat-id`, `--chat-type`, `--cwd`; numeric bounds `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-cost`, `--min/--max-tool-calls`; plus `--include-archived`, `--dry-run`, `--yes`. Default: older than 90 days. Pinned sessions are skipped unless you pass `--include-pinned`, an explicit override that deletes them too. `--never-active` switches to a different target: gateway routing rows that were opened and never used (no messages, tokens, tool calls, or title) and are older than the age bound (default 30 days), which ordinary prune never selects.
+Delete sessions matching filters: time bounds `--older-than`/`--newer-than`/`--before`/`--after` (durations like `5h`/`2d`, bare days, or ISO timestamps); attributes `--source`, `--title`, `--model`, `--provider`, `--branch`, `--end-reason`, `--user`, `--chat-id`, `--chat-type`, `--cwd`; numeric bounds `--min/--max-messages`, `--min/--max-tokens`, `--min/--max-tool-calls`; plus `--include-archived`, `--dry-run`, `--yes`. Default: older than 90 days. Pinned sessions are skipped unless you pass `--include-pinned`, an explicit override that deletes them too. `--never-active` switches to a different target: gateway routing rows that were opened and never used (no messages, tokens, tool calls, or title) and are older than the age bound (default 30 days), which ordinary prune never selects.
 
 `archive`
 
