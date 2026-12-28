@@ -733,6 +733,10 @@ On `stop` / `restart`: when the gateway is running chat turns, cron jobs or back
 
 On `restart`: when no gateway service is installed, start the replacement in the background (the way `hermes gateway ensure` starts one) instead of in the current terminal. The desktop app and the updater's recovery restart pass it so their short-lived restart call never becomes the gateway itself. Service, supervisor and Windows-task restarts are unchanged.
 
+`--when-idle`
+
+On `restart`: when the gateway is running chat turns, cron jobs or background delegations, let them finish. The gateway keeps serving and restarts at its first idle moment, instead of asking or refusing. An idle gateway restarts at once. The desktop app passes it when an update left the old gateway running. On Windows, or when the running gateway is older than v0.23.2, a busy gateway still refuses.
+
 `--no-supervise`
 
 On `run`: inside the s6-overlay Docker image, opt out of auto-supervision and use pre-s6 foreground semantics — gateway runs as the container's main process with no auto-restart. No-op outside the s6 image. Equivalent to setting `HERMES_GATEWAY_NO_SUPERVISE=1`.
@@ -2976,7 +2980,7 @@ Remove a command's allowlist entries (takes effect on next restart)
 
 `doctor`
 
-Check each configured hook: exec bit, allowlist, mtime drift, JSON validity, and synthetic run timing
+Check each configured hook: exec bit, allowlist, script changed since approval, JSON validity, and synthetic run timing
 
 See [Hooks](/docs/user-guide/features/hooks) for event signatures and payload shapes.
 
@@ -3071,11 +3075,15 @@ Toggle tool selection for a server.
 
 `login <name>`
 
-Force re-authentication for an OAuth-based MCP server.
+Force re-authentication for an OAuth-based MCP server. If it does not finish, asks whether to keep the previous sign-in.
 
 `reauth <name>` or `reauth --all`
 
-Re-authenticate one OAuth server, or every OAuth server in turn.
+Re-authenticate one OAuth server, or every OAuth server in turn. `--all` keeps the previous sign-in of each server that fails and lists them.
+
+`logout <name>` or `logout --all`
+
+Sign out: delete the stored OAuth sign-in of one server, or of every server.
 
 `install`, `catalog`, `picker`
 

@@ -405,21 +405,21 @@ Lines retained at the end of a shortened user message.
 
 `paste_collapse_char_threshold`
 
-`2000`
+`10000`
 
-Character threshold for collapsing a long paste in the composer.
+A terminal paste with this many characters becomes a file reference instead of staying as text in the input. `0` turns this check off.
 
 `paste_collapse_threshold`
 
-`5`
+`50`
 
-Line threshold for collapsing a multi-line paste.
+The same check by number of lines. `0` turns it off.
 
 `paste_collapse_threshold_fallback`
 
-`5`
+`50`
 
-Line threshold for the fallback paste detector.
+The line check for terminals without bracketed paste. `0` turns it off.
 
 ## Messaging and gateway behavior
 

@@ -1988,11 +1988,13 @@ The tradeoff: on native Anthropic, different thinking settings put voice and typ
 
 If you do not want Hermes to auto-generate titles after the first exchange, set `auxiliary.title_generation.enabled: false`. Manual titles still work through `/title` and `hermes sessions rename`.
 
+When the opening message only points at something, such as "investigate this" with a link or a screenshot, there is no topic to name yet. Hermes gives the chat a temporary title and renames it from what the agent says during that turn: up to three of its progress updates, then its answer, which sets the final title. Those requests send the start of that text to the title model. A chat with a clear opening message makes one title request, and a title you set yourself is never replaced.
+
 To keep the instant derived title (the first line of your opening message) but never spend a model call upgrading it, set `auxiliary.title_generation.model_upgrade_enabled: false`. No background `auto-title` thread starts and no automatic title-model request is sent; the explicit repair command `hermes sessions retitle-skills` still calls the model. `enabled: false` still disables both stages.
 
 On a `custom` main provider (llama.cpp, Ollama, vLLM, LM Studio and other self-hosted OpenAI-compatible servers) the title model call is sent **after** the turn's reply has arrived, not concurrently with it, unless `auxiliary.title_generation` is pinned to another provider or `base_url`. A single-slot local server that receives the `json_schema` title request while decoding the reply can otherwise answer the reply with `{"title": ...}`, which is then stored and replayed as the assistant's turn.
 
-In Hermes Desktop, a plain-text paste over 3,000 characters becomes a generated `.txt` attachment. The first ~1,000 characters of that paste are handed to the title stages as a title-only hint (the agent turn still sees only the attachment reference), so a "summarize this" plus a large paste is named after the pasted topic. Files you attach yourself are never read for titling.
+In Hermes Desktop, a plain-text paste over 10,000 characters becomes a generated `.txt` attachment. The first ~1,000 characters of that paste are handed to the title stages as a title-only hint (the agent turn still sees only the attachment reference), so a "summarize this" plus a large paste is named after the pasted topic. Files you attach yourself are never read for titling.
 
 In the local messaging gateway, text messages supply their original request to session titling, before channel-bound skills and platform context are added. The main model and conversation history still retain the full skill content. Attachment-only turns retain the existing enriched-message title fallback. This affects new title generation; it does not repair previously named sessions.
 
@@ -2787,10 +2789,11 @@ tts:
     model: "voxtral-mini-tts-2603"
     voice_id: "c69964a6-ab8b-4f8a-9465-ec0925096ec8"  # Paul - Neutral (default)
   gemini:
-    model: "gemini-2.5-flash-preview-tts"   # or gemini-3.1-flash-tts-preview
+    model: "gemini-3.8-flash-tts"   # or gemini-3.8-flash-lite-tts
     voice: "Kore"               # 30 prebuilt voices: Zephyr, Puck, Kore, Enceladus, etc.
     audio_tags: false           # Hidden Gemini 3.1 TTS audio-tag insertion
     persona_prompt_file: ""      # Optional Markdown/text file with Gemini voice direction
+    style: ""                    # Gemini 3.8: optional speech_metadata.style; overrides persona file
   xai:
     voice_id: "eve"             # xAI TTS voice
     language: "en"              # ISO 639-1
@@ -3015,7 +3018,7 @@ Example footer appended to a Telegram/Discord/Slack reply:
 — claude-opus-4.7 · 12 tool calls · 2m 14s · $0.042
 ```
 
-Only the **final** message of a turn gets the footer; interim updates stay clean. When that final message would otherwise be the footer on its own (a streamed reply, whose text is already on screen, or a reply that is only a `MEDIA:` photo), the footer goes into the last photo's caption instead, on platforms with photo captions (Telegram), and only if it fits the caption limit (1,024 characters on Telegram). Otherwise it is sent as its own short message, as before.
+Only the **final** message of a turn gets the footer; interim updates stay clean. In the Desktop app and Webapp the footer is drawn under the reply, outside its text, and it is still there when you reopen the chat. When that final message would otherwise be the footer on its own (a streamed reply, whose text is already on screen, or a reply that is only a `MEDIA:` photo), the footer goes into the last photo's caption instead, on platforms with photo captions (Telegram), and only if it fits the caption limit (1,024 characters on Telegram). Otherwise it is sent as its own short message, as before.
 
 ### Per-platform progress overrides
 

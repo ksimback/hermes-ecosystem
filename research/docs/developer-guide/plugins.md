@@ -454,7 +454,7 @@ Module now
 
 `agent.compaction_display`
 
-`agent.compaction.compaction_display`
+`agent.compaction.ui.display`
 
 `agent.context_pin`
 
@@ -2405,7 +2405,7 @@ Fired by
 
 `post_compaction`
 
-`agent/compaction/compaction_events.py` `fire_post_compaction`
+`agent/compaction/ui/display.py` `fire_post_compaction`
 
 `post_curator_run`
 
