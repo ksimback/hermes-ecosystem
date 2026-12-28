@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>armelhbobdad/bmad-module-skill-forge — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported…">
+<meta name="description" content="Skill Forge is a BMAD v7 module that analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its…">
 <link rel="canonical" href="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:title" content="armelhbobdad/bmad-module-skill-forge — Hermes Atlas">
-<meta property="og:description" content="Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported…">
+<meta property="og:description" content="Skill Forge is a BMAD v7 module that analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported instructions link to upstream source locations at a pinned commit when available, or to documentation URLs otherwise.",
+  "description": "Skill Forge is a BMAD v7 module that analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its generated skills cite sources for documented exports, such as a file and line or a documentation URL; when it clones a repository, it records the commit it read.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -55,7 +55,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-27T22:23:21.000Z",
+  "dateModified": "2026-12-28T06:34:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -90,7 +90,7 @@
   <a href="/" class="brand" aria-label="Hermes Atlas — home">hermes atlas</a>
   <div class="mast-meta" aria-label="Site metadata">
     <span id="meta-count">347·repos</span>
-    <span id="meta-version">hermes·v1.1.1</span>
+    <span id="meta-version">hermes·v1.1.2</span>
     <a class="mast-star" id="meta-atlas" href="https://github.com/ksimback/hermes-ecosystem" target="_blank" rel="noopener" aria-label="Star Hermes Atlas on GitHub">★ star this repo</a>
   </div>
   <nav class="mast-nav" aria-label="Primary">
@@ -132,7 +132,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-27</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -156,10 +156,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says exported instructions link to upstream source locations at a pinned commit when available, or to documentation URLs otherwise.</p>
+    <p class="summary-text">Skill Forge is a BMAD v7 module that analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its generated skills cite sources for documented exports, such as a file and line or a documentation URL; when it clones a repository, it records the commit it read.</p>
     <ul class="summary-highlights">
-      <li>Creates instruction files for AI agents from code and documentation.</li>
-      <li>Links exported instructions to their upstream sources.</li>
+      <li>Creates instruction files for AI agents.</li>
+      <li>Cites sources for documented exports.</li>
+      <li>Records the source commit when cloning a repository.</li>
     </ul>
   </div>
 </section>
@@ -184,7 +185,7 @@
 <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/"><img src="https://img.shields.io/badge/docs-online-green" alt="Docs" loading="lazy" decoding="async"></a>
 <a href="https://discord.gg/gk8jAdXWmj"><img src="https://img.shields.io/badge/Discord-Join%20Community-7289da?logo=discord&amp;logoColor=white" alt="Discord" loading="lazy" decoding="async"></a>
 <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/stargazers"><img src="https://img.shields.io/github/stars/armelhbobdad/bmad-module-skill-forge?style=social" alt="GitHub stars" loading="lazy" decoding="async"></a></p>
-<p><em>Skill Forge analyzes your code repositories, documentation, and developer discourse to build verified instruction files for AI agents. The exports a skill documents link back to their upstream: a specific <code>file:line</code> at a pinned commit when source is available, or a documentation URL when it isn't.</em></p>
+<p><em>Skill Forge analyzes your code repositories, documentation, and developer discourse to build verified instruction files for AI agents. In a skill compiled with Create Skill, almost every documented export cites its source: a specific <code>file:line</code>, or a documentation URL when there is no source to read. When Create Skill clones the source repository, the skill also records the commit it read.</em></p>
 <p><strong>If SKF fixes your agent's API guesses, give it a ⭐. It helps others find this tool.</strong>
 <strong>If it saved you an afternoon, <a href="https://buymeacoffee.com/armelhbobdad">grab me a coffee ☕</a>. It helps me keep forging.</strong></p>
 </div>
@@ -216,9 +217,10 @@ results = await cognee.search(
 <h3 id="readme-install">Install</h3>
 <p>Linux, Windows, and macOS supported (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#platform-support">platform details</a>). Requires <a href="https://nodejs.org/">Node.js</a> &gt;= 22, <a href="https://www.python.org/">Python</a> &gt;= 3.11, and <a href="https://docs.astral.sh/uv/">uv</a> (Python package runner). The skills CLI that installs it needs Node.js 22.20 or later.</p>
 <p>Skill Forge is a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module. From your project folder, install it with the skills CLI, pinned to a release tag (take the newest <code>v14.x.y</code> from the <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/releases">releases</a>), adding BMAD v7's <code>bmad</code> skill first when the project does not have it:</p>
-<pre><code class="language-bash">npx skills@~1.12.2 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.2.1" --skill "*"
+<pre><code class="language-bash">npx skills@~1.12.2 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0" --skill "*"
 npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*"
 </code></pre>
+<p>Skill Forge needs the <code>bmad</code> skill 7.2.1 or later. Tested with BMAD's core tools 7.2.1 and 7.3.0, each installed at its release tag with <code>skills@~1.12.2</code>.</p>
 <p>Run both commands yourself, in your own terminal. Each asks where and how to install. When it could fetch findings from third-party scanners, it then shows a "Security Risk Assessments" table, with a link to the skills.sh page of each skill they flagged, and asks "Security findings flagged above. Proceed with installation anyway?", with No as the default. Read the table and those pages before you answer; with no table, read the skills' pages on skills.sh yourself, <a href="https://skills.sh/armelhbobdad/bmad-module-skill-forge">Skill Forge's</a> and <a href="https://skills.sh/bmad-code-org/BMAD-METHOD">BMAD's core tools'</a>. Use a terminal that no coding agent opened, or the skills CLI asks nothing. An agent's install stops when the skills CLI could fetch a critical rating: run the command in your own terminal then, to see the review (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#what-the-skills-cli-asks">what the skills CLI asks</a>).</p>
 <p>Then ask your agent to run <code>bmad setup skf</code> (in Claude Code, <code>/bmad setup skf</code>): it asks where to save skills and workspace files. When setup completes, start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. <code>npx bmad-module-skill-forge@14 install</code> prints these steps for your project. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for the details.</p>
 <p>Coming from Skill Forge 13? Add Skill Forge again at the newest <code>v14.x.y</code> tag, in your own terminal as above, ask your agent to run <code>bmad setup</code>, then run <code>@Ferris SF</code>: <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/#upgrading-from-13-to-14">Upgrading from 13 to 14</a> says what can end differently.</p>
@@ -226,7 +228,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*
 <h3 id="readme-quick-start">Quick Start</h3>
 <ol>
 <li><strong>Set up your environment:</strong> <code>@Ferris SF</code> <em>(Setup Forge)</em> detects your tools and sets your capability tier</li>
-<li><strong>Zero-ceremony path:</strong> <code>@Ferris forge-auto &lt;repo-or-doc-url&gt;</code> <em>(Forge-Auto)</em> turns a repo or doc URL into a verified skill in one command. It scopes, briefs, compiles, tests and exports on its own. The test aims for a 90% score but still passes a skill that scores 80% or more, and records the shortfall in the test report.</li>
+<li><strong>Zero-ceremony path:</strong> <code>@Ferris forge-auto &lt;repo-or-doc-url&gt;</code> <em>(Forge-Auto)</em> turns a repo or doc URL into a verified skill in one command. It scopes and briefs the skill, compiles it with Create Skill, then tests and exports it, all on its own. The test aims for a 90% score but still passes a skill that scores 80% or more, and records the shortfall in the test report.</li>
 <li><strong>Fast path:</strong> <code>@Ferris QS &lt;package-name-or-github-url&gt;</code> <em>(Quick Skill)</em> writes a best-effort skill with no brief and no provenance map. <code>@Ferris forge-quick &lt;package-name&gt;</code> also tests and exports it.</li>
 <li><strong>Full quality path:</strong> <code>@Ferris forge &lt;repo-url&gt; &lt;skill-name&gt;</code> chains Brief → Create → Test → Export automatically. For maximum control, run the same steps one at a time and start a fresh session before each: <code>@Ferris BS</code> <em>(Brief Skill)</em>, <code>@Ferris CS</code> <em>(Create Skill)</em>, <code>@Ferris TS</code> <em>(Test Skill)</em>, <code>@Ferris EX</code> <em>(Export Skill)</em>.</li>
 </ol>
@@ -251,13 +253,13 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*
 <th></th>
 <th><strong>Skill Forge</strong></th>
 <th>MCP doc servers</th>
-<th>Hand-edited <code>.cursorrules</code></th>
+<th>Hand-edited rules files</th>
 <th>awesome-* lists</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Reproducible from upstream</td>
-<td>AST + pinned commit (or pinned doc URL)</td>
+<td>source commit, or doc URL and page hash</td>
 <td>varies; opaque</td>
 <td>whatever you wrote</td>
 <td>none</td>
@@ -298,27 +300,36 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*
 <td>no</td>
 </tr>
 </tbody></table>
-<p>The others aren't bad. They solve different problems. <strong>SKF solves exactly one: where a documented export comes from. The citation names a file and a line at one commit, or a documentation page, so you can check it against the source yourself.</strong></p>
+<p>The Skill Forge column describes a skill that Create Skill compiled from a repository it cloned, or from documentation pages it could fetch. A Quick Skill draft has no provenance map and no citations for its exports, and a stack skill records no commit in its <code>metadata.json</code>: it cites your project's code and installed libraries, or the skills it was composed from. <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/verifying-a-skill/#what-each-workflow-records">What each workflow records</a> has the details.</p>
+<p>The others aren't bad. They solve different problems. <strong>SKF solves exactly one: where a documented export comes from. The citation names a file and a line, or a documentation page, so you can check it against the source yourself.</strong></p>
 <h3 id="readme-how-skill-forge-fixes-this">How Skill Forge Fixes This</h3>
-<p>SKF extracts real function signatures, types, and patterns from code, docs, and developer discourse. What it extracts cites where it came from: the exact file and line for code, or the source document for docs and discussions. On top of that foundation:</p>
+<p>SKF extracts real function signatures, types, and patterns from code, docs, and developer discourse. In a skill compiled with Create Skill, almost every documented export cites where it came from: the file and line for code, or the page for docs. What it takes from discussions names the document it was read in. On top of that foundation:</p>
 <ol>
 <li><strong>Version-pinned:</strong> skills are stored per-version, so updating to v2.0 doesn't replace your v1.x skill. Compatible with <a href="https://skills.sh">skills.sh</a> and <a href="https://www.npmjs.com/package/skills">npx skills</a></li>
 <li><strong>Lifecycle tooling:</strong> rename a skill, or deprecate or delete one version or the whole skill, without manual file surgery. Destructive operations are transactional.</li>
 <li><strong>Follows an open standard:</strong> skills comply with the <a href="https://agentskills.io">agentskills.io</a> spec and work across Claude, Cursor, Copilot, and other AI agents</li>
 </ol>
 <blockquote>
-<p><strong>Every skill ships two files: <code>SKILL.md</code> (the full instruction set, loaded on trigger) and <code>context-snippet.md</code> (an always-on index, usually 650 to 1,400 bytes or about 160 to 350 tokens, that the export step injects into <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code>). Why both?</strong> Per Vercel's agent evals, a docs index in passive context reached a <strong>100% pass rate</strong>, while skills reached <strong>79%</strong> only when the agent was told to use them, and 53% when it decided on its own (see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/#dual-output-strategy">Skill Model → Dual-Output Strategy</a>).</p>
+<p><strong>An exported skill has two files for your agent: <code>SKILL.md</code> (the full instruction set, loaded on trigger) and <code>context-snippet.md</code> (an always-on index, usually 650 to 1,400 bytes or about 160 to 350 tokens, that the export step injects into <code>CLAUDE.md</code> / <code>AGENTS.md</code> / <code>.cursorrules</code>, unless you set <code>passive_context: false</code>). Why both?</strong> Per Vercel's agent evals, a docs index in passive context reached a <strong>100% pass rate</strong>, while skills reached <strong>79%</strong> only when the agent was told to use them, and 53% when it decided on its own (see <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/skill-model/#dual-output-strategy">Skill Model → Dual-Output Strategy</a>).</p>
 </blockquote>
 <h3 id="readme-verifying-a-skill">Verifying a Skill</h3>
-<p>You can check for yourself where an export in an SKF-compiled skill comes from, in three steps. Start in the skill's original folder, not in an installed copy: <code>npx skills add</code> does not copy <code>metadata.json</code>, the file that names the upstream commit. For a skill you compiled, that folder is <code>skills/&lt;name&gt;/&lt;version&gt;/&lt;name&gt;/</code> in your project (by default). For a skill you installed, it is in the repository, or the folder on your disk, that you installed it from. The skills CLI records which one: in your project's <code>skills-lock.json</code>, or for a global install in <code>~/.agents/.skill-lock.json</code> (by default). Quick Skill output is the exception: it keeps no provenance map, and its <code>source_commit</code> holds only the tag or ref it read (empty for the default branch), so this audit does not apply to it.</p>
+<p>In a skill that Create Skill compiled from a remote repository it cloned, or from a folder that git tracks, with no uncommitted changes, you can check for yourself where an export comes from, in three steps. Start in the skill's original folder, not in an installed copy: <code>npx skills add</code> does not copy <code>metadata.json</code>, the file that names the source and its commit. For a skill you compiled, that folder is <code>skills/&lt;name&gt;/&lt;version&gt;/&lt;name&gt;/</code> in your project (by default). For a skill you installed, it is in the repository, or the folder on your disk, that you installed it from. The skills CLI records which one: in your project's <code>skills-lock.json</code>, or for a global install in <code>~/.agents/.skill-lock.json</code> (by default).</p>
+<p>Other kinds of skill record less:</p>
+<ul>
+<li><strong>Quick Skill output:</strong> it has no provenance map and no citations for its exports, and its <code>source_commit</code> holds only the tag or ref it read (empty for the default branch), so this audit does not apply to it.</li>
+<li><strong>A stack skill:</strong> its <code>metadata.json</code> names no repository and no commit. It cites your project's code and installed libraries, or the skills it was composed from.</li>
+<li><strong>A skill built from any other local folder:</strong> <code>source_repo</code> is that folder, and <code>source_commit</code> is the commit its git repository was on, or <code>null</code> outside git. Changes you had not committed are read too, and nothing marks them as uncommitted. A folder that git ignores gets the commit of the project around it, which holds none of its files.</li>
+<li><strong>A skill built from a repository that Create Skill did not clone:</strong> its files were read from GitHub one by one. At Quick tier, they come from the default branch, and <code>source_commit</code> is the commit GitHub gave for that branch, if it gave one. After a failed clone, they come from the ref Create Skill resolved (the <code>source_ref</code> in <code>metadata.json</code>), or from the default branch when it resolved none, and <code>source_commit</code> is <code>null</code>.</li>
+</ul>
+<p><a href="https://armelhbobdad.github.io/bmad-module-skill-forge/verifying-a-skill/#what-each-workflow-records">Verifying a Skill</a> lists what each workflow records. The three steps:</p>
 <ol>
-<li><strong>Open the skill's <code>metadata.json</code></strong> (next to the <code>SKILL.md</code> in that folder) and read <code>source_commit</code> and <code>source_repo</code>. A stack skill lists them per repository in its <code>provenance-map.json</code> instead.</li>
+<li><strong>Open the skill's <code>metadata.json</code></strong> (next to the <code>SKILL.md</code> in that folder) and read <code>source_commit</code> and <code>source_repo</code>.</li>
 <li><strong>Find the export's citation</strong> in <code>SKILL.md</code> or a file in <code>references/</code>: <code>[AST:&lt;file&gt;:L&lt;line&gt;]</code> or <code>[SRC:&lt;file&gt;:L&lt;line&gt;]</code>.</li>
 <li><strong>Jump to the upstream repo at that commit</strong>, open that file, find that line. The signature in the skill should match the one you're reading.</li>
 </ol>
-<p><code>provenance-map.json</code> lists the exports with their files and lines in one place. It is not in the skill's folder: it stays in the forge workspace of the project that compiled the skill (<code>forge-data/&lt;skill&gt;/&lt;version&gt;/</code> by default). So you have it for a skill you compiled, and for a skill you installed only when its repository shares it, as oh-my-skills does. When it does not, you cannot look up a stack skill's commits. Almost every export has a file and a line there, not all: <a href="https://github.com/armelhbobdad/oh-my-skills#dont-trust-us-audit-us">oh-my-skills names the ones that have none</a>.</p>
+<p><code>provenance-map.json</code> lists the exports with their files and lines in one place. It is not in the skill's folder: it stays in the forge workspace of the project that compiled the skill (<code>forge-data/&lt;skill&gt;/&lt;version&gt;/</code> by default). So you have it for a skill you compiled, and for a skill you installed only when its repository shares it, as oh-my-skills does. Almost every export has a file and a line there, not all: <a href="https://github.com/armelhbobdad/oh-my-skills#dont-trust-us-audit-us">oh-my-skills names the ones that have none</a>.</p>
 <p>For docs-only skills, the audit shape is the same, but <code>metadata.json</code> records no commit, the citations are <code>[EXT:{url}]</code> instead of a file and a line, and step 3 becomes "open the doc URL and confirm the signature matches."</p>
-<p>If it doesn't, that's a bug. For a skill from oh-my-skills, <a href="https://github.com/armelhbobdad/oh-my-skills/issues">open an issue there</a>; for one you compiled, <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/issues/new/choose">open one here</a>. Falsifiability isn't a feature; it's the whole deal.</p>
+<p>If it doesn't, that's a bug, unless the skill was built from a local folder with changes you had not committed. For a skill from oh-my-skills, <a href="https://github.com/armelhbobdad/oh-my-skills/issues">open an issue there</a>; for one you compiled, <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/issues/new/choose">open one here</a>. Falsifiability isn't a feature; it's the whole deal.</p>
 <p><strong>Reference output: <a href="https://github.com/armelhbobdad/oh-my-skills">oh-my-skills</a>.</strong> It holds four Deep-tier skills compiled by SKF (cocoindex, cognee, Storybook, uitripled), each shipping its full audit trail in-repo. Its <a href="https://github.com/armelhbobdad/oh-my-skills#the-four-skills-pinned">results table</a> gives each skill's current score on a strict Skill Forge test of the version it ships, and links the report. A strict test can score under 100%, and <a href="https://github.com/armelhbobdad/oh-my-skills#the-scores-including-the-points-we-lost">the points we lost</a> says where and why, the earlier failing tests included. Serves as both the worked example for this section and a public record of what the pipeline gets right and where its test still falls short.</p>
 <h3 id="readme-help-skf-improve">Help SKF Improve</h3>
 <p>Every workflow ends with a health check. If it finds a problem in SKF's own instructions, it shows you the drafted issues and, only if you approve, files them on GitHub with your account: the bug reports with <strong>[Y]</strong>, every finding with <strong>[A]</strong>. Duplicates are detected, so reporting a known problem again is safe. Friction notes and gaps go to a local queue unless you choose to submit them too. Headless runs queue every finding unless you set <code>health_check_autosubmit = true</code> under <code>[modules.skf]</code> in <code>_bmad/custom/config.toml</code>, which files their bug reports, and an empty <code>health_check_repo</code> there turns the health check off. <strong>Please let workflows run to completion</strong>, or <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/issues/new/choose">open an issue</a> directly. <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/workflows/#terminal-step-health-check">Full details →</a></p>
@@ -431,11 +442,11 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 344.5K</div>
+        <div class="stars">★ 344.7K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 113.7K</div>
+        <div class="stars">★ 113.8K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -447,7 +458,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.4.0" --skill "*
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 8.0K</div>
+        <div class="stars">★ 8.3K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">
