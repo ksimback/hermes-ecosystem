@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="agent-skills is a collection of markdown files that teach coding agents specific workflows. The README describes workflows for session management, code…">
+<meta name="description" content="agent-skills is a collection of markdown-based workflows for coding agents, including Claude Code, Codex, Cursor, and OpenCode. Its skills cover session…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-skills">
 <meta property="og:title" content="conorbronsdon/agent-skills — Hermes Atlas">
-<meta property="og:description" content="agent-skills is a collection of markdown files that teach coding agents specific workflows. The README describes workflows for session management, code…">
+<meta property="og:description" content="agent-skills is a collection of markdown-based workflows for coding agents, including Claude Code, Codex, Cursor, and OpenCode. Its skills cover session…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-skills#software",
   "name": "agent-skills",
-  "description": "agent-skills is a collection of markdown files that teach coding agents specific workflows. The README describes workflows for session management, code review, eval integrity, reconciliation, SSOT checks, worktree cleanup, and skill creation, with support for Claude Code and installation into Codex, Cursor, and OpenCode.",
+  "description": "agent-skills is a collection of markdown-based workflows for coding agents, including Claude Code, Codex, Cursor, and OpenCode. Its skills cover session management, code review, parallel-session reconciliation, worktree recovery, and skill creation, with a bundled installer for managing installed copies. The project is in maintenance mode: security fixes continue, while new features are not planned.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-skills",
   "codeRepository": "https://github.com/conorbronsdon/agent-skills",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-22T07:59:43.000Z",
+  "dateModified": "2026-12-28T19:54:27.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-22</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-skills is a collection of markdown files that teach coding agents specific workflows. The README describes workflows for session management, code review, eval integrity, reconciliation, SSOT checks, worktree cleanup, and skill creation, with support for Claude Code and installation into Codex, Cursor, and OpenCode.</p>
+    <p class="summary-text">agent-skills is a collection of markdown-based workflows for coding agents, including Claude Code, Codex, Cursor, and OpenCode. Its skills cover session management, code review, parallel-session reconciliation, worktree recovery, and skill creation, with a bundled installer for managing installed copies. The project is in maintenance mode: security fixes continue, while new features are not planned.</p>
     <ul class="summary-highlights">
-      <li>Skills are installed by copying their directories.</li>
-      <li>Includes an installer with dry-run support.</li>
-      <li>Project is in maintenance mode; security fixes continue.</li>
+      <li>Skills can be installed by copying their directories or using the bundled installer.</li>
+      <li>Includes workflows for code review and session management.</li>
+      <li>README links to eight additional field workflows.</li>
     </ul>
   </div>
 </section>
@@ -237,6 +237,11 @@
 <td><a href="https://github.com/conorbronsdon/agent-skills/blob/HEAD/angel-diligence/">Angel Diligence</a></td>
 <td><code>/angel-diligence</code></td>
 <td>Startup diligence is ad hoc and easy to hallucinate; this produces a cited deal memo with a verdict scaffold, not a recommendation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/conorbronsdon/agent-skills/blob/HEAD/social-preview/">Social Preview</a></td>
+<td><code>/social-preview</code></td>
+<td>Repo cards go stale or look like everyone else's; this builds one from the project's real output, in HTML or with AI artwork, and checks it</td>
 </tr>
 <tr>
 <td><a href="https://github.com/conorbronsdon/avoid-ai-writing">avoid-ai-writing</a> ↗</td>
@@ -416,12 +421,15 @@ AGENT=codex ./install.sh install ssot-check ~/my-project
 [one specific paragraph built on the unclaimed angle]
 </code></pre>
 <p>Use before outreach, not for interview prep of an already-booked guest.</p>
+<h4 id="readme-social-preview"><a href="https://github.com/conorbronsdon/agent-skills/blob/HEAD/social-preview/">Social Preview</a></h4>
+<p>Makes and audits the 1280×640 card shown when a repo link is shared. It reads the project for something only that project could show, such as real command output or a before/after pair, then renders it from HTML in headless Chrome. An AI route paints artwork for projects with nothing concrete to show, with the text still set in HTML so names stay exact. The renderer rejects cut-off text, missing images and files over GitHub's size limit.</p>
+<p>Use when a repo has no card, after a rename, or to audit a set of repos for stale cards.</p>
 <h4 id="readme-angel-diligence"><a href="https://github.com/conorbronsdon/agent-skills/blob/HEAD/angel-diligence/">Angel Diligence</a></h4>
 <p>Pre-investment research for angel checks. Give it a company name (plus optional deck notes, founder names, round details) and it runs parallel web research under strict citation rules, then writes a nine-section deal memo that separates verified facts from company claims. Two gates run before any research: a conflict-of-interest check against your employer, and a deal-structure question (direct, SPV, or secondary) that changes how the numbers read. The memo ends in a verdict scaffold, never an invest/pass recommendation — the human decides.</p>
 <h3 id="readme-how-to-use">How to Use</h3>
 <p>Installation is covered in <a href="#readme-quick-start">Quick Start</a>: copy the whole skill directory (not just SKILL.md — several skills carry <code>patterns/</code> and <code>examples/</code> files they reference) into <code>.claude/skills/</code>, and the directory name becomes the command. For all skills at once:</p>
 <pre><code class="language-bash">mkdir -p your-project/.claude/skills
-for d in session-management code-review eval-integrity reconcile ssot-check recover skill-creator guest-circuit angel-diligence; do
+for d in session-management code-review eval-integrity reconcile ssot-check recover skill-creator guest-circuit angel-diligence social-preview; do
   cp -r "$d" your-project/.claude/skills/"$d"
 done
 </code></pre>
@@ -468,11 +476,11 @@ done
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 344.9K</div>
+        <div class="stars">★ 345.0K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 113.8K</div>
+        <div class="stars">★ 113.9K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -484,7 +492,7 @@ done
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 8.7K</div>
+        <div class="stars">★ 8.9K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">
@@ -496,7 +504,7 @@ done
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 4.4K</div>
+        <div class="stars">★ 4.5K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
     </div>

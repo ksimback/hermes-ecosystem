@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sibyl-Labs/Sibyl-Memory — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes…">
+<meta name="description" content="Sibyl-Memory is a local-first memory SDK and a family of five Python packages for agent memory. Its SQLite-backed engine uses a five-tier schema and FTS5…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory">
 <meta property="og:title" content="Sibyl-Labs/Sibyl-Memory — Hermes Atlas">
-<meta property="og:description" content="Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes…">
+<meta property="og:description" content="Sibyl-Memory is a local-first memory SDK and a family of five Python packages for agent memory. Its SQLite-backed engine uses a five-tier schema and FTS5…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory#software",
   "name": "Sibyl-Memory",
-  "description": "Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README says it uses no vector database or embedding model.",
+  "description": "Sibyl-Memory is a local-first memory SDK and a family of five Python packages for agent memory. Its SQLite-backed engine uses a five-tier schema and FTS5 search, with packages providing a CLI, Hermes integration, an MCP server, and a LangGraph BaseStore adapter.",
   "url": "https://hermesatlas.com/projects/Sibyl-Labs/Sibyl-Memory",
   "codeRepository": "https://github.com/Sibyl-Labs/Sibyl-Memory",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "Sibyl-Labs",
     "url": "https://github.com/Sibyl-Labs"
   },
-  "dateModified": "2026-11-30T18:03:25.000Z",
+  "dateModified": "2026-12-28T20:19:52.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Sibyl Memory is a local-first agent memory system backed by SQLite and FTS5, with a five-tier hierarchical schema. Its packages provide an SDK, CLI, Hermes integration, MCP server, and LangGraph BaseStore adapter; the README says it uses no vector database or embedding model.</p>
+    <p class="summary-text">Sibyl-Memory is a local-first memory SDK and a family of five Python packages for agent memory. Its SQLite-backed engine uses a five-tier schema and FTS5 search, with packages providing a CLI, Hermes integration, an MCP server, and a LangGraph BaseStore adapter.</p>
     <ul class="summary-highlights">
-      <li>Stores memory in a single local file.</li>
-      <li>Provides integrations for MCP-compatible clients and LangGraph.</li>
-      <li>Supports Linux, macOS, and Windows through WSL2.</li>
+      <li>Stores memory in a local SQLite database.</li>
+      <li>Uses FTS5 search without embeddings or a vector database.</li>
+      <li>Provides CLI, Hermes, MCP, and LangGraph packages.</li>
     </ul>
   </div>
 </section>
@@ -193,7 +193,7 @@
 <p><strong>Runs on</strong> Linux, macOS (Apple Silicon and Intel), and Windows through WSL2. Native Windows is not supported.</p>
 <p><code>sibyl-memory-client</code> is a local-first agentic memory SDK. SQLite-backed, five-tier hierarchical schema, FTS5 search, multi-tenant by design. No vector database. No embedding model. No external retrieval service. The memory lives on the agent's machine; the substrate is a single file on disk.</p>
 <blockquote>
-<p><strong>Privacy disclosure.</strong> Your memory content never leaves the machine. The plugin talks to <code>api.sibyllabs.org</code> for these things only: activation (<code>sibyl init</code>); an account check-in that renews this computer's access (about once an hour on Free, about once a day on Pro) (account id, this computer's sign-in token, plugin version, OS family; no memory content); a size check when a free account nears its cap (account id, sign-in token, the database's byte size and the proposed delta); and an aggregate count of memory operations (the MCP server and CLI send it unless you opt out with <code>SIBYL_MEMORY_TELEMETRY=0</code>; Hermes, since 0.6.0, only if you opt in with <code>SIBYL_MEMORY_TELEMETRY=1</code>). The size check and the count also carry this computer's signed access token (account id, tier, cap, device hash, account flags; no personal data). An account is required to use the memory tools; your local data is always readable with <code>sibyl memory</code>. Verified against the source in <code>sibyl-memory-client/src/sibyl_memory_client/</code> (<code>_entitlement.py</code>, <code>_capcheck.py</code>, <code>_heartbeat.py</code>).</p>
+<p><strong>Privacy disclosure.</strong> Your memory content never leaves the machine. The plugin talks to <code>api.sibyllabs.org</code> for these things only: activation (<code>sibyl init</code>); an account check-in that renews this computer's access (about once an hour on Free, about once a day on Pro) (account id, this computer's sign-in token, plugin version, OS family; no memory content); a size check when a free account nears its cap (account id, sign-in token, the byte size of the stored content and the proposed delta); and an aggregate count of memory operations (the MCP server and CLI send it unless you opt out with <code>SIBYL_MEMORY_TELEMETRY=0</code>; Hermes, since 0.6.0, only if you opt in with <code>SIBYL_MEMORY_TELEMETRY=1</code>). The size check and the count also carry this computer's signed access token (account id, tier, cap, device hash, account flags; no personal data). An account is required to use the memory tools; your local data is always readable with <code>sibyl memory</code>. Verified against the source in <code>sibyl-memory-client/src/sibyl_memory_client/</code> (<code>_entitlement.py</code>, <code>_capcheck.py</code>, <code>_heartbeat.py</code>).</p>
 </blockquote>
 <p>The other four packages ride on top: <code>sibyl-memory-cli</code> for activation and tier management, <code>sibyl-memory-hermes</code> for Hermes Agent integration, <code>sibyl-memory-mcp</code> for any MCP-compatible client (Claude Code, Codex, Cursor, Continue), and <code>sibyl-memory-langgraph</code> as a LangGraph <code>BaseStore</code> adapter.</p>
 <p>The architecture was benchmarked publicly on <a href="https://blog.sibylcap.com/longmemeval-v2">LongMemEval Oracle</a> (ICLR 2025, University of Michigan, 500 questions) and scored <strong>95.6%</strong> on Claude Opus 4.6, #2 on the leaderboard as of April 2026 (tied with Chronos, PwC). The shipped plugin scored <strong>95.1%</strong> on Claude Sonnet 4.5 (447/470, preference questions excluded; 90.6% across all 500), <a href="https://blog.sibylcap.com/plugin-longmemeval">reported here</a>, and an outside tester reproduced it at about 95.2%. Results, scorer and per-question answers: <a href="https://github.com/Sibyl-Labs/memory-bench-kit">memory-bench-kit</a>. It runs on a single 4 vCPU / 16 GB box: no vector infrastructure, no embedding fees.</p>
@@ -409,6 +409,25 @@ first they exit quietly, but they stay in your settings until you reinstall and 
 <code>sibyl skills uninstall</code>, or delete the five <code>sibyl hook</code> entries by hand.</p>
 <p>Privacy: the lifecycle reads your instruction files to measure and trim them locally; no file
 content and no conversation content ever leaves your machine.</p>
+<h3 id="readme-your-store-credentials-erasing-backups-december-2026-release">Your store: credentials, erasing, backups (December 2026 release)</h3>
+<p>Client 0.11.0, cli 0.8.0, mcp 0.5.0, hermes 0.6.2 and langgraph 0.3.1 ship together; upgrade them
+together (<code>sibyl update --apply</code>).</p>
+<ul>
+<li><strong>Credentials.</strong> Keys belong in a secret manager such as Doppler; memory stores key names only, never values. Memory is not a secret store. If a setting matters, record only that it exists (for example: "OPENAI_API_KEY is set in Doppler, project web, config dev"). If a credential does end up in memory, Sibyl Memory masks it every time memory is read, so it does not come back out. To erase it from disk, delete the memory (forgetting only archives it), then run <code>sibyl memory compact</code> in a terminal. Writes store values as given; only the Hermes
+per-turn journal masks credentials before storing.</li>
+<li><strong>Erasing for good.</strong> <code>memory_forget</code> archives (recoverable; the text stays on disk). To erase,
+delete the memory, then run <code>sibyl memory compact</code>: it rewrites the search indexes from what
+remains and truncates the WAL, so no byte of the deleted text is left in the store's files
+(it exits 1 while another process holds the store open). Backups made earlier still hold it.</li>
+<li><strong>Backups and damage.</strong> <code>sibyl memory backup</code>, <code>backups</code>, <code>restore --latest</code>, <code>check</code> and
+<code>compact</code>. The first open after the upgrade writes one backup next to the store. <code>sibyl memory check</code> tells a damaged search index (<code>check --rebuild-index</code> rebuilds it from your memories)
+from damaged data (<code>restore --latest</code>), and <code>sibyl doctor</code> checks the database and shows the
+last backup.</li>
+<li><strong>The free cap counts content.</strong> Free is 1.5 MB of stored memory content; search indexes and
+free pages do not count. Deleting frees room; forgotten (archived) memories still count until
+you run <code>sibyl memory purge</code>, which permanently deletes them. Until January 15, 2027, Free
+accounts that existed before this release are held to 5 MB of stored content.</li>
+</ul>
 <p>Forks: a gate-stripped fork can run the lifecycle code locally (MIT allows it). It gains nothing
 hosted, and its trims land in a store the official path cannot recognize as Pro. No file, flag
 or environment variable turns the automation on for a free account.</p>

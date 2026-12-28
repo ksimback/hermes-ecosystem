@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>flatkey-ai/hermes-flatkey — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model…">
+<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using its OpenAI-compatible endpoint for chat models available to the user's key. The plugin…">
 <link rel="canonical" href="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:title" content="flatkey-ai/hermes-flatkey — Hermes Atlas">
-<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model…">
+<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, using its OpenAI-compatible endpoint for chat models available to the user's key. The plugin…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey#software",
   "name": "hermes-flatkey",
-  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model picker that reads available chat models from the endpoint and supports setting a default model.",
+  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, using its OpenAI-compatible endpoint for chat models available to the user's key. The plugin retrieves available models through Hermes and supports configuration with a Flatkey API key; the repository also contains a separate package for generating pictures and short videos from a chat.",
   "url": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey",
   "codeRepository": "https://github.com/flatkey-ai/hermes-flatkey",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "flatkey-ai",
     "url": "https://github.com/flatkey-ai"
   },
-  "dateModified": "2026-12-27T04:53:06.000Z",
+  "dateModified": "2026-12-28T19:43:49.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -126,7 +126,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-27</span>
+    <span><span class="meta-label">updated</span>2026-12-28</span>
   </div>
 
   <div class="actions">
@@ -143,11 +143,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, using an OpenAI-compatible endpoint for chat models available to your API key. It includes a model picker that reads available chat models from the endpoint and supports setting a default model.</p>
+    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, using its OpenAI-compatible endpoint for chat models available to the user's key. The plugin retrieves available models through Hermes and supports configuration with a Flatkey API key; the repository also contains a separate package for generating pictures and short videos from a chat.</p>
     <ul class="summary-highlights">
-      <li>Configure the provider with a Flatkey API key.</li>
-      <li>Supports changing models in a chat.</li>
-      <li>Provides model context and reasoning-level information.</li>
+      <li>Install with `hermes plugins install flatkey`.</li>
+      <li>Supports chat models available to the configured key.</li>
+      <li>A separate package provides picture and short-video generation.</li>
     </ul>
   </div>
 </section>
@@ -163,9 +163,30 @@ infrastructure platform with one API key for AI models and tools. This plugin ad
 <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> as a model provider: DeepSeek, GLM,
 Kimi, Qwen, MiniMax and the other chat models of your key, over the OpenAI-compatible endpoint
 <code>https://router.flatkey.ai/v1</code>. There is no subscription. You pay for the tokens you use.</p>
-<p>Written and maintained by Flatkey.</p>
+<p>Written and maintained by Flatkey, and listed in the official
+<a href="https://hermesagent.com/marketplace/flatkey">Hermes marketplace</a>.</p>
+<p>This repository holds a second package, for pictures and videos. Each of the two works alone:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>What it does</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flatkey</code> (this page)</td>
+<td>Runs Hermes on Flatkey's chat models</td>
+<td><code>hermes plugins install flatkey</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/media"><code>flatkey-media</code></a></td>
+<td>Makes pictures and short videos from a chat, with a sign-in in the browser</td>
+<td><code>hermes plugins install flatkey-ai/hermes-flatkey/media --enable</code></td>
+</tr>
+</tbody></table>
 <h3 id="readme-install">Install</h3>
-<pre><code class="language-bash">hermes plugins install flatkey-ai/hermes-flatkey
+<pre><code class="language-bash">hermes plugins install flatkey
 </code></pre>
 <h3 id="readme-set-up">Set up</h3>
 <ol>

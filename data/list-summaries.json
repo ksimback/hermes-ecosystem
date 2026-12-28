@@ -21,7 +21,6 @@
       "penfieldlabs/hermes-penfield": "Penfield adds memory providers for Hermes with keyword, vector, and graph search. Its memory is shared with connected agents, and an optional setting saves a context checkpoint before conversation compression.",
       "generalbusiness-ai/keep": "Keep provides reflective memory for AI agents, indexing content with summaries, embeddings, and tags. Its retrieval options include semantic and keyword search plus graph traversal, alongside reflection prompts and agent-tool integrations.",
       "JanYork/llm-wiki-cli": "llm-wiki-cli gives agents a proactive way to build and update persistent Wiki knowledge across sessions, while preserving sources, citations, links, and history. It also supports self-hosted team spaces backed by local SQLite and Wiki files.",
-      "Sibyl-Labs/Sibyl-Memory": "Sibyl-Memory stores durable agent memory in a single local file, without a vector database or embeddings. Its five-package family includes a Hermes adapter, MCP server, CLI, SDK, and LangGraph BaseStore, making it a file-based option with integrations for MCP-compatible clients and LangGraph.",
       "supermemoryai/hermes-supermemory": "Hermes Supermemory captures conversation updates as one document per conversation and can recall relevant memories and profile facts. It also includes explicit memory tools.",
       "supermemoryai/supermemory": "Supermemory is a memory engine and API that extracts facts and handles updates, contradictions, and forgetting. It combines memory with knowledge-base search and offers plugins and an MCP server for compatible AI assistants.",
       "roboticforce/sugar": "Sugar is a local-first Hermes memory provider with project- and global-level SQLite recall, checkpoints, and memory mirroring. Its SQLite queue supports priorities, dependencies, hold and release, and retries; a dashboard shows agent activity, task history, and reported spend.",
@@ -51,15 +50,16 @@
       "itpartypattaya/hermes-plugin-holographic": "hermes-plugin-holographic is a local memory provider that stores fact history and supports forgetting. It can keep separate stores by profile, person, chat, or topic, with optional online meaning-based search disabled by default.",
       "itpartypattaya/hermes-dreaming": "hermes-dreaming is a Hermes skill and plugin for scheduled, deterministic memory consolidation and human-guided fact cleanup. It corroborates facts mentioned on distinct days, screens candidate memories for secrets and prompt injection, and reports possible duplicates, conflicts, and memory loss.",
       "tuancookiez-hub/HyAtlas-Memory": "HyAtlas-Memory is a Go-based layered memory server with local embeddings, a Hermes provider, and a dashboard. Its eight layers range from raw entries to entities and knowledge, and retired memories can be restored.",
-      "vshulcz/deja-vu": "Deja-vu searches session transcripts already stored on disk for 55 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw. It indexes locally without LLM calls or API keys, and supports handoffs and encrypted SSH sync.",
       "Signet-AI/signetai": "Signet is a local-first identity, memory, and secrets layer that makes state portable across Hermes Agent and other listed agents and MCP clients. It imports files, transcripts, and connected sources; its Dreaming feature links claims to evidence and flags contradictions, while a dashboard provides memory browsing and Ask Signet.",
       "electricsheephq/lcm-x": "LCM-X preserves raw Hermes Agent messages in SQLite and organizes context with DAG-based management. It belongs in this list for its Hermes recall tools, which provide bounded, source-aware access to conversation history.",
       "garrytan/gbrain": "GBrain is an opinionated brain for OpenClaw and Hermes agents, organizing Markdown notes with frontmatter and wikilinks. Agents can connect through MCP or the CLI, and it can be self-hosted with PGLite or Postgres.",
       "agentscope-ai/ReMe": "ReMe stores agent memories as Markdown and builds searchable indexes that can be rebuilt from those files. For Hermes, it offers HTTP and embedded-backend integration, plus Shell and Python access through `remefs://` paths and support for cross-agent sessions and external context sources.",
       "mnemosyne-oss/mnemosyne": "Mnemosyne provides memory storage and recall through a Python SDK and CLI, and can expose memory through an MCP server with stdio, SSE, or Streamable HTTP transports. Its README also reports BEAM benchmark results for version 3.0.0, making it a benchmark-documented option for Hermes Agents.",
-      "yoloshii/ClawMem": "ClawMem is an on-device memory and context engine that stores data in a shared local SQLite vault, with no cloud dependencies. It fits Hermes Agent through a MemoryProvider plugin and stands out for hybrid keyword and vector retrieval, alongside integrations for Claude Code, MCP, and OpenClaw."
+      "yoloshii/ClawMem": "ClawMem is an on-device memory and context engine that stores data in a shared local SQLite vault, with no cloud dependencies. It fits Hermes Agent through a MemoryProvider plugin and stands out for hybrid keyword and vector retrieval, alongside integrations for Claude Code, MCP, and OpenClaw.",
+      "vshulcz/deja-vu": "Deja-vu searches session transcripts already stored on disk across 56 supported agents, including Claude Code, Codex, Cursor, Copilot CLI, and OpenClaw. It stands out for helping carry goals and open work between agents, with encrypted session-data sync over SSH.",
+      "Sibyl-Labs/Sibyl-Memory": "Sibyl-Memory provides durable, file-based long-term memory for AI agents, storing memories in a local SQLite database and searching them with FTS5 rather than embeddings or a vector database. Its package family includes a Hermes adapter alongside CLI, MCP server, SDK, and LangGraph BaseStore options."
     },
-    "generatedAt": "2026-12-28T18:21:14.508Z",
+    "generatedAt": "2026-12-28T22:48:59.315Z",
     "version": 1
   },
   "top-skills": {
@@ -99,7 +99,6 @@
       "DougTrajano/pydantic-ai-skills": "pydantic-ai-skills adds type-safe agentskills.io support with progressive disclosure for Pydantic AI. It loads skills from Git, S3, or custom sources, and supports Python-defined skills and skill scripts run through a pluggable executor.",
       "obra/superpowers": "Superpowers provides an agentic skills framework and software development methodology, with skills that trigger automatically in supported coding agents. Its emphasis on red/green TDD, YAGNI, and DRY makes it a fit for development workflows, and it is available for multiple coding-agent harnesses.",
       "f-o-x11/deed-page-skill": "This skill publishes files or folders to permanent deed.page URLs with one curl request and no account. It also documents the hosted remote MCP server, making it a focused option for sharing files from an agent workflow.",
-      "conorbronsdon/demo-gif-skill": "This skill adds reproducible demo GIFs to repository READMEs, using VHS tape files for terminal demos and Playwright scripts for web demos. A Python checker reviews GIF structure and README images, and the skill can be installed by copying its folder into a project.",
       "ReinaMacCredy/maestro": "Maestro is a harness for long-running AI agents, with structured memory, cross-feature learning, and a plan-approve-execute workflow. It stores artifacts as files rather than in a database and supports encrypted packs for transferring tracker items, offering a file-based approach to agent work that can run on Bun across macOS, Linux, and Windows.",
       "parkyucheol-del/alphapipeline": "AlphaPipeline returns token-risk data for Polymarket L2 VWAP, on-chain DEX, and cross-venue arbitrage without giving a buy-or-no-buy verdict. It supports remote MCP clients and x402 payments on Base, with free onboarding tools including dump_risk and kimchi_alert.",
       "Hermes-brasil/hermes-brasil": "This Portuguese-language community project brings together Hermes Agent skills in SKILL.md format with guides for installation, configuration, and use. Its documented n8n and WhatsApp integrations make it a practical starting point for Portuguese-speaking users exploring connected workflows.",
@@ -118,10 +117,11 @@
       "mukul975/Anthropic-Cybersecurity-Skills": "This project offers 754 structured cybersecurity skills, with framework mappings in each skill’s frontmatter for MITRE ATT&CK, NIST CSF 2.0, ATLAS, D3FEND, and NIST AI RMF. The README describes authorized security testing, research, defense, and education as intended uses, making it a framework-mapped option for security-focused agent work.",
       "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns repositories, documentation, and developer discourse into instruction files for AI agents that follow the agentskills.io format. It can cite source lines or documentation URLs and records which commit it read when cloning a repository, making it useful when skills need traceable source references.",
       "sergebulaev/linkedin-skills": "This collection provides 12 LinkedIn skills for Hermes Agent, Claude Code, and Codex, covering posts, comments, draft audits, and weekly cadence planning. It also checks drafts for AI tells and algorithm issues, while requiring user approval for publishing actions.",
-      "conorbronsdon/avoid-ai-writing": "This project detects AI-writing patterns and can audit content without rewriting it, or edit prose files in place. A browser-based draft checker offers another way to review writing.",
-      "conorbronsdon/agent-skills": "This collection focuses on development workflows such as session management, multi-session reconciliation, worktree recovery, PR review, and skill scaffolding. Skills are installed by copying their directories, and an installer offers dry-run support; the project is in maintenance mode, with security fixes continuing."
+      "conorbronsdon/avoid-ai-writing": "Audits text for detectable AI-writing patterns, flags findings by severity, and reports the changes it makes. It offers both detect-only and edit-in-place modes, with a bundled English-language detector.",
+      "conorbronsdon/agent-skills": "Provides agent skills for session management, multi-session reconciliation, worktree recovery, code review, and skill scaffolding. Skills can be installed by copying their directories or using the bundled installer, and the README links to eight additional field workflows.",
+      "conorbronsdon/demo-gif-skill": "Helps add reproducible demo GIFs to repository READMEs, supporting terminal, web app, and library demos. It includes a script to check GIF and README properties; the project is in maintenance mode, with security fixes continuing."
     },
-    "generatedAt": "2026-12-28T18:21:24.771Z",
+    "generatedAt": "2026-12-28T22:49:03.899Z",
     "version": 1
   },
   "deployment-options": {
@@ -192,9 +192,9 @@
       "hermes-labs-ai/lintlang": "Lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills, with a Hermes Agent plugin that checks changed files at `pre_verify`. It checks files such as AGENTS.md, CLAUDE.md, and SKILL.md, and can also run in CI as a read-only pull request check.",
       "junhoyeo/tokscale": "tokscale tracks token consumption across Claude Code, OpenClaw, Hermes, Codex, Gemini, and other AI coding agents. Its terminal interface and visualization dashboard make it a fit for developers who want to review usage across multiple tools.",
       "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across Hermes Agent, Claude Code, Codex, and 59+ other AI coding tools. Historical usage trends, breakdowns, and multi-device sync make it useful for keeping an eye on activity across tools and devices.",
-      "hashgraph-online/hol-guard": "HOL Guard is an open-source runtime security tool for AI agents that detects risks such as secret exposure, destructive operations, prompt injection, and malicious packages. Its CLI and local dashboard provide protection and decision history, while optional Guard Cloud adds shared history, team policy, and fleet management."
+      "hashgraph-online/hol-guard": "HOL Guard is an open-source runtime security tool for AI agents that reviews shell commands, file access, package installs, and MCP tool calls. Its CLI and local dashboard support approvals and decision history, while optional Guard Cloud adds shared history, team policy, and fleet management."
     },
-    "generatedAt": "2026-12-28T16:58:21.066Z",
+    "generatedAt": "2026-12-28T22:49:06.328Z",
     "version": 1
   },
   "workspaces-and-guis": {
@@ -228,11 +228,11 @@
       "uzairansaruzi/hermex": "Hermex is a native SwiftUI iPhone app for driving a self-hosted Hermes agent, pairing with a hermes-webui server. It streams replies, thinking, and tool calls, and lets users browse workspace files, manage Git changes, and create scheduled tasks with run-history reviews.",
       "joeynyc/hermes-hud": "Hermes HUD is an interactive TUI for monitoring Hermes, organized into nine tabs with four color themes. Snapshot diffs track changes over time, making it a terminal-based option for observing Hermes on macOS and Linux; it requires Python 3.11 or later.",
       "freehul/tackmark": "TackMark is a click-to-annotate plugin for Hermes Desktop: users preview local pages in an iframe, click elements, and add notes for AI to use in code fixes. It sends annotations to the session as structured Markdown and remembers the last previewed page.",
-      "Eynzof/Hermes-CN-Desktop": "A Windows-first Chinese desktop app for Hermes Agent, built with Tauri, TypeScript, and Rust, with native support for Windows and macOS. It includes the Hermes-CN-Core runtime and combines multi-agent chats with a task board.",
       "farion1231/cc-switch": "cc-switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers in one click and manage MCP, Skills, and Prompts in one place, with support listed for Windows, macOS, and Linux.",
-      "EKKOLearnAI/ekko-studio": "Ekko Studio is a web dashboard for Hermes Agent with multi-platform AI chat, session management, scheduled jobs, usage analytics, and channel configuration for Telegram, Discord, Slack, and WhatsApp. It stands out with multi-agent and group chat, visual workflows, and listed availability for desktop, web, iOS, and Android."
+      "EKKOLearnAI/ekko-studio": "Ekko Studio is a web dashboard for Hermes Agent with multi-platform AI chat, session management, scheduled jobs, usage analytics, and channel configuration for Telegram, Discord, Slack, and WhatsApp. It stands out with multi-agent and group chat, visual workflows, and listed availability for desktop, web, iOS, and Android.",
+      "Eynzof/Hermes-CN-Desktop": "Hermes-CN-Desktop is a Windows-first desktop app for Hermes Agent, built with Tauri, TypeScript, and Rust, with support for Windows and macOS. Its multi-agent chat and built-in task board make it a workspace for coordinating conversations and tasks, while runtime diagnostics and local process management add tools for overseeing the app locally."
     },
-    "generatedAt": "2026-12-28T18:21:35.110Z",
+    "generatedAt": "2026-12-28T22:49:08.969Z",
     "version": 1
   }
 }
