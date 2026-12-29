@@ -136,7 +136,7 @@ Configure the official Meta WhatsApp Business Cloud API adapter (Business accoun
 
 `hermes slack`
 
-Slack helpers (currently: generate the app manifest with every command as a native slash).
+Slack helpers (currently: generate the app manifest; the most-used commands become native slashes, the rest go through `/hermes <command>`).
 
 `hermes auth`
 
@@ -912,7 +912,7 @@ hermes slack manifest --long-description-file AGENTS.md --write
 hermes slack manifest --slashes-only  # just the features.slash_commands array
 ```
 
-Generates a Slack app manifest that registers every gateway command in `COMMAND_REGISTRY` (`/btw`, `/stop`, `/model`, …) as a first-class Slack slash command — matching Discord and Telegram parity. Paste the output into your Slack app config at [https://api.slack.com/apps](https://api.slack.com/apps) → your app → **Features → App Manifest → Edit**, then **Save**. Slack prompts for reinstall if scopes or slash commands changed.
+Generates a Slack app manifest that registers gateway commands (`/btw`, `/stop`, `/model`, …) as first-class Slack slash commands. Slack caps an app at 25 slash commands, so the manifest declares `/hermes` plus up to 24 of the most-used commands; every other command is reached as `/hermes <command>`. Paste the output into your Slack app config at [https://api.slack.com/apps](https://api.slack.com/apps) → your app → **Features → App Manifest → Edit**, then **Save**. Slack prompts for reinstall if scopes or slash commands changed.
 
 Flag
 

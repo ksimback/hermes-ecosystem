@@ -24,7 +24,7 @@ See the per-platform docs for examples — the structure is identical across pla
 -   [Mattermost](/docs/user-guide/messaging/mattermost)
 -   [Signal](/docs/user-guide/messaging/signal)
 
-If `allow_admin_from` is unset for a scope, that scope stays in unrestricted backward-compat mode — every allowed user can run every command.
+If `allow_admin_from` is unset for a scope, that scope stays in unrestricted backward-compat mode — every allowed user can run every command. Bots are the exception: a peer bot always needs one of these lists, see [Other bots in a chat](/docs/user-guide/messaging#other-bots-in-a-chat).
 
 ## Interactive CLI slash commands
 
@@ -654,9 +654,9 @@ Run one prompt through the default [Mixture of Agents](/docs/user-guide/features
 
 Branch the current session. Thread-capable platforms (Discord, Telegram, Slack, Matrix) open the branch in a new sibling thread and keep this chat on the original; `--here` switches this chat onto the branch.
 
-`/agents` (alias: `/tasks`)
+`/agents [--all]` (alias: `/tasks`)
 
-Show active agents and running tasks.
+Show the active agents, background processes and background delegations of this chat, its `/bg` runs included. `--all` lists every chat the gateway serves and its async jobs; it needs a configured admin (`allow_admin_from` / `group_allow_admin_from`), and without one it shows this chat only. With `multiplex_profiles`, `--all` lists the chats of the profile whose bot you ask, and only an admin of the primary profile sees the count of jobs no chat is recorded for.
 
 `/context [all]` (alias: `/ctx`)
 
@@ -730,9 +730,9 @@ Cycle tool progress display, or set it with a mode word. **Off by default on mes
 
 Toggle YOLO mode — skip all dangerous command approval prompts. Turning it on takes a gateway admin in a DM or per-user session; it is refused in shared chats and threads.
 
-`/approve [session|always]`
+`/approve [N|all] [session|always]`
 
-Approve and execute a pending dangerous command. `session` approves for this session only; `always` adds to permanent allowlist.
+Approve and execute a pending dangerous command. `session` approves for this session only; `always` adds to permanent allowlist. With several commands waiting, a plain `/approve` approves none of them: it answers with a numbered list, and `/approve 2` or `/approve all` picks from it.
 
 `/deny [all] [reason]`
 

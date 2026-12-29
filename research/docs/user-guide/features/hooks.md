@@ -854,9 +854,9 @@ Observer
 
 Child constructed and about to run; return ignored.
 
-`parent_session_id`, `parent_turn_id`, `parent_subagent_id`, `child_session_id`, `child_subagent_id`, `child_role`, `child_goal`
+`parent_session_id`, `parent_turn_id`, `parent_subagent_id`, `child_session_id`, `child_subagent_id`, `child_role`, `child_goal`, `sender_id`
 
-Child goal may contain user/project content.
+Child goal may contain user/project content; `sender_id` is the messaging user's platform ID.
 
 `subagent_stop`
 
@@ -2364,6 +2364,7 @@ def my_callback(parent_session_id: str | None,
                 child_subagent_id: str,
                 child_role: str,
                 child_goal: str,
+                sender_id: str,
                 **kwargs):
 ```
 
@@ -2414,6 +2415,12 @@ Effective child role after delegation policy is applied, for example `"leaf"` or
 `str`
 
 Delegated goal/prompt that the child agent will execute.
+
+`sender_id`
+
+`str`
+
+Messaging user who asked for this child: the parent turn's `sender_id`, the sender the parent itself inherited when delegation is nested, or whoever sent `/review`. `""` when nobody is known to have asked (CLI, cron, API, an automatic turn in a shared chat, a turn a second person steered or redirected). The child's own `pre_llm_call` reports the same value, except when the child is routed to another profile: this hook fires in the launching profile and keeps the real sender, while that child and every child it starts report `""` in `pre_llm_call`.
 
 **Fires:** In `agent/subagents/spawn.py`, inside `_build_child_agent()`, after the child `AIAgent` has been constructed and annotated with subagent identity metadata, and before `_run_single_child()` runs the child.
 
@@ -4120,6 +4127,14 @@ Unique id per delivery — same value as `delivery_id` in the body
 `X-Hermes-Signature-256`
 
 `sha256=<hex>` — HMAC-SHA256 of the raw body, GitHub-style; only present when a secret is configured
+
+`X-Request-ID`
+
+Same value as `X-Hermes-Delivery`, for receivers that dedupe on a request id. A retry repeats every header, so a Hermes route with a secret recognizes it by the signed timestamp and body
+
+`X-Webhook-Timestamp` / `X-Webhook-Signature-V2`
+
+Unix seconds / hex HMAC-SHA256 of `"<timestamp>.<body>"`; only present when a secret is configured. This is the timestamp-bound generic scheme Hermes's own [webhook routes](/docs/user-guide/messaging/webhooks) verify, so a target can be another Hermes instance's route (including one pinned to `signature: generic`)
 
 Verify the signature exactly as you would a GitHub webhook:
 

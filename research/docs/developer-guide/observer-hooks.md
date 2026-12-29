@@ -201,7 +201,7 @@ Before the tool loop begins for a user turn.
 
 After the turn completes with final assistant output.
 
-Common `pre_llm_call` fields include `session_id`, `turn_id`, `user_message`, `conversation_history`, `is_first_turn`, `model`, `platform`, and `sender_id`.
+Common `pre_llm_call` fields include `session_id`, `turn_id`, `user_message`, `conversation_history`, `is_first_turn`, `model`, `platform`, and `sender_id`. In a delegated child (`platform="subagent"`), `sender_id` is the person who asked for it: the sender of the turn that spawned it, or whoever sent `/review`. A child routed to another profile, and every child it starts, reports `""`, so one profile's user ID never reaches another profile's plugins. In a chat several people share, an automatic turn nobody is known to have asked for (a `/goal` or `/loop` step, a Kanban wake, a `/review` result) also reports `""`. In a Telegram group that observes unmentioned messages, `sender_id` is the person who wrote the message. Once a second person steers or redirects a running turn, it belongs to neither: children it starts after that report `""`, while its own `pre_llm_call` names the person who opened it.
 
 Common `post_llm_call` fields include `session_id`, `turn_id`, `user_message`, `assistant_response`, `conversation_history`, `model`, and `platform`.
 
@@ -387,7 +387,7 @@ A delegated child agent is created.
 
 A delegated child agent returns or fails.
 
-`subagent_start` fields include `parent_session_id`, `parent_turn_id`, `parent_subagent_id`, `child_session_id`, `child_subagent_id`, `child_role`, and `child_goal`.
+`subagent_start` fields include `parent_session_id`, `parent_turn_id`, `parent_subagent_id`, `child_session_id`, `child_subagent_id`, `child_role`, `child_goal`, and `sender_id` (the messaging user who asked for the child, or `""`). The hook fires in the launching profile, so it keeps the real sender even when the child runs in another profile.
 
 `subagent_stop` fields include parent/child session IDs, role/status fields, `child_summary`, `duration_ms`, and a metadata-only `tool_call_history`. Each history entry contains the tool name, argument names, bounded side-effect targets, input/output byte counts, and outcome. URL query strings and fragments are removed; raw arguments, prompts, commands, contents, headers, and results are intentionally excluded.
 

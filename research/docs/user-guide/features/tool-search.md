@@ -22,6 +22,8 @@ tool_call(calls)               invoke deferred tools; `calls` is an array of {na
 
 `calls` takes one entry per invocation; a single call is an array of one. Independent calls may be batched (up to 10 entries). The agent splits a batch containing local tools into one tool call per entry, so each entry gets its own scope check, schema validation, hooks, approval and result, and runs under that tool's normal concurrency policy. A batch of only `connectors__` names goes to the hosted connector gateway as one dispatch.
 
+When a lookup finds nothing, only loose matches, or only hosted-app tools, and one of the session's configured MCP servers is down, the result also carries `unavailable_mcp_servers`: each server's name and why it is not connected (failed to start, needs sign-in, rejected credentials). The model can then tell you which server to fix instead of saying it has no such tool.
+
 A typical interaction looks like:
 
 ```

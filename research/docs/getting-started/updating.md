@@ -62,6 +62,10 @@ The choice is stored per install under `update.installs` in the root `config.yam
 
 The installers (`install.sh`, `install.ps1` and Hermes-Setup) put a new install on the latest stable release too. Re-running one over an install that never chose a channel moves it onto that release only when the release descends from its checkout. Any other checkout (one that followed `main`, or one already past the release) stays where it is, and `hermes update` decides that move: it refuses a release that predates the session stores the checkout already uses. Over an install that chose a channel other than `main`, a rerun keeps its checkout where it is: only `hermes update` moves it. To install the tip of `main` instead, pass `--channel main` (`-Channel main` for `install.ps1`, or set `HERMES_INSTALL_CHANNEL=main` before an `irm | iex` one-liner); the installer saves that choice the way `hermes update --set-channel main` does. An explicit `--commit` pin still applies. Windows Store, MSIX and bundled desktop installs are unaffected; their channel is baked into the package (see below).
 
+tip
+
+`hermes update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `hermes config check` to see missing options, then `hermes config migrate` to interactively add them.
+
 ### Bundled desktop updates
 
 Packaged desktop bundles require **macOS 13 Ventura or later on Apple Silicon (`arm64`)** (`Hermes Agent.app`), **Windows 11 22H2 or later (`10.0.22621.0`)**, x64 or ARM64 (both Microsoft Store and `.appinstaller` MSIX), or **Linux** AppImage on **Ubuntu 22.04 / Debian 12 (`glibc 2.35+`)** for `x86_64` (CUDA/ROCm local inference engines need `glibc 2.38+`) or **Ubuntu 24.04 / Debian 13 (`glibc 2.39+`)** for `arm64`. Intel Macs, macOS 12 or earlier, and older/musl Linux systems use the CLI / source installer (`install.sh`); Windows 10 and Windows 11 earlier than 22H2 use `install.ps1` or [WSL2](/docs/user-guide/windows-wsl-quickstart).
@@ -90,17 +94,31 @@ Store packages use the Store instead of either sideload feed. A broken or unavai
 -   **Windows:** full per-architecture MSIX packages are ~1.89 GB (ARM64) to ~2.86 GB (x64). Windows App Installer and the Microsoft Store download only your host architecture and apply differential block updates between releases, so incremental downloads are typically smaller than a fresh install, followed by local package deployment.
 -   **Linux (AppImage):** full AppImages are ~1.88 GiB (`x86_64`) and ~1.72 GiB (`arm64`). In-app updates download only the changed blocks, using HTTP range requests against the AppImage's embedded blockmap, when the feed entry lists its `blockMapSize`; otherwise, or if that download fails, they fetch the full image. Either is followed by the new build's payload copy under `$XDG_DATA_HOME/hermes/bundles/` on its first FUSE-mounted launch.
 
-Stable and canary desktop bundles are separate applications. Installing canary does not replace stable, including on Windows with MSIX. Each application keeps its own desktop state and updates within the channel baked into its build; changing channels means installing the other application, not changing a setting. The canary icon has a yellow background (dark yellow in dark mode), and its CLI command is `hermes-canary`.
+#### One-off commit bundles
 
-One-off commit bundles are separate from both release channels and from other commit bundles. Their red icons show the short build SHA, also used in the `hermes-<short-sha>` CLI command. They do not check for or install updates, including through `hermes update` or `hermes update --check`. They explain:
+One-off commit bundles are separate from both release channels and from other commit bundles. They share your Hermes home, so back up your data before testing one. Their red icons show the short build SHA, also used in the `hermes-<short-sha>` CLI command. They do not check for or install updates, including through `hermes update` or `hermes update --check`. They explain:
 
 > This build doesn't get updates. Ask the developer who gave it to you for a new build.
 
-Separate applications still share Hermes agents, configuration, and sessions under the same Hermes home. Running different builds against one agent is not schema isolation: newer builds can change stored data that an older build cannot read. Back up shared data before testing. The desktop and standalone CLI warn when another live installation uses the same agent; this is advisory, not a lock. Desktop post-update notices are scoped to the application, so launching canary cannot consume stable's pending notice. The `hermes://` URL scheme remains shared; the application that most recently registered it handles links.
+### Canary (nightly builds)
 
-tip
+**Hermes Agent Canary** (`hermes-canary`) is the nightly preview of Hermes Desktop. It installs alongside **Hermes Agent** ([Stable](https://hermesagent.com/), `hermes`) without replacing it, even on Windows. Look for Canary's yellow icon (dark yellow in dark mode). Each app keeps its own desktop state and update feed. To switch channels, open the other app. You can't change a bundled app's channel in Settings or with `hermes update --set-channel`.
 
-`hermes update` automatically detects new configuration options and prompts you to add them. If you skipped that prompt, you can manually run `hermes config check` to see missing options, then `hermes config migrate` to interactively add them.
+Back up your Hermes home before trying Canary
+
+Stable and Canary share your agents, configuration, and sessions. Canary can change stored data in ways an older build can't read. **Reopening Stable does not roll back your data.** Run [`hermes backup`](/docs/reference/cli-commands#hermes-backup) before you first open Canary. Keep the archive private because it includes credentials.
+
+The default home is `~/.hermes/` on macOS and Linux and `%LOCALAPPDATA%\hermes\` on Windows, or the location set in `HERMES_HOME`. The backup covers that home and its named profiles, not just the active one. It skips folders that are symlinks or Windows junctions, so back up linked profiles separately. On an older Windows installation that still keeps its data in `%USERPROFILE%\.hermes\`, set it in PowerShell before running the backup: `$env:HERMES_HOME = "$env:USERPROFILE\.hermes"`.
+
+Download it from the [Canary downloads page](https://hermes-assets.nousresearch.com/releases/canary/index.html). Choose **Hermes Desktop** to run the agent on this computer. **Hermes Light** is a smaller app that only connects to an agent already running on another computer or server. To install Hermes Desktop:
+
+-   **macOS (Apple Silicon, macOS 13 or later):** open the DMG and copy `Hermes Agent Canary.app` to Applications. In-app updates use the signed ZIP from `canary-mac.yml`.
+-   **Windows 11 22H2 or later (x64 or ARM64):** open [`canary.appinstaller`](https://hermes-assets.nousresearch.com/releases/win32/canary/canary.appinstaller) with Windows App Installer, which also delivers updates. Canary installs outside the Microsoft Store. The Store still manages updates for Stable if you installed it there.
+-   **Linux:** when AppImages are listed, download the `x86_64` or `arm64` image, [make it executable](/docs/getting-started/installation#desktop-packages-on-macos-windows-and-linux) and run it. The update feeds are `canary-linux.yml` and `canary-linux-arm64.yml`, respectively. Both builds must pass install and chat checks before they appear on the page.
+
+Canary builds run nightly, but not every night produces a new download. If a Stable release moves ahead of Canary's base version, a catch-up build can arrive between nightlies. It updates Canary without switching you to Stable.
+
+Desktop and the standalone CLI warn when another installation is using the same agent. The warning doesn't prevent both apps from writing to it. Each app shows its own post-update notices, but the last app to register `hermes://` handles those links for both.
 
 ### Passive update notices
 
@@ -533,6 +551,8 @@ hermes uninstall
 ```
 
 For source installs, review `hermes uninstall --dry-run` before removal. The default removal can preserve configuration and user data. `--full` also removes data. `--data` removes user data without deleting package-owned code. These modes are destructive; make a backup first.
+
+The default removal also deletes the tools and Python environments Hermes downloaded (`tools/`, `installs/`, `environments/` and the `uv`, `pnpm` and `partials` folders in `cache/`, all under the default Hermes home), usually a few GB. It removes only entries Hermes created, does not follow links, and prints what it keeps and why. The shared folders stay when another Hermes install or a bundled Desktop app may still use them, or when a Hermes process is still running. A tool folder you moved with `HERMES_RUNTIME_DIR` is named but not deleted. What you chose not to install, such as the browser, is remembered for a reinstall in the same place.
 
 Every mode checks `HERMES_HOME` before it removes anything, and exits non-zero with the reason (nothing removed) when the directory is a filesystem root, your home folder or a folder above it, inside the installation directory, not a directory at all, or holds no Hermes state: a `config.yaml` Hermes wrote (or one with only keys Hermes reads; a project's own `config.yaml` does not count), a `state.db` database, an `auth.json` credential store, or the installer's `hermes-agent` checkout. `--data` leaves a small `.hermes-data-removed` file behind so a later `--full` or default uninstall still recognises the home it cleaned. `--full` also refuses a `HERMES_HOME` that is itself a symlink; point `HERMES_HOME` at the real directory instead. A full uninstall from the default agent keeps `profiles/` unless you agree to remove the named agents, and `--yes --full` never removes them. If the home cannot be fully removed, the uninstall exits non-zero and says what is left.
 

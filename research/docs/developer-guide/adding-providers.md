@@ -340,7 +340,6 @@ For docs-only examples, the exact file set may differ. The point is to cover:
 Prepare the [independent test environment](/docs/developer-guide/contributing#manual-development-and-test-environment), then use the canonical runner, which isolates each file and scrubs credentials:
 
 ```
-
 scripts/run_tests.sh tests/hermes_cli/test_runtime_provider_resolution.py tests/hermes_cli/test_cli_provider_resolution.py tests/hermes_cli/test_setup_model_provider.py tests/agent/test_provider_parity.py -q
 ```
 

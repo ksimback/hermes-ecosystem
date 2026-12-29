@@ -34,7 +34,7 @@ action: agents
 
 slash.exec: refused
 
-gateway-wide: lists every chat's running agents and the process's async jobs
+messaging chats: lists the caller's own session; `--all` (every chat of the receiving bot's profile, and the async jobs) needs a messaging admin
 
 `/approvals`
 

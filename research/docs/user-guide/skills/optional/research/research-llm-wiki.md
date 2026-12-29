@@ -242,7 +242,6 @@ When new information conflicts with existing content:
 4.  Flag for user review in the lint report
 
 ```
-
 ### index.md Template
 
 The index is sectioned by type. Each entry is one line: wikilink + summary.

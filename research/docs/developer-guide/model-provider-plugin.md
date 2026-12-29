@@ -516,6 +516,12 @@ Rotates a pooled OAuth row and returns the rotated fields
 
 `None`
 
+`recheck_signed_out`
+
+For an `external_process` provider whose pooled rows name logins the CLI keeps: whether a signed-out row is signed in again. Asked before Hermes refuses a pool whose every login is out, at most once per row every 5 minutes; `True` puts the row back in rotation, `False` or an exception leaves it out. A lookup on the gateway's event loop does not wait: it refuses, and the check runs in a background thread for the next one. Give the check its own time limit
+
+`None`
+
 `classify_api_error`
 
 Error classification for this provider's failures, before the built-in pipeline
@@ -1193,6 +1199,10 @@ Env vars that override the binary, checked in order
 `process_args_env_var`
 
 Env var that overrides argv (shlex-split)
+
+`process_runs_own_tools`
+
+Whether the CLI can execute tools itself. `True` (default) refuses next-prompt suggestions, `ctx.side_question` and unrouted plugin session forks, because Hermes cannot stop a tool the CLI runs. Set `False` only when the CLI is launched with its own tools disabled and Hermes executes every tool call, also for a binary set through `process_command_env_vars`. A user's `process_args_env_var` override makes Hermes treat it as `True`. `acp://` and `acp+tcp://` base URLs are refused regardless of this flag
 
 `login_args`
 

@@ -1824,6 +1824,10 @@ If set, the bot only responds in these channels (whitelist).
 
 Channel ID for proactive message delivery (cron, notifications)
 
+`MATTERMOST_HOME_CHANNEL_NAME`
+
+Display name for the Mattermost home channel
+
 `MATTERMOST_REQUIRE_MENTION`
 
 Require `@mention` in channels (default: `true`). Set to `false` to respond to all messages.

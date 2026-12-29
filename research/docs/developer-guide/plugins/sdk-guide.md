@@ -127,6 +127,12 @@ Ask for a choice
 
 Cancellation or an unavailable picker returns `None`. For local commands use `CliUI`.
 
+Ask for approval during a tool call
+
+`ctx.request_approval(action, reason, rule_key=...)` on the `register(ctx)` context
+
+`True` only when a person allowed it. See [Ask for approval while a tool runs](/docs/developer-guide/plugins#ask-for-approval-while-a-tool-runs).
+
 Call a tool
 
 `services.tools.call(name, args)`
@@ -239,7 +245,7 @@ For diagnostics, `ctx.services.has_provider("transcription", "reader")` asks the
 
 Import provider base classes from `hermes_sdk.providers`. Pass an instance to `plugin.provider(instance)` for speech synthesis, transcription, image or video generation, browser, terminal, web search, delegation, context engines and references. A model package declares `kind: model-provider` and publishes `ModelProvider` or `ProviderProfile` instances. Use `plugin.memory(factory)` to give each memory manager a fresh instance. Memory selection and shutdown belong to the memory manager. If a package also needs general plugin discovery, declare `kind: standalone` explicitly and enable that package.
 
-`plugin.platform(Platform(name="relay", label="Relay", available=available, create=create))` registers a gateway transport. The gateway calls `create(services)` for each adapter. Return a `PlatformAdapter` that sends `Outbound` messages and returns a `Receipt`. Its `connect` method receives `dispatch` and `report_failure`. Keep them for this connection only. Await `dispatch(Inbound(...))` for incoming messages and `report_failure(reason, retryable=True)` if the listener stops unexpectedly. Import the records from `hermes_sdk.platform`. Set `cards=True` only if the transport renders `ApprovalCard` and `ClarifyCard` payloads.
+`plugin.platform(Platform(name="relay", label="Relay", available=available, create=create))` registers a gateway transport. The gateway calls `create(services)` for each adapter. A connected adapter whose code did not change stays up when plugins reload, and its `services` keep working until it is disconnected. Return a `PlatformAdapter` that sends `Outbound` messages and returns a `Receipt`. Its `connect` method receives `dispatch` and `report_failure`. Keep them for this connection only. Await `dispatch(Inbound(...))` for incoming messages and `report_failure(reason, retryable=True)` if the listener stops unexpectedly. Import the records from `hermes_sdk.platform`. Set `cards=True` only if the transport renders `ApprovalCard` and `ClarifyCard` payloads.
 
 For Telegram, pair `button_data(prefix, value)` with `@plugin.button(prefix)`. `@plugin.http_route(method, path)` mounts under `/plugins/<id>` on the API server. The host checks access before calling either handler. Use `services.media.save_inbound` to store incoming files. Set `access_policy=True` for direct and group message policy, and `streaming_voice=True` only for a transport implementing `VoiceTransport`.
 
