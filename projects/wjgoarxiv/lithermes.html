@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wjgoarxiv/lithermes — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to…">
+<meta name="description" content="LitHermes is an add-on for Hermes Agent that starts a checked-workflow when a request includes `lit`. It records a task goal, runs a failing test before the…">
 <link rel="canonical" href="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:title" content="wjgoarxiv/lithermes — Hermes Atlas">
-<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to…">
+<meta property="og:description" content="LitHermes is an add-on for Hermes Agent that starts a checked-workflow when a request includes `lit`. It records a task goal, runs a failing test before the…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/wjgoarxiv/lithermes">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/wjgoarxiv/lithermes#software",
   "name": "lithermes",
-  "description": "LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to start a workflow that can include writing and running a test, fixing the task, and reporting what was checked; it also offers planning, research, review, and handoff commands.",
+  "description": "LitHermes is an add-on for Hermes Agent that starts a checked-workflow when a request includes `lit`. It records a task goal, runs a failing test before the fix and checks it afterward, and can save the result and next step in `HANDOFF.md` for a later session.",
   "url": "https://hermesatlas.com/projects/wjgoarxiv/lithermes",
   "codeRepository": "https://github.com/wjgoarxiv/lithermes",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "wjgoarxiv",
     "url": "https://github.com/wjgoarxiv"
   },
-  "dateModified": "2026-12-28T03:10:12.000Z",
+  "dateModified": "2026-12-29T00:07:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-28</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LitHermes is an add-on for Hermes Agent that helps check work against a stated goal and saves a handoff note for the next session. Add `lit` to a request to start a workflow that can include writing and running a test, fixing the task, and reporting what was checked; it also offers planning, research, review, and handoff commands.</p>
+    <p class="summary-text">LitHermes is an add-on for Hermes Agent that starts a checked-workflow when a request includes `lit`. It records a task goal, runs a failing test before the fix and checks it afterward, and can save the result and next step in `HANDOFF.md` for a later session.</p>
     <ul class="summary-highlights">
-      <li>Saves handoff results and next steps to `HANDOFF.md`.</li>
-      <li>Supports planning, research, and work-review commands.</li>
-      <li>Requires Hermes Agent 0.21.3 or later and Node.js 18 or later.</li>
+      <li>Supports task, planning, research, and review commands.</li>
+      <li>Reports checks completed and anything left unchecked.</li>
+      <li>Provides `/lit-handoff` to save a result and next step.</li>
     </ul>
   </div>
 </section>
@@ -164,7 +164,7 @@
 <details class="readme-details">
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
-    <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/wjgoarxiv/lithermes/HEAD/docs/assets/cover-motion-still.webp"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/HEAD/docs/assets/cover-motion.webp" width="100%" alt="LitFamily motion cover: a terminal in a sunset look. LitHermes's round-cornered goal card frames the screen with its stage map, proof gauge, goal, runs and gate, a pixel LITFAMILY wordmark and a striped half-sunk sun fill the middle, the row of seven product names lights LITHERMES, and a Hermes prompt types a request at the bottom." loading="lazy" decoding="async"></picture></p>
+    <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/wjgoarxiv/lithermes/HEAD/docs/assets/cover-motion-still.webp"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/HEAD/docs/assets/cover-motion.webp" width="100%" alt="LitFamily motion cover: a terminal in a sunset look. LitHermes's round-cornered goal card frames the screen with its stage map, proof gauge, goal, runs and gate, a pixel LITFAMILY wordmark and a striped half-sunk sun fill the middle, the row of eight product names lights LITHERMES, and a Hermes prompt types a request at the bottom." loading="lazy" decoding="async"></picture></p>
 
 <h2 id="readme-lithermes">LitHermes</h2>
 <p><strong>Keep the work lit.</strong></p>
@@ -360,7 +360,7 @@ npx --yes --package @litfamily/lithermes@latest -- lithermes uninstall --yes    
 </tr>
 </tbody></table>
 <h3 id="readme-litfamily">LitFamily</h3>
-<p>LitHermes is one of seven. Each <a href="https://github.com/wjgoarxiv/litfamily">LitFamily</a> product is made for one coding agent and works on its own, so install only the one you use. The LitFamily page shows them side by side.</p>
+<p>LitHermes is one of eight. Each <a href="https://github.com/wjgoarxiv/litfamily">LitFamily</a> product is made for its own coding agent and works on its own, so install only the one you use. The LitFamily page shows them side by side.</p>
 <p>If LitHermes saves you from explaining the same project twice, a star on GitHub helps other Hermes users find it.</p>
 <p>To contribute, start with the <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/CONTRIBUTING.md">contributing guide</a>. Questions go to <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/SUPPORT.md">support</a>, security reports follow <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/SECURITY.md">security</a>, and the <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/CODE_OF_CONDUCT.md">code of conduct</a> applies to everyone. The LitHermes and LitFamily names and logos are covered by the <a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/TRADEMARK.md">trademark policy</a>, outside the MIT License; a fork is welcome under a name of its own.</p>
 <p><a href="https://github.com/wjgoarxiv/lithermes/blob/HEAD/LICENSE"><img src="https://raw.githubusercontent.com/wjgoarxiv/lithermes/HEAD/docs/assets/readme/lucide-shield-check.svg" width="16" alt="" loading="lazy" decoding="async"> MIT License</a></p>

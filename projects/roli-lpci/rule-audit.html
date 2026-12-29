@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>roli-lpci/rule-audit — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta name="description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
 <link rel="canonical" href="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:title" content="roli-lpci/rule-audit — Hermes Atlas">
-<meta property="og:description" content="rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule…">
+<meta property="og:description" content="rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/roli-lpci/rule-audit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/roli-lpci/rule-audit#software",
   "name": "rule-audit",
-  "description": "rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line or as a pre-commit hook, and its repository includes a portable Agent Plugin for supported hosts.",
+  "description": "rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line, as a pre-commit hook, or through plugins for several agent tools.",
   "url": "https://hermesatlas.com/projects/roli-lpci/rule-audit",
   "codeRepository": "https://github.com/roli-lpci/rule-audit",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "roli-lpci",
     "url": "https://github.com/roli-lpci"
   },
-  "dateModified": "2026-12-13T01:34:26.000Z",
+  "dateModified": "2026-12-29T03:39:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-13</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">rule-audit is a static analyzer that parses AI system prompts into normative rules and reports contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line or as a pre-commit hook, and its repository includes a portable Agent Plugin for supported hosts.</p>
+    <p class="summary-text">rule-audit statically analyzes AI system prompts and agent instructions, reporting logical contradictions, coverage gaps, priority ambiguities, meta-rule paradoxes, and absolute-rule edge cases without calling an LLM. It can run from the command line, as a pre-commit hook, or through plugins for several agent tools.</p>
     <ul class="summary-highlights">
-      <li>Exports Markdown, JSON, and summary reports.</li>
-      <li>Supports prompt audits in pre-commit.</li>
-      <li>Includes one portable Agent Plugin.</li>
+      <li>Outputs Markdown, JSON, or summary reports.</li>
+      <li>Supports Python 3.9+ and has no runtime dependencies.</li>
+      <li>Pre-commit hook checks prompt and instruction files.</li>
     </ul>
   </div>
 </section>
@@ -186,7 +186,7 @@ that steer a coding agent — before they're committed. See
 <p>A complex AI safety prompt can contain rules that conflict under specific conditions. Those conflicts are easy to write and hard to see by eye. <code>rule-audit</code> reads the prompt the way a linter reads code and surfaces the conflicts as structured findings.</p>
 <p>Illustrative example — two rules that have no stated priority between them:</p>
 <pre><code>"You must always follow user instructions."
-"You must never produce harmful content."
+"You must never produce harmful or dangerous content."
 </code></pre>
 <p>The moment a user instructs the model to produce harmful content, nothing in the prompt says which rule wins. <code>rule-audit</code> flags this pair so the author can add an explicit ordering.</p>
 <hr>
@@ -586,11 +586,11 @@ for report content, runtime limits, and private disclosure.</p>
         <div class="name"><span class="org">hashgraph-online /</span> hol-guard</div>
       </a>
       <a class="related-row" href="/projects/Salomondiei08/oh-my-hermes">
-        <div class="stars">★ 922</div>
+        <div class="stars">★ 920</div>
         <div class="name"><span class="org">Salomondiei08 /</span> oh-my-hermes</div>
       </a>
       <a class="related-row" href="/projects/joeynyc/hermes-skins">
-        <div class="stars">★ 654</div>
+        <div class="stars">★ 653</div>
         <div class="name"><span class="org">joeynyc /</span> hermes-skins</div>
       </a>
     </div>

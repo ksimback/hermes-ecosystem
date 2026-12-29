@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>agentscope-ai/ReMe — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
+<meta name="description" content="ReMe is a memory management kit for agents that stores memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/agentscope-ai/ReMe">
 <meta property="og:title" content="agentscope-ai/ReMe — Hermes Atlas">
-<meta property="og:description" content="ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
+<meta property="og:description" content="ReMe is a memory management kit for agents that stores memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/agentscope-ai/ReMe">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/agentscope-ai/ReMe#software",
   "name": "ReMe",
-  "description": "ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It brings together sessions from multiple agent harnesses and can connect other context sources, including meeting notes, calendars, news, and GitHub activity.",
+  "description": "ReMe is a memory management kit for agents that stores memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It can bring together sessions from multiple agent harnesses and use connectors to capture other context, including meeting notes, calendars, and GitHub activity.",
   "url": "https://hermesatlas.com/projects/agentscope-ai/ReMe",
   "codeRepository": "https://github.com/agentscope-ai/ReMe",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "agentscope-ai",
     "url": "https://github.com/agentscope-ai"
   },
-  "dateModified": "2026-12-28T11:53:51.000Z",
+  "dateModified": "2026-12-29T07:47:04.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3969
+    "userInteractionCount": 3974
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-28</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ReMe is a memory management kit that stores agent memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It brings together sessions from multiple agent harnesses and can connect other context sources, including meeting notes, calendars, news, and GitHub activity.</p>
+    <p class="summary-text">ReMe is a memory management kit for agents that stores memories as Markdown files and provides Shell and Python tools to inspect, search, and update them. It can bring together sessions from multiple agent harnesses and use connectors to capture other context, including meeting notes, calendars, and GitHub activity.</p>
     <ul class="summary-highlights">
-      <li>Stores memories as Markdown with rebuildable indexes.</li>
-      <li>Provides Shell and Python access through remefs:// paths.</li>
-      <li>Supports cross-agent sessions and external context sources.</li>
+      <li>Stores memories as Markdown files with rebuildable indexes.</li>
+      <li>Supports Shell and Python operations on remefs:// paths.</li>
+      <li>Connects sessions from multiple agent harnesses.</li>
     </ul>
   </div>
 </section>
@@ -258,7 +258,7 @@ pip install -e ".[core]"
 <h4 id="readme-2-start-reme">2. Start ReMe</h4>
 <p>In <strong>terminal 1</strong>, choose one mode and leave the service running.</p>
 <p><strong>File System</strong> lets you read, write and search notes without a model or API key. Start here for the demo below.</p>
-<pre><code class="language-bash">reme start config=file_system
+<pre><code class="language-bash">reme start 'plugins=["file-system"]'
 </code></pre>
 <p><strong>Context Agent (default)</strong> loads <code>default.yaml</code> and includes the file service. By default, ReMe sends new Codex and Claude Code conversations to your model for summarization. <a href="https://reme.agentscope.io/en/start/quick_start_context#model">Configure the model</a> first. You can also <a href="https://reme.agentscope.io/en/start/quick_start_context#start">limit collection to one client</a>.</p>
 <pre><code class="language-bash">reme start
@@ -372,7 +372,7 @@ PY
 <li><strong>Update the summary.</strong> A <a href="https://reme.agentscope.io/en/principles/context_agent">Context Agent</a> records “Deduplication fails after a restart” in <code>SUMMARY.md</code> and cites both tests in the notes.</li>
 <li><strong>Resume in another session.</strong> Claude Code reads the summary with <a href="https://reme.agentscope.io/en/guide/context"><code>reme list_context</code></a>, checks the cited tests and investigates the cause.</li>
 </ol>
-<p><code>reme start</code> selects the file system and three memory agents. Their dependencies add context, agent tools and session collection. Inspect installed plugins with <code>reme plugin list</code> and the resolved selection and exposed Jobs with <code>reme config explain</code>.</p>
+<p>ReMe ships two plugins. <code>file-system</code> owns storage and indexes. <code>context</code> adds collectors and agents with their own inboxes. The <a href="https://github.com/agentscope-ai/ReMe/blob/HEAD/reme/builtin/config/default.yaml">default preset</a> enables local session capture, three memory agents and <a href="https://reme.agentscope.io/en/guide/reminder">Remy</a> for reminders. For files alone, run <code>reme start 'plugins=["file-system"]'</code>. Check installed plugins with <code>reme plugin list</code> and active Jobs with <code>reme config explain</code>.</p>
 <table>
 <thead>
 <tr>
@@ -392,9 +392,9 @@ PY
 <td>Off by default. Enable each source separately.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/agentscope-ai/ReMe/blob/HEAD/reme/builtin/config/connector.yaml">Screen capture</a></td>
+<td><a href="https://github.com/agentscope-ai/ReMe/blob/HEAD/reme/builtin/config/default.yaml">Screen capture</a></td>
 <td>PNG snapshots of changed screens</td>
-<td>Off by default in <code>connector</code></td>
+<td>Off in all three presets by default</td>
 </tr>
 <tr>
 <td><a href="https://reme.agentscope.io/en/developers/plugins/auto-finance">Auto Finance</a></td>
@@ -402,7 +402,7 @@ PY
 <td>Optional plugin</td>
 </tr>
 </tbody></table>
-<p>With screen recording permission, run <code>reme start config=connector jobs.connector-screenshot.capture_screen.enabled=true</code> to sample the screen every five minutes. ReMe saves changed screens in <code>remefs://resource/screenshots/</code>. This preset keeps screenshots out of Context Agent inboxes and expires them three days after the last observation by default.</p>
+<p>With screen recording permission, add <code>jobs.capture_screen.enabled=true</code> to <code>reme start</code> to sample the screen every five minutes alongside session capture. ReMe saves changed screens in <code>remefs://resource/screenshots/</code>. ReMe keeps screenshots out of Context Agent inboxes and expires them three days after the last observation by default.</p>
 <table>
 <thead>
 <tr>
@@ -417,19 +417,19 @@ PY
 <td>Reproduced duplicate delivery after a restart. Check the deduplication records next.</td>
 </tr>
 <tr>
-<td><code>auto-project</code></td>
+<td><code>auto_project</code></td>
 <td><a href="https://reme.agentscope.io/en/guide/project_memory">Mapped project</a></td>
 <td>The team decided to fix duplicate delivery before increasing the retry limit.</td>
 </tr>
 <tr>
-<td><code>auto-dream</code></td>
+<td><code>auto_dream</code></td>
 <td>Global</td>
 <td>The user asked for all future test reports to start with the conclusion.</td>
 </tr>
 </tbody></table>
 <p><a href="https://reme.agentscope.io/en/start/quick_start_context">Summarize conversations automatically</a> · <a href="https://reme.agentscope.io/en/guide/manage_agent#status">Check agent progress</a> · <a href="https://reme.agentscope.io/en/guide/reminder">View pending reminders</a> · <a href="https://reme.agentscope.io/en/guide/connector#check">Troubleshoot capture</a></p>
 <h3 id="readme--community-and-contributing">🤝 Community and Contributing</h3>
-<p>Use <code>from reme import ReMe</code> for the file system and context layer. To build an application with its own CLI, plugins and credentials, start with <code>from reme.app import Application</code> and the <a href="https://flowllm-ai.github.io/flowllm/">FlowLLM guide</a>.</p>
+<p>Use <code>from reme import ReMe</code> for the file system and context layer. To build an application with its own CLI, plugins and credentials, install <code>reme-app</code> and import <code>Application</code> from <code>reme_app</code>. For the FlowLLM API see the <a href="https://flowllm-ai.github.io/flowllm/">FlowLLM guide</a>.</p>
 <p>We welcome plugins, core features, performance improvements, tests and documentation.</p>
 <table>
 <thead>
@@ -596,7 +596,7 @@ PY
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 76.9K</div>
+        <div class="stars">★ 77.0K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -608,7 +608,7 @@ PY
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 34.9K</div>
+        <div class="stars">★ 35.0K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
@@ -616,7 +616,7 @@ PY
         <div class="name"><span class="org">topoteretes /</span> cognee</div>
       </a>
       <a class="related-row" href="/projects/supermemoryai/supermemory">
-        <div class="stars">★ 32.3K</div>
+        <div class="stars">★ 32.4K</div>
         <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
       <a class="related-row" href="/projects/plastic-labs/honcho">
