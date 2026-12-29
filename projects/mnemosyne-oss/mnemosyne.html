@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mnemosyne-oss/mnemosyne — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a…">
+<meta name="description" content="Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP…">
 <link rel="canonical" href="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:title" content="mnemosyne-oss/mnemosyne — Hermes Atlas">
-<meta property="og:description" content="Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a…">
+<meta property="og:description" content="Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne#software",
   "name": "mnemosyne",
-  "description": "Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a command-line interface, or integrations including MCP, with setup guides for several agent platforms.",
+  "description": "Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP and Python SDK use, CLI commands for storing and recalling memories, and integrations with several agent platforms.",
   "url": "https://hermesatlas.com/projects/mnemosyne-oss/mnemosyne",
   "codeRepository": "https://github.com/mnemosyne-oss/mnemosyne",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "mnemosyne-oss",
     "url": "https://github.com/mnemosyne-oss"
   },
-  "dateModified": "2026-12-29T14:39:43.000Z",
+  "dateModified": "2026-12-29T15:41:39.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 3876
+    "userInteractionCount": 3877
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Mnemosyne is a Python memory layer for AI agents, using a local SQLite database without requiring external services. It can be used through a Python SDK, a command-line interface, or integrations including MCP, with setup guides for several agent platforms.</p>
+    <p class="summary-text">Mnemosyne is a memory layer for AI agents, installable as a Python package and backed by SQLite, with no external services required. The README documents MCP and Python SDK use, CLI commands for storing and recalling memories, and integrations with several agent platforms.</p>
     <ul class="summary-highlights">
-      <li>Stores and recalls information through a Python SDK and CLI.</li>
-      <li>Offers an MCP server with stdio, SSE, and Streamable HTTP transports.</li>
-      <li>README reports BEAM benchmark results for version 3.0.0.</li>
+      <li>SQLite-backed memory with no external services required</li>
+      <li>Supports MCP clients and a Python SDK</li>
+      <li>Includes CLI commands for memory operations</li>
     </ul>
   </div>
 </section>
@@ -409,6 +409,14 @@ vectorless rows.</p>
 <p>English MEMORIA extraction skips preference matches immediately qualified by
 <code>if</code>, <code>unless</code>, <code>whether</code>, or <code>don't think</code> (including <code>do not think</code>).
 This affects new derived preferences only; the original text is preserved.</p>
+<p>MEMORIA preference retrieval, including Hermes prefetch, uses the latest direct
+English taste statement for the same object in a session. For example, after
+“I like the blue dashboard layout” followed by “I hate the blue dashboard
+layout”, the earlier preference remains in history but is not presented as
+current. This does not reconcile paraphrases or preferences across sessions.
+If an imported preference without a source link and a preference saved by
+<code>remember()</code> refer to the same object, MEMORIA shows neither as current:
+it cannot reliably compare a message index with a timestamp.</p>
 <p>Human-readable <code>recall</code> output reads the current full content of selected
 working-memory, episodic-memory and MEMORIA hits. Ranking and scores stay the
 same; public <code>recall()</code> results, JSON output and cached payloads retain their
@@ -941,7 +949,7 @@ mnemosyne sync-status --remote https://my-vps:8765
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.0K</div>
+        <div class="stars">★ 77.1K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

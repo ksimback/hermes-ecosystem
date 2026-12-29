@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>sandbaseai/cli — Hermes Agent Integrations &amp; Bridges | Hermes Atlas</title>
-<meta name="description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It lets users browse a catalog of models and…">
+<meta name="description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. The README says it can search a catalog…">
 <link rel="canonical" href="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:title" content="sandbaseai/cli — Hermes Atlas">
-<meta property="og:description" content="SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It lets users browse a catalog of models and…">
+<meta property="og:description" content="SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. The README says it can search a catalog…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/sandbaseai/cli">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/sandbaseai/cli#software",
   "name": "cli",
-  "description": "SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It lets users browse a catalog of models and APIs, inspect pricing, and track runs from the terminal.",
+  "description": "SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. The README says it can search a catalog of more than 5,200 models and APIs, inspect prices, and track runs from the terminal.",
   "url": "https://hermesatlas.com/projects/sandbaseai/cli",
   "codeRepository": "https://github.com/sandbaseai/cli",
   "applicationCategory": "CommunicationApplication",
@@ -56,7 +56,7 @@
     "name": "sandbaseai",
     "url": "https://github.com/sandbaseai"
   },
-  "dateModified": "2026-12-29T15:17:37.000Z",
+  "dateModified": "2026-12-29T20:14:28.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,10 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">SandBase CLI is a command-line tool and MCP server for connecting AI clients to SandBase models and data APIs. It lets users browse a catalog of models and APIs, inspect pricing, and track runs from the terminal.</p>
+    <p class="summary-text">SandBase CLI is a command-line tool and local MCP server for connecting AI clients to SandBase models and data APIs. The README says it can search a catalog of more than 5,200 models and APIs, inspect prices, and track runs from the terminal.</p>
     <ul class="summary-highlights">
-      <li>Supports setup guides for clients including Codex, Claude Code, and Cursor.</li>
-      <li>Offers catalog browsing without a key.</li>
+      <li>Supports setup for 27 AI clients.</li>
+      <li>Browse the catalog without signing in.</li>
+      <li>Requires Node.js 20 or newer.</li>
     </ul>
   </div>
 </section>
@@ -243,8 +244,8 @@ sandbase --version
 <p>Homebrew can lag behind GitHub releases. Check <code>brew info sandbaseai/tap/sandbaseai-cli</code> before installing if you need MiniMax Code (v0.3.15+).</p>
 <p><a href="https://sandbaseai.github.io/cli/#resume">Recover from a GitHub download timeout, npm E404 or permission error on macOS or Linux</a> · <a href="https://sandbaseai.github.io/cli/windows/">Windows PowerShell installation and permission errors</a>.</p>
 <p><a href="https://sandbaseai.github.io/cli/#inspect">Check an API price without running it</a> or <a href="https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md">browse the offline catalog without a key</a>.</p>
-<p>To verify v0.3.37 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.</p>
-<pre><code class="language-sh">V=0.3.37
+<p>To verify v0.3.38 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.</p>
+<pre><code class="language-sh">V=0.3.38
 curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
 openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
 </code></pre>
@@ -274,7 +275,7 @@ openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on
 </tr>
 <tr>
 <td>Models — LLM, image, video, audio</td>
-<td>Paid per call or per million tokens</td>
+<td>Per call, per million tokens, or based on inputs. See <a href="https://github.com/sandbaseai/cli/blob/HEAD/handbook/price-check.md">audio and text cost examples</a>.</td>
 </tr>
 </tbody></table>
 <p>When the service flags a listing as coming soon, <code>search</code> labels it and <code>inspect</code> omits run examples. In <code>inspect --json</code>, check for <code>status: "coming_soon"</code> before using <code>cli</code> or <code>example_arguments</code>.</p>
@@ -421,12 +422,6 @@ catalog example, read the <a href="https://github.com/sandbaseai/cli/discussions
 <p>Preview the complete compatibility catalog without signing in or changing any files:</p>
 <pre><code class="language-sh">sandbase catalog --json
 </code></pre>
-<pre><code class="language-sh"># Connect all detected clients at once
-sandbase connect
-
-# Or target one specific client
-sandbase connect --client cursor
-</code></pre>
 <h4 id="readme-openclaw-quickstart">OpenClaw quickstart</h4>
 <p><a href="https://sandbaseai.github.io/cli/guides/openclaw/">OpenClaw setup and troubleshooting</a></p>
 <p>Target OpenClaw directly, then ask the CLI to read back the managed MCP server
@@ -476,14 +471,11 @@ Skill, and local credential while retaining the shared bridge for other clients:
 </ol>
 <hr>
 <h3 id="readme-install-upgrade-and-troubleshoot">Install, upgrade and troubleshoot</h3>
-<p>A one-off <code>npx ... connect</code> does not install the <code>sandbase</code> command. Before running more commands, install it once. Each <code>npx -y @sandbaseai/cli@latest …</code> call first checks the npm registry, which adds seconds per command (more on slow networks or registry mirrors):</p>
-<pre><code class="language-sh">npm install -g @sandbaseai/cli@latest
-sandbase connect
-# search accepts the same options as discover
-sandbase search "web search" -t api
+<p>If <code>sandbase</code> is missing after a one-off npx connection, <a href="#readme-setup">install the CLI</a>. Once signed in, try these read-only commands.</p>
+<pre><code class="language-sh">sandbase search "web search" -t api
 sandbase inspect sandbase_twitter_web_search_timeline
 </code></pre>
-<p>Discovery and inspection do not start billable work. Review the inputs and current price before using <code>sandbase run</code>. Upgrade through the same method you installed with: npm users can repeat the install command above; Homebrew users run <code>brew update</code>, then <code>brew upgrade sandbaseai/tap/sandbaseai-cli</code>. Avoid mixing both installation methods. <a href="https://sandbaseai.github.io/cli/#upgrade">Still seeing an older version after upgrading?</a></p>
+<p>Discovery and inspection do not start billable work. Review the inputs and current price before using <code>sandbase run</code>. Upgrade through the same method you installed with: npm users can repeat the <a href="#readme-setup">npm install command</a>; Homebrew users run <code>brew update</code>, then <code>brew upgrade sandbaseai/tap/sandbaseai-cli</code>. Avoid mixing both installation methods. <a href="https://sandbaseai.github.io/cli/#upgrade">Still seeing an older version after upgrading?</a></p>
 <p>After upgrading, run <code>sandbase setup</code> and <code>sandbase doctor --client &lt;client-id&gt;</code>, then restart your AI client or open a new session. Complete any requested sign-in in your browser. Without a local AI client, obtain an <a href="https://www.sandbase.ai/console/keys">API key</a>, supply it as <code>SANDBASE_API_KEY</code>, and use terminal commands directly. Keep the run ID for async work and resume with <code>sandbase runs get -r &lt;run_id&gt; -w</code> instead of submitting it again.</p>
 <h3 id="readme-commands">Commands</h3>
 <h4 id="readme-cli-commands">CLI Commands</h4>
@@ -581,10 +573,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
 </ul>
 <hr>
 <h3 id="readme-get-started">Get Started</h3>
-<pre><code class="language-sh">sandbase connect
-</code></pre>
-<p>Then ask your agent to do something it couldn't before.</p>
-<p><strong><a href="https://sandbase.ai">Create an account →</a></strong> — every organization gets 100 free data API calls a day.</p>
+<p><a href="#readme-setup">Install the CLI and choose a client</a> · <strong><a href="https://sandbase.ai">Create an account →</a></strong> — every organization gets 100 free data API calls a day.</p>
 <p>If SandBase saves you setup time, <a href="https://github.com/sandbaseai/cli">star the repository</a> — it helps more agent users discover the project.</p>
 <hr>
 <h3 id="readme-links">Links</h3>
@@ -648,7 +637,7 @@ console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.r
         <div class="name"><span class="org">Codename-11 /</span> hermes-relay</div>
       </a>
       <a class="related-row" href="/projects/Shelpuk-AI-Technology-Consulting/kindly-web-search-mcp-server">
-        <div class="stars">★ 408</div>
+        <div class="stars">★ 409</div>
         <div class="name"><span class="org">Shelpuk-AI-Technology-Consulting /</span> kindly-web-search-mcp-server</div>
       </a>
       <a class="related-row" href="/projects/fishaudio/fish-audio-hermes">

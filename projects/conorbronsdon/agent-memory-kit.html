@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-memory-kit — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
+<meta name="description" content="agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta property="og:description" content="agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts…">
+<meta property="og:description" content="agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit#software",
   "name": "agent-memory-kit",
-  "description": "agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts and problems such as contradictions, then propose evidence-cited diffs for human review.",
+  "description": "agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review and application.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-28T21:19:57.000Z",
+  "dateModified": "2026-12-29T17:55:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-28</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-memory-kit provides five commands for capturing, recalling, and curating agent memory stored as Markdown. Its read-only curators check for stale facts and problems such as contradictions, then propose evidence-cited diffs for human review.</p>
+    <p class="summary-text">agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review and application.</p>
     <ul class="summary-highlights">
-      <li>Includes rot and lint curators.</li>
-      <li>Uses Markdown files and JSON diffs.</li>
-      <li>Installs commands for Claude Code.</li>
+      <li>Includes five commands for memory workflows.</li>
+      <li>Provides rot and lint curation passes.</li>
+      <li>Uses Markdown files and a Git-managed memory directory.</li>
     </ul>
   </div>
 </section>
@@ -228,6 +228,7 @@
 <li><strong>vs <code>CLAUDE.md</code> alone:</strong> <code>CLAUDE.md</code> is static instructions you maintain by hand. This adds a loop that writes memory at session close and audits it for rot on a schedule.</li>
 <li><strong>vs Claude Code's built-in memory:</strong> built-in memory solves capture and recall. This adds the curation pass that keeps it true, plus git on the memory dir so any pass is one <code>git revert</code> away.</li>
 <li><strong>vs memorizz-style libraries:</strong> memorizz is a database-backed typed memory layer for retention and retrieval. This is the forgetting pass that sits on top of any store: model-driven, human-reviewed. More in <a href="https://github.com/conorbronsdon/agent-memory-kit/blob/HEAD/docs/lessons-from-memorizz.md"><code>docs/lessons-from-memorizz.md</code></a>.</li>
+<li><strong>vs <a href="https://github.com/conorbronsdon/tendmemory">tendmemory</a>:</strong> also mine. This kit is markdown plus slash commands, and it looks for stale notes when you run a pass. tendmemory is a command-line tool that saves where each memory came from and rereads that source when the agent asks. It works today as a pre-release alpha and does more. Start here if you want something small.</li>
 </ul>
 <h3 id="readme-why-file-based">Why file-based</h3>
 <ul>
@@ -370,7 +371,7 @@ whole file explicitly.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.0K</div>
+        <div class="stars">★ 77.1K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

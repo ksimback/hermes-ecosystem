@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
+  "description": "deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports handoffs between agents, encrypted SSH sync between machines, and recovery and attribution of recorded code edits.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-29T15:04:56.000Z",
+  "dateModified": "2026-12-29T20:14:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,9 +150,9 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
+    <p class="summary-text">deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports handoffs between agents, encrypted SSH sync between machines, and recovery and attribution of recorded code edits.</p>
     <ul class="summary-highlights">
-      <li>Searches existing transcripts from supported coding agents.</li>
+      <li>Searches existing transcripts across 57 supported agents.</li>
       <li>Transfers goals and open work between agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
@@ -1297,7 +1297,7 @@ go run ./scripts/bench read       # SQLite store parser scaling benchmark
 
 <ul>
 <li><strong>LongMemEval-S / LoCoMo:</strong> Checked-in JSON artifacts under <a href="https://github.com/vshulcz/deja-vu/blob/HEAD/docs/benchmarks/"><code>docs/benchmarks/</code></a> record <code>88.9% hit@1</code> (470-question), <code>88.2% hit@1</code> / <code>97.2% R@5</code> (500-question), and LoCoMo <code>71.9% hit@1</code>.</li>
-<li><strong>Task token cost (<code>Bench</code> A/B):</strong> 53,558 vs 126,222 tokens without memory; 52,815 vs 103,443 in alternated 11-run trials (<code>58%</code> fewer tokens).</li>
+<li><strong>Task token cost (<code>Bench</code> A/B):</strong> 53,558 vs 126,222 tokens without memory (<code>58%</code> fewer tokens); 52,815 vs 103,443 in alternated 11-run trials (<code>~49%</code> fewer tokens).</li>
 <li><strong>Measured store latency (2,419–2,754 sessions, 179k–358k messages, 1.9–5.7 GB):</strong> 0.7–0.8 ms median in-process lookup (<code>~15 ms</code> on LongMemEval-S haystacks), <code>~0.2–0.25 s</code> CLI end-to-end (including store freshness check), <code>~50 ms</code> no-op freshness check, <code>4%</code> index footprint (232 MB on 5.7 GB; 185 MB compressed on 19k sessions).</li>
 </ul>
 <table>
@@ -1379,7 +1379,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.0K</div>
+        <div class="stars">★ 77.1K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
