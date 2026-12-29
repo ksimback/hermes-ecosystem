@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vshulcz/deja-vu — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a CLI, terminal interface, MCP server, and lifecycle…">
+<meta name="description" content="deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle…">
 <link rel="canonical" href="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:title" content="vshulcz/deja-vu — Hermes Atlas">
-<meta property="og:description" content="deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a CLI, terminal interface, MCP server, and lifecycle…">
+<meta property="og:description" content="deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/vshulcz/deja-vu">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/vshulcz/deja-vu#software",
   "name": "deja-vu",
-  "description": "deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
+  "description": "deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.",
   "url": "https://hermesatlas.com/projects/vshulcz/deja-vu",
   "codeRepository": "https://github.com/vshulcz/deja-vu",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "vshulcz",
     "url": "https://github.com/vshulcz"
   },
-  "dateModified": "2026-12-28T23:32:55.000Z",
+  "dateModified": "2026-12-29T15:04:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 2048
+    "userInteractionCount": 2051
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -129,11 +129,11 @@
   <p class="project-desc">Zero-cloud local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+50 more). Indexes session logs on disk, local MCP server, sub-ms search.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 2.0K</span>
+    <span class="stars">★ 2.1K</span>
     <span><span class="meta-label">lang</span>Go</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-28</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,9 +150,9 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a CLI, terminal interface, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
+    <p class="summary-text">deja-vu indexes existing coding-agent session transcripts locally and makes them searchable through a terminal interface, CLI, MCP server, and lifecycle hooks. It also supports cross-agent handoffs, encrypted SSH sync, durable notes, and recovery or attribution of recorded code edits.</p>
     <ul class="summary-highlights">
-      <li>Searches transcripts from 56 supported agents.</li>
+      <li>Searches existing transcripts from supported coding agents.</li>
       <li>Transfers goals and open work between agents.</li>
       <li>Syncs encrypted session data over SSH.</li>
     </ul>
@@ -171,7 +171,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Instant local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+51 more) — reads the session logs already on your disk.</b><br>
+<p align="center"><b>Instant local memory for Claude Code, Codex, Cursor, OpenCode, Gemini CLI (+52 more) — reads the session logs already on your disk.</b><br>
 Cross-agent handoff · encrypted SSH sync across machines · <b>0</b> LLM calls, <b>$0</b> API cost · local inverted index · one Go binary.</p>
 
 
@@ -204,7 +204,7 @@ sh -c 'installer=$(curl -fsSL https://raw.githubusercontent.com/vshulcz/deja-vu/
 <p><sub>Also via Scoop/winget on Windows and native plugins for Claude Code, Codex, Gemini CLI, and opencode — see <a href="#readme-install">Install</a>.</sub></p>
 
 
-<pre><code class="language-sh">$ deja "jwt refresh token"             # lexical + structural search across 56 coding agents
+<pre><code class="language-sh">$ deja "jwt refresh token"             # lexical + structural search across 57 coding agents
 $ deja handoff --to codex              # transfer goal, decisions &amp; open work across agents
 $ deja sync ssh devbox                 # encrypted session &amp; memory sync across machines
 $ deja restore internal/auth/jwt.go    # recover an edit span replaced before git commit
@@ -213,7 +213,7 @@ $ deja blame internal/auth/jwt.go:42   # trace which agent session wrote or repl
 <h3 id="readme-overview">Overview</h3>
 <p>Coding agents already persist transcripts to local JSONL and SQLite stores (<code>~/.claude</code>, <code>~/.codex</code>, Cursor <code>state.vscdb</code>, OpenCode, Gemini CLI, Hermes, and the remaining supported harnesses). <code>deja</code> indexes those transcripts in place into an append-only inverted index under <code>~/.cache/deja</code> and exposes history through a terminal TUI, CLI, MCP server, and lifecycle hooks.</p>
 <ul>
-<li><strong>Works retroactively from day one.</strong> Existing transcripts across all <a href="#readme-supported-harnesses">fifty-six agents</a> are searchable immediately without capture daemons or API keys.</li>
+<li><strong>Works retroactively from day one.</strong> Existing transcripts across all <a href="#readme-supported-harnesses">fifty-seven agents</a> are searchable immediately without capture daemons or API keys.</li>
 <li><strong>Survives <code>/compact</code> and context resets.</strong> Captures pre-compaction tasks, settled decisions, files, and verification commands and injects a bounded recovery packet on the next turn (<a href="https://github.com/vshulcz/deja-vu/blob/HEAD/docs/compaction.md">details</a>).</li>
 <li><strong>Cross-agent handoff (<code>deja handoff</code>).</strong> Transfers goal, standing constraints, touched files, passed checks, and open work between harnesses.</li>
 <li><strong>Cross-machine SSH sync (<code>deja sync ssh</code>).</strong> Syncs encrypted session deltas, pinned memories, and tombstones between workstations and remote devboxes over SSH.</li>
@@ -246,7 +246,7 @@ $ deja blame internal/auth/jwt.go:42   # trace which agent session wrote or repl
 </thead>
 <tbody><tr>
 <td><strong>deja-vu</strong></td>
-<td><strong>Yes</strong> — 56 agents (<code>36/100</code> hit@5)</td>
+<td><strong>Yes</strong> — 57 agents (<code>36/100</code> hit@5)</td>
 <td><strong>No</strong> (<code>$0</code>)</td>
 <td><strong>477 tokens</strong> (1 tool)</td>
 <td><strong>13.6 s</strong> (<code>97 ms</code> p50)</td>
@@ -538,9 +538,9 @@ $ deja team sync
 </details>
 
 <h3 id="readme-supported-harnesses">Supported harnesses</h3>
-<p>All fifty-six supported coding agents share one index, CLI, and MCP server (<code>DEJA_*_ROOT</code> and upstream relocation env vars are honored; <a href="https://vshulcz.github.io/deja-vu/registry/README.html">session format registry</a>). TRAE IDE transcripts live in an encrypted database, so <code>deja install trae-ide</code> wires MCP and skills (plus hooks under <code>trae-ide-auto</code> once enabled in IDE settings) without transcript ingestion.</p>
+<p>All fifty-seven supported coding agents share one index, CLI, and MCP server (<code>DEJA_*_ROOT</code> and upstream relocation env vars are honored; <a href="https://vshulcz.github.io/deja-vu/registry/README.html">session format registry</a>). TRAE IDE transcripts live in an encrypted database, so <code>deja install trae-ide</code> wires MCP and skills (plus hooks under <code>trae-ide-auto</code> once enabled in IDE settings) without transcript ingestion.</p>
 
-<p>Claude Code · Codex CLI · Cursor · opencode · Gemini CLI · Antigravity · OpenClaw · Hermes · Zed · aider · Amp · Ante · FreeHand · Cherry Studio · Claw Code · Cline · CodeArts Desktop · CodeBuddy Code · CodeWhale · Command Code · Continue · Copilot CLI · VS Code Copilot Chat · Crush · DeepSeek Harness · Devin CLI · Doubao · gajae-code · Goose · Grok Build · JetBrains AI Assistant · Junie · Kilo Code · Kimchi Coding · Kimi Code · Kiro · MiniMax Code · MiMo-Code · Muse Code · TeleAgent · Omnigent · omp (Oh My Pi) · Orca · pi · Pi Roam · prime-agent (PrimeIntellect) · Qoder · Qwen Code · GigaCode CLI · Reasonix · Roo Code · Senpi · TRAE CLI · Windsurf / Devin Desktop · ZCode · Zenflow.</p>
+<p>Claude Code · Codex CLI · Cursor · opencode · Gemini CLI · Antigravity · OpenClaw · Hermes · Zed · aider · Amp · Ante · FreeHand · Cherry Studio · Claw Code · Cline · CodeArts Desktop · CodeBuddy Code · CodeWhale · Command Code · Continue · Copilot CLI · VS Code Copilot Chat · Crush · DeepSeek Harness · Devin CLI · Doubao · gajae-code · Goose · Grok Build · JetBrains AI Assistant · Junie · Kilo Code · Kimchi Coding · Kimi Code · Kiro · MiniMax Code · MiMo-Code · Muse Code · TeleAgent · Omnigent · omp (Oh My Pi) · Orca · pi · PI-Desktop · Pi Roam · prime-agent (PrimeIntellect) · Qoder · Qwen Code · GigaCode CLI · Reasonix · Roo Code · Senpi · TRAE CLI · Windsurf / Devin Desktop · ZCode · Zenflow.</p>
 <details>
 <summary>What each one supports</summary>
 
@@ -988,6 +988,16 @@ $ deja team sync
 <td>—</td>
 </tr>
 <tr>
+<td>PI-Desktop</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">—</td>
+<td align="center">paste</td>
+<td>sqlite3 (project metadata)</td>
+</tr>
+<tr>
 <td>Pi Roam</td>
 <td align="center">—</td>
 <td align="center">—</td>
@@ -1302,7 +1312,7 @@ go run ./scripts/bench read       # SQLite store parser scaling benchmark
 </thead>
 <tbody><tr>
 <td><strong>deja-vu</strong> (transcript index)</td>
-<td>Full existing stores across 56 harnesses</td>
+<td>Full existing stores across 57 harnesses</td>
 <td>None</td>
 <td>Single Go binary</td>
 <td><code>deja restore &lt;path&gt;</code></td>
@@ -1377,7 +1387,7 @@ rm -rf ~/.cache/deja ~/.local/share/deja ~/.config/deja
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/volcengine/OpenViking">
-        <div class="stars">★ 44.2K</div>
+        <div class="stars">★ 44.3K</div>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">

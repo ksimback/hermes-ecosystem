@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tubeagentkit/youtube-transcript-skills — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video and channel information. It uses…">
+<meta name="description" content="youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video…">
 <link rel="canonical" href="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:title" content="tubeagentkit/youtube-transcript-skills — Hermes Atlas">
-<meta property="og:description" content="An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video and channel information. It uses…">
+<meta property="og:description" content="youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills#software",
   "name": "youtube-transcript-skills",
-  "description": "An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video and channel information. It uses the getyoutubetranscript.com public API and can be installed through skills.sh or ClawHub.",
+  "description": "youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README lists support for several agent runtimes and says transcript data comes from the getyoutubetranscript.com public API.",
   "url": "https://hermesatlas.com/projects/tubeagentkit/youtube-transcript-skills",
   "codeRepository": "https://github.com/tubeagentkit/youtube-transcript-skills",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "tubeagentkit",
     "url": "https://github.com/tubeagentkit"
   },
-  "dateModified": "2026-12-24T12:17:49.000Z",
+  "dateModified": "2026-12-29T14:03:32.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Shell</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-24</span>
+    <span><span class="meta-label">updated</span>2026-12-29</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">An Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video and channel information. It uses the getyoutubetranscript.com public API and can be installed through skills.sh or ClawHub.</p>
+    <p class="summary-text">youtube-transcript-skills is an Agent Skill that lets AI agents fetch YouTube transcripts, search videos, browse channels and playlists, and access video details and comments. The README lists support for several agent runtimes and says transcript data comes from the getyoutubetranscript.com public API.</p>
     <ul class="summary-highlights">
       <li>Fetch transcripts in different caption languages, with timestamps.</li>
       <li>Search YouTube and browse channels and playlists.</li>
-      <li>Supports Claude Code, Cursor, Codex, and other agent runtimes.</li>
+      <li>Access video details, channel stats, and comments.</li>
     </ul>
   </div>
 </section>
@@ -180,6 +180,7 @@ Your agent fetches the transcript and answers from it:
 </code></pre>
 <p>It fetches transcripts in any caption language, with timestamps when you need them, and also reads comments, video details, channel stats and playlists. Everything it can do is <a href="#readme-what-you-can-do">listed below</a>. The data comes from the <a href="https://getyoutubetranscript.com/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">getyoutubetranscript.com</a> public API.</p>
 <p>Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via <a href="https://skills.sh">skills.sh</a>, and via <a href="https://clawhub.ai">ClawHub</a> for OpenClaw/ClawdBot/Moltbot.</p>
+<p><strong>Using the Claude app, not a coding agent?</strong> You don't need this skill: <a href="#readme-claude-app-nothing-to-install">add our connector and sign in</a>.</p>
 <p><strong>Metered API: 1 credit per successful request · See <a href="https://getyoutubetranscript.com/pricing?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">pricing</a> for plans and credits · Your agent can set it up for you</strong></p>
 <hr>
 <h3 id="readme-install">Install</h3>
@@ -200,8 +201,17 @@ mkdir -p ~/.config/opencode/skills
 cp -r youtube-transcript-skills/skills/youtube-transcript ~/.config/opencode/skills/
 </code></pre>
 <p>Then ask OpenCode for a YouTube transcript; on first use the skill walks you through getting an API key. (OpenCode also reads <code>~/.claude/skills</code>, so the Claude install above works for it too.)</p>
+<h4 id="readme-claude-app-nothing-to-install">Claude app: nothing to install</h4>
+<p>On claude.ai or Claude Desktop, a connector gives you the same YouTube tools without a terminal or an API key:</p>
+<ol>
+<li>In Claude, open <strong>Customize &gt; Connectors</strong>, click <strong>+ Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Paste <code>https://getyoutubetranscript.com/api/mcp</code> and click <strong>Continue</strong>.</li>
+<li>Choose <strong>OAuth</strong>, click <strong>Add</strong>, and sign in when asked.</li>
+</ol>
+<p>Then paste a video link and ask about it. <a href="https://getyoutubetranscript.com/integrations/claude?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">Guide with example questions</a>. ChatGPT Business, Enterprise and Edu workspaces can <a href="https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=youtube-transcript-skills">connect it too</a>.</p>
+<h4 id="readme-let-your-agent-install-the-skill">Let your agent install the skill</h4>
 <blockquote>
-<p><strong>Not a developer?</strong> Paste this into Claude, Cursor, or any AI agent that supports Agent Skills:</p>
+<p>Paste this into Claude Code, Cursor, or any AI agent that supports Agent Skills:</p>
 <pre><code>Install the youtube-transcript skill from this GitHub repo:
 https://github.com/tubeagentkit/youtube-transcript-skills
 I want to get YouTube transcripts, search YouTube, and browse channels from you directly.
@@ -424,8 +434,8 @@ Set everything up for me, including getting an API key.
 </tr>
 <tr>
 <td><code>404 LANGUAGE_NOT_AVAILABLE</code></td>
-<td>The video doesn't have a transcript in the language you asked for</td>
-<td>Omit <code>language</code> to get whatever's available, or try a different one</td>
+<td>Rare: usually you get the track the video has instead, and <code>language_code</code> shows which one</td>
+<td>Compare <code>language_code</code> with <code>requested_language</code>, or omit <code>language</code></td>
 </tr>
 <tr>
 <td><code>429 RATE_LIMITED</code></td>
@@ -502,11 +512,11 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 345.2K</div>
+        <div class="stars">★ 345.4K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 113.9K</div>
+        <div class="stars">★ 114.0K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -518,7 +528,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 9.2K</div>
+        <div class="stars">★ 9.3K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">
@@ -530,7 +540,7 @@ Yes — see <a href="https://github.com/tubeagentkit/youtube-mcp">tubeagentkit/y
         <div class="name"><span class="org">conorbronsdon /</span> avoid-ai-writing</div>
       </a>
       <a class="related-row" href="/projects/wondelai/skills">
-        <div class="stars">★ 4.5K</div>
+        <div class="stars">★ 4.6K</div>
         <div class="name"><span class="org">wondelai /</span> skills</div>
       </a>
     </div>
