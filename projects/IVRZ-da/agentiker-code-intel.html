@@ -320,9 +320,9 @@ Details, API und Deploy-Fallen: <code>references/dashboard-einstellungen.md</cod
 <h3 id="readme--tools">🛠 Tools</h3>
 
 
-<p><a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/version-0.6.170-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/tests-7598%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/languages-11-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
-<p><strong>Version:</strong> 0.6.170</p>
-<p><strong>Tests:</strong> 7598 tests</p>
+<p><a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/version-0.6.171-blue.svg" alt="Version" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/tests-7820%20tests-green.svg" alt="Tests" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License" loading="lazy" decoding="async"></a> <a href="https://github.com/IVRZ-da/agentiker-code-intel/blob/HEAD/"><img src="https://img.shields.io/badge/languages-11-orange.svg" alt="Languages" loading="lazy" decoding="async"></a></p>
+<p><strong>Version:</strong> 0.6.171</p>
+<p><strong>Tests:</strong> 7820 tests</p>
 <p><strong>Tools (74):</strong></p>
 <p><strong>Profiles:</strong></p>
 <table>
@@ -665,19 +665,21 @@ Details, API und Deploy-Fallen: <code>references/dashboard-einstellungen.md</cod
 </tr>
 </tbody></table>
 <h4 id="readme-recent-changelog">Recent Changelog</h4>
-<h3 id="readme-06170--2026-12-30">[0.6.170] — 2026-12-30</h3>
-<p>Adoption P1+P2 (Plan <code>2026-12-30-code-intel-adoption-p1-p2-6-defekte-stee</code>, 12 Tasks):
-die 8 Dispatcher sind ohne Umweg nutzbar (alle eager), der Guard erfasst die gemessenen
-Luecken, Zyklen-/Hot-Spot-/Todo-Listen sind ehrlich. Messlage 7d vorher: <code>code_*</code> 632 Calls
-gegen <code>patch</code> 1213 / <code>write_file</code> 603 / <code>read_file</code> 2975 (Source-Edit-Verhaeltnis 1156:4 =
-0,35 %), grep-Guard 66 von 493 Code-greps geblockt, Nudge schlug immer <code>overview</code> vor.</p>
-<h4 id="readme-fixed-steering-fuer-subagenten-t1">[fixed] Steering fuer Subagenten (t1)</h4>
+<h3 id="readme-06171--2026-12-30">[0.6.171] — 2026-12-30</h3>
+<p>Nutzungsanalyse P1+P2 (Plan <code>codeintel-nutzung-p1p2-2026-12-30</code>, 13 Tasks):
+Guard-Falschpositive (25,5 % der Terminal-Blocks) beseitigt, Ersatz-Payloads fuer
+grep/Shell-Read, kuerzere Blocktexte, Nudge-Filter, read_file-Bereichsanfragen,
+kompakte symbols/overview-Antworten, Falsch-Dispatcher-Umleitung, Query-Syntaxhints,
+ehrlicher Index-Abgleich; 30d-Basis: <code>code_*</code> 3.289 Calls = 3,3 %, code-nahe Quote
+11 % (Ziel 25 %), 2.255 Guard-Blocks, 33 ungueltige ops, 56/168 Query-Fehler.
+Details: <code>references/nutzungsanalyse-2026-12-30.md</code> (Wiedervorlage 2027-01-13).</p>
+<h4 id="readme-fixed-guard-falschpositive-terminal-t1">[fixed] Guard-Falschpositive Terminal (t1)</h4>
 <ul>
-<li><code>_STEERING_NAMESPACED</code>: alle 8 Dispatcher direkt, Verbot von <code>tool_call</code> fuer sie,
-Source-Edit-Regel (<code>code_edit</code>; <code>patch</code>/<code>write_file</code> nur fuer Nicht-Code oder
-Multi-Symbol-Hunks), <code>code_search op=overview</code> (~300 Zeichen) statt <code>read_file</code>.
-Vorher standen dort „other six are deferred" und ein <code>tool_call</code>-Beispiel.</li>
-<li><code>tests/test_p1_steering.py</code>.</li>
+<li>Interpreter-/pytest-Ausgabe in <code>head</code>/<code>tail</code> nicht mehr als Shell-Read blocken
+(Pipe = stdin), Heredoc-Body vor Loop-Erkennung strippen, <code>git &lt;cmd&gt; | grep</code> und
+Interpreter-Ausgabe <code>| grep</code> freigeben, <code>find -name '*.py'</code> ohne xargs-Read frei.</li>
+<li>Messbezug: 422 von 1.658 Terminal-Blocks FP (A 304, B 61, E 25, D 23, C 9).</li>
+<li><code>tests/test_guard_false_positives.py</code>.</li>
 </ul>
 
 
@@ -1057,7 +1059,7 @@ PYTHONPATH=~/.hermes/plugins ~/.hermes/hermes-agent/venv/bin/python3 \
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">
-        <div class="stars">★ 456</div>
+        <div class="stars">★ 457</div>
         <div class="name"><span class="org">robbyczgw-cla /</span> hermes-web-search-plus</div>
       </a>
       <a class="related-row" href="/projects/electricsheephq/heartbeat2">

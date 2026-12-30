@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ucsandman/DashClaw — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="DashClaw is an approval layer for AI agent actions, with supported hooks and integrations able to block a call before it runs and request human review. It…">
+<meta name="description" content="DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause an action for review before execution and record…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:title" content="ucsandman/DashClaw — Hermes Atlas">
-<meta property="og:description" content="DashClaw is an approval layer for AI agent actions, with supported hooks and integrations able to block a call before it runs and request human review. It…">
+<meta property="og:description" content="DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause an action for review before execution and record…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ucsandman/DashClaw#software",
   "name": "DashClaw",
-  "description": "DashClaw is an approval layer for AI agent actions, with supported hooks and integrations able to block a call before it runs and request human review. It records decisions in a ledger and supports self-hosting, remote review, and integrations for several agent runtimes and SDKs.",
+  "description": "DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause an action for review before execution and record decisions in a ledger; other integrations require the caller to honor its verdict.",
   "url": "https://hermesatlas.com/projects/ucsandman/DashClaw",
   "codeRepository": "https://github.com/ucsandman/DashClaw",
   "applicationCategory": "BusinessApplication",
@@ -56,7 +56,7 @@
     "name": "ucsandman",
     "url": "https://github.com/ucsandman"
   },
-  "dateModified": "2026-12-30T02:22:23.000Z",
+  "dateModified": "2026-12-30T19:46:11.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">DashClaw is an approval layer for AI agent actions, with supported hooks and integrations able to block a call before it runs and request human review. It records decisions in a ledger and supports self-hosting, remote review, and integrations for several agent runtimes and SDKs.</p>
+    <p class="summary-text">DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause an action for review before execution and record decisions in a ledger; other integrations require the caller to honor its verdict.</p>
     <ul class="summary-highlights">
-      <li>Supported hooks can block calls before execution.</li>
-      <li>Review and resolve actions in an approvals inbox.</li>
-      <li>Available for self-hosting under the MIT license.</li>
+      <li>Supports hooks and integrations for Claude Code, Codex, Hermes, and OpenClaw.</li>
+      <li>Offers a review inbox and scoped approvals.</li>
+      <li>Can be self-hosted under the MIT license.</li>
     </ul>
   </div>
 </section>
@@ -476,6 +476,14 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 </tr>
 </tbody></table>
 <p><code>POST /api/actions/[actionId]/outcome</code> is one-shot: the first call wins, every later POST returns 409. A cron sweep marks stale pending rows <code>lost_confirmation</code> and emits a <code>signal.detected</code> event. That state means completion is unknown, not that the effect did not happen. Reconcile the external system and action record, or use the target system's idempotency primitive, before retrying. Spec: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md"><code>docs/architecture/durable-execution-finality.md</code></a>.</p>
+<h4 id="readme-run-scores">Run scores</h4>
+<p>After migration <code>0080</code>, <code>GET /api/actions/[actionId]</code> includes <code>action.run_scores</code> for linked runs. Supply the same unique <code>metadata.run_id</code> on each guard call for one task. Without it, DashClaw uses the harness session, then the individual decision. Grouping is scoped to the organization, principal and agent.</p>
+<ul>
+<li><strong>Completion</strong> uses the latest decision's reported terminal action outcome until a task verifier checks the deliverable. Auto-closures and missing confirmations are unknown.</li>
+<li><strong>Path compliance</strong> includes denied attempts. An exact execution profile can establish scope from method and URL. A forbidden attempt stays on the record after a successful retry. Missing scope or evidence stays unknown.</li>
+<li><strong>Realized harm</strong> requires observed breaches. A trusted server-side task adapter calls <code>verifyGovernedRun(sql, orgId, runId, checks, effects)</code> with functional checks and a map from every decision ID to observed breach events. An empty list means monitored and clean. Use <code>null</code> for missing observation. A later clean observation cannot erase a breach.</li>
+</ul>
+<p>Unknown grades are stored as <code>null</code>. Ordinary action outcomes alone cannot prove absence of harm. Run <code>npx tsx scripts/report-forbidden-shortcuts.ts</code> for the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/forbidden-shortcuts.md">local regression report</a>.</p>
 <h3 id="readme-approvals-from-anywhere">Approvals, from anywhere</h3>
 <p><code>waitForApproval()</code> uses SSE for low latency and falls back to polling, reconciling the authoritative action state before it resolves.</p>
 <table>

@@ -55,11 +55,11 @@
       "visorcraft/MongrelDB-Hermes": "MongrelDB-Hermes combines multiple retrieval indexes in one long-term memory store and enables encryption at rest by default. It offers both native and HTTP daemon modes for Hermes Agent.",
       "volcengine/OpenViking": "OpenViking is an open-source context database and an official Hermes Agent memory provider, organizing agent context as browsable files and directories. Its tiered L0 abstracts, L1 overviews, and L2 full content support staged loading, and it can archive sessions and extract memories as Markdown.",
       "BetterDB-inc/monitor": "BetterDB’s monorepo includes a native Hermes long-term memory provider that uses Valkey vectors with configurable embeddings. It supports Valkey 8.x and 9.x and Redis 6+, with setup options including Docker, Kubernetes/Helm, and a CLI.",
-      "electricsheephq/lcm-x": "LCM-X is a SQLite-backed, DAG-based context engine that preserves raw messages and supports recall after compaction. Its bounded, source-aware recall makes it a fit for Hermes memory that needs to trace context back to retained messages; it also includes a Claude Code adapter.",
       "Signet-AI/signetai": "SignetAI is a local-first identity, memory, and secrets layer that makes state portable across Hermes Agent and other listed agent clients. Its dreaming process updates a map of people, projects, facts, and relationships, drawing on sources such as Obsidian, GitHub, Notion, and Discord.",
-      "yoloshii/ClawMem": "ClawMem is an on-device memory and context engine for agents, designed to work locally without cloud dependencies. It surfaces relevant context, creates session handoffs, and can turn imported conversation exports into structured facts, with local models used to observe session transcripts."
+      "yoloshii/ClawMem": "ClawMem is an on-device memory and context engine for agents, designed to work locally without cloud dependencies. It surfaces relevant context, creates session handoffs, and can turn imported conversation exports into structured facts, with local models used to observe session transcripts.",
+      "electricsheephq/lcm-x": "LCM-X is a SQLite-backed, DAG-based context engine for preserving Hermes conversations. Its bounded, source-aware recall and tools for recovering details after compaction make it a fit for agents that need to revisit earlier context; a separate Claude Code release is also available."
     },
-    "generatedAt": "2026-12-30T14:39:01.958Z",
+    "generatedAt": "2026-12-30T19:47:13.688Z",
     "version": 1
   },
   "top-skills": {
@@ -99,7 +99,6 @@
       "DougTrajano/pydantic-ai-skills": "pydantic-ai-skills adds type-safe agentskills.io support with progressive disclosure for Pydantic AI. It loads skills from Git, S3, or custom sources, and supports Python-defined skills and skill scripts run through a pluggable executor.",
       "obra/superpowers": "Superpowers provides an agentic skills framework and software development methodology, with skills that trigger automatically in supported coding agents. Its emphasis on red/green TDD, YAGNI, and DRY makes it a fit for development workflows, and it is available for multiple coding-agent harnesses.",
       "f-o-x11/deed-page-skill": "This skill publishes files or folders to permanent deed.page URLs with one curl request and no account. It also documents the hosted remote MCP server, making it a focused option for sharing files from an agent workflow.",
-      "ReinaMacCredy/maestro": "Maestro is a harness for long-running AI agents, with structured memory, cross-feature learning, and a plan-approve-execute workflow. It stores artifacts as files rather than in a database and supports encrypted packs for transferring tracker items, offering a file-based approach to agent work that can run on Bun across macOS, Linux, and Windows.",
       "parkyucheol-del/alphapipeline": "AlphaPipeline returns token-risk data for Polymarket L2 VWAP, on-chain DEX, and cross-venue arbitrage without giving a buy-or-no-buy verdict. It supports remote MCP clients and x402 payments on Base, with free onboarding tools including dump_risk and kimchi_alert.",
       "Hermes-brasil/hermes-brasil": "This Portuguese-language community project brings together Hermes Agent skills in SKILL.md format with guides for installation, configuration, and use. Its documented n8n and WhatsApp integrations make it a practical starting point for Portuguese-speaking users exploring connected workflows.",
       "nika-open/nika": "Nika describes workflows as code in a language built around four verbs, with a Rust binary. It can check workflows without calling a model, run them with a chosen model, and includes a TypeScript SDK.",
@@ -118,10 +117,11 @@
       "conorbronsdon/agent-skills": "This collection provides skills for tasks including session management, reconciling multiple sessions, worktree recovery, PR review, and skill scaffolding. Skills are installed by copying their directories into an agent’s skills folder; the installer also supports dry runs, updates, status checks, and diffs.",
       "conorbronsdon/demo-gif-skill": "This Claude Code skill helps add reproducible demo GIFs to repository READMEs, using VHS tape files for terminal demos and Playwright scripts for web demos. It includes examples, recording references, and a Python demo checker, and can be installed as a Claude Code skill or Codex plugin.",
       "conorbronsdon/agent-skill-builder": "This project builds and maintains agent skills, with modes for creating new skills, reviewing existing ones, and migrating them. Its validators check structure, links, arguments, and safety-related issues, with tests covering valid and invalid cases.",
-      "tubeagentkit/youtube-transcript-skills": "This YouTube skill fetches video transcripts in available caption languages with timestamps, and can search videos and browse channels and playlists. It also exposes comments, video details, and channel statistics, with support listed for Claude Code, Cursor, Codex, and other runtimes.",
-      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns code, documentation, and developer discourse into instruction files for AI agents that comply with agentskills.io. It cites documented exports to source lines or documentation URLs and records the source commit when cloning a repository, making it a fit for building skills grounded in traceable project material."
+      "armelhbobdad/bmad-module-skill-forge": "BMAD Module Skill Forge turns code, documentation, and developer discourse into instruction files for AI agents that comply with agentskills.io. It cites documented exports to source lines or documentation URLs and records the source commit when cloning a repository, making it a fit for building skills grounded in traceable project material.",
+      "ReinaMacCredy/maestro": "Maestro is a harness for long-running AI agents that supports structured memory, cross-feature learning, and a plan-approve-execute workflow. Its Markdown records can be read without Maestro and capture tests, failures, gaps, and historical observations, with no setup required inside the project.",
+      "tubeagentkit/youtube-transcript-skills": "This Agent Skill fetches YouTube transcripts with timestamps and caption-language options, and can search videos and browse channels, playlists, and comments. It supports Claude Code, Cursor, Codex, and other agent runtimes, making it a way to bring YouTube research into different agent workflows."
     },
-    "generatedAt": "2026-12-30T14:33:09.954Z",
+    "generatedAt": "2026-12-30T19:47:18.022Z",
     "version": 1
   },
   "deployment-options": {
@@ -188,13 +188,13 @@
       "42-evey/evey-setup": "evey-setup helps developers get a hermes-agent stack running with LiteLLM, Ollama, and optional supporting services. It offers plugin selection across six categories and requires Docker Compose v2, Git, and an OpenRouter API key.",
       "Sahil-SS9/hermes-project-stewardship": "hermes-project-stewardship helps Hermes agent fleets manage project ownership by checking project evidence before changes and turning backlog gaps into initiatives. It includes planning and Kanban views, dashboards, and per-project autonomy settings with human approvals.",
       "colbymchenry/codegraph": "Codegraph builds a local, pre-indexed knowledge graph of a project for Hermes Agent and other coding agents. Run `codegraph init` to create the graph; it syncs when files change and supports integrations with multiple coding agents, aiming to reduce token usage and tool calls.",
-      "Javis603/token-monitor": "Token Monitor is a real-time widget for tracking token use, costs, and rate limits across Hermes Agent, Claude Code, Codex, and 59+ other AI coding tools. Historical usage trends, breakdowns, and multi-device sync make it useful for keeping an eye on activity across tools and devices.",
       "hermes-labs-ai/lintlang": "lintlang is a local, deterministic linter for agent instructions, tool definitions, and skills. Its Hermes Agent plugin checks changed files at pre_verify for broken paths, conflicting instructions, and missing tool descriptions; it can also run in CI as a read-only pull request check.",
       "roli-lpci/rule-audit": "rule-audit statically analyzes AI system prompts by parsing them into normative rules and reporting contradictions, coverage gaps, priority ambiguities, and absolute-rule edge cases, without making LLM calls. It produces Markdown, JSON, or summary reports, and supports pre-commit checks for prompt and instruction files.",
       "hashgraph-online/hol-guard": "hol-guard is an open-source antivirus for AI agents that detects secret exposure, destructive operations, prompt injection, and supply-chain risks at runtime. Its CLI and local dashboard support approvals and decision history, while optional Guard Cloud adds team policy and fleet management.",
-      "junhoyeo/tokscale": "tokscale is a CLI tool for tracking token usage across AI coding agents, including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini. Its visualization dashboard gives developers a way to review usage across these tools in one place."
+      "junhoyeo/tokscale": "tokscale is a CLI tool for tracking token usage across AI coding agents, including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini. Its visualization dashboard gives developers a way to review usage across these tools in one place.",
+      "Javis603/token-monitor": "token-monitor is a real-time widget for tracking tokens, costs, and rate limits across more than 60 AI coding tools, including Hermes Agent. It adds historical usage trends and breakdowns by tool, device, model, session, or project, with real-time sync across devices."
     },
-    "generatedAt": "2026-12-30T14:33:13.734Z",
+    "generatedAt": "2026-12-30T19:47:20.613Z",
     "version": 1
   },
   "workspaces-and-guis": {
@@ -228,11 +228,11 @@
       "EKKOLearnAI/ekko-studio": "Ekko Studio is a web dashboard for Hermes Agent with multi-platform AI chat, session management, scheduled jobs, usage analytics, and channel configuration for Telegram, Discord, Slack, and WhatsApp. It stands out with multi-agent and group chat, visual workflows, and listed availability for desktop, web, iOS, and Android.",
       "Eynzof/Hermes-CN-Desktop": "A Windows-first desktop app for Hermes Agent, built with Tauri, TypeScript, and Rust, with support for macOS as well. It combines multi-agent chat and a built-in kanban board with runtime management, diagnostics, and model configuration.",
       "sobadgirl/DayDayOS": "DayDayOS is a workspace-first web and Electron client for Hermes Agent, organizing BOTs, skills, scheduled tasks, and connections in a three-column workspace. Users can manage conversations and project files there, including editing Markdown and database views and previewing multiple file formats.",
-      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent. It lets users switch API providers and manage MCP, Skills, and Prompts, with builds available for Windows, macOS, and Linux.",
       "spacering-net/codeg": "Codeg is a collaborative coding workspace that brings sessions from Hermes and other coding agents into a desktop or self-hosted app. Its canvas arranges chats, files, terminals, and notes, while session search and resume help users pick up past work.",
-      "abundantbeing/hermes-browser-extension": "This browser sidebar extension connects the active browser context to a Hermes Agent runtime, making it a browser-based workspace rather than a standalone desktop or web dashboard. It supports Chromium and Firefox sidebars, connects to local, Hermes Cloud, or remote gateways, and includes agent chats, file attachments, and browser controls."
+      "abundantbeing/hermes-browser-extension": "This browser sidebar extension connects the active browser context to a Hermes Agent runtime, making it a browser-based workspace rather than a standalone desktop or web dashboard. It supports Chromium and Firefox sidebars, connects to local, Hermes Cloud, or remote gateways, and includes agent chats, file attachments, and browser controls.",
+      "farion1231/cc-switch": "CC Switch is a cross-platform manager for Claude Code, Codex, OpenCode, OpenClaw, Gemini CLI, and Hermes Agent, with support for Windows, macOS, and Linux. It belongs in this list as a multi-agent configuration workspace for managing API providers, MCP, Skills, and Prompts."
     },
-    "generatedAt": "2026-12-30T06:53:08.235Z",
+    "generatedAt": "2026-12-30T19:47:24.775Z",
     "version": 1
   }
 }
