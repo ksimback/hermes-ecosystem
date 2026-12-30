@@ -958,6 +958,12 @@ adding-platform-adapters.md § Public helpers for platform plugins
 
 adding-platform-adapters.md § Public helpers for platform plugins
 
+`tools.url_safety`
+
+`create_ssrf_safe_aiohttp_session`
+
+adding-platform-adapters.md § Public helpers for platform plugins
+
 `gateway.platforms._http_client_limits`
 
 `platform_httpx_limits`

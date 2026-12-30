@@ -560,7 +560,7 @@ Close the read-only terminal tab for a background process in the Hermes desktop 
 
 `desktop_preview`
 
-Drive the preview pane beside the chat in the Hermes desktop app: `open` a web URL, localhost dev-server URL, or file path (HTML renders live); `close` the whole pane (omit `url`) or one tab inside it (pass the URL or file path); `read` what the pane currently shows — the in-app Browser's page text (URL + title + rendered text, pageable with `start`/`count`) or a file/artifact tab's identity.
+Drive the preview pane beside the chat in the Hermes desktop app: `open` a web URL, localhost dev-server URL, or file path (HTML renders live); `close` the whole pane (omit `url`) or one tab inside it (pass the URL or file path); `read` the rendered page, web or HTML file (URL, title and text, pageable with `start`/`count`), with the part on your screen and any text you selected; other file and artifact tabs answer identity only.
 
 —
 

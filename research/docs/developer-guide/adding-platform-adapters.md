@@ -435,6 +435,10 @@ Fetch a URL with an existing `aiohttp.ClientSession`, every redirect hop SSRF-ch
 
 `async with gateway.platforms.helpers.ssrf_checked_aiohttp_get(session, url, **get_kwargs) as resp:` (raises `ValueError` on a blocked hop)
 
+An `aiohttp.ClientSession` that validates the address of every direct connection it opens (literal IPs too), so a name that passes `is_safe_url` and then resolves to a private address (DNS rebinding) is refused
+
+`tools.url_safety.create_ssrf_safe_aiohttp_session(**session_kwargs)`: only a proxy connection is exempt, so keep a plain session for your own configured server; raises `SSRFConnectionBlocked` (a `ValueError`) at connect. Fetch through `ssrf_checked_aiohttp_get` so redirects are checked
+
 Own DM/group policy (`dm_policy` / `group_policy` / allowlists)
 
 `from gateway.platforms.access_policy_mixin import OwnAccessPolicyMixin`

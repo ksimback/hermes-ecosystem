@@ -2424,7 +2424,7 @@ Electron desktop app — boot, backend spawn output, and recent Python traceback
 
 `mcp-stderr.log`
 
-stderr of every stdio MCP server, one `starting MCP server` banner per launch
+stderr of every stdio MCP server, credentials masked as in `agent.log`, one `starting MCP server` banner per launch
 
 `update`
 

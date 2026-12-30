@@ -150,7 +150,7 @@ Signal
 
 —
 
-SMS
+SMS (Labs plugin)
 
 —
 
@@ -422,7 +422,7 @@ ntfy
 
 —
 
-Raft
+Raft (Labs plugin)
 
 —
 
@@ -470,7 +470,7 @@ Buzz
 
 —
 
-SimpleX
+SimpleX (Labs plugin)
 
 ✅
 
@@ -520,7 +520,7 @@ flowchart TB
             sl[Slack]
             gc[Google Chat]
             sig[Signal]
-            sms[SMS]
+            sms["SMS (plugin)"]
             em[Email]
             ha[Home Assistant]
             mm[Mattermost]
@@ -1350,11 +1350,11 @@ Signal
 
 Full tools including terminal
 
-SMS
+SMS (Labs plugin)
 
 `hermes-sms`
 
-Full tools including terminal
+Full tools including terminal, from the `sms` Hermes Labs plugin
 
 Email
 
@@ -1446,11 +1446,11 @@ Webhooks
 
 Full tools including terminal
 
-Raft
+Raft (Labs plugin)
 
 `hermes-raft`
 
-Wake-only channel; agent uses Raft CLI for message I/O
+Wake-only channel; agent uses Raft CLI for message I/O, from the `raft` Hermes Labs plugin
 
 ## Operating a multi-platform gateway
 
@@ -1656,7 +1656,7 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 -   [WhatsApp Setup](/docs/user-guide/messaging/whatsapp)
 -   [WhatsApp Business Cloud API Setup](/docs/user-guide/messaging/whatsapp-cloud)
 -   [Signal Setup](/docs/user-guide/messaging/signal)
--   [SMS Setup (Twilio)](/docs/user-guide/messaging/sms)
+-   [SMS (Twilio)](/docs/user-guide/messaging/sms) (Hermes Labs plugin)
 -   [Email Setup](/docs/user-guide/messaging/email)
 -   [Home Assistant Integration](/docs/user-guide/messaging/homeassistant) (plugin catalog)
 -   [Mattermost Setup](/docs/user-guide/messaging/mattermost)
@@ -1675,9 +1675,9 @@ Defaults to `false`. Only platforms whose adapter implements `delete_message` ho
 -   [Microsoft Graph Webhook Listener](/docs/user-guide/messaging/msgraph-webhook)
 -   [LINE Setup](/docs/user-guide/messaging/line)
 -   [ntfy Setup](/docs/user-guide/messaging/ntfy)
--   [SimpleX Chat Setup](/docs/user-guide/messaging/simplex)
+-   [SimpleX Chat](/docs/user-guide/messaging/simplex) (Hermes Labs plugin)
 -   [Open WebUI + API Server](/docs/user-guide/messaging/open-webui)
--   [Raft Setup](/docs/user-guide/messaging/raft)
+-   [Raft](/docs/user-guide/messaging/raft) (Hermes Labs plugin)
 -   [IRC Setup](/docs/user-guide/messaging/irc)
 -   [Buzz Setup](/docs/user-guide/messaging/buzz)
 -   [A2A (Agent-to-Agent) Setup](/docs/user-guide/messaging/a2a)

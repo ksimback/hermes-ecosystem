@@ -379,6 +379,10 @@ Setting **both** `memory_enabled` and `user_profile_enabled` to `false` turns th
 
 With only `memory_enabled: false` (user profile still on), the tool stays — it backs the profile store — but the system prompt swaps the full memory guidance for a narrower profile-only block. The tool schema advertises only the `user` target, and direct or staged writes to disabled `MEMORY.md` are rejected. The inverse configuration advertises only `memory` and rejects `USER.md` writes.
 
+### Repeated and missing recall
+
+Recall from an external provider is not injected again while the model can still see it as the latest word: a fact recalled two turns in a row appears once, a corrected version appears right away, a value that changes back is shown again, the same note under a different heading (or with a changed detail, or nested under a different item) counts as new, a memory block you paste into a message never hides real recall (and an outdated one you paste is followed by the current fact), and an unchanged fact returns after compression drops the turn that showed it. When a turn recalls nothing, `agent.log` (`hermes logs`) says why in one line per turn, for example `Memory recall outcome: honcho=timed_out` (other codes: `recalled`, `no_match`, `truncated`, `skipped_stuck`, `failed`, `refused`, `skipped` for a short turn like "thanks", `already_visible`). The line never includes your message or what was remembered.
+
 ### External recall size
 
 External memory providers return their full prefetched context by default, up to a safety ceiling of 100,000 characters, or 10× `hooks.output_spill.max_chars` when you set that and it is more; recall above that still spills so a runaway provider can't overflow the context window. `memory.prefetch_spill_enabled: true` opts the active agent into replacing oversized recall with a head/tail preview and a file path. This can reduce replayed context, but the relevance-ranked middle is no longer immediately visible to the model. Prefer your provider's own recall budget when available.
