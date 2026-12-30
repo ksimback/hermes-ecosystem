@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction.",
+  "description": "LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides tools for agents to recover exact details after compaction. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-29T20:13:13.000Z",
+  "dateModified": "2026-12-30T06:45:41.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 927
+    "userInteractionCount": 929
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -129,11 +129,11 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 927</span>
+    <span class="stars">★ 929</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to search stored conversations and recover exact details after compaction.</p>
+    <p class="summary-text">LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides tools for agents to recover exact details after compaction. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.</p>
     <ul class="summary-highlights">
-      <li>Preserves raw messages in a local SQLite store.</li>
-      <li>Uses a DAG-based context engine.</li>
-      <li>Includes tools for searching and recovering conversation details.</li>
+      <li>SQLite-backed message storage</li>
+      <li>DAG-based context engine</li>
+      <li>Includes Hermes and Claude Code integrations</li>
     </ul>
   </div>
 </section>
@@ -342,7 +342,7 @@ Two opt-ins discard content by design: durable sensitive-pattern redaction (<cod
 <li><strong>Summary DAG</strong> - builds depth-aware summary nodes over compacted history</li>
 <li><strong>Bounded recovery</strong> - pages raw messages, child summaries, and externalized
 payloads instead of dumping everything into the prompt</li>
-<li><strong>Agent tools</strong> - <code>lcm_grep</code>, <code>lcm_recall</code>, <code>lcm_compute</code>, <code>lcm_compile_evidence</code>, <code>lcm_evidence_pack</code>, <code>lcm_retrieve</code>, <code>lcm_recent</code>, <code>lcm_load_session</code>,
+<li><strong>Agent tools</strong> - <code>lcm_grep</code>, <code>lcm_recall</code>, <code>lcm_compute</code>, <code>lcm_compile_evidence</code>, <code>lcm_evidence_pack</code>, <code>lcm_recent</code>, <code>lcm_load_session</code>,
 <code>lcm_describe</code>, <code>lcm_expand</code>, <code>lcm_expand_query</code>, <code>lcm_status</code>, <code>lcm_inspect</code>,
 and <code>lcm_doctor</code></li>
 <li><strong>Source-aware retrieval</strong> - filters raw rows and summaries by descendant
@@ -387,9 +387,7 @@ separate proof planes; do not describe an arbitrary <code>main</code> checkout a
 installed stable product.</p>
 <p>Releases are cut from a <code>release/*</code> branch, so the version a <code>main</code> checkout reports
 (<code>plugin.yaml</code>) can be older than the latest release. Verify a release by its tag and commit.
-The manifest declares 14 tools; runtime discovery advertises 13 by default.
-<code>LCM_ADAPTIVE_RETRIEVAL_ENABLED</code> adds <code>lcm_retrieve</code>: 14 with it on,
-unless <code>LCM_DISABLED_TOOLS</code> hides tools.</p>
+The manifest and runtime discovery list 13 tools. <code>LCM_DISABLED_TOOLS</code> can hide any of them.</p>
 <p>Every compaction LCM-X starts today runs on the turn thread, so the user waits
 for it. LCM-X can also prepare summaries in the background and publish them
 at the threshold (#787); this is off by default (<code>LCM_BACKGROUND_LEAF_PREP_ENABLED</code>).
@@ -519,13 +517,13 @@ needs <code>/lcm embed warmup</code>. See <a href="https://github.com/electricsh
 <li>tool list includes <code>lcm_grep</code>, <code>lcm_recall</code>, <code>lcm_recent</code>,
 <code>lcm_load_session</code>, <code>lcm_describe</code>, <code>lcm_expand</code>, <code>lcm_expand_query</code>,
 <code>lcm_compute</code>, <code>lcm_compile_evidence</code>, <code>lcm_evidence_pack</code>,
-<code>lcm_status</code>, <code>lcm_inspect</code>, and <code>lcm_doctor</code> (13 by default)</li>
+<code>lcm_status</code>, <code>lcm_inspect</code>, and <code>lcm_doctor</code> (13 tools)</li>
 <li>the normal available-skills index includes <code>hermes-lcm</code>; current hosts can
 also resolve the explicit plugin-qualified skill <code>hermes-lcm-x:hermes-lcm</code></li>
 </ul>
-<p>On the <code>main</code> line, output with <code>LCM_ADAPTIVE_RETRIEVAL_ENABLED=true</code> is:</p>
+<p>On the <code>main</code> line, the plugin list shows:</p>
 <pre><code class="language-text">Plugins (1):
-  ✓ hermes-lcm-x v0.30.0 (14 tools)
+  ✓ hermes-lcm-x v0.30.0 (13 tools)
 
 Provider Plugins:
   Context Engine: lcm-x
@@ -702,7 +700,7 @@ ships docs images, large test modules, and benchmark tooling with the plugin.</l
 maintainer skills and config examples that reference <code>AGENTS.md</code>,
 <code>config.yaml</code>, or loopback endpoints.</li>
 </ul>
-<p><code>hermes plugins validate</code> also warns that the 14 <code>provides_tools</code> are not
+<p><code>hermes plugins validate</code> also warns that the 13 <code>provides_tools</code> are not
 registered by <code>register()</code>: LCM-X serves its tools through the context-engine
 tool schemas (<code>ContextEngine.get_tool_schemas</code>), which is the intended path.</p>
 <h3 id="readme-commands-and-tools">Commands and tools</h3>
@@ -710,10 +708,7 @@ tool schemas (<code>ContextEngine.get_tool_schemas</code>), which is the intende
 <p>Use these tools for recall after compaction; their default scopes differ
 (see <a href="#readme-retrieval-contract">Retrieval contract</a>). Use Hermes <code>session_search</code>
 for cross-session history outside the LCM database.</p>
-<p>Both host paths hide <code>lcm_retrieve</code> until <code>LCM_ADAPTIVE_RETRIEVAL_ENABLED=true</code>. The other 13
-schemas remain advertised by default. <code>LCM_DISABLED_TOOLS</code> hides any named
-tool, including a flag-enabled tool. Restart after changing the loaded flags.
-The manifest still declares all 14 tools.</p>
+<p>Both host paths advertise 13 tools. <code>LCM_DISABLED_TOOLS</code> hides any named tool.</p>
 <table>
 <thead>
 <tr>
@@ -731,7 +726,7 @@ The manifest still declares all 14 tools.</p>
 </tr>
 <tr>
 <td><code>lcm_compute</code></td>
-<td>Execute supported dates, distinct counts, compatible-unit sums, directed/absolute differences, ordering, and latest-state operations over exact cited evidence. Planning, arithmetic, and trace verification are dependency-free and provider-neutral; ambiguous or incomplete inputs fail closed.</td>
+<td>Execute supported dates, distinct counts, compatible-unit sums, directed/absolute differences, and ordering over exact cited evidence. Planning, arithmetic, and trace verification are dependency-free and provider-neutral; ambiguous or incomplete inputs fail closed.</td>
 </tr>
 <tr>
 <td><code>lcm_compile_evidence</code></td>
@@ -740,10 +735,6 @@ The manifest still declares all 14 tools.</p>
 <tr>
 <td><code>lcm_evidence_pack</code></td>
 <td>Hydrate and validate bounded baseline exact refs in the same <code>lcm.db</code>, repair only unique in-window quote spans, preserve occurrence/observation time separation, and optionally emit an immutable canonical computation trace without prose.</td>
-</tr>
-<tr>
-<td><code>lcm_retrieve</code></td>
-<td>Opt-in bounded controller for one continuous answerer tool turn. It tracks typed evidence slots, permits at most three targeted calls to existing retrieval tools, accepts only exact observed refs, caps the evidence context, and can finish through <code>lcm_compute</code>. It persists evidence views and traces, never final prose.</td>
 </tr>
 <tr>
 <td><code>lcm_recent</code></td>
@@ -886,7 +877,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
-        <div class="stars">★ 71.1K</div>
+        <div class="stars">★ 71.2K</div>
         <div class="name"><span class="org">mem0ai /</span> mem0</div>
       </a>
       <a class="related-row" href="/projects/volcengine/OpenViking">

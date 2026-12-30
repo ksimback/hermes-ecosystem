@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>abundantbeing/hermes-browser-extension — Hermes Agent Workspaces &amp; GUIs | Hermes Atlas</title>
-<meta name="description" content="Hermes Browser Extension is a Chromium side panel or Firefox sidebar for connecting to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a…">
+<meta name="description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime. It can connect to a local…">
 <link rel="canonical" href="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:title" content="abundantbeing/hermes-browser-extension — Hermes Atlas">
-<meta property="og:description" content="Hermes Browser Extension is a Chromium side panel or Firefox sidebar for connecting to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a…">
+<meta property="og:description" content="Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime. It can connect to a local…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension#software",
   "name": "hermes-browser-extension",
-  "description": "Hermes Browser Extension is a Chromium side panel or Firefox sidebar for connecting to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It can provide browser context to chats and includes features such as agent switching, file attachments, tab screenshots, session controls, and configurable Hermes Control, with some capabilities varying by connection and browser.",
+  "description": "Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime. It can connect to a local gateway, Hermes Cloud, or a self-hosted remote API or dashboard, and includes chats, agent selection, file attachments, and browser-control features with transport-specific limits.",
   "url": "https://hermesatlas.com/projects/abundantbeing/hermes-browser-extension",
   "codeRepository": "https://github.com/abundantbeing/hermes-browser-extension",
   "applicationCategory": "DesktopEnhancementApplication",
@@ -56,13 +56,13 @@
     "name": "abundantbeing",
     "url": "https://github.com/abundantbeing"
   },
-  "dateModified": "2026-12-29T17:25:39.000Z",
+  "dateModified": "2026-12-30T00:39:22.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 1971
+    "userInteractionCount": 1976
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>JavaScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Hermes Browser Extension is a Chromium side panel or Firefox sidebar for connecting to the Hermes Agent runtime through a local gateway, Hermes Cloud, or a self-hosted remote gateway. It can provide browser context to chats and includes features such as agent switching, file attachments, tab screenshots, session controls, and configurable Hermes Control, with some capabilities varying by connection and browser.</p>
+    <p class="summary-text">Hermes Browser Extension is a Chromium side panel and Firefox sidebar for connecting browser context to the Hermes Agent runtime. It can connect to a local gateway, Hermes Cloud, or a self-hosted remote API or dashboard, and includes chats, agent selection, file attachments, and browser-control features with transport-specific limits.</p>
     <ul class="summary-highlights">
-      <li>Connects to local, cloud, or self-hosted Hermes gateways</li>
-      <li>Supports agent switching, group chats, and file attachments</li>
-      <li>Offers tab screenshots and configurable tab control</li>
+      <li>Supports Chromium and Firefox sidebars.</li>
+      <li>Connects to local, Hermes Cloud, or remote gateways.</li>
+      <li>Includes agent chats, file attachments, and browser controls.</li>
     </ul>
   </div>
 </section>
@@ -170,11 +170,15 @@
 <p>Created by <strong>Jon Komet</strong> (<code>@abundantbeing</code>). Community extension for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> by <a href="https://nousresearch.com">Nous Research</a>. MIT licensed.</p>
 </blockquote>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-demo.gif" alt="Hermes Browser Extension demo showing the side panel reading browser context and composing a Hermes prompt" width="100%" loading="lazy" decoding="async">
+  <a href="https://github.com/abundantbeing/hermes-browser-extension/releases/download/v0.5.0/hermes-browser-extension-v0.5.0-launch.mp4"><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-launch.webp" alt="The v0.5.0 launch video: the new look, the agent menu, all your chats in one place, and the pull requests that went into the release" width="800" loading="lazy" decoding="async"></a>
 </p>
 
 <p align="center">
-  <strong>v0.4.2 · Chromium and Firefox · Local / Hermes Cloud / Remote · Full Hermes runtime tools</strong>
+  <a href="https://github.com/abundantbeing/hermes-browser-extension/releases/download/v0.5.0/hermes-browser-extension-v0.5.0-launch.mp4">Get the full video with sound</a>
+</p>
+
+<p align="center">
+  <strong>v0.5.0 · Chromium and Firefox · Local / Hermes Cloud / Remote · Full Hermes runtime tools</strong>
 </p>
 
 <p align="center">
@@ -204,61 +208,106 @@
 <h3 id="readme-what-it-is">What it is</h3>
 <p>Hermes Browser Extension is not a browser chatbot. It is a Chromium side panel or Firefox sidebar for the real Hermes Agent runtime. Hermes Control is complete on Chromium and restricted on Firefox, where it can read pages, open addresses and manage tabs but cannot click or type (<a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/firefox.md">what works on Firefox</a>). Choose a local gateway, attach to a signed-in Hermes Cloud agent tab, or connect to a self-hosted remote API/dashboard. Local and remote API connections can use the models, tools, skills, sessions, memory, and MCP servers already configured in Hermes; Cloud and dashboard-ticket connections keep automatic page context off until you approve <strong>Share page context with this connection</strong> for that exact verified connection (explicit file and image attachments still send). Hermes Control on those transports needs a gateway that supports <code>browser.controller.register</code> over the dashboard socket; it cannot use the plugin's HTTP Control routes.</p>
 <ul>
-<li><strong>Bot Mode</strong> brings your Hermes agent roster into the panel: switch agents, edit profiles, and run group chats where several agents reply in one room. <strong>Current group-chat limitation:</strong> page-context delivery is not yet reliable; do not assume group bots can see the active page. Hermes Control is not shown in group chats. Individual bot chats retain their existing page-context and control behavior. Chat-only and remote group turns do not capture page context.</li>
-<li><strong>File attachments</strong> show one card per file per message. Open previews the file, Open on computer reveals the original file's containing folder through local Hermes, and Save downloads a copy.</li>
-<li><strong>Tab screenshot</strong> stages the visible, approved page as an image attachment when you choose it from the attachment menu. Screenshots are never captured automatically.</li>
+<li><strong>A new look, with Classic one click away.</strong> Rounded surfaces, your messages as bubbles on the right, flat replies under the agent's avatar and name, and a glass composer whose dithered rim lights up as you type. <strong>Settings &gt; Appearance &gt; Panel style</strong> switches between <strong>New look</strong> and <strong>Classic</strong> at any time; first-time setup lets you pick one with a drawn preview of each, and existing users see a one-time notice that offers the switch back. Settings keeps its category layout in both.</li>
+<li><strong>Pick any agent from the top left.</strong> The agent's face in the new look, or the Hermes wing in Classic, opens a searchable agent menu that lists every agent on every saved connection, the connected one first. Choose an agent, then <strong>Bot chat</strong> (that agent's own chat) or <strong>Regular session</strong> (a new chat on that agent). The three dots beside an agent open <strong>Edit profile</strong>, and <strong>New agent</strong> and <strong>Manage connections</strong> sit at the bottom of the menu. An agent on another connection switches the connection first and opens once it has loaded. In Classic the wing stays still until you point at it, gives a short hint, and flaps with a dithered trail in your theme's colours when clicked.</li>
+<li><strong>Tools in the + menu.</strong> The + button opens a drawer attached to the composer: Files, Folders, Images, <strong>Screenshot</strong> and <strong>Comment on page</strong>, then the tools (commands, Hermes Control, threads and the <strong>Chat only</strong> switch), so the composer is the last thing in the panel. Send with the arrow in the composer or Enter. While Chat only is on, the + button carries a mark.</li>
+<li><strong>Every agent has a Bot chat.</strong> Every agent on your Hermes has its own Bot chat, listed with its model in the <strong>Bot chats</strong> tab of Chats and groups; Settings &gt; Agents &amp; Bot chats keeps roster density, animated avatars and cron jobs. There is no Bot Mode switch or button any more. Run group chats where several agents reply in one room. <strong>Current group-chat limitation:</strong> page-context delivery is not yet reliable; do not assume group bots can see the active page. Hermes Control is not shown in group chats. Individual bot chats retain their existing page-context and control behavior. Chat-only and remote group turns do not capture page context.</li>
+<li><strong>Chats and groups.</strong> In the new look, the <strong>Chats and groups</strong> button in the header opens a sheet with three tabs: <strong>Sessions</strong>, grouped by day with each session's source and time and a menu of session options, <strong>Bot chats</strong>, and <strong>Group chats</strong>, with a <strong>New group chat</strong> button. All can be searched. Inside a group chat the top-left button shows the group's agents and name. Classic keeps its session list in the header.</li>
+<li><strong>Replies show their work.</strong> In the new look each reply carries the agent's avatar and name, a folded <strong>Thought</strong> row with a one-line preview, and tool rows with each call's target, status and how long it took. The footer under a reply shows the time, a running timer while the agent works (Classic shows it too), Copy, Read aloud and <strong>Branch chat</strong>, which opens a copy of the chat from the latest reply on gateways that can copy a session (not in Bot Chats or group chats). Footer buttons are pixel icons with tooltips.</li>
+<li><strong>File attachments</strong> show one card per file per message. <strong>Preview</strong> opens the file in a sheet inside the panel: Markdown formatted, text, code, CSV and JSON as text, PDFs and images in place, video and audio with controls, and HTML without its scripts. From the preview you can <strong>Open in new tab</strong>, put the file in a <strong>Split view</strong> beside this window, <strong>Open on computer</strong> (reveal it in its folder through local Hermes) or <strong>Save</strong> a copy. Files you send open in the same preview. Two file paths in one sentence both get a card.</li>
+<li><strong>Video generation card.</strong> While Hermes makes a video with <code>video_generate</code>, the reply shows a card shaped to the requested aspect ratio, with a film strip and an elapsed clock. When the video is ready the card becomes the player, with <strong>Open in new tab</strong> and <strong>Save video</strong>; if the call fails, the card says why. A reopened chat shows the same player.</li>
+<li><strong>Screenshot</strong> in the + menu offers <strong>Snap region</strong> (drag a box on the page; Esc or right-click cancels), <strong>Snap visible tab</strong> and <strong>Snap full page</strong> (the page is scrolled and stitched, then put back where it was; very long pages are attached in up to four parts or stop at about 16,000 pixels). The picture is staged as an image attachment only when you choose it. Screenshots are never captured automatically.</li>
 <li><strong>Hermes Control</strong> sets which tabs Hermes may operate: This tab, Selected tabs, or a Task set of tabs you pick explicitly.</li>
-<li><strong>Live sessions</strong>: running chats are highlighted in Sessions. On gateways that expose live sessions, reopen a working chat to follow its reply and tool activity. Supported live sessions offer Steer, Queue, and Stop instead of idle send controls, and steers sent from another client appear in the followed transcript. On gateways with session authority, chats running in the CLI, Desktop or another window are listed too, and Stop is aimed at the run it was started for.</li>
+<li><strong>Live sessions</strong>: running chats are highlighted in Sessions. On gateways that expose live sessions, reopen a working chat to follow its reply and tool activity. Supported live sessions offer Steer, Queue, and Stop instead of idle send controls, and steers sent from another client appear in the followed transcript. On gateways with session authority, chats running in the CLI, Desktop or another window are listed too, and Stop is aimed at the run it was started for. Chats from Hermes Desktop, the TUI and the CLI continue in the panel over the Hermes Web socket when it is reachable; where the panel cannot send into a chat another Hermes app started, the chat opens read only with <strong>Start a new chat</strong>.</li>
+<li><strong>Hermes Web</strong> opens the Webapp served by your gateway, on the chat you are in when that chat already has a reply.</li>
 <li><strong>Projects</strong>: on a dashboard connection to a gateway with session authority, the sessions drawer has a Recents | Projects strip. List projects, open one, start a session in its folder, create a project from a folder path on the machine running Hermes, or move a session to another project or folder. Where the gateway cannot do this, the tab says why and Recents keeps working.</li>
-<li><strong>Response style and chat layout</strong>: Vivid UI (cards, tables and charts when they help), Rich text or Plain text, with bubbles on both sides or for your messages only. First-time setup walks through theme, font, style and layout, and ends with Connect to Hermes. Settings &gt; Appearance &amp; Themes can run it again. See <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/haui-v1.md">guides/haui-v1.md</a>.</li>
+<li><strong>Response style and chat layout</strong>: Vivid UI (cards, tables and charts when they help), Rich text or Plain text, with bubbles on both sides or for your messages only. First-time setup walks through language, look (New look or Classic), theme, font, style and layout, and ends with Connect to Hermes. Settings &gt; Appearance &amp; Themes can run it again. See <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/haui-v1.md">guides/haui-v1.md</a>.</li>
 <li><strong>Context</strong>: each session's own context window, read from the gateway, with a ring in the composer. On gateways with session authority, Compact context replaces older messages with a summary and reads the session back before it says it worked.</li>
 <li><strong>Capability states</strong>: Settings &gt; About &amp; Diagnostics shows what this connection can do (available, cached, unsupported and so on), with the reason, source and age, and the support report prints the same rows.</li>
 <li><strong>Tool activity</strong>: a compact expandable list keeps calls out of the reply. Inspect individual calls, close the list without hiding thinking, and keep your place while activity updates.</li>
 <li><strong>Message tools</strong>: Copy, Edit, and Restore checkpoint on supported turns, with day dividers, message times, and theme-aware bubbles. History refreshes keep the current question in place when Hermes merges older and newer turns, without hiding genuine repeated messages.</li>
-<li><strong>Reasoning effort</strong>: a slider with tick marks, or buttons if you prefer. The choice is remembered. In a group chat each bot keeps its own effort.</li>
+<li><strong>Reasoning effort</strong>: choose the picker in <strong>Settings &gt; Models &gt; Effort picker</strong>: the Line slider, five drawn sliders (Sparks, Wave, Dither, Bars and Stars) that grow livelier as effort rises, or Buttons. The drawn sliders follow your theme and hold still with reduced motion. The choice is remembered. When Hermes 1.0.6 or later says the selected model and route offer GPT-6.3 Astra's <strong>Persistent</strong> reasoning, Persistent is the top level; on a model without it the panel sends Ultra. In a group chat each bot keeps its own effort.</li>
 <li><strong>Hermes Assist</strong> drafts beside supported text composers and never sends, posts, or submits for you. Its button beside a writing field carries the icon you pick in Settings &gt; Hermes Assist (the wing, the staff or the Nous girl) and follows the page's light or dark theme.</li>
-<li><strong>Read aloud</strong>: every finished reply has a speaker button beside Copy that reads the answer only, and only when you press it. It uses your Hermes profile's voice when the dashboard is reachable on this computer, and the browser's own voice otherwise.</li>
-<li><strong>Saved connections</strong>: keep several gateways under Settings &gt; Connections and switch between them from cards.</li>
-<li><strong>Page comments</strong>: pick an element, write a note, and queue pins beside Ask Hermes.</li>
+<li><strong>Read aloud</strong>: every finished reply has a speaker button that reads the answer only, and only when you press it. It uses your Hermes profile's voice when the dashboard is reachable on this computer, and the browser's own voice otherwise.</li>
+<li><strong>Saved connections</strong>: keep several gateways of any kind under Settings &gt; Connections and switch between them from cards. Hermes on this computer, on a VPS or tailnet, and on Hermes Cloud can sit side by side, several of each. <strong>Add connection</strong> finds Hermes the way Connect to Hermes does, names it for you, and will not save the same Hermes twice.</li>
+<li><strong>Page comments</strong>: <strong>Comment on page</strong> in the + menu puts an overlay on the page: click or drag to leave a numbered comment, or switch to <strong>Pick</strong> to attach elements without a note (arrow keys move to the parent or child element); a comment left blank attaches the element too. Pins stay on the page, password and payment fields cannot be picked, and pages without page access or that you excluded refuse the overlay. The comments wait in a small pill above the composer that opens as a drawer, where you edit, focus and remove them and <strong>Send all</strong> to Hermes. What a comment carries from the page reaches Hermes marked as untrusted page content.</li>
 <li><strong>Settings</strong>: a category home opens one section at a time, with Back navigation, edited-category markers, and direct links from related controls.</li>
-<li><strong>Appearance</strong>: Light, Dark, or System mode, twelve themes, text zoom, and a font list. Everforest has forest greens and warm parchment; Classic Hermes has amber gold and navy; Anti-Nous has crimson, navy reading panels, and fine gold trim. Nous Light keeps its white shell and Nous Blue accents. Centered background artwork changes when you open the panel and scales with its width; sidecar illustrations rotate independently.</li>
+<li><strong>Appearance</strong>: Light, Dark, or System mode, twelve themes, text zoom, and a font list. Everforest has forest greens and warm parchment; Classic Hermes has amber gold and navy; Anti-Nous has crimson, navy reading panels, and fine gold trim. Nous Light keeps its white shell and Nous Blue accents. <strong>Background</strong> turns the artwork behind the chat on or off, and picks <strong>Shuffle</strong> (a new picture each time the panel opens), one of the built-in pictures, or your own upload (PNG, JPG, WebP or GIF up to 8 MB, kept on this device). A <strong>Dither overlay</strong> draws a pixel pattern over it in your theme's colours, in eight styles (Bayer, Halftone, Scanline, Grain, Aurora, Rain, Ripple and Stars), with <strong>Motion</strong> or <strong>Still</strong>; it pauses while the panel is hidden and stays still when your system asks for less motion. A live preview shows the result. <strong>Activity packs</strong> (Cobalt Matrix, Signal Minimal and Pixel Pulse) play on every loading screen and, unless you pick Kaomoji, in the thinking bubble while Hermes works.</li>
+<li><strong>Pixel icons</strong>: icon-only buttons across the panel use the pixel icon set, each with a translated name and a hover tooltip.</li>
 </ul>
 <p>The full list of changes per version lives in the <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/CHANGELOG.md">changelog</a> and the <a href="https://github.com/abundantbeing/hermes-browser-extension/releases">releases</a>.</p>
 <h3 id="readme-visual-tour">Visual tour</h3>
-<p>Screenshots use the Mono theme in Dark mode.</p>
+<p>Screenshots use the Nous theme in Dark mode, with mock agents and files. The file card, preview and video shots show the Classic panel style; they work the same in the new look.</p>
 <table>
 <thead>
 <tr>
-<th>Side panel</th>
-<th>Bot chats</th>
-<th>Edit a bot</th>
+<th>New look</th>
+<th>Classic</th>
+<th>Agent menu</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-sidepanel.png" alt="Hermes Browser Extension side panel in Mono Dark, summarizing the pinned page in three bullets and then in two lines" width="300" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-bot-chats.png" alt="Bot Mode group chat where four agents each answer one question in the Launch Room" width="300" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-bot-profile.png" alt="Bot Mode profile editor with avatar, display title, and description" width="300" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-new-look-chat.png" alt="The new look: the agent's face at the top left, plain header icons, the user's message as a bubble on the right, a flat reply from Hermes with its model, and the composer at the bottom" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-classic-look.png" alt="The same chat in the Classic panel style, with the Hermes wing and the session list at the top, square buttons and the reply in a bordered card" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-agent-menu.png" alt="The agent menu with a search box, the agents Hermes, Scout, Ledger and Muse under the connected Home connection, Atlas and Quill under a second saved connection, and New agent and Manage connections at the bottom" width="260" loading="lazy" decoding="async"></td>
 </tr>
 <tr>
-<td>Theme settings</td>
-<td>Local agents</td>
-<td>Hermes Control</td>
+<td>Chats and groups</td>
+<td>Group chat</td>
+<td>Choose your look in setup</td>
 </tr>
 <tr>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-theme-settings.png" alt="Appearance settings with text zoom, language, font, color mode, and built-in theme previews" width="300" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-local-agents.png" alt="Agent Profile settings listing the verified agents from the connected gateway" width="300" loading="lazy" decoding="async"></td>
-<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-control.png" alt="Hermes Control dialog with an on light, tab scope, and the Apply, Turn off and Pause controls" width="300" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-chats-and-groups.png" alt="The Chats and groups sheet on its Sessions tab, with Bot chats and Group chats tabs, search, the agent's Bot chat on top, and sessions grouped by day with their source and message count" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-group-chat.png" alt="A group chat named Launch crew with the group's agents and name at the top left, a message that mentions Scout and Muse, and replies from Scout, Muse and Hermes with their models" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-setup-look.png" alt="First-time setup, the Choose your look step, with drawn previews of the New look and Classic" width="260" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>File cards</td>
+<td>File preview</td>
+<td>Video generation</td>
+</tr>
+<tr>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-file-cards.png" alt="A reply naming three files, each with a one-row file card with Preview, Open in new tab, Open on computer and Save icon buttons; the archive has no Open button" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-file-preview.png" alt="A Markdown file shown formatted in the preview sheet, with Open in new tab, Split view, Open on computer, Save and Close buttons in its header" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-video-card.png" alt="A finished video_generate call: the reply's card has become a video player with the file name, the 16:9 ratio, and Open in new tab, Open on computer and Save buttons" width="260" loading="lazy" decoding="async"></td>
+</tr>
+<tr>
+<td>Background with a dither</td>
+<td>Background settings</td>
+<td>Activity pack loading screen</td>
+</tr>
+<tr>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-background-dither.png" alt="A chat in the new look with the caduceus background artwork and the Halftone dither drawn over it" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-background-settings.png" alt="Settings, Background: Backgrounds on or No background cards, a live preview, the Background image switch, Shuffle, the built-in pictures and Upload, and the Dither overlay switch" width="260" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-loading-activity-pack.png" alt="The new look starting a new session: the activity pack's pixel loader centered on the panel with Starting a new session and Warming up" width="260" loading="lazy" decoding="async"></td>
 </tr>
 </tbody></table>
+<p><strong>Page comments.</strong> Comment mode on a page, with numbered pins, and the comments in the drawer above the composer, ready to send.</p>
+<table>
+<thead>
+<tr>
+<th>On the page</th>
+<th>In the panel</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-page-comments.png" alt="A pricing page with the comment toolbar (Comment, Pick, the list, Send all and Done), two numbered pins on the Team plan, and the picker outlining the next element" width="520" loading="lazy" decoding="async"></td>
+<td><img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-comment-drawer.png" alt="The Page comments drawer above the composer listing each comment with its note, a snapshot of the element, focus, edit and remove buttons, and Send all" width="260" loading="lazy" decoding="async"></td>
+</tr>
+</tbody></table>
+<p><strong>Effort picker.</strong> One of the drawn styles, Sparks, set to High:</p>
+<img src="https://raw.githubusercontent.com/abundantbeing/hermes-browser-extension/HEAD/assets/readme/hermes-browser-v050-effort-sparks.png" alt="The effort picker drawn in the Sparks style at Extra high, with Slider and Buttons switches" width="400" loading="lazy" decoding="async">
+
 <h3 id="readme-requirements">Requirements</h3>
 <ul>
 <li>Hermes Agent installed and working, with its API server key set (<code>API_SERVER_KEY</code>, 16 or more characters). Hermes Cloud instead needs a signed-in HTTPS agent tab.</li>
+<li>Hermes Agent 0.22 or later. The extension and its plugin were checked against the routes and plugin API of Hermes 1.0.6 through 1.1.1 (the newest release) and <code>main</code>, and the tests run them against simulated Hermes 0.22.5, 0.23.5, 1.0.6, 1.0.7, 1.0.8 and 1.1.1 gateways. Persistent effort for GPT-6.3 Astra needs Hermes 1.0.6 or later. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/agent-setup.md#1-find-out-where-hermes-runs-which-version-and-which-browser">guides/agent-setup.md</a> has the table of what each version needs.</li>
 <li>Chrome, Edge, Brave, Comet, or another Chromium browser with Side Panel API support (Chrome 116+), or Firefox 142+ from <a href="https://addons.mozilla.org/firefox/addon/hermes-browser-extension/">AMO</a>, the Mozilla Add-ons listing.</li>
 <li>Node.js 20+ to build the Chromium extension from source. <code>npm run build:firefox</code> is for local/dev Firefox builds only.</li>
 <li>For Hermes Control on current Hermes: the extension's Hermes plugin (one command, below).</li>
 </ul>
 <h3 id="readme-firefox-scope">Firefox scope</h3>
-<p>Hermes Browser Extension on Firefox is a chat-and-context client with a restricted Hermes Control: pairing, the sidebar (declared with <code>sidebar_action</code>, not the Chromium side panel), streaming replies, attachments, and page-context capture all work, and Hermes Control can read the page, open addresses, scroll, take a screenshot you allow, and list, open, switch and close tabs. Firefox has no equivalent to Chromium's <code>debugger</code> API, so the Firefox package omits that permission, and that means no trusted input (no clicks, typing or key presses) and no control of controls inside frames on Firefox. Hermes Control says so when it is asked for one of those, and Settings &gt; About &amp; Diagnostics lists every Firefox limit before you start a task. The newer panel screens (first-time setup, Projects, capability states, Compact context) use no Chromium-only API, but they were not exercised in the Firefox sidebar for this release.</p>
+<p>Hermes Browser Extension on Firefox is a chat-and-context client with a restricted Hermes Control: pairing, the sidebar (declared with <code>sidebar_action</code>, not the Chromium side panel), streaming replies, attachments, and page-context capture all work, and Hermes Control can read the page, open addresses, scroll, take a screenshot you allow, and list, open, switch and close tabs. Firefox has no equivalent to Chromium's <code>debugger</code> API, so the Firefox package omits that permission, and that means no trusted input (no clicks, typing or key presses) and no control of controls inside frames on Firefox. Hermes Control says so when it is asked for one of those, and Settings &gt; About &amp; Diagnostics lists every Firefox limit before you start a task. The newer panel screens (first-time setup, Projects, capability states, Compact context) use no Chromium-only API, but they were not exercised in the Firefox sidebar. The same holds for the v0.5.0 screens (the new look, the agent menu, the history sheet, file preview, the video card, backgrounds and page comments): their screenshots and checks were made in Chromium.</p>
 <p>If you need Hermes to click or type on your behalf, load the extension in Chrome, Edge, Brave, or another Chromium browser. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/firefox.md">guides/firefox.md</a> has the table of what is supported, limited, experimental and unavailable on each surface, and why; the general compatibility matrix is in <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/connection-guide.md">guides/connection-guide.md</a>.</p>
 <h3 id="readme-hermes-control">Hermes Control</h3>
 <p>Hermes Control lets Hermes operate a tab you attach. It is opt-in and off until you turn it on. It is complete on Chromium; Firefox has a restricted version (no clicks, typing or frame control, see <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/firefox.md">guides/firefox.md</a>).</p>
@@ -273,7 +322,7 @@
 <li><strong>Frames are read and judged again at action time.</strong> Hermes can reach controls inside same-site frames of an attached page, such as a live chat box. A frame on a restricted page is never read, and a click, type or hover is refused if the frame it would land in has moved to a restricted address since the page was read or is covered by one. Frames from another site, which Chrome runs in their own process, are not read or acted on.</li>
 </ul>
 <h3 id="readme-quick-start">Quick start</h3>
-<p>There are four steps. Step 1 happens on the machine that runs Hermes; the rest happen in your browser. If Hermes runs anywhere other than this computer, follow <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/connection-guide.md">guides/connection-guide.md</a> for the address to use. That covers another machine, WSL, Docker, Tailscale, an SSH tunnel, a reverse proxy and named profiles.</p>
+<p>There are four steps. Step 1 happens on the machine that runs Hermes; the rest happen in your browser. <strong>Skip step 1 if you sign in</strong> with Hermes Web, a Hermes dashboard or Hermes Cloud: those need no key. If Hermes runs anywhere other than this computer, see <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/connection-guide.md">guides/connection-guide.md</a> for the address to use. That covers another machine, WSL, Docker, Tailscale, an SSH tunnel, a reverse proxy and named profiles.</p>
 <h4 id="readme-1-give-hermes-an-api-key">1. Give Hermes an API key</h4>
 <p>Hermes serves the API the extension talks to once <code>API_SERVER_KEY</code> is set. It refuses a key shorter than 16 characters, even on <code>127.0.0.1</code>.</p>
 <ol>
@@ -334,12 +383,16 @@ npm run build
 <p>The Firefox add-on 0.4.1 still sends the <code>Origin</code> header. If its first message is refused with a 403, add the origin the panel names to <code>API_SERVER_CORS_ORIGINS</code>; see <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/connection-guide.md#if-a-message-is-refused-with-a-403">If a message is refused with a 403</a>.</p>
 <h4 id="readme-3-connect">3. Connect</h4>
 <ol>
-<li>In the side panel, finish first-time setup and choose <strong>Manual setup</strong> on its last step. Later, use <strong>Settings &gt; Connections &gt; Add</strong>.</li>
-<li>Choose <strong>Local gateway</strong> (this computer), enter <code>http://127.0.0.1:8642</code> and paste the key from step 1.</li>
-<li>Click <strong>Test connection</strong>, then <strong>Save settings</strong>.</li>
+<li>In the side panel, press <strong>Connect to Hermes</strong> and choose where your Hermes runs:<ul>
+<li><strong>This computer:</strong> the panel finds it on its own.</li>
+<li><strong>Another computer:</strong> enter its Tailscale name, IP address or web address. You don't need the port.</li>
+<li><strong>Hermes Cloud:</strong> the panel uses the agent you are signed in to in this browser, or opens Hermes Cloud for you.</li>
+</ul>
+</li>
+<li>Sign in if the panel offers it. Otherwise paste the key from step 1; the panel shows the command that prints it.</li>
 <li>Open a normal <code>https://</code> page and ask: <code>Summarize this page in one sentence.</code></li>
 </ol>
-<p>The one-click <strong>Connect to Hermes</strong> button uses automatic pairing, which needs pairing routes that stock Hermes does not ship. On stock Hermes it tells you to use Manual setup, which is the path above.</p>
+<p>To enter an address and key by hand, or to connect through an SSH tunnel, choose <strong>Manual setup</strong>.</p>
 <h4 id="readme-4-optional-let-hermes-operate-your-tabs">4. Optional: let Hermes operate your tabs</h4>
 <p>Chat, page context, sessions, models and attachments work now. Two features need the extension's Hermes plugin:</p>
 <ul>
@@ -347,19 +400,22 @@ npm run build
 <li><strong>Background task tabs</strong>.</li>
 </ul>
 <p>Install the plugin on the machine that runs Hermes, then restart the gateway. For a named bot, add <code>-p &lt;profile&gt;</code> before <code>plugins</code>.</p>
-<pre><code class="language-bash">hermes plugins install hermes-browser-extension --enable
+<pre><code class="language-bash">hermes plugins install https://github.com/abundantbeing/hermes-browser-extension.git#companion-plugin --enable
 hermes gateway restart
 hermes plugins list
 </code></pre>
-<p>The catalog name installs the commit the Hermes catalog pinned (<code>hermes plugins info hermes-browser-extension</code> shows its Version). While that is plugin 0.4.1, it loads on Hermes 0.23.5 and newer but Hermes Control cannot attach: registration answers 503 <em>Session database unavailable</em>. If <code>hermes plugins list</code> shows 0.4.1 there, replace it with this repository's copy:</p>
+<p><code>hermes plugins list</code> should show <code>hermes-browser-extension</code> at 0.4.2 or later; 0.5.0 also hands Hermes 1.0.8 and later its screenshots inline. The catalog name (<code>hermes plugins install hermes-browser-extension --enable</code>) installs the commit the Hermes catalog pinned, which through Hermes 1.1.1 is plugin 0.4.1: it loads on Hermes 0.23.5 and newer, but Hermes Control cannot attach, and the panel says the plugin could not open the session store. If you already have that copy, replace it:</p>
 <pre><code class="language-bash">hermes plugins remove hermes-browser-extension
 hermes plugins install https://github.com/abundantbeing/hermes-browser-extension.git#companion-plugin --enable
 hermes gateway restart
 </code></pre>
-<p>Hermes 0.22.x has no plugin catalog, so use the repository URL there from the start.</p>
+<p>Hermes 0.22.x has no plugin catalog, so the repository URL is the only form there.</p>
 <p>Then turn Hermes Control on under <strong>Settings &gt; Permissions &amp; Control</strong>. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/companion-plugin/README.md">companion-plugin/README.md</a> lists what the plugin needs and how to get its newest version.</p>
 <h4 id="readme-using-an-ai-agent-to-set-this-up">Using an AI agent to set this up</h4>
-<p>Point your agent at this repository and ask it to set the extension up for you. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/agent-setup.md">guides/agent-setup.md</a> has the exact steps it should follow, including which ones only you can do in the browser.</p>
+<p>Send your agent one link and ask it to set the extension up for you:</p>
+<pre><code class="language-text">https://github.com/abundantbeing/hermes-browser-extension/blob/main/guides/agent-setup.md
+</code></pre>
+<p><a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/agent-setup.md">guides/agent-setup.md</a> is written for an agent: it checks your Hermes version, sets the API key, installs the extension from the latest release, installs the Hermes plugin for Hermes Control, and verifies each step, and it says which steps only you can do in the browser. <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/llms.txt">llms.txt</a> at the repository root points agents to it.</p>
 <h3 id="readme-connect-to-hermes">Connect to Hermes</h3>
 <p>Settings offers the same three connection choices as Hermes Desktop:</p>
 <table>
@@ -404,13 +460,13 @@ hermes gateway restart
 <h4 id="readme-saved-connections">Saved connections</h4>
 <p><strong>Settings &gt; Connections</strong> lists your saved connections as cards that show each one's kind and address. Select a card to switch.</p>
 <ul>
-<li><p><strong>Add</strong> walks you through a new connection:</p>
+<li><p><strong>Add</strong> uses the same finding and sign-in-or-key choice as <strong>Connect to Hermes</strong>:</p>
 <ul>
-<li>where it is: this computer, a remote gateway or Hermes Cloud;</li>
-<li>how you sign in: the browser, or an API key;</li>
-<li>its options: custom headers for a gateway behind an authenticating proxy, and a note for a gateway with its own certificate.</li>
+<li>where it is: this computer, another computer or Hermes Cloud;</li>
+<li>it finds Hermes from a bare name or address, then offers the browser sign-in or an API key;</li>
+<li><strong>Options</strong> keeps custom headers for a gateway behind an authenticating proxy, and a note for a gateway with its own certificate, one press away.</li>
 </ul>
-<p>The connection is tested before it is added. If the test fails, you can try again, open the address in a tab to accept its certificate, or add it untested.</p>
+<p>The connection is named from its host or Cloud agent when you leave the name empty, and the same Hermes cannot be saved twice. The connection is tested before it is added and switched to. If the test fails, you can try again, open the address in a tab to accept its certificate, or add it untested. A failed or cancelled add leaves the current connection and the saved list as they were.</p>
 </li>
 <li><p><strong>Options</strong> changes the headers and the certificate note of the connection you are using.</p>
 </li>
@@ -421,7 +477,7 @@ hermes gateway restart
 </ul>
 <p>Custom headers go with every request the extension makes to that address, streamed replies included, and to nothing else. A browser cannot put headers on the dashboard's live WebSocket connection.</p>
 <p>A private network needs nothing special. For a VPS or remote host with full Hermes Control, run <code>tailscale serve --bg 8642</code> (or put an HTTPS reverse proxy with WebSocket support in front of <code>127.0.0.1:8642</code>), install the <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/companion-plugin/README.md">companion plugin</a> on that Hermes, add a <strong>Remote gateway</strong> at that <code>https://</code> address with your API key, and approve <strong>Share page context</strong> and <strong>Hermes Control</strong> in Settings (background task tabs stay local-only). Plain <code>http://</code> over Tailscale or WireGuard works for chat and consent-gated page context, but Hermes Control refuses remote <code>http://</code>. An SSH tunnel is a port on this computer, so add it as a <strong>Local gateway</strong> at <code>http://127.0.0.1:&lt;tunnel port&gt;</code> for Hermes Control and API transport only, not because Hermes runs locally. An extension cannot open an SSH session itself. <strong>Local gateway</strong> also discovers Hermes dashboards on this computer: stop the local Hermes gateway before you connect through a tunnel to a remote machine, or bots from both can mix. Page context over a tunnel <strong>leaves this computer</strong> for the remote Hermes; the extension still treats loopback URLs as local and <strong>does not</strong> show the remote <strong>Share page context</strong> gate (see the <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/guides/connection-guide.md#on-a-vps-or-another-computer-over-an-ssh-tunnel">SSH tunnel section</a>).</p>
-<p>Each entry keeps its own gateway address, API key and dashboard settings in browser-local storage. Your existing setup becomes the first entry. Only one saved connection is active at a time. Switching:</p>
+<p>Each entry keeps its own gateway address, API key, dashboard settings and, for Hermes Cloud, its own agent address in browser-local storage. Your existing setup becomes the first entry. Only one saved connection is active at a time. Switching:</p>
 <ul>
 <li>saves the current settings and closes the old connection;</li>
 <li>reloads the panel with a fresh chat on the selected gateway.</li>
@@ -486,13 +542,13 @@ hermes gateway restart
 <h4 id="readme-i-loaded-the-extension-but-nothing-works">I loaded the extension but nothing works</h4>
 <p>Make sure you loaded <code>dist/</code>, not the repo root. The selected folder must contain <code>manifest.json</code> directly.</p>
 <h4 id="readme-chrome-still-shows-an-older-version-after-updating">Chrome still shows an older version after updating</h4>
-<p>The browser is still using an old unpacked folder or an unpacked extension card that was not reloaded. For v0.4.2, the source manifest, built <code>dist/</code> manifest, and release archive should all contain <code>manifest.json</code> version <code>0.4.2</code>.</p>
+<p>The browser is still using an old unpacked folder or an unpacked extension card that was not reloaded. The card on the extensions page should show the same version as the <code>manifest.json</code> inside the folder you loaded, whether that folder is an extracted release or your own <code>dist/</code>.</p>
 <p>Fix:</p>
 <ol>
-<li>Extract/download the v0.4.2 release or run <code>npm run build</code> locally.</li>
+<li>Extract/download the release you want, or run <code>npm run build</code> locally.</li>
 <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code>.</li>
 <li>On the Hermes Browser Extension card, click <strong>Reload</strong>.</li>
-<li>If it still shows an older version, click <strong>Remove</strong>, then <strong>Load unpacked</strong> again and select the fresh v0.4.2 <code>dist/</code> folder.</li>
+<li>If it still shows an older version, click <strong>Remove</strong>, then <strong>Load unpacked</strong> again and select that fresh folder. Removing the card deletes its saved connections and settings, so try <strong>Reload</strong> first.</li>
 <li>Click <strong>service worker</strong> / <strong>Inspect views</strong> only for debugging; it is not the version source.</li>
 </ol>
 <h4 id="readme-skills-or-profiles-do-not-load">Skills or profiles do not load</h4>
@@ -535,26 +591,8 @@ dist/               generated unpacked build (load this one)
 <h3 id="readme-relationship-to-hermes-agent">Relationship to Hermes Agent</h3>
 <p><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> is an open-source project by Nous Research. Hermes Browser Extension is a community extension by Jon Komet that connects through a local gateway, Hermes Cloud agent tab, or self-hosted remote gateway. It is designed to live at the edge of the ecosystem without adding core tool-schema footprint.</p>
 <p>Useful links:</p>
-<ul>
-<li>Hermes docs: <a href="https://hermes-agent.nousresearch.com/docs">https://hermes-agent.nousresearch.com/docs</a></li>
-<li>Hermes API server docs: <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server">https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server</a></li>
-<li>Hermes upstream repo: <a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
-</ul>
-<h3 id="readme-star-history">Star History</h3>
-<a href="https://www.star-history.com/?repos=abundantbeing%2Fhermes-browser-extension&amp;type=timeline&amp;legend=bottom-right">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=abundantbeing%2Fhermes-browser-extension&amp;type=timeline&amp;theme=dark&amp;legend=bottom-right&amp;sealed_token=GF2Z0Dz8jAbfQ0SpqcdyUM458IUVYJKcy5MvICCmRG32E-UfAG6Ifb8GTV6LXCDIhyY0J5WPOLlIKbSrn1F9Me-7Zrpt3XoN-eFEkORrH9Kg6WT433Gtug">
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=abundantbeing%2Fhermes-browser-extension&amp;type=timeline&amp;legend=bottom-right&amp;sealed_token=GF2Z0Dz8jAbfQ0SpqcdyUM458IUVYJKcy5MvICCmRG32E-UfAG6Ifb8GTV6LXCDIhyY0J5WPOLlIKbSrn1F9Me-7Zrpt3XoN-eFEkORrH9Kg6WT433Gtug">
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=abundantbeing%2Fhermes-browser-extension&amp;type=timeline&amp;legend=bottom-right&amp;sealed_token=GF2Z0Dz8jAbfQ0SpqcdyUM458IUVYJKcy5MvICCmRG32E-UfAG6Ifb8GTV6LXCDIhyY0J5WPOLlIKbSrn1F9Me-7Zrpt3XoN-eFEkORrH9Kg6WT433Gtug" loading="lazy" decoding="async">
- </picture>
-</a>
-
-<h3 id="readme-contributors">Contributors</h3>
-<p>External contributions that have shipped are credited in <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/CONTRIBUTORS.md"><code>CONTRIBUTORS.md</code></a>. Interface icons are <a href="https://github.com/halfmage/pixelarticons">pixelarticons</a> (MIT); its licence ships in <code>extension/assets/icons/pixel/</code>. <strong>Rules</strong> signature typefaces (Blaze Type) ship under Nous Research's commercial license; see <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/extension/assets/fonts/README.md"><code>extension/assets/fonts/README.md</code></a>.</p>
-<h3 id="readme-author">Author</h3>
-<p>Built by <strong>Jon Komet</strong> (<code>@abundantbeing</code>). If this extension saves you time, <a href="https://ko-fi.com/T8Z726J5YZ">support the work on Ko-fi</a>.</p>
-<h3 id="readme-license">License</h3>
-<p>MIT. See <a href="https://github.com/abundantbeing/hermes-browser-extension/blob/HEAD/LICENSE"><code>LICENSE</code></a>.</p>
+<hr>
+<p><em>README truncated. <a href="https://github.com/abundantbeing/hermes-browser-extension#readme">Continue reading on GitHub</a></em></p>
 
   </section>
 </details>
@@ -567,7 +605,7 @@ dist/               generated unpacked build (load this one)
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/farion1231/cc-switch">
-        <div class="stars">★ 165.0K</div>
+        <div class="stars">★ 165.1K</div>
         <div class="name"><span class="org">farion1231 /</span> cc-switch</div>
       </a>
       <a class="related-row" href="/projects/iOfficeAI/AionUi">
