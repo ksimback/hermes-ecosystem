@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BetterDB-inc/monitor — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="BetterDB Monitor is a monitoring tool for Valkey and Redis that detects issues, proposes fixes, and can run approved or policy-limited actions. It retains…">
+<meta name="description" content="BetterDB Monitor is a self-hosted or cloud dashboard for monitoring Valkey and Redis. It retains monitoring data such as slowlogs, command patterns, client…">
 <link rel="canonical" href="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:title" content="BetterDB-inc/monitor — Hermes Atlas">
-<meta property="og:description" content="BetterDB Monitor is a monitoring tool for Valkey and Redis that detects issues, proposes fixes, and can run approved or policy-limited actions. It retains…">
+<meta property="og:description" content="BetterDB Monitor is a self-hosted or cloud dashboard for monitoring Valkey and Redis. It retains monitoring data such as slowlogs, command patterns, client…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/BetterDB-inc/monitor">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/BetterDB-inc/monitor#software",
   "name": "monitor",
-  "description": "BetterDB Monitor is a monitoring tool for Valkey and Redis that detects issues, proposes fixes, and can run approved or policy-limited actions. It retains data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation.",
+  "description": "BetterDB Monitor is a self-hosted or cloud dashboard for monitoring Valkey and Redis. It retains monitoring data such as slowlogs, command patterns, client activity, per-slot load, and anomaly signals, and can propose or perform fixes with configured approval and safety limits.",
   "url": "https://hermesatlas.com/projects/BetterDB-inc/monitor",
   "codeRepository": "https://github.com/BetterDB-inc/monitor",
   "applicationCategory": "UtilitiesApplication",
@@ -55,7 +55,7 @@
     "name": "BetterDB-inc",
     "url": "https://github.com/BetterDB-inc"
   },
-  "dateModified": "2026-12-29T22:48:38.000Z",
+  "dateModified": "2026-12-30T14:06:22.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -132,7 +132,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -149,11 +149,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">BetterDB Monitor is a monitoring tool for Valkey and Redis that detects issues, proposes fixes, and can run approved or policy-limited actions. It retains data such as slow logs, command patterns, client activity, per-slot load, and anomaly signals for later investigation.</p>
+    <p class="summary-text">BetterDB Monitor is a self-hosted or cloud dashboard for monitoring Valkey and Redis. It retains monitoring data such as slowlogs, command patterns, client activity, per-slot load, and anomaly signals, and can propose or perform fixes with configured approval and safety limits.</p>
     <ul class="summary-highlights">
       <li>Supports Valkey 8.x and 9.x, and Redis 6+.</li>
-      <li>Offers hot-shard rebalancing and placement modes.</li>
-      <li>Can run with Docker, Kubernetes, or the CLI.</li>
+      <li>Offers Docker, Kubernetes/Helm, and CLI setup.</li>
+      <li>Includes shard rebalancing, config drift fixes, and an outcomes ledger.</li>
     </ul>
   </div>
 </section>
@@ -589,17 +589,17 @@ to trust a token. So an air-gapped host can run paid tiers with zero connectivit
 <ol>
 <li>On an internet-connected machine, sign in at
 <a href="https://www.betterdb.com/account/licenses">betterdb.com/account/licenses</a> and
-<strong>download your offline license token</strong> (<code>.jwt</code>, Pro/Enterprise). It contains no
-secrets and can't be tampered with - any edit breaks the signature.</li>
-<li>Transfer it to the air-gapped host however you like (USB, config management, a
-Docker/Kubernetes secret mount).</li>
+<strong>download your offline license token</strong> (<code>.jwt</code>, Pro/Enterprise).</li>
+<li>Treat your offline license like a password. Transfer it securely and use it only on installations your license covers.</li>
 <li>Provide it via <code>BETTERDB_OFFLINE_LICENSE_FILE</code> (path), <code>BETTERDB_OFFLINE_LICENSE</code>
 (inline string), or paste it in the UI under <strong>Settings → License → "Air-gapped
 environment? Activate an offline license."</strong></li>
 </ol>
-<p>When an offline token is configured and <strong>no</strong> <code>BETTERDB_LICENSE_KEY</code> is set, the
-monitor makes <strong>zero outbound requests</strong> - license checks, telemetry, and update
-pings are all disabled. It runs the granted tier until the token expires (perpetual
+<p>When an offline token is configured and <strong>no</strong> license key is set (neither
+<code>BETTERDB_LICENSE_KEY</code> nor one activated in the UI, saved as <code>data/license.key</code>), the
+monitor sends no license checks, telemetry or update pings. The CVE scan still
+fetches advisories unless <code>CVE_ENABLED=false</code>, and Google and GitHub sign-in
+still sends the browser to betterdb.com unless <code>AUTH_BROKER_DISABLED=true</code>. It runs the granted tier until the token expires (perpetual
 licenses re-download yearly), then reverts to Community.</p>
 <pre><code class="language-bash"># fully offline - no network required
 docker volume create betterdb-data
@@ -609,6 +609,8 @@ docker run -d --name betterdb-monitor -p 3001:3001 \
   -e DB_HOST=your-valkey-host -e DB_PORT=6379 -e DB_PASSWORD=your-password \
   -v /path/to/betterdb-license.jwt:/run/secrets/betterdb-license.jwt:ro \
   -e BETTERDB_OFFLINE_LICENSE_FILE=/run/secrets/betterdb-license.jwt \
+  -e CVE_ENABLED=false \
+  -e AUTH_BROKER_DISABLED=true \
   -v betterdb-data:/app/data \
   betterdb/monitor
 </code></pre>
@@ -620,7 +622,7 @@ the online outage-grace token survive restarts. The container runs as <strong>UI
 so a freshly-created volume must be <code>chown</code>ed to it (shown above) - otherwise
 persistence fails with <code>EACCES … license.jwt</code>.</p>
 </blockquote>
-<p>For the full flow, verification precedence, and key-rotation runbook see
+<p>For the full flow and verification precedence see
 <strong><a href="https://github.com/BetterDB-inc/monitor/blob/HEAD/docs/offline-licenses.md">Offline &amp; Air-Gapped Licenses</a></strong> and the
 <strong><a href="https://github.com/BetterDB-inc/monitor/blob/HEAD/docs/configuration.md#license-configuration">Configuration reference</a></strong>.</p>
 <h4 id="readme-docker-image-details">Docker Image Details</h4>
@@ -821,7 +823,7 @@ pnpm docker:publish    # multi-arch build &amp; push (requires buildx)
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.1K</div>
+        <div class="stars">★ 77.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>junhoyeo/tokscale — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. Its README lists supported…">
+<meta name="description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support…">
 <link rel="canonical" href="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:title" content="junhoyeo/tokscale — Hermes Atlas">
-<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. Its README lists supported…">
+<meta property="og:description" content="Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/junhoyeo/tokscale">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/junhoyeo/tokscale#software",
   "name": "tokscale",
-  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. Its README lists supported clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini.",
+  "description": "Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini.",
   "url": "https://hermesatlas.com/projects/junhoyeo/tokscale",
   "codeRepository": "https://github.com/junhoyeo/tokscale",
   "applicationCategory": "DeveloperApplication",
@@ -56,13 +56,13 @@
     "name": "junhoyeo",
     "url": "https://github.com/junhoyeo"
   },
-  "dateModified": "2026-12-29T20:32:41.000Z",
+  "dateModified": "2026-12-30T12:09:00.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 6135
+    "userInteractionCount": 6134
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Rust</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -150,10 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. Its README lists supported clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini.</p>
+    <p class="summary-text">Tokscale is a CLI tool and visualization dashboard for monitoring and analyzing token consumption across multiple AI coding agents. The README lists support for clients including Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini.</p>
     <ul class="summary-highlights">
-      <li>Tracks token consumption across multiple AI coding agents.</li>
+      <li>Tracks token usage across multiple AI coding agents.</li>
       <li>Includes a visualization dashboard.</li>
+      <li>Supports Claude Code, OpenClaw, Codex, Hermes Agent, and Gemini.</li>
     </ul>
   </div>
 </section>
@@ -468,6 +469,11 @@
 <td><code>~/.lmstudio/server-logs/**/*.log</code> (<code>LM_STUDIO_HOME</code> supported; Chat Completions and Responses API final-response usage only; prompts and responses are not retained; local inference cost is $0)</td>
 </tr>
 <tr>
+<td><img width="48px" src="https://github.com/vllm-project.png" alt="vLLM" loading="lazy" decoding="async"></td>
+<td><a href="https://docs.vllm.ai/">vLLM</a></td>
+<td><code>~/.vllm/usage/**/*.jsonl</code> (<code>VLLM_USAGE_HOME</code>). User-created Chat Completions receipts (<a href="https://github.com/junhoyeo/tokscale/blob/HEAD/docs/vllm-usage.md">format</a>). Unfiltered local reports can double-count requests also logged by OpenCode or another client. Default <code>submit</code> and <code>autosubmit</code> exclude vLLM. Use <code>--client vllm</code> to submit only requests not already covered by another client.</td>
+</tr>
+<tr>
 <td><img width="48px" src="https://github.com/unslothai.png" alt="Unsloth Studio" loading="lazy" decoding="async"></td>
 <td><a href="https://github.com/unslothai/unsloth">Unsloth Studio</a></td>
 <td><code>$UNSLOTH_STUDIO_HOME/studio.db</code> (fallback: <code>~/.unsloth/studio/studio.db</code>; exact internal-chat and authenticated API inference usage; message content is not read; training metrics are excluded; local inference cost is $0)</td>
@@ -612,6 +618,11 @@
 <td><a href="https://empryo.com">Empryo</a></td>
 <td>Unix: <code>~/.empryo/usage/usage-&lt;YYYY-MM&gt;.jsonl</code> (an absolute <code>$EMPRYO_HOME</code> replaces <code>~</code>). Windows: <code>%LOCALAPPDATA%\Empryo\usage\usage-&lt;YYYY-MM&gt;.jsonl</code> (fallback: <code>%USERPROFILE%\AppData\Local\Empryo\usage\</code>).</td>
 </tr>
+<tr>
+<td><img width="48px" src="https://raw.githubusercontent.com/junhoyeo/tokscale/HEAD/.github/assets/client-codeaf.png" alt="Code AF" loading="lazy" decoding="async"></td>
+<td><a href="https://github.com/Agent-Field/codeaf">Code AF</a></td>
+<td><code>~/.codeaf/v3/usage.jsonl</code> (override the root via <code>$CODEAF_HOME</code>; Windows: <code>%USERPROFILE%\.codeaf\v3\usage.jsonl</code>)</td>
+</tr>
 </tbody></table>
 <p>Get real-time pricing calculations using <a href="https://github.com/BerriAI/litellm">🚅 LiteLLM's pricing data</a>, with support for tiered pricing models and cache token discounts.</p>
 <h4 id="readme-why-tokscale">Why "Tokscale"?</h4>
@@ -644,6 +655,7 @@
 </li>
 <li><a href="#readme-import-historical-usage">Import historical usage</a></li>
 <li><a href="#readme-autosubmit">Autosubmit</a></li>
+<li><a href="#readme-serve">Serve</a></li>
 <li><a href="#readme-cursor-ide-commands">Cursor IDE Commands</a></li>
 <li><a href="#readme-antigravity-commands">Antigravity Commands</a></li>
 <li><a href="#readme-trae-commands">Trae Commands</a></li>
@@ -703,7 +715,7 @@
 <li>Zero flicker rendering</li>
 </ul>
 </li>
-<li><strong>Multi-platform support</strong> - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, and Factory Cloud</li>
+<li><strong>Multi-platform support</strong> - Track usage across OpenCode, Claude Code, Codex CLI, Prime Agent, Copilot CLI, Cursor IDE, Gemini CLI, Amp, Codebuff, Droid, OpenClaw, Hermes Agent, Pi, Kimchi Coding, Reasonix, Kimi CLI, Kimi Work, Qwen CLI, Roo Code, Kilo, Mux, Kilo CLI, Crush, Goose, Antigravity, Antigravity CLI, Antigravity IDE Extension, Zed, Kiro, Trae, Warp/Oz, Cline, Gajae-Code, Grok Build, Jcode, MiMo Code, Xiaomi MiMo AI, Command Code, Junie, ZCode, OpenCodeReview, CodeBuddy, WorkBuddy, Devin CLI, Devin Desktop, Augment Code, Synthetic, Cherry Studio, LM Studio, Unsloth Studio, Hindsight, fx, Oh My Pi, Muse Code, Aside, Mistral Vibe, Proma, BB, Qoder, Capy, Raven, Empryo, Devin Cloud, Factory Cloud, and Code AF</li>
 <li><strong>Real-time pricing</strong> - Fetches current pricing from LiteLLM with 1-hour disk cache; automatic OpenRouter fallback and Cursor model pricing for newly released models</li>
 <li><strong>Detailed breakdowns</strong> - Input, output, cache read/write, and reasoning token tracking</li>
 <li><strong>Native Rust core</strong> - All parsing and aggregation done in Rust for 10x faster processing</li>
@@ -778,6 +790,7 @@ tokscale monthly --json            # Monthly breakdown as JSON
 tokscale models --json &gt; report.json   # Save to file
 tokscale sessions --json --today    # Sessions with project, model, tokens, cost and active window
 </code></pre>
+<p>For OpenCode, <code>tokscale models --json</code> reports output and reasoning separately. If <code>totalOutput</code> is 1,400 and <code>totalReasoning</code> is 600, the two add up to 2,000 tokens. The top-level <code>totalReasoning</code> already sums the <code>reasoning</code> values in <code>entries</code>. Adding those rows again would double-count reasoning.</p>
 <h4 id="readme-tui-features">TUI Features</h4>
 <p>The interactive TUI mode provides:</p>
 <ul>
@@ -1023,7 +1036,7 @@ tokscale --client synthetic
 # Combine with other filters
 tokscale --client opencode,claude --week --json
 </code></pre>
-<p>Possible values: <code>opencode</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, <code>cursor</code>, <code>amp</code>, <code>codebuff</code>, <code>droid</code>, <code>openclaw</code>, <code>hermes</code>, <code>pi</code>, <code>prime-agent</code>, <code>kimchi</code>, <code>kimi</code>, <code>qwen</code>, <code>roocode</code>, <code>kilocode</code>, <code>kilo</code>, <code>mux</code>, <code>crush</code>, <code>goose</code>, <code>antigravity</code>, <code>antigravity-cli</code>, <code>antigravity-extension</code>, <code>zed</code>, <code>kiro</code>, <code>trae</code>, <code>warp</code>, <code>cline</code>, <code>gjc</code>, <code>grok</code>, <code>jcode</code>, <code>micode</code>, <code>micode-desktop</code>, <code>commandcode</code>, <code>junie</code>, <code>zcode</code>, <code>opencodereview</code>, <code>codebuddy</code>, <code>augment</code>, <code>synthetic</code>, <code>cherrystudio</code>, <code>lmstudio</code>, <code>unsloth</code>, <code>hindsight</code>, <code>muse</code>, <code>aside</code>, <code>vibe</code>, <code>proma</code>, <code>bb</code>, <code>qoder</code>, <code>capy</code>, <code>devin-cloud</code>, <code>factory-cloud</code>, <code>raven</code>.</p>
+<p>Possible values: <code>opencode</code>, <code>claude</code>, <code>codex</code>, <code>copilot</code>, <code>gemini</code>, <code>cursor</code>, <code>amp</code>, <code>codebuff</code>, <code>droid</code>, <code>openclaw</code>, <code>hermes</code>, <code>pi</code>, <code>prime-agent</code>, <code>kimchi</code>, <code>kimi</code>, <code>qwen</code>, <code>roocode</code>, <code>kilocode</code>, <code>kilo</code>, <code>mux</code>, <code>crush</code>, <code>goose</code>, <code>antigravity</code>, <code>antigravity-cli</code>, <code>antigravity-extension</code>, <code>zed</code>, <code>kiro</code>, <code>trae</code>, <code>warp</code>, <code>cline</code>, <code>gjc</code>, <code>grok</code>, <code>jcode</code>, <code>micode</code>, <code>micode-desktop</code>, <code>commandcode</code>, <code>junie</code>, <code>zcode</code>, <code>opencodereview</code>, <code>codebuddy</code>, <code>augment</code>, <code>synthetic</code>, <code>cherrystudio</code>, <code>lmstudio</code>, <code>unsloth</code>, <code>hindsight</code>, <code>muse</code>, <code>aside</code>, <code>vibe</code>, <code>proma</code>, <code>bb</code>, <code>qoder</code>, <code>capy</code>, <code>devin-cloud</code>, <code>factory-cloud</code>, <code>raven</code>, <code>codeaf</code>, <code>vllm</code>.</p>
 <blockquote>
 <p><strong>Breaking change (v4.0.0):</strong> The per-client boolean flags (<code>--opencode</code>, <code>--claude</code>, <code>--codex</code>, etc.) have been removed and now error. Use the canonical <code>--client</code>/<code>-c</code> flag instead — e.g. <code>tokscale --client opencode,claude</code>.</p>
 </blockquote>
@@ -1134,24 +1147,6 @@ tokscale pricing list-overrides
 <p>Example: <code>grok-code</code> matches <code>xai/grok-code-fast-1</code> ($0.20/$1.50) instead of <code>azure_ai/grok-code-fast-1</code> ($3.50/$17.50).</p>
 <h5 id="readme-billing-channel-pricing">Billing-channel pricing</h5>
 <p>Custom pricing now supports <code>provider_overrides</code> alongside the existing global <code>models</code> object. Use <code>tokscale pricing MODEL --billing-provider vertex --source custom --json --no-spinner</code>; the old <code>--provider</code> flag still means pricing source. Channels are exact whole log labels (trim + ASCII case-insensitive), not inferred model vendors or verified billing accounts. Unknown channels only use global/upstream estimates.</p>
-<p>Run <code>tokscale pricing validate-overrides --strict --json --no-spinner</code> to check configuration offline and <code>tokscale pricing explain --json --no-spinner</code> for local per-message scope, coverage, multiplier and estimate status. Rules are base rates; authoritative costs including zero are preserved. Restart after editing: historical estimates use current rates, while missing/stale prices do not remain in totals. Older binaries ignore scoped rules on downgrade. <a href="https://github.com/junhoyeo/tokscale/blob/HEAD/docs/provider-pricing.md">Full contract, precedence, cache behavior and example</a>.</p>
-<h4 id="readme-social">Social</h4>
-<pre><code class="language-bash"># Login to Tokscale (opens browser for GitHub auth)
-tokscale login
-
-# Save an existing Tokscale API token without browser auth
-tokscale login --token tt_xxx
-
-# Check who you're logged in as
-tokscale whoami
-
-# Display your saved API token as a QR code (useful for sharing to another device)
-# Encodes {"token":"tt_xxx","username":"..."} — scan with any QR reader
-tokscale qr
-
-# Submit your usage data to the leaderboard
-tokscale submit
-</code></pre>
 <hr>
 <p><em>README truncated. <a href="https://github.com/junhoyeo/tokscale#readme">Continue reading on GitHub</a></em></p>
 

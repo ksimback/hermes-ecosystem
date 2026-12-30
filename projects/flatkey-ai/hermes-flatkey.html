@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>flatkey-ai/hermes-flatkey — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, allowing Hermes to use chat models through Flatkey’s OpenAI-compatible endpoint. It reads available…">
+<meta name="description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in…">
 <link rel="canonical" href="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:title" content="flatkey-ai/hermes-flatkey — Hermes Atlas">
-<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, allowing Hermes to use chat models through Flatkey’s OpenAI-compatible endpoint. It reads available…">
+<meta property="og:description" content="Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey#software",
   "name": "hermes-flatkey",
-  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, allowing Hermes to use chat models through Flatkey’s OpenAI-compatible endpoint. It reads available models from the endpoint and supports setting a default model or switching models in chat.",
+  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and the model picker reads available chat models from the endpoint.",
   "url": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey",
   "codeRepository": "https://github.com/flatkey-ai/hermes-flatkey",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "flatkey-ai",
     "url": "https://github.com/flatkey-ai"
   },
-  "dateModified": "2026-12-29T14:30:51.000Z",
+  "dateModified": "2026-12-30T14:26:58.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -126,7 +126,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -143,11 +143,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, allowing Hermes to use chat models through Flatkey’s OpenAI-compatible endpoint. It reads available models from the endpoint and supports setting a default model or switching models in chat.</p>
+    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and the model picker reads available chat models from the endpoint.</p>
     <ul class="summary-highlights">
       <li>Install with `hermes plugins install flatkey`.</li>
-      <li>Configure access with `FLATKEY_API_KEY`.</li>
-      <li>Supports model-specific context, picture, and reasoning information.</li>
+      <li>Supports model selection and per-model reasoning levels.</li>
+      <li>Sends conversations, tool data, and attached pictures to Flatkey's endpoint.</li>
     </ul>
   </div>
 </section>
@@ -188,20 +188,22 @@ provider: it runs Hermes on the chat models of your key, over the OpenAI-compati
 <pre><code class="language-bash">hermes plugins install flatkey
 </code></pre>
 <h3 id="readme-set-up">Set up</h3>
-<ol>
-<li><p>Create a key: sign up or sign in at
+<p><strong>With a sign-in.</strong> In Hermes Desktop choose <strong>Sign in with Flatkey</strong> in the list of providers. In a
+terminal run <code>hermes auth add flatkey</code>. Your browser opens Flatkey: sign in or create an account and
+approve the code that Hermes shows. Flatkey then makes a key for Hermes (named "Flatkey CLI" in your
+account), and Hermes stores it.</p>
+<p><strong>With a key.</strong> Sign up or sign in at
 <a href="https://console.flatkey.ai/sign-up?redirect=/keys&amp;utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">console.flatkey.ai</a>,
-open <strong>API Keys</strong> and choose <strong>Create API Key</strong>. Keys start with <code>sk-</code>.</p>
-</li>
-<li><p>Save it and start Hermes:</p>
+open <strong>API Keys</strong> and choose <strong>Create API Key</strong>. Keys start with <code>sk-</code>. Then:</p>
 <pre><code class="language-bash">hermes config set FLATKEY_API_KEY sk-your-key
-hermes --provider flatkey --model deepseek-v4-1-flash-1214
 </code></pre>
-</li>
-<li><p>To keep it as the default, run <code>hermes model</code> and pick <strong>Flatkey</strong>. In a chat, change the model
+<p><strong>Start.</strong></p>
+<pre><code class="language-bash">hermes --provider flatkey --model deepseek-v4-1-flash-1214
+</code></pre>
+<p>To keep it as the default, run <code>hermes model</code> and pick <strong>Flatkey</strong>. In a chat, change the model
 with <code>/model glm-5.4</code>, or type <code>/model</code> and choose.</p>
-</li>
-</ol>
+<p>An account needs a balance. You can pay by card, by Pix in Brazil and by UPI in India.</p>
+<p>For pictures and videos from the same account, add <a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/media"><code>flatkey-media</code></a>. It has its own sign-in.</p>
 <h3 id="readme-models">Models</h3>
 <p>The picker shows the chat models your key can use, read live from <code>GET /v1/models</code>. For these the
 plugin also knows the context window, whether they read pictures, and their reasoning levels:</p>
@@ -309,9 +311,14 @@ always thinks gets its lowest level when you turn reasoning off.</p>
 <li>Registers one model provider when Hermes starts. No tools, hooks, middleware, commands,
 background work, file access or telemetry, and it does not update itself.</li>
 <li>Hermes sends your conversation, tool definitions, tool results and attached pictures to
-<code>https://router.flatkey.ai/v1</code>, signed with <code>FLATKEY_API_KEY</code>, and the calls use up your
-prepaid balance.</li>
-<li>The plugin makes one request of its own, <code>GET /v1/models</code>, through Hermes' own function for it.</li>
+<code>https://router.flatkey.ai/v1</code>, signed with your key, and the calls use up your prepaid balance.</li>
+<li>The plugin reads <code>GET /v1/models</code> through Hermes' own function for it.</li>
+<li>Only when you start the sign-in, it asks <code>https://console.flatkey.ai/api/cli/device_authorizations</code>
+for a code and then whether you have approved it. It sends the name "Hermes Agent", the plugin's
+version and a random id, nothing about your computer.</li>
+<li>The key from the sign-in is kept in Hermes' own credential store. A new sign-in replaces that key in
+Hermes and leaves a key you pasted alone. Disconnecting removes it from Hermes; to end the key
+itself, delete it under <strong>API Keys</strong> in your Flatkey account.</li>
 <li>Background tasks such as context compression use <code>deepseek-v4-1-flash-1214</code> unless you choose
 another model for them.</li>
 <li><code>FLATKEY_BASE_URL</code> changes the endpoint, for example for a proxy of your own.</li>
@@ -348,7 +355,7 @@ another model for them.</li>
         <div class="name"><span class="org">NousResearch /</span> hermes-official-plugins</div>
       </a>
       <a class="related-row" href="/projects/42-evey/hermes-plugins">
-        <div class="stars">★ 572</div>
+        <div class="stars">★ 573</div>
         <div class="name"><span class="org">42-evey /</span> hermes-plugins</div>
       </a>
       <a class="related-row" href="/projects/robbyczgw-cla/hermes-web-search-plus">

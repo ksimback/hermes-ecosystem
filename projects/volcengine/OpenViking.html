@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>volcengine/OpenViking — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem with `viking://` URIs. Agents…">
+<meta name="description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem addressed with `viking://`…">
 <link rel="canonical" href="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:title" content="volcengine/OpenViking — Hermes Atlas">
-<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem with `viking://` URIs. Agents…">
+<meta property="og:description" content="OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem addressed with `viking://`…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/volcengine/OpenViking">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/volcengine/OpenViking#software",
   "name": "OpenViking",
-  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem with `viking://` URIs. Agents can browse and search directories, inspect stored context, and use generated summaries and overviews to decide when to load full content.",
+  "description": "OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.",
   "url": "https://hermesatlas.com/projects/volcengine/OpenViking",
   "codeRepository": "https://github.com/volcengine/OpenViking",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "volcengine",
     "url": "https://github.com/volcengine"
   },
-  "dateModified": "2026-12-30T06:30:53.000Z",
+  "dateModified": "2026-12-30T13:13:53.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 44283
+    "userInteractionCount": 44303
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memory, and skills in a virtual filesystem with `viking://` URIs. Agents can browse and search directories, inspect stored context, and use generated summaries and overviews to decide when to load full content.</p>
+    <p class="summary-text">OpenViking is an open-source context database for AI agents that organizes knowledge, memories, and skills in a virtual filesystem addressed with `viking://` URIs. Agents can browse and search directories, inspect or edit stored context, and use generated summaries and overviews to decide when to load full content.</p>
     <ul class="summary-highlights">
       <li>Organizes agent context as browsable files and directories.</li>
       <li>Uses L0 abstracts, L1 overviews, and L2 full content.</li>
-      <li>Stores session conversations and extracted memories as inspectable Markdown.</li>
+      <li>Can archive sessions and extract memories as Markdown.</li>
     </ul>
   </div>
 </section>
@@ -331,10 +331,10 @@ ov grep "openviking" --uri viking://resources/volcengine/OpenViking/docs/en
 
 <pre><code class="language-text">Install the OpenViking context plugin and help me start using it. OpenViking is a context database for AI agents (https://github.com/volcengine/OpenViking); the command and link below are from its official docs.
 
-1. Run the official installer. It needs network access and writes to my home directory; if your sandbox blocks that, ask me for approval:
-   curl -fsSL https://openviking.ai/install | bash -s -- --yes --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
+1. Run the official installer. It needs network access, writes to my home directory, and installs Node.js if it is missing; if your sandbox blocks that, ask me for approval:
+   curl -fsSL https://openviking.ai/install | bash -s -- --yes --with-dependencies --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
    On Windows, run this in PowerShell instead:
-   &amp; ([scriptblock]::Create((irm https://openviking.ai/install.ps1))) --yes --install-node --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
+   &amp; ([scriptblock]::Create((irm https://openviking.ai/install.ps1))) --yes --with-dependencies --lang en --url &lt;SERVER_URL&gt; --api-key &lt;API_KEY&gt;
 2. Once it's installed, read the OpenViking onboarding guide and use it to walk me through setup. The guide has you ask me before choices like importing history or adding a working rule. docs.openviking.ai and docs.openviking.net are the same docs site; use whichever loads:
    https://docs.openviking.ai/agents/en/onboarding.md
 
@@ -363,7 +363,7 @@ The API key is a user key I created for myself on that server; the installer sto
 </code></pre>
 <p>On its first start Codex stops at <code>Hooks need review</code>; choose <code>Trust all and continue</code>.</p>
 <p>Try it: ask it to remember one of your preferences, then ask about it in a new session a little later. Memories are processed in the background, so it's normal not to find one right after you say it.</p>
-<p>On macOS and Linux the installer needs Node.js 18+ and curl, no sudo. On Windows it runs in the PowerShell that ships with the system, needs no WSL, Git for Windows or administrator rights, and offers to install Node.js if it is missing.</p>
+<p>The installer needs Node.js 18+ (22+ on Windows) and asks before installing it if it is missing; <code>--with-dependencies</code> installs it without asking. Only that step can need administrator rights, on Linux or on a Mac without Homebrew (<a href="https://docs.openviking.ai/en/agents/overview#missing-dependencies">details</a>). On macOS and Linux it also needs curl; on Windows it runs in the PowerShell that ships with the system, without WSL or Git for Windows.</p>
 <p>Setup guides for each integration:</p>
 <table>
 <tbody>
@@ -563,7 +563,7 @@ arXiv:2609.11390, 2026. Submitted.<br>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.1K</div>
+        <div class="stars">★ 77.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

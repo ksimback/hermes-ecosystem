@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge#software",
   "name": "bmad-module-skill-forge",
-  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says documented exports in generated skills cite a source file and line or a documentation URL; when it clones a repository, it records the commit it read.",
+  "description": "Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says documented exports in generated skills cite source lines or documentation URLs, and cloned repositories include the commit that was read.",
   "url": "https://hermesatlas.com/projects/armelhbobdad/bmad-module-skill-forge",
   "codeRepository": "https://github.com/armelhbobdad/bmad-module-skill-forge",
   "applicationCategory": "DeveloperApplication",
@@ -55,7 +55,7 @@
     "name": "armelhbobdad",
     "url": "https://github.com/armelhbobdad"
   },
-  "dateModified": "2026-12-30T04:41:19.000Z",
+  "dateModified": "2026-12-30T12:05:11.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -156,11 +156,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says documented exports in generated skills cite a source file and line or a documentation URL; when it clones a repository, it records the commit it read.</p>
+    <p class="summary-text">Skill Forge analyzes code repositories, documentation, and developer discourse to create instruction files for AI agents. Its README says documented exports in generated skills cite source lines or documentation URLs, and cloned repositories include the commit that was read.</p>
     <ul class="summary-highlights">
-      <li>Creates verified instruction files for AI agents.</li>
-      <li>Cites sources for documented exports.</li>
-      <li>Includes source repository commit information when cloning.</li>
+      <li>Creates instruction files for AI agents from code, docs, and developer discourse.</li>
+      <li>Cites documented exports to source lines or documentation URLs.</li>
+      <li>Records the source commit when it clones a repository.</li>
     </ul>
   </div>
 </section>
@@ -217,10 +217,10 @@ results = await cognee.search(
 <h3 id="readme-install">Install</h3>
 <p>Linux, Windows, and macOS supported (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#platform-support">platform details</a>). Requires <a href="https://nodejs.org/">Node.js</a> &gt;= 22, <a href="https://www.python.org/">Python</a> &gt;= 3.11, and <a href="https://docs.astral.sh/uv/">uv</a> (Python package runner). The skills CLI that installs it needs Node.js 22.20 or later.</p>
 <p>Skill Forge is a <a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD</a> v7 module. From your project folder, install it with the skills CLI, pinned to a release tag (take the newest <code>v14.x.y</code> from the <a href="https://github.com/armelhbobdad/bmad-module-skill-forge/releases">releases</a>), adding BMAD v7's <code>bmad</code> skill first when the project does not have it:</p>
-<pre><code class="language-bash">npx skills@~1.12.2 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0" --skill "*"
-npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.6.1" --skill "*"
+<pre><code class="language-bash">npx skills@~1.13.1 add "bmad-code-org/BMAD-METHOD/skills/core-tools#v7.3.0" --skill "*"
+npx skills@~1.13.1 add "armelhbobdad/bmad-module-skill-forge#v14.6.1" --skill "*"
 </code></pre>
-<p>Skill Forge needs the <code>bmad</code> skill 7.2.1 or later. Tested with BMAD's core tools 7.2.1 and 7.3.0, each installed at its release tag with <code>skills@~1.12.2</code>.</p>
+<p>Skill Forge needs the <code>bmad</code> skill 7.2.1 or later. Tested with BMAD's core tools 7.2.1 and 7.3.0, each installed at its release tag with <code>skills@~1.13.1</code>.</p>
 <p>Run both commands yourself, in your own terminal. Each asks where and how to install. When it could fetch findings from third-party scanners, it then shows a "Security Risk Assessments" table, with a link to the skills.sh page of each skill they flagged, and asks "Security findings flagged above. Proceed with installation anyway?", with No as the default. Read the table and those pages before you answer; with no table, read the skills' pages on skills.sh yourself, <a href="https://skills.sh/armelhbobdad/bmad-module-skill-forge">Skill Forge's</a> and <a href="https://skills.sh/bmad-code-org/BMAD-METHOD">BMAD's core tools'</a>. Use a terminal that no coding agent opened, or the skills CLI asks nothing. An agent's install stops when the skills CLI could fetch a critical rating: run the command in your own terminal then, to see the review (<a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/#what-the-skills-cli-asks">what the skills CLI asks</a>).</p>
 <p>Then ask your agent to run <code>bmad setup skf</code> (in Claude Code, <code>/bmad setup skf</code>): it asks where to save skills and workspace files. When setup completes, start Ferris, the SKF agent. Type <code>/skf-forger</code> in Claude Code, Cursor and most other IDEs, or <code>$skf-forger</code> in Codex. IDEs that load skills on their own, such as GitHub Copilot, start Ferris when you ask for him. Then give Ferris the menu code <code>SF</code>; this page writes that step as <code>@Ferris SF</code>. Ferris reports the tools it found and your capability tier, which is how much analysis those tools allow. <code>npx bmad-module-skill-forge@14 install</code> prints these steps for your project. See the <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/getting-started/">docs</a> for the details.</p>
 <p>Coming from Skill Forge 13? Add Skill Forge again at the newest <code>v14.x.y</code> tag, in your own terminal as above, ask your agent to run <code>bmad setup</code>, then run <code>@Ferris SF</code>: <a href="https://armelhbobdad.github.io/bmad-module-skill-forge/upgrading-to-13/#upgrading-from-13-to-14">Upgrading from 13 to 14</a> says what can end differently.</p>
@@ -442,7 +442,7 @@ npx skills@~1.12.2 add "armelhbobdad/bmad-module-skill-forge#v14.6.1" --skill "*
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 345.7K</div>
+        <div class="stars">★ 345.9K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">

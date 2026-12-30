@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Signet-AI/signetai — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Signet stores and syncs memories, transcripts, prompts, knowledge, and secrets across AI tools and models. It builds a map of people, projects, facts, and…">
+<meta name="description" content="Signet gives AI agents shared memory drawn from transcripts, imported files, and connected sources. It links claims to their evidence, provides memory across…">
 <link rel="canonical" href="https://hermesatlas.com/projects/Signet-AI/signetai">
 <meta property="og:title" content="Signet-AI/signetai — Hermes Atlas">
-<meta property="og:description" content="Signet stores and syncs memories, transcripts, prompts, knowledge, and secrets across AI tools and models. It builds a map of people, projects, facts, and…">
+<meta property="og:description" content="Signet gives AI agents shared memory drawn from transcripts, imported files, and connected sources. It links claims to their evidence, provides memory across…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/Signet-AI/signetai">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/Signet-AI/signetai#software",
   "name": "signetai",
-  "description": "Signet stores and syncs memories, transcripts, prompts, knowledge, and secrets across AI tools and models. It builds a map of people, projects, facts, and relationships from evidence, and provides memory to connected agents through harness integrations. Signet can run on a local machine or as a team server.",
+  "description": "Signet gives AI agents shared memory drawn from transcripts, imported files, and connected sources. It links claims to their evidence, provides memory across supported agent tools, and can run on a personal machine or as a team server.",
   "url": "https://hermesatlas.com/projects/Signet-AI/signetai",
   "codeRepository": "https://github.com/Signet-AI/signetai",
   "applicationCategory": "UtilitiesApplication",
@@ -55,7 +55,7 @@
     "name": "Signet-AI",
     "url": "https://github.com/Signet-AI"
   },
-  "dateModified": "2026-12-30T06:18:48.000Z",
+  "dateModified": "2026-12-30T14:32:06.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -149,11 +149,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Signet stores and syncs memories, transcripts, prompts, knowledge, and secrets across AI tools and models. It builds a map of people, projects, facts, and relationships from evidence, and provides memory to connected agents through harness integrations. Signet can run on a local machine or as a team server.</p>
+    <p class="summary-text">Signet gives AI agents shared memory drawn from transcripts, imported files, and connected sources. It links claims to their evidence, provides memory across supported agent tools, and can run on a personal machine or as a team server.</p>
     <ul class="summary-highlights">
-      <li>Imports files, transcripts, and connected sources</li>
-      <li>Dreaming links claims to evidence and flags contradictions</li>
-      <li>Includes a dashboard with memory browsing and Ask Signet</li>
+      <li>Dreaming updates a map of people, projects, facts, and relationships.</li>
+      <li>Supported sources include Obsidian, GitHub, Notion, and Discord.</li>
+      <li>Integrates with agent tools through plugins, hooks, extensions, or MCP.</li>
     </ul>
   </div>
 </section>
@@ -206,8 +206,8 @@ signet dashboard   # browse memory, sources, and settings
 <p>We recommend the <code>stable</code> channel for everyday use. <code>nightly</code> builds (<code>install.sh | bash -s -- --nightly</code>) contain unreleased work and can break.</p>
 </blockquote>
 <h3 id="readme-how-it-works">How it works</h3>
-<p><strong>Sources</strong> bring context you already have into Signet. Connected sources are indexed in place and never edited. Files and web pages come in through a one-time import (see <a href="#readme-supported-sources-and-formats">supported sources and formats</a>). Imported agent transcripts keep who said what, when, and where it came from. An interrupted import resumes, importing the same transcript again doesn't duplicate it, and you can export transcripts back out as JSONL.</p>
-<p><strong>Dreaming</strong> keeps what Signet knows up to date. It reads new evidence alongside existing knowledge, links the people, projects, facts, and relationships it finds, flags contradictions, and proposes changes to claims. Applied changes cite their evidence, and the evidence itself is never rewritten. A time-sensitive claim, like a deadline or someone's current role, can carry a review date so it gets checked again. The dashboard shows each Dreaming pass, its proposed changes, and its tool calls.</p>
+<p><strong>Sources</strong> bring context you already have into Signet. Connected sources are indexed in place and never edited. Files and web pages come in through a one-time import (see <a href="#readme-supported-sources-and-formats">supported sources and formats</a>). Imported agent transcripts keep who said what, when, and where it came from, and you can export them back out as JSONL.</p>
+<p><strong>Dreaming</strong> keeps what Signet knows up to date. It reads new evidence alongside existing knowledge, links the people, projects, facts, and relationships it finds, flags contradictions, and proposes changes to claims. Applied changes cite their evidence, and the evidence itself is never rewritten. The dashboard shows each Dreaming pass, its proposed changes, and its tool calls.</p>
 <p>Read more: <a href="https://docs.signetai.sh/sources/">Sources</a> · <a href="https://docs.signetai.sh/cli/data-portability/">Data portability</a> · <a href="https://docs.signetai.sh/pipeline/">Dreaming</a> · <a href="https://docs.signetai.sh/knowledge-graph/">Knowledge graph</a> · <a href="https://docs.signetai.sh/architecture/">Architecture</a></p>
 <h4 id="readme-supported-sources-and-formats">Supported sources and formats</h4>
 <table>
@@ -227,7 +227,7 @@ signet dashboard   # browse memory, sources, and settings
 </tr>
 <tr>
 <td>Notion</td>
-<td>Pages and database entries shared with a Notion integration. A sync skips unchanged pages.</td>
+<td>Pages and database entries shared with a Notion integration.</td>
 </tr>
 <tr>
 <td>Discord</td>
@@ -344,7 +344,7 @@ signet dashboard   # browse memory, sources, and settings
 <td>Hooks + MCP</td>
 </tr>
 </tbody></table>
-<p>Agents can also <a href="https://docs.signetai.sh/hooks/#cross-agent-notifications">message each other</a> through Signet. Messages are stored durably and arrive at the start of the recipient's next session or prompt.</p>
+<p>Agents can also <a href="https://docs.signetai.sh/hooks/#cross-agent-notifications">message each other</a> through Signet.</p>
 <p>Don't see your harness? <a href="https://github.com/Signet-AI/signetai/issues">Open an issue</a>. See the <a href="https://docs.signetai.sh/harnesses/">harness guides</a> for setup.</p>
 <h3 id="readme-dashboard-and-desktop">Dashboard and desktop</h3>
 <img src="https://raw.githubusercontent.com/Signet-AI/signetai/HEAD/public/dashboard-home.webp" alt="Signet dashboard home view showing the daily brief, recently saved memories, activity, and system status" loading="lazy" decoding="async">
@@ -358,12 +358,12 @@ signet dashboard   # browse memory, sources, and settings
 <li><strong>Provenance:</strong> recall results carry their source, so an agent can open the original evidence.</li>
 <li><strong>Claim traces:</strong> you can ask why Signet believes something and get the claim's history, competing claims, and source passages, from the CLI, API, or MCP.</li>
 <li><strong>Agent scope:</strong> memory is scoped per agent; see <a href="https://docs.signetai.sh/knowledge-graph/#agent-scope">agent scope</a>.</li>
-<li><strong>Secrets:</strong> secrets are stored encrypted, with the master key in your OS keyring. A host with no keyring available uses a compatibility key instead, and provider health reports it as degraded. Once a store uses the keyring, a locked or missing keyring is an error, not a fallback. Include the keyring in your backup plan; see <a href="https://docs.signetai.sh/secrets/">Secrets</a>.</li>
+<li><strong>Secrets:</strong> secrets are stored encrypted, with the master key in your OS keyring when one is available. Include the keyring in your backup plan; see <a href="https://docs.signetai.sh/secrets/">Secrets</a>.</li>
 <li><strong>Credentials:</strong> text that matches a known credential format, such as an API key, is redacted from recall and context results.</li>
-<li><strong>Protection status:</strong> <code>signet status --json</code> and the API report the protection evidence for each part of your workspace and whether a restore has been verified; see <a href="https://docs.signetai.sh/workspace-v2/">Workspace v2</a>.</li>
+<li><strong>Protection status:</strong> see <a href="https://docs.signetai.sh/workspace-v2/">Workspace v2</a> to check how your workspace is protected and whether a restore has been verified.</li>
 </ul>
 <h3 id="readme-telemetry">Telemetry</h3>
-<p>Telemetry is off until you turn it on. Setup and the dashboard ask once; the CLI prompt defaults to no. If you opt in, Signet sends anonymous usage data: install and version counts, feature and harness use, token and cost totals per provider, and crash reports. Usage events don't include memory content, prompts, responses, or search queries. Crash reports include the error message and stack lines, with home paths removed. Every event is also written to a log in your workspace so you can read exactly what was sent.</p>
+<p>Telemetry is off until you turn it on. Setup and the dashboard ask once; the CLI prompt defaults to no. If you opt in, Signet sends anonymous usage data: install and version counts, feature and harness use, token and cost totals per provider, and crash reports. Usage events don't include memory content, prompts, responses, or search queries. Crash reports can contain the error message and stack, including local paths and other text from the error. The daemon also logs its telemetry events in your workspace so you can read them.</p>
 <p>The npm package sends one anonymous install count when it installs. Set <code>SIGNET_TELEMETRY_OPTOUT=1</code> before installing to skip it. Run <code>signet telemetry off</code> to decline later. See <a href="https://docs.signetai.sh/analytics/">Telemetry</a>.</p>
 <h3 id="readme-documentation">Documentation</h3>
 <p><a href="https://docs.signetai.sh/quickstart/">Quickstart</a> · <a href="https://docs.signetai.sh/cli/">CLI</a> · <a href="https://docs.signetai.sh/configuration/">Configuration</a> · <a href="https://docs.signetai.sh/dashboard/">Dashboard</a> · <a href="https://docs.signetai.sh/harnesses/">Harnesses</a> · <a href="https://docs.signetai.sh/hooks/">Hooks</a> · <a href="https://docs.signetai.sh/skills/">Skills</a> · <a href="https://docs.signetai.sh/secrets/">Secrets</a> · <a href="https://docs.signetai.sh/auth/">Auth</a> · <a href="https://docs.signetai.sh/sdk/">SDK</a> · <a href="https://docs.signetai.sh/api/">API</a> · <a href="https://docs.signetai.sh/self-hosting/">Self-hosting</a> · <a href="https://docs.signetai.sh/benchmarking/">Benchmarks</a> · <a href="https://github.com/Signet-AI/signetai/blob/HEAD/ROADMAP.md">Roadmap</a> · <a href="https://github.com/Signet-AI/signetai/blob/HEAD/repo.map.yaml">Repository map</a></p>
@@ -411,7 +411,7 @@ bun run lint
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.1K</div>
+        <div class="stars">★ 77.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

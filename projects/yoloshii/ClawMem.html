@@ -56,7 +56,7 @@
     "name": "yoloshii",
     "url": "https://github.com/yoloshii"
   },
-  "dateModified": "2026-12-29T14:10:58.000Z",
+  "dateModified": "2026-12-30T14:33:01.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-30</span>
   </div>
 
   <div class="actions">
@@ -322,7 +322,7 @@ ln -sf ~/clawmem/bin/clawmem ~/.bun/bin/clawmem
 <tr>
 <td><strong>6. Connect your agent</strong></td>
 <td>Hook into Claude Code, OpenClaw, Hermes, or any MCP client</td>
-<td><code>clawmem setup hooks &amp;&amp; clawmem setup mcp</code> for Claude Code. <code>clawmem setup openclaw</code> for OpenClaw. Copy <code>src/hermes/</code> to Hermes plugins for Hermes.</td>
+<td><code>clawmem setup hooks &amp;&amp; clawmem setup mcp</code> for Claude Code. <code>clawmem setup openclaw</code> for OpenClaw. <code>clawmem setup hermes</code> for Hermes.</td>
 <td><a href="#readme-integration">Integration</a></td>
 </tr>
 <tr>
@@ -402,7 +402,10 @@ OPENCLAW_STATE_DIR=~/.openclaw-dev clawmem setup openclaw
 <h5 id="readme-hermes-agent">Hermes Agent</h5>
 <p>ClawMem integrates as a native MemoryProvider plugin — Hermes's pluggable interface for agent memory. Same automatic retrieval and extraction, delivered through Hermes's memory lifecycle instead of Claude Code hooks.</p>
 <p><strong>Install:</strong></p>
-<pre><code class="language-bash"># Preferred — user-plugin path (Hermes #10529, v2026.4.13+).
+<pre><code class="language-bash"># Preferred (v0.47.0): links the plugin into $HERMES_HOME/plugins/clawmem, so upgrades need no copy.
+clawmem setup hermes
+
+# By hand — the same user-plugin path (Hermes #10529, v2026.4.13+).
 # Survives `git pull` of hermes-agent and avoids dual-registration with bundled providers.
 # Copies the directory's CONTENTS, so the same command installs and upgrades.
 mkdir -p "${HERMES_HOME:-$HOME/.hermes}/plugins/clawmem"
@@ -1009,7 +1012,7 @@ clawmem status                                  Quick index status
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.1K</div>
+        <div class="stars">★ 77.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It…">
+<meta name="description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite while keeping the active prompt bounded. After compaction, it provides tools for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It…">
+<meta property="og:description" content="LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite while keeping the active prompt bounded. After compaction, it provides tools for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides tools for agents to recover exact details after compaction. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.",
+  "description": "LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite while keeping the active prompt bounded. After compaction, it provides tools for the agent to retrieve details from stored conversations. The README also describes a Claude Code adapter that captures sessions in a separate local store.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-30T06:45:41.000Z",
+  "dateModified": "2026-12-30T14:29:26.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 929
+    "userInteractionCount": 930
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -129,7 +129,7 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 929</span>
+    <span class="stars">★ 930</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides tools for agents to recover exact details after compaction. The README also describes a separate Claude Code plugin that captures sessions in a local store and provides five recall tools.</p>
+    <p class="summary-text">LCM-X is a context engine for Hermes Agent that stores raw messages in SQLite while keeping the active prompt bounded. After compaction, it provides tools for the agent to retrieve details from stored conversations. The README also describes a Claude Code adapter that captures sessions in a separate local store.</p>
     <ul class="summary-highlights">
-      <li>SQLite-backed message storage</li>
-      <li>DAG-based context engine</li>
-      <li>Includes Hermes and Claude Code integrations</li>
+      <li>Uses a SQLite-backed, DAG-based context engine.</li>
+      <li>Preserves raw messages and supports post-compaction recall.</li>
+      <li>Includes a Claude Code adapter.</li>
     </ul>
   </div>
 </section>
@@ -388,10 +388,35 @@ installed stable product.</p>
 <p>Releases are cut from a <code>release/*</code> branch, so the version a <code>main</code> checkout reports
 (<code>plugin.yaml</code>) can be older than the latest release. Verify a release by its tag and commit.
 The manifest and runtime discovery list 13 tools. <code>LCM_DISABLED_TOOLS</code> can hide any of them.</p>
-<p>Every compaction LCM-X starts today runs on the turn thread, so the user waits
-for it. LCM-X can also prepare summaries in the background and publish them
-at the threshold (#787); this is off by default (<code>LCM_BACKGROUND_LEAF_PREP_ENABLED</code>).
-See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md">VISION.md</a>, the <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/ROADMAP.md">roadmap</a>, the tracker
+<p>On known hosted models, LCM-X now prepares summaries and merges between turns.
+When a long chat fills up, it can reuse that work and answer sooner. This can
+send more text to the summary model, including work the chat never uses.
+To turn both steps off, set <code>LCM_BACKGROUND_LEAF_PREP_ENABLED=false</code> and restart Hermes.</p>
+<p>Preparation stays off by default if Hermes allows only one compression request
+at a time, or if the summary model or a fallback has a local, private or unknown
+address. A provider name alone can be misleading. For example,
+<code>DEEPSEEK_BASE_URL=http://localhost:8000</code> points to a local server.
+Container and home addresses ending in <code>.internal</code>, <code>.lan</code>, <code>.home.arpa</code> or
+<code>.ts.net</code> also count as local. When summaries follow the chat model, <code>/model</code>
+checks the new route without a network lookup. See <code>/lcm status</code> for the
+reason. To opt in on a server with spare capacity, set
+<code>LCM_BACKGROUND_LEAF_PREP_ENABLED=true</code> and restart Hermes.</p>
+<p>With either preparation switch off, the default piece size is 24,000 tokens
+and the depth target is off. Explicit settings still win. Typing <code>/compress</code> can
+use ready pieces. Typing <code>/compress &lt;topic&gt;</code> asks for fresh summaries.
+Both commands keep the usual 24,000-token input budget for new leaf summaries unless you set a different size.</p>
+<p>When enabled, the worker aims for 40,000 tokens per piece and reduces that size for slower
+or smaller models. Without usable work for this chat, automatic compaction
+follows the same schedule as with preparation off. A queued or refused piece
+doesn't count. A pass that publishes a prepared leaf or merge, or follows a
+background publication for this chat, uses ready summaries toward 60% of the
+window. A new foreground leaf uses 24,000 tokens by default, or your explicit
+piece size. After one visible leaf, the pass can continue if the prompt still
+reaches the trigger or a cut would hide unsummarized messages. This can take it past the
+60-second soft target. The usual 120-second limit applies once a visible
+leaf is covered. While only hidden messages have been summarized, bounded
+catch-up stays open until a summary covers visible messages (#4026).</p>
+<p>See <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/VISION.md">VISION.md</a>, the <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/ROADMAP.md">roadmap</a>, the tracker
 <a href="https://github.com/electricsheephq/lcm-x/issues/658">#658</a>,
 <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/project-status.md">Current project state</a> and
 <a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/benchmarks/METHODOLOGY.md">Benchmark methodology</a> for current identities,
@@ -738,7 +763,7 @@ for cross-session history outside the LCM database.</p>
 </tr>
 <tr>
 <td><code>lcm_recent</code></td>
-<td>Retrieve recent summaries by day, week or month in the store's time zone (a store that Hermes opens empty has the zone of Hermes, every other one UTC), preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
+<td>Retrieve recent summaries by day, week or month in the store's time zone, preferring ready rollups and transparently falling back to time-bounded leaf summaries.</td>
 </tr>
 <tr>
 <td><code>lcm_load_session</code></td>
@@ -770,6 +795,33 @@ for cross-session history outside the LCM database.</p>
 </tr>
 </tbody></table>
 <h3 id="readme-recall-skill-and-policy">Recall skill and policy</h3>
+<p>For a question such as <code>什么时候重启服务器的？</code>, the word search in <code>lcm_recall</code> can match
+<code>重启</code> and <code>服务器</code> inside a longer message. It uses overlapping groups of three
+characters for Chinese, Japanese, Korean, Thai and Arabic. This works even
+when search by meaning is unavailable. Try distinctive words if a paraphrase misses.</p>
+<p>This needs FTS5 and SQLite 3.42 or newer in the Python that runs the plugin.
+Check with <code>python -c "import sqlite3; print(sqlite3.sqlite_version)"</code>.
+Debian 12's system Python uses SQLite 3.40. There, messages still save and
+the previous search still works. A whole question may miss a phrase inside a
+longer word. Try two distinctive words. An index brought from another machine
+stays untouched on that Python.</p>
+<p>There is no setting. The first pass reads existing messages in the background
+and indexes only those containing these scripts. New messages catch up after
+a turn. With only English text, it saves its place every 64 messages and may
+check up to 63 again after restart. A search can catch up 300 rows itself.
+Until then, a read-only reader or a search with a larger backlog uses the
+previous search. An earlier answer from a recall tool leaves room for the
+original message. A common fragment can still push a better answer down.</p>
+<p>If an index update fails after an edit, the next background pass normally
+rebuilds from the saved messages. If the index has lost its structure record,
+run <code>/lcm doctor repair apply</code> or restart. A crash between commits or an edit by an older
+writer can leave old entries. Recall checks the current text but may miss
+the replacement. Use <code>/lcm doctor repair apply</code> on a supported SQLite to rebuild.</p>
+<p>When a forgotten session must be removed from a replica, use this version
+with SQLite 3.42 or newer. Older SQLite can refuse a filtered copy with
+<code>view_unsupported_table</code> if it cannot discard the index. Older LCM-X can refuse
+one with <code>view_unsupported_table</code> even for an English-only store. Retry on
+the newer reader. A full copy still contains the index.</p>
 <p>LCM-X ships <code>skills/hermes-lcm/SKILL.md</code> plus progressive-disclosure
 references for configuration, architecture, diagnostics, recall routing, and
 session lifecycle. The installer links that directory into the active Hermes
@@ -873,7 +925,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.1K</div>
+        <div class="stars">★ 77.2K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
