@@ -52,7 +52,7 @@ note
 
 This is the reverse of the general plugin system's later-wins order. A memory provider is activated by _name_ (`memory.provider`), so shadowing would silently redirect the agent's memory rather than merely override a tool.
 
-Discovery only _enumerates_ — it never imports a provider. Nothing runs until `memory.provider` names it.
+Discovery only _enumerates_ — it never imports a provider. Nothing runs until the provider is turned on: `memory.provider` or `plugins.enabled` names it, and `plugins.disabled` does not. Until then `hermes memory status`, the setup picker, the dashboard and Desktop list it from its manifest `description` and do not run its `external_dependencies` checks, so give it a clear one-line description. Naming one provider (picking it, `hermes memory setup <name>`, opening its settings) loads and checks that one.
 
 Entry-point discovery does not install packages. Do not inject a provider into Hermes's selected environment with pip. On PM-managed installations, ship a directory provider with declared Python dependencies; plugin admission and `hermes memory setup` prepare them through PM before use. Owner-managed builds (such as Nix) can include an entry-point distribution declaratively.
 

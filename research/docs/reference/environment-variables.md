@@ -500,7 +500,7 @@ HTTP timeout for Nous credential / token flows
 
 `HERMES_DUMP_REQUESTS`
 
-Dump API request payloads to log files (`true`/`false`)
+Request dumps under `sessions/request_dump_*.json` (the whole request, with credentials masked and long base64 data such as attached media left out). Unset: only a request that failed for good is dumped (a 4xx that cannot be retried, or all retries used up). `true`: every request is also dumped before it is sent. `false`: no request dump is written at all.
 
 `HERMES_PREFILL_MESSAGES_FILE`
 
@@ -1888,6 +1888,10 @@ Enable end-to-end encryption (`true`/`false`, default: `false`)
 
 Matrix E2EE behavior: `off`, `optional`, or `required`. Overrides `MATRIX_ENCRYPTION` when set.
 
+`MATRIX_E2EE_BACKEND`
+
+Olm/Megolm implementation: `auto` (default; vodozemac, libolm only if vodozemac is missing), `vodozemac`, or `libolm` (deprecated fallback, Linux only, `matrix-libolm` extra). Any other value disables E2EE. Process-wide.
+
 `MATRIX_DEVICE_ID`
 
 Stable Matrix device ID for E2EE persistence across restarts (e.g. `HERMES_BOT`). Without this, E2EE keys rotate every startup and historic-room decrypt breaks.
@@ -2006,7 +2010,7 @@ Model name advertised on `/v1/models`. Defaults to the agent name (or `hermes-ag
 
 `GATEWAY_PROXY_URL`
 
-URL of a remote Hermes API server to forward messages to ([proxy mode](/docs/user-guide/messaging/matrix#proxy-mode-e2ee-on-macos)). When set, the gateway handles platform I/O only — all agent work is delegated to the remote server. Also configurable via `gateway.proxy_url` in `config.yaml`.
+URL of a remote Hermes API server to forward messages to ([proxy mode](/docs/user-guide/messaging/matrix#proxy-mode-matrix-adapter-in-a-separate-environment)). When set, the gateway handles platform I/O only — all agent work is delegated to the remote server. Also configurable via `gateway.proxy_url` in `config.yaml`.
 
 `GATEWAY_PROXY_KEY`
 
@@ -2946,7 +2950,7 @@ Set to `1`/`true` to log detailed interrupt/cancel tracing to `agent.log`; `0`/`
 
 `HERMES_DUMP_REQUESTS`
 
-Dump API request payloads to log files (`true`/`false`)
+Request dumps under `sessions/request_dump_*.json` (the whole request, with credentials masked and long base64 data such as attached media left out). Unset: only a request that failed for good is dumped (a 4xx that cannot be retried, or all retries used up). `true`: every request is also dumped before it is sent. `false`: no request dump is written at all.
 
 `HERMES_DUMP_REQUEST_STDOUT`
 

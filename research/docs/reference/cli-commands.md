@@ -464,7 +464,7 @@ Troubleshooting mode: disable user customizations — user config, rules/memory 
 
 `--base-url <url>` / `--api-key <key>`
 
-Explicit OpenAI-compatible endpoint and launch-only key for `--provider custom`. The key is held in the running gateway's memory for this session and never written to disk.
+Explicit OpenAI-compatible endpoint and launch-only key for `--provider custom`. The key is held in the running gateway's memory for this session and never written to disk. `--base-url` alone picks the key by address: the endpoint of an entry in `providers:` gets that entry's key, an address on the scheme, host and port your default provider uses now gets its saved key, and any other address gets no saved key or sign-in token. To send one there, add `--api-key`, or name the provider, for example for a proxy: `--provider openrouter --base-url https://proxy.example.com/v1`. If you stored several keys for the provider, one entered for that address is used first. Two sign-ins stay home even then: an xAI sign-in works only at xAI's own address, and a ChatGPT sign-in is not sent to another known provider's address. A MiniMax or xAI sign-in named with `--provider` does not take a typed `--api-key`: the chat stays on the sign-in at its own address. To use your own key at a URL, leave `--provider` out. A `base_url` in `config.yaml` or an environment variable is not affected.
 
 `--source <tag>`
 
@@ -2126,6 +2126,8 @@ The backup uses SQLite's `backup()` API for safe copying, so it works correctly 
 
 **Exit status:** `0` only when every selected file landed in the archive. If some files could not be added (`Backup incomplete: …`), the zip is kept so the rest can still be restored, but the command exits `1` — a cron or systemd timer will not report a partial archive as success, and `--keep` pruning is skipped so older complete archives survive. `2` means another backup was already running.
 
+When the selected memory provider is listed in `plugins.disabled`, the files it keeps outside your Hermes home are not in the archive, because only a loaded provider can name them. The summary says so and how to turn the provider back on; the exit status stays `0`.
+
 **What's excluded from the zip:**
 
 -   `*.db-wal`, `*.db-shm`, `*.db-journal` — SQLite's WAL / shared-memory / journal sidecars. The `*.db` file already got a consistent snapshot via `sqlite3.backup()`; shipping the live sidecars alongside it would let a restore see a half-committed state.
@@ -2236,7 +2238,7 @@ hermes import <zipfile> [options]
 
 Restore a previously created Hermes backup into your Hermes home directory. All files in the archive overwrite existing files in your Hermes home; `--force` only skips the confirmation prompt that fires when the target already has a Hermes installation.
 
-A memory provider's files the backup carries from outside the Hermes home (the paths its `backup_paths()` names, such as `~/.honcho`) are restored only under paths that a memory provider installed on this machine declares (a declared path outside your home directory, or the home directory itself, never counts). Any other such file is left alone, listed under the import's warnings, and the import ends incomplete. On a new machine the first import installs the memory provider plugins the backup holds without running them. When it also left such files out, it names the plugin folders it added, leaves the gateway service stopped, and ends incomplete (exit status 1) saying that running the same import again may restore them, with the command to run (`hermes -p <profile> import --force -- <zipfile>`; under a custom `HERMES_HOME` root or on Windows, the instruction and the archive path). That second run loads the plugins as any start does, restores the files they declare and starts the gateway; files they do not declare stay listed under its warnings.
+A memory provider's files the backup carries from outside the Hermes home (the paths its `backup_paths()` names, such as `~/.honcho`) are restored only under paths that a memory provider installed on this machine declares (a declared path outside your home directory, or the home directory itself, never counts). Any other such file is left alone, listed under the import's warnings, and the import ends incomplete. When an installed provider is turned off (`plugins.disabled` lists it), the warning names it: turn it back on, then re-run the import. On a new machine the first import installs the memory provider plugins the backup holds without running them. When it also left such files out, it names the plugin folders it added, leaves the gateway service stopped, and ends incomplete (exit status 1) saying that running the same import again may restore them, with the command to run (`hermes -p <profile> import --force -- <zipfile>`; under a custom `HERMES_HOME` root or on Windows, the instruction and the archive path). That second run loads the plugins as any start does, restores the files they declare and starts the gateway; files they do not declare stay listed under its warnings.
 
 Option
 
@@ -3014,7 +3016,7 @@ Disable external provider (built-in only).
 
 Provider-specific subcommands
 
-When an external memory provider is active, it may register its own top-level `hermes <provider>` command for provider-specific management (e.g. `hermes honcho` when Honcho is active). Inactive providers do not expose their subcommands. Run `hermes --help` to see what's currently wired in.
+When an external memory provider is active, it may register its own top-level `hermes <provider>` command for provider-specific management (e.g. `hermes honcho` when Honcho is active). Inactive providers, and one listed in `plugins.disabled`, do not expose their subcommands. Run `hermes --help` to see what's currently wired in.
 
 ## `hermes acp`
 
@@ -3626,7 +3628,7 @@ hermes serve [options]
 
 **Deprecated as a way to host chats:** the gateway is the supported backend for Hermes Desktop, the Webapp and the mobile apps. Started from a terminal, the command says so once on stderr after its ready line (also in `--help`); the ready and port-in-use sentinels stay the first line, a refusal prints what it always did, and a backend an app starts for itself (`--isolated`, or `HERMES_DESKTOP` set) prints no notice.
 
-Start the Hermes **backend server** — the JSON-RPC/WebSocket gateway the [desktop app](/docs/user-guide/desktop) and remote clients connect to. It is the same server `hermes dashboard` runs, but **headless**: it never opens a browser UI. The desktop app launches its own `hermes serve` backend; use this command directly when you want a headless backend on a remote host. Accepts the same `--host` / `--port` / `--insecure` / `--skip-build` / `--stop` / `--status` options as `hermes dashboard` below (a non-loopback bind engages the same auth gate). Requires the `[web]` extra; the embedded Chat socket additionally needs `[pty]` on a POSIX host.
+Start the Hermes **backend server** — the JSON-RPC/WebSocket gateway the [desktop app](/docs/user-guide/desktop) and remote clients connect to. It is the same server `hermes dashboard` runs, but **headless**: it never opens a browser UI. The desktop app launches its own `hermes serve` backend; use this command directly when you want a headless backend on a remote host. Accepts the same `--host` / `--port` / `--insecure` / `--skip-build` / `--stop` / `--status` options as `hermes dashboard` below (a non-loopback bind engages the same auth gate). A client that signs in can run commands as the OS user Hermes runs as, whatever `terminal.backend` is set to (it can change that setting), so never run a server that other machines can reach as `root`. Requires the `[web]` extra; the embedded Chat socket additionally needs `[pty]` on a POSIX host.
 
 Chats a client opens over `/api/ws` run in the gateway for the same agent, which serve starts when none runs. That gateway also runs the agent's scheduled jobs and configured messaging platforms, and keeps running after serve exits when it has such work. Set `dashboard.sessions: legacy` to run them in serve's own process as before ([details](/docs/user-guide/features/web-dashboard#dashboard-chats-run-in-the-gateway-dashboardsessions)). The same applies to `hermes dashboard`.
 

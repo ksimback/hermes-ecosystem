@@ -1942,7 +1942,7 @@ resolve_output_format(value: Optional[str]) -> str
 
 ## save\_b64\_image
 
-Decode base64 image data into `$HERMES_HOME/cache/generated/images/`; return the path.
+Decode base64 image data into `$HERMES_HOME/cache/generated/images/`; return the path. Raises `ValueError` when the data is empty or decodes to more than 100 MB.
 
 `from hermes_sdk.providers import save_b64_image`
 

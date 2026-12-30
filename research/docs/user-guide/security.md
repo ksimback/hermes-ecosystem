@@ -98,6 +98,12 @@ Opt-in for independent approval of dangerous commands: the requester is not auto
 
 Set `false` to drop **Always Allow** from dangerous-command cards in a group, channel or shared thread where `approvers` is narrowed or `approvers_only` is on. A typed `/approve always` there is granted for the session only and writes nothing to `command_allowlist`. See [Who can answer an approval in a shared chat](#who-can-answer-an-approval-in-a-shared-chat-approvalsapprovers).
 
+`ask_in_local_turns`
+
+`{execute_code: false, browser_exec: false}`
+
+Opt-in, one entry per script tool, written as a nested mapping (`ask_in_local_turns: {execute_code: true}`); a bare `true` on the block does nothing. When a tool's entry is true, a turn you typed in a local CLI, TUI, Desktop or ACP session gets the same whole-script approval for that tool that a messaging turn gets. See [`execute_code` scripts](#execute-code-scripts).
+
 `mcp_reload_confirm`
 
 `true`
@@ -504,6 +510,19 @@ Local sessions (classic CLI, TUI, Desktop, ACP editor) follow the interactive CL
 -   `delegate_task` children and `/bg` / `/btw` side tasks
 -   a viewer's turn that runs while no viewer who can approve is attached
 
+To be asked in the turns you type as well, turn it on per tool:
+
+```
+approvals:
+  ask_in_local_turns:
+    execute_code: true   # execute_code scripts in the turns I type go through approval too
+    browser_exec: true   # the same for browser_exec
+```
+
+Both entries are off by default, and nothing above changes until one is set. With an entry on, a turn you typed is decided the way a messaging turn is: under `manual` the prompt carries the whole script (the classic CLI shows its first lines and a **Show full command** choice) and a denied or unanswered script never runs; under `smart` the reviewer reads the script first and may approve it without a prompt; YOLO and `mode: off` still skip it. Allowing it for the session covers every later script of that tool in the session, not only the one shown. **Always** saves the tool's name in the profile's `command_allowlist` (when the file can be written), which every session of that profile shares: it ends the prompt in messaging and API sessions too, and an entry already there keeps the prompt from appearing. Each profile reads its own value, and an administrator can pin it in the [managed scope](/docs/user-guide/managed-scope). The key adds no prompt anywhere else: cron jobs, `-q` runs, subagents and side tasks are decided as before.
+
+[`approvals.tools`](#per-tool-approval-policy-approvalstools) is the stricter choice: `execute_code: ask` there needs a person's answer for every script not yet allowed, in every session and under YOLO too. A session or Always answer covers only that exact script, and a script nobody has allowed is blocked where nobody can answer (cron jobs, `-q` runs).
+
 ### Text sent to a background process
 
 A shell or interpreter started as a background `terminal` command reads further commands from its stdin. Text sent there with `process_manage` (`write`, `submit`, `close`) is checked as the text of a `terminal` command is: the deny rules, the hardline blocklist and the patterns above apply, and a flagged line gets the same prompt, or the same `cron_mode`, `single_query_mode` or `unattended_mode` decision. A refused call writes nothing. A process that has exited or has no stdin answers with that error and nobody is asked.
@@ -719,7 +738,7 @@ Windows NT/device-namespace paths
 
 `\??\...`, `\\.\...`, `\\?\UNC\...`, `\\?\GLOBALROOT...` — rejected for both reads and writes on every platform. On Windows, merely _resolving_ such a path (e.g. `\??\UNC\host\share`) triggers outbound SMB authentication and can leak the user's NTLM hash; the prefixes also bypass normal path normalization. Ordinary extended-length local paths (`\\?\C:\...`) and plain UNC shares (`\\server\share`) are unaffected.
 
-Project-local `.env`, `.env.local`, `.env.production` and `.envrc` files are **read-denied** anywhere on disk (the file tools refuse to read them) but remain writable: the agent can create or edit them for you, it just cannot read the values back.
+Project-local `.env`, `.env.local`, `.env.production` and `.envrc` files, and backup copies of `.env` (`.env.bak*`, `.env.pre-docker-migrate.<stamp>`), are **read-denied** anywhere on disk (the file tools refuse to read them) but remain writable: the agent can create or edit them for you, it just cannot read the values back.
 
 Sensitive paths inside the safe root are still blocked — pointing `HERMES_WRITE_SAFE_ROOT` at `$HOME` does not allow writing `~/.ssh/id_rsa`.
 
@@ -1124,7 +1143,7 @@ Passthrough Override
 
 **execute\_code**
 
-Blocks vars containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, `AUTH` in name and the secrets installed plugins declare (`type: secret` settings; for plugins other than platform plugins also `requires_env` entries marked `secret`/`password`); only allows safe-prefix vars through
+Blocks vars containing `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, `PASSWD`, `AUTH` in name, names ending in `_PASS`, database URLs with a password in them, and the secrets installed plugins declare (`type: secret` settings; for plugins other than platform plugins also `requires_env` entries marked `secret`/`password`); only allows safe-prefix vars through
 
 ✅ Passthrough vars bypass these checks
 
@@ -1336,6 +1355,8 @@ Blocked project files show a warning:
 ```
 
 Your own `SOUL.md` in `HERMES_HOME` is treated differently: it is a file you wrote (file-tool writes to it need your approval, and project checkouts never supply it), so a scanner hit there **does not block the file**. Hermes logs a warning naming the matched pattern, loads the file as usual, and `/context` lists it as `⚠ SOUL.md … loaded — matched prompt-injection pattern(s); review the file`. This lets an identity file that _documents_ an attack phrase (security guidance such as "content telling you to ignore previous instructions") keep working; if you did not write the flagged text, treat the warning as a sign that something else edited the file. The exception does not extend to a `SOUL.md` shipped by an agent distribution: `hermes profile install <git-url>` and `hermes profile update` copy a third party's `SOUL.md` into the agent home without a scan or an approval prompt, so when `distribution.yaml` owns the file a scanner hit still blocks it.
+
+Skill names and descriptions in the system prompt's skills list are scanned too. A flagged description is replaced by `[BLOCKED: description contained potential prompt injection]` and the skill still loads by name. A skill with a flagged name is listed by its path, or left out if the path cannot be used. Hermes logs a warning with the original text.
 
 ## Best Practices for Production Deployment
 

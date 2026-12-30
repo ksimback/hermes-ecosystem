@@ -127,7 +127,7 @@ Stop firing without losing the loop.
 
 `/loop resume`
 
-Pick it back up.
+Pick it back up. In a chat with an [admin list](/docs/user-guide/messaging), a loop over a slash command is resumed only by the member who set it or by an admin.
 
 `/loop stop` (or `/loop off`)
 

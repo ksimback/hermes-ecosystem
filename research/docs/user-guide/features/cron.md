@@ -1158,6 +1158,8 @@ A single rate-limited key therefore does not fail a run that has another credent
 
 A failed agent run records a concise `last_error`, visible in job listings and `/cron list` with credential patterns and URL credentials redacted (including previously stored errors). This is separate from `last_fire_error` (scheduler handoff) and `last_delivery_error` (delivery). Those fields can correctly be empty when the agent itself failed.
 
+For a failed script or monitor source, `last_error` is the script's own captured output. The CLI, Desktop and the API show it as stored. The agent's `cronjob_manage` tool and the result of a manual run it started show only a short line such as `Script exited with code 1` plus a pointer to `hermes cron runs <job_id>`, because what the agent reads can end up in a chat reply.
+
 For a connection failure, inspect the run document under `cron/output/<job_id>/` in the active Hermes home. Its `## Error` section includes the chained traceback, with credential patterns and URL credentials redacted. The file uses the existing private output-file permissions; traceback locals are not captured. Delivery notices and `last_error` retain the concise error, not the full traceback. Review diagnostics before sharing: redaction is not a guarantee that arbitrary application data is non-sensitive.
 
 ## Missed scheduled fires (`last_fire_error`)

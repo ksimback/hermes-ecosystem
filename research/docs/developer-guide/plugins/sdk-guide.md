@@ -157,6 +157,12 @@ Choose a backend
 
 Use `update_config` for a backend you registered. Do not edit the profile file.
 
+Offer the user the subagent choices the model has
+
+`services.backends.task_choices()`
+
+The selected backend's per-task fields and values, never its settings. Empty when it offers none or is not loaded.
+
 Fetch data
 
 `services.http.request`

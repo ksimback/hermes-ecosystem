@@ -68,7 +68,7 @@ Drive desktop apps using screenshots and UI controls.
 
 [`hermes-agent`](/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent)
 
-Use, configure, theme, extend, and orchestrate Hermes Agent.
+Change how you or this app behave; set up and extend Hermes.
 
 `autonomous-ai-agents/hermes-agent`
 

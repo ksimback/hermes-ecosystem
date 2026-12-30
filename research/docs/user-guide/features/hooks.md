@@ -4059,6 +4059,8 @@ Remove every allowlist entry matching `<command>` (a running gateway stops runni
 
 For every configured hook: check exec bit, allowlist status, whether the script changed since approval, JSON output validity, and rough execution time
 
+These commands mask credentials in hook commands, matchers, webhook URLs and hook output, unless `security.redact_secrets: false` is set. `hermes hooks revoke` needs the exact command: if `hermes hooks list` shows it masked, copy it from `config.yaml`.
+
 ### Security
 
 Shell hooks run with **your full user credentials** — same trust boundary as a cron entry or a shell alias. Treat the `hooks:` block in `config.yaml` as privileged configuration:
