@@ -395,7 +395,7 @@ Plugin kind
 
 How it's activated instead
 
-**Bundled platform plugins** (IRC, Teams, etc. under `plugins/platforms/`)
+**Bundled platform plugins** (LINE, Teams, etc. under `plugins/platforms/`)
 
 Auto-loaded so every shipped gateway channel is available. The actual channel turns on via `gateway.platforms.<name>.enabled` in `config.yaml`.
 

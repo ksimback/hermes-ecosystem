@@ -194,12 +194,6 @@ Default; pinned to the top of the OAuth picker
 
 Chat
 
-`grok-build-0.1`
-
-Coding-oriented Grok Build model
-
-Chat
-
 `grok-4.3`
 
 Previous generation
@@ -238,7 +232,7 @@ Image
 
 `grok-imagine-image-quality`
 
-Higher fidelity; ~10–20 s
+Retired Nov 2, 2026 — xAI serves it as 2.0 at low quality; `hermes migrate xai` rewrites it
 
 Video
 

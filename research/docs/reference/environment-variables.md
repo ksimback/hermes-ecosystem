@@ -2330,7 +2330,7 @@ See [the ntfy messaging guide](/docs/user-guide/messaging/ntfy) — particularly
 
 ### IRC
 
-Connect Hermes to an IRC server. No external dependencies. See [the IRC messaging guide](/docs/user-guide/messaging/irc).
+Connect Hermes to an IRC server. Read by the `irc` Hermes Labs plugin; see [IRC](/docs/user-guide/messaging/irc).
 
 Variable
 
@@ -2338,7 +2338,7 @@ Description
 
 `IRC_SERVER`
 
-IRC server hostname (e.g. `irc.libera.chat`). Required.
+IRC server hostname (e.g. `irc.example.org`). Required.
 
 `IRC_CHANNEL`
 
@@ -2363,6 +2363,14 @@ Server password for the `PASS` command (optional).
 `IRC_NICKSERV_PASSWORD`
 
 NickServ password for automatic IDENTIFY on connect (optional).
+
+`IRC_SASL_USERNAME`
+
+Account for SASL PLAIN login (default: the nickname).
+
+`IRC_SASL_PASSWORD`
+
+Password for SASL PLAIN login before registration (optional).
 
 `IRC_ALLOWED_USERS`
 

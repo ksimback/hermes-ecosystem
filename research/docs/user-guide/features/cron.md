@@ -424,6 +424,10 @@ In the desktop app, choose **Save paused** to review the routine before pressing
 
 If the response is lost, retry **Save paused** in the same sheet on the same machine. Pressing Enter also retries paused. An unchanged retry opens the original routine. If you changed the draft after the server saved it, open the saved routine in **Routines** to edit it instead. Closing the sheet and starting a new routine creates a new draft, so check the list first. A retry cannot restore a deleted or expired routine. The profile keeps an empty marker named by a hash of the draft key, not the routine's name, instructions, or schedule.
 
+To make a routine by typing, open **Routines** and write what should happen and when in the field at the top, for example `every weekday at 8, summarize my unread mail`. Enter opens a new chat with the agent you are using and sends the request. Hermes asks for what is missing or suggests it, then shows a card with the name, the time and the first run: Enter or **Allow** saves the routine, and it appears in **Routines**. Without a connected model or machine nothing is sent, and the text stays in the field. **New routine** opens the form.
+
+To change a routine in words instead of the form, open it in **Routines** and choose **Ask agent to edit**. Desktop opens a new chat with that routine's own agent, on the machine it lives on, and fills the composer with an unsent request naming the routine and its job id, so another agent's routine with the same name is never the one changed. Finish the sentence and send it when ready. The request also asks the agent to say so, rather than create a new routine, if the job no longer exists.
+
 Pausing prevents automatic fires, not operator overrides: existing explicit **Run now** / force-run behavior remains available and can resume and run the job. It is not a security boundary against an operator who can run jobs.
 
 ## Agent-managed scheduling (cron jobs that manage cron jobs)
@@ -771,6 +775,10 @@ A failed delivery stays visible after later runs:
 **Default.** A job created from a Desktop or Web chat that is not the canonical Bot Chat, with `deliver` omitted or `origin`, delivers to `inbox`. Before this, such a job wrote its result into the creating chat as a note. Jobs created in the Bot Chat keep Bot Chat delivery, and CLI/TUI jobs keep the local-chat note. A script-only job (`no_agent`) writes no run session, so it keeps its old default, and an explicit `inbox` target on one is refused when the job is created or updated. A fire that fails before its run session exists has nothing to file, so its notice goes to the chat that created the job, as `origin` did.
 
 **Continuing.** Open an item and reply from the Desktop or the Web app. A run that finished becomes an ordinary chat on the surface you reply from: on that first message the session's frozen cron policy is rebuilt once as a fresh chat of that client (the Desktop gets its normal toolset, `desktop_ui` included, and the Desktop platform hint), and the run's stored system prompt is rebuilt for it. That one turn re-sends the prompt prefix uncached; afterwards the conversation is cached like any other chat. A run that is still executing stays read-only until it finishes, and a reply from the CLI or TUI keeps the run read-only.
+
+### Replying in a job's chat
+
+A job's chat only ever runs that job. Type a message into one that is not an Inbox item and it continues in a new ordinary chat instead: the job's transcript is copied there, your message runs as its next turn with your normal model and tools, in the job's `workdir` when it has one, and the job's chat keeps a note saying so. The job is not run again, and each message you send from the job's chat starts its own new chat, which the Desktop app opens for you. A reply from the CLI or TUI, which cannot follow it there, keeps the run read-only, as does a message sent before a gateway restart that was still waiting for the job to finish. A message with attachments is refused with a card asking you to start a new chat, and so are messages no person typed, such as a `hermes chat -q` run.
 
 ### Bot Chat delivery (`bot-chat`)
 

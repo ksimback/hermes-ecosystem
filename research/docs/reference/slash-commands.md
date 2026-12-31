@@ -226,7 +226,7 @@ Toggle the context/model status bar on or off. `/statusbar battery [on|off|statu
 
 Toggle CLI voice mode and spoken playback. Recording uses `voice.record_key` (default: `Ctrl+B`).
 
-`/yolo`
+`/yolo [on|off]`
 
 Toggle YOLO mode — skip all dangerous command approval prompts.
 
@@ -726,7 +726,7 @@ Reload MCP servers from config and re-probe tool availability (asks first: it in
 
 Cycle tool progress display, or set it with a mode word. **Off by default on messaging** — enable with `display.tool_progress_command: true` in `config.yaml`.
 
-`/yolo`
+`/yolo [on|off]`
 
 Toggle YOLO mode — skip all dangerous command approval prompts. Turning it on takes a gateway admin in a DM or per-user session; it is refused in shared chats and threads.
 

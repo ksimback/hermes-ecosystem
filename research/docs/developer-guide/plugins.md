@@ -3002,7 +3002,7 @@ def canvas_tool(args, *, session_id=None, **_):
     return json.dumps(result)
 ```
 
--   It returns the JSON value the handler returned, or raises `PluginClientRequestError`: `reason == "unanswered"` when no window answered (none attached, every attached one declined or has the desktop half off, the turn was stopped, or `timeout` passed; once every viewer declined it raises at once) and `reason == "failed"` when the handler threw (the message is its error). There is no fallback value. Under `plugins.isolation: host` the same class and `reason` reach your code.
+-   It returns the JSON value the handler returned, or raises `PluginClientRequestError`: `reason == "unanswered"` when no window answered (none attached, every attached one declined or has the desktop half off, the window that took it moved to another agent, the turn was stopped, or `timeout` passed; once every viewer declined it raises at once) and `reason == "failed"` when the handler threw (the message is its error). There is no fallback value. Under `plugins.isolation: host` the same class and `reason` reach your code.
 -   It blocks the calling thread; call it from a tool handler or a worker thread, never from the gateway loop. A stop (Ctrl+C, the Stop button) ends the wait at once. `timeout` is in seconds, at most 600.
 -   `name` is a bare dotted name like `register_rpc`'s, `payload` any JSON value. Your plugin id is stamped on the request, so it reaches only your own desktop half.
 -   The session is looked up like `emit_to_session`'s (the conversation id or its agent's current id), on a gateway that owns sessions; with no window to ask (a `hermes chat` terminal declines, cron, a `dashboard.turn_isolation` compute child) the call raises `reason == "unanswered"` at once.
@@ -3630,7 +3630,7 @@ optional_env:
     password: false
 ```
 
-**Full guide:** [Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters) — complete `BasePlatformAdapter` contract, message routing, auth gating, setup wizard integration. Look at `plugins/platforms/irc/` for a stdlib-only working example.
+**Full guide:** [Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters) — complete `BasePlatformAdapter` contract, message routing, auth gating, setup wizard integration. Look at `plugins/platforms/ntfy/` for a small working example.
 
 ### Memory provider plugins — add a cross-session knowledge backend
 

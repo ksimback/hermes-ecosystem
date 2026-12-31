@@ -502,7 +502,7 @@ auxiliary:
 
 When the key is unset, the budget is derived from the review model's resolved context window: 75% of the window, capped at 600,000 tokens — so it also binds on small local models (a 65,536-token model gets 49,152), where a fixed cloud-scale default would never bite. If the window cannot be resolved, a conservative 120,000-token fallback applies. Note the key lives under `auxiliary:`; a top-level `background_review:` block is not read.
 
-Fork usage is persisted in `session_model_usage` with `task='background_review'` and a completion line is written to `agent.log` (`Background review complete: thread=bg-review calls=… in=… out=… result=…`).
+Fork usage, and that of the small question that [may come before it](/docs/user-guide/features/skills#when-the-background-review-runs), is persisted in `session_model_usage` with `task='background_review'` and a completion line is written to `agent.log` (`Background review complete: thread=bg-review calls=… in=… out=… result=…`).
 
 ### Allowing a narrowly scoped extra review tool (`extra_tools`)
 

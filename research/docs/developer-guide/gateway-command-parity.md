@@ -1204,7 +1204,7 @@ client-local (cli\_only)
 
 control
 
-HermesCLI.\_toggle\_yolo
+HermesCLI.\_cmd\_yolo
 
 config.set
 

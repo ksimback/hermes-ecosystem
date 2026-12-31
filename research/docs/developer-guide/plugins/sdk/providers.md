@@ -778,10 +778,19 @@ CaptureResult(
     image_mime_type: Optional[str] = None,
     note: str = '',
     ax_max_elements: int = 0,
+    ax_truncated: bool = False,
 )
 ```
 
 See [`UIElement`](/docs/developer-guide/plugins/sdk/providers#uielement).
+
+### CaptureResult.walk\_note
+
+Why `elements` may not be every control; empty when the walk finished.
+
+```
+CaptureResult.walk_note: str
+```
 
 ## ComputerUseBackend
 

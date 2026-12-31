@@ -1257,6 +1257,7 @@ host.state.busy             // ReadableAtom<boolean>  focused chat is working af
 host.state.busyBySession    // ReadableAtom<Record<string, boolean>>  runtime id → mid-turn
 host.state.focusedSessionId // ReadableAtom<string | null>  (runtime id of the FOCUSED session — tile-aware; prefer for session.* RPC)
 host.state.focusedSessionProfile // ReadableAtom<string>  (owner profile of the focused chat — same value as `profile`)
+host.state.focusedSessionOwner // ReadableAtom<{ connectionId, profile } | null>  (machine and agent of the focused chat)
 host.state.focusedStoredSessionId // ReadableAtom<string | null>  (durable id — navigation / session-list matching)
 host.state.focusedUsage     // ReadableAtom<UsageStats | null>  (live streamed usage of the focused session, no RPC needed)
 host.state.cwd              // ReadableAtom<string>
@@ -1267,7 +1268,7 @@ host.state.gatewayProfile   // ReadableAtom<string>  the agent the window's gate
 host.state.viewport         // ReadableAtom<{ width, height, narrow }>
 ```
 
-`profile` names the agent the plugin is being used for: the owner of the focused chat, or a draft's agent, else the window's own agent. It follows focus live, and `ctx.rest` / `ctx.socket` go to that same agent's backend. It is not the socket's home. One backend serves every agent, so opening another agent's chat leaves the socket where it was. A plugin that fences work to the socket reads `gatewayProfile` with `connectionId` and `gateway`. Your plugin's desktop half is app-level, so the app runs one copy of it whichever agent is on screen. When an agent has a different version installed, the Plugins page says so and offers "Use vX in the app".
+`profile` names the agent the plugin is being used for: the owner of the focused chat, or a draft's agent, else the window's own agent. It follows focus live, and `ctx.rest` / `ctx.socket` always go to that same agent's backend. The machine is `focusedSessionOwner?.connectionId`, else `connectionId`; key anything you cache from `ctx.rest` by both. `focusedSessionOwner` is null when no single machine is known for the chat. If several machines or agents claim it, `profile` and `ctx.rest` both mean the window's own agent. A list refresh or a compression of the chat in front does not change the value. `profile` is not the socket's home. One backend serves every agent, so opening another agent's chat leaves the socket where it was. A plugin that fences work to the socket reads `gatewayProfile` with `connectionId` and `gateway`. Your plugin's desktop half is app-level, so the app runs one copy of it whichever agent is on screen. When an agent has a different version installed, the Plugins page says so and offers "Use vX in the app".
 
 `viewport.narrow` is true below the 640px sidebar dock point, in both shells. The redesign turns its own sidebar and page panels into sheets below 1024px; that is shell chrome, not this contract, so a plugin that adapts its layout to `narrow` sees the same breakpoint whichever shell hosts it.
 
@@ -1304,6 +1305,8 @@ host.openWorkspace(id, { render, title?, minWidth?, onClose?, approvalScope?, co
                                            //   the statusbar instead of the active profile's mode.
                                            //   conversation: true makes opening it take over as the
                                            //   conversation being worked in, as opening a chat does
+host.setWorkspaceTitle(paneId, title)      // rename the open pane `plugin-workspace:<id>`: its tab
+                                           //   takes the title where it is, nothing is fronted
 host.publishWorkspaceAgent(paneId, { connectionId, profile })
                                            // the agent New chat starts while pane
                                            //   `plugin-workspace:<id>` is in front; returns the
@@ -1685,6 +1688,7 @@ type DesktopSettingValues = {
   'reasoning.collapsedByDefault': boolean
   sessionListDensity: 'compact' | 'comfortable' | 'detailed'
   tabStripDefault: 'auto' | 'always' | 'never'
+  'turnWorkFold.v1': boolean // Appearance → Fold finished turns into one line
 }
 host.settings.get<K extends DesktopSettingKey>(key: K): DesktopSettingValues[K]
 host.settings.set<K extends DesktopSettingKey>(key: K, value: DesktopSettingValues[K]): void
@@ -1993,8 +1997,8 @@ register(ctx) {
 -   Only your own Python half reaches your handlers: the backend stamps the sender's plugin id and the app looks handlers up under the id it loaded you with.
 -   The returned (or resolved) value must be JSON-encodable; it is what `request_client` returns. A throw answers the call with `PluginClientRequestError(reason="failed")` carrying the message.
 -   One call runs your handler in at most one window: a window that returns `request.decline()` (or has no handler for the name: the desktop half is off there) passes it to the next. A terminal running `hermes chat` always declines. Once every window declined, the Python side gets `reason="unanswered"` at once instead of waiting out its deadline. A window that disconnects AFTER receiving the request may still be running it, so the call is not passed on: it ends `reason="unanswered"`.
--   `windowServesProfile` is true when the chat belongs to the (connection, profile) your `ctx.rest` calls go to; `windowShowsSession` is true only when it does AND this window shows the chat. Decline a request whose `windowServesProfile` is false, so a background profile's chat never acts on the foreground profile's data.
--   `signal` aborts when the Python side stops waiting (the turn was stopped or the deadline passed), or when this window switches to another profile or gateway (`ctx.rest` would then reach the new one); its answer is no longer read, so stop the work and check `signal.aborted` before each `ctx.rest` write.
+-   `windowServesProfile` is true when the chat belongs to the (connection, profile) your `ctx.rest` calls go to, the agent of the chat in front; `windowShowsSession` is true only when it does AND this window shows the chat. Decline a request whose `windowServesProfile` is false, so a background profile's chat never acts on the foreground profile's data.
+-   `signal` aborts when the Python side stops waiting (the turn was stopped or the deadline passed), or when another agent's chat comes to the front or this window switches to another profile or gateway (`ctx.rest` would then reach the new one). Its answer is never sent, even when the handler ignores the signal: the Python side gets `reason="unanswered"` at once and no other window runs it. Stop the work and check `signal.aborted` before each `ctx.rest` write.
 -   No answer at all (no window attached, every one declined, the turn stopped, the deadline passed) is `reason="unanswered"` on the Python side. The request is never replayed to a window that reconnects.
 
 #### Pushing events to your desktop half

@@ -41,6 +41,14 @@ This API is lifecycle-managed asynchronous execution. Child construction and com
 
 Requests are fail-closed: goal/context/metadata sizes are capped, unknown or parent-broadening toolsets are rejected (plugin-registered toolsets count as known), and per-tool blocks, working-directory overrides, and per-launch timeouts are explicitly rejected until Hermes can support them without weakening isolation. Use `allowed_toolsets` to narrow a child; Hermes's existing unsafe-tool block remains enforced.
 
+A wrong `allowed_toolsets` list raises `SubagentLifecycleError` before any child is built, so it costs no model call:
+
+-   an unknown name, with the closest real one (`Unknown toolsets: fiel (did you mean 'file'?)`);
+-   a toolset the parent session does not have enabled, by name;
+-   a list whose toolsets are all disabled or unavailable in this session, when the child would start with no tool at all.
+
+Under the default `delegation.inherit_mcp_toolsets: true` the child also gets the parent's MCP toolsets, as a narrowed `delegate_task` child does. If those are the only tools it gets, it still starts and Hermes logs a warning.
+
 ## Routing
 
 Children follow the `delegation` config (`provider`, `model`, `base_url`, `api_key`, `api_mode`, `request_overrides`) exactly as `delegate_task` children do. The request's `model` overrides the configured model. Its optional `provider` names a configured provider for this launch, with precedence request > delegation config > parent; the selected provider supplies its own credential bundle. An unresolvable provider raises `SubagentLifecycleError` before launch. Core does not expose `provider` to the model: the plugin chooses it, for example from operator config.
