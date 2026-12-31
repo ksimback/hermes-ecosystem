@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>100yenadmin/hermes-personal-assistant — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="Personal Assistant is a Hermes plugin that maintains context, action records, receipts, and workflow state across conversations. Its domain workflows cover…">
+<meta name="description" content="Personal Assistant is a Hermes plugin that carries context, action records, and workflow state across conversations. It supports workflows for calendars,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:title" content="100yenadmin/hermes-personal-assistant — Hermes Atlas">
-<meta property="og:description" content="Personal Assistant is a Hermes plugin that maintains context, action records, receipts, and workflow state across conversations. Its domain workflows cover…">
+<meta property="og:description" content="Personal Assistant is a Hermes plugin that carries context, action records, and workflow state across conversations. It supports workflows for calendars,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant#software",
   "name": "hermes-personal-assistant",
-  "description": "Personal Assistant is a Hermes plugin that maintains context, action records, receipts, and workflow state across conversations. Its domain workflows cover areas including calendar and meeting preparation, inbox follow-up, household tasks, shopping, and travel; supported actions can be prepared for review and held for approval before the final step.",
+  "description": "Personal Assistant is a Hermes plugin that carries context, action records, and workflow state across conversations. It supports workflows for calendars, meetings, selected inbox tasks, household administration, shopping, and travel, and can prepare provider actions for approval before submission. The README notes that live bookings and several provider actions have not yet been proven on live accounts.",
   "url": "https://hermesatlas.com/projects/100yenadmin/hermes-personal-assistant",
   "codeRepository": "https://github.com/100yenadmin/hermes-personal-assistant",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "100yenadmin",
     "url": "https://github.com/100yenadmin"
   },
-  "dateModified": "2026-12-31T06:45:54.000Z",
+  "dateModified": "2026-12-31T13:47:18.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Personal Assistant is a Hermes plugin that maintains context, action records, receipts, and workflow state across conversations. Its domain workflows cover areas including calendar and meeting preparation, inbox follow-up, household tasks, shopping, and travel; supported actions can be prepared for review and held for approval before the final step.</p>
+    <p class="summary-text">Personal Assistant is a Hermes plugin that carries context, action records, and workflow state across conversations. It supports workflows for calendars, meetings, selected inbox tasks, household administration, shopping, and travel, and can prepare provider actions for approval before submission. The README notes that live bookings and several provider actions have not yet been proven on live accounts.</p>
     <ul class="summary-highlights">
-      <li>Preserves action records and reconciliation state across restarts.</li>
-      <li>Supports calendar, inbox, household, shopping, and travel workflows.</li>
-      <li>Unknown submission outcomes remain blocked until reconciled.</li>
+      <li>Keeps durable records of actions, receipts, and reconciliation state.</li>
+      <li>Can prepare actions and pause for explicit approval.</li>
+      <li>Phone calls use a simulator and do not dial real numbers.</li>
     </ul>
   </div>
 </section>
@@ -264,11 +264,13 @@ requirements. Unknown submission outcomes remain blocked until reconciled.</p>
 </ul>
 <h3 id="readme-what-it-touches">What it touches</h3>
 <p>What you would want to know before installing. Nothing on this list runs on install. Anything marked opt-in stays off until you configure it or ask for it.</p>
-<p><strong>Stored data.</strong> PA's main store is one SQLite ledger in your Hermes profile, <code>state/travel-ledger/travel.sqlite</code>. Its records cover:</p>
+<p><strong>Stored data.</strong> PA's main store is one SQLite ledger in your Hermes profile, <code>state/travel-ledger/travel.sqlite</code> (<code>TRAVEL_LEDGER_DB</code> can name another place inside the profile). PA creates it at the agent's first ordinary tool call, even if you never use PA. Its records cover:</p>
 <ul>
 <li>trips, flight facts and prepared actions;</li>
 <li>setup answers and setup state, including which chat setup runs in (platform, sender ID, chat and thread ID) and when the <code>/pa setup</code> offer was shown;</li>
 <li>preferences, people, SOPs and trust levels;</li>
+<li>promises, questions and follow-ups, with their dates;</li>
+<li>expenses, card statement lines, invoices and account balances;</li>
 <li>call cards and call transcripts;</li>
 <li>task evidence;</li>
 <li>action receipts;</li>
@@ -279,13 +281,20 @@ requirements. Unknown submission outcomes remain blocked until reconciled.</p>
 <ul>
 <li>conversation delivery keeps a packet queue (<code>queue.sqlite3</code>) in the state folder you configure inside the profile. It stores each packet in full: for priority mail, the sender, subject, snippet and a body excerpt; for phone packets, the call content. Rows are never deleted automatically. The folder also holds a startup marker (gateway process ID and platform names) and a lock file;</li>
 <li>Daily Ops keeps <code>state/daily-ops/state.json</code>, and reads <code>daily_ops.config.json</code> (account identities, calendar IDs, delivery destination, timezone, consent flags), which you create from the example;</li>
-<li>client sync keeps <code>clients.json</code>, with client names, emails and domains.</li>
+<li>client sync keeps <code>clients.json</code>, with client names, emails and domains;</li>
+<li>the desk (<code>desk.enabled</code>) keeps its rows in the ledger. It writes the open ones, with PA's other open follow-ups, to <code>DESK.md</code> and its closed ones to monthly <code>DESK-archive-….md</code> files, in <code>exports/desk</code> or another folder in the profile that you name. What its optional hooks store is under <strong>Desk hooks</strong> below.</li>
 </ul>
 <p>Owner-memory and evidence records refuse recognised card numbers, credentials and labelled account numbers. Most other records written through <code>pa</code> pass a lighter filter that drops private fields and redacts some patterns. Approval records keep their metadata as given, for example an expected read-back reference. The shell ledger helper stores trip, action, checkpoint and payment-readiness fields exactly as given; only connectivity facts get a small keyword guard. These filters are pattern-based, not a guarantee.</p>
-<p><strong>Files the agent writes after your approval.</strong> After you approve a setup review, a <code>/pa setup review</code> or a Chief of Staff weekly-closeout proposal, the agent writes the approved changes to your USER.md, a marked PA section of SOUL.md, the operating manual and any context file you named. That context file can be outside the profile. The manual is a new <code>operating-manual</code> skill or, if you already have a skill for your briefs, inbox, calendar or travel, an edit of that skill, shown in the review first. These files hold what you approved as plain text: a summary of your business, confidential topics, key people and family, spending limits, a backup approver, past worries and which systems are in scope. No pattern filter runs on them; the skills tell the agent not to save credentials, card or account numbers, or raw mail. Setup then pins the manual by running <code>hermes curator pin &lt;name&gt;</code> through the shell when a terminal tool is available, and otherwise gives you that command. A trip export writes <code>Trip.ics</code> and <code>Trip-Reference.md</code> to the folder you choose. Nothing is deleted automatically: "forget" retires a record, and disabling the plugin erases nothing.</p>
+<p><strong>Files the agent writes after your approval.</strong> After you approve a setup review, a <code>/pa setup review</code> or a Chief of Staff weekly-closeout proposal, the agent writes the approved changes to your USER.md, a marked PA section of SOUL.md, the operating manual and any context file you named. That context file can be outside the profile. The manual is a new <code>operating-manual</code> skill or, if you already have a skill for your briefs, inbox, calendar or travel, an edit of that skill, shown in the review first. These files hold what you approved as plain text: a summary of your business, confidential topics, key people and family, spending limits, a backup approver, past worries and which systems are in scope. No pattern filter runs on them; the skills tell the agent not to save credentials, card or account numbers, or raw mail. Setup then pins the manual by running <code>hermes curator pin &lt;name&gt;</code> through the shell when a terminal tool is available, and otherwise gives you that command. A trip export writes <code>Trip.ics</code> and <code>Trip-Reference.md</code> to the folder you choose. Apart from the desk's captured turns (see <strong>Desk hooks</strong>), nothing is deleted automatically: "forget" retires a record, and disabling the plugin erases nothing.</p>
+<p><strong>Files PA writes and reads itself.</strong> All of them are in your profile:</p>
+<ul>
+<li>for each booking it saves with its details, PA writes a calendar file with the provider's booking reference to <code>exports/bookings/</code>;</li>
+<li>expense, statement, finance, contact and meeting work you ask for writes its results to other folders in <code>exports/</code>;</li>
+<li>for that work PA opens the bank statements, contact lists and meeting transcripts that you put in <code>imports/</code>.</li>
+</ul>
 <p><strong>Hooks.</strong></p>
 <ul>
-<li><p><code>pre_tool_call</code> sees every tool call. It blocks only a tool that a PA exact-action approval or the policy deny list covers. If the ledger cannot be opened, it also blocks most tools until storage is readable again.</p>
+<li><p><code>pre_tool_call</code> sees every tool call. It blocks only a tool that a PA exact-action approval or the policy deny list covers. If the ledger can't be opened, it blocks <code>pa</code>, <code>pa_desk</code>, <code>pa_call</code> and every tool that PA ever prepared an exact action for in that session and task; the other tools pass. If there is a ledger file but the record of those tools is missing, or the record is incomplete or can't be read, it blocks every tool except five read-only ones. With neither a ledger nor a record, the other tools pass. An action that an older version prepared isn't in the record until the ledger has opened once with this version, so its tool can pass if the ledger fails, or is only locked, before that. Moving <code>travel.sqlite.scopes</code> away when you go back to an older version closes this gap.</p>
 </li>
 <li><p><code>pre_llm_call</code> adds short notes to your own turns, which go to your model provider with the turn. They cover:</p>
 <ul>
@@ -299,6 +308,15 @@ requirements. Unknown submission outcomes remain blocked until reconciled.</p>
 <p>It also records in the ledger which chat setup runs in and when the offer was shown. On cron, subagent and unattended turns it adds nothing, except a note that cancels a Chief of Staff wake while that mode is off.</p>
 </li>
 </ul>
+<p><strong>Desk hooks (opt-in, <code>desk_hooks</code>).</strong> They are <code>off</code> unless you set <code>shadow</code> or <code>enforce</code>. They then look at the turns, replies, tool calls and tool results of every session, for promises, questions and handed-out work that nobody wrote down, failed sends, files that weren't attached, plan edits and cancelled reminders. For this PA also registers <code>post_tool_call</code>, <code>post_compaction</code> and, with <code>desk.judge_capture</code>, <code>post_llm_call</code>. They keep everything in <code>plugin-data/personal-assistant/</code> in your profile and send nothing anywhere themselves:</p>
+<ul>
+<li><code>desk-shadow.jsonl</code> is a log in plain text. It holds short excerpts: the start of a reply that made a promise, questions the agent asked you, the start of a command or task it handed out, lines and headings dropped from plan files, the start of failed results and the reasons for cancelled reminders. It also holds file paths, senders, recipients, and chat, message and session IDs;</li>
+<li><code>plan-history/</code> keeps a full copy of the earlier text of a Markdown file in any <code>.hermes/plans</code> folder, also outside the profile, when the agent's <code>write_file</code> or <code>patch</code> tool drops three or more sections, at least 5,000 bytes and a tenth of the file, or a line about something owed that names no desk row. It is written after the edit and isn't a backup: changes made in another way leave no copy;</li>
+<li>with <code>desk.reports</code>, <code>desk-reports.json</code> links message threads and their recipients to desk rows. Set to <code>on</code>, it also keeps the reports that other agents send back and shows the newest in <code>DESK.md</code>;</li>
+<li>with <code>desk.judge_capture</code>, <code>desk-judge/</code> keeps the finished replies of your chats (up to 8,000 characters each), the open desk rows and the start of what was sent in that turn, for a check you run by hand. Only your user account can read these files. Known shapes of secrets are masked, and a reply that seems to give a password is left out, but the rest is private text as it stands. While this is on, files more than 7 days old are deleted (<code>desk.judge_keep_days</code> changes that, and <code>keep</code> keeps all). After you turn it off, delete what is left yourself.</li>
+</ul>
+<p>The first three are not filtered. The log and the plan copies are never deleted automatically and have your system's default file permissions; of the reports, only the newest are kept.</p>
+<p>In <code>shadow</code> the hooks only write these files and, with <code>desk.enabled</code>, bring <code>DESK.md</code> and its archive up to date: when a chat is compacted and, with <code>desk.reports: on</code>, when a linked message goes out or a report comes in. In <code>enforce</code> they also add short notes to the agent's next turn, which go to your model provider with it. With <code>desk.enabled</code> they then block a hand-out to a helper, including a shell command that starts one, unless it names a desk row or PA can match it to one.</p>
 <p><strong>Tools.</strong> <code>pa</code> (ledger operations), <code>pa_desk</code> (commitments and follow-ups), <code>pa_call</code> (call cards, an offline brief compiler and a loopback simulator; nothing dials) and the <code>/pa</code> command. <code>pa_delivery_ack</code> registers only when conversation delivery is enabled. Some skills also run PA's local ledger helper (<code>skills/travel-ledger/scripts/travel_ledger.py</code>) through the shell, for payment-readiness and connectivity records and as a fallback when the <code>pa</code> tool is unavailable. It reads and writes the same profile ledger.
 Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration to use <code>pa_desk</code>.</p>
 <p><strong>Reads outside the ledger.</strong></p>
@@ -315,7 +333,7 @@ Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration t
 <li>Chief of Staff jobs (opt-in, each accepted separately) run scheduled agent turns. These read PA's ledger and USER.md or the manual, and may read your calendar and inbox through integrations you have already authorised. The weekly closeout also searches the web for tools related to your saved radar topics.</li>
 <li>For a trip import, the agent reads the <code>.ics</code> or guide file you give it with its own file tool and passes the text to PA; PA itself opens no file or URL.</li>
 <li>Observer, precheck and mode reads use the profile's <code>config.yaml</code>. <code>/pa mode</code> also writes the plugin's mode setting there.</li>
-<li>PA's own code reads Hermes's Kanban database and its cron job and suggestion stores.</li>
+<li>PA's own code reads Hermes's Kanban database and its cron job and suggestion stores. For open desk rows it asks HeartBeat 2.0, if that is loaded, whether their reminders will still ring.</li>
 </ul>
 <p><strong>Other changes the agent makes in Hermes and your calendar.</strong></p>
 <ul>
@@ -342,6 +360,7 @@ Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration t
 </ul>
 <p><strong>Background work, only after a yes.</strong></p>
 <ul>
+<li><strong>Reminders.</strong> For the reminders of a booking and for desk rows with a date, PA has the agent set one-off HeartBeat 2.0 wakes. Each runs one agent turn. After a booking, the agent chooses these reminders itself and tells you which ones are set; it doesn't ask for each. Desk rows need <code>desk.enabled</code>.</li>
 <li><strong>Trip watch.</strong> If you accept one, the agent arms a HeartBeat 2.0 watcher. Once you allowlist its command, the watcher runs <code>scripts/pa_observe.py</code> every 15 minutes and stops shortly after the trip, at most 14 days later. When it sees a flight, weather or trip change, it wakes an agent turn that sends you one short notice; for a flight change, that turn may look up rebooking options on Trip.com or the airline's site. It never books. If you agree, the trip watch also schedules one-off wakes at the check-in window and on arrival, each of which runs an agent turn. HeartBeat 2.0 v0.4.23+ supports a <code>{python} &lt;script&gt;</code> allowlist line that survives a Hermes Python change.</li>
 <li><strong>Conversation delivery (opt-in).</strong> It runs one gateway background task, through a gateway startup hook you install yourself, that injects each packet as a message into one verified Telegram session; each packet runs an agent turn. Priority-mail packets carry the sender, subject, snippet, up to 4 KB of the body and a Gmail link, with no email-address aliasing, so that text goes to your model provider and appears in that Telegram chat. Its operator-run priority-mail collector reads Gmail through the <code>gog</code> CLI.</li>
 <li><strong>Daily Ops (opt-in).</strong> Accepted routines run a morning brief and an evening register. If you schedule the optional watchdog, it polls mail and calendar for priority threads and leave-by alerts on the schedule you accept; with leave-by alerts on, the config requires every 20 minutes or less.</li>
@@ -351,6 +370,7 @@ Set <code>desk.enabled</code> to <code>true</code> in the plugin configuration t
 <p><strong>Developer and maintenance scripts.</strong></p>
 <ul>
 <li>The <code>evals/</code> harness and the <code>scripts/evaluate_*</code> tools call the model provider (and, for the voice check, Fish Audio) only when you run them by hand. The plugin never loads them. They take the model token from <code>PA_EVAL_CODEX_TOKEN</code>, which you set; the lab's optional judge (<code>--judge codex</code>, its default) runs the Codex CLI, which signs in with its own login.</li>
+<li><code>tools/desk_judge.py</code> sends captured or labelled desk turns to a model through the Codex or Claude CLI and its own sign-in, only when you run it by hand.</li>
 <li><code>scripts/check_release.py</code> reads this repository's GitHub releases through the <code>gh</code> CLI and its own sign-in, only when you run it. It downloads and runs no release assets; to compare versions it runs the read-only probe below.</li>
 <li><code>scripts/probe_installed_version.py</code> is read-only. It also checks the legacy <code>~/.openclaw</code> folders for an older install and runs <code>git</code> on the plugin checkout.</li>
 </ul>

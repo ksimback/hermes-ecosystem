@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>nujovich/hermes-telemetry — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="hermes-telemetry is a Hermes Agent plugin that records API and tool-call usage, including tokens, estimated cost, and latency. It supports soft budget notices…">
+<meta name="description" content="hermes-telemetry is an opt-in plugin for Hermes Agent that records API and tool-call usage, including tokens, estimated cost, and latency. It provides…">
 <link rel="canonical" href="https://hermesatlas.com/projects/nujovich/hermes-telemetry">
 <meta property="og:title" content="nujovich/hermes-telemetry — Hermes Atlas">
-<meta property="og:description" content="hermes-telemetry is a Hermes Agent plugin that records API and tool-call usage, including tokens, estimated cost, and latency. It supports soft budget notices…">
+<meta property="og:description" content="hermes-telemetry is an opt-in plugin for Hermes Agent that records API and tool-call usage, including tokens, estimated cost, and latency. It provides…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/nujovich/hermes-telemetry">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/nujovich/hermes-telemetry#software",
   "name": "hermes-telemetry",
-  "description": "hermes-telemetry is a Hermes Agent plugin that records API and tool-call usage, including tokens, estimated cost, and latency. It supports soft budget notices and can block further tool calls at a hard limit; a breached cron-job budget also pauses that job.",
+  "description": "hermes-telemetry is an opt-in plugin for Hermes Agent that records API and tool-call usage, including tokens, estimated cost, and latency. It provides `/stats` and `/budget` commands, and can block further tool calls when a hard budget limit is breached; a breached cron-job budget also pauses that job.",
   "url": "https://hermesatlas.com/projects/nujovich/hermes-telemetry",
   "codeRepository": "https://github.com/nujovich/hermes-telemetry",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "nujovich",
     "url": "https://github.com/nujovich"
   },
-  "dateModified": "2026-12-29T15:51:25.000Z",
+  "dateModified": "2026-12-31T09:53:40.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-29</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,10 +150,10 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-telemetry is a Hermes Agent plugin that records API and tool-call usage, including tokens, estimated cost, and latency. It supports soft budget notices and can block further tool calls at a hard limit; a breached cron-job budget also pauses that job.</p>
+    <p class="summary-text">hermes-telemetry is an opt-in plugin for Hermes Agent that records API and tool-call usage, including tokens, estimated cost, and latency. It provides `/stats` and `/budget` commands, and can block further tool calls when a hard budget limit is breached; a breached cron-job budget also pauses that job.</p>
     <ul class="summary-highlights">
-      <li>Records telemetry in SQLite with WAL mode.</li>
-      <li>Provides `/stats`, `/budget`, and `/setup` surfaces.</li>
+      <li>Records usage data in SQLite with WAL mode.</li>
+      <li>Shows a one-time notice at the soft budget limit.</li>
       <li>Syncs OpenRouter pricing automatically.</li>
     </ul>
   </div>
@@ -177,7 +177,7 @@
 <p><img src="https://raw.githubusercontent.com/nujovich/hermes-telemetry/HEAD/docs/budget_enforcement.gif" alt="Budget enforcement demo: a $0.001 daily global cap is set, current spend already exceeds it, and the next marketing cron run is blocked by the resulting hard breach" loading="lazy" decoding="async"></p>
 <p><em><code>/budget set global daily 0.001</code> writes the cap to <code>budget.yaml</code>; current spend ($0.0102) already exceeds it, so <code>/budget</code> re-renders at 1020% <code>[daily]</code> — a hard breach — and the next marketing cron run is blocked by the budget.</em></p>
 <p><a href="https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/assets/banner.png"><img src="https://raw.githubusercontent.com/NousResearch/hermes-agent/HEAD/assets/banner.png" alt="Hermes Agent" loading="lazy" decoding="async"></a></p>
-<p><a href="https://camo.githubusercontent.com/08cef40a9105b6526ca22088bc514fbfdbc9aac1ddbf8d4e6c750e3a88a44dca/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d4d49542d626c75652e737667"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" loading="lazy" decoding="async"></a> <a href="https://img.shields.io/badge/Tests-941%20passing-green.svg"><img src="https://img.shields.io/badge/Tests-941%20passing-green.svg" alt="Tests: 941 passing" loading="lazy" decoding="async"></a> <a href="https://img.shields.io/badge/Providers-OpenRouter-orange.svg"><img src="https://img.shields.io/badge/Providers-OpenRouter-orange.svg" alt="Provider Support" loading="lazy" decoding="async"></a> <a href="https://camo.githubusercontent.com/d0c993fdf35127e435629279025d4b1892e351f5e04ce1547329686aa4223366/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4865726d65732532304167656e744d4368616c6c656e6765253230456e7472792d707572706c652e737667"><img src="https://img.shields.io/badge/Hermes%20Agent-Challenge%20Entry-purple.svg" alt="Challenge Entry" loading="lazy" decoding="async"></a></p>
+<p><a href="https://camo.githubusercontent.com/08cef40a9105b6526ca22088bc514fbfdbc9aac1ddbf8d4e6c750e3a88a44dca/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c6963656e73652d4d49542d626c75652e737667"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" loading="lazy" decoding="async"></a> <a href="https://img.shields.io/badge/Tests-943%20passing-green.svg"><img src="https://img.shields.io/badge/Tests-943%20passing-green.svg" alt="Tests: 943 passing" loading="lazy" decoding="async"></a> <a href="https://img.shields.io/badge/Providers-OpenRouter-orange.svg"><img src="https://img.shields.io/badge/Providers-OpenRouter-orange.svg" alt="Provider Support" loading="lazy" decoding="async"></a> <a href="https://camo.githubusercontent.com/d0c993fdf35127e435629279025d4b1892e351f5e04ce1547329686aa4223366/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4865726d65732532304167656e744d4368616c6c656e6765253230456e7472792d707572706c652e737667"><img src="https://img.shields.io/badge/Hermes%20Agent-Challenge%20Entry-purple.svg" alt="Challenge Entry" loading="lazy" decoding="async"></a></p>
 <hr>
 <p>Hermes Agent runs autonomously — across sessions, platforms, and cron jobs — which
 means it can keep spending even when you're not watching.
@@ -298,6 +298,7 @@ hermes-telemetry hooks into the Hermes runtime and can <em>stop</em> what happen
 <li><a href="#readme-documentation">Documentation</a></li>
 <li><a href="#readme-installation">Installation</a></li>
 <li><a href="#readme-quick-start">Quick Start</a></li>
+<li><a href="#readme-data-access-and-privacy">Data Access and Privacy</a></li>
 <li><a href="#readme-running-tests">Running Tests</a></li>
 <li><a href="#readme-comparison">Comparison</a></li>
 <li><a href="#readme-license">License</a></li>
@@ -324,6 +325,76 @@ covers the command-line tool, the dashboard plugin, and updating.</p>
 <p>That's it. The plugin captures data automatically — no agent action required. Cost is
 always an estimate computed from a local pricing table; see
 <a href="https://nujovich.github.io/hermes-telemetry/getting-started/introduction/#what-it-measures">What it measures</a>.</p>
+<hr>
+<h3 id="readme-data-access-and-privacy">Data Access and Privacy</h3>
+<p>What the plugin stores, reads and contacts, so you can decide before installing. It has no
+usage reporting: it sends nothing to the author or to any analytics service. Budget and
+model notices (amounts spent, limits, model names) are added to the conversation, so
+your model provider sees those.</p>
+<p><strong>What it stores.</strong> Tokens, cost, latency, model, provider and tool names, with the session,
+sender, profile and cron job they belong to, in <code>~/.hermes/telemetry/</code>. It never stores
+prompts, replies, tool arguments or tool results. Failed API calls keep the provider's error
+message, cut to 500 characters. The log of failed calls is pruned after 30 days
+(<a href="https://nujovich.github.io/hermes-telemetry/reference/configuration/#environment-variables">configurable</a>);
+the rest stays until you delete it.</p>
+<p><strong>What it reads from Hermes, outside its own files:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Read by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Session ids, from the <code>state.db</code> of every profile home</td>
+<td>Standalone dashboard</td>
+<td>Hide sessions you deleted</td>
+</tr>
+<tr>
+<td>Number of messages per period, from the running profile's <code>state.db</code></td>
+<td>Standalone dashboard</td>
+<td>Activity chart. The message text is never displayed or copied</td>
+</tr>
+<tr>
+<td>Cron job list (<code>cron/jobs.json</code>) and the file names in <code>cron/output/</code></td>
+<td>Standalone dashboard</td>
+<td>Name the jobs and date their runs. The output files are not opened</td>
+</tr>
+<tr>
+<td>Mixture-of-Agents presets, from the Hermes config</td>
+<td>Plugin, when a session uses a preset</td>
+<td>Record which models ran</td>
+</tr>
+<tr>
+<td>Each profile's <code>.env</code> and <code>config.yaml</code></td>
+<td><code>hermes-telemetry sync-profiles</code> only</td>
+<td>Find the shared telemetry home and check the plugin is enabled</td>
+</tr>
+</tbody></table>
+<p>The dashboard opens <code>state.db</code> read-only.</p>
+<p><strong>What it blocks or changes in Hermes:</strong></p>
+<ul>
+<li>On first load it creates a budget of $5 a day and $100 a month. Once you go over it, every
+tool call is blocked until the day or month ends. You can change the limits, or
+<a href="https://nujovich.github.io/hermes-telemetry/getting-started/setup-wizard/#enforcement-mode">turn blocking off</a>
+with <code>observe</code> mode.</li>
+<li>When a cron job goes over its own budget, the plugin also pauses that job. This does not
+happen in <code>observe</code> mode either.</li>
+<li><code>hermes-telemetry sync-profiles --apply</code> sets <code>HERMES_TELEMETRY_HOME</code> in each profile's
+<code>.env</code>. It runs only when you call it, and without <code>--apply</code> it only shows the changes.</li>
+</ul>
+<p><strong>What it contacts:</strong></p>
+<ul>
+<li><code>openrouter.ai/api/v1/models</code>, the public price list: on first load and then at most once a day.</li>
+<li>Hermes's own price lookup for the models you use. Depending on the model, Hermes may ask
+OpenRouter, models.dev or your provider's <code>/models</code> endpoint.</li>
+<li><code>cdn.jsdelivr.net</code>, for Chart.js: only from the standalone dashboard page, and only if its
+local copy fails to load.</li>
+</ul>
+<p>The standalone dashboard runs only when you start it. It has no login, so it listens on
+<code>127.0.0.1</code> unless you pass <code>--host</code>. The plugin runs no shell commands; its only background
+work is a thread that watches <code>budget.yaml</code> for changes.</p>
 <hr>
 <h3 id="readme-comparison">Comparison</h3>
 <table>
@@ -379,7 +450,7 @@ always an estimate computed from a local pricing table; see
 pip install pytest pyyaml
 pytest tests/ -v
 </code></pre>
-<p><strong>Test suite (941 tests, 941 passing):</strong></p>
+<p><strong>Test suite (943 tests, 943 passing):</strong></p>
 <table>
 <thead>
 <tr>
@@ -400,8 +471,8 @@ pytest tests/ -v
 </tr>
 <tr>
 <td><code>test_dashboard.py</code></td>
-<td>67</td>
-<td>HTML dashboard rendering, auto-refresh, chart data endpoints, viewer-timezone budget windows, cache layer (TTL / serve-stale), #128 shared-home visibility filter (<code>state.db</code> across profile homes, single-parameter <code>json_each</code> binding)</td>
+<td>69</td>
+<td>HTML dashboard rendering, auto-refresh, chart data endpoints, viewer-timezone budget windows, cache layer (TTL / serve-stale), #128 shared-home visibility filter (<code>state.db</code> across profile homes, single-parameter <code>json_each</code> binding), read-only <code>state.db</code> access</td>
 </tr>
 <tr>
 <td><code>test_telemetry_cli.py</code></td>
@@ -594,7 +665,7 @@ pytest tests/ -v
 <td><code>--profile</code> on cron and raw views (slash + CLI), <code>cost_by_job</code> / <code>recent_runs</code> / <code>unattributed_child_cost</code> filtering, empty-result labels, unfiltered default unchanged</td>
 </tr>
 </tbody></table>
-<p>Counts above are per-file collected totals, measured on this branch with <code>pytest tests/ -q</code> and the optional <code>fastapi</code> test dependency installed (941 collected; a py3.8 shell shows 933 passed + 8 skipped — the six zoneinfo-guarded tests and the two <code>Connection.setlimit</code> tests, which need Python 3.11+). CI installs only <code>pytest</code> + <code>pyyaml</code>, so <code>test_dashboard_plugin_api.py</code> skips there and the same command reports <strong>906 passed, 35 skipped</strong> on Python 3.11+ (computed: 941 - 35).</p>
+<p>Counts above are per-file collected totals, measured on this branch with <code>pytest tests/ -q</code> and the optional <code>fastapi</code> test dependency installed (943 collected; a py3.8 shell shows 935 passed + 8 skipped — the six zoneinfo-guarded tests and the two <code>Connection.setlimit</code> tests, which need Python 3.11+). CI installs only <code>pytest</code> + <code>pyyaml</code>, so <code>test_dashboard_plugin_api.py</code> and two tests in <code>test_telemetry_home_sites.py</code> skip there and the same command reports <strong>906 passed, 37 skipped</strong> on Python 3.11+.</p>
 <p>No live Hermes is required — all tests are self-contained with in-memory SQLite.</p>
 <hr>
 <h3 id="readme-license">License</h3>

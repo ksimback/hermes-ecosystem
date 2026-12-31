@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/heartbeat2 — Hermes Agent Plugins &amp; Extensions | Hermes Atlas</title>
-<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It checks wakes and watchers with code,…">
+<meta name="description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It can watch files, processes, URLs,…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:title" content="electricsheephq/heartbeat2 — Hermes Atlas">
-<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It checks wakes and watchers with code,…">
+<meta property="og:description" content="HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It can watch files, processes, URLs,…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/heartbeat2">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/heartbeat2#software",
   "name": "heartbeat2",
-  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It checks wakes and watchers with code, giving the agent a turn when work is due or a watcher condition is met, and supports daily turn and message limits, quiet hours, and spend limits.",
+  "description": "HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It can watch files, processes, URLs, read-only commands, and Hermes events, and uses daily turn and message caps and other configurable limits. Wakes run in the chat’s existing conversation and use that chat’s model.",
   "url": "https://hermesatlas.com/projects/electricsheephq/heartbeat2",
   "codeRepository": "https://github.com/electricsheephq/heartbeat2",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-26T05:33:33.000Z",
+  "dateModified": "2026-12-31T14:44:03.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-26</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It checks wakes and watchers with code, giving the agent a turn when work is due or a watcher condition is met, and supports daily turn and message limits, quiet hours, and spend limits.</p>
+    <p class="summary-text">HeartBeat 2.0 is a Hermes plugin that schedules follow-ups, recurring checks, and agent turns for roles or “own time.” It can watch files, processes, URLs, read-only commands, and Hermes events, and uses daily turn and message caps and other configurable limits. Wakes run in the chat’s existing conversation and use that chat’s model.</p>
     <ul class="summary-highlights">
-      <li>Watches files, processes, URLs, read-only commands, and Hermes events.</li>
-      <li>Shows upcoming work and trigger details with `/pulse` commands.</li>
-      <li>Wakes use the conversation’s existing model.</li>
+      <li>Watchers check conditions without a model call until triggered.</li>
+      <li>Roles include a charter, notebook, and agent-set rhythm.</li>
+      <li>Use `/pulse` commands to inspect schedules and trigger history.</li>
     </ul>
   </div>
 </section>
@@ -183,7 +183,7 @@ hermes gateway restart
 If you run the gateway in a terminal instead of as a service, stop it and start it again.</li>
 <li><strong>Start a new conversation.</strong> Give the bot about ten seconds to come back. Then send <code>/new</code> in your DM, and <code>/approve</code> if it asks you to confirm: Hermes shows a new plugin's tools to the agent only from the next conversation on. Send <code>/pulse</code>: it should say injection is allowed.</li>
 <li><strong>Ask for something soon.</strong> In the same DM, write: "Remind me in 1 minute to stretch." The agent arms a one-time reminder and replies with a one-line receipt saying when it will really fire.</li>
-<li><strong>It writes first.</strong> A minute later the reminder arrives in that chat, from the agent, with no message from you in between. <code>/pulse list</code> and <code>/pulse why &lt;id&gt;</code> show what happened. <strong>Trying this at night?</strong> During quiet hours (22:00–08:00 by default) a reminder waits until they end. Send <code>/pulse quiet off</code> before step 3, and <code>/pulse quiet default</code> when you're done.</li>
+<li><strong>It writes first.</strong> A minute later the reminder arrives in that chat, from the agent, with no message from you in between. <code>/pulse list</code> and <code>/pulse why &lt;id&gt;</code> show what happened. <strong>Trying this at night?</strong> It still works: a reminder you ask for during quiet hours (22:00–08:00 by default), due before they end, comes on time. Any other one-time reminder waits until they end.</li>
 </ol>
 <p>Next, hand it a role and watch its desk (<a href="#readme-your-first-role">Your first role</a>), or have it watch something without a timer (<a href="#readme-what-it-feels-like">What it feels like</a>).</p>
 <p><strong>Contents:</strong> <a href="#readme-what-it-does">What it does</a> · <a href="#readme-see-it-work">See it work</a> · <a href="#readme-what-it-feels-like">What it feels like</a> · <a href="#readme-why-20">Why "2.0"</a> · <a href="#readme-how-it-works">How it works</a> · <a href="#readme-setup">Setup</a> · <a href="#readme-using-it">Using it</a> · <a href="#readme-settings">Settings</a> · <a href="#readme-guardrails-briefly">Guardrails</a> · <a href="#readme-cost">Cost</a> · <a href="#readme-security-and-privacy">Security and privacy</a> · <a href="#readme-roadmap">Roadmap</a> · <a href="#readme-compatibility-and-known-issues">Known issues</a> · <a href="#readme-troubleshooting">Troubleshooting</a> · <a href="#readme-how-it-compares">How it compares</a> · <a href="#readme-development">Development</a> · <a href="#readme-links">Links</a></p>
@@ -459,7 +459,7 @@ pulse tool results name the ignored setting.</p>
 </tr>
 <tr>
 <td><code>/pulse resume orphaned</code> · <code>resume &lt;id&gt;</code></td>
-<td>Bring back wakes a session switch or reset stopped in the last 7 days (same chat). They come back active; a former proposal, or an agent-created wake stopped before 0.6.6, comes back as a proposal for <code>/pulse ok</code>. A one-shot up to 24 h late fires once, marked late. These stay stopped and need setting again: a later one-shot, one whose turn had already started, and a recurring wake whose lifetime ran out while it was stopped (listed as skipped in bulk, an error for a single id)</td>
+<td>Bring back wakes a session switch or reset stopped in the last 7 days (same chat). In a one-to-one messaging chat only watchers stop there: one-time and recurring reminders move to the new conversation, also after <code>/new</code>, which then says once how many moved. One that Hermes had queued at that moment is sent again there, usually within 10 minutes, or when quiet hours end. <code>/pulse off</code> stops them. In groups and app chats every wake but a role stops. They come back active; a former proposal, or an agent-created wake stopped before 0.6.6, comes back as a proposal for <code>/pulse ok</code>. A one-shot up to 24 h late fires once, marked late. These stay stopped and need setting again: a later one-shot, one whose turn had already started, and a recurring wake whose lifetime ran out while it was stopped (listed as skipped in bulk, an error for a single id)</td>
 </tr>
 <tr>
 <td><code>/pulse quiet 22:00-07:30</code> · <code>quiet for 3h</code> · <code>quiet off</code> · <code>quiet default</code></td>
@@ -471,7 +471,7 @@ pulse tool results name the ignored setting.</p>
 </tr>
 <tr>
 <td><code>/pulse keep|slow|stop|watch &lt;id&gt;</code></td>
-<td>Answer the governor's card for a paused wake (<code>watch</code> pauses it and asks your agent to turn it into a watcher; the next watcher-only trigger or schedule conversion keeps it yours). Any other agent edit of the trigger, timing or note makes it the agent's: it gets the agent's interval floor and cache snap, and the unanswered mute applies.</td>
+<td>Answer the governor's card for a paused wake (<code>watch</code> pauses it and asks your agent to turn it into a watcher; the next watcher-only trigger or schedule conversion keeps it yours). Any other agent edit of the trigger, timing or note makes it the agent's, except a new time or text you asked for in chat: it gets the agent's interval floor and cache snap, and the unanswered mute applies.</td>
 </tr>
 <tr>
 <td><code>/pulse off</code> · <code>/pulse on</code></td>
@@ -489,7 +489,7 @@ pulse tool results name the ignored setting.</p>
 <li>take on roles and keep working on them, follow up on what it started, and use its own time well;</li>
 <li>treat your budgets as the rules it works inside, and message you only when it's worth your attention;</li>
 <li>prefer a watcher to a timer whenever a deterministic check can tell "changed";</li>
-<li>answer every wake with <code>respond</code>: <code>outcome</code> (no_change · progress · done · blocked · needs_attention), <code>notify</code>, a one-line <code>summary</code>, and optionally <code>next_check</code> and <code>scratch</code> notes for its next wake. On a one-time wake, a silent <code>respond</code> with <code>next_check</code> puts it off: the same wake comes back then (quiet hours still apply), so a reminder can wait for a better moment. <code>done</code> ends the wake. A silent turn (<code>notify=false</code>) that ends <code>progress</code> counts as real work; only <code>no_change</code> and <code>blocked</code> count toward slowing a wake down.</li>
+<li>answer every wake with <code>respond</code>: <code>outcome</code> (no_change · progress · done · blocked · needs_attention), <code>notify</code>, a one-line <code>summary</code>, and optionally <code>next_check</code> and <code>scratch</code> notes for its next wake. On a one-time wake, a silent <code>respond</code> with <code>next_check</code> puts it off: the same wake comes back then (quiet hours still apply), so a reminder can wait for a better moment. <code>done</code> ends the wake, except a repeating reminder you set with <code>/pulse add</code> or asked for in chat: there it means done for this time, <code>next_check</code> is ignored, and only you end it. A silent turn (<code>notify=false</code>) that ends <code>progress</code> counts as real work; only <code>no_change</code> and <code>blocked</code> count toward slowing a wake down (and a silent <code>done</code> on a reminder of yours that comes more often than every 4 hours, toward asking you whether to keep it).</li>
 </ul>
 <p>A wake turn is a normal turn in your chat: the agent has the same tools as in any other turn there. HeartBeat 2.0 does not restrict them, so arm wakes in conversations whose tools you are happy to have run while you are away.</p>
 <p>Every arm returns a receipt with timing, any quiet-hour hold or unanswered mute, and expiry. A granted owner-requested agent reminder adds: "Counts as your own reminder: not muted or capped." A watcher you asked for adds: "You asked for this watcher: not muted; daily caps still apply." The agent relays that receipt instead of promising exact timing; a proposed wake is awaiting your OK.</p>
@@ -583,7 +583,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Quiet hours</td>
 <td><code>quiet_hours</code></td>
 <td><code>22:00-08:00</code></td>
-<td>HH:MM-HH:MM, may cross midnight; blank for none. Due one-shots wait until the end. Your agent's own recurring work and roles keep running inside them, silently: their messages are held. <code>/pulse status</code> and the agent's desk show the range and whether it is the default.</td>
+<td>HH:MM-HH:MM, may cross midnight; blank for none. Due one-shots wait until the end, except a one-time reminder you ask for during quiet hours that is due before they end: it comes on time. A recurring reminder you set with <code>/pulse add</code> and a time of day (<code>every 1d at 07:00</code>) comes at that time too, unless it comes more often than every 4 hours or is more than an hour late. Without a time of day its time varies, and a run that falls in quiet hours is skipped. (During <code>/pulse quiet for 3h</code> neither comes: the one-time reminder waits until those 3 hours are over, the recurring one skips that run.) Your agent's own recurring work and roles keep running inside them, silently: their messages are held. <code>/pulse status</code> and the agent's desk show the range and whether it is the default.</td>
 </tr>
 <tr>
 <td>Urgent wakes ignore quiet hours</td>
@@ -595,13 +595,13 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Wake turns per day</td>
 <td><code>max_model_wakes_per_day</code></td>
 <td>24</td>
-<td>Per chat, local day. Each wake turn is a full model turn.</td>
+<td>Per chat, local day. Each wake turn is a full model turn. A skipped reminder is named as in the row below.</td>
 </tr>
 <tr>
 <td>Wake messages per day</td>
 <td><code>max_messages_per_day</code></td>
 <td>6</td>
-<td>Per chat, local day.</td>
+<td>Per chat, local day. If it skips a recurring reminder you set with <code>/pulse add</code>, the agent tells you with your next message, once a day for each reminder.</td>
 </tr>
 <tr>
 <td>Own time (hours between turns)</td>
@@ -649,7 +649,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Daily priced-spend limit for the agent's own turns (USD)</td>
 <td><code>daily_cost_limit_usd</code></td>
 <td>0</td>
-<td>0 = none. Checked before each of the agent's own turns: once today's priced spend on turns it started reaches this, they stop until tomorrow. It is not a hard ceiling on a turn already running. Your own reminders still fire. Unpriced routes are not counted; /pulse status shows how many calls were unpriced.</td>
+<td>0 = none. Checked before each of the agent's own turns: once today's priced spend on turns it started reaches this, they stop until tomorrow. It is not a hard ceiling on a turn already running. Your own reminders still fire; a recurring one you asked for in chat is skipped, and the agent tells you with your next message. Unpriced routes are not counted; /pulse status shows how many calls were unpriced.</td>
 </tr>
 <tr>
 <td>Turns per role per day (default)</td>
@@ -673,13 +673,13 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Unanswered messages before mute</td>
 <td><code>max_unanswered</code></td>
 <td>2</td>
-<td>Wakes you armed, and one-time reminders you ask for in chat, always fire; watchers you ask for in chat still send their alerts, within the daily caps; other one-time agent reminders are dropped. The agent's other recurring work, roles and watchers keep running silently, with their messages held until you reply. An agent edit revokes the exemption (for a reminder or watcher you asked for in chat, so does an agent resume), except a watcher-only conversion you requested with <code>/pulse watch</code>.</td>
+<td>Wakes you armed, and reminders you ask for in chat, one-time or at fixed times, always fire; watchers you ask for in chat still send their alerts, within the daily caps. The agent's own one-time wakes, recurring work, roles and watchers keep running silently, with their messages held until you reply. An edit the agent makes on its own revokes the exemption (for a one-time reminder or watcher you asked for in chat, so does a resume on its own). A new time, a new text or a resume you asked for in chat doesn't, if the agent says so (<code>owner_asked</code>), nor does a watcher-only conversion you requested with <code>/pulse watch</code>.</td>
 </tr>
 <tr>
 <td>Sleep after days without your message</td>
 <td><code>sleep_after_days</code></td>
 <td>0 (off)</td>
-<td>After this many days with no message from you in a chat, the agent's own wakes, roles, own time and watchers there run no model turn until you write again; a <code>/pulse</code> command doesn't count, a reaction does. Its one-time reminders are dropped, its recurring work skips, and its watchers keep checking and hold one result for your return (a watcher that expires first drops it). A report-back of results from watchers you asked for still runs. Your own wakes, one-time reminders and watchers you asked for in chat, and the keep-warm, still run. Recurring reminders the agent arms for you sleep too (add one yourself with <code>/pulse add</code> to keep it running), and so does an owner wake the agent has edited. The built-in check-in sleeps as well, so set this longer than the check-in hours or the check-in never fires. <code>/pulse status</code> says when a chat is asleep.</td>
+<td>After this many days with no message from you in a chat, the agent's own wakes, roles, own time and watchers there run no model turn until you write again; a <code>/pulse</code> command doesn't count, a reaction does. Its one-time wakes wait for you, and so does a one-time reminder of yours that it edited; its recurring work skips, and its watchers keep checking and hold one result for your return (a watcher that expires first drops it; a one-time wake that does is named to you once). A report-back of results from watchers you asked for still runs. Your own wakes, reminders and watchers you asked for in chat, and the keep-warm, still run. Recurring reminders that were the agent's idea sleep too, and so does an owner wake the agent has edited. The built-in check-in sleeps as well, so set this longer than the check-in hours or the check-in never fires. <code>/pulse status</code> says when a chat is asleep.</td>
 </tr>
 <tr>
 <td>Shortest repeat (minutes)</td>
@@ -697,7 +697,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Minutes between wake turns</td>
 <td><code>wake_spacing_minutes</code></td>
 <td>10</td>
-<td>Per chat.</td>
+<td>Per chat. A one-time wake of the agent's that can't speak lets yours go first, and yours don't wait behind it.</td>
 </tr>
 <tr>
 <td>Fastest watcher check (seconds)</td>
@@ -709,7 +709,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Active wakes per chat</td>
 <td><code>max_active</code></td>
 <td>50</td>
-<td>Active or proposed wakes and watchers in one chat. Check-ins, own time and keep-warm don't count. Turns and messages have their own daily limits. <code>/pulse status</code> shows how many are in use.</td>
+<td>Active or proposed wakes and watchers in one chat. Check-ins, own time and keep-warm don't count. Turns and messages have their own daily limits. What you add or ask for in chat doesn't have to fit beside the agent's one-time wakes that are due and wait for a limit. <code>/pulse status</code> shows how many are in use.</td>
 </tr>
 <tr>
 <td>Active wakes across the profile</td>
@@ -721,7 +721,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Longest lifetime (days)</td>
 <td><code>max_lifetime_days</code></td>
 <td>14</td>
-<td>Recurring wakes, watchers and agent follow-ups expire by then; agent recurring wakes default to 7 days. Roles and own time have no lifetime limit.</td>
+<td>The agent's recurring wakes, watchers and follow-ups expire by then; agent recurring wakes default to 7 days. Roles, own time and recurring reminders you set with <code>/pulse add</code> or ask for in chat have no lifetime limit.</td>
 </tr>
 <tr>
 <td>Longest owner one-time reminder (days)</td>
@@ -793,7 +793,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Ignored messages before pausing</td>
 <td><code>ignored_pause_after</code></td>
 <td>3</td>
-<td>Delivered messages with no reply in the engagement window.</td>
+<td>Delivered messages with no reply in the engagement window. A recurring reminder you set with <code>/pulse add</code> or ask for in chat doesn't pause for this: after that many, the next one of a reminder without an end says that it goes on until you say stop, at most once in 30 days.</td>
 </tr>
 <tr>
 <td>Errors in a row before pausing</td>
@@ -805,7 +805,7 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Reply window (hours)</td>
 <td><code>engagement_window_hours</code></td>
 <td>6</td>
-<td>A reply within this window counts a delivered message as useful. It undoes a slow-down back to the next check the agent asked for, and lifts a no-op or ignored pause you haven't been shown yet.</td>
+<td>A reply within this window counts a delivered message as useful; one of a recurring reminder you set with <code>/pulse add</code> or ask for in chat counts without a reply. It undoes a slow-down back to the next check the agent asked for, and lifts a no-op or ignored pause you haven't been shown yet.</td>
 </tr>
 <tr>
 <td>Catch-up window (hours)</td>
@@ -880,18 +880,6 @@ Kanban watchers can target one task with <code>trigger.task_id</code>, one board
 <td>Ledger history (days).</td>
 </tr>
 </tbody></table>
-<h3 id="readme-guardrails-briefly">Guardrails, briefly</h3>
-<p>Every guardrail is configurable:</p>
-<ul>
-<li>Recurring timers repeat at most every 15 minutes, or every 55 minutes when the agent arms one without a watcher. Watchers check at most once a minute.</li>
-<li>Roles and own time don't expire on a timer; a role's explicit expiry can be up to 365 days out (<code>max_reminder_days</code>). Every other wake expires after 14 days at most, except a one-time reminder you ask for, which can be due up to 365 days out (<code>max_reminder_days</code>, never below <code>max_lifetime_days</code>). A reminder due later than 14 days stays deliverable for 14 days after its due time, so downtime at the due time follows the catch-up rule instead of expiring silently.</li>
-<li>A wake that could not fire before it expires is refused, including an owner-silence wait or a probe's next check without a deadline. On create, an implicit lifetime stretches to fit, up to the maximum. Existing wakes keep their expiry; an edit past it is refused with a hint to set <code>until.expires</code> when extending can help, otherwise it names the maximum lifetime. Quiet hours count at the real dispatch time for one-shot times and watcher deadlines. A timed quiet override chains into the default quiet hours if they still apply when it ends. A one-shot outside the catch-up window is refused; one due now fires on the next check. A timed resume that cannot fit ends the wake with a notice. Receipts name the silence duration and are at most 240 characters; long ones end with an ellipsis.</li>
-<li>The daily model-turn cap holds watchers until capacity frees, including on a new local day. Under the daily message cap your watchers wait the same way, and agent watchers run silently with their messages held. Your unedited one-shot reminders, including one-time reminders you ask for in chat, bypass both caps.</li>
-<li>After 2 unanswered messages, agent one-time follow-ups and built-in check-ins drop their occurrence. The agent's recurring work, roles, own time and watchers keep running with their messages held; quiet hours and the daily message cap hold their messages the same way. Wakes you armed, and one-time reminders you ask for in chat (the agent marks them <code>owner_asked</code>), still fire unless the agent edited their trigger, timing or note. A watcher you ask for in chat, such as "tell me if my flight is delayed", is marked the same way and still sends its alerts; the daily message cap and quiet hours hold them as usual; a watcher-only conversion you requested with <code>/pulse watch</code> keeps owner status. Held matches merge, keeping the latest payload; pauses preserve them and expiry is visible in <code>/pulse why</code>.</li>
-<li>A wake turn that carries untrusted data, such as a log line or a web page, cannot arm new recurring work. Neither can a later wake turn that is shown a held report such a turn wrote.</li>
-<li>Hermes' emergency stop halts every wake.</li>
-<li><code>/pulse off</code> stops everything in that chat, and only you can turn it back on.</li>
-</ul>
 <hr>
 <p><em>README truncated. <a href="https://github.com/electricsheephq/heartbeat2#readme">Continue reading on GitHub</a></em></p>
 

@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey#software",
   "name": "hermes-flatkey",
-  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and the model picker reads available chat models from the endpoint.",
+  "description": "Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and lists available chat models through Hermes.",
   "url": "https://hermesatlas.com/projects/flatkey-ai/hermes-flatkey",
   "codeRepository": "https://github.com/flatkey-ai/hermes-flatkey",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "flatkey-ai",
     "url": "https://github.com/flatkey-ai"
   },
-  "dateModified": "2026-12-30T18:29:27.000Z",
+  "dateModified": "2026-12-31T11:10:23.000Z",
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
   }
@@ -126,7 +126,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -143,11 +143,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and the model picker reads available chat models from the endpoint.</p>
+    <p class="summary-text">Flatkey for Hermes Agent adds Flatkey as a model provider, letting Hermes use chat models through an OpenAI-compatible endpoint. It supports browser sign-in or an API key, and lists available chat models through Hermes.</p>
     <ul class="summary-highlights">
       <li>Install with `hermes plugins install flatkey`.</li>
-      <li>Supports model selection and per-model reasoning levels.</li>
-      <li>Sends conversations, tool data, and attached pictures to Flatkey's endpoint.</li>
+      <li>Refresh models to list chat models available to your key.</li>
+      <li>Background tasks use DeepSeek V4.1 Flash by default.</li>
     </ul>
   </div>
 </section>
@@ -158,13 +158,14 @@
   <summary class="readme-toggle">full readme from github</summary>
   <section class="readme" data-nosnippet>
     <h2 id="readme-flatkey-for-hermes-agent">Flatkey for Hermes Agent</h2>
-<p><a href="https://flatkey.ai/?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">Flatkey</a> is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Gemini, DeepSeek, Qwen, Kimi, GLM).</p>
+<p><a href="https://flatkey.ai/?utm_source=hermes&amp;utm_medium=plugin&amp;utm_campaign=own_hermes">Flatkey</a> is an AI infrastructure platform with one API key for AI models and tools: images (Nano Banana 3, GPT Image 2.6), video (Seedance 2.5, Kling 4.0, Wan 3.0) and text (Claude, GPT, Gemini, DeepSeek, Qwen, Kimi, GLM).</p>
 <p>This plugin adds Flatkey to <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> as a model
 provider: it runs Hermes on the chat models of your key, over the OpenAI-compatible endpoint
 <code>https://router.flatkey.ai/v1</code>. There is no subscription. You pay for the tokens you use.</p>
 <p>Written and maintained by Flatkey, and listed in the official
 <a href="https://hermesagent.com/marketplace/flatkey">Hermes marketplace</a>.</p>
-<p>This repository holds a second package, for pictures and videos. Each of the two works alone:</p>
+<p>Hermes keeps image and video models in settings of their own, apart from the chat models. So this
+repository holds more than one package, and each works alone:</p>
 <table>
 <thead>
 <tr>
@@ -179,8 +180,13 @@ provider: it runs Hermes on the chat models of your key, over the OpenAI-compati
 <td><code>hermes plugins install flatkey</code></td>
 </tr>
 <tr>
+<td><a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/image-video"><code>flatkey-image-video</code></a></td>
+<td>Adds Flatkey to Hermes' own <strong>Image Generation</strong> and <strong>Video Generation</strong> settings: GPT Image, Nano Banana, Seedream, Seedance, Kling, Wan, MiniMax H3. Uses the same key or sign-in</td>
+<td><code>hermes plugins install flatkey-ai/hermes-flatkey/image-video --enable</code></td>
+</tr>
+<tr>
 <td><a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/media"><code>flatkey-media</code></a></td>
-<td>Makes pictures (Nano Banana 3, GPT Image, Seedream) and short videos (Seedance, Kling, Wan) from a chat, with a sign-in in the browser</td>
+<td>Separate tools for the same media models, where the chat picks the model and names the price first. Has its own sign-in in the browser</td>
 <td><code>hermes plugins install flatkey-ai/hermes-flatkey/media --enable</code></td>
 </tr>
 </tbody></table>
@@ -203,10 +209,13 @@ open <strong>API Keys</strong> and choose <strong>Create API Key</strong>. Keys 
 <p>To keep it as the default, run <code>hermes model</code> and pick <strong>Flatkey</strong>. In a chat, change the model
 with <code>/model glm-5.4</code>, or type <code>/model</code> and choose.</p>
 <p>An account needs a balance. You can pay by card, by Pix in Brazil and by UPI in India.</p>
-<p>For pictures and videos from the same account, add <a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/media"><code>flatkey-media</code></a>. It has its own sign-in.</p>
+<p>For pictures and videos with the same key or sign-in, add <a href="https://github.com/flatkey-ai/hermes-flatkey/blob/HEAD/image-video"><code>flatkey-image-video</code></a>.</p>
 <h3 id="readme-models">Models</h3>
-<p>The picker shows the chat models your key can use, read live from <code>GET /v1/models</code>. For these the
-plugin also knows the context window, whether they read pictures, and their reasoning levels:</p>
+<p>The picker starts with <code>deepseek-v4-1-flash-1214</code>, the uncensored DeepSeek, Claude, GPT and Gemini, and
+<strong>Refresh models</strong> adds every other chat model your key can use, read live from <code>GET /v1/models</code>. Scroll
+or search to see them all.</p>
+<p>For the models in this table the plugin also knows the context window, whether they read pictures, and
+their reasoning levels:</p>
 <table>
 <thead>
 <tr>
