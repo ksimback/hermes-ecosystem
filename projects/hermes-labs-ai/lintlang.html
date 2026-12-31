@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from…">
+<meta name="description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from…">
+<meta property="og:description" content="LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from the command line, including repository files in CI.",
+  "description": "LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can compare instructions across files for potential conflicts.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-31T16:23:56.000Z",
+  "dateModified": "2026-12-31T19:37:58.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from the command line, including repository files in CI.</p>
+    <p class="summary-text">LintLang is a local static linter for AI agent instruction files, prompts, skills, and tool definitions. It scans files without a model or API key and can compare instructions across files for potential conflicts.</p>
     <ul class="summary-highlights">
-      <li>Checks agent files for issues such as broken paths and conflicting instructions.</li>
-      <li>Supports comparing instructions across files with --orchestration.</li>
-      <li>Offers a read-only pull request check for a skill.</li>
+      <li>Run scans from the command line with Python 3.10+ and uv.</li>
+      <li>Includes options for repository discovery and cross-file orchestration checks.</li>
+      <li>Provides examples for adding checks to GitHub Actions.</li>
     </ul>
   </div>
 </section>
@@ -178,6 +178,10 @@
 <p>From the project root, run this with <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.10+.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover .
 </code></pre>
+<p>To find instructions that contradict each other across files, add <code>--orchestration</code>.</p>
+<pre><code class="language-bash">uvx --isolated lintlang scan --discover . --orchestration
+</code></pre>
+<p>It compares rules such as “always run tests” and “never run tests” when the rest of the wording matches. It misses reworded conflicts and can report a false conflict, for example when no agent reads both files.</p>
 <p>For <code>REVIEW</code> or <code>FAIL</code>, start with the reported file and line. Check the suggested fix, edit the file and scan again. Use <code>--show-all</code> to see every finding.</p>
 <p><a name="readme-try-one-instruction"></a>
 No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#try-one-instruction">Try one instruction</a> in an empty folder.</p>
@@ -185,7 +189,7 @@ No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/do
 <p>DeerFlow could select the right skill and still look for its script in the wrong folder. LintLang <a href="https://github.com/bytedance/deer-flow/pull/5656">flagged the mismatch</a> between <code>vercel-deploy</code> and <code>vercel-deploy-claimable</code>.</p>
 <p><strong><a href="https://lintlang.ai/playground#deerflow-before">Try the original</a></strong> → <code>REVIEW</code> (<code>H1.9</code>) · <strong><a href="https://lintlang.ai/playground#deerflow-after">Try the merged fix</a></strong> → <code>PASS</code></p>
 <p>In your browser, choose <strong>Load file</strong>, then <strong>Run scan</strong>.</p>
-<p>A default scan checks files separately. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#check-the-files-your-agent-reads">Compare instructions across files</a> with <code>--orchestration</code>. A <code>PASS</code> can still include low or informational findings.</p>
+<p>A default scan checks files separately. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#check-the-files-your-agent-reads">Replay a conflict across two files</a> with <code>--orchestration</code>. A <code>PASS</code> can still include low or informational findings.</p>
 <p>Still seeing the wrong tool called? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#when-the-wrong-tool-passes">Check the description against a real result</a>.</p>
 <h3 id="readme-put-it-in-ci">Put it in CI</h3>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/examples/github-discovery-advisory.yml">Check a whole repository without editing paths</a>. Save it as <code>.github/workflows/lintlang.yml</code>. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#check-a-repository-without-choosing-paths">See what the counts mean</a>.</p>

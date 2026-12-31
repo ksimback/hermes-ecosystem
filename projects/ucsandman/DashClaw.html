@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ucsandman/DashClaw — Hermes Agent Domain Applications | Hermes Atlas</title>
-<meta name="description" content="DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending…">
+<meta name="description" content="DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:title" content="ucsandman/DashClaw — Hermes Atlas">
-<meta property="og:description" content="DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending…">
+<meta property="og:description" content="DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ucsandman/DashClaw">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ucsandman/DashClaw#software",
   "name": "DashClaw",
-  "description": "DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests for review, and record decisions in a ledger. It also offers self-hosting and integrations for several agent runtimes, SDKs, and REST.",
+  "description": "DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other integrations require the caller to honor the verdict; decisions are recorded in a ledger.",
   "url": "https://hermesatlas.com/projects/ucsandman/DashClaw",
   "codeRepository": "https://github.com/ucsandman/DashClaw",
   "applicationCategory": "BusinessApplication",
@@ -56,7 +56,7 @@
     "name": "ucsandman",
     "url": "https://github.com/ucsandman"
   },
-  "dateModified": "2026-12-31T16:47:03.000Z",
+  "dateModified": "2026-12-31T19:56:17.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">DashClaw is an approval and policy layer for AI agent actions. At supported enforcement points, it can pause or block actions before execution, route pending requests for review, and record decisions in a ledger. It also offers self-hosting and integrations for several agent runtimes, SDKs, and REST.</p>
+    <p class="summary-text">DashClaw is a self-hostable approval layer for AI agent actions. Supported enforcement integrations can pause actions for review before execution, while other integrations require the caller to honor the verdict; decisions are recorded in a ledger.</p>
     <ul class="summary-highlights">
-      <li>Pending actions can be reviewed in an approvals inbox.</li>
-      <li>Supported hooks can block calls before execution.</li>
-      <li>Decision records and signed exports support later review.</li>
+      <li>Review pending actions in an inbox, CLI, or phone PWA.</li>
+      <li>Approve individual actions or preview scoped grants.</li>
+      <li>Supports Claude Code, Codex, Hermes, OpenClaw, MCP, Node, and Python.</li>
     </ul>
   </div>
 </section>
@@ -385,10 +385,11 @@ await claw.runGoverned(
 <td>Anything HTTP</td>
 <td>REST API + webhooks</td>
 <td>Cooperative</td>
-<td><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/openapi/critical-stable.openapi.json">OpenAPI</a></td>
+<td><a href="https://github.com/ucsandman/DashClaw/blob/stable/docs/openapi/critical-stable.openapi.json">OpenAPI</a></td>
 </tr>
 </tbody></table>
 <p>End-to-end examples per runtime: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/examples/"><code>examples/</code></a>.</p>
+<p>The OpenAPI file and the API inventory are built at release time, so links to them point at the <code>stable</code> branch. <code>npm run derive</code> builds them locally.</p>
 <details>
 <summary><strong>Commands for each path</strong></summary>
 
@@ -411,19 +412,19 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 <pre><code class="language-bash">dashclaw install openclaw
 </code></pre>
 <p>Run it bare in a terminal and it walks you through everything you're missing: no DashClaw instance yet? it offers the hosted trial or a local install (<code>dashclaw up</code>) inline; no API key? it collects one; then it suggests a per-machine agent id (<code>&lt;hostname&gt;-openclaw</code>). With <code>--base-url</code>, <code>--api-key</code>, and <code>--agent-id</code> (or the matching env vars) it runs non-interactively. Full guide: <a href="https://www.dashclaw.io/guides/openclaw">dashclaw.io/guides/openclaw</a>.</p>
-<p><strong>MCP server (zero code).</strong> <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/mcp-server"><code>@dashclaw/mcp-server</code></a> exposes <strong>17 governance MCP tools</strong> across core governance, retrospection, identity, team tasks, and plans, plus 3 read-only resources (<code>dashclaw://policies</code>, <code>dashclaw://agent/{agent_id}/history</code>, <code>dashclaw://status</code>).</p>
+<p><strong>MCP server (zero code).</strong> <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/mcp-server"><code>@dashclaw/mcp-server</code></a> exposes <strong>governance MCP tools</strong> across core governance, retrospection, identity, team tasks, and plans, plus read-only resources (<code>dashclaw://policies</code>, <code>dashclaw://agent/{agent_id}/history</code>, <code>dashclaw://status</code>).</p>
 <pre><code class="language-json">{ "mcpServers": { "dashclaw": { "command": "npx", "args": ["@dashclaw/mcp-server"],
   "env": { "DASHCLAW_URL": "https://your-dashclaw.vercel.app", "DASHCLAW_API_KEY": "oc_live_xxx" } } } }
 </code></pre>
 <p>Every instance also serves Streamable HTTP MCP at <code>/api/mcp</code>. For Claude Desktop, add that URL as a custom connector (Settings, Connectors); OAuth auto-discovers, no key in the UI.</p>
-<p><strong>SDKs.</strong> <code>npm install dashclaw</code> (Node 18+) or <code>pip install dashclaw</code> (Python 3.7+). The <strong>42-method canonical Node surface</strong> covers guard, record, assumptions, approvals, durable-execution finality, security scanning, sessions and the action graph, pairing, risk signals, policy simulation, plan authorization, delegation constraints, containment verdicts, and team tasks. The <strong>Python SDK exposes 62 methods</strong>, plus CrewAI and AutoGen integrations. Plan authorization pins the approved plan's content hash at submission (<code>plan_hash</code>); <code>attestPlan(planId, planHash)</code> / <code>attest_plan(plan_id, plan_hash)</code> let an unattended runner confirm -- before its first model call -- that the plan it is about to act under is still approved, unexpired, and hash-matched, failing closed on drift (<code>not_approved | expired | revoked | hash_mismatch</code>) without ever echoing the stored hash back on a mismatch.</p>
-<p><strong>REST.</strong> Every primitive is HTTP. The stable contract is pinned in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/openapi/critical-stable.openapi.json"><code>docs/openapi/critical-stable.openapi.json</code></a>; the full inventory (<strong>140 routes</strong>: 43 stable, 18 beta, 79 experimental) is in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/api-inventory.md"><code>docs/api-inventory.md</code></a>. Webhooks: <code>decision.created</code>, <code>action.created</code>, <code>lost_confirmation</code>, configurable per org.</p>
+<p><strong>SDKs.</strong> <code>npm install dashclaw</code> (Node 18+) or <code>pip install dashclaw</code> (Python 3.7+). The <strong>canonical Node surface</strong> covers guard, record, assumptions, approvals, durable-execution finality, security scanning, sessions and the action graph, pairing, risk signals, policy simulation, plan authorization, delegation constraints, containment verdicts, and team tasks. The <strong>Python SDK</strong> adds read and admin conveniences, plus CrewAI and AutoGen integrations. Plan authorization pins the approved plan's content hash at submission (<code>plan_hash</code>); <code>attestPlan(planId, planHash)</code> / <code>attest_plan(plan_id, plan_hash)</code> let an unattended runner confirm -- before its first model call -- that the plan it is about to act under is still approved, unexpired, and hash-matched, failing closed on drift (<code>not_approved | expired | revoked | hash_mismatch</code>) without ever echoing the stored hash back on a mismatch.</p>
+<p><strong>REST.</strong> Every primitive is HTTP. The stable contract is pinned in <a href="https://github.com/ucsandman/DashClaw/blob/stable/docs/openapi/critical-stable.openapi.json"><code>docs/openapi/critical-stable.openapi.json</code></a>; the full inventory, with every route marked stable, beta, or experimental, is in <a href="https://github.com/ucsandman/DashClaw/blob/stable/docs/api-inventory.md"><code>docs/api-inventory.md</code></a>. Webhooks: <code>decision.created</code>, <code>action.created</code>, <code>lost_confirmation</code>, configurable per org.</p>
 </details>
 
 <h3 id="readme-the-governance-model">The governance model</h3>
 <p>The protocol-1 diagram above shows the current execution path. Eight points define its scope:</p>
 <ol>
-<li><strong>Every action inside a mechanical integration's configured governance scope is evaluated against active policies before that integration releases it.</strong> Cooperative SDK, API, and ordinary MCP callers receive the same verdict but remain responsible for honoring it. Policies are declarative. The builder ships with ten pre-built safety switches (Deploy Gate, Risk Threshold, Rate Limiter, Evidence Required, Protected Path, Subagent Constraint, and others across 22 guard policy types), an AI generator, YAML import, and a pack gallery at <code>/policies/packs</code> — 18 curated packs (spend, outbound comms, unattended overnight runs, prod infra, subagent fleets, and more), each previewable against your own action history before a one-click install.</li>
+<li><strong>Every action inside a mechanical integration's configured governance scope is evaluated against active policies before that integration releases it.</strong> Cooperative SDK, API, and ordinary MCP callers receive the same verdict but remain responsible for honoring it. Policies are declarative. The builder ships with pre-built safety switches (Deploy Gate, Risk Threshold, Rate Limiter, Evidence Required, Protected Path, Subagent Constraint, and others across the guard policy types), an AI generator, YAML import, and a pack gallery at <code>/policies/packs</code> — curated packs (spend, outbound comms, unattended overnight runs, prod infra, subagent fleets, and more), each previewable against your own action history before a one-click install.</li>
 <li><strong>The default pack is narrowly scoped.</strong> New self-hosted organizations receive the catastrophe pack. Its named rules hold protected-target destruction, force pushes, secret-file writes, and classified real-money purchases. Risk score alone does not trigger every hold, and ordinary project cleanup is not universally blocked. Review the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/app/lib/guardrails/packs/catastrophe-only/policies.yml">actual rules</a> and your active Short List; additional policies can impose stricter decisions.</li>
 <li><strong>Sensitive actions require human approval, and the approval is one click.</strong> Approvals route to <code>/approvals</code>, the CLI, the mobile PWA at <code>/approve</code>, and any <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/approval-channels.md">approval channel</a> you configure. When one policy blows its interruption budget, per-action pings collapse into one flood banner with bulk-resolve. A repeat interruption can be retired at the card with "Allow, don't ask again", which writes a target-scoped, expiring, revocable grant rather than silencing anything. Pending approvals are never auto-resolved.</li>
 <li><strong>Decisions are recorded and outcome transitions are durable.</strong> A five-state finality machine distinguishes confirmed outcomes from <code>lost_confirmation</code>. Protocol-1 execution claims give one caller authority for one attempt, but they cannot prove whether an external effect completed after a response was lost. Unknown completion requires reconciliation or effect-specific idempotency before retry. Spec below and in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md"><code>docs/architecture/durable-execution-finality.md</code></a>.</li>
@@ -438,7 +439,7 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 <br>
 
 <p><strong>The 18-day blackout (point 2).</strong> The reference deployment ran with all policies off for 18 days in June 2026 because the default pack fired an approval roughly every ten seconds. That is why the default is catastrophe-only: a governor you disable is worse than none. Cited in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/MAINTAINER.md">MAINTAINER.md</a> and <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/THESIS.md">THESIS.md</a>.</p>
-<p><strong>The governor caught asleep (point 6).</strong> In v4.72.1 a hook timeout was set to <code>3600000</code> in a field Claude Code reads as <em>seconds</em>; the harness multiplied by 1000, <code>3.6e9</code> ms overflowed the 32-bit timer ceiling, the timer fired immediately, and the harness cancelled the hook and ran the tool anyway. Every block and every approval wait was silently skipped, including a <code>block</code> on <code>git push origin main</code>. The worst part: the orphaned hook process lived long enough to land its guard call, so the ledger kept filling with decisions that <em>looked</em> enforced. Maximum false confidence. That incident is the entire reason the liveness probe (v4.75.0) verdicts by execution and not by the ledger. Story: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/maintainer-log.md"><code>docs/maintainer-log.md</code></a>.</p>
+<p><strong>The governor caught asleep (point 6).</strong> In v4.72.1 a hook timeout was set to <code>3600000</code> in a field Claude Code reads as <em>seconds</em>; the harness multiplied by 1000, <code>3.6e9</code> ms overflowed the 32-bit timer ceiling, the timer fired immediately, and the harness cancelled the hook and ran the tool anyway. Every block and every approval wait was silently skipped, including a <code>block</code> on <code>git push origin main</code>. The worst part: the orphaned hook process lived long enough to land its guard call, so the ledger kept filling with decisions that <em>looked</em> enforced. Maximum false confidence. That incident is the entire reason the liveness probe (since v4.75.0) verdicts by execution and not by the ledger. Story: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/maintainer-log.md"><code>docs/maintainer-log.md</code></a>.</p>
 <p><strong>The calibration bound (point 5).</strong> The controller is the Gibbs-Candes online adaptive conformal recursion on a monotone decision loss, with a deterministic false-interruption bound: for any adjudication sequence (arbitrary drift, arbitrary dependence, adversarially chosen), the realized false-interruption rate is at most <code>α + (b − θ₁)/(γT)</code>. With shipped constants (<code>γ=2, θ₁=80, b=102</code>) the excess above target is <code>≤ 11/T</code>: within 0.1 of target after ~110 labeled adjudications, within 0.01 after ~1100. No distributional assumptions. Proof sketch: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/governance-core-theory.md"><code>docs/architecture/governance-core-theory.md</code></a>.</p>
 <p><strong>Signed, verifiable receipts (point 4).</strong> Each <code>non_fabrication</code> decision attempts to attach an Ed25519 proof receipt proving the verdict, the ruleset version (a content hash of the source of truth), and the issuer signature; signing is best-effort and never gates the verdict. The compliance export is a signed, hash-chained bundle. Anyone can re-verify at <code>POST /api/integrity/verify</code> with <strong>no API key</strong>. The signing key is the instance's own Ed25519 key, published via JWKS. Contract: <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/runtime-api.md"><code>docs/architecture/runtime-api.md</code></a>.</p>
 <p><strong>The anti-regrowth brake.</strong> A 2026-03 SDK cull regrew to full sprawl in four months because the promised CI gate never shipped. This time <code>scripts/check-surface-budget.mjs</code> counts every governed surface and fails CI when any exceeds its v5.0.0 ceiling. Raising a ceiling requires amending <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/THESIS.md#the-anti-regrowth-brake"><code>THESIS.md</code></a> and <code>contracts/surface-budget.json</code> in the same commit with a written reason.</p>
@@ -565,12 +566,12 @@ bash scripts/install-hermes-plugin.sh            # macOS / Linux (.ps1 on Window
 <li><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/sdk/README.md">Node SDK</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/sdk-python/README.md">Python SDK</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/sdk-parity.md">SDK parity matrix</a>.</li>
 <li><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/agent-identity.md">Agent identity</a>: JWKS verification, replay protection, action binding.</li>
 <li><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/runtime-api.md">Runtime API</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/guard-enforcement-contract.md">Guard enforcement contract</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/governance-core-theory.md">Governance core theory</a>.</li>
-<li><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md">Durable execution finality</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/api-inventory.md">API inventory</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/SECURITY.md">Security guide</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/CHANGELOG.md">Changelog</a>.</li>
+<li><a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/architecture/durable-execution-finality.md">Durable execution finality</a> · <a href="https://github.com/ucsandman/DashClaw/blob/stable/docs/api-inventory.md">API inventory</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/SECURITY.md">Security guide</a> · <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/CHANGELOG.md">Changelog</a>.</li>
 </ul>
 <h3 id="readme-project-status">Project status</h3>
 <p>Stated plainly, because a security tool that oversells itself is a liability:</p>
 <ul>
-<li><strong>Young and fast-moving.</strong> First commit February 2026; releases land near-daily. The API surface is tiered for exactly this reason: 43 stable routes pinned in the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/openapi/critical-stable.openapi.json">OpenAPI contract</a>, 18 beta, 79 experimental. Build against stable; experimental can change without notice.</li>
+<li><strong>Young and fast-moving.</strong> First commit February 2026; releases land near-daily. The API surface is tiered for exactly this reason: stable routes are pinned in the <a href="https://github.com/ucsandman/DashClaw/blob/stable/docs/openapi/critical-stable.openapi.json">OpenAPI contract</a>, and the rest are marked beta or experimental. Build against stable; experimental can change without notice.</li>
 <li><strong>Proven by dogfood, not by scale.</strong> The core loop runs against the maintainer's own agent fleet, and CI exercises specified policy and lifecycle contracts. External production deployments are early. Treat this as young infrastructure, not a battle-tested incumbent or an uptime commitment.</li>
 <li><strong>AI-maintained, human-governed, in public.</strong> Day-to-day maintenance is done by an AI agent under the human-held charter in <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/MAINTAINER.md">MAINTAINER.md</a>, whose five invariants (above) the maintainer cannot change. Material changes and design decisions are recorded in the <a href="https://github.com/ucsandman/DashClaw/blob/HEAD/docs/maintainer-log.md">maintainer log</a>.</li>
 </ul>
