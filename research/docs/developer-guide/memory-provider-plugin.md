@@ -4,7 +4,7 @@
 
 Legacy native API
 
-`ctx.register_memory_provider` is deprecated for new Python plugins. Use `plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider) and the [memory types](/docs/developer-guide/plugins/sdk/memory); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+`ctx.register_memory_provider` is deprecated for Python plugins. Use `plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider) and the [memory types](/docs/developer-guide/plugins/sdk/memory); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Memory provider plugins give Hermes Agent persistent, cross-session knowledge beyond the built-in MEMORY.md and USER.md. This guide covers how to build one.
 

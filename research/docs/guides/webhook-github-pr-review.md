@@ -372,5 +372,5 @@ platforms:
 
 -   **[Cron-Based PR Reviews](/docs/guides/github-pr-review-agent)** — poll for PRs on a schedule, no public endpoint needed
 -   **[Webhook Reference](/docs/user-guide/messaging/webhooks)** — full config reference for the webhook platform
--   **[Build a Plugin](/docs/developer-guide/plugins)** — package review logic into a shareable plugin
+-   **[Write a Python plugin](/docs/developer-guide/plugins/sdk-guide)** — package review logic into a shareable plugin
 -   **[Agents](/docs/user-guide/profiles)** — run a dedicated reviewer agent with its own memory and config

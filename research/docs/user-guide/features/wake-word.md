@@ -16,6 +16,8 @@ It is **off by default** — nothing listens until you turn it on.
 
 On the desktop app, a hands-free voice conversation can be ended by simply **saying "stop"** (or "never mind", "goodbye", "cancel", "that's all") — the spoken command ends the conversation instead of being sent to the agent. Only a whole-utterance stop command matches, so a real request like "stop the docker container" still goes through normally.
 
+On the desktop app the wake phrase does not stop after one utterance: it starts the same hands-free voice conversation as the call button, so follow-up questions need no second "Hey Hermes". A conversation the wake phrase started ends by itself after about 30 seconds in which nobody speaks, and the listener then waits for the next wake word. The time Hermes spends working or talking does not count. This keeps a false detection from leaving the microphone (and, with a live voice engine, a paid call) open. A conversation you start with the call button has no such limit and stays open until you end it.
+
 ## Remote desktop (client capture)
 
 When the desktop app connects to a **remote** Hermes backend (for example a headless Docker host or a machine in another room), the backend often has **no microphone**. Server-side PortAudio then fails with “Failed to open the wake-word microphone.”
@@ -242,7 +244,7 @@ PORCUPINE_ACCESS_KEY=your-key-here
 ## Requirements
 
 -   A working microphone and the `sounddevice` + `numpy` audio stack (shared with voice mode).
--   An STT provider for transcribing the spoken command — local `faster-whisper` works out of the box; see [Voice Mode](/docs/user-guide/features/voice-mode) for the full provider list.
+-   An STT provider for transcribing the spoken command — the default local engine works out of the box; see [Voice Mode](/docs/user-guide/features/voice-mode) for the full provider list.
 -   A TTS provider for speaking the reply (the default `edge-tts` works with no key). The wake flow is fully hands-free, so the toggle refuses to arm until both STT and TTS are ready — `hermes tools` (Voice section) sets them up.
 -   The wake engine deps (auto-installed, or `hermes-agent[wake]`).
 

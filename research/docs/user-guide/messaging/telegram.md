@@ -534,7 +534,7 @@ A static sticker reaches the agent as a short text note: its emoji, its pack nam
 
 Voice messages you send on Telegram are automatically transcribed by Hermes's configured STT provider and injected as text into the conversation.
 
--   `local` uses `faster-whisper` on the machine running Hermes — no API key required
+-   `local` transcribes on the machine running Hermes — no API key required
 -   `groq` uses Groq Whisper and requires `GROQ_API_KEY`
 -   `openai` uses OpenAI Whisper and requires `VOICE_TOOLS_OPENAI_KEY`
 
@@ -1762,7 +1762,7 @@ Privacy mode is likely on. Disable it (Step 3) or make the bot a group admin. **
 
 Voice messages not transcribed
 
-Verify STT is available: install `faster-whisper` for local transcription, or set `GROQ_API_KEY` / `VOICE_TOOLS_OPENAI_KEY` in `~/.hermes/.env`.
+Verify STT is available: run `hermes tools` → Speech-to-Text to set up local transcription, or set `GROQ_API_KEY` / `VOICE_TOOLS_OPENAI_KEY` in `~/.hermes/.env`.
 
 Voice replies are files, not bubbles
 

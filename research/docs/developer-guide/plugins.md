@@ -2,22 +2,23 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/plugins
 
-Legacy native API — use the Python SDK for new plugins
+Legacy native API — use the Python SDK
 
-`register(ctx)` and direct `ctx.register_*` registration are **deprecated for new Python plugins**. Start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide) (`hermes_sdk`) and the [SDK reference](/docs/developer-guide/plugins/sdk).
+`register(ctx)` and direct `ctx.register_*` registration are **deprecated for Python plugins**. Start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide) (`hermes_sdk`) and the [SDK reference](/docs/developer-guide/plugins/sdk).
 
--   **Existing native plugins keep loading.** No removal date is scheduled. Under the [deprecation policy](#deprecation-policy), removal requires migration guidance and coverage across at least two minor releases. It also needs at least one full calendar month of notice. To move a plugin, see [Migrate a native plugin](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+-   **Catalog deadline: January 31, 2027.** Starting then, plugin catalog CI rejects Python plugins that do not use `hermes_sdk`, both new submissions and updates to plugins already in the catalog. Until then, CI only warns. [Migrate your plugin](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin) now and finish before that date.
+-   **Missing a seam?** If the SDK lacks something your plugin needs, [open an issue](https://github.com/NousResearch/hermes-agent/issues/new?template=feature_request.yml) and reach out on [Discord](https://discord.gg/NousResearch) early. See [what to include](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
+-   **Installed legacy plugins still load.** Removing the legacy API from Hermes follows the [deprecation policy](#deprecation-policy).
 -   **Not deprecated:**
     -   The [Desktop Plugin SDK](/docs/developer-guide/desktop-plugin-sdk) (`@hermes/plugin-sdk`).
     -   Web dashboard extensions (`dashboard/manifest.json`).
     -   Config-driven and drop-in surfaces: MCP servers, shell hooks, `HOOK.yaml` gateway hooks and custom TTS/STT commands.
-    -   The narrow capabilities listed under [Outside the current SDK](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 This page documents the native registration API for existing plugins.
 
 Not sure which guide you need?
 
-Hermes has several distinct pluggable interfaces — some use Python `register_*` APIs, others are config-driven or drop-in directories. Use this map first:
+Hermes has several distinct pluggable interfaces — some use the Python SDK (`hermes_sdk`), others are config-driven or drop-in directories. Use this map first:
 
 If you want to add…
 
@@ -37,51 +38,51 @@ A **web dashboard** extension (tabs, shell slots, themes)
 
 An **LLM / inference backend** (new provider)
 
-[Model Provider Plugins](/docs/developer-guide/model-provider-plugin)
+`plugin.model_provider(...)` or `plugin.provider(...)` with [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile#provider-profile) · legacy: [Model Provider Plugins](/docs/developer-guide/model-provider-plugin)
 
 A **gateway channel** (Discord/Telegram/IRC/Teams/etc.)
 
-[Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters)
+`plugin.platform(...)` with [`Platform`](/docs/developer-guide/plugins/sdk/platform#platform) · legacy: [Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters)
 
 A **memory backend** (Honcho/Mem0/Supermemory/etc.)
 
-[Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
+`plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider) · legacy: [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
 
 A **context-compression engine**
 
-[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
+`plugin.provider(...)` with [`ContextEngine`](/docs/developer-guide/plugins/sdk/providers#context-engine) · legacy: [Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
 
 An **image-generation backend**
 
-[Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
+`plugin.provider(...)` with [`ImageGenProvider`](/docs/developer-guide/plugins/sdk/providers#image-gen-provider) · legacy: [Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
 
 A **video-generation backend**
 
-[Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin)
+`plugin.provider(...)` with [`VideoGenProvider`](/docs/developer-guide/plugins/sdk/providers#video-gen-provider) · legacy: [Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin)
 
 A **web-search / extract backend**
 
-[Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin)
+`plugin.provider(...)` with [`WebSearchProvider`](/docs/developer-guide/plugins/sdk/providers#web-search-provider) · legacy: [Web Search Provider Plugins](/docs/developer-guide/web-search-provider-plugin)
 
 A **cloud browser backend** (Browserbase-style CDP session provider)
 
-[Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
+`plugin.provider(...)` with [`BrowserProvider`](/docs/developer-guide/plugins/sdk/providers#browser-provider) · legacy: [Browser Provider Plugins](/docs/developer-guide/browser-provider-plugin)
 
 A **delegation strategy** (pick an agent or a named model per subagent)
 
-[Delegation Provider Plugins](/docs/developer-guide/delegation-provider-plugin) — `ctx.register_delegation_provider()`
+`plugin.provider(...)` with [`DelegationProvider`](/docs/developer-guide/plugins/sdk/providers#delegation-provider) · legacy: [Delegation Provider Plugins](/docs/developer-guide/delegation-provider-plugin)
 
 A **computer-use driver** (desktop control behind the `computer_use` tool)
 
-[Computer-use backend plugins](#computer-use-backend-plugins) — `ctx.register_computer_use_provider()`
+`plugin.provider(...)` with [`ComputerUseProvider`](/docs/developer-guide/plugins/sdk/providers#computer-use-provider) · legacy: [Computer-use backend plugins](#computer-use-backend-plugins)
 
 A **secret-manager backend** (vault / password manager / OS keystore)
 
-[Secret Source Plugins](/docs/developer-guide/secret-source-plugin)
+`plugin.provider(...)` with [`SecretSource`](/docs/developer-guide/plugins/sdk/providers#secret-source) · legacy: [Secret Source Plugins](/docs/developer-guide/secret-source-plugin)
 
 A **Webapp / dashboard OIDC/auth provider**
 
-[Webapp Authentication — custom providers](/docs/user-guide/features/webapp-auth#custom-providers) — `ctx.register_dashboard_auth_provider()`
+[Webapp Authentication — custom providers](/docs/user-guide/features/webapp-auth#custom-providers) — legacy `ctx.register_dashboard_auth_provider()`, [not covered by the SDK yet](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk)
 
 A **TTS backend** (any CLI — Piper, VoxCPM, Kokoro, voice cloning, …)
 
@@ -109,7 +110,7 @@ An **STT backend** (custom whisper / ASR CLI)
 
 A **plugin-served skill catalog** with provider-owned review and installation
 
-[Skill catalog providers](/docs/developer-guide/skill-catalog-provider), experimental `ctx.register_skill_catalog`
+[Skill catalog providers](/docs/developer-guide/skill-catalog-provider), experimental legacy `ctx.register_skill_catalog`, [not covered by the SDK yet](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk)
 
 A first-class **core** inference provider (not a plugin)
 
@@ -1321,8 +1322,8 @@ def repeat_recording(ctx, path: str) -> tuple[str, ...]:
 ```
 
 -   `settings()` reports the transcription provider and language, synthesis provider and voice, and the wake phrase and eligible surfaces. It never opens a microphone.
--   `transcribe(path, model=...)` uses the configured speech recognizer. `transcribe_local(path)` only tries installed local recognizers. Neither overrides disabled transcription.
--   `synthesize(text)` returns the provider, all output paths and whether the files can be sent as voice messages. `stream_pcm(text, receive)` calls `receive(chunk, sample_rate)` with mono signed 16-bit little-endian audio. Return `False` to stop. If the method returns `False`, no audio was delivered. The plugin decides whether to request file synthesis instead.
+-   `transcribe(path, model=...)` uses the configured speech recognizer. `transcribe_local(path)` only tries installed local recognizers. A Whisper size passed as `model` runs where Whisper is installed; otherwise the default engine, TinyASR, answers. Neither overrides disabled transcription. The result's `language` is a code such as `en` and `language_probability` how sure the provider was; either is `None` when the provider does not report it. The [`transcribe` reference](/docs/developer-guide/plugins/sdk/services#media-service-transcribe) lists which providers do. The probability needs detection, so a language set in `stt.language` turns it off, except that TinyASR treats the default `en` as not set.
+-   `synthesize(text)` returns the provider, all output paths and whether the files can be sent as voice messages. `stream_pcm(text, receive)` calls `receive(chunk, sample_rate)` with mono signed 16-bit little-endian audio. Return `False` to stop. If the method returns `False`, no audio was delivered. The plugin decides whether to request file synthesis instead. Both accept `previous_text=...`, the text spoken just before, to keep the tone steady across sentences. It is never spoken; only ElevenLabs uses it, and not on its Eleven v3 models.
 -   `cache("image", url)` and `cache("video", url)` store generated media under the profile cache with the same URL, redirect and size checks as the native providers.
 -   `accepts_images()` checks the current model route. `await ctx.media.native_image(source, question)` returns text, an image data URL and a summary for that route. A refused route never triggers an auxiliary model call.
 

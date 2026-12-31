@@ -2,9 +2,9 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/subagent-lifecycle-api
 
-Outside the current Python SDK
+Not covered by the Python SDK yet
 
-`hermes_sdk` does not cover `agent.subagent_lifecycle`. A plugin that needs it stays on this native API, which is not deprecated. For other new Python plugins, use the [Python SDK](/docs/developer-guide/plugins/sdk-guide).
+`hermes_sdk` does not cover `agent.subagent_lifecycle` yet. The catalog deadline applies to plugins that use it too: starting January 31, 2027, plugin catalog CI rejects Python plugins that do not use the [Python SDK](/docs/developer-guide/plugins/sdk-guide). If your plugin needs this API, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 Plugins can launch and supervise fresh Hermes child sessions without importing `agent.subagents.spawn`, gateway internals, TUI state, or `AIAgent` fields. The service resolves its parent from the current agent turn, so it works in CLI, gateway, non-interactive, and kanban-worker sessions. Launching outside an active agent turn fails closed with `No active Hermes parent session`. The facade also works when a plugin runs under `plugins.isolation: host`.
 

@@ -6,9 +6,13 @@ Hermes has a plugin system for adding custom tools, hooks, and integrations with
 
 If you want to create a custom tool for yourself, your team, or one project, this is usually the right path. The developer guide's [Adding Tools](/docs/developer-guide/adding-tools) page is for built-in Hermes core tools that live in `tools/` and `tools/toolsets.py`.
 
-**→ [Build a Hermes Plugin](/docs/developer-guide/plugins)** — step-by-step guide with a complete working example.
+**→ [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide)** — Python SDK guide with a complete working example.
 
 ## Quick overview
+
+Legacy native API
+
+The layout and example in this section use `register(ctx)`, which is deprecated for Python plugins. Use [`@plugin.tool`](/docs/developer-guide/plugins/sdk/plugin#plugin-tool) and [`@plugin.on(...)`](/docs/developer-guide/plugins/sdk/hooks); start with [Put one tool in a package](/docs/developer-guide/plugins/sdk-guide#put-one-tool-in-a-package). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Drop a directory into `~/.hermes/plugins/` with a `plugin.yaml` and Python code:
 
@@ -96,7 +100,11 @@ To use a plugin in sessions, install it as a user plugin (`~/.hermes/plugins/` o
 
 ## What plugins can do
 
-Every `ctx.*` API below is available inside a plugin's `register(ctx)` function.
+Legacy native API
+
+The `ctx.*` calls in this table are deprecated for Python plugins. Use the [`Plugin`](/docs/developer-guide/plugins/sdk/plugin#plugin) declarations and [`Services`](/docs/developer-guide/plugins/sdk/services#services); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). [Pluggable interfaces](#pluggable-interfaces--where-to-go-for-each) names the SDK call for each kind of plugin. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use them. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+
+Every `ctx.*` API below is available inside a legacy plugin's `register(ctx)` function.
 
 Capability
 
@@ -200,7 +208,7 @@ Register an inference backend (LLM provider)
 
 Slash command handlers run in the gateway
 
-A `/command` registered with `ctx.register_command()` runs in the gateway process that owns the session, beside the plugin's hooks, tools and MCP servers. That includes commands typed in the classic `hermes chat` CLI. So a handler should:
+A `/command` declared with [`@plugin.command(...)`](/docs/developer-guide/plugins/sdk/plugin#plugin-command) or the legacy `ctx.register_command()` runs in the gateway process that owns the session, beside the plugin's hooks, tools and MCP servers. That includes commands typed in the classic `hermes chat` CLI. An SDK handler receives a [`CommandContext`](/docs/developer-guide/plugins/sdk/commands#command-context) with the calling session, and reads the working directory from `ctx.session.cwd`. A legacy handler should:
 
 -   **Return its text** instead of calling `print()`. Printed output goes to the gateway's stdout, not to the user's chat.
 -   **Read the session's working directory with `agent.runtime_cwd.resolve_agent_cwd()`**, not `os.getcwd()`, which is the gateway's own directory. The gateway pins the session's directory while the handler runs.
@@ -208,7 +216,7 @@ A `/command` registered with `ctx.register_command()` runs in the gateway proces
 
 The classic CLI waits for the reply for as long as the handler runs. Ctrl+C stops the wait, not the handler: the handler finishes in the gateway and its reply is not shown. The command runs over its own connection to the gateway, so the session's prompts, interrupts and other commands are not held up while it runs.
 
-See [Register slash commands](/docs/developer-guide/plugins#register-slash-commands).
+See the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide), or [Register slash commands (legacy)](/docs/developer-guide/plugins#register-slash-commands).
 
 ## Plugin discovery
 
@@ -301,6 +309,8 @@ Context-compression engines (`ctx.register_context_engine()`)
 LLM provider profiles (`register_provider(ProviderProfile(...))`)
 
 **Own loader** in `providers/__init__.py` (lazily scanned on first `get_provider_profile()` call)
+
+The registration calls in this table are the legacy ones. For the Python SDK call of each kind, see [Pluggable interfaces](#pluggable-interfaces--where-to-go-for-each).
 
 User plugins at `~/.hermes/plugins/model-providers/<name>/` override bundled model providers of the same name (last-writer-wins in `register_provider()`), so you can replace a built-in provider profile without any repo edits. Memory providers resolve the other way round: for `~/.hermes/plugins/memory/<name>/` the **bundled** provider wins on a name collision (bundled, then user, then project, then entry points; first seen wins), so a user memory provider needs its own unique name.
 
@@ -420,6 +430,11 @@ In short: **bundled "always-works" infrastructure loads automatically; third-par
 An approval transport changes **where a human sees and answers** an existing Hermes tool-approval request. It does not decide whether a command needs approval and it is not an authorization-policy API.
 
 ```
+from hermes_sdk import Plugin
+
+plugin = Plugin()
+
+
 def present(request):
     # Deliver request.command and request.description to your UI, wait for
     # its authenticated human response, then return a request-bound decision.
@@ -427,13 +442,14 @@ def present(request):
     return request.respond(choice)
 
 
-def register(ctx):
-    ctx.register_approval_transport("my-ui", present)
+plugin.approval_transport("my-ui", present)
 ```
+
+Start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide); [`Plugin.approval_transport`](/docs/developer-guide/plugins/sdk/plugin#plugin-approval-transport) is the reference. Legacy plugins call `ctx.register_approval_transport("my-ui", present)` inside `register(ctx)`.
 
 `present` may be synchronous or async. Hermes runs it on a bounded worker and enforces the canonical `approvals.timeout` even if the plugin does not. The request is immutable and contains redacted display text, its host presentation class (`cli` or `gateway`), the host timeout, allowed choices, and an opaque request ID/digest. Return the result of `request.respond(choice)`; unbound dictionaries and stale or changed request IDs/digests are rejected. A plugin cannot return a scope that the host did not offer (for example, `always` on a once-only request).
 
-Registration alone does nothing. Enabling the plugin and explicitly selecting its transport are separate consent steps:
+Registration alone does nothing. Enabling the plugin and explicitly selecting its transport with `security.approval.transport` are separate consent steps:
 
 ```
 plugins:
@@ -455,7 +471,7 @@ When you upgrade to a version of Hermes that has opt-in plugins (config schema v
 
 ## Available hooks
 
-Plugins can register the 51 lifecycle events currently accepted by `hermes_cli.plugins.VALID_HOOKS`. The **[Event Hooks catalog](/docs/user-guide/features/hooks#shipped-plugin-hook-catalog)** is canonical for exact timing, return handling, payload fields, and privacy notes.
+Plugins can register the 51 lifecycle events currently accepted by `hermes_cli.plugins.VALID_HOOKS`. The **[Event Hooks catalog](/docs/user-guide/features/hooks#shipped-plugin-hook-catalog)** is canonical for exact timing, return handling, payload fields, and privacy notes. Python SDK plugins subscribe with `@plugin.on(...)`; the [hook targets](/docs/developer-guide/plugins/sdk/hooks) name the event behind each one.
 
 Descriptive category
 
@@ -523,7 +539,7 @@ Memory providers and context engines are **provider plugins** — only one of ea
 
 ## Pluggable interfaces — where to go for each
 
-The table above shows the four plugin categories, but within "General plugins" the `PluginContext` exposes several distinct extension points — and Hermes also accepts extensions outside the Python plugin system (config-driven backends, shell-hooked commands, external servers, etc.). Use this table to find the right doc for what you want to build:
+The table above shows the four plugin categories, but within "General plugins" the Python SDK's `Plugin` object declares several distinct extension points — and Hermes also accepts extensions outside the Python plugin system (config-driven backends, shell-hooked commands, external servers, etc.). Use this table to find the right doc for what you want to build:
 
 Want to add…
 
@@ -533,93 +549,93 @@ Authoring guide
 
 A **tool** the LLM can call
 
-Python plugin — `ctx.register_tool()`
+Python SDK — [`@plugin.tool`](/docs/developer-guide/plugins/sdk/plugin#plugin-tool)
 
-[Build a Hermes Plugin](/docs/developer-guide/plugins) · [Adding Tools](/docs/developer-guide/adding-tools)
+[Python SDK guide](/docs/developer-guide/plugins/sdk-guide) · [legacy guide](/docs/developer-guide/plugins) · [Adding Tools](/docs/developer-guide/adding-tools) (core tools)
 
 A **lifecycle hook** (pre/post LLM, session start/end, tool filter)
 
-Python plugin — `ctx.register_hook()`
+Python SDK — [`@plugin.on(...)`](/docs/developer-guide/plugins/sdk/hooks)
 
-[Hooks reference](/docs/user-guide/features/hooks) · [Build a Hermes Plugin](/docs/developer-guide/plugins)
+[Python SDK guide](/docs/developer-guide/plugins/sdk-guide) · [Hooks reference](/docs/user-guide/features/hooks) (legacy names and payloads)
 
 A **slash command** for the CLI / gateway
 
-Python plugin — `ctx.register_command()`
+Python SDK — [`@plugin.command(...)`](/docs/developer-guide/plugins/sdk/plugin#plugin-command)
 
-[Build a Hermes Plugin](/docs/developer-guide/plugins) · [Extending the CLI](/docs/developer-guide/extending-the-cli)
+[Python SDK guide](/docs/developer-guide/plugins/sdk-guide) · [legacy guide](/docs/developer-guide/plugins#register-slash-commands) · [Extending the CLI](/docs/developer-guide/extending-the-cli)
 
 A **subcommand** for `hermes <thing>`
 
-Python plugin — `ctx.register_cli_command()`
+Python SDK — [`@plugin.cli_command(...)`](/docs/developer-guide/plugins/sdk/plugin#plugin-cli-command)
 
-[Extending the CLI](/docs/developer-guide/extending-the-cli)
+[Add a CLI subcommand](/docs/developer-guide/plugins/sdk-guide#add-a-cli-subcommand) · [legacy guide](/docs/developer-guide/plugins#register-cli-commands) · [Extending the CLI](/docs/developer-guide/extending-the-cli)
 
 A bundled **skill** that your plugin ships
 
-Python plugin — `ctx.register_skill()`
+Python SDK — [`plugin.skill(...)`](/docs/developer-guide/plugins/sdk/plugin#plugin-skill)
 
-[Creating Skills](/docs/developer-guide/creating-skills)
+[Python SDK guide](/docs/developer-guide/plugins/sdk-guide) · [legacy guide](/docs/developer-guide/plugins#bundle-skills) · [Creating Skills](/docs/developer-guide/creating-skills)
 
 An **inference backend** (LLM provider: OpenAI-compat, Codex, Anthropic-Messages, Bedrock)
 
-Provider plugin — `register_provider(ProviderProfile(...))` in `plugins/model-providers/<name>/`
+Python SDK — `plugin.model_provider(...)` or `plugin.provider(...)` with [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile#provider-profile), in `plugins/model-providers/<name>/`
 
-**[Model Provider Plugins](/docs/developer-guide/model-provider-plugin)** · [Adding Providers](/docs/developer-guide/adding-providers)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/model-provider-plugin) · [Adding Providers](/docs/developer-guide/adding-providers)
 
 A **gateway channel** (Discord / Telegram / IRC / Teams / etc.)
 
-Platform plugin — `ctx.register_platform()` in `plugins/platforms/<name>/`
+Python SDK — `plugin.platform(...)` with [`Platform`](/docs/developer-guide/plugins/sdk/platform#platform)
 
-[Adding Platform Adapters](/docs/developer-guide/adding-platform-adapters)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/adding-platform-adapters)
 
 A **memory backend** (Honcho, Mem0, Supermemory, …)
 
-Memory plugin — subclass `MemoryProvider` in `plugins/memory/<name>/`
+Python SDK — `plugin.memory(factory)` with [`MemoryProvider`](/docs/developer-guide/plugins/sdk/providers#memory-provider)
 
-[Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/memory-provider-plugin)
 
 A **context-compression strategy**
 
-Context-engine plugin — `ctx.register_context_engine()`
+Python SDK — `plugin.provider(...)` with [`ContextEngine`](/docs/developer-guide/plugins/sdk/providers#context-engine)
 
-[Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/context-engine-plugin)
 
 An **image-generation backend** (DALL·E, SDXL, …)
 
-Backend plugin — `ctx.register_image_gen_provider()`
+Python SDK — `plugin.provider(...)` with [`ImageGenProvider`](/docs/developer-guide/plugins/sdk/providers#image-gen-provider)
 
-[Image Generation Provider Plugins](/docs/developer-guide/image-gen-provider-plugin)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/image-gen-provider-plugin)
 
 A **delegation strategy** (an agent or named model per subagent)
 
-Backend plugin — `ctx.register_delegation_provider()`, selected by `delegation.backend`
+Python SDK — `plugin.provider(...)` with [`DelegationProvider`](/docs/developer-guide/plugins/sdk/providers#delegation-provider), selected by `delegation.backend`
 
-[Delegation Provider Plugins](/docs/developer-guide/delegation-provider-plugin)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/delegation-provider-plugin)
 
 A **video-generation backend** (Veo, Kling, Pixverse, Grok-Imagine, Runway, …)
 
-Backend plugin — `ctx.register_video_gen_provider()`
+Python SDK — `plugin.provider(...)` with [`VideoGenProvider`](/docs/developer-guide/plugins/sdk/providers#video-gen-provider)
 
-[Video Generation Provider Plugins](/docs/developer-guide/video-gen-provider-plugin)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/video-gen-provider-plugin)
 
 A **computer-use driver** (desktop control behind the `computer_use` tool)
 
-Single-select provider plugin — `ctx.register_computer_use_provider()`, selected by `computer_use.backend`
+Python SDK — `plugin.provider(...)` with [`ComputerUseProvider`](/docs/developer-guide/plugins/sdk/providers#computer-use-provider), selected by `computer_use.backend`
 
-[Computer-use backend plugins](/docs/developer-guide/plugins#computer-use-backend-plugins)
+[Providers and platforms](/docs/developer-guide/plugins/sdk-guide#providers-and-platforms) · [legacy guide](/docs/developer-guide/plugins#computer-use-backend-plugins)
 
 A **TTS backend** (any CLI — Piper, VoxCPM, Kokoro, xtts, voice-cloning scripts, …)
 
-Config-driven (recommended) — declare under `tts.providers.<name>` with `type: command` in `config.yaml`. OR Python backend plugin — `ctx.register_tts_provider()` for Python-SDK / streaming engines that need more than a shell template.
+Config-driven (recommended) — declare under `tts.providers.<name>` with `type: command` in `config.yaml`. OR Python SDK — `plugin.speech(...)` with [`TTSProvider`](/docs/developer-guide/plugins/sdk/providers#ttsprovider) for Python-SDK / streaming engines that need more than a shell template.
 
-[TTS Setup](/docs/user-guide/features/tts#custom-command-providers) · [Python plugin guide](/docs/user-guide/features/tts#python-plugin-providers)
+[TTS Setup](/docs/user-guide/features/tts#custom-command-providers) · [Bind speech providers](/docs/developer-guide/plugins/sdk-guide#bind-speech-providers-to-a-profile) · [legacy Python guide](/docs/user-guide/features/tts#python-plugin-providers)
 
 An **STT backend** (any CLI — whisper.cpp, custom whisper binary, local ASR CLI)
 
-Config-driven (recommended) — declare under `stt.providers.<name>` with `type: command` in `config.yaml`, or set `HERMES_LOCAL_STT_COMMAND` for the legacy single-command escape hatch. OR Python backend plugin — `ctx.register_transcription_provider()` for Python-SDK engines (OpenRouter, SenseAudio, Gemini-STT, etc.).
+Config-driven (recommended) — declare under `stt.providers.<name>` with `type: command` in `config.yaml`, or set `HERMES_LOCAL_STT_COMMAND` for the legacy single-command escape hatch. OR Python SDK — `plugin.speech(...)` with [`TranscriptionProvider`](/docs/developer-guide/plugins/sdk/providers#transcription-provider) for Python-SDK engines (OpenRouter, SenseAudio, Gemini-STT, etc.).
 
-[STT Setup](/docs/user-guide/features/tts#stt-custom-command-providers) · [Python plugin guide](/docs/user-guide/features/tts#python-plugin-providers-stt)
+[STT Setup](/docs/user-guide/features/tts#stt-custom-command-providers) · [Bind speech providers](/docs/developer-guide/plugins/sdk-guide#bind-speech-providers-to-a-profile) · [legacy Python guide](/docs/user-guide/features/tts#python-plugin-providers-stt)
 
 **External tools via MCP** (filesystem, GitHub, Linear, Notion, any MCP server)
 
@@ -705,6 +721,8 @@ Hermes records Git install source and revision in `.install-metadata.json`. Unpi
 `hermes plugins update` with no name runs the same check and lists the plugins it can move: catalog installs (re-pinned to the reviewed catalog commit) and tracked Git installs (pulled). It names every plugin it skips and why: pinned, held with `--ref`, needs fixing, status unknown, or a pip distribution Hermes does not upgrade. In a terminal it asks once, then updates each plugin through the same path as `hermes plugins update NAME`, so new capabilities, a widened catalog pin and scan findings still prompt per plugin. One failure does not stop the rest; the summary lists what updated, what was already current and what failed with its reason (exit code 1 if any failed). Without a terminal it prints the list and updates nothing unless you pass `--yes`; with `--yes`, consent prompts fail closed as in any non-interactive update (new capabilities stay ungranted, a widened `verified` or `community` catalog pin or an inactive `tier: official` catalog pin is not applied).
 
 Auto-update is on by default (`plugins.auto_apply: true`): the gateway's scheduled check applies the same catalog re-pins and tracked Git pulls on its own. To turn it off, run `hermes plugins auto-update off` (or use the **Auto-update** switch on the Desktop Plugins tab, or set `plugins.auto_apply: false`); plugins then only update when you run `hermes plugins update`. A value you set explicitly is kept. The next chat you open, in any app, starts with a one-time notice naming each plugin that was updated (old → new commit), and each one that needs your review with the command to run. In Desktop, expand **Details** to see why the update paused and copy the command, or choose **Open the Plugins tab** to view that agent’s plugins. Neither action installs the update. Both routes use the update security scan, and an unattended update never accepts a widened `verified` or `community` catalog pin, a widened inactive `tier: official` catalog pin, or a widened Git update (new tools, hooks, capabilities, required environment variables or MCP server launches), new capabilities, or a caution scan verdict on a Git update: those wait for you to run the update yourself. (A catalog re-pin accepts a caution verdict, because a reviewer read that pin when it was admitted to the catalog.) Catalog re-pins for active `tier: official` installs skip the widening prompt and the new Python-dependency prompt; `dangerous` scans, `requires_hermes`, `--ref` holds, inactive-to-`model-provider` activation, and the separate host-capability grant store still apply, while disabled or inactive `tier: official` installs, `verified`, `community`, and Git updates still prompt. Auto-update does not manage pinned, manual, drifted, or pip-distribution rows, nor a catalog plugin you installed with `--ref` at a commit other than its catalog pin: that stays on the commit you chose until you name it (`hermes plugins update <name>`); every Update all, `hermes plugins update` with no name included, skips it. A `--ref` equal to the catalog pin is recorded as an ordinary catalog install, so auto-update moves it with the catalog. Auto-update never moves a catalog plugin to an older commit: when the live catalog cannot be downloaded (offline, or slower than its 60-second download budget) and the catalog shipped with your Hermes is older than the install, the update is reported as unknown and nothing changes. New Python dependencies on inactive `tier: official`, `verified`, `community`, or Git updates are never installed unattended either: that update waits for `hermes plugins update <name>` in a terminal. The same goes for an update that turns on a plugin you have not enabled (its new version declares `kind: model-provider`, which loads without a `plugins.enabled` entry): in a terminal the update asks first, and unattended it is not applied. While `hermes update` has replaced the code under a running gateway, the gateway waits for its restart before applying plugin updates. It runs on the gateway's housekeeping thread, so it never delays starting a session, and an offline check costs one warning. Code the scheduled check updates loads in new sessions; a running session keeps the code it already imported. The setting is per agent.
+
+**An open Desktop app needs no restart.** When a plugin is updated on the same computer, from a terminal or by auto-update, its page changes in every open window within about ten seconds. Other plugins and your chats are left alone. A window where you have typed something that is not sent yet keeps its page until the text is sent, cleared or closed.
 
 **Desktop connected to Hermes on another computer.** A plugin's page runs in the app, so Desktop keeps its own copy. When the plugin is updated on the other computer, from its terminal, by auto-update or from Desktop, the app fetches the same commit from the plugin's repository the next time it connects, within an hour while connected, or right after an update you start in the app. For a private repository, Git on the computer running Desktop needs a stored sign-in, for example from `gh auth login` followed by `gh auth setup-git`. If the page cannot be fetched, the app keeps the old one and says why. Pages follow the agent they were installed for; another agent on a different version does not change them.
 
@@ -943,7 +961,7 @@ hermes plugins pack export > hermes-pack.yaml   # snapshot the current install
 hermes plugins pack export --enabled-only       # only plugins.enabled
 ```
 
-**Supply-chain posture.** Every entry's `ref` must be an exact 40-character commit SHA — tags and branch names are rejected with an error naming the entry, the same rule as the plugin catalog. Pack installs ride the exact same pinned install path as `hermes plugins install --ref <sha>` and record the same provenance in `plugins/.install-metadata.json`, so two installs of the same pack resolve identically. Packs build on the [manifest v2 fields](/docs/developer-guide/plugins) (`manifest_version`, `api_version`, `requires_plugins`) — each plugin's own manifest still validates through the normal install path.
+**Supply-chain posture.** Every entry's `ref` must be an exact 40-character commit SHA — tags and branch names are rejected with an error naming the entry, the same rule as the plugin catalog. Pack installs ride the exact same pinned install path as `hermes plugins install --ref <sha>` and record the same provenance in `plugins/.install-metadata.json`, so two installs of the same pack resolve identically. Packs build on the [manifest v2 fields](/docs/developer-guide/plugins#manifest-v2-reference) (`manifest_version`, `api_version`, `requires_plugins`) — each plugin's own manifest still validates through the normal install path.
 
 **Consent is never bulk-granted.** `pack install` shows a mandatory review screen (every plugin, source, pinned ref, and the capabilities it declares), then asks **one** confirmation for the pack contents. After that, each plugin's declared capabilities go through the standard per-plugin capability-consent prompt — identical to a single `hermes plugins install`. There is no `--yes`, and non-interactive sessions cannot install packs.
 
@@ -1117,11 +1135,25 @@ No
 
 No
 
+`missing`
+
+Enabled, but its folder under `~/.hermes/plugins/` was deleted, so nothing loads
+
+Yes
+
+No
+
 The default for a newly-installed or bundled plugin is `not enabled`. `hermes plugins list` shows these states so you can tell what's been explicitly turned off vs. what's just waiting to be enabled.
+
+For a `missing` plugin, `hermes plugins list` and `hermes doctor` print the command that reinstalls it. To forget it instead, run `hermes plugins remove <name>`, which also drops its settings, its sign-ins and its `plugins.enabled` entry.
 
 In a running session, `/plugins` shows which plugins are currently loaded.
 
 ## Posting a live message
+
+Legacy native API
+
+`ctx.post_message` is deprecated for Python plugins. Use [`ctx.session.post(text)`](/docs/developer-guide/plugins/sdk/services#session-service-post) and edit the receipt it returns; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 A plugin can post one message into the conversation it is working for and update that same message later, on any channel, with no per-platform code. Use it for live progress (a checklist while a long tool runs, a plan card that changes as the plan is revised):
 
@@ -1177,6 +1209,10 @@ Text is clamped to the platform's message limit with an ellipsis (never split). 
 
 ## Posting a card
 
+Not covered by the Python SDK yet
+
+`hermes_sdk` does not cover `ctx.post_card` yet. Starting January 31, 2027, plugin catalog CI rejects Python plugins that do not use the [Python SDK](/docs/developer-guide/plugins/sdk-guide). If your plugin needs this API, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
+
 Experimental
 
 `ctx.post_card` is experimental, like [`ctx.fork_session`](/docs/developer-guide/plugin-llm-access#forking-the-sessions-own-agent-ctxfork_session): the card shape and the result codes may change in a later release. Keep the call inside one small function of your plugin that returns plain data. Treat a definite refusal as "no card", but never fall back on an uncertain result as described below. Under `plugins.isolation: host` a third-party plugin's `ctx.post_card` and `ctx.apost_card` exist but raise `PluginHostUnsupported` (a `RuntimeError`), as `post_message` and `fork_session` do: the card is admitted on the gateway's event loop into a session the Hermes process owns.
@@ -1225,6 +1261,10 @@ Result: `{"ok": True, "card_id", "status": "queued" | "duplicate"}`, or `{"ok": 
 Cards need the `conversation.cards` capability. Declare it in `plugin.yaml` and grant it on the consent screen. It is separate from `allow_gateway_injection` because a card runs no model and no tools, sends nothing to a platform, and puts no plugin-authored text in front of the model or a memory provider: the model is told a card was posted, never its text.
 
 ## Injecting Messages
+
+Legacy native API
+
+`ctx.inject_message` is deprecated for Python plugins. Use [`ctx.session.inject(text)`](/docs/developer-guide/plugins/sdk/services#session-service-inject) for the calling session; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). The SDK does not cover the `session_key`, `origin` and `role` arguments yet: [ask for a seam](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk) if you need them. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Plugins can inject messages into a CLI conversation, a known gateway session, or a new gateway session in a given chat using `ctx.inject_message()`:
 
@@ -1315,6 +1355,10 @@ This plugin API does not expose a public HTTP endpoint or CLI command for extern
 
 ## Plugin code inside the gateway
 
+Legacy native API
+
+The `ctx.*` and `hermes_cli.plugin_session` calls in this section are deprecated for Python plugins. Use [`ctx.session`](/docs/developer-guide/plugins/sdk/services#session-service), which has the working directory, surface, source, turn client, viewers and fork origin; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). The SDK does not cover `active_clients()` yet: [ask for a seam](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk) if you need it. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use them. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+
 Hooks, tools and injected turns of every chat and every local session (CLI, TUI, Desktop) run in the one gateway process, not in the client you launched. Some process-level habits from the classic CLI do not carry over:
 
 -   `os.getcwd()` is the gateway's own directory, shared by every session; Hermes never changes it. Use `ctx.session_cwd()` for the working directory of the session the hook or tool runs for: the workspace a CLI/TUI/Desktop session was started in, or the agent's terminal cwd for a chat (`""` when there is none). Pass it as `cwd=` to subprocesses. It reads the session from the running turn, so it works in code that runs for a session: turn hooks, tool handlers and approval hooks. Ingress hooks such as `pre_gateway_dispatch` run before the message is admitted to any session; there it returns the agent's terminal cwd, or `""` when none is configured.
@@ -1331,6 +1375,10 @@ Hooks, tools and injected turns of every chat and every local session (CLI, TUI,
 In the classic CLI process itself (for example a plugin slash command), `ctx.session_cwd()` is the launch directory and `ctx.session_surface()` is `"cli"`.
 
 ## A plugin with its own chat client
+
+Legacy native API
+
+`ctx.register_cli_command` is deprecated for Python plugins. Use [`@plugin.cli_command(...)`](/docs/developer-guide/plugins/sdk/plugin#plugin-cli-command); start with [Add a CLI subcommand](/docs/developer-guide/plugins/sdk-guide#add-a-cli-subcommand). The SDK does not cover the `hermes_cli` launcher and worktree helpers in this section yet: [ask for a seam](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk) if you need them. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 A plugin can add a command (`hermes <name>`, through `ctx.register_cli_command`) that starts its own chat frontend. The frontend attaches to the agent's shared gateway with `hermes gateway attach --json` (see [Programmatic integration](/docs/developer-guide/programmatic-integration)).
 
@@ -1430,6 +1478,10 @@ finally:
 
 ## Calling MCP servers from plugins
 
+Legacy native API
+
+`ctx.call_mcp` is deprecated for Python plugins. Use [`services.mcp.call(server, tool, args)`](/docs/developer-guide/plugins/sdk/services#mcp-service-call), which needs the same `mcp_allowlist` grant; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+
 `ctx.call_mcp()` lets a plugin call a tool on one of the user's configured MCP servers — synchronously, from any hook or tool handler — routing through Hermes' existing native MCP client (same connections, trust-tier gates, circuit breaker, and reconnect logic as model-invoked MCP tools; never a parallel client).
 
 ```
@@ -1469,4 +1521,4 @@ warning
 
 Granting `mcp_allowlist` gives the plugin the same access to that MCP server as the model has — including any write-capable tools the server exposes (subject to the server's `trust` tier gates). Grant only servers the plugin genuinely needs.
 
-See the **[full guide](/docs/developer-guide/plugins)** for handler contracts, schema format, hook behavior, error handling, and common mistakes.
+See the **[Python SDK guide](/docs/developer-guide/plugins/sdk-guide)** for tools, hooks, services, testing and migration. The [legacy guide](/docs/developer-guide/plugins) documents `register(ctx)` handler contracts and schema format for existing plugins.

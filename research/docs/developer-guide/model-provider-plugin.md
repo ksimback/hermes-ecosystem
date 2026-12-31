@@ -4,7 +4,7 @@
 
 Legacy native API
 
-`register_provider` is deprecated for new Python plugins. Use `plugin.provider(...)` or `plugin.model_provider(factory)` with [`ModelProvider`](/docs/developer-guide/plugins/sdk/providers#model-provider) or [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API.
+`register_provider` is deprecated for Python plugins. Use `plugin.provider(...)` or `plugin.model_provider(factory)` with [`ModelProvider`](/docs/developer-guide/plugins/sdk/providers#model-provider) or [`ProviderProfile`](/docs/developer-guide/plugins/sdk/provider-profile); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Model provider plugins declare an inference backend — an OpenAI-compatible endpoint, an Anthropic Messages server, a Codex-style Responses API, or a Bedrock-native surface — that Hermes can route `AIAgent` calls through. Every built-in provider (OpenRouter, Anthropic, GMI, DeepSeek, Nvidia, …) ships as one of these plugins. Third parties can add their own by dropping a directory under `$HERMES_HOME/plugins/model-providers/` with zero changes to the repo.
 
@@ -1692,4 +1692,4 @@ See [Building a Hermes Plugin](/docs/developer-guide/plugins#distribute-via-pip)
 -   [Adding Providers](/docs/developer-guide/adding-providers) — end-to-end checklist for new inference backends (covers both the fast plugin path and the full CLI/auth integration)
 -   [Memory Provider Plugins](/docs/developer-guide/memory-provider-plugin)
 -   [Context Engine Plugins](/docs/developer-guide/context-engine-plugin)
--   [Building a Hermes Plugin](/docs/developer-guide/plugins) — general plugin authoring
+-   [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide) — general plugin authoring

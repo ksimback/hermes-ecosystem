@@ -275,6 +275,10 @@ A live TUI panel or modal widget (ticker, clock, dashboard)
 
 `references/tui-widgets.md` + `templates/clock.mjs`
 
+Writing or migrating a Python plugin (tools, hooks, commands, providers)
+
+docs: `/developer-guide/plugins/sdk-guide`
+
 Pet mascots — install, select, scale, diagnose
 
 `references/petdex.md`

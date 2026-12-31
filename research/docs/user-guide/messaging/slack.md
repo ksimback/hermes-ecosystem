@@ -331,6 +331,8 @@ hermes slack manifest --agent-view --write
 
 Update the manifest in **Features → App Manifest**, then reinstall the app if Slack asks. Agent view cannot be reverted to Assistant view, and users may need to hard-refresh Slack after the switch. The generated Agent manifest subscribes to `message.im`, `app_home_opened`, and `app_context_changed`, so Hermes can identify a Messages-tab DM and receive the user's active Slack context with a turn. Hermes only supplies that context as a label; it does not read the viewed channel's history.
 
+The Agent manifest also subscribes to `agent_session_stopped`, which makes Slack show its native **Stop** button while Hermes is working. Clicking it acts like typing `/stop`, for that thread only: the turn running there is interrupted and the thread's working status clears. Apps on an older manifest can add the `agent_session_stopped` bot event by hand under **Event Subscriptions**.
+
 ### Refreshing slash commands after updates
 
 When Hermes adds new commands (e.g. after `hermes update`), regenerate the manifest and update your Slack app:
@@ -1150,7 +1152,7 @@ Tokens from this file are merged with any tokens specified via `SLACK_BOT_TOKEN`
 
 Hermes supports voice on Slack:
 
--   **Incoming:** Voice/audio messages are automatically transcribed using the configured STT provider: local `faster-whisper`, Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`)
+-   **Incoming:** Voice/audio messages are automatically transcribed using the configured STT provider: local transcription (the default, no key), Groq Whisper (`GROQ_API_KEY`), or OpenAI Whisper (`VOICE_TOOLS_OPENAI_KEY`)
 -   **Outgoing:** TTS responses are sent as audio file attachments
 
 * * *

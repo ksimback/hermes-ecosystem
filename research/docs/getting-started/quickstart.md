@@ -519,7 +519,7 @@ For Docker sandboxes, you can also enable the **egress credential-injection prox
 
 ### Voice mode
 
-Run `hermes tools` and configure the Voice providers. Then enable `/voice on` in the CLI and press `Ctrl+B` to record. PM handles missing supported requirements; a dependency change can require a restart. Local Faster-Whisper is not available on every architecture. See [Voice Mode](/docs/user-guide/features/voice-mode).
+Run `hermes tools` and configure the Voice providers. Then enable `/voice on` in the CLI and press `Ctrl+B` to record. PM handles missing supported requirements; a dependency change can require a restart. Speech is turned into text on your own machine by default, with no API key. See [Voice Mode](/docs/user-guide/features/voice-mode).
 
 ### Skills
 

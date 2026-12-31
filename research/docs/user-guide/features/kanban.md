@@ -587,6 +587,10 @@ For the occasional quality-sensitive card, pin just that task back to a stronger
 
 ### Lifecycle plugin hooks
 
+Legacy native API
+
+`ctx.register_hook` is deprecated for Python plugins. Use `@plugin.on(kanban.task.blocked)` and the other [kanban hook targets](/docs/developer-guide/plugins/sdk/hooks); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). `services.tools.call` needs a running tool, so the SDK does not cover the `ctx.dispatch_tool` call in this example yet: [ask for a seam](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk) if you need it. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+
 Board transitions fire [plugin hooks](/docs/user-guide/features/hooks#plugin-hooks): `kanban_task_claimed`, `kanban_task_completed`, and `kanban_task_blocked`, each carrying `task_id` and `profile_name`. Hooks fire **after** the board DB change commits, so callbacks always see durable state. Note the process split: `kanban_task_claimed` fires in the **dispatcher** process, while `kanban_task_completed`/`kanban_task_blocked` fire in the **worker** process — register the hook in the dispatcher agent to observe every transition centrally.
 
 ```

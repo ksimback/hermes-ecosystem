@@ -50,7 +50,7 @@ Plugins system
 
 `plugins/`
 
-[Build a Hermes Plugin](/docs/developer-guide/plugins)
+[Write a Python plugin](/docs/developer-guide/plugins/sdk-guide)
 
 Skills (bundled & optional)
 

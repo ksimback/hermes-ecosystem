@@ -214,7 +214,7 @@ The terminal system supports multiple backends:
 -   modal
 -   daytona
 -   vercel\_sandbox
--   plugin backends registered through `ctx.register_terminal_environment_provider` (e.g. `singularity`)
+-   plugin backends (e.g. `singularity`), declared with `plugin.provider(...)` and [`TerminalEnvironmentProvider`](/docs/developer-guide/plugins/sdk/terminal#terminal-environment-provider); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide)
 
 It also supports:
 

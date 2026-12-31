@@ -4,7 +4,7 @@
 
 Legacy native API
 
-`ctx.register_hook` is deprecated for new Python plugins. Use `@plugin.on(...)` with the [hook targets](/docs/developer-guide/plugins/sdk/hooks); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing plugins keep loading, and this page documents their API. `llm_http_response` has no SDK target; a plugin that needs it stays on this API.
+`ctx.register_hook` is deprecated for Python plugins. Use `@plugin.on(...)` with the [hook targets](/docs/developer-guide/plugins/sdk/hooks); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin). `llm_http_response` has no SDK target yet; if your plugin needs it, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 Hermes observer hooks are the read-only telemetry contract for plugins that need to reconstruct agent execution without changing runtime behavior. This contract supports trace, metrics, audit, replay, and export integrations such as Langfuse, OpenTelemetry-style collectors, and NeMo Relay.
 

@@ -8,7 +8,7 @@ A **desktop plugin** is a single ESM file that default-exports a `HermesPlugin`.
 
 This is not the web-dashboard plugin SDK
 
-"Plugin" means several unrelated things across Hermes. This page is the **native desktop app** (`hermes desktop`) SDK — the `@hermes/plugin-sdk` module and `$HERMES_HOME/desktop-plugins/`. The **web dashboard** (`hermes dashboard`) has its own, unrelated plugin system on `window.__HERMES_PLUGIN_SDK__` with a `manifest.json` — documented at [Extending the Dashboard](/docs/user-guide/features/extending-the-dashboard). Python CLI/gateway plugins are documented at [Build a Hermes Plugin](/docs/developer-guide/plugins). The three do not share code, APIs, or delivery. Only the backend `plugin_api.py` namespace (`/api/plugins/<id>`) is shared between the desktop and dashboard SDKs.
+"Plugin" means several unrelated things across Hermes. This page is the **native desktop app** (`hermes desktop`) SDK — the `@hermes/plugin-sdk` module and `$HERMES_HOME/desktop-plugins/`. The **web dashboard** (`hermes dashboard`) has its own, unrelated plugin system on `window.__HERMES_PLUGIN_SDK__` with a `manifest.json` — documented at [Extending the Dashboard](/docs/user-guide/features/extending-the-dashboard). Python CLI/gateway plugins are documented in the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). The three do not share code, APIs, or delivery. Only the backend `plugin_api.py` namespace (`/api/plugins/<id>`) is shared between the desktop and dashboard SDKs.
 
 ## Mental model
 
@@ -1165,7 +1165,7 @@ The built-in player for this file. Return it (or `null`) for anything you don't 
 
 What the host guarantees:
 
--   **Ownership is provenance, never file type.** A claim counts only for tools your package's own code registered: native tools from `ctx.register_tool` in the same package's `plugin.yaml` plugin, or the tools of the MCP servers your portable package declares (a trailing `*` matches by prefix, e.g. `mcp__meshy__*`). The backend reports the exact tool names per package (`plugins.manage list` → `tools`, from the chat's own backend and agent), so a claim on a core tool (`text_to_speech`), another plugin's tool, or from a standalone desktop plugin with no agent half is refused with a console warning.
+-   **Ownership is provenance, never file type.** A claim counts only for tools your package's own code registered: native tools from [`@plugin.tool`](/docs/developer-guide/plugins/sdk/plugin#plugin-tool) (or the legacy `ctx.register_tool`) in the same package's `plugin.yaml` plugin, or the tools of the MCP servers your portable package declares (a trailing `*` matches by prefix, e.g. `mcp__meshy__*`). The backend reports the exact tool names per package (`plugins.manage list` → `tools`, from the chat's own backend and agent), so a claim on a core tool (`text_to_speech`), another plugin's tool, or from a standalone desktop plugin with no agent half is refused with a console warning.
 -   **Everything else keeps the built-in player:** core voice replies, files from other tools, user uploads, and any path no tool produced. The earliest successful call whose result names the whole path is the producer, so a later `ls`, a read, or a plugin tool that takes the file as input does not count, and rewriting a file in place does not move it to another tool. A path the user named first (an upload, or an output path typed in the prompt) has no producer. A failed call (live, or a stored result carrying `error` / `success: false`) never produces anything.
 -   **Fail-safe:** a renderer that throws or returns `null`, a plugin that is disabled, a backend too old to report ownership, or a tool whose agent half is not loaded all fall back to the built-in player. An MCP server that has not connected yet owns nothing; Desktop re-reads ownership on a bounded backoff while a claimed tool has no owner, and after `reload.mcp` or a plugin-list change, so the card appears once the server is up.
 -   **Only this app pairs a desktop half with a package.** The `.hermes-package.json` marker is written by the installer and the reconcile pass; one shipped inside a desktop-only repository is dropped on install.
@@ -1276,7 +1276,8 @@ host.state.viewport         // ReadableAtom<{ width, height, narrow }>
 `host.state.gateway` is the WebSocket connection, not whether a chat turn is running. A session can be mid-turn while the socket is `open`; another session can be idle at the same time. Disable composer or plugin actions from the **focused session's** turn-busy (`host.state.busyBySession[sessionId]`, or that session's `view.$busy`) — never from `gateway`, and never from a process-global busy flag.
 
 ```
-host.notify({ kind, message, title?, detail?, action? })  // toast; returns id
+host.notify({ kind, message, title?, detail?, action?, durationMs? })  // toast; returns id. An error or warning without a
+                                          // button closes after a while and is kept in Notifications; durationMs: 0 keeps it up
 host.notifyError(error, fallbackMessage)                   // toast an error
 ctx.os.notify({ title, body?, silent?, icon?, activate?, onActivate?, actions? })
                                            // native OS notification (attributed to your plugin)
@@ -1308,6 +1309,8 @@ host.publishWorkspaceAgent(paneId, { connectionId, profile })
                                            //   `plugin-workspace:<id>` is in front; returns the
                                            //   function that withdraws it. Publish only while the
                                            //   view is on screen (see host.paneVisibility)
+host.paneNeedsUser(paneId)                 // a card in this pane now waits for the user: a page
+                                           //   expanded over it gives the layout back
 host.paneVisibility(paneId)                // ReadableAtom<boolean> — is a contributed pane
                                            //   actually on screen (its zone's active tab)?
 host.onEvent(type, fn)                     // gateway event stream ('*' = all); returns disposer.
@@ -1909,7 +1912,7 @@ The `desktop/plugin.js` half is an ordinary disk plugin — same contract, same 
 
 #### Developing a unified package
 
-The app loads the **copy** in `desktop-plugins/<id>/`, not your package. An installed package (catalog, Git URL, `file://` path) is refreshed only when any file of its desktop half differs from the copy, or its `plugin.yaml` version changed, and something asks — **Rescan** in **Capabilities → Plugins**, an install/update through the app, or a restart — so editing `~/.hermes/plugins/<id>/desktop/plugin.js` in place does nothing on screen until then. Develop from a checkout linked into `plugins/` instead:
+The app loads the **copy** in `desktop-plugins/<id>/`, not your package. The copy of an installed package (catalog, Git URL, `file://` path) is replaced when a file of its desktop half differs from it, or its `plugin.yaml` version changed. The app looks when the package's `plugin.js` or manifest is replaced (an open window follows within about ten seconds, and waits for unsent text), when it connects, and on **Rescan** in **Capabilities → Plugins**. Files your plugin saves in that folder stay only until the copy is replaced, so keep data that must survive an update elsewhere. To see each save at once, develop from a checkout linked into `plugins/` instead:
 
 ```
 ln -s ~/src/my-plugin ~/.hermes/plugins/my-plugin
@@ -1974,7 +1977,7 @@ Enabling a plugin in the desktop **Capabilities → Plugins** panel is a rendere
 
 #### Answering your Python half — `ctx.onRequest`
 
-A plugin TOOL sometimes needs its desktop half to act and report back (drive an embedded editor, read a pane the plugin draws). The Python half calls `ctx.request_client(session_id, name, payload, timeout=60)` (see "Asking your desktop half" in [Build a Hermes Plugin](/docs/developer-guide/plugins)); the backend asks the windows viewing that chat **one at a time** with a `plugin.request` for **your** plugin, and each routes it to the handler you registered:
+A plugin TOOL sometimes needs its desktop half to act and report back (drive an embedded editor, read a pane the plugin draws). The Python half calls `ctx.request_client(session_id, name, payload, timeout=60)` (see [Asking your desktop half](/docs/developer-guide/plugins#asking-your-desktop-half)), a legacy call the Python SDK [does not cover yet](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk); the backend asks the windows viewing that chat **one at a time** with a `plugin.request` for **your** plugin, and each routes it to the handler you registered:
 
 ```
 register(ctx) {
@@ -1996,7 +1999,7 @@ register(ctx) {
 
 #### Pushing events to your desktop half
 
-Your backend runs inside the gateway process, so it can push an update to your own desktop half over the app's global event stream — the same stream `host.onEvent` subscribes to:
+Your backend runs inside the gateway process, so it can push an update to your own desktop half over the app's global event stream — the same stream `host.onEvent` subscribes to. A Python SDK plugin calls [`services.events.emit("feed.updated", {"count": 3})`](/docs/developer-guide/plugins/sdk/services#event-service-emit); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Legacy plugins call:
 
 ```
 from hermes_cli.plugin_events import broadcast_plugin_event

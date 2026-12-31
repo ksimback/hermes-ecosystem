@@ -107,7 +107,7 @@ The agent exists, but the running gateway does not serve it (it has a gateway of
 
 The gateway did not mint the ticket: it stopped, was replaced, or refused. Close the channel, run `attach` again and open a new one.
 
-Close stdin to end the command; it exits `0`.
+Close stdin to end the command; it exits `0`. It also exits `0` by itself after 10 minutes without a request, because a dropped SSH link never closes its stdin: open it again when you next need a ticket, and repeat a request it ended on without answering.
 
 ### Agents
 
@@ -172,5 +172,5 @@ Tickets are credentials. The command writes them to its stdout only, never to st
 2.  **A Windows service session only attaches.** If the probe reports `"windows_service_session": true`, run `attach --json` only, never `--start`. If the gateway is absent, tell the user to start Hermes from a normal (non-administrator) window on that machine's desktop. Do not suggest `hermes gateway install`: it can start the gateway elevated, which that user's own windows are then refused by. A host that does not report the key is treated as `false`.
 3.  **Otherwise run `attach --start --json` on every connect and reconnect.** A gateway started this way exits after about 10 idle minutes. Allow a long first timeout: a first run after an update can take most of a minute.
 4.  **Forward the returned loopback port** over SSH and dial the WebSocket, as in [`hermes gateway attach`](/docs/developer-guide/gateway-internals#hermes-gateway-attach). When the probe's `purposes` list `interactive`, dial with an `interactive` ticket from your `--serve` channel ([The WebSocket ticket](#the-websocket-ticket)), so the one socket serves every agent; otherwise dial with the ticket `attach` returned, which serves the agent `attach` ran in.
-5.  **Keep one `hermes gateway tickets --serve --json` channel open** and, for HTTP, request one ticket per request, with the purpose and agent [that request needs](#profiles). A new SSH exec per ticket costs seconds; a request on an open channel does not.
+5.  **Keep one `hermes gateway tickets --serve --json` channel open** and, for HTTP, request one ticket per request, with the purpose and agent [that request needs](#profiles). A new SSH exec per ticket costs seconds; a request on an open channel does not. Reopen it when it ended while idle.
 6.  **One path per connection.** Never mix the gateway path with your previous one in the same connection.

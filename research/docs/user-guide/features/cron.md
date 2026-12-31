@@ -508,7 +508,7 @@ A worker (or a gateway) that spans an in-place `hermes update` keeps the code it
 
 Hermes records each claimed cron attempt in the agent-local `~/.hermes/cron/executions.db` before executor or provider dispatch. Attempts move through `claimed`, `running`, and one immutable terminal state: `completed`, `failed`, or `unknown`. After restart — and before every manual `hermes cron run` / `/cron run`, so a one-shot invocation with no scheduler running heals the ledger too — Hermes marks an abandoned attempt `unknown` only when the original PID and process-start fingerprint prove that its owner is gone, or when a live owner has been **silent** for longer than the derived stale bound (`max(3 × HERMES_CRON_TIMEOUT, script timeout, 2 h)`): the run monitor stamps `progress_at` on the attempt while the agent is still calling tools or streaming, so a healthy multi-hour job is never reclaimed mid-run, while a worker deadlocked on a lock stops stamping and is released once the bound passes. Unknown attempts are audit records and are never automatically rerun.
 
-Inspect recent attempts with `hermes cron runs [job-id] --limit 20` (alias: `history`); each row shows the run's status and what happened to its message (`delivery=delivered`, `NOT delivered`, `nothing sent`, …). Terminal history is bounded; active attempts are never pruned. The ledger is included in quick backups.
+Inspect recent attempts with `hermes cron runs [job-id] --limit 20` (alias: `history`); each row shows the run's status and what happened to its message (`delivery=delivered`, `NOT delivered`, `nothing sent`, …). Terminal history is bounded: the newest 1,000 runs across all jobs, plus at least the newest 30 of every recurring job, so a frequent job cannot push out a weekly one. Deleted and one-time jobs get no extra share. Active attempts are never pruned. The ledger is included in quick backups.
 
 Scheduled attempts also record their exact scheduled instant, separately from the time they were claimed. If an old `jobs.json` snapshot re-arms an occurrence that the retained ledger records as completed, Hermes skips that replay and re-anchors recurring jobs. This works even when the snapshot predates the dispatch stamp or the original run started late. Explicit manual runs do not consume a scheduled occurrence's identity.
 
@@ -938,6 +938,8 @@ Otherwise, report the issue.
 A whole reply that is a damaged marker also stays silent: one dropped, extra, swapped or wrong letter (`[SLENT]`, `[SLIENT]`), a missing closing bracket, padding or invisible characters inside the brackets, code formatting (`` `[SILENT]` ``), or a reply cut off mid-marker (`[`, `[SIL`). A reply with any other words in it (`[SLENT] extra words`) or a different bracketed word (`[URGENT]`, `[SILVER]`) is delivered.
 
 Failed jobs always deliver regardless of the `[SILENT]` marker — only successful runs can be silenced. For quiet monitoring jobs, prompt the agent to reply with only `[SILENT]` when there is nothing to report.
+
+Hermes also tells the agent to report a check that failed or did not finish instead of staying silent, unless the job sets its own rule for failures. Smaller models can still miss this, so say it in the prompt when it matters (`Tell me if any check fails`). If you want fewer alerts, put your rule in the prompt, for example `Alert me only after 3 failures in a row` or `Ignore the staging site when it is unreachable`.
 
 ### Declaring a failed run
 

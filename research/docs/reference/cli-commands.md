@@ -761,7 +761,7 @@ Use `hermes gateway run` instead of `hermes gateway start` — WSL's systemd sup
 
 `hermes gateway attach [--json] [--start] [--recover] [--timeout 60]` is the attach step for a local client that dials the gateway itself (a third-party chat UI, for example). It prints `ensure`'s JSON plus, once the gateway is attachable, `url` (`ws://127.0.0.1:<port>/api/ws`), `protocol` (`hermes-gateway-v1`), `protocols` (the WebSocket subprotocols to dial with) and `ticket`. The ticket is single-use, bound to the active agent, and expires 30 seconds after it is minted; it goes to stdout for the calling process only and is never logged. A plain call only discovers the gateway; `--start` starts it when none serves the agent; `--recover` discovers first and starts (or replaces an older Hermes's gateway) only when it is not ready. An unmanaged gateway that `attach` starts (no service installed) stops itself once it has been idle for a while. With no gateway to attach, the JSON carries `message` (the `gateway <state>: <reason>` lines, with the remedy when there is one), the same text goes to stderr, and the exit code is `ensure`'s for that verdict. The Ink TUI attaches through the same code. Details and the dial rules: [Gateway internals: `hermes gateway attach`](/docs/developer-guide/gateway-internals#hermes-gateway-attach).
 
-`hermes gateway tickets (--probe | --serve) [--json]` is for a client that reaches the gateway over SSH and calls its HTTP API through a forwarded port. `--probe` prints one JSON line (`protocol`, the ticket `purposes` it mints, `windows_service_session`) and touches no gateway. `--serve` prints a hello line with the running gateway's endpoint, then answers each stdin line `{"id": ..., "purpose": "native-http"}` with one stdout line holding a single-use ticket, until stdin closes. A line may add `"profile": "<name>"` for another agent the same gateway serves. `{"id": ..., "purpose": "interactive"}` gets the WebSocket's ticket for a socket that reaches every agent the gateway serves. It never starts a gateway, and tickets go to stdout only, never to a log. The line protocol and the client rules: [Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients).
+`hermes gateway tickets (--probe | --serve) [--json]` is for a client that reaches the gateway over SSH and calls its HTTP API through a forwarded port. `--probe` prints one JSON line (`protocol`, the ticket `purposes` it mints, `windows_service_session`) and touches no gateway. `--serve` prints a hello line with the running gateway's endpoint, then answers each stdin line `{"id": ..., "purpose": "native-http"}` with one stdout line holding a single-use ticket, until stdin closes or no request came for 10 minutes. A line may add `"profile": "<name>"` for another agent the same gateway serves. `{"id": ..., "purpose": "interactive"}` gets the WebSocket's ticket for a socket that reaches every agent the gateway serves. It never starts a gateway, and tickets go to stdout only, never to a log. The line protocol and the client rules: [Gateway over SSH: client contract](/docs/developer-guide/gateway-ssh-clients).
 
 ## `hermes lsp`
 
@@ -3204,7 +3204,7 @@ List installed plugins with enabled/disabled status.
 
 `idle-tasks [name] [--pause TASK | --resume TASK]`
 
-List the idle tasks plugins registered with `ctx.register_idle_task` in this agent (status, run count, last and next run, last summary or error), or pause/resume one task of the named plugin.
+List the idle tasks plugins declared with [`@plugin.idle_task`](/docs/developer-guide/plugins/sdk/plugin#plugin-idle-task) (or the legacy `ctx.register_idle_task`) in this agent (status, run count, last and next run, last summary or error), or pause/resume one task of the named plugin.
 
 `doctor [path-or-id] [--ci]`
 
@@ -3229,7 +3229,7 @@ Provider plugin selections are saved to `config.yaml`:
 
 General plugin disabled list is stored in `config.yaml` under `plugins.disabled`. Git installs also record only their canonical source, exact installed revision, and pin status in the agent-local `plugins/.install-metadata.json` sidecar. It does not contain plugin config, environment values, secrets, or capability grants.
 
-See [Plugins](/docs/user-guide/features/plugins) and [Build a Hermes Plugin](/docs/developer-guide/plugins).
+See [Plugins](/docs/user-guide/features/plugins) and [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide).
 
 ## `hermes tools`
 

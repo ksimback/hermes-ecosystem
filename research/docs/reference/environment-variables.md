@@ -2554,6 +2554,18 @@ Azure AD application client secret.
 
 Azure AD tenant ID hosting the bot application.
 
+`TEAMS_CLIENT_CERTIFICATE_PATH`
+
+PEM or PFX certificate file used to download files; required for that from March 1, 2027.
+
+`TEAMS_CLIENT_CERTIFICATE_PASSWORD`
+
+Password of that certificate file, when it has one.
+
+`TEAMS_MANAGED_IDENTITY_CLIENT_ID`
+
+Managed identity to download files with, instead of a certificate.
+
 `TEAMS_HOST`
 
 Webhook bind host (default: unset → dual-stack, all interfaces IPv4+IPv6).
@@ -3053,6 +3065,8 @@ Description
 `HERMES_AGENT`
 
 **Set to `true` by the CLI and gateway entry points** and exported into every terminal-tool shell so child processes can detect they run inside Hermes specifically. Don't set manually.
+
+Agent shells have no terminal to type into, so there Hermes also sets `GIT_EDITOR`, `GIT_SEQUENCE_EDITOR`, `GIT_TERMINAL_PROMPT=0` and `GCM_INTERACTIVE=Never`: a git command that would open an editor or ask for a password in the terminal fails at once with git's own message instead of hanging. A password helper you set yourself (`GIT_ASKPASS`) still runs and can wait for you. A do-nothing editor (`true` or `:`) you chose anywhere git looks (`core.editor`, `EDITOR`, `git -c core.editor=true`) keeps working, and an editor set on the command itself is used (`GIT_SEQUENCE_EDITOR='sed -i ...' git rebase -i HEAD~3`). Background processes started with a PTY keep your editor.
 
 Terminal session snapshots do not persist injected session/agent attribution variables. Hermes supplies the current values for each command; an export inside a previous terminal command does not redefine the next session identity.
 

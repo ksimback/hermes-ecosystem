@@ -30,7 +30,7 @@ A flag lasts for one launch. API keys and other secrets are variables, not setti
 
 ## Sections
 
-1025 settings in 102 sections, plus [78 without a default](#settings-without-a-default).
+[Settings without a default](#settings-without-a-default) are listed last.
 
 [agent](#agent) · [approvals](#approvals) · [attachments](#attachments) · [auth](#auth) · [auxiliary](#auxiliary) · [bedrock](#bedrock) · [bot\_desktop](#bot_desktop) · [bot\_mode](#bot_mode) · [browser](#browser) · [checkpoints](#checkpoints) · [code\_execution](#code_execution) · [command\_allowlist](#command_allowlist) · [compression](#compression) · [computer\_use](#computer_use) · [context](#context) · [context\_file\_max\_chars](#context_file_max_chars) · [context\_file\_read\_timeout](#context_file_read_timeout) · [credential\_pool\_strategies](#credential_pool_strategies) · [cron](#cron) · [curator](#curator) · [dashboard](#dashboard) · [database](#database) · [delegation](#delegation) · [desktop](#desktop) · [discord](#discord) · [display](#display) · [doctor](#doctor) · [fallback](#fallback) · [fallback\_providers](#fallback_providers) · [file\_read\_max\_chars](#file_read_max_chars) · [gateway](#gateway) · [goals](#goals) · [hooks](#hooks) · [hooks\_auto\_accept](#hooks_auto_accept) · [hosted\_rooms](#hosted_rooms) · [human\_delay](#human_delay) · [kanban](#kanban) · [local\_runtime](#local_runtime) · [logging](#logging) · [loops](#loops) · [lsp](#lsp) · [matrix](#matrix) · [mattermost](#mattermost) · [max\_concurrent\_sessions](#max_concurrent_sessions) · [max\_live\_sessions](#max_live_sessions) · [mcp](#mcp) · [mcp\_discovery\_timeout](#mcp_discovery_timeout) · [mcp\_single\_query\_discovery\_timeout](#mcp_single_query_discovery_timeout) · [memory](#memory) · [moa](#moa) · [model](#model) · [model\_catalog](#model_catalog) · [model\_overrides](#model_overrides) · [models\_dev](#models_dev) · [monitoring](#monitoring) · [network](#network) · [nous](#nous) · [onboarding](#onboarding) · [openrouter](#openrouter) · [paste\_collapse\_char\_threshold](#paste_collapse_char_threshold) · [paste\_collapse\_threshold](#paste_collapse_threshold) · [paste\_collapse\_threshold\_fallback](#paste_collapse_threshold_fallback) · [personalities](#personalities) · [platform\_hints](#platform_hints) · [plugins](#plugins) · [prefill\_messages\_file](#prefill_messages_file) · [privacy](#privacy) · [prompt\_caching](#prompt_caching) · [providers](#providers) · [proxy](#proxy) · [quick\_commands](#quick_commands) · [runtime](#runtime) · [secrets](#secrets) · [security](#security) · [session](#session) · [session\_search](#session_search) · [sessions](#sessions) · [skills](#skills) · [slack](#slack) · [streaming](#streaming) · [stt](#stt) · [telegram](#telegram) · [telemetry](#telemetry) · [terminal](#terminal) · [timezone](#timezone) · [tool\_loop\_guardrails](#tool_loop_guardrails) · [tool\_output](#tool_output) · [tools](#tools) · [toolsets](#toolsets) · [tts](#tts) · [updates](#updates) · [vault](#vault) · [vertex](#vertex) · [vision](#vision) · [voice](#voice) · [wake\_word](#wake_word) · [web](#web) · [webapp](#webapp) · [whatsapp](#whatsapp) · [worktree\_min\_free\_gb](#worktree_min_free_gb) · [worktrees](#worktrees) · [x\_search](#x_search)
 
@@ -575,6 +575,12 @@ Explained in
 `"device_code"`
 
 [Credential Pools](/docs/user-guide/features/credential-pools)
+
+`auth.inherit_default_logins`
+
+`true`
+
+[Agents: Running Multiple Agents (#profiles-running-multiple-agents)](/docs/user-guide/profiles)
 
 ## auxiliary
 
@@ -1388,7 +1394,13 @@ empty
 
 empty
 
-[Environment Variables](/docs/reference/environment-variables)
+[Browser Automation](/docs/user-guide/features/browser)
+
+`browser.chromium_sandbox`
+
+`"auto"`
+
+[Browser Automation](/docs/user-guide/features/browser)
 
 `browser.command_timeout`
 
@@ -2216,6 +2228,12 @@ empty
 
 [Hermes Agent Configuration](/docs/user-guide/configuration)
 
+`dashboard.hsts`
+
+`false`
+
+[Webapp Authentication](/docs/user-guide/features/webapp-auth)
+
 `dashboard.oauth.client_id`
 
 empty
@@ -2629,6 +2647,12 @@ Environment
 Flag
 
 Explained in
+
+`discord.allow_all_mentions_in_direct_sends`
+
+`false`
+
+[Discord](/docs/user-guide/messaging/discord)
 
 `discord.allow_any_attachment`
 
@@ -5130,7 +5154,7 @@ empty
 
 `"builtin"`
 
-[Build a Hermes Plugin](/docs/developer-guide/plugins)
+[Plugins](/docs/user-guide/features/plugins)
 
 `security.approval.transport_fallback`
 
@@ -5644,7 +5668,7 @@ empty
 
 `stt.local.model`
 
-`"base"`
+`"tinyasr"`
 
 [Hermes Agent Configuration](/docs/user-guide/configuration)
 

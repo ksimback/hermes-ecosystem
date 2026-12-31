@@ -84,7 +84,16 @@ The validator checks that every declared id has `locales/<id>.yaml`, that each f
 
 ### Register from Python (optional)
 
-A plugin that already has Python code can register catalogs itself:
+A plugin that already has Python code can publish a folder of catalogs itself with [`plugin.locale_dir`](/docs/developer-guide/plugins/sdk/plugin#plugin-locale-dir). Start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide):
+
+```
+from hermes_sdk import Plugin
+
+plugin = Plugin()
+plugin.locale_dir("locales")  # every <lang>[.tui|.desktop].yaml in the package's locales/ folder
+```
+
+Registering one file or a dict from Python is legacy only, and the SDK [does not cover it yet](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk):
 
 ```
 from pathlib import Path

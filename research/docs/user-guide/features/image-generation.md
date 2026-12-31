@@ -348,7 +348,7 @@ up to 16
 
 ✓
 
-1
+up to 4 (5 source images in total)
 
 `/v1/images/edits` (`grok-imagine-image-quality`)
 

@@ -79,7 +79,7 @@ Choose the highest (least-footprint) rung that correctly solves the problem:
 
 ## Common contribution paths
 
--   Building a custom/local tool without modifying Hermes core? Start with [Build a Hermes Plugin](/docs/developer-guide/plugins)
+-   Building a custom/local tool without modifying Hermes core? Start with [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide)
 -   Building a new built-in core tool for Hermes itself? Start with [Adding Tools](/docs/developer-guide/adding-tools)
 -   Building a new skill? Start with [Creating Skills](/docs/developer-guide/creating-skills)
 -   Building a new inference provider? Start with [Adding Providers](/docs/developer-guide/adding-providers)

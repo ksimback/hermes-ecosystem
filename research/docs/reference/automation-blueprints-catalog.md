@@ -22,4 +22,4 @@ A job you create from a plugin blueprint is an ordinary cron job. Disabling the 
 
 ## Writing your own
 
-A blueprint is just a skill with a `metadata.hermes.blueprint` block in its `SKILL.md` frontmatter. See [Creating Skills → Automation Blueprints](/docs/developer-guide/creating-skills) for the slot schema and how to publish one. Plugin authors can register one directly with `ctx.register_automation_blueprint()`; see [Build a Plugin → Add Automation Blueprints](/docs/developer-guide/plugins#add-automation-blueprints).
+A blueprint is just a skill with a `metadata.hermes.blueprint` block in its `SKILL.md` frontmatter. See [Creating Skills → Automation Blueprints](/docs/developer-guide/creating-skills) for the slot schema and how to publish one. Plugin authors can declare one directly with [`plugin.blueprint()`](/docs/developer-guide/plugins/sdk/plugin#plugin-blueprint); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Existing `register(ctx)` plugins: [Add Automation Blueprints (legacy)](/docs/developer-guide/plugins#add-automation-blueprints).

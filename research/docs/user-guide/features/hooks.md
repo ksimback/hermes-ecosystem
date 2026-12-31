@@ -22,7 +22,7 @@ Logging, alerts, webhooks
 
 **[Plugin hooks](#plugin-hooks)**
 
-`ctx.register_hook()` in a [plugin](/docs/user-guide/features/plugins)
+[`@plugin.on(...)`](/docs/developer-guide/plugins/sdk/hooks) in a [plugin](/docs/user-guide/features/plugins) (legacy: `ctx.register_hook()`)
 
 CLI + Gateway
 
@@ -458,7 +458,11 @@ Gateway hooks only fire in the **gateway** (Telegram, Discord, Slack, WhatsApp, 
 
 ## Plugin Hooks
 
-[Plugins](/docs/user-guide/features/plugins) can register hooks that fire in **both CLI and gateway** sessions. These are registered programmatically via `ctx.register_hook()` in your plugin's `register()` function.
+Legacy native API
+
+`ctx.register_hook` is deprecated for Python plugins. Use `@plugin.on(...)` with the [hook targets](/docs/developer-guide/plugins/sdk/hooks), which name the event behind each one; start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). The examples below use the legacy API. Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
+
+[Plugins](/docs/user-guide/features/plugins) can register hooks that fire in **both CLI and gateway** sessions. Legacy plugins register them with `ctx.register_hook()` in the plugin's `register()` function.
 
 For plugin packaging and registration details, see the [Plugins guide](/docs/user-guide/features/plugins).
 
@@ -487,6 +491,10 @@ def register(ctx):
 -   Runtime event-name validity comes from `hermes_cli.plugins.VALID_HOOKS`. `hermes hooks list` lists configured shell/outbound hooks, not every available event; `hermes hooks test <event>` reports the valid set only when an invalid event is supplied.
 
 ### Cache-safe system prompt sections
+
+Legacy native API
+
+`ctx.register_system_prompt_section` is deprecated for Python plugins. Use [`plugin.system_prompt_section(id, content)`](/docs/developer-guide/plugins/sdk/plugin#plugin-system-prompt-section), whose renderer receives a [`PromptSession`](/docs/developer-guide/plugins/sdk/surface#prompt-session); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). Starting January 31, 2027, plugin catalog CI rejects Python plugins that still use it. [Migrate now](/docs/developer-guide/plugins/sdk-guide#migrate-a-native-plugin).
 
 Plugins that need durable, always-on guidance can register a system prompt section instead of injecting the same text through `pre_llm_call` on every turn:
 
@@ -1198,7 +1206,7 @@ return {"action": "block", "message": "Reason the tool call was blocked"}
 return {"action": "approve", "message": "Why approval is required", "rule_key": "optional:scope"}
 ```
 
-Precedence is `block` > `approve` > no directive, regardless of registration order: any plugin's valid `block` wins over an earlier plugin's `approve`, and among `approve` directives the first valid one wins (Python plugins are registered first, then shell hooks). `block` requires a non-empty `message` and short-circuits the tool with that text as the error returned to the model. `approve` escalates the call to the existing human-approval gate; `message` and `rule_key` are optional, and denial, timeout, or gate error fails closed. Other return values are ignored, so existing observer-only callbacks keep working unchanged.
+Precedence is `block` > `approve` > no directive, regardless of registration order: any plugin's valid `block` wins over an earlier plugin's `approve`, and among `approve` directives the first valid one wins (Python plugins are registered first, then shell hooks). `block` requires a non-empty `message` and short-circuits the tool with that text as the error returned to the model. `approve` escalates the call to the existing human-approval gate; `message` and `rule_key` are optional, and denial, timeout, or gate error fails closed. If a `pre_tool_call` hook also changed the arguments, the prompt shows the changed arguments with the values that will run (secrets masked, long values cut), because `message` may describe the arguments the asking plugin saw. Other return values are ignored, so existing observer-only callbacks keep working unchanged.
 
 **Return value — rewrite the tool's arguments:**
 
@@ -1566,19 +1574,19 @@ Agent-loop iterations since the last skill review or `skill_manage` call (the va
 
 `int`
 
-User turns since the last memory review or `memory` call (already reset to `0` on a turn where `memory_review_due`)
+User turns since the last memory review or `memory` call (already reset to `0` on a turn where the interval was reached)
 
 `skill_review_due`
 
 `bool`
 
-The skill trigger fired this turn (`skills.creation_nudge_interval` reached and `skill_manage` available)
+A skill review is due after this turn: it showed something worth learning, or enough iterations passed (see [when the background review runs](/docs/user-guide/features/skills#when-the-background-review-runs)), and `skill_manage` is available
 
 `memory_review_due`
 
 `bool`
 
-The memory trigger fired this turn (`memory.nudge_interval` reached, built-in memory available)
+The memory trigger fired this turn (`memory.nudge_interval` reached, or a skill review is due in a short chat before that; built-in memory available)
 
 `background_review_enabled`
 
@@ -2155,7 +2163,7 @@ The agent's `sessions/` dir when the caller passed one.
 
 * * *
 
-See the **[Build a Plugin guide](/docs/developer-guide/plugins)** for the full walkthrough including tool schemas, handlers, and advanced hook patterns.
+See the **[Python SDK guide](/docs/developer-guide/plugins/sdk-guide)** for a full walkthrough with a tool and a reply hook.
 
 * * *
 
@@ -2930,7 +2938,7 @@ CLI, Ink TUI / Desktop, gateway platforms
 
 Dangerous-command / write approval, MCP elicitation consent, plugin approval transports
 
-CLI, Ink TUI / Desktop, ACP, gateway platforms, `ctx.register_approval_transport` plugins
+CLI, Ink TUI / Desktop, ACP, gateway platforms, `plugin.approval_transport` plugins
 
 `approvals.mode=smart` decisions made by the auxiliary LLM do not fire it, because no person is asked; neither do gateway approvals that join an identical prompt already pending (the person sees one prompt, and the pair fires once for it). New kinds can be added later, so ignore kinds you don't handle.
 
@@ -3286,7 +3294,7 @@ def register(ctx):
     ctx.register_hook("pre_transcription", add_vocab)
 ```
 
-Not every backend accepts a prompt. `local` maps it to faster-whisper's `initial_prompt`; `openai`, `groq`, `mistral`, and `deepinfra` send it as `prompt`; `xai`, `elevenlabs`, `local_command`, and `type: command` providers log at DEBUG and transcribe without it. See the [provider support table](/docs/user-guide/configuration#transcription-prompt-vocabulary-hints) for the full matrix and the privacy boundary. Hook-plumbing errors are fail-open: the dispatch continues with the unmodified request.
+Not every backend accepts a prompt. `local` uses it as names and terms to expect (Whisper's `initial_prompt`); `openai`, `groq`, `mistral`, and `deepinfra` send it as `prompt`; `xai`, `elevenlabs`, `local_command`, and `type: command` providers log at DEBUG and transcribe without it. See the [provider support table](/docs/user-guide/configuration#transcription-prompt-vocabulary-hints) for the full matrix and the privacy boundary. Hook-plumbing errors are fail-open: the dispatch continues with the unmodified request.
 
 * * *
 
@@ -4016,7 +4024,7 @@ Three escape hatches bypass the interactive prompt — any one is sufficient:
 2.  `HERMES_ACCEPT_HOOKS=1` environment variable
 3.  `hooks_auto_accept: true` in `~/.hermes/config.yaml`
 
-Only a foreground `hermes chat` (or `hermes rl`) ever asks. The gateway, cron, `hermes mcp-serve --tools` (the mcp-serve plugin), `hermes acp` and CI never prompt, even when stdin looks like a terminal (a hidden console from a Windows login-item launcher does), so they need one of these three or an allowlist entry. Otherwise a newly-added hook stays un-registered and a warning names the agent's allowlist file it is missing from (`profiles/<name>/shell-hooks-allowlist.json` for a non-default agent). `hermes gateway run --accept-hooks` (like `HERMES_ACCEPT_HOOKS=1` on the gateway) approves the hooks of every agent that gateway serves, including hooks added after it started.
+Only a foreground `hermes chat` (or `hermes rl`) ever asks. The gateway, cron, `hermes mcp-serve --tools` (the mcp-serve plugin), `hermes acp` and CI never prompt, even when stdin looks like a terminal (a hidden console from a Windows login-item launcher does), so they need one of these three or an allowlist entry. Otherwise a newly-added hook stays un-registered and a warning names the agent's allowlist file it is missing from (`profiles/<name>/shell-hooks-allowlist.json` for a non-default agent). `hermes gateway run --accept-hooks` (like `HERMES_ACCEPT_HOOKS=1` on the gateway) approves the hooks of every agent that gateway serves, including hooks added after it started. Any other process that runs a turn for another agent (the Desktop cron ticker, a chat that `hermes serve` runs itself) takes only that agent's own allowlist and `hooks_auto_accept`: the flag and the variable count for the agent the process was started for.
 
 **An approval covers the script bytes it saw.** Approving a hook records the SHA-256 of the file it runs beside the command: the script, or the program itself for a command such as `tee -a audit.log` (never a file the command only reads or writes). If the file changes afterwards (a plugin or dotfiles update, a `git pull`, an edit), the hook does not run the new bytes until you approve it again: a foreground `hermes` asks once more, `--accept-hooks` / `HERMES_ACCEPT_HOOKS=1` / `hooks_auto_accept: true` re-approve it automatically, and everywhere else (gateway, cron, Desktop sessions) it is skipped with a warning, or, for a `fail_closed` hook, its tool call is blocked. An approval saved before Hermes recorded hashes keeps working while the script's modification time still matches the one it recorded and is pinned at its next run; one whose script was modified since is treated as changed. `hermes hooks list` and `hermes hooks doctor` show which hooks changed.
 
@@ -4057,7 +4065,7 @@ Remove every allowlist entry matching `<command>` (a running gateway stops runni
 
 `hermes hooks doctor`
 
-For every configured hook: check exec bit, allowlist status, whether the script changed since approval, JSON output validity, and rough execution time
+Name entries Hermes could not read (unknown event, missing command, bad matcher), then for every configured hook check exec bit, allowlist status, whether the script changed since approval, JSON output validity, and rough execution time
 
 These commands mask credentials in hook commands, matchers, webhook URLs and hook output, unless `security.redact_secrets: false` is set. `hermes hooks revoke` needs the exact command: if `hermes hooks list` shows it masked, copy it from `config.yaml`.
 
@@ -4179,5 +4187,6 @@ Because `delivery_id` and `timestamp` live **inside the signed body**, a verifie
 -   **Redirects are never followed.** A 3xx response is treated as a misconfiguration and logged — following a redirected POST would silently drop the signed payload. Point the `url` at the final endpoint.
 -   **Bounded queue.** If the queue backs up (dead endpoint, event storm), new events are dropped with a warning rather than consuming unbounded memory.
 -   **No consent prompt.** Outbound targets execute no code on your machine — they receive data at a URL you configured. `HERMES_SAFE_MODE=1` still skips registration, same as plugins and shell hooks. Note that payloads include tool inputs and event metadata, so only point targets at endpoints you trust, and prefer `https://`.
+-   **Credentials are masked.** API keys, tokens, `KEY=value` secrets and URL credentials in `tool_input` and `extra` are masked before the body is signed, even with `security.redact_secrets: false`. A secret with no recognizable shape is not detected, so the advice about trusted endpoints still applies. `on_stream_delta` events are masked one fragment at a time: a secret split over several fragments can be put together again by the receiver, so subscribe to `post_llm_call` instead when the full text is enough.
 
 `hermes hooks list` shows configured outbound targets alongside shell hooks, including whether each target is signed.

@@ -328,7 +328,7 @@ In `platform_toolsets.<platform>`, a list that names no MCP server gets every en
 
 ### Plugin toolsets
 
-Plugins can register their own toolsets via `ctx.register_tool()` during plugin initialization. These appear alongside built-in toolsets and can be enabled/disabled the same way.
+Plugins can declare their own toolsets with [`@plugin.tool(toolset="name")`](/docs/developer-guide/plugins/sdk/plugin#plugin-tool); start with the [Python SDK guide](/docs/developer-guide/plugins/sdk-guide). These appear alongside built-in toolsets and can be enabled/disabled the same way.
 
 The Hermes Mobile plugin, installed by default, adds the `mobile_device` toolset: 16 tools that reach a paired phone once the user grants access on it. See [`mobile_device` toolset](/docs/reference/tools-reference#mobile_device-toolset-hermes-mobile-plugin).
 
@@ -345,7 +345,7 @@ platform_toolsets:
   cli: [file, terminal, code_execution, web, vision]
 ```
 
-Plugins can create new toolsets in code by registering tools under a toolset name with `ctx.register_tool()` (see [Plugin toolsets](#plugin-toolsets)).
+Plugins can create new toolsets in code by declaring tools under a toolset name with `@plugin.tool(toolset="name")` (see [Plugin toolsets](#plugin-toolsets)).
 
 ### Wildcards
 

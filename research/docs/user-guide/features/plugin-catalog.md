@@ -185,6 +185,6 @@ In short, a listed plugin is submitted by its owner (or added in a reviewed main
 
 -   [Plugins](/docs/user-guide/features/plugins) — the plugin system itself: manifest format, enabling, configuration
 -   [Built-in Plugins](/docs/user-guide/features/built-in-plugins) — plugins that ship with Hermes
--   [Build a Hermes Plugin](/docs/developer-guide/plugins) — write your own
+-   [Write a Python plugin](/docs/developer-guide/plugins/sdk-guide) — build your own with the Python SDK
 -   [Hermes Marketplace](https://hermesagent.com/marketplace) — browse the catalog
 -   [Submitting to the plugin catalog](/docs/developer-guide/plugins/catalog-submission) — admission rules and the submission guide

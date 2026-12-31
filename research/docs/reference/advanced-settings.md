@@ -531,7 +531,7 @@ Interactive startup wait in seconds for MCP discovery, not a tool execution time
 
 `15.0`
 
-Discovery wait in seconds for a single query, so slower servers can become available before the request.
+How long a tool call of a single-query run waits in seconds for its MCP server's first connection.
 
 `moa.active_preset`
 

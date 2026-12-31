@@ -1173,7 +1173,11 @@ Feishu/Lark
 
 `voice`
 
-Local speech-to-text (faster-whisper)
+Microphone recording and playback
+
+`whisper`
+
+Whisper models for local speech-to-text (the default engine, TinyASR, is always included)
 
 `edge-tts`
 

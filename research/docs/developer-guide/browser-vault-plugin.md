@@ -2,9 +2,9 @@
 
 **Source:** https://hermes-agent.nousresearch.com/docs/developer-guide/browser-vault-plugin
 
-Outside the current Python SDK
+Not covered by the Python SDK yet
 
-`hermes_sdk` does not cover `ctx.register_login_backend`. A plugin that needs it stays on this native API, which is not deprecated. For other new Python plugins, use the [Python SDK](/docs/developer-guide/plugins/sdk-guide).
+`hermes_sdk` does not cover `ctx.register_login_backend` yet. The catalog deadline applies to plugins that use it too: starting January 31, 2027, plugin catalog CI rejects Python plugins that do not use the [Python SDK](/docs/developer-guide/plugins/sdk-guide). If your plugin needs this API, [ask for a seam now](/docs/developer-guide/plugins/sdk-guide#outside-the-current-sdk).
 
 A plugin can add a password manager (KeePass, a team vault, a hardware-backed store) as a login source for the `browser_vault` tool, when it comes from a verified source: the manager's vendor through the plugin catalog, or Nous (see [Who can register a backend](#who-can-register-a-backend)). The agent then lists and fills that manager's logins the same way it does for the built-in Hermes vault, 1Password and Bitwarden: it sees handles and metadata, never a password.
 

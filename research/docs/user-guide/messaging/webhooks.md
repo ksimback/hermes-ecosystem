@@ -418,7 +418,7 @@ Logs the response to the gateway log output. This is the default and is useful f
 
 `github_comment`
 
-Posts the response as a PR/issue comment via the `gh` CLI. Requires `deliver_extra.repo` and `deliver_extra.pr_number`. The `gh` CLI must be installed and authenticated on the gateway host (`gh auth login`).
+Posts the response as a PR/issue comment via the `gh` CLI. Requires `deliver_extra.repo` and `deliver_extra.pr_number`. The `gh` CLI must be installed and authenticated on the gateway host (`gh auth login`). Only the agent's answer is posted: retry notices, reasoning and provider error details stay in the gateway log, and a failed run posts what the agent had written, if anything, followed by one neutral line.
 
 `telegram`
 
