@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-skill-builder — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It provides separate validators for both profiles and…">
+<meta name="description" content="agent-skill-builder builds Claude Code skills by default and can target the portable Agent Skills core. It provides separate runtime validators, skill review…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder">
 <meta property="og:title" content="conorbronsdon/agent-skill-builder — Hermes Atlas">
-<meta property="og:description" content="agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It provides separate validators for both profiles and…">
+<meta property="og:description" content="agent-skill-builder builds Claude Code skills by default and can target the portable Agent Skills core. It provides separate runtime validators, skill review…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder#software",
   "name": "agent-skill-builder",
-  "description": "agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It provides separate validators for both profiles and a weekly workflow that checks Claude Code frontmatter fields for changes.",
+  "description": "agent-skill-builder builds Claude Code skills by default and can target the portable Agent Skills core. It provides separate runtime validators, skill review and migration modes, and a weekly workflow that checks Claude Code frontmatter fields for drift.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-skill-builder",
   "codeRepository": "https://github.com/conorbronsdon/agent-skill-builder",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-30T08:07:30.000Z",
+  "dateModified": "2026-12-30T22:54:12.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-skill-builder creates Claude Code skills by default and can target the portable Agent Skills core. It provides separate validators for both profiles and a weekly workflow that checks Claude Code frontmatter fields for changes.</p>
+    <p class="summary-text">agent-skill-builder builds Claude Code skills by default and can target the portable Agent Skills core. It provides separate runtime validators, skill review and migration modes, and a weekly workflow that checks Claude Code frontmatter fields for drift.</p>
     <ul class="summary-highlights">
       <li>Supports new, review, and migrate modes.</li>
-      <li>Validators check structure, links, arguments, and safety-related issues.</li>
-      <li>Includes tests with valid and invalid cases.</li>
+      <li>Validates skills against Claude Code and portable profiles.</li>
+      <li>Can fail checks on warnings with strict mode.</li>
     </ul>
   </div>
 </section>
@@ -200,11 +200,11 @@ cp -r agent-skill-builder your-project/.claude/skills/agent-skill-builder
 </code></pre>
 <p>Use <code>~/.claude/skills/</code> instead to make it available across projects. The builder itself uses Claude Code extensions; skills it generates in portable mode stay within the Agent Skills core.</p>
 <h3 id="readme-runtime-aware-validation">Runtime-aware validation</h3>
-<p>The validator has two profiles. Run it from the <code>agent-skill-builder</code> directory (the clone or the installed copy):</p>
+<p>The validator has two profiles. Run it from the <code>agent-skill-builder</code> directory (the clone or the installed copy). Pass a skill directory or its <code>SKILL.md</code>:</p>
 <pre><code class="language-bash">python3 scripts/validate_skill.py --profile claude-code path/to/skill-dir
 python3 scripts/validate_skill.py --profile agentskills path/to/skill-dir
 </code></pre>
-<p>The Claude Code profile understands invocation controls, arguments, forked contexts, current boolean aliases, dynamic injection, and the 1,536-character listing cap. The portable profile enforces required <code>name</code> and <code>description</code> fields, name-directory matching, portable fields, string-to-string <code>metadata</code> maps, and the 1,024-character description cap.</p>
+<p>The Claude Code profile understands invocation controls, arguments, forked contexts, current boolean aliases, dynamic injection, and the 1,536-character listing cap. It warns about undocumented <code>context</code>, <code>effort</code> and <code>shell</code> values, and about <code>agent</code> or <code>background</code> without <code>context: fork</code>. The portable profile enforces required <code>name</code> and <code>description</code> fields, name-directory matching, portable fields, string-to-string <code>metadata</code> maps, and the 1,024-character description cap.</p>
 <p>The parser supports common skill frontmatter including inline comments, folded
 and literal text, and block or single-line flow metadata maps. Duplicate keys
 and malformed maps are reported. Use a full YAML parser for advanced YAML
@@ -226,7 +226,7 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
 <pre><code class="language-bash">pip install "git+https://github.com/agentskills/agentskills#subdirectory=skills-ref"
 </code></pre>
 <p>The PyPI release (<code>pip install skills-ref</code>, 0.1.1) installs the same validator under the command name <code>agentskills</code>, so run <code>agentskills validate path/to/skill-dir</code> instead.</p>
-<p>Both profiles check broken links, unscoped tool grants, argument wiring, duplicate frontmatter keys, unsafe dynamic commands, oversized bodies, scaffold placeholders, and credential-shaped strings. Output is <code>PASS</code> or <code>FAIL</code> with CI-friendly exit codes.</p>
+<p>Both profiles check broken links, unscoped tool grants, argument wiring, duplicate frontmatter keys, unsafe dynamic commands (inline and fenced), bodies over 500 lines or roughly 5,000 tokens, scaffold placeholders, and credential-shaped strings. Output is <code>PASS</code> or <code>FAIL</code> with CI-friendly exit codes.</p>
 <h3 id="readme-tests-that-prove-the-checks-can-fail">Tests that prove the checks can fail</h3>
 <p>The test suite includes paired valid and invalid cases rather than validating only bundled examples:</p>
 <pre><code class="language-bash">python3 -m unittest discover -s tests -v
@@ -266,11 +266,11 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 346.0K</div>
+        <div class="stars">★ 346.3K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 114.1K</div>
+        <div class="stars">★ 114.2K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -282,7 +282,7 @@ Invalid UTF-8 in one skill does not interrupt the remaining checks.</p>
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 9.6K</div>
+        <div class="stars">★ 9.7K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">

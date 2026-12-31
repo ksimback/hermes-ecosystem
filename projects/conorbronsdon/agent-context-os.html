@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-context-os — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="Context OS stores durable project context and workflows in a Git-backed repository as plain Markdown. Its adapters let supported coding agents use shared…">
+<meta name="description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:title" content="conorbronsdon/agent-context-os — Hermes Atlas">
-<meta property="og:description" content="Context OS stores durable project context and workflows in a Git-backed repository as plain Markdown. Its adapters let supported coding agents use shared…">
+<meta property="og:description" content="Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-context-os">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os#software",
   "name": "agent-context-os",
-  "description": "Context OS stores durable project context and workflows in a Git-backed repository as plain Markdown. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.",
+  "description": "Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed handoffs and proposals manage context updates.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-context-os",
   "codeRepository": "https://github.com/conorbronsdon/agent-context-os",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-30T09:00:24.000Z",
+  "dateModified": "2026-12-30T23:08:14.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Context OS stores durable project context and workflows in a Git-backed repository as plain Markdown. Its adapters let supported coding agents use shared repository state, while reviewed setup, checkpoint, and close requests produce proposals and receipts.</p>
+    <p class="summary-text">Context OS stores durable project context and workflows in a Git-backed repository using plain Markdown. Its adapters connect supported coding agents to shared repository state, while reviewed handoffs and proposals manage context updates.</p>
     <ul class="summary-highlights">
-      <li>Provides adapters for multiple coding agents.</li>
-      <li>Includes migration workflows and session handoffs.</li>
-      <li>Integrations are opt-in and not installed during setup.</li>
+      <li>Includes adapters for multiple coding agents.</li>
+      <li>Supports reviewed setup, checkpoint, and close requests.</li>
+      <li>Keeps host-native memory separate.</li>
     </ul>
   </div>
 </section>
@@ -635,16 +635,15 @@ root before a nested Git boundary.</p>
 <li>Use one git worktree per concurrent agent session.</li>
 <li>Follow <a href="https://github.com/conorbronsdon/agent-context-os/blob/HEAD/docs/safety-contract.md"><code>docs/safety-contract.md</code></a> before external writes, destructive actions, or permission changes.</li>
 </ul>
-<p>Run the full local check after changing instructions, skills, scripts, adapters,
-generated references, or tracked personal context:</p>
-<pre><code class="language-bash">bash scripts/validate-all.sh --workspace
+<p>Check a workspace after changing its context, skills, or configuration:</p>
+<pre><code class="language-bash">bash scripts/contextos.sh doctor
 </code></pre>
-<p>The workspace mode permits new tracked files only below the component catalog's
-declared extensible roots. CI and product contributors run the strict form
-without <code>--workspace</code>, so every tracked template file still requires an owner.
-Both forms check structure, adapter mappings, links, shell syntax, hook behavior,
-JSON, tests, and generated integration documentation. They cannot prove the
-behavior of an installed agent version or an external service.</p>
+<p>A source clone can also run <code>bash scripts/validate-all.sh --workspace</code>, which
+adds skill structure, links, shell syntax, JSON, and manifest checks. Published
+release templates do not include that script. CI and product contributors run it
+without <code>--workspace</code>, which requires an owner for every tracked file and runs
+the product's own tests; those expect an untouched template. None of these
+checks prove the behavior of an installed agent version or an external service.</p>
 <h3 id="readme-documentation">Documentation</h3>
 <table>
 <thead>
@@ -769,7 +768,7 @@ behavior of an installed agent version or an external service.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.2K</div>
+        <div class="stars">★ 77.3K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -781,7 +780,7 @@ behavior of an installed agent version or an external service.</p>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 35.0K</div>
+        <div class="stars">★ 35.1K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
@@ -793,7 +792,7 @@ behavior of an installed agent version or an external service.</p>
         <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
       <a class="related-row" href="/projects/plastic-labs/honcho">
-        <div class="stars">★ 8.6K</div>
+        <div class="stars">★ 8.7K</div>
         <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
       <a class="related-row" href="/projects/campfirein/byterover-cli">

@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/shbernal/hermes-linkedin-jobsearch#software",
   "name": "hermes-linkedin-jobsearch",
-  "description": "hermes-linkedin-jobsearch is a Hermes profile distribution that searches LinkedIn on a schedule, researches employers, prepares tailored resumes and application answers, and tracks applications. Easy Apply is sent after you name an entry; external forms are prepared through atsfill and are not sent by default, though the send policy can be changed in the configuration.",
+  "description": "hermes-linkedin-jobsearch is a Hermes profile distribution that searches LinkedIn on a schedule, researches employers, prepares tailored resumes and application answers, and tracks applications. It presents ready entries for your approval; Easy Apply can be sent after you name entries, while external forms are sent only if you opt in.",
   "url": "https://hermesatlas.com/projects/shbernal/hermes-linkedin-jobsearch",
   "codeRepository": "https://github.com/shbernal/hermes-linkedin-jobsearch",
   "applicationCategory": "BusinessApplication",
@@ -56,7 +56,7 @@
     "name": "shbernal",
     "url": "https://github.com/shbernal"
   },
-  "dateModified": "2026-11-30T17:40:31.000Z",
+  "dateModified": "2026-12-31T04:23:25.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-11-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">hermes-linkedin-jobsearch is a Hermes profile distribution that searches LinkedIn on a schedule, researches employers, prepares tailored resumes and application answers, and tracks applications. Easy Apply is sent after you name an entry; external forms are prepared through atsfill and are not sent by default, though the send policy can be changed in the configuration.</p>
+    <p class="summary-text">hermes-linkedin-jobsearch is a Hermes profile distribution that searches LinkedIn on a schedule, researches employers, prepares tailored resumes and application answers, and tracks applications. It presents ready entries for your approval; Easy Apply can be sent after you name entries, while external forms are sent only if you opt in.</p>
     <ul class="summary-highlights">
-      <li>Organizes searches into tracks with role-specific queries and fit scoring.</li>
-      <li>Builds employer dossiers and prepares resumes from profile facts.</li>
-      <li>Tracks application status from LinkedIn and, optionally, email.</li>
+      <li>Organizes searches and fit scoring by role track.</li>
+      <li>Links tailored materials to facts from your profile.</li>
+      <li>Tracks application status from LinkedIn and optionally email.</li>
     </ul>
   </div>
 </section>
@@ -173,7 +173,7 @@
 
 <p>A job-search agent for <a href="https://hermes-agent.nousresearch.com">Hermes</a> that works your LinkedIn pipeline from posting to answer.</p>
 <p><a href="https://github.com/shbernal/hermes-linkedin-jobsearch/blob/HEAD/distribution.yaml"><img src="https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fshbernal%2Fhermes-linkedin-jobsearch%2Fmain%2Fdistribution.yaml&amp;query=%24.version&amp;label=version&amp;style=for-the-badge&amp;color=7aa2f7" alt="Version" loading="lazy" decoding="async"></a>
-<a href="https://hermes-agent.nousresearch.com"><img src="https://img.shields.io/badge/hermes-%E2%89%A50.22.2-bb9af7?style=for-the-badge" alt="Hermes" loading="lazy" decoding="async"></a>
+<a href="https://hermes-agent.nousresearch.com"><img src="https://img.shields.io/badge/hermes-%E2%89%A50.23.2-bb9af7?style=for-the-badge" alt="Hermes" loading="lazy" decoding="async"></a>
 <a href="https://github.com/shbernal/hermes-linkedin-jobsearch/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/shbernal/hermes-linkedin-jobsearch/ci.yml?branch=main&amp;label=install&amp;style=for-the-badge&amp;color=9ece6a" alt="CI" loading="lazy" decoding="async"></a>
 <a href="https://github.com/shbernal/hermes-linkedin-jobsearch/blob/HEAD/LICENSE"><img src="https://img.shields.io/github/license/shbernal/hermes-linkedin-jobsearch?style=for-the-badge&amp;color=e0af68" alt="License" loading="lazy" decoding="async"></a></p>
 <hr>
@@ -198,8 +198,8 @@ You decide what gets sent.</p>
 </picture>
 
 <h3 id="readme-install">Install</h3>
-<p>You need <a href="https://hermes-agent.nousresearch.com">Hermes</a> 0.22.2 or later, a LinkedIn account and <a href="https://docs.astral.sh/uv/">uv</a>.
-Setup checks for the other tools (node, git, <a href="https://github.com/shbernal/cratecv">cratecv</a>, optionally <a href="https://github.com/pimalaya/himalaya">Himalaya</a> for email and <a href="https://cli.github.com">gh</a> for filing issues) and offers to install what is missing.</p>
+<p>You need <a href="https://hermes-agent.nousresearch.com">Hermes</a> 0.23.2 or later, a LinkedIn account and <a href="https://docs.astral.sh/uv/">uv</a>.
+Setup checks for the other tools (node, git, <a href="https://github.com/shbernal/cratecv">cratecv</a> 0.0.4 or newer, optionally <a href="https://github.com/pimalaya/himalaya">Himalaya</a> for email and <a href="https://cli.github.com">gh</a> for filing issues) and offers to install what is missing.</p>
 <pre><code class="language-bash">hermes profile install github.com/shbernal/hermes-linkedin-jobsearch --alias
 </code></pre>
 <p>This creates a <code>jobsearch</code> profile and a <code>jobsearch</code> command next to your other Hermes profiles.</p>
@@ -223,10 +223,11 @@ Setup checks for the other tools (node, git, <a href="https://github.com/shberna
   <img alt="A /jobsearch-init session: LinkedIn login, profile facts, criteria, autonomy, a first track and the scheduled runs" src="https://raw.githubusercontent.com/shbernal/hermes-linkedin-jobsearch/HEAD/assets/setup-light.svg" loading="lazy" decoding="async">
 </picture>
 
-<p>Setup logs in to LinkedIn, builds your profile facts from LinkedIn and your CV, interviews you for your criteria, sets what may be sent without asking, creates a first track and schedules the jobs.
+<p>Setup logs in to LinkedIn, builds your profile facts from LinkedIn, an optional CV and a short interview, interviews you for your criteria, sets what may be sent without asking, creates a first track and schedules the jobs.
 It can stop at any step: running it again picks up where it left off.</p>
 <p>Tested with <code>gpt-5.6-sol</code> through the <code>openai-codex</code> provider, and <code>glm-5.3</code> through <code>zai</code> on the Z.ai coding plan.</p>
-<h3 id="readme-what-it-never-does-on-its-own">What it never does on its own</h3>
+<h3 id="readme-what-the-agent-can-do">What the agent can do</h3>
+<p>The settings in <code>~/jobsearch/workspace.yaml</code> control sending. During preparation, the agent can fill forms even when sending is off. A dry run can save answers or a resume on LinkedIn or the hiring system. External sends also require the system to be on atsfill’s <code>submit-allowed</code> list.</p>
 <table>
 <thead>
 <tr>
@@ -244,6 +245,11 @@ It can stop at any step: running it again picks up where it left off.</p>
 <td>Send an external form</td>
 <td>never: you send it yourself</td>
 <td>after approval, or unattended</td>
+</tr>
+<tr>
+<td>Unsave or archive a LinkedIn job, or archive a conversation</td>
+<td>up to 5 close-outs a day</td>
+<td>change the daily limit</td>
 </tr>
 <tr>
 <td>Hide a job from LinkedIn search for good</td>
@@ -266,9 +272,8 @@ It can stop at any step: running it again picks up where it left off.</p>
 <td>not available</td>
 </tr>
 </tbody></table>
-<p>Sends are capped at 2 a day by default, attended or not.
-Set issues to unattended if you can: upstream fixes come from these reports, and they carry the tool call, the system and the result, never your data.
-All of these live in <code>~/jobsearch/workspace.yaml</code>.</p>
+<p>Easy Apply and external forms share a default limit of 2 sends a day, including unattended sends.
+Issue records describe the tool call, system and result. You can review them in <code>~/jobsearch/issues/</code> before filing.</p>
 <blockquote>
 <p><strong>Caution:</strong> LinkedIn's <a href="https://www.linkedin.com/legal/user-agreement">user agreement</a> prohibits automated access to the site.
 This agent reads and applies through your own logged-in session, and LinkedIn may restrict or ban an account it flags.
@@ -284,10 +289,10 @@ You use it at your own risk.</p>
     T["Tracking&lt;br/&gt;LinkedIn, email"] --&gt; P
 </code></pre>
 <p>Everything personal lives in <code>~/jobsearch</code>, a git repository the agent commits to: your criteria, profile facts, resumes, employer dossiers and the pipeline.
-The profile itself holds only the skills and the configuration, so <code>hermes profile update jobsearch</code> never touches your data.</p>
+<code>hermes profile update jobsearch</code> refreshes the skills and <code>SOUL.md</code>. It preserves your profile’s <code>config.yaml</code> and leaves the workspace untouched.</p>
 <p>Scheduled runs report to the chat you choose during setup (Telegram, Discord, or the local log).
 An Advance report ends with the numbered list of ready entries, and you approve by replying to it.</p>
-<p>LinkedIn access goes through a pinned <a href="https://github.com/shbernal/linkedin-mcp-server">fork of linkedin-mcp-server</a> that adds Easy Apply and job close-out tools.</p>
+<p>LinkedIn access goes through <a href="https://pypi.org/project/mcp-server-linkedin/4.33.0/">mcp-server-linkedin 4.33.0</a>. After a profile update, run <code>/jobsearch-init</code> to sync the server configuration, then start a new session. If your workspace still uses schema version 1, commit pending changes first. Setup migrates the workspace to version 2 in a separate commit.</p>
 <h3 id="readme-more">More</h3>
 <ul>
 <li><a href="https://github.com/shbernal/hermes-linkedin-jobsearch/blob/HEAD/docs/adr/README.md">Architecture decisions</a>: workspace, scope, action policy, dependencies</li>

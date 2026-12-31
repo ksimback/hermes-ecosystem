@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/agent-memory-kit — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale…">
+<meta name="description" content="agent-memory-kit provides five slash commands for capturing, recalling, and curating agent memory stored in Markdown files. Its `/dream` curators check for…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:title" content="conorbronsdon/agent-memory-kit — Hermes Atlas">
-<meta property="og:description" content="agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale…">
+<meta property="og:description" content="agent-memory-kit provides five slash commands for capturing, recalling, and curating agent memory stored in Markdown files. Its `/dream` curators check for…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit#software",
   "name": "agent-memory-kit",
-  "description": "agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review and application.",
+  "description": "agent-memory-kit provides five slash commands for capturing, recalling, and curating agent memory stored in Markdown files. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/agent-memory-kit",
   "codeRepository": "https://github.com/conorbronsdon/agent-memory-kit",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-30T08:42:44.000Z",
+  "dateModified": "2026-12-30T22:57:13.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">agent-memory-kit is a file-based set of commands for capturing, recalling, and curating agent memory stored in Markdown. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review and application.</p>
+    <p class="summary-text">agent-memory-kit provides five slash commands for capturing, recalling, and curating agent memory stored in Markdown files. Its `/dream` curators check for stale information and store issues, then propose evidence-cited changes for human review.</p>
     <ul class="summary-highlights">
-      <li>Includes five commands for memory workflows.</li>
-      <li>Provides rot and lint curation passes.</li>
-      <li>Uses Markdown files and a Git-managed memory directory.</li>
+      <li>Includes rot and lint curation passes.</li>
+      <li>Uses Markdown files and JSON diffs.</li>
+      <li>Designed for Claude Code and other agents that run prompts as procedures.</li>
     </ul>
   </div>
 </section>
@@ -247,7 +247,7 @@ git config --global user.email "you@example.com"
 cd agent-memory-kit
 ./init.sh --path ~/my-context
 </code></pre>
-<p><code>init.sh</code> scaffolds the context tree, installs the five commands, copies the curator prompt, and git-inits the memory dir (the load-bearing step you don't want to forget). It is idempotent: re-run it anytime and existing files are left alone unless you pass <code>--force</code>. It has flags for global command install and an external memory dir, see <code>./init.sh --help</code>.</p>
+<p><code>init.sh</code> scaffolds the context tree, installs the five commands, copies the curator prompt, and git-inits the memory dir (the load-bearing step you don't want to forget). It is idempotent: re-run it anytime and existing files are left alone. To get a newer version of the kit, see <a href="#readme-upgrade">Upgrade</a>. It has flags for global command install and an external memory dir, see <code>./init.sh --help</code>.</p>
 <p>Here is what a fresh run prints, so you can see the result before committing to it:</p>
 <pre><code>agent-memory-kit: scaffolding into /home/you/my-context
   wrote: CONTEXT.md
@@ -284,7 +284,17 @@ Memory dir: /home/you/my-context/memory  (keep it local if it holds anything pri
 ./init.sh --path ~/my-context
 </code></pre>
 <p><strong>Windows:</strong> run <code>init.sh</code> from Git Bash or WSL. The manual steps below work in any shell, including PowerShell and <code>cmd</code>.</p>
-<p>Manual install, if you'd rather wire it yourself:</p>
+<h4 id="readme-upgrade">Upgrade</h4>
+<p>Update your clone of the kit, then point <code>--upgrade</code> at your context:</p>
+<pre><code class="language-bash">cd agent-memory-kit
+git pull
+./init.sh --upgrade --path ~/my-context
+</code></pre>
+<p>This replaces only the kit's own files: the five commands, <code>prompts/</code> and <code>.agent-memory-kit/</code>. It never touches <code>CONTEXT.md</code>, <code>state/</code>, <code>sessions/</code>, your memory notes or the index. It works on installs from any earlier version, including global commands, and is safe to run twice.</p>
+<p>If you edited one of the kit's files, your version is kept and listed as <code>KEPT</code>, with a <code>diff</code> command to compare it with the new one.</p>
+<p><strong>Don't use <code>--force</code> to upgrade.</strong> It overwrites <code>CONTEXT.md</code>, <code>state/current.md</code>, <code>MEMORY.md</code> and <code>ARCHIVE.md</code> with blank starters, along with any edits you made to the kit's files.</p>
+<h4 id="readme-manual-install">Manual install</h4>
+<p>If you'd rather wire it yourself:</p>
 <ol>
 <li>Copy <code>commands/*.md</code> into your project's <code>.claude/commands/</code> (or <code>~/.claude/commands/</code> for global).</li>
 <li>Copy <code>prompts/*.md</code> (the curator prompts) into the project root's <code>prompts/</code> (where <code>/dream</code> reads them).</li>
@@ -330,12 +340,15 @@ and 2 for a missing index or invalid invocation.</p>
 estimate counts both bytes of a CRLF newline. Other runners may read the
 whole file explicitly.</p>
 <h3 id="readme-memory-directory-resolution">Memory directory resolution</h3>
-<p>The session and dream commands resolve the memory dir in this order:</p>
+<p>The session and dream commands resolve the memory dir with <code>check-memory.sh --print-dir</code>, in this order:</p>
 <ol>
 <li><code>$AGENT_MEMORY_DIR</code> if set</li>
 <li><code>./memory/</code> if it exists in the repo</li>
-<li>Claude Code's per-project memory: <code>~/.claude/projects/&lt;encoded-cwd&gt;/memory/</code>, where <code>&lt;encoded-cwd&gt;</code> is your absolute path with every character other than an ASCII letter or digit (including <code>:</code> <code>\</code> <code>/</code>, spaces and periods) replaced by <code>-</code>. A character outside the Basic Multilingual Plane, such as most emoji, becomes <code>--</code>.</li>
+<li>Claude Code's own store for the project: <code>~/.claude/projects/&lt;project&gt;/memory/</code>, or under <code>$CLAUDE_CONFIG_DIR</code> when that is set</li>
 </ol>
+<p>Claude Code keeps one store per Git repository, so subdirectories and linked worktrees use the main checkout's store. Outside Git it uses the current directory. <code>&lt;project&gt;</code> is that absolute path with every character other than an ASCII letter or digit replaced by <code>-</code>. A character outside the Basic Multilingual Plane, such as most emoji, becomes <code>--</code>.</p>
+<p>Set <code>$AGENT_MEMORY_DIR</code> yourself if you moved the store with Claude Code's <code>autoMemoryDirectory</code> setting, or renamed it with <code>CLAUDE_CODE_PROJECT_DIR_NAME</code> (the kit reads neither), or if the encoded path is longer than 200 characters.</p>
+<p><code>/end</code> commits the notes it saves to the memory repo. <code>/dream-apply</code> commits any still-uncommitted note before editing it, so a revert brings back the original text.</p>
 <p>Keep the memory repo <strong>local-only</strong> if it holds anything private. No remote. The dream commands are told never to push, and <code>init.sh</code> installs a <code>pre-push</code> hook that blocks pushes from the memory repo (bypassable with <code>--no-verify</code>).</p>
 <h3 id="readme-docs">Docs</h3>
 <ul>
@@ -371,7 +384,7 @@ whole file explicitly.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.2K</div>
+        <div class="stars">★ 77.3K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -383,7 +396,7 @@ whole file explicitly.</p>
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 35.0K</div>
+        <div class="stars">★ 35.1K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
@@ -395,7 +408,7 @@ whole file explicitly.</p>
         <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
       <a class="related-row" href="/projects/plastic-labs/honcho">
-        <div class="stars">★ 8.6K</div>
+        <div class="stars">★ 8.7K</div>
         <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
       <a class="related-row" href="/projects/campfirein/byterover-cli">

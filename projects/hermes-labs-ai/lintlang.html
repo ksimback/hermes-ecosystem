@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>hermes-labs-ai/lintlang — Hermes Agent Developer Tools | Hermes Atlas</title>
-<meta name="description" content="LintLang is a local static linter for AI agent instruction files, prompts, and tool definitions. It scans files without a model or API key and can compare…">
+<meta name="description" content="LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from…">
 <link rel="canonical" href="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:title" content="hermes-labs-ai/lintlang — Hermes Atlas">
-<meta property="og:description" content="LintLang is a local static linter for AI agent instruction files, prompts, and tool definitions. It scans files without a model or API key and can compare…">
+<meta property="og:description" content="LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/hermes-labs-ai/lintlang">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang#software",
   "name": "lintlang",
-  "description": "LintLang is a local static linter for AI agent instruction files, prompts, and tool definitions. It scans files without a model or API key and can compare instructions across files with the orchestration option.",
+  "description": "LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from the command line, including repository files in CI.",
   "url": "https://hermesatlas.com/projects/hermes-labs-ai/lintlang",
   "codeRepository": "https://github.com/hermes-labs-ai/lintlang",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "hermes-labs-ai",
     "url": "https://github.com/hermes-labs-ai"
   },
-  "dateModified": "2026-12-30T15:11:21.000Z",
+  "dateModified": "2026-12-31T06:26:29.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>Apache-2.0</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,10 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LintLang is a local static linter for AI agent instruction files, prompts, and tool definitions. It scans files without a model or API key and can compare instructions across files with the orchestration option.</p>
+    <p class="summary-text">LintLang is a local static linter for AI agent instructions, prompts, skills, and tool definitions. It runs without a model or API key and can scan files from the command line, including repository files in CI.</p>
     <ul class="summary-highlights">
-      <li>Checks for broken paths, conflicting instructions, and missing tool descriptions.</li>
-      <li>Can run in CI as a read-only pull request check.</li>
+      <li>Checks agent files for issues such as broken paths and conflicting instructions.</li>
+      <li>Supports comparing instructions across files with --orchestration.</li>
+      <li>Offers a read-only pull request check for a skill.</li>
     </ul>
   </div>
 </section>
@@ -172,21 +173,22 @@
 
 <p><strong>Catch broken paths, conflicting instructions and missing tool descriptions before your agent runs.</strong></p>
 <p><a href="https://lintlang.ai/">LintLang</a> is a static linter for AI agents. It checks <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code>, prompts and tool definitions locally, without a model or API key.</p>
-<p><strong>Testing 1.0?</strong> <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/rc1.md">Try <code>lintlang 1.0.0rc1</code> in a separate environment</a> and <a href="https://github.com/hermes-labs-ai/lintlang/issues/new?template=release_feedback.yml">share a result</a>. The default install still selects 0.10.0.</p>
+<p><strong>Upgrading to 1.0?</strong> Read the <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/compatibility.md#stability-in-1x">1.x compatibility commitments</a> and compare reports on the same inputs before switching a blocking check.</p>
 <h3 id="readme-quickstart">Quickstart</h3>
 <p>From the project root, run this with <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.10+.</p>
 <pre><code class="language-bash">uvx --isolated lintlang scan --discover .
 </code></pre>
-<p>For <code>REV</code> (review) or <code>FAIL</code>, read the file’s report above the table. Check the suggested fix, edit the file and scan again.</p>
+<p>For <code>REVIEW</code> or <code>FAIL</code>, start with the reported file and line. Check the suggested fix, edit the file and scan again. Use <code>--show-all</code> to see every finding.</p>
 <p><a name="readme-try-one-instruction"></a>
 No files found? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#try-one-instruction">Try one instruction</a> in an empty folder.</p>
 <h3 id="readme-what-lintlang-catches">What LintLang catches</h3>
 <p>DeerFlow could select the right skill and still look for its script in the wrong folder. LintLang <a href="https://github.com/bytedance/deer-flow/pull/5656">flagged the mismatch</a> between <code>vercel-deploy</code> and <code>vercel-deploy-claimable</code>.</p>
 <p><strong><a href="https://lintlang.ai/playground#deerflow-before">Try the original</a></strong> → <code>REVIEW</code> (<code>H1.9</code>) · <strong><a href="https://lintlang.ai/playground#deerflow-after">Try the merged fix</a></strong> → <code>PASS</code></p>
 <p>In your browser, choose <strong>Load file</strong>, then <strong>Run scan</strong>.</p>
-<p>A default scan checks files separately. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#check-the-files-your-agent-reads">Compare instructions across files</a> with <code>--orchestration</code>. A <code>PASS</code> means no covered issue was found in the text inspected.</p>
+<p>A default scan checks files separately. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#check-the-files-your-agent-reads">Compare instructions across files</a> with <code>--orchestration</code>. A <code>PASS</code> can still include low or informational findings.</p>
 <p>Still seeing the wrong tool called? <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#when-the-wrong-tool-passes">Check the description against a real result</a>.</p>
 <h3 id="readme-put-it-in-ci">Put it in CI</h3>
+<p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/examples/github-discovery-advisory.yml">Check a whole repository without editing paths</a>. Save it as <code>.github/workflows/lintlang.yml</code>. <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#check-a-repository-without-choosing-paths">See what the counts mean</a>.</p>
 <p><a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/github.md#check-one-skill">Add a read-only pull request check for one skill</a>. Review findings before you <a href="https://github.com/hermes-labs-ai/lintlang/blob/main/docs/guide.md#put-it-in-ci">set a failure threshold</a>.</p>
 <p><a href="https://github.com/character-ai/larch/blob/21d2c3ed5aef5fdde5c550a7d1788e8e680693dc/.github/workflows/ci.yaml#L346-L347">Character.AI’s Larch</a> uses LintLang to flag high and critical findings in its agents and skills.</p>
 <h3 id="readme-documentation">Documentation</h3>

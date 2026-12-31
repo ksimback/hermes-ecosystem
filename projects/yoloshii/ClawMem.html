@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>yoloshii/ClawMem — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It indexes notes and documents, retrieves context using hybrid…">
+<meta name="description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during…">
 <link rel="canonical" href="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:title" content="yoloshii/ClawMem — Hermes Atlas">
-<meta property="og:description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It indexes notes and documents, retrieves context using hybrid…">
+<meta property="og:description" content="ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/yoloshii/ClawMem">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/yoloshii/ClawMem#software",
   "name": "ClawMem",
-  "description": "ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It indexes notes and documents, retrieves context using hybrid search, and supports session hooks, an MCP server, and integrations that share a local SQLite vault.",
+  "description": "ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during sessions, and supports capturing memories, generating handoffs, and importing conversations. It integrates through hooks, an MCP server, and agent plugins, with all integrations using a shared SQLite vault.",
   "url": "https://hermesatlas.com/projects/yoloshii/ClawMem",
   "codeRepository": "https://github.com/yoloshii/ClawMem",
   "applicationCategory": "UtilitiesApplication",
@@ -56,7 +56,7 @@
     "name": "yoloshii",
     "url": "https://github.com/yoloshii"
   },
-  "dateModified": "2026-12-30T19:09:54.000Z",
+  "dateModified": "2026-12-31T00:31:56.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>TypeScript</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It indexes notes and documents, retrieves context using hybrid search, and supports session hooks, an MCP server, and integrations that share a local SQLite vault.</p>
+    <p class="summary-text">ClawMem is a local memory system for Claude Code, OpenClaw, Hermes agents, and other AI agents. It searches notes and documents, surfaces context during sessions, and supports capturing memories, generating handoffs, and importing conversations. It integrates through hooks, an MCP server, and agent plugins, with all integrations using a shared SQLite vault.</p>
     <ul class="summary-highlights">
-      <li>Surfaces relevant context and generates session handoffs.</li>
-      <li>Imports conversation exports and extracts structured facts.</li>
-      <li>Uses local models for session transcript observations.</li>
+      <li>Combines keyword and vector search with reranking.</li>
+      <li>Captures session memories and generates handoffs.</li>
+      <li>Stores shared memory in a local SQLite vault.</li>
     </ul>
   </div>
 </section>
@@ -855,7 +855,7 @@ clawmem status                                  Quick index status
 </tr>
 </tbody></table>
 <p><strong><code>intent_search</code> pipeline:</strong> Query → Intent Classification → BM25 + Vector → Intent-Weighted RRF → Graph Expansion (WHY/ENTITY intents) → Cross-Encoder Reranking → Composite Scoring</p>
-<p><strong><code>query_plan</code> pipeline:</strong> Query → LLM decomposition into 2-4 typed clauses → Parallel execution (BM25/vector/graph per clause) → RRF merge across clauses → Composite scoring. Falls back to single-query for simple inputs.</p>
+<p><strong><code>query_plan</code> pipeline:</strong> Query → LLM decomposition into 2-4 typed clauses → Parallel execution (BM25/vector/graph per clause) → RRF merge across clauses, scaled to 0–1 → Composite scoring. <code>memory_retrieve</code> runs the same pipeline for multi-topic queries. Falls back to single-query for simple inputs.</p>
 <h4 id="readme-multi-graph--causal">Multi-Graph &amp; Causal</h4>
 <table>
 <thead>
@@ -1012,7 +1012,7 @@ clawmem status                                  Quick index status
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.2K</div>
+        <div class="stars">★ 77.3K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -1024,7 +1024,7 @@ clawmem status                                  Quick index status
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 35.0K</div>
+        <div class="stars">★ 35.1K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
@@ -1036,7 +1036,7 @@ clawmem status                                  Quick index status
         <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
       <a class="related-row" href="/projects/plastic-labs/honcho">
-        <div class="stars">★ 8.6K</div>
+        <div class="stars">★ 8.7K</div>
         <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
       <a class="related-row" href="/projects/campfirein/byterover-cli">

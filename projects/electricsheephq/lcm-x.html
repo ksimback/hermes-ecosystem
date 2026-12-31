@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>electricsheephq/lcm-x — Hermes Agent Memory &amp; Context | Hermes Atlas</title>
-<meta name="description" content="LCM-X is a context-engine plugin for Hermes Agent that stores conversation messages locally in SQLite and keeps the active prompt bounded. After compaction,…">
+<meta name="description" content="LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:title" content="electricsheephq/lcm-x — Hermes Atlas">
-<meta property="og:description" content="LCM-X is a context-engine plugin for Hermes Agent that stores conversation messages locally in SQLite and keeps the active prompt bounded. After compaction,…">
+<meta property="og:description" content="LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/electricsheephq/lcm-x">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/electricsheephq/lcm-x#software",
   "name": "lcm-x",
-  "description": "LCM-X is a context-engine plugin for Hermes Agent that stores conversation messages locally in SQLite and keeps the active prompt bounded. After compaction, it provides agent tools to retrieve details from preserved messages. The README also describes a separate Claude Code release that captures sessions in a local store.",
+  "description": "LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to retrieve details from stored conversations after compaction.",
   "url": "https://hermesatlas.com/projects/electricsheephq/lcm-x",
   "codeRepository": "https://github.com/electricsheephq/lcm-x",
   "applicationCategory": "UtilitiesApplication",
@@ -56,13 +56,13 @@
     "name": "electricsheephq",
     "url": "https://github.com/electricsheephq"
   },
-  "dateModified": "2026-12-30T19:42:42.000Z",
+  "dateModified": "2026-12-31T06:52:43.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
       "@type": "LikeAction"
     },
-    "userInteractionCount": 931
+    "userInteractionCount": 932
   },
   "isPartOf": {
     "@id": "https://hermesatlas.com/#website"
@@ -129,11 +129,11 @@
   <p class="project-desc">Lossless memory for Hermes Agent: every turn kept in a local store, not compacted away, and searchable by your agent.</p>
 
   <div class="meta-row">
-    <span class="stars">★ 931</span>
+    <span class="stars">★ 932</span>
     <span><span class="meta-label">lang</span>Python</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">LCM-X is a context-engine plugin for Hermes Agent that stores conversation messages locally in SQLite and keeps the active prompt bounded. After compaction, it provides agent tools to retrieve details from preserved messages. The README also describes a separate Claude Code release that captures sessions in a local store.</p>
+    <p class="summary-text">LCM-X is a context-engine plugin for Hermes Agent that stores raw messages in SQLite and uses a DAG-based approach to keep the live prompt bounded. It provides agent tools to retrieve details from stored conversations after compaction.</p>
     <ul class="summary-highlights">
-      <li>Uses a SQLite-backed, DAG-based context engine.</li>
-      <li>Includes tools for recovering details after compaction.</li>
-      <li>Offers a separate Claude Code release.</li>
+      <li>Preserves raw messages in a local store.</li>
+      <li>Provides tools for recalling conversation details.</li>
+      <li>Optional cloud embeddings and Voyage reranking are supported.</li>
     </ul>
   </div>
 </section>
@@ -388,7 +388,17 @@ installed stable product.</p>
 <p>Releases are cut from a <code>release/*</code> branch, so the version a <code>main</code> checkout reports
 (<code>plugin.yaml</code>) can be older than the latest release. Verify a release by its tag and commit.
 The manifest and runtime discovery list 13 tools. <code>LCM_DISABLED_TOOLS</code> can hide any of them.</p>
-<p>On known hosted models, LCM-X now prepares summaries and merges between turns.
+<p>LCM-X can prepare summaries and merges while you or a helper are working
+if both the chat model and the summary route are hosted. Hermes can fall
+back to the chat model if a summary request fails.
+One background request at a time can run in each
+process. It uses older messages stored before the turn and leaves the recent
+end of the chat alone. Compaction still takes priority.
+A provider with a shared limit can delay your request. If a background call
+hits a rate or quota limit during a turn, preparation pauses for the profile
+and that route goes back to working only between turns.
+If your provider allows very few requests at a time and your answers wait,
+<code>LCM_BACKGROUND_LEAF_PREP_ENABLED=false</code> switches preparation off.
 When a long chat fills up, it can reuse that work and answer sooner. This can
 send more text to the summary model, including work the chat never uses.
 To turn both steps off, set <code>LCM_BACKGROUND_LEAF_PREP_ENABLED=false</code> and restart Hermes.</p>
@@ -839,12 +849,9 @@ replay growth while preserving clean transcript and LCM ingest. The policy:</p>
 through the appropriate existing tools;</li>
 <li>does not force a tool call when the current context is already sufficient.</li>
 </ul>
-<p>The canonical bytes live in
-<code>skills/hermes-lcm/references/recall-policy.md</code>. The active-LCM
-<code>pre_llm_call</code> hook remains available for bounded pre-answer evidence when that
-feature is explicitly enabled, but it never prepends the recall policy. Older
-hosts without skill or hook registration keep their existing schema-driven
-behavior.</p>
+<p>The canonical bytes live in <code>skills/hermes-lcm/references/recall-policy.md</code>.
+The <code>pre_llm_call</code> hook handles turn bookkeeping. For explicit evidence, use
+<code>lcm_compile_evidence</code>, <code>lcm_evidence_pack</code>, or <code>lcm_compute</code>.</p>
 <h4 id="readme-slash-commands">Slash commands</h4>
 <p>You can type <code>/lcm status</code>, <code>/lcm map</code>, <code>/lcm doctor</code> and <code>/lcm help</code> right after the install. They change
 nothing themselves. Typed in a chat app, status and doctor give a short form without folders, chat keys or other chats;
@@ -863,11 +870,11 @@ setting unlocks them, and the full answers, for everybody who may type commands:
 <ul>
 <li><code>/lcm</code> or <code>/lcm status</code> - current runtime/session status</li>
 <li><code>/lcm doctor</code> - read-only health checks</li>
-<li><code>/lcm doctor clean</code> - read-only scan for obvious junk/noise session candidates</li>
-<li><code>/lcm doctor clean apply</code> - backup-first cleanup for safe pattern-matched
-candidates; requires <code>LCM_DOCTOR_CLEAN_APPLY_ENABLED=true</code>.
-It doesn't remove every trace of a chat
-(<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operator-guide.md#slash-commands">what stays, and where</a>)</li>
+<li><code>/lcm doctor clean</code> previews matching chats and counts saved files whose owners are absent from this database.</li>
+<li><code>/lcm doctor clean apply</code> backs up the database, deletes matching chats and their search vectors, and moves
+those chats’ unshared files into the backup. Shared files and summaries stay. Files from earlier deletions
+stay too. Run it while the agent is quiet. Requires <code>LCM_DOCTOR_CLEAN_APPLY_ENABLED=true</code>.
+<a href="https://github.com/electricsheephq/lcm-x/blob/HEAD/docs/operator-guide.md#slash-commands">What stays and how to restore a backup</a></li>
 <li><code>/lcm doctor dedupe</code> - read-only report of exact-copy markers</li>
 <li><code>/lcm doctor dedupe mark</code> - resumable backfill of stored content hashes and copy
 markers; deletes nothing</li>
@@ -926,7 +933,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/hindsightai/hindsight">
-        <div class="stars">★ 77.2K</div>
+        <div class="stars">★ 77.3K</div>
         <div class="name"><span class="org">hindsightai /</span> hindsight</div>
       </a>
       <a class="related-row" href="/projects/mem0ai/mem0">
@@ -938,7 +945,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">volcengine /</span> OpenViking</div>
       </a>
       <a class="related-row" href="/projects/garrytan/gbrain">
-        <div class="stars">★ 35.0K</div>
+        <div class="stars">★ 35.1K</div>
         <div class="name"><span class="org">garrytan /</span> gbrain</div>
       </a>
       <a class="related-row" href="/projects/topoteretes/cognee">
@@ -950,7 +957,7 @@ use the default with one WARNING per process. <code>/lcm doctor</code> shows the
         <div class="name"><span class="org">supermemoryai /</span> supermemory</div>
       </a>
       <a class="related-row" href="/projects/plastic-labs/honcho">
-        <div class="stars">★ 8.6K</div>
+        <div class="stars">★ 8.7K</div>
         <div class="name"><span class="org">plastic-labs /</span> honcho</div>
       </a>
       <a class="related-row" href="/projects/campfirein/byterover-cli">

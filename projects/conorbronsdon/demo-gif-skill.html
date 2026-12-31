@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>conorbronsdon/demo-gif-skill — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="demo-gif is a skill for Claude Code and agents that support agentskills.io. It chooses a recording method for a CLI, TUI, web app, or library, creates a…">
+<meta name="description" content="demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs and embeds them in a repository’s README. It…">
 <link rel="canonical" href="https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill">
 <meta property="og:title" content="conorbronsdon/demo-gif-skill — Hermes Atlas">
-<meta property="og:description" content="demo-gif is a skill for Claude Code and agents that support agentskills.io. It chooses a recording method for a CLI, TUI, web app, or library, creates a…">
+<meta property="og:description" content="demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs and embeds them in a repository’s README. It…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill#software",
   "name": "demo-gif-skill",
-  "description": "demo-gif is a skill for Claude Code and agents that support agentskills.io. It chooses a recording method for a CLI, TUI, web app, or library, creates a reproducible recording script, renders and optimizes a GIF, and embeds it in the README.",
+  "description": "demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs and embeds them in a repository’s README. It selects a recording approach for terminals, web apps, or libraries, then renders and optimizes the recording; terminal demos use VHS and web demos use Playwright scripts.",
   "url": "https://hermesatlas.com/projects/conorbronsdon/demo-gif-skill",
   "codeRepository": "https://github.com/conorbronsdon/demo-gif-skill",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "conorbronsdon",
     "url": "https://github.com/conorbronsdon"
   },
-  "dateModified": "2026-12-30T08:10:58.000Z",
+  "dateModified": "2026-12-30T22:54:09.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">demo-gif is a skill for Claude Code and agents that support agentskills.io. It chooses a recording method for a CLI, TUI, web app, or library, creates a reproducible recording script, renders and optimizes a GIF, and embeds it in the README.</p>
+    <p class="summary-text">demo-gif is a skill for Claude Code and agentskills.io-compatible agents that creates reproducible demo GIFs and embeds them in a repository’s README. It selects a recording approach for terminals, web apps, or libraries, then renders and optimizes the recording; terminal demos use VHS and web demos use Playwright scripts.</p>
     <ul class="summary-highlights">
-      <li>Uses VHS tape files for terminal demos and Playwright scripts for web demos.</li>
-      <li>Includes examples, recording references, and a Python demo checker.</li>
-      <li>Supports installation as a Claude Code skill or Codex plugin.</li>
+      <li>Includes examples and recording guides for terminal and web demos.</li>
+      <li>Provides a Python checker for GIFs and README image alt text.</li>
+      <li>Documents VHS, Playwright, ffmpeg, and gifsicle requirements.</li>
     </ul>
   </div>
 </section>
@@ -177,7 +177,7 @@
 
 <hr>
 <p>A skill for <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> and any <a href="https://agentskills.io">agentskills.io</a>-compatible agent. Point it at a CLI tool, a TUI, a web app, or a library and it picks a recording method, generates a reproducible recording script, renders it, shrinks the file, and drops in the right markdown — turning "add a demo gif to this README" into a one-prompt task instead of a 45-minute detour into screen recording software, hand-tuned ffmpeg flags, and a 30 MB file nobody wants to commit.</p>
-<p>The GIF above is the skill dogfooding itself: <code>docs/demo.tape</code> and <code>docs/sample.tape</code> are both committed, so it's regenerable exactly the way Step 5 recommends. See the tape files for two real findings from building it — <code>vhs</code> isn't on PATH inside vhs's own recorded shell, and nesting a live <code>vhs</code> render inside another vhs recording crashes go-rod.</p>
+<p>The GIF above is the skill dogfooding itself: <code>docs/demo.tape</code> and <code>docs/sample.tape</code> are both committed, so it's regenerable exactly the way Step 5 recommends. See <code>docs/demo.tape</code> for what we learned building it, such as why you can't render one vhs tape inside another.</p>
 <h3 id="readme-what-it-does">What it does</h3>
 <ol>
 <li>Looks at the repo and figures out what kind of demo fits: terminal recording for a CLI or TUI, browser recording for a web app, a REPL/example script for a library.</li>
@@ -206,7 +206,7 @@ cp -r demo-gif-skill /path/to/your-project/.claude/skills/demo-gif
 <p>You need at least one of these installed, depending on what you're demoing:</p>
 <ul>
 <li><strong>Terminal demos:</strong> <a href="https://github.com/charmbracelet/vhs">vhs</a> (<code>brew install vhs</code>, <code>scoop install vhs</code>, <code>go install github.com/charmbracelet/vhs@latest</code>, or Docker). vhs itself shells out to <code>ttyd</code> and <code>ffmpeg</code>, so those need to be on PATH too (scoop's manifest installs both as dependencies automatically). No vhs available? Fall back to <a href="https://asciinema.org/">asciinema</a> + <a href="https://github.com/asciinema/agg">agg</a> — covered in <code>references/tape-cookbook.md</code>.</li>
-<li><strong>Web app demos:</strong> <a href="https://playwright.dev/">Playwright</a> plus a browser for it (<code>npm install -D @playwright/test tsx</code>, then <code>npx playwright install chromium</code>; <code>tsx</code> runs <code>examples/web-demo.spec.ts</code>), and <a href="https://ffmpeg.org/">ffmpeg</a> for the video-to-GIF conversion.</li>
+<li><strong>Web app demos:</strong> <a href="https://playwright.dev/">Playwright</a> plus a browser for it 1.64 or newer (<code>npm install -D playwright tsx</code>, then <code>npx playwright install chromium</code>; <code>tsx</code> runs <code>examples/web-demo.ts</code>), and <a href="https://ffmpeg.org/">ffmpeg</a> for the video-to-GIF conversion.</li>
 <li><strong>Optimization:</strong> <a href="https://www.lcdf.org/gifsicle/">gifsicle</a> for the final size pass. Optional: <a href="https://gif.ski/">gifski</a> as an alternative GIF encoder for image-heavy content.</li>
 </ul>
 <p>None of these are bundled. The skill tells you what's missing and how to install it if a command fails.</p>
@@ -240,7 +240,7 @@ review playback at display width and check the description against the demo.</p>
 │   └── web-capture.md          # Playwright recording + ffmpeg GIF conversion recipes
 ├── examples/
 │   ├── cli-demo.tape           # complete, adaptable vhs example
-│   └── web-demo.spec.ts        # complete, adaptable Playwright example
+│   └── web-demo.ts             # complete, adaptable Playwright example
 ├── docs/
 │   ├── demo.tape                # records this README's own demo.gif
 │   ├── demo.gif                 # embedded above — the skill dogfooding itself
@@ -292,11 +292,11 @@ changes to your files.</p>
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 346.0K</div>
+        <div class="stars">★ 346.3K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 114.1K</div>
+        <div class="stars">★ 114.2K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -308,7 +308,7 @@ changes to your files.</p>
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 9.6K</div>
+        <div class="stars">★ 9.7K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">

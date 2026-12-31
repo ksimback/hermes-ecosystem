@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ReinaMacCredy/maestro — Hermes Agent Skills &amp; Skill Registries | Hermes Atlas</title>
-<meta name="description" content="Maestro is a CLI and offline Explorer that reads a Git checkout and connects project decisions to source material and verification evidence. It supports…">
+<meta name="description" content="Maestro is a CLI and offline Explorer that reads a Git checkout to connect project decisions with their sources and verification evidence. It can search…">
 <link rel="canonical" href="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:title" content="ReinaMacCredy/maestro — Hermes Atlas">
-<meta property="og:description" content="Maestro is a CLI and offline Explorer that reads a Git checkout and connects project decisions to source material and verification evidence. It supports…">
+<meta property="og:description" content="Maestro is a CLI and offline Explorer that reads a Git checkout to connect project decisions with their sources and verification evidence. It can search…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hermesatlas.com/projects/ReinaMacCredy/maestro">
 <meta property="og:site_name" content="Hermes Atlas">
@@ -46,7 +46,7 @@
   "@type": "SoftwareApplication",
   "@id": "https://hermesatlas.com/projects/ReinaMacCredy/maestro#software",
   "name": "maestro",
-  "description": "Maestro is a CLI and offline Explorer that reads a Git checkout and connects project decisions to source material and verification evidence. It supports searching project context, recording knowledge and verification observations in plain files, and reviewing changes across Git revisions.",
+  "description": "Maestro is a CLI and offline Explorer that reads a Git checkout to connect project decisions with their sources and verification evidence. It can search project records and Git history, record knowledge in Markdown files, and evaluate supplied test observations against requirements.",
   "url": "https://hermesatlas.com/projects/ReinaMacCredy/maestro",
   "codeRepository": "https://github.com/ReinaMacCredy/maestro",
   "applicationCategory": "DeveloperApplication",
@@ -56,7 +56,7 @@
     "name": "ReinaMacCredy",
     "url": "https://github.com/ReinaMacCredy"
   },
-  "dateModified": "2026-12-30T15:10:15.000Z",
+  "dateModified": "2026-12-31T00:33:49.000Z",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": {
@@ -133,7 +133,7 @@
     <span><span class="meta-label">lang</span>HTML</span>
     <span><span class="meta-label">license</span>MIT</span>
     
-    <span><span class="meta-label">updated</span>2026-12-30</span>
+    <span><span class="meta-label">updated</span>2026-12-31</span>
   </div>
 
   <div class="actions">
@@ -150,11 +150,11 @@
 <section class="project-summary">
   <div class="section-label">overview</div>
   <div>
-    <p class="summary-text">Maestro is a CLI and offline Explorer that reads a Git checkout and connects project decisions to source material and verification evidence. It supports searching project context, recording knowledge and verification observations in plain files, and reviewing changes across Git revisions.</p>
+    <p class="summary-text">Maestro is a CLI and offline Explorer that reads a Git checkout to connect project decisions with their sources and verification evidence. It can search project records and Git history, record knowledge in Markdown files, and evaluate supplied test observations against requirements.</p>
     <ul class="summary-highlights">
-      <li>No setup inside the project is required.</li>
-      <li>Records are Markdown files readable without Maestro.</li>
-      <li>Can show tests, failures, gaps, and historical observations.</li>
+      <li>Provides project, why, verify, and impact commands.</li>
+      <li>Stores project records as Markdown files.</li>
+      <li>Displays verification evidence, failures, gaps, and historical observations.</li>
     </ul>
   </div>
 </section>
@@ -278,11 +278,43 @@ maestro verify retry --at "$TESTED_COMMIT" --platform web \
 <p>A normal read can succeed with missing evidence. With <code>--require</code>, exit 0 means every required case passed, 3 means unresolved and 4 means a definite failure. Maestro evaluates supplied observations. You control the runner, the policy and the merge decision.</p>
 <p><a href="https://github.com/ReinaMacCredy/maestro/blob/HEAD/site/src/content/docs/reference/cli.md#knowledge-and-verification">Record formats, example runs, handoff and exit codes</a></p>
 <h3 id="readme-working-with-an-agent">Working with an agent</h3>
-<p>Maestro adds no hooks, background process or automatic session context. If your agent reads <code>AGENTS.md</code> or <code>CLAUDE.md</code>, adapt these lines to your project.</p>
-<pre><code class="language-markdown">- When a change depends on a project decision, follow the relevant source, Git history or `maestro why &lt;file&gt;`.
-- Preserve decisions and evidence that another session could not reconstruct. Include the reason, scope and what remains unverified.
-- Use a tracker for work that spans sessions. Resume with `maestro show &lt;topic&gt;`.
+<p>The installers add a short guide to <code>~/.codex/AGENTS.md</code> and
+<code>~/.claude/CLAUDE.md</code> when the corresponding configuration directory exists.
+They leave repository files alone. Start a new session to pick up the guide.
+No hook runs and no project records are loaded automatically.</p>
+<p>Set <code>MAESTRO_AGENT_GUIDE=0</code> to skip this step. For manual setup, add the
+following block to the instructions your agent reads.</p>
+<pre><code class="language-markdown">&lt;!-- maestro:guide --&gt;
+Use `maestro why &lt;file&gt;` or `maestro project &lt;domain&gt;` for context, `maestro impact` for changes and `maestro verify &lt;query&gt;` for reported evidence. Check sources and scope. Preview missing decisions with `maestro record`. Save only authorized, shareable material. See `maestro help`.
+&lt;!-- /maestro:guide --&gt;
 </code></pre>
+<h4 id="readme-update-or-remove-the-guide">Update or remove the guide</h4>
+<p>On builds with <code>maestro guide</code> in help, run these commands first to preview
+the affected paths. Repeat with <code>--apply</code> to make the changes.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>maestro guide</code></td>
+<td>Add or update the guide, including for an agent installed later.</td>
+</tr>
+<tr>
+<td><code>maestro guide --remove</code></td>
+<td>Remove the guide and keep Maestro installed.</td>
+</tr>
+<tr>
+<td><code>maestro uninstall</code></td>
+<td>Remove the guide and the recognized installation. Keep project records and stores.</td>
+</tr>
+</tbody></table>
+<p>Use the same <code>CODEX_HOME</code> and <code>CLAUDE_CONFIG_DIR</code> as at install time.
+Edited blocks, incomplete markers and linked files are left for manual review.
+Deleting the executable or running <code>bun remove -g maestro</code> directly bypasses
+guide cleanup. Keep <code>MAESTRO_AGENT_GUIDE=0</code> set to skip future automatic additions.</p>
 <h4 id="readme-optional-work-tracking">Optional work tracking</h4>
 <p>For a change that spans sessions, keep the goal, constraints and remaining work in a local topic. This example assumes a new tracker and an existing test.</p>
 <pre><code class="language-sh">maestro new tracker "Retry handling" --topic payments --goal "One charge per retry"
@@ -339,11 +371,11 @@ maestro show payments
   <div>
     <div class="related-list">
       <a class="related-row" href="/projects/obra/superpowers">
-        <div class="stars">★ 346.0K</div>
+        <div class="stars">★ 346.3K</div>
         <div class="name"><span class="org">obra /</span> superpowers</div>
       </a>
       <a class="related-row" href="/projects/nexu-io/open-design">
-        <div class="stars">★ 114.1K</div>
+        <div class="stars">★ 114.2K</div>
         <div class="name"><span class="org">nexu-io /</span> open-design</div>
       </a>
       <a class="related-row" href="/projects/mukul975/Anthropic-Cybersecurity-Skills">
@@ -355,7 +387,7 @@ maestro show payments
         <div class="name"><span class="org">Agents365-ai /</span> drawio-skill</div>
       </a>
       <a class="related-row" href="/projects/sergebulaev/linkedin-skills">
-        <div class="stars">★ 9.6K</div>
+        <div class="stars">★ 9.7K</div>
         <div class="name"><span class="org">sergebulaev /</span> linkedin-skills</div>
       </a>
       <a class="related-row" href="/projects/internet-court/internet-court-skill">
